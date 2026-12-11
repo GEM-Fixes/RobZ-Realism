@@ -137,16 +137,16 @@
 {"kamikaze(jap)" "Men 2 | Skill 1\n AT: Lunge Mine x2 | Tools: Small shovel x2\n Builds: shovel scrape"}
 ; carddesc v1 0938bc0c 2026-12-10
 {"stormtrooper5(jap)" "Men 2 | Skill 7\n SMGs: Type 100 SMG x2\n AT: Type 4 70mm AT Rocket Launcher (10 rockets), Type 3 AT grenade x2\n Grenades: Type 97 grenade x2 | Tools: Small shovel x2\n Builds: shovel scrape"}
-; carddesc v1 c9dd66c7 2026-12-11
-{"teishin_at_rifles(jap)" "Men 4 | Skill 7\n Rifles: Type 99 Arisaka x4\n AT: Type 97 Automatic Cannon, Type 3 AT grenade x7\n Grenades: Type 97 grenade x14 | Mines: AP mine x15\n Tools: Small shovel x4 | Builds: shovel scrape"}
+; carddesc v1 b188a8d2 2026-12-11
+{"teishin_at_rifles(jap)" "Men 4 | Skill 7\n Rifles: Type 99 Arisaka, Type 99 Arisaka [Veteran] x3\n AT: Type 97 Automatic Cannon, Type 3 AT grenade x7\n Grenades: Type 97 grenade x14 | Mines: AP mine x15\n Tools: Small shovel x4 | Builds: shovel scrape"}
 ; carddesc v1 053fa9cc 2026-12-11
 {"mg3(jap)" "Men 2 | Skill 3\n Rifles: Type 38 Arisaka | MGs: Type 11 MG\n Grenades: Type 97 grenade | Mines: AP mine x2\n Tools: Shovel and bags x2, Small shovel x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 c346cc57 2026-12-10
 {"elite_ig2(jap)" "Men 4 | Skill 5\n Rifles: Type 99 Arisaka x3 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x7 | Grenades: Type 97 grenade x14\n Mines: AP mine x15\n Tools: Small shovel x4, Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 92af3189 2026-12-10
-{"elite3(jap)" "Men 3 | Skill 6\n Rifles: Type 38 Arisaka w/ bayonet x2 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x3, Dynamite x2\n Grenades: Type 97 grenade x8 | Smoke: 2\n Tools: Shovel and bags, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 56730219 2026-12-11
-{"stormtrooper6(jap)" "Men 4 | Skill 7\n Rifles: Type 99 Arisaka x3 | MGs: Type 99 LMG\n AT: Dynamite, Type 3 AT grenade x3\n Grenades: Type 97 grenade x2, Type 99 grenade x6\n Tools: Shovel and bags, Small shovel x4\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 e826b83f 2026-12-11
+{"elite3(jap)" "Men 3 | Skill 6\n Rifles: Type 38 Arisaka w/ bayonet [Veteran] x2\n MGs: Type 99 LMG | AT: Type 3 AT grenade x3, Dynamite x2\n Grenades: Type 97 grenade x8 | Smoke: 2\n Tools: Shovel and bags, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 c4bf078b 2026-12-11
+{"stormtrooper6(jap)" "Men 4 | Skill 7\n Rifles: Type 99 Arisaka [Veteran] x3 | MGs: Type 99 LMG\n AT: Dynamite, Type 3 AT grenade x3\n Grenades: Type 97 grenade x2, Type 99 grenade x6\n Tools: Shovel and bags, Small shovel x4\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 d83827ca 2026-12-10
 {"snipers2(jap)" "Men 1 | Skill 5\n Snipers: Type 97 Arisaka w/ 2.5x Scope\n Tools: Camouflage kit x3, Camouflaged Platform, Small shovel\n Builds: tree line, camouflage, shovel scrape"}
 ; carddesc v1 6496a36e 2026-12-10
@@ -295,12 +295,12 @@
 {"riflemans_42_5(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 99 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 dbeab302 2026-12-10
 {"elites_ig_42(jap)" "Men 15 | Skill 5\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x6\n SMGs: Type 100 SMG x3 | MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher (5 rockets), Type 3 AT grenade x27\n Grenades: Type 97 grenade x54 | Smoke: 2\n Mines: AP mine x60 | Tools: Shovel and bags x8\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 7591e27b 2026-12-10
-{"elites_42_takasago(jap)" "Men 15 | Skill 6\n Rifles: Type 38 Arisaka w/ bayonet x4, Type 99 Arisaka w/ bayonet x4\n SMGs: Type 100 SMG w/ bayonet x5 | MGs: Type 99 LMG x2\n AT: Type 3 AT grenade x20, Dynamite x18\n Grenades: Type 97 grenade x48 | Smoke: 13\n Tools: Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 f021f4ea 2026-12-10
-{"elites_42(jap)" "Men 15 | Skill 7\n Rifles: Type 2 TERA x9 | SMGs: Type 100 SMG x4\n MGs: Type 99 LMG x2 | AT: Type 3 AT grenade x15\n Grenades: Type 97 grenade x30 | Smoke: 13\n Mines: AP mine x35\n Tools: Camouflage kit x6, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, camouflage"}
-; carddesc v1 7c281c78 2026-12-10
-{"stormtroopers_42(jap)" "Men 15 | Skill 7\n Rifles: Type 99 Arisaka x5, Type 38 Arisaka x3\n SMGs: Type 100 SMG x5 | MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher (5 rockets), Type 3 AT grenade x18, Dynamite x3\n Grenades: Type 99 grenade x26, Type 97 grenade x18"}
+; carddesc v1 bc67ecb3 2026-12-11
+{"elites_42_takasago(jap)" "Men 15 | Skill 6\n Rifles: Type 38 Arisaka w/ bayonet [Veteran] x4, Type 99 Arisaka w/ bayonet [Veteran] x4\n SMGs: Type 100 SMG w/ bayonet x5 | MGs: Type 99 LMG x2\n AT: Type 3 AT grenade x20, Dynamite x18\n Grenades: Type 97 grenade x48 | Smoke: 13\n Tools: Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 62ab5953 2026-12-11
+{"elites_42(jap)" "Men 15 | Skill 7\n Rifles: Type 2 TERA [Veteran] x9 | SMGs: Type 100 SMG x4\n MGs: Type 99 LMG x2 | AT: Type 3 AT grenade x15\n Grenades: Type 97 grenade x30 | Smoke: 13\n Mines: AP mine x35\n Tools: Camouflage kit x6, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, camouflage"}
+; carddesc v1 bc70c7e9 2026-12-11
+{"stormtroopers_42(jap)" "Men 15 | Skill 7\n Rifles: Type 99 Arisaka [Veteran] x5, Type 38 Arisaka [Veteran] x3\n SMGs: Type 100 SMG x5 | MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher (5 rockets), Type 3 AT grenade x18, Dynamite x3\n Grenades: Type 99 grenade x26, Type 97 grenade x18"}
 ; carddesc v1 5cb54919 2026-12-10
 {"mg2(jap)" "Men 1 | Skill 3\n MGs: Type 96 LMG | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 a3c46db7 2026-12-10
@@ -1121,10 +1121,10 @@
 {"mgs2_y42_43(jap)" "Men 1 | Skill 3\n MGs: Type 99 LMG | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 63a8ab55 2026-12-10
 {"elite_ig2_y42_43(jap)" "Men 4 | Skill 5\n Rifles: Type 99 Arisaka x3 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x7 | Grenades: Type 97 grenade x14\n Mines: AP mine x15 | Tools: Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 38ac53ec 2026-12-10
-{"elite3_y42_43(jap)" "Men 4 | Skill 6\n Rifles: Type 99 Arisaka w/ bayonet x3 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x4, Dynamite x3\n Grenades: Type 97 grenade x11 | Smoke: 3\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 023a71ae 2026-12-10
-{"stormtrooper6_y42_43(jap)" "Men 4 | Skill 7\n Rifles: Type 38 Arisaka x3 | MGs: Type 99 LMG\n AT: Dynamite, Type 3 AT grenade x3\n Grenades: Type 97 grenade x14 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 42d43771 2026-12-11
+{"elite3_y42_43(jap)" "Men 4 | Skill 6\n Rifles: Type 99 Arisaka w/ bayonet [Veteran] x3\n MGs: Type 99 LMG | AT: Type 3 AT grenade x4, Dynamite x3\n Grenades: Type 97 grenade x11 | Smoke: 3\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 5c6bad6b 2026-12-11
+{"stormtrooper6_y42_43(jap)" "Men 4 | Skill 7\n Rifles: Type 38 Arisaka [Veteran] x3 | MGs: Type 99 LMG\n AT: Dynamite, Type 3 AT grenade x3\n Grenades: Type 97 grenade x14 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 47d9f626 2026-12-10
 {"flamers_y42_43(jap)" "Men 2 | Skill 2\n SMGs: Type 100 SMG | Flame: Flammenwerfer 35\n AT: Type 3 AT grenade | Grenades: Type 97 grenade x2"}
 ; carddesc v1 ac25f0a7 2026-12-10

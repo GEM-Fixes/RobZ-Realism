@@ -57,11 +57,11 @@
 {"elites_ig(jap)" "Men 15 | Skill 5\n Rifles: Type 99 Arisaka x10\n SMGs: Type 100-44 SMG x2, Type 100 SMG\n MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher (5 rockets), Type 3 AT grenade x27\n Grenades: Type 97 grenade x54 | Smoke: 2\n Mines: AP mine x60\n Tools: Shovel and bags x20, Small shovel x15\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- group squad_5 --
 ; [new] card "elites_takasago(jap)" cost 238 lvl 1 | soldiers jap_elite_takasago_rifle x2, jap_elite_takasago_rifle2 x6, jap_elite_takasago_smg2 x5, jap_elite_takasago_lmg x2 | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:34
-; carddesc v1 48a2ebf7 2026-12-10
-{"elites_takasago(jap)" "Men 15 | Skill 6\n Rifles: Type 38 Arisaka w/ bayonet x2, Type 99 Arisaka w/ bayonet x6\n SMGs: Type 100-44 SMG w/ bayonet x5 | MGs: Type 99 LMG x2\n AT: Type 3 AT grenade x20, Dynamite x18\n Grenades: Type 97 grenade x48 | Smoke: 13\n Tools: Small shovel x15, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 40a0e402 2026-12-11
+{"elites_takasago(jap)" "Men 15 | Skill 6\n Rifles: Type 38 Arisaka w/ bayonet [Veteran] x2, Type 99 Arisaka w/ bayonet [Veteran] x6\n SMGs: Type 100-44 SMG w/ bayonet x5 | MGs: Type 99 LMG x2\n AT: Type 3 AT grenade x20, Dynamite x18\n Grenades: Type 97 grenade x48 | Smoke: 13\n Tools: Small shovel x15, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [changed] card "stormtroopers(jap)" cost 291 lvl 1 | soldiers jap_snlf_type100_44, jap_snlf_mg_type99 x2, jap_snlf_at x2, jap_snlf_rifle_type99 x5, jap_snlf_mg_asst | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:44
-; carddesc v1 a619be18 2026-12-11
-{"stormtroopers(jap)" "Men 11 | Skill 7\n Rifles: Type 99 Arisaka x6\n SMGs: Type 100-44 SMG, Type 100 SMG x2\n MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher x2 (10 rockets), Type 3 AT grenade x10, Dynamite x4\n Grenades: Type 99 grenade x16, Type 97 grenade x8\n Tools: Small shovel x11 | Builds: shovel scrape"}
+; carddesc v1 70b6f273 2026-12-11
+{"stormtroopers(jap)" "Men 11 | Skill 7\n Rifles: Type 99 Arisaka [Veteran] x6\n SMGs: Type 100-44 SMG, Type 100 SMG x2\n MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher x2 (10 rockets), Type 3 AT grenade x10, Dynamite x4\n Grenades: Type 99 grenade x16, Type 97 grenade x8\n Tools: Small shovel x11 | Builds: shovel scrape"}
 ; -- group squad_7 --
 ; [changed] card "ap_miners(jap)" cost 100 lvl 20 | soldiers jap_ap_miner x6 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:48
 ; carddesc v1 3b12e260 2026-12-10

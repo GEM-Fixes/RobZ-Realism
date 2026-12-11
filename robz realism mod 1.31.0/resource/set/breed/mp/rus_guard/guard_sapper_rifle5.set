@@ -7,13 +7,14 @@
 	}
 	("breed_vet" table(standard) start(3))
 	{inventory
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: rifle_mosin_vet, grenade satchel, mine antitank, bandage, grenade f1, mine antitank, small_shovel
+		{item "small_shovel" 1}
 		("rifle_mosin_vet")
 		("give" item(grenade satchel) count(3))
 		("give" item(mine antitank) count(4))
 		{item "bandage" 5}
 		("give" item(grenade f1) count(2))
 		("give" item(mine antitank) count(1))
-		{item "small_shovel" 1}
-		{in_hands 0}
+		{in_hands 1}	; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: {in_hands 0} (same item)
 	}
 }

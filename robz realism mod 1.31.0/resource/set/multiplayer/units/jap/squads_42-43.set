@@ -43,8 +43,8 @@
 
 ;------------------------------imperial guards ||| --------------------------------------------------------------
 
-;{price {rule squad} {members 245.65} {cost 246}}
-("squad_5" side(jap) name(elites_ig_42) member1(elite_ig1:4) member2(elite_ig1b:6) member3(elite_ig2:2) member4(elite_ig3:2) member5(elite_ig4:1) charge(60) tags(42 43) group(squad_55) button(squad1) level(1) cost(246) fore(1.0)) ; 2026-12-04 was cost(250) ; 2026-12-05 was cost(246) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(241) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-11 base game item now counted in the price run (old value cost(244))
+;{price {rule squad} {members 244.3} {cost 244}}
+("squad_5" side(jap) name(elites_ig_42) member1(elite_ig1:4) member2(elite_ig1b:6) member3(elite_ig2:2) member4(elite_ig3:2) member5(elite_ig4:1) charge(60) tags(42 43) group(squad_55) button(squad1) level(1) cost(244) fore(1.0)) ; 2026-12-04 was cost(250) ; 2026-12-05 was cost(246) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(241) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-11 base game item now counted in the price run (old value cost(244)) ; 2026-12-11 was cost(246) (Japanese prices after the Japanese work of today, owner: "Adjust the prices needed between teh above and the at rifles")
 
 ;------------------------------elite squads ||| vet 3/4-----------------------------------------------------------
 
@@ -107,8 +107,8 @@
 
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 
-;{price {rule squad} {members 42.2} {cost 42}}
-("squad_2" side(jap) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(48) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(42) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(41) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-11 base game item now counted in the price run (old value cost(47))
+;{price {rule squad} {members 27.1} {single_buy "at_team_jap"} {mult 1.75} {cost 47}}
+("squad_2" side(jap) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(47) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(42) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(41) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-11 base game item now counted in the price run (old value cost(47)) ; 2026-12-11 was cost(48) (Japanese prices after the Japanese work of today, owner: "Adjust the prices needed between teh above and the at rifles")
 
 ;------------------------------MG infantry || vet 2-------------------------------------------------------------
 

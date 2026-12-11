@@ -10459,9 +10459,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-721 T    2026-12-11 scope view: eng/eng_paratroopr_em2, usa/usa_nightfighter_leader and ger/elite2 got
                   {"telescope"}: in game, check each shows the scope view when aiming (the perk needs gun tags rifle
                   sniper; all three guns have them) [T].
-            N-722 OPEN 2026-12-11 price differences pending: the formula now gives higher figures for 23 cards with
+            N-722 CLOSED 2026-12-11 price differences pending: the formula now gives higher figures for 23 cards with
                   the 18 AT riflemen that got the perk (BALANCE 0zzzzzzzzG table); card costs were not changed.
                   Re-price?
+                  Update 2026-12-11: CLOSED, priced: the formula prices are written for the 19 AT rifle cards
+                  (elites and elites_drop of jap now {manual}, left) and the 14 AT rifle breed rows (BALANCE
+                  0zzzzzzzzK).
             N-723 OPEN 2026-12-11 unused at_rifle perk, left as is: ger_ss bazooker, bazooker2, lssah_pzgren_at,
                   lssah_pzgren_at2, ss_lssah_pzgren_at, ss_lssah_pzgren_at2, ss_panzershreck, plus ger/at_rifle2 and
                   ger_ss/at_rifle2 (no AT rifle carried). Harmless; remove or keep?
@@ -10478,6 +10481,137 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   items with no stuff folder match; for the StG family the price reads smg. Comment left as is.
             N-733 NOTE 2026-12-11 sg44_scope and sg44b (stuff/smg) are in no price group; no breed carries them
                   (one map, 3v3_malmedy). If a breed ever gets one, add it to carbines high (UNGROUPED_ITEM).
+            N-740 CLOSED 2026-12-11 owner: "Fix them both to the latest values" (Type 5 75 and Type 5 75
+                  with helper tray): no gun value differs [V]; gun/75mm_type5a only sets the tray. The in-game
+                  difference is the first round (chi-to aphe 137 mm, chi-ri aphe2 157 mm), round-by-year rule.
+                  Desc muzzle velocity 850 -> 865 m/s fixed (0zzzzzzzzJ names).
+            N-741 CLOSED 2026-12-11 similar-named guns report: owner "yes fix the guns" -> BALANCE 0zzzzzzzzJ.
+                  Reload pairs settled by the owner rule "Towed vs in cannons get different reloads"
+                  (2026-12-11): ML-20 towed 20 s vs ISU-152 / KV-2 23 s, the 76 mm Mk.IV copies, the _at towed
+                  copies. Name clashes fixed (0zzzzzzzzJ). Still open: N-743.
+            N-742 T    2026-12-11 veteran guns (0zzzzzzzzJ): in game, fire 75mm_kwk40_vet and 75mm_pak40_vet
+                  AP at 205-210 m and 50mm_pak38_vet at 195-200 m: shells pierce (no 0 mm cut); 88 mm KwK 43 /
+                  PaK 43 veteran HEAT reaches 240 m; 90/53 veteran HE stops at 230 m. Read game.log after.
+            N-743 OPEN 2026-12-11 owner call, not changed: 90mm_m90_53 base gravity 1.5 / 10 vs the veteran
+                  refit 1.12233 / 5.56383 (copying it would raise the base 45 degree range); 90/53 veteran AP
+                  range 250 = base +20 (not +10). Unclear group: ML-20 / M-10T tables, 2-pdr Littlejohn, Solothurn.
+            N-744 T    2026-12-11 weapon names (0zzzzzzzzJ): in game, hover the KV-2 gun (152-mm M-10T), the
+                  Hungarian S-18/100 (130 m, 24.9 mm), the Resita artillery mode and a Japanese veteran rifleman:
+                  names show, no raw key.
+            N-745 NOTE 2026-12-11 only the Type 5 muzzle velocity and the S-18/100 range / pen texts were
+                  checked against the data; a full desc-vs-data pass over all weapon texts was not run.
+            N-746 CLOSED 2026-12-11 Resita 75 mm (owner: "Does the resita have the correct pen"): owner then
+                  "Its not as long at the /70 so shouldnt have its performance no?" and "yes":
+                  AP lowered to just above the PaK 40, 829 m/s (BALANCE 0zzzzzzzzN). Long-range raise withdrawn.
+            N-747 T    2026-12-11 Resita AP (0zzzzzzzzN): in game, fire the Resita AP at a target of known
+                  armour at about 100 m and 200 m game range: pierces about 139 / 114 mm; shell flight and drop
+                  look normal at 829 m/s; APCR unchanged. Card text resita_seq "pen 131 mm at 200 m" is from the old
+                  table (now about 114): the carddesc job regenerates it. Desc reload "7 s" / "4 s" vs data 5 / 3 s:
+                  text not changed (reload out of scope).
+            N-750 T    2026-12-11 owner: "the K98k soldier doesnt have a helmet and is only skill 3". In game, buy
+                  jagers_44(ger) (or the Ostfront copy): the MG assistant (ger_jager_mg_asst, K98k) now wears
+                  the M40 helmet and the ammo vest, and his Karabiner 98k skill reads 5. game.log: no "Can't put
+                  armor" line for him [T].
+            N-751 T    2026-12-11 owner: "All assistants can have their main weapon skill up including their
+                  assist, adjust macros and all breeds ad needed". In game, one MG assistant of each kind (e.g.
+                  ger_pzgren_mg42assist, rus_mgun_asst, usa_mgun2_asst, an AT rifle assistant): his rifle or SMG
+                  shows the same level as his MG / AT skill; game.log has no unknown macro or define error from
+                  breed_soldier.inc or the 75 new price defines [T].
+            N-752 CLOSED 2026-12-11 owner: raise them too. The 13 now use assistant_mgun_rifle_N (MG skill = N);
+                  no price moved (BALANCE 0zzzzzzzzK follow-up). Text below kept for the record.
+            N-752 was OPEN 2026-12-11 owner call, borderline, not changed: 13 MG / BAR assistants and ammo bearers are
+                  built on soldier_rifle_N, so their rifle is already at N but the MG skill they assist with is
+                  lower: ger_ss/ss_fallschirm_mg_asst (mgun 2 of 3), jap elite_mgun_asst, elite_mgun_ammo (6 of 7),
+                  elite_takasago_mgun_asst, elite_takasago_mgun_ammo (5 of 6), otsu_mg_asst, otsu_mg_ammo (2 of 3),
+                  rus/rus_para_mg_asst (6 of 7), usa usa_mgun_asst (2 of 3), usa_raiderasst (3 of 5),
+                  usa_marine_barassist (2 of 4), usa_ranger_barassist, usa_paramarine3_asst (5 of 6). Raise
+                  their MG skill too ("including their assist")?
+            N-753 OPEN 2026-12-11 owner call, borderline, not changed: rocket assistants keep rocket 1 (their
+                  carried rifle / SMG is already at level): eng_bazooker_assist, eng_sas_piat_assist,
+                  ger_panzerschreckassist, ost_panzershreckassist, ss_panzershreckassist, usa_bazookerassist,
+                  usa_ranger_bazookaassist, jap_snlf_atassist. Also left: flamer, light mortar and infantry gun
+                  assistants (no assist skill), jap/jap_at_rifleassist (rifle 1 = smg 1 already),
+                  rus/single_only/scout (soldier_rifle_5 with a PPSh, not an assistant). Change any?
+            N-754 OPEN 2026-12-11 follow-up: 29 breed files (30 soldiers with skg_ma) fixed by line order only
+                  (items and counts unchanged, in_hands kept on the same weapon) [T]: in game, buy a squad with
+                  usa_mgun_asst or ger_pzgren_pio_mg_asst: helmet worn, all items present, weapon in hands;
+                  game.log has no "Can't put armor" for them. 56 breeds have no fitting order: owner call per
+                  breed, trim options in E:/arsenal-tmp/wave30/JAGER/nofit-list.txt (smallest cut of one stack,
+                  e.g. usa_at_miner m3a_mag 192 -> 32, rus_at_miner antitank mine 8 -> 6). Which trims?
+            N-754 was OPEN 2026-12-11 86 breeds lose an armour piece or item when the box fills (same cause as the
+                  Jaeger helmet, N-750): many sappers and AP / AT miners (eng, ger, ger_ss, rus, rus_guard, usa,
+                  jap), MG assistants (axm_hun_assualt_mgun_assist, axm_rom_mgunassist, eng_anzac_mg_assist,
+                  ger_gd_pzgren_mg_asst, ger_volksgren_mg_asst2, ger_pzgren_pio_mg_asst, ss_sturmpio_mg_asst,
+                  usa_mgun_asst, usa_paramarine3_asst, usa_raiderasst, usa_ranger_barassist), elite_at,
+                  usa_engineer1-4, rus sturmovik3, guard_elite_guards_shock_mg2(_asst) (body armour), jap
+                  otsu_rifle; item only: small_shovel (axm_fin_kaukopartio_mgun_assist), bandage (saper2,
+                  ger_ap_miner). Only the 5 Jaeger MG assistants fixed. List: E:/arsenal-tmp/wave30/JAGER/
+                  breedfit-before.txt (checker breedfit.js, same folder). Fix the rest the same way (order first)?
+            N-755 CLOSED 2026-12-11 owner: 144 stands; 100 was the formula at the old skill, not a set price.
+            N-755 was OPEN 2026-12-11 teishin_at_rifles(jap) went 100 -> 144 by the formula (assistant + AT rifle);
+                  its price line had no {manual}. If 100 was a set price, say so and it goes back with {manual}.
+            N-756 CLOSED 2026-12-11 Japanese formula prices written after the Japanese work (72 breed rows, 4 cards:
+                  elites_ig(_42) 246 -> 244, at_rifles x2 48 -> 47; BALANCE 0zzzzzzzzK follow-up). Off the formula
+                  only {manual} cards; elites (269, calc 294) and elites_drop (324, calc 354) are now far off
+                  since teishin_type97_atr rose to 42.6 MP: owner call whether the {manual} figures stay.
+            N-758 NOTE 2026-12-11 pricecalc check: 44 CHECK_NOT_IDEMPOTENT (price comments and card_price inputs a
+                  second apply would add) are old: pricecalc plan on the copy before this work lists the same 44
+                  files. Not caused by the assistant work; nothing changed for them.
+            N-756 was NOTE 2026-12-11 Japanese prices left to the Japanese work running today: elites_ig(_42),
+                  at_rifles(jap) x2 and 72 jap breed rows (incl. teishin_type97_atr_asst, jap_snlf_mg_asst of
+                  this change) moved by about -0.05 MP after my run; not written here. Re-run pricecalc calc
+                  when that work ends.
+            N-757 NOTE 2026-12-11 card texts: carddesc write (infantry, real mod) changed 174 keys, also cards
+                  whose text was stale for other reasons. Undo: carddesc undo --out-mod <mod> --undo
+                  20261211-211105. The "[new] card ... cost N" comment lines above the keys are older notes,
+                  not shown in the game, not refreshed.
+            N-760 CLOSED 2026-12-11 owner: "land mattress is fine, was a false report". No fault,
+                  nothing changed in the mod. Text below kept for the record.
+            N-760 was OPEN 2026-12-11 owner: "the towed land mattress is the one without crew" (card
+                  land_mattress_towed, eng/vehicles_43-44.set:66). Cause not proven, nothing changed [T]. Read: the
+                  card is the same as 1.30.10 and as qf17_towed and 25-pdr_towed (2 crew linked to the gun, then
+                  HookTrailer, mp_player.cpp:176-224); the crew and boarder layout of land_mattress.def is vanilla
+                  (same as crew_wheeled_gun of pdr25 and qf17); no RobZ script throws or deletes gun crew at spawn
+                  or under tow [V]. 1.31-only changes on the tow path: cannonarc 2026-11-28 ({Rotate}, mp
+                  rotate_ik_Limit 0, new traverse bone, turret made prizmatic, rotate bone stays basis) and the
+                  m3_eng tow point link2 moved 0.57 m back on 2026-12-04 [V]. Check: in one skirmish buy
+                  land_mattress_towed and 25-pdr_towed (same m3_eng). If only the mattress is empty, the cannonarc
+                  change is the lead (try the old land_mattress.def/.mdl of 1.30.10); if both are empty, the tow
+                  point or the engine hook is. Unhook once: crew that appear were hidden, none = never seated.
+                  Read game.log after for "Link failed" and ROBZ-ALERT lines. Notes: E:/arsenal-tmp/wave30/MATTRESS
+                  N-760 update 2026-12-11 owner: "The towed version is likely a 1.30 bug, I didnt check the 25lb".
+                  1.30.10 has the same card (macro how, m3_eng) and the same def; vanilla tows it with
+                  universal_carrier (vehicles_eng.set:35). The inline crew of land_mattress.def equals the
+                  expanded crew_wheeled_gun of pdr25 and qf17 except {visor "commander"} on driver1/2 and
+                  seat1/2 (vision only, eGameEntityPlacer.cpp:170-252) [V]. Game test not run: RobZ is a
+                  3.262 (legacy) mod, the prove fixture needs as64+ (TESTRUN_MODE_MIX) and a legacy-only list has
+                  no control pipe (TESTRUN_NO_PIPE). Fixtures with crew markers ready: E:/arsenal-tmp/wave30/
+                  MATTRESS/test (lm131 pdr131 lm130 pdr130). Check by hand: buy both cards in a skirmish.
+            N-761 CLOSED 2026-12-11 owner: "land mattress is fine, was a false report". No fault,
+                  nothing changed in the mod. Text below kept for the record.
+            N-761 was OPEN 2026-12-11 same check for the towed cards with the same crew layout as the Land Mattress
+                  (inline crew_human places, switch "close", {Rotate}): nebelwerfer41_towed and nebelwerfer42_towed
+                  (ger/vehicles_44.set:93 and 96, ger_ss/vehicles_44.set:87 and 92) and type4_200mm_towed
+                  (jap/vehicles_all.set:49). Unknown whether they lose their crew too [T].
+            N-770 TEST 2026-12-11 owner: "remove only the text pop up for degraded"; 153 damage_report lines
+                  commented out (combat_capable_check.inc 9, combat_capable_check_fortify.inc 9, retired
+                  combat_capable_check_blast.inc 135), not run, needs the game copy repacked. Game checks [T]:
+                  - game.log after load: no parse error or unknown action from the three files.
+                  - .50 M2 or DShK on a 251 side: no "N% Degraded" line; about 11 counted pierces still knock it
+                    out ("Knocked Out: Crew Bailing"); at 10 the yellow "Crew Bailing: Vehicle Intact" still shows.
+                  - AP shell pierce on a tank: "Penetration" now stays about 5 s (was replaced by "Degraded").
+                  - Fortification under HMG fire: no "Degraded"; it still breaks at the same count.
+                  - game.log: no robz_damage_check_no_total from the now empty branches.
+                  - After "Remove both" (N-772): no "No Sustained Damage" line on a tank or fortification; a
+                    fortification at 10 shows no "Near Ineffective" line and still breaks at 11.
+            N-771 NOTE 2026-12-11 no generator brings the "Degraded" lines back: safetygen (C:/dev/as64/src/tools)
+                  writes only sgf/sgr tag lines and the rung table; no build/ script under the mod repo names the
+                  text (not run). Edit script: E:/arsenal-tmp/wave30/DEGRADED/degraded_off.js.
+            N-772 CLOSED 2026-12-11 owner: "Remove both". "No Sustained Damage" (0_dam, tank and fortification;
+                  0_dam_b in the retired blast file) and the fortification "Near Ineffective From Total Damage"
+                  at 10: 4 prints commented out (tank 1, fortify 2, blast 1), backups
+                  backups/degraded-text-2026-12-11b/, script E:/arsenal-tmp/wave30/DEGRADED/remove_both.js.
+                  Game check in N-770 [T].
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

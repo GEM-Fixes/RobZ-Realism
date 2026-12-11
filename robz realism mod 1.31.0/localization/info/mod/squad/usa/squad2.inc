@@ -12,8 +12,8 @@
 ; carddesc v1 ae250a4c 2026-12-10
 {"stormtrooper5(usa)" "Men 2 | Skill 6\n Rifles: M1 Carbine x2 | AT: Bazooka M9A1 (12 rockets)\n Grenades: Mk2 grenade x2 | Smoke: 1\n Tools: Small shovel x2 | Builds: shovel scrape"}
 ; [new] card "stormtrooper_at(usa)" cost 116 lvl 1 | soldiers usa_ranger_recoiless | tags infantry all inf_only 45 | units/usa/squads_43-45.set:86
-; carddesc v1 5cec81e8 2026-12-10
-{"stormtrooper_at(usa)" "Men 1 | Skill 6\n Rifles: M1903A3 Springfield\n AT: M18 Recoilless Rifle (12 rockets)\n Tools: Small shovel | Builds: shovel scrape"}
+; carddesc v1 d8d942e3 2026-12-11
+{"stormtrooper_at(usa)" "Men 1 | Skill 6\n Rifles: M1903A3 Springfield [Veteran]\n AT: M18 Recoilless Rifle (12 rockets)\n Tools: Small shovel | Builds: shovel scrape"}
 ; -- group soldier_6 --
 ; [changed] card "mgs2(usa)" cost 53 lvl 1 | soldiers usa_mgun, usa_mgun_asst, usa_rifle | tags infantry all inf_only 39 40 41 42 43 44 45 | units/usa/squads_43-45.set:90
 ; carddesc v1 ea1dbad8 2026-12-10

@@ -18,16 +18,16 @@
 {"fin_pioneer(axis_minor)" "Men 10 | Skill 4 (leader 5)\n Rifles: M/27 x5 | SMGs: Suomi M31 x3\n MGs: Lahti-Saloranta M/26 | Flame: M2 Flamethrower\n AT: Dynamite | Grenades: M24 grenade x11, Grenade x3\n Smoke: 3\n Tools: Small shovel x10, Shovel and bags x6, Trench shovel x9\n Builds: foxhole (shallow, deep, big), long trench, breastwork, shovel scrape\n Special: Fuel x40"}
 ; -- group squad_5 --
 ; [new] card "fin_kaukopartio(axis_minor)" cost 148 lvl 1 | soldiers axm_fin_kaukopartio_squadleader, axm_fin_kaukopartio_mgun, axm_fin_kaukopartio_mgun_assist, axm_fin_kaukopartio_smg x2, axm_fin_kaukopartio_rifle x4 | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:18
-; carddesc v1 2936fabe 2026-12-11
-{"fin_kaukopartio(axis_minor)" "Men 9 | Skill 6 (leader 7)\n Rifles: M/27 x5 | SMGs: Suomi M31 x3\n MGs: Lahti-Saloranta M/26 | AT: Dynamite x4\n Grenades: M24 grenade x17, Grenade x18, Incendiary Mixture x6, M24x5 bundle grenade x5\n Smoke: 10 | Mines: AP mine x12\n Tools: Small shovel x9 | Builds: shovel scrape"}
+; carddesc v1 532aadad 2026-12-11
+{"fin_kaukopartio(axis_minor)" "Men 9 | Skill 6 (leader 7)\n Rifles: M/27, M/27 [Veteran] x4 | SMGs: Suomi M31 x3\n MGs: Lahti-Saloranta M/26 | AT: Dynamite x4\n Grenades: M24 grenade x17, Grenade x18, Incendiary Mixture x6, M24x5 bundle grenade x5\n Smoke: 10 | Mines: AP mine x12\n Tools: Small shovel x9 | Builds: shovel scrape"}
 ; -- group squad_9 --
 ; [new] card "Bersaglieri(axis_minor)" cost 158 lvl 1 | soldiers axm_ita_bersaglieri_rifle x4, axm_ita_bersaglieri_smg x2, axm_ita_bersaglieri_mgun, axm_ita_bersaglieri_mgun_assist, axm_ita_bersaglieri_rifle2 x3 | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:21
 ; carddesc v1 c8e51f99 2026-12-11
 {"bersaglieri(axis_minor)" "Men 11 | Skill 5\n Rifles: Carcano Modello 1891 x5, Carcano Modello 1938 x3\n SMGs: Beretta Model 38 x2 | MGs: Breda modello 30\n AT: Breda Mod.42 anticarro x2\n Grenades: Breda Mod.35 x12 | Smoke: 4\n Tools: Shovel and bags x8, Small shovel x11\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- group squad_6 --
 ; [new] card "Sissi(axis_minor)" cost 159 lvl 1 | soldiers axm_fin_sissi_squadleader_vision, axm_fin_sissi_mgun, axm_fin_sissi_mgun_assist, axm_fin_sissi_smg x2, axm_fin_sissi_rifle x4 | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:23
-; carddesc v1 8e40bad0 2026-12-11
-{"sissi(axis_minor)" "Men 9 | Skill 7\n Rifles: M/27 x5 | SMGs: Suomi M31 x3\n MGs: Lahti-Saloranta M/26\n Grenades: M24 grenade x11, Grenade x4 | Smoke: 3\n Tools: Small shovel x9, Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 3b3f549f 2026-12-11
+{"sissi(axis_minor)" "Men 9 | Skill 7\n Rifles: M/27 [Veteran] x5 | SMGs: Suomi M31 x3\n MGs: Lahti-Saloranta M/26\n Grenades: M24 grenade x11, Grenade x4 | Smoke: 3\n Tools: Small shovel x9, Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- group squad_8 --
 ; [new] card "Hungarian_Assualt_Infantry(axis_minor)" cost 186 lvl 1 | soldiers axm_hun_assualt_squadleader, axm_hun_assualt_rifle x2, axm_hun_assualt_smg x4, axm_hun_assualt_mgun, axm_hun_assualt_mgun_assist, axm_hun_assualt_pzf, axm_hun_assualt_flamer | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:25
 ; carddesc v1 086009db 2026-12-11
@@ -49,8 +49,8 @@
 ; carddesc v1 6994ae8f 2026-12-10
 {"vet_tankcrew(axis_minor)" "Men 1 | Skill 5\n SMGs: Orita"}
 ; [new] card "sappers(axis_minor)" cost 70 lvl 1 | soldiers axm_rom_minedisposal x2 | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:40
-; carddesc v1 5e067f74 2026-12-10
-{"sappers(axis_minor)" "Men 2 | Skill 3\n SMGs: Orita x2 | AT: Dynamite x4\n Mines: Mine Detector x2\n Tools: Trench shovel x2, Small shovel x2\n Builds: big foxhole, long trench, shovel scrape"}
+; carddesc v1 cbc1a81d 2026-12-11
+{"sappers(axis_minor)" "Men 2 | Skill 3\n SMGs: Orita x2 | AT: Dynamite x4\n Mines: Mine Detector x2\n Tools: Small shovel x2, Trench shovel x2\n Builds: big foxhole, long trench, shovel scrape"}
 ; [new] card "vehic_supporter(axis_minor)" cost 25 lvl 1 | soldiers axm_bul_vehicle_supporter_single x2 | tags infantry all inf_only 42 43 44 45 | units/axis_minor/squads.set:42
 ; carddesc v1 0091af24 2026-12-10
 {"vehic_supporter(axis_minor)" "Men 2 | Skill 2\n Rifles: Karabiner 98k x2 | Tools: Small shovel x2\n Builds: shovel scrape"}

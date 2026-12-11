@@ -7,12 +7,13 @@
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
-		("smg_mp40")
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: smg_mp40, ammo mg_mauser belt, ammo mg_mauser belt ap, bandage, small_shovel, grenade m24
 		{item "ammo mg_mauser belt" 550}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] S8 Lexikon der Wehrmacht, one 50-round S.m.K. drum: 50 AP below, was 600
 		{item "ammo mg_mauser belt ap" 50}
 		{item "bandage" 5}
 		{item "small_shovel" 1}
+		("smg_mp40")
 		("give" item(grenade m24) count(1))
-		{in_hands 0}
+		{in_hands 4}	; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: {in_hands 0} (same item)
 	}
 }

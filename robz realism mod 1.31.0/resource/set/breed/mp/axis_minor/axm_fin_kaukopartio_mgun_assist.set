@@ -10,6 +10,7 @@
 	("breed_vet" table(elite) start(1))
 	{inventory
 		("rifle_mosin_fin")
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: lsm26_mag, bandage, grenade m24x5, grenade molotov_coctail, small_shovel
 		{item  "LSM26_mag" 320}
 		{item "bandage" 5}
 		("give" item(grenade m24) count(2))
@@ -17,9 +18,9 @@
 		("give" item(kasapanos_2kg) count(1))
 		("give" item(kasapanos_4kg) count(1))
 		("give" item(grenade smoke) count(1))
-		{item "grenade molotov_coctail" 1}
-
 		{item "small_shovel" 1}
+
+		{item "grenade molotov_coctail" 1}
 		{in_hands 0}
 
 	}

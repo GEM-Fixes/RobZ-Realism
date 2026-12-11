@@ -9,8 +9,9 @@
 	{inventory
 		("smg_ppsh41")
 		("give" item(mine antipersonnel) count(25))
-		{item "barbwire_kit"}
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: barbwire_kit, bandage, small_shovel
 		{item "bandage" 5}
+		{item "barbwire_kit"}
 		{item "small_shovel" 1}
 		{in_hands 0}
 	}

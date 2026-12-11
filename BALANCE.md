@@ -14,6 +14,10 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzN. Resita 75 mm AP: 153/139/123/110/97 at 829 m/s, just above the PaK 40 (2026-12-11)
+0zzzzzzzzJ. Similar-named guns: 3 veteran AP tables to the range, 3 range fixes, reload rule, names (2026-12-11)
+0zzzzzzzzM. No balance change: "N% Degraded" pop-up text switched off, damage count unchanged (2026-12-11)
+0zzzzzzzzK. Assistants: carried weapon skill = assist level (118 men); prices written incl. AT rifles (2026-12-11)
 0zzzzzzzzH. No balance change: assault rifles already priced as carbines, no buy card changed (2026-12-11)
 0zzzzzzzzG. AT rifle skill now applies, all 25 AT riflemen; scope view for 3 men (2026-12-11)
 0zzzzzzzzF. Japanese rifle sequences: knee mortar group as step 4 at a fixed 100 MP, as 1.30.10 (2026-12-11)
@@ -220,6 +224,432 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzN. Resita 75 mm AP: 153/139/123/110/97 at 829 m/s, just above the PaK 40
+
+Owner 2026-12-11: "Its not as long at the /70 so shouldnt have its performance no?",
+then "yes" to: lower the Resita AP to just above the PaK 40 (the 1943 trial floor, about 139 mm at 500 m)
+and set the shell speed to match. The optional long-range raise of 0zzzzzzzzJ is withdrawn.
+Changes: CHANGES.md entry "Resita 75 mm AP" (2026-12-11). Backups: backups/resita-2026-12-11/ (same relative
+paths). Script: E:/arsenal-tmp/wave30/TWINS/fix-resita.js. Not run in the game [T] (N-747). Closes N-746.
+
+| file (set/stuff/gun/) | field              | old -> new                                   |
+|-----------------------|--------------------|----------------------------------------------|
+| 75mm_dt, _elite       | AP table (default) | 175/160/142/126/112 -> 153/139/123/110/97    |
+| 75mm_dt, _elite       | apcbc speed        | 1030 -> 829 m/s                              |
+| 75mm_dt, _elite       | apcbc gravity      | 2.53697 -> 1.64342 (45 deg range 42584 kept) |
+| 75mm_dt, _elite       | APCR               | unchanged: PaK 40 PzGr 40 table, 1030 m/s    |
+| 75mm_dt, _elite       | range              | unchanged: 200 / 220                         |
+
+Tables: mm at 0 deg at real 10/500/1000/1500/2000 m (game 20/100/170/215/250 m). The old "damage" form runs
+to 255 m, so no table ends inside the 200 / 220 m range (twins.js table-short pass: 0).
+Method:
+- Table = the mod PaK 40 AP curve 146/133/118/105/93 x 1.04511 (= 139/133), rounded. 139 mm at 500 m is the
+  floor from the Sept. 1943 trial (10 cm plates at 30 deg pierced at 300 and 500 m) turned to 0 deg with the
+  mod PaK 40 ratio (133 mm at 0 deg / 96 mm at 30 deg at 500 m, PaK 40 firing table of Nov. 1942).
+- Speed by De Marre (pen^0.7 ~ m^0.5 x v at the same calibre) from the PaK 40 PzGr 39 (6.8 kg, 792 m/s) to the
+  6.6 kg Resita shell: 792 x 1.04511^0.7 / (6.6/6.8)^0.5 = 829 m/s [E].
+- Gravity: 1.5 x (829/792)^2 cut to 5 decimals = 1.64342, the 0zzzzy method (45 degree range 42584 m kept).
+  rangescale check: 75mm_dt ok, 75mm_dt_elite ok. Range not changed.
+- HE has no table of its own and follows the default table (as before), so HE pierce drops the same way.
+  HE speed 792, blast values and reload not changed. 75mm_dt_2 / _2_elite (artillery mode, HE only): no AP.
+- APCR keeps 1030 m/s: the mod PaK 40 APCR is at its real speed too (990 m/s, Hogg), so the Resita sub-calibre
+  shot is consistent at the 1030 m/s figure.
+Reasoning (owner): an L/48 barrel with a PaK 40 size case cannot give a 6.6 kg shell 1030 m/s (the KwK 42 L/70,
+a far larger case, gives 6.8 kg 935 m/s). 1030 m/s is taken as the light sub-calibre shot (about 4.1 kg).
+Sources: en.wikipedia "75 mm Resita Model 1943" (Axworthy et al. 1995 p. 235: 6.6 kg at 1030 m/s; the article
+itself says the figure "most likely refers to the APCR round"; trial from "File din trecutul artileriei romane
+moderne" pp. 166-167); en.wikipedia "7.5 cm Pak 40" (30 deg table, Nachrichtenblatt Nov. 1942); forum
+threads (warthunder 75317, axishistory 3750) tie 1030 m/s to a 4.1 kg shell (low weight).
+Doubt: no primary figure for the Resita AP speed or penetration; the 1000 m trial plate angle is not stated.
+Text: desc 75mm_dt / 75mm_dt_elite "Penetration - 116 mm" -> "Penetration AP - 153 - 97 mm" (English only).
+Price: the three Resita cards (resita_seq 300, resita_seqx2 500, elite_resita_hero 3) are priced by hand;
+pricecalc calc before / after: 0 cards moved, no price written.
+
+## 0zzzzzzzzJ. Similar-named guns: 3 veteran AP tables to the range, 3 range fixes, reload rule, names
+
+Owner 2026-12-11: "double check that guns with very similar localized named guns have different values. Like the
+type 5 75 and the type 5 75 with helper tray have different penetration. Fix them both to the latest values then
+report the rest"; then "yes fix the guns", "Towed vs in cannons get different reloads, add that to rules" and
+"Fix the names with the guns issues as well". Changes: CHANGES.md entry "Similar-named guns" (2026-12-11).
+Backups: backups/similar-guns-2026-12-11/ (same relative paths). Not run in the game [T] (N-740 to N-746).
+Report and scripts: E:/arsenal-tmp/wave30/TWINS/ (similar-guns-report.md, twins.js, fix-guns.js, fix-names.js).
+
+Type 5 75 mm and Type 5 w/helper tray: no gun value differs. gun/75mm_type5a is {from "75mm_type5"} and sets only
+the tray (filling 3, recoveryTime 4, rechargeTime 19). In game the first round loaded differs (chi-to aphe 137 mm,
+chi-ri aphe2 157 mm, round-by-year rule): not changed.
+
+### Guns (set/stuff/gun/), veteran copies that missed an update
+
+| file            | block       | old -> new                                                   | why                |
+|-----------------|-------------|--------------------------------------------------------------|--------------------|
+| 75mm_kwk40_vet  | apcbc (new) | base table max(200) -> own block 133/121/107/95/85 max(210)  | 0 mm 205 m < 210   |
+| 75mm_pak40_vet  | apcbc (new) | base table max(200) -> own block 146/133/118/105/93 max(210) | 0 mm 205 m < 210   |
+| 50mm_pak38_vet  | apc (new)   | base table max(190) -> own block 97/79/62/49/38 max(200)     | 0 mm 195 m < 200   |
+| 90mm_m90_53_vet | fg range    | {range 250 250} -> {range 230 230} (base HE 220 + 10)        | +30, no owner note |
+| 88mm_kwk43_vet  | heat range  | {range 240 230} -> {range 240 240} (aim, max)                | max below the aim  |
+| 88mm_pak43_vet  | heat range  | {range 240 230} -> {range 240 240}; _vet_at inherits it      | same               |
+
+Tables: mm at 0 deg at game 20/100/170/215/250 m; the numbers are the base tables, only the cut moved to the
+veteran range. 50mm_pak38_vet also got {cursorReloading "cannon_reload_apc"} in the new block (as the base).
+Left as they are, on purpose:
+- 90/53 gravity: the veteran keeps ap 1.12233 / fg 5.56383 from its owner-ordered refit (it kept the 45 degree
+  range of the old 1000 m/s parent). The base uses 1.5 / 10. Giving the base the veteran values would raise the
+  base 45 degree range (AP 50796 -> 67889 m, HE 7620 -> 13695 m), against "ranges are not raised". Owner call.
+- 90/53 veteran AP range 250 = base 230 + 20 (not part of the order; reported).
+- 88 mm KwK 43 / PaK 43 veterans: AP range is already 250 (the first report said 230: wrong). Accuracy of the
+  88 mm veterans (accuracy_max_10m_he 250/240) and the 85 mm 52-K / ZIS-53 veterans (accuracy_maximum_10m_he
+  220/210) already fits their ranges; "_vet" in a curve name only moves the HE cut, not the spread.
+- Shell blast values, the "unclear" group (ML-20 / M-10T tables, 2-pdr Littlejohn, Solothurn tables).
+Price effect: pricecalc calc before / after (robz.rules.inc): 0 of 2411 cards moved. No price written.
+
+### Rule: towed and vehicle-mounted copies of one gun have their own reload times
+
+Owner 2026-12-11: "Towed vs in cannons get different reloads, add that to rules". A towed gun file and the
+vehicle-mounted file of the same gun may differ in rechargeTime / recoveryTime; this is not a missed update.
+It settles (reload values not changed):
+- 152 mm ML-20: towed 152mm_ml20_2 20 s; ISU-152 152mm_ml20a 23 s (vet 19.55); KV-2 152mm_m10t 23 s.
+- 76 mm Mk.IV (17-pdr) copies: 76mm_mk4 9.5 s, 76mm_mk4_2 8.0 s (elite 6.65 / 5.6, vet 8).
+- Faster-loading towed _at copies: 40mm_oqf2pdr_at 3.7 (5), 45mm_20k_at 4.0 (5), 57mm_oqf_at 5.0 (6.5),
+  88mm_pak43_vet_at 8.8 (9.35).
+The twin check (twins.js) now marks cannon reload differences as intended (same tier: this rule; across tiers:
+the veteran rules of section 1). MG, small-arms and flamer reload pairs are still reported.
+
+### Names, no balance change (localization/desc/mod/weapon/, English only; no other language holds these keys)
+
+| key                     | old -> new                                                                      |
+|-------------------------|---------------------------------------------------------------------------------|
+| 152mm_m10t              | "152-mm ML20" -> "152-mm M-10T" (the KV-2 howitzer; text figures already fit)   |
+| 20mm_s18_100            | "20mm Solothurn" -> "20mm Solothurn S-18/100"; Range 150 -> 130 m, Penetration  |
+|                         | 14 -> 24.9 mm (the data: range 130, default round 24.9 mm at 0 m)               |
+| 75mm_type5, _elite, 5a  | Muzzle velocity 850 -> 865 m/s (the data)                                       |
+| 75mm_dt_2, _2_elite     | none -> "75mm DT-UDR 26" (Resita artillery mode, as the base)                   |
+| 75mm_type90_2           | none -> "75mm Type 90"                                                          |
+| 88mm_oqfmk2_2_vet       | none -> "88mm OQF Mk. II"                                                       |
+| 88mm_pak43_vet_at       | none -> "88mm PaK 43"                                                           |
+| m1903_vet               | none -> "M1903A3 Springfield [Veteran]"                                         |
+| mosin_fin_vet           | none -> "M/27 [Veteran]"                                                        |
+| type2rifle_vet          | none -> "Type 2 TERA [Veteran]"                                                 |
+| type38rifle_vet         | none -> "Type 38 Arisaka [Veteran]"                                             |
+| type38rifle_bayonet_vet | none -> "Type 38 Arisaka w/ bayonet [Veteran]"                                  |
+| type99rifle_vet         | none -> "Type 99 Arisaka [Veteran]"                                             |
+| type99rifle_bayonet_vet | none -> "Type 99 Arisaka w/ bayonet [Veteran]"                                  |
+
+Not named (no unit, breed or card uses them): gun/150mm_sig33b, flame/flamer_t_ger2. gun/20mm_Scotti already
+shows "2cm Scotti L/77" (desc keys are case-insensitive, modweb localization/format.md); the twin check missed it.
+
+## 0zzzzzzzzM. No balance change: "N% Degraded" pop-up text switched off, damage count unchanged
+
+Owner 2026-12-11: "remove only the text pop up for degraded". Changes: CHANGES.md entry "Degraded pop-up text
+switched off" (2026-12-11). Backups: backups/degraded-text-2026-12-11/. Not run in the game [T] (N-770 to N-772).
+- Text only: 9 lines in set/interaction_entity/tank/safeties/combat_capable_check.inc, 9 in
+  fortify/combat_capable_check_fortify.inc, 135 in the retired tank/safeties/combat_capable_check_blast.inc.
+- Owner answer to N-772, "Remove both": also off "No Sustained Damage" (tank 1, fortification 1, retired blast
+  file 1) and the fortification "Near Ineffective From Total Damage" at 10 (1). Backups:
+  backups/degraded-text-2026-12-11b/.
+- Unchanged: what counts (HMG, AT rifle and shell pierces), the 10 % steps, the knock-out at 11, the intact bail
+  at 10, the fortification break at 11, every other line.
+
+| value | old | new |
+|-------|-----|-----|
+| "N% Degraded From Total Damage" pop-up | shown | not shown |
+| "No Sustained Damage" pop-up | shown | not shown |
+| fortification "Near Ineffective From Total Damage" pop-up | shown | not shown |
+| damage count, thresholds, knock-out | - | unchanged |
+
+## 0zzzzzzzzK. Assistants: carried weapon skill = assist level (118 men); prices written incl. AT rifles
+
+Owner 2026-12-11: "All assistants can have their main weapon skill up including their assist, adjust macros and all
+breeds ad needed"; "Adjust the prices needed between teh above and the at rifles". Started from "the K98k soldier
+doesnt have a helmet and is only skill 3" (Jaeger 1944 squad, MG assistant).
+Changes: CHANGES.md entry "Assistants" (2026-12-11). Backups: backups/assistant-skills-2026-12-11/,
+backups/jager-helmet-2026-12-11/. Not run in the game [T] (N-750 to N-757). Closes N-722.
+
+Why: an assistant was built on the macro of the weapon he assists (soldier_mgun_N, soldier_rifle_N for AT rifle
+and bazooka assistants, soldier_smg_N for some squad leader assistants) but carries another gun, whose skill sat 1
+or 2 levels lower. He fights with the carried gun. Now that gun's skill equals N; the assist skill stays N.
+
+| macro (breed_soldier.inc)    | is the row        | and sets   | breeds |
+|------------------------------|-------------------|------------|--------|
+| assistant_mgun_rifle_N (1-7) | skills_mgun_N     | rifle = N  | 78     |
+| assistant_mgun_smg_N         | skills_mgun_N     | smg = N    | 4      |
+| assistant_rifle_smg_N        | skills_rifle_N    | smg = N    | 12     |
+| assistant_smg_rifle_N        | skills_smg_N      | rifle = N  | 23     |
+
+Breeds switched, by army (files under set/breed/mp/; ger also skg_ma through its include):
+
+| army       | breeds      |
+|------------|-------------|
+| axis_minor | 12          |
+| eng        | 9           |
+| ger        | 28 + skg_ma |
+| ger2       | 8           |
+| ger_ss     | 30          |
+| jap        | 8           |
+| rus        | 8           |
+| rus_guard  | 8           |
+| usa        | 6           |
+| total      | 117 + 1     |
+
+Full list with old and new macro: E:/arsenal-tmp/wave30/JAGER/applied.tsv. Example: ger_jager_mg_asst
+soldier_mgun_5 -> assistant_mgun_rifle_5, Karabiner 98k skill 3 -> 5.
+
+Prices (pricecalc calc, robz rules, written by E:/arsenal-tmp/wave30/JAGER/prices.js): 127 breed rows (113
+assistants, 14 AT riflemen; 75 new level_N / <define>_mN copies, the old values in a comment on each row), 180 MP
+cards. Sequence cards keep the sequence rule (step figures from the tool). Not touched: {manual} cards (jap
+riflemans_t96_4 and riflemans_4 at 100, calc 150; tunnel_digger 300; elites and elites_drop of 1944-45 and the
+1942-43 elites), hero / SP cards, cards with a special breed. Rows per breed: prices-breeds.tsv and
+prices-breeds-atrifle.tsv in the same folder.
+
+Assistants (171 cards; * = also an AT rifle card):
+
+| card (file under set/multiplayer/units)                            | old | new |
+|--------------------------------------------------------------------|-----|-----|
+| romanian_rifle_squad(axis_minor) axis_minor/squads.set             | 116 | 117 |
+| fin_kaukopartio(axis_minor) axis_minor/squads.set                  | 160 | 161 |
+| Bersaglieri(axis_minor) axis_minor/squads.set                      | 151 | 152 |
+| Sissi(axis_minor) axis_minor/squads.set                            | 168 | 169 |
+| Paracadutisti(axis_minor) axis_minor/squads.set                    | 272 | 274 |
+| zb_vz26(axis_minor) axis_minor/squads.set                          |  38 |  39 |
+| breda30_bers(axis_minor) axis_minor/squads.set                     |  49 |  50 |
+| breda30_para(axis_minor) axis_minor/squads.set                     |  61 |  63 |
+| Boys_AT_Rifle(axis_minor) * axis_minor/squads.set                  |  43 |  59 |
+| pzb_at_Rifle(axis_minor) axis_minor/squads.set                     |  88 |  91 |
+| panzershreck(axis_minor) axis_minor/squads.set                     |  79 |  83 |
+| smgs(eng) eng/squads_42-45.set                                     | 136 | 138 |
+| riflemans_can(eng) eng/squads_42-45.set                            | 129 | 130 |
+| riflemans(eng) eng/squads_42-45.set                                | 190 | 191 |
+| riflemans_at(eng) eng/squads_42-45.set                             | 176 | 178 |
+| riflemans_scot(eng) eng/squads_42-45.set                           | 151 | 153 |
+| mech_rifles(eng) eng/squads_42-45.set                              | 248 | 249 |
+| elites(eng) eng/squads_42-45.set                                   | 188 | 190 |
+| stormtroopers(eng) * eng/squads_42-45.set                          | 229 | 245 |
+| stormtroopers_drop(eng) * eng/squads_42-45.set                     | 275 | 294 |
+| stormtrooper6(eng) eng/squads_42-45.set                            |  70 |  72 |
+| fusiliers_40(ger) ger/squads_40.set                                | 147 | 149 |
+| stormtroopers_40(ger) ger/squads_40.set                            | 188 | 189 |
+| elites_39(ger) ger/squads_40.set                                   | 279 | 281 |
+| elites_39_drop(ger) ger/squads_40.set                              | 335 | 337 |
+| fallschirm_mg_39(ger) ger/squads_40.set                            |  79 |  81 |
+| fusiliers_40(ger) ger/squads_41.set                                | 147 | 149 |
+| stormtroopers_41(ger) ger/squads_41.set                            | 201 | 202 |
+| gebirgsjager_41(ger) ger/squads_41.set                             | 210 | 211 |
+| elites_41(ger) ger/squads_41.set                                   | 284 | 286 |
+| elites_41_drop(ger) ger/squads_41.set                              | 341 | 343 |
+| fallschirm_mg_39(ger) ger/squads_41.set                            |  79 |  81 |
+| fusiliers_42(ger) ger/squads_42.set                                | 166 | 168 |
+| jagers_42(ger) ger/squads_42.set                                   | 182 | 183 |
+| stormtroopers_42(ger) ger/squads_42.set                            | 221 | 222 |
+| gebirgsjager_42(ger) ger/squads_42.set                             | 220 | 221 |
+| elites_42(ger) ger/squads_42.set                                   | 374 | 381 |
+| elites_42_drop(ger) ger/squads_42.set                              | 449 | 457 |
+| fallschirm_mg_39(ger) ger/squads_42.set                            |  79 |  81 |
+| fallschirm_mg(ger) ger/squads_42.set                               |  89 |  91 |
+| fusiliers_43(ger) ger/squads_43.set                                | 170 | 172 |
+| jagers_43(ger) ger/squads_43.set                                   | 190 | 191 |
+| stormtroopers_43(ger) ger/squads_43.set                            | 221 | 222 |
+| grenadiers_elite_43(ger) ger/squads_43.set                         | 307 | 312 |
+| gebirgsjager_43(ger) ger/squads_43.set                             | 231 | 232 |
+| elites_43(ger) ger/squads_43.set                                   | 401 | 407 |
+| elites_43_drop(ger) ger/squads_43.set                              | 481 | 489 |
+| gd_pzgren_mg(ger) ger/squads_43.set                                |  92 |  96 |
+| fallschirm_mg_39(ger) ger/squads_43.set                            |  79 |  81 |
+| fallschirm_mg(ger) ger/squads_43.set                               |  89 |  91 |
+| volksgrens(ger) ger/squads_44.set                                  | 103 | 104 |
+| volksgrens_heavy(ger) ger/squads_44.set                            | 154 | 158 |
+| fusiliers_44(ger) ger/squads_44.set                                | 181 | 183 |
+| jagers_44(ger) ger/squads_44.set                                   | 204 | 205 |
+| stormtroopers_44(ger) ger/squads_44.set                            | 225 | 227 |
+| pzgren_mech(ger) ger/squads_44.set                                 | 275 | 277 |
+| grenadiers_elite(ger) ger/squads_44.set                            | 328 | 332 |
+| gebirgsjager_44(ger) ger/squads_44.set                             | 251 | 252 |
+| elites_44(ger) ger/squads_44.set                                   | 371 | 378 |
+| elites_44_drop(ger) ger/squads_44.set                              | 446 | 454 |
+| at_rifles(ger) ger/squads_44.set                                   |  88 |  91 |
+| stormtrooper6_39(ger) ger/squads_44.set                            |  68 |  70 |
+| stormtrooper6(ger) ger/squads_44.set                               |  78 |  80 |
+| gd_pzgren_mg(ger) ger/squads_44.set                                |  92 |  96 |
+| fallschirm_mg_39(ger) ger/squads_44.set                            |  79 |  81 |
+| fallschirm_mg(ger) ger/squads_44.set                               |  89 |  91 |
+| smgs(ger2) ger2/squads.set                                         | 184 | 187 |
+| riflemans(ger2) ger2/squads.set                                    | 192 | 195 |
+| elites(ger2) ger2/squads.set                                       | 181 | 182 |
+| stormtroopers(ger2) ger2/squads.set                                | 234 | 237 |
+| elites_para(ger2) ger2/squads.set                                  | 386 | 391 |
+| at_rifles(ger2) ger2/squads.set                                    |  88 |  91 |
+| at_rifles2(ger2) ger2/squads.set                                   |  88 |  91 |
+| stormtroopers3(ger2) ger2/squads.set                               |  84 |  86 |
+| ssvts_41(ger_ss) ger_ss/squads_41.set                              |  97 |  99 |
+| ssvts_44(ger_ss) ger_ss/squads_41.set                              |  90 |  92 |
+| grenadiers_41(ger_ss) ger_ss/squads_41.set                         | 152 | 154 |
+| pzgrens_41(ger_ss) ger_ss/squads_41.set                            | 190 | 193 |
+| tk_pzgrens_41(ger_ss) ger_ss/squads_41.set                         | 268 | 273 |
+| lssah_pzgrens_41(ger_ss) ger_ss/squads_41.set                      | 301 | 308 |
+| mg2(ger_ss) ger_ss/squads_41.set                                   |  59 |  60 |
+| tk_pzgren_mg_39(ger_ss) ger_ss/squads_41.set                       |  75 |  77 |
+| lssah_pzgren_mg_39(ger_ss) ger_ss/squads_41.set                    |  82 |  86 |
+| ssvts_41(ger_ss) ger_ss/squads_42.set                              |  97 |  99 |
+| grenadiers_42(ger_ss) ger_ss/squads_42.set                         | 177 | 179 |
+| gebirgs_42(ger_ss) ger_ss/squads_42.set                            | 153 | 154 |
+| pzgrens_42(ger_ss) ger_ss/squads_42.set                            | 215 | 218 |
+| tk_pzgrens_42(ger_ss) ger_ss/squads_42.set                         | 288 | 293 |
+| lssah_pzgrens_42(ger_ss) ger_ss/squads_42.set                      | 321 | 328 |
+| mg2(ger_ss) ger_ss/squads_42.set                                   |  59 |  60 |
+| mgs2(ger_ss) ger_ss/squads_42.set                                  |  69 |  70 |
+| tk_pzgren_mg_39(ger_ss) ger_ss/squads_42.set                       |  75 |  77 |
+| tk_pzgren_mg(ger_ss) ger_ss/squads_42.set                          |  85 |  87 |
+| lssah_pzgren_mg_39(ger_ss) ger_ss/squads_42.set                    |  82 |  86 |
+| lssah_pzgren_mg(ger_ss) ger_ss/squads_42.set                       |  92 |  96 |
+| ssvts_41(ger_ss) ger_ss/squads_43.set                              |  97 |  99 |
+| grenadiers_43(ger_ss) ger_ss/squads_43.set                         | 186 | 188 |
+| gebirgs_43(ger_ss) ger_ss/squads_43.set                            | 166 | 167 |
+| pzgrens_43(ger_ss) ger_ss/squads_43.set                            | 215 | 218 |
+| tk_pzgrens_43(ger_ss) ger_ss/squads_43.set                         | 288 | 293 |
+| lssah_pzgrens_43(ger_ss) ger_ss/squads_43.set                      | 367 | 374 |
+| mg2(ger_ss) ger_ss/squads_43.set                                   |  59 |  60 |
+| mgs2(ger_ss) ger_ss/squads_43.set                                  |  69 |  70 |
+| tk_pzgren_mg_39(ger_ss) ger_ss/squads_43.set                       |  75 |  77 |
+| tk_pzgren_mg(ger_ss) ger_ss/squads_43.set                          |  85 |  87 |
+| lssah_pzgren_mg_39(ger_ss) ger_ss/squads_43.set                    |  82 |  86 |
+| lssah_pzgren_mg(ger_ss) ger_ss/squads_43.set                       |  92 |  96 |
+| ssvts_44(ger_ss) ger_ss/squads_44.set                              |  89 |  91 |
+| kosaken_44(ger_ss) ger_ss/squads_44.set                            |  93 |  94 |
+| grenadiers_44(ger_ss) ger_ss/squads_44.set                         | 189 | 191 |
+| sturmgrens_heavy(ger_ss) ger_ss/squads_44.set                      | 285 | 289 |
+| gebirgs_44(ger_ss) ger_ss/squads_44.set                            | 133 | 135 |
+| gebirgs_cqc_44(ger_ss) ger_ss/squads_44.set                        | 165 | 166 |
+| pzgrens_44(ger_ss) ger_ss/squads_44.set                            | 225 | 228 |
+| pzgren_mech(ger_ss) ger_ss/squads_44.set                           | 275 | 278 |
+| tk_pzgrens_44(ger_ss) ger_ss/squads_44.set                         | 325 | 331 |
+| lssah_pzgrens_44(ger_ss) ger_ss/squads_44.set                      | 395 | 402 |
+| lssah_mech(ger_ss) ger_ss/squads_44.set                            | 445 | 452 |
+| at_rifles(ger_ss) ger_ss/squads_44.set                             |  88 |  91 |
+| mg2(ger_ss) ger_ss/squads_44.set                                   |  59 |  60 |
+| mgs2(ger_ss) ger_ss/squads_44.set                                  |  69 |  70 |
+| tk_pzgren_mg_39(ger_ss) ger_ss/squads_44.set                       |  75 |  79 |
+| tk_pzgren_mg(ger_ss) ger_ss/squads_44.set                          |  87 |  91 |
+| lssah_pzgren_mg_39(ger_ss) ger_ss/squads_44.set                    |  82 |  86 |
+| lssah_pzgren_mg(ger_ss) ger_ss/squads_44.set                       |  92 |  96 |
+| riflemans_t96(jap) jap/squads_44-45.set                            | 179 | 183 |
+| riflemans_t96_2(jap) jap/squads_44-45.set                          | 158 | 161 |
+| riflemans_t96_3(jap) jap/squads_44-45.set                          | 158 | 161 |
+| riflemans(jap) jap/squads_44-45.set                                | 179 | 183 |
+| riflemans_2(jap) jap/squads_44-45.set                              | 158 | 161 |
+| riflemans_3(jap) jap/squads_44-45.set                              | 158 | 161 |
+| teishin_at_rifles(jap) * jap/squads_44-45.set                      | 100 | 144 |
+| mg3(jap) jap/squads_44-45.set                                      |  38 |  39 |
+| mgs2(jap) jap/squads_44-45.set                                     |  38 |  39 |
+| riflemans_41(rus) rus/squads_41-42.set                             |  90 |  91 |
+| riflemans_42(rus) rus/squads_41-42.set                             |  77 |  78 |
+| riflemans(rus) rus/squads_43-45.set                                | 141 | 142 |
+| riflemansv2(rus) rus/squads_43-45.set                              | 124 | 125 |
+| riflemansv3(rus) rus/squads_43-45.set                              | 124 | 125 |
+| riflemansv4(rus) rus/squads_43-45.set                              | 115 | 116 |
+| riflemansv5(rus) rus/squads_43-45.set                              | 115 | 116 |
+| riflemans_rifle(rus) rus/squads_43-45.set                          | 131 | 132 |
+| riflemans_riflev2(rus) rus/squads_43-45.set                        | 115 | 116 |
+| riflemans_riflev3(rus) rus/squads_43-45.set                        | 115 | 116 |
+| riflemans_riflev4(rus) rus/squads_43-45.set                        | 107 | 108 |
+| riflemans_riflev5(rus) rus/squads_43-45.set                        | 107 | 108 |
+| riflemans_rifle_mot(rus) rus/squads_43-45.set                      | 129 | 130 |
+| bsf_marines(rus) rus/squads_43-45.set                              | 203 | 205 |
+| at_rifles(rus) * rus/squads_43-45.set                              |  51 |  74 |
+| at_riflesv2(rus) * rus/squads_43-45.set                            |  45 |  65 |
+| at_riflesv3(rus) * rus/squads_43-45.set                            |  38 |  55 |
+| at_riflesv4(rus) * rus/squads_43-45.set                            |  32 |  46 |
+| at_riflesv5(rus) * rus/squads_43-45.set                            |  26 |  37 |
+| bazookers(rus) rus/squads_43-45.set                                |  42 |  47 |
+| mgs2(rus) rus/squads_43-45.set                                     |  38 |  39 |
+| guards_shock(rus_guard) rus_guard/squads_43-45.set                 | 216 | 218 |
+| elite_guards(rus_guard) rus_guard/squads_43-45.set                 | 203 | 204 |
+| elite_guards_shock(rus_guard) rus_guard/squads_43-45.set           | 254 | 256 |
+| at_rifles(rus_guard) * rus_guard/squads_43-45.set                  | 101 | 117 |
+| bazookers(rus_guard) rus_guard/squads_43-45.set                    |  55 |  58 |
+| bazookers_piat(rus_guard) rus_guard/squads_43-45.set               |  94 |  97 |
+| elites(usa) usa/squads_43-45.set                                   | 278 | 283 |
+| elites_drop(usa) usa/squads_43-45.set                              | 333 | 340 |
+| elites_101st(usa) usa/squads_43-45.set                             | 335 | 340 |
+| elites_101st_drop(usa) usa/squads_43-45.set                        | 402 | 408 |
+| stormtroopers_assault(usa) usa/squads_43-45.set                    | 274 | 276 |
+| mg2(usa) usa/squads_43-45.set                                      |  60 |  61 |
+| elite3(usa) usa/squads_43-45.set                                   |  56 |  58 |
+| elite_101st_para3(usa) usa/squads_43-45.set                        |  73 |  74 |
+| elite3b(usa) usa/squads_43-45.set                                  |  77 |  81 |
+| elite_101st_para3b(usa) usa/squads_43-45.set                       |  94 |  96 |
+
+AT rifles (19 cards):
+
+| card (file under set/multiplayer/units)                            | old | new |
+|--------------------------------------------------------------------|-----|-----|
+| Boys_AT_Rifle(axis_minor) axis_minor/squads.set                    |  43 |  59 |
+| stormtroopers(eng) eng/squads_40-41.set                            | 245 | 259 |
+| stormtroopers_drop(eng) eng/squads_40-41.set                       | 294 | 310 |
+| at_rifles(eng) eng/squads_40-41.set                                |  39 |  45 |
+| stormtroopers(eng) eng/squads_42-45.set                            | 229 | 245 |
+| stormtroopers_drop(eng) eng/squads_42-45.set                       | 275 | 294 |
+| at_rifles(eng) eng/squads_42-45.set                                |  45 |  60 |
+| teishin_at_rifles(jap) jap/squads_44-45.set                        | 100 | 144 |
+| at_rifles(rus) rus/squads_41-42.set                                |  56 |  74 |
+| at_rifles(rus) rus/squads_43-45.set                                |  51 |  74 |
+| at_riflesv2(rus) rus/squads_43-45.set                              |  45 |  65 |
+| at_riflesv3(rus) rus/squads_43-45.set                              |  38 |  55 |
+| at_riflesv4(rus) rus/squads_43-45.set                              |  32 |  46 |
+| at_riflesv5(rus) rus/squads_43-45.set                              |  26 |  37 |
+| at_rifles(rus_guard) rus_guard/squads_43-45.set                    | 101 | 117 |
+| paramarines(usa) usa/squads_42.set                                 | 224 | 238 |
+| paramarines_drop(usa) usa/squads_42.set                            | 269 | 286 |
+| paramarines(usa) usa/squads_43-45.set                              | 243 | 257 |
+| paramarines_drop(usa) usa/squads_43-45.set                         | 272 | 289 |
+
+### 0zzzzzzzzK follow-up (2026-12-11): box order, 13 more assistants, Japanese prices
+
+Backups of the state before: backups/assistant-skills-2026-12-11b/ (same relative paths; carddesc undo copy in
+carddesc-undo-20261211-214644/). Not run in the game [T] (N-754).
+
+Box order (N-754, same cause as the Jaeger helmet): 29 breed files (30 soldiers with skg_ma, which includes
+ger_pzgren_pio_mg_asst) got an inventory order in which every item and the vest / helmet fit, worst and centre roll.
+Items and counts unchanged; where the held weapon moved, {in_hands N} now points at the same weapon. Each file has
+a comment line with the old order. 18 files moved only their own item lines, 11 also moved a whole macro line
+(e.g. ("rifle_garand") below the ammunition). Lists: E:/arsenal-tmp/wave30/JAGER/applyorder.tsv, applylines.tsv.
+
+| army       | fixed by order |
+|------------|----------------|
+| axis_minor | 2              |
+| eng        | 4              |
+| ger        | 3 + skg_ma     |
+| ger_ss     | 1              |
+| jap        | 1              |
+| rus        | 3              |
+| rus_guard  | 7              |
+| usa        | 7              |
+
+56 breeds have no order that fits (owner call, N-754): the list with what is lost and the smallest trim is in
+E:/arsenal-tmp/wave30/JAGER/nofit-list.txt. Mostly AP / AT miners and sappers (eng, ger, ger2, ger_ss, jap, rus,
+rus_guard, usa), elite_at (ger, rus, usa x2), rus sturmovik3 / sturmovik5, usa_engineer 1-2, usa_raiderasst,
+axm_hun_assualt_mgun_assist, axm_rom_mgunassist, guard_elite_guards_shock_mg2_asst (body armour).
+
+MG skill of 13 assistants built on soldier_rifle_N (N-752): now assistant_mgun_rifle_N (skills_rifle_N with mgun =
+N is the same row as skills_mgun_N with rifle = N), MG skill old -> new: ger_ss/ss_fallschirm_mg_asst 2 -> 3; jap
+elite_mgun_asst, elite_mgun_ammo 6 -> 7, elite_takasago_mgun_asst, elite_takasago_mgun_ammo 5 -> 6, otsu_mg_asst,
+otsu_mg_ammo 2 -> 3; rus/rus_para_mg_asst 6 -> 7; usa usa_mgun_asst 2 -> 3, usa_raiderasst 3 -> 5,
+usa_marine_barassist 2 -> 4, usa_ranger_barassist, usa_paramarine3_asst 5 -> 6. Price: none moved (the price
+follows the carried rifle, already at N).
+
+Japanese formula prices (N-756), written after the Japanese work: 72 breed rows (50 by -0.05 MP, 19 by -0.10 MP;
+up: teishin_type97_atr 20.15 / 0.43 -> 42.6 / 2.46, teishin_type97_atr_asst 12.3 / 2.06 -> 13.2 / 2.53,
+jap_snlf_mg_asst 12.15 / 2.03 -> 13.1 / 2.51; list prices-breeds-jap.tsv) and 4 cards:
+
+| card (file under set/multiplayer/units)       | old | new |
+|-----------------------------------------------|-----|-----|
+| elites_ig_42(jap) jap/squads_42-43.set        | 246 | 244 |
+| at_rifles(jap) jap/squads_42-43.set           |  48 |  47 |
+| elites_ig(jap) jap/squads_44-45.set           | 246 | 244 |
+| at_rifles(jap) jap/squads_44-45.set           |  48 |  47 |
+
+Off the formula now only {manual} Japanese cards (not touched): elites_42_takasago 250 (calc 249), elites_42 266
+(265), elites_42_drop 319 (318), stormtroopers_42 296 (295), elites_takasago 250 (249), elites 269 (294),
+elites_drop 324 (354), stormtrooper6 82 (84), riflemans_t96_4 and riflemans_4 100 (150), tunnel_digger 300 (16).
+teishin_at_rifles 144 stands (N-755 closed: 100 was the formula at the old skill, not a set price).
 
 ## 0zzzzzzzzH. No balance change: assault rifles already priced as carbines, no buy card changed
 
@@ -12167,6 +12597,8 @@ Why: the owner's rules for veteran and elite units (audit in `notes/robz-vetaudi
 | Vehicle elite | x0.70 | x0.75 | +0.06 | x0.80 | +0.0002 | +0.0004 | - |
 
 Stealth is the unit's vision term (lower = harder to see). "Turn time" on cannons is the `loco_*` macro TurnTime.
+Rule 2026-12-11 (owner: "Towed vs in cannons get different reloads, add that to rules"): towed and vehicle-mounted
+copies of one gun have their own reload times; not a missed update. Pairs: 0zzzzzzzzJ.
 
 ### 1a. Units (entity defs)
 

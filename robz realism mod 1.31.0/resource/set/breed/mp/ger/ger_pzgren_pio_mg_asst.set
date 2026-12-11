@@ -7,6 +7,8 @@
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: rifle_mauzer, ammo mg_mauser belt, ammo mg_mauser belt ap, grenade m24, bandage, trench_spade, grenade smoke, small_shovel
+		{item "small_shovel" 1}
 		("rifle_mauzer")
 		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
 		{item "ammo mg_mauser belt ap" 200}
@@ -14,7 +16,6 @@
 		{item "bandage" 5}
 		{item "trench_spade" 1}
 		("give" item(grenade smoke) count(1))
-		{item "small_shovel" 1}
-		{in_hands 0}
+		{in_hands 1}	; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: {in_hands 0} (same item)
 	}
 }

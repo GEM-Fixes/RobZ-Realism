@@ -3,17 +3,18 @@
 	("breed_look" skin(usa-paramarine-pvt) portrait(usa_elite2) icon(elite6) priority(4) nation(usa))
 	("breed_armor_vest" vest(ammo_us2) head(helmet_marine_usa))
 	{perks
-		("soldier_rifle_6" rocket(1) body(line) sight(soldier))
+		("assistant_mgun_rifle_6" rocket(1) body(line) sight(soldier))	; 2026-12-11 owner: "All assistants can have their main weapon skill up including their assist" (MG skill raised too). Was: ("soldier_rifle_6" rocket(1) body(line) sight(soldier))
 	}
 	("breed_vet" table(elite) start(1))
 	{inventory
 		("kit_rifle" gun(johnson) ammo(springfield_clip) rounds(70))	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 10 AP below, was 80 spare
-		{item "ammo springfield_clip ap" 10}
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: ammo springfield_clip ap, ammo m1941lmg_mag, bandage, sandbag_kit, small_shovel
+		{item "sandbag_kit" 1}
 		{item "ammo m1941lmg_mag" 240}
 		{item "bandage" 5}
 		;{item "grenade smoke_paradrop_ammo" 1}
 		("give" item(grenade m61) count(2))
-		{item "sandbag_kit" 1}
+		{item "ammo springfield_clip ap" 10}
 		{item "small_shovel" 1}
 		{in_hands 0}
 	}

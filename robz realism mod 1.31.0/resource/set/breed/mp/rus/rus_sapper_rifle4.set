@@ -8,9 +8,10 @@
 	("breed_vet" table(standard) start(1))
 	{inventory
 		("rifle_mosin")
-		{item "bandage" 5}
-		("give" item(grenade f1) count(2))
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: bandage, trench_spade, sandbag_kit, small_shovel
 		{item "trench_spade" 2}
+		("give" item(grenade f1) count(2))
+		{item "bandage" 5}
 		{item "sandbag_kit" 3}
 		{item "small_shovel" 1}
 		{in_hands 0}

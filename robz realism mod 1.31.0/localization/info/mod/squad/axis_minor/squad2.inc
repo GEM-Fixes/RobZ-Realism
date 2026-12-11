@@ -70,8 +70,8 @@
 {"radioman(axis_minor)" "Men 1 | Skill 2\n SMGs: MP 40 | Arms: Medium Mortar signal gun\n Tools: Small shovel | Builds: shovel scrape"}
 ; -- group squad_33 --
 ; [new] card "flamers(axis_minor)" cost 83 lvl 1 | soldiers axm_fin_kaukopartio_flamer, axm_fin_kaukopartio_rifle | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:87
-; carddesc v1 fa340536 2026-12-10
-{"flamers(axis_minor)" "Men 2 | Skill 6\n Rifles: M/27 | Flame: M2 Flamethrower\n Arms: Luger P08 | AT: Dynamite\n Grenades: M24 grenade x2, M24x5 bundle grenade, Grenade x2, Incendiary Mixture\n Smoke: 1 | Mines: AP mine x3\n Tools: Small shovel x2 | Builds: shovel scrape\n Special: Fuel x40"}
+; carddesc v1 42f8a5ed 2026-12-11
+{"flamers(axis_minor)" "Men 2 | Skill 6\n Rifles: M/27 [Veteran] | Flame: M2 Flamethrower\n Arms: Luger P08 | AT: Dynamite\n Grenades: M24 grenade x2, M24x5 bundle grenade, Grenade x2, Incendiary Mixture\n Smoke: 1 | Mines: AP mine x3\n Tools: Small shovel x2 | Builds: shovel scrape\n Special: Fuel x40"}
 ; -- group squad_34 --
 ; [new] card "finnish_sniper(axis_minor)" cost 90 lvl 1 | soldiers axm_fin_sniper | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:89
 ; carddesc v1 094afba8 2026-12-10

@@ -11,6 +11,102 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Resita 75 mm AP: just above the PaK 40, 829 m/s (2026-12-11, not run)
+
+Owner 2026-12-11: "Its not as long at the /70 so shouldnt have its performance no?"
+and "yes" to lowering the Resita AP to the 1943 trial floor. BALANCE 0zzzzzzzzN.
+Open item N-747 (closes N-746). Backups: backups/resita-2026-12-11/ (same relative paths).
+- 75mm_dt and 75mm_dt_elite AP: 175/160/142/126/112 -> 153/139/123/110/97 (PaK 40 curve x 1.04511), apcbc speed
+  1030 -> 829 m/s (De Marre from the PaK 40), gravity 2.53697 -> 1.64342 (45 degree range kept). APCR, HE speed,
+  ranges, reload and blast unchanged.
+- Desc text of both: "Penetration AP - 153 - 97 mm" (was "116 mm").
+- Checks: twins.js table-short pass 0; rangescale check ok for both; pricecalc 0 cards moved (Resita cards are
+  priced by hand); check.js --fast 33 findings, as before.
+
+## Version 1.31.2 in mod.info and the menu version line (2026-12-11, not run)
+
+Owner 2026-12-11: "Update mod.info and text in bottom left to 1.31.2".
+
+- mod.info Name: "Robz Realism mod 1.31.1" -> "Robz Realism mod 1.31.2".
+- localization/dlg_frontend/mod/_root.inc version_string: "1.30.10" -> "1.31.2" (menu line, bottom left).
+- Folder name and pak names unchanged. Backups: backups/version-1.31.2-2026-12-11/. No balance change.
+
+## Similar-named guns: veteran tables and ranges, towed reload rule, weapon names (2026-12-11, not run)
+
+Owner 2026-12-11: "double check that guns with very similar localized named guns have different values ...
+Fix them both to the latest values then report the rest", then "yes fix the guns", "Towed vs in cannons get
+different reloads, add that to rules", "Fix the names with the guns issues as well". BALANCE 0zzzzzzzzJ.
+Open items N-740 to N-746. Backups: backups/similar-guns-2026-12-11/ (same relative paths).
+- Type 5 75 mm and Type 5 w/helper tray: same gun values; the in-game difference is the first round loaded
+  (round-by-year rule). Not changed.
+- 6 veteran gun files: 75mm_kwk40_vet and 75mm_pak40_vet AP table to 210 m, 50mm_pak38_vet to 200 m (the base
+  table cut 5 m inside the veteran range); 90mm_m90_53_vet HE range 250 -> 230; 88mm_kwk43_vet and
+  88mm_pak43_vet HEAT {range 240 230} -> {range 240 240}. 90/53 base gravity left (owner call).
+- Rule added: towed and vehicle-mounted copies of a gun keep their own reload times (ML-20 20 s vs 23 s,
+  76 mm Mk.IV copies, the faster _at towed copies). No reload value changed.
+- Weapon names (English desc): 152mm_m10t "152-mm M-10T", 20mm_s18_100 "20mm Solothurn S-18/100" with range
+  130 m and 24.9 mm, Type 5 desc 865 m/s, names for 13 used weapon files that showed none.
+- Resita 75 mm checked (owner: "Does the resita have the correct pen"): inside the sourced band, not changed;
+  E:/arsenal-tmp/wave30/TWINS/resita-check.md.
+- Checks: twins.js re-run, no AP table ends before its range (0); check.js --fast 33 findings, as before;
+  pricecalc calc 0 cards moved, no price written.
+
+## Assistants: weapon skill up to the assist level, Jaeger MG helmet, new prices (2026-12-11, not run)
+
+Owner 2026-12-11: "the K98k soldier doesnt have a helmet and is only skill 3" (Jaeger 1944 squad), then "All
+assistants can have their main weapon skill up including their assist, adjust macros and all breeds ad needed" and
+"Adjust the prices needed between teh above and the at rifles". BALANCE 0zzzzzzzzK. Open items N-750 to N-757.
+Backups: backups/jager-helmet-2026-12-11/ and backups/assistant-skills-2026-12-11/ (same relative paths; the
+carddesc undo copy in carddesc-undo-20261211-211105/).
+- Helmet: ger/ger_jager_mg_asst (and ger2/ost_jager_mg_asst) carried no helmet. The engine fills the 6x10 box in
+  item order, first fit, then puts the vest and then the helmet in (eHumanBreedUsage.cpp:65-86, 152-158); a piece
+  that finds no 2x2 hole is dropped with only a log warning. Since the AP belt (2026-12-04) and the shovel, the
+  six free cells left held no 2x2 block. Fix: bandage moved below sandbag_kit; all items and counts unchanged.
+- Skill: breed_soldier.inc got 28 macros assistant_<assist>_<own>_<N> (N 1 to 7): the soldier_<assist>_<N> row
+  with the skill of the carried weapon also at N. 117 breed files switched to them (118 soldiers with skg_ma,
+  which includes one): axis_minor 12, eng 9, ger 28, ger2 8, ger_ss 30, jap 8, rus 8, rus_guard 8, usa 6.
+  The assist skill is unchanged. No other breed uses the new macros.
+- Prices: the formula prices are written (pricecalc rules, own script, no card_price lines). 127 breed rows
+  (113 assistants, 14 AT riflemen of 0zzzzzzzzG) and 180 MP cards (171 with assistants, 19 AT rifle cards, 10 of
+  them both); every one went up. {manual} cards, hero / SP cards and cards with a special breed untouched.
+- Card texts: carddesc write (real mod, infantry): 174 info texts regenerated (e.g. "1 man 3" gone from the
+  Jaeger 1944 card). Undo tag 20261211-211105.
+- Checks: pricecalc calc: every MP card outside Japan at the formula; the Japanese ones off are {manual} or
+  moved by the Japanese work running today (N-756). check.js --fast: 33 findings, same as before.
+- Follow-up (backups/assistant-skills-2026-12-11b/): box order fixed for 29 breed files (30 soldiers with skg_ma)
+  that lost a helmet, vest or item when the box filled: items and counts unchanged, lines reordered, {in_hands N}
+  kept on the same weapon, old order in a comment. 56 breeds have no order that fits: owner call (N-754).
+  13 MG / BAR assistants on soldier_rifle_N moved to assistant_mgun_rifle_N (MG skill = N, N-752); no price moved.
+  Japanese formula prices written (72 breed rows, 4 cards, N-756). carddesc: 20 more texts regenerated (undo tag
+  20261211-214644). Checks: breedfit 56 faults = the no-order list; pricecalc calc: only {manual} Japanese cards
+  off; pricecalc check 44 CHECK_NOT_IDEMPOTENT, the same 44 files on the copy before this work (old);
+  carddesc check 0 stale; check.js --fast 33 findings. BALANCE 0zzzzzzzzK follow-up.
+- Needs the packed game copy rebuilt to reach the game (not done here).
+
+## "Degraded" pop-up text switched off, damage count unchanged (2026-12-11, not run)
+
+Owner 2026-12-11: "remove only the text pop up for degraded". BALANCE 0zzzzzzzzM. Open items N-770 to N-772.
+Backups: backups/degraded-text-2026-12-11/ (same relative paths).
+- 153 print lines commented out (each now reads `; 2026-12-11 owner: ... Was: {damage_report ...}`):
+  tank/safeties/combat_capable_check.inc 9 (10 % to 90 %, the live tank and halftrack lines),
+  fortify/combat_capable_check_fortify.inc 9 (the same lines on fortifications), and
+  tank/safeties/combat_capable_check_blast.inc 135 (body / turret / engine, each side; that file is retired
+  since W1 and included nowhere, so no change in the game from it).
+- Kept as before: the damage count and its tags (1_dam to 30_dam), the thresholds, the knock-out at 11, the
+  intact bail at 10, every other line (Penetration, crew, end lines, Early Bailing, Drive Train Damaged, alert
+  lines such as "Damage Check: No Total Damage Tag"). Every else branch stays; it is now empty, as other live
+  branches are.
+- Owner answer to N-772, "Remove both": 4 more prints commented out (`; 2026-12-11 owner: "Remove both" ...`),
+  "No Sustained Damage" (0_dam) in combat_capable_check.inc 1 and combat_capable_check_fortify.inc 1, the
+  fortification "Near Ineffective From Total Damage" (10_dam) 1, and "Body Front No Sustained Damage" (0_dam_b)
+  in the retired blast file 1. Backups of the state before: backups/degraded-text-2026-12-11b/. Branches,
+  tags and the fortification break unchanged; the 10_dam branch of the fortification is now empty.
+- Side effect: "Degraded" used the same screen slot ("penetration") as "Penetration"; a line in the same slot
+  within 1 s replaces the earlier one (INT-16). Where "Degraded" came after "Penetration" on a counted [I]
+  shell hit, "Penetration" now stays its full 5 s. HMG pierces now show no line at all.
+- No generator writes these lines (safetygen writes only sgf/sgr tags and the rung table).
+- Needs the packed game copy rebuilt to reach the game (not done here).
+
 ## Assault rifles count as carbines for prices: already so, no buy card changed (2026-12-11, nothing to run)
 
 Owner 2026-12-11: "assault rifles are carbines / adjust the buy cards". BALANCE 0zzzzzzzzH. Open items N-730 to

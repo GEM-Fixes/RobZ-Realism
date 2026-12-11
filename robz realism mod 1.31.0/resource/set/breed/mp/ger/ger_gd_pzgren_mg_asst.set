@@ -8,9 +8,10 @@
 	("breed_vet" table(standard) start(5))
 	{inventory
 		("rifle_mauzer_vet")
-		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: ammo mg_mauser belt, ammo mg_mauser belt ap, bandage, sandbag_kit, small_shovel
 		{item "ammo mg_mauser belt ap" 200}
 		{item "bandage" 5}
+		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
 		("give" item(grenade m39) count(2))
 		{item "sandbag_kit"}
 		{item "small_shovel" 1}

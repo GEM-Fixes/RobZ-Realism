@@ -63,7 +63,7 @@
 		; was {item "weapon m18recoilless" filled}
 		; was {item "ammo m18recoilless" 5}
 		; was {in_hands 0}
-		{item "johnson" filled}
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: johnson, ammo springfield_clip, weapon m18recoilless, ammo m18recoilless, bandage, grenade m61, grenade smoke, grenade m15_smoke
 		{item "ammo springfield_clip" 70}
 		{item "weapon m18recoilless" filled}
 		{item "ammo m18recoilless" 8}
@@ -71,6 +71,7 @@
 		{item "grenade m61" 2}
 		{item "grenade smoke" 1.5 0.5}
 		{item "grenade m15_smoke" 0.5 0.5}
-		{in_hands 0}
+		{item "johnson" filled}
+		{in_hands 7}	; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: {in_hands 0} (same item, johnson)
 	}
 }

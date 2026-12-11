@@ -8,12 +8,13 @@
 	("breed_vet" table(standard) start(1))
 	{inventory
 		("smg_orita")
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: bandage, mine_detector, trench_spade, small_shovel
 		{item "bandage" 5}
 		("give" item(dynamite) count(2))
-		{item "mine_detector"}
-		{item "trench_spade" 1}
-
 		{item "small_shovel" 1}
+		{item "mine_detector"}
+
+		{item "trench_spade" 1}
 		{in_hands 0}
 	}
 }
