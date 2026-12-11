@@ -59,9 +59,9 @@
 ; [new] stuff gun/170mm_kanone_18_2 | cal 170mm | takes bullet170.ger.fg
 {"170mm_kanone_18_2" "17 cm Kanone 18<c(ffffff)>\n Range - <c(ffaf00)>210 m<c(ffffff)>\n Muzzle velocity - 860 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/75mm_dt | cal 75mm | takes bullet75.ger.apcbc, bullet75.ger.apcr, bullet75.ger.fg, bullet75.ger.heatb +1 more
-{"75mm_dt" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration - <c(c3ff00)>116 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>7 s"}
+{"75mm_dt" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration AP - <c(c3ff00)>153 - 97 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>7 s"}
 ; [new] stuff gun/75mm_dt_elite | cal 75mm | takes bullet75.ger.apcbc, bullet75.ger.apcr, bullet75.ger.fg, bullet75.ger.heatb +1 more
-{"75mm_dt_elite" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(78ff02)>220 m<c(ffffff)>\n Penetration - <c(c3ff00)>116 mm<c(ffffff)>\n Reloading time - <c(78ff02)>4 s"}
+{"75mm_dt_elite" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(78ff02)>220 m<c(ffffff)>\n Penetration AP - <c(c3ff00)>153 - 97 mm<c(ffffff)>\n Reloading time - <c(78ff02)>4 s"}
 ; [new] stuff gun/75mm_dt_2 | cal 75mm
 {"75mm_dt_2" "75mm DT-UDR 26"}
 ; [new] stuff gun/75mm_dt_2_elite | cal 75mm

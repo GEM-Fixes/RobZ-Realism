@@ -9,7 +9,7 @@
 	("speed" s(792))	; 2026-12-05 owner: "Fix the Axis minor guns": HE stays 792 m/s (no Resita HE figure found); AP (apcbc) and APCR now 1030 m/s in the blocks at the end of this file
 	("caliber_medium")
 	{projectileDamage 122}
-	("damage" a(175) b(160) c(142) d(126) e(112))	; 2026-12-05 owner: "Fix the Axis minor guns": was a(121) b(110) c(97) d(84) e(72) (the PaK 40 at 792 m/s); Resita 75 mm Model 1943 [H en.wikipedia 75 mm Resita Model 1943: APCBC 6.6 kg at 1030 m/s], 1943 trial 100 mm at 30 deg at 500 m [H]; curve [E] between the PaK 40 floor and a De Marre ceiling 208/189/167/148/130
+	("damage" a(153) b(139) c(123) d(110) e(97))	; 2026-12-11 owner: "Its not as long at the /70 so shouldnt have its performance no?": AP to just above PaK 40, trial floor. Was: ("damage" a(175) b(160) c(142) d(126) e(112)) (1030 m/s reading). Now the mod PaK 40 AP curve 146/133/118/105/93 x 1.04511 (139/133): 139 mm at 500 m = Sept. 1943 trial floor (100 mm at 30 deg pierced at 300 and 500 m) [H]. 1030 m/s is taken as the light sub-calibre shot (about 4.1 kg). HE (no own table) follows this table, as before. Earlier: 2026-12-05 owner: "Fix the Axis minor guns": was a(121) b(110) c(97) d(84) e(72) (the PaK 40 at 792 m/s); Resita 75 mm Model 1943 [H en.wikipedia 75 mm Resita Model 1943: APCBC 6.6 kg at 1030 m/s], 1943 trial 100 mm at 30 deg at 500 m [H]; curve [E] between the PaK 40 floor and a De Marre ceiling 208/189/167/148/130
 	{parameters "apcr"
 		("damage_170" at20(195) at100(170) at170(144) at215(121) at250(102) max(200))	; 2026-12-05 owner: "Fix the Axis minor guns": was ("damage_170" at20(145) at100(129) at170(111) at215(92) at250(75) max(200)); = PaK 40 PzGr 40 table [G] (Gates of Hell, converted) as the floor: no Resita APCR figure found, not raised above it [E]
 	}
@@ -21,7 +21,7 @@
 		{range 180 180}
 	}
 	("accuracy_high")
-	{parameters "apcbc"	{speed 1030}	{gravity 2.53697}}	; 2026-12-05 owner: "Fix the Axis minor guns": was 792 m/s and gravity 1.5; Resita 75 mm Model 1943 [H en.wikipedia 75 mm Resita Model 1943: APCBC 6.6 kg at 1030 m/s]; gravity 1.5 x (1030 / 792)^2 rounded down, 45 deg range 42584 m kept [T]
+	{parameters "apcbc"	{speed 829}	{gravity 1.64342}}	; 2026-12-11 owner: "Its not as long at the /70 so shouldnt have its performance no?": AP to just above PaK 40, trial floor. Was: {speed 1030} {gravity 2.53697}. Speed by De Marre from the PaK 40 PzGr 39 (6.8 kg 792 m/s) to 6.6 kg at the new table: 792 x 1.04511^0.7 / (6.6/6.8)^0.5 = 829 m/s [E]; gravity 1.5 x (829/792)^2 cut to 5 decimals, 45 deg range 42584 m kept, range not changed. Earlier: 2026-12-05 owner: "Fix the Axis minor guns": was 792 m/s and gravity 1.5; Resita 75 mm Model 1943 [H en.wikipedia 75 mm Resita Model 1943: APCBC 6.6 kg at 1030 m/s]; gravity 1.5 x (1030 / 792)^2 rounded down, 45 deg range 42584 m kept [T]
 	{parameters "apcr"	{speed 1030}	{gravity 2.53697}}	; 2026-12-05 owner: "Fix the Axis minor guns": was 792 m/s and gravity 1.5; no Resita APCR speed found, set to the AP 1030 m/s, not above it [E]; gravity as the apcbc line [T]
 }
 
