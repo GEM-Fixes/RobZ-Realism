@@ -1452,3 +1452,11 @@ and cars have no handler, a silent no-op there).
 Cost: all rare paths (a kill, a hold or a last else), except robz_cf_black_watch (review 3): one 0.1 s and at most
 one 3 s timer per pierce or blast on a gun. Flag names added in review 3: cf_out (all branches), cf_bl_w, event
 robz_cf_black (gun units only). Review 4: rl_ckw (8 s, robz_rocket_launchers.inc robz_rl_cook_try).
+
+## Degraded pop-up text off (main mod, set/interaction_entity, 2026-12-11)
+
+Owner 2026-12-11: "remove only the text pop up for degraded". 153 `damage_report` lines with "N% Degraded From
+Total Damage" commented out in tank/safeties/combat_capable_check.inc (9), fortify/combat_capable_check_fortify.inc
+(9) and the retired tank/safeties/combat_capable_check_blast.inc (135). No logic added, no new alert. The alert
+robz_damage_check_no_total and its report line are unchanged; the now empty else branches still keep a vehicle
+with tag 1_dam to 9_dam out of it.

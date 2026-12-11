@@ -2,23 +2,23 @@
 	{if tagged "10_dam"
 		{damage_report "x" "<c(FF1F00)>Near Ineffective From Total Damage<c(FFFFFF)>"}
 		else tagged "9_dam"
-		{damage_report "x" "<c(FF1F00)>90% Degraded From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>90% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "8_dam"
-		{damage_report "x" "<c(FF1F00)>80% Degraded From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>80% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "7_dam"
-		{damage_report "x" "<c(FF1F00)>70% Degraded From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>70% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "6_dam"
-		{damage_report "x" "<c(FF1F00)>60% Degraded From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>60% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "5_dam"
-		{damage_report "x" "<c(FF1F00)>50% Degraded From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>50% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "4_dam"
-		{damage_report "x" "<c(FF1F00)>40% Degraded From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>40% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "3_dam"
-		{damage_report "x" "<c(FF1F00)>30% Degraded From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>30% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "2_dam"
-		{damage_report "x" "<c(FF1F00)>20% Degraded From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>20% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "1_dam"
-		{damage_report "x" "<c(FF1F00)>10% Degraded From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>10% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "0_dam"
 		{damage_report "x" "<c(FF1F00)>No Sustained Damage<c(FFFFFF)>"}
 		else tagged "11_dam"
