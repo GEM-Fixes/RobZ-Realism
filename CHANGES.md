@@ -11,6 +11,56 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Japanese knee mortar group back in the rifle sequences, fixed 100 MP (2026-12-11, not run)
+
+Owner 2026-12-11: "take the stand alone knee mortar card and put it back into the sequence buy rotation for the
+fixed 100 cost". BALANCE 0zzzzzzzzF. Open items N-710 to N-713; N-659 and N-702 updated.
+Backups: backups/jap-type89-seq-2026-12-11/. Archive: backups/archived-cards/2026-12-11-jap-type89-section.md.
+- resource/set/multiplayer/units/jap/squads_44-45.set (years 44-45 and 45): new last step riflemans_t96_6 (line
+  35, icon 30) and riflemans_6 (line 50, icon 33): 1 jap_squadleader, 3 jap_light_mortar, 6 light_mortar_asst;
+  button squad1, group squad_3, charge 0, fore 1.0, tags all inf_only 44 45, as the other steps. Cost 100, a
+  fixed price: price comment {manual}, formula 125. As in 1.30.10, where the group was buy 4 at 100.
+- The stand-alone card type89_section (203 MP) is commented out (line 53, with the old line); header line 51
+  says so. Its texts and picture stay. No bot list or script named it.
+- Rifle buys 4 and 5 (added 2026-11-28) stay [I]: each sequence is now 179, 158, 158, 147, 147, then 100.
+- 1.30.10 named jap_light_mortar_asst on the riflemans step; that breed exists nowhere (mod or 1.30.10), so both
+  new steps use light_mortar_asst, as type89_section did (N-711).
+- Texts: keys riflemans_t96_6(jap) and riflemans_6(jap) in localization/desc/mod/squad/jap/squad1.inc and
+  localization/info/mod/squad/jap/squad1.inc, after step 5 (name and info as type89_section, carddesc marker
+  f40764e3). Pictures: resource/interface/scene/unit_icon/riflemans_t96_6(jap).ebm and riflemans_6(jap).ebm,
+  copies of type89_section(jap).ebm.
+- Not changed: the 1942-43 sequences in jap/squads_42-43.set (1.30.10 had no 42-43 list; N-713).
+
+## Buy Officers text: hidden every 3 s, shown 30 s at minute 10 and 40 (2026-12-11, not run)
+
+Owner 2026-12-11: "the buy officer multi mission script text at the top sometimes reapears or doesnt go away",
+then "continue hiding the officer text repeatedly then except for 30 seconds at the 10 min mark and 30 seconds
+at the 40 minute mark". BALANCE 0zzzzzzzzD. Open items N-707, N-708. Backups: backups/officer-text-2026-12-11/.
+- Cause (engine read): the text box shows itself again with its old text when a player turns direct control on
+  or off, loses a directly controlled unit or zooms out of gun sights; a second hide does nothing while the box
+  has no title.
+- resource/map/_robz_all_missions.inc: new looping trigger robz_all_officer_hide, every 3 s: blank title
+  (mp/scene/robz_all_blank), then hide. It runs while the new variable robz_officer_show (declared in {vars})
+  is 0. The two show triggers set it to 1 four seconds before the text, show the text for 30 s (was 20), then
+  blank, hide and set it back to 0. New header comment with the cause.
+- localization/dlg_mp/mod/mp/scene.inc: new key robz_all_blank (one space).
+- Not in 1.30.10. Screen only: nothing in the game world changes, no desync [I]. Not run in the game [T].
+
+## Smoke barrage: time on target 60 s, was 90 s (2026-12-11, not run)
+
+Owner 2026-12-11, first: "The smoke barrage speed buy seems to have its action very delayed now compared to 1.30";
+then: "Make the smoke to 60 s". BALANCE 0zzzzzzzzE. Open item N-709. Backups: backups/smoke-barrage-2026-12-11/.
+- Finding first: the whole chain (cards smoke_seq1 to smoke_seq6, entity 84_smoke_off_map, button call_84_smoke,
+  event artillery_smoke_84, 84_smoke_shell_fx, 84_smoke_shell_dropping, smoke_shell_medium) has the same timing
+  in 1.30.10 and 1.31: first volley 89 s after the click in both. No 1.31 change made it later.
+- resource/set/interaction_entity/explosive.inc, block 84_smoke_off_map, event artillery_smoke_84 (lines 145-233):
+  every delay 30 s earlier, spacing kept (28 delay lines): gun sounds 51-64.5 s (were 81-94.5), volleys 59, 64,
+  69 s (were 89, 94, 99), entity deleted at 75 s (was 105). Message "Time on Target 90 Seconds" now reads
+  "Time on Target 60 Seconds" (the text is its own key: there is no localization key for it). Each changed line
+  has the dated comment with the old value.
+- Unchanged: card price, charge 300 s, the shells, smoke, blast and everything outside this event. No script
+  branch added, no alert (a pure delay shift).
+
 ## Type 97 anti-tank rifle: crash on the first shot fixed, ammunition file ptr20 added (2026-12-11)
 
 Owner 2026-12-11, with the crash window "Invalid bullet ammo [class eStuff, ID={ammo ptr20}] for weapon

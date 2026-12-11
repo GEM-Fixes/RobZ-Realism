@@ -142,95 +142,95 @@
 		{link_sound "flying_sound"		"vehicle/engine/1"}
 	}
 	{on "artillery_smoke_84"
-		{damage_report "smoke_launcher" "Time on Target 90 Seconds"}; so this worked on other vehicles and works on spawn on the air drop, but wont work now???????
+		{damage_report "smoke_launcher" "Time on Target 60 Seconds"}; 2026-12-11 owner: "Make the smoke to 60 s". Was: "Time on Target 90 Seconds". Old note: so this worked on other vehicles and works on spawn on the air drop, but wont work now???????
 		{chassis_work 0}
 
-		{delay 81
+		{delay 51	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 81
 			{start_sound "world/cannonade/torn_bomb2"}
 			{damage_report "smoke_launcher" "Fire for Effect"}; test
 		}
-		{delay 81.5
+		{delay 51.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 81.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 82
+		{delay 52	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 82
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 82.5
+		{delay 52.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 82.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 83
+		{delay 53	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 83
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 83.5
+		{delay 53.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 83.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 84
+		{delay 54	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 84
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 84.5
+		{delay 54.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 84.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 89
+		{delay 59	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 89
 			{damage_report "smoke_launcher" "On Target"}; test
 			{spawn "84_smoke_shell_fx"}
 		}
 
-		{delay 86
+		{delay 56	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 86
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 86.5
+		{delay 56.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 86.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 87
+		{delay 57	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 87
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 87.5
+		{delay 57.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 87.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 88
+		{delay 58	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 88
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 88.5
+		{delay 58.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 88.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 89
+		{delay 59	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 89
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 89.5
+		{delay 59.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 89.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 94
+		{delay 64	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 94
 			{spawn "84_smoke_shell_fx"}
 		}
 
-		{delay 91
+		{delay 61	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 91
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 91.5
+		{delay 61.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 91.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 92
+		{delay 62	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 92
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 92.5
+		{delay 62.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 92.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 93
+		{delay 63	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 93
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 93.5
+		{delay 63.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 93.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 94
+		{delay 64	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 94
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 94.5
+		{delay 64.5	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 94.5
 			{start_sound "world/cannonade/torn_bomb2"}
 		}
-		{delay 99
+		{delay 69	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 99
 			{spawn "84_smoke_shell_fx"}
 		}
-		{delay 105
+		{delay 75	; 2026-12-11 owner: "Make the smoke to 60 s". Was: 105
 			{delete}
 		}
 	}

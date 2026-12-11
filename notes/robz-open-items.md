@@ -10263,6 +10263,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   sequence to russian sequence otherwise" read as: a regular sequence holding the knee mortar takes the knee
                   list, all others the Russian list. No 1.31.0 regular sequence holds a knee mortar (1.30.10 buy 4 did), so all
                   four take 100 88 88 82 82 (riflemans 44-45 five buys 769 -> 789). Other reading: the knee list for the regulars.
+                  Update 2026-12-11: owner ordered "take the stand alone knee mortar card and put it back into the
+                  sequence buy rotation for the fixed 100 cost": done, step 6 at a fixed 100 after the five rifle
+                  buys (N-710).
             N-660 OPEN 2026-12-11 owner call: re-price suggestions, robz-price-models-mp-cp.md 4.5 (fixes for Part 3) and
                   4.6 (chart balance: Japanese AT rifles 47 vs 67 target, AT launchers +45 %, usa stormtrooper_at 80 -> 58,
                   Soviet AT rifle sequence 66 -> 51). Not built.
@@ -10403,7 +10406,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-702 NOTE 2026-12-11 answered, no change: in 1.30.10 the Japanese rifle sequences ended in a fixed
                   100 MP group (1 squad leader, 3 Type 89 dischargers, 6 assistants; riflemans_t96_4, riflemans_4).
                   Commit b649f72c8 (2026-11-28) made it the stand-alone type89_section, now 203 MP after the
-                  2026-12-05 price model. Owner has not ordered a change (see N-659).
+                  2026-12-05 price model. Update 2026-12-11: the owner then ordered the change, done (N-710):
+                  the group is step 6 of both sequences again at 100; type89_section archived. Not run in the game [T].
             N-703 T    2026-12-11 Type 97 AT rifle (jap_at_rifle) after the ptr20.ammo fix: fire it in game, AP (the
                   7 starting rounds, then ptr) and HE (ptr_fg); read game.log for "No Stuff found".
             N-704 OPEN 2026-12-11 two unused weapons name ammunition with no definition: pistol/kampfpistole.weapon
@@ -10412,6 +10416,31 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   names the way weapon fillings were (E:/arsenal-tmp/wave30/CRASH/scan.js).
             N-706 NOTE 2026-12-11 the 7 Type 97 starting rounds are a third item name (ptr20) that stacks apart from
                   ptr in the inventory when unloaded [I].
+            N-707 T    2026-12-11 Buy Officers text (resource/map/_robz_all_missions.inc, hide loop every 3 s): check in
+                  game that the text shows for 30 s at 10:00 and at 40:00, never comes back after direct control
+                  on or off, a lost directly controlled unit or zooming out of sights, and that no blank box
+                  flashes every 3 s.
+            N-708 NOTE 2026-12-11 engine idea for later, no engine change now (data-only path chosen):
+                  eObjectiveProgressDlg::OnEvent could show the box again after sights or direct control only when its
+                  title is not empty; then the 3 s hide loop in _robz_all_missions.inc would not be needed.
+            N-709 T    2026-12-11 smoke barrage (smoke_seq cards, 84_smoke_off_map) moved to 60 s time on target
+                  (owner: "Make the smoke to 60 s"): stopwatch it in game, click to first volley about 59 s, first
+                  smoke about 63 s, sight blocked about 68 s, entity gone at 75 s; message reads 60 Seconds.
+                  Recorded: the data showed no 1.30.10 to 1.31 timing difference (89 s volley in both).
+            N-710 T    2026-12-11 Japanese knee mortar group as step 6 (riflemans_t96_6, riflemans_6, 100 MP):
+                  in game, buy five rifle sections of one sequence and check that the sixth card is the Type 89
+                  group at 100 with its name, info and picture, that 10 men arrive, that the next card is buy 1
+                  again (179), the same for the other sequence, and that type89_section is gone from the panel
+                  (years 44-45 and 45).
+            N-711 NOTE 2026-12-11 breed jap_light_mortar_asst (named by the 1.30.10 riflemans_4 step) exists nowhere,
+                  in the mod or in 1.30.10; both new steps use light_mortar_asst. In 1.30.10 that step may have
+                  lacked its 6 assistants [I].
+            N-712 OPEN 2026-12-11 housekeeping: the ;{price} comments of rifle steps 1 to 5 still say {of 5} and the
+                  older costs (179 161 161 143 125; live 179 158 158 147 147). pricecheck --sync not run (build
+                  folder off limits; see N-661, N-698).
+            N-713 OPEN 2026-12-11 owner call: the 1942-43 sequences (jap/squads_42-43.set, riflemans_t96_42,
+                  riflemans_42) have no knee mortar step; 1.30.10 had no 42-43 list, so nothing was copied there.
+                  Add it there too?
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

@@ -14,6 +14,9 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzF. Japanese rifle sequences: knee mortar group back as step 6 at a fixed 100 MP (2026-12-11)
+0zzzzzzzzE. Smoke barrage (British smoke_seq cards): time on target 60 s, was 90 s (2026-12-11)
+0zzzzzzzzD. No balance change: Buy Officers text hidden every 3 s, shown 30 s at minute 10 and 40 (2026-12-11)
 0zzzzzzzzC. No balance change: Type 97 AT rifle crash fix, ammunition file ptr20 added (2026-12-11)
 0zzzzzzzzB. Japanese Sniper Team (3 SP) and Tunnel Digger (300 MP); Staghound one single buy 300 (2026-12-11)
 0zzzzzzzzA. Slow cook-off: cap 90 s, delays x 0.25, spark fountain 3 s (2026-12-11)
@@ -215,6 +218,53 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzF. Japanese rifle sequences: knee mortar group back as step 6 at a fixed 100 MP
+
+Owner 2026-12-11: "take the stand alone knee mortar card and put it back into the sequence buy rotation for the
+fixed 100 cost". Changes: CHANGES.md entry "Japanese knee mortar group back in the rifle sequences"
+(2026-12-11). Backups: backups/jap-type89-seq-2026-12-11/. Not run in the game [T] (N-710 to N-713).
+
+| card (jap/squads_44-45, years 44-45, 45) | was                                    | now                             |
+|------------------------------------------|----------------------------------------|---------------------------------|
+| riflemans_t96 sequence (icon 30)         | 5 buys: 179 158 158 147 147            | 6 buys: 179 158 158 147 147 100 |
+| riflemans sequence (icon 33)             | 5 buys: 179 158 158 147 147            | 6 buys: 179 158 158 147 147 100 |
+| type89_section (stand-alone, squad1)     | 203 MP, no sequence wait               | archived (commented out)        |
+| 1.30.10, for reference                   | 4 buys: 163 145 145, then group 100    | -                               |
+
+- Step 6: 1 squad leader, 3 Type 89 dischargers (jap_light_mortar), 6 assistants (light_mortar_asst), 10 men.
+  Fixed 100 ({manual}); the formula gives 125 (members 203.2 at the 70 % step).
+- The group is now only the sixth buy of a sequence; after it the sequence starts again at buy 1. Before, it
+  was its own card at 203. Rifle buys 4 and 5 (added 2026-11-28) stay [I].
+- Six buys of one sequence: 889 MP (five rifle buys were 789; the group alone was 203).
+
+## 0zzzzzzzzE. Smoke barrage (British smoke_seq cards): time on target 60 s, was 90 s
+
+Owner 2026-12-11: "The smoke barrage speed buy seems to have its action very delayed now compared to 1.30", then
+"Make the smoke to 60 s". Changes: CHANGES.md entry "Smoke barrage: time on target 60 s" (2026-12-11). Backups:
+backups/smoke-barrage-2026-12-11/. Not run in the game [T] (N-709).
+The 1.30.10 data had the same 90 s as 1.31 (no regression found); this is a new, shorter time on target.
+
+| from the click (s)                   | was (1.30.10 and 1.31)    | now                       |
+|--------------------------------------|---------------------------|---------------------------|
+| message "Time on Target ..."         | 0, "90 Seconds"           | 0, "60 Seconds"           |
+| gun sounds (3 rows of 8, 0.5 s step) | 81-84.5, 86-89.5, 91-94.5 | 51-54.5, 56-59.5, 61-64.5 |
+| volleys of 8 shells spawned          | 89, 94, 99                | 59, 64, 69                |
+| shells land (about 3.8 s fall) [I]   | about 93, 98, 103         | about 63, 68, 73          |
+| smoke blocks sight (landing + 5 s)   | about 98                  | about 68                  |
+| drop entity deleted                  | 105                       | 75                        |
+
+- 24 shells (8 guns x 3) as before; smoke lasts 120 s from each landing as before. Card smoke_seq1 3 SP, the
+  others 0, charge 300 s, cp 2: unchanged.
+
+## 0zzzzzzzzD. No balance change: Buy Officers text hidden every 3 s, shown 30 s at minute 10 and 40
+
+Owner 2026-12-11: "the buy officer multi mission script text at the top sometimes reapears or doesnt go away",
+then "continue hiding the officer text repeatedly then except for 30 seconds at the 10 min mark and 30 seconds
+at the 40 minute mark". Changes: CHANGES.md entry "Buy Officers text" (2026-12-11). Backups:
+backups/officer-text-2026-12-11/. Not run in the game [T] (N-707, N-708).
+- No price, unit, buy or time of a buy changed. Screen text only: shown 600-630 s and 2400-2430 s (was 20 s
+  each); at all other times blanked and hidden every 3 s. Nothing in the game world changes, no desync [I].
 
 ## 0zzzzzzzzC. No balance change: Type 97 AT rifle crash fix, ammunition file ptr20 added
 

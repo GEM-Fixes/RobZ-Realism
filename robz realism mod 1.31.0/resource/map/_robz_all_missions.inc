@@ -107,16 +107,71 @@
 ;
 ;  Not yet tested in the game [T].
 ; ------------------------------------------------------------------------------------------------------------
+; ------------------------------------------------------------------------------------------------------------
+;  2026-12-11 owner: "the buy officer multi mission script text at the top sometimes reapears or doesnt go away",
+;  then: "continue hiding the officer text repeatedly then except for 30 seconds at the 10 min mark and 30
+;  seconds at the 40 minute mark".
+;  Cause (engine read): the text box shows itself again with its old text when a player turns direct control on
+;  or off, loses a directly controlled unit or zooms out of gun sights, and a second {hide} does nothing while
+;  the box has no title. So:
+;    - robz_all_officer_hide runs every 3 s for the whole game: it gives the box a blank text
+;      (mp/scene/robz_all_blank) and hides it. A box that came back is gone within 3 s and has no words.
+;      Its last action switches the trigger off; with its condition true it starts again at the next check.
+;    - the two show triggers set robz_officer_show to 1 four seconds before the text, so the hide loop has
+;      ended its last round, show the text for 30 s (was 20), then blank, hide and set it back to 0.
+;    - robz_officer_show is declared in {vars}; all delays are fixed numbers, no random draw, nothing in the
+;      game world changes.
+;  Was: two triggers, show at 600 / 2400 s, one {hide} 20 s later (git 3beb3a2d4 and before).
+;  Not yet tested in the game [T]: that the blank box does not flash every 3 s.
+; ------------------------------------------------------------------------------------------------------------
 (mod "mp"
 {Helpers
+	{vars
+		{"robz_officer_show"}
+	}
 	{triggers
-		; 10 minutes
+		; hide loop, every 3 s while no officer text is due
+		{"robz_all_officer_hide"
+			{condition
+				{terms
+					{"1.cmp_i"
+						{var "robz_officer_show$"}
+						{op "=="}
+						{value 0}
+					}
+				}
+			}
+			{actions
+				{"delay"
+					{time 3}
+				}
+				{"objective_progress"
+					{set 0}
+					{title "mp/scene/robz_all_blank"}
+				}
+				{"objective_progress"
+					{hide}
+				}
+				{"trigger"
+					{name "robz_all_officer_hide"}
+				}
+			}
+		}
+		; minute 10: text from 600 s to 630 s
 		{"robz_all_buy_officers_10"
 			{condition
 			}
 			{actions
 				{"delay"
-					{time 600}
+					{time 596}
+				}
+				{"set_i"
+					{var "robz_officer_show$"}
+					{op "="}
+					{value 1}
+				}
+				{"delay"
+					{time 4}
 				}
 				{"sound"
 					{name "push/ring"}
@@ -132,20 +187,37 @@
 					{name "push/ring"}
 				}
 				{"delay"
-					{time 19}
+					{time 29}
+				}
+				{"objective_progress"
+					{set 0}
+					{title "mp/scene/robz_all_blank"}
 				}
 				{"objective_progress"
 					{hide}
 				}
+				{"set_i"
+					{var "robz_officer_show$"}
+					{op "="}
+					{value 0}
+				}
 			}
 		}
-		; 40 minutes
+		; minute 40: text from 2400 s to 2430 s
 		{"robz_all_buy_officers_40"
 			{condition
 			}
 			{actions
 				{"delay"
-					{time 2400}
+					{time 2396}
+				}
+				{"set_i"
+					{var "robz_officer_show$"}
+					{op "="}
+					{value 1}
+				}
+				{"delay"
+					{time 4}
 				}
 				{"sound"
 					{name "push/ring"}
@@ -161,10 +233,19 @@
 					{name "push/ring"}
 				}
 				{"delay"
-					{time 19}
+					{time 29}
+				}
+				{"objective_progress"
+					{set 0}
+					{title "mp/scene/robz_all_blank"}
 				}
 				{"objective_progress"
 					{hide}
+				}
+				{"set_i"
+					{var "robz_officer_show$"}
+					{op "="}
+					{value 0}
 				}
 			}
 		}

@@ -19,6 +19,8 @@
 {"riflemans_t96_4(jap)" "Regular Infantry Section W/ Type 96 LMG"}
 ; [new] card "riflemans_t96_5(jap)" cost 114 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | added 2026-11-28
 {"riflemans_t96_5(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] card "riflemans_t96_6(jap)" cost 100 lvl 1 | soldiers jap_squadleader, jap_light_mortar x3, light_mortar_asst x6 | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | added 2026-12-11 owner order: knee mortar group back as sequence step 6, fixed 100 (was type89_section)
+{"riflemans_t96_6(jap)" "Regular Infantry Section W/ Type 89 Dischargers"}
 ; [changed] card "riflemans(jap)" cost 163 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:21
 {"riflemans(jap)" "Regular Infantry Section W/ Type 99 LMG"}
 ; [new] card "riflemans_2(jap)" cost 147 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:22
@@ -29,6 +31,8 @@
 {"riflemans_4(jap)" "Regular Infantry Section W/ Type 99 LMG"}
 ; [new] card "riflemans_5(jap)" cost 114 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | added 2026-11-28
 {"riflemans_5(jap)" "Regular Infantry Section W/ Type 99 LMG"}
+; [new] card "riflemans_6(jap)" cost 100 lvl 1 | soldiers jap_squadleader, jap_light_mortar x3, light_mortar_asst x6 | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | added 2026-12-11 owner order: knee mortar group back as sequence step 6, fixed 100 (was type89_section)
+{"riflemans_6(jap)" "Regular Infantry Section W/ Type 89 Dischargers"}
 ; [new] card "type89_section(jap)" cost 100 lvl 1 | soldiers jap_squadleader, jap_light_mortar x3, light_mortar_asst x6 | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | stand-alone 2026-11-28 (was steps riflemans_t96_4 / riflemans_4)
 {"type89_section(jap)" "Regular Infantry Section W/ Type 89 Dischargers"}
 ; -- group squad_55 --
