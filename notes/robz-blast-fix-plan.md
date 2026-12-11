@@ -1,5 +1,12 @@
 # HE on tanks: plan to resolve the blast issues
 
+## Status (2026-12-10)
+
+Steps 1 to 6 were built on 2026-12-10 and tested in the simulator only; nothing was run in the game.
+Build notes: robz-blast-fix-build-a.md (steps 1 and 5), robz-blast-fix-build-b.md (steps 2, 3, 4 and 6).
+Open points and game checks: robz-open-items.md N-641 to N-643 and N-651. BALANCE.md topic 0zzzzzzzz1.
+The status line in the table below is the state when the plan was written.
+
 | item    | value                                                                                     |
 |---------|-------------------------------------------------------------------------------------------|
 | date    | 2026-12-10                                                                                |

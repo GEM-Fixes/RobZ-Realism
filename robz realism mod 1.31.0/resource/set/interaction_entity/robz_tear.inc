@@ -40,7 +40,9 @@
 		{if bone "%0" visible
 			{tags add "robz_torn_%0"}
 			{spawn "spheredust_small"}
-			{component destroy}
+			; 2026-12-10 owner: "torn off components should always be black" destroy with the not-black alert (robz_torn_cur).
+			;   Was: {component destroy} with no check.
+			("robz_torn_cur")
 			{tear "%1" bone "%0"
 				{volumes disable bullet contact blast}
 				{impulse up 6 4 dir 7 3}
@@ -66,6 +68,9 @@
 	{if bone "%0" visible
 		{if not tagged "robz_torn_%0"
 			{tags add "robz_torn_%0"}
+			; 2026-12-10 owner: "torn off components should always be black" the shield part is destroyed before the tear (robz_torn, robz_redblack.inc).
+			;   Was: the torn shield stayed working or broken (red).
+			("robz_torn" p(shield))
 			{tear "piece_large_steel" bone "%0" id "shield"
 				{volumes disable bullet contact blast}
 				{impulse up 0.5 0.5 dir 3 1.5 cx 1 1 cy 1 1 no_position}
@@ -74,6 +79,9 @@
 		else bone "shield" visible
 		{if not tagged "robz_torn_shield"
 			{tags add "robz_torn_shield"}
+			; 2026-12-10 owner: "torn off components should always be black" the shield part is destroyed before the tear (robz_torn, robz_redblack.inc).
+			;   Was: the torn shield stayed working or broken (red).
+			("robz_torn" p(shield))
 			{tear "piece_large_steel" bone "shield" id "shield"
 				{volumes disable bullet contact blast}
 				{impulse up 0.5 0.5 dir 3 1.5 cx 1 1 cy 1 1 no_position}
@@ -154,6 +162,9 @@
 		{if min_energy 9
 			{if rand 0.3
 				("robz_tear_bone" args %0 piece_large_steel)
+				; 2026-12-10 owner: "torn off components should always be black" the barrel goes with the carriage: once the gun bone is gone, part gun is destroyed (0.1 s later, the tear runs on a 0 s timer).
+				;   Was: the thrown barrel stayed working or broken (red).
+				{delay 0.1 {if not bone "gun" ("robz_torn" p(gun))}}
 			}
 		}
 	}
@@ -165,6 +176,10 @@
 	{if component "wheel"
 		{if work
 			{component break}
+			; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a flat wheel hit by the flat band again: 0.5 torn off (tear_wheel, part destroyed).
+			;   Was: nothing on a flat wheel (if work only).
+			else broken
+			{if rand 0.5 {call "tear_wheel"}}
 		}
 		else
 		{if not tagged "robz_tear_np_said"
@@ -178,7 +193,9 @@
 ;   vehicles; the rows are the old car.inc tear_wheel rows.
 (define "robz_tear_wheel_piece"
 	{spawn "spheredust_small"}
-	{component destroy}
+	; 2026-12-10 owner: "torn off components should always be black" destroy with the not-black alert (robz_torn_cur).
+	;   Was: {component destroy} with no check.
+	("robz_torn_cur")
 	{tear "piece_medium_steel" bone from_volume id "wheel"
 		{volumes disable bullet contact blast}
 		{impulse up 6 4 dir 7 3}

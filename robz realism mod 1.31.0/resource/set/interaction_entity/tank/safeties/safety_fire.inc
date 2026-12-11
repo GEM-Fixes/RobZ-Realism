@@ -284,6 +284,9 @@
 			else tagged "pf_9" {tags add "fe8"}
 			else tagged "pr_8" {tags add "fe8"}
 			else tagged "pr_9" {tags add "fe8"}
+			; 2026-12-10 owner: "Step 2 just add handling for else side into a generic 3rd wear pool": the third pool counts too. Was: front and rear only
+			else tagged "ps_8" {tags add "fe8"}
+			else tagged "ps_9" {tags add "fe8"}
 		}
 		{if tagged "fe8" {if rand 0.05 ("robz_fire_elec_go")}}
 	}
@@ -390,6 +393,9 @@
 	{if tagged "pf_6" {tags add "fe6"} else tagged "pf_7" {tags add "fe6"} else tagged "pf_8" {tags add "fe6"}
 		else tagged "pf_9" {tags add "fe6"} else tagged "pr_6" {tags add "fe6"} else tagged "pr_7" {tags add "fe6"}
 		else tagged "pr_8" {tags add "fe6"} else tagged "pr_9" {tags add "fe6"}
+		; 2026-12-10 owner: "Step 2 just add handling for else side into a generic 3rd wear pool": the third pool counts too. Was: front and rear only
+		else tagged "ps_6" {tags add "fe6"} else tagged "ps_7" {tags add "fe6"}
+		else tagged "ps_8" {tags add "fe6"} else tagged "ps_9" {tags add "fe6"}
 	}
 	; 2026-11-30 owner: "60.3 a": chance from the row, petrol(%fire_engine): petrol p, diesel p x 0.4,
 	;   worn (fe6) +0.05. Was: diesel 0.10 / 0.15, petrol 0.25 / 0.30 for every class.
@@ -662,6 +668,9 @@
 					{view stop "fuel_fire"}
 				}
 				{damage_report "engine" "<c(00FF00)>Engine fire put out<c(FFFFFF)>"}
+				; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken engine that burned: 0.5 destroyed (a working engine is not touched).
+				;   Was: the fire never touched the engine part.
+				{if broken "engine" 1 ("robz_rb" p(engine) k(0.5) r(engine_destroyed))}
 				else
 				{call "robz_fire_spread"}
 			}

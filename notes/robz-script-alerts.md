@@ -154,7 +154,7 @@ Paths are under `set/interaction_entity/`. Cost: what the alert adds to the norm
 | robz_pool_ko_twice                     | tank/safeties/safety_pool.inc {on "robz_pool_ko"} | a pool reached step 10 on a unit already destroyed | another knock-out came first; no second knock-out | one tag test per knock-out (file comment) | not given (record) |
 | robz_blast_counter_retired_call        | tank.inc {on "delay_tag"} (stub) | delay_tag called; only the retired counter did that | a retired file is back in use or a new caller came in | nothing unless called (file comment) | not given (record) |
 | robz_pierce_ko_twice                   | tank/safeties/combat_capable_check.inc cumulative_damage_knockout | pierce KO on a unit already destroyed | the wear pool or another knock-out came first; the body is skipped and only mp_destroy runs (2026-12-04 review fixes A4; was: ran again, alert only) | not given (record) | not given (record) |
-| robz_module_volume_unknown             | tank/safeties/safety_modules.inc robz_modules_front / _rear (W3, BALANCE 0zzf) | a wear event without a part tag | not given (record) | not given (record) | not given (record) |
+| robz_module_volume_unknown             | tank/safeties/safety_modules.inc robz_modules_front / _rear (W3, BALANCE 0zzf); robz_modules_side (side pool, 2026-12-10 blast fix) | a wear event without a part tag | not given (record) | not given (record) | not given (record) |
 | robz_module_destroyed_repaired         | tank.inc {on repair}, permanence test :1758-1762, define robz_module_repaired_alert :1750 (lines as of 2026-12-04, review leftovers 8; W3, BALANCE 0zzf) | a part destroyed by the wear rules is being repaired | not given (record); game test 1 expects no such line | not given (record) | not given (record) |
 | robz_hew_lodged_no_half                | tank.inc damage_process_bullet_hit, spall roll, lodged branch from :1282, alert at :1287 (lines as of 2026-12-04, review leftovers 8; W4, BALANCE 0zzf) | a lodged burst with no face tag | not given (record) | not given (record) | not given (record) |
 | robz_shrapnel_carrier_not_deleted      | dummy.inc shrapnel_carrier_76 / _76l11 / _76reg / _76reg43 / _76mtn / _75ita / _75jap / _105jap, on spawn: `{delay 1.95 {con ...}}` (lines 749, 854, 959, 1064, 1169, 1274, 1379, 1484 as of 2026-12-04, review leftovers 8) | a carrier still lives 1.95 s after spawn, past its 1.45 s end | the {delay 1.450 {delete}} did not run; check that delay, the tail lifetime 1.45, game.log script errors | not given (record) | not given (record) |
@@ -1316,3 +1316,48 @@ notes/robz-crash-ram-review.md. Nothing has run in the game [T]; neither should 
 Checked and not alerted: a ram step on a vehicle with no body part (robz_crash_ram_part) or no trackleft /
 trackright part (robz_crash_ram_track) does nothing; telling "no part" from "part already broken" needs two or
 three part tests per contact, over the cost rule. Wheeled vehicles have no track part by design.
+
+## Blast fix, steps 1-6, blastfix (main mod, tank/safeties/safety_pool.inc and safety_modules.inc, 2026-12-10)
+
+Owner 2026-12-10: "Do all steps and test at end" (plan notes/robz-blast-fix-plan.md). Build notes:
+notes/robz-blast-fix-build-a.md, notes/robz-blast-fix-build-b.md. Simulator only, nothing has run in the game [T].
+None of these should print in a normal match. The side text of robz_module_volume_unknown is in the row of
+section 6.1 too.
+
+| alert                       | where                                      | means                                    |
+|-----------------------------|--------------------------------------------|------------------------------------------|
+| robz_pool_volume_unknown    | safety_pool.inc define robz_pool_part,     | the first volume a hit or blast reached  |
+|                             | final else (cost none)                     | has no plate and is in no list of the    |
+|                             |                                            | pool (not body, turret, engine, track,   |
+|                             |                                            | wheel, gun, inner box or side fitting):  |
+|                             |                                            | no wear. Add the volume name to a list   |
+| robz_floor_no_side          | safety_pool.inc define robz_pool_floor,    | the floor rule (ground burst through a   |
+|                             | final else (cost none)                     | body plate) found no side fitting and no |
+|                             |                                            | front or back position: no wear          |
+| robz_floor_break_missing    | safety_pool.inc define                     | the floor rule held body_break for 0.2 s |
+|                             | robz_pool_floor_hold, inside the 0.2 s     | but no hull break came (no sg_gbk): the  |
+|                             | timer (one timer per floor event)          | hold is undone                           |
+| robz_module_volume_unknown  | safety_modules.inc define                  | a wear event on the side pool has no     |
+| (side text)                 | robz_modules_side, final else (cost none)  | part tag sg_p_*: no module roll          |
+
+## Red to black and torn parts, redblack (main mod, set/interaction_entity/robz_redblack.inc, 2026-12-10)
+
+Owner 2026-12-10: "batch make sure all components can transition from red damaged to black destroyed by all
+means" and "torn off components should always be black". Audit note: notes/robz-red-to-black-audit.md. Nothing
+has run in the game [T]; none of these should print in a normal match.
+
+| alert                       | where                                      | means                                    |
+|-----------------------------|--------------------------------------------|------------------------------------------|
+| robz_rb_destroy_failed      | robz_redblack.inc define robz_rb (one part | a broken (red) part rolled destroy but   |
+|                             | test, only when the destroy roll came up)  | a part with its tag is still not         |
+|                             |                                            | destroyed after it: tag mismatch or the  |
+|                             |                                            | engine refused                           |
+| robz_rb_cur_failed          | robz_redblack.inc define robz_rb_cur (one  | same, for the part of the hit itself     |
+|                             | test, only when the destroy roll came up)  | (break_armor_again, robz_rb_again)       |
+| robz_rb_flag_on_broken      | tank/general_scripts_defines.inc           | the flag transmission_destroyed was set  |
+|                             | transmission_break, broken branch (one     | on a transmission already broken (the    |
+|                             | flag test per call on a broken             | flag came after the first break): the    |
+|                             | transmission)                              | transmission is destroyed now            |
+| robz_torn_not_black         | robz_redblack.inc defines robz_torn_cur    | a tear site called destroy but the torn  |
+|                             | and robz_torn (one part test per tear)     | part is still working or broken after    |
+|                             |                                            | it: engine refused or tag mismatch       |

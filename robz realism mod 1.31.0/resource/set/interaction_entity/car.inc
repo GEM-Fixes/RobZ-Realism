@@ -196,6 +196,9 @@
 		}
 	}
 	{on break_armor_again
+		; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a part already damaged whose armour is worn again (pierce or blast) can be destroyed: robz_rb_again (robz_redblack.inc).
+		;   Was: blast on body volumes only.
+		("robz_rb_again")
 		{if name "blast"
 			{if volume "body"
 				{if min_energy 2

@@ -135,7 +135,9 @@
 	{if tagged "rgb_pend_b"
 		{tags remove "rgb_pend_b"}
 		{if rand 0.2
-			{if work "gun"
+			; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" the late barrel roll also takes a broken gun.
+			;   Was: {if work "gun"}.
+			{if not destroyed "gun" 1
 				{components "gun" destroy}
 				{damage_report "gun" "component/gun_destroyed"}
 			}

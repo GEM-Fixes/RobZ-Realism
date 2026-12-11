@@ -11,6 +11,52 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Red parts can go black; torn-off parts are always black (2026-12-10)
+
+Owner 2026-12-10: "batch make sure all components can transition from red damaged to black destroyed by all
+means" and "torn off components should always be black".
+- A red part hit again can now be destroyed (black). Before, many hit rows only broke a working part, so a
+  red part hit again stayed red for good. Every new roll needs the part red first: a working part is never
+  destroyed more easily than before.
+- Chances, red part hit again (hit row / armour worn again): engine 0.3 / 0.5, tracks 0.5 / 0.5, transmission
+  0.5 (sure when the transmission_destroyed flag is set), turret 0.3, gun breech 0.3, gun 0.2 (through the
+  mantlet 0.1, towed gun barrel 0.5), car cabin and body back 0.5, flat wheel torn off 0.5. Body not in the
+  rule: a black hull stays the knock-out.
+- Torn-off parts: tank skirts and plates, gun shields on MG mounts and ammo boxes, and the barrel thrown with
+  a gun carriage are now destroyed when torn off. No new chance: tears keep their old chances.
+- New file set/interaction_entity/robz_redblack.inc (defines), included in entity.set; 36 edits in tank.inc,
+  car.inc, cannon.inc, robz_tear.inc, robz_gun_bighit.inc and tank/general_scripts_defines.inc.
+- New alerts: robz_rb_destroy_failed, robz_rb_cur_failed, robz_rb_flag_on_broken, robz_torn_not_black
+  (notes/robz-script-alerts.md).
+- Note: notes/robz-red-to-black-audit.md. Simulator (iasim) only, not seen in the game [T] (N-644, N-651).
+  Not audited: motorcycles, airborne, boats, gun1 / gun2 barrels on multi-gun mounts.
+
+## Blast fix, steps 1 to 6: engine box, tracks, third wear pool, floor rule, fixed share per hit (2026-12-10)
+
+Owner 2026-12-10: "Do all steps and test at end" (plan notes/robz-blast-fix-plan.md, steps 1 option b, 2, 5
+option a, 6 option a; steps 3 and 4 as recommended).
+- Step 1: the engine highlight box highlights_mto (145 models, 0 mm, part engine) takes touch only, no more
+  bullets or blasts (properties tank_unarmed.ext, armoredcar.ext, car.ext). Bursts up to 8 m away no longer
+  break the engine.
+- Step 5: track blast threshold 15 / 18 / 20 -> 18.5 on every tracked class (light / medium / heavy); track
+  durability 37.5 / 75 / 150 -> 18 / 25 / 40 (own value, no longer grows with the plate). Rings of shells up
+  to 122 mm beside the track no longer break it; a direct hit or a burst inside the core radius does.
+- Step 2: a third wear pool for side hits (ps_1 to ps_10, same 10 steps, bands and caps, measured on the rear
+  rung). Left, right, top and bottom direct hits and blasts that first meet a side fitting (skirts, zip,
+  struts, filters, wings) wear it; any other plate counts as hull by the hit face.
+- Step 6: wear adds a fixed share per hit (1 / 3 / 6 / 10 twentieths of a step for f1 / f2 / f3 / l1) in
+  place of a chance of a whole step; only the last step rolls 0.5 once per hit.
+- Step 4: floor rule. A ground burst that defeats a body plate wears the nearer pool (band h) and rolls 0.25
+  per crew seat, and the hull part is held (no wreck). Direct hits, mines, lunge mines, grenades, dynamite and
+  cook-off keep the old rule.
+- Step 3: rear weakness traced, nothing changed (T-70 rear plate 15 mm is real; Pz IV H rear pool by rung).
+- Files: properties tank_unarmed.ext, armoredcar.ext, car.ext; tank/safeties/safety_pool.inc,
+  safety_modules.inc, safety_fire.inc, tank/general_scripts_defines.inc.
+- New alerts: robz_pool_volume_unknown, robz_floor_no_side, robz_floor_break_missing; robz_module_volume_unknown
+  now also on the side pool (notes/robz-script-alerts.md).
+- Notes: notes/robz-blast-fix-build-a.md, notes/robz-blast-fix-build-b.md. Backups:
+  backups/blastfix-2026-12-10. Simulator only, not seen in the game [T] (N-641 to N-643, N-651).
+
 ## Old ram volumes sized, crash rule reads the ram box (2026-12-10)
 
 Owner 2026-12-10: "make sure all the eisiting ram volumes are the correct size. Make sure the collision

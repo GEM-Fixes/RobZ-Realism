@@ -135,7 +135,9 @@
 
 ; robz_mod_engine: engine, permanent.
 (define "robz_mod_engine"
-	{if work "engine"
+; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" the engine module roll also destroys a broken engine.
+;   Was: {if work "engine"}, a broken engine kept its repair.
+	{if not destroyed "engine" 1
 		{tags add "mod_engine_gone"}
 		{components "engine" destroy}
 		{damage_report "engine" "<c(FF1F00)>Engine destroyed<c(FFFFFF)>"}
@@ -184,6 +186,26 @@
 			else tagged "sg_b_h" {if rand 0.5 ("robz_mod_engine")}
 		}
 		else {con "ROBZ-ALERT robz_module_volume_unknown: a wear event on the rear pool has no part tag, no module roll, in safety_modules.inc robz_modules_rear"}
+	}
+)
+
+; robz_modules_side (2026-12-10 owner: "Step 2 just add handling for else side into a generic 3rd wear pool"): the module rules of one wear event on the
+;   third (side) pool: the rear rules (turret: fittings, ring; hull: fittings, suspension; engine: fittings, engine d sure,
+;   h 0.5) [I, owner to check]. Was: side, roof and floor hits ran robz_modules_rear.
+; ALERT robz_module_volume_unknown (2026-12-10, side pool): as above. Costs nothing on the normal path (final else).
+(define "robz_modules_side"
+	{if tagged "sg_p_turret"
+		("robz_mod_fittings")
+		("robz_mod_ring")
+		else tagged "sg_p_body"
+		("robz_mod_fittings")
+		("robz_mod_suspension")
+		else tagged "sg_p_engine"
+		("robz_mod_fittings")
+		{if tagged "sg_b_d" ("robz_mod_engine")
+			else tagged "sg_b_h" {if rand 0.5 ("robz_mod_engine")}
+		}
+		else {con "ROBZ-ALERT robz_module_volume_unknown: a wear event on the side pool has no part tag, no module roll, in safety_modules.inc robz_modules_side"}
 	}
 )
 

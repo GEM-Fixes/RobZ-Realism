@@ -234,6 +234,9 @@
     ;   e.g. ("cut_shield_part" args "shieldl2")
     (define "cut_shield_part"
         {if component %0
+			; 2026-12-10 owner: "torn off components should always be black" the torn plate is destroyed first (robz_torn_cur, robz_redblack.inc).
+			;   Was: the torn plate stayed working or broken (red).
+			("robz_torn_cur")
 			{delay_ex 0.11
                 {tear "piece_medium_steel" bone %0
 					{impulse up 2 1 dir 2 1}
@@ -251,7 +254,9 @@
 			;   was: the destroy roll of the row value x 0.2 on every pierce of the barrel, tagged or not
 			("robz_rgb_pre_barrel" p(%rand))
 			{if tagged "rgb_d"
-				{if work "gun"
+				; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" the big hit destroy roll (same chance) also takes a broken gun.
+				;   Was: {if work "gun"}, a broken tagged gun stayed red.
+				{if not destroyed "gun" 1
 					{components "gun" destroy}
 					{damage_report "gun" "component/gun_destroyed"}
 				}
@@ -259,6 +264,9 @@
 				{if work "gun"
 					{components "gun" break}
 					{damage_report "gun" "component/gun_broken"}
+					; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken barrel hit again: 0.2 destroy (robz_redblack.inc).
+					;   Was: nothing on a broken gun (if work only).
+					else broken "gun" 1 ("robz_rb" p(gun) k(0.2) r(gun_destroyed))
 				}
 			}
 		}
@@ -274,11 +282,17 @@
                     {if work "trackleft"
 						{components "trackleft" break}
 						{damage_report "trackleft" "component/track_broken"}
+						; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken track hit again (direct hit): 0.5 destroy (robz_redblack.inc).
+						;   Was: nothing on a broken track (if work only).
+						else broken "trackleft" 1 ("robz_rb" p(trackleft) k(0.5) r(empty))
                     }
 				else volume "trackright"
                     {if work "trackright"
 						{components "trackright" break}
 						{damage_report "trackright" "component/track_broken"}
+						; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken track hit again (direct hit): 0.5 destroy (robz_redblack.inc).
+						;   Was: nothing on a broken track (if work only).
+						else broken "trackright" 1 ("robz_rb" p(trackright) k(0.5) r(empty))
                     }
 				}
 			}
@@ -288,11 +302,17 @@
                         {if work "trackleft"
 							{components "trackleft" break}
 							{damage_report "trackleft" "component/track_broken"}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken track hit again (direct hit): 0.5 destroy (robz_redblack.inc).
+							;   Was: nothing on a broken track (if work only).
+							else broken "trackleft" 1 ("robz_rb" p(trackleft) k(0.5) r(empty))
                         }
 					else volume "trackright"
                         {if work "trackright"
 							{components "trackright" break}
 							{damage_report "trackright" "component/track_broken"}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken track hit again (direct hit): 0.5 destroy (robz_redblack.inc).
+							;   Was: nothing on a broken track (if work only).
+							else broken "trackright" 1 ("robz_rb" p(trackright) k(0.5) r(empty))
                         }
 					}
 				}
@@ -301,12 +321,18 @@
                 {if work "trackleft"
 					{components "trackleft" break}
 					{damage_report "trackleft" "component/track_broken"}
+					; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken track hit again (direct hit): 0.5 destroy (robz_redblack.inc).
+					;   Was: nothing on a broken track (if work only).
+					else broken "trackleft" 1 ("robz_rb" p(trackleft) k(0.5) r(empty))
                 }
 			else volume "trackright"
                 {if work "trackright"
 					{components "trackright" break}
 					{burn fx "smoke_dead_tank2" fake}
 					{damage_report "trackright" "component/track_broken"}
+					; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken track hit again (direct hit): 0.5 destroy (robz_redblack.inc).
+					;   Was: nothing on a broken track (if work only).
+					else broken "trackright" 1 ("robz_rb" p(trackright) k(0.5) r(empty))
                 }
 			}
 		}
@@ -413,6 +439,16 @@
 					}
 				}
 			}
+		; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken transmission broken again: destroyed when the flag transmission_destroyed is set (alert, the flag came late), else 0.5 destroy.
+		;   Was: nothing on a broken transmission (if work only).
+		else broken "transmission" 1
+		{if "transmission_destroyed"
+			{con "ROBZ-ALERT robz_rb_flag_on_broken: transmission_destroyed was set on a transmission already broken, destroyed now, in general_scripts_defines.inc transmission_break"}
+			{components "transmission" destroy}
+			{damage_report "transmission" "<c(FF1F00)>Transmission destroyed<c(FFFFFF)>"}
+			else
+			("robz_rb" p(transmission) k(0.5) r(empty))
+		}
 		}
 	}
 	{on "crew_bail_timer"
@@ -1621,8 +1657,17 @@
             ;   open crew, top face may be 0.1 mm) breaks under any small burst; there the kill and destroy rows below need a
             ;   heavy burst (energy over 4). Every other body volume as before. Was: the volume "body" test only.
             {if volume "op_bay" {if not min_energy 4 {tags add "op_bay_soft"}}}
+            ; 2026-12-10 owner: "Do all steps and test at end" (blast fix plan step 4, option A): a body plate defeated by a ground burst
+            ;   (the 10 mm floor stays) wears the nearer pool and rolls crew 0.25 per seat; no hull break, no wreck
+            ;   (safety_pool.inc robz_pool_floor_test, robz_pool_floor, robz_pool_floor_hold). Mines, charges, the own
+            ;   burst of a direct hit and cook-off keep the rows below. Was: the rows below for every blast.
+            {if not tagged "op_bay_soft" {if volume "body" ("robz_pool_floor_test")}}
             {if tagged "op_bay_soft"
                 {tags remove "op_bay_soft"}
+                else tagged "sg_gb"
+                {tags remove "sg_gb"}
+                ("robz_pool_floor")
+                ("robz_pool_floor_hold")
                 else volume "body"
                 {if rand 0.5 {kill_crew "gunner"}}
                 {if rand 0.5 {kill_crew "charger"}}
@@ -1667,13 +1712,20 @@
     }
 
     {on break_armor_again
+        ; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a part already damaged whose armour is worn again (pierce or blast) can be destroyed: robz_rb_again (robz_redblack.inc).
+        ;   Was: only the body and explosive volumes reacted to blasts here.
+        ("robz_rb_again")
         {if component "engine"
             ;{call "burn_by_engine"}
         }
         {if name "blast"
+            ; 2026-12-10 owner: "Do all steps and test at end" (step 4, option A): a ground burst on a body plate broken before wears the
+            ;   nearer pool and rolls crew, no wreck (safety_pool.inc robz_pool_floor). Was: mp_destroy for every blast.
             {if volume "body"
-                {if not tagged "destroyed"
-                    {call "mp_destroy"}
+                ("robz_pool_floor_test")
+                {if tagged "sg_gb" {tags remove "sg_gb"}("robz_pool_floor")
+                    else tagged "destroyed"
+                    else {call "mp_destroy"}
                 }
             }
 			{if volume "explosive"
@@ -1682,7 +1734,12 @@
         }
     }
     {on break
-		{if component "body"
+		; 2026-12-10 owner: "Do all steps and test at end" (step 4, option A): the hull part broken by a ground burst under the floor rule
+		;   (sg_gbt, safety_pool.inc robz_pool_floor_hold) is mended at once and shows no hull-break effects or line [T].
+		;   Was: the body branch for every body break.
+		{if tagged "sg_gbt" {if component "body" {if not tagged "sg_gbk" {tags add "sg_gbk sg_gbr"}{components "body" repair}{damage_report "body" "component/empty"}}}}
+		{if tagged "sg_gbr" {tags remove "sg_gbr"}
+		else component "body"
             {tags add "body_brake"}
             {tags add "turret_stopped_by_body"}
 			{spawn "tank_die_particle" "Body"}

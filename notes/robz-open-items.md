@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-11-30 (midday).
+Last updated: 2026-12-10.
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -10174,6 +10174,62 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   step 1 option B, step 2 a third pool for side hits, step 5 option A with the direct-hit
                   rule, step 6 option A. Plan updated. NOT STARTED: waits for the word to begin. Open in it:
                   where "massive" starts for tracks; steps 3 and 4 follow the recommendation.
+                  Later 2026-12-10: steps 1-6 built, simulator only (N-641 to N-643, BALANCE 0zzzzzzzz1).
+            N-641 RUN  2026-12-10 blast fix steps 1-6 built (BALANCE 0zzzzzzzz1), simulator run after the build
+                  (E:/arsenal-tmp/wave26/blastcmp/run/grid2/complaints.md and S4.md). Side and turret rows are
+                  still never out: T-70 75 mm side 5 hits before -> never now; Tiger 150 mm side and turret
+                  never; every turret row never. Cause: the ray meets the track or the gun first, and those
+                  feed no pool. Pz IV H 75 mm side: never -> out at 4 / 4 / 5, through the side pool on the rear
+                  rule. Owner asked whether the side pool should use the side plate instead; no answer yet.
+                  Tiger front 150 mm: 2 / 2 / 3 -> 1 / 4 / 14.
+            N-642 OPEN 2026-12-10 blast fix, picks made by the build agents, marked [I], owner to confirm: last-step
+                  roll 0.5 (step 9 to 10); floor rule wear band h and crew roll 0.25 per seat; side pool and
+                  its module rules use the rear rules; "massive" for tracks = the 150 mm class.
+            N-643 OPEN 2026-12-10 blast fix, left as is: (a) properties/cannon.ext:130-135, the turret_repair box
+                  (0 mm, part turret) still takes bullets and blasts, same fault as highlights_mto had;
+                  unchanged. (b) robz_karl.inc:209-227 reads pf_ and pr_ only; should read ps_ the same way
+                  (rk_s6 at ps_6-10, rk_s4 at ps_4-5, rk_s2 at ps_2-3); not done. (c) the strict direct-hit
+                  track rule is written as text only (notes/robz-blast-fix-build-a.md section 5); not built.
+            N-644 OPEN 2026-12-10 red to black (BALANCE 0zzzzzzzZ): chances picked by the agent [E]: engine 0.3 /
+                  0.5 worn again, tracks 0.5, transmission 0.5 (flag 1.0), turret 0.3, breech 0.3, gun 0.2
+                  (mantlet 0.1, towed 0.5), car cabin and body back 0.5, flat wheel torn 0.5 (alternatives in
+                  notes/robz-red-to-black-audit.md section 6). Conflict: notes/robz-gun-permanent-loss.md says
+                  the gun is repairable after a normal hit; a red gun hit again can now go black. Not audited:
+                  motorcycles (moto.inc), airborne, boats (marine.inc), gun1 / gun2 barrels on multi-gun mounts.
+            N-645 OPEN 2026-12-10 suspected fault (notes/robz-ap-and-odd-cases-compare.md, simulator, before the
+                  blast fix steps were all in): 20 mm HE fills the side pool in 5-6 hits (2 steps a hit) and
+                  knocks out a Pz IV H (side) or a T-70; a T-70 FRONT hit on the sloped glacis feeds the side
+                  pool.
+            N-646 OPEN 2026-12-10 suspected fault (same note): Pz IV H turret front stops all 75 mm AP: gun 33 +
+                  mantlet 50 + shieldl6 5 + turret1 50 mm in one line (OLD 37-55 % out). Check whether
+                  shieldl6 belongs in that line.
+            N-647 OPEN 2026-12-10 suspected fault (same note): a Blitz truck survives a 30-round MG42 burst at the
+                  engine (OLD out 57 %); the ray meets cabin1 and stops at bodyback, the engine is not reached.
+            N-648 OPEN 2026-12-10 suspected fault (same note): gun goes red, never black in 10 hits of 37 or 75 mm
+                  AP (OLD 17-21 %). That run was before the red to black fix, which may now cover it (red gun
+                  hit again 0.2); run it again.
+            N-649 OPEN 2026-12-10 suspected fault (same note): every RobZ AP penetration table ends with a 0 row
+                  about 5 m past its last range, and pen 0 is a miss of the volume; shots at 500 or 1000 m
+                  cannot hit anything (PTRD past 165 m, MG42 past 150 m). OLD PTRD kept 10 mm for ever.
+            N-650 OPEN 2026-12-10 suspected fault (same note): the alert robz_open_dead_vehicle fires on single AP
+                  hits (6-38 % of penetrating hits), while its note speaks of bursts and later layers.
+            N-651 T    2026-12-10 game checks owed, nothing above was run in the game: blast fix (engine box off
+                  for blasts, track breaks per build-a section 3, floor rule end to end incl. repair inside
+                  {on break} and no kill credit, mine under the hull still lethal, burst behind and beside,
+                  skirt side hit); red to black and torn parts (audit note sections 10 and 12); the faults of
+                  N-645 to N-650 (compare note, "Repeat in the game"); game.log free of the new alerts
+                  robz_pool_volume_unknown, robz_floor_no_side, robz_floor_break_missing,
+                  robz_module_volume_unknown, robz_rb_destroy_failed, robz_rb_cur_failed,
+                  robz_rb_flag_on_broken, robz_torn_not_black.
+            N-652 OPEN 2026-12-10 the test range copy of entity.set (robz blast test range) lacks
+                  robz_redblack.inc as well as robz_endstate.inc and the later includes. tools/check jointload:
+                  JOINT_DEFINE_MISSING (crash class) when the main mod is loaded with the sub-mods that Require
+                  it; tank.inc, car.inc and cannon.inc now also call robz_rb defines. Rerun build/fuze_test.js
+                  (see N-176 (c)); not done.
+            N-653 OPEN 2026-12-10 floor rule and the Maus: robz_pool_floor_test takes the flags heavy_tank,
+                  medium_tank, light_tank and the tag armored_car; tank_sounds.inc sets heavy_tank 0 and
+                  super_heavy_tank 1 on the Maus, so a ground burst on the Maus keeps the old rule (crew 0.5,
+                  wreck) [I, read in code]. Owner: add super_heavy_tank?
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

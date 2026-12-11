@@ -307,7 +307,10 @@ actor
 	{able clear {bullet} {blast} {NoWoundDecal}}
 }
 {volume "highlights_mto"
-	{able clear {touch} {bullet} {blast} {NoWoundDecal}}
+	; 2026-12-10 owner: "Step 1 option b" blast and bullet off this 0 mm box on the engine part, it keeps touch only;
+	;   any burst or bullet that reached it broke the engine (seen out to 8 m). Blasts and shells now meet the real
+	;   engine volume and its plate. Was: {able clear {touch} {bullet} {blast} {NoWoundDecal}}
+	{able clear {touch} {NoWoundDecal}}
 	{component "engine"}
 }
 ; --- end GodnyMod hitbox port ---

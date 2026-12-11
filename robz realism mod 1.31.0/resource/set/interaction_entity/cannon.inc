@@ -99,6 +99,10 @@
 			("robz_rgb_pre_towed" p(%pierce_turret__gun_brake))
 			{if tagged "rgb_d"
 				{components "gun" destroy}
+				; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken towed barrel pierced again: 0.5 destroy (robz_redblack.inc).
+				;   Was: else {components "gun" break}, a no-op on a broken gun.
+				else broken "gun" 1
+				("robz_rb" p(gun) k(0.5) r(gun_destroyed))
 				else
 				{components "gun" break}
 			}
@@ -135,7 +139,9 @@
 				}
 			}
 			{if rand %pierce_turret__gun_brake
-				{components "gun" break}
+				; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken gun pierced again: 0.5 destroy (robz_redblack.inc).
+				;   Was: {components "gun" break} alone.
+				{if broken "gun" 1 ("robz_rb" p(gun) k(0.5) r(gun_destroyed)) else {components "gun" break}}
 			}
 		}
 	}
@@ -337,6 +343,9 @@
 		{call "do_armor_break"}
 	}
 	{on break_armor_again
+		; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a part already damaged whose armour is worn again can be destroyed: robz_rb_again (robz_redblack.inc).
+		;   Was: do_armor_break only (blast on body or turret).
+		("robz_rb_again")
 		{call "do_armor_break"}
 	}
 	{on "do_armor_break"

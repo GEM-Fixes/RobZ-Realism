@@ -1,4 +1,4 @@
-Last updated: 2026-12-06
+Last updated: 2026-12-10
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzz1. Blast fix: engine box no blast, track values, side wear pool, floor rule, share per hit (2026-12-10)
+0zzzzzzzZ. Red to black: a red part hit again can be destroyed; torn-off parts are black (2026-12-10)
 0zzzzzzzY. 76 old ram volumes resized; pushing vehicle takes crash damage on its ram box (2026-12-10)
 0zzzzzzzX. Ram volumes on 167 vehicles: contact 0.4 m earlier at front and rear (2026-12-10)
 0zzzzzzzW. Penetration held up to the gun range on three guns; Sturmkampfgruppe launchers towed (2026-12-10)
@@ -202,6 +204,77 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzz1. Blast fix: engine box off for blasts, track values, side wear pool, floor rule, share per hit
+
+Owner 2026-12-10: "Do all steps and test at end" (notes/robz-blast-fix-plan.md steps 1 to 6). Build notes:
+notes/robz-blast-fix-build-a.md (steps 1 and 5), notes/robz-blast-fix-build-b.md (steps 2, 3, 4, 6). Backups:
+backups/blastfix-2026-12-10. Simulator only, not run in the game [T] (N-641 to N-643, N-651).
+
+| value                                        | before                          | now                                 |
+|----------------------------------------------|---------------------------------|-------------------------------------|
+| highlights_mto able, 145 models              | touch, bullet, blast            | touch only                          |
+| track blast threshold light / medium / heavy | 15 / 18 / 20                    | 18.5 / 18.5 / 18.5                  |
+| track blast threshold, SPA and jagdpanzer    | 15                              | 18.5                                |
+| track durability light / medium / heavy      | 37.5 / 75 / 150 (grew w. plate) | 18 / 25 / 40 (own value)            |
+| track durability spa heavy adv., sturmtiger  | 25                              | 40                                  |
+| track durability spa light, heavy, jagdpz    | 20 / 25 / 20                    | same                                |
+| wear pools                                   | front (pf_), rear (pr_)         | front, rear, side (ps_1 to ps_10)   |
+| left, right, top, bottom direct HE hit       | rear pool                       | side pool (rear rung)               |
+| blast meeting a side fitting first           | front or rear by position       | side pool                           |
+| first volume skirt, zip, strut, filter, wing | no pool                         | hull, side pool                     |
+| first volume other plate (detail7, box ...)  | no pool                         | hull, by the hit face               |
+| side pool module rules                       | -                               | the rear rules [I]                  |
+| band f1 / f2 / f3 / l1 per hit               | chance 0.05 / 0.15 / 0.3 / 0.5  | 1 / 3 / 6 / 10 twentieths of a step |
+|                                              | of one whole step               | (fixed share, pfq_ / prq_ / psq_)   |
+| bands l2 / h / d                             | 1 / 2 / 3 steps                 | same                                |
+| caps (f bands 8, l1 and l2 9, h and d 10)    | same                            | same                                |
+| last step (9 to 10)                          | sure                            | 0.5 once a hit, next due step sure  |
+| ground burst defeating a body plate          | 0.5 per crew seat, wreck        | band h on the nearer pool, 0.25 per |
+| (floor rule)                                 | (mp_destroy)                    | seat once per burst, hull held      |
+| floor rule exceptions                        | -                               | direct hit (own burst), mine, lunge |
+|                                              |                                 | mine, grenade, dynamite, cook-off   |
+
+- Track hits expected (1 = break in one): 75 mm direct light 1, medium 2, heavy 2; 105 mm direct 1 / 1 / 2;
+  150 mm direct 1 / 1 / 1; 105 mm 1 to 4 m beside and 150 mm 1.5 m or more beside: no damage.
+- Inside a shell's core radius (88 mm 0.4 m, 105 and 122 mm 0.8 m) a near burst is a direct hit to the engine:
+  data cannot tell them apart. The strict direct-hit rule needs a script (build-a note section 5, not built).
+- Plates, pierce durability 1000 and shell blast values unchanged. Flag table unchanged (118 of 128).
+- Picks marked [I], owner to confirm: last-step chance 0.5, floor band h, floor crew roll 0.25, side pool on
+  the rear rules, "massive" = 150 mm class for tracks (N-642).
+
+## 0zzzzzzzZ. Red to black: a red part hit again can be destroyed; torn-off parts are black
+
+Owner 2026-12-10: "batch make sure all components can transition from red damaged to black destroyed by all
+means" and "torn off components should always be black". Note: notes/robz-red-to-black-audit.md. New file
+set/interaction_entity/robz_redblack.inc. Simulator (iasim) only, not run in the game [T] (N-644, N-651).
+
+| red part hit again                 | before            | now: hit row / armour worn again (pierce or blast)  |
+|------------------------------------|-------------------|-----------------------------------------------------|
+| engine                             | stays red         | 0.3 / 0.5 [E]                                       |
+| track left / right                 | stays red         | 0.5 (track_hit, direct hits) / 0.5 [E]              |
+| transmission                       | stays red         | 0.5 (flag transmission_destroyed: 1.0) / 0.5 [E]    |
+| turret                             | stays red         | 0.3 / 0.3 [E]                                       |
+| gun                                | stays red         | 0.2, mantlet 0.1, towed gun 0.5 / 0.2 [E]           |
+| gun breech                         | stays red         | 0.3 / 0.3 [E]                                       |
+| car cabin, body back               | stays red         | - / 0.5 [E]                                         |
+| flat wheel                         | stays flat        | 0.5 torn off (blast flat band) / 0.5 torn off [E]   |
+| body                               | black = knock-out | same (not in the rule, by design)                   |
+| working part, any hit              | -                 | same as before (every new roll needs it red first)  |
+
+| torn-off part                                   | before                | now        |
+|-------------------------------------------------|-----------------------|------------|
+| tank skirt or plate (cut_shield_part)           | working or red        | black      |
+| shield of MG mount and ammo box (gun blast)     | working or red        | black      |
+| barrel thrown with a gun carriage               | working or red        | black      |
+| wheel, upper carriage, death-path parts         | black                 | black      |
+
+- Torn parts: no new chance; a torn skirt or shield no longer comes back by repair, a thrown carriage takes the
+  gun with it.
+- Simulator, medium tank, 3000-4000 runs: red engine worn again 0.000 -> 0.495 destroyed; red track 0.000 ->
+  0.495; red gun worn again 0.000 -> 0.203; red turret 0.000 -> 0.301; working parts the same.
+- Conflict to settle: notes/robz-gun-permanent-loss.md says a gun is repairable while only red; now a red gun
+  hit again can go black without the big-hit tag (N-644).
 
 ## 0zzzzzzzY. 76 old ram volumes resized; pushing vehicle takes crash damage on its ram box
 

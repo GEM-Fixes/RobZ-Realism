@@ -441,6 +441,9 @@
 							{if work "gun_breech"
 								{components "gun_breech" break}
 								{damage_report "gun_breech" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken breech hit again: 0.3 destroy (robz_redblack.inc).
+							;   Was: nothing on a broken breech (if work only).
+							else broken "gun_breech" 1 ("robz_rb" p(gun_breech) k(0.3) r(empty))
 							}
 						}
 					}
@@ -449,6 +452,9 @@
 							{if work "gun_breech"
 								{components "gun_breech" break}
 								{damage_report "gun_breech" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken breech hit again: 0.3 destroy (robz_redblack.inc).
+							;   Was: nothing on a broken breech (if work only).
+							else broken "gun_breech" 1 ("robz_rb" p(gun_breech) k(0.3) r(empty))
 							}
 						}
 					}
@@ -680,6 +686,9 @@
 							{if work "gun_breech"
 								{components "gun_breech" break}
 								{damage_report "gun_breech" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken breech hit again: 0.3 destroy (robz_redblack.inc).
+							;   Was: nothing on a broken breech (if work only).
+							else broken "gun_breech" 1 ("robz_rb" p(gun_breech) k(0.3) r(empty))
 							}
 						}
 					}
@@ -717,10 +726,15 @@
 							{if work "gun"
 								{components "gun" break}
 								{damage_report "gun" "component/gun_broken"}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken gun hit again: 0.2 destroy (robz_redblack.inc).
+							;   Was: nothing on a broken gun (if work only).
+							else broken "gun" 1 ("robz_rb" p(gun) k(0.2) r(gun_destroyed))
 							}
 						}
 						{if rand (* %pierce_turret_front__turret_brake 0.5)
-							{components "turret" break}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken turret hit again: 0.3 destroy (robz_redblack.inc).
+							;   Was: {components "turret" break} alone, a no-op on a broken turret.
+							{if broken "turret" 1 ("robz_rb" p(turret) k(0.3) r(empty)) else {components "turret" break}}
 							; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "turretarmor_heavydamage" 1}, read only by the old ladder
 							{ik_enable "turret" 0}
 						}
@@ -729,10 +743,15 @@
 							{if work "gun"
 								{components "gun" break}
 								{damage_report "gun" "component/gun_broken"}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken gun hit again: 0.2 destroy (robz_redblack.inc).
+							;   Was: nothing on a broken gun (if work only).
+							else broken "gun" 1 ("robz_rb" p(gun) k(0.2) r(gun_destroyed))
 							}
 						}
 						{if rand (* %pierce_turret_back__turret_brake 0.6)
-							{components "turret" break}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken turret hit again: 0.3 destroy (robz_redblack.inc).
+							;   Was: {components "turret" break} alone, a no-op on a broken turret.
+							{if broken "turret" 1 ("robz_rb" p(turret) k(0.3) r(empty)) else {components "turret" break}}
 							; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "turretarmor_heavydamage" 1}, read only by the old ladder
 							{ik_enable "turret" 0}
 						}
@@ -741,10 +760,15 @@
 							{if work "gun"
 								{components "gun" break}
 								{damage_report "gun" "component/gun_broken"}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken gun hit again: 0.2 destroy (robz_redblack.inc).
+							;   Was: nothing on a broken gun (if work only).
+							else broken "gun" 1 ("robz_rb" p(gun) k(0.2) r(gun_destroyed))
 							}
 						}
 						{if rand (* %pierce_turret_left_right__turret_brake 0.6)
-							{components "turret" break}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken turret hit again: 0.3 destroy (robz_redblack.inc).
+							;   Was: {components "turret" break} alone, a no-op on a broken turret.
+							{if broken "turret" 1 ("robz_rb" p(turret) k(0.3) r(empty)) else {components "turret" break}}
 							; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "turretarmor_heavydamage" 1}, read only by the old ladder
 							{ik_enable "turret" 0}
 						}
@@ -834,6 +858,9 @@
 						{if work "gun"
 							{components "gun" break}
 							{damage_report "gun" "component/gun_broken"}
+						; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken gun hit through the mantlet: 0.1 destroy (robz_redblack.inc).
+						;   Was: nothing on a broken gun (if work only).
+						else broken "gun" 1 ("robz_rb" p(gun) k(0.1) r(gun_destroyed))
 						}
 						else
 					;{call "turret_break"}
@@ -860,6 +887,9 @@
 							{if work "gun"
 								{components "gun" break}
 								{damage_report "gun" "component/gun_broken"}
+							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken gun hit through mantlet1: 0.1 destroy (robz_redblack.inc).
+							;   Was: nothing on a broken gun (if work only).
+							else broken "gun" 1 ("robz_rb" p(gun) k(0.1) r(gun_destroyed))
 							}
 						}
 					}
@@ -886,7 +916,9 @@
 					;	{call "fuel_leak"}
 					;}
 					{if rand (* %pierce_engine__engine_brake 0.3)
-						{if work "engine"
+						; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" the destroy roll (same chance) also takes a broken engine.
+						;   Was: {if work "engine"}, a broken engine was never destroyed by pierce.
+						{if not destroyed "engine" 1
 							{components "engine" destroy}
 							{damage_report "engine" "<c(FF1F00)>Engine destroyed<c(FFFFFF)>"}
 							{call "engine fullstop"}
@@ -1594,6 +1626,9 @@
 				{if rand %hit_body__engine_brake
 					{if work "engine"
 						{components "engine" break}
+						; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken engine hit again: 0.3 destroy (robz_redblack.inc).
+						;   Was: nothing on a broken engine (if work only).
+						else broken "engine" 1 ("robz_rb" p(engine) k(0.3) r(engine_destroyed))
 					}
 				}
 				{if rand %hit_body__body_destroy
@@ -1612,6 +1647,9 @@
 					{if work "engine"
 						{components "engine" break}
 						{call "engine fullstop"}
+						; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken engine hit again: 0.3 destroy (robz_redblack.inc).
+						;   Was: nothing on a broken engine (if work only).
+						else broken "engine" 1 ("robz_rb" p(engine) k(0.3) r(engine_destroyed))
 					}
 				}
 				{if rand %hit_body__body_brake

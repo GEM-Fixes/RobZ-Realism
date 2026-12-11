@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HE on tanks: 1.30.10 and now</title>
+<style>
+:root{--bg:#f6f5f1;--fg:#1c1c1a;--mut:#6b6a64;--card:#fff;--line:#dcdad2;--same:#6b6a64;--tough:#2a6fb8;--weak:#c0392b;--new:#1e8a4c}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#eeece6;--mut:#9a988f;--card:#20201e;--line:#34332f;--same:#9a988f;--tough:#6aa9e8;--weak:#e2695b;--new:#4fc07f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,Segoe UI,Roboto,sans-serif;padding:16px}
+h1{font-size:20px;margin:0 0 2px}p.sub{margin:0 0 10px;color:var(--mut);font-size:13px}
+.key{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:0 auto 12px;max-width:760px}
+.key span,.tag{display:inline-block;border-radius:20px;padding:2px 9px;color:#fff;font-size:11px;white-space:nowrap}
+.same{background:var(--same)}.tough{background:var(--tough)}.weak{background:var(--weak)}.new{background:var(--new)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 auto 12px;max-width:760px}
+.t{font-weight:650;margin-bottom:6px}
+.r{display:grid;grid-template-columns:1fr 62px 18px 62px 74px;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+.r.h{border-top:0;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding-top:0}
+.v{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}.a{text-align:center;color:var(--mut)}
+.note{color:var(--mut);font-size:12px;margin-top:6px}.foot{max-width:760px;margin:0 auto;color:var(--mut);font-size:12px}
+</style></head><body>
+<h1>HE on tanks: 1.30.10 and now</h1>
+<p class="sub">Now = today's build. Numbers = hits needed (10 % / middle / 90 % run where three are shown). Simulator probes, not the game.</p>
+<div class="key"><span class="same">same</span><span class="tough">tank tougher now</span><span class="weak">tank weaker now</span><span class="new">new behaviour</span></div>
+
+<div class="card"><div class="t">Engine</div>
+<div class="r h"><span></span><span class="v">1.30.10</span><span></span><span class="v">now</span><span></span></div>
+<div class="r"><span>75 mm burst 3&ndash;8 m behind breaks it</span><span class="v">0 %</span><span class="a">&rarr;</span><span class="v">0 %</span><span class="tag same">same</span></div>
+<div class="note">The far-burst engine kill was a fault added after 1.30.10. It is gone.</div></div>
+
+<div class="card"><div class="t">Track: direct hits to break</div>
+<div class="r h"><span></span><span class="v">1.30.10</span><span></span><span class="v">now</span><span></span></div>
+<div class="r"><span>T-70, 75 / 105 / 150 mm</span><span class="v">1</span><span class="a">&rarr;</span><span class="v">1</span><span class="tag same">same</span></div>
+<div class="r"><span>Pz IV H, 105 / 150 mm</span><span class="v">1</span><span class="a">&rarr;</span><span class="v">1</span><span class="tag same">same</span></div>
+<div class="r"><span>Tiger, 75 mm</span><span class="v">2</span><span class="a">&rarr;</span><span class="v">2</span><span class="tag same">same</span></div>
+<div class="r"><span>Tiger, 105 mm</span><span class="v">1</span><span class="a">&rarr;</span><span class="v">2</span><span class="tag tough">tougher</span></div>
+<div class="r"><span>Tiger, 150 mm</span><span class="v">1</span><span class="a">&rarr;</span><span class="v">1</span><span class="tag same">same</span></div></div>
+
+<div class="card"><div class="t">Track: burst beside it, hits to break</div>
+<div class="r h"><span></span><span class="v">1.30.10</span><span></span><span class="v">now</span><span></span></div>
+<div class="r"><span>T-70, 105 mm at 1&ndash;3 m</span><span class="v">1</span><span class="a">&rarr;</span><span class="v">never</span><span class="tag tough">tougher</span></div>
+<div class="r"><span>Pz IV H, 105 mm at 1 m</span><span class="v">2</span><span class="a">&rarr;</span><span class="v">never</span><span class="tag tough">tougher</span></div>
+<div class="r"><span>Pz IV H, 105 mm at 0.2&ndash;0.5 m</span><span class="v">1</span><span class="a">&rarr;</span><span class="v">1</span><span class="tag same">same</span></div>
+<div class="r"><span>Pz IV H, 150 mm at 1 m</span><span class="v">1</span><span class="a">&rarr;</span><span class="v">2</span><span class="tag tough">tougher</span></div>
+<div class="r"><span>Tiger, 150 mm at 0.5 m</span><span class="v">1</span><span class="a">&rarr;</span><span class="v">2</span><span class="tag tough">tougher</span></div>
+<div class="r"><span>any tank, 75 mm beside</span><span class="v">never</span><span class="a">&rarr;</span><span class="v">never</span><span class="tag same">same</span></div>
+<div class="note">Now: small shells need a direct hit (or to land within their core, about 0.8 m for 105 mm).</div></div>
+
+<div class="card"><div class="t">Hits until the tank is out</div>
+<div class="r h"><span></span><span class="v">1.30.10</span><span></span><span class="v">now</span><span></span></div>
+<div class="r"><span>T-70, 75 mm, side</span><span class="v">5</span><span class="a">&rarr;</span><span class="v">4/5/5</span><span class="tag same">same</span></div>
+<div class="r"><span>T-70, 75 mm, rear</span><span class="v">5</span><span class="a">&rarr;</span><span class="v">1</span><span class="tag weak">weaker</span></div>
+<div class="r"><span>Pz IV H, 75 mm, rear</span><span class="v">never</span><span class="a">&rarr;</span><span class="v">4/5/5</span><span class="tag weak">weaker</span></div>
+<div class="r"><span>Pz IV H, 105 mm, side</span><span class="v">3</span><span class="a">&rarr;</span><span class="v">3</span><span class="tag same">same</span></div>
+<div class="r"><span>Pz IV H, 105 mm, turret front</span><span class="v">4/22/&gt;30</span><span class="a">&rarr;</span><span class="v">never</span><span class="tag tough">tougher</span></div>
+<div class="r"><span>Tiger, 150 mm, front</span><span class="v">2/2/3</span><span class="a">&rarr;</span><span class="v">1/3/12</span><span class="tag weak">wider</span></div>
+<div class="r"><span>Tiger, 150 mm, turret side</span><span class="v">2/2/3</span><span class="a">&rarr;</span><span class="v">1/2/2</span><span class="tag same">same</span></div>
+<div class="note">Rear: thinner rear plates than in 1.30.10 (T-70 25 &rarr; 15 mm). Turret front: the gun is met first and feeds no wear.</div></div>
+
+<div class="card"><div class="t">150 mm burst on the ground, Pz IV H</div>
+<div class="r h"><span></span><span class="v">1.30.10</span><span></span><span class="v">now</span><span></span></div>
+<div class="r"><span>1 m behind: tank out</span><span class="v">0 %</span><span class="a">&rarr;</span><span class="v">0 %</span><span class="tag same">same</span></div>
+<div class="r"><span>1 m behind: lasting wear</span><span class="v">none</span><span class="a">&rarr;</span><span class="v">3 of 10</span><span class="tag new">new</span></div>
+<div class="r"><span>1 m beside: stops the tank</span><span class="v">hit 1</span><span class="a">&rarr;</span><span class="v">hit 2</span><span class="tag tough">tougher</span></div></div>
+
+<div class="card"><div class="t">How wear is counted</div>
+<div class="r h"><span></span><span class="v">1.30.10</span><span></span><span class="v">now</span><span></span></div>
+<div class="r"><span>counters</span><span class="v">1</span><span class="a">&rarr;</span><span class="v">3</span><span class="tag new">new</span></div>
+<div class="r"><span>a hit counts by</span><span class="v">burst size</span><span class="a">&rarr;</span><span class="v">burst vs plate</span><span class="tag new">new</span></div>
+<div class="r"><span>dice</span><span class="v">none</span><span class="a">&rarr;</span><span class="v">last step</span><span class="tag new">new</span></div>
+<div class="note">1.30.10: one counter for the whole tank, out at 11 points. Now: front, rear and side pools of 10 steps each; any full pool takes the tank out.</div></div>
+
+<div class="card"><div class="t">Data that differs from 1.30.10 (set before today, kept)</div>
+<div class="r h"><span></span><span class="v">1.30.10</span><span></span><span class="v">now</span><span></span></div>
+<div class="r"><span>track plate, mm</span><span class="v">6</span><span class="a">&rarr;</span><span class="v">15/20/30</span><span class="tag tough">tougher</span></div>
+<div class="r"><span>Pz IV H hull floor, mm</span><span class="v">22</span><span class="a">&rarr;</span><span class="v">10</span><span class="tag weak">weaker</span></div>
+<div class="r"><span>blast value, 76 / 105 / 150 mm</span><span class="v">4.4/7.5/12</span><span class="a">&rarr;</span><span class="v">3.9/6.8/10.7</span><span class="tag tough">tougher</span></div></div>
+
+<p class="foot">Full simulator run finished; these are single probes. Nothing here was run in the game. Not in the game copy yet.</p>
+</body></html>
