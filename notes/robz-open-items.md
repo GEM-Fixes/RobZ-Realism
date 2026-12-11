@@ -10265,7 +10265,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   four take 100 88 88 82 82 (riflemans 44-45 five buys 769 -> 789). Other reading: the knee list for the regulars.
                   Update 2026-12-11: owner ordered "take the stand alone knee mortar card and put it back into the
                   sequence buy rotation for the fixed 100 cost": done, step 6 at a fixed 100 after the five rifle
-                  buys (N-710).
+                  buys (N-710). Corrected same day: buy 4 after three rifle buys, as in 1.30.10 (N-710).
             N-660 OPEN 2026-12-11 owner call: re-price suggestions, robz-price-models-mp-cp.md 4.5 (fixes for Part 3) and
                   4.6 (chart balance: Japanese AT rifles 47 vs 67 target, AT launchers +45 %, usa stormtrooper_at 80 -> 58,
                   Soviet AT rifle sequence 66 -> 51). Not built.
@@ -10408,6 +10408,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Commit b649f72c8 (2026-11-28) made it the stand-alone type89_section, now 203 MP after the
                   2026-12-05 price model. Update 2026-12-11: the owner then ordered the change, done (N-710):
                   the group is step 6 of both sequences again at 100; type89_section archived. Not run in the game [T].
+                  Corrected same day: step 4 after three rifle buys, as in 1.30.10 (N-710).
             N-703 T    2026-12-11 Type 97 AT rifle (jap_at_rifle) after the ptr20.ammo fix: fire it in game, AP (the
                   7 starting rounds, then ptr) and HE (ptr_fg); read game.log for "No Stuff found".
             N-704 OPEN 2026-12-11 two unused weapons name ammunition with no definition: pistol/kampfpistole.weapon
@@ -10427,20 +10428,56 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (owner: "Make the smoke to 60 s"): stopwatch it in game, click to first volley about 59 s, first
                   smoke about 63 s, sight blocked about 68 s, entity gone at 75 s; message reads 60 Seconds.
                   Recorded: the data showed no 1.30.10 to 1.31 timing difference (89 s volley in both).
-            N-710 T    2026-12-11 Japanese knee mortar group as step 6 (riflemans_t96_6, riflemans_6, 100 MP):
-                  in game, buy five rifle sections of one sequence and check that the sixth card is the Type 89
-                  group at 100 with its name, info and picture, that 10 men arrive, that the next card is buy 1
-                  again (179), the same for the other sequence, and that type89_section is gone from the panel
-                  (years 44-45 and 45).
+            N-710 T    2026-12-11 Japanese knee mortar group as step 4 (riflemans_t96_4, riflemans_4, 100 MP), corrected
+                  same day from step 6 (owner: "the japanese sequence buy should have the knee mortar in the same
+                  position as 1.30, then it resets immediatly after"): in game, buy three rifle sections of one sequence
+                  (179, 158, 158) and check that the fourth card is the Type 89 group at 100 with its name and info,
+                  that 10 men arrive, that the next card is buy 1 again (179), the same for the other sequence, and
+                  that type89_section and the old rifle buys 4 and 5 are gone from the panel (years 44-45 and 45).
             N-711 NOTE 2026-12-11 breed jap_light_mortar_asst (named by the 1.30.10 riflemans_4 step) exists nowhere,
                   in the mod or in 1.30.10; both new steps use light_mortar_asst. In 1.30.10 that step may have
                   lacked its 6 assistants [I].
             N-712 OPEN 2026-12-11 housekeeping: the ;{price} comments of rifle steps 1 to 5 still say {of 5} and the
                   older costs (179 161 161 143 125; live 179 158 158 147 147). pricecheck --sync not run (build
                   folder off limits; see N-661, N-698).
+                  Update 2026-12-11: closed for these two sequences; steps 1 to 3 now carry {of 4} and the formula
+                  figures, step 4 {manual} {calc 147}; steps 4 and 5 retired. pricecheck --sync still not run.
             N-713 OPEN 2026-12-11 owner call: the 1942-43 sequences (jap/squads_42-43.set, riflemans_t96_42,
                   riflemans_42) have no knee mortar step; 1.30.10 had no 42-43 list, so nothing was copied there.
                   Add it there too?
+            N-714 OPEN 2026-12-11 owner call: unused pictures after the step 4 correction, kept, not deleted:
+                  resource/interface/scene/unit_icon/riflemans_t96_5(jap).ebm, riflemans_t96_6(jap).ebm and
+                  riflemans_6(jap).ebm (the _6 two added today). Delete or keep?
+            N-715 NOTE 2026-12-11 no knee mortar picture exists: type89_section(jap).ebm and the old _4 pictures all
+                  show the rifle squad frames riflemans(jap)_00..03.tga, so the mortar buy 4 shows the rifle squad
+                  picture, as in 1.30.10 [I].
+            N-720 T    2026-12-11 AT rifle skill now applies (owner: "okay fix the skills and do the at rifle"): in
+                  game, one AT rifleman (e.g. rus/rus_at_rifle, PTRD, level 3): check that his aim follows the
+                  at_rifle table (stand 0.39, crouch 0.49, prone 1.39, cover 1.59; was rifle 0.50 / 0.70 / 0.80 /
+                  0.85), i.e. worse standing, much better prone. The base game never used this skill on any breed, so
+                  it is untried [T].
+            N-721 T    2026-12-11 scope view: eng/eng_paratroopr_em2, usa/usa_nightfighter_leader and ger/elite2 got
+                  {"telescope"}: in game, check each shows the scope view when aiming (the perk needs gun tags rifle
+                  sniper; all three guns have them) [T].
+            N-722 OPEN 2026-12-11 price differences pending: the formula now gives higher figures for 23 cards with
+                  the 18 AT riflemen that got the perk (BALANCE 0zzzzzzzzG table); card costs were not changed.
+                  Re-price?
+            N-723 OPEN 2026-12-11 unused at_rifle perk, left as is: ger_ss bazooker, bazooker2, lssah_pzgren_at,
+                  lssah_pzgren_at2, ss_lssah_pzgren_at, ss_lssah_pzgren_at2, ss_panzershreck, plus ger/at_rifle2 and
+                  ger_ss/at_rifle2 (no AT rifle carried). Harmless; remove or keep?
+            N-724 NOTE 2026-12-11 rifle grenade launchers (garand_grenade, k98_gewehrgranat, em3_mark1,
+                  type99rifle_at, type99rifle_he) also carry the at_rifle tag: a man with the at_rifle perk first
+                  would aim them with it. None of the 25 AT riflemen carries one today [V].
+            N-730 OPEN 2026-12-11 owner call: "assault rifles are carbines" was already the model (carbines high since
+                  2026-11-28, price skill smg = aiming skill), so no buy card changed. If the owner meant another
+                  change (own assault rifle tier, other MP figures than carbines high, or rifle skill), say which.
+            N-731 OPEN 2026-12-11 soldier audit B15 (E:/arsenal-tmp/wave30/SOLDIER, findings.csv for sg44, mp43,
+                  mkb42) is a false finding: it read the group {skill "rifle"} and not {skill_from_item 1}. The
+                  audit script should read the stuff folder the same way pricecalc calc.js skillOf does.
+            N-732 NOTE 2026-12-11 the carbines group label {skill "rifle"} in price_model.inc is used only for
+                  items with no stuff folder match; for the StG family the price reads smg. Comment left as is.
+            N-733 NOTE 2026-12-11 sg44_scope and sg44b (stuff/smg) are in no price group; no breed carries them
+                  (one map, 3v3_malmedy). If a breed ever gets one, add it to carbines high (UNGROUPED_ITEM).
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

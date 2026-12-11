@@ -3,8 +3,8 @@
 	("breed_look" skin(bul-alp-rfl) portrait(bul_soldier2) icon(rifleman) priority(0) nation(bul))
 	("breed_armor" head(helmet1_bul))
 	{perks
+		{"at_rifle" lvl_5}	; 2026-12-11 owner: "okay fix the skills and do the at rifle": moved above the rifle skill so it applies (first matching weapon perk wins). Was: the same line below the soldier_rifle call
 		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
-		{"at_rifle" lvl_5}
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory

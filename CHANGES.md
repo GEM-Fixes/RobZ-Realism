@@ -11,11 +11,57 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Assault rifles count as carbines for prices: already so, no buy card changed (2026-12-11, nothing to run)
+
+Owner 2026-12-11: "assault rifles are carbines / adjust the buy cards". BALANCE 0zzzzzzzzH. Open items N-730 to
+N-733. No game file was written; no backups were needed.
+- Assault rifles in the mod: StG 44 (sg44), MP 43 (mp43), MKb 42 (mkb42), all in stuff/smg/. The scoped copies
+  sg44_scope and sg44b are carried by no breed. No Fedorov Avtomat, StG 45 or other assault rifle exists. FG42,
+  BAR, Johnson and Scotti fire full-power rifle rounds and stay auto rifles / rifles.
+- price_model.inc has held all three in carbines tier "high" since the owner ruling of 2026-11-28 (lines
+  373-375). The skill the price reads is smg ({skill_from_item 1} follows the stuff folder smg), the same skill
+  that aims the gun in the game. The soldier audit line "priced as rifle" (B15) read the {skill "rifle"} label
+  of the carbines group and missed {skill_from_item}.
+- pricecalc calc with the game folder: the 48 breed rows that carry one of them equal the formula; the 32 MP buy
+  cards with such men equal the formula; 5 more are hero cards (SP, not MP-priced). plan --set-prices: no cost
+  change anywhere except 3 cards in jap/squads_44-45.set (no assault rifle in them; another job owns that file).
+
+## Soldier skills: AT rifle skill for all 25 AT riflemen, scope view for 3 men (2026-12-11, not run)
+
+Owner 2026-12-11: "okay fix the skills and do the at rifle", after the soldier audit (wave30 SOLDIER).
+BALANCE 0zzzzzzzzG. Open items N-720 to N-724. Backups: backups/soldier-skills-2026-12-11/ (29 breed files).
+Breed files only; card files, prices and texts not touched. Each changed line carries the owner quote.
+- AT rifle skill: the engine aims a weapon with the FIRST weapon skill in the perk list that fits it
+  (game/entity/eHumanAbilities.cpp:72-79). AT rifles also count as rifles, so the rifle skill always won and
+  the at_rifle skill never applied. Now {"at_rifle" lvl_N} stands first in {perks}:
+  moved up on 7 (ger/at_rifle, ger/ger_at_rifle, ger2/ost_at_rifle, ger2/ost_at_rifle_ptrd, ger_ss/at_rifle,
+  ger_ss/ss_at_rifle, axis_minor/axm_bul_at_rifle); added at the man's rifle level on 18 (list in BALANCE).
+  Effect: worse standing and crouched, much better prone and in cover (tables in BALANCE 0zzzzzzzzG).
+- {"telescope"} (scope view only, no stealth or aimedshot) added: eng/eng_paratroopr_em2 (em2_vet),
+  usa/usa_nightfighter_leader (m3_carbine), ger/elite2 (g43_scope, single player).
+- axis_minor/axm_fin_sissi_squadleader: item lines knife_fin, small_inf_shovel, ammo_box_inf_fin commented
+  out (no stuff item of these names exists).
+- The price formula now gives other figures for 23 cards (BALANCE 0zzzzzzzzG); card costs not changed (N-722).
+
 ## Japanese knee mortar group back in the rifle sequences, fixed 100 MP (2026-12-11, not run)
 
 Owner 2026-12-11: "take the stand alone knee mortar card and put it back into the sequence buy rotation for the
 fixed 100 cost". BALANCE 0zzzzzzzzF. Open items N-710 to N-713; N-659 and N-702 updated.
 Backups: backups/jap-type89-seq-2026-12-11/. Archive: backups/archived-cards/2026-12-11-jap-type89-section.md.
+
+Corrected same day (2026-12-11): owner "the japanese sequence buy should have the knee mortar in the same position
+as 1.30, then it resets immediatly after". Now each 44-45 sequence is as in 1.30.10: three rifle buys
+(179, 158, 158; formula, unchanged), then the knee mortar group as buy 4 at a fixed 100, then buy 1 again.
+- jap/squads_44-45.set: the group is riflemans_t96_4 (line 31) and riflemans_4 (line 48), the 1.30.10 names;
+  price line {step 4} {of 4} {manual}, formula 147. Rifle steps 1 to 3: price lines now {of 4} with the formula
+  figures (costs unchanged). Commented out with "Was:" lines: rifle steps riflemans_t96_4/_5, riflemans_4/_5
+  (147 each) and the step 6 cards below. The 2026-11-28 owner ruling that added rifle steps 4 and 5 is
+  superseded. Archive: backups/archived-cards/2026-12-11-jap-rifle-steps-4-5.md.
+- Texts: the _4 desc and info keys now describe the group; the _5 and _6 keys stay, context line marked "card
+  commented out". Pictures: the _4 pictures are type89_section copies (the same rifle squad frames as before,
+  no mortar picture exists); riflemans_t96_5, riflemans_t96_6 and riflemans_6 pictures are now unused (N-714).
+- Backups: backups/jap-type89-step4-2026-12-11/. BALANCE 0zzzzzzzzF corrected. Open items N-710, N-712, N-714.
+Before the correction (step 6 version, commit 3ac9b9a65):
 - resource/set/multiplayer/units/jap/squads_44-45.set (years 44-45 and 45): new last step riflemans_t96_6 (line
   35, icon 30) and riflemans_6 (line 50, icon 33): 1 jap_squadleader, 3 jap_light_mortar, 6 light_mortar_asst;
   button squad1, group squad_3, charge 0, fore 1.0, tags all inf_only 44 45, as the other steps. Cost 100, a

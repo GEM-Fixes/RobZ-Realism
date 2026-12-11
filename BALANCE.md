@@ -14,7 +14,9 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
-0zzzzzzzzF. Japanese rifle sequences: knee mortar group back as step 6 at a fixed 100 MP (2026-12-11)
+0zzzzzzzzH. No balance change: assault rifles already priced as carbines, no buy card changed (2026-12-11)
+0zzzzzzzzG. AT rifle skill now applies, all 25 AT riflemen; scope view for 3 men (2026-12-11)
+0zzzzzzzzF. Japanese rifle sequences: knee mortar group as step 4 at a fixed 100 MP, as 1.30.10 (2026-12-11)
 0zzzzzzzzE. Smoke barrage (British smoke_seq cards): time on target 60 s, was 90 s (2026-12-11)
 0zzzzzzzzD. No balance change: Buy Officers text hidden every 3 s, shown 30 s at minute 10 and 40 (2026-12-11)
 0zzzzzzzzC. No balance change: Type 97 AT rifle crash fix, ammunition file ptr20 added (2026-12-11)
@@ -219,11 +221,117 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
-## 0zzzzzzzzF. Japanese rifle sequences: knee mortar group back as step 6 at a fixed 100 MP
+## 0zzzzzzzzH. No balance change: assault rifles already priced as carbines, no buy card changed
+
+Owner 2026-12-11: "assault rifles are carbines / adjust the buy cards". Changes: CHANGES.md entry "Assault rifles
+count as carbines" (2026-12-11). No game file written (N-730 to N-733).
+- sg44, mp43, mkb42: carbines tier high since 2026-11-28 (price_model.inc 373-375), price skill smg (stuff
+  folder smg through {skill_from_item 1}) = the skill that aims them in the game. Nothing to move.
+- Cards changed: none. pricecalc calc (game folder given): 48 breed rows and 32 MP cards with these men all at
+  the formula; 5 hero cards are SP-priced.
+
+| card | old | new |
+|------|-----|-----|
+| (none) | - | - |
+
+## 0zzzzzzzzG. AT rifle skill now applies, all 25 AT riflemen; scope view for 3 men
+
+Owner 2026-12-11: "okay fix the skills and do the at rifle". Changes: CHANGES.md entry "Soldier skills"
+(2026-12-11). Backups: backups/soldier-skills-2026-12-11/. Not run in the game [T] (N-720 to N-724).
+
+Why: a weapon is aimed with the first weapon skill in the breed's perk list whose items it fits
+(game/entity/eHumanAbilities.cpp:72-79, eAbility_Weapon.cpp:10-12, eHuman.cpp:695) [V]. Every AT rifle
+(boyes, ptrd, ptrs, pzb39, type_97_antitank, all from "pattern at_rifle", itself from "pattern rifle") carries
+the tags rifle and at_rifle, so the rifle skill always came first. No AT rifleman used the at_rifle table; the
+base game has no at_rifle perk on any breed. Now {"at_rifle" lvl_N} is the first line of {perks}.
+
+Accuracy factor (higher = more accurate). Rifle: resource/set/ability/ability_generic.inc (mod copy, read by the
+base rifle.set); at_rifle: resource/set/ability/at_rifle.set. At_rifle also has a vehicle stance (2.00 to 2.55).
+
+| level | rifle stand | squat | crawl | cover | at_rifle stand | squat  | crawl  | cover  |
+|-------|-------------|-------|-------|-------|----------------|--------|--------|--------|
+| 1     | 0.30        | 0.45  | 0.55  | 0.60  | 0.20           | 0.30   | 1.20   | 1.50   |
+| 2     | 0.40        | 0.60  | 0.70  | 0.75  | 0.325          | 0.425  | 1.325  | 1.625  |
+| 3     | 0.50        | 0.70  | 0.80  | 0.85  | 0.3875         | 0.4875 | 1.3875 | 1.5875 |
+| 4     | 0.60        | 0.80  | 0.90  | 0.95  | 0.45           | 0.55   | 1.45   | 1.75   |
+| 5     | 0.70        | 0.95  | 1.05  | 1.10  | 0.5875         | 0.6875 | 1.5875 | 1.8875 |
+| 6     | 0.80        | 1.08  | 1.18  | 1.23  | 0.67           | 0.77   | 1.67   | 1.97   |
+| 7     | 0.90        | 1.21  | 1.31  | 1.36  | 0.75           | 0.85   | 1.75   | 2.05   |
+
+The 25 men (army, breed, gun, at_rifle level; * = line was there and moved up, else added at his rifle level):
+
+| army       | breeds (gun, level)                                                                          |
+|------------|----------------------------------------------------------------------------------------------|
+| ger        | at_rifle* (pzb39, 5), ger_at_rifle* (pzb39, 5)                                               |
+| ger2       | ost_at_rifle* (pzb39, 5), ost_at_rifle_ptrd* (ptrd, 5)                                       |
+| ger_ss     | at_rifle* (pzb39, 5), ss_at_rifle* (pzb39, 5)                                                |
+| axis_minor | axm_bul_at_rifle* (pzb39, 5), axm_fin_at_rifle (boyes, 3)                                    |
+| eng        | at_rifle (boyes, 2), eng_anzac_at_rifle (boyes, 4), eng_at_rifle (boyes, 4),                 |
+|            | eng_sas_at_rifle (boyes, 6), sturmovik4 (boyes, 6)                                           |
+| jap        | at_rifle (type_97_antitank, 1), jap_at_rifle (1), teishin_type97_atr (7)                     |
+| rus        | at_rifle (ptrd, 3), rus_at_rifle (ptrd, 3), rus_at_rifle_ptrs (ptrs, 3),                     |
+|            | rus_at_rifle_vet3 (ptrd, 3), elite5 (ptrd, 3, single player), single_only/elite5 (ptrd, 1)   |
+| rus_guard  | guard_at_rifle (ptrs, 3)                                                                     |
+| usa        | paramarine_boys (boyes, 6), usa_paramarine_boys (boyes, 6)                                   |
+
+Also: {"telescope"} (scope view only) for eng/eng_paratroopr_em2, usa/usa_nightfighter_leader, ger/elite2;
+axis_minor/axm_fin_sissi_squadleader: 3 item lines naming no stuff item commented out.
+
+Price formula (pricecalc calc, robz rules) before -> after; card costs NOT changed (N-722). The model already
+priced AT riflemen by the at_rifle skill; the 18 without the perk were priced at skill 1, now at their level.
+
+| card (file:line under set/multiplayer/units)       | formula before | after | cost now |
+|----------------------------------------------------|----------------|-------|----------|
+| Boys_AT_Rifle(axis_minor) axis_minor/squads.set:109 | 43             | 54    | 43       |
+| stormtroopers(eng) eng/squads_40-41.set:34          | 245            | 259   | 245      |
+| stormtroopers_drop(eng) eng/squads_40-41.set:38     | 294            | 310   | 294      |
+| at_rifles(eng) eng/squads_40-41.set:75              | 39             | 45    | 39       |
+| stormtroopers(eng) eng/squads_42-45.set:46          | 229            | 243   | 229      |
+| stormtroopers_drop(eng) eng/squads_42-45.set:53     | 275            | 292   | 275      |
+| at_rifles(eng) eng/squads_42-45.set:90              | 45             | 60    | 45       |
+| 9th_division_squad_hero(eng) eng/vehicles_43-44:144 | 212            | 221   | 2 SP     |
+| elites(jap) jap/squads_44-45.set:72                 | 269            | 292   | 269      |
+| elites_drop(jap) jap/squads_44-45.set:75            | 324            | 351   | 324      |
+| teishin_at_rifles(jap) jap/squads_44-45.set:147     | 100            | 139   | 100      |
+| at_rifles(rus) rus/squads_41-42.set:93              | 56             | 74    | 56       |
+| at_rifles(rus) rus/squads_43-45.set:128             | 51             | 69    | 51       |
+| at_riflesv2(rus) rus/squads_43-45.set:130           | 45             | 60    | 45       |
+| at_riflesv3(rus) rus/squads_43-45.set:132           | 38             | 52    | 38       |
+| at_riflesv4(rus) rus/squads_43-45.set:134           | 32             | 43    | 32       |
+| at_riflesv5(rus) rus/squads_43-45.set:136           | 26             | 34    | 26       |
+| ptr_anti_tank_detachment_hero(rus) rus/vehicles_44-45:130 | 133      | 155   | 1 SP     |
+| at_rifles(rus_guard) rus_guard/squads_43-45.set:95  | 101            | 114   | 101      |
+| paramarines(usa) usa/squads_42.set:38               | 224            | 238   | 224      |
+| paramarines_drop(usa) usa/squads_42.set:41          | 269            | 286   | 269      |
+| paramarines(usa) usa/squads_43-45.set:55            | 243            | 257   | 243      |
+| paramarines_drop(usa) usa/squads_43-45.set:58       | 272            | 289   | 272      |
+
+German, Ostfront, SS and Bulgarian AT rifle cards: no formula change (already priced by their at_rifle line).
+
+## 0zzzzzzzzF. Japanese rifle sequences: knee mortar group as step 4 at a fixed 100 MP, as 1.30.10
 
 Owner 2026-12-11: "take the stand alone knee mortar card and put it back into the sequence buy rotation for the
 fixed 100 cost". Changes: CHANGES.md entry "Japanese knee mortar group back in the rifle sequences"
 (2026-12-11). Backups: backups/jap-type89-seq-2026-12-11/. Not run in the game [T] (N-710 to N-713).
+
+Corrected same day (2026-12-11): owner "the japanese sequence buy should have the knee mortar in the same position
+as 1.30, then it resets immediatly after". Backups: backups/jap-type89-step4-2026-12-11/.
+Supersedes the 2026-11-28 owner ruling that added rifle buys 4 and 5. Archive:
+backups/archived-cards/2026-12-11-jap-rifle-steps-4-5.md.
+
+| sequence (jap/squads_44-45, years 44-45, 45) | before today                | now (corrected)          |
+|----------------------------------------------|-----------------------------|--------------------------|
+| riflemans_t96 (icon 30)                      | 5 buys: 179 158 158 147 147 | 4 buys: 179 158 158 100  |
+| riflemans (icon 33)                          | 5 buys: 179 158 158 147 147 | 4 buys: 179 158 158 100  |
+| type89_section (stand-alone, squad1)         | 203 MP                      | archived (commented out) |
+| 1.30.10, for reference                       | 4 buys: 163 145 145 100     | -                        |
+
+- Buys 1 to 3: formula prices for a 4-step sequence, 179 158 158 (100 / 88 / 88 %), the same as before.
+- Buy 4 (riflemans_t96_4, riflemans_4): 1 squad leader, 3 Type 89 dischargers, 6 assistants, fixed 100
+  ({manual}; the formula gives 147 at the 82 % step). After it the sequence starts again at buy 1.
+- Four buys of one sequence: 595 MP (1.30.10: 553). Rifle buys 4 and 5 (147 each) are gone.
+
+Before the correction (step 6 version, commit 3ac9b9a65):
 
 | card (jap/squads_44-45, years 44-45, 45) | was                                    | now                             |
 |------------------------------------------|----------------------------------------|---------------------------------|

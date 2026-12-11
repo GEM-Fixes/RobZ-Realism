@@ -11,6 +11,7 @@
 	("breed_look" skin(rus-partisan2) portrait(rus_soldier1) icon(elite5) priority(0) nation(rus))
 	("breed_armor" head(cap_rus_partisan2))
 	{perks
+		{"at_rifle" lvl_1}	; 2026-12-11 owner: "okay fix the skills and do the at rifle": added, AT rifle skill at his rifle level 1, above the rifle skill so it applies
 		("soldier_rifle_1" rocket(1) body(line) sight(soldier))
 	}
 	("breed_vet" table(standard) start(1))
