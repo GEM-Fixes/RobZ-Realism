@@ -218,26 +218,28 @@ here gives LONGER (more generous) distances for shells lighter than 87 kg; the f
 a quarter. Filler weights are handbook values [I]; src has no filler table.
 ```
 shell / rocket (mod ammo)       filler   factor  truck   lt armour  tank M   tank K  | core chance (r 2.5 m)
-                                 kg TNT           m       K m        m        m       | truck  lt K  tk M  tk K
+                                 kg TNT  (x2 in)  m       K m        m        m       | truck  lt K  tk M  tk K
 ------------------------------  -------  ------  ------  ---------  -------  ------  | -----  ----  ----  ----
-183 mm BL 7.2 in (bullet183)      10      0.49    1.36    0.53       0.63     0.34    | 0.30   0.05  0.06  0.02
-203 mm US M106 (203.us)           16.6    0.58    1.61    0.63       0.75     0.40    | 0.41   0.06  0.09  0.03
-203 mm B-4 F-625 (203)            25      0.66    1.85    0.73       0.86     0.46    | 0.55   0.09  0.12  0.03
-210 mm Mrs 18 (210, 210_ita)      17.4    0.58    1.64    0.64       0.76     0.41    | 0.43   0.07  0.09  0.03
-280 mm K5 (280.f674, f674k)       30      0.70    1.96    0.77       0.91     0.49    | 0.61   0.09  0.13  0.04
-290 mm Petard (290)               12      0.52    1.45    0.57       0.67     0.36    | 0.34   0.05  0.07  0.02
-20 cm rocket (20cm_rocket)        10      0.49    1.36    0.53       0.63     0.34    | 0.30   0.05  0.06  0.02
-28 cm Wurfkoerper (nebel.fg)      50      0.83    2.33    0.91       1.08     0.58    | 0.87   0.13  0.19  0.05
-30 cm Wurfkoerper (30cm_rocket)   44.6    0.80    2.24    0.88       1.04     0.56    | 0.80   0.12  0.17  0.05
-380 mm Sturmtiger (sturmtiger)   125      1.13    3.16    1.24       1.47     0.79    | 1      0.25  0.35  0.10
-600 mm Karl (bullet600)          280      1.48    4.14    1.62       1.92     1.03    | 1      0.42  0.59  0.17
+183 mm BL 7.2 in (bullet183)         10    0.49    2.72    1.07       1.26     0.68    |     1  0.18  0.26  0.07
+203 mm US M106 (203.us)            16.6    0.58    3.22    1.27       1.50     0.81    |     1  0.26  0.36  0.10
+203 mm B-4 F-625 (203)               25    0.66    3.70    1.45       1.72     0.92    |     1  0.34  0.47  0.14
+210 mm Mrs 18 (210, 210_ita)       17.4    0.58    3.27    1.29       1.52     0.82    |     1  0.26  0.37  0.11
+280 mm K5 (280.f674, f674k)          30    0.70    3.93    1.54       1.82     0.98    |     1  0.38  0.53  0.15
+290 mm Petard (290)                  12    0.52    2.89    1.14       1.34     0.72    |     1  0.21  0.29  0.08
+20 cm rocket (20cm_rocket)           10    0.49    2.72    1.07       1.26     0.68    |     1  0.18  0.26  0.07
+28 cm Wurfkoerper (nebel.fg)         50    0.83    4.66    1.83       2.16     1.16    |     1  0.54  0.75  0.22
+30 cm Wurfkoerper (30cm_rocket)    44.6    0.80    4.48    1.76       2.08     1.12    |     1  0.50  0.69  0.20
+380 mm Sturmtiger (sturmtiger)      125    1.13    6.32    2.48       2.93     1.58    |     1  0.99     1  0.40
+600 mm Karl (bullet600)             280    1.48    8.27    3.25       3.84     2.07    |     1     1     1  0.68
 ```
-- 380 and 600: the truck distance passes the core, so soft vehicles also roll in the close band out to
-  3.2 m / 4.1 m [I].
+- Owner 2026-12-10: "Double the chart numbers for the remote HE kills". Every distance above is the scaled
+  bomb-table distance times 2, so each core chance is 4 times the sourced one (capped at 1).
+- Where a distance passes the 2.5 m core, the same roll runs in the close band out to that distance [I]:
+  trucks for nearly every shell (2.7-8.3 m), light armour and tank M for the 380 and 600.
 - The 290 Petard has its own layers (24.9 at 2-5 m): its "core" for this rule is 0-2 m [I].
-- What this means in play: a 203 near miss inside 2.5 m cripples a tank about 1 time in 8 and a truck about
-  1 time in 2; outside 2.5 m it does little but shock. That is what the sources show, and it is weaker than
-  "extensive damage to vehicles of all types" - see owner decision 3.
+- What this means in play: a 203 B-4 near miss inside 2.5 m cripples a tank about 1 time in 2, takes out a
+  light armoured vehicle about 1 time in 3 and always damages a truck; trucks are damaged out to 3.7 m.
+  Still no explosion and no instant wreck from a miss.
 - HIST (src s1, s3): no WW2 distance table for 203 mm, 21 cm, 240 mm or 28/32 cm against any vehicle; the bomb
   table is post-war (T-54, ZIL-157) and the only miss-distance data held. No figures for overturning, optics,
   tyres or crew concussion versus distance. Heavy bomber patterns did "so small" damage to equipment (src s3).
@@ -256,7 +258,7 @@ shell / rocket (mod ammo)       filler   factor  truck   lt armour  tank M   tan
   instant wreck from a miss; read game.log for robz_nm_wreck_blocked.
 
 ### (g) Risks
-- Players may read a sourced near miss as weak: most 203 misses only shock the crew (owner decision 3).
+- Distances are twice the sourced ones by owner order; the table above keeps the sourced base for reference.
 - The area roll assumes bursts spread evenly over the core; real shells land along the line of fire [I].
 - Fires may still start from fuel rows elsewhere; owner rule says fuel never fires, so check no path is left.
 - Gun tags must reach every 203+ gun of every sub-mod (alert covers the gap).
@@ -474,6 +476,10 @@ wheel          one wheel torn (black)            next wheel                     
 
 ### (d) Numbers [I]
 - Steps per hit by band as now (d 10, h 2, l2 / l1 1 + share, f1-f3 shares) against the plate of the part.
+- Mixed shell sizes add up in the same pool (owner asked 2026-12-10): every hit of any size adds its steps
+  or twentieths to the pool of the part it meets, so two 105 hits then one 150 count together. The cap of a
+  small shell only stops that shell from lifting the pool past its cap; wear already there stays, and larger
+  shells carry on from it. Near-miss and fragment feeds (points 2 and 4) go into the same pools.
 - Track pool: 18.5 E threshold kept for a sure break by blast; pool adds the wear path, full at 3 class he150
   near hits or 1 direct [I]. HIST (src s2): one 100 mm HE hit on Tiger II running gear broke three links and
   cracked two ("would have been knocked out") -> one 105+ HE direct hit on a track fills the track pool.
@@ -574,10 +580,8 @@ step  work                                              files (owner of the step
 
 1. Point 1 targets: heavy front 150 out at 4 / 4 / 5, side 2 / 2 / 3, medium 1 / 2 / 2? Recommended: yes.
 2. Point 1: drop the per-hit KO lottery for 149+ and keep a KO only for real perforation? Recommended: yes.
-3. Point 2: the sources make a 203 near miss weak (a tank crippled about 1 in 8 inside 2.5 m, little beyond);
-   keep the scaled bomb-table distances, or double them to meet "extensive damage to vehicles of all types"?
-   Recommended: keep them as sourced, with the generous cube-root scaling already used; no wreck or explosion
-   from a miss either way.
+3. Point 2: DECIDED by the owner 2026-12-10: double the scaled bomb-table distances ("Double the chart
+   numbers for the remote HE kills"). No wreck or explosion from a miss.
 4. Point 3: track strikes immobilise and never knock out; belly strikes knock out by class (light 0.3, medium
    0.1, heavy 0.03, super heavy 0.01), rear belly kills the engine only? Recommended: yes (src: Kursk, 1945
    Panther trial).
