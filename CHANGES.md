@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Maps: ground repaint taken back, all 206 map.net files restored (2026-12-11)
+
+Owner 2026-12-11: "You changed several map.nets in this version because of sand. Back this version up and restore
+the old ones".
+
+- Restored: every map.net under resource/map that differed from the state before the ground repaint of
+  2026-12-05 (commits 7a74c2462, 9ccc25abc, 28c65a47a): 206 files, now byte-equal to the imported mod.
+- Backup of the repainted files: backups/mapnet-repaint-2026-12-11/ (same paths; also in git history up to
+  commit 43fbae478).
+- Not touched: the other map files those commits changed (minimap and preview pictures, one battle_zones.mi),
+  and the removal of 3v3_alexandria.
+- Effect: ground material per map cell (grass, sand, snow, road stamps, bridge decks, swamp) is the original
+  again. Sand and material rules in the set files are unchanged. Not run in the game [T].
+
 ## Cannon fix: towed guns, MG stands and mortars destroyed by parts, small HE needs a direct hit (2026-12-11)
 
 Owner 2026-12-11: "Batch test that all cannons can be consistently and uniformally destroyed entirely and by

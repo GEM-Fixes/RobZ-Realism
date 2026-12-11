@@ -10347,6 +10347,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-682 OPEN 2026-12-11 owner question: AT rifle against towed guns: now an AT rifle round only damages the
                   gun (red) on classes g1 and up and fixed guns; g0 (MG stands, mortars, light launchers) can still be
                   knocked out. Keep "only damage", or let it knock out? notes/robz-cannon-fix.md section 11 G2.
+            N-683 NOTE 2026-12-11 map.net: the ground repaint of 2026-12-05 is taken back on owner order (206 files
+                  restored to the imported state; repainted copies in backups/mapnet-repaint-2026-12-11). Open: the
+                  minimap / preview pictures and battle_zones.mi changed by the same commits were left as they are;
+                  owner to say if those go back too. Not run in the game [T].
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
