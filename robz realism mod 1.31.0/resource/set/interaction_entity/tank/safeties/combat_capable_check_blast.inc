@@ -630,7 +630,7 @@
 		{tags add "1_dam_b_engine_top"}
 	}
 	else tagged "0_dam_b"
-	{damage_report "body" "<c(FF1F00)>Body Front No Sustained Damage<c(FFFFFF)>"}
+	; 2026-12-11 owner: "Remove both" (No Sustained Damage and Near Ineffective text). Was: {damage_report "body" "<c(FF1F00)>Body Front No Sustained Damage<c(FFFFFF)>"}
 	else tagged "11_dam_b"
 	{delay 0.1
 		("delay_tag" a(cumulative_damage_blast_to_armor))

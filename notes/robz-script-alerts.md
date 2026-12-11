@@ -1460,3 +1460,6 @@ Total Damage" commented out in tank/safeties/combat_capable_check.inc (9), forti
 (9) and the retired tank/safeties/combat_capable_check_blast.inc (135). No logic added, no new alert. The alert
 robz_damage_check_no_total and its report line are unchanged; the now empty else branches still keep a vehicle
 with tag 1_dam to 9_dam out of it.
+Owner answer "Remove both" (same day): "No Sustained Damage" (0_dam; tank 1, fortification 1, retired blast file
+1) and the fortification "Near Ineffective From Total Damage" (10_dam, 1) commented out too. No logic added, no
+new alert; the 0_dam and 10_dam branches stay, now empty.

@@ -1,6 +1,6 @@
 {on "combat_capable_check"
 	{if tagged "10_dam"
-		{damage_report "x" "<c(FF1F00)>Near Ineffective From Total Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "Remove both" (No Sustained Damage and Near Ineffective text). Was: {damage_report "x" "<c(FF1F00)>Near Ineffective From Total Damage<c(FFFFFF)>"}
 		else tagged "9_dam"
 		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>90% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "8_dam"
@@ -20,7 +20,7 @@
 		else tagged "1_dam"
 		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "x" "<c(FF1F00)>10% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "0_dam"
-		{damage_report "x" "<c(FF1F00)>No Sustained Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "Remove both" (No Sustained Damage and Near Ineffective text). Was: {damage_report "x" "<c(FF1F00)>No Sustained Damage<c(FFFFFF)>"}
 		else tagged "11_dam"
 		{call "break"}
 		else tagged "12_dam"

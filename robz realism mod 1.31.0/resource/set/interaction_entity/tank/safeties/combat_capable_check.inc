@@ -71,7 +71,7 @@
 		else tagged "1_dam"
 		; 2026-12-11 owner: "remove only the text pop up for degraded". Was: {damage_report "penetration" "<c(FF1F00)>10% Degraded From Total Damage<c(FFFFFF)>"}
 		else tagged "0_dam"
-		{damage_report "penetration" "<c(FF1F00)>No Sustained Damage<c(FFFFFF)>"}
+		; 2026-12-11 owner: "Remove both" (No Sustained Damage and Near Ineffective text). Was: {damage_report "penetration" "<c(FF1F00)>No Sustained Damage<c(FFFFFF)>"}
 		else tagged "11_dam"
 		{call "cumulative_damage_knockout"}
 		else tagged "12_dam"
