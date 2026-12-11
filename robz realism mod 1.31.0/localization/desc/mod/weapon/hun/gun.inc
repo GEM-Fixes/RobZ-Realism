@@ -13,7 +13,7 @@
 ; [new] stuff gun/105mm_40_43m | cal 105mm | takes bullet105_hun.fg, bullet105_hun.heat
 {"105mm_40_43m" "105 mm Obuseiro MDVAG 40/43M L/20.5"}
 ; [new] stuff gun/20mm_s18_100 | cal 20mm | takes bullet20x105b_hun.ap, bullet20x105b_hun.fg
-{"20mm_s18_100" "20mm Solothurn<c(ffffff)>\n Range - <c(ff0000)>150 m<c(ffffff)>\n Penetration - <c(ff0000)>14 mm<c(ffffff)>\n Reloading time - <c(ffaf00)>6.5 s<c(ffffff)>"}
+{"20mm_s18_100" "20mm Solothurn S-18/100<c(ffffff)>\n Range - <c(ff0000)>130 m<c(ffffff)>\n Penetration - <c(ff0000)>24.9 mm<c(ffffff)>\n Reloading time - <c(ffaf00)>6.5 s<c(ffffff)>"}
 ; [new] stuff gun/40mm_41m | cal 40mm | takes bullet40_hun.ap, bullet40_hun.apcr, bullet40_hun.fg, bullet40_hun.zenite +2 more
 {"40mm_41m" "40mm 41M<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration - <c(ff5a00)>51 mm<c(ffffff)>\n Reloading time - <c(00ff04)>3 s<c(ffffff)>"}
 ; [new] stuff gun/40mm_bofors_36m | cal 40mm | takes bullet40_hun.zenite, bullet40_hun.zenite.fg, bullet40_hun.zenite.heat

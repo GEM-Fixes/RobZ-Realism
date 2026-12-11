@@ -16,7 +16,7 @@
 ;		{range 250 250}
 ;	}
 	{parameters "fg"
-		{range 250 250}
+		{range 230 230}	; 2026-12-11 owner: "yes fix the guns" (veteran copy missed an update). Was: {range 250 250} (base 90mm_m90_53 HE 220 +30); now the standard veteran bonus base +10, no owner note for the +30
 	}
 	{parameters "ap"	{gravity 1.12233}}	; 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1.5 at 1000 m/s (88mm_kwk43 parent); AP now 865 m/s: 1.5 x (865 / 1000)^2 rounded down, 45 deg range 67958 m kept [T]
 	{parameters "fg"	{gravity 5.56383}}	; 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 5 (accuracy_max_vet) at 820 m/s; HE now 865 m/s: 5 x (865 / 820)^2 rounded down, 45 deg range 13708 m kept [T]

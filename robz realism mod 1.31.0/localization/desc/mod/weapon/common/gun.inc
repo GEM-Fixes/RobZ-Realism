@@ -34,7 +34,7 @@
 ; [changed] stuff gun/75mm_stuk42 | cal 75mm
 {"75mm_stuk42" "75mm StuK 42<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(00ff04)>187 - 116 mm<c(ffffff)>\n Muzzle velocity - 935 m/s\n Accuracy - <c(78ff02)>Extremely high"}
 ; [changed] stuff gun/75mm_type5 | cal 75mm | takes bullet75.japl.aphe, bullet75.japl.aphe2, bullet75.japl.aphe3, bullet75.japl.fg
-{"75mm_type5" "75mm Type 5<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APHE - <c(c3ff00)>137 - 78 mm<c(ffffff)>\n Muzzle velocity - 850 m/s\n Accuracy - <c(c3ff00)>Very high"}
+{"75mm_type5" "75mm Type 5<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APHE - <c(c3ff00)>137 - 78 mm<c(ffffff)>\n Muzzle velocity - 865 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/75mm_type99 | cal 75mm | takes bullet75.japs.aphe, bullet75.japs.fg, bullet75.japs.heat, bullet75.japs.wp
 {"75mm_type99" "75mm Type 99<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration HEAT - <c(ffaf00)>100 mm<c(ffffff)>\n Muzzle velocity - 210 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [changed] stuff gun/76mm_m1a2 | cal 76mm
@@ -137,9 +137,9 @@
 ; [new] stuff gun/75mm_type41_2 | cal 75mm | takes bullet75.japs.aphe, bullet75.japs.fg, bullet75.japs.heat, bullet75.japs.wp
 {"75mm_type41_2" "75mm Type 41<c(ffffff)>\n Range - <c(ff0000)>300 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 435 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/75mm_type5_elite | cal 75mm
-{"75mm_type5_elite" "75mm Type 5<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APHE - <c(c3ff00)>137 - 78 mm<c(ffffff)>\n Muzzle velocity - 850 m/s\n Accuracy - <c(c3ff00)>Very high"}
+{"75mm_type5_elite" "75mm Type 5<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APHE - <c(c3ff00)>137 - 78 mm<c(ffffff)>\n Muzzle velocity - 865 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [new] stuff gun/75mm_type5a | cal 75mm | takes bullet75.japl.aphe, bullet75.japl.aphe2, bullet75.japl.aphe3, bullet75.japl.fg
-{"75mm_type5a" "75mm Type 5 w/helper tray<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APHE - <c(c3ff00)>137 - 78 mm<c(ffffff)>\n Muzzle velocity - 850 m/s\n Accuracy - <c(c3ff00)>Very high"}
+{"75mm_type5a" "75mm Type 5 w/helper tray<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APHE - <c(c3ff00)>137 - 78 mm<c(ffffff)>\n Muzzle velocity - 865 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [new] stuff gun/76mm_f34_vet | cal 76mm
 {"76mm_f34_vet" "76-mm F34<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APHEBC - <c(ffaf00)>91 - 48 mm<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ffaf00)>Medium"}
 ; [new] stuff gun/76mm_m1a2_fury | cal 76mm
@@ -194,8 +194,12 @@
 {"88mm_kwk43_ace" "88mm KwK 43<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APCBC - <c(00ff04)>236 - 176 mm<c(ffffff)>\n Muzzle velocity - 1000 m/s\n Accuracy - <c(00ff04)>Maximum"}
 ; [new] stuff gun/88mm_oqfmk2_vet | cal 88mm
 {"88mm_oqfmk2_vet" "88mm OQF Mk. II<c(ffffff)>\n Range - <c(ffaf00)>410 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 532 m/s\n Accuracy - <c(ff5a00)>Low"}
+; [new] stuff gun/88mm_oqfmk2_2_vet | cal 88mm
+{"88mm_oqfmk2_2_vet" "88mm OQF Mk. II"}
 ; [new] stuff gun/88mm_pak43_vet | cal 88mm
 {"88mm_pak43_vet" "88mm PaK 43<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APCBC - <c(00ff04)>236 - 176 mm<c(ffffff)>\n Muzzle velocity - 1000 m/s\n Accuracy - <c(00ff04)>Maximum"}
+; [new] stuff gun/88mm_pak43_vet_at | cal 88mm
+{"88mm_pak43_vet_at" "88mm PaK 43"}
 ; [new] stuff gun/90mm_m3_vet | cal 90mm
 {"90mm_m3_vet" "90mm M3<c(ffffff)>\n Range - <c(78ff02)>240 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>172 - 127 mm<c(ffffff)>\n Muzzle velocity - 853 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [new] stuff gun/90mm_m3_m36 | cal 90mm

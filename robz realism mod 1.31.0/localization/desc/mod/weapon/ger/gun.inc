@@ -62,3 +62,7 @@
 {"75mm_dt" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration - <c(c3ff00)>116 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>7 s"}
 ; [new] stuff gun/75mm_dt_elite | cal 75mm | takes bullet75.ger.apcbc, bullet75.ger.apcr, bullet75.ger.fg, bullet75.ger.heatb +1 more
 {"75mm_dt_elite" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(78ff02)>220 m<c(ffffff)>\n Penetration - <c(c3ff00)>116 mm<c(ffffff)>\n Reloading time - <c(78ff02)>4 s"}
+; [new] stuff gun/75mm_dt_2 | cal 75mm
+{"75mm_dt_2" "75mm DT-UDR 26"}
+; [new] stuff gun/75mm_dt_2_elite | cal 75mm
+{"75mm_dt_2_elite" "75mm DT-UDR 26"}

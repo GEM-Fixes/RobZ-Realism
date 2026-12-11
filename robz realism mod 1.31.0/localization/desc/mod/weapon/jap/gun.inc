@@ -11,6 +11,8 @@
 {"75mm_type3" "75mm Type 3<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APHE - <c(ffe100)>101 - 69 mm<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ffaf00)>Medium"}
 ; [changed] stuff gun/75mm_type90 | cal 75mm | takes bullet75.jap.aphe, bullet75.jap.aphe2, bullet75.jap.fg
 {"75mm_type90" "75mm Type 90<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APHE - <c(ffe100)>101 - 69 mm<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ffaf00)>Medium"}
+; [new] stuff gun/75mm_type90_2 | cal 75mm
+{"75mm_type90_2" "75mm Type 90"}
 ; [changed] stuff gun/88mm_type99 | cal 88mm | takes bullet88.jap.aphe, bullet88.jap.fg
 {"88mm_type99" "88mm Type 99<c(ffffff)>\n Range - <c(78ff02)>220 m<c(ffffff)>\n Penetration APHE - <c(78ff02)>157 - 81 mm<c(ffffff)>\n Muzzle velocity - 800 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/105mm_type91 | cal 105mm | takes bullet105.jap.fg

@@ -26,7 +26,7 @@
 ; [changed] stuff gun/122mm_m30s | cal 122mm | takes bullet122.rus.fg, bullet122.rus.heat, bullet122.rus.wp
 {"122mm_m30s" "122-mm M-30s<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration HEAT - <c(ffe100)>120 mm<c(ffffff)>\n Muzzle velocity - 515 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [changed] stuff gun/152mm_m10t | cal 152mm | takes bullet152.rus.ap, bullet152.rus.fg
-{"152mm_m10t" "152-mm ML20<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration AP - <c(c3ff00)>125 - 89 mm<c(ffffff)>\n Muzzle velocity - 530 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"152mm_m10t" "152-mm M-10T<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration AP - <c(c3ff00)>125 - 89 mm<c(ffffff)>\n Muzzle velocity - 530 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; new
 ; [new] stuff gun/45mm_m42 | cal 45mm | takes bullet45.rus.apcr, bullet45.rus.aphebc, bullet45.rus.fg
 {"45mm_m42" "45-mm M-42<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration APHEBC - <c(ff5a00)>74 - 28 mm<c(ffffff)>\n Muzzle velocity - 870 m/s\n Accuracy - <c(ff5a00)>Low"}

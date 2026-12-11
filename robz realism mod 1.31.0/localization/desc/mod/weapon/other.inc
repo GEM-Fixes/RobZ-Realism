@@ -20,6 +20,8 @@
 {"37mm_bofors" "37mm Bofors<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff5a00)>32 mm<c(ffffff)>\n Reloading time - <c(78ff02)>3.5 s<c(ffffff)>"}
 ; [new] stuff rifle/mosin_fin | takes 7x53
 {"mosin_fin" "M/27"}
+; [new] stuff rifle/mosin_fin_vet
+{"mosin_fin_vet" "M/27 [Veteran]"}
 ; [new] stuff rifle/sniper/mosin_s_fin | takes 7x53
 {"mosin_s_fin" "M/27PH (sniper)"}
 ; [new] stuff gun/qf45 | takes bullet114_fin.fg

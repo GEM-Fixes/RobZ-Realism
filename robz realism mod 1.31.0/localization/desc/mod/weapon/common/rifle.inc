@@ -17,6 +17,8 @@
 {"g43_scope" "G43 w/ ZF-4 Scope"}
 ; [changed] stuff rifle/m1903 | takes springfield_clip
 {"m1903" "M1903A3 Springfield"}
+; [new] stuff rifle/m1903_vet
+{"m1903_vet" "M1903A3 Springfield [Veteran]"}
 ; [changed] stuff rifle/sniper/m1903a4 | takes springfield_clip
 {"m1903a4" "M1903A4 Springfield w/ M73 Scope"}
 ; [changed] stuff rifle/m1_carbine | takes m1carbine_mag
@@ -35,8 +37,12 @@
 {"sks" "SKS-45"}
 ; [changed] stuff rifle/type99rifle | takes arisaka7-7_clip
 {"type99rifle"		"Type 99 Arisaka"}
+; [new] stuff rifle/type99rifle_vet
+{"type99rifle_vet" "Type 99 Arisaka [Veteran]"}
 ; [changed] stuff rifle/type2rifle | takes arisaka7-7_clip
 {"type2rifle" "Type 2 TERA"}
+; [new] stuff rifle/type2rifle_vet
+{"type2rifle_vet" "Type 2 TERA [Veteran]"}
 ; [changed] stuff rifle/sniper/type99rifle_s | takes rifle
 {"type99rifle_s" "Type 99 Arisaka w/ 2.5x Scope"}
 ; [changed] stuff rifle/type99rifle_at | weight 10 | takes rifle_grenade_at
@@ -112,12 +118,18 @@
 {"svt40_s_vet" "SVT-40 w/ PU Scope [Veteran]"}
 ; [new] stuff rifle/type38rifle | takes arisaka6-5_clip
 {"type38rifle"		"Type 38 Arisaka"}
+; [new] stuff rifle/type38rifle_vet
+{"type38rifle_vet" "Type 38 Arisaka [Veteran]"}
 ; [new] stuff rifle/type38rifle_bayonet | takes arisaka6-5_clip
 {"type38rifle_bayonet"	"Type 38 Arisaka w/ bayonet"}
+; [new] stuff rifle/type38rifle_bayonet_vet
+{"type38rifle_bayonet_vet" "Type 38 Arisaka w/ bayonet [Veteran]"}
 ; [new] stuff rifle/type44_carbine | takes arisaka6-5_clip
 {"type44_carbine"	"Type 44 Carbine"}
 ; [new] stuff rifle/type99rifle_bayonet | takes arisaka7-7_clip
 {"type99rifle_bayonet"	"Type 99 Arisaka w/ bayonet"}
+; [new] stuff rifle/type99rifle_bayonet_vet
+{"type99rifle_bayonet_vet" "Type 99 Arisaka w/ bayonet [Veteran]"}
 ; [new] stuff rifle/type99rifle_he | weight 10 | takes type99_grenade.fg
 {"type99rifle_he" "Type 99 Arisaka w/ Type 100 Grenade Discharger"}
 ; [new] stuff rifle/sniper/type97sniper | takes arisaka6-5_clip
