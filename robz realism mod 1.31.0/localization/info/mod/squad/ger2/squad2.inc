@@ -14,8 +14,8 @@
 {"tankmans(ger2)" "Men 5 | Skill 4\n SMGs: MP 40 | Tools: Small shovel x5\n Builds: shovel scrape"}
 ; -- group soldier_4 --
 ; [new] card "at_rifles(ger2)" cost 104 lvl 1 | soldiers ost_at_rifle, ost_at_rifleassist | tags infantry all 44 45 inf_only | units/ger2/squads.set:43
-; carddesc v1 46f5ff16 2026-12-10
-{"at_rifles(ger2)" "Men 2 | Skill 5 (1 man 3)\n SMGs: MP 40 | AT: PzB 39, Hafthohlladung AT grenade x2\n Grenades: M24 grenade x2 | Smoke: 1\n Tools: Small shovel x2 | Builds: shovel scrape"}
+; carddesc v1 5aa07406 2026-12-11
+{"at_rifles(ger2)" "Men 2 | Skill 5\n SMGs: MP 40 | AT: PzB 39, Hafthohlladung AT grenade x2\n Grenades: M24 grenade x2 | Smoke: 1\n Tools: Small shovel x2 | Builds: shovel scrape"}
 ; -- group soldier_5 --
 ; [new] card "bazookers(ger2)" cost 78 lvl 1 | soldiers ost_panzerfaust x2 | tags infantry all 44 45 inf_only | units/ger2/squads.set:46
 ; carddesc v1 877ed744 2026-12-10

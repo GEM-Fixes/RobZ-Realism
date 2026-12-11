@@ -7,8 +7,8 @@
 {"royal_engineers_hero(eng)" "Brings: Dodge WC-56, 6 men\n Car, unarmoured | Riders 4\n Does: tows guns\n Men 6 | Skill 3\n Weapons: Sten Mk.II x6 | AT: Dynamite x12"}
 ; -- button hero, group h10 --
 ; [new] card "9th_division_squad_hero(eng)" cost 2 lvl 1 | soldiers eng_anzac_sl, eng_anzac_mg x2, eng_anzac_mg_assist x2, eng_anzac_smg x2, eng_anzac_rifle, eng_anzac_at_rifle, eng_anzac_rifle_grenadier, eng_anzac_smg_thompson x2 | tags all hero 44 45 | units/eng/vehicles_43-44.set:133
-; carddesc v1 f02dbaff 2026-12-10
-{"9th_division_squad_hero(eng)" "Men 12 | Skill 4 (leader 5, 2 men 3)\n Rifles: Lee-Enfield No.1 Mk.III* x5\n SMGs: Thompson M1A1 w/ 50-round drum x3, Owen Gun x2\n MGs: Bren x2\n Mortars: Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger\n AT: Boys .55 Mk.I, AT grenade N73 x14, AT mine x8\n Grenades: Mills bomb No.36 x32, Rifle grenade ~6\n Smoke: 18 | Tools: Small shovel x12, Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 b545f26f 2026-12-11
+{"9th_division_squad_hero(eng)" "Men 12 | Skill 4 (leader 5)\n Rifles: Lee-Enfield No.1 Mk.III* x5\n SMGs: Thompson M1A1 w/ 50-round drum x3, Owen Gun x2\n MGs: Bren x2\n Mortars: Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger\n AT: Boys .55 Mk.I, AT grenade N73 x14, AT mine x8\n Grenades: Mills bomb No.36 x32, Rifle grenade ~6\n Smoke: 18 | Tools: Small shovel x12, Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- button hero, group h2 --
 ; [new] card "universal_carrier_wasp_hero(eng)" cost 2 lvl 1 | soldiers vehicle_supporter x2, eng_saper1 | vehicles wasp | tags all hero 41 42 43 44 45 flamethrower | units/eng/vehicles_43-44.set:135
 ; carddesc v1 e36ff406 2026-12-10

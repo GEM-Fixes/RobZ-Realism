@@ -11,8 +11,8 @@
 {"goliath_hero(ger)" "Brings: 3 x SdKfz 303 'Goliath'\n Each: remote-controlled bomb, light armour | Crew 1\n Gun: Remote-controlled bomb\n Rounds: HE 1\n Notes: no turret"}
 ; -- button hero, group h22 --
 ; [new] card "volksgrenadier_sturm_platoon_hero(ger)" cost 3 lvl 1 | soldiers ger_volksgren_sl_stg x2, ger_volksgren_sl_smg, ger_volksgren_sl_asst x3, ger_volksgren_stg44 x5, ger_volksgren_pzfst2 x2, ger_volksgren_smg, ger_volksgren_sa x3, ger_volksgren_rifle x6, ger_volksgren_mg x2, ger_volksgren_mg_asst, ger_volksgren_mg_asst3, ger_volksgren_grenadier x3, volksgren_at, volksgren_at2 | tags infantry all hero 44 ...
-; carddesc v1 e430f6ce 2026-12-10
-{"volksgrenadier_sturm_platoon_hero(ger)" "Men 32 | Skill 2 (6 leaders 3, 2 men 5, 2 men 1)\n Rifles: G43 x4, Karabiner 98k x11, Karabiner 98k Gewehrgranatgerat x3\n SMGs: StG 44 x9, MP 40 x5 | MGs: MG 42 x2\n AT: Panzerfaust 60 ~3 (10 rockets), Panzerfaust 100 ~1, Panzerfaust 30 ~2, RPzB 54 'Panzerschreck', Gew.Pz.Gr.40 Gross ~15, Hafthohlladung AT grenade x2\n Grenades: M24 grenade ~37, M24x5 bundle grenade ~2, Gew.Spr.Gr. ~33\n Smoke: ~15 | Tools: Small shovel x32, MG barrel case x2\n Builds: shovel scrape"}
+; carddesc v1 52d02694 2026-12-11
+{"volksgrenadier_sturm_platoon_hero(ger)" "Men 32 | Skill 2 (6 leaders 3, 2 men 5)\n Rifles: G43 x4, Karabiner 98k x11, Karabiner 98k Gewehrgranatgerat x3\n SMGs: StG 44 x9, MP 40 x5 | MGs: MG 42 x2\n AT: Panzerfaust 60 ~3 (10 rockets), Panzerfaust 100 ~1, Panzerfaust 30 ~2, RPzB 54 'Panzerschreck', Gew.Pz.Gr.40 Gross ~15, Hafthohlladung AT grenade x2\n Grenades: M24 grenade ~37, M24x5 bundle grenade ~2, Gew.Spr.Gr. ~33\n Smoke: ~15 | Tools: Small shovel x32, MG barrel case x2\n Builds: shovel scrape"}
 ; -- button hero, group h2 --
 ; [new] card "marder_iii_ausf_m_hero(ger)" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles marder_3m | tags all hero 44 45 43 42 | units/ger/vehicles_44.set:162 | copy of marder_3m (with crew)
 ; carddesc v1 5f7ba122 2026-12-10

@@ -62,8 +62,17 @@
 	{breed}
 	{cw 0.67}
 )
-;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 12.45} {cp 0.67} {cw 0.67}}
-{"mp/axis_minor/axm_bul_at_rifle_assist" ("level_202" side(axis_minor))}
+; level_652: copy of "level_202" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_652"
+	{tags   "level_652 %side soldier"}
+	{cp     1.53}
+	{score  14.45}
+	{basic}
+	{breed}
+	{cw 1.53}
+)
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 14.45} {cp 1.53} {cw 1.53}}
+{"mp/axis_minor/axm_bul_at_rifle_assist" ("level_652" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_202 score 12.45 cp 0.67 cw 0.67)
 (define "level_203"
 	{tags   "level_203 %side soldier"}
 	{cp     0.42}
@@ -72,8 +81,17 @@
 	{breed}
 	{cw 0.42}
 )
-;{price {class "smg"} {tier "medium"} {item "orita"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.42} {cw 0.42}}
-{"mp/axis_minor/axm_rom_bazooker_assist" ("level_203" side(axis_minor))}
+; level_653: copy of "level_203" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_653"
+	{tags   "level_653 %side soldier"}
+	{cp     0.6}
+	{score  12.1}
+	{basic}
+	{breed}
+	{cw 0.6}
+)
+;{price {class "smg"} {tier "medium"} {item "orita"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 0.6} {cw 0.6}}
+{"mp/axis_minor/axm_rom_bazooker_assist" ("level_653" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_203 score 9.1 cp 0.42 cw 0.42)
 (define "level_204"
 	{tags   "level_204 %side soldier"}
 	{cp     0.46}
@@ -353,8 +371,17 @@
 	{breed}
 	{cw 0.42}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 7} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 7.1} {cp 0.42} {cw 0.42}}
-{"mp/ger/ger_volksgren_mg_asst" ("level_221" side(ger))}
+; level_654: copy of "level_221" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_654"
+	{tags   "level_654 %side soldier"}
+	{cp     0.42}
+	{score  8.1}
+	{basic}
+	{breed}
+	{cw 0.42}
+)
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.1} {cp 0.42} {cw 0.42}}
+{"mp/ger/ger_volksgren_mg_asst" ("level_654" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_221 score 7.1 cp 0.42 cw 0.42)
 
 
 (define "level_222"
@@ -378,8 +405,8 @@
 )
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 1.5} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.6} {cp 0.42} {cw 0.42}}
 {"mp/ger/ger_volksgren_rifle" ("level_223" side(ger))}
-;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 7} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 7.1} {cp 0.42} {cw 0.42}}
-{"mp/ger_ss/ss_kosaken_mg_asst" ("level_221" side(ger_ss))}
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.1} {cp 0.42} {cw 0.42}}
+{"mp/ger_ss/ss_kosaken_mg_asst" ("level_654" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_221 score 7.1 cp 0.42 cw 0.42)
 (define "level_224"
 	{tags   "level_224 %side soldier"}
 	{cp     0.42}
@@ -390,8 +417,17 @@
 )
 ;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.1} {cp 0.42} {cw 0.42}}
 {"mp/ger_ss/ss_kosaken_rifle" ("level_224" side(ger_ss))}
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 7} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 7.2} {cp 0.44} {cw 0.44}}
-{"mp/ger_ss/ss_ssvt_mg_asst" ("level_218" side(ger_ss))}
+; level_655: copy of "level_218" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_655"
+	{tags   "level_655 %side soldier"}
+	{cp     0.44}
+	{score  8.2}
+	{basic}
+	{breed}
+	{cw 0.44}
+)
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 8.2} {cp 0.44} {cw 0.44}}
+{"mp/ger_ss/ss_ssvt_mg_asst" ("level_655" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_218 score 7.2 cp 0.44 cw 0.44)
 (define "level_225"
 	{tags   "level_225 %side soldier"}
 	{cp     0.44}
@@ -402,8 +438,17 @@
 )
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 8.2} {cp 0.44} {cw 0.44}}
 {"mp/ger_ss/ss_ssvt_rifle" ("level_225" side(ger_ss))}
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 8.2} {cp 0.44} {cw 0.44}}
-{"mp/ger_ss/ss_ssvt_sl_asst" ("level_225" side(ger_ss))}
+; level_656: copy of "level_225" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_656"
+	{tags   "level_656 %side soldier"}
+	{cp     0.64}
+	{score  9.2}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 0.64} {cw 0.64}}
+{"mp/ger_ss/ss_ssvt_sl_asst" ("level_656" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_225 score 8.2 cp 0.44 cw 0.44)
 (define "level_226"
 	{tags   "level_226 %side soldier"}
 	{cp     0.41}
@@ -412,8 +457,17 @@
 	{breed}
 	{cw 0.41}
 )
-;{price {class "rifles"} {tier "low"} {item "type38rifle"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 8.05} {cp 0.41} {cw 0.41}}
-{"mp/jap/jap_mg3_asst" ("level_226" side(jap))}
+; level_657: copy of "level_226" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_657"
+	{tags   "level_657 %side soldier"}
+	{cp     0.61}
+	{score  9.05}
+	{basic}
+	{breed}
+	{cw 0.61}
+)
+;{price {class "rifles"} {tier "low"} {item "type38rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/jap/jap_mg3_asst" ("level_657" side(jap))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_226 score 8.05 cp 0.41 cw 0.41)
 (define "level_227"
 	{tags   "level_227 %side soldier"}
 	{cp     0.4}
@@ -786,10 +840,19 @@
 	{breed}
 	{cw 0.44}
 )
-;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 0.44} {cw 0.44}}
-{"mp/rus/rus_at_rifleassist" ("level_246" side(rus))}
-;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 0.44} {cw 0.44}}
-{"mp/rus/rus_bazookerassist" ("level_246" side(rus))}
+; level_658: copy of "level_246" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_658"
+	{tags   "level_658 %side soldier"}
+	{cp     0.62}
+	{score  12.2}
+	{basic}
+	{breed}
+	{cw 0.62}
+)
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 12.2} {cp 0.62} {cw 0.62}}
+{"mp/rus/rus_at_rifleassist" ("level_658" side(rus))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_246 score 9.2 cp 0.44 cw 0.44)
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 12.2} {cp 0.62} {cw 0.62}}
+{"mp/rus/rus_bazookerassist" ("level_658" side(rus))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_246 score 9.2 cp 0.44 cw 0.44)
 ;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 0.44} {cw 0.44}}
 {"mp/rus/rus_flamerassist" ("level_246" side(rus))}
 (define "level_247"
@@ -911,8 +974,17 @@
 	{breed}
 	{cw 0.41}
 )
-;{price {class "at_rifles"} {tier "medium"} {item "ptrd"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 35} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 35.05} {cp 0.41} {cw 0.41}}
-{"mp/rus/rus_at_rifle" ("level_255" side(rus))}
+; level_695: copy of "level_255" at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "level_695"
+	{tags   "level_695 %side soldier"}
+	{cp     0.59}
+	{score  30.05}
+	{basic}
+	{breed}
+	{cw 0.59}
+)
+;{price {class "at_rifles"} {tier "medium"} {item "ptrd"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 30} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 30.05} {cp 0.59} {cw 0.59}}
+{"mp/rus/rus_at_rifle" ("level_695" side(rus))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_255 score 20.05 cp 0.41 cw 0.41)
 ; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was new roster key, level as rus_at_rifle; price line not made [I]
 (define "level_256"
 	{tags   "level_256 %side soldier"}
@@ -922,7 +994,16 @@
 	{breed}
 	{cw 0.59}
 )
-{"mp/rus/rus_at_rifle_ptrs" ("level_256" side(rus))}
+; level_696: copy of "level_256" at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "level_696"
+	{tags   "level_696 %side soldier"}
+	{cp     1.45}
+	{score  52.55}
+	{basic}
+	{breed}
+	{cw 1.45}
+)
+{"mp/rus/rus_at_rifle_ptrs" ("level_696" side(rus))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_256 score 45.05 cp 0.59 cw 0.59)
 ; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": new roster key, level as rus_at_rifle; price line not made (price worker)
 (define "level_257"
 	{tags   "level_257 %side soldier"}
@@ -932,7 +1013,16 @@
 	{breed}
 	{cw 0.59}
 )
-{"mp/rus/rus_at_rifle_vet3" ("level_257" side(rus))}
+; level_697: copy of "level_257" at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "level_697"
+	{tags   "level_697 %side soldier"}
+	{cp     1.45}
+	{score  37.55}
+	{basic}
+	{breed}
+	{cw 1.45}
+)
+{"mp/rus/rus_at_rifle_vet3" ("level_697" side(rus))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_257 score 30.05 cp 0.59 cw 0.59)
 (define "level_27_v2"
 	{tags   "level_27 %side soldier"}
 	{cp     0.58}
@@ -1085,8 +1175,17 @@
 	{breed}
 	{cw 0.4}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {mp 8} {cp 0.4} {cw 0.4}}
-{"mp/axis_minor/axm_bul_mgun_assist" ("level_264" side(axis_minor))}
+; level_659: copy of "level_264" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_659"
+	{tags   "level_659 %side soldier"}
+	{cp     0.6}
+	{score  9}
+	{basic}
+	{breed}
+	{cw 0.6}
+)
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0.6} {cw 0.6}}
+{"mp/axis_minor/axm_bul_mgun_assist" ("level_659" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_264 score 8 cp 0.4 cw 0.4)
 (define "level_265"
 	{tags   "level_265 %side soldier"}
 	{cp     0.62}
@@ -1117,8 +1216,17 @@
 	{breed}
 	{cw 0.46}
 )
-;{price {class "rifles"} {tier "low"} {item "zb_24rifle"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 8.3} {cp 0.46} {cw 0.46}}
-{"mp/axis_minor/axm_rom_mgunassist" ("level_267" side(axis_minor))}
+; level_660: copy of "level_267" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_660"
+	{tags   "level_660 %side soldier"}
+	{cp     0.66}
+	{score  9.3}
+	{basic}
+	{breed}
+	{cw 0.66}
+)
+;{price {class "rifles"} {tier "low"} {item "zb_24rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 9.3} {cp 0.66} {cw 0.66}}
+{"mp/axis_minor/axm_rom_mgunassist" ("level_660" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_267 score 8.3 cp 0.46 cw 0.46)
 (define "level_268"
 	{tags   "level_268 %side soldier"}
 	{cp     0.66}
@@ -1179,8 +1287,8 @@
 {"mp/jap/jap_rifle2b" ("level_241" side(jap))}
 ;{price {class "rifles"} {tier "low"} {item "type38rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
 {"mp/jap/jap_rifleb" ("level_241" side(jap))}
-;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 8.05} {cp 0.41} {cw 0.41}}
-{"mp/rus/rus_mgun_asst" ("level_226" side(rus))}
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/rus/rus_mgun_asst" ("level_241" side(rus))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_226 score 8.05 cp 0.41 cw 0.41)
 (define "level_273"
 	{tags   "level_273 %side soldier"}
 	{cp     0.61}
@@ -1254,14 +1362,14 @@
 
 
 
-;{price {class "rifles"} {tier "low"} {item "type99rifle"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 8.05} {cp 0.41} {cw 0.41}}
-{"mp/jap/mgun_ammo" ("level_226" side(jap))}
-;{price {class "rifles"} {tier "low"} {item "type99rifle"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 8.05} {cp 0.41} {cw 0.41}}
-{"mp/jap/mgun_asst" ("level_226" side(jap))}
-;{price {class "rifles"} {tier "low"} {item "type38rifle"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 8.05} {cp 0.41} {cw 0.41}}
-{"mp/jap/mgun2_ammo" ("level_226" side(jap))}
-;{price {class "rifles"} {tier "low"} {item "type38rifle"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 8.05} {cp 0.41} {cw 0.41}}
-{"mp/jap/mgun2_asst" ("level_226" side(jap))}
+;{price {class "rifles"} {tier "low"} {item "type99rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/jap/mgun_ammo" ("level_241" side(jap))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_226 score 8.05 cp 0.41 cw 0.41)
+;{price {class "rifles"} {tier "low"} {item "type99rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/jap/mgun_asst" ("level_241" side(jap))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_226 score 8.05 cp 0.41 cw 0.41)
+;{price {class "rifles"} {tier "low"} {item "type38rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/jap/mgun2_ammo" ("level_241" side(jap))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_226 score 8.05 cp 0.41 cw 0.41)
+;{price {class "rifles"} {tier "low"} {item "type38rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/jap/mgun2_asst" ("level_241" side(jap))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_226 score 8.05 cp 0.41 cw 0.41)
 (define "level_279"
 	{tags   "level_279 %side soldier"}
 	{cp     0.6}
@@ -1315,8 +1423,17 @@
 	{breed}
 	{cw 0.41}
 )
-;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.41} {cw 0.41}}
-{"mp/eng/eng_mg_assist_canada" ("level_282" side(eng))}
+; level_661: copy of "level_282" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_661"
+	{tags   "level_661 %side soldier"}
+	{cp     0.61}
+	{score  11.05}
+	{basic}
+	{breed}
+	{cw 0.61}
+)
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.61} {cw 0.61}}
+{"mp/eng/eng_mg_assist_canada" ("level_661" side(eng))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_282 score 10.05 cp 0.41 cw 0.41)
 (define "level_283"
 	{tags   "level_283 %side soldier"}
 	{cp     0.61}
@@ -1347,8 +1464,17 @@
 )
 ;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 18} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 18.4} {cp 1.81} {cw 1.81}}
 {"mp/eng/eng_squadleader_scot" ("level_285" side(eng))}
-;{price {class "rifles"} {tier "high"} {item "garand"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0.4} {cw 0.4}}
-{"mp/usa/usa_mgun2_asst" ("level_238" side(usa))}
+; level_662: copy of "level_238" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_662"
+	{tags   "level_662 %side soldier"}
+	{cp     0.68}
+	{score  13}
+	{basic}
+	{breed}
+	{cw 0.68}
+)
+;{price {class "rifles"} {tier "high"} {item "garand"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {mp 13} {cp 0.68} {cw 0.68}}
+{"mp/usa/usa_mgun2_asst" ("level_662" side(usa))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_238 score 11.5 cp 0.4 cw 0.4)
 (define "level_286"
 	{tags   "level_286 %side soldier"}
 	{cp     0.68}
@@ -1704,8 +1830,17 @@
 {"mp/rus/rus_tank_rider_pzf60" ("level_311" side(rus))}
 ;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 12.21} {cp 1.01} {cw 1.01}}
 {"mp/rus/rus_shock_smg2" ("level_310" side(rus))}
-;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 2} {vet_start 3} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 12.3} {cp 1.03} {cw 1.03}}
-{"mp/rus_guard/guard_at_rifleassist" ("level_308" side(rus_guard))}
+; level_663: copy of "level_308" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_663"
+	{tags   "level_663 %side soldier"}
+	{cp     1.5}
+	{score  14.3}
+	{basic}
+	{breed}
+	{cw 1.5}
+)
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 3} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 14.3} {cp 1.5} {cw 1.5}}
+{"mp/rus_guard/guard_at_rifleassist" ("level_663" side(rus_guard))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_308 score 12.3 cp 1.03 cw 1.03)
 (define "level_312"
 	{tags   "level_312 %side soldier"}
 	{cp     1.01}
@@ -1735,8 +1870,17 @@
 	{breed}
 	{cw 0.48}
 )
-;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 24} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 24.25} {cp 0.45} {cw 0.45}}
-{"mp/axis_minor/axm_fin_at_rifle" ("level_313" side(axis_minor))}
+; level_698: copy of "level_313" at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "level_698"
+	{tags   "level_698 %side soldier"}
+	{cp     0.66}
+	{score  20.4}
+	{basic}
+	{breed}
+	{cw 0.66}
+)
+;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 20} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 20.4} {cp 0.66} {cw 0.66}}
+{"mp/axis_minor/axm_fin_at_rifle" ("level_698" side(axis_minor))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_313 score 14.4 cp 0.48 cw 0.48)
 (define "level_314"
 	{tags   "level_314 %side soldier"}
 	{cp     1.48}
@@ -1766,8 +1910,17 @@
 	{breed}
 	{cw 0.48}
 )
-;{price {class "smg"} {tier "high"} {item "suomi_m31"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 10.25} {cp 0.45} {cw 0.45}}
-{"mp/axis_minor/axm_fin_at_rifleassist" ("level_315" side(axis_minor))}
+; level_664: copy of "level_315" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_664"
+	{tags   "level_664 %side soldier"}
+	{cp     0.66}
+	{score  13.4}
+	{basic}
+	{breed}
+	{cw 0.66}
+)
+;{price {class "smg"} {tier "high"} {item "suomi_m31"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 13.4} {cp 0.66} {cw 0.66}}
+{"mp/axis_minor/axm_fin_at_rifleassist" ("level_664" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_315 score 10.4 cp 0.48 cw 0.48)
 (define "level_316"
 	{tags   "level_316 %side soldier"}
 	{cp     0.99}
@@ -1796,8 +1949,17 @@
 	{breed}
 	{cw 0.65}
 )
-;{price {class "rifles"} {tier "low"} {item "feg_35m"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 9.25} {cp 0.65} {cw 0.65}}
-{"mp/axis_minor/axm_hun_assualt_mgun_assist" ("level_318" side(axis_minor))}
+; level_665: copy of "level_318" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_665"
+	{tags   "level_665 %side soldier"}
+	{cp     1.02}
+	{score  9.25}
+	{basic}
+	{breed}
+	{cw 1.02}
+)
+;{price {class "rifles"} {tier "low"} {item "feg_35m"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 9.25} {cp 1.02} {cw 1.02}}
+{"mp/axis_minor/axm_hun_assualt_mgun_assist" ("level_665" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_318 score 9.25 cp 0.65 cw 0.65)
 (define "level_319"
 	{tags   "level_319 %side soldier"}
 	{cp     1.05}
@@ -1809,8 +1971,17 @@
 ;{price {class "rifles"} {tier "low"} {item "feg_43m"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 9.4} {cp 1.05} {cw 1.05}}
 {"mp/axis_minor/axm_hun_assualt_rifle" ("level_319" side(axis_minor))}
 
-;{price {class "rifles"} {tier "low"} {item "m9138_carcano"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.62} {cw 0.62}}
-{"mp/axis_minor/axm_ita_alpini_mgun_assist" ("level_265" side(axis_minor))}
+; level_666: copy of "level_265" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_666"
+	{tags   "level_666 %side soldier"}
+	{cp     0.99}
+	{score  9.1}
+	{basic}
+	{breed}
+	{cw 0.99}
+)
+;{price {class "rifles"} {tier "low"} {item "m9138_carcano"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.99} {cw 0.99}}
+{"mp/axis_minor/axm_ita_alpini_mgun_assist" ("level_666" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_265 score 9.1 cp 0.62 cw 0.62)
 (define "level_320"
 	{tags   "level_320 %side soldier"}
 	{cp     0.99}
@@ -1825,8 +1996,8 @@
 {"mp/axis_minor/axm_ita_alpini_rifle2" ("level_320" side(axis_minor))}
 
 
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0.6} {cw 0.6}}
-{"mp/ger/ger_grenadier_mg_asst" ("level_269" side(ger))}
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0.97} {cw 0.97}}
+{"mp/ger/ger_grenadier_mg_asst" ("level_281" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_269 score 9 cp 0.6 cw 0.6)
 (define "level_321"
 	{tags   "level_321 %side soldier"}
 	{cp     1.39}
@@ -1914,10 +2085,19 @@
 	{breed}
 	{cw 0.65}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 8} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 17.25} {cp 0.65} {cw 0.65}}
-{"mp/ger_ss/ss_sturmpio_mg_asst" ("level_328" side(ger_ss))}
-;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.62} {cw 0.62}}
-{"mp/rus/rus_marine_mgassist" ("level_265" side(rus))}
+; level_667: copy of "level_328" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_667"
+	{tags   "level_667 %side soldier"}
+	{cp     1.02}
+	{score  11.75}
+	{basic}
+	{breed}
+	{cw 1.02}
+)
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 2.5} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 11.75} {cp 1.02} {cw 1.02}}
+{"mp/ger_ss/ss_sturmpio_mg_asst" ("level_667" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_328 score 11.75 cp 0.65 cw 0.65)
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.99} {cw 0.99}}
+{"mp/rus/rus_marine_mgassist" ("level_320" side(rus))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_265 score 9.1 cp 0.62 cw 0.62)
 (define "level_329"
 	{tags   "level_329 %side soldier"}
 	{cp     1}
@@ -1928,8 +2108,8 @@
 )
 ;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 9.15} {cp 1} {cw 1}}
 {"mp/rus/rus_marine_rifle" ("level_329" side(rus))}
-;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.62} {cw 0.62}}
-{"mp/rus/rus_shock_mg_asst" ("level_265" side(rus))}
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.99} {cw 0.99}}
+{"mp/rus/rus_shock_mg_asst" ("level_320" side(rus))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_265 score 9.1 cp 0.62 cw 0.62)
 (define "level_330"
 	{tags   "level_330 %side soldier"}
 	{cp     1.38}
@@ -1965,8 +2145,8 @@
 	{breed}
 	{cw 0.97}
 )
-;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 12.45} {cp 0.67} {cw 0.67}}
-{"mp/ger/ger_at_rifleassist" ("level_202" side(ger))}
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 14.45} {cp 1.53} {cw 1.53}}
+{"mp/ger/ger_at_rifleassist" ("level_652" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_202 score 12.45 cp 0.67 cw 0.67)
 (define "level_332"
 	{tags   "level_332 %side soldier"}
 	{cp     0.64}
@@ -1975,8 +2155,8 @@
 	{breed}
 	{cw 0.64}
 )
-;{price {class "smg"} {tier "low"} {item "sten_mk2"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 11.25} {cp 0.63} {cw 0.63}}
-{"mp/eng/eng_at_rifle_assist" ("level_332" side(eng))}
+;{price {class "smg"} {tier "low"} {item "sten_mk2"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 11.3} {cp 1.03} {cw 1.03}}
+{"mp/eng/eng_at_rifle_assist" ("level_633" side(eng))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_332 score 11.3 cp 0.64 cw 0.64)
 ;{price {class "smg"} {tier "low"} {item "sten_mk2"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 11.25} {cp 0.63} {cw 0.63}}
 {"mp/eng/eng_bazooker_assist" ("level_332" side(eng))}
 ;{price {class "smg"} {tier "low"} {item "sten_mk2"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 11.25} {cp 0.63} {cw 0.63}}
@@ -2031,8 +2211,17 @@
 	{breed}
 	{cw 0.43}
 )
-;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 24} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 24.1} {cp 0.42} {cw 0.42}}
-{"mp/eng/eng_at_rifle" ("level_334" side(eng))}
+; level_699: copy of "level_334" at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "level_699"
+	{tags   "level_699 %side soldier"}
+	{cp     1}
+	{score  23.15}
+	{basic}
+	{breed}
+	{cw 1}
+)
+;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 23} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 23.15} {cp 1} {cw 1}}
+{"mp/eng/eng_at_rifle" ("level_699" side(eng))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_334 score 14.15 cp 0.43 cw 0.43)
 (define "level_335"
 	{tags   "level_335 %side soldier"}
 	{cp     0.45}
@@ -2041,8 +2230,17 @@
 	{breed}
 	{cw 0.45}
 )
-;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 24} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 24.2} {cp 0.44} {cw 0.44}}
-{"mp/eng/eng_anzac_at_rifle" ("level_335" side(eng))}
+; level_700: copy of "level_335" at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "level_700"
+	{tags   "level_700 %side soldier"}
+	{cp     1.02}
+	{score  23.25}
+	{basic}
+	{breed}
+	{cw 1.02}
+)
+;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 23} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 23.25} {cp 1.02} {cw 1.02}}
+{"mp/eng/eng_anzac_at_rifle" ("level_700" side(eng))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_335 score 14.25 cp 0.45 cw 0.45)
 (define "level_44"
 	{tags   "level_44 %side soldier"}
 	{cp     0.97}
@@ -2111,8 +2309,17 @@
 )
 ;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 15.4} {cp 1.42} {cw 1.42}}
 {"mp/eng/eng_pioneer_sl" ("level_341" side(eng))}
-;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 13.05} {cp 0.61} {cw 0.61}}
-{"mp/eng/eng_mgun_asst" ("level_283" side(eng))}
+; level_668: copy of "level_283" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_668"
+	{tags   "level_668 %side soldier"}
+	{cp     0.98}
+	{score  11.05}
+	{basic}
+	{breed}
+	{cw 0.98}
+)
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.98} {cw 0.98}}
+{"mp/eng/eng_mgun_asst" ("level_668" side(eng))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_283 score 11.05 cp 0.61 cw 0.61)
 (define "level_342"
 	{tags   "level_342 %side soldier"}
 	{cp     1.01}
@@ -2443,8 +2650,8 @@
 	{breed}
 	{cw 1.34}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0.6} {cw 0.6}}
-{"mp/ger/ger_fusilier_mg_asst" ("level_269" side(ger))}
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {mp 10} {cp 1.34} {cw 1.34}}
+{"mp/ger/ger_fusilier_mg_asst" ("level_55" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_269 score 9 cp 0.6 cw 0.6)
 (define "level_361"
 	{tags   "level_361 %side soldier"}
 	{cp     1.59}
@@ -2465,8 +2672,8 @@
 )
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 10} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 20.23} {cp 1.39} {cw 1.39}}
 {"mp/ger/ger_jager_pzfst" ("level_362" side(ger))}
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0.6} {cw 0.6}}
-{"mp/ger/ger_jager_mg_asst" ("level_269" side(ger))}
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {mp 10} {cp 1.34} {cw 1.34}}
+{"mp/ger/ger_jager_mg_asst" ("level_55" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_269 score 9 cp 0.6 cw 0.6)
 
 (define "level_363"
 	{tags   "level_363 %side soldier"}
@@ -2486,8 +2693,8 @@
 	{breed}
 	{cw 0.64}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 0.64} {cw 0.64}}
-{"mp/ger_ss/ss_gebirgs_mg_asst" ("level_364" side(ger_ss))}
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 10.2} {cp 1.38} {cw 1.38}}
+{"mp/ger_ss/ss_gebirgs_mg_asst" ("level_277" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_364 score 9.2 cp 0.64 cw 0.64)
 (define "level_365"
 	{tags   "level_365 %side soldier"}
 	{cp     1.38}
@@ -2500,8 +2707,8 @@
 {"mp/ger_ss/ss_gebirgs_pzfst" ("level_365" side(ger_ss))}
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 10.2} {cp 1.38} {cw 1.38}}
 {"mp/ger_ss/ss_gebirgs_rifle" ("level_277" side(ger_ss))}
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 0.64} {cw 0.64}}
-{"mp/ger_ss/ss_grenadier_mg_asst" ("level_364" side(ger_ss))}
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 10.2} {cp 1.38} {cw 1.38}}
+{"mp/ger_ss/ss_grenadier_mg_asst" ("level_277" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_364 score 9.2 cp 0.64 cw 0.64)
 (define "level_366"
 	{tags   "level_366 %side soldier"}
 	{cp     1.38}
@@ -2514,8 +2721,8 @@
 {"mp/ger_ss/ss_grenadier_pzfst" ("level_366" side(ger_ss))}
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 10.21} {cp 1.38} {cw 1.38}}
 {"mp/ger_ss/ss_grenadier_rifle" ("level_330" side(ger_ss))}
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 1.01} {cw 1.01}}
-{"mp/ger_ss/ss_pzgren_mg_asst" ("level_364" side(ger_ss))}
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 10.2} {cp 1.38} {cw 1.38}}
+{"mp/ger_ss/ss_pzgren_mg_asst" ("level_277" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_364 score 9.2 cp 0.64 cw 0.64)
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 6} {weapon 11} {addon 10} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 21.2} {cp 1.77} {cw 1.77}}
 {"mp/ger_ss/ss_pzgren_pzfst" ("level_365" side(ger_ss))}
 (define "level_367"
@@ -2870,8 +3077,8 @@
 )
 ;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 14.4} {cp 1.52} {cw 1.52}}
 {"mp/ger/ger_squadleader_mp40" ("level_389" side(ger))}
-;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 12.45} {cp 0.67} {cw 0.67}}
-{"mp/ger_ss/ss_at_rifleassist" ("level_202" side(ger_ss))}
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 14.45} {cp 1.53} {cw 1.53}}
+{"mp/ger_ss/ss_at_rifleassist" ("level_652" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_202 score 12.45 cp 0.67 cw 0.67)
 ;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 12.35} {cp 1.04} {cw 1.04}}
 {"mp/ger_ss/ss_flamerassist" ("level_307" side(ger_ss))}
 (define "level_390"
@@ -2897,10 +3104,19 @@
 )
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 11.4} {cp 1.81} {cw 1.81}}
 {"mp/ger_ss/ss_panzershreckassist" ("level_391" side(ger_ss))}
-;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 12.2} {cp 0.62} {cw 0.62}}
-{"mp/ger_ss/ss_sturmgren_mg_asst" ("level_252" side(ger_ss))}
-;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 12.45} {cp 0.67} {cw 0.67}}
-{"mp/ger2/ost_at_rifleassist" ("level_202" side(ger2))}
+; level_669: copy of "level_252" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_669"
+	{tags   "level_669 %side soldier"}
+	{cp     1.48}
+	{score  14.2}
+	{basic}
+	{breed}
+	{cw 1.48}
+)
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 14.2} {cp 1.48} {cw 1.48}}
+{"mp/ger_ss/ss_sturmgren_mg_asst" ("level_669" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_252 score 12.2 cp 0.62 cw 0.62)
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 14.45} {cp 1.53} {cw 1.53}}
+{"mp/ger2/ost_at_rifleassist" ("level_652" side(ger2))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_202 score 12.45 cp 0.67 cw 0.67)
 ;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 12.35} {cp 1.04} {cw 1.04}}
 {"mp/ger2/ost_flamerassist" ("level_307" side(ger2))}
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 10.45} {cp 1.43} {cw 1.43}}
@@ -3128,10 +3344,10 @@
 )
 ;{price {class "smg"} {tier "low"} {item "type100_44"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 12.35} {cp 1.51} {cw 1.51}}
 {"mp/jap/jap_kanoeshidan_type100_44" ("level_642" side(jap))} ; 2026-12-11 base game item now counted in the price run (old value level_406 score 12.25 cp 1.49 cw 1.49)
-;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 2} {vet_start 3} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 12.3} {cp 1.03} {cw 1.03}}
-{"mp/rus_guard/guard_bazookerassist" ("level_308" side(rus_guard))}
-;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 2} {vet_start 3} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 12.3} {cp 1.03} {cw 1.03}}
-{"mp/rus_guard/guard_piatassist" ("level_308" side(rus_guard))}
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 3} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 14.3} {cp 1.5} {cw 1.5}}
+{"mp/rus_guard/guard_bazookerassist" ("level_663" side(rus_guard))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_308 score 12.3 cp 1.03 cw 1.03)
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 3} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 14.3} {cp 1.5} {cw 1.5}}
+{"mp/rus_guard/guard_piatassist" ("level_663" side(rus_guard))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_308 score 12.3 cp 1.03 cw 1.03)
 (define "level_64"
 	{tags   "level_64 %side soldier"}
 	{cp     1.44}
@@ -3194,8 +3410,17 @@
 	{breed}
 	{cw 0.61}
 )
-;{price {class "at_rifles"} {tier "high"} {item "ptrs"} {skill 1} {vet_start 3} {skill_eff 3} {weapon 55} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 55.15} {cp 0.61} {cw 0.61}}
-{"mp/rus_guard/guard_at_rifle" ("level_408" side(rus_guard))}
+; level_701: copy of "level_408" at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "level_701"
+	{tags   "level_701 %side soldier"}
+	{cp     1.47}
+	{score  52.65}
+	{basic}
+	{breed}
+	{cw 1.47}
+)
+;{price {class "at_rifles"} {tier "high"} {item "ptrs"} {skill 3} {vet_start 3} {skill_eff 5} {weapon 52.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 52.65} {cp 1.47} {cw 1.47}}
+{"mp/rus_guard/guard_at_rifle" ("level_701" side(rus_guard))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_408 score 45.15 cp 0.61 cw 0.61)
 (define "level_68"
 	{tags   "level_68 %side soldier"}
 	{cp     1.54}
@@ -3216,16 +3441,25 @@
 	{breed}
 	{cw 1.4}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.275} {throwable_cp 0.055} {mp 10.28} {cp 1.4} {cw 1.4}}
-{"mp/ger/ger_fusilier_sl_asst" ("level_409" side(ger))}
+; level_670: copy of "level_409" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_670"
+	{tags   "level_670 %side soldier"}
+	{cp     1.79}
+	{score  11.28}
+	{basic}
+	{breed}
+	{cw 1.79}
+)
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.275} {throwable_cp 0.055} {mp 11.28} {cp 1.79} {cw 1.79}}
+{"mp/ger/ger_fusilier_sl_asst" ("level_670" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_409 score 10.28 cp 1.4 cw 1.4)
 ;{price {class "rifles"} {tier "high"} {item "g43"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 15.23} {cp 1.59} {cw 1.59}}
 {"mp/ger/ger_jager_sa" ("level_401" side(ger))}
 ;{price {class "rifles"} {tier "high"} {item "g43"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 15.23} {cp 1.59} {cw 1.59}}
 {"mp/ger/ger_pzgren_g43" ("level_401" side(ger))}
 ;{price {class "rifles"} {tier "high"} {item "g43"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 15.23} {cp 1.59} {cw 1.59}}
 {"mp/ger/ger_pzgren_g43_2" ("level_401" side(ger))}
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0.6} {cw 0.6}}
-{"mp/ger/ger_pzgren_mg34assist" ("level_269" side(ger))}
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {mp 10} {cp 1.34} {cw 1.34}}
+{"mp/ger/ger_pzgren_mg34assist" ("level_55" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_269 score 9 cp 0.6 cw 0.6)
 (define "level_410"
 	{tags   "level_410 %side soldier"}
 	{cp     1.01}
@@ -3277,8 +3511,8 @@
 )
 ;{price {class "rifles"} {tier "high"} {item "svt40"} {skill 3} {vet_start 3} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1625} {throwable_cp 0.0325} {mp 15.16} {cp 1.57} {cw 1.57}}
 {"mp/rus_guard/guard_sa" ("level_414" side(rus_guard))}
-;{price {class "rifles"} {tier "high"} {item "garand"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 13.1} {cp 0.7} {cw 0.7}}
-{"mp/usa/usa_82ndairborne_barassist" ("level_295" side(usa))}
+;{price {class "rifles"} {tier "high"} {item "garand"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 14.6} {cp 1.56} {cw 1.56}}
+{"mp/usa/usa_82ndairborne_barassist" ("level_387" side(usa))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_295 score 13.1 cp 0.7 cw 0.7)
 (define "level_415"
 	{tags   "level_415 %side soldier"}
 	{cp     1.63}
@@ -3297,8 +3531,8 @@
 	{breed}
 	{cw 0.7}
 )
-;{price {class "carbines"} {tier "low"} {item "m1a1_carbine"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 0.7} {cw 0.7}}
-{"mp/usa/usa_82ndairborne_mgassist" ("level_416" side(usa))}
+;{price {class "carbines"} {tier "low"} {item "m1a1_carbine"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 16.1} {cp 1.56} {cw 1.56}}
+{"mp/usa/usa_82ndairborne_mgassist" ("level_371" side(usa))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_416 score 12.1 cp 0.7 cw 0.7)
 (define "level_417"
 	{tags   "level_417 %side soldier"}
 	{cp     1.63}
@@ -3554,8 +3788,17 @@
 	{breed}
 	{cw 1.5}
 )
-;{price {class "rifles"} {tier "low"} {item "mosin_fin"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.65} {throwable_cp 0.13} {mp 10.65} {cp 1.47} {cw 1.47}}
-{"mp/axis_minor/axm_fin_kaukopartio_mgun_assist" ("level_432" side(axis_minor))}
+; level_671: copy of "level_432" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_671"
+	{tags   "level_671 %side soldier"}
+	{cp     1.89}
+	{score  11.8}
+	{basic}
+	{breed}
+	{cw 1.89}
+)
+;{price {class "rifles"} {tier "low"} {item "mosin_fin"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.8} {throwable_cp 0.16} {mp 11.8} {cp 1.89} {cw 1.89}}
+{"mp/axis_minor/axm_fin_kaukopartio_mgun_assist" ("level_671" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_432 score 10.8 cp 1.5 cw 1.5)
 (define "level_433"
 	{tags   "level_433 %side soldier"}
 	{cp     2.16}
@@ -3566,8 +3809,17 @@
 )
 ;{price {class "rifles"} {tier "low"} {item "mosin_fin"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.65} {throwable_cp 0.13} {mp 11.65} {cp 1.86} {cw 1.86}}
 {"mp/axis_minor/axm_fin_kaukopartio_rifle" ("level_433" side(axis_minor))}
-;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 3} {vet_start 2} {skill_eff 4} {weapon 14} {addon 0} {kit 0} {extras 0} {mp 14} {cp 1.54} {cw 1.54}}
-{"mp/ger2/ost_jager_mg_asst" ("level_367" side(ger2))}
+; level_672: copy of "level_367" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_672"
+	{tags   "level_672 %side soldier"}
+	{cp     2}
+	{score  12}
+	{basic}
+	{breed}
+	{cw 2}
+)
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 5} {vet_start 2} {skill_eff 6} {weapon 12} {addon 0} {kit 0} {extras 0} {mp 12} {cp 2} {cw 2}}
+{"mp/ger2/ost_jager_mg_asst" ("level_672" side(ger2))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_367 score 11 cp 1.54 cw 1.54)
 (define "level_434"
 	{tags   "level_434 %side soldier"}
 	{cp     2.05}
@@ -3602,10 +3854,28 @@
 )
 ;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 11.15} {cp 1.76} {cw 1.76}}
 {"mp/rus/rus_bsf_marine" ("level_435" side(rus))}
-;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 10.1} {cp 1.36} {cw 1.36}}
-{"mp/rus/rus_bsf_marine_mg_asst" ("level_374" side(rus))}
-;{price {class "rifles"} {tier "vet"} {item "mosin_vet"} {skill 3} {vet_start 3} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 14.1} {cp 1.56} {cw 1.56}}
-{"mp/rus_guard/guards_shock_mg_asst" ("level_369" side(rus_guard))}
+; level_673: copy of "level_374" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_673"
+	{tags   "level_673 %side soldier"}
+	{cp     1.75}
+	{score  11.1}
+	{basic}
+	{breed}
+	{cw 1.75}
+)
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 11.1} {cp 1.75} {cw 1.75}}
+{"mp/rus/rus_bsf_marine_mg_asst" ("level_673" side(rus))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_374 score 10.1 cp 1.36 cw 1.36)
+; level_674: copy of "level_369" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_674"
+	{tags   "level_674 %side soldier"}
+	{cp     2.02}
+	{score  12.1}
+	{basic}
+	{breed}
+	{cw 2.02}
+)
+;{price {class "rifles"} {tier "vet"} {item "mosin_vet"} {skill 4} {vet_start 3} {skill_eff 6} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 2.02} {cw 2.02}}
+{"mp/rus_guard/guards_shock_mg_asst" ("level_674" side(rus_guard))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_369 score 11.1 cp 1.56 cw 1.56)
 (define "level_436"
 	{tags   "level_436 %side soldier"}
 	{cp     2.04}
@@ -3636,8 +3906,17 @@
 	{breed}
 	{cw 1.61}
 )
-;{price {class "rifles"} {tier "vet"} {item "em3_vet"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.275} {throwable_cp 0.055} {mp 14.28} {cp 1.6} {cw 1.6}}
-{"mp/eng/eng_commando_bren_assist" ("level_437" side(eng))}
+; level_675: copy of "level_437" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_675"
+	{tags   "level_675 %side soldier"}
+	{cp     2.07}
+	{score  12.33}
+	{basic}
+	{breed}
+	{cw 2.07}
+)
+;{price {class "rifles"} {tier "vet"} {item "em3_vet"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.325} {throwable_cp 0.065} {mp 12.33} {cp 2.07} {cw 2.07}}
+{"mp/eng/eng_commando_bren_assist" ("level_675" side(eng))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_437 score 11.33 cp 1.61 cw 1.61)
 (define "level_438"
 	{tags   "level_438 %side soldier"}
 	{cp     2.07}
@@ -3979,8 +4258,17 @@
 	{breed}
 	{cw 1.93}
 )
-;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 24} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 24.15} {cp 0.43} {cw 0.43}}
-{"mp/usa/usa_paramarine_boys" ("level_334" side(usa))}
+; level_702: copy of "level_334" at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "level_702"
+	{tags   "level_702 %side soldier"}
+	{cp     1.96}
+	{score  28.15}
+	{basic}
+	{breed}
+	{cw 1.96}
+)
+;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 28} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 28.15} {cp 1.96} {cw 1.96}}
+{"mp/usa/usa_paramarine_boys" ("level_702" side(usa))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_334 score 14.15 cp 0.43 cw 0.43)
 (define "level_88"
 	{tags   "level_88 %side soldier"}
 	{cp     2.0}
@@ -4135,8 +4423,8 @@
 {"mp/usa/usa_ranger_carbine" ("level_471" side(usa))}
 ;{price {class "rifles"} {tier "high"} {item "garand"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 18} {addon 0} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 18.23} {cp 2.05} {cw 2.05}}
 {"mp/usa/usa_ranger_garand" ("level_467" side(usa))}
-;{price {class "rifles"} {tier "high"} {item "garand"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 15.2} {cp 1.58} {cw 1.58}}
-{"mp/usa/usa_ranger_mgassist" ("level_373" side(usa))}
+;{price {class "rifles"} {tier "high"} {item "garand"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 16.2} {cp 2.04} {cw 2.04}}
+{"mp/usa/usa_ranger_mgassist" ("level_466" side(usa))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_373 score 14.7 cp 1.58 cw 1.58)
 (define "level_472"
 	{tags   "level_472 %side soldier"}
 	{cp     2.05}
@@ -4362,8 +4650,8 @@
 	{breed}
 	{cw 2.05}
 )
-;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 13.05} {cp 0.61} {cw 0.61}}
-{"mp/eng/eng_mgun_assist_scot" ("level_283" side(eng))}
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 12.55} {cp 1.35} {cw 1.35}}
+{"mp/eng/eng_mgun_assist_scot" ("level_278" side(eng))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_283 score 11.05 cp 0.61 cw 0.61)
 ;{price {class "mg"} {tier "low"} {item "bren"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 40} {addon 0} {kit 0} {extras 0} {mp 40} {cp 2.05} {cw 2.05}}
 {"mp/eng/eng_mgun_scot" ("level_95" side(eng))}
 ;{price {class "mg"} {tier "low"} {item "zb30"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 40} {addon 0} {kit 0} {extras 0} {mp 40} {cp 2.05} {cw 2.05}}
@@ -4425,10 +4713,19 @@
 	{breed}
 	{cw 2.14}
 )
-;{price {class "rifles"} {tier "low"} {item "mosin_fin"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 11.1} {cp 1.75} {cw 1.75}}
-{"mp/axis_minor/axm_fin_sissi_mgun_assist" ("level_473" side(axis_minor))}
-;{price {class "rifles"} {tier "low"} {item "mosin_fin"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 11.1} {cp 1.75} {cw 1.75}}
-{"mp/axis_minor/axm_fin_sissi_mgun_assist_vision" ("level_473" side(axis_minor))}
+; level_676: copy of "level_473" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_676"
+	{tags   "level_676 %side soldier"}
+	{cp     2.51}
+	{score  13.1}
+	{basic}
+	{breed}
+	{cw 2.51}
+)
+;{price {class "rifles"} {tier "vet"} {item "mosin_fin_vet"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 13.1} {cp 2.51} {cw 2.51}}
+{"mp/axis_minor/axm_fin_sissi_mgun_assist" ("level_676" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_473 score 12.1 cp 2.02 cw 2.02)
+;{price {class "rifles"} {tier "vet"} {item "mosin_fin_vet"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 13.1} {cp 2.51} {cw 2.51}}
+{"mp/axis_minor/axm_fin_sissi_mgun_assist_vision" ("level_676" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_473 score 12.1 cp 2.02 cw 2.02)
 (define "level_493"
 	{tags   "level_493 %side soldier"}
 	{cp     2.51}
@@ -4449,10 +4746,19 @@
 	{breed}
 	{cw 2}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {mp 11} {cp 1.73} {cw 1.73}}
-{"mp/ger/ger_fallschirm_mg_asst" ("level_494" side(ger))}
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {mp 11} {cp 1.73} {cw 1.73}}
-{"mp/ger/ger_fallschirm_mg_asst_39" ("level_494" side(ger))}
+; level_677: copy of "level_494" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_677"
+	{tags   "level_677 %side soldier"}
+	{cp     2.49}
+	{score  13}
+	{basic}
+	{breed}
+	{cw 2.49}
+)
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {mp 13} {cp 2.49} {cw 2.49}}
+{"mp/ger/ger_fallschirm_mg_asst" ("level_677" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_494 score 12 cp 2 cw 2)
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {mp 13} {cp 2.49} {cw 2.49}}
+{"mp/ger/ger_fallschirm_mg_asst_39" ("level_677" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_494 score 12 cp 2 cw 2)
 (define "level_495"
 	{tags   "level_495 %side soldier"}
 	{cp     2.57}
@@ -4471,8 +4777,17 @@
 	{breed}
 	{cw 1.58}
 )
-;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 3} {vet_start 3} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 14.2} {cp 1.58} {cw 1.58}}
-{"mp/ger_ss/ss_tk_pzgren_mg_asst" ("level_496" side(ger_ss))}
+; level_678: copy of "level_496" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_678"
+	{tags   "level_678 %side soldier"}
+	{cp     2.53}
+	{score  13.2}
+	{basic}
+	{breed}
+	{cw 2.53}
+)
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 5} {vet_start 3} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 13.2} {cp 2.53} {cw 2.53}}
+{"mp/ger_ss/ss_tk_pzgren_mg_asst" ("level_678" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_496 score 11.2 cp 1.58 cw 1.58)
 (define "level_497"
 	{tags   "level_497 %side soldier"}
 	{cp     2.55}
@@ -4524,10 +4839,10 @@
 {"mp/rus/rus_para_mg_asst" ("level_493" side(rus))}
 ;{price {class "rifles"} {tier "vet"} {item "mosin_vet"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 18} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 18.3} {cp 2.55} {cw 2.55}}
 {"mp/rus/rus_para_rifle" ("level_498" side(rus))}
-;{price {class "rifles"} {tier "vet"} {item "mosin_vet"} {skill 3} {vet_start 5} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 16.1} {cp 2.02} {cw 2.02}}
-{"mp/rus_guard/guard_elite_guards_shock_mg2_asst" ("level_473" side(rus_guard))}
-;{price {class "rifles"} {tier "vet"} {item "mosin_vet"} {skill 3} {vet_start 5} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 16.1} {cp 2.02} {cw 2.02}}
-{"mp/rus_guard/guard_elite_guards_shock_mg_asst" ("level_473" side(rus_guard))}
+;{price {class "rifles"} {tier "vet"} {item "mosin_vet"} {skill 4} {vet_start 5} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 13.1} {cp 2.51} {cw 2.51}}
+{"mp/rus_guard/guard_elite_guards_shock_mg2_asst" ("level_493" side(rus_guard))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_473 score 12.1 cp 2.02 cw 2.02)
+;{price {class "rifles"} {tier "vet"} {item "mosin_vet"} {skill 4} {vet_start 5} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 13.1} {cp 2.51} {cw 2.51}}
+{"mp/rus_guard/guard_elite_guards_shock_mg_asst" ("level_493" side(rus_guard))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_473 score 12.1 cp 2.02 cw 2.02)
 (define "level_500"
 	{tags   "level_500 %side soldier"}
 	{cp     2.55}
@@ -4570,8 +4885,17 @@
 	{breed}
 	{cw 2.06}
 )
-;{price {class "rifles"} {tier "high"} {item "scottix"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 18} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 18.3} {cp 2.06} {cw 2.06}}
-{"mp/axis_minor/axm_ita_paratrooper_mgun_assist" ("level_502" side(axis_minor))}
+; level_679: copy of "level_502" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_679"
+	{tags   "level_679 %side soldier"}
+	{cp     2.55}
+	{score  17.8}
+	{basic}
+	{breed}
+	{cw 2.55}
+)
+;{price {class "rifles"} {tier "high"} {item "scottix"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 17.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 17.8} {cp 2.55} {cw 2.55}}
+{"mp/axis_minor/axm_ita_paratrooper_mgun_assist" ("level_679" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_502 score 16.3 cp 2.06 cw 2.06)
 (define "level_503"
 	{tags   "level_503 %side soldier"}
 	{cp     2.55}
@@ -4582,8 +4906,8 @@
 )
 ;{price {class "rifles"} {tier "high"} {item "scottix"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 21} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 21.3} {cp 2.55} {cw 2.55}}
 {"mp/axis_minor/axm_ita_paratrooper_rifle" ("level_503" side(axis_minor))}
-;{price {class "rifles"} {tier "vet"} {item "em3_vet"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 16.35} {cp 2.07} {cw 2.07}}
-{"mp/eng/eng_sas_bren2_assist" ("level_391" side(eng))}
+;{price {class "rifles"} {tier "vet"} {item "em3_vet"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 13.4} {cp 2.57} {cw 2.57}}
+{"mp/eng/eng_sas_bren2_assist" ("level_495" side(eng))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_391 score 12.4 cp 2.08 cw 2.08)
 (define "level_504"
 	{tags   "level_504 %side soldier"}
 	{cp     2.51}
@@ -4704,8 +5028,17 @@
 	{breed}
 	{cw 2.57}
 )
-;{price {class "smg"} {tier "high"} {item "suomi_m31"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 19} {addon 0} {kit 8} {extras 0} {throwable_mp 0.5} {throwable_cp 0.1} {mp 27.5} {cp 2.54} {cw 2.54}}
-{"mp/axis_minor/axm_fin_sissi_squadleader" ("level_508" side(axis_minor))}
+; level_703: copy of "level_508" at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "level_703"
+	{tags   "level_703 %side soldier"}
+	{cp     2.57}
+	{score  19.65}
+	{basic}
+	{breed}
+	{cw 2.57}
+)
+;{price {class "smg"} {tier "high"} {item "suomi_m31"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 19} {addon 0} {kit 0} {extras 0} {throwable_mp 0.65} {throwable_cp 0.13} {mp 19.65} {cp 2.57} {cw 2.57}}
+{"mp/axis_minor/axm_fin_sissi_squadleader" ("level_703" side(axis_minor))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_508 score 22.15 cp 2.57 cw 2.57)
 (define "level_509"
 	{tags   "level_509 %side soldier"}
 	{cp     2.57}
@@ -4916,8 +5249,8 @@
 	{breed}
 	{cw 2.44}
 )
-;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 24} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 24.15} {cp 0.43} {cw 0.43}}
-{"mp/eng/eng_sas_at_rifle" ("level_334" side(eng))}
+;{price {class "at_rifles"} {tier "low"} {item "boyes"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 28} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 28.15} {cp 1.96} {cw 1.96}}
+{"mp/eng/eng_sas_at_rifle" ("level_702" side(eng))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value level_334 score 14.15 cp 0.43 cw 0.43)
 (define "level_107"
 	{tags   "level_107 %side soldier"}
 	{cp     2.44}
@@ -5057,10 +5390,28 @@
 	{breed}
 	{cw 2.02}
 )
-;{price {class "carbines"} {tier "low"} {item "m1a1_carbine"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 18} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 18.1} {cp 2.02} {cw 2.02}}
-{"mp/usa/usa_elite_101st_para3b_asst" ("level_533" side(usa))}
-;{price {class "rifles"} {tier "high"} {item "garand"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 18} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 18.1} {cp 2.02} {cw 2.02}}
-{"mp/usa/usa_elite_101st_para3_asst" ("level_469" side(usa))}
+; level_680: copy of "level_533" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_680"
+	{tags   "level_680 %side soldier"}
+	{cp     2.51}
+	{score  20.1}
+	{basic}
+	{breed}
+	{cw 2.51}
+)
+;{price {class "carbines"} {tier "low"} {item "m1a1_carbine"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 20} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 20.1} {cp 2.51} {cw 2.51}}
+{"mp/usa/usa_elite_101st_para3b_asst" ("level_680" side(usa))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_533 score 18.1 cp 2.02 cw 2.02)
+; level_681: copy of "level_469" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_681"
+	{tags   "level_681 %side soldier"}
+	{cp     2.51}
+	{score  17.6}
+	{basic}
+	{breed}
+	{cw 2.51}
+)
+;{price {class "rifles"} {tier "high"} {item "garand"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 17.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 17.6} {cp 2.51} {cw 2.51}}
+{"mp/usa/usa_elite_101st_para3_asst" ("level_681" side(usa))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_469 score 16.1 cp 2.02 cw 2.02)
 (define "level_534"
 	{tags   "level_534 %side soldier"}
 	{cp     2.58}
@@ -5107,8 +5458,17 @@
 	{breed}
 	{cw 2.55}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 5} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 11.2} {cp 1.77} {cw 1.77}}
-{"mp/ger/ger_gd_pzgren_mg_asst" ("level_376" side(ger))}
+; level_682: copy of "level_376" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_682"
+	{tags   "level_682 %side soldier"}
+	{cp     3.03}
+	{score  14.2}
+	{basic}
+	{breed}
+	{cw 3.03}
+)
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 5} {vet_start 5} {skill_eff 8} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 14.2} {cp 3.03} {cw 3.03}}
+{"mp/ger/ger_gd_pzgren_mg_asst" ("level_682" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_376 score 12.2 cp 2.04 cw 2.04)
 
 (define "level_111"
 	{tags   "level_111 %side soldier"}
@@ -5423,8 +5783,17 @@
 	{breed}
 	{cw 3.38}
 )
-;{price {class "auto_rifle"} {tier "medium"} {item "fg42_rifle"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 32} {addon 8} {kit 0} {extras 0} {throwable_mp 0.5} {throwable_cp 0.1} {mp 40.5} {cp 2.66} {cw 2.66}}
-{"mp/ger/ger_fallschirm_sl_asst_fg_44" ("level_558" side(ger))}
+; level_683: copy of "level_558" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_683"
+	{tags   "level_683 %side soldier"}
+	{cp     3.93}
+	{score  42}
+	{basic}
+	{breed}
+	{cw 3.93}
+)
+;{price {class "auto_rifle"} {tier "high"} {item "fg42_rifle"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 39.5} {addon 2} {kit 0} {extras 0} {throwable_mp 0.5} {throwable_cp 0.1} {mp 42} {cp 3.93} {cw 3.93}}
+{"mp/ger/ger_fallschirm_sl_asst_fg_44" ("level_683" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_558 score 37.5 cp 3.38 cw 3.38)
 (define "level_559"
 	{tags   "level_559 %side soldier"}
 	{cp     3.15}
@@ -5528,8 +5897,17 @@
 	{breed}
 	{cw 3.51}
 )
-;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 6} {vet_start 5} {skill_eff 9} {weapon 22} {addon 2.5} {kit 0} {extras 0} {mp 24.5} {cp 3.51} {cw 3.51}}
-{"mp/ger2/ost_fallschirm_mg_asst" ("level_565" side(ger2))}
+; level_684: copy of "level_565" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_684"
+	{tags   "level_684 %side soldier"}
+	{cp     4.04}
+	{score  16.63}
+	{basic}
+	{breed}
+	{cw 4.04}
+)
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 7} {vet_start 5} {skill_eff 10} {weapon 16} {addon 0.625} {kit 0} {extras 0} {mp 16.63} {cp 4.04} {cw 4.04}}
+{"mp/ger2/ost_fallschirm_mg_asst" ("level_684" side(ger2))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_565 score 15.63 cp 3.51 cw 3.51)
 (define "level_123"
 	{tags   "level_123 %side soldier"}
 	{cp     3.51}
@@ -5722,8 +6100,17 @@
 	{breed}
 	{cw 5.17}
 )
-;{price {class "auto_rifle"} {tier "medium"} {item "fg42_sc"} {skill 6} {vet_start 5} {skill_eff 9} {weapon 44} {addon 3.75} {kit 0} {extras 0} {throwable_mp 0.5} {throwable_cp 0.1} {mp 48.25} {cp 4.32} {cw 4.32}}
-{"mp/ger2/ost_fallschirm_sl_asst_fg_44" ("level_577" side(ger2))}
+; level_685: copy of "level_577" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_685"
+	{tags   "level_685 %side soldier"}
+	{cp     5.83}
+	{score  52.94}
+	{basic}
+	{breed}
+	{cw 5.83}
+)
+;{price {class "auto_rifle"} {tier "high"} {item "fg42_sc"} {skill 7} {vet_start 5} {skill_eff 10} {weapon 51.5} {addon 0.9375} {kit 0} {extras 0} {throwable_mp 0.5} {throwable_cp 0.1} {mp 52.94} {cp 5.83} {cw 5.83}}
+{"mp/ger2/ost_fallschirm_sl_asst_fg_44" ("level_685" side(ger2))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_577 score 48.94 cp 5.17 cw 5.17)
 (define "level_130"
 	{tags   "level_130 %side soldier"}
 	{cp     5.0}
@@ -5882,8 +6269,8 @@
 	{breed}
 	{cw 0.25}
 )
-;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 7} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 7.1} {cp 0.42} {cw 0.42}}
-{"mp/ger/ger_volksgren_mg_asst2" ("level_221" side(ger))}
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.42} {cw 0.42}}
+{"mp/ger/ger_volksgren_mg_asst2" ("level_203" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_221 score 7.1 cp 0.42 cw 0.42)
 
 
 (define "level_142"
@@ -5902,8 +6289,17 @@
 	{breed}
 	{cw 0.42}
 )
-;{price {class "rifles"} {tier "high"} {item "g43"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.42} {cw 0.42}}
-{"mp/ger/ger_volksgren_mg_asst3" ("level_580" side(ger))}
+; level_686: copy of "level_580" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_686"
+	{tags   "level_686 %side soldier"}
+	{cp     0.42}
+	{score  11.6}
+	{basic}
+	{breed}
+	{cw 0.42}
+)
+;{price {class "rifles"} {tier "high"} {item "g43"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 11.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 11.6} {cp 0.42} {cw 0.42}}
+{"mp/ger/ger_volksgren_mg_asst3" ("level_686" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_580 score 10.1 cp 0.42 cw 0.42)
 
 ; level_143: buy-card fields, {tags "level_143 %side infantry man"} {cp} {score} {basic} {breed} {cw}
 ;   side - text in {tags}
@@ -5916,9 +6312,9 @@
 	{breed}
 	{cw 1.34}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 8} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 17.25} {cp 0.65} {cw 0.65}}
-{"mp/ger/ger_pzgren_pio_mg_asst" ("level_328" side(ger))}
-{"mp/ger/skg_ma" ("level_328" side(ger))}	; 2026-12-06 owner: "Do 1" - alias breed of mp/ger/ger_pzgren_pio_mg_asst for sturmkampfgruppe_hero(ger), same figures, keep in step: was no such line
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 2.5} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 11.75} {cp 1.02} {cw 1.02}}
+{"mp/ger/ger_pzgren_pio_mg_asst" ("level_667" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_328 score 11.75 cp 0.65 cw 0.65)
+{"mp/ger/skg_ma" ("level_667" side(ger))}	; 2026-12-06 owner: "Do 1" - alias breed of mp/ger/ger_pzgren_pio_mg_asst for sturmkampfgruppe_hero(ger), same figures, keep in step: was no such line ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_328 score 11.75 cp 0.65 cw 0.65)
 
 ; level_144 .. level_146 (3 defines, same shape): buy-card fields, {tags "level_144 %side soldier"} {cp} {score} {basic} {breed} {cw}
 ;   side - text in {tags}
@@ -5932,8 +6328,8 @@
 	{cw 1.54}
 )
 
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 0.64} {cw 0.64}}
-{"mp/ger/ger_pzgren_mg42assist" ("level_364" side(ger))}
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 10.2} {cp 1.38} {cw 1.38}}
+{"mp/ger/ger_pzgren_mg42assist" ("level_277" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_364 score 9.2 cp 0.64 cw 0.64)
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 10.23} {cp 1.39} {cw 1.39}}
 {"mp/ger/ger_pzgren2ic" ("level_363" side(ger))}
 
@@ -5945,8 +6341,8 @@
 	{breed}
 	{cw 2.49}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {mp 11} {cp 1.73} {cw 1.73}}
-{"mp/ger/ger_gebirgsjager_mg_asst" ("level_494" side(ger))}
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {mp 13} {cp 2.49} {cw 2.49}}
+{"mp/ger/ger_gebirgsjager_mg_asst" ("level_677" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_494 score 12 cp 2 cw 2)
 
 (define "level_146"
 	{tags   "level_146 %side soldier"}
@@ -6092,8 +6488,17 @@
 	{breed}
 	{cw 0.68}
 )
-;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 13.35} {cp 0.67} {cw 0.67}}
-{"mp/eng/eng_squadleader_asst" ("level_585" side(eng))}
+; level_687: copy of "level_585" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_687"
+	{tags   "level_687 %side soldier"}
+	{cp     1.42}
+	{score  12.9}
+	{basic}
+	{breed}
+	{cw 1.42}
+)
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 12.9} {cp 1.42} {cw 1.42}}
+{"mp/eng/eng_squadleader_asst" ("level_687" side(eng))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_585 score 11.4 cp 0.68 cw 0.68)
 
 
 
@@ -6185,8 +6590,8 @@
 	{cw 0.7}
 )
 
-;{price {class "rifles"} {tier "low"} {item "type99rifle"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 8.05} {cp 0.41} {cw 0.41}}
-{"mp/jap/jap_mg_asst" ("level_226" side(jap))}
+;{price {class "rifles"} {tier "low"} {item "type99rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/jap/jap_mg_asst" ("level_241" side(jap))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_226 score 8.05 cp 0.41 cw 0.41)
 
 ; level_158: buy-card fields, {tags "level_158 %side infantry man"} {cp} {score} {basic} {breed} {cw}
 ;   side - text in {tags}
@@ -6248,8 +6653,17 @@
 	{breed}
 	{cw 1.14}
 )
-;{price {class "rifles"} {tier "high"} {item "g43"} {skill 3} {vet_start 2} {skill_eff 4} {weapon 13} {addon 2.5} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 15.73} {cp 1.14} {cw 1.14}}
-{"mp/ger2/ost_sl_asst" ("level_590" side(ger2))}
+; level_688: copy of "level_590" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_688"
+	{tags   "level_688 %side soldier"}
+	{cp     2.05}
+	{score  16.85}
+	{basic}
+	{breed}
+	{cw 2.05}
+)
+;{price {class "rifles"} {tier "high"} {item "g43"} {skill 5} {vet_start 2} {skill_eff 6} {weapon 16} {addon 0.625} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 16.85} {cp 2.05} {cw 2.05}}
+{"mp/ger2/ost_sl_asst" ("level_688" side(ger2))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_590 score 13.85 cp 1.14 cw 1.14)
 
 
 
@@ -6327,8 +6741,17 @@
 	{breed}
 	{cw 1.38}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 2} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 12.21} {cp 1.38} {cw 1.38}}
-{"mp/ger_ss/ss_grenadier_sl_asst_44" ("level_592" side(ger_ss))}
+; level_689: copy of "level_592" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_689"
+	{tags   "level_689 %side soldier"}
+	{cp     1.77}
+	{score  11.71}
+	{basic}
+	{breed}
+	{cw 1.77}
+)
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0.5} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 11.71} {cp 1.77} {cw 1.77}}
+{"mp/ger_ss/ss_grenadier_sl_asst_44" ("level_689" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_592 score 10.71 cp 1.38 cw 1.38)
 
 
 
@@ -6385,8 +6808,17 @@
 	{breed}
 	{cw 1.42}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 10.4} {cp 1.42} {cw 1.42}}
-{"mp/ger_ss/ss_gebirgs_sl_asst_k98" ("level_594" side(ger_ss))}
+; level_690: copy of "level_594" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_690"
+	{tags   "level_690 %side soldier"}
+	{cp     1.81}
+	{score  11.4}
+	{basic}
+	{breed}
+	{cw 1.81}
+)
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 11.4} {cp 1.81} {cw 1.81}}
+{"mp/ger_ss/ss_gebirgs_sl_asst_k98" ("level_690" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_594 score 10.4 cp 1.42 cw 1.42)
 
 
 ; level_170: buy-card fields, {tags "level_170 %side infantry man"} {cp} {score} {basic} {breed} {cw}
@@ -6467,8 +6899,17 @@
 	{breed}
 	{cw 1.38}
 )
-;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 6} {weapon 11} {addon 15} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 26.2} {cp 1.77} {cw 1.77}}
-{"mp/ger_ss/ss_pzgren_sl_asst_pzfst" ("level_598" side(ger_ss))}
+; level_691: copy of "level_598" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_691"
+	{tags   "level_691 %side soldier"}
+	{cp     1.77}
+	{score  14.95}
+	{basic}
+	{breed}
+	{cw 1.77}
+)
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 11} {addon 3.75} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 14.95} {cp 1.77} {cw 1.77}}
+{"mp/ger_ss/ss_pzgren_sl_asst_pzfst" ("level_691" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_598 score 13.95 cp 1.38 cw 1.38)
 
 
 (define "level_173"
@@ -6488,8 +6929,8 @@
 	{breed}
 	{cw 3.4}
 )
-;{price {class "snipers"} {tier "medium"} {item "mauzer_s"} {skill 5} {vet_start 3} {skill_eff 7} {weapon 72.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 72.8} {cp 3.4} {cw 3.4}}
-{"mp/ger_ss/ss_tk_pzgren_sl_asst" ("level_599" side(ger_ss))}
+;{price {class "snipers"} {tier "medium"} {item "mauzer_s_vet"} {skill 6} {vet_start 3} {skill_eff 8} {weapon 57.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 57.8} {cp 3.99} {cw 3.99}}
+{"mp/ger_ss/ss_tk_pzgren_sl_asst" ("level_550" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_599 score 55.3 cp 3.4 cw 3.4)
 
 
 
@@ -6502,8 +6943,17 @@
 	{cw 2.99}
 )
 
-;{price {class "snipers"} {tier "medium"} {item "g43_scope"} {skill 5} {vet_start 5} {skill_eff 8} {weapon 75} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 75.3} {cp 3.99} {cw 3.99}}
-{"mp/ger_ss/ss_lssah_pzgren_sl_asst_sa" ("level_550" side(ger_ss))}
+; level_692: copy of "level_550" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_692"
+	{tags   "level_692 %side soldier"}
+	{cp     4.61}
+	{score  60.3}
+	{basic}
+	{breed}
+	{cw 4.61}
+)
+;{price {class "snipers"} {tier "medium"} {item "g43_scope"} {skill 6} {vet_start 5} {skill_eff 9} {weapon 60} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 60.3} {cp 4.61} {cw 4.61}}
+{"mp/ger_ss/ss_lssah_pzgren_sl_asst_sa" ("level_692" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_550 score 57.8 cp 3.99 cw 3.99)
 
 
 (define "level_175"
@@ -6607,8 +7057,17 @@
 	{breed}
 	{cw 3.15}
 )
-;{price {class "carbines"} {tier "high"} {item "sg44"} {skill 6} {vet_start 2} {skill_eff 7} {weapon 24} {addon 3.75} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 28.05} {cp 3.15} {cw 3.15}}
-{"mp/ger2/ost_pzgren_slassist" ("level_604" side(ger2))}
+; level_693: copy of "level_604" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_693"
+	{tags   "level_693 %side soldier"}
+	{cp     3.7}
+	{score  27.24}
+	{basic}
+	{breed}
+	{cw 3.7}
+)
+;{price {class "carbines"} {tier "high"} {item "sg44"} {skill 7} {vet_start 2} {skill_eff 8} {weapon 26} {addon 0.9375} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 27.24} {cp 3.7} {cw 3.7}}
+{"mp/ger2/ost_pzgren_slassist" ("level_693" side(ger2))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_604 score 25.24 cp 3.15 cw 3.15)
 (define "level_605"
 	{tags   "level_605 %side soldier"}
 	{cp     3.71}
@@ -6638,8 +7097,17 @@
 	{breed}
 	{cw 2.49}
 )
-;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 6} {vet_start 2} {skill_eff 7} {weapon 18} {addon 0} {kit 0} {extras 0} {mp 18} {cp 2.49} {cw 2.49}}
-{"mp/ger2/ost_pzgren_mgassist" ("level_606" side(ger2))}
+; level_694: copy of "level_606" at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "level_694"
+	{tags   "level_694 %side soldier"}
+	{cp     2.99}
+	{score  14}
+	{basic}
+	{breed}
+	{cw 2.99}
+)
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 7} {vet_start 2} {skill_eff 8} {weapon 14} {addon 0} {kit 0} {extras 0} {mp 14} {cp 2.99} {cw 2.99}}
+{"mp/ger2/ost_pzgren_mgassist" ("level_694" side(ger2))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_606 score 13 cp 2.49 cw 2.49)
 (define "level_607"
 	{tags   "level_607 %side soldier"}
 	{cp     3.03}
@@ -6732,8 +7200,8 @@
 	{cw 2.0}
 )
 
-;{price {class "rifles"} {tier "vet"} {item "mosin_vet"} {skill 2} {vet_start 5} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 14.1} {cp 1.56} {cw 1.56}}
-{"mp/rus_guard/guard_elite_guard_mg_asst" ("level_369" side(rus_guard))}
+;{price {class "rifles"} {tier "vet"} {item "mosin_vet"} {skill 3} {vet_start 5} {skill_eff 6} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 2.02} {cw 2.02}}
+{"mp/rus_guard/guard_elite_guard_mg_asst" ("level_473" side(rus_guard))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_369 score 11.1 cp 1.56 cw 1.56)
 
 
 
@@ -6752,8 +7220,8 @@
 {"mp/axis_minor/axm_ita_bersaglieri_rifle2" ("level_374" side(axis_minor))}
 ;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 10.1} {cp 1.36} {cw 1.36}}
 {"mp/axis_minor/axm_ita_bersaglieri_rifle" ("level_374" side(axis_minor))}
-;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.62} {cw 0.62}}
-{"mp/axis_minor/axm_ita_bersaglieri_mgun_assist" ("level_265" side(axis_minor))}
+;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 10.1} {cp 1.36} {cw 1.36}}
+{"mp/axis_minor/axm_ita_bersaglieri_mgun_assist" ("level_374" side(axis_minor))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_265 score 9.1 cp 0.62 cw 0.62)
 
 
 
@@ -7177,8 +7645,17 @@
 	{breed}
 	{cw 1.58}
 )
-;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 3} {vet_start 3} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 14.2} {cp 1.58} {cw 1.58}}
-{"mp/ger_ss/dr_pzgren_mg_asst" ("das_reich_m3" side(ger_ss))}
+; das_reich_m14: copy of "das_reich" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "das_reich_m14"
+	{tags   "level_183 %side soldier"}
+	{cp     2.53}
+	{score  13.2}
+	{basic}
+	{breed}
+	{cw 2.53}
+)
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 5} {vet_start 3} {skill_eff 7} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 13.2} {cp 2.53} {cw 2.53}}
+{"mp/ger_ss/dr_pzgren_mg_asst" ("das_reich_m14" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value das_reich_m3 score 11.2 cp 1.58 cw 1.58)
 ; das_reich_m4: copy of "das_reich" (same tags) at the model price, 2026-12-11 re-price
 (define "das_reich_m4"
 	{tags   "level_183 %side soldier"}
@@ -7265,8 +7742,17 @@
 	{breed}
 	{cw 3.4}
 )
-;{price {class "snipers"} {tier "medium"} {item "mauzer_s"} {skill 5} {vet_start 3} {skill_eff 7} {weapon 72.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 72.8} {cp 3.4} {cw 3.4}}
-{"mp/ger_ss/dr_pzgren_sl_asst" ("das_reich_m11" side(ger_ss))}
+; das_reich_m15: copy of "das_reich" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "das_reich_m15"
+	{tags   "level_183 %side soldier"}
+	{cp     3.99}
+	{score  57.8}
+	{basic}
+	{breed}
+	{cw 3.99}
+)
+;{price {class "snipers"} {tier "medium"} {item "mauzer_s_vet"} {skill 6} {vet_start 3} {skill_eff 8} {weapon 57.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 57.8} {cp 3.99} {cw 3.99}}
+{"mp/ger_ss/dr_pzgren_sl_asst" ("das_reich_m15" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value das_reich_m11 score 55.3 cp 3.4 cw 3.4)
 ; das_reich_m12: copy of "das_reich" (same tags) at the model price, 2026-12-11 re-price
 (define "das_reich_m12"
 	{tags   "level_183 %side soldier"}
@@ -7537,8 +8023,8 @@
 )
 ;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 5} {vet_start 5} {skill_eff 8} {weapon 20} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 20.4} {cp 3.07} {cw 3.07}}
 {"mp/ger_ss/ss_lssah_pzgren_at2" ("level_619" side(ger_ss))}
-;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 3} {vet_start 5} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 16.2} {cp 2.04} {cw 2.04}}
-{"mp/ger_ss/ss_lssah_pzgren_mg_asst" ("level_376" side(ger_ss))}
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 5} {vet_start 5} {skill_eff 8} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 14.2} {cp 3.03} {cw 3.03}}
+{"mp/ger_ss/ss_lssah_pzgren_mg_asst" ("level_682" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_376 score 12.2 cp 2.04 cw 2.04)
 
 
 
@@ -7602,8 +8088,8 @@
 	{breed}
 	{cw 0.67}
 )
-;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 13.3} {cp 0.66} {cw 0.66}}
-{"mp/eng/eng_anzac_mg_assist" ("level_621" side(eng))}
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 11.35} {cp 1.04} {cw 1.04}}
+{"mp/eng/eng_anzac_mg_assist" ("level_620" side(eng))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value level_621 score 11.35 cp 0.67 cw 0.67)
 
 (define "level_195"
 	{tags   "level_195 %side soldier"}

@@ -250,7 +250,16 @@
 	{breed}
 	{cw 0.43}
 )
-{"mp/eng/at_rifle" ("at_rifle_m1" side(eng))}
+; at_rifle_m11: copy of "at_rifle" (same tags) at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "at_rifle_m11"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     0.43}
+	{score  17.15}
+	{basic}
+	{breed}
+	{cw 0.43}
+)
+{"mp/eng/at_rifle" ("at_rifle_m11" side(eng))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value at_rifle_m1 score 14.15 cp 0.43 cw 0.43)
 ; at_rifle_m2: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
 (define "at_rifle_m2"
 	{tags   "at_rifle %side spec infantry man"}
@@ -550,7 +559,16 @@
 	{breed}
 	{cw 0.43}
 )
-{"mp/eng/sturmovik4" 		("vet_7_m7" side(eng))}
+; vet_7_m55: copy of "vet_7" (same tags) at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "vet_7_m55"
+	{tags   "vet_7 %side infantry man"}
+	{cp     1.96}
+	{score  28.15}
+	{basic}
+	{breed}
+	{cw 1.96}
+)
+{"mp/eng/sturmovik4" 		("vet_7_m55" side(eng))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value vet_7_m7 score 14.15 cp 0.43 cw 0.43)
 ; vet_7_m8: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_7_m8"
 	{tags   "vet_7 %side infantry man"}
@@ -700,8 +718,17 @@
 	{breed}
 	{cw 2}
 )
-{"mp/ger/fallschirm_mg_asst" 	("vet_7_m15" side(ger))}
-{"mp/ger/fallschirm_mg_asst_39"	("vet_7_m15" side(ger))}
+; vet_7_m49: copy of "vet_7" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_7_m49"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.49}
+	{score  13}
+	{basic}
+	{breed}
+	{cw 2.49}
+)
+{"mp/ger/fallschirm_mg_asst" 	("vet_7_m49" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m15 score 12 cp 2 cw 2)
+{"mp/ger/fallschirm_mg_asst_39"	("vet_7_m49" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m15 score 12 cp 2 cw 2)
 {"mp/ger/fallschirm_rifle" 		("vet_7_m9" side(ger))}
 ; vet_7_m16: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_7_m16"
@@ -743,7 +770,16 @@
 	{breed}
 	{cw 3.36}
 )
-{"mp/ger/fallschirm_sl_asst_fg_42" ("vet_7_m19" side(ger))}
+; vet_7_m50: copy of "vet_7" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_7_m50"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.91}
+	{score  39.9}
+	{basic}
+	{breed}
+	{cw 3.91}
+)
+{"mp/ger/fallschirm_sl_asst_fg_42" ("vet_7_m50" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m19 score 35.4 cp 3.36 cw 3.36)
 ; vet_7_m20: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_7_m20"
 	{tags   "vet_7 %side infantry man"}
@@ -753,7 +789,16 @@
 	{breed}
 	{cw 3.38}
 )
-{"mp/ger/fallschirm_sl_asst_fg_43" ("vet_7_m20" side(ger))}
+; vet_7_m51: copy of "vet_7" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_7_m51"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.93}
+	{score  40}
+	{basic}
+	{breed}
+	{cw 3.93}
+)
+{"mp/ger/fallschirm_sl_asst_fg_43" ("vet_7_m51" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m20 score 35.5 cp 3.38 cw 3.38)
 {"mp/ger/fallschirm_sl_asst_smg" ("vet_7_m18" side(ger))}
 ; vet_7_m21: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_7_m21"
@@ -814,7 +859,16 @@
 	{breed}
 	{cw 0.6}
 )
-{"mp/ger/fusilier_mg_asst"	("vet_5_m6" side(ger))}
+; vet_5_m39: copy of "vet_5" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_5_m39"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.34}
+	{score  10}
+	{basic}
+	{breed}
+	{cw 1.34}
+)
+{"mp/ger/fusilier_mg_asst"	("vet_5_m39" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_5_m6 score 9 cp 0.6 cw 0.6)
 ; vet_5_m7: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_5_m7"
 	{tags   "vet_5 %side infantry man"}
@@ -855,7 +909,16 @@
 	{breed}
 	{cw 1.4}
 )
-{"mp/ger/fusilier_sl_asst"	("vet_5_m10" side(ger))}
+; vet_5_m40: copy of "vet_5" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_5_m40"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.79}
+	{score  11.28}
+	{basic}
+	{breed}
+	{cw 1.79}
+)
+{"mp/ger/fusilier_sl_asst"	("vet_5_m40" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_5_m10 score 10.28 cp 1.4 cw 1.4)
 ; vet_5_m11: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_5_m11"
 	{tags   "vet_5 %side infantry man"}
@@ -885,7 +948,16 @@
 	{breed}
 	{cw 2.04}
 )
-{"mp/ger/gd_pzgren_mg_asst"		("vet_7_m23" side(ger))}
+; vet_7_m52: copy of "vet_7" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_7_m52"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.03}
+	{score  14.2}
+	{basic}
+	{breed}
+	{cw 3.03}
+)
+{"mp/ger/gd_pzgren_mg_asst"		("vet_7_m52" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m23 score 12.2 cp 2.04 cw 2.04)
 ; vet_7_m24: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_7_m24"
 	{tags   "vet_7 %side infantry man"}
@@ -925,7 +997,16 @@
 	{breed}
 	{cw 3.07}
 )
-{"mp/ger/gd_pzgren_sl_asst"		("vet_7_m27" side(ger))}
+; vet_7_m53: copy of "vet_7" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_7_m53"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.59}
+	{score  15.4}
+	{basic}
+	{breed}
+	{cw 3.59}
+)
+{"mp/ger/gd_pzgren_sl_asst"		("vet_7_m53" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m27 score 14.4 cp 3.07 cw 3.07)
 ; vet_7_m28: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_7_m28"
 	{tags   "vet_7 %side infantry man"}
@@ -956,7 +1037,7 @@
 	{cw 3.36}
 )
 {"mp/ger/gebirgsjager_mg_41" 	("vet_7_m30" side(ger))}
-{"mp/ger/gebirgsjager_mg_asst" 	("vet_7_m15" side(ger))}
+{"mp/ger/gebirgsjager_mg_asst" 	("vet_7_m49" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m15 score 12 cp 2 cw 2)
 {"mp/ger/gebirgsjager_rifle" 	("vet_7_m16" side(ger))}
 ; vet_7_m31: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_7_m31"
@@ -1010,7 +1091,16 @@
 	{breed}
 	{cw 0.6}
 )
-{"mp/ger/grenadier_mg_asst" 	("vet_4_m5" side(ger))}
+; vet_4_m21: copy of "vet_4" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_4_m21"
+	{tags   "vet_4 %side infantry man"}
+	{cp     0.97}
+	{score  9}
+	{basic}
+	{breed}
+	{cw 0.97}
+)
+{"mp/ger/grenadier_mg_asst" 	("vet_4_m21" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_4_m5 score 9 cp 0.6 cw 0.6)
 ; vet_5_m12: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_5_m12"
 	{tags   "vet_5 %side infantry man"}
@@ -1074,7 +1164,7 @@
 {"mp/ger/grenadier_stg_42" 	("vet_4_m10" side(ger))}
 {"mp/ger/43/grenadier_stg_43" 	("vet_4_m10" side(ger))}
 {"mp/ger/jager_mg"			("vet_5_m4" side(ger))}
-{"mp/ger/jager_mg_asst"		("vet_5_m6" side(ger))}
+{"mp/ger/jager_mg_asst"		("vet_5_m39" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_5_m6 score 9 cp 0.6 cw 0.6)
 {"mp/ger/42/jager_rifle"		("vet_5_m7" side(ger))}
 {"mp/ger/43/jager_rifle"		("vet_5_m7" side(ger))}
 {"mp/ger/jager_sa"			("vet_5_m8" side(ger))}
@@ -1125,7 +1215,16 @@
 )
 {"mp/ger/squadleader" 		("vet_5_m14" side(ger))}
 {"mp/ger/sturmovik_sl_40" 	("vet_5_m9" side(ger))}
-{"mp/ger/sturmovik_sl_asst" 	("vet_5_m7" side(ger))}
+; vet_5_m41: copy of "vet_5" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_5_m41"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.78}
+	{score  11.23}
+	{basic}
+	{breed}
+	{cw 1.78}
+)
+{"mp/ger/sturmovik_sl_asst" 	("vet_5_m41" side(ger))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_5_m7 score 10.23 cp 1.39 cw 1.39)
 {"mp/ger/sturmovik2" 		("vet_5_m8" side(ger))}
 {"mp/ger/sturmovik2_41" 	("vet_5_m8" side(ger))}
 {"mp/ger/sturmovik4" 		("vet_5_m7" side(ger))}
@@ -1197,7 +1296,7 @@
 	{breed}
 	{cw 0.64}
 )
-{"mp/ger_ss/gebirgs_mg_asst" 	("vet_5_m18" side(ger_ss))}
+{"mp/ger_ss/gebirgs_mg_asst" 	("vet_5_m17" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_5_m18 score 9.2 cp 0.64 cw 0.64)
 {"mp/ger_ss/gebirgs_rifle" 	("vet_5_m17" side(ger_ss))}
 {"mp/ger_ss/gebirgs_sl" 	("vet_5_m16" side(ger_ss))}
 {"mp/ger_ss/gebirgs_sl_asst" 	("vet_5_m16" side(ger_ss))}
@@ -1213,7 +1312,7 @@
 {"mp/ger_ss/gebirgs_smg" 	("vet_5_m19" side(ger_ss))}
 {"mp/ger_ss/grenadier_mg" 	("vet_5_m4" side(ger_ss))}
 {"mp/ger_ss/grenadier_mg_39" 	("vet_5_m5" side(ger_ss))}
-{"mp/ger_ss/grenadier_mg_asst" 	("vet_5_m18" side(ger_ss))}
+{"mp/ger_ss/grenadier_mg_asst" 	("vet_5_m17" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_5_m18 score 9.2 cp 0.64 cw 0.64)
 ; vet_5_m20: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_5_m20"
 	{tags   "vet_5 %side infantry man"}
@@ -1256,7 +1355,16 @@
 {"mp/ger_ss/grenadier_sa" 	("vet_5_m23" side(ger_ss))}
 {"mp/ger_ss/grenadier_sa_41" 	("vet_5_m23" side(ger_ss))}
 {"mp/ger_ss/grenadier_sl" 	("vet_5_m16" side(ger_ss))}
-{"mp/ger_ss/grenadier_sl_asst" 	("vet_5_m21" side(ger_ss))}
+; vet_5_m42: copy of "vet_5" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_5_m42"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.77}
+	{score  11.21}
+	{basic}
+	{breed}
+	{cw 1.77}
+)
+{"mp/ger_ss/grenadier_sl_asst" 	("vet_5_m42" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_5_m21 score 10.21 cp 1.38 cw 1.38)
 ; vet_5_m24: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_5_m24"
 	{tags   "vet_5 %side infantry man"}
@@ -1299,7 +1407,7 @@
 	{cw 3.93}
 )
 {"mp/ger_ss/lssah_pzgren_mg_39" 	("vet_7_m34" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_mg_asst" 	("vet_7_m23" side(ger_ss))}
+{"mp/ger_ss/lssah_pzgren_mg_asst" 	("vet_7_m52" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m23 score 12.2 cp 2.04 cw 2.04)
 ; vet_7_m35: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_7_m35"
 	{tags   "vet_7 %side infantry man"}
@@ -1321,13 +1429,22 @@
 	{cw 3.05}
 )
 {"mp/ger_ss/lssah_pzgren_sa_41" 	("vet_7_m36" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_sl_asst" 	("vet_7_m26" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_sl_asst_sa" ("vet_7_m26" side(ger_ss))}
+; vet_7_m54: copy of "vet_7" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_7_m54"
+	{tags   "vet_7 %side infantry man"}
+	{cp     4.61}
+	{score  60.3}
+	{basic}
+	{breed}
+	{cw 4.61}
+)
+{"mp/ger_ss/lssah_pzgren_sl_asst" 	("vet_7_m54" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m26 score 57.8 cp 3.99 cw 3.99)
+{"mp/ger_ss/lssah_pzgren_sl_asst_sa" ("vet_7_m54" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_7_m26 score 57.8 cp 3.99 cw 3.99)
 {"mp/ger_ss/lssah_pzgren_sl_smg" 	("vet_7_m28" side(ger_ss))}
 {"mp/ger_ss/oficer" ("oficer_m1" side(ger_ss))}
 {"mp/ger_ss/pzgren_mg" 		("vet_5_m4" side(ger_ss))}
 {"mp/ger_ss/pzgren_mg_39" 	("vet_5_m5" side(ger_ss))}
-{"mp/ger_ss/pzgren_mg_asst" 	("vet_5_m18" side(ger_ss))}
+{"mp/ger_ss/pzgren_mg_asst" 	("vet_5_m17" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_5_m18 score 9.2 cp 0.64 cw 0.64)
 {"mp/ger_ss/pzgren_rifle" 	("vet_5_m17" side(ger_ss))}
 ; vet_5_m26: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_5_m26"
@@ -1340,7 +1457,16 @@
 )
 {"mp/ger_ss/pzgren_sa" 		("vet_5_m26" side(ger_ss))}
 {"mp/ger_ss/pzgren_sa_41" 	("vet_5_m26" side(ger_ss))}
-{"mp/ger_ss/pzgren_sl_asst" 	("vet_5_m17" side(ger_ss))}
+; vet_5_m43: copy of "vet_5" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_5_m43"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.77}
+	{score  11.2}
+	{basic}
+	{breed}
+	{cw 1.77}
+)
+{"mp/ger_ss/pzgren_sl_asst" 	("vet_5_m43" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_5_m17 score 10.2 cp 1.38 cw 1.38)
 {"mp/ger_ss/pzgren_sl_smg" 	("vet_5_m16" side(ger_ss))}
 {"mp/ger_ss/saper" ("saper_m2" side(ger_ss))}
 {"mp/ger_ss/sniper" ("sniper_m1" side(ger_ss))}
@@ -1375,7 +1501,16 @@
 	{breed}
 	{cw 0.44}
 )
-{"mp/ger_ss/ssvt_mg_asst" 	("vet_2_m2" side(ger_ss))}
+; vet_2_m14: copy of "vet_2" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_2_m14"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.44}
+	{score  8.2}
+	{basic}
+	{breed}
+	{cw 0.44}
+)
+{"mp/ger_ss/ssvt_mg_asst" 	("vet_2_m14" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_2_m2 score 7.2 cp 0.44 cw 0.44)
 ; vet_2_m3: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_2_m3"
 	{tags   "vet_2 %side infantry man"}
@@ -1406,7 +1541,16 @@
 	{cw 0.64}
 )
 {"mp/ger_ss/ssvt_sl" 		("vet_2_m5" side(ger_ss))}
-{"mp/ger_ss/ssvt_sl_asst" 	("vet_2_m4" side(ger_ss))}
+; vet_2_m15: copy of "vet_2" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_2_m15"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.64}
+	{score  9.2}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+{"mp/ger_ss/ssvt_sl_asst" 	("vet_2_m15" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_2_m4 score 8.2 cp 0.44 cw 0.44)
 ; vet_6_m9: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_6_m9"
 	{tags   "vet_6 %side infantry man"}
@@ -1436,7 +1580,16 @@
 	{breed}
 	{cw 1.58}
 )
-{"mp/ger_ss/tk_pzgren_mg_asst" 	("vet_6_m11" side(ger_ss))}
+; vet_6_m36: copy of "vet_6" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_6_m36"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.04}
+	{score  12.2}
+	{basic}
+	{breed}
+	{cw 2.04}
+)
+{"mp/ger_ss/tk_pzgren_mg_asst" 	("vet_6_m36" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_6_m11 score 11.2 cp 1.58 cw 1.58)
 ; vet_6_m12: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_6_m12"
 	{tags   "vet_6 %side infantry man"}
@@ -1477,7 +1630,16 @@
 	{breed}
 	{cw 2.83}
 )
-{"mp/ger_ss/tk_pzgren_sl_asst" 	("vet_6_m15" side(ger_ss))}
+; vet_6_m37: copy of "vet_6" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_6_m37"
+	{tags   "vet_6 %side infantry man"}
+	{cp     3.4}
+	{score  55.3}
+	{basic}
+	{breed}
+	{cw 3.4}
+)
+{"mp/ger_ss/tk_pzgren_sl_asst" 	("vet_6_m37" side(ger_ss))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_6_m15 score 52.8 cp 2.83 cw 2.83)
 {"mp/ger_ss/vehicle_supporter" ("vehicle_supporter_m1" side(ger_ss))}
 ; ap_miner_m3: copy of "ap_miner" (same tags) at the model price, 2026-12-11 re-price
 (define "ap_miner_m3"
@@ -2023,7 +2185,16 @@
 	{breed}
 	{cw 0.41}
 )
-{"mp/rus/at_rifle" ("at_rifle_m7" side(rus))}
+; at_rifle_m12: copy of "at_rifle" (same tags) at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "at_rifle_m12"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     0.59}
+	{score  30.05}
+	{basic}
+	{breed}
+	{cw 0.59}
+)
+{"mp/rus/at_rifle" ("at_rifle_m12" side(rus))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value at_rifle_m7 score 20.05 cp 0.41 cw 0.41)
 ; at_rifle_m8: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
 (define "at_rifle_m8"
 	{tags   "at_rifle %side spec infantry man"}
@@ -2085,7 +2256,16 @@
 	{breed}
 	{cw 0.62}
 )
-{"mp/rus/elite_mg_asst" 	("vet_4_m13" side(rus))}
+; vet_4_m22: copy of "vet_4" (same tags) at the model price, 2026-12-11 assistant skills (owner: "All assistants can have their main weapon skill up including their assist")
+(define "vet_4_m22"
+	{tags   "vet_4 %side infantry man"}
+	{cp     0.99}
+	{score  9.1}
+	{basic}
+	{breed}
+	{cw 0.99}
+)
+{"mp/rus/elite_mg_asst" 	("vet_4_m22" side(rus))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_4_m13 score 9.1 cp 0.62 cw 0.62)
 ; vet_4_m14: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
 (define "vet_4_m14"
 	{tags   "vet_4 %side infantry man"}
@@ -2152,7 +2332,7 @@
 	{breed}
 	{cw 0.41}
 )
-{"mp/rus/mgun_asst_41" 	("vet_2_m9" side(rus))}
+{"mp/rus/mgun_asst_41" 	("vet_2_m6" side(rus))} ; 2026-12-11 assistant skills, owner: "All assistants can have their main weapon skill up including their assist" (old value vet_2_m9 score 7.05 cp 0.41 cw 0.41)
 {"mp/rus/oficer" ("oficer_m1" side(rus))}
 {"mp/rus/radioman_mortar" 	("radioman_m1" side(rus))}
 ; vet_2_m10: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
@@ -2505,7 +2685,16 @@
 	{breed}
 	{cw 0.43}
 )
-{"mp/usa/paramarine_boys" 	("vet_6_m28" side(usa))}
+; vet_6_m38: copy of "vet_6" (same tags) at the model price, 2026-12-11 at rifle prices (owner: "Adjust the prices needed between teh above and the at rifles")
+(define "vet_6_m38"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.96}
+	{score  28.15}
+	{basic}
+	{breed}
+	{cw 1.96}
+)
+{"mp/usa/paramarine_boys" 	("vet_6_m38" side(usa))} ; 2026-12-11 at rifle prices, owner: "Adjust the prices needed between teh above and the at rifles" (old value vet_6_m28 score 14.15 cp 0.43 cw 0.43)
 {"mp/usa/paramarine_boys_asst" 	("vet_6_m26" side(usa))}
 {"mp/usa/radioman_mortar" 	("radioman_m1" side(usa))}
 ; vet_3_m14: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price

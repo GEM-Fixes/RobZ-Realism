@@ -673,6 +673,330 @@
 	("skills_pistol_7" rocket(%rocket))
 )
 
+; ---- assistants: ("assistant_<assist>_<own>_<level>" rocket(N) body(line|hardy) sight(soldier|officer|sniper))
+; 2026-12-11 owner: "All assistants can have their main weapon skill up including their assist". New block.
+;   For a man whose call is set by the man he assists (MG, AT, AT rifle, bazooka, PIAT assistant, ammo bearer,
+;   assistant squad leader) but who carries a weapon of another class: the skills_<assist>_<level> row with
+;   his own weapon class raised to the level too. Body, crew skills and rocket as soldier_<assist>_<level>.
+;   assist = class of the call he had (mgun, rifle, smg); own = class of the weapon he carries (rifle, smg).
+;   e.g. ("assistant_mgun_rifle_5" rocket(1) body(line) sight(soldier)) = mgun 5 and rifle 5.
+;   level  mgun_rifle (p s m r me)  mgun_smg     rifle_smg    smg_rifle
+;   1      1 1 1 1 2    1 1 1 1 2    1 1 1 1 2    1 1 1 1 2
+;   2      2 1 2 2 2    2 2 2 1 2    1 2 1 2 2    2 2 1 2 2
+;   3      2 2 3 3 3    2 3 3 2 3    2 3 2 3 3    2 3 2 3 3
+;   4      4 3 4 4 4    4 4 4 3 4    4 4 2 4 4    4 4 2 4 4
+;   5      4 3 5 5 4    4 5 5 3 4    4 5 3 5 4    4 5 3 5 4
+;   6      5 5 6 6 5    5 6 6 5 5    5 6 5 6 5    5 6 5 6 5
+;   7      6 6 7 7 6    6 7 7 6 6    6 7 6 7 6    6 7 6 7 6
+
+; assistant_mgun_rifle_1: level 1 assistant, assist skill mgun, own weapon rifle (both 1)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_rifle_1" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_rifle_1"
+	("body_level_1_%body" sight(%sight))
+	("drive_level_1")
+	("breed_skills" pistol(1) smg(1) mgun(1) rifle(1) rocket(%rocket) melee(2))
+)
+
+; assistant_mgun_rifle_2: level 2 assistant, assist skill mgun, own weapon rifle (both 2)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_rifle_2" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_rifle_2"
+	("body_level_2_%body" sight(%sight))
+	("drive_level_2")
+	("breed_skills" pistol(2) smg(1) mgun(2) rifle(2) rocket(%rocket) melee(2))
+)
+
+; assistant_mgun_rifle_3: level 3 assistant, assist skill mgun, own weapon rifle (both 3)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_rifle_3" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_rifle_3"
+	("body_level_3_%body" sight(%sight))
+	("drive_level_3")
+	("breed_skills" pistol(2) smg(2) mgun(3) rifle(3) rocket(%rocket) melee(3))
+)
+
+; assistant_mgun_rifle_4: level 4 assistant, assist skill mgun, own weapon rifle (both 4)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_rifle_4" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_rifle_4"
+	("body_level_4_%body" sight(%sight))
+	("drive_level_4")
+	("breed_skills" pistol(4) smg(3) mgun(4) rifle(4) rocket(%rocket) melee(4))
+)
+
+; assistant_mgun_rifle_5: level 5 assistant, assist skill mgun, own weapon rifle (both 5)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_rifle_5" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_rifle_5"
+	("body_level_5_%body" sight(%sight))
+	("drive_level_5")
+	("breed_skills" pistol(4) smg(3) mgun(5) rifle(5) rocket(%rocket) melee(4))
+)
+
+; assistant_mgun_rifle_6: level 6 assistant, assist skill mgun, own weapon rifle (both 6)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_rifle_6" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_rifle_6"
+	("body_level_6_%body" sight(%sight))
+	("drive_level_6")
+	("breed_skills" pistol(5) smg(5) mgun(6) rifle(6) rocket(%rocket) melee(5))
+)
+
+; assistant_mgun_rifle_7: level 7 assistant, assist skill mgun, own weapon rifle (both 7)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_rifle_7" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_rifle_7"
+	("body_level_7_%body" sight(%sight))
+	("drive_level_7")
+	("breed_skills" pistol(6) smg(6) mgun(7) rifle(7) rocket(%rocket) melee(6))
+)
+
+; assistant_mgun_smg_1: level 1 assistant, assist skill mgun, own weapon smg (both 1)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_smg_1" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_smg_1"
+	("body_level_1_%body" sight(%sight))
+	("drive_level_1")
+	("breed_skills" pistol(1) smg(1) mgun(1) rifle(1) rocket(%rocket) melee(2))
+)
+
+; assistant_mgun_smg_2: level 2 assistant, assist skill mgun, own weapon smg (both 2)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_smg_2" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_smg_2"
+	("body_level_2_%body" sight(%sight))
+	("drive_level_2")
+	("breed_skills" pistol(2) smg(2) mgun(2) rifle(1) rocket(%rocket) melee(2))
+)
+
+; assistant_mgun_smg_3: level 3 assistant, assist skill mgun, own weapon smg (both 3)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_smg_3" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_smg_3"
+	("body_level_3_%body" sight(%sight))
+	("drive_level_3")
+	("breed_skills" pistol(2) smg(3) mgun(3) rifle(2) rocket(%rocket) melee(3))
+)
+
+; assistant_mgun_smg_4: level 4 assistant, assist skill mgun, own weapon smg (both 4)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_smg_4" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_smg_4"
+	("body_level_4_%body" sight(%sight))
+	("drive_level_4")
+	("breed_skills" pistol(4) smg(4) mgun(4) rifle(3) rocket(%rocket) melee(4))
+)
+
+; assistant_mgun_smg_5: level 5 assistant, assist skill mgun, own weapon smg (both 5)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_smg_5" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_smg_5"
+	("body_level_5_%body" sight(%sight))
+	("drive_level_5")
+	("breed_skills" pistol(4) smg(5) mgun(5) rifle(3) rocket(%rocket) melee(4))
+)
+
+; assistant_mgun_smg_6: level 6 assistant, assist skill mgun, own weapon smg (both 6)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_smg_6" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_smg_6"
+	("body_level_6_%body" sight(%sight))
+	("drive_level_6")
+	("breed_skills" pistol(5) smg(6) mgun(6) rifle(5) rocket(%rocket) melee(5))
+)
+
+; assistant_mgun_smg_7: level 7 assistant, assist skill mgun, own weapon smg (both 7)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_mgun_smg_7" rocket(1) body(line) sight(soldier))
+(define "assistant_mgun_smg_7"
+	("body_level_7_%body" sight(%sight))
+	("drive_level_7")
+	("breed_skills" pistol(6) smg(7) mgun(7) rifle(6) rocket(%rocket) melee(6))
+)
+
+; assistant_rifle_smg_1: level 1 assistant, assist skill rifle, own weapon smg (both 1)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_rifle_smg_1" rocket(1) body(line) sight(soldier))
+(define "assistant_rifle_smg_1"
+	("body_level_1_%body" sight(%sight))
+	("drive_level_1")
+	("breed_skills" pistol(1) smg(1) mgun(1) rifle(1) rocket(%rocket) melee(2))
+)
+
+; assistant_rifle_smg_2: level 2 assistant, assist skill rifle, own weapon smg (both 2)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_rifle_smg_2" rocket(1) body(line) sight(soldier))
+(define "assistant_rifle_smg_2"
+	("body_level_2_%body" sight(%sight))
+	("drive_level_2")
+	("breed_skills" pistol(1) smg(2) mgun(1) rifle(2) rocket(%rocket) melee(2))
+)
+
+; assistant_rifle_smg_3: level 3 assistant, assist skill rifle, own weapon smg (both 3)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_rifle_smg_3" rocket(1) body(line) sight(soldier))
+(define "assistant_rifle_smg_3"
+	("body_level_3_%body" sight(%sight))
+	("drive_level_3")
+	("breed_skills" pistol(2) smg(3) mgun(2) rifle(3) rocket(%rocket) melee(3))
+)
+
+; assistant_rifle_smg_4: level 4 assistant, assist skill rifle, own weapon smg (both 4)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_rifle_smg_4" rocket(1) body(line) sight(soldier))
+(define "assistant_rifle_smg_4"
+	("body_level_4_%body" sight(%sight))
+	("drive_level_4")
+	("breed_skills" pistol(4) smg(4) mgun(2) rifle(4) rocket(%rocket) melee(4))
+)
+
+; assistant_rifle_smg_5: level 5 assistant, assist skill rifle, own weapon smg (both 5)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_rifle_smg_5" rocket(1) body(line) sight(soldier))
+(define "assistant_rifle_smg_5"
+	("body_level_5_%body" sight(%sight))
+	("drive_level_5")
+	("breed_skills" pistol(4) smg(5) mgun(3) rifle(5) rocket(%rocket) melee(4))
+)
+
+; assistant_rifle_smg_6: level 6 assistant, assist skill rifle, own weapon smg (both 6)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_rifle_smg_6" rocket(1) body(line) sight(soldier))
+(define "assistant_rifle_smg_6"
+	("body_level_6_%body" sight(%sight))
+	("drive_level_6")
+	("breed_skills" pistol(5) smg(6) mgun(5) rifle(6) rocket(%rocket) melee(5))
+)
+
+; assistant_rifle_smg_7: level 7 assistant, assist skill rifle, own weapon smg (both 7)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_rifle_smg_7" rocket(1) body(line) sight(soldier))
+(define "assistant_rifle_smg_7"
+	("body_level_7_%body" sight(%sight))
+	("drive_level_7")
+	("breed_skills" pistol(6) smg(7) mgun(6) rifle(7) rocket(%rocket) melee(6))
+)
+
+; assistant_smg_rifle_1: level 1 assistant, assist skill smg, own weapon rifle (both 1)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_smg_rifle_1" rocket(1) body(line) sight(soldier))
+(define "assistant_smg_rifle_1"
+	("body_level_1_%body" sight(%sight))
+	("drive_level_1")
+	("breed_skills" pistol(1) smg(1) mgun(1) rifle(1) rocket(%rocket) melee(2))
+)
+
+; assistant_smg_rifle_2: level 2 assistant, assist skill smg, own weapon rifle (both 2)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_smg_rifle_2" rocket(1) body(line) sight(soldier))
+(define "assistant_smg_rifle_2"
+	("body_level_2_%body" sight(%sight))
+	("drive_level_2")
+	("breed_skills" pistol(2) smg(2) mgun(1) rifle(2) rocket(%rocket) melee(2))
+)
+
+; assistant_smg_rifle_3: level 3 assistant, assist skill smg, own weapon rifle (both 3)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_smg_rifle_3" rocket(1) body(line) sight(soldier))
+(define "assistant_smg_rifle_3"
+	("body_level_3_%body" sight(%sight))
+	("drive_level_3")
+	("breed_skills" pistol(2) smg(3) mgun(2) rifle(3) rocket(%rocket) melee(3))
+)
+
+; assistant_smg_rifle_4: level 4 assistant, assist skill smg, own weapon rifle (both 4)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_smg_rifle_4" rocket(1) body(line) sight(soldier))
+(define "assistant_smg_rifle_4"
+	("body_level_4_%body" sight(%sight))
+	("drive_level_4")
+	("breed_skills" pistol(4) smg(4) mgun(2) rifle(4) rocket(%rocket) melee(4))
+)
+
+; assistant_smg_rifle_5: level 5 assistant, assist skill smg, own weapon rifle (both 5)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_smg_rifle_5" rocket(1) body(line) sight(soldier))
+(define "assistant_smg_rifle_5"
+	("body_level_5_%body" sight(%sight))
+	("drive_level_5")
+	("breed_skills" pistol(4) smg(5) mgun(3) rifle(5) rocket(%rocket) melee(4))
+)
+
+; assistant_smg_rifle_6: level 6 assistant, assist skill smg, own weapon rifle (both 6)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_smg_rifle_6" rocket(1) body(line) sight(soldier))
+(define "assistant_smg_rifle_6"
+	("body_level_6_%body" sight(%sight))
+	("drive_level_6")
+	("breed_skills" pistol(5) smg(6) mgun(5) rifle(6) rocket(%rocket) melee(5))
+)
+
+; assistant_smg_rifle_7: level 7 assistant, assist skill smg, own weapon rifle (both 7)
+;   rocket - rocketlauncher skill level number
+;   body - line or hardy (health row)
+;   sight - soldier, officer or sniper
+;   e.g. ("assistant_smg_rifle_7" rocket(1) body(line) sight(soldier))
+(define "assistant_smg_rifle_7"
+	("body_level_7_%body" sight(%sight))
+	("drive_level_7")
+	("breed_skills" pistol(6) smg(7) mgun(6) rifle(7) rocket(%rocket) melee(6))
+)
+
 ; ---- charge troops (Japanese kamikaze, lunge mine, AT stick men, banzai chargers): ("soldier_charge_<level>" speed(N))
 ;   speed - movement speed: 0.95 for banzai chargers, 1.1 for kamikaze, lunge mine and AT stick men (who also have stealth)
 ;   health = the Japan (hardy) row + 150%, stamina 200%, stamina regeneration 125%;

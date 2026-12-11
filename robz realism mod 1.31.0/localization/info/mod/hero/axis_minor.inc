@@ -3,8 +3,8 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button hero, group h1 --
 ; [new] card "veteran_sissi_hero(axis_minor)" cost 1 lvl 1 | soldiers axm_fin_sissi_squadleader_vision, axm_fin_sissi_mgun_vision, axm_fin_sissi_mgun_assist_vision, axm_fin_sissi_smg_vision x2, axm_fin_sissi_rifle_vision x4 | tags infantry all hero 43 44 45 | units/axis_minor/vehicles.set:123
-; carddesc v1 58118b1e 2026-12-10
-{"veteran_sissi_hero(axis_minor)" "Men 9 | Skill 7 (1 man 6)\n Rifles: M/27 x5 | SMGs: Suomi M31 x3\n MGs: Lahti-Saloranta M/26\n Grenades: M24 grenade x11, Grenade x4 | Smoke: 3\n Tools: Small shovel x9, Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 8e40bad0 2026-12-11
+{"veteran_sissi_hero(axis_minor)" "Men 9 | Skill 7\n Rifles: M/27 x5 | SMGs: Suomi M31 x3\n MGs: Lahti-Saloranta M/26\n Grenades: M24 grenade x11, Grenade x4 | Smoke: 3\n Tools: Small shovel x9, Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [new] card "the_white_death_hero(axis_minor)" cost 2 lvl 1 | soldiers axm_fin_elite_sniper | tags infantry all hero 43 44 45 | units/axis_minor/vehicles.set:125
 ; carddesc v1 835921e9 2026-12-10
 {"the_white_death_hero(axis_minor)" "Men 1 | Skill 10, start rank 5\n Snipers: Mosin-Nagant 1891/30 w/ PU Scope [Elite]\n Tools: Camouflage kit x3, Small shovel\n Builds: camouflage, shovel scrape"}

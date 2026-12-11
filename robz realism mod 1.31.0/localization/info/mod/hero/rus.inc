@@ -7,8 +7,8 @@
 ; -- button hero, group h9 --
 ; [new] card "ptr_anti_tank_detachment_hero(rus)" cost 1 lvl 1 | soldiers rus_at_rifle, rus_at_rifleassist, rus_at_rifle_ptrs x2 | tags all hero 44 45 | units/rus/vehicles_44-45.set:124
 ; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": AT rifle men vet 3, text from carddesc plan. Was: Men 6 | Skill 3 (3 men 2)\n SMGs: PPSh-41 x3\n AT: PTRD-41 x2, PTRS-41, RPG-40 AT grenade x6\n Grenades: F1 grenade x6 | Smoke: 3\n Tools: Small shovel x6 | Builds: shovel scrape
-; carddesc v1 9ddc922b 2026-12-11
-{"ptr_anti_tank_detachment_hero(rus)" "Men 6 | Skill 5 (3 men 2), start rank 3\n SMGs: PPSh-41 x3\n AT: PTRD-41 x2, PTRS-41, RPG-40 AT grenade x6\n Grenades: F1 grenade x6 | Smoke: 3\n Tools: Small shovel x6 | Builds: shovel scrape"}
+; carddesc v1 68b6a6c2 2026-12-11
+{"ptr_anti_tank_detachment_hero(rus)" "Men 6 | Skill 5 (3 men 3), start rank 3\n SMGs: PPSh-41 x3\n AT: PTRD-41 x2, PTRS-41, RPG-40 AT grenade x6\n Grenades: F1 grenade x6 | Smoke: 3\n Tools: Small shovel x6 | Builds: shovel scrape"}
 ; -- button hero, group h2 --
 ; [new] card "rifle_platoon_hero(rus)" cost 3 lvl 1 | soldiers rus_squadleader_smg x3, rus_rifle_sa x6, rus_rifle x6, rus_smg x9, rus_mgun_asst x3, rus_mgun x3 | tags all hero 44 45 43 42 41 | units/rus/vehicles_44-45.set:126
 ; carddesc v1 8e2f5b17 2026-12-10

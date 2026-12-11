@@ -13,14 +13,14 @@
 {"smgs(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka w/ bayonet x3, Type 38 Arisaka w/ bayonet\n SMGs: Type 100 SMG w/ bayonet x5, Type 100-44 SMG w/ bayonet x6\n AT: Type 3 AT grenade x11 | Grenades: Type 97 grenade x28\n Smoke: ~10 | Tools: Small shovel x15, Shovel and bags x4\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- group squad_3 --
 ; [new] card "riflemans_t96(jap)" cost 163 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:14
-; carddesc v1 65ef5837 2026-12-10
-{"riflemans_t96(jap)" "Men 16 | Skill 3 (leader 4, 4 men 2)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x8, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 96 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 cb416ac0 2026-12-11
+{"riflemans_t96(jap)" "Men 16 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x8, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 96 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [new] card "riflemans_t96_2(jap)" cost 147 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:15
-; carddesc v1 65ef5837 2026-12-10
-{"riflemans_t96_2(jap)" "Men 16 | Skill 3 (leader 4, 4 men 2)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x8, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 96 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 cb416ac0 2026-12-11
+{"riflemans_t96_2(jap)" "Men 16 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x8, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 96 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [new] card "riflemans_t96_3(jap)" cost 147 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:16
-; carddesc v1 65ef5837 2026-12-10
-{"riflemans_t96_3(jap)" "Men 16 | Skill 3 (leader 4, 4 men 2)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x8, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 96 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 cb416ac0 2026-12-11
+{"riflemans_t96_3(jap)" "Men 16 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x8, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 96 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [changed] card "riflemans_t96_4(jap)" cost 100 lvl 1 | soldiers jap_squadleader, jap_light_mortar x3, light_mortar_asst x6 | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | 2026-12-11 owner order: knee mortar group as step 4 again, as in 1.30.10 (was rifle step 4)
 ; carddesc v1 f40764e3 2026-12-11
 {"riflemans_t96_4(jap)" "Men 10 | Skill 3 (leader 4)\n Rifles: Type 44 Carbine x9 | SMGs: Type 100 SMG\n Mortars: Type89 Grenade Discharger x3\n AT: Type 3 AT grenade x2 | Grenades: Type 97 grenade x2\n Smoke: 2 | Tools: Small shovel x10\n Builds: shovel scrape"}
@@ -31,14 +31,14 @@
 ; carddesc v1 f40764e3 2026-12-11
 {"riflemans_t96_6(jap)" "Men 10 | Skill 3 (leader 4)\n Rifles: Type 44 Carbine x9 | SMGs: Type 100 SMG\n Mortars: Type89 Grenade Discharger x3\n AT: Type 3 AT grenade x2 | Grenades: Type 97 grenade x2\n Smoke: 2 | Tools: Small shovel x10\n Builds: shovel scrape"}
 ; [changed] card "riflemans(jap)" cost 163 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:21
-; carddesc v1 8179639a 2026-12-10
-{"riflemans(jap)" "Men 16 | Skill 3 (leader 4, 4 men 2)\n Rifles: Type 99 Arisaka x8, Type 38 Arisaka x4, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 f0f01b41 2026-12-11
+{"riflemans(jap)" "Men 16 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x8, Type 38 Arisaka x4, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [new] card "riflemans_2(jap)" cost 147 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:22
-; carddesc v1 8179639a 2026-12-10
-{"riflemans_2(jap)" "Men 16 | Skill 3 (leader 4, 4 men 2)\n Rifles: Type 99 Arisaka x8, Type 38 Arisaka x4, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 f0f01b41 2026-12-11
+{"riflemans_2(jap)" "Men 16 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x8, Type 38 Arisaka x4, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [new] card "riflemans_3(jap)" cost 147 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:23
-; carddesc v1 8179639a 2026-12-10
-{"riflemans_3(jap)" "Men 16 | Skill 3 (leader 4, 4 men 2)\n Rifles: Type 99 Arisaka x8, Type 38 Arisaka x4, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 f0f01b41 2026-12-11
+{"riflemans_3(jap)" "Men 16 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x8, Type 38 Arisaka x4, Type 2 Rifle Grenade Launcher\n SMGs: Type 100 SMG, Type 100-44 SMG x2 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x4, AT-Rifle grenade x6\n Grenades: Type 97 grenade x18 | Smoke: ~3\n Mines: AP mine x22\n Tools: Small shovel x16, Shovel and bags x13\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [changed] card "riflemans_4(jap)" cost 100 lvl 1 | soldiers jap_squadleader, jap_light_mortar x3, light_mortar_asst x6 | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | 2026-12-11 owner order: knee mortar group as step 4 again, as in 1.30.10 (was rifle step 4)
 ; carddesc v1 f40764e3 2026-12-11
 {"riflemans_4(jap)" "Men 10 | Skill 3 (leader 4)\n Rifles: Type 44 Carbine x9 | SMGs: Type 100 SMG\n Mortars: Type89 Grenade Discharger x3\n AT: Type 3 AT grenade x2 | Grenades: Type 97 grenade x2\n Smoke: 2 | Tools: Small shovel x10\n Builds: shovel scrape"}
@@ -60,8 +60,8 @@
 ; carddesc v1 48a2ebf7 2026-12-10
 {"elites_takasago(jap)" "Men 15 | Skill 6\n Rifles: Type 38 Arisaka w/ bayonet x2, Type 99 Arisaka w/ bayonet x6\n SMGs: Type 100-44 SMG w/ bayonet x5 | MGs: Type 99 LMG x2\n AT: Type 3 AT grenade x20, Dynamite x18\n Grenades: Type 97 grenade x48 | Smoke: 13\n Tools: Small shovel x15, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [changed] card "stormtroopers(jap)" cost 291 lvl 1 | soldiers jap_snlf_type100_44, jap_snlf_mg_type99 x2, jap_snlf_at x2, jap_snlf_rifle_type99 x5, jap_snlf_mg_asst | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:44
-; carddesc v1 f1ed2383 2026-12-10
-{"stormtroopers(jap)" "Men 11 | Skill 7 (1 man 6)\n Rifles: Type 99 Arisaka x6\n SMGs: Type 100-44 SMG, Type 100 SMG x2\n MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher x2 (10 rockets), Type 3 AT grenade x10, Dynamite x4\n Grenades: Type 99 grenade x16, Type 97 grenade x8\n Tools: Small shovel x11 | Builds: shovel scrape"}
+; carddesc v1 a619be18 2026-12-11
+{"stormtroopers(jap)" "Men 11 | Skill 7\n Rifles: Type 99 Arisaka x6\n SMGs: Type 100-44 SMG, Type 100 SMG x2\n MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher x2 (10 rockets), Type 3 AT grenade x10, Dynamite x4\n Grenades: Type 99 grenade x16, Type 97 grenade x8\n Tools: Small shovel x11 | Builds: shovel scrape"}
 ; -- group squad_7 --
 ; [changed] card "ap_miners(jap)" cost 100 lvl 20 | soldiers jap_ap_miner x6 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:48
 ; carddesc v1 3b12e260 2026-12-10
