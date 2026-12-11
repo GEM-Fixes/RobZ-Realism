@@ -598,6 +598,8 @@ Owner 2026-12-04: "they should have a slow cook off mode based on actual histori
 something like this but in general."; then "Handle propellants as well"; then (Build 2) "Yes, tanks too".
 Rows and def tags come from build/loadgate/loadgate_gen.js (robz_cookoff_gen.inc, generated); robz_cookoff.inc is
 hand-written. Nothing has run in the game [T]; none of these should print in a normal match.
+2026-12-11 owner: "The throw sparks up fx during a cook off still continues to happen long after (many
+minutes) the model died"; then "Do the proposed fixes to the fx.": cap 90 s [I], new alert robz_ck_overrun.
 
 | alert                          | where                                     | means                              |
 |--------------------------------|-------------------------------------------|------------------------------------|
@@ -623,6 +625,10 @@ hand-written. Nothing has run in the game [T]; none of these should print in a n
 | robz_ck_event_after_end        | robz_cookoff.inc, robz_ck_late            | an event ran after the end or      |
 |                                |                                           | after the mass event (a kill_delay |
 |                                |                                           | missed); nothing done              |
+| robz_ck_overrun                | robz_cookoff.inc, robz_ck_ev_<kind> /     | added 2026-12-11: an event or the  |
+|                                | robz_ck_mass (define robz_ck_overrun)     | mass event came due after the 90 s |
+|                                |                                           | cap (tag ck_cap, a timer the cut   |
+|                                |                                           | missed); dropped, mode ended       |
 | robz_ck_share_band_none        | robz_cookoff_gen.inc, robz_ck_share_gen / | a tagged def found no share row    |
 |                                | robz_ck_live_gen                          | (drift); full share used           |
 | robz_ck_tail_no_snap           | robz_cookoff.inc, robz_ck_tail            | Build 2 tail found no snapshot of  |

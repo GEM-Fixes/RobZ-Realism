@@ -11,7 +11,9 @@
 				{speed 20 5}
 				{lifetime 0.6 0.4}
 			}
-			{timetolive 16.2}
+			; 2026-12-11 owner: "The throw sparks up fx during a cook off still continues to happen long after (many minutes) the model died"
+			;   then: "Do the proposed fixes to the fx." Shorter fountain per cook-off event, the slow cook-off fires many [I]. Was: {timetolive 16.2}
+			{timetolive 3}
 			{totalparticles 100}
 			{particlesinblock 1}
 			{axisz}

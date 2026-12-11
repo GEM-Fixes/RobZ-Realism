@@ -1,0 +1,17 @@
+{bullet	; 2026-12-11 owner: "Make sure this mod crash is resolved" - new file, a copy of ptr.ammo. The engine finds an ammunition definition by file name words only (eStuffs.cpp FindStuff), so the Type 97 filling "ammo ptr20" found nothing and the first shot ended the game. This file is that definition: the rounds a Type 97 starts with
+	{tag "small zenite ptr pierce ptr20"}	; 2026-11-30 owner: "50.1 a", "Set 53 default" - ptr20 added: the Type 97 word, shared with ptr_fg
+	{inventory
+		{size 2 1 }
+		{weight 20}
+		{block 5}
+	}
+	{mass 0.2}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): one inventory unit = one cartridge, 14.5x114 (PTRS) cartridge about 0.2 kg; also fired by the Boys and Type 97 rifles [I]; was 0.1
+	;{trace
+	;	{view "/texture/fx/trace4"
+	;		{ScaleY 0.28}
+	;		{Light 2}
+	;	}
+	;	{length 8.0}
+	;}
+	{entity "ptr_ammo"}
+}

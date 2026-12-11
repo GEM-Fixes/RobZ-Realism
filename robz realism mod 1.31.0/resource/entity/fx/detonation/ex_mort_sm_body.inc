@@ -1034,7 +1034,7 @@
 	}
 	{notifyowner}
 }
-{#+ particleview sparkles1
+{##+ particleview sparkles1	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): byte-identical copy of the view at line 982, off. Was: {#+ particleview sparkles1} (live)
 	{generator
 		{totalparticles 30}
 		{particlesinblock 30}

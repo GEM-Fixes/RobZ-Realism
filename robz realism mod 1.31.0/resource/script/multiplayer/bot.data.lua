@@ -215,7 +215,7 @@ Purchases = {
 				{priority=1.5, class=UnitClass.Tank,       unit="mk7",                min_income=1.0, unlock=300,},
 				{priority=1.5, class=UnitClass.Tank,       unit="m3stuart_eng",        min_income=1.0, unlock=460,},
 				{priority=1.0, class=UnitClass.Tank,       unit="humber",              min_income=1.0, unlock=300,},
-				{priority=1.0, class=UnitClass.Tank,       unit="staghound_seq(eng)",       min_income=1.0, unlock=420,}, -- 2026-12-04 was "staghound_seq": the 1.31.0 buy card is "staghound_seq(eng)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.0, class=UnitClass.Tank,       unit="staghound",       min_income=1.0, unlock=420,}, -- 2026-12-11 owner: "Remove the staghound sequence buy, convert it to one single buy at full price, remove its local text color": was "staghound_seq(eng)" (sequence card archived; the single buy card is "staghound"); before 2026-12-04 "staghound_seq"
 				{priority=1.5, class=UnitClass.AATank,     unit="crusaderaa1",         min_income=1.5, unlock=550,},
 				{priority=2.0, class=UnitClass.Tank,          unit="cromwell_mk_iv_seq(eng)",   min_income=1.5, unlock=750, retire=1130, weight="medium",}, -- 2026-12-04 was "cromwell_mk_iv_seq": the 1.31.0 buy card is "cromwell_mk_iv_seq(eng)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.5, class=UnitClass.Tank,          unit="mk3",                  min_income=1.5, unlock=480,},

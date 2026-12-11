@@ -10358,6 +10358,60 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   mod until regenerated (sub-mod not touched by rule).
             N-686 OPEN 2026-12-11 StopTime: 24 approximated values [I] for units new since 1.30.10; 57 defs now write a
                   value that 1.30.10 inherited from a properties template (owner may prefer the lines removed).
+            N-687 T    2026-12-11 Ground hit effects (18 files, looks only) not run in the game. Look at: 75 and 105 mm
+                  HE on ground (debris now speed 8-9, gravity 0.5, may look like a short pop); 81 and 120 mm mortar
+                  on ground, snow and water against 105 / 150 mm HE (the restored 81 mm dust ring, er175, is wider
+                  than the 105 mm HE one); bazooka / panzerfaust on ground; AT mine on ground (ex_arm_big). Read
+                  game.log for fx load errors. E:/arsenal-tmp/wave29/FX/ground-fx-applied.md section 3.
+            N-688 OPEN 2026-12-11 owner call: white phosphorus "wp flares" layer is copied 2 / 3 / 4 / 6 times in
+                  ex_wp_small / ex_wp / ex_wp_medium / ex_wp_big. The copies are byte-identical but grow with the
+                  shell size, so they look like a size ladder [I]; thin them or keep?
+            N-689 NOTE 2026-12-11 left by owner order ("Leave the bounce alone for now"): bounce repeats of ground
+                  effects. Also left: the engine spawns the ground effect twice for a round without the fg /
+                  no_ricochet tag whose ricochet fails (eBullet.cpp 748, then 569 -> 455; also vanilla) [V code,
+                  T screen]; engine not changed by owner rule.
+            N-690 OPEN 2026-12-11 120-155 mm AP shares the 100-105 mm ground effect ex_ap_medium; ex_ap_big equals
+                  the smaller base game effect, so there is no existing step up. Needs a new effect if wanted.
+            N-691 OPEN 2026-12-11 ex_mort_big / ex_mort_sm (+ _snow, _wood) keep the 1.31.0 size (p501 / p387).
+                  RobZ 1.30.10 used the base game files; restoring = removing the override or copying base game
+                  text, not done. Barely used by mortars (wooden bridges, sand / ice AT mine, 3 mortars on rock).
+            N-692 OPEN 2026-12-11 owner to confirm: slow cook-off cap 90 s (was 360 s) is my reading [I] of "long
+                  after (many minutes)"; one number, define robz_ck_cut_arm in robz_cookoff.inc. Not run in the
+                  game [T]: knock out a half-track or truck with the gate shut, time the last fountain (about
+                  94 s), read game.log for ROBZ-ALERT robz_ck_overrun (should never print).
+            N-693 T    2026-12-11 fire_cooking_sparkles.def now lives 3 s (was 16.2): also shortens the fast hatch
+                  cook-off view (general_scripts_defines.inc smoke4_6) and the editor test spawner
+                  (robz_test_blast.inc). Look in game.
+            N-694 OPEN 2026-12-11 housekeeping: cook-off "Build 2" is dead code (reached only through the commented
+                  out fuel_leak calls in tank.inc): robz_ck_tail, robz_ck_snap, tags ck_tail ck_snap ck_stop and the
+                  robz_ck_tail_* alerts could be removed.
+            N-695 NOTE 2026-12-11 live units without a wreck def (report only): sdkfz303 (mod; set_skeleton fails,
+                  old model stays, af_vent smoke may stay [I]); base game dodgewc_rigged and 7 boats (boats sink,
+                  not part of the burn-out rule [I]). E:/arsenal-tmp/wave29/COOK/r1-wrecks.txt.
+            N-696 T    2026-12-11 Japanese Sniper Team, Tunnel Digger and Staghound cards not run in the game: panel
+                  order (Sniper Team after the 2 SP card), 360 s unlock, the digger builds a tunnel alone, Staghound
+                  card in 1943 and 1944-45, bots buy staghound, the new pictures.
+            N-697 OPEN 2026-12-11 owner call: Littlejohn Daimler mk2daimler_lj stays 250 MP, although the owner rule
+                  of 2026-11-29 was "match its price to staghound 1" (then staghound_seq 250, now staghound 300).
+            N-698 OPEN 2026-12-11 build/pricecheck/pricecheck.js --sync not run for the new cards (the build folder
+                  is off limits to agents).
+            N-699 OPEN 2026-12-11 sniper_team_hero(jap) and tunnel_digger(jap) are not in the bot buy lists.
+            N-700 NOTE 2026-12-11 Sniper Team uses the plain jap_sniper_type99 breed: Japan has no veteran sniper
+                  breed [I]. The rus / rus_guard sniper hero cards use veteran breeds.
+            N-701 NOTE 2026-12-11 pricecalc plan shows ;{price} comment rewrites pending in 44 files (older
+                  backlog, see N-661); not part of the card job.
+            N-702 NOTE 2026-12-11 answered, no change: in 1.30.10 the Japanese rifle sequences ended in a fixed
+                  100 MP group (1 squad leader, 3 Type 89 dischargers, 6 assistants; riflemans_t96_4, riflemans_4).
+                  Commit b649f72c8 (2026-11-28) made it the stand-alone type89_section, now 203 MP after the
+                  2026-12-05 price model. Owner has not ordered a change (see N-659).
+            N-703 T    2026-12-11 Type 97 AT rifle (jap_at_rifle) after the ptr20.ammo fix: fire it in game, AP (the
+                  7 starting rounds, then ptr) and HE (ptr_fg); read game.log for "No Stuff found".
+            N-704 OPEN 2026-12-11 two unused weapons name ammunition with no definition: pistol/kampfpistole.weapon
+                  "sprenggranate", pistol/kampfpistole_z "ammo 42lp". No breed carries them; same in 1.30.10.
+            N-705 OPEN 2026-12-11 breed and vehicle inventory item names were not scanned against ammunition file
+                  names the way weapon fillings were (E:/arsenal-tmp/wave30/CRASH/scan.js).
+            N-706 NOTE 2026-12-11 the 7 Type 97 starting rounds are a third item name (ptr20) that stacks apart from
+                  ptr in the inventory when unloaded [I].
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

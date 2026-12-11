@@ -167,6 +167,11 @@
 ;{price {rule single} {members 40} {mult 1.5} {cost 60}}
 ("squad_1" side(jap) name(snipers) member1(jap_sniper_type99:1) charge(90) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(60) fore(0)) ; 2026-12-04 was cost(83) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(87) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(90) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.") ; 2026-12-06 was cost(75) (rifleclass part 3, owner: "Add that japan gets a 20% flat mp discount on snipers. Give their snipers 1 of the tree buildables."; "lunge mine gets kamikaze values. Snipers to their own cp")
 
+;------------------------------tunnel digger || single buy, price set by owner---------------------------------
+
+;{price {rule single} {members 14} {mult 1.15} {cost 300} {manual} {calc 16}}
+("squad_1" side(jap) name(tunnel_digger) member1(otsu_mg_ammo:1) charge(0) tags(all inf_only engineers 44 45) group(soldier_13) button(squad2) level(1) cost(300) fore(0))	; 2026-12-11 owner: "Add a single buy Japanese guy with a tunnel for 300mp, the old sp buy that had a tunnel guy can be archived" - new card: one otsu_mg_ammo (Type 38 rifle, 2 AP mines, trench shovel, tunnel shovel), the tunnel man of the archived otsu_gata_koho_hero(jap); charge 0, fore 0, level 1 and tag engineers as sappers(jap); years 44 45 as the archived card
+
 ;{price {rule sequence} {members 0} {step 1} {of 2} {percent 100} {base 0} {cost 0} {avg 0}}
 ("squad_1_x4_sequence" side(jap) name(officers) member1(jap_officer:1) charge(1) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) icon(10002) level(1) cost(0) fore(-599.0)) ;10 minutes
 ;{price {rule sequence} {members 0} {step 2} {of 2} {percent 90} {base 0} {cost 0} {avg 0}}

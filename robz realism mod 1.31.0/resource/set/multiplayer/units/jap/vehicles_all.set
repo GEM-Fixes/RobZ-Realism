@@ -173,9 +173,12 @@
 ;else
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 129.5}}
-{"otsu_gata_koho_hero(jap)"        ("i5" c(120)		t(all 44 45 hero) s(jap) n1(otsu_sl:1) n2(otsu_sa:1) n2(otsu_mg:1) n3(otsu_mg_asst:1) n4(otsu_mg_ammo:3) n5(otsu_rifle:3) g(h111) b(hero)) {level 1} {cost 3.0} {fore -2.0}}
+; 2026-12-11 owner: "Add a single buy Japanese guy with a tunnel for 300mp, the old sp buy that had a tunnel guy can be archived" - card archived (replaced by the single buy tunnel_digger(jap) in jap/squads_44-45.set), full text and how to put it back: E:/RobZ Realism/backups/archived-cards/2026-12-11-jap-tunnel-sp.md. Was: {"otsu_gata_koho_hero(jap)"        ("i5" c(120)		t(all 44 45 hero) s(jap) n1(otsu_sl:1) n2(otsu_sa:1) n2(otsu_mg:1) n3(otsu_mg_asst:1) n4(otsu_mg_ammo:3) n5(otsu_rifle:3) g(h111) b(hero)) {level 1} {cost 3.0} {fore -2.0}}
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 150.05}}
 ("unit_infantry_sided_members6" side(jap) name(ki_gata_koho_hero) member1(ki_sl:1) member2(ki_sa:1) member3(ki_smoke:4) member4(ki_at_grenade:2) member5(ki_at_stick:2) member6(ki_rifle:5) charge(30) tags(all 44 45 hero) group(h1222) button(hero) level(1) cost(2.0) fore(-2.0))
+
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 160}}
+("unit_infantry_sided" side(jap) name(sniper_team_hero) member1(jap_sniper_type99:4) charge(240) tags(all hero 44 45 sniper_h_g) group(h_sniper) button(hero) level(1) cost(3.0) fore(-0.5))	; 2026-12-11 owner: "Add a new Japanese hero buy of 4 snipers for 3 sp, generate relevant files based on already established systems. Place it in order based on cost, give it same unlock time as other sniper hero buys" - new card: 4 Type 99 snipers (breed jap_sniper_type99, has the tree), placed after the 2 sp ki_gata_koho_hero and before the 3 sp cards; unlock as veteran_sniper_hero(rus) and guards_elite_sniper_team_hero(rus_guard): charge 240 x (1 - fore -0.5) = 360 s; limit tag sniper_h_g as the rus and rus_guard sniper hero cards
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 6000}}
 ("unit_infantry_sided" side(jap) name(rikugun_shosho_hero) member1(super_officer:4) charge(10) tags(all 44 45 hero officer super_officer) group(h12222) button(hero) level(1) cost(3.0) fore(-179.0));	30 minutes

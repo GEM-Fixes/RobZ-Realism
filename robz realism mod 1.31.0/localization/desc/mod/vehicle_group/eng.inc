@@ -39,9 +39,11 @@
 {"land_mattress_towed" "Land Mattress W/ M3"}
 ; -- button v3, group d31 --
 ; [new] card "staghound_seq(eng)" cost 250 lvl 1 | soldiers tankman x3, tankman2 | vehicles staghound | tags all 42 43 44 45 | units/eng/vehicles_43-44.set:69 | copy of staghound (with crew)
-{"staghound_seq(eng)" "<c(FF5733)>Staghound Mk.I"}
+; 2026-12-11 owner: "Remove the staghound sequence buy, convert it to one single buy at full price, remove its local text color" - colour tag removed, card archived (now the single buy staghound, text desc/entity/staghound). Was: {"staghound_seq(eng)" "<c(FF5733)>Staghound Mk.I"}
+{"staghound_seq(eng)" "Staghound Mk.I"}
 ; [new] card "staghound_seqx2(eng)" cost 365 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles staghound x2 | tags all 42 43 44 45 | units/eng/vehicles_43-44.set:70
-{"staghound_seqx2(eng)" "<c(00ff04)>2x Staghound Mk.I"}
+; 2026-12-11 owner: "Remove the staghound sequence buy, convert it to one single buy at full price, remove its local text color" - colour tag removed, card archived. Was: {"staghound_seqx2(eng)" "<c(00ff04)>2x Staghound Mk.I"}
+{"staghound_seqx2(eng)" "2x Staghound Mk.I"}
 ; -- button v4, group e2 --
 ; [new] card "cromwell_mk_iv_seq(eng)" cost 342 lvl 1 | soldiers tankman x3, tankman2 | vehicles cromwell_mk_iv | tags all medium 44 45 | units/eng/vehicles_43-44.set:92 | copy of cromwell_mk_iv (with crew)
 {"cromwell_mk_iv_seq(eng)" "<c(FF5733)>Cruiser Mk.VIII Cromwell IV"}

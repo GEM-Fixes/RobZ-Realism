@@ -221,7 +221,7 @@ return {
     skoda_75mm_gebirgskanone = 52,
     solothurn_hun = 35,
     staghound_mk3 = 119,
-    ["staghound_seq(eng)"] = 78, -- 2026-12-04 key was staghound_seq (unit renamed to the 1.31.0 card name in bot.data.lua); owner "batch integrate just the non test lua scripts from here with credit"
+    staghound = 78, -- 2026-12-11 owner: "Remove the staghound sequence buy, convert it to one single buy at full price, remove its local text color": key was ["staghound_seq(eng)"] (bot.data.lua now buys the single card staghound); before 2026-12-04 staghound_seq
     staghound_seqx2 = 78,
     stug3f_8 = 135,
     ["stug3f_ss(ger_ss)"] = 133, -- 2026-12-04 key was stug3f_ss (unit renamed to the 1.31.0 card name in bot.data.lua); owner "batch integrate just the non test lua scripts from here with credit"

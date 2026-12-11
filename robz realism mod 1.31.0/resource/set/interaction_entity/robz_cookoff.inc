@@ -4,7 +4,11 @@
 ; Included by entity.set after robz_cookoff_gen.inc (generated rows) and before vehicle.inc. Defines only; the
 ;   handlers come in through ("robz_ck_handlers"), expanded once in the vehicle block of vehicle.inc.
 ; Design: E:\arsenal-tmp\wave23\cookoff\survey.md section 3. Every number is an estimate [E]; nothing has run in
-;   the game [T]. Time scale 1:10 (1 real minute = 6 game seconds), last event by 360 s, end at 420 s.
+;   the game [T]. Time scale 1:10 (1 real minute = 6 game seconds), last event by 90 s, end at 100 s.
+; 2026-12-11 owner: "The throw sparks up fx during a cook off still continues to happen long after (many minutes) the model died"
+;   then: "Do the proposed fixes to the fx." (job wave29 COOK). Cap 90 s [I] (define robz_ck_cut_arm, one number), end 10 s after
+;   the cap, every event time below x 0.25; counts and load bands unchanged. Was: last event by 360 s, end at
+;   420 s, the times x 4 of the table below.
 ;
 ; Who gets it
 ;   Build 1  robz_ck_start, called at the end of vehicle.inc robz_nx_burnout: every vehicle that burns out (no
@@ -17,18 +21,21 @@
 ;   Never    guns and mortars (cannon.inc overloads refuse with an alert), defs without robz_ckv.
 ;
 ; Events per kind (def tag robz_ck<k>_<n> = n events at a full box, scaled by the share band at the start)
-;   kind  what                  first (s)    next (s)    what one event does
-;   p     propellant flash      15 +-10      10 +-8      flash, burnup sound, fire r3 t8 (count by band 2/4/6/8)
-;   y     small arms cook-off   50 +-40      20 +-15     sparkles and sound, no damage (6 if robz_cksa)
-;   c     20-25 mm round        40 +-30      15 +-10     0.5 own HE blast, else sparkles
-;   g     frag grenade          60 +-30      20 +-15     0.7 own blast, else flash
-;   t     AT grenade            60 +-30      20 +-15     0.5 own blast, else flash + fire r1 t10
-;   r     launcher round        36 +-24      15 +-10     0.5 motor flare, else 0.6 warhead blast, else burn
-;   b     mortar bomb           90 +-30      25 +-15     flash, then 0.25 own blast
-;   s     gun-load shell        120 +-60     25 +-15     0.3 own HE blast, else flash + fire r2 t10
-;   a     AP mine               105 +-75     30 +-20     0.5 own blast, else flash + fire r1 t10
-;   m     AT mine               105 +-75     30 +-20     fierce burn, fire r2 t20, no blast
-;   d     demolition charge     165 +-105    40 +-20     fierce burn, fire r2 t20, no blast
+;   kind  what                  first (s)      next (s)    what one event does
+;   p     propellant flash      3.75 +-2.5     2.5 +-2     flash, burnup sound, fire r3 t8 (count by band 2/4/6/8)
+;   y     small arms cook-off   12.5 +-10      5 +-3.75    sparkles and sound, no damage (6 if robz_cksa)
+;   c     20-25 mm round        10 +-7.5       3.75 +-2.5  0.5 own HE blast, else sparkles
+;   g     frag grenade          15 +-7.5       5 +-3.75    0.7 own blast, else flash
+;   t     AT grenade            15 +-7.5       5 +-3.75    0.5 own blast, else flash + fire r1 t10
+;   r     launcher round        9 +-6          3.75 +-2.5  0.5 motor flare, else 0.6 warhead blast, else burn
+;   b     mortar bomb           22.5 +-7.5     6.25 +-3.75 flash, then 0.25 own blast
+;   s     gun-load shell        30 +-15        6.25 +-3.75 0.3 own HE blast, else flash + fire r2 t10
+;   a     AP mine               26.25 +-18.75  7.5 +-5     0.5 own blast, else flash + fire r1 t10
+;   m     AT mine               26.25 +-18.75  7.5 +-5     fierce burn, fire r2 t20, no blast
+;   d     demolition charge     41.25 +-26.25  10 +-5      fierce burn, fire r2 t20, no blast
+;   2026-12-11 (owner "Do the proposed fixes to the fx."): times above x 0.25 so the counts play out inside the 90 s cap.
+;   Was: p 15 +-10 / 10 +-8, y 50 +-40 / 20 +-15, c 40 +-30 / 15 +-10, g and t 60 +-30 / 20 +-15,
+;   r 36 +-24 / 15 +-10, b 90 +-30 / 25 +-15, s 120 +-60 / 25 +-15, a and m 105 +-75 / 30 +-20, d 165 +-105 / 40 +-20.
 ;   Own blast = the blastwave layers of the item file (robz_cookoff_gen.inc robz_ck_blast_<k>), unchanged.
 ;   Share bands 100/75/50/25/10 scale the count: 8 -> 8 6 4 2 1, 6 -> 6 5 3 2 1, 4 -> 4 3 2 1 1, 3 -> 3 2 2 1 1,
 ;   2 -> 2 2 1 1 1, 1 -> 1. Band 0: none. Kit kinds (g t r b a m d) read ck_kit, gun kinds (c s) ck_gun.
@@ -36,7 +43,7 @@
 ; Tags (entity tags only, no flag name)
 ;   def (generator)  robz_ckv robz_pm_<id> robz_prk_<kg> robz_cksa robz_cktail robz_ck<k>_<n> robz_cki_<k>_<item>
 ;                    robz_ckk_<kg> robz_ckq_big|mid|small
-;   state            ck_on ck_tail ck_snap ck_done ck_mass ck_lt ck_stop, shares ck_kit<b> ck_gun<b> ck_now<b>,
+;   state            ck_on ck_tail ck_snap ck_done ck_mass ck_lt ck_stop ck_cap, shares ck_kit<b> ck_gun<b> ck_now<b>,
 ;                    propellant copy ck_pb_a..ck_pb_e, counters ck_<k>1..ck_<k>8 ck_<k>on ck_<k>last
 ;   scratch          ck_go ck_fire ck_mgo pb_* (robz_prop_band_read)
 ;
@@ -45,12 +52,24 @@
 ;   robz_ck_gun_called (cannon.inc) robz_ck_box_looted robz_ck_mass_step_none (generated) robz_ck_event_after_end
 ;   robz_ck_share_band_none (generated) robz_ck_tail_no_snap robz_ck_tail_refused robz_prop_tag_missing
 ;   robz_prop_mass_row_missing robz_prop_mass_under_empty robz_prop_load_over_base
+;   robz_ck_overrun (2026-12-11)
+
+; ==================================================================== CAP (2026-12-11)
+; 2026-12-11 owner: "The throw sparks up fx during a cook off still continues to happen long after (many minutes) the model died"
+;   then: "Do the proposed fixes to the fx." (job wave29 COOK)
+; robz_ck_cut_arm: the cap of the slow cook-off, the one number to change: no new event after 90 s [I]
+;   (robz_ck_cut sets ck_cap, kills the event timers, ends the mode 10 s later). Used by robz_ck_start
+;   (Build 1) and robz_ck_tail (Build 2). Was: delay 360 written in both handlers.
+(define "robz_ck_cut_arm"
+	{delay 90 "robz_ck_cut" {call "robz_ck_cut"}}
+)
 
 ; ==================================================================== MASS EVENT CHANCES (owner decision)
 ; 2026-12-04 owner decision: the chance of one late mass event over the whole fire, by the class of the own box
 ;   (generator tag robz_ckq_): big = AT mines + demolition over 20 kg, mid = over 2 kg (2 kg or less: none),
 ;   small = grenades, launcher rounds, mortar bombs, AP mines over 2 kg. One roll at the start; the event comes
-;   late (big 240 +-60 s, mid 200 +-60 s, small 150 +-60 s) and blasts what is left on the 0zzzt step ladder.
+;   late (big 60 +-15 s, mid 50 +-15 s, small 37.5 +-15 s) and blasts what is left on the 0zzzt step ladder.
+;   2026-12-11 (owner "Do the proposed fixes to the fx."): x 0.25 to fit the 90 s cap. Was: big 240 +-60, mid 200 +-60, small 150 +-60.
 ;   Build 1 only; the Build 2 tail has no mass event.
 ;      class   chance
 ;      big     0.25
@@ -64,9 +83,9 @@
 	}
 	{if tagged "ck_mgo"
 		{tags remove "ck_mgo"}
-		{if tagged "robz_ckq_big"	{delay 240 60 "robz_ck_mx" {call "robz_ck_mass"}}
-			else tagged "robz_ckq_mid"	{delay 200 60 "robz_ck_mx" {call "robz_ck_mass"}}
-			else	{delay 150 60 "robz_ck_mx" {call "robz_ck_mass"}}
+		{if tagged "robz_ckq_big"	{delay 60 15 "robz_ck_mx" {call "robz_ck_mass"}}
+			else tagged "robz_ckq_mid"	{delay 50 15 "robz_ck_mx" {call "robz_ck_mass"}}
+			else	{delay 37.5 15 "robz_ck_mx" {call "robz_ck_mass"}}
 		}
 	}
 )
@@ -145,17 +164,18 @@
 		else tagged "robz_ckd_2"	{if tagged "ck_kit100" {tags add "ck_d2 ck_don"} else tagged "ck_kit75" {tags add "ck_d2 ck_don"} else tagged "ck_kit50" {tags add "ck_d1 ck_don"} else tagged "ck_kit25" {tags add "ck_d1 ck_don"} else tagged "ck_kit10" {tags add "ck_d1 ck_don"}}
 		else tagged "robz_ckd_1"	{if tagged "ck_kit100" {tags add "ck_d1 ck_don"} else tagged "ck_kit75" {tags add "ck_d1 ck_don"} else tagged "ck_kit50" {tags add "ck_d1 ck_don"} else tagged "ck_kit25" {tags add "ck_d1 ck_don"} else tagged "ck_kit10" {tags add "ck_d1 ck_don"}}
 	}
-	{if tagged "ck_pon" {delay 15 10 "robz_ck_p1" {call "robz_ck_ev_p"}}}
-	{if tagged "ck_yon" {delay 50 40 "robz_ck_y1" {call "robz_ck_ev_y"}}}
-	{if tagged "ck_con" {delay 40 30 "robz_ck_c1" {call "robz_ck_ev_c"}}}
-	{if tagged "ck_gon" {delay 60 30 "robz_ck_g1" {call "robz_ck_ev_g"}}}
-	{if tagged "ck_ton" {delay 60 30 "robz_ck_t1" {call "robz_ck_ev_t"}}}
-	{if tagged "ck_ron" {delay 36 24 "robz_ck_r1" {call "robz_ck_ev_r"}}}
-	{if tagged "ck_bon" {delay 90 30 "robz_ck_b1" {call "robz_ck_ev_b"}}}
-	{if tagged "ck_son" {delay 120 60 "robz_ck_s1" {call "robz_ck_ev_s"}}}
-	{if tagged "ck_aon" {delay 105 75 "robz_ck_a1" {call "robz_ck_ev_a"}}}
-	{if tagged "ck_mon" {delay 105 75 "robz_ck_m1" {call "robz_ck_ev_m"}}}
-	{if tagged "ck_don" {delay 165 105 "robz_ck_d1" {call "robz_ck_ev_d"}}}
+	; 2026-12-11 (owner "Do the proposed fixes to the fx."): first times x 0.25 for the 90 s cap. Was: the old table, 15 +-10 ... 165 +-105.
+	{if tagged "ck_pon" {delay 3.75 2.5 "robz_ck_p1" {call "robz_ck_ev_p"}}}
+	{if tagged "ck_yon" {delay 12.5 10 "robz_ck_y1" {call "robz_ck_ev_y"}}}
+	{if tagged "ck_con" {delay 10 7.5 "robz_ck_c1" {call "robz_ck_ev_c"}}}
+	{if tagged "ck_gon" {delay 15 7.5 "robz_ck_g1" {call "robz_ck_ev_g"}}}
+	{if tagged "ck_ton" {delay 15 7.5 "robz_ck_t1" {call "robz_ck_ev_t"}}}
+	{if tagged "ck_ron" {delay 9 6 "robz_ck_r1" {call "robz_ck_ev_r"}}}
+	{if tagged "ck_bon" {delay 22.5 7.5 "robz_ck_b1" {call "robz_ck_ev_b"}}}
+	{if tagged "ck_son" {delay 30 15 "robz_ck_s1" {call "robz_ck_ev_s"}}}
+	{if tagged "ck_aon" {delay 26.25 18.75 "robz_ck_a1" {call "robz_ck_ev_a"}}}
+	{if tagged "ck_mon" {delay 26.25 18.75 "robz_ck_m1" {call "robz_ck_ev_m"}}}
+	{if tagged "ck_don" {delay 41.25 26.25 "robz_ck_d1" {call "robz_ck_ev_d"}}}
 )
 
 ; robz_ck_live: may a box event still happen? Build 2 tail: yes (the box was cleared on purpose, the snapshot
@@ -186,6 +206,11 @@
 ;   kill_delay missed one). Nothing happens.
 (define "robz_ck_late"
 	{con "ROBZ-ALERT robz_ck_event_after_end: a cook-off event ran after the end, nothing done, in robz_cookoff.inc robz_ck_ev"}
+)
+; ALERT robz_ck_overrun (2026-12-11, owner "Do the proposed fixes to the fx."): a cook-off event or the mass event came due after the
+;   90 s cap (tag ck_cap, a timer the cut did not kill). The event is dropped and the mode ends (robz_ck_end).
+(define "robz_ck_overrun"
+	{con "ROBZ-ALERT robz_ck_overrun: a cook-off event came due after the cap, dropped, mode ended, in robz_cookoff.inc robz_ck_ev"}
 )
 ; robz_prop_fallback: a vehicle without propellant tags: the old explosive count bands of safety_fire.inc
 ;   (references armoured car / light 250, medium 300, heavy 360, else 250) give the band. Was the only rule.
@@ -226,7 +251,8 @@
 			}
 			("robz_ck_init")
 			("robz_ck_mass_roll")
-			{delay 360 "robz_ck_cut" {call "robz_ck_cut"}}
+			; 2026-12-11 owner "Do the proposed fixes to the fx.": the cap define (90 s). Was: {delay 360 "robz_ck_cut" {call "robz_ck_cut"}}
+			("robz_ck_cut_arm")
 			else
 			{con "ROBZ-ALERT robz_ck_box_tags_missing: a burning vehicle has no cook-off tags, no slow cook-off, rerun build/loadgate/loadgate_gen.js, in robz_cookoff.inc robz_ck_start"}
 		}
@@ -263,7 +289,8 @@
 					("robz_ck_pb_copy")
 				}
 				("robz_ck_init")
-				{delay 360 "robz_ck_cut" {call "robz_ck_cut"}}
+				; 2026-12-11 owner "Do the proposed fixes to the fx.": the cap define (90 s). Was: {delay 360 "robz_ck_cut" {call "robz_ck_cut"}}
+				("robz_ck_cut_arm")
 				else tagged "robz_ckv"
 				{con "ROBZ-ALERT robz_ck_tail_refused: the tail was asked for a vehicle whose gate can not open, no tail, in robz_cookoff.inc robz_ck_tail"}
 				else
@@ -320,10 +347,12 @@
 		}
 		{tags remove "pb_over pb_under pb_norow pb_base pb_none"}
 	}
-; robz_ck_ev_p: one propellant flash event, then the next in 10 +-8 s while the count lasts.
+; robz_ck_ev_p: one propellant flash event, then the next in 2.5 +-2 s while the count lasts (2026-12-11 x 0.25, was 10 +-8).
 	{on "robz_ck_ev_p"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -332,14 +361,16 @@
 				{tags remove "ck_fire"}
 				{tags add "ck_go"}
 				{if tagged "ck_go" {tags remove "ck_go"} {spawn "fire_cooking_explosion" "basis"} {start_sound "detonation/burnup_ammo"} {fire radius 3 time 8 heating 0.2}}
-				{if not tagged "ck_plast" {delay 10 8 "robz_ck_p" {call "robz_ck_ev_p"}}}
+				{if not tagged "ck_plast" {delay 2.5 2 "robz_ck_p" {call "robz_ck_ev_p"}}}
 			}
 		}
 	}
-; robz_ck_ev_y: one small arms cook-off event, then the next in 20 +-15 s while the count lasts.
+; robz_ck_ev_y: one small arms cook-off event, then the next in 5 +-3.75 s while the count lasts (2026-12-11 x 0.25, was 20 +-15).
 	{on "robz_ck_ev_y"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -348,14 +379,16 @@
 				{tags remove "ck_fire"}
 				{tags add "ck_go"}
 				{if tagged "ck_go" {tags remove "ck_go"} {spawn "fire_cooking_sparkles" "basis"} {start_sound "detonation/burnup_ammo"}}
-				{if not tagged "ck_ylast" {delay 20 15 "robz_ck_y" {call "robz_ck_ev_y"}}}
+				{if not tagged "ck_ylast" {delay 5 3.75 "robz_ck_y" {call "robz_ck_ev_y"}}}
 			}
 		}
 	}
-; robz_ck_ev_c: one 20-25 mm round event, then the next in 15 +-10 s while the count lasts.
+; robz_ck_ev_c: one 20-25 mm round event, then the next in 3.75 +-2.5 s while the count lasts (2026-12-11 x 0.25, was 15 +-10).
 	{on "robz_ck_ev_c"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -364,14 +397,16 @@
 				{tags remove "ck_fire"}
 				{tags add "ck_go"}
 				{if tagged "ck_go" {tags remove "ck_go"} {if rand 0.5 {spawn "ex_grenade_sm" "basis"} ("robz_ck_blast_c") else {spawn "fire_cooking_sparkles" "basis"}}}
-				{if not tagged "ck_clast" {delay 15 10 "robz_ck_c" {call "robz_ck_ev_c"}}}
+				{if not tagged "ck_clast" {delay 3.75 2.5 "robz_ck_c" {call "robz_ck_ev_c"}}}
 			}
 		}
 	}
-; robz_ck_ev_g: one frag grenade event, then the next in 20 +-15 s while the count lasts.
+; robz_ck_ev_g: one frag grenade event, then the next in 5 +-3.75 s while the count lasts (2026-12-11 x 0.25, was 20 +-15).
 	{on "robz_ck_ev_g"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -380,14 +415,16 @@
 				{tags remove "ck_fire"}
 				("robz_ck_live")
 				{if tagged "ck_go" {tags remove "ck_go"} {if rand 0.7 {spawn "ex_grenade_sm" "basis"} ("robz_ck_blast_g") else {spawn "fire_cooking_explosion" "basis"}}}
-				{if not tagged "ck_glast" {delay 20 15 "robz_ck_g" {call "robz_ck_ev_g"}}}
+				{if not tagged "ck_glast" {delay 5 3.75 "robz_ck_g" {call "robz_ck_ev_g"}}}
 			}
 		}
 	}
-; robz_ck_ev_t: one AT grenade event, then the next in 20 +-15 s while the count lasts.
+; robz_ck_ev_t: one AT grenade event, then the next in 5 +-3.75 s while the count lasts (2026-12-11 x 0.25, was 20 +-15).
 	{on "robz_ck_ev_t"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -396,14 +433,16 @@
 				{tags remove "ck_fire"}
 				("robz_ck_live")
 				{if tagged "ck_go" {tags remove "ck_go"} {if rand 0.5 {spawn "ex_grenade_big" "basis"} ("robz_ck_blast_t") else {spawn "fire_cooking_explosion" "basis"} {fire radius 1 time 10 heating 0.3}}}
-				{if not tagged "ck_tlast" {delay 20 15 "robz_ck_t" {call "robz_ck_ev_t"}}}
+				{if not tagged "ck_tlast" {delay 5 3.75 "robz_ck_t" {call "robz_ck_ev_t"}}}
 			}
 		}
 	}
-; robz_ck_ev_r: one launcher round event, then the next in 15 +-10 s while the count lasts.
+; robz_ck_ev_r: one launcher round event, then the next in 3.75 +-2.5 s while the count lasts (2026-12-11 x 0.25, was 15 +-10).
 	{on "robz_ck_ev_r"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -412,14 +451,16 @@
 				{tags remove "ck_fire"}
 				("robz_ck_live")
 				{if tagged "ck_go" {tags remove "ck_go"} {if rand 0.5 {spawn "fire_cooking_explosion" "basis"} {fire radius 2 time 5 heating 0.3} else rand 0.6 {spawn "ex_grenade_big" "basis"} ("robz_ck_blast_r") else {spawn "fire_cooking_explosion" "basis"} {fire radius 1 time 10 heating 0.3}}}
-				{if not tagged "ck_rlast" {delay 15 10 "robz_ck_r" {call "robz_ck_ev_r"}}}
+				{if not tagged "ck_rlast" {delay 3.75 2.5 "robz_ck_r" {call "robz_ck_ev_r"}}}
 			}
 		}
 	}
-; robz_ck_ev_b: one mortar bomb event, then the next in 25 +-15 s while the count lasts.
+; robz_ck_ev_b: one mortar bomb event, then the next in 6.25 +-3.75 s while the count lasts (2026-12-11 x 0.25, was 25 +-15).
 	{on "robz_ck_ev_b"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -428,14 +469,16 @@
 				{tags remove "ck_fire"}
 				("robz_ck_live")
 				{if tagged "ck_go" {tags remove "ck_go"} {spawn "fire_cooking_explosion" "basis"} {if rand 0.25 {spawn "ex_grenade_big" "basis"} ("robz_ck_blast_b")}}
-				{if not tagged "ck_blast" {delay 25 15 "robz_ck_b" {call "robz_ck_ev_b"}}}
+				{if not tagged "ck_blast" {delay 6.25 3.75 "robz_ck_b" {call "robz_ck_ev_b"}}}
 			}
 		}
 	}
-; robz_ck_ev_s: one gun-load shell event, then the next in 25 +-15 s while the count lasts.
+; robz_ck_ev_s: one gun-load shell event, then the next in 6.25 +-3.75 s while the count lasts (2026-12-11 x 0.25, was 25 +-15).
 	{on "robz_ck_ev_s"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -444,14 +487,16 @@
 				{tags remove "ck_fire"}
 				{tags add "ck_go"}
 				{if tagged "ck_go" {tags remove "ck_go"} {if rand 0.3 {spawn "tank_small_ammo_explosion" "basis"} ("robz_ck_blast_s") else {spawn "fire_cooking_explosion" "basis"} {fire radius 2 time 10 heating 0.3}}}
-				{if not tagged "ck_slast" {delay 25 15 "robz_ck_s" {call "robz_ck_ev_s"}}}
+				{if not tagged "ck_slast" {delay 6.25 3.75 "robz_ck_s" {call "robz_ck_ev_s"}}}
 			}
 		}
 	}
-; robz_ck_ev_a: one AP mine event, then the next in 30 +-20 s while the count lasts.
+; robz_ck_ev_a: one AP mine event, then the next in 7.5 +-5 s while the count lasts (2026-12-11 x 0.25, was 30 +-20).
 	{on "robz_ck_ev_a"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -460,14 +505,16 @@
 				{tags remove "ck_fire"}
 				("robz_ck_live")
 				{if tagged "ck_go" {tags remove "ck_go"} {if rand 0.5 {spawn "ex_grenade_sm" "basis"} ("robz_ck_blast_a") else {spawn "fire_cooking_explosion" "basis"} {fire radius 1 time 10 heating 0.3}}}
-				{if not tagged "ck_alast" {delay 30 20 "robz_ck_a" {call "robz_ck_ev_a"}}}
+				{if not tagged "ck_alast" {delay 7.5 5 "robz_ck_a" {call "robz_ck_ev_a"}}}
 			}
 		}
 	}
-; robz_ck_ev_m: one AT mine event, then the next in 30 +-20 s while the count lasts.
+; robz_ck_ev_m: one AT mine event, then the next in 7.5 +-5 s while the count lasts (2026-12-11 x 0.25, was 30 +-20).
 	{on "robz_ck_ev_m"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -476,14 +523,16 @@
 				{tags remove "ck_fire"}
 				("robz_ck_live")
 				{if tagged "ck_go" {tags remove "ck_go"} {spawn "tank_fuel_die" "basis"} {fire radius 2 time 20 heating 0.5}}
-				{if not tagged "ck_mlast" {delay 30 20 "robz_ck_m" {call "robz_ck_ev_m"}}}
+				{if not tagged "ck_mlast" {delay 7.5 5 "robz_ck_m" {call "robz_ck_ev_m"}}}
 			}
 		}
 	}
-; robz_ck_ev_d: one demolition charge event, then the next in 40 +-20 s while the count lasts.
+; robz_ck_ev_d: one demolition charge event, then the next in 10 +-5 s while the count lasts (2026-12-11 x 0.25, was 40 +-20).
 	{on "robz_ck_ev_d"
 		{if tagged "ck_tail" {if able "exploded" {tags add "ck_stop"}}}
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else tagged "ck_stop" {call "robz_ck_end"}
 			else
@@ -492,19 +541,24 @@
 				{tags remove "ck_fire"}
 				("robz_ck_live")
 				{if tagged "ck_go" {tags remove "ck_go"} {spawn "tank_fuel_die" "basis"} {fire radius 2 time 20 heating 0.5}}
-				{if not tagged "ck_dlast" {delay 40 20 "robz_ck_d" {call "robz_ck_ev_d"}}}
+				{if not tagged "ck_dlast" {delay 10 5 "robz_ck_d" {call "robz_ck_ev_d"}}}
 			}
 		}
 	}
-; robz_ck_cut: no new event after 360 s; the end 60 s later.
+; robz_ck_cut: no new event after the cap (robz_ck_cut_arm, 90 s); the end 10 s later.
+; 2026-12-11 owner: "The throw sparks up fx during a cook off still continues to happen long after (many minutes) the model died"
+;   then: "Do the proposed fixes to the fx." Sets ck_cap (every event tests it first). Was: cut at 360 s, end 60 s later, no tag.
 	{on "robz_ck_cut"
+		{tags add "ck_cap"}
 		{kill_delay "robz_ck_p1"}{kill_delay "robz_ck_p"}{kill_delay "robz_ck_y1"}{kill_delay "robz_ck_y"}{kill_delay "robz_ck_c1"}{kill_delay "robz_ck_c"}{kill_delay "robz_ck_g1"}{kill_delay "robz_ck_g"}{kill_delay "robz_ck_t1"}{kill_delay "robz_ck_t"}{kill_delay "robz_ck_r1"}{kill_delay "robz_ck_r"}{kill_delay "robz_ck_b1"}{kill_delay "robz_ck_b"}{kill_delay "robz_ck_s1"}{kill_delay "robz_ck_s"}{kill_delay "robz_ck_a1"}{kill_delay "robz_ck_a"}{kill_delay "robz_ck_m1"}{kill_delay "robz_ck_m"}{kill_delay "robz_ck_d1"}{kill_delay "robz_ck_d"}
 		{kill_delay "robz_ck_mx"}
-		{delay 60 "robz_ck_endd" {call "robz_ck_end"}}
+		{delay 10 "robz_ck_endd" {call "robz_ck_end"}}
 	}
 ; robz_ck_mass: the late mass event (Build 1): what is left of the own box, on the 0zzzt steps.
 	{on "robz_ck_mass"
-		{if tagged "ck_done" ("robz_ck_late")
+		; 2026-12-11 owner "Do the proposed fixes to the fx.": after the cap (ck_cap) the mass event is dropped and the mode ends. Was: no cap test.
+		{if tagged "ck_cap" ("robz_ck_overrun") {call "robz_ck_end"}
+			else tagged "ck_done" ("robz_ck_late")
 			else tagged "ck_mass" ("robz_ck_late")
 			else
 			{tags add "ck_mass"}
@@ -519,7 +573,8 @@
 			}
 			{start_sound "detonation/cook_off"}
 			("robz_nx_blast_gen")
-			{delay 20 "robz_ck_endd" {call "robz_ck_end"}}
+			; 2026-12-11 owner "Do the proposed fixes to the fx.": own timer name, so a kill_delay of robz_ck_endd can not hit the wrong one. Was: "robz_ck_endd".
+			{delay 20 "robz_ck_endm" {call "robz_ck_end"}}
 		}
 	}
 ; robz_ck_end: the box is burnt (clear_inventory), the mode is over.

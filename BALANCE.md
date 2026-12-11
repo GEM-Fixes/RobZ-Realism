@@ -14,6 +14,10 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzC. No balance change: Type 97 AT rifle crash fix, ammunition file ptr20 added (2026-12-11)
+0zzzzzzzzB. Japanese Sniper Team (3 SP) and Tunnel Digger (300 MP); Staghound one single buy 300 (2026-12-11)
+0zzzzzzzzA. Slow cook-off: cap 90 s, delays x 0.25, spark fountain 3 s (2026-12-11)
+0zzzzzzzz9. No balance change: ground hit effects, looks only (2026-12-11)
 0zzzzzzzz8. Vehicles: StopTime back to 1.30.10 (2026-12-11)
 0zzzzzzzz7. Cannon fix: towed guns destroyed by parts, AP tiers, small HE needs a direct hit (2026-12-11)
 0zzzzzzzz6. Mantlets: 0.1 mm dummy turret plate behind mantlets; sourced mantlet values (2026-12-11)
@@ -211,6 +215,72 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzC. No balance change: Type 97 AT rifle crash fix, ammunition file ptr20 added
+
+Owner 2026-12-11: "Make sure this mod crash is resolved". Changes: CHANGES.md entry "Type 97 anti-tank rifle"
+(2026-12-11). Backups: backups/type97-ammo-2026-12-11/. Not run in the game [T] (N-703 to N-706).
+- No value, chance or price changed. Before the fix the first shot of a Type 97 ended the game, so there is no
+  old in-game behaviour to compare with.
+- set/stuff/ammo/ptr20.ammo is a copy of ptr.ammo (AP): the 7 rounds a new Type 97 starts with now fire as ptr
+  rounds. Breeds, resupply lines and prices unchanged; ptr and ptr_fg still load from the inventory.
+- The starting rounds are a third item name (ptr20) that may stack apart from ptr when unloaded [I].
+
+## 0zzzzzzzzB. Japanese Sniper Team (3 SP) and Tunnel Digger (300 MP); Staghound one single buy 300
+
+Owner 2026-12-11: "Add a new Japanese hero buy of 4 snipers for 3 sp ... give it same unlock time as other sniper
+hero buys"; "Add a single buy Japanese guy with a tunnel for 300mp, the old sp buy that had a tunnel guy can be
+archived"; "Remove the staghound sequence buy, convert it to one single buy at full price". Changes: CHANGES.md
+entry "Japanese Sniper Team and Tunnel Digger cards" (2026-12-11). Not run in the game [T] (N-696 to N-702).
+
+| card (list)                              | old                               | new                                   |
+|------------------------------------------|-----------------------------------|---------------------------------------|
+| sniper_team_hero(jap) (jap/vehicles_all) | -                                 | 4 x jap_sniper_type99, 3 SP, 360 s    |
+| tunnel_digger(jap) (jap/squads_44-45)    | -                                 | 1 x otsu_mg_ammo, 300 MP, 44 45       |
+| otsu_gata_koho_hero(jap) (vehicles_all)  | 3 SP, 10 men incl. 3 otsu_mg_ammo | archived (commented out)              |
+| staghound_seq (eng/vehicles_43-44)       | 250 MP                            | archived (commented out)              |
+| staghound_seqx2 (eng/vehicles_43-44)     | 365 MP for two                    | archived (commented out)              |
+| staghound (eng/vehicles_43-44)           | -                                 | 300 MP, as the 1942 and 1945 lists    |
+
+- Sniper Team: charge 240, fore -0.5 (unlock 360 s as veteran_sniper_hero(rus) and
+  guards_elite_sniper_team_hero(rus_guard)), limit tag sniper_h_g, group h_sniper. Formula members 160 MP; the
+  model has no SP rate, 3 SP is the owner price. Plain Type 99 breed: Japan has no veteran sniper breed [I].
+- Tunnel Digger: owner price 300 ({manual}); the formula gives 16 MP. Charge 0, fore 0, tag engineers.
+- Staghound in 1943 and 1944-45: one tank for 300 instead of 250 (or two for 365). Bots buy staghound.
+- Not changed: mk2daimler_lj (Littlejohn) stays 250, although its rule was "match its price to staghound 1"
+  (owner call, N-697).
+
+## 0zzzzzzzzA. Slow cook-off: cap 90 s, delays x 0.25, spark fountain 3 s
+
+Owner 2026-12-11: "The throw sparks up fx during a cook off still continues to happen long after  (many minutes)
+the model died". Changes: CHANGES.md entry "Cook-off: slow cook-off sparks" (2026-12-11). Cap figure 90 s is my
+reading [I], not confirmed by the owner (N-692). Not run in the game [T].
+
+| value (set/interaction_entity/robz_cookoff.inc)    | old                 | new                         |
+|----------------------------------------------------|---------------------|-----------------------------|
+| cap: no new event after (robz_ck_cut_arm)          | 360 s               | 90 s [I]                    |
+| end after the cap (robz_ck_cut)                    | 60 s                | 10 s                        |
+| every first, next and mass delay                   | as before           | x 0.25 (counts, bands same) |
+| fire_cooking_sparkles.def timetolive (per fountain)| 16.2 s              | 3 s                         |
+| last event / last visible spark / end              | 360 / ~377 / 420 s  | 90 / ~94 / 100 s            |
+
+- Events come four times as fast, so a full box now plays most of its events inside 90 s; the longest chains
+  (b8, s8, m6, a8, m8, d3, d8) are cut by the cap as before against 360 s. Fire from a last m or d event can
+  run to about 110 s (fire, not sparks).
+- The shorter fountain also shows on fast cook-off hatches (general_scripts_defines.inc smoke4_6) and the editor
+  test spawner (N-693).
+- New alert robz_ck_overrun if an event comes after the cap (should never print).
+
+## 0zzzzzzzz9. No balance change: ground hit effects, looks only
+
+Owner 2026-12-11: "Do the proposed fixes to the fx."; "Leave the bounce alone for now, no need to research".
+Changes: CHANGES.md entry "Ground hit effects" (2026-12-11). Not run in the game [T] (N-687 to N-691).
+- No blast, damage, radius or bounce value changed; only particle layers, debris speed and which effect plays.
+- Effect swaps: "ap shell" group on ground (13 warhead stuffs: bazooka, panzerfaust, PIAT and others)
+  ex_fg_minimum -> ex_grenade_sm; AT mine on ground ex_bomb_big -> ex_arm_big; 50-60 mm mortars and 5 cm
+  grenades on shallow water and swamp ex_water_extra_big -> ex_water_big. No other stuff and material pair
+  changed (E:/arsenal-tmp/wave29/FX/fxchain.js).
+- Size order now: 81 mm mortar < 105 mm HE, 120 mm mortar < 150 mm HE; debris small 8 <= medium 9 <= big 11.
 
 ## 0zzzzzzzz8. Vehicles: StopTime back to 1.30.10
 

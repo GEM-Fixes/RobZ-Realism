@@ -74,6 +74,10 @@
 ; -- button hero, group h1222 --
 ; [new] card "ki_gata_koho_hero(jap)" cost 2 lvl 1 | soldiers ki_sl, ki_sa, ki_smoke x4, ki_at_grenade x2, ki_at_stick x2, ki_rifle x5 | tags all 44 45 hero | units/jap/vehicles_all.set:141
 {"ki_gata_koho_hero(jap)" "Ki-Gata Koho"}
+; -- button hero, group h_sniper --
+; [new] card "sniper_team_hero(jap)" cost 3 lvl 1 | soldiers jap_sniper_type99 x4 | tags all hero 44 45 sniper_h_g | units/jap/vehicles_all.set:181
+; 2026-12-11 owner: "Add a new Japanese hero buy of 4 snipers for 3 sp, generate relevant files based on already established systems. Place it in order based on cost, give it same unlock time as other sniper hero buys" - name of the new card
+{"sniper_team_hero(jap)" "Sniper Team"}
 ; -- button hero, group h12222 --
 ; [new] card "rikugun_shosho_hero(jap)" cost 3 lvl 1 | soldiers super_officer x4 | tags all 44 45 hero officer super_officer | units/jap/vehicles_all.set:143
 {"rikugun_shosho_hero(jap)" "Rikugun-Shōshō"}

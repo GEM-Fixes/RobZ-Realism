@@ -152,9 +152,9 @@
 ;			else stuff "big mortar_smoke"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_smoke, the branch never ran; kept as comment, was a live branch
 ;			{spawn "mortar_smoke"}
 ;			{spawn "spheredust_small_short"}
-			else stuff "mortar"
-			{spawn "ex_bomb_big"}
-			{spawn "shellhole_medium"}
+;			else stuff "mortar"	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): dead branch, the same condition stuff "mortar" at line 146 of this if-chain always matches first; kept as comment. Was: live branch
+;			{spawn "ex_bomb_big"}
+;			{spawn "shellhole_medium"}
 			else stuff "shell size_minimum fg"
 			{spawn "ex_fg_minimum"}
 			{spawn "grenade_shellhole" terrain_texmod}
@@ -186,7 +186,7 @@
 			{spawn "ex_fg_maximum"}
 			{spawn "crater_big" terrain_texmod}
 			else stuff "ap shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_grenade_sm"}	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): same fx as grass, road, sand and bridge and the base game for this branch (bazooka, panzerfaust, AT rifle grenade). Was: {spawn "ex_fg_minimum"}
 			else stuff "big shell extra"
 			{spawn "ex_bomb_big" offset 0 0 20}
 			{spawn "crater_norm" terrain_texmod}
@@ -209,7 +209,7 @@
 			{spawn "ex_mine_ap"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "mine antitank"
-			{spawn "ex_bomb_big"}
+			{spawn "ex_arm_big"}	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): AT mine back to the base game mine burst, same as grass, mud, road and rock. Was: {spawn "ex_bomb_big"}
 			;{spawn "ex_arm_big"}
 			{spawn "shellhole_big"}
 			else stuff "mine clockwork"

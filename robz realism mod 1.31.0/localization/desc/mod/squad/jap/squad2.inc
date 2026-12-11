@@ -58,6 +58,10 @@
 {"snipers2(jap)" "Type 97 Sniper"}
 ; [changed] card "snipers(jap)" cost 83 lvl 1 | soldiers jap_sniper_type99 | tags infantry all sniper inf_only 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:107
 {"snipers(jap)" "Type 99 Sniper"}
+; -- group soldier_13 --
+; [new] card "tunnel_digger(jap)" cost 300 lvl 1 | soldiers otsu_mg_ammo | tags infantry all inf_only engineers 44 45 | units/jap/squads_44-45.set:173
+; 2026-12-11 owner: "Add a single buy Japanese guy with a tunnel for 300mp, the old sp buy that had a tunnel guy can be archived" - name of the new card
+{"tunnel_digger(jap)" "Tunnel Digger"}
 ; -- group soldier_10 --
 ; [new] card "officers_40(jap)" cost 0 lvl 1 | soldiers jap_officer x4 | tags infantry all officer inf_only 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:110
 {"officers_40(jap)" "Officer"}

@@ -11,6 +11,101 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Type 97 anti-tank rifle: crash on the first shot fixed, ammunition file ptr20 added (2026-12-11)
+
+Owner 2026-12-11, with the crash window "Invalid bullet ammo [class eStuff, ID={ammo ptr20}] for weapon
+type_97_antitank ... owned by mp/jap/jap_at_rifle, eWeaponShooterBullet.cpp 139": "Make sure this mod crash is
+resolved".
+
+- Cause [V]: since 2026-11-30 the Type 97 filling is "ammo ptr20", and ptr20 was added as a {tag} on ptr.ammo
+  and ptr_fg.ammo. The engine finds an ammunition DEFINITION by the words of its file name only (eStuffs.cpp
+  FindStuff, eStuff.h:176 m_tags), while INVENTORY lookups use all tags (eInventoryLocation.cpp:165, 185,
+  m_allTags). So the magazine a new rifle starts with was a stand-in that is not a bullet (eStuffs.cpp GetStuff:
+  "No Stuff found ... (may lead to crash)"), and the first shot ended the game.
+- Fix: new file resource/set/stuff/ammo/ptr20.ammo (copy of ptr.ammo, same tags, dated comment on line 1);
+  text key {"ptr20" "AT-Rifle rounds"} in localization/desc/mod/ammo/common/ammo.inc; dated comment on line 3
+  (the filling, itself unchanged) of resource/set/stuff/rifle/ptr/type_97_antitank.
+- Unchanged: breeds, resupply lines, prices. ptr and ptr_fg rounds still load from the inventory.
+- Scan of every weapon filling against mod and base game file names (E:/arsenal-tmp/wave30/CRASH/scan.js):
+  after the fix only two unused weapons name ammunition with no definition, pistol/kampfpistole.weapon
+  "sprenggranate" and pistol/kampfpistole_z "ammo 42lp"; no breed carries them; the same in 1.30.10.
+- Backups: backups/type97-ammo-2026-12-11/. BALANCE 0zzzzzzzzC. Open: N-703 to N-706. Not run in the game [T].
+
+## Japanese Sniper Team and Tunnel Digger cards; Staghound one single buy (2026-12-11)
+
+Owner 2026-12-11: "Add a tree buildable to all Japanese snipers if they do not have one / Add a new Japanese hero
+buy of 4 snipers for 3 sp, generate relevant files based on already established systems. Place it in order based
+on cost, give it same unlock time as other sniper hero buys / Add a single buy Japanese guy with a tunnel for
+300mp, the old sp buy that had a tunnel guy can be archived"; "Remove the staghound sequence buy, convert it to
+one single buy at full price, remove it's local text color".
+
+- Tree: all four Japanese sniper breeds (sniper, sniper2, jap_sniper_type97, jap_sniper_type99) already carry
+  {item "tree"} (since 2026-12-06) [V]. Nothing added.
+- New hero card sniper_team_hero(jap), resource/set/multiplayer/units/jap/vehicles_all.set: 4 x
+  jap_sniper_type99, 3 SP, charge 240, fore -0.5 (unlock 360 s, as the rus and rus_guard sniper hero cards),
+  tags all hero 44 45 sniper_h_g, group h_sniper. Placed after ki_gata_koho_hero (2 SP), before
+  rikugun_shosho_hero (3 SP). Formula: members 160 MP; the model has no SP rate, the 3 SP is the owner price.
+- New single buy tunnel_digger(jap), jap/squads_44-45.set: 1 x otsu_mg_ammo (Type 38 rifle, 2 AP mines, trench
+  shovel, tunnel shovel), 300 MP owner price ({manual}; formula 16 MP), charge 0, fore 0, group soldier_13, tags
+  all inf_only engineers 44 45.
+- Archived: the 3 SP hero card otsu_gata_koho_hero(jap) (vehicles_all.set, commented out; text and how to put it
+  back: backups/archived-cards/2026-12-11-jap-tunnel-sp.md). Its breeds, texts and pictures are kept.
+- Texts: localization/desc and info mod/hero/jap.inc ("Sniper Team") and mod/squad/jap/squad2.inc ("Tunnel
+  Digger"). Pictures: resource/interface/scene/unit_icon/sniper_team_hero(jap)_00..03.tga and
+  tunnel_digger(jap)_00..03.tga, copied inside the mod from snipers2(jap) and otsu_gata_koho_hero(jap).
+- Staghound, eng/vehicles_43-44.set: sequence cards staghound_seq (250) and staghound_seqx2 (365 for two)
+  commented out; one card staghound, 300 MP, as in the 1942 and 1945 lists (vehicle cards have no formula).
+  Colour tags removed in localization/desc/mod/vehicle_group/eng.inc. Bots: resource/script/multiplayer/
+  bot.data.lua and gun_ratings.lua now name staghound. Archive: backups/archived-cards/
+  2026-12-11-staghound-sequence.md.
+- Pre-edit copies: backups/jap-sniper-tunnel-2026-12-11/.
+- Answer only, no change (owner question on the Japanese rifle sequences): in 1.30.10 they ended in a fixed
+  100 MP group (1 squad leader, 3 Type 89 dischargers, 6 assistants; riflemans_t96_4 and riflemans_4). Commit
+  b649f72c8 (2026-11-28) made it the stand-alone card type89_section, now 203 MP (44-45 list) after the
+  2026-12-05 price model. No change ordered (see N-659).
+- BALANCE 0zzzzzzzzB. Open: N-696 to N-702. Not run in the game [T].
+
+## Cook-off: slow cook-off sparks end about 94 s after the start, not about 6 minutes (2026-12-11)
+
+Owner 2026-12-11: "The throw sparks up fx during a cook off still continues to happen long after  (many minutes)
+the model died".
+
+- resource/set/interaction_entity/robz_cookoff.inc: cap 90 s (was 360 s, now one define robz_ck_cut_arm), no new
+  event after it; end 10 s after the cap (was 60 s); every first, next and mass delay x 0.25 (counts and load
+  bands unchanged). Each event and the mass event test tag ck_cap first; a late one prints alert
+  robz_ck_overrun (row in notes/robz-script-alerts.md) and ends the cook-off. Mass end timer renamed robz_ck_endm
+  (it had the same name as the cut end timer).
+- resource/entity/fx/smoke/fire_cooking_sparkles.def: timetolive 3 (was 16.2) per fountain.
+- resource/set/interaction_entity/vehicle.inc: comment only ("up to 7 minutes" is now 90 s plus 10 s).
+- Longest run now: last event 90 s, last visible spark about 94 s, end 100 s (before 360 s, 377 s, 420 s).
+- The 90 s figure is my reading [I]; the owner has not confirmed it.
+- Record: E:/arsenal-tmp/wave29/COOK/cookoff-sparks-report.md, section "Applied 2026-12-11". Backups:
+  backups/cookoff-cap-2026-12-11/. BALANCE 0zzzzzzzzA. Open: N-692 to N-695. Not run in the game [T].
+
+## Ground hit effects: double layers off, 75-105 mm debris slower, mortar effects back to 1.30.10 (2026-12-11)
+
+Owner 2026-12-11: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately
+large. Check this, do not change anything until approved", then "Do the proposed fixes to the fx.", then "Leave
+the bounce alone for now, no need to research".
+
+- 18 files, looks only: no blast, damage, radius or bounce value changed. 16 under resource/entity/fx/
+  detonation, plus resource/set/interaction_terrain/effects/ground.inc and water.inc. Every changed line has a
+  dated comment with the old text.
+- 75-105 mm HE (ex_fg_small, ex_fg_medium and _w): second shock layer off; thrown debris speed 80 / 47.5 down to
+  6-7 (+2), from the 1.30.10 files. Debris ladder now small 8, medium 9, big 11.
+- Mortars: ex_fg_medium_mortar(_w) and ex_fg_big_mortar(_w) bodies back to the RobZ 1.30.10 files (sound line
+  kept). 81 mm now smaller than 105 mm HE, 120 mm smaller than 150 mm HE.
+- Byte-identical repeated layers off: ex_fg_minimum(_w), ex_mort_big_body.inc, ex_mort_big_snow,
+  ex_mort_sm_body.inc, ex_mort_sm_snow (sparkles), ex_incendiary and ex_incendiary_med (incendiary parts).
+- ground.inc: "ap shell" branch (bazooka, panzerfaust, panzerschreck, PIAT and other warheads; no real AP shell)
+  ex_fg_minimum -> ex_grenade_sm, as on grass, road and sand; AT mine ex_bomb_big -> ex_arm_big (base game);
+  dead second "mortar" branch commented out. water.inc: "mortar" / "big mortar" conditions swapped to the base
+  game pairs (50-60 mm mortars and 5 cm grenades now get the normal splash, not the extra-big one).
+- Left: bounce repeats (owner order) and the engine spawning the ground effect twice for some rounds (engine not
+  changed by owner rule); white phosphorus flare copies; 120-155 mm AP effect; size of ex_mort_big / ex_mort_sm.
+- Record: E:/arsenal-tmp/wave29/FX/ground-fx-applied.md, report ground-fx-report.md. Backups:
+  backups/groundfx-2026-12-11/. BALANCE 0zzzzzzzz9. Open: N-687 to N-691. Not run in the game [T].
+
 ## Vehicles: stopping time back to 1.30.10 (2026-12-11)
 
 Owner 2026-12-11: "Batch backup all the entities then restore their 1.30.10 stopping time with the new commented next to it";

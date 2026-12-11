@@ -1,6 +1,6 @@
 {from "pattern at_rifle"
 	{mass 59}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 59 kg, Type 97 20 mm AT rifle with bipod and shield [K]; was 18 from at_rifle.pattern
-	{filling "ammo ptr20" 7}	; 2026-11-30 owner: "50.1 a", "Set 53 default" - filling was "ammo ptr"; ptr20 is on ptr.ammo and ptr_fg.ammo only
+	{filling "ammo ptr20" 7}	; 2026-11-30 owner: "50.1 a", "Set 53 default" - filling was "ammo ptr"; ptr20 is on ptr.ammo and ptr_fg.ammo only ; 2026-12-11 owner: "Make sure this mod crash is resolved" - ammo/ptr20.ammo added so this filling names a real definition; ptr and ptr_fg still load from the inventory by their ptr20 tag
 	{entity "type_97_antitank"}
 	{fireSound	"rifle/ptr/type97at"}
 	{reloadSound "ptrd"}

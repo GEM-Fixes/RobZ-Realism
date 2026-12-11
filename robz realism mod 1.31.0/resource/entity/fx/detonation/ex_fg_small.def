@@ -1267,7 +1267,7 @@
 		{notifyowner}
 		{autovisible}
 	}
-	{#+ spriteview shock1
+	{##+ spriteview shock1	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): second shock sprite off, the one at line 227 stays. Was: {#+ spriteview shock1} (live)
 		{sprite "$/flash/supershock"
 			{visibility 1
 				{npower
@@ -2233,7 +2233,7 @@
 				{theta 89}
 			}
 			{particleinit
-				{speed 80 20}
+				{speed 6 2}	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): debris speed under the 150 mm fx (ex_fg_big dirt 7.5 3.5), value of RobZ 1.30.10 ex_fg_small dirt. Was: {speed 80 20}
 				{lifetime 0.75 0.25}
 			}
 			{timetolive 0.01}
@@ -2421,7 +2421,7 @@
 				{theta 89}
 			}
 			{particleinit
-				{speed 47.5 17.5}
+				{speed 6 2}	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): debris speed under the 150 mm fx (ex_fg_big dirt 7.5 3.5), value of RobZ 1.30.10 ex_fg_small dirt. Was: {speed 47.5 17.5}
 				{lifetime 7}
 			}
 			{timetolive 0.01}

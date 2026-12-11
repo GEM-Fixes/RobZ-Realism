@@ -19,13 +19,13 @@
 		{spawn "ex_water_big"}
 		else stuff "shell ap"
 		{spawn "ex_water_sm"}
-		else stuff "mortar"
+		else stuff "big mortar"	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): base game order, only big mortars get the extra big splash. Was: else stuff "mortar"
 		{spawn "ex_water_extra_big"}
 ;		else stuff "mortar_smoke"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_smoke, the branch never ran; kept as comment, was a live branch
 ;		{spawn "ex_bul_sm_w"}
 ;		{spawn "drops_puddle_small2"}
 ;		{spawn "dustrun_snow_small2"}
-		else stuff "big mortar"
+		else stuff "mortar"	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): base game order, other mortars get ex_water_big. Was: else stuff "big mortar"
 		{spawn "ex_water_big"}
 	}
 )
@@ -45,9 +45,9 @@
 		{spawn "ex_watersh_big"}
 		else stuff "shell ap"
 		{spawn "ex_water_sm"}
-		else stuff "mortar"
+		else stuff "big mortar"	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): base game order, only big mortars get the extra big splash. Was: else stuff "mortar"
 		{spawn "ex_water_extra_big"}
-		else stuff "big mortar"
+		else stuff "mortar"	; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): base game order, other mortars get ex_watersh_big. Was: else stuff "big mortar"
 		{spawn "ex_watersh_big"}
 	}
 )

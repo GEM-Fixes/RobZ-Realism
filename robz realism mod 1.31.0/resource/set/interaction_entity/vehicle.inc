@@ -1300,6 +1300,8 @@
 			; 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well" (job cookoff build 1):
 			;   the slow cook-off starts (robz_cookoff.inc robz_ck_start): rounds and charges left aboard pop and burn for up
 			;   to 7 minutes, a few loads may go at once late. Was: none (the wreck stayed quiet).
+			; 2026-12-11 owner: "Do the proposed fixes to the fx." (cook-off cap, robz_cookoff.inc robz_ck_cut_arm): now up to
+			;   90 s of events [I], mode over 10 s later. Was: up to 7 minutes (text above).
 			{call "robz_ck_start"}
 		}
 	}
