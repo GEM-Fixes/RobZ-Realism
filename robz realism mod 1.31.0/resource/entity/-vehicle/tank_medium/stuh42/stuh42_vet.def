@@ -274,7 +274,7 @@
 			{TurnTime  	 13.5}
 			{TurnStart 1.4}
 			{BrakeTime   1}
-			{StopTime 15.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.048 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.47 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime    2}
+			{StopTime    2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.7 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.048 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.47 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime    2}
 			{TurnRadius  8}
 			{TurnStop   0.7}
 			{Gears 0.108 0.2 0.325 0.485 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF SSG 77 6F 1R synchromesh (ssg77), 6 forward [E]: real 4.3 8 13 19.4 28 40 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.13 0.23 0.33 1}

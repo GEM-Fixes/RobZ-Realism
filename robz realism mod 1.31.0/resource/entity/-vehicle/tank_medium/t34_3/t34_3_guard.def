@@ -226,7 +226,7 @@
 			{TurnTime	        13.5}
 			{TurnStart        1.5}
 			{BrakeTime        4}
-			{StopTime 22.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime         1.5}
+			{StopTime         1.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 22.2 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime         1.5}
 			{TurnRadius         8}
 			{TurnStop         0.7}
 			{Gears 0.136 0.255 0.406 0.632 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of T-34 5F 1R constant mesh from 1943 (t34_5sp), 5 forward [E]: real 7.2 13.5 21.5 33.5 53 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.13 0.28 0.38 1.0}

@@ -145,7 +145,7 @@
 			{MaxSpeed 24.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 24.67 km/h = 2/3 x real 37 km/h [H]; was {MaxSpeed 37} (set 2026-12-04 from {MaxSpeed	       25.9} ;37 км/ч * 0.7 - масштаб скорости)
 			{StartTime 23.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 10.9 hp/t (60 hp [H1], 5.5 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 37 km/h, middle of the top gear) = 0.73 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	30.56} ;масса / (60 л/с * 3)
 			{BrakeTime	0.88}
-			{StopTime 15.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.09}
+			{StopTime	2.09}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.5 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.09}
 			{maxSpeedAtMaxTurn     6.19}
 			{TurnTime	8.95}
 			{TurnStart	1.97}

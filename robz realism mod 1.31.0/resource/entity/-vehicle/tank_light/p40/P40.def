@@ -129,7 +129,7 @@
 			{TurnTime 16}
 			{TurnStart   1.7}
 			{BrakeTime    1}
-			{StopTime 15.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.049 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.48 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
+			{StopTime     2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.4 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.049 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.48 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
 			{TurnRadius   9}
 			{TurnStop   0.9}
 			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of P26/40 5F1R (p26_5sp), 5 forward [E]: real 4.8 8.8 15.2 24.8 40 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.05 0.1 0.25 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 40 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.05 0.1 0.25 0.7}

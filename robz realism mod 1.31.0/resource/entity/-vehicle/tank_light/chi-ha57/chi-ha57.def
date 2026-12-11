@@ -252,7 +252,7 @@
 			{TurnTime	14}
 			{TurnStart  1.5}
 			{BrakeTime  1.5}
-			{StopTime 15.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.046 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.45 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{StopTime   2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.6 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.046 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.45 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
 			{TurnRadius 9}
 			{TurnStop   0.7}
 			{Gears 0.075 0.15 0.329 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Type 97 Chi-Ha 4F1R high-low range 8F2R (chiha_4x2), 5 forward [E]: real 2.9 5.7 12.5 22.8 38 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.2 0.3 1.0}

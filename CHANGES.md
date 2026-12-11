@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Vehicles: stopping time back to 1.30.10 (2026-12-11)
+
+Owner 2026-12-11: "Batch backup all the entities then restore their 1.30.10 stopping time with the new commented next to it";
+"All higher stop times need to be reduced even if they were not in 1.30 approximate based on other changes".
+
+- StopTime only; StartTime, gears, slope limits and speeds of the 2026-12-04 job are unchanged.
+- 402 lines restored to the 1.30.10 value (320 same line, 18 through a shared body include, 7 include
+  arguments, 57 where 1.30.10 inherited the value from a properties template), 24 approximated [I] for units
+  new since 1.30.10 (variant value, else class median; written only where lower), 29 left (equal, parameter
+  lines, sdkfz232). Median 18.5 s back to 2.5 s. The value of 2026-12-04 stays as a comment on each line.
+- Backup before the edit: backups/entity-before-stoptime-2026-12-11/ (resource/entity and
+  resource/properties, 61,203 files, 3.3 GB).
+- Open: pull in low gears, climbing and coasting change with the short StopTime (hill figures in
+  notes/robz-gearboxes-and-slopes.md are out of date); 35 canister sub-mod copies now differ. N-684 to N-686.
+- Details and tables: notes/robz-stoptime-restore-2026-12-11.md. BALANCE 0zzzzzzzz8. Not run in the game [T].
+
 ## Maps: ground repaint taken back, all 206 map.net files restored (2026-12-11)
 
 Owner 2026-12-11: "You changed several map.nets in this version because of sand. Back this version up and restore

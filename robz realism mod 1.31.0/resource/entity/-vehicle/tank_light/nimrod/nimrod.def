@@ -134,7 +134,7 @@
 			{TurnTime  	  19}
 			{TurnStart  1.4}
 			{BrakeTime    1}
-			{StopTime 21}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
+			{StopTime     2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 21 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
 			{TurnRadius   8}
 			{TurnStop   0.8}
 			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Landsverk L-60 type 5-speed planetary Toldi (toldi_l60), 5 forward [E]: real 6 11 19 31 50 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}

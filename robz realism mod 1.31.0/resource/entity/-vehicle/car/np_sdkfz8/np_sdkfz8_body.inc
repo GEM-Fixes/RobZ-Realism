@@ -64,7 +64,7 @@
 		{maxSpeedAtMaxTurn 6}
 		{StartTime 25.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.6 hp/t (185 hp [H1], 14.7 t [H1]): pull in top gear = 0.85 x P / (m x 0.79 x V real 51 km/h, middle of the top gear) = 0.71 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	20}
 		{BrakeTime	1.5}
-		{StopTime 27.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.5}
+		{StopTime 2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 27.5 (speedset rolling resistance rule, 2026-12-04); 1.30.10 value from np_sdkfz8.def, np_sdkfz8_single.def ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.5}
 		{TurnRadius	8}
 		{Gears 0.1 0.2 0.378 0.578 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF 4F1R x 2 ranges 8F2R, Sd.Kfz. 8 DB 10 (zf_12t), 5 forward [E]: real 5.1 10.2 19.3 29.5 51 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.2 0.3 0.4 1}
 		{RearGears 0.178}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of zf_12t, 1 gear [E]: real 9.1 km/h as share of the top forward speed; was {RearGears  0.25}

@@ -111,7 +111,7 @@
 			{TurnTime 14}
 			{TurnStart 1.4}
 			{BrakeTime   1}
-			{StopTime 13.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime    2}
+			{StopTime    2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 13.4 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime    2}
 			{TurnRadius  8}
 			{TurnStop   0.7}
 			{Gears 0.113 0.2 0.334 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Fiat-Ansaldo 4F 1R x 2-range 8F 2R M11/39 to M14/41 (ital_4x2), 8 forward [E]: real 3.6 6.4 6.6 10.7 11.8 17.8 19.2 32 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.25 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 32 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.1 0.25 0.7}

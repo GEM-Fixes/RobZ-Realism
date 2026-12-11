@@ -248,7 +248,7 @@
 			{TurnTime	18}
 			{TurnStart  1.8}
 			{BrakeTime  1.5}
-			{StopTime 19.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{StopTime   2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 19.3 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
 			{TurnRadius 10}
 			{TurnStop   0.8}
 			{Gears 0.091 0.191 0.359 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Merritt-Brown Z5 5F 1R (mb_z5_cromwell), 5 forward [E]: real 5.8 12.2 23 39.7 64 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.15 0.25 0.35 1.0}

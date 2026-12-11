@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzz8. Vehicles: StopTime back to 1.30.10 (2026-12-11)
 0zzzzzzzz7. Cannon fix: towed guns destroyed by parts, AP tiers, small HE needs a direct hit (2026-12-11)
 0zzzzzzzz6. Mantlets: 0.1 mm dummy turret plate behind mantlets; sourced mantlet values (2026-12-11)
 0zzzzzzzz5. Japanese prices: Type 3 AT grenade now counted, 72 breed rows and 14 cards (2026-12-11)
@@ -210,6 +211,23 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzz8. Vehicles: StopTime back to 1.30.10
+
+Owner 2026-12-11: "restore their 1.30.10 stopping time with the new commented next to it";
+"All higher stop times need to be reduced even if they were not in 1.30 approximate based on other changes".
+Replaces the StopTime part of section 0zzzw (2026-12-04, StopTime = game top speed / rolling resistance).
+
+| class       | StopTime 1.30.10 (now) | StopTime 2026-12-04 (commented) |
+|-------------|-----------------------:|--------------------------------:|
+| car         |                    4   |                           30    |
+| btr         |                    3   |                           30    |
+| tank_light  |                    2   |                           16.75 |
+| tank_medium |                    2   |                           15.9  |
+| tank_heavy  |                    3.5 |                           14.8  |
+
+Medians per class. 402 lines restored, 24 approximated [I] (units new since 1.30.10), 29 left. StartTime, Gears,
+MaxSlope and speeds unchanged. Per unit: notes/robz-stoptime-restore-2026-12-11.md. Not run in the game [T].
 
 ## 0zzzzzzzz7. Cannon fix: towed guns destroyed by parts, AP tiers, small HE needs a direct hit
 

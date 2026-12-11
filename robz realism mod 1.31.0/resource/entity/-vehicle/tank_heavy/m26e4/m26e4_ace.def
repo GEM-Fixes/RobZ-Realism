@@ -312,7 +312,7 @@
 			{TurnTime	20.8}
 			{TurnStart  1.9}
 			{BrakeTime  2}
-			{StopTime 14.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
+			{StopTime   3}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 14.7 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
 			{TurnRadius 10}
 			{TurnStop   0.8}
 			{Gears 0.135 0.271 0.542 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Torqmatic: torque converter + 3F 1R planetary (torqmatic_m26), 4 forward [E]: real 6.5 13 26 48 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.16 0.24 0.31 1.0}

@@ -10351,6 +10351,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   restored to the imported state; repainted copies in backups/mapnet-repaint-2026-12-11). Open: the
                   minimap / preview pictures and battle_zones.mi changed by the same commits were left as they are;
                   owner to say if those go back too. Not run in the game [T].
+            N-684 OPEN 2026-12-11 StopTime is back at 1.30.10 while StartTime is still from 2026-12-04: test acceleration,
+                  low-gear pull, climbing and coasting in the game [T]; hill figures in robz-gearboxes-and-slopes.md are
+                  out of date.
+            N-685 OPEN 2026-12-11 canister sub-mod: 35 vehicle copies carry the 2026-12-04 StopTime and differ from the
+                  mod until regenerated (sub-mod not touched by rule).
+            N-686 OPEN 2026-12-11 StopTime: 24 approximated values [I] for units new since 1.30.10; 57 defs now write a
+                  value that 1.30.10 inherited from a properties template (owner may prefer the lines removed).
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

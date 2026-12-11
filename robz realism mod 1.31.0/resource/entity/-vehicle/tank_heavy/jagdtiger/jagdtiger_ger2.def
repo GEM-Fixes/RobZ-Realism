@@ -183,7 +183,7 @@
 			{maxSpeedAtMaxTurn 2.5}
 			{StartTime 17.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 9.8 hp/t (700 hp [H], 71.7 t [H]): pull in top gear = 0.75 x P / (m x 0.73 x V real 34 km/h, middle of the top gear) = 0.79 m/s2, less rolling 0.044 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  63}
 			{BrakeTime  3.0}
-			{StopTime 14.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.044 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.43 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   4.0}
+			{StopTime   4.0}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 14.6 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.044 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.43 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   4.0}
 			{TurnStart  2}
 			{TurnTime   33}
 			{TurnStop   1.1}

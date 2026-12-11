@@ -190,7 +190,7 @@
 			{TurnRadius 7}
 			{TurnStop   0.6}
 			{BrakeTime  1.5}
-			{StopTime 29.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.037 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.36 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{StopTime   2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 29.6 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.037 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.36 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
 			{Gears 0.131 0.262 0.381 0.69 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of twin Hydra-Matic 4F1R + transfer M5/M5A1 (hydramatic_m5), 5 forward [H1]: real 7.6 15.2 22.1 40 58 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.1 0.2 0.3 1}
 			{RearGears 0.233}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of hydramatic_m5, 1 gear [H1]: real 13.5 km/h as share of the top forward speed; was {RearGears  0.2}
 			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H1] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default

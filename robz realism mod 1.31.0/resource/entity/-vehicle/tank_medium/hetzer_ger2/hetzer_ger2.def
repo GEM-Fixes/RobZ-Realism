@@ -188,7 +188,7 @@
 			{TurnRadius 10}
 			{TurnStop   0.6}
 			{BrakeTime  2}
-			{StopTime 21.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.037 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.36 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
+			{StopTime   3}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 21.4 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.037 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.36 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
 			{Gears 0.105 0.214 0.381 0.631 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Praga-Wilson Typ CV 5F 1R preselector (praga_wilson), 5 forward [E]: real 4.4 9 16 26.5 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.07 0.14 0.21 1}
 			{RearGears 0.095}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of praga_wilson, 1 gear [E]: real 4 km/h as share of the top forward speed; was {RearGears  0.15}
 			{MaxSlope 25}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 25 deg [H1] (46.6 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default

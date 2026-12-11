@@ -159,7 +159,7 @@
 			{maxSpeedAtMaxTurn 6}
 			{StartTime 32.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 11.6 hp/t (100 hp [H1], 8.61 t [H]): pull in top gear = 0.85 x P / (m x 0.79 x V real 52.5 km/h, middle of the top gear) = 0.64 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	30}
 			{BrakeTime	1.5}
-			{StopTime 28.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.5}
+			{StopTime	2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 28.3 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.5}
 			{TurnRadius	8}
 			{Gears 0.1 0.2 0.377 0.577 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Hanomag U 50 4F1R x 2 ranges 8F2R, Sd.Kfz. 11 / 251 (hanomag_u50), 5 forward [E]: real 5.3 10.5 19.8 30.3 52.5 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
 			{RearGears 0.177}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of hanomag_u50, 1 gear [E]: real 9.3 km/h as share of the top forward speed; was {RearGears  0.25}
