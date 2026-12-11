@@ -111,3 +111,24 @@
 		-9.4674	1.79292	-0.0549459
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": bipod legs added from mesh nogi.ply (bone nogi, legs from local y 2.0 z 0 to y 4.4 z -4.15, 0.06 m wide); the legs had no volume. Names by the armour sheet side (bone +Y = left). [M]. Was: no volume
+{Volume "noga_l"
+	{Box 1.2 5.0 0.6}
+	{Bone "nogi"}
+	{Matrix34
+		1	0	0
+		0	0.501	-0.866
+		0	0.866	0.501
+		0	3.2	-2.07
+	}
+}
+{Volume "noga_r"
+	{Box 1.2 5.0 0.6}
+	{Bone "nogi"}
+	{Matrix34
+		1	0	0
+		0	-0.501	-0.866
+		0	0.866	-0.501
+		0	-3.2	-2.07
+	}
+}

@@ -605,10 +605,11 @@
 		52.4411	-3.18692	0.731559
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": incasemate kept inside the casemate mesh (rule 1): bottom raised from z 23.0 to 24.0 (body2 bottom 23.2), 1 unit narrower so it stays inside body2 at every height (mesh measure). Was: Box 26.0 36.0 15.0 at 11.0 -0.2 10.0
 {Volume "incasemate"
-	{Box 26.0 36.0 15.0}
+	{Box 26.0 35.0 13.5}
 	{Bone "body"}
-	{Position 11.0	-0.2	10.0}
+	{Position 11.0	-0.2	10.75}
 }
 {Volume "hole_bod"
 	{Polyhedron "hole_bod.vol"}

@@ -698,14 +698,15 @@
 	{Bone "engine"}
 	{Position 1.04844	4.86985	-10.0083}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1306 gun cylinder front stopped 0.33 m short of the muzzle (gun scan); front moved to the muzzle (gun.ply max x 52.53 units), rear end kept at -0.61 units. Was: {Cylinder 1.23807 48.9333}, x 23.852
 {Volume "gun"
-	{Cylinder 1.23807 48.9333}
+	{Cylinder 1.23807 53.1414}
 	{Bone "gun"}
 	{Matrix34
 		0	1	0
 		0	0	1
 		1	0	0
-		23.852	0.00848978	0.0101382
+		25.956	0.00848978	0.0101382
 	}
 }
 {Volume "inventory"

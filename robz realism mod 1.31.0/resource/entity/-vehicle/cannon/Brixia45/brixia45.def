@@ -1,7 +1,10 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/cannon.ext")
-	{props "vehicle" "cannon" "cannon_small" "nebelwerfer" "no_exp_blast" "round_sandbag2" "vision_cannon_minimum"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 4, the 45 mm mortar ran the rocket launcher block
+	;   (nebelwerfer); now the mortar route of 2_inch_mk_ii (truck_mortar, small_weapons). Was:
+	;{props "vehicle" "cannon" "cannon_small" "nebelwerfer" "no_exp_blast" "round_sandbag2" "vision_cannon_minimum"}
+	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "no_exp_blast" "round_sandbag2" "vision_cannon_minimum" "small_weapons"}
 	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): Brixia mod 35 45 mm mortar, 16 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 	;{targetSelector "cannon_rocket"}

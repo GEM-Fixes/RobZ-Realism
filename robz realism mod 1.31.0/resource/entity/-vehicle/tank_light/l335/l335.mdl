@@ -576,3 +576,24 @@
     {Bone "gun_rot1"}
     {Position 2.4736 0.0000 2.2535}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new gun volumes on the two machine gun barrels (W0544: the def names gun, the model had no gun volume, so the guns could not be hit): cylinders radius 0.35 units, 4.2 units long, on bones shooter00 / shooter01, sized on shooter00.ply / shooter01.ply (x 0.43-0.64 m, 0.03 m wide); gun1 gets its own def line; Gates of Hell has no L3. Was: no volume
+{Volume "gun"
+    {Cylinder 0.35 4.2}
+    {Bone "shooter00"}
+    {Matrix34
+        0 1 0
+        0 0 1
+        1 0 0
+        -2.184 -0.064 -0.05
+    }
+}
+{Volume "gun1"
+    {Cylinder 0.35 4.2}
+    {Bone "shooter01"}
+    {Matrix34
+        0 1 0
+        0 0 1
+        1 0 0
+        -2.184 0.026 -0.05
+    }
+}

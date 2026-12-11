@@ -24,4 +24,12 @@
 		}
 		{length 8}
 	}
+	; 2026-12-10 owner: "are all the incendiary ammo ... have the right heating effects?" (wave 27 build I): the 7.62 B-32 API
+	;   gets a small fire effect at the hit as the 12.7 B-32 (dshk_belt.ap: radius 0.5 heating 1.0 time 0.3), scaled to the
+	;   smaller incendiary charge [I] [T]. Was: no damage fire block, the round heated nothing (tag inc only).
+	{damage fire
+		{radius 0.3}
+		{heating 0.5}
+		{time 0.3}
+	}
 }

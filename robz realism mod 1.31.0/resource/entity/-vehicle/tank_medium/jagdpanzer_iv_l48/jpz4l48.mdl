@@ -648,14 +648,16 @@
 	{Bone "engine"}
 	{Position 39.0301	0.0029974	-6.23772}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun cylinder ran 1.19 m past the muzzle of gun.ply; shortened to end at the muzzle (world x 4.32 m),
+; breech end kept. Was: {Cylinder 1.4964 74.6669}, centre x 40.806
 {Volume "gun"
-	{Cylinder 1.4964 74.6669}
+	{Cylinder 1.4964 50.73}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		40.806	0.539904	0.0121818
+		28.83	0.539904	0.0121818
 	}
 }
 {Volume "inventory"

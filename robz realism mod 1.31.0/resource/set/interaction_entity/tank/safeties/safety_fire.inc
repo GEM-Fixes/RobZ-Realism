@@ -277,16 +277,15 @@
 	}}}}
 )
 
-; robz_fire_step8: once per unit, the first time either wear pool is at step 8 or 9: electrical fire 0.05.
+; robz_fire_step8: once per unit, the first time the body or turret wear pool is at step 8 or 9: electrical fire 0.05.
+; 2026-12-10 owner: "Every component should have its own wear pool" (heavy HE plan point 5, build CD): the body and turret pools of safety_pool.inc.
+;   Was: pf_8 pf_9 pr_8 pr_9 ps_8 ps_9 (front, rear and side hull pools).
 (define "robz_fire_step8"
 	{if not tagged "fe8"
-		{if tagged "pf_8" {tags add "fe8"}
-			else tagged "pf_9" {tags add "fe8"}
-			else tagged "pr_8" {tags add "fe8"}
-			else tagged "pr_9" {tags add "fe8"}
-			; 2026-12-10 owner: "Step 2 just add handling for else side into a generic 3rd wear pool": the third pool counts too. Was: front and rear only
-			else tagged "ps_8" {tags add "fe8"}
-			else tagged "ps_9" {tags add "fe8"}
+		{if tagged "wp_body_8" {tags add "fe8"}
+			else tagged "wp_body_9" {tags add "fe8"}
+			else tagged "wp_turret_8" {tags add "fe8"}
+			else tagged "wp_turret_9" {tags add "fe8"}
 		}
 		{if tagged "fe8" {if rand 0.05 ("robz_fire_elec_go")}}
 	}
@@ -390,12 +389,11 @@
 ;   petrol - {if rand}, the petrol chance of the row (fire_engine), e.g. ("robz_fire_engine_pierce" petrol(0.25))
 (define "robz_fire_engine_pierce"
 	{tags remove "fe6"}
-	{if tagged "pf_6" {tags add "fe6"} else tagged "pf_7" {tags add "fe6"} else tagged "pf_8" {tags add "fe6"}
-		else tagged "pf_9" {tags add "fe6"} else tagged "pr_6" {tags add "fe6"} else tagged "pr_7" {tags add "fe6"}
-		else tagged "pr_8" {tags add "fe6"} else tagged "pr_9" {tags add "fe6"}
-		; 2026-12-10 owner: "Step 2 just add handling for else side into a generic 3rd wear pool": the third pool counts too. Was: front and rear only
-		else tagged "ps_6" {tags add "fe6"} else tagged "ps_7" {tags add "fe6"}
-		else tagged "ps_8" {tags add "fe6"} else tagged "ps_9" {tags add "fe6"}
+	; 2026-12-10 owner: "Every component should have its own wear pool" (heavy HE plan point 5, build CD): worn = the body or engine pool at step 6 to 9.
+	;   Was: pf_6..9 pr_6..9 ps_6..9 (front, rear and side hull pools).
+	{if tagged "wp_body_6" {tags add "fe6"} else tagged "wp_body_7" {tags add "fe6"} else tagged "wp_body_8" {tags add "fe6"}
+		else tagged "wp_body_9" {tags add "fe6"} else tagged "wp_engine_6" {tags add "fe6"} else tagged "wp_engine_7" {tags add "fe6"}
+		else tagged "wp_engine_8" {tags add "fe6"} else tagged "wp_engine_9" {tags add "fe6"}
 	}
 	; 2026-11-30 owner: "60.3 a": chance from the row, petrol(%fire_engine): petrol p, diesel p x 0.4,
 	;   worn (fe6) +0.05. Was: diesel 0.10 / 0.15, petrol 0.25 / 0.30 for every class.
@@ -404,11 +402,15 @@
 	{if rand (* (- %petrol 0.5) 1000)
 		{con "ROBZ-ALERT robz_fire_engine_chance_high: a pierce row gives fire_engine over 0.5, rolled as given, check the class file row, in safety_fire.inc robz_fire_engine_pierce"}
 	}
-	{if tagged "ff_diesel"
+	; 2026-12-10 (merge for worker I) owner: "Vehicles should be tagged petrol or diesel": fuel type through robz_ff_fuel_mark
+	;   (robz_fuelfire.inc: ff_diesel or fuel_diesel = diesel). Was: the test tagged ff_diesel
+	("robz_ff_fuel_mark")
+	{if tagged "ffx_dsl"
 		{if tagged "fe6" {if rand (+ (* %petrol 0.4) 0.05) ("robz_fire_engine_go")} else {if rand (* %petrol 0.4) ("robz_fire_engine_go")}}
 		else
 		{if tagged "fe6" {if rand (+ %petrol 0.05) ("robz_fire_engine_go")} else {if rand %petrol ("robz_fire_engine_go")}}
 	}
+	{tags remove "ffx_dsl"}
 	{tags remove "fe6"}
 )
 

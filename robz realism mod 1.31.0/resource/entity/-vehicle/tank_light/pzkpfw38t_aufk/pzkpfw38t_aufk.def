@@ -19,7 +19,11 @@
 	;   (front 15, sides 15, glacis 10, engine t(6 15 6 8)) were taken out again; this vehicle is not on the M hull.
 	; 2026-12-03 (owner: "You can adjust it just use that heavier armored model as a reference"): the hull reference stays the
 	;   Gates of Hell 38(t) Ausf G (pz38t_g.ext, front 50, sides 15 + 15); every hull figure below already follows it, none changed.
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (20 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_light" turret(30 8 8 8) body(50 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.63 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre 0.15 m behind the trunnion, measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -3 -0.05 -0.02}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
 	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_kwk38 mean wall 14.8 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
@@ -183,4 +187,7 @@
 	}
 	{tag "sgf_30 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_pzkpfw38t_aufk robz_prk_12 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckg_3 robz_cki_g_m39 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 13 kg, events c4 g3 d1 + small arms, box 2.34 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

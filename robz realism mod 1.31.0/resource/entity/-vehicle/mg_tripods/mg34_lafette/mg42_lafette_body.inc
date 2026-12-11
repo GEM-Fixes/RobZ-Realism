@@ -48,6 +48,11 @@
 	}
 }
 {Extension "mg34_lafette.mdl"}
+; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.5 length 9 along bone mgun +x,
+;   measured from the weapon item mesh mg42_t (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 17.89 back to x 8.89 units, centre line from the barrel bins;
+;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+{Volume "gun" {Cylinder 0.5 9} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 13.3915 -1.4756 0.1535}}
+{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 {bone "turret"
 	{limits -40 40}
 }

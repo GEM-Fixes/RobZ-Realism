@@ -378,6 +378,12 @@
 	}
 }
 ;{Extension "/properties/damage_components_vol.ext"}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0136 turret ring band (Q1 rule [I]): the turret underside rises at its edges (measured: hull roof z 1.61..1.64 m, turret bottom z 1.56 m in the middle but 1.66..1.82 m at the sides and rear), an open wedge up to 18 cm at the rear. Cylinder r 0.80 m on the turret axis (GoH staghound_mk3 turret2 ring r 0.78 m, inside the 0.99 m turret half width), z 1.58..1.78 m, on bone body. Was: no volume
+{Volume "ring"
+	{Cylinder 16 4}
+	{Bone "body"}
+	{Position -0.5028	0	12.26}
+}
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}
@@ -422,6 +428,12 @@
 	{Polyhedron "turret_75.vol"}
 	{Bone "turret"}
 	{Position 0.311405	-0.00178826	-5.83797}
+}
+; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret_75.vol cut: a pit through the turret front under the mantlet (bone frame x 19.5829 and up, 9-gon window y -13.8..13.8 z -4.39..4.31), was the whole front; new plate_mantlet.vol (bone frame, 0.6 deep at x 19.5829..20.1829, fills the pit floor, no gap no overlap), was no volume
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
 }
 {Volume "wheelleft1"
 	{Cylinder 11.95 8}

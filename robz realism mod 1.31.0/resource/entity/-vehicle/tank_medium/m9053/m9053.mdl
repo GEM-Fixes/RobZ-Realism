@@ -623,7 +623,8 @@
     {Position -8.913 -0.05 -5.102}
     {Density 0}
 }
-{Volume "Engine"
+; 2026-12-11 owner: "9 rename": volume name to the standard lower-case name (scripts and areas test the exact name, RULES B13). Was: "Engine"
+{Volume "engine"
     {Box 15.6506 33.0759 15.4736}
     {Bone "Body"}
     {Matrix34
@@ -633,7 +634,8 @@
         -8.2982 -0.4040 0.0000
     }
 }
-{Volume "Inventory"
+; 2026-12-11 owner: "9 rename": volume name to the standard lower-case name (scripts and areas test the exact name, RULES B13). Was: "Inventory"
+{Volume "inventory"
     {Box 14.7610 30.5118 17.2593}
     {Bone "Body"}
     {Matrix34
@@ -643,14 +645,16 @@
         -29.9960 0.0000 -6.6858
     }
 }
-{Volume "Crew"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": Crew box brought inside the hull: z scale 0.814 -> 0.479 and centre down 3.7 units, now z 0.54..1.07 m (hull top 1.09; it stood 0.35 m above the hull). Was: Matrix34 row 3 0 0 0.8140, row 4 0 0 0
+; 2026-12-11 owner: "9 rename": volume name to the standard lower-case name (scripts and areas test the exact name, RULES B13). Was: "Crew"
+{Volume "crew"
     {Box 19.6814 19.6850 22.1273}
     {Bone "Body"}
     {Matrix34
         0.9045 0.0000 0.0000
         0.0000 1.0000 0.0000
-        0.0000 0.0000 0.8140
-        0.0000 0.0000 0.0000
+        0.0000 0.0000 0.4790
+        0.0000 0.0000 -3.7000
     }
 }
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: hole over the open gun platform behind the shield (turret volume, 0.1 mm top)

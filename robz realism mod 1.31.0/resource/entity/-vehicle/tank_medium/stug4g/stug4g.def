@@ -31,7 +31,8 @@
 		{component "body"}
 		{thickness 30	; cab side walls, [G] Gates of Hell stug3g.ext:40 base 30 [I]; was 30 (body area)
 			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): base plate 50, the bolted-on 30 is its own box now (body6); cab front, 50 + 30 bolted-on, [G] Gates of Hell stug3g.ext:54 ("50mm base + 30mm plate") [I]; was 80 (body area); was 80
-			{top	30}	; sloped cab roof: no figure found, keeps the figure it read (listed); was 30 (body area)
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": sloped cab roof 10, already ordered: BALANCE.md:4838 StuG IV roof 10; [G] Gates of Hell stug3g roof 10 [I]. Was: {top 30} ; sloped cab roof: no figure found, keeps the figure it read (listed); was 30 (body area)
+			{top	10}
 			{rear	0.1}	; inner face inside body3 (not exposed); was 30 (body area)
 			{bottom	0.1}	; inner face over body1 (not exposed); was 30 (body area)
 		}
@@ -47,7 +48,13 @@
 		}
 	}
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own plates above are read
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_spa_light" armor(0 0 0 0))	; was armor(80 30 30 30)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.54 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, rear 0.5 m of the modelled gun mass (tube rear 1.06 m behind the trunnion), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -16.12 -1.24 0.63}}
+	; 2026-12-11 owner: "3 give value": gun_breech takes the gun figure of this def (own gun line 33, barrel wall rule), BREECH.md step 5 [I]. Was: 0
+	{volume "gun_breech" {thickness 33}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 33}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 33 = 75mm_stuk40 mean wall 47.3 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gunrot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gunrot 7 cradle/mount (119.2: cradles at 7), was 25/25/25/25/25/25
@@ -77,7 +84,11 @@
 	;   hit rows); "-turret" drops the turret tag of armor_mantlet; was: no tag
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
-	("armor_engine"  t(30 30 30 12))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": engine box is turned (Matrix34 swaps Y and Z): its side slot faces the deck and belly, its top slot the hull sides. Deck / belly 10 [G] Gates of Hell panzer4h engine2 top 10, engine1 bottom 10, BALANCE StuG IV deck 10; hull sides 30 [G] panzer4h engine1 base 30. Was: t(30 30 30 12)
+	("armor_engine"  t(30 10 30 30))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new volumes cupola 30, top 10 [G] Gates of Hell stug3g.ext:77-81 (no StuG IV in GoH; casemate from stug3g, tag body as stug3g.def:145) and mgun_shield1 6 [G] stug3g.ext:82-83 as stug3g.def:132 [I]. Was: no volumes
+	{volume "cupola" {tags "body"} {thickness 30 {top 10}}}
+	{volume "mgun_shield1" {thickness 6}}
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): side skirts 5, [G] Gates of Hell panzer4h.ext:14-23 and stug3g.ext:14-21 (Schuerzen 5 mm);
 	;   raised against rifle bullets before, the scripts now handle rifle-calibre bullets; was 10
 	("shield" args 5)	; was args 10
@@ -224,4 +235,7 @@
 	}
 	{tag "sgf_30 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_56 robz_nxr_10 robz_ckv robz_pm_stug4g robz_prk_150 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 19.3 kg (count 206.02, other 21), explodes over 2.89 kg = count 51.9 (bucket 56), 10.68 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 146.32 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

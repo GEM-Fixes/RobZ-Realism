@@ -625,10 +625,11 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0536 inbody showed from the front through the slot under the casemate (world z 29.1); cut to front x 14.4 and top z 28.0, inside the hull [M mesh]. Was: {Box 27.0 26.0 19.0} {Position 7.0 0.0 3.0}
 {Volume "inbody"
-	{Box 27.0 26.0 19.0}
+	{Box 26.0 26.0 17.4}
 	{Bone "body"}
-	{Position 7.0	0.0	3.0}
+	{Position 6.5	0.0	2.2}
 }
 {Volume "inbody1"
 	{Box 10.0 26.0 11.0}

@@ -653,6 +653,29 @@
 		}
 	}
 }
+; 2026-12-11 owner: "6 add them": turret MG: barrel volume fitted to the mesh mgun.ply z 0.04..8.21, r 0.73 (bone frame, FIX\08-w2\tubefit.js) [I]. Was: no volume
+{Volume "mgun"
+	{Cylinder 0.73 8.17}
+	{Bone "mgun"}
+	{Position -0.01 0 4.125}
+}
+; 2026-12-11 owner: "6 add them": hull MG: barrel volume fitted to the mesh hull_mgun.ply z -0.43..7.73, r 0.73 (bone frame, FIX\08-w2\tubefit.js) [I]. Was: no volume
+{Volume "hull_mgun"
+	{Cylinder 0.73 8.16}
+	{Bone "hull_mgun"}
+	{Position 0 0 3.65}
+}
+; 2026-12-11 owner: "6 add them": hull 37 mm gun: barrel volume fitted to the mesh hull_gun.ply x -0.16..13.74, r 0.69 (bone frame, FIX\08-w2\tubefit.js) [I]. Was: no volume
+{Volume "hull_gun"
+	{Cylinder 0.69 13.9}
+	{Bone "hull_gun"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		6.79	0	0
+	}
+}
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
@@ -740,10 +763,12 @@
 	{Bone "turret"}
 	{Position 14.0	1.3	9.3}
 }
-{Volume "inturret"
-	{Box 28.0 30.0 20.0}
-	{Bone "turret"}
-	{Position -2.0	0.0	7.0}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inturret moved inside the turret skin: turret.vol floor is z 0, the box ran z -3..17 and showed under
+;   the turret; now z 1..16 (turret.vol roof 16-20.7, front plate x 19.9-24.2, sides y 17-26). Was: Box 28.0 30.0 20.0, Position -2.0 0.0 7.0
+{Volume "inturret"
+	{Box 28.0 30.0 15.0}
+	{Bone "turret"}
+	{Position -2.0	0.0	8.5}
 }
 {Volume "highlights_mto"
 	{Box 30.0 48.0 20.0}

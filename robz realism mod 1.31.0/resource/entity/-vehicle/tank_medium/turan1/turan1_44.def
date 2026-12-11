@@ -23,10 +23,16 @@
 		{tags "turret"}
 	}
 
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (40 mm, 40 mm 41M); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_medium" turret(50 25 25 10) body(0 0 0 0))	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): turret sides and rear 30 -> 25, [W] War Thunder wiki page Turan I (hull 50/25/25, turret 50/25/25) (the War Thunder Turan I carries the 1944 side skirts); body sides 0 (own plates read), first pass was body(50 30 50 22)
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 21}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 21 = 40mm_41m mean wall 29.6 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "mgun2" {thickness 6}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1160-W1165 new coaxial MG barrel volume mgun2 (model), 6 = MG barrel figure as the Maxim 6 (BALANCE.md:4524 barrel table) and the csaba40m mgun1 of this wave [E]; no area covers mgun*, own slots read. Was: none
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.72 m under the gun) to the breech: elevating bone mantlet, on the bore axis, box 0 to 0.3 m behind the trunnion (the tube mesh ends 0.04 m ahead of it), measured with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "mantlet"} {Position -3 0.22 0.01}}
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume "mgun1" (model, bone mgun1), 6 = MG barrel figure of ANSWERS.md A6 (no own figure in this def). Was: none
 	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
 		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower hull side; no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); base
 			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower nose and glacis (one slot); no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); was read 50 (area body)
@@ -168,4 +174,7 @@
 ;("ger_1_sight")
 	{tag "sgf_50 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 50 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_turan1_44 robz_prk_22 robz_cksa robz_cks_8 robz_cki_s_bullet40_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1.84 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 20.52 kg, events s8 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

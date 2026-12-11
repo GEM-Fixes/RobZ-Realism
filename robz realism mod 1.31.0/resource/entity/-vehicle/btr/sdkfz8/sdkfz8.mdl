@@ -629,6 +629,7 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0127 inventory moved 0.38 m forward and 0.37 m up off the outside of the hull onto the bed (x -2.85..-1.80, z 1.20..1.84 m) [I]. Was: translation -53.0593 0 9.00552
 {Volume "inventory"
 	{Box 6.0 20.0 20.0}
 	{Bone "body"}
@@ -636,7 +637,7 @@
 		0.358368	0	-0.933581
 		0	1	0
 		0.933581	0	0.358368
-		-53.0593	0	9.00552
+		-45.4593	0	16.40552
 	}
 }
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 8.46 x 2.26 x 2.33 m, now box 8.06 x 2.66 x 2.00 m: narrower than the model, too tall

@@ -647,10 +647,11 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0047 rear lower hull box taken down to the hull floor (z 0.53 m, as body1); the cab inner rear face (0.1) showed under it from behind and below [M]. Was: {Box 59.0 23.0 10.2} {Position -25.5 0.0 3.0}
 {Volume "body"
-	{Box 59.0 23.0 10.2}
+	{Box 59.0 23.0 12.1}
 	{Bone "body"}
-	{Position -25.5	0.0	3.0}
+	{Position -25.5	0.0	2.05}
 }
 {Volume "inbody"
 	{Box 50.0 18.0 3.0}

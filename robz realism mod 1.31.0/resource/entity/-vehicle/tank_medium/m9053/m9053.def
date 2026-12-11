@@ -20,10 +20,14 @@
 		{component "turret"}
 	}
 
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (90 mm 90/53); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_light" turret(20 10 20 0) body(30 25 25 0))	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): gun platform sides 15 -> 10 [H1] OnWar Semovente M41M da 90/53 data (superstructure side 10); hull front 30 and sides 25 confirmed [H] (OnWar hull 30 / 25, Wikipedia 30); platform front 20 (OnWar 41) and hull rear 25 (OnWar open) kept, listed; sourced pass: 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki 90/53 M41M (hull 30/25/25, gun platform 30/15/0): hull and driver box front 30, side 25, rear 25 (was body(40 20 20 0)); gun platform sides 15 (was turret(20 20 20 0)), its front 20 and rear 20 kept ([W] 30 and 0 are far off, listed); belly 10, deck 10, engine box no [W] figure; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): turret top 0 (open platform, own top 0.1), body top 0 (own deck, driver box floor inner); was turret(20 20 20 20) body(40 20 20 10)
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
 	{volume "gun" {thickness 40}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 40 = 90mm_m90_53 mean wall 56.8 (hv scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.8 m under the gun) to the breech: elevating bone Gun_rot, on the bore axis, box front face at the trunnion: the breech mesh reaches 1.21 m behind the trunnion, past the rear of the turret volume (box seen from the sides, rear and below there), so the box takes the part of the breech inside the turret volume; open top, so it stays visible from above, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "Gun_rot"} {Position -5 0.05 0.08}}
 	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): hull; own top and bottom (body area top 0)
 		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side 20
 			; 2026-12-03 (owner: "get all the entities done"): old own body1 front 20 never read: the class area line of this def gives this slot 30 (the area figure is the one with the source); turned into a comment, was a live line
@@ -133,4 +137,7 @@
 	{tag "sgf_30 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Semovente 90/53 on the M14/41 chassis, SPA 15T diesel [H] (Cappellano and Battistelli, Italian Medium Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_never robz_ckv robz_pm_m9053 robz_prk_27 robz_cks_2 robz_cki_s_bullet90_ita_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1.79 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 28.56 kg, events s2 d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

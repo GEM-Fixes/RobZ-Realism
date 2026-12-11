@@ -58,14 +58,22 @@
 		{thickness 10}
 		{component "turret"}
 	}
-	{Volume "Fuel"
-		{thickness 1}
-	}
+	; 2026-12-11 owner: "9 rename": volume name lower case [I]; the model zsu37.mdl has no fuel volume, so the block stays dead (owner question). Was: "Fuel"
+	; 2026-12-11 owner: "do as you think for these": dead block commented out: zsu37.mdl has no fuel volume under any name (body1, body2, engine,
+	;   gun, inventory, ram, trackleft, trackright, turret1-8); the FuelBag line {fuel "fuel"} names the fuel kind,
+	;   not a volume. Was live
+	;{volume "fuel"
+		;{thickness 1}
+	;}
 	{volume "engine"	
 		{thickness 10}
 	}
 	
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (37 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_light" turret(15 15 8 8) body(35 15 10 6))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.64 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre 0.15 m behind the trunnion (open-top turret), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -3 0.16 0.58}}
 	("armor_engine"  t(10 15 15 7))
 	
 	{component "engine"	
@@ -189,4 +197,7 @@
 		{speed 0.007}
         }
 	{tag "robz_nxt_never robz_ckv robz_pm_zsu37 robz_prk_82 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 89.6 kg, events d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

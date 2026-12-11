@@ -262,14 +262,15 @@
 		-3.48451	0.223464	0.0179236
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun cylinder lengthened to the rear to cover the whole barrel tube (mesh gun.ply on bone gun runs local y -25.9 to 39.1; the cylinder covered 1.49 to 38.42 only), [M] mesh measure [I]. Was: {Cylinder 2.39414 36.9294}, centre y 19.9557
 {Volume "gun"
-	{Cylinder 2.39414 36.9294}
+	{Cylinder 2.39414 64.32}
 	{Bone "gun"}
 	{Matrix34
 		0	0	-1
 		-1	0	0
 		0	1	0
-		-0.0157395	19.9557	0.0687649
+		-0.0157395	6.26	0.0687649
 	}
 }
 {Volume "standl"

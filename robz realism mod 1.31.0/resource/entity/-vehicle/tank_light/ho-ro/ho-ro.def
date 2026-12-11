@@ -6,7 +6,11 @@
 
 	{extender "enumerator"}
 
+	; 2026-12-11 owner: "1 move": breech box 0.90 x 0.60 x 0.60 m by the calibre norm of BREECH.md (150 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 18 12 12})
 	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(25 25 7 8)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.85 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box over the last 0.90 m of the gun behind the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -9 -0.6 4.15}}
 	{armor {setting "gun" {thickness 48}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 48 (gun 48 = 150mm_type38 mean wall 68.5 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25; gun1 48 = 150mm_type38 mean wall 68.5 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	("armor_engine"  t(25 25 17 18))
 	("shield" args 10)
@@ -200,6 +204,11 @@
 		{component "detail6"}
 		{thickness 6}
 	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0541 right stowage box detail5, same as detail6 (own component, 6) [I]. Was: none
+	{Volume "detail5"
+		{component "detail5"}
+		{thickness 6}
+	}
 	{Volume "zip1"
 		{component "zip1"}
 		{thickness 12}
@@ -220,7 +229,8 @@
 		;{component "shield"}
 	;}
 	{Volume "inventory"
-		{thickness 10}
+		; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0538 inventory is a stowage box, rule 1/4 inventory 0.1-0.2 [R]. Was: {thickness 10}
+		{thickness 0.1}
 		{component "engine"}
 	}
 	;{Volume "shield"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (ho-ro.mdl) has no volume "shield"; commented out, was active (lines 218-223)
@@ -248,4 +258,7 @@
 	{tag "sgf_25 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 25 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Type 97 Chi-Ha chassis, Mitsubishi SA12200VD diesel [H] (Zaloga, Japanese Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_100 robz_nxr_3 robz_ckv robz_pm_ho_ro robz_prk_560 robz_cktail robz_cks_8 robz_cki_s_bullet150_jap_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 190.5 kg (count 559.2, other 21), explodes over 28.58 kg = count 104.88 (bucket 100), 2.94 counts per kg (bucket 3); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 567 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

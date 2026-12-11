@@ -424,8 +424,9 @@
 	{Bone "body"}
 	{Position 20.0	0.0	-10.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0145 inbody1 poked out of the side at y 0.70 m; 0.05 m narrower, fully inside (measured). Was: Box 2.0 12.0 16.0
 {Volume "inbody1"
-	{Box 2.0 12.0 16.0}
+	{Box 2.0 11.0 16.0}
 	{Bone "body"}
 	{Position 19.0	-8.0	-3.0}
 }
@@ -464,10 +465,11 @@
 	{Bone "body"}
 	{Position -9.328	0	1.889}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0144 inventory sat behind the hull (x -1.55..-1.26 m); moved 0.33 m forward into body1, fully inside (measured). Was: Position -28.9 0.0 3.6
 {Volume "inventory"
 	{Box 5.8 25.6 10.8}
 	{Bone "body"}
-	{Position -28.9	0.0	3.6}
+	{Position -22.3	0.0	3.6}
 }
 {Volume "sticky"
 	{Box 46.0 26.0 1.4}

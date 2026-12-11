@@ -11,7 +11,11 @@
 	("vol_body_part_lower" name(body1))
 	("vol_body_part_lower" name(body2))
 	("vol_body_part_lower" name(body3))
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (76 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(25 16 15 8)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.87 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre 0.45 m behind the trunnion (open casemate), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -9.01 3.5 0.03}}
 	{armor {setting "gun" {thickness 26}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 26 (gun 26 = 76mm_zis3 mean wall 37.4 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
 		{thickness 16	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side, [G] Gates of Hell pz35t.ext:41; base
@@ -72,6 +76,8 @@
 		{thickness 17	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shield walls 17 kept: no sure source; base; was 17
 			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top of the casemate (owner: open tops read 0.1); was own 17, read 17
 			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): casemate floor over the hull roof, inner face; was own 17, read 17
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0612 casemate rear wall (hull.vol left slot) read the front 17. The fighting compartment was a three-sided shield of 10 to 17 mm [H1] (en.wikipedia.org TACAM R-2; GoH has no TACAM); the model has a sloped rear wall, so it takes the low end 10 [I]. Was: 17 (base)
+			{left	10}
 		}
 	}
 	{boarder
@@ -233,8 +239,13 @@
 	{volume "body" {able {holed}} {tags "op_bay"}}
 	{volume "body1" {able {holed}} {tags "op_bay"}}
 	{volume "body2" {able {holed}} {tags "op_bay"}}
+	; 2026-12-11 owner: "6 add them": ZB 53 mgun1 barrel volume (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "mgun1" {thickness 6}}
 	{Extension "tacam_r2.mdl"}
 ;("turret_speed_light_low")
 	{tag "sgf_25 sgr_16"}	; SAFETYGEN: hidden wear pool rungs, front 25 mm, rear 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_39 robz_nxr_10 robz_ckv robz_pm_tacam_r2 robz_prk_68 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_rus_fg_art robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 13.99 kg (count 134.09, other 21), explodes over 2.1 kg = count 41.11 (bucket 39), 9.58 counts per kg (bucket 10); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 73.8 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

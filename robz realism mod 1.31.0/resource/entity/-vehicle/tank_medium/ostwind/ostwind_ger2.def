@@ -70,11 +70,17 @@
 	;   lower nose), nose 80, glacis 20 (right), belly 10, rear 20 (engine rear, [G] Gates of Hell ostwind.ext:30 area), top 0.1 inner;
 	;   body2 walls 30, driver plate 80, roof 12, rear 10; body3 sides 30, deck 10, rear 20; turret [G] Gates of Hell ostwind.ext:56 all round,
 	;   open top 0.1. Was ("armor_medium" turret(20 20 20 20) body(80 30 30 20)) (every hull slot read 80 / 30 / 30 / 20).
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (37 mm Flak 43); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_medium" turret(0 0 0 0) body(0 0 0 0))	; was ("armor_medium" turret(20 20 20 20) body(80 30 30 20))
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_flak43 mean wall 27.3 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
-	("armor_engine"  t(30 30 30 20))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.22 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box over the rear end of the breech mesh, 0.19 to 0.49 m behind the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -6.79 -0.41 -4.84}}
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new MG barrel volume (hull MG34, Cylinder in the mdl on bone mgun1), MG barrel 6 = the A6 MG barrel figure, no figure in the def [I]. Name matches no area (own value read). Was: none
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box has no face in any of the six views (armorview interior true, it lies inside the hull volumes), so a realistic engine figure, not hull figures: 10 = the A8 figure for tanks [I] (no interior engine figure in RULES / BALANCE). Was: t(30 30 30 20)
+	("armor_engine"  t(10))
 	; 2026-12-03 (owner 109.1: "lookup"): volume "mantlet" = the elevating cradle of the 3.7 cm Flak 43 (a box on bone gun_rot around the gun); the real Ostwind
 	;   mount carried no plate of its own, the 25 mm open turret is its protection [I]; Gates of Hell ostwind.ext gives only the class gun figure
 	;   (owner 85.1: no class figure on gun mounts). Same part on the towed gun in this mod: cannon/37mm_flak_36/37mm_flak_36.def:12 top
@@ -203,4 +209,7 @@
 	}
 	{tag "sgf_80 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_120 robz_nxr_33 robz_ckv robz_pm_ostwind_ger2 robz_prk_270 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet37_ger_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 20 kg (count 700, other 21), explodes over 3 kg = count 126 (bucket 120), 35 counts per kg (bucket 33); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 280 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

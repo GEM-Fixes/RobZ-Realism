@@ -19,7 +19,7 @@
 	("vol_body_part" name(body1))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(1) hidden by the area body figure 1.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(1)
 	{volume "detail1"
 		{component "detail1"}
-		{thickness 4}
+		{thickness 0.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": detail1 is the spare wheel, 4 -> 0.5 tyre figure (owner 86.1; W0430). Was: {thickness 4}
 	}
 	; --- end Godny hitbox armor ---
 	("wheel" args "wheelright1")
@@ -108,4 +108,7 @@
 		{speed 0.005}
 	}
 	{tag "robz_ckv robz_pm_willysmb_eng robz_prk_0 robz_cksa"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

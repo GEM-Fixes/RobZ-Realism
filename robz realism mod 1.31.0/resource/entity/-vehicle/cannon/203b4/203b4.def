@@ -1,6 +1,10 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/tank.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield. Was: no part.
+	{component "shieldl" {RepairTime 20}}	; volume shieldl1
+	{component "shieldr" {RepairTime 20}}	; volume shieldr1
 	{props "heavy" "-turret" "vision_cannon_maximum"  "muzzle_maximum_nodust" "gun_mode_change_art"}
 	{props "robz_gun_g4"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g4 (over 8 t): 203 mm B-4 howitzer (tracked carriage), 17700 kg [H1r], rules in robz_crash.inc
 
@@ -131,5 +135,9 @@
 		}
 	)
 	{tag "robz_nxt_33 robz_nxr_2 robz_ckv robz_pm_203b4 robz_prk_100 robz_cktail robz_cks_2 robz_cki_s_bullet203 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 30.72 kg (count 73.1, other 21), explodes over 4.61 kg = count 31.96 (bucket 33), 2.38 counts per kg (bucket 2); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 93.7 kg, events s2 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume trackl gets the tag track; it was in part trackleft without the tag "track" the scripts test. Was: no tag track
+	{volume "trackl" {tags "track"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume trackr gets the tag track; it was in part trackright without the tag "track" the scripts test. Was: no tag track
+	{volume "trackr" {tags "track"}}
 }
 

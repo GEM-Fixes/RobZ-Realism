@@ -17,6 +17,8 @@
 	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
 	;   needed to stop bullets. bay_floor 1 (as before otfinal)
 	{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0076 gun = the new mortar tube cylinder in sdkfz250_7.mdl (part gun); tube 5 as the mod sGrW 34 tube reads (armor_mortar gun area 5, mortars/sgrw_34) [I]. Was: no gun volume
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 5}}
 	{targetSelector "tank"}
 	{Extension "sdkfz250_7.mdl"}
 
@@ -178,4 +180,7 @@
 	{tag "sgf_8 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar81)
 	{tag "robz_nxt_33 robz_nxr_10 robz_ckv robz_pm_np_sdkfz250_7 robz_prk_5 robz_cktail robz_cks_8 robz_cki_s_mortar81_ger_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 20.62 kg (count 208.69, other 0), explodes over 3.09 kg = count 31.3 (bucket 33), 10.12 counts per kg (bucket 10); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 4.51 kg, events s8, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

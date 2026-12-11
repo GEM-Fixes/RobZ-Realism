@@ -145,6 +145,9 @@
 	{mass 150}
 
 	{Extension "sgrw42.mdl"}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": bipod legs noga_l / noga_r 5 mm, mortar bipod figure (owner 112.2, BAL:4537, precedent sgrw_34.def). Was: no legs
+	{Volume "noga_l" {thickness 5}}
+	{Volume "noga_r" {thickness 5}}
 
 	{bone "turret"
 

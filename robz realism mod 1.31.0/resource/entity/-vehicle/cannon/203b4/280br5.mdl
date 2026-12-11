@@ -289,10 +289,12 @@
 		33.1126	2.26507	-0.430003
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0170 inventory box hung 0.3 m below the carriage skin (solid 0.1 outside the hull from the front and below); bottom raised so
+; the box sits inside body1 (world z 0.82 to 1.40, mesh measure), top kept. Was: {Box 32.4368 6.6181 18.0127} {Position 6.54905 0.0648703 -6.72031}
 {Volume "inventory"
-	{Box 32.4368 6.6181 18.0127}
+	{Box 32.4368 6.6181 11.6}
 	{Bone "body"}
-	{Position 6.54905	0.0648703	-6.72031}
+	{Position 6.54905	0.0648703	-3.4311}
 }
 {Volume "trackl"
 	{Box 69.3075 20.2886 11.4549}

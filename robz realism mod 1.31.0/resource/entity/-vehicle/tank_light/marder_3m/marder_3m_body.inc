@@ -92,16 +92,25 @@
 		{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell marder3m.ext:36; was 10 (area body)
 	}
 }
-{volume "body1_vol01"	; copy of body1
+{volume "body1_vol01"	; forward strip of the compartment floor box (text Box, normal side names)
 	{tags "body"}
 	{component "body"}
-	{thickness 0.1	; 2026-11-30 armour split ("yes begin doing it"): byte-identical copy of body1 (same place), so the floor plate counts once [I]; was 50 15 15 10 (body area, no own)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0572 W0576 body1_vol01 is now a Box over the strip in front of body1 (marder_2.mdl), so it reads the body1 plates with normal side names: sides 15 [G] marder3m.ext:53, floor 8 (top) [G] :54, front face 6 [G] :55, rear 0.1 (inside body1), bottom 0.1 (inside body9). Was: 0.1 on every side (copy of body1)
+	{thickness 15
+		{front	6}
+		{top	8}
+		{rear	0.1}
+		{bottom	0.1}
 	}
 }
 
 
 ; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0, own plates above. Was turret(11 11 0 0) body(50 15 15 10).
+; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+(define "robz_breech_box" {Box 10 7 7})
 ("armor_medium_custom" turret(11 11 0 0) body(0 0 0 0))	; was turret(11 11 0 0) body(50 15 15 10)
+; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.05 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre 1.22 m behind the trunnion (open casemate), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+{volume "gun_breech" {Bone "gun_rot"} {Position -24.4 -0.29 -0.05}}
 ; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] marder3m.ext:22 (marder2.ext:19 also 15); was 20
 ;   (class macro armor_medium_custom, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 ;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge

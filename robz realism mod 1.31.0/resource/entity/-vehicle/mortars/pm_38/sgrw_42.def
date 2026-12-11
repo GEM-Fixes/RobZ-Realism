@@ -1,6 +1,10 @@
 {(include "/properties/cannon.ext")
 
 	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "round_sandbag" "wheeled" "vision_cannon_minimum"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "wheelleft" {RepairTime 10} {tags "wheel"}}	; volume wheelleft
+	{component "wheelright" {RepairTime 10} {tags "wheel"}}	; volume wheelright
 	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 12 cm Granatwerfer 42, 280 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 	{targetSelector "cannon_rocket"}

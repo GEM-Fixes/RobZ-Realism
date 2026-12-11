@@ -85,18 +85,19 @@
 		;}
 	;}
 	("vol_body_hole_only" name(hole_bod))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0109 sPzB 41 gun shield: GoH sdkfz250a_11.ext shield1 / shield2 8 (lines 18-19) [G][I]. Was: 25
 	{volume "mantlet"
 		{component "gun"}
 		{tags "gun"}
-		{thickness 25}
+		{thickness 8}
 	}
-	{Volume "Gun"
+	{Volume "gun"	; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
 		{tags "no_target"}
 		{able {Visible 0} {Obstacle 0} {Contact 0}}
 		{thickness 14}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 14 = 28mm_spzb41 mean wall 20.7 (small scale, measured) x 0.7 [E], was 8/8/8/8/8/8
 	}
 	{volume "engine"
-		{thickness 10}
+		{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: {thickness 10}
 	}
 	{volume "inventory"	;правая боеукладка
 		{thickness 3
@@ -201,4 +202,12 @@
 	}
 	{tag "sgf_16 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_sdkfz250_11 robz_prk_22 robz_ckc_4 robz_cki_c_bullet28_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 20.04 kg, events c4, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   no plate behind the mantlet (body 5 of 45 rays, open mount); it is the front armour, so not its own thing: 2026-11-29 rule "it stays turret", body here (no turret bone).
+	;   Was: part gun
+	{volume "mantlet" {component "body"}}
+
 }

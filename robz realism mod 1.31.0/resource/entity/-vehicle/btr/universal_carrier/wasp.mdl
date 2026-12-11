@@ -491,14 +491,15 @@
 	{Bone "body"}
 	{Position -9.228	0	-4.611}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0149 engine rear face stuck out of the hull (x -1.43 m); 0.19 m shorter at the rear, now x -1.24..-0.45 m, fully inside (measured). Was: Box 19.5344 7.21279 14.637, t -19.5783
 {Volume "engine"
-	{Box 19.5344 7.21279 14.637}
+	{Box 15.8 7.21279 14.637}
 	{Bone "body"}
 	{Matrix34
 		-1	0	0
 		0	-1	0
 		0	0	1
-		-19.5783	0.457288	-2.59743
+		-17.6783	0.457288	-2.59743
 	}
 }
 {Volume "inventory"

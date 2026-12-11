@@ -4,4 +4,7 @@
 	{armor {setting "gun" {thickness 39}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 88mm_pak43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_56 robz_nxr_15 robz_ckv robz_pm_nashorn robz_prk_150 robz_cktail robz_cks_8 robz_cki_s_bullet88_gerl_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 14.92 kg (count 216.15, other 21), explodes over 2.24 kg = count 53.42 (bucket 56), 14.49 counts per kg (bucket 15); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 148.98 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

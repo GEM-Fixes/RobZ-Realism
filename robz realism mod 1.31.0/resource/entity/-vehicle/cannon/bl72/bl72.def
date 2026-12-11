@@ -1,5 +1,9 @@
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
 	{props "vehicle" "longtom_script" "cannon" "wheeled_6" "turret" "turret_rotator" "round_sandbag4" "vision_cannon_maximum" "muzzle_maximum_nodust" "gun_mode_change_art"}
 	{props "robz_gun_g4"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g4 (over 8 t): BL 7.2 inch howitzer (Mk 6, M1 carriage), 13265 kg [H1r], rules in robz_crash.inc
 	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_heavy") written out as its armor_cannon areas, thickness per real part, thresholds and

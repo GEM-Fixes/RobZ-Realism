@@ -26,6 +26,8 @@
 }
 ; --- Godny hitbox armor (ported from GodnyMod: sdkfz251_1.def) ---
 ("vol_sticky_grenade_target" name(sticky))
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0111 the floor box "body" under the hull read the armoredcar.ext default 4; belly 8 (BALANCE 251/1 belly 8, line 5248). Was: no entry (4)
+{volume "body" {thickness 8}}
 {volume "body1"	;дно десантного
 	{tags "body"}
 	{component "body"}
@@ -75,7 +77,7 @@
 }
 ("vol_body_hole_only" name(hole_bod))
 {volume "engine"
-	{thickness 10}
+	{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: {thickness 10}
 }
 {volume "inventory"	;правая боеукладка
 	{thickness 3

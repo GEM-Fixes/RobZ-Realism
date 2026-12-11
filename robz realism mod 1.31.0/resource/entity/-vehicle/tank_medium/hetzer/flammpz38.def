@@ -25,7 +25,18 @@
 
 	; 2026-11-29 (owner: "split them", "Assume goh is right"): body area values all 0 so the own slot values of body, body2, body3 count
 	;   (eGameEntityArmor.cpp:135 "if (area != 0.0f)"); was armor(60 15 15 6)
+	; 2026-12-11 owner: "flame pz 3 does have the main gun flame thrower" (same reading for the Flammpanzer 38,
+	;   coordinator pick): breech box 0.5 x 0.35 x 0.35 m, 10 7 7 norm for the projector mount [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_spa_light"  armor(0 0 0 0))
+	; 2026-12-11 owner: "1 move": no main gun (the 14 mm flame projector sits in the dummy tube, no breech), so no breech box to hit: gun_breech skipped per BREECH.md step 6 [I]. Was: bone additional_components/gun_breech at the model origin, 0.39 m under the projector tube, area gun 25
+	;("robz_breech_none")
+	; 2026-12-11 owner: "flame pz 3 does have the main gun flame thrower" (same reading, coordinator pick): the
+	;   flame projector replaced the main gun in the casemate, so gun_breech is a target: elevating bone gun_rot, as
+	;   hetzer (breech.js) [I]; value = area gun 25. Was: ("robz_breech_none") (changes-14-w2.md)
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 -0.17 0}}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull (enclosed by the hull plates on every side, interior on the armour sheet), so the shell meets the hull plate first; the engine reads a realistic engine figure, not the hull figure again, 10 on tanks per ANSWERS.md A8 [I]. Was: class area engine 20 (armor_spa_light, tank_unarmed.ext)
+	("armor_engine" t(10 10 10 10))
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] hetzer.ext:24; was 20
 	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
@@ -185,4 +196,14 @@
 	}
 	{tag "sgf_60 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 60 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_flammpz38 robz_prk_0 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body3 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	{volume "body3" {component "body"} {tags "body"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   plate behind the mantlet (casemate front 39 of 39 rays, mantletplate survey), so it is its own part mantlet.
+	;   Was: part gun ({component "gun"})
+	{volume "mantlet" {component "mantlet"}}
+
 }

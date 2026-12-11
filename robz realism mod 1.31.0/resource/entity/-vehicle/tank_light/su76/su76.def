@@ -12,7 +12,8 @@
 
 	;("vol_sticky_grenade_target" name(sticky))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (su76m.mdl) has no volume "sticky"; commented out, was active
 	("vol_body_plate_component_first" name(body1) mm(15))
-	("vol_body_plate_component_first" name(body2) mm(15))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0600 body2 is the 2-unit floor plate of the open fighting compartment; 7 = GoH su76.ext body1 "Bottom and Top" 7 [G] (hull floor). Was: mm(15)
+	("vol_body_plate_component_first" name(body2) mm(7))
 	("vol_body_plate_component_first" name(body3) mm(15))
 	("vol_body_plate_component_first" name(body4) mm(15))
 
@@ -71,7 +72,11 @@
 	}
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body area 0 so the own slots of body and the casemate plates body1-9 show (area 0 = own slot, eGameEntityArmor.cpp:135-137);
 	;   body2, body5-9 now read their own 15 (vol_body_plate_component_first mm(15)); was ("armor_spa_light" armor(30 15 15 7))
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (76 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_spa_light" armor(0 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.77 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre 0.4 m behind the trunnion (open casemate), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -8.09 3.27 0.03}}
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] su76.ext:15; was 20
 	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
@@ -81,8 +86,12 @@
 	;   (class macro armor_spa_light). Named again as the track area above: same-name settings merge, later {thickness} wins
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 20/20/20/20
 	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 76mm_zis3 mean wall 37.4 (mv scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	; 2026-12-11 owner: "3 give value": gun_breech read 0 (area gun 0 above, no own slot); it gets the main gun figure, 26 as the 76 mm barrel (line above) [I]. Was: 0
+	{volume "gun_breech" {thickness 26}}
 	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 20/20/20/20/20/20
 	("armor_engine"  t(10 15 15 7))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (no face shows in any of the six armorview views), so it reads an engine figure, not hull plates: 10 on every face (inner engine faces 10, BALANCE wave 18b) [I]. Was: t(10 15 15 7)
+	("armor_engine" t(10))
 	("armor_mantlet" t(10))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (casemate front 25), so it is part of the gun
 	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
@@ -200,6 +209,9 @@
 	;   tags per opentop2/contract.md: op_bay = holed body volume whose top is the open roof over the crew
 	("vol_body_hole_only" name(hole_open))
 	{volume "body2" {able {holed}} {tags "op_bay"}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0603 new interior boxes crew and inventory (su76m.mdl) sit inside the open fighting compartment: op_in as on grille.def and marder_3m_body.inc (opentop2 contract). Was: no such volumes
+	{volume "crew" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
 	{Extension "su76m.mdl"}
 
 	{bone "turret"
@@ -212,4 +224,14 @@
 	}
 	{tag "sgf_25 sgr_16"}	; SAFETYGEN: hidden wear pool rungs, front 25 mm, rear 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_56 robz_nxr_10 robz_ckv robz_pm_su76 robz_prk_150 robz_cktail robz_cks_8 robz_cki_s_bullet76_rus_fg_art robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 20.81 kg (count 217.85, other 21), explodes over 3.12 kg = count 53.68 (bucket 56), 10.47 counts per kg (bucket 10); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 145.14 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   plate behind the mantlet (casemate front 49 of 49 rays, mantletplate survey), so it is its own part mantlet.
+	;   Was: part gun ({component "gun"})
+	{volume "mantlet" {component "mantlet"}}
+
 }

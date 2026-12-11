@@ -49,6 +49,10 @@
 	;   outside the 38.1 lower hull side (form c; box in the .mdl); the 38.1 plate behind stays its own plate (each layer its own volume, never the sum); pannier wall 63.5 = Gates of Hell churchill_mk4.ext:63-64, :73-74 (body3 / body4 hull side 63.5);
 	;   tag and component body; the body area is 0, so these own slots are read; outer face and edges 63.5, back face 0.1; was: no volume (the wall sat inside the track volume, the side read 38.1)
 	{volume "body5" {tags "body"} {component "body"} {thickness 63.5 {rear 0.1}}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new ring band turret_ring (coordinator Q1 rule) [I]: the turret floor (z 1.60 m) stands 6 cm above the hull roof (z 1.54 m), an open slot under the turret seen from front and rear (mesh measure);
+	;   cylinder r 0.69 m (inside the hull top, y +-0.73), z 1.50..1.60 m, centred under the turret bone (x -0.13); body bone, body component; 69.2 = [G] churchill_mk3.ext turret2 Turret Ring 76.2, cast x 0.9085 as the turret side above (never thicker than the turret side). Was: no volume
+	{Volume "turret_ring" {Cylinder 13.8 2.0} {Bone "body"} {Position -2.2 0.2 13.4}}
+	{volume "turret_ring" {tags "body"} {component "body"} {thickness 69.2}}
 	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
 		{thickness 69.2	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk4.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; base
 			{front	82.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, cast (Gates of Hell churchill_mk4.ext); cast: nominal 89 mm x 0.9290 = 82.7; was read 89 (area turret)
@@ -83,7 +87,8 @@
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box"; "Just piercing the mantlet should only damage the gun"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): plate_mantlet is the turret hit box behind mantlet (box in the model, bone basis/body/turret): tag turret, so a shell that goes through the mantlet and on into the turret runs the turret rows; 0.1 mm on every side (the mantlet figure is the armour there); tag mantlet_plate keeps it out of the shatter roll (tank.inc); no armour area covers the name plate_*; was: no volume
-	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1}}
+	; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing); the turret .vol is now cut behind the mantlet down to this plate (mkiv__turret.vol); full-sphere ray check: 0 of 396900 rays reach it without passing the mantlet or the turret first; mantlet 89 kept. Was: the same line without {able {blast 0}}
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 
 	("shield" args 8)
 	{extender "shield"
@@ -193,5 +198,8 @@
 
 	{tag "sgf_80 sgr_50"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 50 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_68 robz_nxr_22 robz_ckv robz_pm_mk4 robz_prk_100 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet57_us_eng_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 7.92 kg (count 170.32, other 21), explodes over 2 kg = count 64.01 (bucket 68), 21.51 counts per kg (bucket 22); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 91.52 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

@@ -467,10 +467,28 @@
 		0.0376206	0.0666695	-0.319457
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0172 limber lafet was one 2.4 x 2.4 m slab (no drawbar); same limber mesh as the 37 mm Flak 36: now the limber body
+; (world x -2.36 to -0.11, y -0.80 to 0.85, z 0.30 to 1.15) and the drawbar lafet1 (x -4.39 to -2.36, y -0.12 to 0.16,
+; z 0 to 0.40), mesh measure; lafet* area 7 reads both. Was: {Box 47.3046 48.5175 8.89488} {Position -2.70954 -0.272339 2.76738}
 {Volume "lafet"
-	{Box 47.3046 48.5175 8.89488}
+	{Box 45.00 33.00 17.00}
 	{Bone "lafet"}
-	{Position -2.70954	-0.272339	2.76738}
+	{Matrix34
+		0.9737	0.0000	-0.2277
+		0.0000	-1.0000	0.0000
+		0.2277	0.0000	0.9737
+		-0.1183	0.1250	5.0595
+	}
+}
+{Volume "lafet1"
+	{Box 40.60 5.60 8.20}
+	{Bone "lafet"}
+	{Matrix34
+		0.9737	0.0000	-0.2277
+		0.0000	-1.0000	0.0000
+		0.2277	0.0000	0.9737
+		-44.2076	0.2250	4.4814
+	}
 }
 {Volume "shield1"
 	{Box 0.702292 17.0576 17.266}
@@ -586,6 +604,49 @@
 		0	0	-1
 		0.0311122	0.302594	-0.0479136
 	}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0171 W0992-W0999 no barrel volumes: per gun bone gun1 to gun4 a barrel cylinder and a receiver box, after
+; the GoH 20mm_flakvierling38 layout (per gun a receiver box and a barrel cylinder; layout only, sizes from our mesh):
+; gun1.ply local z: receiver -2.04 to 14.12 (x 2.2, y -1.32 to 1.97), barrel 14.0 to 41.5 r 0.84 (flash hider). Was: no volume
+{Volume "gun1"
+	{Cylinder 0.84 27.5}
+	{Bone "gun1"}
+	{Position 0 0 27.75}
+}
+{Volume "gun1_receiver"
+	{Box 2.2 3.29 16.16}
+	{Bone "gun1"}
+	{Position 0 0.325 6.04}
+}
+{Volume "gun2"
+	{Cylinder 0.84 27.5}
+	{Bone "gun2"}
+	{Position 0 0 27.75}
+}
+{Volume "gun2_receiver"
+	{Box 2.2 3.29 16.16}
+	{Bone "gun2"}
+	{Position 0 0.325 6.04}
+}
+{Volume "gun3"
+	{Cylinder 0.84 27.5}
+	{Bone "gun3"}
+	{Position 0 0 27.75}
+}
+{Volume "gun3_receiver"
+	{Box 2.2 3.29 16.16}
+	{Bone "gun3"}
+	{Position 0 0.325 6.04}
+}
+{Volume "gun4"
+	{Cylinder 0.84 27.5}
+	{Bone "gun4"}
+	{Position 0 0 27.75}
+}
+{Volume "gun4_receiver"
+	{Box 2.2 3.29 16.16}
+	{Bone "gun4"}
+	{Position 0 0.325 6.04}
 }
 {Volume "wheelr"
 	{Cylinder 10.5715 5.90551}

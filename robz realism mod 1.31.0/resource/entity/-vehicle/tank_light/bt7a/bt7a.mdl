@@ -488,10 +488,22 @@
 		6.57498	-2.26379	0.0125794
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0522 missing mantlet: gun mount box at the turret front on gun_rot, size from the mantlet mesh, place as GoH bt7a turret4 [G]. Was: none
+{Volume "mantlet"
+	{Box 3.4 9.1 10.2}
+	{Bone "gun_rot"}
+	{Position 0.0	-0.05	0.0}
+}
 {Volume "inventory"
 	{Box 18.0 22.0 10.0}
 	{Bone "body"}
 	{Position 4.0	1.5	-5.0}
+}
+; 2026-12-11 owner: "6 add them": turret DT barrel volume, cylinder fitted to the barrel mesh of bone mgun (r 0.6, length 7.4 units = 0.37 m), on the weapon bone [I]. Was: none
+{Volume "mgun"
+	{Cylinder 0.6 7.4}
+	{Bone "mgun"}
+	{Position -0.17 0 3.94}
 }
 {Volume "ram"
 	{Polyhedron "ram.vol"}
@@ -518,10 +530,17 @@
 	{Bone "turret"}
 	{Position -1.32705	-1.4019	-8.8293}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0521 inturret poked out below the turret (rear and sides, world z 29.9-30.9); cut to the turret vol, z 31.5-41.9 [M mesh]. Was: {Cylinder 13.0 15.0} {Position 1.0 0.0 -4.0}
 {Volume "inturret"
-	{Cylinder 13.0 15.0}
+	{Cylinder 13.0 10.4}
 	{Bone "turret"}
-	{Position 1.0	0.0	-4.0}
+	{Position 1.0	0.0	-1.7}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0521 Q1 ring band: closes the gap between hull roof and turret (world z 29.7-31.5), body component, 15 = hull upper side 15 = turret side 15, GoH bt7a has no ring [I]. Was: none
+{Volume "ring"
+	{Cylinder 15.0 1.8}
+	{Bone "body"}
+	{Position 7.5	1.1	11.1}
 }
 {Volume "highlights_mto"
 	{Box 16.0 24.0 34.0}

@@ -74,5 +74,9 @@
 			{durability {blast {value 15}}}
 			{volumes "body*"}
 		}
+		; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": area gun 0 so the gun volume reads its own barrel line. Was: area gun 7 (armor_medium)
+		{setting "gun" {thickness 0}}
 	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun 10 as the same gun on oerlikon.def:95 (20mm_oerlikon mean wall 14.8 x 0.7, rule 119.1, BAL:1438). Was: 7
+	{volume "gun" {thickness 10}}
 }

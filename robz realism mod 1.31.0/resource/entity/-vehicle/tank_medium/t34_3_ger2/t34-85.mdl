@@ -536,6 +536,12 @@
 	{Bone "body"}
 	{Position 33.0	0.0	-3.0}
 }
+; 2026-12-11 owner: "6 add them": new volume "mgun" on the hull DT (place mgun1, bone mgun under mgun_rot1) barrel, bone mgun; box = mgun.ply bounds in bone space (x, y, z -2.33..2.33, -0.37..0.37, -0.58..0.58 units), as the wave 1 Turan mgun2 box. Was: no volume
+{Volume "mgun"
+	{Box 4.6618 0.7477 1.1646}
+	{Bone "mgun"}
+	{Position 0 0 0}
+}
 {Volume "engine"
 	{Box 36.0 30.0 20.0}
 	{Bone "engine"}
@@ -617,6 +623,12 @@
 	{Box 20.0 25.0 17.0}
 	{Bone "turret"}
 	{Position -1.5	0.0	4.0}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0882 new volume zipl1 on the left side stowage box (mesh detail3.ply, y 1.31..1.38 m, same mesh as t34_3), block copied from t34_3/t34-85.mdl. Was: no volume
+{Volume "zipl1"
+	{Box 24.8032 3.54331 3.34646}
+	{Bone "body"}
+	{Position 25.9843	27.3622	4.35697}
 }
 {Volume "highlights_mto"
 	{Box 34.0 30.0 22.0}

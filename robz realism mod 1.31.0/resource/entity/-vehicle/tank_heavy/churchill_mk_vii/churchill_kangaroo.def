@@ -67,6 +67,10 @@
 
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); hull was the Mk VII 152; was ("armor_heavy" turret(0) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
 	("armor_heavy" turret(0) body(0 0 0 0) body2(57 95 51 20) body3(140 95 51 25))
+	; 2026-12-11 owner: "1 move": no gun, so no breech box to hit: gun_breech made no target, no hit, no blast by the skip form of BREECH.md step 6 (tank_unarmed.ext robz_breech_none). Was: bone additional_components/gun_breech at the model origin, 30 (area gun)
+	("robz_breech_none")
+	; 2026-12-11 owner: "6 add them": new barrel volume mgun (model) on the hull MG (place mgun1, besa): visible barrel mesh with no volume; 6 = MG barrel figure of ANSWERS A6 (as the wave 1 MG barrels, Maxim 6 BALANCE.md:4524); no MG component in the def, so a hit stops on it and damages no part [I]. Was: no volume
+	{volume "mgun" {thickness 6}}
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_engine"  t(10 95 51 20))
 	("armor_engine"  t(0 0 0 0))
 
@@ -203,5 +207,8 @@
 
 	{tag "sgf_80 sgr_50"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 50 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_churchill_kangaroo robz_prk_0 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

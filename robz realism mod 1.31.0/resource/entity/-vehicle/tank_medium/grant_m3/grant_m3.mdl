@@ -591,6 +591,18 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "6 add them": coaxial MG of the 37 mm turret gun (M1919) barrel volume on bone mgun01 (the weapon bone, so it turns and elevates with the MG), box over the front 60 % of mgun01.ply (the barrel; cross-section from the front 30 %, at least 1 unit), measured with mgfit2.js [M] [I]. No component: tank MGs have none (as the wave 1 MG barrels). Was: none
+{Volume "mgun01"
+	{Box 10.44 1 1}
+	{Bone "mgun01"}
+	{Position -3.48 0 0}
+}
+; 2026-12-11 owner: "6 add them": cupola MG (M1919) barrel volume on bone mgun (the weapon bone, so it turns and elevates with the MG), box over the front 60 % of mgun.ply (the barrel; cross-section from the front 30 %, at least 1 unit), measured with mgfit2.js [M] [I]. No component: tank MGs have none (as the wave 1 MG barrels). Was: none
+{Volume "mgun"
+	{Box 1 1 4.12}
+	{Bone "mgun"}
+	{Position 0.01 0 4.52}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

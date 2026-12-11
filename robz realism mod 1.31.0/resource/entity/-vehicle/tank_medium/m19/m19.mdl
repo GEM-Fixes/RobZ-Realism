@@ -485,18 +485,24 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inbody box 34 wide stuck out of the inward sloped lower hull sides of body1.vol (side plane 0.98 y - 0.21 z = 17.47,
+; half width 15.9 at the box floor); width cut to 31 so it stays inside. Was: {Box 12.0 34.0 18.0}
 {Volume "inbody"
-	{Box 12.0 34.0 18.0}
+	{Box 12.0 31.0 18.0}
 	{Bone "body"}
 	{Position 24.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inbody1 box 34 wide stuck out of the inward sloped lower hull sides of body1.vol (side plane 0.98 y - 0.21 z = 17.47,
+; half width 15.9 at the box floor); width cut to 31 so it stays inside. Was: {Box 9.0 34.0 14.0}
 {Volume "inbody1"
-	{Box 9.0 34.0 14.0}
+	{Box 9.0 31.0 14.0}
 	{Bone "body"}
 	{Position 34.0	0.0	-2.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": engine box 34 wide stuck out of the inward sloped lower hull sides of body1.vol (side plane 0.98 y - 0.21 z = 17.47,
+; half width 15.9 at the box floor); width cut to 31 so it stays inside. Was: {Box 24.0 34.0 18.0}
 {Volume "engine"
-	{Box 24.0 34.0 18.0}
+	{Box 24.0 31.0 18.0}
 	{Bone "engine"}
 	{Position 5.0	0.0	1.0}
 }

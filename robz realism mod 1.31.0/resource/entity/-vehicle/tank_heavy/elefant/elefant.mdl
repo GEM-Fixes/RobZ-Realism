@@ -540,6 +540,12 @@
 		}
 	}
 }
+; 2026-12-11 owner: "6 add them": hull MG: barrel volume fitted to the mesh mgun.ply z 0..10.01, r 0.69 (bone frame, FIX\08-w2\tubefit.js) [I]. Was: no volume
+{Volume "mgun"
+	{Cylinder 0.69 10.01}
+	{Bone "mgun"}
+	{Position -0.06 0 5.005}
+}
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}

@@ -1,5 +1,9 @@
 {game_entity
 	(include "/properties/cannon_mgun.ext")	; 2026-12-06 owner: "Send the stripped files to fix only this crash": this include must come first, it carries the entity type word (actor); the selection box include stood above it and the map did not load (Block terminator expected)
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": these volumes named a part that was never declared, so a hit could never turn it red
+	;   or black; parts declared (wheels with RepairTime 10 and tag wheel). Was: no part.
+	{component "wheelleft" {RepairTime 10} {tags "wheel"}}	; volume wheelleft
+	{component "wheelright" {RepairTime 10} {tags "wheel"}}	; volume wheelright
 	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l1w1.ebm") sx(0.1532) sy(0.1571) ox(-7.8) oy(4.8))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 1.09 x 1.05 m [I] from the model, box 1.98 x 1.93 m, class l1w1, centre -0.39 m fore, centre 0.24 m along model Y; was the class line of /properties/cannon_mgun.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
 	{armor {setting "gun" {thickness 6}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 6 (gun 6 = rus_maxim_1910_30 mean wall 8.3 (rmg scale, measured) x 0.7 [E], was 7/7/7/7/7/7)
 	; 2026-11-30 owner: "59.6 a": body (tripod or stand frame) 10 -> 3 mm, tube and sheet steel of the mount [I], design 6.1;
@@ -37,6 +41,10 @@
 	{volume "wheelleft" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
 	{volume "wheelright" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
 	{Extension "maxim_1910_30.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": part turret (the traverse head) had no volume (pnv), so it could never be destroyed: text Box over the
+	;   turret.ply mesh (bone turret, x -5.59..2.56 y -2.52..2.52 z -0.60..2.36 units), component turret, thickness 5 [I] (MG mount steel). Was: no turret volume
+	{Volume "turret" {Box 8.15 5.04 2.96} {Bone "turret"} {Position -1.515 0 0.88}}
+	{volume "turret" {tags "turret"} {component "turret"} {thickness 5}}
 
 	{boarder
 		{anm "gunner"

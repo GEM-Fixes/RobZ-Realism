@@ -3,8 +3,9 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button squad1, group squad_5 --
 ; [new] card "elites_drop(jap)" cost 304 lvl 1 | soldiers jap_teishin_type2rifle x4, jap_teishin_type2rifle_apminer x3, jap_teishin_mg x2, jap_teishin_type100_44_apminer x4, teishin_type97_atr, teishin_type97_atr_asst | vehicles airborne_spawner | tags infantry all inf_only 44 45 only-one | units/jap/squads_44-45.set:38
-; carddesc v1 c324e593 2026-12-10
-{"elites_drop(jap)" "Brings: Dropzone, 15 men\n Drop-zone\n Men 15 | Skill 7 (1 man 6)\n Weapons: Type 2 TERA x7, Type 100-44 SMG x4, Type 99 LMG x2\n AT: Type 97 Automatic Cannon, Type 3 AT grenade x16"}
+; 2026-12-11 owner: "Make sure the teishin at rifle single buy has one guy with at rifle the other is to be an assists"; "The teishin at should be 1 gunner 3 assts"; "The teishin at squad should also have a similar layout they should also get explosive atr rounds scaled appropriatly if they do not have": AT rifle team 1 gunner + 3 assistants, counts from carddesc plan. Was: Brings: Dropzone, 15 men\n Drop-zone\n Men 15 | Skill 7 (1 man 6)\n Weapons: Type 2 TERA x7, Type 100-44 SMG x4, Type 99 LMG x2\n AT: Type 97 Automatic Cannon, Type 3 AT grenade x16
+; carddesc v1 ef14dd12 2026-12-11
+{"elites_drop(jap)" "Brings: Dropzone, 15 men\n Drop-zone\n Men 15 | Skill 7 (3 men 6)\n Weapons: Type 2 TERA x5, Type 100-44 SMG x4, Type 99 LMG x2\n AT: Type 97 Automatic Cannon, Type 3 AT grenade x18"}
 ; -- button v2, group c7 --
 ; [new] card "t90_75m_towed" cost 340 lvl 1 | soldiers vehicle_supporter x4 | vehicles ho-ha3mgun, t90_75m | tags all canonn heavycan 42 43 44 45 | units/jap/vehicles_all.set:34
 ; carddesc v1 34c46add 2026-12-10

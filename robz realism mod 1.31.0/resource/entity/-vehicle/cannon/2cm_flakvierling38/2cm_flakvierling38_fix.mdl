@@ -467,6 +467,49 @@
 		-1.305	0.340492	11.3367
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0171 W0992-W0999 no barrel volumes: per gun bone gun1 to gun4 a barrel cylinder and a receiver box, after
+; the GoH 20mm_flakvierling38 layout (per gun a receiver box and a barrel cylinder; layout only, sizes from our mesh):
+; gun1.ply local z: receiver -2.04 to 14.12 (x 2.2, y -1.32 to 1.97), barrel 14.0 to 41.5 r 0.84 (flash hider). Was: no volume
+{Volume "gun1"
+	{Cylinder 0.84 27.5}
+	{Bone "gun1"}
+	{Position 0 0 27.75}
+}
+{Volume "gun1_receiver"
+	{Box 2.2 3.29 16.16}
+	{Bone "gun1"}
+	{Position 0 0.325 6.04}
+}
+{Volume "gun2"
+	{Cylinder 0.84 27.5}
+	{Bone "gun2"}
+	{Position 0 0 27.75}
+}
+{Volume "gun2_receiver"
+	{Box 2.2 3.29 16.16}
+	{Bone "gun2"}
+	{Position 0 0.325 6.04}
+}
+{Volume "gun3"
+	{Cylinder 0.84 27.5}
+	{Bone "gun3"}
+	{Position 0 0 27.75}
+}
+{Volume "gun3_receiver"
+	{Box 2.2 3.29 16.16}
+	{Bone "gun3"}
+	{Position 0 0.325 6.04}
+}
+{Volume "gun4"
+	{Cylinder 0.84 27.5}
+	{Bone "gun4"}
+	{Position 0 0 27.75}
+}
+{Volume "gun4_receiver"
+	{Box 2.2 3.29 16.16}
+	{Bone "gun4"}
+	{Position 0 0.325 6.04}
+}
 {Volume "turret2"
 	{Box 8.10028 14.2946 9.72034}
 	{Bone "turret"}

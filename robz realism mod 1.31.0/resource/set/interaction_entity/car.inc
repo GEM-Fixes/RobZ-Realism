@@ -69,7 +69,11 @@
 				}
 				{if tagged "sac_rinc"
 					{if rand 0.1 {components "engine" break}}
-					{if rand 0.1 {call "_burn"}}
+					; ROBZ-FF BEGIN (wave 27 build I) 2026-12-10 owner: "greatly increase fire chance on engine hits via incendiary ammo",
+					;   "engine penetrations that is. Go by realistic numbers": engine fire per penetrating engine hit petrol 0.20,
+					;   diesel 0.08 (robz_fuelfire.inc tuning block 1). Was: {if rand 0.1 {call "_burn"}} for every vehicle.
+					("robz_ff_engine_rinc")
+					; ROBZ-FF END
 				}
 				{if tagged "sac_hmg"
 					{if rand 0.3 {components "engine" break}}
@@ -77,8 +81,17 @@
 				}
 				{if tagged "sac_hinc"
 					{if rand 0.3 {components "engine" break}}
-					{if rand 0.2 {call "_burn"}}
+					; ROBZ-FF BEGIN (wave 27 build I) 2026-12-10 owner: "greatly increase fire chance on engine hits via incendiary ammo",
+					;   "engine penetrations that is. Go by realistic numbers": engine fire per penetrating engine hit petrol 0.40,
+					;   diesel 0.16 (robz_fuelfire.inc tuning block 1). Was: {if rand 0.2 {call "_burn"}} for every vehicle.
+					("robz_ff_engine_hinc")
+					; ROBZ-FF END
 				}
+				; 2026-12-10 owner: "Blitz should definetly take engine damage from direct close range mg fire that can pen"
+				;   (plan point 6): every bullet that pierces the engine volume adds to the engine hit count by class
+				;   (robz_car_ec_engine, robz_redblack.inc): red at 3, black at 6, no fire from the count. The break rolls
+				;   above stay (early luck). Was: the rows above only, the engine never turned black from bullets.
+				("robz_car_ec_engine")
 			}
 			; ALERT robz_sa_car_row_missed: no calibre class tag on a bullet pierce, so no row above ran
 			{if not tagged "sac_pis" {if not tagged "sac_rb" {if not tagged "sac_rap" {if not tagged "sac_rinc" {if not tagged "sac_hmg" {if not tagged "sac_hinc"
@@ -92,6 +105,9 @@
 			{if volume "engine"
 				{if rand 0.5 {components "engine" break}}
 				{if rand 0.1 {call "_burn"}}
+				; 2026-12-10 owner: "Blitz should definetly take engine damage from direct close range mg fire that can pen"
+				;   (plan point 6): an AT rifle round adds 4 to the engine hit count (robz_car_ec_engine). Was: the two rows above only.
+				("robz_car_ec_engine")
 			}
 			{if rand 0.5 {components "body" break}}
 			else
@@ -110,6 +126,14 @@
 					{call "_burn"}
 				}
 			}
+			; 2026-12-10 owner: "Blitz should definetly take engine damage from direct close range mg fire that can pen"
+			;   (plan point 6): a shell through the engine volume destroys the engine (black, robz_car_ec_kill); a 20 mm round
+			;   (zenite, no ptr tag) adds 4 to the engine hit count. Fire rows above unchanged. Was: break only, never black.
+			{if stuff "shell"
+				("robz_car_ec_kill")
+				else stuff "zenite"
+				("robz_car_ec_engine")
+			}
 		}
 		{if stuff "zenite"
 			{if rand 0.5
@@ -124,6 +148,11 @@
 	{on break_armor
 		{if name "pierce"
 			{if volume "fuel"
+				; ROBZ-FF BEGIN (wave 27 build I) 2026-12-10 owner: "fuel tanks should probably have their own fire control since most of
+				;   them are outside and had controls for this.": a round without the bullet tag (AT rifle, 20 mm, shells) that
+				;   pierces the fuel tank rolls its own fuel fire (robz_fuelfire.inc tuning block 2). Was: no fire (2026-12-04 rule).
+				{if not stuff "bullet" ("robz_ff_fuel_other")}
+				; ROBZ-FF END
 				; 2026-11-30 owner: "59.1 b": a worn-through fuel tank: incendiary bullets and every
 				; round without the bullet tag keep the old roll (pierce_fuel: 50 in 100 fire); ball and AP bullets
 				; reach pierce_fuel in one roll of five (10 in 100 fire in all), as the pilot.
@@ -143,6 +172,12 @@
 					;   Was (fire per worn-through hit): sac_rb rand 0.2 (0.10), sac_rinc 0.2 (0.10), sac_hmg 0.1 (0.05), sac_hinc 0.4 (0.20),
 					;   sac_pis and sac_rap none, ptr 0.2 (0.10), every other round always (0.50):
 					("robz_sa_class")
+					; ROBZ-FF BEGIN (wave 27 build I) 2026-12-10 owner: "fuel tanks should probably have their own fire control since most of
+					;   them are outside and had controls for this." This replaces the rule of 2026-12-04 ("Fuel tanks should themselves
+					;   not cause a fire for now"): a bullet that pierces the fuel tank rolls its own fuel fire by class and fuel type,
+					;   0.30 of those fires are contained (robz_fuelfire.inc tuning block 2). Was: no fire (rows below commented out).
+					("robz_ff_fuel_bullet")
+					; ROBZ-FF END
 					;{if tagged "sac_rb" {if rand 0.2 {call "pierce_fuel"}}}
 					;{if tagged "sac_rinc" {if rand 0.2 {call "pierce_fuel"}}}
 					;{if tagged "sac_hmg" {if rand 0.1 {call "pierce_fuel"}}}
@@ -161,7 +196,8 @@
 				}
 			}
 			else name "blast"
-			{if volume "body"
+			{if stuff "mine"	; 2026-12-10 owner (AT mines): robz_mine_car owns a mine. Was: blast_body by volume
+			else volume "body"
 				{if min_energy 3
 					{call "blast_body"}
 				}
@@ -189,18 +225,27 @@
 		}
 	}
 	{on blast_hit
-		{if min_energy 2
+		; 2026-12-10 owner: "AT mines should still destroy tanks or at least cripple tanks based on actual historic 1st hand tests":
+		;   a mine goes to robz_mine.inc robz_mine_car (wheel = driver roll, engine = engine black, else knock-out 0.5). Was: blast_body over 2
+		{if stuff "mine" ("robz_mine_car")
+			else min_energy 2
 			{call "blast_body"}
 			else min_energy 0.5
 			{components "body" break}
 		}
+	}
+	; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from
+	;   longer ranges" (worker G hook, placed by worker H): the fragment part roll of robz_frag.inc. Was: no blast handler in block car.
+	{on blast
+		("robz_frag_part")
 	}
 	{on break_armor_again
 		; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a part already damaged whose armour is worn again (pierce or blast) can be destroyed: robz_rb_again (robz_redblack.inc).
 		;   Was: blast on body volumes only.
 		("robz_rb_again")
 		{if name "blast"
-			{if volume "body"
+			{if stuff "mine"	; 2026-12-10 owner (AT mines): robz_mine_car owns a mine. Was: blast_body by volume
+			else volume "body"
 				{if min_energy 2
 					{call "blast_body"}
 				}
@@ -275,6 +320,11 @@
 		;   blast_hit row over energy 2 and the blast rows of break_armor). Was: {call "explosion"} for every car, which
 		;   burnt out a car without a load.
 		; ALERT robz_car_blast_ko_failed: the quiet wreck ran but the car is not tagged destroyed. Should never run.
+		; 2026-12-10 owner: "Near misses of super large (203+) should cause extensive damage to vehicles of all types, but not cause them to explode or get wrecked immeidatly. Be realistic" (worker H):
+		;   a near miss (tag rz_nm, robz_nearmiss.inc) never blows up or wrecks a car here; its damage and wear come at
+		;   the window end (robz_nearmiss_cap.inc robz_nm_apply). Was: the explosion gate and the quiet wreck for every blast.
+		{if tagged "rz_nm"
+			else
 		("robz_nx_check")
 		{if tagged "nx_ok"
 			{call "explosion"}
@@ -287,6 +337,7 @@
 				{con "ROBZ-ALERT robz_car_blast_ko_failed: the quiet blast wreck ran but the car is not tagged destroyed, in car.inc blast_body"}
 			}
 		}
+		}	; end of the near-miss test (worker H)
 	}
 	{on "pierce_fuel"
 		; 2026-12-04 owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; Set 153 answer 2 "Shells too" (job nofuelfire): no row calls
@@ -357,6 +408,10 @@
 			{view stop "smoke2"}
 			else component "body"
 			{able select 1}
+			; 2026-12-10 owner: "Blitz should definetly take engine damage from direct close range mg fire that can pen"
+			;   (plan point 6): a repaired engine starts its hit count again (robz_car_ec_clear). Was: no engine row here.
+			else component "engine"
+			("robz_car_ec_clear")
 		}
 	}
 
@@ -372,6 +427,17 @@
 	{on "check_burn_emit"
 		{call "burn_emit"}
 	}
+	; ROBZ-FF BEGIN (wave 27 build I) 2026-12-10 owner: "are all the incendiary ammo ... have the right heating effects?":
+	;   an outside fire (flame, molotov, WP, the fire effect of incendiary rounds) that reaches the engine calls fuel_fire
+	;   (vehicle.inc burn_volume, rand 0.3, not on a wreck), but only the tank blocks had that handler, so on a car it did
+	;   nothing. Now it burns the car out: petrol always, diesel 0.4 (as safety_fire.inc) [I] [T].
+	;   Was: no fuel_fire handler in the car block (silent no-op). To undo, comment out this handler.
+	{on "fuel_fire"
+		("robz_ff_fuel_mark")
+		{if tagged "ffx_dsl" {if rand 0.4 {call "burn"}} else {call "burn"}}
+		{tags remove "ffx_dsl"}
+	}
+	; ROBZ-FF END
 	{on "_explosion"
 		{add_view "smoke_dead_norm" "deathfx" "fxfire1"}
 		{if not "crush"
@@ -494,7 +560,9 @@
 ;	}
 	; ALERT robz_tear_wheel_no_part (robz_tear_flat)
 	{on blast
-		("robz_tear_vehicle_wheel_blast")
+		; 2026-12-10 owner: "at mine should destroy and tear the wheel if it has one" (worker H): the wheel an AT mine reaches first is torn
+		;   off and black, always (robz_mine.inc robz_mine_wheel_blast); other wheels and blasts keep the energy rows. Was: the energy rows alone.
+		("robz_mine_wheel_blast")
 	}
 	{on pierce
 		{if volume "wheel"
@@ -688,7 +756,9 @@
 ;	}
 	; ALERT robz_tear_wheel_no_part (robz_tear_flat)
 	{on blast
-		("robz_tear_vehicle_wheel_blast")
+		; 2026-12-10 owner: "at mine should destroy and tear the wheel if it has one" (worker H): the wheel an AT mine reaches first is torn
+		;   off and black, always (robz_mine.inc robz_mine_wheel_blast); other wheels and blasts keep the energy rows. Was: the energy rows alone.
+		("robz_mine_wheel_blast")
 	}
 	{on pierce
 		{if volume "wheel"
@@ -872,7 +942,9 @@
 ;	}
 	; ALERT robz_tear_wheel_no_part (robz_tear_flat)
 	{on blast
-		("robz_tear_vehicle_wheel_blast")
+		; 2026-12-10 owner: "at mine should destroy and tear the wheel if it has one" (worker H): the wheel an AT mine reaches first is torn
+		;   off and black, always (robz_mine.inc robz_mine_wheel_blast); other wheels and blasts keep the energy rows. Was: the energy rows alone.
+		("robz_mine_wheel_blast")
 	}
 	{on pierce
 		{if volume "wheel"

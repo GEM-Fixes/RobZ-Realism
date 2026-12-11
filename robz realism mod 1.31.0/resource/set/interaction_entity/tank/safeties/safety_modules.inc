@@ -1,6 +1,9 @@
 ; safety_modules.inc: module rules of the RobZ wear pool, with one report line per break (safety rework W3, 2026-11-29).
-; Included in tank.inc, block {"tank"}, before safety_pool.inc. Called by robz_pool_apply_front / _rear of
-;   safety_pool.inc while the band tag sg_b_* and the part tag sg_p_* of the hit are still set.
+; Included in tank.inc, block {"tank"}, before safety_pool.inc. Called by robz_wp_feed of safety_pool.inc (hull
+;   parts body, turret, engine, transmission) while the band tag sg_b_* and the part tag sg_p_* of the hit are set.
+; 2026-12-10 owner: "Every component should have its own wear pool" (heavy HE plan point 5, build CD): the caller is
+;   robz_wp_feed and a transmission part (component transmission met first) runs the fittings roll only [I].
+;   Was: called by robz_pool_apply_front / _rear; no transmission part tag reached these rules.
 ; Owner (plan P3.2 item 4, Part 1 5.1 and 15.4): gun barrel, sight, turret ring, transmission, engine,
 ;   torsion bars and hull structure stay broken after a repair truck; vision blocks, periscopes, track links,
 ;   road wheels, antenna and radio still repair. Not run in the game.
@@ -165,6 +168,9 @@
 		("robz_mod_suspension")
 		else tagged "sg_p_engine"
 		("robz_mod_fittings")
+		; 2026-12-10 owner: "Every component should have its own wear pool": a transmission part, fittings only [I]. Was: none, the alert
+		else tagged "sg_p_transmission"
+		("robz_mod_fittings")
 		else {con "ROBZ-ALERT robz_module_volume_unknown: a wear event on the front pool has no part tag, no module roll, in safety_modules.inc robz_modules_front"}
 	}
 )
@@ -185,6 +191,9 @@
 		{if tagged "sg_b_d" ("robz_mod_engine")
 			else tagged "sg_b_h" {if rand 0.5 ("robz_mod_engine")}
 		}
+		; 2026-12-10 owner: "Every component should have its own wear pool": a transmission part, fittings only [I]. Was: none, the alert
+		else tagged "sg_p_transmission"
+		("robz_mod_fittings")
 		else {con "ROBZ-ALERT robz_module_volume_unknown: a wear event on the rear pool has no part tag, no module roll, in safety_modules.inc robz_modules_rear"}
 	}
 )
@@ -205,6 +214,9 @@
 		{if tagged "sg_b_d" ("robz_mod_engine")
 			else tagged "sg_b_h" {if rand 0.5 ("robz_mod_engine")}
 		}
+		; 2026-12-10 owner: "Every component should have its own wear pool": a transmission part, fittings only [I]. Was: none, the alert
+		else tagged "sg_p_transmission"
+		("robz_mod_fittings")
 		else {con "ROBZ-ALERT robz_module_volume_unknown: a wear event on the side pool has no part tag, no module roll, in safety_modules.inc robz_modules_side"}
 	}
 )

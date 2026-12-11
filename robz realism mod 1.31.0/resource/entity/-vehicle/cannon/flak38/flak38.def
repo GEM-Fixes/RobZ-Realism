@@ -7,6 +7,10 @@
 ; ==============================================================================================================
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "shield_left" {RepairTime 20}}	; volume shield_left
+	{component "shield_right" {RepairTime 20}}	; volume shield_right
 	{props "vehicle" "cannon" "flak" "vision_cannon_low"  "muzzle_zenite"}
 
 	("armor_medium")
@@ -71,8 +75,9 @@
 			{durability {blast {value 15}}}
 			{volumes "turret*"}
 		}
+		; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0221 gun1 to gun4 10, Flak 38 barrel 10 (RULES rule 5, BAL:4524), as the sister flak38_wheeled. Was: {thickness 7}
 		{setting "gun"
-			{thickness 7}
+			{thickness 10}
 			{threshold  {blast {value 4.8}}}
 			{durability {blast {value 12}}}
 			{volumes "gun*"}
@@ -96,4 +101,14 @@
 			{volumes "body*"}
 		}
 	}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body1 joins part body; it was no part (hits on it fed no part). Was: no {component} line, part none
+	{volume "body1" {component "body"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun1 joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun1" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun2 joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun2" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun3 joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun3" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun4 joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun4" {component "gun"} {tags "gun"}}
 }

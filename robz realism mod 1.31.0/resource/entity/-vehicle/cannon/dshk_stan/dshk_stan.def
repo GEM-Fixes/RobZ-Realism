@@ -7,7 +7,12 @@
 ; ==============================================================================================================
 {game_entity
 	(include "/properties/cannon_mgun.ext")
-	{props "vehicle"  "cannon" "cannon_small" "flak" "barrel1" "wheeled" "vision_cannon_minimum"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": these volumes named a part that was never declared, so a hit could never turn it red
+	;   or black; parts declared (wheels with RepairTime 10 and tag wheel). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": prop small_weapons (cannon.inc: a shell or zenite pierce, or a blast over 1.1, destroys the MG). Was: {props "vehicle"  "cannon" "cannon_small" "flak" "barrel1" "wheeled" "vision_cannon_minimum"}
+	{props "vehicle"  "cannon" "cannon_small" "flak" "barrel1" "wheeled" "vision_cannon_minimum" "small_weapons"}
 	("armor_medium")
 	{collider "cannon_small"}
 
@@ -57,6 +62,11 @@
 	}
 	{mass 250}
 	{Extension "dshk_stan.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.8 length 20 along bone mgun +x,
+	;   measured from the weapon item mesh dshk (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 29.83 back to x 9.83 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 11 = the DShK barrel figure of dshk_stank. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.8 20} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 19.8317 -0.74 -0.02}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 11}}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{bone "basis"
 	      {limits}
@@ -79,4 +89,9 @@
 	{props "robz_gun_g1"}	; crash class by the def mass 250 kg, rules in robz_crash.inc
 	; armour areas of dshk_stank (an area the donor leaves at 0 for its own volumes is left out)
 	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0206 W0208 shield 8 and wheel 3 as the sister dshk_stank (same model dshk_stan.mdl): RULES rule 13, BAL 0zzq DShK shield 8 (GoH dshk_stan shield1 and shield2 8), wheel type rule BAL:4500-4512 small steel spoked cart wheel 3. Was: shield 4 and wheel 0.5 (armor_medium class figures)
+	{armor
+		{setting "shield" {thickness 8}}
+		{setting "wheel" {thickness 3}}
+	}
 }

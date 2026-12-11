@@ -128,6 +128,18 @@ actor
 {component "engine"
 	{RepairTime 15}
 }
+; 2026-12-10 (owner: "mantlet should be its own component"; "Make sure all components are part of their right group and with the right tags as well"): turret, gun and mantlet parts, so the turret, gun and mantlet volumes feed a part and the tank turret
+;   and gun rows run as on tanks. Repair times = light tank (components_tank repair 1.5) x 0.8 (body 120 here, 150 there).
+;   Was: parts body, engine and wheels only; the volume turret named part turret, which did not exist
+{component "turret"
+	{RepairTime 90}
+}
+{component "gun"
+	{RepairTime 42}
+}
+{component "mantlet"
+	{RepairTime 42}
+}
 
 {Chassis "wheel"
 	("chassis_defaults")

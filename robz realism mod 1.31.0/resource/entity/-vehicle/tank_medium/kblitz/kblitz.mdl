@@ -582,6 +582,12 @@
 	{Position -15.244	-0.0860091	11.7424}
 }
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 6.02 x 2.98 x 2.01 m, now box 6.66 x 2.94 x 1.68 m: sunk
+; 2026-12-11 owner: "6 add them": hull MG barrel volume on the weapon bone, tube radius 0.59, bone z -0.45 to 4.74 (mgun.ply), from the mesh in the bone frame (E:/arsenal-tmp/wave28/FIX/14-w2/mgprof.js) [M]. Was: none
+{Volume "mgun"
+	{Cylinder 0.59 5.19}
+	{Bone "mgun"}
+	{Position 0	0	2.145}
+}
 {Volume "ram"
 	{Box 133.13 58.76 33.68}
 	{Bone "body"}

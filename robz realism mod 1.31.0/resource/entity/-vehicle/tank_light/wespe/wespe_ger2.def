@@ -90,7 +90,8 @@
 	{volume "mantlet"
 		{thickness 10
 			;	{front	10}
-			{rear	15}	;орудие дает небольшую броню
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0623 mantlet rear slot 15 -> 10, the gun shield of the Wespe is 10 on every face [G] Gates of Hell wespe.ext gun_shield 10; the mantlet.vol is in the game pak, so the value is fixed instead of the face. Was: {rear 15}
+			{rear	10}	;орудие дает небольшую броню
 		}
 	}
 	{volume "inventory"
@@ -122,8 +123,14 @@
 
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0 so the own slots of body1-6 above are
 	;   read (eGameEntityArmor.cpp:135). Was armor(30 20 20 15): every hull slot read 30 / 20 / 20 / 15, the inner faces too.
+	; 2026-12-11 owner: "1 move": breech box 0.70 x 0.50 x 0.50 m by the calibre norm of BREECH.md (105 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 14 10 10})
 	("armor_spa_light" armor(0 0 0 0))	; was armor(30 20 20 15)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.93 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre -0.88 m from the trunnion (box front face at the trunnion or the rear of the breech mesh), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -17.59 0.02 0.03}}
 	{armor {setting "gun" {thickness 34}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 34 (gun 34 = 105mm_l31 mean wall 48.0 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull (interior on the armour sheet: enclosed by the hull plates on every side), so the shell meets the hull plate first; the engine reads a realistic engine figure, not the hull figure again, 5 on light armour (Panzer II chassis) per ANSWERS.md A8 [I]. Was: area engine 20 on every slot from the class macro armor_spa_light (tank_unarmed.ext)
+	("armor_engine"  t(5 5 5 5))
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] wespe.ext:19; was 20
 	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
@@ -245,4 +252,7 @@
 	)
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_82 robz_nxr_10 robz_ckv robz_pm_wespe_ger2 robz_prk_220 robz_cktail robz_cks_8 robz_cki_s_bullet105_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 43.94 kg (count 438.37, other 21), explodes over 6.59 kg = count 86.76 (bucket 82), 9.98 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 233.28 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

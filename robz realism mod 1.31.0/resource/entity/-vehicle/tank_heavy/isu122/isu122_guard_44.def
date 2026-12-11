@@ -121,7 +121,17 @@
 	; 2026-11-29 follow-up (owner: "40.1 approved", armour split; "Assume goh is right"): macro front 90 -> 0 so every body volume shows its own front (body1 90, body2 90,
 	;   body3 20, body4 90, body5 65, all set above; no face falls to 0); rear 60 stays on the area; the older comments that say
 	;   front 90 stays or body5 front reads the macro 90 are out of date; was armor(90 0 60 0)
+	; 2026-12-11 owner: "breach box should be a gun component": breech box 0.7 x 0.5 x 0.5 m by the calibre norm of
+	;   BREECH.md (122 mm A-19S); the box is now part gun, so it must sit at the real breech, not at the model
+	;   origin; read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class
+	;   macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 14 10 10})
 	("armor_spa_heavy" armor(0 0 0 0)) ; 2026-12-03 (owner 105.1: "fix"): inner-face fix: body area rear 0, every body volume reads its own rear: body1, body3, body4 60 (outer, own lines, reading unchanged), body2 and body5 rear 0.1 (inner faces, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); was armor(0 0 60 0)
+	; 2026-12-11 owner: "breach box should be a gun component": gun_breech moved from the model origin (0.78 m
+	;   under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion
+	;   (tube mesh ends 0.55 m ahead of it), measured with breech.js, recipe BREECH.md [I]. Was: bone
+	;   additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -7 0.03 0}}
 	{armor {setting "gun" {thickness 54}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 54 (gun 54 = 122mm_a19s mean wall 77.0 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 30, [G] isu122s.ext:11 (ISU-122S, the other version: Gates of Hell has no plain ISU-122); was 20
 	;   (class macro armor_spa_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
@@ -235,5 +245,8 @@
 	{tag "sgf_90 sgr_60"}	; SAFETYGEN: hidden wear pool rungs, front 90 mm, rear 60 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, V-2IS V-12 diesel [H] (Zaloga, IS-2 Heavy Tank 1944-73, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_68 robz_nxr_5 robz_ckv robz_pm_isu122_guard_44 robz_prk_270 robz_cktail robz_cks_8 robz_cki_s_bullet122_rusl_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 56.26 kg (count 307.27, other 21), explodes over 8.44 kg = count 67.09 (bucket 68), 5.46 counts per kg (bucket 5); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 294.93 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }
 

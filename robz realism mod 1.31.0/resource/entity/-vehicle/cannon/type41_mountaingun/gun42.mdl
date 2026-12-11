@@ -280,24 +280,26 @@
         -2.6542 -6.4142 3.2600
     }
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": wheelright moved onto its wheel mesh Wheelr_1.ply (world y 0.37..0.50); it sat 0.55 m inward at y -0.22..-0.11 beside the other wheel. Unit rows, hub at the bone, radius and width from the mesh, [M]. Was: {Cylinder 10.78520 3.72717}, scaled rows, translation 1.6002 -1.9939 -11.1733
 {Volume "wheelright"
-    {Cylinder 10.78520 3.72717}
+    {Cylinder 8.45 2.62}
     {Bone "WheelRR"}
     {Matrix34
-        0.7775 0.0000 0.0000
-        0.0000 0.7727 -0.0054
-        0.0000 0.0037 0.5295
-        1.6002 -1.9939 -11.1733
+        1 0 0
+        0 1 0
+        0 0 1
+        0.0081 0 0.8873
     }
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": wheelleft moved onto its wheel mesh WheelL_1.ply (world y -0.48..-0.35); it sat 0.23 m inward at y -0.20..-0.09. Unit rows, hub at the bone, radius and width from the mesh, [M]. Was: {Cylinder 10.78210 4.39142}, scaled rows, translation -1.4147 -2.0217 -4.5357
 {Volume "wheelleft"
-    {Cylinder 10.78210 4.39142}
+    {Cylinder 8.45 2.62}
     {Bone "WheelL"}
     {Matrix34
-        0.7749 0.0000 -0.0070
-        0.0000 0.7714 0.0000
-        0.0148 0.0000 0.4404
-        -1.4147 -2.0217 -4.5357
+        1 0 0
+        0 1 0
+        0 0 1
+        -0.0081 0 0.8970
     }
 }
 {Volume "body2"

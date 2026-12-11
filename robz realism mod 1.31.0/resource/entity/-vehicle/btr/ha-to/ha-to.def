@@ -68,9 +68,19 @@
 		{thickness 2}
 	}
 
+	; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m, the 61-90 mm size of BREECH.md and not the > 130 mm size of the 300 mm Type 4 mortar: the bigger boxes (18 12 12, 14 10 10) poke out of the tilted tube cylinder (r 0.40 m) with a bone aligned box; this one stays inside it; read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	; 2026-12-11 owner: "do as you think for these": breech box size commented out: the mortar has no breech block, robz_breech_none below. Was: live
+	;(define "robz_breech_box" {Box 10 7 7})
 	("armor_spa_heavy" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): body area 0, own blocks on body1-4 hold the MACE figures on the faces they name; was armor(15 8 8 8)
 	("armor_engine"  t(15 8 8 8))
 
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (2.9 m under the gun) to the tube base of the 300 mm mortar: elevating bone gun_rot, on the tube axis of the gun cylinder in ha-to.mdl (base end -44.02 -34.06 2.40 on bone gun, axis 0.858 0.513 0), centre 0.70 m up the tube from its base (world x -3.81, z 1.74 m), so the box lies inside the tube and inside the hull length (the tube base itself hangs 0.4 m behind the rear plate in the model); converted to gun_rot with conv.js; breech.js gave a WEAK fit (gun.ply holds a base piece behind the hull), recipe BREECH.md [I]. A mortar has no breech block: the box stands for the tube base. Value stays the class gun area 30. Was: bone additional_components/gun_breech at the model origin
+	; 2026-12-11 owner: "do as you think for these": place line commented out (mortar, no breech block). Was: live
+	;{volume "gun_breech" {Bone "gun_rot"} {Position -51.58 -16.81 0.03}}
+	; 2026-12-11 owner: "do as you think for these": Type 4 300 mm mortar carrier: a muzzle-loaded mortar has no breech block, so no breech box to hit:
+	;   ("robz_breech_none") per BREECH.md step 6 (no target, able clear: no hit, no blast) [I]. Was: gun_breech box in the
+	;   tube, read 30 (area gun)
+	("robz_breech_none")
 	("crew_2_human")
 	("board_animation"
 		place(driver)
@@ -188,4 +198,8 @@
 	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
 	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
 	{tag "robz_nxt_100 robz_nxr_1 robz_ckv robz_pm_ha_to robz_prk_270 robz_cktail robz_cks_8 robz_cki_s_30cm_rocket robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 450 kg (count 533.7, other 21), explodes over 67.5 kg = count 101.06 (bucket 100), 1.19 counts per kg (bucket 1); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 260.1 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel [I] Ha-To chassis engine taken as Mitsubishi diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	{tag "ff_diesel"}	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): the older diesel tag (safety_fire.inc engine fire roll) completed to match fuel_diesel. Was: no ff_diesel (safety_fire took petrol)
 }

@@ -58,9 +58,12 @@
 			{rear	8}	; 2026-11-30 armour split ("yes begin doing it"): bonnet side (rear slot of this vol), [G] Gates of Hell sdkfz231.ext:34; was 15
 		}
 	}
-	{Volume "Gun"
+	; 2026-12-11 owner: "9 rename": def block name Gun to the standard lower-case gun (the model volume is gun; names match without case, so no value change). Was: {Volume "Gun"
+	{volume "gun"
 		{thickness 10}
 	}
+	; 2026-12-11 owner: "6 add them": W1107 new coaxial MG barrel volume mgun (model block): MG barrel 6 (A6 answer, MG barrel precedent ba11 / mk2daimler) [I]; no component, as the precedent. Was: none
+	{volume "mgun" {thickness 6}}
 	{component "Gun"
 		{RepairTime 20}
 	}
@@ -141,4 +144,7 @@
 ;}
 	{tag "sgf_16 sgr_5"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 5 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_np_sdkfz231 robz_prk_7 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckg_3 robz_cki_g_m39"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 7.2 kg, events c4 g3 + small arms, box 0.34 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

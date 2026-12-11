@@ -49,9 +49,12 @@
 	{volume "engine"
 		{thickness 10
 			{rear 15}
+			{left	8}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0069 the sloped upper plates over the engine (engine faces 4, 5 left and 8, 9 right, 50 deg, seen from top and sides, mesh measure) are the rear superstructure sides: 8 [G] GoH sdkfz234_1.ext body4 base 8; the deck itself is body top 5. Was: base 10
+			{right	8}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0069 as left. Was: base 10
 		}
 	}
-	{Volume "Gun"
+	; 2026-12-11 owner: "9 rename": def block name Gun to the standard lower-case gun (the model volume is gun; names match without case, so no value change). Was: {Volume "Gun"
+	{volume "gun"
 		{thickness 10}
 	}
 	{component "Gun"
@@ -180,5 +183,8 @@
 	{tag "sgf_30 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Sd.Kfz. 234 series, Tatra 103 V-12 diesel [H] (Jentz and Doyle, Panzer Tracts 13); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_ckv robz_pm_np_sdkfz234_1 robz_prk_10 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckg_3 robz_cki_g_m39"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 9.6 kg, events c4 g3 + small arms, box 0.34 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel (as its ff_diesel line).
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }
 

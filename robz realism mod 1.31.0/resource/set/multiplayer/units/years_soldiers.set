@@ -1,4 +1,5 @@
 ;SDL
+; 2026-12-11 owner: "Update all breeds and buys to the chart": prices recomputed by the price model (notes/robz-price-models-mp-cp.md); old values in backups/reprice-2026-12-11 and in notes/robz-reprice-2026-12-11.tsv
 ; Soldier types used by the 1941-1945 year lists that 1.30.10 does not define - from Robz realism mod 1.28.6
 ; ap_miner: buy-card fields, {tags "ap_miner %side mine infantry man"} {cp} {score} {basic} {breed} {cw}
 ;   side - text in {tags}
@@ -220,337 +221,2227 @@
 	{breed}
 	{cw 1.0}
 )
-{"mp/eng/ap_miner" ("ap_miner" side(eng))}
-{"mp/eng/at_miner" ("at_miner" side(eng))}
-{"mp/eng/at_rifle" ("at_rifle" side(eng))}
-{"mp/eng/at_rifle2" ("at_rifle" side(eng))}
-{"mp/eng/elite_40" 		("vet_6" side(eng))}
-{"mp/eng/elite_cpl" 		("vet_7" side(eng))}
+; ap_miner_m1: copy of "ap_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "ap_miner_m1"
+	{tags   "ap_miner %side mine infantry man"}
+	{cp     0}
+	{score  11}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/eng/ap_miner" ("ap_miner_m1" side(eng))}
+; at_miner_m1: copy of "at_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "at_miner_m1"
+	{tags   "at_miner %side mine infantry man"}
+	{cp     0}
+	{score  11}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/eng/at_miner" ("at_miner_m1" side(eng))}
+; at_rifle_m1: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
+(define "at_rifle_m1"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     0.43}
+	{score  14.15}
+	{basic}
+	{breed}
+	{cw 0.43}
+)
+{"mp/eng/at_rifle" ("at_rifle_m1" side(eng))}
+; at_rifle_m2: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
+(define "at_rifle_m2"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     0.46}
+	{score  8.3}
+	{basic}
+	{breed}
+	{cw 0.46}
+)
+{"mp/eng/at_rifle2" ("at_rifle_m2" side(eng))}
+; vet_6_m1: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m1"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.99}
+	{score  13.33}
+	{basic}
+	{breed}
+	{cw 1.99}
+)
+{"mp/eng/elite_40" 		("vet_6_m1" side(eng))}
+; vet_7_m1: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m1"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.52}
+	{score  14.4}
+	{basic}
+	{breed}
+	{cw 2.52}
+)
+{"mp/eng/elite_cpl" 		("vet_7_m1" side(eng))}
 ; 2026-11-29 audit F3: entry moved to soldiers.set (was misspelt there as mp/eng/eng_elite_tankman); same macro, same figures
 ;{"mp/eng/elite_tankman" ("tankman" side(eng))}
-{"mp/eng/elite2" 		("vet_6" side(eng))}
-{"mp/eng/elite2_40" 	("vet_6" side(eng))}
-{"mp/eng/elite3" 		("vet_6" side(eng))}
-{"mp/eng/flamer" ("flamer" side(eng))}
-{"mp/eng/flamer2" ("flamer" side(eng))}
-{"mp/eng/mgun_40" 		("vet_3" side(eng))}
-{"mp/eng/mgun_scot" 		("vet_5" side(eng))}
-{"mp/eng/mgun2" 		("vet_3" side(eng))}
-{"mp/eng/oficer" ("oficer" side(eng))}
-{"mp/eng/para" 			("vet_6" side(eng))}
-{"mp/eng/para_2ic" 			("vet_7" side(eng))}
-{"mp/eng/para_cpl" 			("vet_7" side(eng))}
-{"mp/eng/para_mortar" 	("vet_6" side(eng))}
-{"mp/eng/para2" 		("vet_6" side(eng))}
-{"mp/eng/para4" 		("vet_6" side(eng))}
-{"mp/eng/rifle_40" 		("vet_3" side(eng))}
-{"mp/eng/rifle_scot" 		("vet_5" side(eng))}
-{"mp/eng/rifle2_40" 	("vet_3" side(eng))}
-{"mp/eng/rifle3" 		("vet_3" side(eng))}
-{"mp/eng/saper" ("saper" side(eng))}
-{"mp/eng/saper2" ("saper" side(eng))}
-{"mp/eng/saper3" ("saper" side(eng))}
-{"mp/eng/smg_40" 		("vet_3" side(eng))}
-{"mp/eng/smg2_40" 		("vet_3" side(eng))}
-{"mp/eng/sniper" ("sniper" side(eng))}
-{"mp/eng/squadleader_40" 	("vet_4" side(eng))}
-{"mp/eng/squadleader_can" 	("vet_4" side(eng))}
-{"mp/eng/squadleader_scot" 	("vet_5" side(eng))}
-{"mp/eng/squadleader2_40" 	("vet_4" side(eng))}
-{"mp/eng/sturmovik" 		("vet_7" side(eng))}
-{"mp/eng/sturmovik_cpl" 	("vet_7" side(eng))}
-{"mp/eng/sturmovik2" 		("vet_7" side(eng))}
-{"mp/eng/sturmovik3" 		("vet_7" side(eng))}
-{"mp/eng/sturmovik4" 		("vet_7" side(eng))}
-{"mp/eng/sturmovik6" 		("vet_7" side(eng))}
-{"mp/eng/sturmovik6b" 		("vet_7" side(eng))}
-{"mp/eng/vehicle_supporter_40" ("vehicle_supporter" side(eng))}
-{"mp/ger/ap_miner" ("ap_miner" side(ger))}
-{"mp/ger/at_miner" ("at_miner" side(ger))}
-{"mp/ger/at_rifle" ("at_rifle" side(ger))}
-{"mp/ger/at_rifle2" ("at_rifle" side(ger))}
-{"mp/ger/bazooker" ("bazooker" side(ger))}
-{"mp/ger/bazooker2" ("bazooker" side(ger))}
-{"mp/ger/fallschirm_fg_42" 		("vet_7" side(ger))}
-{"mp/ger/fallschirm_fg_43" 		("vet_7" side(ger))}
-{"mp/ger/fallschirm_grenadier" 	("vet_7" side(ger))}
-{"mp/ger/fallschirm_mg" 		("vet_7" side(ger))}
-{"mp/ger/fallschirm_mg_39" 		("vet_7" side(ger))}
-{"mp/ger/fallschirm_mg_asst" 	("vet_7" side(ger))}
-{"mp/ger/fallschirm_mg_asst_39"	("vet_7" side(ger))}
-{"mp/ger/fallschirm_rifle" 		("vet_7" side(ger))}
-{"mp/ger/fallschirm_rifle_39" 	("vet_7" side(ger))}
-{"mp/ger/fallschirm_sa" 		("vet_7" side(ger))}
-{"mp/ger/fallschirm_sa_41" 		("vet_7" side(ger))}
-{"mp/ger/fallschirm_sl_40" 		("vet_7" side(ger))}
-{"mp/ger/fallschirm_sl_asst_fg_42" ("vet_7" side(ger))}
-{"mp/ger/fallschirm_sl_asst_fg_43" ("vet_7" side(ger))}
-{"mp/ger/fallschirm_sl_asst_smg" ("vet_7" side(ger))}
-{"mp/ger/fallschirm_sniper" 	("vet_7" side(ger))}
-{"mp/ger/flamer" ("flamer" side(ger))}
-{"mp/ger/flamer2" ("flamer" side(ger))}
-{"mp/ger/fusilier_mg"		("vet_5" side(ger))}
-{"mp/ger/fusilier_mg_39"	("vet_5" side(ger))}
-{"mp/ger/fusilier_mg_asst"	("vet_5" side(ger))}
-{"mp/ger/fusilier_rifle"	("vet_5" side(ger))}
-{"mp/ger/fusilier_sa"		("vet_5" side(ger))}
-{"mp/ger/fusilier_sa_41"	("vet_5" side(ger))}
-{"mp/ger/fusilier_sl"		("vet_5" side(ger))}
-{"mp/ger/fusilier_sl_asst"	("vet_5" side(ger))}
-{"mp/ger/fusilier_smg"		("vet_5" side(ger))}
-{"mp/ger/gd_pzgren_mg"			("vet_7" side(ger))}
-{"mp/ger/gd_pzgren_mg_asst"		("vet_7" side(ger))}
-{"mp/ger/gd_pzgren_rifle"		("vet_7" side(ger))}
-{"mp/ger/gd_pzgren_sa"			("vet_7" side(ger))}
-{"mp/ger/gd_pzgren_sa_scope"	("vet_7" side(ger))}
-{"mp/ger/gd_pzgren_sl_asst"		("vet_7" side(ger))}
-{"mp/ger/gd_pzgren_sl_smg"		("vet_7" side(ger))}
-{"mp/ger/gebirgsjager_mg" 		("vet_7" side(ger))}
-{"mp/ger/gebirgsjager_mg_41" 	("vet_7" side(ger))}
-{"mp/ger/gebirgsjager_mg_asst" 	("vet_7" side(ger))}
-{"mp/ger/gebirgsjager_rifle" 	("vet_7" side(ger))}
-{"mp/ger/gebirgsjager_sa" 		("vet_7" side(ger))}
-{"mp/ger/gebirgsjager_sa_41" 	("vet_7" side(ger))}
-{"mp/ger/gebirgsjager_sl_asst_smg" 	("vet_7" side(ger))}
-{"mp/ger/gebirgsjager_sl_smg" 	("vet_7" side(ger))}
-{"mp/ger/gebirgsjager_smg" 		("vet_7" side(ger))}
-{"mp/ger/grenadier_mg" 		("vet_4" side(ger))}
-{"mp/ger/grenadier_mg_39" 	("vet_4" side(ger))}
-{"mp/ger/grenadier_mg_asst" 	("vet_4" side(ger))}
-{"mp/ger/grenadier_ober" 	("vet_5" side(ger))}
-{"mp/ger/grenadier_rifle" 	("vet_4" side(ger))}
-{"mp/ger/grenadier_rifle_grenadier" 	("vet_4" side(ger))}
-{"mp/ger/grenadier_sa" 		("vet_4" side(ger))}
-{"mp/ger/grenadier_sa_41" 		("vet_4" side(ger))}
-{"mp/ger/grenadier_smg" 	("vet_4" side(ger))}
-{"mp/ger/grenadier_stg_42" 	("vet_4" side(ger))}
-{"mp/ger/43/grenadier_stg_43" 	("vet_4" side(ger))}
-{"mp/ger/jager_mg"			("vet_5" side(ger))}
-{"mp/ger/jager_mg_asst"		("vet_5" side(ger))}
-{"mp/ger/42/jager_rifle"		("vet_5" side(ger))}
-{"mp/ger/43/jager_rifle"		("vet_5" side(ger))}
-{"mp/ger/jager_sa"			("vet_5" side(ger))}
-{"mp/ger/jager_sa_41"		("vet_5" side(ger))}
-{"mp/ger/jager_sl_smg"		("vet_5" side(ger))}
-{"mp/ger/jager_sl_smg_asst"	("vet_5" side(ger))}
-{"mp/ger/jager_smg"			("vet_5" side(ger))}
-{"mp/ger/oficer" ("oficer" side(ger))}
-{"mp/ger/radioman_mortar" 	("radioman" side(ger))}
-{"mp/ger/saper" ("saper" side(ger))}
-{"mp/ger/sniper" ("sniper" side(ger))}
-{"mp/ger/sniper3" ("sniper" side(ger))}
-{"mp/ger/squadleader" 		("vet_5" side(ger))}
-{"mp/ger/sturmovik_sl_40" 	("vet_5" side(ger))}
-{"mp/ger/sturmovik_sl_asst" 	("vet_5" side(ger))}
-{"mp/ger/sturmovik2" 		("vet_5" side(ger))}
-{"mp/ger/sturmovik2_41" 	("vet_5" side(ger))}
-{"mp/ger/sturmovik4" 		("vet_5" side(ger))}
-{"mp/ger/sturmovik5" 		("vet_5" side(ger))}
-{"mp/ger/sturmovik5b" 		("vet_5" side(ger))}
-{"mp/ger/sturmovik6" 		("vet_5" side(ger))}
-{"mp/ger/sturmovik6_39" 	("vet_5" side(ger))}
-{"mp/ger/sturmovik6b" 		("vet_5" side(ger))}
-{"mp/ger_ss/ap_miner" ("ap_miner" side(ger_ss))}
-{"mp/ger_ss/at_miner" ("at_miner" side(ger_ss))}
-{"mp/ger_ss/at_rifle" ("at_rifle" side(ger_ss))}
-{"mp/ger_ss/at_rifle2" ("at_rifle" side(ger_ss))}
-{"mp/ger_ss/bazooker" ("bazooker" side(ger_ss))}
-{"mp/ger_ss/bazooker2" ("bazooker" side(ger_ss))}
-{"mp/ger_ss/flamer" ("flamer" side(ger_ss))}
-{"mp/ger_ss/flamer2" ("flamer" side(ger_ss))}
-{"mp/ger_ss/gebirgs_mg" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/gebirgs_mg_asst" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/gebirgs_rifle" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/gebirgs_sl" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/gebirgs_sl_asst" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/gebirgs_smg" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_mg" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_mg_39" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_mg_asst" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_pzfst" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_rifle" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_rifle_grenadier" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_sa" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_sa_41" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_sl" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_sl_asst" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_smg" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/grenadier_stg" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_at" 		("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_at2" 		("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_mg" 		("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_mg_39" 	("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_mg_asst" 	("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_rifle" 	("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_sa" 		("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_sa_41" 	("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_sl_asst" 	("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_sl_asst_sa" ("vet_7" side(ger_ss))}
-{"mp/ger_ss/lssah_pzgren_sl_smg" 	("vet_7" side(ger_ss))}
-{"mp/ger_ss/oficer" ("oficer" side(ger_ss))}
-{"mp/ger_ss/pzgren_mg" 		("vet_5" side(ger_ss))}
-{"mp/ger_ss/pzgren_mg_39" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/pzgren_mg_asst" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/pzgren_rifle" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/pzgren_sa" 		("vet_5" side(ger_ss))}
-{"mp/ger_ss/pzgren_sa_41" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/pzgren_sl_asst" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/pzgren_sl_smg" 	("vet_5" side(ger_ss))}
-{"mp/ger_ss/saper" ("saper" side(ger_ss))}
-{"mp/ger_ss/sniper" ("sniper" side(ger_ss))}
-{"mp/ger_ss/sniper2" ("sniper" side(ger_ss))}
-{"mp/ger_ss/sniper2_early" ("sniper" side(ger_ss))}
-{"mp/ger_ss/sniper3" ("sniper" side(ger_ss))}
-{"mp/ger_ss/ssvt_mg" 		("vet_2" side(ger_ss))}
-{"mp/ger_ss/ssvt_mg_asst" 	("vet_2" side(ger_ss))}
-{"mp/ger_ss/ssvt_pzfst" 	("vet_2" side(ger_ss))}
-{"mp/ger_ss/ssvt_rifle" 	("vet_2" side(ger_ss))}
-{"mp/ger_ss/ssvt_sl" 		("vet_2" side(ger_ss))}
-{"mp/ger_ss/ssvt_sl_asst" 	("vet_2" side(ger_ss))}
-{"mp/ger_ss/tk_pzgren_mg" 		("vet_6" side(ger_ss))}
-{"mp/ger_ss/tk_pzgren_mg_39" 	("vet_6" side(ger_ss))}
-{"mp/ger_ss/tk_pzgren_mg_asst" 	("vet_6" side(ger_ss))}
-{"mp/ger_ss/tk_pzgren_rifle" 	("vet_6" side(ger_ss))}
-{"mp/ger_ss/tk_pzgren_sa" 		("vet_6" side(ger_ss))}
-{"mp/ger_ss/tk_pzgren_sa_41" 	("vet_6" side(ger_ss))}
-{"mp/ger_ss/tk_pzgren_sl" 		("vet_6" side(ger_ss))}
-{"mp/ger_ss/tk_pzgren_sl_asst" 	("vet_6" side(ger_ss))}
-{"mp/ger_ss/vehicle_supporter" ("vehicle_supporter" side(ger_ss))}
-{"mp/jap/ap_miner" ("ap_miner" side(jap))}
-{"mp/jap/at_miner" ("at_miner" side(jap))}
-{"mp/jap/at_rifle" ("at_rifle" side(jap))}
-{"mp/jap/at_rifle2" ("at_rifle" side(jap))}
-{"mp/jap/charger_rifle" 	("vet_1" side(jap))}
-{"mp/jap/charger_smg" 		("vet_1" side(jap))}
-{"mp/jap/elite" 			("vet_7" side(jap))}
-{"mp/jap/elite_ig1" 		("vet_5" side(jap))}
-{"mp/jap/elite_ig1b" 		("vet_5" side(jap))}
-{"mp/jap/elite_ig2" 		("vet_5" side(jap))}
-{"mp/jap/elite_ig3" 		("vet_5" side(jap))}
-{"mp/jap/elite_ig4" 		("vet_5" side(jap))}
-{"mp/jap/elite_takasago_lmg" 	("vet_6" side(jap))}
-{"mp/jap/elite_takasago_rifle" 	("vet_6" side(jap))}
-{"mp/jap/elite_takasago_rifle2" ("vet_6" side(jap))}
-{"mp/jap/elite_takasago_smg" 	("vet_6" side(jap))}
-{"mp/jap/elite2" 			("vet_7" side(jap))}
-{"mp/jap/elite3" 			("vet_7" side(jap))}
-{"mp/jap/elite4" 			("vet_7" side(jap))}
-{"mp/jap/flamer" ("flamer" side(jap))}
-{"mp/jap/flamer2" ("flamer" side(jap))}
-{"mp/jap/kamikaze" ("kamikaze" side(jap))}
-{"mp/jap/light_mortar" 	("vet_3" side(jap))}
-{"mp/jap/mgun" 			("vet_3" side(jap))}
-{"mp/jap/mgun2" 		("vet_3" side(jap))}
-{"mp/jap/mgun3" 		("vet_3" side(jap))}
-{"mp/jap/oficer" ("oficer" side(jap))}
-{"mp/jap/rifle" 		("vet_3" side(jap))}
-{"mp/jap/rifle2" 		("vet_2" side(jap))}
-{"mp/jap/rifle2b" 		("vet_2" side(jap))}
+; vet_6_m2: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m2"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.07}
+	{score  12.33}
+	{basic}
+	{breed}
+	{cw 2.07}
+)
+{"mp/eng/elite2" 		("vet_6_m2" side(eng))}
+; vet_6_m3: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m3"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.8}
+	{score  13.83}
+	{basic}
+	{breed}
+	{cw 1.8}
+)
+{"mp/eng/elite2_40" 	("vet_6_m3" side(eng))}
+; vet_6_m4: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m4"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.61}
+	{score  42.75}
+	{basic}
+	{breed}
+	{cw 2.61}
+)
+{"mp/eng/elite3" 		("vet_6_m4" side(eng))}
+; flamer_m1: copy of "flamer" (same tags) at the model price, 2026-12-11 re-price
+(define "flamer_m1"
+	{tags   "flamer %side spec infantry man"}
+	{cp     1.44}
+	{score  41}
+	{basic}
+	{breed}
+	{cw 1.44}
+)
+{"mp/eng/flamer" ("flamer_m1" side(eng))}
+; flamer_m2: copy of "flamer" (same tags) at the model price, 2026-12-11 re-price
+(define "flamer_m2"
+	{tags   "flamer %side spec infantry man"}
+	{cp     0.64}
+	{score  11.3}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+{"mp/eng/flamer2" ("flamer_m2" side(eng))}
+; vet_3_m1: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m1"
+	{tags   "vet_3 %side infantry man"}
+	{cp     1.11}
+	{score  30}
+	{basic}
+	{breed}
+	{cw 1.11}
+)
+{"mp/eng/mgun_40" 		("vet_3_m1" side(eng))}
+; vet_5_m1: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m1"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.05}
+	{score  40}
+	{basic}
+	{breed}
+	{cw 2.05}
+)
+{"mp/eng/mgun_scot" 		("vet_5_m1" side(eng))}
+{"mp/eng/mgun2" 		("vet_3_m1" side(eng))}
+; oficer_m1: copy of "oficer" (same tags) at the model price, 2026-12-11 re-price
+(define "oficer_m1"
+	{tags   "oficer %side spec infantry man"}
+	{cp     -10}
+	{score  1000}
+	{basic}
+	{breed}
+	{cw 100}
+)
+{"mp/eng/oficer" ("oficer_m1" side(eng))}
+; vet_6_m5: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m5"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.99}
+	{score  13.29}
+	{basic}
+	{breed}
+	{cw 1.99}
+)
+{"mp/eng/para" 			("vet_6_m5" side(eng))}
+; vet_7_m2: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m2"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.53}
+	{score  14.45}
+	{basic}
+	{breed}
+	{cw 2.53}
+)
+{"mp/eng/para_2ic" 			("vet_7_m2" side(eng))}
+; vet_7_m3: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m3"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.52}
+	{score  14.39}
+	{basic}
+	{breed}
+	{cw 2.52}
+)
+{"mp/eng/para_cpl" 			("vet_7_m3" side(eng))}
+; vet_6_m6: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m6"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.39}
+	{score  23.25}
+	{basic}
+	{breed}
+	{cw 1.39}
+)
+{"mp/eng/para_mortar" 	("vet_6_m6" side(eng))}
+; vet_6_m7: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m7"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.62}
+	{score  42.79}
+	{basic}
+	{breed}
+	{cw 2.62}
+)
+{"mp/eng/para2" 		("vet_6_m7" side(eng))}
+; vet_6_m8: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m8"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.07}
+	{score  12.34}
+	{basic}
+	{breed}
+	{cw 2.07}
+)
+{"mp/eng/para4" 		("vet_6_m8" side(eng))}
+; vet_3_m2: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m2"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.61}
+	{score  11.05}
+	{basic}
+	{breed}
+	{cw 0.61}
+)
+{"mp/eng/rifle_40" 		("vet_3_m2" side(eng))}
+; vet_5_m2: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m2"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.35}
+	{score  12.55}
+	{basic}
+	{breed}
+	{cw 1.35}
+)
+{"mp/eng/rifle_scot" 		("vet_5_m2" side(eng))}
+{"mp/eng/rifle2_40" 	("vet_3_m2" side(eng))}
+{"mp/eng/rifle3" 		("vet_3_m2" side(eng))}
+; saper_m1: copy of "saper" (same tags) at the model price, 2026-12-11 re-price
+(define "saper_m1"
+	{tags   "saper %side mine infantry man"}
+	{cp     0.58}
+	{score  13.5}
+	{basic}
+	{breed}
+	{cw 0.58}
+)
+{"mp/eng/saper" ("saper_m1" side(eng))}
+{"mp/eng/saper2" ("saper_m1" side(eng))}
+{"mp/eng/saper3" ("saper_m1" side(eng))}
+; vet_3_m3: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m3"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.61}
+	{score  11.15}
+	{basic}
+	{breed}
+	{cw 0.61}
+)
+{"mp/eng/smg_40" 		("vet_3_m3" side(eng))}
+{"mp/eng/smg2_40" 		("vet_3_m3" side(eng))}
+; sniper_m1: copy of "sniper" (same tags) at the model price, 2026-12-11 re-price
+(define "sniper_m1"
+	{tags   "sniper %side spec infantry man"}
+	{cp     2.77}
+	{score  52.5}
+	{basic}
+	{breed}
+	{cw 2.77}
+)
+{"mp/eng/sniper" ("sniper_m1" side(eng))}
+; vet_4_m1: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m1"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.06}
+	{score  11.45}
+	{basic}
+	{breed}
+	{cw 1.06}
+)
+{"mp/eng/squadleader_40" 	("vet_4_m1" side(eng))}
+{"mp/eng/squadleader_can" 	("vet_4_m1" side(eng))}
+; vet_5_m3: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m3"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.09}
+	{score  12.45}
+	{basic}
+	{breed}
+	{cw 2.09}
+)
+{"mp/eng/squadleader_scot" 	("vet_5_m3" side(eng))}
+; vet_4_m2: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m2"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.05}
+	{score  25.4}
+	{basic}
+	{breed}
+	{cw 1.05}
+)
+{"mp/eng/squadleader2_40" 	("vet_4_m2" side(eng))}
+; vet_7_m4: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m4"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.51}
+	{score  14.35}
+	{basic}
+	{breed}
+	{cw 2.51}
+)
+{"mp/eng/sturmovik" 		("vet_7_m4" side(eng))}
+{"mp/eng/sturmovik_cpl" 	("vet_7_m2" side(eng))}
+; vet_7_m5: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m5"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.15}
+	{score  45.3}
+	{basic}
+	{breed}
+	{cw 3.15}
+)
+{"mp/eng/sturmovik2" 		("vet_7_m5" side(eng))}
+; vet_7_m6: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m6"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.52}
+	{score  57.65}
+	{basic}
+	{breed}
+	{cw 2.52}
+)
+{"mp/eng/sturmovik3" 		("vet_7_m6" side(eng))}
+; vet_7_m7: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m7"
+	{tags   "vet_7 %side infantry man"}
+	{cp     0.43}
+	{score  14.15}
+	{basic}
+	{breed}
+	{cw 0.43}
+)
+{"mp/eng/sturmovik4" 		("vet_7_m7" side(eng))}
+; vet_7_m8: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m8"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.14}
+	{score  45.25}
+	{basic}
+	{breed}
+	{cw 3.14}
+)
+{"mp/eng/sturmovik6" 		("vet_7_m8" side(eng))}
+; vet_7_m9: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m9"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.57}
+	{score  13.4}
+	{basic}
+	{breed}
+	{cw 2.57}
+)
+{"mp/eng/sturmovik6b" 		("vet_7_m9" side(eng))}
+; vehicle_supporter_m1: copy of "vehicle_supporter" (same tags) at the model price, 2026-12-11 re-price
+(define "vehicle_supporter_m1"
+	{tags   "supporter %side infantry man"}
+	{cp     0}
+	{score  8}
+	{basic}
+	{breed}
+	{cw 0.25}
+)
+{"mp/eng/vehicle_supporter_40" ("vehicle_supporter_m1" side(eng))}
+; ap_miner_m2: copy of "ap_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "ap_miner_m2"
+	{tags   "ap_miner %side mine infantry man"}
+	{cp     0.04}
+	{score  12.2}
+	{basic}
+	{breed}
+	{cw 0.04}
+)
+{"mp/ger/ap_miner" ("ap_miner_m2" side(ger))}
+; at_miner_m2: copy of "at_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "at_miner_m2"
+	{tags   "at_miner %side mine infantry man"}
+	{cp     0.04}
+	{score  12.2}
+	{basic}
+	{breed}
+	{cw 0.04}
+)
+{"mp/ger/at_miner" ("at_miner_m2" side(ger))}
+; at_rifle_m3: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
+(define "at_rifle_m3"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     1.48}
+	{score  37.7}
+	{basic}
+	{breed}
+	{cw 1.48}
+)
+{"mp/ger/at_rifle" ("at_rifle_m3" side(ger))}
+; at_rifle_m4: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
+(define "at_rifle_m4"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     1.53}
+	{score  14.45}
+	{basic}
+	{breed}
+	{cw 1.53}
+)
+{"mp/ger/at_rifle2" ("at_rifle_m4" side(ger))}
+; bazooker_m1: copy of "bazooker" (same tags) at the model price, 2026-12-11 re-price
+(define "bazooker_m1"
+	{tags   "bazooker %side spec infantry man"}
+	{cp     1.58}
+	{score  52.7}
+	{basic}
+	{breed}
+	{cw 1.58}
+)
+{"mp/ger/bazooker" ("bazooker_m1" side(ger))}
+; bazooker_m2: copy of "bazooker" (same tags) at the model price, 2026-12-11 re-price
+(define "bazooker_m2"
+	{tags   "bazooker %side spec infantry man"}
+	{cp     1.43}
+	{score  10.45}
+	{basic}
+	{breed}
+	{cw 1.43}
+)
+{"mp/ger/bazooker2" ("bazooker_m2" side(ger))}
+; vet_7_m10: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m10"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.9}
+	{score  39.85}
+	{basic}
+	{breed}
+	{cw 3.9}
+)
+{"mp/ger/fallschirm_fg_42" 		("vet_7_m10" side(ger))}
+; vet_7_m11: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m11"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.92}
+	{score  39.95}
+	{basic}
+	{breed}
+	{cw 3.92}
+)
+{"mp/ger/fallschirm_fg_43" 		("vet_7_m11" side(ger))}
+; vet_7_m12: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m12"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.44}
+	{score  40}
+	{basic}
+	{breed}
+	{cw 2.44}
+)
+{"mp/ger/fallschirm_grenadier" 	("vet_7_m12" side(ger))}
+; vet_7_m13: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m13"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.51}
+	{score  65}
+	{basic}
+	{breed}
+	{cw 3.51}
+)
+{"mp/ger/fallschirm_mg" 		("vet_7_m13" side(ger))}
+; vet_7_m14: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m14"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.34}
+	{score  55}
+	{basic}
+	{breed}
+	{cw 3.34}
+)
+{"mp/ger/fallschirm_mg_39" 		("vet_7_m14" side(ger))}
+; vet_7_m15: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m15"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2}
+	{score  12}
+	{basic}
+	{breed}
+	{cw 2}
+)
+{"mp/ger/fallschirm_mg_asst" 	("vet_7_m15" side(ger))}
+{"mp/ger/fallschirm_mg_asst_39"	("vet_7_m15" side(ger))}
+{"mp/ger/fallschirm_rifle" 		("vet_7_m9" side(ger))}
+; vet_7_m16: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m16"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.55}
+	{score  13.3}
+	{basic}
+	{breed}
+	{cw 2.55}
+)
+{"mp/ger/fallschirm_rifle_39" 	("vet_7_m16" side(ger))}
+; vet_7_m17: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m17"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.57}
+	{score  17.9}
+	{basic}
+	{breed}
+	{cw 2.57}
+)
+{"mp/ger/fallschirm_sa" 		("vet_7_m17" side(ger))}
+{"mp/ger/fallschirm_sa_41" 		("vet_7_m17" side(ger))}
+; vet_7_m18: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m18"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.52}
+	{score  18.4}
+	{basic}
+	{breed}
+	{cw 2.52}
+)
+{"mp/ger/fallschirm_sl_40" 		("vet_7_m18" side(ger))}
+; vet_7_m19: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m19"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.36}
+	{score  35.4}
+	{basic}
+	{breed}
+	{cw 3.36}
+)
+{"mp/ger/fallschirm_sl_asst_fg_42" ("vet_7_m19" side(ger))}
+; vet_7_m20: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m20"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.38}
+	{score  35.5}
+	{basic}
+	{breed}
+	{cw 3.38}
+)
+{"mp/ger/fallschirm_sl_asst_fg_43" ("vet_7_m20" side(ger))}
+{"mp/ger/fallschirm_sl_asst_smg" ("vet_7_m18" side(ger))}
+; vet_7_m21: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m21"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.38}
+	{score  55.2}
+	{basic}
+	{breed}
+	{cw 3.38}
+)
+{"mp/ger/fallschirm_sniper" 	("vet_7_m21" side(ger))}
+; flamer_m3: copy of "flamer" (same tags) at the model price, 2026-12-11 re-price
+(define "flamer_m3"
+	{tags   "flamer %side spec infantry man"}
+	{cp     1.44}
+	{score  42}
+	{basic}
+	{breed}
+	{cw 1.44}
+)
+{"mp/ger/flamer" ("flamer_m3" side(ger))}
+; flamer_m4: copy of "flamer" (same tags) at the model price, 2026-12-11 re-price
+(define "flamer_m4"
+	{tags   "flamer %side spec infantry man"}
+	{cp     1.04}
+	{score  12.35}
+	{basic}
+	{breed}
+	{cw 1.04}
+)
+{"mp/ger/flamer2" ("flamer_m4" side(ger))}
+; vet_5_m4: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m4"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.34}
+	{score  60}
+	{basic}
+	{breed}
+	{cw 2.34}
+)
+{"mp/ger/fusilier_mg"		("vet_5_m4" side(ger))}
+; vet_5_m5: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m5"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.23}
+	{score  50}
+	{basic}
+	{breed}
+	{cw 2.23}
+)
+{"mp/ger/fusilier_mg_39"	("vet_5_m5" side(ger))}
+; vet_5_m6: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m6"
+	{tags   "vet_5 %side infantry man"}
+	{cp     0.6}
+	{score  9}
+	{basic}
+	{breed}
+	{cw 0.6}
+)
+{"mp/ger/fusilier_mg_asst"	("vet_5_m6" side(ger))}
+; vet_5_m7: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m7"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.39}
+	{score  10.23}
+	{basic}
+	{breed}
+	{cw 1.39}
+)
+{"mp/ger/fusilier_rifle"	("vet_5_m7" side(ger))}
+; vet_5_m8: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m8"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.59}
+	{score  14.73}
+	{basic}
+	{breed}
+	{cw 1.59}
+)
+{"mp/ger/fusilier_sa"		("vet_5_m8" side(ger))}
+{"mp/ger/fusilier_sa_41"	("vet_5_m8" side(ger))}
+; vet_5_m9: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m9"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.99}
+	{score  16.33}
+	{basic}
+	{breed}
+	{cw 1.99}
+)
+{"mp/ger/fusilier_sl"		("vet_5_m9" side(ger))}
+; vet_5_m10: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m10"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.4}
+	{score  10.28}
+	{basic}
+	{breed}
+	{cw 1.4}
+)
+{"mp/ger/fusilier_sl_asst"	("vet_5_m10" side(ger))}
+; vet_5_m11: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m11"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.48}
+	{score  14.23}
+	{basic}
+	{breed}
+	{cw 1.48}
+)
+{"mp/ger/fusilier_smg"		("vet_5_m11" side(ger))}
+; vet_7_m22: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m22"
+	{tags   "vet_7 %side infantry man"}
+	{cp     4.14}
+	{score  67.5}
+	{basic}
+	{breed}
+	{cw 4.14}
+)
+{"mp/ger/gd_pzgren_mg"			("vet_7_m22" side(ger))}
+; vet_7_m23: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m23"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.04}
+	{score  12.2}
+	{basic}
+	{breed}
+	{cw 2.04}
+)
+{"mp/ger/gd_pzgren_mg_asst"		("vet_7_m23" side(ger))}
+; vet_7_m24: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m24"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.06}
+	{score  14.35}
+	{basic}
+	{breed}
+	{cw 3.06}
+)
+{"mp/ger/gd_pzgren_rifle"		("vet_7_m24" side(ger))}
+; vet_7_m25: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m25"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.06}
+	{score  19.35}
+	{basic}
+	{breed}
+	{cw 3.06}
+)
+{"mp/ger/gd_pzgren_sa"			("vet_7_m25" side(ger))}
+; vet_7_m26: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m26"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.99}
+	{score  57.8}
+	{basic}
+	{breed}
+	{cw 3.99}
+)
+{"mp/ger/gd_pzgren_sa_scope"	("vet_7_m26" side(ger))}
+; vet_7_m27: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m27"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.07}
+	{score  14.4}
+	{basic}
+	{breed}
+	{cw 3.07}
+)
+{"mp/ger/gd_pzgren_sl_asst"		("vet_7_m27" side(ger))}
+; vet_7_m28: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m28"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.6}
+	{score  22.4}
+	{basic}
+	{breed}
+	{cw 3.6}
+)
+{"mp/ger/gd_pzgren_sl_smg"		("vet_7_m28" side(ger))}
+; vet_7_m29: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m29"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.53}
+	{score  65.1}
+	{basic}
+	{breed}
+	{cw 3.53}
+)
+{"mp/ger/gebirgsjager_mg" 		("vet_7_m29" side(ger))}
+; vet_7_m30: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m30"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.36}
+	{score  55.1}
+	{basic}
+	{breed}
+	{cw 3.36}
+)
+{"mp/ger/gebirgsjager_mg_41" 	("vet_7_m30" side(ger))}
+{"mp/ger/gebirgsjager_mg_asst" 	("vet_7_m15" side(ger))}
+{"mp/ger/gebirgsjager_rifle" 	("vet_7_m16" side(ger))}
+; vet_7_m31: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m31"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.56}
+	{score  17.85}
+	{basic}
+	{breed}
+	{cw 2.56}
+)
+{"mp/ger/gebirgsjager_sa" 		("vet_7_m31" side(ger))}
+{"mp/ger/gebirgsjager_sa_41" 	("vet_7_m31" side(ger))}
+; vet_7_m32: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m32"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.5}
+	{score  18.3}
+	{basic}
+	{breed}
+	{cw 2.5}
+)
+{"mp/ger/gebirgsjager_sl_asst_smg" 	("vet_7_m32" side(ger))}
+{"mp/ger/gebirgsjager_sl_smg" 	("vet_7_m32" side(ger))}
+{"mp/ger/gebirgsjager_smg" 		("vet_7_m32" side(ger))}
+; vet_4_m3: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m3"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.81}
+	{score  55}
+	{basic}
+	{breed}
+	{cw 1.81}
+)
+{"mp/ger/grenadier_mg" 		("vet_4_m3" side(ger))}
+; vet_4_m4: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m4"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.72}
+	{score  45}
+	{basic}
+	{breed}
+	{cw 1.72}
+)
+{"mp/ger/grenadier_mg_39" 	("vet_4_m4" side(ger))}
+; vet_4_m5: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m5"
+	{tags   "vet_4 %side infantry man"}
+	{cp     0.6}
+	{score  9}
+	{basic}
+	{breed}
+	{cw 0.6}
+)
+{"mp/ger/grenadier_mg_asst" 	("vet_4_m5" side(ger))}
+; vet_5_m12: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m12"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.39}
+	{score  10.26}
+	{basic}
+	{breed}
+	{cw 1.39}
+)
+{"mp/ger/grenadier_ober" 	("vet_5_m12" side(ger))}
+; vet_4_m6: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m6"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.01}
+	{score  9.21}
+	{basic}
+	{breed}
+	{cw 1.01}
+)
+{"mp/ger/grenadier_rifle" 	("vet_4_m6" side(ger))}
+; vet_4_m7: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m7"
+	{tags   "vet_4 %side infantry man"}
+	{cp     0.97}
+	{score  25}
+	{basic}
+	{breed}
+	{cw 0.97}
+)
+{"mp/ger/grenadier_rifle_grenadier" 	("vet_4_m7" side(ger))}
+; vet_4_m8: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m8"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.13}
+	{score  13.21}
+	{basic}
+	{breed}
+	{cw 1.13}
+)
+{"mp/ger/grenadier_sa" 		("vet_4_m8" side(ger))}
+{"mp/ger/grenadier_sa_41" 		("vet_4_m8" side(ger))}
+; vet_4_m9: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m9"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.01}
+	{score  12.21}
+	{basic}
+	{breed}
+	{cw 1.01}
+)
+{"mp/ger/grenadier_smg" 	("vet_4_m9" side(ger))}
+; vet_4_m10: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m10"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.6}
+	{score  18.21}
+	{basic}
+	{breed}
+	{cw 1.6}
+)
+{"mp/ger/grenadier_stg_42" 	("vet_4_m10" side(ger))}
+{"mp/ger/43/grenadier_stg_43" 	("vet_4_m10" side(ger))}
+{"mp/ger/jager_mg"			("vet_5_m4" side(ger))}
+{"mp/ger/jager_mg_asst"		("vet_5_m6" side(ger))}
+{"mp/ger/42/jager_rifle"		("vet_5_m7" side(ger))}
+{"mp/ger/43/jager_rifle"		("vet_5_m7" side(ger))}
+{"mp/ger/jager_sa"			("vet_5_m8" side(ger))}
+{"mp/ger/jager_sa_41"		("vet_5_m8" side(ger))}
+{"mp/ger/jager_sl_smg"		("vet_5_m9" side(ger))}
+{"mp/ger/jager_sl_smg_asst"	("vet_5_m9" side(ger))}
+; vet_5_m13: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m13"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.49}
+	{score  14.28}
+	{basic}
+	{breed}
+	{cw 1.49}
+)
+{"mp/ger/jager_smg"			("vet_5_m13" side(ger))}
+{"mp/ger/oficer" ("oficer_m1" side(ger))}
+; radioman_m1: copy of "radioman" (same tags) at the model price, 2026-12-11 re-price
+(define "radioman_m1"
+	{tags   "radioman %side spec infantry man"}
+	{cp     5}
+	{score  200}
+	{basic}
+	{breed}
+	{cw 5}
+)
+{"mp/ger/radioman_mortar" 	("radioman_m1" side(ger))}
+; saper_m2: copy of "saper" (same tags) at the model price, 2026-12-11 re-price
+(define "saper_m2"
+	{tags   "saper %side mine infantry man"}
+	{cp     1.01}
+	{score  14.7}
+	{basic}
+	{breed}
+	{cw 1.01}
+)
+{"mp/ger/saper" ("saper_m2" side(ger))}
+{"mp/ger/sniper" ("sniper_m1" side(ger))}
+{"mp/ger/sniper3" ("sniper_m1" side(ger))}
+; vet_5_m14: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m14"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.52}
+	{score  14.4}
+	{basic}
+	{breed}
+	{cw 1.52}
+)
+{"mp/ger/squadleader" 		("vet_5_m14" side(ger))}
+{"mp/ger/sturmovik_sl_40" 	("vet_5_m9" side(ger))}
+{"mp/ger/sturmovik_sl_asst" 	("vet_5_m7" side(ger))}
+{"mp/ger/sturmovik2" 		("vet_5_m8" side(ger))}
+{"mp/ger/sturmovik2_41" 	("vet_5_m8" side(ger))}
+{"mp/ger/sturmovik4" 		("vet_5_m7" side(ger))}
+; vet_5_m15: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m15"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.04}
+	{score  55.2}
+	{basic}
+	{breed}
+	{cw 2.04}
+)
+{"mp/ger/sturmovik5" 		("vet_5_m15" side(ger))}
+; vet_5_m16: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m16"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.01}
+	{score  16.4}
+	{basic}
+	{breed}
+	{cw 2.01}
+)
+{"mp/ger/sturmovik5b" 		("vet_5_m16" side(ger))}
+{"mp/ger/sturmovik6" 		("vet_5_m4" side(ger))}
+{"mp/ger/sturmovik6_39" 	("vet_5_m5" side(ger))}
+; vet_5_m17: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m17"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.38}
+	{score  10.2}
+	{basic}
+	{breed}
+	{cw 1.38}
+)
+{"mp/ger/sturmovik6b" 		("vet_5_m17" side(ger))}
+{"mp/ger_ss/ap_miner" ("ap_miner_m2" side(ger_ss))}
+{"mp/ger_ss/at_miner" ("at_miner_m2" side(ger_ss))}
+{"mp/ger_ss/at_rifle" ("at_rifle_m3" side(ger_ss))}
+{"mp/ger_ss/at_rifle2" ("at_rifle_m4" side(ger_ss))}
+; bazooker_m3: copy of "bazooker" (same tags) at the model price, 2026-12-11 re-price
+(define "bazooker_m3"
+	{tags   "bazooker %side spec infantry man"}
+	{cp     2.04}
+	{score  55.2}
+	{basic}
+	{breed}
+	{cw 2.04}
+)
+{"mp/ger_ss/bazooker" ("bazooker_m3" side(ger_ss))}
+; bazooker_m4: copy of "bazooker" (same tags) at the model price, 2026-12-11 re-price
+(define "bazooker_m4"
+	{tags   "bazooker %side spec infantry man"}
+	{cp     2.08}
+	{score  12.4}
+	{basic}
+	{breed}
+	{cw 2.08}
+)
+{"mp/ger_ss/bazooker2" ("bazooker_m4" side(ger_ss))}
+{"mp/ger_ss/flamer" ("flamer_m3" side(ger_ss))}
+{"mp/ger_ss/flamer2" ("flamer_m4" side(ger_ss))}
+{"mp/ger_ss/gebirgs_mg" 	("vet_5_m1" side(ger_ss))}
+; vet_5_m18: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m18"
+	{tags   "vet_5 %side infantry man"}
+	{cp     0.64}
+	{score  9.2}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+{"mp/ger_ss/gebirgs_mg_asst" 	("vet_5_m18" side(ger_ss))}
+{"mp/ger_ss/gebirgs_rifle" 	("vet_5_m17" side(ger_ss))}
+{"mp/ger_ss/gebirgs_sl" 	("vet_5_m16" side(ger_ss))}
+{"mp/ger_ss/gebirgs_sl_asst" 	("vet_5_m16" side(ger_ss))}
+; vet_5_m19: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m19"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.51}
+	{score  14.35}
+	{basic}
+	{breed}
+	{cw 1.51}
+)
+{"mp/ger_ss/gebirgs_smg" 	("vet_5_m19" side(ger_ss))}
+{"mp/ger_ss/grenadier_mg" 	("vet_5_m4" side(ger_ss))}
+{"mp/ger_ss/grenadier_mg_39" 	("vet_5_m5" side(ger_ss))}
+{"mp/ger_ss/grenadier_mg_asst" 	("vet_5_m18" side(ger_ss))}
+; vet_5_m20: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m20"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.38}
+	{score  11.15}
+	{basic}
+	{breed}
+	{cw 1.38}
+)
+{"mp/ger_ss/grenadier_pzfst" 	("vet_5_m20" side(ger_ss))}
+; vet_5_m21: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m21"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.38}
+	{score  10.21}
+	{basic}
+	{breed}
+	{cw 1.38}
+)
+{"mp/ger_ss/grenadier_rifle" 	("vet_5_m21" side(ger_ss))}
+; vet_5_m22: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m22"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.44}
+	{score  30}
+	{basic}
+	{breed}
+	{cw 1.44}
+)
+{"mp/ger_ss/grenadier_rifle_grenadier" 	("vet_5_m22" side(ger_ss))}
+; vet_5_m23: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m23"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.58}
+	{score  14.71}
+	{basic}
+	{breed}
+	{cw 1.58}
+)
+{"mp/ger_ss/grenadier_sa" 	("vet_5_m23" side(ger_ss))}
+{"mp/ger_ss/grenadier_sa_41" 	("vet_5_m23" side(ger_ss))}
+{"mp/ger_ss/grenadier_sl" 	("vet_5_m16" side(ger_ss))}
+{"mp/ger_ss/grenadier_sl_asst" 	("vet_5_m21" side(ger_ss))}
+; vet_5_m24: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m24"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.48}
+	{score  14.21}
+	{basic}
+	{breed}
+	{cw 1.48}
+)
+{"mp/ger_ss/grenadier_smg" 	("vet_5_m24" side(ger_ss))}
+; vet_5_m25: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m25"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.09}
+	{score  20.84}
+	{basic}
+	{breed}
+	{cw 2.09}
+)
+{"mp/ger_ss/grenadier_stg" 	("vet_5_m25" side(ger_ss))}
+; vet_7_m33: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m33"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.03}
+	{score  60.2}
+	{basic}
+	{breed}
+	{cw 3.03}
+)
+{"mp/ger_ss/lssah_pzgren_at" 		("vet_7_m33" side(ger_ss))}
+{"mp/ger_ss/lssah_pzgren_at2" 		("vet_7_m27" side(ger_ss))}
+{"mp/ger_ss/lssah_pzgren_mg" 		("vet_7_m22" side(ger_ss))}
+; vet_7_m34: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m34"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.93}
+	{score  57.5}
+	{basic}
+	{breed}
+	{cw 3.93}
+)
+{"mp/ger_ss/lssah_pzgren_mg_39" 	("vet_7_m34" side(ger_ss))}
+{"mp/ger_ss/lssah_pzgren_mg_asst" 	("vet_7_m23" side(ger_ss))}
+; vet_7_m35: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m35"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.05}
+	{score  14.3}
+	{basic}
+	{breed}
+	{cw 3.05}
+)
+{"mp/ger_ss/lssah_pzgren_rifle" 	("vet_7_m35" side(ger_ss))}
+{"mp/ger_ss/lssah_pzgren_sa" 		("vet_7_m25" side(ger_ss))}
+; vet_7_m36: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m36"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.05}
+	{score  19.3}
+	{basic}
+	{breed}
+	{cw 3.05}
+)
+{"mp/ger_ss/lssah_pzgren_sa_41" 	("vet_7_m36" side(ger_ss))}
+{"mp/ger_ss/lssah_pzgren_sl_asst" 	("vet_7_m26" side(ger_ss))}
+{"mp/ger_ss/lssah_pzgren_sl_asst_sa" ("vet_7_m26" side(ger_ss))}
+{"mp/ger_ss/lssah_pzgren_sl_smg" 	("vet_7_m28" side(ger_ss))}
+{"mp/ger_ss/oficer" ("oficer_m1" side(ger_ss))}
+{"mp/ger_ss/pzgren_mg" 		("vet_5_m4" side(ger_ss))}
+{"mp/ger_ss/pzgren_mg_39" 	("vet_5_m5" side(ger_ss))}
+{"mp/ger_ss/pzgren_mg_asst" 	("vet_5_m18" side(ger_ss))}
+{"mp/ger_ss/pzgren_rifle" 	("vet_5_m17" side(ger_ss))}
+; vet_5_m26: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m26"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.59}
+	{score  14.75}
+	{basic}
+	{breed}
+	{cw 1.59}
+)
+{"mp/ger_ss/pzgren_sa" 		("vet_5_m26" side(ger_ss))}
+{"mp/ger_ss/pzgren_sa_41" 	("vet_5_m26" side(ger_ss))}
+{"mp/ger_ss/pzgren_sl_asst" 	("vet_5_m17" side(ger_ss))}
+{"mp/ger_ss/pzgren_sl_smg" 	("vet_5_m16" side(ger_ss))}
+{"mp/ger_ss/saper" ("saper_m2" side(ger_ss))}
+{"mp/ger_ss/sniper" ("sniper_m1" side(ger_ss))}
+; sniper_m2: copy of "sniper" (same tags) at the model price, 2026-12-11 re-price
+(define "sniper_m2"
+	{tags   "sniper %side spec infantry man"}
+	{cp     3.34}
+	{score  55}
+	{basic}
+	{breed}
+	{cw 3.34}
+)
+{"mp/ger_ss/sniper2" ("sniper_m2" side(ger_ss))}
+{"mp/ger_ss/sniper2_early" ("sniper_m2" side(ger_ss))}
+{"mp/ger_ss/sniper3" ("sniper_m1" side(ger_ss))}
+; vet_2_m1: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m1"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.7}
+	{score  20}
+	{basic}
+	{breed}
+	{cw 0.7}
+)
+{"mp/ger_ss/ssvt_mg" 		("vet_2_m1" side(ger_ss))}
+; vet_2_m2: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m2"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.44}
+	{score  7.2}
+	{basic}
+	{breed}
+	{cw 0.44}
+)
+{"mp/ger_ss/ssvt_mg_asst" 	("vet_2_m2" side(ger_ss))}
+; vet_2_m3: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m3"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.44}
+	{score  9.7}
+	{basic}
+	{breed}
+	{cw 0.44}
+)
+{"mp/ger_ss/ssvt_pzfst" 	("vet_2_m3" side(ger_ss))}
+; vet_2_m4: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m4"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.44}
+	{score  8.2}
+	{basic}
+	{breed}
+	{cw 0.44}
+)
+{"mp/ger_ss/ssvt_rifle" 	("vet_2_m4" side(ger_ss))}
+; vet_2_m5: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m5"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.64}
+	{score  12.3}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+{"mp/ger_ss/ssvt_sl" 		("vet_2_m5" side(ger_ss))}
+{"mp/ger_ss/ssvt_sl_asst" 	("vet_2_m4" side(ger_ss))}
+; vet_6_m9: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m9"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.91}
+	{score  62.5}
+	{basic}
+	{breed}
+	{cw 2.91}
+)
+{"mp/ger_ss/tk_pzgren_mg" 		("vet_6_m9" side(ger_ss))}
+; vet_6_m10: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m10"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.77}
+	{score  52.5}
+	{basic}
+	{breed}
+	{cw 2.77}
+)
+{"mp/ger_ss/tk_pzgren_mg_39" 	("vet_6_m10" side(ger_ss))}
+; vet_6_m11: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m11"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.58}
+	{score  11.2}
+	{basic}
+	{breed}
+	{cw 1.58}
+)
+{"mp/ger_ss/tk_pzgren_mg_asst" 	("vet_6_m11" side(ger_ss))}
+; vet_6_m12: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m12"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.06}
+	{score  12.3}
+	{basic}
+	{breed}
+	{cw 2.06}
+)
+{"mp/ger_ss/tk_pzgren_rifle" 	("vet_6_m12" side(ger_ss))}
+; vet_6_m13: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m13"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.07}
+	{score  16.35}
+	{basic}
+	{breed}
+	{cw 2.07}
+)
+{"mp/ger_ss/tk_pzgren_sa" 		("vet_6_m13" side(ger_ss))}
+{"mp/ger_ss/tk_pzgren_sa_41" 	("vet_6_m13" side(ger_ss))}
+; vet_6_m14: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m14"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.52}
+	{score  18.4}
+	{basic}
+	{breed}
+	{cw 2.52}
+)
+{"mp/ger_ss/tk_pzgren_sl" 		("vet_6_m14" side(ger_ss))}
+; vet_6_m15: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m15"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.83}
+	{score  52.8}
+	{basic}
+	{breed}
+	{cw 2.83}
+)
+{"mp/ger_ss/tk_pzgren_sl_asst" 	("vet_6_m15" side(ger_ss))}
+{"mp/ger_ss/vehicle_supporter" ("vehicle_supporter_m1" side(ger_ss))}
+; ap_miner_m3: copy of "ap_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "ap_miner_m3"
+	{tags   "ap_miner %side mine infantry man"}
+	{cp     0}
+	{score  8}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/jap/ap_miner" ("ap_miner_m3" side(jap))}
+; at_miner_m3: copy of "at_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "at_miner_m3"
+	{tags   "at_miner %side mine infantry man"}
+	{cp     0}
+	{score  8}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/jap/at_miner" ("at_miner_m3" side(jap))}
+; at_rifle_m5: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
+(define "at_rifle_m5"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     0.4}
+	{score  20}
+	{basic}
+	{breed}
+	{cw 0.4}
+)
+{"mp/jap/at_rifle" ("at_rifle_m5" side(jap))}
+; at_rifle_m6: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
+(define "at_rifle_m6"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     0.42}
+	{score  7.1}
+	{basic}
+	{breed}
+	{cw 0.42}
+)
+{"mp/jap/at_rifle2" ("at_rifle_m6" side(jap))}
+; vet_1_m1: copy of "vet_1" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_1_m1"
+	{tags   "vet_1 %side infantry man"}
+	{cp     0.41}
+	{score  7.05}
+	{basic}
+	{breed}
+	{cw 0.41}
+)
+{"mp/jap/charger_rifle" 	("vet_1_m1" side(jap))}
+{"mp/jap/charger_smg" 		("vet_1_m1" side(jap))}
+; vet_7_m37: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m37"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.52}
+	{score  13.15}
+	{basic}
+	{breed}
+	{cw 2.52}
+)
+{"mp/jap/elite" 			("vet_7_m37" side(jap))}
+{"mp/jap/elite_ig1" 		("vet_5_m17" side(jap))}
+{"mp/jap/elite_ig1b" 		("vet_5_m17" side(jap))}
+; vet_5_m27: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m27"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.07}
+	{score  40.1}
+	{basic}
+	{breed}
+	{cw 2.07}
+)
+{"mp/jap/elite_ig2" 		("vet_5_m27" side(jap))}
+; vet_5_m28: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m28"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.49}
+	{score  12.25}
+	{basic}
+	{breed}
+	{cw 1.49}
+)
+{"mp/jap/elite_ig3" 		("vet_5_m28" side(jap))}
+; vet_5_m29: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m29"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.36}
+	{score  37.6}
+	{basic}
+	{breed}
+	{cw 1.36}
+)
+{"mp/jap/elite_ig4" 		("vet_5_m29" side(jap))}
+; vet_6_m16: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m16"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.58}
+	{score  42.6}
+	{basic}
+	{breed}
+	{cw 2.58}
+)
+{"mp/jap/elite_takasago_lmg" 	("vet_6_m16" side(jap))}
+; vet_6_m17: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m17"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.04}
+	{score  12.2}
+	{basic}
+	{breed}
+	{cw 2.04}
+)
+{"mp/jap/elite_takasago_rifle" 	("vet_6_m17" side(jap))}
+{"mp/jap/elite_takasago_rifle2" ("vet_6_m17" side(jap))}
+; vet_6_m18: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m18"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.98}
+	{score  13.25}
+	{basic}
+	{breed}
+	{cw 1.98}
+)
+{"mp/jap/elite_takasago_smg" 	("vet_6_m18" side(jap))}
+{"mp/jap/elite2" 			("vet_7_m37" side(jap))}
+; vet_7_m38: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m38"
+	{tags   "vet_7 %side infantry man"}
+	{cp     3.11}
+	{score  45.1}
+	{basic}
+	{breed}
+	{cw 3.11}
+)
+{"mp/jap/elite3" 			("vet_7_m38" side(jap))}
+; vet_7_m39: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m39"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.47}
+	{score  14.15}
+	{basic}
+	{breed}
+	{cw 2.47}
+)
+{"mp/jap/elite4" 			("vet_7_m39" side(jap))}
+; flamer_m5: copy of "flamer" (same tags) at the model price, 2026-12-11 re-price
+(define "flamer_m5"
+	{tags   "flamer %side spec infantry man"}
+	{cp     1.44}
+	{score  40}
+	{basic}
+	{breed}
+	{cw 1.44}
+)
+{"mp/jap/flamer" ("flamer_m5" side(jap))}
+; flamer_m6: copy of "flamer" (same tags) at the model price, 2026-12-11 re-price
+(define "flamer_m6"
+	{tags   "flamer %side spec infantry man"}
+	{cp     0.42}
+	{score  8.1}
+	{basic}
+	{breed}
+	{cw 0.42}
+)
+{"mp/jap/flamer2" ("flamer_m6" side(jap))}
+; kamikaze_m1: copy of "kamikaze" (same tags) at the model price, 2026-12-11 re-price
+(define "kamikaze_m1"
+	{tags   "kamikaze %side spec infantry man"}
+	{cp     1.45}
+	{score  12.05}
+	{basic}
+	{breed}
+	{cw 1.45}
+)
+{"mp/jap/kamikaze" ("kamikaze_m1" side(jap))}
+; vet_3_m4: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m4"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.58}
+	{score  40}
+	{basic}
+	{breed}
+	{cw 0.58}
+)
+{"mp/jap/light_mortar" 	("vet_3_m4" side(jap))}
+{"mp/jap/mgun" 			("vet_3_m1" side(jap))}
+{"mp/jap/mgun2" 		("vet_3_m1" side(jap))}
+{"mp/jap/mgun3" 		("vet_3_m1" side(jap))}
+{"mp/jap/oficer" ("oficer_m1" side(jap))}
+; vet_3_m5: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m5"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.61}
+	{score  9.05}
+	{basic}
+	{breed}
+	{cw 0.61}
+)
+{"mp/jap/rifle" 		("vet_3_m5" side(jap))}
+; vet_2_m6: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m6"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.41}
+	{score  8.05}
+	{basic}
+	{breed}
+	{cw 0.41}
+)
+{"mp/jap/rifle2" 		("vet_2_m6" side(jap))}
+{"mp/jap/rifle2b" 		("vet_2_m6" side(jap))}
 ; 2026-11-29 jgrenade, owner: "use mace as reference": new roster key, vet as mp/jap/rifle (same squad, same 1942-43 cards)
-{"mp/jap/rifle_grenadier_he" 	("vet_3" side(jap))}
-{"mp/jap/rifleb" 		("vet_3" side(jap))}
-{"mp/jap/saper" ("saper" side(jap))}
-{"mp/jap/smg" 			("vet_3" side(jap))}
-{"mp/jap/smg2" 			("vet_2" side(jap))}
-{"mp/jap/smg3" 			("vet_2" side(jap))}
-{"mp/jap/sniper" ("sniper" side(jap))}
-{"mp/jap/sniper2" ("sniper" side(jap))}
-{"mp/jap/squadleader" 	("vet_4" side(jap))}
-{"mp/jap/squadleader2" 	("vet_3" side(jap))}
-{"mp/jap/sturmovik" 		("vet_7" side(jap))}
-{"mp/jap/sturmovik2" 		("vet_7" side(jap))}
-{"mp/jap/sturmovik3" 		("vet_7" side(jap))}
-{"mp/jap/sturmovik4" 		("vet_7" side(jap))}
-{"mp/jap/sturmovik6" 		("vet_7" side(jap))}
-{"mp/jap/sturmovik6b" 		("vet_7" side(jap))}
-{"mp/rus/ap_miner" ("ap_miner" side(rus))}
-{"mp/rus/at_miner" ("at_miner" side(rus))}
-{"mp/rus/at_rifle" ("at_rifle" side(rus))}
-{"mp/rus/at_rifle2" ("at_rifle" side(rus))}
-{"mp/rus/bazooker" ("bazooker" side(rus))}
-{"mp/rus/bazooker2" ("bazooker" side(rus))}
-{"mp/rus/conscript_rifle" 	("vet_1" side(rus))}
-{"mp/rus/conscript_smg" 	("vet_1" side(rus))}
-{"mp/rus/elite" 		("vet_4" side(rus))}
-{"mp/rus/elite_40" 		("vet_4" side(rus))}
-{"mp/rus/elite_mg_asst" 	("vet_4" side(rus))}
-{"mp/rus/elite2" 		("vet_4" side(rus))}
-{"mp/rus/elite2_40" 		("vet_4" side(rus))}
-{"mp/rus/elite3" 		("vet_4" side(rus))}
-{"mp/rus/elite3_40" 		("vet_4" side(rus))}
-{"mp/rus/flamer" ("flamer" side(rus))}
-{"mp/rus/flamer2" ("flamer" side(rus))}
-{"mp/rus/flamer3" ("flamer" side(rus))}
-{"mp/rus/home_guard" 		("vet_1" side(rus))}
-{"mp/rus/home_guard_mg" 	("vet_1" side(rus))}
-{"mp/rus/home_guard2" 		("vet_1" side(rus))}
-{"mp/rus/home_guard3" 		("vet_1" side(rus))}
-{"mp/rus/mgun_41" 		("vet_2" side(rus))}
-{"mp/rus/mgun_asst_41" 	("vet_2" side(rus))}
-{"mp/rus/oficer" ("oficer" side(rus))}
-{"mp/rus/radioman_mortar" 	("radioman" side(rus))}
-{"mp/rus/rifle_41" 		("vet_2" side(rus))}
-{"mp/rus/rifle_sa" 		("vet_3" side(rus))}
-{"mp/rus/rifle3" 		("vet_2" side(rus))}
-{"mp/rus/saper" ("saper" side(rus))}
-{"mp/rus/smg_41" 		("vet_2" side(rus))}
-{"mp/rus/smg2" 			("vet_3" side(rus))}
-{"mp/rus/smg3" 			("vet_4" side(rus))}
-{"mp/rus/sniper" ("sniper" side(rus))}
-{"mp/rus/sniper2" ("sniper" side(rus))}
-{"mp/rus/sniper3" ("sniper" side(rus))}
-{"mp/rus/squadleader_41" 	("vet_3" side(rus))}
+; vet_3_m6: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m6"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.59}
+	{score  20.05}
+	{basic}
+	{breed}
+	{cw 0.59}
+)
+{"mp/jap/rifle_grenadier_he" 	("vet_3_m6" side(jap))}
+{"mp/jap/rifleb" 		("vet_3_m5" side(jap))}
+; saper_m3: copy of "saper" (same tags) at the model price, 2026-12-11 re-price
+(define "saper_m3"
+	{tags   "saper %side mine infantry man"}
+	{cp     0.4}
+	{score  10.5}
+	{basic}
+	{breed}
+	{cw 0.4}
+)
+{"mp/jap/saper" ("saper_m3" side(jap))}
+; vet_3_m7: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m7"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.6}
+	{score  11.11}
+	{basic}
+	{breed}
+	{cw 0.6}
+)
+{"mp/jap/smg" 			("vet_3_m7" side(jap))}
+; vet_2_m7: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m7"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.42}
+	{score  8.11}
+	{basic}
+	{breed}
+	{cw 0.42}
+)
+{"mp/jap/smg2" 			("vet_2_m7" side(jap))}
+; vet_2_m8: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m8"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.43}
+	{score  9.15}
+	{basic}
+	{breed}
+	{cw 0.43}
+)
+{"mp/jap/smg3" 			("vet_2_m8" side(jap))}
+; sniper_m3: copy of "sniper" (same tags) at the model price, 2026-12-11 re-price
+(define "sniper_m3"
+	{tags   "sniper %side spec infantry man"}
+	{cp     2.05}
+	{score  40}
+	{basic}
+	{breed}
+	{cw 2.05}
+)
+{"mp/jap/sniper" ("sniper_m3" side(jap))}
+{"mp/jap/sniper2" ("sniper_m3" side(jap))}
+; vet_4_m11: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m11"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.01}
+	{score  11.2}
+	{basic}
+	{breed}
+	{cw 1.01}
+)
+{"mp/jap/squadleader" 	("vet_4_m11" side(jap))}
+; vet_3_m8: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m8"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.63}
+	{score  11.25}
+	{basic}
+	{breed}
+	{cw 0.63}
+)
+{"mp/jap/squadleader2" 	("vet_3_m8" side(jap))}
+; vet_7_m40: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m40"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.48}
+	{score  14.2}
+	{basic}
+	{breed}
+	{cw 2.48}
+)
+{"mp/jap/sturmovik" 		("vet_7_m40" side(jap))}
+{"mp/jap/sturmovik2" 		("vet_7_m38" side(jap))}
+; vet_7_m41: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m41"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.16}
+	{score  42.6}
+	{basic}
+	{breed}
+	{cw 2.16}
+)
+{"mp/jap/sturmovik3" 		("vet_7_m41" side(jap))}
+; vet_7_m42: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m42"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.51}
+	{score  13.1}
+	{basic}
+	{breed}
+	{cw 2.51}
+)
+{"mp/jap/sturmovik4" 		("vet_7_m42" side(jap))}
+{"mp/jap/sturmovik6" 		("vet_7_m38" side(jap))}
+; vet_7_m43: copy of "vet_7" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_7_m43"
+	{tags   "vet_7 %side infantry man"}
+	{cp     2.53}
+	{score  13.2}
+	{basic}
+	{breed}
+	{cw 2.53}
+)
+{"mp/jap/sturmovik6b" 		("vet_7_m43" side(jap))}
+; ap_miner_m4: copy of "ap_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "ap_miner_m4"
+	{tags   "ap_miner %side mine infantry man"}
+	{cp     0}
+	{score  9}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/rus/ap_miner" ("ap_miner_m4" side(rus))}
+; at_miner_m4: copy of "at_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "at_miner_m4"
+	{tags   "at_miner %side mine infantry man"}
+	{cp     0}
+	{score  9}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/rus/at_miner" ("at_miner_m4" side(rus))}
+; at_rifle_m7: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
+(define "at_rifle_m7"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     0.41}
+	{score  20.05}
+	{basic}
+	{breed}
+	{cw 0.41}
+)
+{"mp/rus/at_rifle" ("at_rifle_m7" side(rus))}
+; at_rifle_m8: copy of "at_rifle" (same tags) at the model price, 2026-12-11 re-price
+(define "at_rifle_m8"
+	{tags   "at_rifle %side spec infantry man"}
+	{cp     0.62}
+	{score  12.2}
+	{basic}
+	{breed}
+	{cw 0.62}
+)
+{"mp/rus/at_rifle2" ("at_rifle_m8" side(rus))}
+; bazooker_m5: copy of "bazooker" (same tags) at the model price, 2026-12-11 re-price
+(define "bazooker_m5"
+	{tags   "bazooker %side spec infantry man"}
+	{cp     0.61}
+	{score  20.05}
+	{basic}
+	{breed}
+	{cw 0.61}
+)
+{"mp/rus/bazooker" ("bazooker_m5" side(rus))}
+; bazooker_m6: copy of "bazooker" (same tags) at the model price, 2026-12-11 re-price
+(define "bazooker_m6"
+	{tags   "bazooker %side spec infantry man"}
+	{cp     0.62}
+	{score  12.2}
+	{basic}
+	{breed}
+	{cw 0.62}
+)
+{"mp/rus/bazooker2" ("bazooker_m6" side(rus))}
+; vet_1_m2: copy of "vet_1" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_1_m2"
+	{tags   "vet_1 %side infantry man"}
+	{cp     0.4}
+	{score  7.01}
+	{basic}
+	{breed}
+	{cw 0.4}
+)
+{"mp/rus/conscript_rifle" 	("vet_1_m2" side(rus))}
+{"mp/rus/conscript_smg" 	("vet_1_m2" side(rus))}
+; vet_4_m12: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m12"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1}
+	{score  9.15}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/rus/elite" 		("vet_4_m12" side(rus))}
+{"mp/rus/elite_40" 		("vet_4_m12" side(rus))}
+; vet_4_m13: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m13"
+	{tags   "vet_4 %side infantry man"}
+	{cp     0.62}
+	{score  9.1}
+	{basic}
+	{breed}
+	{cw 0.62}
+)
+{"mp/rus/elite_mg_asst" 	("vet_4_m13" side(rus))}
+; vet_4_m14: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m14"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.12}
+	{score  13.15}
+	{basic}
+	{breed}
+	{cw 1.12}
+)
+{"mp/rus/elite2" 		("vet_4_m14" side(rus))}
+{"mp/rus/elite2_40" 		("vet_4_m14" side(rus))}
+; vet_4_m15: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m15"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.59}
+	{score  35.15}
+	{basic}
+	{breed}
+	{cw 1.59}
+)
+{"mp/rus/elite3" 		("vet_4_m15" side(rus))}
+{"mp/rus/elite3_40" 		("vet_4_m15" side(rus))}
+{"mp/rus/flamer" ("flamer_m5" side(rus))}
+; flamer_m7: copy of "flamer" (same tags) at the model price, 2026-12-11 re-price
+(define "flamer_m7"
+	{tags   "flamer %side spec infantry man"}
+	{cp     0.44}
+	{score  9.2}
+	{basic}
+	{breed}
+	{cw 0.44}
+)
+{"mp/rus/flamer2" ("flamer_m7" side(rus))}
+{"mp/rus/flamer3" ("flamer_m3" side(rus))}
+; vet_1_m3: copy of "vet_1" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_1_m3"
+	{tags   "vet_1 %side infantry man"}
+	{cp     0.4}
+	{score  7}
+	{basic}
+	{breed}
+	{cw 0.4}
+)
+{"mp/rus/home_guard" 		("vet_1_m3" side(rus))}
+; vet_1_m4: copy of "vet_1" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_1_m4"
+	{tags   "vet_1 %side infantry man"}
+	{cp     0.58}
+	{score  20}
+	{basic}
+	{breed}
+	{cw 0.58}
+)
+{"mp/rus/home_guard_mg" 	("vet_1_m4" side(rus))}
+{"mp/rus/home_guard2" 		("vet_1_m3" side(rus))}
+{"mp/rus/home_guard3" 		("vet_1_m3" side(rus))}
+{"mp/rus/mgun_41" 		("vet_2_m1" side(rus))}
+; vet_2_m9: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m9"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.41}
+	{score  7.05}
+	{basic}
+	{breed}
+	{cw 0.41}
+)
+{"mp/rus/mgun_asst_41" 	("vet_2_m9" side(rus))}
+{"mp/rus/oficer" ("oficer_m1" side(rus))}
+{"mp/rus/radioman_mortar" 	("radioman_m1" side(rus))}
+; vet_2_m10: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m10"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.41}
+	{score  8.06}
+	{basic}
+	{breed}
+	{cw 0.41}
+)
+{"mp/rus/rifle_41" 		("vet_2_m10" side(rus))}
+; vet_3_m9: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m9"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.69}
+	{score  13.06}
+	{basic}
+	{breed}
+	{cw 0.69}
+)
+{"mp/rus/rifle_sa" 		("vet_3_m9" side(rus))}
+{"mp/rus/rifle3" 		("vet_2_m10" side(rus))}
+; saper_m4: copy of "saper" (same tags) at the model price, 2026-12-11 re-price
+(define "saper_m4"
+	{tags   "saper %side mine infantry man"}
+	{cp     0.4}
+	{score  11.5}
+	{basic}
+	{breed}
+	{cw 0.4}
+)
+{"mp/rus/saper" ("saper_m4" side(rus))}
+; vet_2_m11: copy of "vet_2" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_2_m11"
+	{tags   "vet_2 %side infantry man"}
+	{cp     0.42}
+	{score  9.1}
+	{basic}
+	{breed}
+	{cw 0.42}
+)
+{"mp/rus/smg_41" 		("vet_2_m11" side(rus))}
+; vet_3_m10: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m10"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.42}
+	{score  9.1}
+	{basic}
+	{breed}
+	{cw 0.42}
+)
+{"mp/rus/smg2" 			("vet_3_m10" side(rus))}
+; vet_4_m16: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m16"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1}
+	{score  12.15}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/rus/smg3" 			("vet_4_m16" side(rus))}
+; sniper_m4: copy of "sniper" (same tags) at the model price, 2026-12-11 re-price
+(define "sniper_m4"
+	{tags   "sniper %side spec infantry man"}
+	{cp     2.05}
+	{score  50}
+	{basic}
+	{breed}
+	{cw 2.05}
+)
+{"mp/rus/sniper" ("sniper_m4" side(rus))}
+{"mp/rus/sniper2" ("sniper_m1" side(rus))}
+{"mp/rus/sniper3" ("sniper_m4" side(rus))}
+; vet_3_m11: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m11"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.64}
+	{score  9.2}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+{"mp/rus/squadleader_41" 	("vet_3_m11" side(rus))}
 {"mp/rus/tankman_41" ("tankman" side(rus))}
-{"mp/rus/tankman2_41" ("tankman2" side(rus))}
-{"mp/rus/vehicle_supporter_41" ("vehicle_supporter" side(rus))}
-{"mp/usa/ap_miner" ("ap_miner" side(usa))}
-{"mp/usa/at_miner" ("at_miner" side(usa))}
-{"mp/usa/bazooker" ("bazooker" side(usa))}
-{"mp/usa/bazooker2" ("bazooker" side(usa))}
-{"mp/usa/devil_brigade_demo" 	("vet_6" side(usa))}
-{"mp/usa/devil_brigade_grenadier" ("vet_6" side(usa))}
-{"mp/usa/devil_brigade_mg" 		("vet_6" side(usa))}
-{"mp/usa/devil_brigade_radio" 	("vet_6" side(usa))}
-{"mp/usa/devil_brigade_rifle" 	("vet_6" side(usa))}
-{"mp/usa/devil_brigade_sl" 		("vet_6" side(usa))}
-{"mp/usa/elite" 		("vet_5" side(usa))}
-{"mp/usa/elite_sgt" 		("vet_6" side(usa))}
-{"mp/usa/elite3" 		("vet_5" side(usa))}
-{"mp/usa/elite3b" 		("vet_5" side(usa))}
-{"mp/usa/elite4_sgt" 		("vet_5" side(usa))}
-{"mp/usa/elite5" 		("vet_4" side(usa))}
-{"mp/usa/elite6" 		("vet_4" side(usa))}
-{"mp/usa/eliteb" 		("vet_5" side(usa))}
-{"mp/usa/elitec" 		("vet_5" side(usa))}
-{"mp/usa/flamer" ("flamer" side(usa))}
-{"mp/usa/flamer2" ("flamer" side(usa))}
-{"mp/usa/mgun" 			("vet_3" side(usa))}
-{"mp/usa/mgun2" 		("vet_3" side(usa))}
-{"mp/usa/oficer" ("oficer" side(usa))}
-{"mp/usa/paramarine" 		("vet_6" side(usa))}
-{"mp/usa/paramarine_sgt" 	("vet_6" side(usa))}
-{"mp/usa/paramarine2" 		("vet_6" side(usa))}
-{"mp/usa/paramarine3" 		("vet_6" side(usa))}
-{"mp/usa/paramarineb" 		("vet_6" side(usa))}
+; tankman2_m1: copy of "tankman2" (same tags) at the model price, 2026-12-11 re-price
+(define "tankman2_m1"
+	{tags   "tankman %side crew man"}
+	{cp     0}
+	{score  12}
+	{basic}
+	{breed}
+	{cw 0.5}
+)
+{"mp/rus/tankman2_41" ("tankman2_m1" side(rus))}
+; vehicle_supporter_m2: copy of "vehicle_supporter" (same tags) at the model price, 2026-12-11 re-price
+(define "vehicle_supporter_m2"
+	{tags   "supporter %side infantry man"}
+	{cp     0}
+	{score  9}
+	{basic}
+	{breed}
+	{cw 0.25}
+)
+{"mp/rus/vehicle_supporter_41" ("vehicle_supporter_m2" side(rus))}
+; ap_miner_m5: copy of "ap_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "ap_miner_m5"
+	{tags   "ap_miner %side mine infantry man"}
+	{cp     0}
+	{score  12}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/usa/ap_miner" ("ap_miner_m5" side(usa))}
+; at_miner_m5: copy of "at_miner" (same tags) at the model price, 2026-12-11 re-price
+(define "at_miner_m5"
+	{tags   "at_miner %side mine infantry man"}
+	{cp     0}
+	{score  12}
+	{basic}
+	{breed}
+	{cw 1}
+)
+{"mp/usa/at_miner" ("at_miner_m5" side(usa))}
+; bazooker_m7: copy of "bazooker" (same tags) at the model price, 2026-12-11 re-price
+(define "bazooker_m7"
+	{tags   "bazooker %side spec infantry man"}
+	{cp     0.6}
+	{score  20}
+	{basic}
+	{breed}
+	{cw 0.6}
+)
+{"mp/usa/bazooker" ("bazooker_m7" side(usa))}
+; bazooker_m8: copy of "bazooker" (same tags) at the model price, 2026-12-11 re-price
+(define "bazooker_m8"
+	{tags   "bazooker %side spec infantry man"}
+	{cp     0.71}
+	{score  13.15}
+	{basic}
+	{breed}
+	{cw 0.71}
+)
+{"mp/usa/bazooker2" ("bazooker_m8" side(usa))}
+; vet_6_m19: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m19"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.15}
+	{score  16.75}
+	{basic}
+	{breed}
+	{cw 2.15}
+)
+{"mp/usa/devil_brigade_demo" 	("vet_6_m19" side(usa))}
+; vet_6_m20: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m20"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.93}
+	{score  35}
+	{basic}
+	{breed}
+	{cw 1.93}
+)
+{"mp/usa/devil_brigade_grenadier" ("vet_6_m20" side(usa))}
+; vet_6_m21: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m21"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.58}
+	{score  32.1}
+	{basic}
+	{breed}
+	{cw 2.58}
+)
+{"mp/usa/devil_brigade_mg" 		("vet_6_m21" side(usa))}
+; vet_6_m22: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m22"
+	{tags   "vet_6 %side infantry man"}
+	{cp     5}
+	{score  20}
+	{basic}
+	{breed}
+	{cw 5}
+)
+{"mp/usa/devil_brigade_radio" 	("vet_6_m22" side(usa))}
+; vet_6_m23: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m23"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.04}
+	{score  16.2}
+	{basic}
+	{breed}
+	{cw 2.04}
+)
+{"mp/usa/devil_brigade_rifle" 	("vet_6_m23" side(usa))}
+; vet_6_m24: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m24"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.48}
+	{score  18.23}
+	{basic}
+	{breed}
+	{cw 2.48}
+)
+{"mp/usa/devil_brigade_sl" 		("vet_6_m24" side(usa))}
+; vet_5_m30: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m30"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.63}
+	{score  16.43}
+	{basic}
+	{breed}
+	{cw 1.63}
+)
+{"mp/usa/elite" 		("vet_5_m30" side(usa))}
+; vet_6_m25: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m25"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.02}
+	{score  16.43}
+	{basic}
+	{breed}
+	{cw 2.02}
+)
+{"mp/usa/elite_sgt" 		("vet_6_m25" side(usa))}
+; vet_5_m31: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m31"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.07}
+	{score  28.1}
+	{basic}
+	{breed}
+	{cw 2.07}
+)
+{"mp/usa/elite3" 		("vet_5_m31" side(usa))}
+; vet_5_m32: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m32"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.25}
+	{score  50.1}
+	{basic}
+	{breed}
+	{cw 2.25}
+)
+{"mp/usa/elite3b" 		("vet_5_m32" side(usa))}
+{"mp/usa/elite4_sgt" 		("vet_5_m11" side(usa))}
+; vet_4_m17: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m17"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.13}
+	{score  13.2}
+	{basic}
+	{breed}
+	{cw 1.13}
+)
+{"mp/usa/elite5" 		("vet_4_m17" side(usa))}
+; vet_4_m18: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m18"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.58}
+	{score  24.1}
+	{basic}
+	{breed}
+	{cw 1.58}
+)
+{"mp/usa/elite6" 		("vet_4_m18" side(usa))}
+; vet_5_m33: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m33"
+	{tags   "vet_5 %side infantry man"}
+	{cp     1.63}
+	{score  14.93}
+	{basic}
+	{breed}
+	{cw 1.63}
+)
+{"mp/usa/eliteb" 		("vet_5_m33" side(usa))}
+; vet_5_m34: copy of "vet_5" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_5_m34"
+	{tags   "vet_5 %side infantry man"}
+	{cp     2.09}
+	{score  50.23}
+	{basic}
+	{breed}
+	{cw 2.09}
+)
+{"mp/usa/elitec" 		("vet_5_m34" side(usa))}
+{"mp/usa/flamer" ("flamer_m1" side(usa))}
+; flamer_m8: copy of "flamer" (same tags) at the model price, 2026-12-11 re-price
+(define "flamer_m8"
+	{tags   "flamer %side spec infantry man"}
+	{cp     0.61}
+	{score  12.15}
+	{basic}
+	{breed}
+	{cw 0.61}
+)
+{"mp/usa/flamer2" ("flamer_m8" side(usa))}
+; vet_3_m12: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m12"
+	{tags   "vet_3 %side infantry man"}
+	{cp     1.11}
+	{score  20}
+	{basic}
+	{breed}
+	{cw 1.11}
+)
+{"mp/usa/mgun" 			("vet_3_m12" side(usa))}
+; vet_3_m13: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m13"
+	{tags   "vet_3 %side infantry man"}
+	{cp     1.24}
+	{score  35}
+	{basic}
+	{breed}
+	{cw 1.24}
+)
+{"mp/usa/mgun2" 		("vet_3_m13" side(usa))}
+{"mp/usa/oficer" ("oficer_m1" side(usa))}
+; vet_6_m26: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m26"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.05}
+	{score  16.23}
+	{basic}
+	{breed}
+	{cw 2.05}
+)
+{"mp/usa/paramarine" 		("vet_6_m26" side(usa))}
+; vet_6_m27: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m27"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.97}
+	{score  16.23}
+	{basic}
+	{breed}
+	{cw 1.97}
+)
+{"mp/usa/paramarine_sgt" 	("vet_6_m27" side(usa))}
+{"mp/usa/paramarine2" 		("vet_6_m27" side(usa))}
+{"mp/usa/paramarine3" 		("vet_6_m21" side(usa))}
+{"mp/usa/paramarineb" 		("vet_6_m26" side(usa))}
 ; 2026-12-04 paraboys (owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."): new 1942 breeds paramarine_boys and paramarine_boys_asst, vet_6 like the other 1942 paramarine breeds
-{"mp/usa/paramarine_boys" 	("vet_6" side(usa))}
-{"mp/usa/paramarine_boys_asst" 	("vet_6" side(usa))}
-{"mp/usa/radioman_mortar" 	("radioman" side(usa))}
-{"mp/usa/rifle" 		("vet_3" side(usa))}
-{"mp/usa/rifle2" 		("vet_3" side(usa))}
-{"mp/usa/rifle3" 		("vet_3" side(usa))}
-{"mp/usa/saper" ("saper" side(usa))}
-{"mp/usa/shotgun" ("shotgun" side(usa))}
-{"mp/usa/smg" 			("vet_3" side(usa))}
-{"mp/usa/smg2" 			("vet_3" side(usa))}
-{"mp/usa/sniper" ("sniper" side(usa))}
-{"mp/usa/squadleader" 		("vet_4" side(usa))}
-{"mp/usa/squadleader2" 		("vet_4" side(usa))}
-{"mp/usa/sturmovik" 		("vet_6" side(usa))}
-{"mp/usa/sturmovik_sgt" 	("vet_6" side(usa))}
-{"mp/usa/sturmovik2" 		("vet_6" side(usa))}
-{"mp/usa/sturmovik4" 		("vet_6" side(usa))}
-{"mp/usa/sturmovik5" 		("vet_6" side(usa))}
-{"mp/usa/sturmovik5b" 		("vet_6" side(usa))}
-{"mp/usa/sturmovik6" 		("vet_6" side(usa))}
-{"mp/usa/sturmovik6b" 		("vet_6" side(usa))}
+; vet_6_m28: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m28"
+	{tags   "vet_6 %side infantry man"}
+	{cp     0.43}
+	{score  14.15}
+	{basic}
+	{breed}
+	{cw 0.43}
+)
+{"mp/usa/paramarine_boys" 	("vet_6_m28" side(usa))}
+{"mp/usa/paramarine_boys_asst" 	("vet_6_m26" side(usa))}
+{"mp/usa/radioman_mortar" 	("radioman_m1" side(usa))}
+; vet_3_m14: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m14"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.71}
+	{score  13.13}
+	{basic}
+	{breed}
+	{cw 0.71}
+)
+{"mp/usa/rifle" 		("vet_3_m14" side(usa))}
+{"mp/usa/rifle2" 		("vet_3_m14" side(usa))}
+; vet_3_m15: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m15"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.71}
+	{score  12.13}
+	{basic}
+	{breed}
+	{cw 0.71}
+)
+{"mp/usa/rifle3" 		("vet_3_m15" side(usa))}
+; saper_m5: copy of "saper" (same tags) at the model price, 2026-12-11 re-price
+(define "saper_m5"
+	{tags   "saper %side mine infantry man"}
+	{cp     0.58}
+	{score  14.5}
+	{basic}
+	{breed}
+	{cw 0.58}
+)
+{"mp/usa/saper" ("saper_m5" side(usa))}
+; shotgun_m1: copy of "shotgun" (same tags) at the model price, 2026-12-11 re-price
+(define "shotgun_m1"
+	{tags   "smg %side infantry man"}
+	{cp     0.61}
+	{score  12.15}
+	{basic}
+	{breed}
+	{cw 0.61}
+)
+{"mp/usa/shotgun" ("shotgun_m1" side(usa))}
+; vet_3_m16: copy of "vet_3" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_3_m16"
+	{tags   "vet_3 %side infantry man"}
+	{cp     0.6}
+	{score  12.1}
+	{basic}
+	{breed}
+	{cw 0.6}
+)
+{"mp/usa/smg" 			("vet_3_m16" side(usa))}
+{"mp/usa/smg2" 			("vet_3_m16" side(usa))}
+; sniper_m5: copy of "sniper" (same tags) at the model price, 2026-12-11 re-price
+(define "sniper_m5"
+	{tags   "sniper %side spec infantry man"}
+	{cp     1.58}
+	{score  45.1}
+	{basic}
+	{breed}
+	{cw 1.58}
+)
+{"mp/usa/sniper" ("sniper_m5" side(usa))}
+; vet_4_m19: copy of "vet_4" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_4_m19"
+	{tags   "vet_4 %side infantry man"}
+	{cp     1.01}
+	{score  12.23}
+	{basic}
+	{breed}
+	{cw 1.01}
+)
+{"mp/usa/squadleader" 		("vet_4_m19" side(usa))}
+{"mp/usa/squadleader2" 		("vet_4_m19" side(usa))}
+; vet_6_m29: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m29"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.05}
+	{score  18.23}
+	{basic}
+	{breed}
+	{cw 2.05}
+)
+{"mp/usa/sturmovik" 		("vet_6_m29" side(usa))}
+{"mp/usa/sturmovik_sgt" 	("vet_6_m29" side(usa))}
+{"mp/usa/sturmovik2" 		("vet_6_m21" side(usa))}
+{"mp/usa/sturmovik4" 		("vet_6_m26" side(usa))}
+; vet_6_m30: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m30"
+	{tags   "vet_6 %side infantry man"}
+	{cp     1.73}
+	{score  40}
+	{basic}
+	{breed}
+	{cw 1.73}
+)
+{"mp/usa/sturmovik5" 		("vet_6_m30" side(usa))}
+; vet_6_m31: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m31"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.03}
+	{score  18.15}
+	{basic}
+	{breed}
+	{cw 2.03}
+)
+{"mp/usa/sturmovik5b" 		("vet_6_m31" side(usa))}
+; vet_6_m32: copy of "vet_6" (same tags) at the model price, 2026-12-11 re-price
+(define "vet_6_m32"
+	{tags   "vet_6 %side infantry man"}
+	{cp     2.59}
+	{score  32.15}
+	{basic}
+	{breed}
+	{cw 2.59}
+)
+{"mp/usa/sturmovik6" 		("vet_6_m32" side(usa))}
+{"mp/usa/sturmovik6b" 		("vet_6_m23" side(usa))}

@@ -217,4 +217,7 @@
 	{tag "sgf_10 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:nebel)
 	{tag "robz_nxt_100 robz_nxr_1 robz_ckv robz_pm_btr_np_sdkfz251_1_np_sdkfz251_1w robz_prk_330 robz_cksa robz_cktail robz_cks_8 robz_cki_s_nebel_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 612 kg (count 726, other 0), explodes over 91.8 kg = count 108.9 (bucket 100), 1.19 counts per kg (bucket 1); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 328.44 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

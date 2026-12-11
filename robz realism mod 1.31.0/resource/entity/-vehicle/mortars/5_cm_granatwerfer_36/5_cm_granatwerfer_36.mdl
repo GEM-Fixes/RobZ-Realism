@@ -88,7 +88,9 @@
 	{Bone "body"}
 	{Position -0.433957	0.0112519	0.417982}
 }
-{Volume "goon"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": hit volume renamed goon -> gun (typo) so the gun* area and the {if volume "gun"} script tests see it;
+;   the bone stays "goon". Wreck copies in x keep goon until the x step. Was: {Volume "goon"
+{Volume "gun"
 	{Cylinder 0.791958 11.388}
 	{Bone "goon"}
 	{Matrix34

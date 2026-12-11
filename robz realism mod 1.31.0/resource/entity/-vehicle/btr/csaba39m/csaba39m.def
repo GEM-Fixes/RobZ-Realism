@@ -28,8 +28,10 @@
 		{tags "turret"}
 		{thickness 10
 			{front 13}
+			{top 7}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0010 turret roof 7 [H] (Quartermaster Section, 39M Csaba: turret front 13, sides, rear and top 7; War Thunder gives sides 10, so the sides stay 10 until the owner picks). Was: top 10 (base)
 		}
 	}
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1090/W1091 new MG barrel volume, 6 = MG barrel precedent (BALANCE barrel rule) [E]. Was: none
 	{volume "crew"
 		{able {contact_ground 0}}
 	}
@@ -37,11 +39,10 @@
 		{RepairTime 20}
 	}
 	{volume "engine"
-		{thickness 9
-			{rear 13}
-		}
+		{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the hull volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not a hull figure. The engine.vol was moved 0.1 m off the rear plate in wave 1 (W0009), so its rear face is no longer the outer plate. Was: {thickness 9 {rear 13}}
 	}
-	{Volume "Gun"
+	; 2026-12-11 owner: "9 rename": def block name Gun -> gun (the model volume is gun; component "Gun" below is a part name, not changed). Was: block name Gun
+	{Volume "gun"
 		{thickness 10}
 	}
 	{component "Gun"
@@ -113,4 +114,7 @@
 ;("turret_speed_zenite")
 	{tag "sgf_13 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_csaba39m robz_prk_8 robz_cksa robz_ckc_4 robz_cki_c_bullet20_hun_zenite_ap"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 7.84 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

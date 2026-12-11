@@ -121,12 +121,19 @@
 	}
 	; --- end Godny hitbox armor ---
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); AVRE is a Mk IV; was ("armor_heavy" turret(152 95 95 20) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
+	; 2026-12-11 owner: "1 move": breech box 0.9 x 0.6 x 0.6 m by the calibre norm of BREECH.md (290 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 18 12 12})
 	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(57 95 51 20) body3(140 95 51 25))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin to the breech: elevating bone gun_rot, on the bore axis, petard spigot mortar, centre 0.45 m behind the trunnion (front face at the trunnion), measured with breech.js (FIX\coord), recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -9 0.68 1.35}}
+	; 2026-12-11 owner: "6 add them": new barrel volume mgun (model) on the hull MG (place mgun1, besa): visible barrel mesh with no volume; 6 = MG barrel figure of ANSWERS A6 (as the wave 1 MG barrels, Maxim 6 BALANCE.md:4524); no MG component in the def, so a hit stops on it and damages no part [I]. Was: no volume
+	{volume "mgun" {thickness 6}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 17}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 17 = 290mm_mortar mean wall 24.7 (mor scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine side 95 is the Mk VII figure, AVRE is a Mk IV: side 63.5 (Gates of Hell churchill_mk4_avre.ext); was ("armor_engine"  t(10 95 51 20))
-	("armor_engine"  t(10 63.5 51 20))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed by the hull volumes (interior on every view of the before sheet), so it gets an engine figure, 10 = the tank figure of ANSWERS A8 (no interior engine figure in RULES / BALANCE) [I]. Was: ("armor_engine" t(10 63.5 51 20))
+	("armor_engine"  t(10 10 10 10))
 	;("armor_mantlet" t(110))	; 2026-12-03 (owner: "get all the entities done, dont stop"): dead line, model churchill_avre.mdl has no volume mantlet (armour tool: not in the model; the gun sits in the cast turret front, no own mantlet part); was armor_mantlet t(110), read by nothing
 	("eng_3x_sight")
 
@@ -240,5 +247,8 @@
 	}
 	{tag "sgf_80 sgr_50"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 50 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_180 robz_nxr_3 robz_ckv robz_pm_churchill_avre robz_prk_3900 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet290 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 372 kg (count 1156.3, other 21), explodes over 55.8 kg = count 194.45 (bucket 180), 3.11 counts per kg (bucket 3); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 4233.98 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

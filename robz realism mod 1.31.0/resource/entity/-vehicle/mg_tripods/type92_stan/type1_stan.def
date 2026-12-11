@@ -27,6 +27,11 @@
 	}
 
 	{Extension "type92_stan.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.8 length 12 along bone mgun +x,
+	;   measured from the weapon item mesh type1hmg (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 20.13 back to x 8.13 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.8 12} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 14.1263 -2.1826 -0.028}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 
 	{boarder
 		{anm "gunner"

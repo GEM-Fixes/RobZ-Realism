@@ -132,16 +132,16 @@
 ;°°°Button Hero°°°
 
 ; [removed - unit not in 1.30.10] {"hero1_ger"        ("i1" c(120)			t(hero 43) s(ger) n1(sniper2:1) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
-("unit_vehicle_members_sided" side(ger) name(goliath_hero) vehicle1(sdkfz303) member1(tankman:0) member2(tankman2:0) charge(120) tags(hero 43) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
+; 2026-12-11 owner: "Also remove hero cards from non 44 to 45". Was: ("unit_vehicle_members_sided" side(ger) name(goliath_hero) vehicle1(sdkfz303) member1(tankman:0) member2(tankman2:0) charge(120) tags(hero 43) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 
-("unit_vehicle_members_sided" side(ger) name(marder_iii_ausf_m_hero) vehicle1(marder_3h) member1(tankman:3) member2(tankman2:1) charge(360) tags(hero 43) group(h2) button(hero) level(1) cost(5.0) fore(-0.5))
+; 2026-12-11 owner: "Also remove hero cards from non 44 to 45". Was: ("unit_vehicle_members_sided" side(ger) name(marder_iii_ausf_m_hero) vehicle1(marder_3h) member1(tankman:3) member2(tankman2:1) charge(360) tags(hero 43) group(h2) button(hero) level(1) cost(5.0) fore(-0.5))
 
-("unit_vehicle_members_sided" side(ger) name(sturmkampfgruppe_hero) vehicle1(nebelwerfer41) member1(vehicle_supporter:2) member2(tankman2:0) charge(480) tags(hero artillery rocket 43) group(h4) button(hero) level(1) cost(4.0) fore(-0.5))
-("unit_vehicle_members_sided" side(ger) name(stuh_42_hero) vehicle1(stuh42) member1(tankman:4) member2(tankman2:1) charge(600) tags(hero 43) group(h5) button(hero) level(1) cost(5.0) fore(-0.5))
+; 2026-12-11 owner: "Also remove hero cards from non 44 to 45". Was: ("unit_vehicle_members_sided" side(ger) name(sturmkampfgruppe_hero) vehicle1(nebelwerfer41) member1(vehicle_supporter:2) member2(tankman2:0) charge(480) tags(hero artillery rocket 43) group(h4) button(hero) level(1) cost(4.0) fore(-0.5))
+; 2026-12-11 owner: "Also remove hero cards from non 44 to 45". Was: ("unit_vehicle_members_sided" side(ger) name(stuh_42_hero) vehicle1(stuh42) member1(tankman:4) member2(tankman2:1) charge(600) tags(hero 43) group(h5) button(hero) level(1) cost(5.0) fore(-0.5))
 
-("unit_vehicle_pair_sided" side(ger) name(pak_44_w_sdkfz_8_hero) vehicle1(steyr_rso) vehicle2(pak43) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(hero 43) group(h7) button(hero) level(1) cost(10.0) fore(-0.5))
-("unit_two_vehicles_members_sided" side(ger) name(two_flak_18_artillery_guns_hero) vehicle1(flak18a) member1(vehicle_supporter:2) member2(tankman2:0) charge(650) tags(hero artillery 43) group(h8) button(hero) level(1) cost(10.0) fore(-0.5))
-("unit_vehicle_members_sided" side(ger) name(veteran_tiger_hero) vehicle1(veteran_tiger) member1(vet_tankman:4) member2(vet_tankman2:1) charge(1140) tags(hero 43) group(h10) button(hero) level(1) cost(15.0) fore(-0.5))
+; 2026-12-11 owner: "Also remove hero cards from non 44 to 45". Was: ("unit_vehicle_pair_sided" side(ger) name(pak_44_w_sdkfz_8_hero) vehicle1(steyr_rso) vehicle2(pak43) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(hero 43) group(h7) button(hero) level(1) cost(10.0) fore(-0.5))
+; 2026-12-11 owner: "Also remove hero cards from non 44 to 45". Was: ("unit_two_vehicles_members_sided" side(ger) name(two_flak_18_artillery_guns_hero) vehicle1(flak18a) member1(vehicle_supporter:2) member2(tankman2:0) charge(650) tags(hero artillery 43) group(h8) button(hero) level(1) cost(10.0) fore(-0.5))
+; 2026-12-11 owner: "Also remove hero cards from non 44 to 45". Was: ("unit_vehicle_members_sided" side(ger) name(veteran_tiger_hero) vehicle1(veteran_tiger) member1(vet_tankman:4) member2(vet_tankman2:1) charge(1140) tags(hero 43) group(h10) button(hero) level(1) cost(15.0) fore(-0.5))
 ; 2026-12-04 moved here from ger_ss/vehicles_43.set - commented cards written with s(ger), owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
 ;{"panzerfaust_squad_hero(ger)"     ("i2" c(120)			t(all hero 42 43 44 45) s(ger) n1(bazooker3:2) n2(rifle:4) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
 ;{"brandenburger_hero(ger)"        ("i3" c(240)			t(all hero 43 44 45) s(ger) n1(elite4:3) n2(elite5:4) n3(elite6:1) g(h2) b(hero)) {level 1} {cost 2.0} {fore -0.5}}

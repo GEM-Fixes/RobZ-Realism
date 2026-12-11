@@ -467,6 +467,17 @@
 ;		11.7927	0.117738	3.81872
 ;	}
 ;}
+; 2026-12-11 owner: "6 add them": coaxial MG34 (bone mgun) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun"
+	{Cylinder 0.55 5.45}
+	{Bone "mgun"}
+	{Matrix34
+		0.87	0.5	0
+		0	0	1
+		0.5	-0.87	0
+		-1.09	2.15	0.01
+	}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

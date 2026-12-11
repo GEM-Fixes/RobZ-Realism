@@ -107,7 +107,13 @@
 		{thickness 5}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): sand shield (spaced plate, own volume, "Spaced plates are their own thing."), [G] Gates of Hell m5a1_stuart.ext:9-14 shield_tear 5; was 2.5
 	}
 	; --- end Godny hitbox armor ---
+	; 2026-12-11 owner: "1 move": breech box 0.30 x 0.25 x 0.25 m by the calibre norm of BREECH.md (37 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_medium" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): sides 0, own plates read; was turret(38 32 25 38) body(29 25 25 29)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.86 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box moved 0.15 m back from the trunnion rule (at the trunnion it showed through the turret front and sides on the sheet), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -6 0.49 -0.45}}
+	; 2026-12-11 owner: "6 add them": MG barrel volume mgun_coaxial (new in the .mdl), 6 mm = MG barrel figure of ANSWERS A6; no MG part exists in the components, so it is plate only [I]. Was: none
+	{volume "mgun_coaxial" {thickness 6}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
@@ -116,7 +122,8 @@
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
 	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
 	{armor {setting "track" {thickness 15}}}
-	("armor_engine"  t(25))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box fully enclosed (armorview: no face seen in any view), so a realistic engine figure, 10 for a tank [I] (ANSWERS A8). Was: t(25)
+	("armor_engine"  t(10))
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet 50.8, [G] Gates of Hell m5a1_stuart.ext:75-78 (one figure, no larger
 	;   face, so the full-thickness rule changes nothing; not cast). The turret front plate 44.4 (:66) sits behind it;
 	;   not added up. The own 51 on the mantlet volume above stays hidden by this area value. was 51
@@ -247,5 +254,8 @@
 
 	{tag "sgf_30 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_220 robz_nxr_100 robz_ckv robz_pm_m5a1 robz_prk_39 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet37_us_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 2.65 kg (count 266.32, other 21), explodes over 2 kg = count 221.84 (bucket 220), 100.42 counts per kg (bucket 100); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 40.88 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

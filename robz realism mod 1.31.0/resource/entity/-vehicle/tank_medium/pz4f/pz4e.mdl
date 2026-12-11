@@ -831,3 +831,15 @@
 	{Position 0 0 -4.292}
 	{Density 0}
 }
+; 2026-12-11 owner: "6 add them": hull MG barrel volume mgun1 on bone mgun1, box fitted to the barrel mesh (mgun1.ply, bone frame -2.43..2.43 along the bore, 0.56 across) [M]. Was: none
+{Volume "mgun1"
+	{Box 4.86 0.56 0.56}
+	{Bone "mgun1"}
+	{Position 0 0 0}
+}
+; 2026-12-11 owner: "6 add them": coaxial MG barrel volume mgun2 on bone mgun2, box fitted to the barrel mesh (mgun2.ply, bone frame -2.43..2.43 along the bore, 0.56 across) [M]. Was: none
+{Volume "mgun2"
+	{Box 4.86 0.56 0.56}
+	{Bone "mgun2"}
+	{Position 0 0 0}
+}

@@ -73,7 +73,8 @@
 
 	{Volume "body"
 	}
-	{Volume "goon"
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": block renamed goon -> gun with the model volume (typo); own 5 kept (= gun area 5). Was: {Volume "goon"
+	{Volume "gun"
 		{thickness 5}	; 2026-12-03 owner 93.1 "get all the entities done": fault b, the tube volume is spelt goon in the model, so the gun* area (5) missed it and it read 0;
 		; given the figure every other RobZ mortar tube reads (class gun area 5, unsourced, barrels kept 86.2); model not renamed (wreck copies in x)
 	}

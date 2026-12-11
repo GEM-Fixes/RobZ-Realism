@@ -67,20 +67,29 @@
 		}
 	}
 	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
-		{thickness 0.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; base
+		; 2026-12-11 owner: "do as you think for these": engine box base 0.1 -> 10 and the five 0.1 slot lines (rear, left, right, top, bottom) commented
+		;   out, so all six slots read 10 like the other Shermans (interior engine 10 on all six slots, changes-15-w2.md
+		;   A8; this box is interior since wave 1, its faces are not the outer plates). Engine figure, not a cast part [I].
+		;   Was: {thickness 0.1} with rear, left, right, top, bottom 0.1 and front 10
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; base
 			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall, [G] Gates of Hell m4a3_76w_hvss.ext:95; was read 40 (area engine)
-			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 38 (area engine)
-			{left	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 38 (area engine)
-			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 38 (area engine)
-			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 22 (area engine)
-			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 22 (area engine)
+			;{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 38 (area engine)
+			;{left	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 38 (area engine)
+			;{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 38 (area engine)
+			;{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 22 (area engine)
+			;{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine box: its outer faces lie on body1 (rear, sides, deck), inner faces; was read 22 (area engine)
 		}
 	}
 
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (76 mm M1); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_medium_advanced" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(64 64 64 25) body(64 38 38 22) body2(51 38 38 22) body3(51 38 38 22)
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 34}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 34 = 76mm_m1a2 mean wall 48.0 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.18 m under the gun) to the breech: elevating bone mantlet, on the bore axis, box 0.25 to 0.75 m behind the trunnion (at the trunnion the box showed outside the turret front edge on the sheet, so moved 5 units back), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "mantlet"} {Position -10 -0.76 -0.68}}
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume (M1919A4 bow MG, barrel out of the ball mount; Cylinder in the mdl on bone mgun1), MG barrel 6 = BALANCE barrel rule (DP / Maxim 6), no figure in the def [E]. Name matches no area (own value read). Was: none
 	("armor_engine"  t(0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 0, the engine volume own values are read; was t(40 38 38 22)
 	("armor_mantlet" t(83.8))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield, cast: nominal 90 mm x 0.9306 = 83.8, [G] Gates of Hell m4a3_76w_hvss.ext:127; was 89
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet has a plate behind it (turret front 83.8), so it is part of the gun
@@ -223,5 +232,8 @@
 	}
 	{tag "sgf_60 sgr_40"}	; SAFETYGEN: hidden wear pool rungs, front 60 mm, rear 40 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_47 robz_nxr_12 robz_ckv robz_pm_m4a3e8_fury robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_us_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 15.73 kg (count 190.8, other 21), explodes over 2.36 kg = count 49.62 (bucket 47), 12.13 counts per kg (bucket 12); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 172.2 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

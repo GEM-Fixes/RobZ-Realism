@@ -63,13 +63,15 @@
 			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face, turret floor on the hull; was 5
 		}
 	}
-	{Volume "Gun"
+	; 2026-12-11 owner: "9 rename": def block name Gun to the standard lower-case gun (the model volume is gun; names match without case, so no value change). Was: {Volume "Gun"
+	{volume "gun"
 		{tags "no_target"}
 		{able {Visible 0} {Obstacle 0} {Contact 0}}
 		{thickness 10}
 	}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": interior engine box (no face seen in any view, enclosed by the hull plates and inbody boxes) read the hull figure 10; light armour engine figure 5 [I] (A8 default, no BALANCE figure for interior engines). Was: {thickness 10}
 	{volume "engine"
-		{thickness 10}
+		{thickness 5}
 	}
 	{volume "shieldr1"	;ўсър
 		{component "shieldr1"}
@@ -84,9 +86,10 @@
 		{thickness 6}
 	}
 	; --- end Godny hitbox armor ---
-	{volume "crew"
-		{able {contact_ground 0}}
-	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0103 dead line, sdkfz234_1.mdl has no volume crew (crew are soldiers on seat bones; interior set is inbody, inbody1, engine, inventory); kept as a comment. Was live
+	;{volume "crew"
+	;	{able {contact_ground 0}}
+	;}
 	{component "turret"
 		{RepairTime 20}
 	}
@@ -178,4 +181,7 @@
 	{tag "sgf_30 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Sd.Kfz. 234 series, Tatra 103 V-12 diesel [H] (Jentz and Doyle, Panzer Tracts 13); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_ckv robz_pm_sdkfz234_1 robz_prk_10 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 9.6 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel (as its ff_diesel line).
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

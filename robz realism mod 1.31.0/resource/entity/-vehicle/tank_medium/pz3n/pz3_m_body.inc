@@ -42,8 +42,15 @@
 ;   (eGameEntityArmor.cpp:135; E:\arsenal-tmp\wave5\armour\MACRO0.md). Turret 50 30 30 10 = [G] Gates of Hell panzer3m.ext:66-74, not changed.
 ; 2026-11-29 follow-up (owner: "40.1 approved"; "split them"; "Assume goh is right"): body side 30 -> 0 so the own side, glacis and overhang slots of body1 and body2 are read;
 ;   front 50 and rear 50 stay on the area (as the J); was body(50 30 50 0)
+; 2026-12-11 owner: "1 move": breech box 0.4 x 0.3 x 0.3 m by the calibre norm of BREECH.md (50 mm KwK 39); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+(define "robz_breech_box" {Box 8 6 6})
 ("armor_medium" turret(50 30 30 10) body(50 0 50 0))	; was body(50 30 50 22) before today
-("armor_engine"  t(30 30 50 20))
+; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.86 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box moved back along the bore until its front face is 0.2 m behind the trunnion: at the trunnion it showed through the narrow turret front (armorview left / top / right), so it now sits inside the turret volume, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md (pz3_m and pz3_m_ss read this file; breech.js misread the barrel mesh gun_m.ply, so the bore axis is the gun bone of pz3_m.mdl, the same gun_rot / gun bones as pz3_l.mdl, measured there) [I]. Was: bone additional_components/gun_breech at the model origin
+{volume "gun_breech" {Bone "gun_rot"} {Position -8 -0.21 -0.89}}
+{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new MG barrel volume (hull MG34, Cylinder in the mdl on bone mgun1), MG barrel 6 = the A6 MG barrel figure, no figure in the def [I]. Name matches no area (own value read). Was: none
+{volume "mgun2" {thickness 6}}	; 2026-12-11 owner: "6 add them": new MG barrel volume (coaxial MG34, Cylinder in the mdl on bone mgun2), MG barrel 6 = the A6 MG barrel figure, no figure in the def [I]. Name matches no area (own value read). Was: none
+; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box has no face in any of the six views (armorview interior true, it lies inside the hull volumes), so a realistic engine figure, not hull figures: 10 = the A8 figure for tanks [I] (no interior engine figure in RULES / BALANCE). Was: t(30 30 50 20)
+("armor_engine"  t(10))
 ("armor_mantlet" t(30))	; was t(50); the model has no "mantlet" volume (its mantlet is "mantled", below), same figure kept here
 ; layered: mantlet 30 in front of turret (front slot 50, [G] Gates of Hell panzer3m.ext:66-74, turret front 50, turret1 50)
 ;   (owner 2026-11-29: "use layered plates"): Gates of Hell mantlet1 base 30 ([G] panzer3m.ext:75-81, front 50 is where it

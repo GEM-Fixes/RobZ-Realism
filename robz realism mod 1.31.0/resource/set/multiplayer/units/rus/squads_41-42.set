@@ -1,3 +1,4 @@
+; 2026-12-11 owner: "Update all breeds and buys to the chart": prices recomputed by the price model (notes/robz-price-models-mp-cp.md); old values in backups/reprice-2026-12-11 and in notes/robz-reprice-2026-12-11.tsv
 ; 2026-12-04 priceimpl, owner: "no you edited the wrong breed numbers. You are changing the commented line above
 ;           which is the numbers soon to be implemented. In fact just implement them and then put the old price
 ;           as a comment. Keep the old comment line but have a rule to keep it updated when actual prices change."
@@ -89,10 +90,10 @@
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 
 ;{price {rule squad} {members 47.25} {single_buy "soviet_at_rifle"} {mult 1.5} {cost 71}}
-("squad_2" side(rus) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(71) fore(1.0)) ; 2026-12-04 was cost(120) ; 2026-12-05 was cost(47) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(64) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(47) (pricetune, owner: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys.")
+("squad_2" side(rus) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(56) fore(1.0)) ; 2026-12-04 was cost(120) ; 2026-12-05 was cost(47) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(64) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(47) (pricetune, owner: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys.")
 
 ;{price {rule squad} {members 32.25} {cost 32}}
-("squad_2" side(rus) name(bazookers) member1(bazooker:1) member2(bazooker2:1) charge(300) tags(all inf_only 42 43 44 45) group(soldier_5) button(squad2) level(1) cost(32) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(32) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(44) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+("squad_2" side(rus) name(bazookers) member1(bazooker:1) member2(bazooker2:1) charge(300) tags(all inf_only 42 43 44 45) group(soldier_5) button(squad2) level(1) cost(47) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(32) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(44) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;("squad_with2types" side(rus) name(stormtrooper5) c1(sturmovik5_42:1) c2(sturmovik5b_42:1) c(0) g(soldier_5) b(squad2) t(all inf_only 42 43 44 45) level(1) cost(130) f(1.0))
 

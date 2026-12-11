@@ -600,6 +600,8 @@
         -2.4290 4.0375 0.0982
     }
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun cylinder lay below and behind the barrel; moved onto the barrel axis of gun149.ply (y 0.05, z 2.12 m),
+; muzzle end at the mesh muzzle x 1.38 m, length and radius kept. Was: translation 5.6797 0.2386 -0.8625
 {Volume "gun"
     {Cylinder 2.23652 25.66140}
     {Bone "Gun"}
@@ -607,7 +609,7 @@
         0.0000 0.7909 0.0000
         0.0000 -0.0000 0.7464
         3.2967 -0.0000 -0.0000
-        5.6797 0.2386 -0.8625
+        -9.1150 0.1880 5.7040
     }
 }
 {Volume "body1"
@@ -647,7 +649,8 @@
     {Position -8.913 -0.05 -5.102}
     {Density 0}
 }
-{Volume "Engine"
+; 2026-12-11 owner: "9 rename": volume Engine renamed to the standard lower-case engine (scripts test the names exactly); bone names kept. Was: {Volume "Engine"}
+{Volume "engine"
     {Box 15.6506 33.0759 15.4736}
     {Bone "Body"}
     {Matrix34
@@ -657,7 +660,8 @@
         -8.2982 -0.4040 0.0000
     }
 }
-{Volume "Inventory"
+; 2026-12-11 owner: "9 rename": volume Inventory renamed to the standard lower-case inventory (scripts test the names exactly); bone names kept. Was: {Volume "Inventory"}
+{Volume "inventory"
     {Box 14.7610 30.5118 17.2593}
     {Bone "Body"}
     {Matrix34
@@ -667,13 +671,16 @@
         -29.9960 0.0000 -6.6858
     }
 }
-{Volume "Crew"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": Crew box stood half out of the hull at the body bone; moved inside body2 (fighting compartment, x 0.22 to
+; 1.11 m, z 0.50 to 1.40 m). Was: translation 0.0000 0.0000 0.0000
+; 2026-12-11 owner: "9 rename": volume Crew renamed to the standard lower-case crew (scripts test the names exactly); bone names kept. Was: {Volume "Crew"}
+{Volume "crew"
     {Box 19.6814 19.6850 22.1273}
     {Bone "Body"}
     {Matrix34
         0.9045 0.0000 0.0000
         0.0000 1.0000 0.0000
         0.0000 0.0000 0.8140
-        0.0000 0.0000 0.0000
+        11.9000 0.0000 -0.8000
     }
 }

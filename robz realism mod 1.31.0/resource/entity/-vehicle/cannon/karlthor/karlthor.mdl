@@ -552,10 +552,12 @@
 		11.5615	-0.342811	0.168217
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": interior box moved inside the hull (body box y 1.8..39.8); it floated above the deck at y 52..66, rule 1 [I].
+; Was: Position -57.0 59.0 0.4
 {Volume "inventory"
 	{Box 48.0 14.0 12.0}
 	{Bone "body"}
-	{Position -57.0	59.0	0.4}
+	{Position -57.0	30.0	0.4}
 }
 {Volume "trackleft"
 	{Box 209.863 12.6917 26.1086}

@@ -12,7 +12,8 @@
 		{setting "shield" {thickness 6}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 6 [G] maxim.def shield 6; was 4 (armor_light class of cannon_mgun.ext)
 	}
 
-	{props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": prop small_weapons (cannon.inc: a shell or zenite pierce, or a blast over 1.1, destroys the MG). Was: {props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small"}
+	{props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small" "small_weapons"}
 	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): Maxim on Sokolov mount, 64 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 	("wheel" args "wheelright")

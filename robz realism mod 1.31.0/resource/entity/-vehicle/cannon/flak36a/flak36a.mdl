@@ -400,14 +400,17 @@
 		-0.0448623	0.0161762	-1.4187
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0216 shield_front was a solid wedge 0.56 m deep at the foot (front face x 0.35 m, foot rear 0.91), the mesh is a plate at
+; x 0.33 to 0.37; the vol is squashed along x about its front face to 0.07 m deep (x scale 0.1255), outline kept.
+; Was: matrix 1 0 0 / 0 1 0 / 0 0 1 / 9.16525 -0.0417 0.0439301
 {Volume "shield_front"
 	{Polyhedron "shield_front.vol"}
 	{Bone "shield_front"}
 	{Matrix34
-		1	0	0
+		0.1255	0	0
 		0	1	0
 		0	0	1
-		9.16525	-0.0417	0.0439301
+		4.2830	-0.0417	0.0439301
 	}
 }
 {Volume "turret"
@@ -419,6 +422,18 @@
 		0	0	1
 		-2.54565	-0.0556729	11.3196
 	}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0217 the two outrigger arms (labl.ply, labr.ply) had no volume; a box per arm beam from the mesh (bone local: x -2.67 to 2.67,
+; z -2.29 to 2.85, from the pivot to the jack 40 units out; the foot pad below the jack is left out) [I]. Value in the defs. Was: no volume
+{Volume "standl"
+	{Box 5.34 43.34 5.14}
+	{Bone "labl"}
+	{Position 0 18.45 0.28}
+}
+{Volume "standr"
+	{Box 5.34 43.34 5.14}
+	{Bone "labr"}
+	{Position 0 -18.48 0.28}
 }
 {Volume "wheelleft1"
 	{Cylinder 10.6945 11.8478}

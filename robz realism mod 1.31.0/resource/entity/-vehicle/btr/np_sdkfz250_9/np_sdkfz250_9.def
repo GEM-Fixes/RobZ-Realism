@@ -40,6 +40,11 @@
 
 
 	("vol_body_plate_lower" name(body) mm(8))
+	{volume "body"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0079 driver front plate (body.vol faces 22-23, front slot; faces 32-35 of the slot lie behind the engine) 10 as np_sdkfz250_1 and 250_7 [G] GoH sdkfz250a_9.ext body3 front 10. Was: 8 from the macro
+		{thickness 8
+			{front	10}
+		}
+	}
 	{volume "engine"
 		{tags "engine"}
 		{component "engine"}
@@ -129,4 +134,10 @@
 	}
 	{tag "sgf_8 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_np_sdkfz250_9 robz_prk_9 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 8.8 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret1 (second turret box) joins part turret (armoredcar.ext has a turret part now) and gets the tag turret.
+	;   Was: no {component} line, part none, no tag turret
+	{volume "turret1" {component "turret"} {tags "turret"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

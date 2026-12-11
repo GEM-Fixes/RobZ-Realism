@@ -723,7 +723,9 @@
 			{able select 0}
 			{able repaired 0}
 			{tags add "destroyed"}
-			{if not work "gun_breech"
+			; 2026-12-11 owner: "breach box should be a gun component": the breech is part gun, so a damaged gun lets the barrel smoke and burn. Was:
+			;{if not work "gun_breech"
+			{if not work "gun"
 				{view start "smoke_cook_barrelsmoke"}
 				{view start "smoke_cook_barrelfire"}
 			}
@@ -1500,7 +1502,12 @@
 		}
 	}
 	{on fire "gun"
-		{if not work "gun_breech"
+		; 2026-12-11 owner: "breach box should be a gun component": a damaged breech is a damaged gun now, and a broken gun does not fire (vehicle.inc
+		;   with_gun and gun_mode_change stop gun and gun1_2 on break), so this roll runs only when a broken gun fires anyway.
+		;   ALERT robz_breech_fire_broken_gun: the main gun fired while its part gun is not working.
+		;   Was: {if not work "gun_breech" {if rand 0.5 {call "gun_breech_fire"}}}
+		{if not work "gun"
+			{con "ROBZ-ALERT robz_breech_fire_broken_gun: weapon gun fired while part gun is not working, in general_scripts_defines.inc on fire gun"}
 			{if rand 0.5 {call "gun_breech_fire"}}
 		}
         	{view start "flashbarrel1"}
@@ -1518,7 +1525,12 @@
 		}
 	}
 	{on fire "gun1_2"
-		{if not work "gun_breech"
+		; 2026-12-11 owner: "breach box should be a gun component": a damaged breech is a damaged gun now, and a broken gun does not fire (vehicle.inc
+		;   with_gun and gun_mode_change stop gun and gun1_2 on break), so this roll runs only when a broken gun fires anyway.
+		;   ALERT robz_breech_fire_broken_gun: the main gun fired while its part gun is not working.
+		;   Was: {if not work "gun_breech" {if rand 0.5 {call "gun_breech_fire"}}}
+		{if not work "gun"
+			{con "ROBZ-ALERT robz_breech_fire_broken_gun: weapon gun1_2 fired while part gun is not working, in general_scripts_defines.inc on fire gun1_2"}
 			{if rand 0.5 {call "gun_breech_fire"}}
 		}
         	{view start "flashbarrel1"}
@@ -1536,9 +1548,12 @@
 		}
 	}
 	{on fire "gun2"
-		{if not work "gun_breech"
-			{if rand 0.5 {call "gun_breech_fire"}}
-		}
+		; 2026-12-11 owner: "breach box should be a gun component": the breech box is the main gun part now; a second gun (gun2) has no breech box
+		;   and firing it does not load the main gun breech, so no breech roll here (it read the main gun breech).
+		;   Was: the three lines below, live
+		;{if not work "gun_breech"
+			;{if rand 0.5 {call "gun_breech_fire"}}
+		;}
 		{view start "flashbarrel2s"}
 		{delay 0.2
 			{view pause "flashbarrel2s"}
@@ -1568,13 +1583,15 @@
 		else rand 0.3
 			{components "gun" destroy}
 		}
-		{if rand 0.3
-			{if not "gun_breech_destroyed"
-				{set "gun_breech_destroyed" 1}
-				{components "gun_breech" destroy}
-				{damage_report "gun_breech" "<c(FF1F00)>Gun breech destroyed<c(FFFFFF)>"}
-			}
-		}
+		; 2026-12-11 owner: "breach box should be a gun component": no part gun_breech any more; the gun break / destroy roll just above is the breech
+		;   damage now, and a second destroy roll would roll the gun twice in one event. Was: the block below, live
+		;{if rand 0.3
+			;{if not "gun_breech_destroyed"
+				;{set "gun_breech_destroyed" 1}
+				;{components "gun_breech" destroy}
+				;{damage_report "gun_breech" "<c(FF1F00)>Gun breech destroyed<c(FFFFFF)>"}
+			;}
+		;}
 		("crew_shock" crew_shock_time(10))
                 {if rand 0.75 {kill_crew "charger"}}
                 {if rand 0.2 {kill_crew "driver"}}
@@ -1662,12 +1679,28 @@
             ;   (safety_pool.inc robz_pool_floor_test, robz_pool_floor, robz_pool_floor_hold). Mines, charges, the own
             ;   burst of a direct hit and cook-off keep the rows below. Was: the rows below for every blast.
             {if not tagged "op_bay_soft" {if volume "body" ("robz_pool_floor_test")}}
+            ; worker F mine block begin
+            ; 2026-12-10 owner: "AT mines should still destroy tanks or at least cripple tanks based on actual historic 1st hand tests":
+            ;   a mine blast (stuff mine: the ammo tags, a mine has no weapon) goes to robz_mine.inc robz_mine_break: track
+            ;   strike, belly strike by class, rear belly = engine. Was: the old body rule below (crew 0.5 a seat, mp_destroy).
+            {if not tagged "op_bay_soft" {if stuff "mine" ("robz_mine_break")}}
+            ; worker F mine block end
             {if tagged "op_bay_soft"
                 {tags remove "op_bay_soft"}
                 else tagged "sg_gb"
                 {tags remove "sg_gb"}
                 ("robz_pool_floor")
                 ("robz_pool_floor_hold")
+                ; worker F mine block begin
+                ; 2026-12-10 owner: "AT mines should still destroy tanks or at least cripple tanks based on actual historic 1st hand tests":
+                ;   the mine rule above owns this break (rzm_x). Was: none, the old body rule ran for mines.
+                else tagged "rzm_x"
+                {tags remove "rzm_x"}
+                ; worker F mine block end
+                ; 2026-12-10 owner: "Near misses of super large (203+) should cause extensive damage to vehicles of all types, but not cause them to explode or get wrecked immeidatly. Be realistic" (worker H):
+                ;   a near miss (rz_nm, robz_nearmiss.inc) takes no hull break, no crew roll and no mp_destroy here; its damage
+                ;   comes at the window end (robz_nearmiss_cap.inc). Was: the old body rule below for a near miss too.
+                else tagged "rz_nm"
                 else volume "body"
                 {if rand 0.5 {kill_crew "gunner"}}
                 {if rand 0.5 {kill_crew "charger"}}
@@ -1679,8 +1712,12 @@
                     {call "mp_destroy"}
                 }
             }
+            ; 2026-12-11 tune to owner target (armoured car belly knock-out 0.30 at any burst height): a mine breaking an
+            ;   ammunition volume (tag explosive) rolls no explosive_broken: the class roll of robz_mine.inc is the only
+            ;   knock-out of a mine. Was: rand 0.5 for every blast (Sd.Kfz. 251 with the burst just under the hull: both
+            ;   racks broken, explosion, burn-out, out 0.77 to 0.86 in the simulator).
             {if volume "explosive"
-				{if rand 0.5 {call "explosive_broken"}}
+				{if stuff "mine" else rand 0.5 {call "explosive_broken"}}
             }
         }
         ; 2026-11-30 owner: "59.1 b" (small arms vs armour, note section 7, pilot edit tank_break): a worn-through
@@ -1690,7 +1727,11 @@
         ; ALERT robz_tank_break_bullet_shell (2026-11-30): a round with both the bullet and the shell tag wore a body
         ;   plate through: it is taken as a bullet (no crew loss). Costs one stuff test per break_armor.
         {if stuff "bullet" {if stuff "shell" {con "ROBZ-ALERT robz_tank_break_bullet_shell: a round with bullet and shell tags wore a plate through, taken as a bullet, no crew loss, in general_scripts_defines.inc on break_armor"}}}
-        {if not stuff "bullet"
+        ; worker F mine block begin
+        ; 2026-12-10 owner: "AT mines should still destroy tanks or at least cripple tanks based on actual historic 1st hand tests":
+        ;   a mine takes no crew roll here, its rolls are in robz_mine.inc. Was: the test if not stuff bullet alone.
+        {if stuff "mine" else not stuff "bullet"
+        ; worker F mine block end
         {if not user_control
             {if volume "body"
                 {if rand 0.1 {kill_crew "gunner"}}
@@ -1721,15 +1762,30 @@
         {if name "blast"
             ; 2026-12-10 owner: "Do all steps and test at end" (step 4, option A): a ground burst on a body plate broken before wears the
             ;   nearer pool and rolls crew, no wreck (safety_pool.inc robz_pool_floor). Was: mp_destroy for every blast.
+            ; worker F mine block begin
+            ; 2026-12-10 owner: "AT mines should still destroy tanks or at least cripple tanks based on actual historic 1st hand tests":
+            ;   a mine on armour already broken: robz_mine.inc robz_mine_break. Was: mp_destroy on a body plate.
+            {if stuff "mine" ("robz_mine_break")}
+            ; worker F mine block end
             {if volume "body"
                 ("robz_pool_floor_test")
                 {if tagged "sg_gb" {tags remove "sg_gb"}("robz_pool_floor")
+                    ; worker F mine block begin
+                    ; 2026-12-10 owner: "AT mines should still destroy tanks or at least cripple tanks based on actual historic 1st hand tests": the mine rule owns this break. Was: none
+                    else tagged "rzm_x" {tags remove "rzm_x"}
+                    ; worker F mine block end
+                    ; 2026-12-10 owner: "Near misses of super large (203+) should cause extensive damage to vehicles of all types, but not cause them to explode or get wrecked immeidatly. Be realistic" (worker H): no mp_destroy in a near-miss window (rz_nm). Was: none
+                    else tagged "rz_nm"
                     else tagged "destroyed"
                     else {call "mp_destroy"}
                 }
             }
+			; 2026-12-11 tune to owner target (armoured car belly knock-out 0.30 at any burst height): a mine breaking an
+			;   ammunition volume (tag explosive) rolls no explosive_broken: the class roll of robz_mine.inc is the only
+			;   knock-out of a mine. Was: rand 0.8 on armour broken before for every blast (Sd.Kfz. 251 with the burst just under the hull: both
+			;   racks broken, explosion, burn-out, out 0.77 to 0.86 in the simulator).
 			{if volume "explosive"
-				{if rand 0.8 {call "explosive_broken"}}
+				{if stuff "mine" else rand 0.8 {call "explosive_broken"}}
 			}
         }
     }

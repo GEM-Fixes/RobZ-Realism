@@ -6,7 +6,8 @@
 	; calibre 12 gate: rifle-calibre rounds add no wear (eGameEntityArmor.cpp:156-157), coordinator interim until a wear system;
 	; durability pierce 9: a 12.7 mm or AT rifle round that passes wears 3/9 of one spot, not the whole body at once
 	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
-	{props "vision_cannon_low" "cannon" "round_sandbag" "cannon_small"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": prop small_weapons (cannon.inc: a shell or zenite pierce, or a blast over 1.1, destroys the MG). Was: {props "vision_cannon_low" "cannon" "round_sandbag" "cannon_small"}
+	{props "vision_cannon_low" "cannon" "round_sandbag" "cannon_small" "small_weapons"}
 	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): MG on tripod (Browning / Vickers), 50 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 
@@ -34,6 +35,11 @@
 	}
 
 	{Extension "browning_stan.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 1.2 length 12.5 along bone mgun +x,
+	;   measured from the weapon item mesh maxim_inv (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 25.65 back to x 13.15 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 1.2 12.5} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 19.3989 -1.094 -0.202}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 	{bone "turret"
 		{limits -60 60}
 	}

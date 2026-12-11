@@ -370,6 +370,17 @@
 	{Bone "gun_rot"}
 	{Position 0	0	0.0}
 }
+; 2026-12-11 owner: "6 add them": coaxial Besa (bone gun_rot, barrel x 1.65..10.66 along the gun) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun"
+	{Cylinder 0.55 9.01}
+	{Bone "gun_rot"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		6.15	0.3	-4.81
+	}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}
@@ -402,9 +413,10 @@
 }
 {Volume "inturret"
 	;{Box 17.0 17.0 10.0}
-	{Cylinder 10.0 11.0}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0579 inturret cylinder stuck out of the turret walls; fitted inside the turret mesh (mesh measure) [I]. Was: {Cylinder 10.0 11.0} {Position -3.0 0.0 4.0}
+	{Cylinder 8.0 9.0}
 	{Bone "turret"}
-	{Position -3.0	0.0	4.0}
+	{Position -3.4	0.1	4.0}
 }
 {Volume "zipl1"
 	{Polyhedron "zipl1.vol"}

@@ -36,7 +36,11 @@
 	;   rear 15 (turret2 base :71) kept
 	;   version note: figures from the Gates of Hell 38(t) Ausf A (pz38t_a.ext, same plates as the Ausf B); its
 	;   Ausf F (pz38t_f.ext:28-82) has front 50 (25+25), upper side 30, turret front 50, roof 12 (later version)
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (37 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_light" turret(25 15 15 8) body(25 15 15 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.71 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre 0.25 m behind the trunnion (breech.js gave x -3; moved back in 2-3 unit steps until no face showed in the six armorview views), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 -0.99 -0.27}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
 	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_kwk38t mean wall 27.3 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
@@ -135,6 +139,8 @@
 		}
 	}
 
+	; 2026-12-11 owner: "6 add them": hull ZB 53 mgun2 barrel volume (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "mgun2" {thickness 6}}
 	{Extension "pz38t.mdl"}
 
 	{bone "turret"
@@ -161,4 +167,13 @@
 	}
 	{tag "sgf_25 sgr_16"}	; SAFETYGEN: hidden wear pool rungs, front 25 mm, rear 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_120 robz_nxr_47 robz_ckv robz_pm_pzkpfw38t_b robz_prk_27 robz_cksa robz_cktail robz_ckg_3 robz_cki_g_m39 robz_cks_8 robz_cki_s_bullet37_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 3.41 kg (count 163.76, other 26.4), explodes over 2 kg = count 122.59 (bucket 120), 48.09 counts per kg (bucket 47); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 24.92 kg, events g3 s8 d1 + small arms, box 2.34 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume cupola joins part turret; it was no part (hits on it fed no part). Was: no {component} line, part none
+	{volume "cupola" {component "turret"}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0593 new ring band volume (pz38t.mdl) in the body component; 15 = the thinner of hull upper side 15 and turret side 15 (no GoH ring figure, pz38t_a.ext) [I]. Was: no volume
+	{volume "ring" {tags "body"} {component "body"} {thickness 15}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1109 new turret MG volume (pz38t.mdl); 6 = MG barrel convention [E] (as mgun on other defs). Was: no volume
+	{volume "mgun" {thickness 6}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

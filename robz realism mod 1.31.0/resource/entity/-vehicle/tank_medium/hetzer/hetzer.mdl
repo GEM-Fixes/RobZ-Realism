@@ -635,6 +635,29 @@
 	{Position -3.0601	0.7214	0.0003}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 5.45 x 2.57 x 1.88 m
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": interior set added (rule 15), boxes as in hetzer_ger2/hetzer.mdl at the same world places (hull of both models
+; matches within 0.1 m), all inside the hull mesh; values from tank_unarmed.ext defaults. Was: no inbody, inbody1, inventory, incasemate
+{Volume "inbody"
+	{Box 46.0 25.0 14.0}
+	{Bone "body"}
+	{Position 10.51	-0.01	-6.27}
+}
+{Volume "inbody1"
+	{Box 8.0 10.0 10.0}
+	{Bone "body"}
+	{Position 20.51	7.99	0.73}
+}
+{Volume "inventory"
+	{Box 22.0 10.0 12.0}
+	{Bone "body"}
+	{Position 11.51	-7.01	-6.27}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": incasemate rear top edge stood 0.5 cm out of the sloped rear roof plate of body.vol (plane -0.39 x + 0.92 z = 16.03); 1 unit shorter at the rear. Was: {Box 28.0 28.0 12.0} Position x 2.51
+{Volume "incasemate"
+	{Box 27.0 28.0 12.0}
+	{Bone "body"}
+	{Position 3.01	-0.01	5.33}
+}
 {Volume "ram"
 	{Box 109.07 51.39 37.54}
 	{Bone "body"}

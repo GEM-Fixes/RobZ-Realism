@@ -11,25 +11,33 @@
 	}
 	{extension "crew.ext"}	
 	
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0097 body1.vol side bytes do not match the faces (measured: right slot = nose plates, top slot = belly, front slot = roof + lower side slants + rear wall, rear and bottom slots = upper side slopes); values per GoH sdkfz231.ext body1 (front 14.5, sides 8, belly 5.5), front slot 8 is a compromise for the mixed faces [I]. Was: thickness 10, front 15 (front read on roof and side slants, nose read 10)
 	{volume "body1"
 		{tags "body"}
 		{component "body"}
-		{thickness 10
-			{front	15}
+		{thickness 8
+			{right	14.5}	; nose plates
+			{top	5.5}	; belly
 		}
 	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0098 body2.vol side bytes do not match the faces (measured: right slot = front upper plate, front slot = roof, top slot = inner bottom, left slot = rear slope, rear and bottom slots = sides); values per GoH sdkfz231.ext body2 (front 14.5, sides 8, roof and rear slope 5.5) [I]. Was: thickness 10, front 15 (read on the roof)
 	{volume "body2"
 		{tags "body"}
 		{component "body"}
-		{thickness 10
-			{front	15}
+		{thickness 8
+			{right	14.5}	; front upper plate
+			{front	5.5}	; roof
+			{top	5.5}	; inner bottom
+			{left	5.5}	; rear slope
 		}
 	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0098 turret.vol bytes match the faces (measured: top slot = roof, bottom slot = floor, front slot = front plates; the old roof 15 was the sloped front plate seen from above); values per GoH sdkfz231.ext turret (front 14.5, sides 8, roof 5.5) [I]. Was: thickness 10, front 15
 	{volume "turret"
 		{component "turret"}
 		{tags "turret"}
-		{thickness 10
-		    {front 15}
+		{thickness 8
+			{front	14.5}
+			{top	5.5}	; roof
 		}
 	}
 	{volume "crew"
@@ -39,14 +47,18 @@
 		{RepairTime 20}
 	}
 
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0097 engine.vol bytes: top slot = belly, front slot = deck + rear plates, rear and bottom slots = sides; GoH sdkfz231.ext engine 10, top and bottom 5.5; the old rear 15 sat on the side plates; front slot kept 10 for the rear plates [I]. Was: thickness 10, rear 15
 	{volume "engine"
 		{thickness 10
-			{rear 15}
+			{top	5.5}	; belly
 		}
 	}
-	{Volume "Gun"
+	{Volume "gun"	; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
 		{thickness 10}
 	}
+	; 2026-12-11 owner: "6 add them": coaxial MG 34: new MG barrel volume, box fitted to the barrel part of coaxial_mgun.ply (whole mesh, 0.21 m) on bone coaxial_mgun (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun1" {Box 0.79 0.83 4.24} {Bone "coaxial_mgun"} {Position 0.045 0.245 2.13} {thickness 6}}
 	{component "Gun"
 		{RepairTime 20}
 	}
@@ -118,4 +130,7 @@
 	}
 	{Extension "sdkfz232.mdl"}
 	{tag "robz_ckv robz_pm_sdkfz232 robz_prk_8 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 8 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

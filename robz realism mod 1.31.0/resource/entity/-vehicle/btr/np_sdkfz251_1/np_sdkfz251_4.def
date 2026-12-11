@@ -31,6 +31,7 @@
 		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): hull sides (top and front slots), belly (rear slot) and lower rear (left slot), [G] sdkfz251d_1.ext:18; was 15
 			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): lower nose, [G] sdkfz251d_1.ext:19; was 15
 			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face: top of the tub is the compartment floor (open top above); was 15
+			{rear	5.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0081 belly (rear slot of body.vol = belly faces 12-17, mesh measure) 5.5 [G] GoH sdkfz251b.ext body1-3 bottom 5.5. Was: base 8
 		}
 	}
 	{volume "body2"	; engine hood
@@ -149,4 +150,7 @@
 	{tag "sgf_10 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: artillery ammunition half-track halftrack_ammo_ger_art [E])
 	{tag "robz_ckv robz_pm_np_sdkfz251_4 robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (tag pass robz_he_stock, unchanged); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg only (tag pass). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

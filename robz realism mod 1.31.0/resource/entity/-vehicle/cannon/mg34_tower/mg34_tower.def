@@ -2,7 +2,8 @@
 {game_entity
 	(include "/properties/cannon_mgun_1.ext")	; 2026-12-06 owner: "Send the stripped files to fix only this crash": this include must come first, it carries the entity type word (actor); the selection box include stood above it and the map did not load (Block terminator expected)
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.1429) ox(2.4))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 0.87 x 0.87 m [I] from the model, box 1.80 x 1.80 m (minimum size), class l1w1, centre 0.12 m fore; was the class line of /properties/cannon_mgun_1.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w1.ebm") sx(0.1841) sy(0.2452))
-	{props "vision_cannon_minimum"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": prop small_weapons (cannon.inc: a shell or zenite pierce, or a blast over 1.1, destroys the MG). Was: {props "vision_cannon_minimum"}
+	{props "vision_cannon_minimum" "small_weapons"}
 	{props "robz_gun_fixed"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): MG 34 on a tower (emplaced), 50 kg [E], rules in robz_crash.inc
 	{props "robz_gun_wear_g0"}	; 2026-12-05 owner: "186 add wear classes": wear class g0 of the gun blast wear pool (robz_gun_wear.inc, 4 steps to the knock-out), by real weight like the towed classes: MG 34 on a tower, 50 kg [E]. robz_gun_fixed above stays for the crash rules (emplaced, not pushed). Was: none, the fixed class used the g1 table (5 steps)
 	{simulation {able 1}}
@@ -26,7 +27,8 @@
 	{Volume "body1" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2 (vol_body_plate_no_obstacle_blast mm 2)
 	{Volume "body2" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2 (vol_body_plate_no_obstacle_blast mm 2)
 	{Volume "body3" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2 (vol_body_plate_no_obstacle_blast mm 2)
-	{volume "shield"}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area shield 4 (class armor_light s 4) that the sheet reads; no source for either figure, the read one kept and listed; was own 10
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A7 "7 recommended": shield volume gone from mg34_tower.mdl, so its def line is commented out [I]. Was: the line below
+	;{volume "shield"}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area shield 4 (class armor_light s 4) that the sheet reads; no source for either figure, the read one kept and listed; was own 10
 	; --- end Godny hitbox armor ---
 	{sensor
 		{visor "main"
@@ -62,6 +64,11 @@
 	}
 
 	{Extension "mg34_tower.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.4 length 12 along bone mgun +x,
+	;   measured from the weapon item mesh mg34 (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 18.48 back to x 6.48 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.4 12} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 12.4795 -1.5304 0.2551}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 	{bone "turret"
 		{limits}
 	}

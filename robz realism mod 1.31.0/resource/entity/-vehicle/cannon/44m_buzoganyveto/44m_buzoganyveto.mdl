@@ -234,6 +234,18 @@
 		0.0249528	-0.0132971	0.0160878
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1042 W1043 the two loaded rockets (rocket00.ply on bones rocket_a00 and rocket_a01, local z -8.21 to 13.84, r 2.46) had no
+; volume; a cylinder per rocket from the mesh, value and part in 44m_buzoganyveto.def. [T] whether the volume goes with the rocket after firing. Was: no volume
+{Volume "rocket_a00"
+	{Cylinder 2.40 22.05}
+	{Bone "rocket_a00"}
+	{Position 0 0 2.815}
+}
+{Volume "rocket_a01"
+	{Cylinder 2.40 22.05}
+	{Bone "rocket_a01"}
+	{Position 0 0 2.815}
+}
 {Volume "wheelright"
 	{Cylinder 3.15552 0.979109}
 	{Bone "wheelright"}

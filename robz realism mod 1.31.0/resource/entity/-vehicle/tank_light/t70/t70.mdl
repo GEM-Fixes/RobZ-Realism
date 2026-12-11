@@ -492,6 +492,17 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "6 add them": coaxial DT (bone gun_rot) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun"
+	{Cylinder 0.55 7.36}
+	{Bone "gun_rot"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		5.83	0.38	-4.04
+	}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

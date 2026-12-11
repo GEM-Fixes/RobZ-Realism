@@ -442,14 +442,15 @@
 		26.8803	1.41121	-0.873037
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": crew box shrunk inside the hull (W0507 / W0515 / W0519): its top stood at z 1.60 m, above the hull roof (1.48 m) in the turret base gap, so it showed as a 1 mm face around the turret base; height 20.7453 -> 18.0 units, centre moved down 1.37265 units along the box z axis, bottom kept, top now 1.46 m (mesh measure, scn.js). Was: {Box 14.761 16.3401 20.7453}, Matrix34 row t 12.2758 -0.292446 2.0414
 {Volume "crew"
-	{Box 14.761 16.3401 20.7453}
+	{Box 14.761 16.3401 18.0}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
 		0	0.999847	-0.0174524
 		0	0.0174524	0.999847
-		12.2758	-0.292446	2.0414
+		12.2758	-0.316402	0.66896
 	}
 }
 {Volume "engine"
@@ -462,6 +463,7 @@
 		-22.1204	0.184781	-31.2445
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun_rot box moved up 4.5 units (0.225 m) onto the barrel axis (gun scan W1369: it sat 0.22 m under the barrel, z 1.65-1.90 m against the barrel mesh 1.87-2.14 m); size kept. Was: Matrix34 row t 11.7385 -3.76354 7.93665
 {Volume "gun_rot"
 	{Box 16.25 7.14659 4.97709}
 	{Bone "gun_rot"}
@@ -469,7 +471,7 @@
 		1	0	0
 		0	0	-1
 		0	1	0
-		11.7385	-3.76354	7.93665
+		11.7385	0.73646	7.93665
 	}
 }
 {Volume "gun"
@@ -477,10 +479,22 @@
 	{Bone "gun"}
 	{Position 0.0906053	-0.0469976	10.122}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": mantlet moved from bone turret to bone gun_rot so it elevates with the gun (gun scan W1434 wrong-bone; its span is the gun_rot mesh span in y and z); the matrix is the inverse of the gun_rot bone matrix times the old placement, so the rest pose is unchanged [I]. Was: {Bone "turret"} {Position 15.3406 -0.0632889 2.32169}
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
-	{Bone "turret"}
-	{Position 15.3406	-0.0632889	2.32169}
+	{Bone "gun_rot"}
+	{Matrix34
+		1	0	0
+		0	0	-1
+		0	1	0
+		-0.5133	-7.24846	8.08417
+	}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new ring band on bone body (coordinator rule Q1 for this wave [I]): cylinder radius 15 units (0.75 m), 2.6 units high, z 1.48-1.61 m, centred on the turret mesh ring (turret.ply base, centre x 0.41 y 0.065 m); it closes the open gap between the hull roof and the raised turret volume that the crew box used to fill; thickness in the def. Was: no volume
+{Volume "ring"
+	{Cylinder 15.0 2.6}
+	{Bone "body"}
+	{Position 7.61	1.45	11.36}
 }
 {Volume "inventory"
 	{Box 24.0605 15.2712 17.6252}

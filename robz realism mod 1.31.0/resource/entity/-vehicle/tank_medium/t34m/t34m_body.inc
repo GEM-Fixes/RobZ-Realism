@@ -5,7 +5,12 @@
 {extender "enumerator"}
 
 ("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body sides 0, own plates read (eGameEntityArmor.cpp:135); hull figures Gates of Hell t3476_43 (T-34 hull, the tractor has no Gates of Hell model); was body(45 45 45 20)
-("armor_engine"  t(45 45 45 20))
+; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box fully inside the hull (armorview: interior, no face seen from outside), so a realistic engine figure, not the hull plate: 10 as the inner engine boxes of BALANCE.md (Panzer IV E, SU-100, captured KV-1: 10) [I]. Was: ("armor_engine"  t(45 45 45 20)) (line kept below as a comment)
+("armor_engine" t(10))
+;("armor_engine"  t(45 45 45 20))
+; 2026-12-11 owner: "1 move": no main gun (hull DT only), so no breech box to hit; skip form of BREECH.md step 6. Was: gun_breech box at the model origin reading the gun area 25
+("robz_breech_none")
+{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume "mgun1" (model t34m.mdl, bone mgun1), 6 = MG barrel figure of ANSWERS.md A6. Was: none
 ("rus_2-5x_sight")
 
 ; --- Godny hitbox armor (ported from GodnyMod: t34m.def) ---

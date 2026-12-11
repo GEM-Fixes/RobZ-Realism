@@ -1,0 +1,2192 @@
+; RobZ Realism 1.31.0 re-price of 2026-12-11 (owner: "Update all breeds and buys to the chart").
+; soldiers.set and years_soldiers.set rows = breed rows (MP and CP of one man); other rows = buy cards (MP = cost(N); CP = sum of member breed CP,
+; set by the breed rows, so a card can change CP with no edit of its own). Line numbers are those of the old files (backups/reprice-2026-12-11).
+file	row	old MP	new MP	old CP	new CP
+soldiers.set:57	axis_minor/axm_bul_at_rifle_assist	8	12.45	0.2	0.67
+soldiers.set:59	axis_minor/axm_rom_bazooker_assist	8	9.1	0.2	0.42
+soldiers.set:61	axis_minor/axm_hun_smg_danuvia	8	10.3	0.2	0.46
+soldiers.set:63	axis_minor/axm_hun_smg_ppsh	8	9.35	0.2	0.47
+soldiers.set:66	ger_ss/ss_kosaken_smg	8	9.1	0.2	0.42
+soldiers.set:68	ger_ss/ss_ssvt_sl	8	12.3	0.2	0.64
+soldiers.set:91	axis_minor/axm_fin_pio_flamer	40	42	0.2	1.44
+soldiers.set:93	axis_minor/axm_fin_kaukopartio_flamer	40	44	0.2	1.44
+soldiers.set:95	axis_minor/axm_fin_pio_smg	40	13.45	0.2	1.06
+soldiers.set:97	axis_minor/axm_hun_assualt_flamer	40	42	0.2	1.44
+soldiers.set:99	ger/ger_flamer	40	42	0.2	1.44
+soldiers.set:101	ger_ss/ss_sturmpio_flamer	40	42	0.2	1.44
+soldiers.set:103	ger/ger_pzgren_pio_flamer	40	42	0.2	1.44
+soldiers.set:104	ger/skg_fl	40	42	0.2	1.44
+soldiers.set:106	eng/eng_flamer	40	41	0.2	1.44
+soldiers.set:108	eng/eng_pioneer_flamer	40	42.1	0.2	1.46
+soldiers.set:110	ger_ss/ss_flamer	40	42	0.2	1.44
+soldiers.set:112	ger2/ost_flamer	40	42	0.2	1.44
+soldiers.set:114	jap/jap_flamer	40	40	0.2	1.44
+soldiers.set:116	rus/rus_flamer	40	40	0.2	1.44
+soldiers.set:118	rus/rus_shock_flame	40	42	0.2	1.44
+soldiers.set:120	rus_guard/guards_shock_flame	40	44	0.2	1.44
+soldiers.set:122	rus_guard/guard_elite_guards_shock_flame	40	45	0.2	1.93
+soldiers.set:124	usa/usa_engineer_flamer	40	41	0.2	1.44
+soldiers.set:126	usa/usa_flamer	40	41	0.2	1.44
+soldiers.set:136	ger/ger_volksgren_grenadier	15	10	0.2	0.4
+soldiers.set:148	rus/rus_partisan_smg	9	7.01	0.2	0.4
+soldiers.set:158	ger/ger_volkssturm_smg_faustpatrone	5	7.19	0.2	0.4
+soldiers.set:160	ger/ger_volkssturm_smg_panzerfaust	5	10.25	0.2	0.4
+soldiers.set:162	ger2/ost_straf_mp28	5	7.2	0.2	0.44
+soldiers.set:164	jap/jap_charger_smg_type100	5	7.05	0.2	0.41
+soldiers.set:166	jap/jap_charger_smg_type100_44	5	7.05	0.2	0.41
+soldiers.set:176	ger2/ost_straf_ppsh	6	7	0.2	0.4
+soldiers.set:186	rus/rus_partisan_mp38	7	7.01	0.2	0.4
+soldiers.set:196	ger/ger_volksgren_mg_asst	7	7.1	0.25	0.42
+soldiers.set:200	ger/ger_volksgren_pzfst	7	8.66	0.25	0.42
+soldiers.set:203	ger/ger_volksgren_rifle	7	8.48	0.25	0.42
+soldiers.set:205	ger_ss/ss_kosaken_mg_asst	7	7.1	0.25	0.42
+soldiers.set:207	ger_ss/ss_kosaken_rifle	7	8.1	0.25	0.42
+soldiers.set:209	ger_ss/ss_ssvt_mg_asst	7	7.2	0.25	0.44
+soldiers.set:211	ger_ss/ss_ssvt_rifle	7	8.2	0.25	0.44
+soldiers.set:213	ger_ss/ss_ssvt_sl_asst	7	8.2	0.25	0.44
+soldiers.set:215	jap/jap_mg3_asst	7	8.05	0.25	0.41
+soldiers.set:217	rus/rus_partisan_at	7	7.76	0.25	0.4
+soldiers.set:219	rus/rus_partisan_rifle	7	7.01	0.25	0.4
+soldiers.set:229	ger/ger_volkssturm_rifle_faustpatrone	6	7.19	0.25	0.4
+soldiers.set:231	ger/ger_volkssturm_rifle_panzerfaust	6	7.19	0.25	0.4
+soldiers.set:233	jap/jap_charger_rifle	6	7.05	0.25	0.41
+soldiers.set:248	ger/ger_volksgren_sa	9	12.04	0.29	0.42
+soldiers.set:261	axis_minor/axm_bul_miner_ap	25	9	0.5	0
+soldiers.set:263	axis_minor/axm_rom_minedisposal	25	14.5	0.5	0.58
+soldiers.set:265	ger/ger_ap_miner	25	12.2	0.5	0.04
+soldiers.set:267	eng/eng_ap_miner	25	11	0.5	0
+soldiers.set:269	ger_ss/ss_ap_miner	25	12.2	0.5	0.04
+soldiers.set:271	jap/jap_ap_miner	25	8	0.5	0
+soldiers.set:273	jap/jap_saper	25	10.5	0.5	0.4
+soldiers.set:275	rus/rus_ap_miner	25	9	0.5	0
+soldiers.set:277	usa/usa_ap_miner	25	12	0.5	0
+soldiers.set:279	usa/usa_saper	25	14.5	0.5	0.58
+soldiers.set:281	eng/eng_saper	25	13.5	0.5	0.58
+soldiers.set:283	ger/ger_saper	25	14.7	0.5	1.01
+soldiers.set:285	eng/eng_saper2	25	13.5	0.5	0.58
+soldiers.set:287	ger_ss/ss_saper	25	14.7	0.5	1.01
+soldiers.set:289	rus/rus_saper	25	11.5	0.5	0.4
+soldiers.set:291	rus_guard/guard_ap_miner	25	9	0.5	0
+soldiers.set:305	eng/eng_at_miner	37.5	11	0.5	0
+soldiers.set:307	axis_minor/axm_bul_miner_at	37.5	9	0.5	0
+soldiers.set:309	ger/ger_at_miner	37.5	12.2	0.5	0.04
+soldiers.set:311	ger_ss/ss_at_miner	37.5	12.2	0.5	0.04
+soldiers.set:313	jap/jap_at_miner	37.5	8	0.5	0
+soldiers.set:315	rus/rus_at_miner	37.5	9	0.5	0
+soldiers.set:317	usa/usa_at_miner	37.5	12	0.5	0
+soldiers.set:319	rus_guard/guard_at_miner	37.5	9	0.5	0
+soldiers.set:329	axis_minor/axm_bul_radioman	200	200	0.5	5
+soldiers.set:331	ger/ger_radioman_mortar	200	200	0.5	5
+soldiers.set:333	ger2/ost_radioman	200	200	0.5	5
+soldiers.set:345	jap/jap_rifle_grenadier	10	20.05	0.5	0.59
+soldiers.set:347	jap/jap_rifle_grenadier_asst	10	9.05	0.5	0.61
+soldiers.set:379	ger/ger_sniper_vet	100	55	4.55	3.34
+soldiers.set:381	ger_ss/ss_vet_sniper	100	55	4.55	3.34
+soldiers.set:384	rus/rus_vetsniper	100	52.5	4.55	2.77
+soldiers.set:417	axis_minor/axm_bul_at_rifle	30	37.6	0.58	1.46
+soldiers.set:427	axis_minor/axm_hun_squadleader_smg	11	13.5	0.58	0.68
+soldiers.set:429	rus/rus_at_rifleassist	11	9.2	0.58	0.44
+soldiers.set:431	rus/rus_bazookerassist	11	9.2	0.58	0.44
+soldiers.set:433	rus/rus_flamerassist	11	9.2	0.58	0.44
+soldiers.set:435	rus/rus_sapper_sl	11	13.2	0.58	1.01
+soldiers.set:438	rus/rus_sapper_smg2	11	12.7	0.58	0.72
+soldiers.set:440	rus/rus_smg	11	12.1	0.58	0.6
+soldiers.set:442	rus/rus_smg2	11	12.1	0.58	0.6
+soldiers.set:444	rus/rus_smg2_43	11	13.1	0.58	0.6
+soldiers.set:446	rus_guard/guard_recon_smg	11	12.06	0.58	0.59
+soldiers.set:448	usa/usa_smg	11	12.1	0.58	0.6
+soldiers.set:458	axis_minor/axm_rom_smg	12	12.2	0.58	0.62
+soldiers.set:461	rus_guard/guard_recon_smg2	12	13.06	0.58	0.59
+soldiers.set:471	jap/jap_at_rifle	45	20	0.58	0.4
+soldiers.set:473	rus/rus_at_rifle	45	20.05	0.58	0.41
+soldiers.set:475	rus/rus_at_rifle_ptrs	45	45.05	0.58	0.59
+soldiers.set:477	rus/rus_at_rifle_vet3	45	30.05	0.58	0.59
+soldiers.set:487	jap/jap_at_rifleassist	10	7.1	0.58	0.42
+soldiers.set:489	jap/jap_smg	10	11.11	0.58	0.6
+soldiers.set:491	jap/jap_smg2	10	11.15	0.58	0.61
+soldiers.set:493	jap/jap_smg2b	10	11.11	0.58	0.6
+soldiers.set:495	jap/jap_smg3	10	12.15	0.58	0.61
+soldiers.set:497	jap/jap_smgb	10	11.11	0.58	0.6
+soldiers.set:499	jap/jap_squadleader	10	11.2	0.58	1.01
+soldiers.set:501	jap/jap_squadleader2	10	11.25	0.58	1.02
+soldiers.set:503	jap/jap_type4_atassist	10	25	0.58	0.4
+soldiers.set:530	axis_minor/axm_bul_mgun_assist	8	8	0.6	0.4
+soldiers.set:532	axis_minor/axm_bul_rifle	8	9.1	0.6	0.62
+soldiers.set:534	axis_minor/axm_hun_rifle	8	8.2	0.6	0.44
+soldiers.set:536	axis_minor/axm_hun_rifle3	8	8.15	0.6	0.43
+soldiers.set:538	axis_minor/axm_rom_mgunassist	8	8.3	0.6	0.46
+soldiers.set:540	axis_minor/axm_rom_rifle	8	9.3	0.6	0.66
+soldiers.set:542	ger_ss/ss_fallschirm_mg_asst	8	9	0.6	0.6
+soldiers.set:544	ger_ss/ss_fallschirm_rifle	8	9.4	0.6	0.68
+soldiers.set:546	ger2/ost_recon_pzfst	8	9.89	0.6	0.64
+soldiers.set:548	ger2/ost_recon_rifle	8	9.64	0.6	0.64
+soldiers.set:550	jap/jap_flamerassist	8	8.1	0.6	0.42
+soldiers.set:552	jap/jap_rifle	8	9.05	0.6	0.61
+soldiers.set:554	jap/jap_rifle2	8	9.1	0.6	0.62
+soldiers.set:556	jap/jap_rifle2b	8	9.05	0.6	0.61
+soldiers.set:558	jap/jap_rifleb	8	9.05	0.6	0.61
+soldiers.set:560	rus/rus_mgun_asst	8	8.05	0.6	0.41
+soldiers.set:562	rus/rus_rifle	8	9.06	0.6	0.61
+soldiers.set:564	rus/rus_sapper_rifle1	8	9.1	0.6	0.62
+soldiers.set:566	rus/rus_sapper_rifle4	8	14.1	0.6	0.62
+soldiers.set:568	rus/rus_sapper_rifle2	8	11.6	0.6	0.62
+soldiers.set:570	rus/rus_sapper_rifle3	8	11.6	0.6	0.62
+soldiers.set:572	rus_guard/guard_recon_rifle	8	9.06	0.6	0.61
+soldiers.set:574	jap/light_mortar_asst	8	12	0.6	0.68
+soldiers.set:576	ger/ger_light_mortar_assist	8	10.2	0.6	1.38
+soldiers.set:578	eng/eng_light_mortar_assist	8	12.55	0.6	1.35
+soldiers.set:580	ger_ss/ss_light_mortar_assist	8	10.2	0.6	1.38
+soldiers.set:582	ger2/ost_light_mortar_assist	8	10.2	0.6	1.38
+soldiers.set:587	jap/mgun_ammo	8	8.05	0.6	0.41
+soldiers.set:589	jap/mgun_asst	8	8.05	0.6	0.41
+soldiers.set:591	jap/mgun2_ammo	8	8.05	0.6	0.41
+soldiers.set:593	jap/mgun2_asst	8	8.05	0.6	0.41
+soldiers.set:595	jap/otsu_mg_ammo	8	14	0.6	0.6
+soldiers.set:597	jap/otsu_mg_asst	8	14	0.6	0.6
+soldiers.set:599	jap/otsu_rifle	8	11.5	0.6	0.6
+soldiers.set:601	jap/otsu_sa	8	9	0.6	0.97
+soldiers.set:603	jap/otsu_sl	8	9	0.6	0.97
+soldiers.set:616	eng/eng_mg_assist_canada	12	10.05	0.6	0.41
+soldiers.set:618	eng/eng_rifleman_canada	12	11.05	0.6	0.61
+soldiers.set:620	eng/eng_squadleader_can	12	11.45	0.6	1.06
+soldiers.set:622	eng/eng_squadleader_scot	12	12.45	0.6	2.09
+soldiers.set:624	usa/usa_mgun2_asst	12	11.5	0.6	0.4
+soldiers.set:626	usa/usa_mgun_asst	12	13	0.6	0.68
+soldiers.set:628	usa/usa_rifle	12	13.13	0.6	0.71
+soldiers.set:630	usa/usa_rifle3	12	12.13	0.6	0.71
+soldiers.set:640	ger2/ost_straf_mauzer	0	7.19	0.6	0.4
+soldiers.set:650	rus/rus_bazooker	20	20.05	0.6	0.61
+soldiers.set:664	axis_minor/axm_rom_bazooker	45	45.1	0.68	0.7
+soldiers.set:677	ger2/ost_recon_sa	12	13.73	0.68	0.73
+soldiers.set:679	rus/rus_rifle_sa	12	13.06	0.68	0.69
+soldiers.set:682	usa/usa_bazookerassist	12	13.15	0.68	0.71
+soldiers.set:684	usa/usa_engineer	12	18.5	0.68	0.78
+soldiers.set:686	usa/usa_engineer2	12	13.1	0.68	0.7
+soldiers.set:688	usa/usa_engineer3	12	13.1	0.68	0.7
+soldiers.set:690	usa/usa_engineer4	12	13.5	0.68	0.78
+soldiers.set:700	ger/ger_volksgren_stg44	14	12.63	0.7	0.74
+soldiers.set:702	ger/ger_volksgren_pzfst2	14	12.74	0.7	0.74
+soldiers.set:717	jap/jap_mgun	20	30	0.7	1.11
+soldiers.set:719	jap/jap_mgun2	20	30	0.7	1.11
+soldiers.set:721	jap/jap_mgun3	20	30	0.7	1.11
+soldiers.set:724	rus/rus_partisan_mg	20	20.01	0.7	0.58
+soldiers.set:737	ger/ger_volksgren_mg	35	35	0.82	0.87
+soldiers.set:750	axis_minor/axm_bul_smg	12	12.35	0.97	0.65
+soldiers.set:752	axis_minor/axm_bul_squadleader	12	12.25	0.97	1.02
+soldiers.set:754	axis_minor/axm_hun_assualt_pzf	12	17.9	0.97	1.05
+soldiers.set:756	axis_minor/axm_ita_alpini_smg	12	13.3	0.97	1.03
+soldiers.set:758	axis_minor/axm_rom_squadleader	12	12.2	0.97	1.01
+soldiers.set:760	ger/ger_flamerassist	12	12.35	0.97	1.04
+soldiers.set:762	ger2/ost_recon_sl	12	12.3	0.97	1.03
+soldiers.set:765	rus/rus_shock_sl_smg	12	14.21	0.97	1.48
+soldiers.set:767	rus/rus_shock_smg	12	12.21	0.97	1.01
+soldiers.set:769	rus/rus_tank_rider_pzf60	12	13.21	0.97	1.01
+soldiers.set:771	rus/rus_shock_smg2	12	12.21	0.97	1.01
+soldiers.set:773	rus_guard/guard_at_rifleassist	12	12.3	0.97	1.03
+soldiers.set:775	usa/usa_squadleader	12	12.23	0.97	1.01
+soldiers.set:788	axis_minor/axm_fin_at_rifle	50	14.4	0.97	0.48
+soldiers.set:790	ger/ger_at_rifle	50	37.7	0.97	1.48
+soldiers.set:803	axis_minor/axm_fin_at_rifleassist	9	10.4	0.97	0.48
+soldiers.set:805	axis_minor/axm_fin_pio_rifle	9	14.1	0.97	0.99
+soldiers.set:807	axis_minor/axm_fin_pio_rifle_dynamite	9	11.6	0.97	0.99
+soldiers.set:809	axis_minor/axm_hun_assualt_mgun_assist	9	9.25	0.97	0.65
+soldiers.set:811	axis_minor/axm_hun_assualt_rifle	9	9.4	0.97	1.05
+soldiers.set:814	axis_minor/axm_ita_alpini_mgun_assist	9	9.1	0.97	0.62
+soldiers.set:816	axis_minor/axm_ita_alpini_rifle	9	9.1	0.97	0.99
+soldiers.set:818	axis_minor/axm_ita_alpini_rifle2	9	9.1	0.97	0.99
+soldiers.set:822	ger/ger_grenadier_mg_asst	9	9	0.97	0.6
+soldiers.set:824	ger/ger_grenadier_ober_44	9	10.89	0.97	1.39
+soldiers.set:826	ger/ger_grenadier_pzfst	9	12.46	0.97	1.01
+soldiers.set:828	ger/ger_grenadier_rifle_44	9	9.78	0.97	1.01
+soldiers.set:830	ger/ger_panzerfaust	9	13.95	0.97	1.06
+soldiers.set:832	ger/ger_pzgren_pio1	9	11.5	0.97	1.02
+soldiers.set:833	ger/skg_p1	9	11.5	0.97	1.02
+soldiers.set:835	ger/ger_pzgren_pio2	9	11.7	0.97	1.01
+soldiers.set:836	ger/skg_p2	9	11.7	0.97	1.01
+soldiers.set:838	ger/ger_pzgren_pio3	9	9.2	0.97	1.01
+soldiers.set:839	ger/skg_p3	9	9.2	0.97	1.01
+soldiers.set:841	ger_ss/ss_sturmpio1	9	11.5	0.97	1.02
+soldiers.set:843	ger_ss/ss_sturmpio2	9	11.7	0.97	1.01
+soldiers.set:845	ger_ss/ss_sturmpio3	9	9.2	0.97	1.01
+soldiers.set:847	ger_ss/ss_sturmpio_mg_asst	9	11.75	0.97	0.65
+soldiers.set:849	rus/rus_marine_mgassist	9	9.1	0.97	0.62
+soldiers.set:851	rus/rus_marine_rifle	9	9.15	0.97	1
+soldiers.set:853	rus/rus_shock_mg_asst	9	9.1	0.97	0.62
+soldiers.set:855	rus/rus_shock_sl	9	10.21	0.97	1.38
+soldiers.set:859	rus/rus_shock_rifle	9	9.21	0.97	1.01
+soldiers.set:861	usa/usa_marine_shotgun	9	12.2	0.97	1.01
+soldiers.set:874	ger/ger_at_rifleassist	11	12.45	0.97	0.67
+soldiers.set:876	eng/eng_at_rifle_assist	11	11.3	0.97	0.64
+soldiers.set:878	eng/eng_bazooker_assist	11	11.3	0.97	0.64
+soldiers.set:880	eng/eng_flamer_assist	11	11.3	0.97	0.64
+soldiers.set:882	usa/usa_flamerassist	11	12.15	0.97	0.61
+soldiers.set:901	ger_ss/ss_grenadier_rifle_grenadier3	25	30	0.97	1.44
+soldiers.set:916	eng/eng_at_rifle	33	14.15	0.97	0.43
+soldiers.set:918	eng/eng_anzac_at_rifle	33	14.25	0.97	0.45
+soldiers.set:928	eng/eng_pioneer_1trench	13	14	0.97	1.07
+soldiers.set:930	eng/eng_pioneer_3trench	13	18.6	0.97	0.99
+soldiers.set:932	eng/eng_pioneer_ap_miner	13	13.6	0.97	0.02
+soldiers.set:934	eng/eng_pioneer_at_miner	13	11.1	0.97	0.02
+soldiers.set:936	eng/eng_pioneer_minedisposal	13	11.1	0.97	0.99
+soldiers.set:938	eng/eng_pioneer_sl	13	12.95	0.97	1.43
+soldiers.set:940	eng/eng_mgun_asst	13	11.05	0.97	0.61
+soldiers.set:942	eng/eng_rifleman_smoke	13	11.23	0.97	1.01
+soldiers.set:944	rus/rus_squadleader2_43	13	13.25	0.97	1.02
+soldiers.set:946	usa/usa_armor_squadleader	13	13.23	0.97	1.14
+soldiers.set:948	rus/rus_squadleader_smg	13	13.2	0.97	1.01
+soldiers.set:950	rus_guard/guard_recon_sl	13	13.06	0.97	0.98
+soldiers.set:961	jap/jap_sniper_type97	35	40	1.56	2.05
+soldiers.set:963	jap/jap_sniper_type99	35	40	1.56	2.05
+soldiers.set:965	usa/usa_sniper	35	45.1	1.56	1.58
+soldiers.set:967	jap/elite_ig2_scoped	35	50.1	1.56	2.25
+soldiers.set:980	usa/usa_engineer_at	23	20	0.97	0.6
+soldiers.set:994	axis_minor/axm_fin_elite_sniper	100	62.5	7	5.19
+soldiers.set:996	rus_guard/guard_sniper_elite	100	55	7	3.34
+soldiers.set:1009	ger/ger_grenadier_sa_44	13	13.78	1.09	1.13
+soldiers.set:1011	rus/rus_marine_svt	13	13.15	1.09	1.12
+soldiers.set:1013	rus/rus_shock_sa	13	13.21	1.09	1.13
+soldiers.set:1015	usa/usa_engineer_squadleader	13	13.23	1.09	1.14
+soldiers.set:1025	ger/ger_pzgren_panzershreck	50	55.2	1.09	2.04
+soldiers.set:1027	ger/ger_pzgren_pio_at	50	50.2	1.09	1.13
+soldiers.set:1028	ger/skg_at	50	50.2	1.09	1.13
+soldiers.set:1030	eng/eng_bazooker	50	50.15	1.09	1.12
+soldiers.set:1032	eng/eng_pioneer_at	50	50.25	1.09	1.14
+soldiers.set:1034	eng/eng_rifle_piat	50	50.2	1.09	1.13
+soldiers.set:1044	axis_minor/axm_rom_mgun	30	30.3	1.11	1.17
+soldiers.set:1064	ger/ger_volksgren_sl_stg	16	16.3	1.11	1.17
+soldiers.set:1086	ger2/ost_recon_mg	40	40	1.24	1.32
+soldiers.set:1096	axis_minor/axm_bul_mgun	50	30	1.32	1.11
+soldiers.set:1098	usa/usa_mgun2	50	35	1.32	1.24
+soldiers.set:1111	ger/ger_fusilier_mg_asst	10	9	1.34	0.6
+soldiers.set:1113	ger/ger_fusilier_pzfst_sa	10	17.23	1.34	1.59
+soldiers.set:1115	ger/ger_jager_pzfst	10	12.73	1.34	1.39
+soldiers.set:1117	ger/ger_jager_mg_asst	10	9	1.34	0.6
+soldiers.set:1120	ger/ger_pzgren_rifle	10	10.23	1.34	1.39
+soldiers.set:1122	ger_ss/ss_gebirgs_mg_asst	10	9.2	1.34	0.64
+soldiers.set:1124	ger_ss/ss_gebirgs_pzfst	10	12.7	1.34	1.38
+soldiers.set:1126	ger_ss/ss_gebirgs_rifle	10	10.2	1.34	1.38
+soldiers.set:1128	ger_ss/ss_grenadier_mg_asst	10	9.2	1.34	0.64
+soldiers.set:1130	ger_ss/ss_grenadier_pzfst	10	11.15	1.34	1.38
+soldiers.set:1132	ger_ss/ss_grenadier_rifle	10	10.21	1.34	1.38
+soldiers.set:1134	ger_ss/ss_pzgren_mg_asst	10	9.2	1.34	0.64
+soldiers.set:1136	ger_ss/ss_pzgren_pzfst	10	12.7	1.34	1.38
+soldiers.set:1138	ger2/ost_mgun_asst	10	11	1.34	1.54
+soldiers.set:1141	ger2/ost_rifle_single	10	11.23	1.34	1.59
+soldiers.set:1143	jap/jap_kanoe_shidan_type38	10	10.2	1.34	1.38
+soldiers.set:1145	jap/jap_kanoeshidan_type38rifle	10	10.2	1.34	1.38
+soldiers.set:1147	jap/jap_kanoeshidan_type99rifle	10	10.2	1.34	1.38
+soldiers.set:1149	jap/jap_kanoeshidan_rifle_apminer	10	10.2	1.34	1.38
+soldiers.set:1151	rus_guard/guard_sapper_rifle1	10	11.1	1.34	1.56
+soldiers.set:1153	rus_guard/guard_sapper_rifle2	10	13.6	1.34	1.56
+soldiers.set:1155	rus_guard/guard_sapper_rifle3	10	13.6	1.34	1.56
+soldiers.set:1157	rus_guard/guard_sapper_rifle4	10	16.1	1.34	1.56
+soldiers.set:1159	rus_guard/guard_sapper_rifle5	10	11.7	1.34	1.68
+soldiers.set:1161	jap/elite_ig1_ammo	10	10.2	1.34	1.38
+soldiers.set:1163	jap/elite_ig1h_ammo	10	14.7	1.34	1.58
+soldiers.set:1165	jap/elite_ig1h_asst	10	14.7	1.34	1.58
+soldiers.set:1167	jap/elite_ig1h	10	14.7	1.34	1.58
+soldiers.set:1169	jap/ki_at_grenade	10	10.1	1.34	1.36
+soldiers.set:1174	jap/ki_rifle	10	10.2	1.34	1.38
+soldiers.set:1176	jap/ki_smoke	10	10.5	1.34	1.44
+soldiers.set:1178	jap/teishin_type97_atr_asst	10	12.2	1.34	2.04
+soldiers.set:1191	ger/ger_panzerschreck	37.5	52.7	1.34	1.58
+soldiers.set:1193	ger_ss/ss_panzershreck	37.5	55.2	1.34	2.04
+soldiers.set:1195	ger2/ost_panzershreck	37.5	52.7	1.34	1.58
+soldiers.set:1197	jap/jap_kanoeshidan_at	37.5	37.6	1.34	1.36
+soldiers.set:1208	eng/eng_rifle_scot	15	12.55	1.34	1.35
+soldiers.set:1218	rus_guard/guard_bazooker	25.5	25.65	1.34	1.37
+soldiers.set:1229	axis_minor/axm_fin_sniper	28	50	2.05	2.05
+soldiers.set:1240	axis_minor/axm_hun_assualt_squadleader	14	15.25	1.44	1.49
+soldiers.set:1242	axis_minor/axm_fin_pio_squadleader	14	15.45	1.44	1.53
+soldiers.set:1244	axis_minor/axm_ita_alpini_squadleader	14	15.4	1.44	1.52
+soldiers.set:1246	axis_minor/axm_ita_bersaglieri_smg	14	15.35	1.44	1.51
+soldiers.set:1248	ger/ger_grenadier_smg	14	12.21	1.44	1.01
+soldiers.set:1250	ger/ger_jager_smg	14	14.28	1.44	1.49
+soldiers.set:1252	ger/ger_panzerschreckassist	14	10.45	1.44	1.43
+soldiers.set:1254	ger/ger_pzgren_pio_sl	14	14.6	1.44	1.56
+soldiers.set:1255	ger/skg_sl	14	14.6	1.44	1.56
+soldiers.set:1257	ger/ger_pzgren_smg_panzerfaust	14	16.73	1.44	1.48
+soldiers.set:1259	ger/ger_squadleader_mp40	14	14.4	1.44	1.52
+soldiers.set:1261	ger_ss/ss_at_rifleassist	14	12.45	1.44	0.67
+soldiers.set:1263	ger_ss/ss_flamerassist	14	12.35	1.44	1.04
+soldiers.set:1265	ger_ss/ss_grenadier_sl	14	16.4	1.44	2.01
+soldiers.set:1268	ger_ss/ss_grenadier_smg	14	14.21	1.44	1.48
+soldiers.set:1270	ger_ss/ss_panzershreckassist	14	12.4	1.44	2.08
+soldiers.set:1272	ger_ss/ss_sturmgren_mg_asst	14	12.2	1.44	0.62
+soldiers.set:1274	ger2/ost_at_rifleassist	14	12.45	1.44	0.67
+soldiers.set:1276	ger2/ost_flamerassist	14	12.35	1.44	1.04
+soldiers.set:1278	ger2/ost_panzershreckassist	14	10.45	1.44	1.43
+soldiers.set:1281	ger2/ost_smg	14	14.73	1.44	1.48
+soldiers.set:1283	ger2/ost_smg2	14	14.73	1.44	1.48
+soldiers.set:1285	ger2/ost_smg3	14	14.73	1.44	1.48
+soldiers.set:1287	rus_guard/guard_sapper_smg	14	15.5	1.44	1.54
+soldiers.set:1290	rus_guard/guard_sl	14	16.26	1.44	1.98
+soldiers.set:1292	rus_guard/guard_smg	14	14.21	1.44	1.48
+soldiers.set:1294	usa/usa_marine_sgt	14	14.23	1.44	1.48
+soldiers.set:1305	axis_minor/axm_ita_alpini_sniper	40	45	2.05	1.56
+soldiers.set:1307	ger_ss/ss_sturmgren_sa_scope	40	51.46	2.05	2.09
+soldiers.set:1309	ger2/ost_sniper	40	55	2.05	3.34
+soldiers.set:1311	rus/rus_sniper_mosin	40	50	2.05	2.05
+soldiers.set:1313	rus/rus_sniper_svtscoped	40	50	2.05	2.05
+soldiers.set:1315	usa/usa_82ndairborne_sniper	40	50.23	2.05	2.09
+soldiers.set:1317	usa/usa_raiderdemo	40	14.23	2.05	1.48
+soldiers.set:1327	ger/ger_fusilier_sl	15	16.33	1.44	1.99
+soldiers.set:1332	ger_ss/ss_gebirgs_smg	15	15.35	1.44	1.51
+soldiers.set:1334	rus_guard/guard_sapper_smg2	15	14.7	1.44	1.58
+soldiers.set:1337	rus_guard/guard_smg2	15	15.21	1.44	1.48
+soldiers.set:1339	usa/usa_raider	15	14.73	1.44	1.59
+soldiers.set:1341	jap/elite_ig3b_type2	15	14.25	1.44	1.49
+soldiers.set:1343	jap/elite_ig4_type2	15	37.6	1.44	1.36
+soldiers.set:1345	jap/ig_light_mortar	15	46	1.44	1.44
+soldiers.set:1347	jap/ig_light_mortar_asst	15	16	1.44	1.54
+soldiers.set:1359	ger/ger_pzgren_mp40	12	16.4	1.44	2.01
+soldiers.set:1361	eng/eng_squadleader	12	12.36	1.44	1.51
+soldiers.set:1363	jap/jap_kanoeshidan_type100_44	12	12.25	1.44	1.49
+soldiers.set:1365	rus_guard/guard_bazookerassist	12	12.3	1.44	1.03
+soldiers.set:1367	rus_guard/guard_piatassist	12	12.3	1.44	1.03
+soldiers.set:1377	ger_ss/ss_at_rifle	55	37.7	1.44	1.48
+soldiers.set:1379	ger2/ost_at_rifle	55	37.7	1.44	1.48
+soldiers.set:1381	ger2/ost_at_rifle_ptrd	55	37.7	1.44	1.48
+soldiers.set:1405	jap/jap_light_mortar	20	40	1.44	0.58
+soldiers.set:1415	rus_guard/guard_at_rifle	70	45.15	1.44	0.61
+soldiers.set:1425	ger/ger_fusilier_pzfst	15	12.73	1.54	1.39
+soldiers.set:1427	ger/ger_fusilier_sa	15	14.73	1.54	1.59
+soldiers.set:1429	ger/ger_fusilier_sl_asst	15	10.28	1.54	1.4
+soldiers.set:1431	ger/ger_jager_sa	15	14.73	1.54	1.59
+soldiers.set:1433	ger/ger_pzgren_g43	15	14.73	1.54	1.59
+soldiers.set:1435	ger/ger_pzgren_g43_2	15	14.73	1.54	1.59
+soldiers.set:1437	ger/ger_pzgren_mg34assist	15	9	1.54	0.6
+soldiers.set:1439	ger/ger_pzgren_panzerfaust	15	12.48	1.54	1.01
+soldiers.set:1441	ger_ss/ss_grenadier_sa	15	14.71	1.54	1.58
+soldiers.set:1443	ger_ss/ss_grenadier_sa_44	15	15.34	1.54	1.58
+soldiers.set:1445	ger_ss/ss_pzgren_pzfst_sa	15	17.25	1.54	1.59
+soldiers.set:1448	rus_guard/guard_sa	15	14.66	1.54	1.57
+soldiers.set:1450	usa/usa_82ndairborne_barassist	15	13.1	1.54	0.7
+soldiers.set:1452	usa/usa_82ndairborne_carbine	15	16.43	1.54	1.63
+soldiers.set:1454	usa/usa_82ndairborne_mgassist	15	12.1	1.54	0.7
+soldiers.set:1456	usa/usa_82ndairborne_rifle	15	14.93	1.54	1.63
+soldiers.set:1458	usa/usa_raiderasst	15	14.73	1.54	1.59
+soldiers.set:1468	rus_guard/guard_mg_asst	14	11.1	1.54	1.56
+soldiers.set:1470	rus_guard/guard_rifle	14	11.16	1.54	1.57
+soldiers.set:1480	rus_guard/guard_piat	52.5	52.65	1.54	1.57
+soldiers.set:1482	jap/teishin_type97_atr	52.5	20.1	1.54	0.42
+soldiers.set:1494	eng/eng_pioneer_mg	35	35.1	1.56	1.58
+soldiers.set:1496	ger_ss/ss_sturmpio_at	35	50.2	1.56	1.13
+soldiers.set:1498	ger_ss/ss_sturmpio_mg	35	55	1.56	1.81
+soldiers.set:1500	rus/rus_marine_mg	35	35.15	1.56	1.59
+soldiers.set:1502	rus/rus_shock_mg	35	35.1	1.56	1.58
+soldiers.set:1512	axis_minor/axm_fin_sissi_mgun	45	45	1.56	3.09
+soldiers.set:1522	ger/ger_grenadier_stg	18	18.77	1.56	1.6
+soldiers.set:1524	ger/ger_sturmgren_sg44	18	18.84	1.56	1.62
+soldiers.set:1526	ger/ger_sturmgren_sg44_pzfst	18	19.09	1.56	1.62
+soldiers.set:1529	ger2/ost_recon_sl_stg	18	18.3	1.56	1.62
+soldiers.set:1539	usa/usa_marine_bar	24	24.1	1.56	1.58
+soldiers.set:1549	ger_ss/ss_panzerfaust	9	15.45	1.61	1.43
+soldiers.set:1551	ger2/ost_panzerfaust	9	13.95	1.61	1.06
+soldiers.set:1561	axis_minor/axm_hun_assualt_mgun	45	35.25	1.72	1.61
+soldiers.set:1563	axis_minor/axm_ita_alpini_mgun	45	35	1.72	1.56
+soldiers.set:1574	axis_minor/axm_fin_kaukopartio_mgun_assist	11	10.8	1.73	1.5
+soldiers.set:1576	axis_minor/axm_fin_kaukopartio_rifle	11	12.8	1.73	2.16
+soldiers.set:1578	ger2/ost_jager_mg_asst	11	11	1.73	1.54
+soldiers.set:1580	ger2/ost_jager_pzfst	11	13.16	1.73	2.05
+soldiers.set:1583	jap/jap_elite_takasago_rifle	11	12.2	1.73	2.04
+soldiers.set:1585	jap/jap_elite_takasago_rifle2	11	12.2	1.73	2.04
+soldiers.set:1587	rus/rus_bsf_marine	11	12.15	1.73	2.03
+soldiers.set:1589	rus/rus_bsf_marine_mg_asst	11	10.1	1.73	1.36
+soldiers.set:1591	rus_guard/guards_shock_mg_asst	11	11.1	1.73	1.56
+soldiers.set:1593	rus_guard/guards_shock_rifle	11	12.21	1.73	2.04
+soldiers.set:1595	jap/elite_takasago_mgun_ammo	11	12.2	1.73	2.04
+soldiers.set:1597	jap/elite_takasago_mgun_asst	11	12.2	1.73	2.04
+soldiers.set:1607	eng/eng_commando_bren_assist	18	11.33	1.73	1.61
+soldiers.set:1609	eng/eng_commando_carbine	18	12.33	1.73	2.07
+soldiers.set:1611	eng/eng_commando_silence_carbine	18	13.83	1.73	1.8
+soldiers.set:1613	eng/eng_paratrooper_carbine	18	12.34	1.73	2.07
+soldiers.set:1615	usa/usa_nightfighter_carbine	18	22.15	1.73	2.59
+soldiers.set:1639	ger/ger_grenadier_mg_39	55	45	1.81	1.72
+soldiers.set:1650	axis_minor/axm_fin_kaukopartio_smg	16	17.65	1.93	2.06
+soldiers.set:1652	ger2/ost_squadleader	16	16.4	1.93	2.01
+soldiers.set:1654	rus_guard/guards_shock_smg2	16	16.21	1.93	1.97
+soldiers.set:1656	rus_guard/guard_elite_guard_sl	16	18.27	1.93	2.49
+soldiers.set:1658	rus_guard/guard_elite_guard_smg	16	16.31	1.93	1.99
+soldiers.set:1660	usa/usa_devil_brigade_sl	16	18.23	1.93	2.48
+soldiers.set:1670	eng/eng_commando_cpl_smg	13	14.4	1.93	2.52
+soldiers.set:1672	eng/eng_commando_silencesmg	13	13.33	1.93	1.99
+soldiers.set:1674	eng/eng_commando_sl	13	14.4	1.93	2.52
+soldiers.set:1676	eng/eng_commando_smg	13	13.33	1.93	1.99
+soldiers.set:1678	eng/eng_paratrooper_smg	13	13.29	1.93	1.99
+soldiers.set:1680	eng/eng_paratroopr_em2	13	52.79	1.93	2.83
+soldiers.set:1682	jap/jap_elite_takasago_smg2	13	13.25	1.93	1.98
+soldiers.set:1684	usa/usa_elite_sgt	13	16.43	1.93	2.02
+soldiers.set:1694	eng/eng_paratrooper_lightmortar	49	23.25	1.93	1.39
+soldiers.set:1705	eng/eng_sniper	45	52.5	2.77	2.77
+soldiers.set:1707	rus_guard/guard_sniper_mosin	45	52.5	2.77	2.77
+soldiers.set:1709	rus_guard/guard_sniper_svtscope	45	52.5	2.77	2.77
+soldiers.set:1711	usa/usa_ranger_sniper	45	52.6	2.77	2.79
+soldiers.set:1721	ger_ss/ss_fallschirm_sl_asst_smg	17	24.4	1.93	3.6
+soldiers.set:1724	rus_guard/guards_shock_smg3	17	17.21	1.93	1.97
+soldiers.set:1727	rus_guard/guard_elite_guard_smg2	17	17.31	1.93	1.99
+soldiers.set:1729	rus_guard/guard_sapper_sl	17	17.2	1.93	1.97
+soldiers.set:1731	usa/usa_nightfighter_leader	17	24.15	1.93	3.12
+soldiers.set:1733	usa/usa_raiderchad	17	17.23	1.93	1.97
+soldiers.set:1757	usa/usa_paramarine_boys	39	14.15	1.93	0.43
+soldiers.set:1794	ger2/ost_pzgren_pzfaust_g43	18	26.7	2	3.03
+soldiers.set:1796	rus/rus_bsf_marine2	18	16.15	2	2.03
+soldiers.set:1798	rus_guard/guards_shock_sa	18	16.21	2	2.04
+soldiers.set:1801	rus_guard/guard_elite_guard_sa	18	16.17	2	2.03
+soldiers.set:1803	usa/usa_devil_brigade_demo	18	16.75	2	2.15
+soldiers.set:1805	usa/usa_devil_brigade_rifle	18	16.2	2	2.04
+soldiers.set:1807	usa/usa_paramarine	18	16.23	2	2.05
+soldiers.set:1809	usa/usa_paramarine2	18	16.23	2	1.97
+soldiers.set:1811	usa/usa_paramarine3_asst	18	16.1	2	2.02
+soldiers.set:1813	usa/usa_paramarineb	18	16.23	2	2.05
+soldiers.set:1815	usa/usa_paramarine_boys_asst	18	16.23	2	2.05
+soldiers.set:1817	usa/usa_ranger_barassist	18	16.1	2	2.02
+soldiers.set:1819	usa/usa_ranger_bazookaassist	18	18.15	2	2.03
+soldiers.set:1821	usa/usa_ranger_carbine	18	20.23	2	2.05
+soldiers.set:1823	usa/usa_ranger_garand	18	16.23	2	2.05
+soldiers.set:1825	usa/usa_ranger_mgassist	18	14.7	2	1.58
+soldiers.set:1827	usa/usa_ranger_sgt	18	18.23	2	2.05
+soldiers.set:1829	usa/usa_ranger_springfield	18	18.23	2	2.05
+soldiers.set:1831	usa/usa_ranger_springfield2	18	12.1	2	2.02
+soldiers.set:1841	rus_guard/guard_elite_guard_rifle	16	12.17	2	2.03
+soldiers.set:1851	usa/usa_devil_brigade_radio	20	20	2	5
+soldiers.set:1863	ger2/ost_jager_smg	20	16.9	2.05	1.98
+soldiers.set:1865	ger/ger_fusilier_stg	20	20.23	2.05	2.09
+soldiers.set:1867	ger/ger_pzgren_sl	20	22.33	2.05	2.63
+soldiers.set:1869	ger/ger_jager_sl_stg	20	22.33	2.05	2.63
+soldiers.set:1871	ger/ger_jager_sl_stg_asst	20	22.33	2.05	2.63
+soldiers.set:1873	ger/ger_jager_stg	20	20.27	2.05	2.11
+soldiers.set:1875	ger/ger_pzgren_stg_panzerfaust	20	22.73	2.05	2.09
+soldiers.set:1877	ger/ger_sturmgren_sl_asst	20	20.9	2.05	2.11
+soldiers.set:1879	ger/ger_squadleader_sg44	20	20.35	2.05	2.12
+soldiers.set:1881	ger_ss/ss_grenadier_stg	20	20.84	2.05	2.09
+soldiers.set:1883	ger_ss/ss_pzgren_sl_stg	20	22.4	2.05	2.64
+soldiers.set:1885	ger_ss/ss_pzgren_stg	20	20.35	2.05	2.12
+soldiers.set:1887	ger_ss/ss_ss_sturmgren_stg	20	20.26	2.05	2.1
+soldiers.set:1889	ger_ss/ss_sturmgren_sl	20	22.4	2.05	2.64
+soldiers.set:1891	ger_ss/ss_sturmgren_sl_asst	20	23.51	2.05	2.61
+soldiers.set:1893	ger_ss/ss_sturmgren_stg_pzf	20	22.71	2.05	2.09
+soldiers.set:1895	ger_ss/ss_sturmpio_sl	20	20.6	2.05	2.17
+soldiers.set:1898	ger2/ost_stg	20	20.85	2.05	2.09
+soldiers.set:1908	eng/eng_mgun_assist_scot	40	11.05	2.05	0.61
+soldiers.set:1914	jap/jap_kanoeshidan_mg	40	40.1	2.05	2.07
+soldiers.set:1926	usa/usa_82ndairborne_bar	28	28.1	2.05	2.07
+soldiers.set:1928	usa/usa_raiderbar	28	28.23	2.05	2.09
+soldiers.set:1938	axis_minor/axm_fin_sissi_mgun_assist	12	12.1	2.14	2.02
+soldiers.set:1940	axis_minor/axm_fin_sissi_mgun_assist_vision	12	12.1	2.14	2.02
+soldiers.set:1942	axis_minor/axm_fin_sissi_rifle	12	13.1	2.14	2.51
+soldiers.set:1944	axis_minor/axm_fin_sissi_rifle_vision	12	13.1	2.14	2.51
+soldiers.set:1946	ger/ger_fallschirm_mg_asst	12	12	2.14	2
+soldiers.set:1948	ger/ger_fallschirm_mg_asst_39	12	12	2.14	2
+soldiers.set:1950	ger/ger_fallschirm_rifle	12	13.4	2.14	2.57
+soldiers.set:1952	ger_ss/ss_tk_pzgren_mg_asst	12	11.2	2.14	1.58
+soldiers.set:1954	ger_ss/ss_tk_pzgren_pzfst	12	17.05	2.14	2.55
+soldiers.set:1956	ger_ss/ss_tk_pzgren_rifle	12	13.3	2.14	2.55
+soldiers.set:1959	jap/jap_snlf_mg_asst	12	12.1	2.14	2.02
+soldiers.set:1962	jap/jap_teishin_type2rifle	12	13.15	2.14	2.52
+soldiers.set:1964	jap/jap_teishin_type2rifle_apminer	12	13.15	2.14	2.52
+soldiers.set:1968	rus/rus_para_mg_asst	12	13.1	2.14	2.51
+soldiers.set:1970	rus/rus_para_rifle	12	13.3	2.14	2.55
+soldiers.set:1972	rus_guard/guard_elite_guards_shock_mg2_asst	12	12.1	2.14	2.02
+soldiers.set:1974	rus_guard/guard_elite_guards_shock_mg_asst	12	12.1	2.14	2.02
+soldiers.set:1976	rus_guard/guard_elite_guards_shock_rifle	12	13.31	2.14	2.55
+soldiers.set:1978	jap/elite_mgun_ammo	12	13.15	2.14	2.52
+soldiers.set:1980	jap/elite_mgun_asst	12	13.15	2.14	2.52
+soldiers.set:1982	jap/ki_sa	12	12.5	2.14	2.1
+soldiers.set:1984	jap/ki_sl	12	12.2	2.14	2.04
+soldiers.set:1994	axis_minor/axm_ita_paratrooper_mgun_assist	21	16.3	2.14	2.06
+soldiers.set:1996	axis_minor/axm_ita_paratrooper_rifle	21	17.8	2.14	2.55
+soldiers.set:1998	eng/eng_sas_bren2_assist	21	12.4	2.14	2.08
+soldiers.set:2000	eng/eng_sas_piat_assist	21	14.35	2.14	2.51
+soldiers.set:2002	eng/eng_sas_rifle1	21	13.3	2.14	2.55
+soldiers.set:2004	eng/eng_sas_at_rifle_assist	21	13.3	2.14	2.55
+soldiers.set:2026	axis_minor/axm_ita_bersaglieri_mgun	50	40	2.23	2.05
+soldiers.set:2028	ger_ss/ss_pzgren_mg	50	60	2.23	2.34
+soldiers.set:2030	ger_ss/ss_sturmgren_mg	50	60	2.23	2.34
+soldiers.set:2032	ger2/ost_mgun	50	60	2.23	2.34
+soldiers.set:2034	usa/usa_82ndairborne_mg	50	50.1	2.23	2.25
+soldiers.set:2048	ger/ger_pzgren_mg34	60	50	2.34	2.23
+soldiers.set:2054	ger_ss/ss_grenadier_mg_39	60	50	2.34	2.23
+soldiers.set:2065	axis_minor/axm_fin_kaukopartio_squadleader	18	19.75	2.44	2.59
+soldiers.set:2067	axis_minor/axm_fin_sissi_smg	18	19.45	2.44	2.53
+soldiers.set:2069	axis_minor/axm_fin_sissi_smg_vision	18	19.45	2.44	2.53
+soldiers.set:2071	axis_minor/axm_fin_sissi_squadleader	18	22.15	2.44	2.57
+soldiers.set:2073	axis_minor/axm_fin_sissi_squadleader_vision	18	19.65	2.44	2.57
+soldiers.set:2075	axis_minor/axm_ita_paratrooper_smg	18	19.5	2.44	2.54
+soldiers.set:2077	axis_minor/axm_ita_paratrooper_squadleader	18	19.6	2.44	2.56
+soldiers.set:2079	ger/ger_fallschirm_sl	18	18.5	2.44	2.54
+soldiers.set:2081	ger/ger_gebirgsjager_smg	18	18.3	2.44	2.5
+soldiers.set:2083	ger_ss/ss_tk_pzgren_sl	18	20.4	2.44	3.05
+soldiers.set:2085	rus_guard/guard_elite_guards_shock_smg2	18	18.31	2.44	2.5
+soldiers.set:2087	usa/usa_elite_101st_para_sgt	18	18.43	2.44	2.53
+soldiers.set:2089	usa/usa_paramarine_sgt	18	16.23	2.44	1.97
+soldiers.set:2114	ger/ger_fallschirm_sniper	50	55.2	3.34	3.38
+soldiers.set:2116	ger/ger_sniper_g43	50	52.5	3.34	2.77
+soldiers.set:2118	ger/ger_sniper_mauzer	50	52.5	3.34	2.77
+soldiers.set:2120	ger_ss/ss_g43scope_sniper	50	52.5	3.34	2.77
+soldiers.set:2122	ger_ss/ss_sniper_mauser	50	52.5	3.34	2.77
+soldiers.set:2135	eng/eng_paratrooper_cpl_smg	14	14.39	2.44	2.52
+soldiers.set:2137	eng/eng_paratrooper_sic	14	14.45	2.44	2.53
+soldiers.set:2139	eng/eng_sas_2ic	14	14.45	2.44	2.53
+soldiers.set:2141	eng/eng_sas_cpl	14	14.45	2.44	2.53
+soldiers.set:2143	jap/jap_snlf_atassist	14	14.1	2.44	2.46
+soldiers.set:2145	jap/jap_snlf_type100_44	14	14.2	2.44	2.48
+soldiers.set:2161	eng/eng_sas_at_rifle	42	14.15	2.44	0.43
+soldiers.set:2171	ger_ss/ss_fallschirm_sl	19	24.5	2.44	4.19
+soldiers.set:2173	rus/rus_para_sl	19	19.2	2.44	2.48
+soldiers.set:2175	rus/rus_para_smg3	19	19.3	2.44	2.5
+soldiers.set:2178	rus_guard/guard_elite_guards_shock_sl_smg	19	21.21	2.44	3.01
+soldiers.set:2180	rus_guard/guard_elite_guards_shock_smg3	19	19.31	2.44	2.5
+soldiers.set:2190	ger/ger_gebirgsjager_pzfst_sa	21	21.5	2.49	2.54
+soldiers.set:2192	ger_ss/ss_tk_pzgren_pzfst60_sa	21	20.3	2.49	2.55
+soldiers.set:2194	ger_ss/ss_tk_pzgren_sa	21	17.85	2.49	2.56
+soldiers.set:2197	rus/rus_para_sa	21	17.8	2.49	2.55
+soldiers.set:2200	rus_guard/guard_elite_guards_shock_sa	21	17.81	2.49	2.55
+soldiers.set:2202	rus_guard/guard_elite_guards_shock_sl	21	19.21	2.49	3.03
+soldiers.set:2204	usa/usa_elite_101st_para	21	20.45	2.49	2.58
+soldiers.set:2206	usa/usa_elite_101st_para3b_asst	21	18.1	2.49	2.02
+soldiers.set:2208	usa/usa_elite_101st_para3_asst	21	16.1	2.49	2.02
+soldiers.set:2210	usa/usa_elite_101st_parab	21	17.95	2.49	2.58
+soldiers.set:2220	eng/eng_sas_piat	57.5	57.7	2.49	2.53
+soldiers.set:2222	eng/eng_sas_bran_assist	57.5	57.65	2.49	2.52
+soldiers.set:2232	ger/ger_gd_pzgren_mg_asst	13	12.2	2.55	2.04
+soldiers.set:2243	ger_ss/ss_lssah_pzgren_at	45	60.2	2.55	3.03
+soldiers.set:2253	axis_minor/axm_fin_kaukopartio_mgun	42.5	43.05	2.56	2.67
+soldiers.set:2255	eng/eng_commando_bren	42.5	42.75	2.56	2.61
+soldiers.set:2257	eng/eng_paratrooper_bren	42.5	42.79	2.56	2.62
+soldiers.set:2259	jap/jap_elite_takasago_lmg	42.5	42.6	2.56	2.58
+soldiers.set:2261	rus/rus_bsf_marine3	42.5	42.65	2.56	2.59
+soldiers.set:2272	ger2/ost_jager_sa	22	16.77	2.56	2.06
+soldiers.set:2274	ger2/ost_jager_sl_stg	22	24.4	2.56	3.17
+soldiers.set:2276	ger2/ost_jager_sl_stg_asst	22	24.83	2.56	3.16
+soldiers.set:2288	usa/usa_ranger_bar	32	32.1	2.56	2.58
+soldiers.set:2290	usa/usa_ranger_bar2	32	32.15	2.56	2.59
+soldiers.set:2300	ger2/ost_jager_mg	52.5	62.5	2.77	2.91
+soldiers.set:2305	usa/usa_devil_brigade_mg	52.5	32.1	2.77	2.58
+soldiers.set:2307	usa/usa_ranger_mg	52.5	52.7	2.77	2.81
+soldiers.set:2317	ger/ger_gd_pzgren_sa_scope	55	57.8	2.97	3.99
+soldiers.set:2319	ger2/ost_pzgren_g43scope	55	58.2	2.97	3.97
+soldiers.set:2321	ger2/ost_pzgren_g43_pzfaust	55	19.98	2.97	3.06
+soldiers.set:2331	ger/ger_gd_pzgren_pzfst_sa	22	21.75	2.99	3.04
+soldiers.set:2345	eng/eng_sas_bren2	45	45.25	3.09	3.14
+soldiers.set:2347	ger_ss/ss_tk_pzgren_mg	45	65	3.09	3.51
+soldiers.set:2349	ger_ss/ss_tk_pzgren_mg_39	45	52.5	3.09	2.77
+soldiers.set:2351	jap/jap_snlf_mg	45	45.1	3.09	3.11
+soldiers.set:2361	ger/ger_fallschirm_pzfst_stg	24	26.25	3.09	3.14
+soldiers.set:2363	ger/ger_fallschirm_sl_asst_fg_44	24	37.5	3.09	3.38
+soldiers.set:2365	ger/ger_gebirgsjager_sl_asst_stg	24	24.3	3.09	3.15
+soldiers.set:2367	ger/ger_gebirgsjager_sl_stg	24	24.3	3.09	3.15
+soldiers.set:2369	ger/ger_gebirgsjager_stg	24	24.35	3.09	3.16
+soldiers.set:2371	ger_ss/ss_tk_pzgren_pzfst_stg	24	28.1	3.09	3.16
+soldiers.set:2381	usa/usa_elite_101st_para3	36	36.1	3.09	3.11
+soldiers.set:2391	axis_minor/axm_ita_paratrooper_mgun	55	45.15	3.34	3.12
+soldiers.set:2393	rus/rus_para_mg	55	55.1	3.34	3.36
+soldiers.set:2395	rus_guard/guard_elite_guards_shock_mg	55	55.1	3.34	3.36
+soldiers.set:2397	rus_guard/guard_elite_guards_shock_mg2	55	55.1	3.34	3.36
+soldiers.set:2400	usa/usa_elite_101st_para3b	55	55.1	3.34	3.36
+soldiers.set:2412	ger2/ost_fallschirm_mg_asst	15	15.63	3.4	3.51
+soldiers.set:2422	ger/ger_fallschirm_fg_43	65	39.95	3.51	3.92
+soldiers.set:2426	ger/ger_fallschirm_mg_39	65	55	3.51	3.34
+soldiers.set:2428	ger/ger_gebirgsjager_mg	65	65.1	3.51	3.53
+soldiers.set:2430	ger_ss/ss_fallschirm_mg	65	62.5	3.51	5.19
+soldiers.set:2441	ger2/ost_jager_stg	26	22.9	3.64	2.62
+soldiers.set:2443	ger/ger_gd_pzgren_pzfst_stg	26	28.8	3.64	3.7
+soldiers.set:2445	ger/ger_gd_pzgren_sl_asst_stg	26	32.15	3.64	4.3
+soldiers.set:2447	ger/ger_gd_pzgren_sl_stg	26	28.4	3.64	4.3
+soldiers.set:2449	ger_ss/ss_lssah_pzgren_pzfst_stg	26	30.1	3.64	3.71
+soldiers.set:2451	ger_ss/ss_lssah_pzgren_sl_stg	26	28.4	3.64	4.3
+soldiers.set:2471	ger2/ost_fallschirm_grenadier	55	55.63	4.09	4.09
+soldiers.set:2482	ger2/ost_fallschirm_sniper	65	62.7	5.19	5.23
+soldiers.set:2496	ger_ss/ss_lssah_pzgren_mg_39	67.5	57.5	4.14	3.93
+soldiers.set:2506	ger2/ost_fallschirm_pzfst_fg	30	52.89	4.81	5.82
+soldiers.set:2508	ger2/ost_fallschirm_sl	30	30.5	4.81	4.91
+soldiers.set:2510	ger2/ost_fallschirm_sl_asst_fg_44	30	48.94	4.81	5.17
+soldiers.set:2607	usa/usa_armor_rifle	12	13.1	1.09	0.7
+soldiers.set:2620	ger/ger_volksgren_sl_smg	11	12.3	0.58	0.64
+soldiers.set:2632	ger/ger_volksgren_sl_asst	11	12.8	0.58	0.64
+soldiers.set:2643	ger/ger_volksgren_smg	8	9.56	0.2	0.44
+soldiers.set:2654	ger/ger_volksgren_mg_asst2	8	7.1	0.25	0.42
+soldiers.set:2666	ger/ger_volksgren_mg_asst3	9	10.1	0.25	0.42
+soldiers.set:2680	ger/ger_pzgren_pio_mg_asst	9	11.75	1.34	0.65
+soldiers.set:2681	ger/skg_ma	9	11.75	1.34	0.65
+soldiers.set:2696	ger/ger_pzgren_mg42assist	10	9.2	1.54	0.64
+soldiers.set:2698	ger/ger_pzgren2ic	10	10.23	1.54	1.39
+soldiers.set:2709	ger/ger_gebirgsjager_mg_asst	12	12	2.49	2
+soldiers.set:2721	usa/usa_marine_barassist	43	13.1	2.49	1.11
+soldiers.set:2723	usa/usa_marine_rifle	43	13.2	2.49	1.13
+soldiers.set:2739	usa/usa_elite_101st_para4	43	42.65	2.49	2.17
+soldiers.set:2751	usa/usa_paramarine3	32	32.1	2.49	2.58
+soldiers.set:2763	rus/rus_sapper_smg	13	13.5	0.58	0.68
+soldiers.set:2776	rus/rus_shock_smg3	13	13.21	0.97	1.01
+soldiers.set:2788	eng/eng_squadleader2	12	12.36	0.97	1.51
+soldiers.set:2803	eng/eng_rifleman	13	11.05	0.97	0.98
+soldiers.set:2816	eng/eng_squadleader_asst	15	11.4	0.97	0.68
+soldiers.set:2831	eng/eng_smg	11	11.15	1.44	1
+soldiers.set:2833	eng/eng_smg_wp	11	11.21	1.44	1.01
+soldiers.set:2847	eng/eng_mgun	35	35	1.11	1.56
+soldiers.set:2859	jap/jap_teishin_mg	45	45.1	1.11	3.11
+soldiers.set:2861	jap/jap_snlf_mg_type99	45	45.1	1.11	3.11
+soldiers.set:2873	jap/jap_teishin_type100_44_apminer	14	14.15	2.14	2.47
+soldiers.set:2885	jap/jap_mg_asst	11	8.05	0.7	0.41
+soldiers.set:2900	jap/jap_snlf_rifle_type99	12	13.1	2.44	2.51
+soldiers.set:2917	jap/jap_snlf_at	57.5	42.6	2.14	2.16
+soldiers.set:2932	ger2/ost_sl_asst	15	13.85	1.44	1.14
+soldiers.set:2947	ger2/ost_squadleader2	22	22.4	2.05	2.64
+soldiers.set:2962	ger2/ost_rifle2	15	15.35	1.34	1.59
+soldiers.set:2979	ger_ss/ss_kosaken_sl	11	12.2	0.2	0.62
+soldiers.set:2981	ger_ss/ss_kosaken_sl_asst	11	12.2	0.2	0.62
+soldiers.set:2995	ger_ss/ss_grenadier_sl_asst_44	10	10.71	1.44	1.38
+soldiers.set:3011	ger_ss/ss_sturmgren_sa	15	14.71	1.44	1.58
+soldiers.set:3023	ger_ss/ss_sturmgren_smg	14	14.26	2.05	1.49
+soldiers.set:3037	ger_ss/ss_gebirgs_sl_asst_k98	10	10.4	1.44	1.42
+soldiers.set:3052	ger_ss/ss_gebirgs_sl	15	17.4	1.34	2.01
+soldiers.set:3054	ger_ss/ss_gebirgs_pzfst_ber	15	17.35	1.34	1.51
+soldiers.set:3056	ger_ss/ss_gebirgs_sl_asst	15	17.4	1.34	2.01
+soldiers.set:3074	ger_ss/ss_sturmpio4	18	20.7	2.05	1.6
+soldiers.set:3087	ger_ss/ss_pzgren_sl_asst_pzfst	10	13.95	1.54	1.38
+soldiers.set:3100	ger_ss/ss_tk_pzgren_sl_asst	50	55.3	2.49	3.4
+soldiers.set:3114	ger_ss/ss_lssah_pzgren_sl_asst_sa	55	57.8	2.99	3.99
+soldiers.set:3127	ger_ss/ss_lssah_pzgren_pzfst60_sa	22	21.8	2.55	3.05
+soldiers.set:3129	ger_ss/ss_lssah_pzgren_pzfst	22	23.05	2.55	3.05
+soldiers.set:3143	ger_ss/ss_fallschirm_smg	12	16.4	1.93	2.01
+soldiers.set:3161	ger2/ost_rifle_pzfst	26	12.16	1.93	1.59
+soldiers.set:3177	ger2/ost_pzgren_sl	26	26.3	1.93	3.7
+soldiers.set:3179	ger2/ost_pzgren_slassist	26	25.24	1.93	3.15
+soldiers.set:3181	ger2/ost_pzgren_sg44_pzfuast	26	27.29	1.93	3.71
+soldiers.set:3194	ger2/ost_pzgren_mgassist	20	13	1.73	2.49
+soldiers.set:3196	ger2/ost_pzgren_pzfaust_rifle	20	21.7	1.73	3.03
+soldiers.set:3198	ger2/ost_pzgren_smg_pzfaust	20	20.98	1.73	3.04
+soldiers.set:3212	rus_guard/guards_shock_sl_smg	17	19.21	2.44	2.48
+soldiers.set:3228	rus_guard/guards_shock_sl	18	17.71	2.49	2.53
+soldiers.set:3242	rus_guard/guards_shock_mg	42.5	42.6	2.77	2.58
+soldiers.set:3256	rus_guard/guard_elite_guard_mg_asst	16	11.1	2	1.56
+soldiers.set:3272	axis_minor/axm_ita_bersaglieri_rifle2	12	10.1	0.97	1.36
+soldiers.set:3274	axis_minor/axm_ita_bersaglieri_rifle	12	10.1	0.97	1.36
+soldiers.set:3276	axis_minor/axm_ita_bersaglieri_mgun_assist	12	9.1	0.97	0.62
+soldiers.set:3294	axis_minor/axm_hun_assualt_smg	12	13.25	0.97	1.02
+soldiers.set:3314	axis_minor/axm_fin_tankman	0	13	0	0
+soldiers.set:3320	axis_minor/axm_rom_tankman	0	12	0	0
+soldiers.set:3338	ger2/tankman2	0	12	0	0
+soldiers.set:3346	ger/tankman2	0	12	0	0
+soldiers.set:3348	ger_ss/tankman2	0	12	0	0
+soldiers.set:3350	jap/tankman2	0	11	0	0
+soldiers.set:3352	rus_guard/tankman2	0	13.05	0	0.01
+soldiers.set:3354	usa/tankman2	0	12	0	0
+soldiers.set:3356	eng/tankman2	0	11	0	0
+soldiers.set:3358	rus/tankman2	0	12	0	0
+soldiers.set:3365	rus/rus_elite_tankman	0	14.25	0	0.05
+soldiers.set:3367	rus_guard/guard_elite_tankman	0	14.25	0	0.05
+soldiers.set:3369	rus_guard/elite_tankman	0	14.25	0	0.05
+soldiers.set:3373	ger/elite_tankman2	0	14	0	0
+soldiers.set:3375	ger2/ost_elite_tankman2	0	14	0	0
+soldiers.set:3380	eng/vet_tankman	0	11	0	0
+soldiers.set:3384	rus/vet_tankman	0	12.1	0	0.02
+soldiers.set:3390	ger/vet_tankman2	0	14	0	0
+soldiers.set:3392	rus_guard/vet_tankman2	0	15.1	0	0.02
+soldiers.set:3397	axis_minor/axm_rom_vet_tankman	0	12	0	0
+soldiers.set:3401	rus_guard/vet_tankman	0	12.1	0	0.02
+soldiers.set:3403	eng/vet_tankman2	0	12	0	0
+soldiers.set:3405	ger_ss/vet_tankman2	0	14	0	0
+soldiers.set:3407	rus/vet_tankman2	0	14	0	0
+soldiers.set:3417	axis_minor/axm_hun_tankcommander	0	13	0	0
+soldiers.set:3423	ger_ss/elite_tankman2	0	14	0	0
+soldiers.set:3429	rus/rus_elite_tankcommander	0	15.25	0	0.05
+soldiers.set:3431	rus_guard/guard_elite_tankcommander	0	15.25	0	0.05
+soldiers.set:3433	rus_guard/elite_tankman2	0	15.25	0	0.05
+soldiers.set:3435	usa/elite_tankman2	0	14	0	0
+soldiers.set:3439	usa/vet_tankman2	0	14	0	0
+soldiers.set:3454	ger2/vehicle_supporter	0	8	0	0
+soldiers.set:3456	ger/vet_vehicle_supporter	0	9	0	0
+soldiers.set:3458	jap/elite_vehicle_supporter	0	12	0	0
+soldiers.set:3460	ger/elite_vehicle_supporter	0	9	0	0
+soldiers.set:3462	axis_minor/axm_rom_vehicle_supporter	0	9	0	0
+soldiers.set:3464	jap/vehicle_supporter	0	10	0	0
+soldiers.set:3466	axis_minor/axm_bul_vehicle_supporter	0	8	0	0
+soldiers.set:3468	axis_minor/axm_fin_vehicle_supporter	0	8.15	0	0.03
+soldiers.set:3470	axis_minor/axm_ger_vehicle_supporter	0	8	0	0
+soldiers.set:3472	axis_minor/axm_hun_vehicle_supporter	0	10.1	0	0.02
+soldiers.set:3474	axis_minor/axm_ita_vehicle_supporter	0	10.15	0	0.03
+soldiers.set:3476	ger/vehicle_supporter	0	8	0	0
+soldiers.set:3478	eng/vehicle_supporter	0	8	0	0
+soldiers.set:3480	ger_ss/ss_support	0	8	0	0.4
+soldiers.set:3482	ger2/ost_support	0	8	0	0.4
+soldiers.set:3484	rus/vehicle_supporter	0	9	0	0
+soldiers.set:3486	rus_guard/vehicle_supporter	0	11	0	0
+soldiers.set:3488	usa/vehicle_supporter	0	10	0	0
+soldiers.set:3490	axis_minor/axm_rom_elite_vehicle_supporter	0	12	0	0
+soldiers.set:3508	ger_ss/dr_pzgren_mg	15	65	1	3.51
+soldiers.set:3510	ger_ss/dr_pzgren_mg_39	15	52.5	1	2.77
+soldiers.set:3512	ger_ss/dr_pzgren_mg_asst	15	11.2	1	1.58
+soldiers.set:3514	ger_ss/dr_pzgren_pzfst	15	17.05	1	2.55
+soldiers.set:3516	ger_ss/dr_pzgren_pzfst_stg	15	28.1	1	3.16
+soldiers.set:3518	ger_ss/dr_pzgren_pzfst60_sa	15	20.3	1	2.55
+soldiers.set:3520	ger_ss/dr_pzgren_rifle	15	13.3	1	2.55
+soldiers.set:3522	ger_ss/dr_pzgren_sa	15	17.85	1	2.56
+soldiers.set:3524	ger_ss/dr_pzgren_sa_41	15	16.35	1	2.07
+soldiers.set:3526	ger_ss/dr_pzgren_sl	15	20.4	1	3.05
+soldiers.set:3528	ger_ss/dr_pzgren_sl_asst	15	55.3	1	3.4
+soldiers.set:3530	ger_ss/dr_pzgren_smg	15	16.35	1	2
+soldiers.set:3532	ger_ss/dr_pzgren_stg	15	22.35	1	2.63
+soldiers.set:3548	ger/ger_light_mortar	94	34	1	0.4
+soldiers.set:3550	ger_ss/ss_light_mortar	94	34	1	0.4
+soldiers.set:3552	ger2/ost_light_mortar	94	34	1	0.4
+soldiers.set:3567	eng/eng_light_mortar	124	34	1	0.4
+soldiers.set:3581	ger2/ost_saper	50	14.7	1	1.01
+soldiers.set:3583	ger2/ost_at_miner	50	12.2	1	0.04
+soldiers.set:3595	ger2/ost_ap_miner	37.5	12.2	1	0.04
+soldiers.set:3610	ger2/ost_tankman	25	0	1	0
+soldiers.set:3612	ger2/ost_tankman2	25	12	1	0
+soldiers.set:3624	ger_ss/ss_tankman2	16	12	1	0
+soldiers.set:3626	ger_ss/ss_tankman	16	0	1	0
+soldiers.set:3639	ger_ss/ss_vet_tankman2	100	14	1	0
+soldiers.set:3641	ger/ger_vet_tankman2_single	100	14	1	0.5
+soldiers.set:3643	eng/eng_vet_tankman2_single	100	12	1	0.5
+soldiers.set:3645	usa/usa_vet_tankman2_single	100	14	1	0.5
+soldiers.set:3647	rus/rus_vet_tankman2_single	100	14	1	0.5
+soldiers.set:3649	axis_minor/axm_rom_vet_tankcommander_single	100	14	1	2
+soldiers.set:3651	rus_guard/rus_guard_vet_tankman2_single	100	15.1	1	0.52
+soldiers.set:3665	ger_ss/ss_vehicle_supporter	12.5	8	1	0
+soldiers.set:3667	ger/ger_vehicle_supporter_single	12.5	8	1	0.2
+soldiers.set:3669	eng/vehicle_supporter_single	12.5	8	1	0.2
+soldiers.set:3671	usa/vehicle_supporter_single	12.5	10	1	0.2
+soldiers.set:3673	rus/vehicle_supporter_single	12.5	9	1	0.2
+soldiers.set:3675	jap/vehicle_supporter_single	12.5	10	1	0.2
+soldiers.set:3677	axis_minor/axm_bul_vehicle_supporter_single	12.5	8	1	0.2
+soldiers.set:3690	ger_ss/ss_lssah_pzgren_at2	20	14.4	2.55	3.07
+soldiers.set:3692	ger_ss/ss_lssah_pzgren_mg_asst	20	12.2	2.55	2.04
+soldiers.set:3710	ger/ger_pzgren_pio_mg	45	55	2.55	1.81
+soldiers.set:3711	ger/skg_mg	45	55	2.55	1.81
+soldiers.set:3727	eng/eng_anzac_mg	40	35.15	2.55	1.59
+soldiers.set:3739	eng/eng_anzac_rifle	15	11.35	0.6	1.04
+soldiers.set:3741	eng/eng_anzac_mg_assist	15	11.35	0.6	0.67
+soldiers.set:3753	eng/eng_anzac_smg	15	12.6	1.44	1.09
+soldiers.set:3755	eng/eng_anzac_smg_thompson	15	13.6	1.44	1.09
+soldiers.set:3768	eng/eng_anzac_sl	17	15.6	1.44	1.56
+soldiers.set:3781	usa/usa_tankman2_single	14	12	1	0.5
+soldiers.set:3783	ger/ger_tankman2_single	14	12	1	0.5
+soldiers.set:3785	ger/ger_tankman_single	14	0	1	0.5
+soldiers.set:3787	eng/eng_tankman_single	14	0	1	0.5
+soldiers.set:3789	eng/eng_tankman2_single	14	0	1	0.5
+soldiers.set:3791	usa/usa_tankman_single	14	0	1	0.5
+soldiers.set:3793	rus/rus_tankman_single	14	0	1	0.5
+soldiers.set:3795	rus/rus_tankman2_single	14	12	1	0.5
+soldiers.set:3797	jap/jap_tankman_single	14	0	1	0.5
+soldiers.set:3799	jap/jap_tankman2_single	14	11	1	0.5
+soldiers.set:3801	axis_minor/axm_hun_tankcommander_single	14	13	1	2
+soldiers.set:3803	axis_minor/axm_hun_tankman_single	14	0	1	0.5
+soldiers.set:3814	rus_guard/vehicle_supporter_single	17.5	11	1	0.2
+soldiers.set:3827	rus_guard/rus_guard_tankman_single	18	0	1	0.5
+soldiers.set:3829	rus_guard/rus_guard_tankman2_single	18	13.05	1	0.51
+years_soldiers.set:223	eng/ap_miner	1	11	1	0
+years_soldiers.set:224	eng/at_miner	1	11	1	0
+years_soldiers.set:225	eng/at_rifle	1.5	14.15	1	0.43
+years_soldiers.set:226	eng/at_rifle2	1.5	8.3	1	0.46
+years_soldiers.set:227	eng/elite_40	1.5	13.33	1.5	1.99
+years_soldiers.set:228	eng/elite_cpl	1.75	14.4	1.75	2.52
+years_soldiers.set:231	eng/elite2	1.5	12.33	1.5	2.07
+years_soldiers.set:232	eng/elite2_40	1.5	13.83	1.5	1.8
+years_soldiers.set:233	eng/elite3	1.5	42.75	1.5	2.61
+years_soldiers.set:234	eng/flamer	1	41	1	1.44
+years_soldiers.set:235	eng/flamer2	1	11.3	1	0.64
+years_soldiers.set:236	eng/mgun_40	0.75	30	0.75	1.11
+years_soldiers.set:237	eng/mgun_scot	1.25	40	1.25	2.05
+years_soldiers.set:238	eng/mgun2	0.75	30	0.75	1.11
+years_soldiers.set:239	eng/oficer	20	1000	-20	-10
+years_soldiers.set:240	eng/para	1.5	13.29	1.5	1.99
+years_soldiers.set:241	eng/para_2ic	1.75	14.45	1.75	2.53
+years_soldiers.set:242	eng/para_cpl	1.75	14.39	1.75	2.52
+years_soldiers.set:243	eng/para_mortar	1.5	23.25	1.5	1.39
+years_soldiers.set:244	eng/para2	1.5	42.79	1.5	2.62
+years_soldiers.set:245	eng/para4	1.5	12.34	1.5	2.07
+years_soldiers.set:246	eng/rifle_40	0.75	11.05	0.75	0.61
+years_soldiers.set:247	eng/rifle_scot	1.25	12.55	1.25	1.35
+years_soldiers.set:248	eng/rifle2_40	0.75	11.05	0.75	0.61
+years_soldiers.set:249	eng/rifle3	0.75	11.05	0.75	0.61
+years_soldiers.set:250	eng/saper	1	13.5	1	0.58
+years_soldiers.set:251	eng/saper2	1	13.5	1	0.58
+years_soldiers.set:252	eng/saper3	1	13.5	1	0.58
+years_soldiers.set:253	eng/smg_40	0.75	11.15	0.75	0.61
+years_soldiers.set:254	eng/smg2_40	0.75	11.15	0.75	0.61
+years_soldiers.set:255	eng/sniper	8	52.5	5	2.77
+years_soldiers.set:256	eng/squadleader_40	1	11.45	1	1.06
+years_soldiers.set:257	eng/squadleader_can	1	11.45	1	1.06
+years_soldiers.set:258	eng/squadleader_scot	1.25	12.45	1.25	2.09
+years_soldiers.set:259	eng/squadleader2_40	1	25.4	1	1.05
+years_soldiers.set:260	eng/sturmovik	1.75	14.35	1.75	2.51
+years_soldiers.set:261	eng/sturmovik_cpl	1.75	14.45	1.75	2.53
+years_soldiers.set:262	eng/sturmovik2	1.75	45.3	1.75	3.15
+years_soldiers.set:263	eng/sturmovik3	1.75	57.65	1.75	2.52
+years_soldiers.set:264	eng/sturmovik4	1.75	14.15	1.75	0.43
+years_soldiers.set:265	eng/sturmovik6	1.75	45.25	1.75	3.14
+years_soldiers.set:266	eng/sturmovik6b	1.75	13.4	1.75	2.57
+years_soldiers.set:267	eng/vehicle_supporter_40	2	8	0.5	0
+years_soldiers.set:268	ger/ap_miner	1	12.2	1	0.04
+years_soldiers.set:269	ger/at_miner	1	12.2	1	0.04
+years_soldiers.set:270	ger/at_rifle	1.5	37.7	1	1.48
+years_soldiers.set:271	ger/at_rifle2	1.5	14.45	1	1.53
+years_soldiers.set:272	ger/bazooker	1.5	52.7	1	1.58
+years_soldiers.set:273	ger/bazooker2	1.5	10.45	1	1.43
+years_soldiers.set:274	ger/fallschirm_fg_42	1.75	39.85	1.75	3.9
+years_soldiers.set:275	ger/fallschirm_fg_43	1.75	39.95	1.75	3.92
+years_soldiers.set:276	ger/fallschirm_grenadier	1.75	40	1.75	2.44
+years_soldiers.set:277	ger/fallschirm_mg	1.75	65	1.75	3.51
+years_soldiers.set:278	ger/fallschirm_mg_39	1.75	55	1.75	3.34
+years_soldiers.set:279	ger/fallschirm_mg_asst	1.75	12	1.75	2
+years_soldiers.set:280	ger/fallschirm_mg_asst_39	1.75	12	1.75	2
+years_soldiers.set:281	ger/fallschirm_rifle	1.75	13.4	1.75	2.57
+years_soldiers.set:282	ger/fallschirm_rifle_39	1.75	13.3	1.75	2.55
+years_soldiers.set:283	ger/fallschirm_sa	1.75	17.9	1.75	2.57
+years_soldiers.set:284	ger/fallschirm_sa_41	1.75	17.9	1.75	2.57
+years_soldiers.set:285	ger/fallschirm_sl_40	1.75	18.4	1.75	2.52
+years_soldiers.set:286	ger/fallschirm_sl_asst_fg_42	1.75	35.4	1.75	3.36
+years_soldiers.set:287	ger/fallschirm_sl_asst_fg_43	1.75	35.5	1.75	3.38
+years_soldiers.set:288	ger/fallschirm_sl_asst_smg	1.75	18.4	1.75	2.52
+years_soldiers.set:289	ger/fallschirm_sniper	1.75	55.2	1.75	3.38
+years_soldiers.set:290	ger/flamer	1	42	1	1.44
+years_soldiers.set:291	ger/flamer2	1	12.35	1	1.04
+years_soldiers.set:292	ger/fusilier_mg	1.25	60	1.25	2.34
+years_soldiers.set:293	ger/fusilier_mg_39	1.25	50	1.25	2.23
+years_soldiers.set:294	ger/fusilier_mg_asst	1.25	9	1.25	0.6
+years_soldiers.set:295	ger/fusilier_rifle	1.25	10.23	1.25	1.39
+years_soldiers.set:296	ger/fusilier_sa	1.25	14.73	1.25	1.59
+years_soldiers.set:297	ger/fusilier_sa_41	1.25	14.73	1.25	1.59
+years_soldiers.set:298	ger/fusilier_sl	1.25	16.33	1.25	1.99
+years_soldiers.set:299	ger/fusilier_sl_asst	1.25	10.28	1.25	1.4
+years_soldiers.set:300	ger/fusilier_smg	1.25	14.23	1.25	1.48
+years_soldiers.set:301	ger/gd_pzgren_mg	1.75	67.5	1.75	4.14
+years_soldiers.set:302	ger/gd_pzgren_mg_asst	1.75	12.2	1.75	2.04
+years_soldiers.set:303	ger/gd_pzgren_rifle	1.75	14.35	1.75	3.06
+years_soldiers.set:304	ger/gd_pzgren_sa	1.75	19.35	1.75	3.06
+years_soldiers.set:305	ger/gd_pzgren_sa_scope	1.75	57.8	1.75	3.99
+years_soldiers.set:306	ger/gd_pzgren_sl_asst	1.75	14.4	1.75	3.07
+years_soldiers.set:307	ger/gd_pzgren_sl_smg	1.75	22.4	1.75	3.6
+years_soldiers.set:308	ger/gebirgsjager_mg	1.75	65.1	1.75	3.53
+years_soldiers.set:309	ger/gebirgsjager_mg_41	1.75	55.1	1.75	3.36
+years_soldiers.set:310	ger/gebirgsjager_mg_asst	1.75	12	1.75	2
+years_soldiers.set:311	ger/gebirgsjager_rifle	1.75	13.3	1.75	2.55
+years_soldiers.set:312	ger/gebirgsjager_sa	1.75	17.85	1.75	2.56
+years_soldiers.set:313	ger/gebirgsjager_sa_41	1.75	17.85	1.75	2.56
+years_soldiers.set:314	ger/gebirgsjager_sl_asst_smg	1.75	18.3	1.75	2.5
+years_soldiers.set:315	ger/gebirgsjager_sl_smg	1.75	18.3	1.75	2.5
+years_soldiers.set:316	ger/gebirgsjager_smg	1.75	18.3	1.75	2.5
+years_soldiers.set:317	ger/grenadier_mg	1	55	1	1.81
+years_soldiers.set:318	ger/grenadier_mg_39	1	45	1	1.72
+years_soldiers.set:319	ger/grenadier_mg_asst	1	9	1	0.6
+years_soldiers.set:320	ger/grenadier_ober	1.25	10.26	1.25	1.39
+years_soldiers.set:321	ger/grenadier_rifle	1	9.21	1	1.01
+years_soldiers.set:322	ger/grenadier_rifle_grenadier	1	25	1	0.97
+years_soldiers.set:323	ger/grenadier_sa	1	13.21	1	1.13
+years_soldiers.set:324	ger/grenadier_sa_41	1	13.21	1	1.13
+years_soldiers.set:325	ger/grenadier_smg	1	12.21	1	1.01
+years_soldiers.set:326	ger/grenadier_stg_42	1	18.21	1	1.6
+years_soldiers.set:327	ger/43/grenadier_stg_43	1	18.21	1	1.6
+years_soldiers.set:328	ger/jager_mg	1.25	60	1.25	2.34
+years_soldiers.set:329	ger/jager_mg_asst	1.25	9	1.25	0.6
+years_soldiers.set:330	ger/42/jager_rifle	1.25	10.23	1.25	1.39
+years_soldiers.set:331	ger/43/jager_rifle	1.25	10.23	1.25	1.39
+years_soldiers.set:332	ger/jager_sa	1.25	14.73	1.25	1.59
+years_soldiers.set:333	ger/jager_sa_41	1.25	14.73	1.25	1.59
+years_soldiers.set:334	ger/jager_sl_smg	1.25	16.33	1.25	1.99
+years_soldiers.set:335	ger/jager_sl_smg_asst	1.25	16.33	1.25	1.99
+years_soldiers.set:336	ger/jager_smg	1.25	14.28	1.25	1.49
+years_soldiers.set:337	ger/oficer	20	1000	-20	-10
+years_soldiers.set:338	ger/radioman_mortar	20	200	5	5
+years_soldiers.set:339	ger/saper	1	14.7	1	1.01
+years_soldiers.set:340	ger/sniper	8	52.5	5	2.77
+years_soldiers.set:341	ger/sniper3	8	52.5	5	2.77
+years_soldiers.set:342	ger/squadleader	1.25	14.4	1.25	1.52
+years_soldiers.set:343	ger/sturmovik_sl_40	1.25	16.33	1.25	1.99
+years_soldiers.set:344	ger/sturmovik_sl_asst	1.25	10.23	1.25	1.39
+years_soldiers.set:345	ger/sturmovik2	1.25	14.73	1.25	1.59
+years_soldiers.set:346	ger/sturmovik2_41	1.25	14.73	1.25	1.59
+years_soldiers.set:347	ger/sturmovik4	1.25	10.23	1.25	1.39
+years_soldiers.set:348	ger/sturmovik5	1.25	55.2	1.25	2.04
+years_soldiers.set:349	ger/sturmovik5b	1.25	16.4	1.25	2.01
+years_soldiers.set:350	ger/sturmovik6	1.25	60	1.25	2.34
+years_soldiers.set:351	ger/sturmovik6_39	1.25	50	1.25	2.23
+years_soldiers.set:352	ger/sturmovik6b	1.25	10.2	1.25	1.38
+years_soldiers.set:353	ger_ss/ap_miner	1	12.2	1	0.04
+years_soldiers.set:354	ger_ss/at_miner	1	12.2	1	0.04
+years_soldiers.set:355	ger_ss/at_rifle	1.5	37.7	1	1.48
+years_soldiers.set:356	ger_ss/at_rifle2	1.5	14.45	1	1.53
+years_soldiers.set:357	ger_ss/bazooker	1.5	55.2	1	2.04
+years_soldiers.set:358	ger_ss/bazooker2	1.5	12.4	1	2.08
+years_soldiers.set:359	ger_ss/flamer	1	42	1	1.44
+years_soldiers.set:360	ger_ss/flamer2	1	12.35	1	1.04
+years_soldiers.set:361	ger_ss/gebirgs_mg	1.25	40	1.25	2.05
+years_soldiers.set:362	ger_ss/gebirgs_mg_asst	1.25	9.2	1.25	0.64
+years_soldiers.set:363	ger_ss/gebirgs_rifle	1.25	10.2	1.25	1.38
+years_soldiers.set:364	ger_ss/gebirgs_sl	1.25	16.4	1.25	2.01
+years_soldiers.set:365	ger_ss/gebirgs_sl_asst	1.25	16.4	1.25	2.01
+years_soldiers.set:366	ger_ss/gebirgs_smg	1.25	14.35	1.25	1.51
+years_soldiers.set:367	ger_ss/grenadier_mg	1.25	60	1.25	2.34
+years_soldiers.set:368	ger_ss/grenadier_mg_39	1.25	50	1.25	2.23
+years_soldiers.set:369	ger_ss/grenadier_mg_asst	1.25	9.2	1.25	0.64
+years_soldiers.set:370	ger_ss/grenadier_pzfst	1.25	11.15	1.25	1.38
+years_soldiers.set:371	ger_ss/grenadier_rifle	1.25	10.21	1.25	1.38
+years_soldiers.set:372	ger_ss/grenadier_rifle_grenadier	1.25	30	1.25	1.44
+years_soldiers.set:373	ger_ss/grenadier_sa	1.25	14.71	1.25	1.58
+years_soldiers.set:374	ger_ss/grenadier_sa_41	1.25	14.71	1.25	1.58
+years_soldiers.set:375	ger_ss/grenadier_sl	1.25	16.4	1.25	2.01
+years_soldiers.set:376	ger_ss/grenadier_sl_asst	1.25	10.21	1.25	1.38
+years_soldiers.set:377	ger_ss/grenadier_smg	1.25	14.21	1.25	1.48
+years_soldiers.set:378	ger_ss/grenadier_stg	1.25	20.84	1.25	2.09
+years_soldiers.set:379	ger_ss/lssah_pzgren_at	1.75	60.2	1.75	3.03
+years_soldiers.set:380	ger_ss/lssah_pzgren_at2	1.75	14.4	1.75	3.07
+years_soldiers.set:381	ger_ss/lssah_pzgren_mg	1.75	67.5	1.75	4.14
+years_soldiers.set:382	ger_ss/lssah_pzgren_mg_39	1.75	57.5	1.75	3.93
+years_soldiers.set:383	ger_ss/lssah_pzgren_mg_asst	1.75	12.2	1.75	2.04
+years_soldiers.set:384	ger_ss/lssah_pzgren_rifle	1.75	14.3	1.75	3.05
+years_soldiers.set:385	ger_ss/lssah_pzgren_sa	1.75	19.35	1.75	3.06
+years_soldiers.set:386	ger_ss/lssah_pzgren_sa_41	1.75	19.3	1.75	3.05
+years_soldiers.set:387	ger_ss/lssah_pzgren_sl_asst	1.75	57.8	1.75	3.99
+years_soldiers.set:388	ger_ss/lssah_pzgren_sl_asst_sa	1.75	57.8	1.75	3.99
+years_soldiers.set:389	ger_ss/lssah_pzgren_sl_smg	1.75	22.4	1.75	3.6
+years_soldiers.set:390	ger_ss/oficer	20	1000	-20	-10
+years_soldiers.set:391	ger_ss/pzgren_mg	1.25	60	1.25	2.34
+years_soldiers.set:392	ger_ss/pzgren_mg_39	1.25	50	1.25	2.23
+years_soldiers.set:393	ger_ss/pzgren_mg_asst	1.25	9.2	1.25	0.64
+years_soldiers.set:394	ger_ss/pzgren_rifle	1.25	10.2	1.25	1.38
+years_soldiers.set:395	ger_ss/pzgren_sa	1.25	14.75	1.25	1.59
+years_soldiers.set:396	ger_ss/pzgren_sa_41	1.25	14.75	1.25	1.59
+years_soldiers.set:397	ger_ss/pzgren_sl_asst	1.25	10.2	1.25	1.38
+years_soldiers.set:398	ger_ss/pzgren_sl_smg	1.25	16.4	1.25	2.01
+years_soldiers.set:399	ger_ss/saper	1	14.7	1	1.01
+years_soldiers.set:400	ger_ss/sniper	8	52.5	5	2.77
+years_soldiers.set:401	ger_ss/sniper2	8	55	5	3.34
+years_soldiers.set:402	ger_ss/sniper2_early	8	55	5	3.34
+years_soldiers.set:403	ger_ss/sniper3	8	52.5	5	2.77
+years_soldiers.set:404	ger_ss/ssvt_mg	0.5	20	0.5	0.7
+years_soldiers.set:405	ger_ss/ssvt_mg_asst	0.5	7.2	0.5	0.44
+years_soldiers.set:406	ger_ss/ssvt_pzfst	0.5	9.7	0.5	0.44
+years_soldiers.set:407	ger_ss/ssvt_rifle	0.5	8.2	0.5	0.44
+years_soldiers.set:408	ger_ss/ssvt_sl	0.5	12.3	0.5	0.64
+years_soldiers.set:409	ger_ss/ssvt_sl_asst	0.5	8.2	0.5	0.44
+years_soldiers.set:410	ger_ss/tk_pzgren_mg	1.5	62.5	1.5	2.91
+years_soldiers.set:411	ger_ss/tk_pzgren_mg_39	1.5	52.5	1.5	2.77
+years_soldiers.set:412	ger_ss/tk_pzgren_mg_asst	1.5	11.2	1.5	1.58
+years_soldiers.set:413	ger_ss/tk_pzgren_rifle	1.5	12.3	1.5	2.06
+years_soldiers.set:414	ger_ss/tk_pzgren_sa	1.5	16.35	1.5	2.07
+years_soldiers.set:415	ger_ss/tk_pzgren_sa_41	1.5	16.35	1.5	2.07
+years_soldiers.set:416	ger_ss/tk_pzgren_sl	1.5	18.4	1.5	2.52
+years_soldiers.set:417	ger_ss/tk_pzgren_sl_asst	1.5	52.8	1.5	2.83
+years_soldiers.set:418	ger_ss/vehicle_supporter	2	8	0.5	0
+years_soldiers.set:419	jap/ap_miner	1	8	1	0
+years_soldiers.set:420	jap/at_miner	1	8	1	0
+years_soldiers.set:421	jap/at_rifle	1.5	20	1	0.4
+years_soldiers.set:422	jap/at_rifle2	1.5	7.1	1	0.42
+years_soldiers.set:423	jap/charger_rifle	0.25	7.05	0.25	0.41
+years_soldiers.set:424	jap/charger_smg	0.25	7.05	0.25	0.41
+years_soldiers.set:425	jap/elite	1.75	13.15	1.75	2.52
+years_soldiers.set:426	jap/elite_ig1	1.25	10.2	1.25	1.38
+years_soldiers.set:427	jap/elite_ig1b	1.25	10.2	1.25	1.38
+years_soldiers.set:428	jap/elite_ig2	1.25	40.1	1.25	2.07
+years_soldiers.set:429	jap/elite_ig3	1.25	12.25	1.25	1.49
+years_soldiers.set:430	jap/elite_ig4	1.25	37.6	1.25	1.36
+years_soldiers.set:431	jap/elite_takasago_lmg	1.5	42.6	1.5	2.58
+years_soldiers.set:432	jap/elite_takasago_rifle	1.5	12.2	1.5	2.04
+years_soldiers.set:433	jap/elite_takasago_rifle2	1.5	12.2	1.5	2.04
+years_soldiers.set:434	jap/elite_takasago_smg	1.5	13.25	1.5	1.98
+years_soldiers.set:435	jap/elite2	1.75	13.15	1.75	2.52
+years_soldiers.set:436	jap/elite3	1.75	45.1	1.75	3.11
+years_soldiers.set:437	jap/elite4	1.75	14.15	1.75	2.47
+years_soldiers.set:438	jap/flamer	1	40	1	1.44
+years_soldiers.set:439	jap/flamer2	1	8.1	1	0.42
+years_soldiers.set:440	jap/kamikaze	0.5	12.05	1	1.45
+years_soldiers.set:441	jap/light_mortar	0.75	40	0.75	0.58
+years_soldiers.set:442	jap/mgun	0.75	30	0.75	1.11
+years_soldiers.set:443	jap/mgun2	0.75	30	0.75	1.11
+years_soldiers.set:444	jap/mgun3	0.75	30	0.75	1.11
+years_soldiers.set:445	jap/oficer	20	1000	-20	-10
+years_soldiers.set:446	jap/rifle	0.75	9.05	0.75	0.61
+years_soldiers.set:447	jap/rifle2	0.5	8.05	0.5	0.41
+years_soldiers.set:448	jap/rifle2b	0.5	8.05	0.5	0.41
+years_soldiers.set:450	jap/rifle_grenadier_he	0.75	20.05	0.75	0.59
+years_soldiers.set:451	jap/rifleb	0.75	9.05	0.75	0.61
+years_soldiers.set:452	jap/saper	1	10.5	1	0.4
+years_soldiers.set:453	jap/smg	0.75	11.11	0.75	0.6
+years_soldiers.set:454	jap/smg2	0.5	8.11	0.5	0.42
+years_soldiers.set:455	jap/smg3	0.5	9.15	0.5	0.43
+years_soldiers.set:456	jap/sniper	8	40	5	2.05
+years_soldiers.set:457	jap/sniper2	8	40	5	2.05
+years_soldiers.set:458	jap/squadleader	1	11.2	1	1.01
+years_soldiers.set:459	jap/squadleader2	0.75	11.25	0.75	0.63
+years_soldiers.set:460	jap/sturmovik	1.75	14.2	1.75	2.48
+years_soldiers.set:461	jap/sturmovik2	1.75	45.1	1.75	3.11
+years_soldiers.set:462	jap/sturmovik3	1.75	42.6	1.75	2.16
+years_soldiers.set:463	jap/sturmovik4	1.75	13.1	1.75	2.51
+years_soldiers.set:464	jap/sturmovik6	1.75	45.1	1.75	3.11
+years_soldiers.set:465	jap/sturmovik6b	1.75	13.2	1.75	2.53
+years_soldiers.set:466	rus/ap_miner	1	9	1	0
+years_soldiers.set:467	rus/at_miner	1	9	1	0
+years_soldiers.set:468	rus/at_rifle	1.5	20.05	1	0.41
+years_soldiers.set:469	rus/at_rifle2	1.5	12.2	1	0.62
+years_soldiers.set:470	rus/bazooker	1.5	20.05	1	0.61
+years_soldiers.set:471	rus/bazooker2	1.5	12.2	1	0.62
+years_soldiers.set:472	rus/conscript_rifle	0.25	7.01	0.25	0.4
+years_soldiers.set:473	rus/conscript_smg	0.25	7.01	0.25	0.4
+years_soldiers.set:474	rus/elite	1	9.15	1	1
+years_soldiers.set:475	rus/elite_40	1	9.15	1	1
+years_soldiers.set:476	rus/elite_mg_asst	1	9.1	1	0.62
+years_soldiers.set:477	rus/elite2	1	13.15	1	1.12
+years_soldiers.set:478	rus/elite2_40	1	13.15	1	1.12
+years_soldiers.set:479	rus/elite3	1	35.15	1	1.59
+years_soldiers.set:480	rus/elite3_40	1	35.15	1	1.59
+years_soldiers.set:481	rus/flamer	1	40	1	1.44
+years_soldiers.set:482	rus/flamer2	1	9.2	1	0.44
+years_soldiers.set:483	rus/flamer3	1	42	1	1.44
+years_soldiers.set:484	rus/home_guard	0.25	7	0.25	0.4
+years_soldiers.set:485	rus/home_guard_mg	0.25	20	0.25	0.58
+years_soldiers.set:486	rus/home_guard2	0.25	7	0.25	0.4
+years_soldiers.set:487	rus/home_guard3	0.25	7	0.25	0.4
+years_soldiers.set:488	rus/mgun_41	0.5	20	0.5	0.7
+years_soldiers.set:489	rus/mgun_asst_41	0.5	7.05	0.5	0.41
+years_soldiers.set:490	rus/oficer	20	1000	-20	-10
+years_soldiers.set:491	rus/radioman_mortar	20	200	5	5
+years_soldiers.set:492	rus/rifle_41	0.5	8.06	0.5	0.41
+years_soldiers.set:493	rus/rifle_sa	0.75	13.06	0.75	0.69
+years_soldiers.set:494	rus/rifle3	0.5	8.06	0.5	0.41
+years_soldiers.set:495	rus/saper	1	11.5	1	0.4
+years_soldiers.set:496	rus/smg_41	0.5	9.1	0.5	0.42
+years_soldiers.set:497	rus/smg2	0.75	9.1	0.75	0.42
+years_soldiers.set:498	rus/smg3	1	12.15	1	1
+years_soldiers.set:499	rus/sniper	8	50	5	2.05
+years_soldiers.set:500	rus/sniper2	8	52.5	5	2.77
+years_soldiers.set:501	rus/sniper3	8	50	5	2.05
+years_soldiers.set:502	rus/squadleader_41	0.75	9.2	0.75	0.64
+years_soldiers.set:504	rus/tankman2_41	2.2	12	0.5	0
+years_soldiers.set:505	rus/vehicle_supporter_41	2	9	0.5	0
+years_soldiers.set:506	usa/ap_miner	1	12	1	0
+years_soldiers.set:507	usa/at_miner	1	12	1	0
+years_soldiers.set:508	usa/bazooker	1.5	20	1	0.6
+years_soldiers.set:509	usa/bazooker2	1.5	13.15	1	0.71
+years_soldiers.set:510	usa/devil_brigade_demo	1.5	16.75	1.5	2.15
+years_soldiers.set:511	usa/devil_brigade_grenadier	1.5	35	1.5	1.93
+years_soldiers.set:512	usa/devil_brigade_mg	1.5	32.1	1.5	2.58
+years_soldiers.set:513	usa/devil_brigade_radio	1.5	20	1.5	5
+years_soldiers.set:514	usa/devil_brigade_rifle	1.5	16.2	1.5	2.04
+years_soldiers.set:515	usa/devil_brigade_sl	1.5	18.23	1.5	2.48
+years_soldiers.set:516	usa/elite	1.25	16.43	1.25	1.63
+years_soldiers.set:517	usa/elite_sgt	1.5	16.43	1.5	2.02
+years_soldiers.set:518	usa/elite3	1.25	28.1	1.25	2.07
+years_soldiers.set:519	usa/elite3b	1.25	50.1	1.25	2.25
+years_soldiers.set:520	usa/elite4_sgt	1.25	14.23	1.25	1.48
+years_soldiers.set:521	usa/elite5	1	13.2	1	1.13
+years_soldiers.set:522	usa/elite6	1	24.1	1	1.58
+years_soldiers.set:523	usa/eliteb	1.25	14.93	1.25	1.63
+years_soldiers.set:524	usa/elitec	1.25	50.23	1.25	2.09
+years_soldiers.set:525	usa/flamer	1	41	1	1.44
+years_soldiers.set:526	usa/flamer2	1	12.15	1	0.61
+years_soldiers.set:527	usa/mgun	0.75	20	0.75	1.11
+years_soldiers.set:528	usa/mgun2	0.75	35	0.75	1.24
+years_soldiers.set:529	usa/oficer	20	1000	-20	-10
+years_soldiers.set:530	usa/paramarine	1.5	16.23	1.5	2.05
+years_soldiers.set:531	usa/paramarine_sgt	1.5	16.23	1.5	1.97
+years_soldiers.set:532	usa/paramarine2	1.5	16.23	1.5	1.97
+years_soldiers.set:533	usa/paramarine3	1.5	32.1	1.5	2.58
+years_soldiers.set:534	usa/paramarineb	1.5	16.23	1.5	2.05
+years_soldiers.set:536	usa/paramarine_boys	1.5	14.15	1.5	0.43
+years_soldiers.set:537	usa/paramarine_boys_asst	1.5	16.23	1.5	2.05
+years_soldiers.set:538	usa/radioman_mortar	20	200	5	5
+years_soldiers.set:539	usa/rifle	0.75	13.13	0.75	0.71
+years_soldiers.set:540	usa/rifle2	0.75	13.13	0.75	0.71
+years_soldiers.set:541	usa/rifle3	0.75	12.13	0.75	0.71
+years_soldiers.set:542	usa/saper	1	14.5	1	0.58
+years_soldiers.set:543	usa/shotgun	1.5	12.15	1.5	0.61
+years_soldiers.set:544	usa/smg	0.75	12.1	0.75	0.6
+years_soldiers.set:545	usa/smg2	0.75	12.1	0.75	0.6
+years_soldiers.set:546	usa/sniper	8	45.1	5	1.58
+years_soldiers.set:547	usa/squadleader	1	12.23	1	1.01
+years_soldiers.set:548	usa/squadleader2	1	12.23	1	1.01
+years_soldiers.set:549	usa/sturmovik	1.5	18.23	1.5	2.05
+years_soldiers.set:550	usa/sturmovik_sgt	1.5	18.23	1.5	2.05
+years_soldiers.set:551	usa/sturmovik2	1.5	32.1	1.5	2.58
+years_soldiers.set:552	usa/sturmovik4	1.5	16.23	1.5	2.05
+years_soldiers.set:553	usa/sturmovik5	1.5	40	1.5	1.73
+years_soldiers.set:554	usa/sturmovik5b	1.5	18.15	1.5	2.03
+years_soldiers.set:555	usa/sturmovik6	1.5	32.15	1.5	2.59
+years_soldiers.set:556	usa/sturmovik6b	1.5	16.2	1.5	2.04
+axis_minor/squads.set:15	Bulgarian_Infantry(axis_minor)	76	76	5.17	5.36
+axis_minor/squads.set:18	hungarian_smg_squad(axis_minor)	92	92	2.18	4.4
+axis_minor/squads.set:21	romanian_rifle_squad(axis_minor)	116	116	6.88	7.26
+axis_minor/squads.set:24	fin_pioneer(axis_minor)	187	187	8.45	11.6
+axis_minor/squads.set:27	Motorized_Hungarian_Rifles(axis_minor)			4.38	4.71
+axis_minor/squads.set:30	fin_kaukopartio(axis_minor)	160	160	17.51	19.52
+axis_minor/squads.set:34	Bersaglieri(axis_minor)	151	151	12.87	15.21
+axis_minor/squads.set:37	Sissi(axis_minor)	168	168	19.58	22.78
+axis_minor/squads.set:40	Hungarian_Assualt_Infantry(axis_minor)	191	191	11.12	12.42
+axis_minor/squads.set:43	Alpini(axis_minor)	195	195	14.91	14.25
+axis_minor/squads.set:45	bersaglieri_motorcycle(axis_minor)			13.81	14.03
+axis_minor/squads.set:47	Bersaglieri_Mot(axis_minor)			14.1	14.9
+axis_minor/squads.set:51	Paracadutisti(axis_minor)	272	272	28.98	31.24
+axis_minor/squads.set:54	tankcrew(axis_minor)	70	70	5	4
+axis_minor/squads.set:57	vet_tankcrew(axis_minor)	100	100	1	2
+axis_minor/squads.set:60	sappers(axis_minor)	70	70	1	1.16
+axis_minor/squads.set:63	vehic_supporter(axis_minor)	25	25	2	0.4
+axis_minor/squads.set:72	carcano(axis_minor)	12	12	0.97	1.36
+axis_minor/squads.set:75	zb_24rifle(axis_minor)	11	11	0.6	0.66
+axis_minor/squads.set:78	orita(axis_minor)	14	14	0.58	0.62
+axis_minor/squads.set:81	suomi_m31(axis_minor)	23	23	1.93	2.06
+axis_minor/squads.set:84	danuvia(axis_minor)	15	15	0.97	1.02
+axis_minor/squads.set:87	AP_Miners(axis_minor)	100	100	2	0
+axis_minor/squads.set:89	AT_Miners(axis_minor)	100	100	2	0
+axis_minor/squads.set:94	solothurn_31m(axis_minor)	45	45	2.69	2.26
+axis_minor/squads.set:96	zb_vz26(axis_minor)	38	38	1.92	1.51
+axis_minor/squads.set:99	breda30_alpini(axis_minor)	44	44	2.69	2.18
+axis_minor/squads.set:102	breda30_bers(axis_minor)	49	49	3.2	2.67
+axis_minor/squads.set:105	breda30_para(axis_minor)	61	61	5.48	5.18
+axis_minor/squads.set:108	Boys_AT_Rifle(axis_minor)	35	43	1.94	0.96
+axis_minor/squads.set:111	pzb_at_Rifle(axis_minor)	68	88	0.78	2.13
+axis_minor/squads.set:117	panzerfaust(axis_minor)	36	36	1.94	2.1
+axis_minor/squads.set:120	panzershreck(axis_minor)	54	79	0.88	1.12
+axis_minor/squads.set:123	Radioman(axis_minor)	200	200	0.5	5
+axis_minor/squads.set:126	flamers(axis_minor)	57	57	1.93	3.6
+axis_minor/vehicles.set:9	as423			0	0.12
+axis_minor/vehicles.set:13	botond			0	0.04
+axis_minor/vehicles.set:21	bredasafat77_stan			0	0.06
+axis_minor/vehicles.set:22	bredaM31			0	0.06
+axis_minor/vehicles.set:27	Brixia45_seq			0	0.06
+axis_minor/vehicles.set:28	Brixia45_seqx2			0	0.06
+axis_minor/vehicles.set:29	Brixia45_seqx3			0	0.06
+axis_minor/vehicles.set:32	22			0	0.06
+axis_minor/vehicles.set:34	37mm_bofors			0	0.06
+axis_minor/vehicles.set:41	cannone9053			0	0.09
+axis_minor/vehicles.set:43	skoda_75mm_gebirgskanone			0	0.06
+axis_minor/vehicles.set:47	flak36a_fin			0	0.12
+axis_minor/vehicles.set:48	pak43_towed_hun			0	0.06
+axis_minor/vehicles.set:50	155mm_mle1917			0	0.12
+axis_minor/vehicles.set:51	obice14940			0	0.09
+axis_minor/vehicles.set:52	obice210			0	0.09
+axis_minor/vehicles.set:106	3ro			0	0.12
+axis_minor/vehicles.set:130	veteran_sissi_hero(axis_minor)			21.11	22.78
+axis_minor/vehicles.set:133	the_white_death_hero(axis_minor)			7	5.19
+axis_minor/vehicles.set:142	hungarian_mobile_unit_hero(axis_minor)			23.34	24.12
+eng/squads_40-41.set:12	smgs_40(eng)	125	125	7.75	6.54
+eng/squads_40-41.set:17	riflemans_40(eng)	130	130	7.75	7.05
+eng/squads_40-41.set:19	riflemans_can(eng)	130	130	7.75	7.05
+eng/squads_40-41.set:21	riflemans_scot(eng)	153	153	12.5	14.94
+eng/squads_40-41.set:26	elites_40(eng)	195	195	15.25	20.91
+eng/squads_40-41.set:31	paratroopers(eng)	232	232	15.5	22.42
+eng/squads_40-41.set:33	stormtroopers(eng)	255	245	17.5	24.56
+eng/squads_40-41.set:35	paratroopers_drop(eng)	278	278	15.5	22.42
+eng/squads_40-41.set:37	stormtroopers_drop(eng)	306	294	17.5	24.54
+eng/squads_40-41.set:42	ap_miners(eng)	100	100	4	0
+eng/squads_40-41.set:45	at_miners(eng)	150	150	4	0
+eng/squads_40-41.set:48	sappers(eng)	50	50	2	1.16
+eng/squads_40-41.set:53	vehic_supporter_40(eng)	40	40	1	0
+eng/squads_40-41.set:66	riflemans2_40(eng)	13	13	0.75	0.61
+eng/squads_40-41.set:69	smgs2_40(eng)	13	13	0.75	0.61
+eng/squads_40-41.set:74	at_rifles(eng)	32	39	2	0.89
+eng/squads_40-41.set:79	mgs2_40(eng)	35	35	0.75	1.11
+eng/squads_40-41.set:84	elite3(eng)	67	67	4.5	6.75
+eng/squads_40-41.set:89	stormtrooper6(eng)	72	72	5.25	8.28
+eng/squads_40-41.set:94	flamers(eng)	52	52	2	2.08
+eng/squads_40-41.set:97	snipers(eng)	79	79	5	2.77
+eng/squads_40-41.set:100	officers(eng)	0	0	-20	-10
+eng/squads_40-41.set:104	snipers_d(eng)	79	79	5	2.77
+eng/squads_42-45.set:11	smgs(eng)	136	136	11.25	10.3
+eng/squads_42-45.set:14	pioneers(eng)	251	251	11.58	11.91
+eng/squads_42-45.set:19	riflemans_can(eng)	129	129	6.51	6.85
+eng/squads_42-45.set:21	riflemans(eng)	190	190	10.43	10.5
+eng/squads_42-45.set:23	riflemans_at(eng)	176	176	10.43	10.53
+eng/squads_42-45.set:25	riflemans_scot(eng)	151	151	14.08	14.2
+eng/squads_42-45.set:28	mech_rifles(eng)	248	248	10.43	10.5
+eng/squads_42-45.set:33	elites_40(eng)	195	195	19.76	20.91
+eng/squads_42-45.set:36	elites(eng)	188	188	19.76	21.6
+eng/squads_42-45.set:41	paratroopers(eng)	232	232	21.81	22.42
+eng/squads_42-45.set:45	stormtroopers(eng)	239	229	22.41	21
+eng/squads_42-45.set:48	paratroopers_drop(eng)	278	278	21.81	22.42
+eng/squads_42-45.set:52	stormtroopers_drop(eng)	287	275	22.41	21
+eng/squads_42-45.set:57	ap_miners(eng)	100	100	2	0
+eng/squads_42-45.set:60	at_miners(eng)	150	150	2	0
+eng/squads_42-45.set:63	sappers(eng)	70	70	1	1.16
+eng/squads_42-45.set:68	vehic_supporter(eng)	25	25	2	0.4
+eng/squads_42-45.set:71	tankmans(eng)	70	70	5	2.5
+eng/squads_42-45.set:74	elite_tankmans(eng)	100	100	1	0.5
+eng/squads_42-45.set:81	riflemans2(eng)	13	13	0.97	1.01
+eng/squads_42-45.set:84	smgs2(eng)	13	13	1.44	1.01
+eng/squads_42-45.set:89	at_rifles(eng)	35	45	1.94	1.07
+eng/squads_42-45.set:92	bazookers(eng)	61	89	2.06	1.76
+eng/squads_42-45.set:95	stormtrooper5(eng)	72	104	4.63	5.04
+eng/squads_42-45.set:100	mgs2(eng)	46	46	2.08	2.17
+eng/squads_42-45.set:105	elite3(eng)	67	67	6.02	6.75
+eng/squads_42-45.set:110	stormtrooper6(eng)	70	70	7.37	7.3
+eng/squads_42-45.set:115	flamers(eng)	52	52	1.17	2.08
+eng/vehicles_40.set:13	universal_carrier			1	0
+eng/vehicles_40.set:15	bedford			1	0
+eng/vehicles_40.set:16	bedford_art			1	0
+eng/vehicles_40.set:17	bedford_eng			1	0
+eng/vehicles_40.set:18	ammo_box_eng_inf			1	0
+eng/vehicles_40.set:19	ammo_box_eng_art			1	0
+eng/vehicles_40.set:26	303_bren_tripod			1	0
+eng/vehicles_40.set:27	303_vickers_mkiv			1	0
+eng/vehicles_40.set:28	oerlikon			0.5	0
+eng/vehicles_40.set:30	light_mortar_eng	47	47	1.6	1.75
+eng/vehicles_40.set:31	ml_3_inch_mk_ii			1	0
+eng/vehicles_40.set:33	qf2_40			1	0
+eng/vehicles_40.set:42	gun_carrier_3_inch			2	0
+eng/vehicles_41.set:14	dodgewc55			2	0
+eng/vehicles_41.set:15	universal_carrier			1	0
+eng/vehicles_41.set:17	bedford			1	0
+eng/vehicles_41.set:18	bedford_art			1	0
+eng/vehicles_41.set:19	bedford_eng			1	0
+eng/vehicles_41.set:20	ammo_box_eng_inf			1	0
+eng/vehicles_41.set:21	ammo_box_eng_art			1	0
+eng/vehicles_41.set:28	303_bren_tripod			1	0
+eng/vehicles_41.set:29	303_vickers_mkiv			1	0
+eng/vehicles_41.set:30	oerlikon			0.5	0
+eng/vehicles_41.set:32	light_mortar_eng	47	47	1.6	1.75
+eng/vehicles_41.set:33	ml_3_inch_mk_ii			1	0
+eng/vehicles_41.set:35	qf2_40			1	0
+eng/vehicles_41.set:45	gun_carrier_3_inch			2	0
+eng/vehicles_42.set:32	light_mortar_eng	47	47	1.6	1.75
+eng/vehicles_43-44.set:49	light_mortar_eng	47	47	1.6	1.75
+eng/vehicles_43-44.set:140	royal_engineers_hero(eng)			3	3.48
+eng/vehicles_43-44.set:143	9th_division_squad_hero(eng)			16.04	12.9
+eng/vehicles_43-44.set:174	paratrooper_platoon_hero(eng)			68.31	76
+eng/vehicles_45.set:44	light_mortar_eng	47	47	1.6	1.75
+eng/vehicles_45.set:140	royal_engineers_hero(eng)			6	3.48
+eng/vehicles_45.set:148	paratrooper_platoon_hero(eng)			52.75	73.72
+ger/squads_40.set:25	grenadiers_40(ger)	134	134	10.5	11.29
+ger/squads_40.set:28	fusiliers_40(ger)	147	147	12.5	14.56
+ger/squads_40.set:33	stormtroopers_40(ger)	188	188	12.5	16.16
+ger/squads_40.set:38	elites_39(ger)	279	279	19.25	29.3
+ger/squads_40.set:41	elites_39_drop(ger)	335	335	19.25	29.3
+ger/squads_40.set:50	ap_miners(ger)	100	100	4	0.16
+ger/squads_40.set:53	at_miners(ger)	150	150	4	0.16
+ger/squads_40.set:56	sappers(ger)	50	50	2	2.02
+ger/squads_40.set:74	riflemans2(ger)	11	11	1	1.01
+ger/squads_40.set:77	smgs2_40(ger)	14	14	1	1.01
+ger/squads_40.set:82	at_rifles(ger)	70	91	2	3.01
+ger/squads_40.set:87	mg2(ger)	54	54	2	2.32
+ger/squads_40.set:92	stormtrooper6_39(ger)	70	70	3.75	4.99
+ger/squads_40.set:94	fallschirm_mg_39(ger)	79	79	5.25	7.34
+ger/squads_40.set:99	flamers(ger)	54	54	2	2.48
+ger/squads_40.set:102	snipers(ger)	79	79	5	2.77
+ger/squads_40.set:105	officers(ger)	0	0	-20	-10
+ger/squads_40.set:108	snipers_d(ger)	79	79	5	2.77
+ger/squads_41.set:29	grenadiers_40(ger)	134	134	10.5	11.29
+ger/squads_41.set:32	fusiliers_40(ger)	147	147	12.5	14.56
+ger/squads_41.set:37	stormtroopers_41(ger)	201	201	12.5	16.76
+ger/squads_41.set:42	gebirgsjager_41(ger)	210	210	19.25	28.24
+ger/squads_41.set:45	elites_41(ger)	284	284	19.25	29.32
+ger/squads_41.set:48	elites_41_drop(ger)	341	341	19.25	29.32
+ger/squads_41.set:57	ap_miners(ger)	100	100	4	0.16
+ger/squads_41.set:60	at_miners(ger)	150	150	4	0.16
+ger/squads_41.set:63	sappers(ger)	50	50	2	2.02
+ger/squads_41.set:81	riflemans2(ger)	11	11	1	1.01
+ger/squads_41.set:84	grenadier_sa_41(ger)	15	15	1	1.13
+ger/squads_41.set:87	smgs2_40(ger)	14	14	1	1.01
+ger/squads_41.set:92	at_rifles(ger)	70	91	2	3.01
+ger/squads_41.set:97	mg2(ger)	54	54	2	2.32
+ger/squads_41.set:102	stormtrooper6_39(ger)	70	70	3.75	4.99
+ger/squads_41.set:104	fallschirm_mg_39(ger)	79	79	5.25	7.34
+ger/squads_41.set:109	flamers(ger)	54	54	2	2.48
+ger/squads_41.set:112	snipers(ger)	79	79	5	2.77
+ger/squads_41.set:115	officers(ger)	0	0	-20	-10
+ger/squads_41.set:118	snipers_d(ger)	79	79	5	2.77
+ger/squads_42.set:29	grenadiers_42(ger)	164	164	10.5	11.46
+ger/squads_42.set:32	fusiliers_42(ger)	166	166	12.5	15.07
+ger/squads_42.set:35	jagers_42(ger)	182	182	13.75	17.05
+ger/squads_42.set:40	stormtroopers_42(ger)	221	221	12.5	16.98
+ger/squads_42.set:45	gebirgsjager_42(ger)	220	220	19.25	28.41
+ger/squads_42.set:48	elites_42(ger)	374	374	19.25	30.28
+ger/squads_42.set:51	elites_42_drop(ger)	449	449	19.25	30.28
+ger/squads_42.set:60	ap_miners(ger)	100	100	4	0.16
+ger/squads_42.set:63	at_miners(ger)	150	150	4	0.16
+ger/squads_42.set:66	sappers(ger)	50	50	2	2.02
+ger/squads_42.set:84	riflemans2(ger)	11	11	1	1.01
+ger/squads_42.set:87	grenadier_sa_41(ger)	15	15	1	1.13
+ger/squads_42.set:90	smgs2_40(ger)	14	14	1	1.01
+ger/squads_42.set:92	grenadier_stg_42(ger)	21	21	1	1.6
+ger/squads_42.set:97	at_rifles(ger)	70	91	2	3.01
+ger/squads_42.set:102	mg2(ger)	54	54	2	2.32
+ger/squads_42.set:105	mgs2(ger)	64	64	2	2.41
+ger/squads_42.set:110	elite3_42(ger)	66	66	5.25	9
+ger/squads_42.set:115	stormtrooper6_39(ger)	70	70	3.75	4.99
+ger/squads_42.set:117	stormtrooper6(ger)	80	80	3.75	5.1
+ger/squads_42.set:119	fallschirm_mg_39(ger)	79	79	5.25	7.34
+ger/squads_42.set:121	fallschirm_mg(ger)	89	89	5.25	7.51
+ger/squads_42.set:126	flamers(ger)	54	54	2	2.48
+ger/squads_42.set:129	snipers(ger)	79	79	5	2.77
+ger/squads_42.set:131	sniper3(ger)	79	79	5	2.77
+ger/squads_42.set:134	officers(ger)	0	0	-20	-10
+ger/squads_42.set:137	snipers_d(ger)	79	79	5	2.77
+ger/squads_43.set:29	grenadiers_43(ger)	164	164	10.5	11.46
+ger/squads_43.set:32	fusiliers_43(ger)	170	170	12.5	15.16
+ger/squads_43.set:35	jagers_43(ger)	190	190	13.75	17.15
+ger/squads_43.set:40	stormtroopers_43(ger)	221	221	12.5	16.98
+ger/squads_43.set:45	grenadiers_elite_43(ger)	307	307	17.5	32.2
+ger/squads_43.set:50	gebirgsjager_43(ger)	231	231	19.25	28.25
+ger/squads_43.set:53	elites_43(ger)	401	401	19.25	31.67
+ger/squads_43.set:56	elites_43_drop(ger)	481	481	19.25	31.67
+ger/squads_43.set:65	ap_miners(ger)	100	100	4	0.16
+ger/squads_43.set:68	at_miners(ger)	150	150	4	0.16
+ger/squads_43.set:71	sappers(ger)	50	50	2	2.02
+ger/squads_43.set:89	riflemans2(ger)	11	11	1	1.01
+ger/squads_43.set:92	grenadier_sa(ger)	15	15	1	1.13
+ger/squads_43.set:95	smgs2_40(ger)	14	14	1	1.01
+ger/squads_43.set:97	grenadier_stg_43(ger)	21	21	1	1.6
+ger/squads_43.set:102	at_rifles(ger)	70	91	2	3.01
+ger/squads_43.set:105	bazookers(ger)	63	92	2	3.01
+ger/squads_43.set:108	stormtrooper5(ger)	72	104	2.5	4.05
+ger/squads_43.set:113	mg2(ger)	54	54	2	2.32
+ger/squads_43.set:116	mgs2(ger)	64	64	2	2.41
+ger/squads_43.set:121	elite3(ger)	67	67	5.25	9.06
+ger/squads_43.set:126	stormtrooper6_39(ger)	70	70	3.75	4.99
+ger/squads_43.set:128	stormtrooper6(ger)	80	80	3.75	5.1
+ger/squads_43.set:130	gd_pzgren_mg(ger)	92	92	5.25	8.22
+ger/squads_43.set:132	fallschirm_mg_39(ger)	79	79	5.25	7.34
+ger/squads_43.set:134	fallschirm_mg(ger)	89	89	5.25	7.51
+ger/squads_43.set:139	flamers(ger)	54	54	2	2.48
+ger/squads_43.set:142	snipers(ger)	79	79	5	2.77
+ger/squads_43.set:144	sniper3(ger)	79	79	5	2.77
+ger/squads_43.set:147	officers(ger)	0	0	-20	-10
+ger/squads_43.set:150	snipers_d(ger)	79	79	5	2.77
+ger/squads_44.set:24	home_guards(ger)	78	78	2.3	4
+ger/squads_44.set:29	volksgrens(ger)	103	103	3.18	4.23
+ger/squads_44.set:32	volksgrens_sturm(ger)	114	114	5.68	6.37
+ger/squads_44.set:35	volksgrens_heavy(ger)	154	154	5.93	6.61
+ger/squads_44.set:40	sturmgrens_44(ger)	155	155	13.46	13.95
+ger/squads_44.set:43	sturmgrens_44_mech(ger)	205	205	13.46	13.95
+ger/squads_44.set:48	grenadiers_44(ger)	163	163	10.16	10.45
+ger/squads_44.set:51	fusiliers_44(ger)	181	181	15.18	15.08
+ger/squads_44.set:54	jagers_44(ger)	204	204	17.03	17.76
+ger/squads_44.set:59	pzgren_pios(ger)	273	273	13.42	12.09
+ger/squads_44.set:62	stormtroopers_44(ger)	225	225	16.38	15.14
+ger/squads_44.set:65	pzgren_mech(ger)	275	275	16.38	15.14
+ger/squads_44.set:70	grenadiers_elite(ger)	328	328	30.26	31.69
+ger/squads_44.set:75	gebirgsjager_44(ger)	251	251	28.17	28.19
+ger/squads_44.set:78	elites_44(ger)	371	371	28.14	28.34
+ger/squads_44.set:81	elites_44_drop(ger)	446	446	28.14	28.34
+ger/squads_44.set:86	ap_miners(ger)	100	100	2	0.16
+ger/squads_44.set:89	at_miners(ger)	150	150	2	0.16
+ger/squads_44.set:92	sappers(ger)	70	70	1	2.02
+ger/squads_44.set:97	vehic_supporter(ger)	25	25	2	0.4
+ger/squads_44.set:100	tankmans(ger)	70	70	5	2.5
+ger/squads_44.set:103	elite_tankmans(ger)	100	100	1	0.5
+ger/squads_44.set:110	riflemans2(ger)	11	11	0.97	1.01
+ger/squads_44.set:113	grenadier_sa(ger)	16	16	1.09	1.13
+ger/squads_44.set:116	smgs2_40(ger)	14	14	1.44	1.01
+ger/squads_44.set:119	grenadier_stg(ger)	22	22	1.56	1.6
+ger/squads_44.set:122	at_rifles(ger)	68	88	1.94	2.15
+ger/squads_44.set:125	bazookers(ger)	63	92	2.78	3.01
+ger/squads_44.set:128	bazooker3(ger)	28	28	1.94	2.12
+ger/squads_44.set:131	stormtrooper5(ger)	72	104	2.53	4.05
+ger/squads_44.set:136	mg2(ger)	54	54	2.78	2.32
+ger/squads_44.set:139	mgs2(ger)	64	64	2.78	2.41
+ger/squads_44.set:144	elite3(ger)	67	67	7.79	9.06
+ger/squads_44.set:149	stormtrooper6_39(ger)	68	68	5.42	3.43
+ger/squads_44.set:153	stormtrooper6(ger)	78	78	5.42	3.62
+ger/squads_44.set:156	gd_pzgren_mg(ger)	92	92	9.24	8.22
+ger/squads_44.set:159	fallschirm_mg_39(ger)	79	79	7.79	7.34
+ger/squads_44.set:161	fallschirm_mg(ger)	89	89	7.79	7.51
+ger/squads_44.set:166	flamers(ger)	54	54	1.97	2.48
+ger/squads_44.set:169	snipers(ger)	79	79	3.34	2.77
+ger/squads_44.set:171	sniper3(ger)	79	79	3.34	2.77
+ger/squads_44.set:179	snipers_d(ger)	79	79	3.34	2.77
+ger/squads_44.set:182	radioman_mortar(ger)	250	250	0.5	5
+ger/vehicles_40.set:37	light_mortar_ger	150	150	2.2	3.16
+ger/vehicles_41.set:37	light_mortar_ger	150	150	2.2	3.16
+ger/vehicles_42.set:43	light_mortar_ger	150	150	2.2	3.16
+ger/vehicles_43.set:48	light_mortar_ger	150	150	2.2	3.16
+ger/vehicles_44.set:74	light_mortar_ger	110	110	2.2	3.16
+ger/vehicles_44.set:172	volksgrenadier_sturm_platoon_hero(ger)			17.53	21.09
+ger/vehicles_44.set:184	sturmkampfgruppe_hero(ger)			24.16	22.88
+ger/vehicles_45.set:57	light_mortar_ger	150	150	2.2	3.16
+ger2/squads.set:11	home_guards(ger2)	62	62	2.81	2.99
+ger2/squads.set:14	home_guards2(ger2)	132	132	5.92	6.27
+ger2/squads.set:18	smgs(ger2)	184	184	14.77	15.78
+ger2/squads.set:21	riflemans(ger2)	192	192	14.45	15.33
+ger2/squads.set:26	elites(ger2)	181	181	23.7	23.45
+ger2/squads.set:29	stormtroopers(ger2)	234	234	21.34	33.09
+ger2/squads.set:32	elites_para(ger2)	386	386	45.54	47.27
+ger2/squads.set:36	storm_mech_ost(ger2)	141	141	15.42	12.76
+ger2/squads.set:44	ap_miners(ger2)	150	150	4	0.16
+ger2/squads.set:47	at_miners(ger2)	200	200	4	0.16
+ger2/squads.set:50	sappers(ger2)	105	105	2	2.02
+ger2/squads.set:57	riflemans2(ger2)	13	13	1.34	1.59
+ger2/squads.set:60	smgs2(ger2)	17	17	1.44	1.48
+ger2/squads.set:63	tankmans(ger2)	125	125	5	0
+ger2/squads.set:66	at_rifles(ger2)	68	88	2.88	2.15
+ger2/squads.set:68	at_rifles2(ger2)	68	88	2.88	2.15
+ger2/squads.set:71	bazookers(ger2)	28	28	3.22	2.12
+ger2/squads.set:73	bazooker3(ger2)	63	92	2.78	3.01
+ger2/squads.set:76	mgs2(ger2)	82	82	4.91	5.42
+ger2/squads.set:81	stormtroopers2(ger2)	48	48	3.73	6.06
+ger2/squads.set:84	stormtroopers3(ger2)	84	84	7.39	8.91
+ger2/squads.set:87	flamers(ger2)	54	54	1.64	2.48
+ger2/squads.set:90	snipers(ger2)	83	83	2.05	3.34
+ger2/vehicles_all.set:62	5_cm_granatwerfer_36_ger2	110	110	2.2	3.16
+ger2/vehicles_all.set:134	panzerschreck_squad_hero(ger2)			5.56	6.02
+ger2/vehicles_all.set:138	strafbataillon_hero(ger2)			13.2	12.24
+ger2/vehicles_all.set:146	stosstrupp_hero(ger2)			30.92	41.02
+ger2/vehicles_all.set:159	schweres_wurfgerat_41_hero(ger2)			0	1.6
+ger_ss/squads_40.set:26	snipers(ger_ss)	79	79	5	2.77
+ger_ss/squads_40.set:29	officers(ger_ss)	0	0	-20	-10
+ger_ss/squads_41.set:25	ssvts_41(ger_ss)	97	97	5	4.86
+ger_ss/squads_41.set:27	ssvts_44(ger_ss)	90	90	4.5	4.42
+ger_ss/squads_41.set:32	grenadiers_41(ger_ss)	152	152	12.5	14.74
+ger_ss/squads_41.set:37	pzgrens_41(ger_ss)	190	190	12.5	14.86
+ger_ss/squads_41.set:42	tk_pzgrens_41(ger_ss)	268	268	16.5	24.37
+ger_ss/squads_41.set:47	lssah_pzgrens_41(ger_ss)	301	301	19.25	34.78
+ger_ss/squads_41.set:52	ap_miners(ger_ss)	100	100	4	0.16
+ger_ss/squads_41.set:55	at_miners(ger_ss)	150	150	4	0.16
+ger_ss/squads_41.set:58	sappers(ger_ss)	50	50	2	2.02
+ger_ss/squads_41.set:63	vehic_supporter(ger_ss)	50	50	1	0
+ger_ss/squads_41.set:76	riflemans2(ger_ss)	12	12	1.25	1.38
+ger_ss/squads_41.set:79	grenadier_sa_41(ger_ss)	17	17	1.25	1.58
+ger_ss/squads_41.set:82	smgs2_40(ger_ss)	16	16	1.25	1.48
+ger_ss/squads_41.set:87	at_rifles(ger_ss)	70	91	2	3.01
+ger_ss/squads_41.set:92	mg2(ger_ss)	59	59	2.5	2.87
+ger_ss/squads_41.set:97	tk_pzgren_mg_39(ger_ss)	75	75	4.5	5.93
+ger_ss/squads_41.set:99	lssah_pzgren_mg_39(ger_ss)	82	82	5.25	8.01
+ger_ss/squads_41.set:104	flamers(ger_ss)	54	54	2	2.48
+ger_ss/squads_41.set:107	snipers(ger_ss)	79	79	5	2.77
+ger_ss/squads_41.set:110	officers(ger_ss)	0	0	-20	-10
+ger_ss/squads_42.set:25	ssvts_41(ger_ss)	97	97	5	4.86
+ger_ss/squads_42.set:30	grenadiers_42(ger_ss)	177	177	12.5	14.71
+ger_ss/squads_42.set:33	gebirgs_42(ger_ss)	153	153	13.75	16.37
+ger_ss/squads_42.set:38	pzgrens_42(ger_ss)	215	215	12.5	15.29
+ger_ss/squads_42.set:43	tk_pzgrens_42(ger_ss)	288	288	16.5	24.65
+ger_ss/squads_42.set:48	lssah_pzgrens_42(ger_ss)	321	321	19.25	35.2
+ger_ss/squads_42.set:53	ap_miners(ger_ss)	100	100	4	0.16
+ger_ss/squads_42.set:56	at_miners(ger_ss)	150	150	4	0.16
+ger_ss/squads_42.set:59	sappers(ger_ss)	50	50	2	2.02
+ger_ss/squads_42.set:64	vehic_supporter(ger_ss)	50	50	1	0
+ger_ss/squads_42.set:77	riflemans2(ger_ss)	12	12	1.25	1.38
+ger_ss/squads_42.set:80	grenadier_sa_41(ger_ss)	17	17	1.25	1.58
+ger_ss/squads_42.set:83	smgs2_40(ger_ss)	16	16	1.25	1.48
+ger_ss/squads_42.set:88	at_rifles(ger_ss)	70	91	2	3.01
+ger_ss/squads_42.set:93	mg2(ger_ss)	59	59	2.5	2.87
+ger_ss/squads_42.set:96	mgs2(ger_ss)	69	69	2.5	2.98
+ger_ss/squads_42.set:101	tk_pzgren_mg_39(ger_ss)	75	75	4.5	5.93
+ger_ss/squads_42.set:103	tk_pzgren_mg(ger_ss)	85	85	4.5	6.07
+ger_ss/squads_42.set:105	lssah_pzgren_mg_39(ger_ss)	82	82	5.25	8.01
+ger_ss/squads_42.set:107	lssah_pzgren_mg(ger_ss)	92	92	5.25	8.22
+ger_ss/squads_42.set:112	flamers(ger_ss)	54	54	2	2.48
+ger_ss/squads_42.set:115	snipers(ger_ss)	79	79	5	2.77
+ger_ss/squads_42.set:117	sniper3(ger_ss)	79	79	5	2.77
+ger_ss/squads_42.set:120	officers(ger_ss)	0	0	-20	-10
+ger_ss/squads_43.set:25	ssvts_41(ger_ss)	97	97	5	4.86
+ger_ss/squads_43.set:30	grenadiers_43(ger_ss)	186	186	12.5	15.11
+ger_ss/squads_43.set:33	gebirgs_43(ger_ss)	166	166	13.75	16.76
+ger_ss/squads_43.set:38	pzgrens_43(ger_ss)	215	215	12.5	15.29
+ger_ss/squads_43.set:43	tk_pzgrens_43(ger_ss)	288	288	16.5	24.65
+ger_ss/squads_43.set:48	lssah_pzgrens_43(ger_ss)	367	367	19.25	35.22
+ger_ss/squads_43.set:53	ap_miners(ger_ss)	100	100	4	0.16
+ger_ss/squads_43.set:56	at_miners(ger_ss)	150	150	4	0.16
+ger_ss/squads_43.set:59	sappers(ger_ss)	50	50	2	2.02
+ger_ss/squads_43.set:64	vehic_supporter(ger_ss)	50	50	1	0
+ger_ss/squads_43.set:77	riflemans2(ger_ss)	12	12	1.25	1.38
+ger_ss/squads_43.set:80	grenadier_sa(ger_ss)	17	17	1.25	1.58
+ger_ss/squads_43.set:83	smgs2_40(ger_ss)	16	16	1.25	1.48
+ger_ss/squads_43.set:88	at_rifles(ger_ss)	70	91	2	3.01
+ger_ss/squads_43.set:91	bazookers(ger_ss)	68	98	2	4.12
+ger_ss/squads_43.set:96	mg2(ger_ss)	59	59	2.5	2.87
+ger_ss/squads_43.set:99	mgs2(ger_ss)	69	69	2.5	2.98
+ger_ss/squads_43.set:104	tk_pzgren_mg_39(ger_ss)	75	75	4.5	5.93
+ger_ss/squads_43.set:106	tk_pzgren_mg(ger_ss)	85	85	4.5	6.07
+ger_ss/squads_43.set:108	lssah_pzgren_mg_39(ger_ss)	82	82	5.25	8.01
+ger_ss/squads_43.set:110	lssah_pzgren_mg(ger_ss)	92	92	5.25	8.22
+ger_ss/squads_43.set:115	flamers(ger_ss)	54	54	2	2.48
+ger_ss/squads_43.set:118	snipers(ger_ss)	79	79	5	2.77
+ger_ss/squads_43.set:120	sniper3(ger_ss)	79	79	5	2.77
+ger_ss/squads_43.set:123	officers(ger_ss)	0	0	-20	-10
+ger_ss/squads_44.set:24	ssvts_44(ger_ss)	89	89	2.65	4.42
+ger_ss/squads_44.set:27	kosaken_44(ger_ss)	93	93	2.55	4.46
+ger_ss/squads_44.set:32	grenadiers_44(ger_ss)	189	189	14	14.44
+ger_ss/squads_44.set:35	sturmgrens(ger_ss)	204	204	17.84	18.19
+ger_ss/squads_44.set:38	sturmgrens_heavy(ger_ss)	285	285	17.59	17.45
+ger_ss/squads_44.set:41	gebirgs_44(ger_ss)	133	133	12.87	13.02
+ger_ss/squads_44.set:44	gebirgs_cqc_44(ger_ss)	165	165	13.07	14.26
+ger_ss/squads_44.set:47	sturmpios(ger_ss)	253	253	13.35	13.44
+ger_ss/squads_44.set:52	pzgrens_44(ger_ss)	225	225	15.66	15.07
+ger_ss/squads_44.set:55	pzgren_mech(ger_ss)	275	275	16.66	15.07
+ger_ss/squads_44.set:60	tk_pzgrens_44(ger_ss)	325	325	27.74	30
+ger_ss/squads_44.set:65	lssah_pzgrens_44(ger_ss)	395	395	33.85	36.56
+ger_ss/squads_44.set:68	lssah_mech(ger_ss)	445	445	34.35	36.56
+ger_ss/squads_44.set:73	elites_44(ger_ss)	262	262	18.85	26.11
+ger_ss/squads_44.set:75	elites_44_drop(ger_ss)	315	315	18.85	26.11
+ger_ss/squads_44.set:80	ap_miners(ger_ss)	100	100	2	0.16
+ger_ss/squads_44.set:83	at_miners(ger_ss)	150	150	2	0.16
+ger_ss/squads_44.set:86	sappers(ger_ss)	70	70	1	2.02
+ger_ss/squads_44.set:91	vehic_supporter(ger_ss)	25	25	2	0
+ger_ss/squads_44.set:94	tankmans(ger_ss)	80	80	5	0
+ger_ss/squads_44.set:97	elite_tankmans(ger_ss)	100	100	1	0
+ger_ss/squads_44.set:104	riflemans2(ger_ss)	12	12	1.34	1.38
+ger_ss/squads_44.set:107	grenadier_sa(ger_ss)	17	17	1.54	1.58
+ger_ss/squads_44.set:110	smgs2_40(ger_ss)	16	16	1.44	1.48
+ger_ss/squads_44.set:113	grenadier_stg(ger_ss)	24	24	2.05	2.09
+ger_ss/squads_44.set:116	at_rifles(ger_ss)	68	88	2.88	2.15
+ger_ss/squads_44.set:119	bazookers(ger_ss)	68	98	2.78	4.12
+ger_ss/squads_44.set:122	bazooker3(ger_ss)	31	31	3.22	2.86
+ger_ss/squads_44.set:127	mg2(ger_ss)	59	59	3.68	2.87
+ger_ss/squads_44.set:130	mgs2(ger_ss)	69	69	3.68	2.98
+ger_ss/squads_44.set:135	tk_pzgren_mg_39(ger_ss)	75	75	7.37	5.93
+ger_ss/squads_44.set:138	tk_pzgren_mg(ger_ss)	87	87	7.37	6.67
+ger_ss/squads_44.set:141	lssah_pzgren_mg_39(ger_ss)	82	82	9.24	8.01
+ger_ss/squads_44.set:144	lssah_pzgren_mg(ger_ss)	92	92	9.24	8.22
+ger_ss/squads_44.set:149	flamers(ger_ss)	54	54	1.64	2.48
+ger_ss/squads_44.set:152	snipers(ger_ss)	79	79	3.34	2.77
+ger_ss/squads_44.set:154	sniper3(ger_ss)	79	79	3.34	2.77
+ger_ss/vehicles_41.set:13	r12_34_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:14	kubel_mgun_34_ss(ger_ss)			1.5	0
+ger_ss/vehicles_41.set:15	np_sdkfz250_1_ss(ger_ss)			2	0
+ger_ss/vehicles_41.set:16	np_sdkfz251_1_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:17	np_sdkfz8_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:19	blitz3_6_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:20	blitz3_6art_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:21	blitz3_6eng_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:23	ammo_box_ger_inf_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:24	ammo_box_ger_art_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:25	ammo_box_ger_special_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:31	zb53_stan			1	0
+ger_ss/vehicles_41.set:32	mg34_lafette_ss			1	0
+ger_ss/vehicles_41.set:33	2cm_flak38_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:34	2cm_flakvierling38_ss(ger_ss)			2	0
+ger_ss/vehicles_41.set:35	37mm_flak_36_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:38	5_cm_granatwerfer_36_ss(ger_ss)	150	150	2.2	3.16
+ger_ss/vehicles_41.set:39	sgrw_34_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:41	pak36_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:42	pak38_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:44	how_aa(ger_ss)			1	0
+ger_ss/vehicles_41.set:46	75mm_leig18_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:47	15_cm_sig33_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:49	np_sdkfz8_flak_ss(ger_ss)			1.5	0
+ger_ss/vehicles_41.set:53	flak18a_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:55	how_b(ger_ss)			1	0
+ger_ss/vehicles_41.set:56	how_a(ger_ss)			1	0
+ger_ss/vehicles_41.set:57	morser18(ger_ss)			1	0
+ger_ss/vehicles_41.set:59	np_sdkfz250_7_ss(ger_ss)			2	0
+ger_ss/vehicles_41.set:60	nebelwerfer41_ss(ger_ss)			1	0
+ger_ss/vehicles_41.set:61	np_sdkfz251_1w_ss(ger_ss)			1.5	0
+ger_ss/vehicles_41.set:65	np_sdkfz250_10_ss(ger_ss)			2	0
+ger_ss/vehicles_41.set:66	np_sdkfz251_10_ss(ger_ss)			2	0
+ger_ss/vehicles_41.set:67	np_sdkfz250_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_41.set:68	np_sdkfz251_17_ss(ger_ss)			1.5	0
+ger_ss/vehicles_41.set:69	np_sdkfz251_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_42.set:13	r12_34_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:14	r12_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:15	kubel_mgun_34_ss(ger_ss)			1.5	0
+ger_ss/vehicles_42.set:16	kubel_mgun_ss(ger_ss)			1.5	0
+ger_ss/vehicles_42.set:17	schwimmwagen_ss(ger_ss)			1.5	0
+ger_ss/vehicles_42.set:18	np_sdkfz250_1_ss(ger_ss)			2	0
+ger_ss/vehicles_42.set:19	np_sdkfz251_1_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:20	sdkfz251_1_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:21	np_sdkfz8_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:23	blitz3_6_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:24	blitz3_6art_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:25	blitz3_6eng_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:27	ammo_box_ger_inf_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:28	ammo_box_ger_art_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:29	ammo_box_ger_special_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:35	zb53_stan			1	0
+ger_ss/vehicles_42.set:36	mg34_lafette_ss			1	0
+ger_ss/vehicles_42.set:37	mg42_lafette_ss			1	0
+ger_ss/vehicles_42.set:38	2cm_flak38_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:39	2cm_flakvierling38_ss(ger_ss)			2	0
+ger_ss/vehicles_42.set:40	37mm_flak_36_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:43	5_cm_granatwerfer_36_ss(ger_ss)	150	150	2.2	3.16
+ger_ss/vehicles_42.set:44	sgrw_34_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:45	sgrw_42_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:47	pak36_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:48	pak38_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:49	np_pak40_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:51	how_aa(ger_ss)			1	0
+ger_ss/vehicles_42.set:53	75mm_leig18_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:54	15_cm_sig33_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:56	np_sdkfz8_flak_ss(ger_ss)			1.5	0
+ger_ss/vehicles_42.set:60	flak18a_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:62	how_b(ger_ss)			1	0
+ger_ss/vehicles_42.set:63	how_a(ger_ss)			1	0
+ger_ss/vehicles_42.set:64	morser18(ger_ss)			1	0
+ger_ss/vehicles_42.set:66	np_sdkfz250_7_ss(ger_ss)			2	0
+ger_ss/vehicles_42.set:67	nebelwerfer41_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:68	nebelwerfer42_ss(ger_ss)			1	0
+ger_ss/vehicles_42.set:69	np_sdkfz251_1w_ss(ger_ss)			1.5	0
+ger_ss/vehicles_42.set:73	np_sdkfz250_10_ss(ger_ss)			2	0
+ger_ss/vehicles_42.set:74	np_sdkfz251_10_ss(ger_ss)			2	0
+ger_ss/vehicles_42.set:75	np_sdkfz250_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_42.set:76	np_sdkfz251_17_ss(ger_ss)			1.5	0
+ger_ss/vehicles_42.set:77	np_sdkfz251_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_43.set:18	r12_34_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:19	r12_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:20	kubel_mgun_34_ss(ger_ss)			1.5	0
+ger_ss/vehicles_43.set:21	kubel_mgun_ss(ger_ss)			1.5	0
+ger_ss/vehicles_43.set:22	schwimmwagen_ss(ger_ss)			1.5	0
+ger_ss/vehicles_43.set:23	np_sdkfz250_1_ss(ger_ss)			2	0
+ger_ss/vehicles_43.set:24	np_sdkfz251_1_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:25	sdkfz251_1_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:26	np_sdkfz8_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:28	blitz3_6_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:29	blitz3_6art_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:30	blitz3_6eng_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:32	ammo_box_ger_inf_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:33	ammo_box_ger_art_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:34	ammo_box_ger_special_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:40	zb53_stan			1	0
+ger_ss/vehicles_43.set:41	mg34_lafette_ss			1	0
+ger_ss/vehicles_43.set:42	mg42_lafette_ss			1	0
+ger_ss/vehicles_43.set:43	2cm_flak38_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:44	2cm_flakvierling38_ss(ger_ss)			2	0
+ger_ss/vehicles_43.set:45	37mm_flak_36_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:48	5_cm_granatwerfer_36_ss(ger_ss)	150	150	2.2	3.16
+ger_ss/vehicles_43.set:49	sgrw_34_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:50	sgrw_42_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:52	pak38_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:53	np_pak40_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:55	pak43_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:57	how_aa(ger_ss)			1	0
+ger_ss/vehicles_43.set:59	75mm_leig18_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:60	15_cm_sig33_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:65	np_sdkfz8_flak_ss(ger_ss)			1.5	0
+ger_ss/vehicles_43.set:69	flak18a_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:71	how_b(ger_ss)			1	0
+ger_ss/vehicles_43.set:72	how_a(ger_ss)			1	0
+ger_ss/vehicles_43.set:73	morser18(ger_ss)			1	0
+ger_ss/vehicles_43.set:75	nebelwerfer41_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:76	nebelwerfer42_ss(ger_ss)			1	0
+ger_ss/vehicles_43.set:77	np_sdkfz251_1w_ss(ger_ss)			1.5	0
+ger_ss/vehicles_43.set:79	np_sdkfz250_7_ss(ger_ss)			2	0
+ger_ss/vehicles_43.set:85	np_sdkfz250_10_ss(ger_ss)			2	0
+ger_ss/vehicles_43.set:86	np_sdkfz251_10_ss(ger_ss)			2	0
+ger_ss/vehicles_43.set:87	np_sdkfz250_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_43.set:88	np_sdkfz251_17_ss(ger_ss)			1.5	0
+ger_ss/vehicles_43.set:89	np_sdkfz251_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_44.set:12	schwimmwagen_ss(ger_ss)			1.5	0
+ger_ss/vehicles_44.set:13	kubel_mgun_ss(ger_ss)			1.5	0
+ger_ss/vehicles_44.set:14	np_sdkfz250_1_ss(ger_ss)			2	0
+ger_ss/vehicles_44.set:15	sdkfz251_1_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:17	np_sdkfz8_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:19	blitz3_6_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:20	blitz3_6art_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:21	blitz3_6eng_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:23	ammo_box_ger_inf_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:24	ammo_box_ger_art_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:25	ammo_box_ger_special_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:31	zb53_stan_seq(ger_ss)			1	0
+ger_ss/vehicles_44.set:32	zb53_stan_seqx2(ger_ss)			2	0
+ger_ss/vehicles_44.set:34	mg42_lafette_ss			1	0
+ger_ss/vehicles_44.set:35	mg42_lafette_ssx2(ger_ss)			2	0
+ger_ss/vehicles_44.set:37	2cm_flak38_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:38	2cm_flakvierling38_ss(ger_ss)			2	0
+ger_ss/vehicles_44.set:39	2cm_flakvierling38_towed_ss			2	0
+ger_ss/vehicles_44.set:40	37mm_flak_36_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:41	37mm_flak_36_towed_ss			2	0
+ger_ss/vehicles_44.set:43	pak38_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:45	np_pak40_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:46	np_pak40_ssx2(ger_ss)			2	0
+ger_ss/vehicles_44.set:47	np_pak40_towed_ss			2	0
+ger_ss/vehicles_44.set:49	pak44_towed_ss			2	0
+ger_ss/vehicles_44.set:51	flak36a_towed_ss			2	0
+ger_ss/vehicles_44.set:53	75mm_leig18_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:55	15_cm_sig33_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:56	15_cm_sig33_towed_ss			2	0
+ger_ss/vehicles_44.set:64	5_cm_granatwerfer_36_ss(ger_ss)	110	110	2.2	3.16
+ger_ss/vehicles_44.set:65	sgrw_34_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:66	sgrw_42_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:68	np_sdkfz250_7_ss(ger_ss)			2	0
+ger_ss/vehicles_44.set:70	flak18a_towed_ss			2	0
+ger_ss/vehicles_44.set:72	lefh18_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:73	lefh18_towed_ss			2	0
+ger_ss/vehicles_44.set:75	sfh18_towed_ss			2	0
+ger_ss/vehicles_44.set:77	morser18_ss			2	0
+ger_ss/vehicles_44.set:86	nebelwerfer41_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:87	nebelwerfer41_towed_ss			2	0
+ger_ss/vehicles_44.set:91	nebelwerfer42_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:92	nebelwerfer42_towed_ss			2	0
+ger_ss/vehicles_44.set:95	zgkw303f_ss(ger_ss)			1	0
+ger_ss/vehicles_44.set:99	np_sdkfz251_1w_ss(ger_ss)			1.5	0
+ger_ss/vehicles_44.set:104	np_sdkfz251_10_ss(ger_ss)			2	0
+ger_ss/vehicles_44.set:105	np_sdkfz250_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_44.set:106	np_sdkfz251_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_44.set:169	veteran_sniper_hero(ger_ss)			4.55	3.34
+ger_ss/vehicles_44.set:172	ss_grenadiers_with_grosse_panzergranate_61_hero(ger_ss)			13.23	14.1
+ger_ss/vehicles_44.set:174	sdkfz_251_16_flammpanzerwagen_hero(ger_ss)			0	2
+ger_ss/vehicles_44.set:175	mechanized_20mm_flak_38_hero(ger_ss)			0	1.6
+ger_ss/vehicles_44.set:178	mechanized_veteran_panzergrenadiers_das_reich_hero(ger_ss)			11	30
+ger_ss/vehicles_44.set:180	dual_lefh_18_howitzers_w_sdkfz_8s_hero(ger_ss)			0	3.2
+ger_ss/vehicles_44.set:184	mechanized_75mm_pak_40_platoon_hero(ger_ss)			0	4.8
+ger_ss/vehicles_44.set:188	17cm_kanone_counter_battery_gun_sdkfz_8_hero(ger_ss)			0	1.6
+ger_ss/vehicles_44.set:190	sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_hero(ger_ss)			0	1.2
+ger_ss/vehicles_45.set:18	r12_34_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:19	r12_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:20	kubel_mgun_34_ss(ger_ss)			1.5	0
+ger_ss/vehicles_45.set:21	kubel_mgun_ss(ger_ss)			1.5	0
+ger_ss/vehicles_45.set:22	schwimmwagen_ss(ger_ss)			1.5	0
+ger_ss/vehicles_45.set:23	np_sdkfz250_1_ss(ger_ss)			2	0
+ger_ss/vehicles_45.set:24	np_sdkfz251_1_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:25	sdkfz251_1_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:27	np_sdkfz8_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:29	blitz3_6_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:30	blitz3_6art_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:31	blitz3_6eng_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:33	ammo_box_ger_inf_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:34	ammo_box_ger_art_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:35	ammo_box_ger_special_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:41	zb53_stan			1	0
+ger_ss/vehicles_45.set:42	mg34_lafette_ss			1	0
+ger_ss/vehicles_45.set:43	mg42_lafette_ss			1	0
+ger_ss/vehicles_45.set:44	2cm_flak38_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:45	2cm_flakvierling38_ss(ger_ss)			2	0
+ger_ss/vehicles_45.set:46	37mm_flak_36_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:49	5_cm_granatwerfer_36_ss(ger_ss)	150	150	2.2	3.16
+ger_ss/vehicles_45.set:50	sgrw_34_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:51	sgrw_42_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:53	pak38_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:54	np_pak40_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:56	pak43_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:57	pak44_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:59	how_aa(ger_ss)			1	0
+ger_ss/vehicles_45.set:61	75mm_leig18_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:62	15_cm_sig33_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:69	flak18a_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:71	how_b(ger_ss)			1	0
+ger_ss/vehicles_45.set:72	how_a(ger_ss)			1	0
+ger_ss/vehicles_45.set:73	morser18(ger_ss)			1	0
+ger_ss/vehicles_45.set:75	nebelwerfer41_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:76	nebelwerfer42_ss(ger_ss)			1	0
+ger_ss/vehicles_45.set:77	np_sdkfz251_1w_ss(ger_ss)			1.5	0
+ger_ss/vehicles_45.set:79	np_sdkfz250_7_ss(ger_ss)			2	0
+ger_ss/vehicles_45.set:86	np_sdkfz250_10_ss(ger_ss)			2	0
+ger_ss/vehicles_45.set:87	np_sdkfz251_10_ss(ger_ss)			2	0
+ger_ss/vehicles_45.set:88	np_sdkfz250_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_45.set:89	np_sdkfz251_17_ss(ger_ss)			1.5	0
+ger_ss/vehicles_45.set:90	np_sdkfz251_9_ss(ger_ss)			1.5	0
+ger_ss/vehicles_45.set:138	veteran_sniper_hero(ger_ss)			5	3.34
+ger_ss/vehicles_45.set:140	ss_grenadiers_with_grosse_panzergranate_61_hero(ger_ss)			11.25	14.24
+ger_ss/vehicles_45.set:143	sdkfz_251_16_flammpanzerwagen_hero(ger_ss)			2.5	0
+ger_ss/vehicles_45.set:144	mechanized_20mm_flak_38_hero(ger_ss)			2	0
+ger_ss/vehicles_45.set:147	sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_hero(ger_ss)			1.5	0
+ger_ss/vehicles_45.set:151	mechanized_75mm_pak_40_platoon_hero(ger_ss)			6	0
+ger_ss/vehicles_45.set:152	dual_lefh_18_howitzers_w_sdkfz_8s_hero(ger_ss)			2	0
+jap/squads_42-43.set:12	home_guards_42(jap)	106	106	3.75	6.15
+jap/squads_42-43.set:17	smgs_42(jap)	125	125	7.75	6.47
+jap/squads_42-43.set:22	riflemans_t96_42(jap)	174	174	11.5	10.01
+jap/squads_42-43.set:24	riflemans_t96_42_2(jap)	157	153	11.5	10.01
+jap/squads_42-43.set:26	riflemans_t96_42_3(jap)	157	153	11.5	10.01
+jap/squads_42-43.set:28	riflemans_t96_42_4(jap)	139	143	11.5	10.01
+jap/squads_42-43.set:30	riflemans_t96_42_5(jap)	122	143	11.5	10.01
+jap/squads_42-43.set:33	riflemans_42(jap)	174	174	11.5	10.01
+jap/squads_42-43.set:35	riflemans_42_2(jap)	157	153	11.5	10.01
+jap/squads_42-43.set:37	riflemans_42_3(jap)	157	153	11.5	10.01
+jap/squads_42-43.set:39	riflemans_42_4(jap)	139	143	11.5	10.01
+jap/squads_42-43.set:41	riflemans_42_5(jap)	122	143	11.5	10.01
+jap/squads_42-43.set:46	elites_ig_42(jap)	246	244	18.75	22.28
+jap/squads_42-43.set:51	elites_42_takasago(jap)	249	249	22.5	31.38
+jap/squads_42-43.set:54	elites_42(jap)	265	265	26.25	38.78
+jap/squads_42-43.set:56	elites_42_drop(jap)	318	318	26.25	38.78
+jap/squads_42-43.set:61	stormtroopers_42(jap)	295	295	26.25	38.44
+jap/squads_42-43.set:70	ap_miners(jap)	100	100	4	0
+jap/squads_42-43.set:73	at_miners(jap)	150	150	4	0
+jap/squads_42-43.set:76	sappers(jap)	50	50	2	0.8
+jap/squads_42-43.set:91	riflemans2b(jap)	10	10	0.75	0.61
+jap/squads_42-43.set:93	riflemans2(jap)	10	10	0.75	0.61
+jap/squads_42-43.set:96	smgs2(jap)	13	13	0.75	0.6
+jap/squads_42-43.set:98	smg3(jap)	11	11	0.5	0.43
+jap/squads_42-43.set:103	type89mortarinf(jap)	46	46	0.75	0.58
+jap/squads_42-43.set:105	kamikaze(jap)	18	18	2	2.9
+jap/squads_42-43.set:110	at_rifles(jap)	42	47	2	0.82
+jap/squads_42-43.set:115	mg3(jap)	35	35	0.75	1.11
+jap/squads_42-43.set:117	mg2(jap)	35	35	0.75	1.11
+jap/squads_42-43.set:119	mgs2(jap)	35	35	0.75	1.11
+jap/squads_42-43.set:124	elite_ig2(jap)	71	71	5	6.21
+jap/squads_42-43.set:127	elite3(jap)	79	79	6	8.7
+jap/squads_42-43.set:132	stormtrooper6(jap)	85	85	7	10.7
+jap/squads_42-43.set:137	flamers(jap)	48	48	2	1.86
+jap/squads_42-43.set:140	snipers2(jap)	60	60	5	2.05
+jap/squads_42-43.set:142	snipers(jap)	60	60	5	2.05
+jap/squads_42-43.set:145	officers(jap)	0	0	-20	-10
+jap/squads_42-43.set:149	snipers_d(jap)	60	60	5	2.05
+jap/squads_44-45.set:11	home_guards(jap)	106	106	3.4	6.15
+jap/squads_44-45.set:19	smgs(jap)	159	159	8.78	9.53
+jap/squads_44-45.set:24	riflemans_t96(jap)	179	179	9.54	9.82
+jap/squads_44-45.set:26	riflemans_t96_2(jap)	161	158	9.54	9.82
+jap/squads_44-45.set:28	riflemans_t96_3(jap)	161	158	9.54	9.82
+jap/squads_44-45.set:30	riflemans_t96_4(jap)	143	147	9.54	9.82
+jap/squads_44-45.set:32	riflemans_t96_5(jap)	125	147	9.54	9.82
+jap/squads_44-45.set:37	riflemans(jap)	179	179	9.54	9.82
+jap/squads_44-45.set:39	riflemans_2(jap)	161	158	9.54	9.82
+jap/squads_44-45.set:41	riflemans_3(jap)	161	158	9.54	9.82
+jap/squads_44-45.set:43	riflemans_4(jap)	143	147	9.54	9.82
+jap/squads_44-45.set:45	riflemans_5(jap)	125	147	9.54	9.82
+jap/squads_44-45.set:48	type89_section(jap)	203	203	8.5	6.83
+jap/squads_44-45.set:55	elites_ig(jap)	246	244	21.72	22.28
+jap/squads_44-45.set:60	elites_takasago(jap)	249	249	28.61	31.38
+jap/squads_44-45.set:63	elites(jap)	285	268	27.04	35.29
+jap/squads_44-45.set:66	elites_drop(jap)	343	323	27.04	35.24
+jap/squads_44-45.set:73	stormtroopers(jap)	267	267	23.28	27.59
+jap/squads_44-45.set:78	ap_miners(jap)	100	100	3	0
+jap/squads_44-45.set:81	at_miners(jap)	150	150	3	0
+jap/squads_44-45.set:84	sappers(jap)	70	70	1	0.8
+jap/squads_44-45.set:89	vehic_supporter(jap)	25	25	2	0.4
+jap/squads_44-45.set:92	tankmans(jap)	70	70	5	2.5
+jap/squads_44-45.set:99	riflemans2b(jap)	10	10	0.6	0.61
+jap/squads_44-45.set:101	riflemans2(jap)	10	10	0.6	0.61
+jap/squads_44-45.set:104	smgs2(jap)	13	13	0.58	0.6
+jap/squads_44-45.set:106	smgs2b(jap)	13	13	0.58	0.6
+jap/squads_44-45.set:108	smg3(jap)	14	14	0.58	0.61
+jap/squads_44-45.set:113	type89mortarinf(jap)	46	46	1.44	0.58
+jap/squads_44-45.set:115	type89mortarinfx2(jap)	40	40	1.44	0.58
+jap/squads_44-45.set:117	type89mortarinfx3(jap)	35	35	1.44	0.58
+jap/squads_44-45.set:119	type89mortarinfx4(jap)	29	29	1.44	0.58
+jap/squads_44-45.set:121	type89mortarinfx5(jap)	23	23	1.44	0.58
+jap/squads_44-45.set:129	at_rifles(jap)	42	47	1.16	0.82
+jap/squads_44-45.set:132	bazookers(jap)	50	73	1.16	0.8
+jap/squads_44-45.set:135	stormtrooper5(jap)	57	82	4.58	4.6
+jap/squads_44-45.set:138	teishin_at_rifles(jap)	72	99	5.56	6.54
+jap/squads_44-45.set:142	mg3(jap)	38	38	0.95	1.52
+jap/squads_44-45.set:144	mgs2(jap)	38	38	1.4	1.52
+jap/squads_44-45.set:149	elite_ig2(jap)	71	71	6.07	6.21
+jap/squads_44-45.set:152	elite3(jap)	67	67	6.02	6.66
+jap/squads_44-45.set:157	stormtrooper6(jap)	81	81	9.51	9.17
+jap/squads_44-45.set:162	flamers(jap)	48	48	0.8	1.86
+jap/squads_44-45.set:165	snipers2(jap)	60	60	1.56	2.05
+jap/squads_44-45.set:167	snipers(jap)	60	60	1.56	2.05
+jap/squads_44-45.set:176	snipers_d(jap)	60	60	1.56	2.05
+jap/vehicles_all.set:101	at_riflegrenade_squad_hero(jap)			6.4	7.24
+jap/vehicles_all.set:107	banzai_hero(jap)			3.75	6.15
+jap/vehicles_all.set:110	banzai_2_hero(jap)			3.75	6.15
+jap/vehicles_all.set:112	banzai_3_hero(jap)			3.75	6.15
+jap/vehicles_all.set:115	banzai_4_hero(jap)			3.75	6.15
+jap/vehicles_all.set:117	banzai_5_hero(jap)			3.75	6.15
+jap/vehicles_all.set:119	banzai_6_hero(jap)			3.75	6.15
+jap/vehicles_all.set:121	banzai_7_hero(jap)			3.75	6.15
+jap/vehicles_all.set:124	banzai_8_hero(jap)			3.75	6.15
+jap/vehicles_all.set:126	banzai_9_hero(jap)			3.75	6.15
+jap/vehicles_all.set:128	banzai_10_hero(jap)			3.75	6.15
+jap/vehicles_all.set:130	banzai_11_hero(jap)			3.75	6.15
+jap/vehicles_all.set:132	banzai_12_hero(jap)			3.75	6.15
+jap/vehicles_all.set:134	banzai_13_hero(jap)			3.75	6.15
+jap/vehicles_all.set:136	banzai_14_hero(jap)			3.75	6.15
+jap/vehicles_all.set:138	banzai_15_hero(jap)			3.75	6.15
+jap/vehicles_all.set:141	banzai_16_hero(jap)			3.75	6.15
+jap/vehicles_all.set:143	banzai_17_hero(jap)			3.75	6.15
+jap/vehicles_all.set:145	banzai_18_hero(jap)			3.75	6.15
+jap/vehicles_all.set:147	banzai_19_hero(jap)			3.75	6.15
+jap/vehicles_all.set:149	banzai_20_hero(jap)			3.75	6.15
+jap/vehicles_all.set:151	banzai_21_hero(jap)			3.75	6.15
+jap/vehicles_all.set:153	banzai_22_hero(jap)			3.75	6.15
+jap/vehicles_all.set:155	banzai_23_hero(jap)			3.75	6.15
+jap/vehicles_all.set:157	banzai_24_hero(jap)			3.75	6.15
+jap/vehicles_all.set:159	banzai_25_hero(jap)			3.75	6.15
+jap/vehicles_all.set:161	banzai_26_hero(jap)			3.75	6.15
+jap/vehicles_all.set:163	banzai_27_hero(jap)			3.75	6.15
+jap/vehicles_all.set:165	banzai_28_hero(jap)			3.75	6.15
+jap/vehicles_all.set:167	banzai_29_hero(jap)			3.75	6.15
+jap/vehicles_all.set:169	banzai_30_hero(jap)			3.75	6.15
+jap/vehicles_all.set:171	banzai_31_hero(jap)			3.75	6.15
+jap/vehicles_all.set:176	otsu_gata_koho_hero(jap)			5.91	6.28
+jap/vehicles_all.set:178	ki_gata_koho_hero(jap)			19.52	20.02
+jap/vehicles_all.set:186	imperial_guard_defensive_squad_hero(jap)			22.43	24.15
+rus/squads_41-42.set:12	home_guards_41(rus)	73	73	2.5	4.18
+rus/squads_41-42.set:14	home_guards_42(rus)	67	67	2.25	3.78
+rus/squads_41-42.set:16	conscripts(rus)	70	70	2.5	4
+rus/squads_41-42.set:24	riflemans_41(rus)	90	90	5.75	5.05
+rus/squads_41-42.set:26	riflemans_42(rus)	77	77	4.75	4.24
+rus/squads_41-42.set:31	smg3(rus)	127	127	8	8.44
+rus/squads_41-42.set:36	elites_40(rus)	139	139	11	11.57
+rus/squads_41-42.set:38	elites_42(rus)	120	120	9	9.57
+rus/squads_41-42.set:57	ap_miners(rus)	100	100	4	0
+rus/squads_41-42.set:60	at_miners(rus)	150	150	4	0
+rus/squads_41-42.set:63	sappers(rus)	50	50	2	0.8
+rus/squads_41-42.set:68	vehic_supporter_41(rus)	40	40	1	0
+rus/squads_41-42.set:71	tankmans(rus)	70	70	0.5	0
+rus/squads_41-42.set:74	elite_tankmans(rus)	120	120	0	0.08
+rus/squads_41-42.set:81	riflemans2(rus)	9	9	0.5	0.41
+rus/squads_41-42.set:84	rifle_sa(rus)	15	15	0.75	0.69
+rus/squads_41-42.set:87	smgs2(rus)	10	10	0.5	0.42
+rus/squads_41-42.set:92	at_rifles(rus)	71	56	2	1.03
+rus/squads_41-42.set:95	bazookers(rus)	32	47	2	1.23
+rus/squads_41-42.set:102	mgs2_41(rus)	23	23	0.5	0.7
+rus/squads_41-42.set:106	elite3_40(rus)	53	53	3	3.59
+rus/squads_41-42.set:108	elite3(rus)	53	53	3	3.59
+rus/squads_41-42.set:123	flamers(rus)	49	49	2	1.88
+rus/squads_41-42.set:126	snipers(rus)	100	100	10	4.1
+rus/squads_41-42.set:128	snipers3(rus)	100	100	10	4.1
+rus/squads_41-42.set:131	officers(rus)	0	0	-20	-10
+rus/squads_41-42.set:134	snipers_d(rus)	75	75	5	2.05
+rus/squads_43-45.set:11	home_guards(rus)	80	80	2.9	4.58
+rus/squads_43-45.set:16	smgs(rus)	123	123	6.19	6.42
+rus/squads_43-45.set:18	smgsv2(rus)	108	108	6.19	6.42
+rus/squads_43-45.set:20	smgsv3(rus)	108	108	6.19	6.42
+rus/squads_43-45.set:22	smgsv4(rus)	101	101	6.19	6.42
+rus/squads_43-45.set:25	smgsv5(rus)	101	101	6.19	6.42
+rus/squads_43-45.set:28	smgs_mot(rus)	122	122	6.19	6.42
+rus/squads_43-45.set:31	sapper_squad(rus)	135	135	5.32	6.23
+rus/squads_43-45.set:36	riflemans(rus)	141	141	7.58	7.54
+rus/squads_43-45.set:38	riflemansv2(rus)	124	124	7.58	7.54
+rus/squads_43-45.set:40	riflemansv3(rus)	124	124	7.58	7.54
+rus/squads_43-45.set:42	riflemansv4(rus)	115	115	7.58	7.54
+rus/squads_43-45.set:44	riflemansv5(rus)	115	115	7.58	7.54
+rus/squads_43-45.set:48	riflemans_rifle(rus)	131	131	7.54	7.48
+rus/squads_43-45.set:50	riflemans_riflev2(rus)	115	115	7.54	7.48
+rus/squads_43-45.set:52	riflemans_riflev3(rus)	115	115	7.54	7.48
+rus/squads_43-45.set:54	riflemans_riflev4(rus)	107	107	7.54	7.48
+rus/squads_43-45.set:56	riflemans_riflev5(rus)	107	107	7.54	7.48
+rus/squads_43-45.set:59	riflemans_rifle_mot(rus)	129	129	7.54	7.48
+rus/squads_43-45.set:64	shock_assault(rus)	144	144	7.96	9.99
+rus/squads_43-45.set:67	shock_assault_mech(rus)	202	202	7.96	9.99
+rus/squads_43-45.set:70	shock(rus)	124	124	9.56	9.88
+rus/squads_43-45.set:75	elites(rus)	139	139	11.62	11.57
+rus/squads_43-45.set:78	bsf_marines(rus)	203	203	21.5	22.11
+rus/squads_43-45.set:83	paras(rus)	256	256	27.54	29.42
+rus/squads_43-45.set:85	paras_drop(rus)	308	308	27.54	29.42
+rus/squads_43-45.set:90	ap_miners(rus)	100	100	2	0
+rus/squads_43-45.set:93	at_miners(rus)	150	150	2	0
+rus/squads_43-45.set:96	sappers(rus)	70	70	1	0.8
+rus/squads_43-45.set:101	vehic_supporter(rus)	25	25	2	0.4
+rus/squads_43-45.set:104	tankmans(rus)	70	70	5	2.5
+rus/squads_43-45.set:107	elite_tankmans(rus)	100	100	1	0.5
+rus/squads_43-45.set:116	riflemans2(rus)	10	10	0.6	0.61
+rus/squads_43-45.set:119	rifle_sa(rus)	15	15	0.68	0.69
+rus/squads_43-45.set:122	smgs2(rus)	14	14	0.58	0.6
+rus/squads_43-45.set:127	at_rifles(rus)	66	51	1.16	0.85
+rus/squads_43-45.set:129	at_riflesv2(rus)	58	45	1.16	0.85
+rus/squads_43-45.set:131	at_riflesv3(rus)	50	38	1.16	0.85
+rus/squads_43-45.set:133	at_riflesv4(rus)	41	32	1.16	0.85
+rus/squads_43-45.set:135	at_riflesv5(rus)	33	26	1.16	0.85
+rus/squads_43-45.set:138	bazookers(rus)	29	42	1.18	1.05
+rus/squads_43-45.set:143	mgs2(rus)	38	38	1.71	1.52
+rus/squads_43-45.set:148	elite3(rus)	53	53	3.5	3.59
+rus/squads_43-45.set:153	flamers(rus)	49	49	0.78	1.88
+rus/vehicles_41.set:9	m3a1scout			1	0
+rus/vehicles_41.set:10	m3			1	0
+rus/vehicles_41.set:12	zis5			1	0
+rus/vehicles_41.set:13	zis5art			1	0
+rus/vehicles_41.set:14	zis5eng			1	0
+rus/vehicles_41.set:15	ammo_box_rus_inf			1	0
+rus/vehicles_41.set:16	ammo_box_rus_art			1	0
+rus/vehicles_41.set:17	ammo_box_rus_special			1	0
+rus/vehicles_41.set:25	ds39_degtyaryov			1	0
+rus/vehicles_41.set:26	maxim_1910_30			1	0
+rus/vehicles_41.set:27	dshk_stank			1	0
+rus/vehicles_41.set:28	dshk_zenit			1	0
+rus/vehicles_41.set:29	bm_37			1	0
+rus/vehicles_41.set:30	pm_38			1	0
+rus/vehicles_41.set:32	m37			1	0
+rus/vehicles_41.set:33	zis2			1	0
+rus/vehicles_41.set:34	np_52k			1	0
+rus/vehicles_41.set:38	kv2			0.5	0
+rus/vehicles_41.set:43	203b4			1	0
+rus/vehicles_41.set:44	280br5			1	0
+rus/vehicles_41.set:46	bm_8_24			1	0
+rus/vehicles_41.set:47	bm8-48			1	0
+rus/vehicles_41.set:48	bm13			1	0
+rus/vehicles_41.set:54	gazaaa4m			1.5	0
+rus/vehicles_41.set:55	ba11			0.5	0
+rus/vehicles_41.set:57	t26			0.5	0
+rus/vehicles_41.set:59	bt5			0.5	0
+rus/vehicles_41.set:60	bt7a			0.5	0
+rus/vehicles_41.set:61	bt7_37_1			0.5	0
+rus/vehicles_41.set:62	t60			0.5	0
+rus/vehicles_41.set:67	t34_0			0.5	0
+rus/vehicles_41.set:68	t34_41			0.5	0
+rus/vehicles_41.set:69	t34_1			0.5	0
+rus/vehicles_41.set:71	kv1_41			0.5	0
+rus/vehicles_41.set:75	zis_30			0.5	0
+rus/vehicles_42.set:9	m72			1	0
+rus/vehicles_42.set:10	m3a1scout			1	0
+rus/vehicles_42.set:11	m3			1	0
+rus/vehicles_42.set:13	zis5			1	0
+rus/vehicles_42.set:14	zis5art			1	0
+rus/vehicles_42.set:15	zis5eng			1	0
+rus/vehicles_42.set:16	ammo_box_rus_inf			1	0
+rus/vehicles_42.set:17	ammo_box_rus_art			1	0
+rus/vehicles_42.set:18	ammo_box_rus_special			1	0
+rus/vehicles_42.set:26	ds39_degtyaryov			1	0
+rus/vehicles_42.set:27	maxim_1910_30			1	0
+rus/vehicles_42.set:28	dshk_stank			1	0
+rus/vehicles_42.set:29	dshk_zenit			1	0
+rus/vehicles_42.set:30	bm_37			1	0
+rus/vehicles_42.set:31	pm_38			1	0
+rus/vehicles_42.set:33	m37			1	0
+rus/vehicles_42.set:34	m42			1	0
+rus/vehicles_42.set:35	zis3_42			1	0
+rus/vehicles_42.set:36	zis2			1	0
+rus/vehicles_42.set:38	np_52k			1	0
+rus/vehicles_42.set:42	su122			0.5	0
+rus/vehicles_42.set:43	kv2			0.5	0
+rus/vehicles_42.set:48	203b4			1	0
+rus/vehicles_42.set:49	280br5			1	0
+rus/vehicles_42.set:51	bm_8_24			1	0
+rus/vehicles_42.set:52	bm8-48			1	0
+rus/vehicles_42.set:53	bm13			1	0
+rus/vehicles_42.set:59	gazaaa4m			1.5	0
+rus/vehicles_42.set:60	ba64			0.5	0
+rus/vehicles_42.set:62	t26			0.5	0
+rus/vehicles_42.set:64	bt5			0.5	0
+rus/vehicles_42.set:65	bt7a			0.5	0
+rus/vehicles_42.set:66	bt7_37_1			0.5	0
+rus/vehicles_42.set:67	t60			0.5	0
+rus/vehicles_42.set:68	t70			0.5	0
+rus/vehicles_42.set:72	t34_0			0.5	0
+rus/vehicles_42.set:73	t34_41			0.5	0
+rus/vehicles_42.set:74	t34_42			0.5	0
+rus/vehicles_42.set:76	t34_1			0.5	0
+rus/vehicles_42.set:78	kv1_41			0.5	0
+rus/vehicles_42.set:80	kv1_42			0.5	0
+rus/vehicles_42.set:81	kv1s_42			0.5	0
+rus/vehicles_42.set:82	kv8_41			0.5	0
+rus/vehicles_42.set:86	su76			0.5	0
+rus/vehicles_42.set:87	zis_30			0.5	0
+rus/vehicles_44-45.set:127	veteran_sniper_hero(rus)			9.1	5.54
+rus/vehicles_44-45.set:130	ptr_anti_tank_detachment_hero(rus)			3.48	3.09
+rus/vehicles_44-45.set:133	rifle_platoon_hero(rus)			20.94	20.79
+rus/vehicles_44-45.set:146	dual_ot_34s_w_tank_riders_hero(rus)			7.76	8.08
+rus_guard/squads_43-45.set:11	recons(rus_guard)	71	71	3.89	3.95
+rus_guard/squads_43-45.set:14	sapper_squad(rus_guard)	136	136	11.51	13.01
+rus_guard/squads_43-45.set:19	specialinf_smg(rus_guard)	147	147	14.4	15.3
+rus_guard/squads_43-45.set:22	specialinf_rifle(rus_guard)	168	168	17.25	18.06
+rus_guard/squads_43-45.set:25	specialinf(rus_guard)	178	178	17.05	17.88
+rus_guard/squads_43-45.set:30	guards_shock_assault(rus_guard)	214	214	20.01	21.65
+rus_guard/squads_43-45.set:33	guards_shock(rus_guard)	216	216	22.81	22.91
+rus_guard/squads_43-45.set:38	elite_guards_smg(rus_guard)	170	170	19.3	20.4
+rus_guard/squads_43-45.set:41	elite_guards(rus_guard)	203	203	22.49	22.94
+rus_guard/squads_43-45.set:46	elite_guards_shock_assault(rus_guard)	236	236	24.6	27.44
+rus_guard/squads_43-45.set:49	elite_guards_shock(rus_guard)	254	254	27.59	28.99
+rus_guard/squads_43-45.set:54	ap_miners(rus_guard)	100	100	2	0
+rus_guard/squads_43-45.set:57	at_miners(rus_guard)	150	150	2	0
+rus_guard/squads_43-45.set:64	vehic_supporter(rus_guard)	35	35	2	0.4
+rus_guard/squads_43-45.set:67	tankmans(rus_guard)	90	90	5	2.51
+rus_guard/squads_43-45.set:70	elite_tankmans(rus_guard)	100	100	1	0.52
+rus_guard/squads_43-45.set:79	riflemans2(rus_guard)	13	13	1.54	1.57
+rus_guard/squads_43-45.set:82	rifle_sa(rus_guard)	17	17	1.54	1.57
+rus_guard/squads_43-45.set:86	smg(rus_guard)	16	16	1.44	1.48
+rus_guard/squads_43-45.set:89	smg2(rus_guard)	17	17	1.44	1.48
+rus_guard/squads_43-45.set:94	at_rifles(rus_guard)	101	101	2.41	1.64
+rus_guard/squads_43-45.set:97	bazookers(rus_guard)	38	55	2.78	2.4
+rus_guard/squads_43-45.set:99	bazookers_piat(rus_guard)	65	94	2.98	2.6
+rus_guard/squads_43-45.set:104	mgs2(rus_guard)	51	51	3.59	3.61
+rus_guard/vehicles_43-45.set:46	su122_guard(rus_guard)			0	0.01
+rus_guard/vehicles_43-45.set:47	isu152_guard			0	0.01
+rus_guard/vehicles_43-45.set:70	ba64_guard(rus_guard)			0	0.01
+rus_guard/vehicles_43-45.set:72	t60_guard(rus_guard)			0	0.01
+rus_guard/vehicles_43-45.set:73	t70_guard			0	0.01
+rus_guard/vehicles_43-45.set:77	m4a2			0	0.01
+rus_guard/vehicles_43-45.set:78	m4a2_76w			0	0.01
+rus_guard/vehicles_43-45.set:80	t34_2_guard			0	0.01
+rus_guard/vehicles_43-45.set:82	t34_3_guard			0	0.01
+rus_guard/vehicles_43-45.set:84	kv1s_guard			0	0.01
+rus_guard/vehicles_43-45.set:86	kv85_guard			0	0.01
+rus_guard/vehicles_43-45.set:87	is1_guard			0	0.01
+rus_guard/vehicles_43-45.set:88	is2_guard			0	0.01
+rus_guard/vehicles_43-45.set:89	is2_guard_44			0	0.01
+rus_guard/vehicles_43-45.set:93	su76_guard			0	0.01
+rus_guard/vehicles_43-45.set:94	su85_guard			0	0.01
+rus_guard/vehicles_43-45.set:96	isu122_guard			0	0.01
+rus_guard/vehicles_43-45.set:97	isu122_guard_44			0	0.01
+rus_guard/vehicles_43-45.set:98	su100_guard			0	0.01
+rus_guard/vehicles_43-45.set:106	guards_recon_squad_hero(rus_guard)			3.89	3.95
+rus_guard/vehicles_43-45.set:111	guards_elite_sniper_team_hero(rus_guard)			14	6.68
+rus_guard/vehicles_43-45.set:116	mechanized_guards_squads_hero(rus_guard)			28.96	30.42
+rus_guard/vehicles_43-45.set:118	lend_lease_m4a2_76w_shermans_hero(rus_guard)			0	0.03
+rus_guard/vehicles_43-45.set:120	elite_t_34_85_hero(rus_guard)			0	0.2
+rus_guard/vehicles_43-45.set:124	dual_kv_85_unit_hero(rus_guard)			0	0.02
+rus_guard/vehicles_43-45.set:130	elite_is_2_hero(rus_guard)			0	0.25
+rus_guard/vehicles_43.set:43	su122			0	0.01
+rus_guard/vehicles_43.set:44	su152			0	0.01
+rus_guard/vehicles_43.set:45	isu152			0	0.01
+rus_guard/vehicles_43.set:46	kv2			0	0.01
+rus_guard/vehicles_43.set:55	ba64			0	0.01
+rus_guard/vehicles_43.set:57	t26			0	0.01
+rus_guard/vehicles_43.set:59	bt5			0	0.01
+rus_guard/vehicles_43.set:60	bt7a			0	0.01
+rus_guard/vehicles_43.set:61	bt7_37_1			0	0.01
+rus_guard/vehicles_43.set:62	t60			0	0.01
+rus_guard/vehicles_43.set:63	t70			0	0.01
+rus_guard/vehicles_43.set:64	zsu37			0	0.01
+rus_guard/vehicles_43.set:68	t34_41			0	0.01
+rus_guard/vehicles_43.set:69	t34_42			0	0.01
+rus_guard/vehicles_43.set:70	t34_2			0	0.01
+rus_guard/vehicles_43.set:71	ot34_2			0	0.01
+rus_guard/vehicles_43.set:73	t34_1			0	0.01
+rus_guard/vehicles_43.set:75	t34_3			0	0.01
+rus_guard/vehicles_43.set:77	kv1			0	0.01
+rus_guard/vehicles_43.set:78	kv1s			0	0.01
+rus_guard/vehicles_43.set:79	kv8_41			0	0.01
+rus_guard/vehicles_43.set:81	kv85			0	0.01
+rus_guard/vehicles_43.set:82	is1			0	0.01
+rus_guard/vehicles_43.set:83	is122			0	0.01
+rus_guard/vehicles_43.set:87	su76			0	0.01
+rus_guard/vehicles_43.set:88	su85			0	0.01
+rus_guard/vehicles_43.set:93	veteran_sniper_hero(rus)			10	5.54
+usa/squads_42.set:12	smgs(usa)	152	152	9.25	8.27
+usa/squads_42.set:17	riflemans(usa)	164	164	9.25	9.22
+usa/squads_42.set:19	riflemans_bar(usa)	170	170	9.25	9.62
+usa/squads_42.set:24	specialinf(usa)	170	170	12.25	14.36
+usa/squads_42.set:29	elites(usa)	269	269	15.25	21.47
+usa/squads_42.set:31	elites_drop(usa)	323	323	15.25	21.47
+usa/squads_42.set:37	paramarines(usa)	234	224	18	23.88
+usa/squads_42.set:40	paramarines_drop(usa)	281	269	18	23.88
+usa/squads_42.set:45	stormtroopers(usa)	222	222	15	21.24
+usa/squads_42.set:50	devils_brigade(usa)	255	255	18	28.53
+usa/squads_42.set:59	ap_miners(usa)	100	100	4	0
+usa/squads_42.set:62	at_miners(usa)	150	150	4	0
+usa/squads_42.set:65	sappers(usa)	50	50	2	1.16
+usa/squads_42.set:83	riflemans2(usa)	15	15	0.75	0.71
+usa/squads_42.set:86	rifle3(usa)	14	14	0.75	0.71
+usa/squads_42.set:89	smgs2(usa)	14	14	0.75	0.6
+usa/squads_42.set:94	shotguns(usa)	24	24	3	1.22
+usa/squads_42.set:97	bazookers(usa)	33	48	2	1.31
+usa/squads_42.set:100	stormtrooper5(usa)	58	84	3	3.76
+usa/squads_42.set:105	mgs2(usa)	23	23	0.75	1.11
+usa/squads_42.set:107	mg2(usa)	40	40	0.75	1.24
+usa/squads_42.set:112	elite6(usa)	37	37	2	2.71
+usa/squads_42.set:115	elite3(usa)	45	45	2.5	3.7
+usa/squads_42.set:117	elite3b(usa)	67	67	2.5	3.88
+usa/squads_42.set:122	paramarine3(usa)	48	48	3	4.63
+usa/squads_42.set:127	stormtrooper6(usa)	48	48	3	4.63
+usa/squads_42.set:132	flamers(usa)	53	53	2	2.05
+usa/squads_42.set:135	snipers(usa)	68	68	5	1.58
+usa/squads_42.set:138	officers(usa)	0	0	-20	-10
+usa/squads_42.set:142	snipers_d(usa)	68	68	5	1.58
+usa/squads_43-45.set:11	smgs(usa)	164	164	12.45	8.72
+usa/squads_43-45.set:16	riflemans(usa)	177	177	8.06	8.95
+usa/squads_43-45.set:19	riflemans_bar(usa)	191	191	8.55	9.19
+usa/squads_43-45.set:22	riflemans_assault(usa)	191	191	8.02	8.69
+usa/squads_43-45.set:25	mech_armor_rifles(usa)	203	203	10.29	7.73
+usa/squads_43-45.set:28	engineers(usa)	228	228	8.18	9.64
+usa/squads_43-45.set:33	specialinf(usa)	216	216	14.85	16.05
+usa/squads_43-45.set:38	elites(usa)	278	278	20.48	19.42
+usa/squads_43-45.set:40	elites_drop(usa)	333	333	20.48	19.42
+usa/squads_43-45.set:45	elites_101st(usa)	335	335	31.83	30.52
+usa/squads_43-45.set:47	elites_101st_drop(usa)	402	402	31.83	30.52
+usa/squads_43-45.set:54	paramarines(usa)	253	243	25.28	23.7
+usa/squads_43-45.set:57	paramarines_drop(usa)	284	272	23.28	21.65
+usa/squads_43-45.set:62	stormtroopers(usa)	265	265	24.78	25.1
+usa/squads_43-45.set:64	stormtroopers_assault(usa)	274	274	25.26	25.3
+usa/squads_43-45.set:66	stormtroopers_heavy(usa)	331	331	25.28	25.61
+usa/squads_43-45.set:71	devils_brigade(usa)	255	255	24.56	28.53
+usa/squads_43-45.set:75	storm_mech(usa)			21.12	21.5
+usa/squads_43-45.set:82	ap_miners(usa)	100	100	2	0
+usa/squads_43-45.set:85	at_miners(usa)	150	150	2	0
+usa/squads_43-45.set:88	sappers(usa)	70	70	1	1.16
+usa/squads_43-45.set:93	vehic_supporter(usa)	25	25	2	0.4
+usa/squads_43-45.set:96	tankmans(usa)	70	70	5	2.5
+usa/squads_43-45.set:99	elite_tankmans(usa)	100	100	1	0.5
+usa/squads_43-45.set:106	riflemans2(usa)	15	15	0.6	0.71
+usa/squads_43-45.set:109	rifle3(usa)	14	14	0.6	0.71
+usa/squads_43-45.set:112	smgs2(usa)	14	14	0.58	0.6
+usa/squads_43-45.set:117	shotguns(usa)	14	14	0.97	1.01
+usa/squads_43-45.set:120	bazookers(usa)	33	48	1.28	1.31
+usa/squads_43-45.set:123	stormtrooper5(usa)	58	84	3.73	3.76
+usa/squads_43-45.set:125	stormtrooper_at(usa)	80	58	1.73	1.73
+usa/squads_43-45.set:130	mgs2(usa)	46	46	2.31	2.5
+usa/squads_43-45.set:132	mg2(usa)	60	60	2.52	2.35
+usa/squads_43-45.set:136	elite3(usa)	56	56	5.13	4.4
+usa/squads_43-45.set:139	elite6(usa)	64	64	4.47	4.95
+usa/squads_43-45.set:142	elite_101st_para3(usa)	73	73	8.07	7.71
+usa/squads_43-45.set:145	stormtrooper6(usa)	89	89	8.56	8.71
+usa/squads_43-45.set:148	elite3b(usa)	77	77	5.31	4.58
+usa/squads_43-45.set:151	paramarine3(usa)	81	81	8.49	8.7
+usa/squads_43-45.set:154	elite_101st_para3b(usa)	94	94	8.32	7.96
+usa/squads_43-45.set:159	flamers(usa)	53	53	1.17	2.05
+usa/squads_43-45.set:162	snipers(usa)	68	68	1.56	1.58
+usa/vehicles_43-45.set:127	heavy_rifle_squad_hero(usa)			8.53	9.06
+usa/vehicles_43-45.set:130	marine_nightfighters_hero(usa)			16.17	24.9
+usa/vehicles_43-45.set:133	paradropped_m8_howitzer_hero(usa)			3.08	3.26
+usa/vehicles_43-45.set:137	paradropped_m1_57mm_at_gun_hero(usa)			3.08	3.26
+usa/vehicles_43-45.set:144	mechanized_marine_raiders_hero(usa)			41.02	41.4
+usa/vehicles_43-45.set:149	veteran_m4a3e2_76_w_jumbo_hero(usa)			2.49	2.02

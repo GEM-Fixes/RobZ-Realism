@@ -9,7 +9,8 @@
 ; One block, named by the entity: no other unit is touched.
 ;
 ; ---- What reaches the Karl (step 0, 2026-12-05, read from the files) ----
-;   tank wear pool      {"tank"} safety_pool.inc, 10 steps per half, class fallback rung medium sgf_50 / sgr_30
+;   tank wear pool      {"tank"} safety_pool.inc, one pool of 10 steps per part, class fallback rung medium sgf_50 / sgr_30
+;                       (2026-12-10 build CD; was: 10 steps per half)
 ;   gun wear pool       props robz_gun_fixed, removed from karlthor.def by this job (point 1)
 ;   crash               robz_crash_medium only once robz_gun_fixed is gone (tracks from 13.33, stall from 26.67, no wreck)
 ;   wreck               every knock-out path ends in mp_destroy (body destroy) or in the explosion event
@@ -203,28 +204,30 @@
 	}
 )
 
-; ---- wear rungs (rule 7): highest step of either pool half -> rk_s2 / rk_s4 / rk_s6 ----
+; ---- wear rungs (rule 7): highest step of the body or turret pool -> rk_s2 / rk_s4 / rk_s6 ----
+; 2026-12-10 owner: "Every component should have its own wear pool" (heavy HE plan point 5, build CD): the body and turret pools of safety_pool.inc.
+;   Was: the front half pf_ and the rear half pr_ (the side pool ps_ was never read here).
 (define "robz_karl_steps"
 	{tags remove "rk_s2 rk_s4 rk_s6"}
-	{if tagged "pf_10" {tags add "rk_s6"}
-		else tagged "pf_9" {tags add "rk_s6"}
-		else tagged "pf_8" {tags add "rk_s6"}
-		else tagged "pf_7" {tags add "rk_s6"}
-		else tagged "pf_6" {tags add "rk_s6"}
-		else tagged "pf_5" {tags add "rk_s4"}
-		else tagged "pf_4" {tags add "rk_s4"}
-		else tagged "pf_3" {tags add "rk_s2"}
-		else tagged "pf_2" {tags add "rk_s2"}
+	{if tagged "wp_body_10" {tags add "rk_s6"}
+		else tagged "wp_body_9" {tags add "rk_s6"}
+		else tagged "wp_body_8" {tags add "rk_s6"}
+		else tagged "wp_body_7" {tags add "rk_s6"}
+		else tagged "wp_body_6" {tags add "rk_s6"}
+		else tagged "wp_body_5" {tags add "rk_s4"}
+		else tagged "wp_body_4" {tags add "rk_s4"}
+		else tagged "wp_body_3" {tags add "rk_s2"}
+		else tagged "wp_body_2" {tags add "rk_s2"}
 	}
-	{if tagged "pr_10" {tags add "rk_s6"}
-		else tagged "pr_9" {tags add "rk_s6"}
-		else tagged "pr_8" {tags add "rk_s6"}
-		else tagged "pr_7" {tags add "rk_s6"}
-		else tagged "pr_6" {tags add "rk_s6"}
-		else tagged "pr_5" {tags add "rk_s4"}
-		else tagged "pr_4" {tags add "rk_s4"}
-		else tagged "pr_3" {tags add "rk_s2"}
-		else tagged "pr_2" {tags add "rk_s2"}
+	{if tagged "wp_turret_10" {tags add "rk_s6"}
+		else tagged "wp_turret_9" {tags add "rk_s6"}
+		else tagged "wp_turret_8" {tags add "rk_s6"}
+		else tagged "wp_turret_7" {tags add "rk_s6"}
+		else tagged "wp_turret_6" {tags add "rk_s6"}
+		else tagged "wp_turret_5" {tags add "rk_s4"}
+		else tagged "wp_turret_4" {tags add "rk_s4"}
+		else tagged "wp_turret_3" {tags add "rk_s2"}
+		else tagged "wp_turret_2" {tags add "rk_s2"}
 	}
 	{if tagged "rk_s6" {tags add "rk_s4"}}
 	{if tagged "rk_s4" {tags add "rk_s2"}}

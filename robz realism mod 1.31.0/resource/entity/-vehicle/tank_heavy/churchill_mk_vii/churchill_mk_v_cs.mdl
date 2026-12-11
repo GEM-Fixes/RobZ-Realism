@@ -801,14 +801,17 @@
 		-7.44166	-0.0182247	-6.97784
 	}
 }
-{Volume "gun"
-	{Cylinder 1.63898 40.4024}
-	{Bone "gun_rot"}
-	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		23.8664	0.669117	1.06525
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun cylinder fitted to the barrel mesh: gun2.ply on bone gun (gun_rot x 23.88, z 3) spans
+;   gun x -19.5..0.8 = gun_rot x 4.4..24.7, axis at gun_rot y 0 z 3; the old cylinder ran x 3.7..44.1 (0.97 m past the muzzle) at y 0.67 z 1.07.
+;   Rear end kept (x 3.67), front at the muzzle 24.66, radius kept. Was: Cylinder 1.63898 40.4024, translation 23.8664 0.669117 1.06525
+{Volume "gun"
+	{Cylinder 1.63898 20.99}
+	{Bone "gun_rot"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		14.165	0	3
 	}
 }
 {Volume "inventory"

@@ -67,6 +67,10 @@
 {volume "detail2" {thickness 10}}
 ; --- end Godny hitbox armor ---
 ; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): side and top args 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135); body1 lower side 40 [G] :39, body2 casemate side 50 [G] :47, body2 roof 25 [G] :56, body3 side 50 [G] :67; was armor(80 50 40 25)
+; 2026-12-11 owner: "do as you think for these" (coordinator, changes-14-w2.md question 1) / "1 move": breech box 0.5 x 0.35 x 0.35 m (bore along the
+;   bone z axis) by the calibre norm of BREECH.md (88 mm Pak 43), here before the class macro: this inc reads tank.ext
+;   again, so a define in jagdpanther.def / jagdpanther_ss.def was reset and had no effect [I]. Was: macro {Box 10 10 10}
+(define "robz_breech_box" {Box 7 7 10})
 ("armor_spa_heavy" armor(0 0 40 0)) ; 2026-12-03 (owner 110.3: "yes"): inner-face fix: body area front 0, every body volume reads its own front: body1 80 and body2 80 (outer, own lines, reading unchanged), body3 front 0.1 (inner face, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); was armor(80 0 40 0)
 ; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet, layered: mantlet 120 in front of body2 (casemate front) 80 (owner 2026-11-29: "use layered plates"); Gates of Hell base 120,
 ;   rolled [G] jagdpanther.ext:73-77 (its face figure 250 is not used: the plate behind takes the shell next, eBullet.cpp:696-720, :893);

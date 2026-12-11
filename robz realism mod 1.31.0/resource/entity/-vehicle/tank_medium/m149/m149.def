@@ -27,7 +27,11 @@
 		{component "turret"}
 	}
 
+	; 2026-12-11 owner: "1 move": breech box 0.9 x 0.6 x 0.6 m by the calibre norm of BREECH.md (149 mm obice); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 18 12 12})
 	("armor_light" turret(20 20 20 0) body(40 14 20 0))	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): hull side 20 -> 14 [H1] Wikipedia Semovente da 149/40 (front 20-25, side 14, top 6; cites Tank Encyclopedia); front 40 and platform 20 kept, listed; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): turret top 0 (open platform, own top 0.1), body top 0 (own deck, driver box floor inner); was turret(20 20 20 20) body(40 20 20 10)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.12 m under the gun) to the breech: elevating bone Gun_rot, on the bore axis, box over the rear end of the barrel mesh gun149, 0.81 to 1.71 m behind the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "Gun_rot"} {Position -25.29 6.43 0}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
 	{volume "gun" {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 48 = 149mm_obice mean wall 68.1 (how scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
@@ -144,4 +148,7 @@
 
 	{tag "sgf_40 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 40 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_82 robz_nxr_3 robz_ckv robz_pm_m149 robz_prk_390 robz_cktail robz_cks_8 robz_cki_s_bullet149_ita_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 126.54 kg (count 368, other 21), explodes over 18.98 kg = count 76.2 (bucket 82), 2.91 counts per kg (bucket 3); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 370.4 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol [I] Semovente 149/40: SPA petrol taken (M15/42 based).
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

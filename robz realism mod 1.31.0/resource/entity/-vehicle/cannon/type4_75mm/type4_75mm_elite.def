@@ -1,6 +1,10 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
 	{props "vehicle" "cannon" "wheeled" "turret" "turret_rotator" "vision_cannon_high_elite" "muzzle_medium" "big_weapons"}
 	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): Type 4 75 mm AA gun, 5850 kg [H1][I], rules in robz_crash.inc
 	{PatherID "cannon.large"}

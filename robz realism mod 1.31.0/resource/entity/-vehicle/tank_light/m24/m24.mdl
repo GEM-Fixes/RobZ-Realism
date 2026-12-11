@@ -433,13 +433,15 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0560 inbody showed at the chamfered lower hull edges; narrowed and lowered inside body1 [M mesh]. Was: {Box 38.0 32.0 18.0}
 {Volume "inbody"
-	{Box 38.0 32.0 18.0}
+	{Box 38.0 30.0 16.0}
 	{Bone "body"}
 	{Position 11.0	0.0	4.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0560 inbody1 showed under the falling front deck; narrowed and lowered inside body1 [M mesh]. Was: {Box 10.0 32.0 12.0}
 {Volume "inbody1"
-	{Box 10.0 32.0 12.0}
+	{Box 10.0 30.0 10.0}
 	{Bone "body"}
 	{Position 35.0	0.0	1.0}
 }
@@ -474,6 +476,12 @@
 	{Position 0.0	0.0	-1.0}
 }
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 5.07 x 2.79 x 1.58 m, now box 5.79 x 2.90 x 1.72 m: wrong bone / not on body, shorter than the model
+; 2026-12-11 owner: "6 add them": coaxial Browning barrel volume, cylinder fitted to the barrel mesh of bone mgun_coaxial (r 0.4, length 5.4 units = 0.27 m), on the weapon bone [I]. Was: none
+{Volume "mgun_coaxial"
+	{Cylinder 0.4 5.4}
+	{Bone "mgun_coaxial"}
+	{Position 0 0 2.89}
+}
 {Volume "ram"
 	{Box 115.75 58.09 34.5}
 	{Bone "body"}

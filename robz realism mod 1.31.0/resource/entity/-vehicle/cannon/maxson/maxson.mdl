@@ -280,3 +280,45 @@
 	{Bone "wheelr"}
 	{Position 0	0	0.0120952}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": four barrel volumes added on bones gun1..gun4 (gunN.ply x -31.4..1.1, radius 1.42), GoH 50cal_quad_m45 has
+; barrel volumes, mesh measure. Was: no barrel volumes
+{Volume "gun1"
+	{Cylinder 1.42 32.6}
+	{Bone "gun1"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		-15.15	0	0
+	}
+}
+{Volume "gun2"
+	{Cylinder 1.42 32.6}
+	{Bone "gun2"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		-15.15	0	0
+	}
+}
+{Volume "gun3"
+	{Cylinder 1.42 32.6}
+	{Bone "gun3"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		-15.15	0	0
+	}
+}
+{Volume "gun4"
+	{Cylinder 1.42 32.6}
+	{Bone "gun4"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		-15.15	0	0
+	}
+}

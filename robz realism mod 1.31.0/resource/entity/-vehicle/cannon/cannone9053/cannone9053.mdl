@@ -328,15 +328,29 @@
         2.4665 -1.0899 -0.0166
     }
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0201 bogie volumes were solid 1.6 x 2.3 m blocks (body3.vol, body4.vol) far larger than the bogie meshes; now boxes of
+; the mesh bounds (world m): carriage2 x -2.11 to -1.15, y -0.71 to 0.74, z 0.48 to 0.75; carriage1 x 1.31 to 1.62, y -0.76 to 0.75,
+; z 0.18 to 0.88. Value kept (body 10, owner Q-83 62.8 open). Was: {Polyhedron "body3.vol"} {Position 5.8846 0.2819 -2.1464};
+; {Polyhedron "body4.vol"} {Position 31.3274 -0.3181 4.7161}
 {Volume "body3"
-    {Polyhedron "body3.vol"}
+    {Box 19.20 29.00 5.40}
     {Bone "carriage2"}
-    {Position 5.8846 0.2819 -2.1464}
+    {Matrix34
+        1.0000 0.0000 0.0000
+        0.0000 -1.0000 0.0000
+        0.0000 0.0000 1.0000
+        9.6687 0.0670 0.5088
+    }
 }
 {Volume "body4"
-    {Polyhedron "body4.vol"}
+    {Box 6.20 30.20 14.00}
     {Bone "carriage1"}
-    {Position 31.3274 -0.3181 4.7161}
+    {Matrix34
+        1.0000 0.0000 0.0000
+        0.0000 -1.0000 0.0000
+        0.0000 0.0000 1.0000
+        29.5000 0.3100 7.8700
+    }
 }
 {Volume "gun"
     {Cylinder 1.59074 87.60700}
@@ -348,10 +362,28 @@
         49.8305 0.1656 -2.3253
     }
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0200 turret was one 1.5 m tall solid box from the pedestal foot to the cradle top; now the top carriage only (turret.ply,
+; world x -0.51 to 0.56, y -0.36 to 0.44, z 1.10 to 1.97) and a pedestal cylinder body5 below it (r 0.33 m, z 0.55 to 1.13,
+; body area 10 [I]). Was: {Box 18.2684 13.9982 29.7271} {Position 1.1579 -0.0778 -0.0525}
 {Volume "turret"
-    {Box 18.2684 13.9982 29.7271}
+    {Box 21.40 16.00 17.40}
     {Bone "turret"}
-    {Position 1.1579 -0.0778 -0.0525}
+    {Matrix34
+        1.0000 0.0000 0.0000
+        0.0000 -1.0000 0.0000
+        0.0000 0.0000 1.0000
+        0.5982 -0.6216 6.0531
+    }
+}
+{Volume "body5"
+    {Cylinder 6.60 11.60}
+    {Bone "body"}
+    {Matrix34
+        1.0000 0.0000 0.0000
+        0.0000 -1.0000 0.0000
+        0.0000 0.0000 1.0000
+        0.2982 -0.4216 11.1531
+    }
 }
 {Volume "wheelleft1"
     {Cylinder 10.75150 12.03320}

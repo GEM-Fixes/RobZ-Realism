@@ -176,6 +176,8 @@
 {"rus_para_smg3" "<c(c3baae)>Desantnik"}
 ; [new] first in card "shock_assault(rus)" rus/squad1 cost 138 | units/rus/squads_43-45.set:37 | in 3 cards
 {"rus_shock_smg" "<c(c3baae)>Shturmovik"}
+; 2026-12-11 owner: "The guys on the ot t34 hero buy are supposed to be a special breed each with a panzerfaust 60": new breed, card dual_ot_34s_w_tank_riders_hero(rus) rus/vehicles_44-45.set
+{"rus_tank_rider_pzf60" "<c(c3baae)>Tankodesantnik (Panzerfaust 60)"}
 ; [new] first in card "shock_assault(rus)" rus/squad1 cost 138 | units/rus/squads_43-45.set:37 | in 3 cards
 {"rus_shock_smg2" "<c(c3baae)>Shturmovik"}
 ; [new] first in card "shock_assault(rus)" rus/squad1 cost 138 | units/rus/squads_43-45.set:37 | in 2 cards
@@ -230,6 +232,8 @@
 {"rus_at_rifle" "<c(c3baae)>Broneboyshik"}
 ; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was new text key, card ptr_anti_tank_detachment_hero(rus) rus/vehicles_44-45.set:128
 {"rus_at_rifle_ptrs" "<c(c3baae)>Broneboyshik (PTRS)"}
+; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": new breed, card ptr_anti_tank_detachment_hero(rus) rus/vehicles_44-45.set
+{"rus_at_rifle_vet3" "<c(c3baae)>Broneboyshik"}
 ; [new] first in card "at_rifles(rus)" rus/squad2 cost 70 | units/rus/squads_43-45.set:84 | in 3 cards
 {"rus_at_rifleassist" "<c(c3baae)>Broneboyshik Asst."}
 ; [new] first in card "bazookers(rus)" rus/squad2 cost 47 | units/rus/squads_43-45.set:87

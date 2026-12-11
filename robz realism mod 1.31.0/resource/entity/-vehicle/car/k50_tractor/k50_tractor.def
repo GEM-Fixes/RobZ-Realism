@@ -11,6 +11,10 @@
 	{tag "heavy_tow"}
 
 	("armor_light" turret(0) body(2 2 2 2))	; 2026-12-03 armour check (owner on k50_tractor: "opel"): body takes the Opel Blitz body figure 2 [G family Opel Blitz] car.ext:198 (body 2, cab 2, engine 1.5, wheels 0.5, fuel 2); the model has body, engine, trackleft, trackright only (no cab, wheel or fuel volume); was body(3 3 3 3) (no source)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun_breech (new_components box, tank_unarmed.ext:664 area gun) read 15 from armor_light; the tractor has no gun, so area gun 0 like the other four new_components boxes (W0395). Was: no line, gun 15
+	{armor {setting "gun" {thickness 0}}}
+	; 2026-12-11 owner: "1 move": the tractor has no main gun, so no breech box to hit: the skip form of BREECH.md step 6 (no target, able clear: no hit, no blast) [I]. Was: the new_components gun_breech box at the model origin, a hit target reading 0 (area gun 0 above)
+	("robz_breech_none")
 	("armor_engine"  t(1.5 1.5 1.5 1.5))	; 2026-12-03 armour check (owner on k50_tractor: "opel"): engine takes the Opel Blitz engine figure 1.5 [G family Opel Blitz] car.ext:198 (body 2, cab 2, engine 1.5, wheels 0.5, fuel 2); the model has body, engine, trackleft, trackright only (no cab, wheel or fuel volume); was t(3 3 3 3) (no source)
 	{armor {setting "track" {thickness 20}}}	; 2026-12-03 armour check (owner on k50_tractor: "opel") and the np_sdkfz8 track standard: tracks 20, the figure the split German half-tracks read (properties/vehicle.ext:71-81 tracks macro, btr sdkfz8 and np_sdkfz8_flak sheets); merges with the armor_light track area of the same name; was 15 from armor_light track_mm(15) (tank_unarmed.ext:919)
 
@@ -79,4 +83,8 @@
 		;{thickness 5}	; 2026-12-03 armour check (owner on k50_tractor: "opel"): own 5 hidden by the area track figure of this def (now 20), which is what the volume reads (said once there); was 5
 	}
 	{tag "robz_ckv robz_pm_k50_tractor robz_prk_0 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel [I] Hanomag K50: Hanomag tractors mostly diesel, type not confirmed.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	{tag "ff_diesel"}	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): the older diesel tag (safety_fire.inc engine fire roll) completed to match fuel_diesel. Was: no ff_diesel (safety_fire took petrol)
 }

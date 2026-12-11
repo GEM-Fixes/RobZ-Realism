@@ -7,6 +7,10 @@
 ; ==============================================================================================================
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_medium"} 
 	("armor_medium")
 
@@ -106,7 +110,14 @@
 	{armor
 		{setting "turret" {thickness 8}}
 		{setting "wheel" {thickness 0.5}}
+		; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": shield 8 as np_m5cannon plates ([G] 76mm_m5 shield_group 8). Was: area shield 4
+		{setting "shield" {thickness 8}}
+		; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": area gun 0 so gun and gun1 read their own line. Was: area gun 7
+		{setting "gun" {thickness 0}}
 	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun and gun1 34 as np_m5cannon.def:14 (76mm_m5 mean wall 48.0 x 0.7, rule 119.1). Was: 7
+	{volume "gun" {thickness 34}}
+	{volume "gun1" {thickness 34}}
 	{tag "robz_he_load"}
 	{tag "robz_nxt_33 robz_nxr_18"}
 	{tag "robz_nxt_33 robz_nxr_18"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 2.28 kg (count 37.8, other 0), explodes over 2 kg = count 33.23 (bucket 33), 16.62 counts per kg (bucket 18); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit

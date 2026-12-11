@@ -373,10 +373,10 @@
 		28.0	-0.573709	6.1223
 	}
 }
-{Volume "inbody"
+{Volume "inbody" ; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inbody x 15.0 -> 16.0 so the box lies inside cabin1 (it straddled the 4 cm gap between cabin and cabin1 and showed from outside; mesh measure, rule 1 interior boxes inside the skin; W0350). Was: {Position 15.0 6.8 9.4}
 	{Box 6.0 11.0 12.0}
 	{Bone "cabin"}
-	{Position 15.0	6.8	9.4}
+	{Position 16.0	6.8	9.4}
 }
 {Volume "engine"
 	{Box 20.0 18.0 18.0}

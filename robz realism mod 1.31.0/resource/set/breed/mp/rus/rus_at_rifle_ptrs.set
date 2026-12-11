@@ -5,7 +5,7 @@
 	{perks
 		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
 	}
-	("breed_vet" table(standard) start(1))
+	("breed_vet" table(standard) start(3))	; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": vet 3 (this breed is only on that card). Was: start(1)
 	{inventory
 		{item "ptrs" filled}	; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was copy of rus_at_rifle.set, ptrd swapped for ptrs, ammo ptr 25 kept [I]
 		{item "bandage" 5}

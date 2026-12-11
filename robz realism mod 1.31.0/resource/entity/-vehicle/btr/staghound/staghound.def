@@ -2,6 +2,12 @@
 	(include "/properties/armoredcar.ext")
 	; earlier: 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; gun barrel 20 [G] GoH staghound_mk1.ext gun thickness(20); was no line (read 0)
 	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	; 2026-12-11 owner: "6 add them": coaxial .30 MG: new MG barrel volume, box fitted to the barrel part of mgun1.ply (barrel x -1.85..7.85, 0.49 m) on bone mgun1 (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun1" {Box 9.7 0.8 0.88} {Bone "mgun1"} {Position 3.0 0.03 0.03} {thickness 6}}
+	; 2026-12-11 owner: "6 add them": hull ball MG: new MG barrel volume, box fitted to the barrel part of mgun2.ply (barrel ahead of the ball, x 0.98..6.14, 0.26 m) on bone mgun2 (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun2" {Box 5.16 0.94 0.93} {Bone "mgun2"} {Position 3.56 -0.02 0.045} {thickness 6}}
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.45) ox(-3.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.51 x 2.42 m [I] from the model, box 5.67 x 3.41 m, class l3w3, centre -0.18 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	(include "/properties/tank_crew.ext")
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_minimum" "switch_mgun"}
@@ -19,6 +25,12 @@
 			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 8 [G] staghound_mk1.ext body1; was own 19, read 19 own
 			{front	22}
 		}
+	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0128 / W0134 turret ring band (Q1 rule [I]): GoH staghound_mk1.ext turret3 "Turret Ring" 32 cast; cast: nominal 32 mm x 0.8378 = 26.8 (= turret side, not thicker); body component. Was: no volume
+	{volume "ring"
+		{tags "body"}
+		{component "body"}
+		{thickness 26.8}
 	}
 	{volume "turret"
 		{thickness 26.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side, cast [G] staghound_mk1.ext turret2 left 32; cast: nominal 32 mm x 0.8378 = 26.8; base; was 32
@@ -147,4 +159,7 @@
 	{tag "sgf_20 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
 	{tag "robz_nxt_never robz_ckv robz_pm_staghound robz_prk_22 robz_cksa robz_cks_8 robz_cki_s_bullet37_us_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1.56 kg, not over the 2 kg floor: never explodes; was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 22.4 kg, events s8 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

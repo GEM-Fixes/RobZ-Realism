@@ -24,7 +24,13 @@
 	}
 	("vol_turret_part" name(turret1))
 	("vol_turret_part" name(mantlet))
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (76 mm M1A2); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_medium" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (below); was turret(76 51 64 25) body(51 38 38 22) body2(51 38 38 22)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.21 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 -0.35 -0.14}}
+	; 2026-12-11 owner: "6 add them": hull Browning M1919 barrel volume mgun2 (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "mgun2" {thickness 6}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 34}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 34 = 76mm_m1a2 mean wall 48.0 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
@@ -48,6 +54,7 @@
 	}
 	{volume "body3"	{thickness 103.5}}	; final drive housing end of the nose, cast: nominal 107.9 mm x 0.9592, [G] Gates of Hell m4a2_76w_early_rus.ext:52, :58; was read 51 front (body area)
 	{volume "body4"	{thickness 103.5}}	; final drive housing end of the nose, cast: nominal 107.9 mm x 0.9592, [G] Gates of Hell m4a2_76w_early_rus.ext:52, :58; was read 51 front (body area)
+	{volume "ring" {tags "body"} {component "body"} {thickness 19.5}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": turret ring band (new volume ring in the model, Q1 coordinator exception), body component, thickness 19.5 [G] Gates of Hell m4_75_early.ext armor1 (turret ring armor), rolled 1:1 [I]. Was: no volume
 	{volume "turret1"	; turret
 		{thickness 56.4	; turret sides and rear, cast: nominal 63.5 mm x 0.8882, [G] Gates of Hell m4a2_76w_early_rus.ext:83, :90; was read 51 sides / 64 rear (turret area)
 			{front	56.4}	; turret front, cast: nominal 63.5 mm x 0.8882, [G] Gates of Hell m4a2_76w_early_rus.ext:94 (turret3 base 63.5; its front 90 and turret4 90 have no own volume here); was read 76 (turret area)
@@ -186,4 +193,9 @@
 	{tag "sgf_60 sgr_40"}	; SAFETYGEN: hidden wear pool rungs, front 60 mm, rear 40 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, GM 6046 twin 6-71 diesel [H] (Hunnicutt, Sherman: A History of the American Medium Tank); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_47 robz_nxr_12 robz_ckv robz_pm_m4a2_76w robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_us_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 16.58 kg (count 195, other 21), explodes over 2.49 kg = count 50.25 (bucket 47), 11.76 counts per kg (bucket 12); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 164.82 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret2 joins part turret and gets the tag turret; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag turret
+	{volume "turret2" {component "turret"} {tags "turret"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

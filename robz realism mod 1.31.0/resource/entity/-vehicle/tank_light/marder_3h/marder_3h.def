@@ -82,14 +82,21 @@
 	;   shield from [G] Gates of Hell marder3m.ext:9-20 (owner: "If versions are different and the only option in robz then just bring the info over
 	;   and note it"). body2(..) and body3(..) are not read by armor_medium_custom (it passes only body and turret), left as they
 	;   are. Was body(50 15 15 15): every hull slot read 50 / 15 / 15 / 15, the inner faces too.
+	; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_medium_custom" turret(10 10 10 10) body(0 0 0 0) body2(50 15 15 15) body3(15 15 15 15))	; was body(50 15 15 15)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.88 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box over the last 0.50 m of the gun behind the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -19.38 0.14 0.21}}
+	; 2026-12-11 owner: "6 add them": MG barrel volume mgun (new in the .mdl), 6 mm = MG barrel figure of ANSWERS A6; no MG part exists in the components, so it is plate only [I]. Was: none
+	{volume "mgun" {thickness 6}}
 	{armor {setting "gun" {thickness 33}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 33 (gun 33 = 75mm_pak40 mean wall 47.3 (hv scale, measured) x 0.7 [E], was 20/20/20/20/20/20)
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] marder3m.ext:22 (Marder III M; Gates of Hell has no Marder III H); was 20
 	;   (class macro armor_medium_custom, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
 	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
 	{armor {setting "track" {thickness 15}}}
-	("armor_engine"  t(15 15 15 15))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box fully enclosed (armorview: no face seen in any view), so a realistic engine figure, 10 for a tank [I] (ANSWERS A8). Was: t(15 15 15 15)
+	("armor_engine"  t(10))
 	("armor_mantlet" t(10))	; 2026-11-30 armour split ("yes begin doing it"): gun shield 10, [G] Gates of Hell marder3m.ext:9 (Marder III M, brought over); was t(15)
 	("ger_5x8_sight")
 
@@ -208,4 +215,12 @@
 	}
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_47 robz_nxr_12 robz_ckv robz_pm_marder_3h robz_prk_82 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_gerp_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 10.11 kg (count 111.76, other 21), explodes over 2 kg = count 43.11 (bucket 47), 11.06 counts per kg (bucket 12); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 87.32 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   no plate behind the mantlet (body 6 of 39 rays, open mount); it is the front armour, so not its own thing: 2026-11-29 rule "it stays turret", body here (no turret bone).
+	;   Was: part mantlet
+	{volume "mantlet" {component "body"}}
+
 }

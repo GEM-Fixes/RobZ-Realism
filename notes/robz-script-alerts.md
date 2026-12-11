@@ -1361,3 +1361,24 @@ has run in the game [T]; none of these should print in a normal match.
 | robz_torn_not_black         | robz_redblack.inc defines robz_torn_cur    | a tear site called destroy but the torn  |
 |                             | and robz_torn (one part test per tear)     | part is still working or broken after    |
 |                             |                                            | it: engine refused or tag mismatch       |
+
+## Breech box is part gun, breechgun (main mod, interaction_entity/tank.inc, general_scripts_defines.inc, 2026-12-11)
+
+Owner 2026-12-11: "breach box should be a gun component". The gun_breech box is a volume of part gun
+(properties/tank_unarmed.ext new_components, new_components_vol.ext); the part gun_breech is gone, and the script
+rolls that named it now act on the gun. Nothing has run in the game [T]; none of these should print in a match.
+
+| alert                       | where                                      | means                                    |
+|-----------------------------|--------------------------------------------|------------------------------------------|
+| robz_breech_part_left       | tank.inc damage_process_pierce, the three  | a part gun_breech still exists (a def or |
+|                             | breech rolls (one part count test, only    | file keeps its own component), so the    |
+|                             | when the breech roll came up)              | box may not feed the gun                 |
+| robz_breech_no_gun_part     | tank.inc damage_process_pierce, the three  | the breech roll broke nothing: the       |
+|                             | breech rolls (one part test after the      | vehicle has no part gun (or its tag      |
+|                             | break, only on a working gun)              | differs); report shown, no damage        |
+| robz_breech_fire_broken_gun | general_scripts_defines.inc on fire gun /  | the main gun (or its second fire mode)   |
+|                             | gun1_2 (free: inside the branch for a gun  | fired while part gun is broken or        |
+|                             | that is not working)                       | destroyed; vehicle.inc should stop it    |
+
+Cost: the two pierce alerts run only after a breech roll passed (rare), never per hit; the fire alert is free.
+No flag name added (the flag gun_breech_destroyed is no longer set).

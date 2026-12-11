@@ -1,6 +1,10 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "noga_l" {RepairTime 20}}	; volume noga_l
+	{component "noga_r" {RepairTime 20}}	; volume noga_r
 
 	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "round_sandbag3" "vision_cannon_minimum" "small_weapons"}
 	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): mortar to 81 mm, 60 kg [H1r], rules in robz_crash.inc

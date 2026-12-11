@@ -32,6 +32,9 @@
 	{Volume "gun_breech"
 		{Box 10 10 10}
 		{Bone "gun_breech"}
+		; 2026-12-11 owner: "breach box should be a gun component": the breech box is a volume of part gun (as new_components in tank_unarmed.ext).
+		;   Was: no line, part gun_breech by its name
+		{component "gun"}
 		{Matrix34
 			1	0	0
 			0	-1	0

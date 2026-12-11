@@ -1,3 +1,4 @@
+; 2026-12-11 owner: "Update all breeds and buys to the chart": prices recomputed by the price model (notes/robz-price-models-mp-cp.md); old values in backups/reprice-2026-12-11 and in notes/robz-reprice-2026-12-11.tsv
 ; 2026-12-04 priceimpl, owner: "no you edited the wrong breed numbers. You are changing the commented line above
 ;           which is the numbers soon to be implemented. In fact just implement them and then put the old price
 ;           as a comment. Keep the old comment line but have a rule to keep it updated when actual prices change."
@@ -105,10 +106,10 @@
 ("squad_2" side(axis_minor) name(breda30_para) member1(axm_ita_paratrooper_mgun:1) member2(axm_ita_paratrooper_mgun_assist:1) charge(60) tags(all inf_only 44 45) group(squad_27) button(squad2) level(1) cost(61) fore(1.0)) ; 2026-12-04 was cost(80) ; 2026-12-05 was cost(63) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(62) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(63) (boltprice, owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads")
 
 ;{price {rule squad} {members 34.8} {cost 35}}
-("squad_2" side(axis_minor) name(Boys_AT_Rifle) member1(axm_fin_at_rifle:1) member2(axm_fin_at_rifleassist:1) charge(0) tags(all inf_only 44 45) group(squad_28) button(squad2) level(1) cost(35) fore(1.0)) ; 2026-12-04 was cost(66) ; 2026-12-05 was cost(35) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(34) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+("squad_2" side(axis_minor) name(Boys_AT_Rifle) member1(axm_fin_at_rifle:1) member2(axm_fin_at_rifleassist:1) charge(0) tags(all inf_only 44 45) group(squad_28) button(squad2) level(1) cost(43) fore(1.0)) ; 2026-12-04 was cost(66) ; 2026-12-05 was cost(35) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(34) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;{price {rule squad} {members 67.55} {cost 68}}
-("squad_2" side(axis_minor) name(pzb_at_Rifle) member1(axm_bul_at_rifle:1) member2(axm_bul_at_rifle_assist:1) charge(0) tags(all inf_only 44 45) group(squad_29) button(squad2) level(1) cost(68) fore(1.0)) ; 2026-12-04 was cost(101) ; 2026-12-05 was cost(68) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(66) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+("squad_2" side(axis_minor) name(pzb_at_Rifle) member1(axm_bul_at_rifle:1) member2(axm_bul_at_rifle_assist:1) charge(0) tags(all inf_only 44 45) group(squad_29) button(squad2) level(1) cost(88) fore(1.0)) ; 2026-12-04 was cost(101) ; 2026-12-05 was cost(68) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(66) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 
 
@@ -117,7 +118,7 @@
 ("squad_1" side(axis_minor) name(panzerfaust) member1(axm_hun_assualt_pzf:2) charge(30) tags(all inf_only 44 45) group(squad_30) button(squad2) level(1) cost(36) fore(1.0)) ; 2026-12-04 was cost(52) ; 2026-12-05 was cost(45) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(35) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;{price {rule squad} {members 54.2} {cost 54}}
-("squad_2" side(axis_minor) name(panzershreck) member1(axm_rom_bazooker:1) member2(axm_rom_bazooker_assist:1) charge(10) tags(all inf_only 44 45) group(squad_31) button(squad2) level(1) cost(54) fore(1.0)) ; 2026-12-04 was cost(114) ; 2026-12-05 was cost(54) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(53) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+("squad_2" side(axis_minor) name(panzershreck) member1(axm_rom_bazooker:1) member2(axm_rom_bazooker_assist:1) charge(10) tags(all inf_only 44 45) group(squad_31) button(squad2) level(1) cost(79) fore(1.0)) ; 2026-12-04 was cost(114) ; 2026-12-05 was cost(54) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(53) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;{price {rule single} {hand "radioman"} {cost 200}}
 ("squad_1" side(axis_minor) name(Radioman) member1(axm_bul_radioman:1) charge(0) tags(all inf_only 44 45) group(squad_32) button(squad2) level(1) cost(200) fore(1)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 230

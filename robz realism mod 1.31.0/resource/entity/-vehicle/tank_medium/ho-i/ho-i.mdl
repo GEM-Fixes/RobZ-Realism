@@ -572,10 +572,23 @@
 	{Bone "body"}
 	{Position 3	9.0	-5.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": mantlet moved from bone turret to bone gun_rot so it elevates with the gun (mesh mantlet is on gun_rot);
+; matrix = inverse of the gun_rot rest matrix, so the rest place is unchanged. Was: {Bone "turret"} {Position 0.0 -0.48 0.0}
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
-	{Bone "turret"}
-	{Position 0.0	-0.48	0.0}
+	{Bone "gun_rot"}
+	{Matrix34
+		1	0	0
+		0	0	-1
+		0	1	0
+		20.1508	-4.95318	-0.485541
+	}
+}
+; 2026-12-11 owner: "6 add them": hull MG barrel volume on the weapon bone, tube radius 0.53, bone z 0.60 to 6.59 (mgun1.ply), from the mesh in the bone frame (E:/arsenal-tmp/wave28/FIX/14-w2/mgprof.js) [M]. Was: none
+{Volume "mgun1"
+	{Cylinder 0.53 5.99}
+	{Bone "mgun1"}
+	{Position 0	0	3.595}
 }
 {Volume "ram"
 	{Polyhedron "ram.vol"}

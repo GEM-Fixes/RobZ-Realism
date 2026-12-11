@@ -93,7 +93,7 @@
 	}
 }
 {volume "engine"
-	{thickness 10}
+	{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the hull volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not a hull figure. Was: {thickness 10}
 }
 {Volume "fuel"
 	{thickness 1}
@@ -111,18 +111,29 @@
 {volume "doorleft"
 	{tags "doorl"}
 	{component "doorl"}
-	{thickness 6
+	{thickness 8	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0026 side door 8 [M] (MACE ho_ha.ext doorl 8). Was: {thickness 6
 		{left	8}
 	}
 }
 {volume "doorright"
 	{tags "doorr"}
 	{component "doorr"}
-	{thickness 6
+	{thickness 8	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0026 side door 8 [M] (MACE ho_ha.ext doorr 8). Was: {thickness 6
 		{right	8}
 	}
 }
 ("vol_body_hole_only" name(hole_bod))
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0024 sponson floor strips under the upper hull overhang, hull plate 8 (MACE ho_ha.ext all hull volumes 8) [M][I]. Was: none
+{volume "body6"
+	{tags "body"}
+	{component "body"}
+	{thickness 8}
+}
+{volume "body7"
+	{tags "body"}
+	{component "body"}
+	{thickness 8}
+}
 ; --- end Godny hitbox armor ---
 ;{volume "cabin"	; 2026-12-03 (owner: "get all the entities done"): dead line, ho-ha3mgun.mdl has no volume cabin; kept as a comment, was live
 	;{tags "cabin"}

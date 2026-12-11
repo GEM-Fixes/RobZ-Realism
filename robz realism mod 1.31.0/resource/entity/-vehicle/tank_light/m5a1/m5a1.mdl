@@ -513,6 +513,17 @@
 	{Bone "gun_rot"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "6 add them": coaxial Browning barrel volume, cylinder fitted to the barrel mesh of bone mgun_coaxial (r 0.5, length 6.2 units = 0.31 m), on the weapon bone [I]. Was: none
+{Volume "mgun_coaxial"
+	{Cylinder 0.5 6.2}
+	{Bone "mgun_coaxial"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		3.21	-0.07	-0.04
+	}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}
@@ -558,10 +569,11 @@
 	{Bone "turret"}
 	{Position 10.0	0.0	6.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0564 inturret poked out below the turret rear; cut to the turret vol (bottom 33.5), world z 34.0-42.4 [M mesh]. Was: {Cylinder 12.0 13.0} {Position -1.0 0.0 5.0}
 {Volume "inturret"
-	{Cylinder 12.0 13.0}
+	{Cylinder 12.0 8.4}
 	{Bone "turret"}
-	{Position -1.0	0.0	5.0}
+	{Position -1.0	0.0	7.3}
 }
 {Volume "highlights_mto"
 	{Box 18.0 34.0 20.0}

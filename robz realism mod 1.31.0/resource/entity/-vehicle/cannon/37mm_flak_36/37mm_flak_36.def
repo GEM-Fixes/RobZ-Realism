@@ -114,5 +114,11 @@
 	}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
 	{tag "robz_nxt_68 robz_nxr_33"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 3.2 kg (count 112, other 0), explodes over 2 kg = count 70 (bucket 68), 35 counts per kg (bucket 33); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret1 joins part turret and gets the tag turret; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag turret
+	{volume "turret1" {component "turret"} {tags "turret"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret2 joins part turret and gets the tag turret; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag turret
+	{volume "turret2" {component "turret"} {tags "turret"}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0175 new ring band volume (shape in the .mdl): 7 = thinner of body 10 and turret 7 (Q1 coordinator rule; GoH ring figure not checked) [I], body part. Was: no volume
+	{volume "ring" {thickness 7} {tags "body"} {component "body"}}
 }
 

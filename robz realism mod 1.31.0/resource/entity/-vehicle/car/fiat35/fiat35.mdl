@@ -491,15 +491,20 @@
         2.9569 -17.7404 13.4402
     }
 }
-{Volume "inventory"
-    {Box 68.3568 39.0845 19.3819}
+{Volume "inventory" ; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inventory cut to body1 (length 68.36 -> 66.9, width 39.08 -> 38.0, centre x -16.06 -> -16.3) so it no longer shows outside the bed; mesh measure, rule 1; W0368. Was: {Box 68.3568 39.0845 19.3819}, translation -16.0615 -2.1600 27.7855
+    {Box 66.9 38.0 19.3819}
     {Bone "body"}
     {Matrix34
         0.9652 0.0000 0.0000
         0.0000 1.0000 0.0000
         0.0000 0.0000 0.9131
-        -16.0615 -2.1600 27.7855
+        -16.3000 -2.1600 27.7855
     }
+}
+{Volume "engine" ; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new engine box (the truck had no engine volume, hits went through the cab); forward control: engine under the cab, size and place estimated from the cab and bonnet mesh [I]. Was: no engine volume
+	{Box 11.0 16.0 14.0}
+	{Bone "body"}
+	{Position 36.5	-1.6	15.94}
 }
 {Volume "tarp"
     {Box 10.0000 10.0000 10.0000}

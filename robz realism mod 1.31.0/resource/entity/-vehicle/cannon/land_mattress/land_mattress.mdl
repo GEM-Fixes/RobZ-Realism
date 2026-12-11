@@ -813,14 +813,16 @@
 		0.611349	0.0	0.2
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun box lengthened forward over the full launch rails (rocket24.ply +-22.9 along the shooter axis; rails ran
+; 0.53 m past the box front), mesh measure [I]. Name gun kept for the rocket scripts. Was: Box 34.7286 19.4831 25.5368 at 17.6984 10.7094
 {Volume "gun"
-	{Box 34.7286 19.4831 25.5368}
+	{Box 46.26 19.4831 25.5368}
 	{Bone "gun"}
 	{Matrix34
 		-0.996609	0.082286	0
 		-0.082286	-0.996609	0
 		0	0	1
-		17.6984	10.7094	0.303305
+		23.45	10.235	0.303305
 	}
 }
 {Volume "turret"

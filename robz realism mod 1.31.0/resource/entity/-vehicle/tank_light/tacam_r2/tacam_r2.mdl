@@ -790,6 +790,17 @@
 	{Position 6.937 0.046 13.675}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 5.73 x 2.29 x 2.00 m
+; 2026-12-11 owner: "6 add them": ZB 53 (bone mgun1, outer 6 units of the tube x -0.01..9.98) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun1"
+	{Cylinder 0.55 6}
+	{Bone "mgun1"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		6.98	0	0
+	}
+}
 {Volume "ram"
 	{Box 114.58 45.9 40}
 	{Bone "body"}

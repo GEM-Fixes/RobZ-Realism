@@ -954,6 +954,28 @@
 	{Position -0.269 0 -1.926}
 	{Density 0}
 }
+; 2026-12-11 owner: "6 add them": flamer1 = flame projector nozzle tube (W0413): flamer1.ply on bone flamer1 measured, tube x 0.9..16.0 units, radius 0.75 units (slice r 0.66-0.77) [M]; the projector body behind it is shield_flam* already. Was: no volume
+{Volume "flamer1"
+	{Cylinder 0.75 15.1}
+	{Bone "flamer1"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		8.45	0	0.02
+	}
+}
+; 2026-12-11 owner: "6 add them": flamer2 = flame projector nozzle tube (W0413): flamer2.ply on bone flamer2 measured, tube x 0.9..16.0 units, radius 0.75 units (slice r 0.66-0.77) [M]; the projector body behind it is shield_flam* already. Was: no volume
+{Volume "flamer2"
+	{Cylinder 0.75 15.1}
+	{Bone "flamer2"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		8.45	0	0.02
+	}
+}
 {Volume "shield_flamml"
 	{Polyhedron "mgun_shield.vol"}
 	{Bone "f1_rot"}

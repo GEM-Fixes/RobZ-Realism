@@ -44,6 +44,15 @@
 ;   robz_open_pick_body) so that block can give the same handlers to open vehicles outside the "tank" block; the
 ;   roll gives no outside outcome while the inside rule holds the burst (tag oi_lock). Was: the bodies in the handlers.
 ;
+; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges"
+;   (plan robz-heavy-he-mines-shrapnel-plan.md point 4, worker G): the far tail band is built. The old band op_b5
+;   (0.02 up to 1.4, fixed S 0.05 L 0.10) is split into op_b5 (over 0.1 up to 1.4: the fade of the 1.5 ring) and
+;   op_b6 (0.02 up to 0.1: the 0.1 ring, far band). Both roll by the shell class of the burst (gun tags gc_he105,
+;   gc_he150, gc_he203, energy fallback; tags op_c1..op_c3), one roll per open position, chances in the table of
+;   ie/robz_frag.inc (needs that file included before tank.inc). Bands op_b1..op_b4 are unchanged. Was: op_b5 for
+;   every layer from 0.02 up to 1.4, no class.
+; ALERT robz_open_far_band_gap (2026-12-10): an exposed state (E4, E2, E1) reached the roll with no band tag
+;   op_b1..op_b6. No outcome. Costs up to eight tag tests per roll.
 ; Wounds: every outcome goes through ONE call, robz_open_wound. W6 (crew injuries) takes it over.
 ;
 ; Tags (entity tags only, no flag name; the flag table stays at 120 of 128):
@@ -99,16 +108,22 @@
 )
 
 ; robz_open_band: keeps the highest band of the burst over all its layers.
+; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges"
+;   (point 4, worker G): op_b5 now only over 0.1, new op_b6 for 0.02 up to 0.1 (far band); every tier also clears
+;   op_b6. Was: tier 8 {tags remove "op_b2 op_b3 op_b4 op_b5"}, tier 5 "op_b3 op_b4 op_b5", tier 3.4 "op_b4 op_b5",
+;   tier 1.4 "op_b5", and the last tier: else {if not tagged "op_b1" .. "op_b4" {tags add "op_b5"}} for 0.02 up to 1.4.
 (define "robz_open_band"
-	{if min_energy 8 {tags remove "op_b2 op_b3 op_b4 op_b5"}{tags add "op_b1"}
+	{if min_energy 8 {tags remove "op_b2 op_b3 op_b4 op_b5 op_b6"}{tags add "op_b1"}
 		else min_energy 5
-		{if not tagged "op_b1" {tags remove "op_b3 op_b4 op_b5"}{tags add "op_b2"}}
+		{if not tagged "op_b1" {tags remove "op_b3 op_b4 op_b5 op_b6"}{tags add "op_b2"}}
 		else min_energy 3.4
-		{if not tagged "op_b1" {if not tagged "op_b2" {tags remove "op_b4 op_b5"}{tags add "op_b3"}}}
+		{if not tagged "op_b1" {if not tagged "op_b2" {tags remove "op_b4 op_b5 op_b6"}{tags add "op_b3"}}}
 		else min_energy 1.4
-		{if not tagged "op_b1" {if not tagged "op_b2" {if not tagged "op_b3" {tags remove "op_b5"}{tags add "op_b4"}}}}
+		{if not tagged "op_b1" {if not tagged "op_b2" {if not tagged "op_b3" {tags remove "op_b5 op_b6"}{tags add "op_b4"}}}}
+		else min_energy 0.1
+		{if not tagged "op_b1" {if not tagged "op_b2" {if not tagged "op_b3" {if not tagged "op_b4" {tags remove "op_b6"}{tags add "op_b5"}}}}}
 		else
-		{if not tagged "op_b1" {if not tagged "op_b2" {if not tagged "op_b3" {if not tagged "op_b4" {tags add "op_b5"}}}}}
+		{if not tagged "op_b1" {if not tagged "op_b2" {if not tagged "op_b3" {if not tagged "op_b4" {if not tagged "op_b5" {tags add "op_b6"}}}}}}
 	}
 )
 
@@ -123,6 +138,9 @@
 		{if not tagged "op_on" ("robz_open_state")}
 		{if tagged "op_on"
 			("robz_open_band")
+			; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges" (point 4, worker G):
+			;   shell class of the burst for the far bands, tags op_c1..op_c3 (ie/robz_frag.inc). Was: none.
+			("robz_frag_class" c3(op_c3) c2(op_c2) c1(op_c1) w(robz_open_burst))
 			{delay 0.05 {call "robz_open_roll"}}
 		}
 	}
@@ -147,8 +165,11 @@
 	else tagged "op_b4"	; nothing 0.4
 		("crew_shock" crew_shock_time(2))
 		{if rand 0.05 ("robz_open_l") else rand 0.1579 ("robz_open_k") else rand 0.3125 ("robz_open_s") else rand 0.2727 ("robz_open_l")}
-	else tagged "op_b5"	; nothing 0.85
-		{if rand 0.05 ("robz_open_s") else rand 0.1053 ("robz_open_l")}
+	; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges" (point 4, worker G):
+	;   far bands op_b5 / op_b6 by shell class, table in ie/robz_frag.inc. Was: else tagged "op_b5" (nothing 0.85)
+	;   {if rand 0.05 ("robz_open_s") else rand 0.1053 ("robz_open_l")}
+	else tagged "op_b5" ("robz_frag_open_far_e4")
+	else tagged "op_b6" ("robz_frag_open_far_e4")
 	}
 )
 
@@ -165,8 +186,11 @@
 	else tagged "op_b4"	; nothing 0.81
 		; 2026-11-30 owner: "60.6 a": no pressure stun here (E4 only). Was: {if rand 0.5 ("crew_shock" crew_shock_time(2))}
 		{if rand 0.025 ("robz_open_l") else rand 0.0462 ("robz_open_k") else rand 0.0806 ("robz_open_s") else rand 0.0526 ("robz_open_l")}
-	else tagged "op_b5"	; nothing 0.955
-		{if rand 0.015 ("robz_open_s") else rand 0.0305 ("robz_open_l")}
+	; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges" (point 4, worker G):
+	;   far bands op_b5 / op_b6 by shell class, table in ie/robz_frag.inc. Was: else tagged "op_b5" (nothing 0.955)
+	;   {if rand 0.015 ("robz_open_s") else rand 0.0305 ("robz_open_l")}
+	else tagged "op_b5" ("robz_frag_open_far_e2")
+	else tagged "op_b6" ("robz_frag_open_far_e2")
 	}
 )
 
@@ -183,8 +207,11 @@
 	else tagged "op_b4"	; nothing 0.9025
 		; 2026-11-30 owner: "60.6 a": no pressure stun here (E4 only). Was: {if rand 0.3 ("crew_shock" crew_shock_time(2))}
 		{if rand 0.015 ("robz_open_l") else rand 0.0228 ("robz_open_k") else rand 0.039 ("robz_open_s") else rand 0.0243 ("robz_open_l")}
-	else tagged "op_b5"	; nothing 0.9775
-		{if rand 0.0075 ("robz_open_s") else rand 0.0151 ("robz_open_l")}
+	; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges" (point 4, worker G):
+	;   far bands op_b5 / op_b6 by shell class, table in ie/robz_frag.inc. Was: else tagged "op_b5" (nothing 0.9775)
+	;   {if rand 0.0075 ("robz_open_s") else rand 0.0151 ("robz_open_l")}
+	else tagged "op_b5" ("robz_frag_open_far_e1")
+	else tagged "op_b6" ("robz_frag_open_far_e1")
 	}
 )
 
@@ -220,6 +247,15 @@
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): body as a define, used by the handler below and by
 ;   safety_open_inside.inc; oi_lock (inside rule took this burst) gives no outside outcome. Was: the body in the handler.
 (define "robz_open_roll_body"
+	; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges" (point 4, worker G):
+	;   ALERT robz_open_far_band_gap, see the file header. Was: none.
+	{if tagged "op_on"
+		{if not tagged "op_e3"
+			{if not tagged "op_b1" {if not tagged "op_b2" {if not tagged "op_b3" {if not tagged "op_b4" {if not tagged "op_b5" {if not tagged "op_b6"
+				{con "ROBZ-ALERT robz_open_far_band_gap: an exposed crew reached the roll with no band tag op_b1 to op_b6, no outcome, in safety_open.inc robz_open_roll"}
+			}}}}}}
+		}
+	}
 	{if not tagged "op_on"
 		{con "ROBZ-ALERT robz_open_double_roll: a second exposure roll ran for one burst, no outcome, in safety_open.inc robz_open_roll"}
 		else tagged "destroyed"
@@ -236,7 +272,9 @@
 		else tagged "op_e2" ("robz_open_e2")
 		else tagged "op_e1" ("robz_open_e1")
 	}
-	{tags remove "op_on op_e1 op_e2 op_e3 op_e4 op_b1 op_b2 op_b3 op_b4 op_b5"}
+	; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges" (point 4, worker G): also op_b6 and the class tags op_c1..op_c3.
+	;   Was: {tags remove "op_on op_e1 op_e2 op_e3 op_e4 op_b1 op_b2 op_b3 op_b4 op_b5"}
+	{tags remove "op_on op_e1 op_e2 op_e3 op_e4 op_b1 op_b2 op_b3 op_b4 op_b5 op_b6 op_c1 op_c2 op_c3"}
 )
 {on "robz_open_roll" ("robz_open_roll_body")}
 

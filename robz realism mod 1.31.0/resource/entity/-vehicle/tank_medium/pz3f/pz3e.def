@@ -55,7 +55,8 @@
 	{volume "mantled"
 		{tags "mantlet"}
 		{component "mantlet"}
-		{thickness 20}
+		; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantled 30 = Pz III E internal mantlet 30 in a cut-out of the 30 mm turret front (Jentz-based table; Gates of Hell panzer3f.ext mantlet front 30), rolled, no cast factor [I]; the turret behind it is now cut open to the 0.1 plate_mantlet. Was: 20
+		{thickness 30}
 	}
 	; 2026-11-30 (owner: "yes begin doing it"; "move the mantlet to gun group , remove it from the spalling"): mantled has a plate
 	;   behind it (turret front 30, 49 of 49 rays; model ray check E:/arsenal-tmp/wave18/splits/germedium/behind.before.txt), so it is part
@@ -63,6 +64,10 @@
 	;   damage_process_bullet_hit); "-turret" drops a turret tag if one is set; was: no armour and no mantlet tag
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantled" {tags "-turret" "mantlet" "mantlet_gun"}}
+	; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm turret plate behind the mantlet (pz3e.mdl plate_mantlet box, turret bone): the turret is cut open behind the mantlet down to this plate, so the mantlet alone is the turret armour there; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing); full-sphere ray check: 0 of 396900 rays reach it without passing the mantlet or the turret first. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new seal_mantlet (pz3e__seal_mantlet.vol, turret bone) fills the wedge between the mantled rear face and the sloped turret front, so no ray reaches the pit past the mantled; turret part: side faces 30 = turret front (armor_medium turret 30), front face 0.1 (it lies on the mantled rear face, reached only through the mantled); name kept off the mantlet* and turret* areas so the own slots are read; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing). Was: no volume
+	{volume "seal_mantlet" {tags "turret"} {component "turret"} {thickness 30 {front 0.1}} {able {blast 0}}}
 
 	("crew_4_human")
 
@@ -169,5 +174,10 @@
 	}
 	{tag "sgf_30 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_120 robz_nxr_47 robz_ckv robz_pm_pz3e robz_prk_33 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet37_ger_ap robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.52 kg (count 224.92, other 21), explodes over 2 kg = count 120.43 (bucket 120), 49.72 counts per kg (bucket 47); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 34.72 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

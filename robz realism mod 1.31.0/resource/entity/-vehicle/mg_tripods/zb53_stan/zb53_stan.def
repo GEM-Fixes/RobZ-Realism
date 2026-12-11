@@ -21,6 +21,15 @@
 	}
 
 	{Extension "7_92_mm_mgun_zb_53.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": body part had no volume (pnv), so the body could never be hit: text Box over the whole stan.ply mesh
+	;   (bone stan, bounds x -10.54..0.86 y -5.11..4.08 z -1.64..0.72 units), component body, thickness 5 [I] (tripod steel). Was: no body volume
+	{Volume "body" {Box 11.4 9.19 2.36} {Bone "stan"} {Position -4.84 -0.515 -0.46}}
+	{volume "body" {tags "body"} {component "body"} {thickness 5}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.7 length 11 along bone mgun +x,
+	;   measured from the weapon item mesh zb53 (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 20.54 back to x 9.54 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.7 11} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 15.0395 -2.3854 -0.0262}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 	{volume "stan" {thickness 5}}	; 2026-12-03 (owner 104.1: "check realistic figure"): stan (the whole tripod) tripod leg 7 -> 5 [E]: a steel tube or pressed steel leg, a shot through it crosses two thin walls, so a few mm of steel; the one game figure for MG tripod legs is MACE Type 92 tripod leg1-3 5 [M] (stationary_type_92_hmg_short.def:6-14); one figure for every MG tripod leg; was 7
 	; 2026-12-03 owner 93.2: "old carriage": stan (tripod) read 0 (no figure, no armour line in this def before), now 7; no Gates of Hell or MACE ZB-53 / BESA on a tripod
 

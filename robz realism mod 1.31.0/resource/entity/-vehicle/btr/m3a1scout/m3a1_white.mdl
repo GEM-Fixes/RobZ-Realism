@@ -631,10 +631,11 @@
 	{Bone "engine"}
 	{Position -1.5432	-0.0740768	-3.75178}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0049 fuel box moved down 6.37 units into the hull under the rear floor (world z 0.58-0.73 m, inside body2); it stood above the floor and was seen from the top (mesh measure) [I]. Was: {Position -35.1221 0.114042 -5.03435}
 {Volume "fuel"
 	{Box 21.5085 13.1683 3.12015}
 	{Bone "body"}
-	{Position -35.1221	0.114042	-5.03435}
+	{Position -35.1221	0.114042	-11.4}
 }
 {Volume "inventory"
 	{Box 13.3353 23.3438 4.3682}

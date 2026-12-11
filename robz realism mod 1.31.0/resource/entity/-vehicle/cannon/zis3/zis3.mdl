@@ -290,19 +290,21 @@
 		-21.8725	-9.05741	-2.25921
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": lower shield shield1 raised 0.02 m to meet the axle box (world z 0.10..0.42), mesh lower plate x 0.07..0.09, [M] [I]. Was: {Box 2.0 26.0 6.0} {Position 1.728392 -1.1 5.0}
 {Volume "shield1"
-	{Box 2.0 26.0 6.0}
+	{Box 2.0 26.0 6.4}
 	{Bone "body"}
-	{Position 1.728392	-1.1	5.0}
+	{Position 1.728392	-1.1	5.2}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": upper shield lengthened 1.6 units at its lower edge (centre moved 0.8 along the plate) so it reaches the axle box top 0.52 m; the slot 0.52..0.59 m was open, [M] [I]. Was: {Box 1.15866 30.9234 18.5985}, translation -1.81216 0 1.80305
 {Volume "shield"
-	{Box 1.15866 30.9234 18.5985}
+	{Box 1.15866 30.9234 20.1985}
 	{Bone "turret"}
 	{Matrix34
 		0.903098	0	0.429435
 		0	1	0
 		-0.429435	0	0.903098
-		-1.81216	0	1.80305
+		-1.468612	0	1.080572
 	}
 }
 {Volume "turret"

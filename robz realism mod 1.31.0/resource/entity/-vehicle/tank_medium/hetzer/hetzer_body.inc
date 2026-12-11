@@ -24,6 +24,10 @@
 
 ; 2026-11-29 (owner: "split them", "Assume goh is right"): body area values all 0 so the own slot values of body, body2, body3 count
 ;   (eGameEntityArmor.cpp:135 "if (area != 0.0f)"); was armor(60 15 15 6)
+; 2026-12-11 owner: "do as you think for these" (coordinator, changes-14-w2.md question 1) / "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre
+;   norm of BREECH.md (75 mm Pak 39), here before the class macro: this inc reads tank.ext again, so a define in
+;   hetzer.def / hetzer_ss.def was reset and had no effect [I]. Was: macro {Box 10 10 10} (0.5 m cube)
+(define "robz_breech_box" {Box 10 7 7})
 ("armor_spa_light"  armor(0 0 0 0))
 ; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] hetzer.ext:24; was 20
 ;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the

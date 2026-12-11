@@ -629,6 +629,12 @@
 		}
 	}
 }
+; 2026-12-11 owner: "6 add them": turret rear MG barrel: barrel volume fitted to the mesh mgun.ply z 3.29..6.75 at x 0.03 y 0.45 (the part behind the turret rear), r 0.5 (bone frame, FIX\08-w2\tubefit.js) [I]. Was: no volume
+{Volume "mgun"
+	{Cylinder 0.5 3.46}
+	{Bone "mgun"}
+	{Position 0.03 0.45 5.02}
+}
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
@@ -743,4 +749,12 @@
 	{Box 34.0 36.0 20.0}
 	{Bone "engine"}
 	{Position 1.0	0.0	-5.0}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new box cupola on bone turret, 16.4 x 16.4 x 5.6 units, measured on turret.ply (game file): cupola ring
+;   x -21.4..-2.6, y -16.4..1.8 at z 20.16 (diameter ~18.5, side 0.886 x 18.5 = 16.4), lid z 21.66, turret.vol roof top z 16.09;
+;   centre x -12.0 y -7.3, z 16.1..21.7. [G] Gates of Hell is1_43.mdl has a cupola volume on the turret; thickness in the defs [I]. Was: no volume
+{Volume "cupola"
+	{Box 16.4 16.4 5.6}
+	{Bone "turret"}
+	{Position -12.0	-7.3	18.9}
 }

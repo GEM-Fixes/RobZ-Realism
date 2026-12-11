@@ -557,6 +557,12 @@
 	{Bone "body"}
 	{Position 14.0	13.8	-4.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0007 crew box (crew named in the def, no volume in the model), fitted inside the hull mesh [M][I]. Was: none
+{Volume "crew"
+	{Box 38.0 16.0 11.0}
+	{Bone "body"}
+	{Position 14.6 0.0 0.7}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

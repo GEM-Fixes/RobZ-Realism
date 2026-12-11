@@ -132,4 +132,21 @@
 	; 2026-12-04 owner: "Engineering trucks need not explode" (job noexplode2): was {tag "robz_he_stock"} (always explodes);
 	;   now untagged: the normal rule for cars, it burns out (mines and charges not counted).
 	{tag "robz_ckv robz_pm_blitz3_6eng_ger2 robz_prk_0 robz_cka_4 robz_cki_a_antipersonnel robz_ckm_6 robz_ckd_3 robz_ckk_120 robz_ckq_big"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events a4 m6 d3, box 132 kg, mass big. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume cabin1 joins part cabin and gets the tag cabin; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag cabin
+	{volume "cabin1" {component "cabin"} {tags "cabin"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": the Opel figures of the base blitz3_6eng.def:167-177 were missing here, so this copy read body 4, cabin 1.5, engine 6, wheel 2, inventory 8 (W0348, W0349). Same lines as the base def. Was: no lines
+	{armor {setting "body" {thickness 2}}}
+	{armor {setting "cabin" {thickness 2}}}
+	{armor {setting "engine" {thickness 1.5}}}
+	{armor {setting "wheel" {thickness 0.5}}}
+	{volume "fuel" {thickness 2}}
+	{volume "window1" {thickness 0.1}}
+	{volume "window2" {thickness 0.1}}
+	{volume "window3" {thickness 0.1}}
+	{volume "window4" {thickness 0.1}}
+	{volume "window5" {thickness 0.1}}
+	{volume "inventory" {thickness 1}}
 }

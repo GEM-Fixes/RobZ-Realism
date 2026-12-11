@@ -1,3 +1,4 @@
+; 2026-12-11 owner: "Update all breeds and buys to the chart": prices recomputed by the price model (notes/robz-price-models-mp-cp.md); old values in backups/reprice-2026-12-11 and in notes/robz-reprice-2026-12-11.tsv
 ;==============================================================================================================
 ; ger_ss/squads_43.set
 ; Holds   : infantry buy cards - squads, then single soldiers - of ONE side only
@@ -85,10 +86,10 @@
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 
 ;{price {rule squad} {members 69.65} {cost 70}}
-("squad_2" side(ger_ss) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(70) fore(1.0)) ; 2026-12-04 was cost(80) ; 2026-12-05 was cost(70) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(74) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+("squad_2" side(ger_ss) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(91) fore(1.0)) ; 2026-12-04 was cost(80) ; 2026-12-05 was cost(70) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(74) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;{price {rule squad} {members 67.6} {cost 68}}
-("squad_2" side(ger_ss) name(bazookers) member1(bazooker:1) member2(bazooker2:1) charge(0) tags(all inf_only 43 44 45) group(soldier_5) button(squad2) level(1) cost(68) fore(1.0)) ; 2026-12-04 was cost(160) ; 2026-12-05 was cost(67) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(76) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(72) (boltprice, owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads")
+("squad_2" side(ger_ss) name(bazookers) member1(bazooker:1) member2(bazooker2:1) charge(0) tags(all inf_only 43 44 45) group(soldier_5) button(squad2) level(1) cost(98) fore(1.0)) ; 2026-12-04 was cost(160) ; 2026-12-05 was cost(67) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(76) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(72) (boltprice, owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads")
 
 ;------------------------------MG infantry || vet 2-------------------------------------------------------------
 

@@ -225,6 +225,18 @@
 	{Bone "body"}
 	{Position -0.608414	8.40441	0.773942}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0175 turret volumes start 7 cm above the platform (body top z 0.17 m, turret volumes 0.23): ring band cylinder
+; r 0.40 m, z 0.15 to 0.25 on the body bone, value in the def [I]. Was: no volume (open slot all round)
+{Volume "ring"
+	{Cylinder 8.00 2.00}
+	{Bone "body"}
+	{Matrix34
+		1.0000	0.0000	0.0000
+		0.0000	-1.0000	0.0000
+		0.0000	0.0000	1.0000
+		8.1026	0.1195	3.2007
+	}
+}
 {Volume "gun"
 	{Polyhedron "gun.vol"}
 	{Bone "gun"}
@@ -265,10 +277,28 @@
 		-5.11091	4.07507	6.27899
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0174 limber lafet was one 4.4 x 2.4 m slab from the drawbar eye to past the wheels; now the limber body (world x -5.00 to -2.75,
+; y -0.80 to 0.85, z 0.30 to 1.15) and the drawbar lafet1 (x -7.03 to -5.00, y -0.12 to 0.16, z 0 to 0.40), mesh measure.
+; Was: {Box 87.6011 48.5175 8.89488} {Position -21.0522 -1.73146 2.90658}
 {Volume "lafet"
-	{Box 87.6011 48.5175 8.89488}
+	{Box 45.00 33.00 17.00}
 	{Bone "lafet"}
-	{Position -21.0522	-1.73146	2.90658}
+	{Matrix34
+		0.9737	0.0000	-0.2277
+		0.0000	-1.0000	0.0000
+		0.2277	0.0000	0.9737
+		-0.1259	0.1250	5.0613
+	}
+}
+{Volume "lafet1"
+	{Box 40.60 5.60 8.00}
+	{Bone "lafet"}
+	{Matrix34
+		0.9737	0.0000	-0.2277
+		0.0000	-1.0000	0.0000
+		0.2277	0.0000	0.9737
+		-44.1924	0.2250	4.5806
+	}
 }
 {Volume "wheell"
 	{Cylinder 10.5715 5.90551}

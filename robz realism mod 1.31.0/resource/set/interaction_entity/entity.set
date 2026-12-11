@@ -10,19 +10,29 @@
 	(include "robz_crash.inc")	; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule, defines only, before its users. Was: none
 	(include "robz_endstate.inc")	; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." and "knocked out can pop up after hull destroyed" (job popfix1): the end-state popup lines, defines only, before every caller (vehicle.inc, tank.inc, cannon.inc, robz_karl.inc). Was: none
 	(include "robz_sa_class.inc")	; 2026-12-04 owner: "Fix the cars as well": calibre class defines (moved from tank.inc), before car.inc and moto.inc. Was: none
+	; 2026-12-10 owner: "fuel tanks should probably have their own fire control" fuel and engine fire defines. Was: no such file.
+	(include "robz_fuelfire.inc")
 	(include "robz_tear.inc")	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the one piece tear rule (defines only), before car.inc, moto.inc and cannon.inc. Was: none
 	(include "robz_gun_wear.inc")	; 2026-12-05 owner: "Add the wear pool" (S10, asked: guns still die from many blasts?): the gun blast wear pool (defines only), before cannon.inc. Was: none
 	(include "robz_redblack.inc")	; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means": red to black defines (a broken part hit again can be destroyed), before vehicle.inc, car.inc, tank.inc and cannon.inc which call them. Was: none
+	; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel" fragment rolls. Was: no such file.
+	(include "robz_frag.inc")
+	; 2026-12-10 owner: "AT mines should still destroy tanks or at least cripple tanks based on actual historic 1st hand tests"
+	(include "robz_mine.inc")
 	(include "robz_gun_bighit.inc")	; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): gun big hit rule (defines only), before tank.inc and cannon.inc which call it. Was: none
 	(include "robz_loadgate.inc")	; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads" (job loadgate C): generated gate and blast rows per load (build/loadgate/loadgate_gen.js), defines only, before vehicle.inc. Was: none
 	(include "robz_cookoff_gen.inc")	; 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well"; then "Yes, tanks too" (job cookoff build 1 and 2): generated cook-off and propellant rows (build/loadgate/loadgate_gen.js). Was: none
 	(include "robz_cookoff.inc")	; 2026-12-04 same job: the slow cook-off mode and the propellant band, before vehicle.inc which expands its handlers. Was: none
 	(include "vehicle.inc")
+	; 2026-12-10 owner: "Near misses of super large (203+) should cause extensive damage to vehicles of all types, but not cause them to explode or get wrecked immeidatly" near miss mark and bands. Was: no such file.
+	(include "robz_nearmiss.inc")
 	(include "robz_smoke_launchers.inc")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed" (job launchers): the launcher patterns and the fit list, after vehicle.inc (expands its robz_asv) and before tank.inc. Was: none
 	(include "car.inc")
 	(include "moto.inc")
 	(include "tank.inc")
 	(include "cannon.inc")
+	; 2026-12-10 owner: "Near misses of super large (203+) should cause extensive damage to vehicles of all types, but not cause them to explode or get wrecked immeidatly" caps, class effects, soft wear pools. Was: no such file.
+	(include "robz_nearmiss_cap.inc")
 	(include "robz_karl.inc")	; 2026-12-05 owner: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to change that." then "Batch" (job karlrule): the Karl block {"karlthor tank"}, a level above the tank blocks. Was: none
 	(include "robz_gun_bighit_hits.inc")	; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): gun class tags at spawn and the big direct hit test, a level above the tank and gun blocks. Was: none
 	(include "robz_rocket_launchers.inc")	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher break and loaded cook-off, blocks robz_rl and m4calliope. Was: none

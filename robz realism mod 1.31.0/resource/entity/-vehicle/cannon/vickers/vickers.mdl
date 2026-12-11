@@ -332,7 +332,8 @@
 		56.711	-6.89584	0.0236557
 	}
 }
-{Volume "standl1_a"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": left and right volume names swapped so each name sits on its own side of the armour sheet (the l / r parts sat on the other side; W0327, rule 12). Bones and def lines unchanged (all l / r figures are equal). Was: standl*, wheelleft* on the right side, standr*, wheelright* on the left
+{Volume "standr1_a"
 	{Cylinder 3.18578 6.12086}
 	{Bone "standl1"}
 	{Matrix34
@@ -342,7 +343,7 @@
 		23.3978	-0.452092	-7.14457
 	}
 }
-{Volume "standl1"
+{Volume "standr1"
 	{Box 25.7084 4.52468 5.62933}
 	{Bone "standl1"}
 	{Matrix34
@@ -352,7 +353,7 @@
 		10.8595	0.0971231	-1.64563
 	}
 }
-{Volume "standl2_a"
+{Volume "standr2_a"
 	{Cylinder 3.18578 6.12086}
 	{Bone "standl2"}
 	{Matrix34
@@ -362,7 +363,7 @@
 		23.6629	0.291021	-6.65903
 	}
 }
-{Volume "standl2"
+{Volume "standr2"
 	{Box 25.354 4.70566 5.97575}
 	{Bone "standl2"}
 	{Matrix34
@@ -372,7 +373,7 @@
 		11.5727	-0.0854502	-1.48069
 	}
 }
-{Volume "standr1_a"
+{Volume "standl1_a"
 	{Cylinder 3.18578 6.12086}
 	{Bone "standr1"}
 	{Matrix34
@@ -382,7 +383,7 @@
 		23.1804	0.732484	-7.14457
 	}
 }
-{Volume "standr1"
+{Volume "standl1"
 	{Box 25.7084 4.52468 5.62933}
 	{Bone "standr1"}
 	{Matrix34
@@ -392,7 +393,7 @@
 		10.0631	0.386624	-1.64563
 	}
 }
-{Volume "standr2_a"
+{Volume "standl2_a"
 	{Cylinder 3.18578 6.12086}
 	{Bone "standr2"}
 	{Matrix34
@@ -402,7 +403,7 @@
 		23.5461	-0.379861	-7.14457
 	}
 }
-{Volume "standr2"
+{Volume "standl2"
 	{Box 25.354 4.70566 5.97575}
 	{Bone "standr2"}
 	{Matrix34
@@ -422,7 +423,7 @@
 		-1.39459	-0.176664	14.7652
 	}
 }
-{Volume "wheelleft1"
+{Volume "wheelright1"
 	{Cylinder 8.3233 5.54917}
 	{Bone "wheell1"}
 	{Matrix34
@@ -432,7 +433,7 @@
 		0	0	0
 	}
 }
-{Volume "wheelleft2"
+{Volume "wheelright2"
 	{Cylinder 8.32328 5.54914}
 	{Bone "wheell2"}
 	{Orientation
@@ -441,7 +442,7 @@
 		0	0	1
 	}
 }
-{Volume "wheelright1"
+{Volume "wheelleft1"
 	{Cylinder 8.32328 5.54914}
 	{Bone "wheelr1"}
 	{Orientation
@@ -450,7 +451,7 @@
 		0	0	-1
 	}
 }
-{Volume "wheelright2"
+{Volume "wheelleft2"
 	{Cylinder 8.32329 5.54918}
 	{Bone "wheelr2"}
 	{Matrix34

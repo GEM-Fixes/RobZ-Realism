@@ -576,10 +576,17 @@
 	{Bone "body"}
 	{Position 25.3082	0.00754201	13.2792}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": crew box shrunk inside the hull (W0512): its top stood at z 1.88 m, above the hull roof (1.54 m) in the turret base, so it showed as a 1 mm face around the turret base; height 28.9779 -> 21.8 units, centre down 3.58895 units, bottom kept, top now 1.52 m (mesh measure, scn.js). Was: {Box 13.8227 14.7609 28.9779} {Position 12.3121 0.00754153 11.7578}
 {Volume "crew"
-	{Box 13.8227 14.7609 28.9779}
+	{Box 13.8227 14.7609 21.8}
 	{Bone "body"}
-	{Position 12.3121	0.00754153	11.7578}
+	{Position 12.3121	0.00754153	8.16885}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new ring band on bone body (W0512, coordinator rule Q1 [I]): cylinder radius 13.2 units (0.66 m), 1.8 units high, z 1.54-1.63 m, centred on the turret ring mesh (turret_out01.ply, x 0.02-1.36 m, y +-0.66 m); it closes the gap under the sloped rear of the turret volume; thickness in the def. Was: no volume
+{Volume "ring"
+	{Cylinder 13.2 1.8}
+	{Bone "body"}
+	{Position 12.46	0.07	20.36}
 }
 {Volume "engine"
 	{Box 31.3117 11.1869 16.5382}

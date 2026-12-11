@@ -105,15 +105,21 @@
 	{volume "detail1"	;трак на морде
 		{component "detail1"}
 		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base nose spare track = Gates of Hell shield_track 20 x CastSteel 0.5, as t34_2 detail5 10, [G] Gates of Hell su100.ext:10; read on front, left, right, top, bottom; was front 15, left 15, right 15, top 15, bottom 15 (own base 15)
+		; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": detail1 rear (the tilted back face, faces up and is seen from the top) is the track link plate, not an inner wall: rear 10 as the rest of the box (rule 7, spare track 0.5 x steel BAL:7576). Was: rear 0.1
 		{thickness 10
-			{rear	0.1}	;внутренн€€ стенка
+			{rear	10}	;внутренн€€ стенка
 		}
 	}
 	; --- end Godny hitbox armor ---
+	; 2026-12-11 owner: "1 move": breech box 0.7 x 0.5 x 0.5 m by the calibre norm of BREECH.md (100 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 14 10 10})
 	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(75 45 45 22)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.51 m under the gun) to the breech: elevating bone gun_rot1, on the bore axis, box front face at the trunnion (tube rear 0.33 m in front of it), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot1"} {Position -7 0.84 1.9}}
 	{armor {setting "gun" {thickness 44}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 44 (gun 44 = 100mm_d10c mean wall 63.1 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine box (inside the hull, every face covered): front is the bulkhead to the fighting compartment 10 [G] su100.ext:56, :63 (engine1 / engine2 front); sides 45 :55, rear 45 :55, deck 20 :64, belly 20 :57 unchanged; was t(110 45 45 20), front 110 = the mantlet figure
-	("armor_engine"  t(10 45 45 20))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box is interior (no face seen in any of the six sheet views; the hull plates around it carry the plate figures), so it reads a realistic engine figure, not the hull plates: 10 all round, the [I] figure for tanks in ANSWERS.md A8. Was: t(10 45 45 20)
+	("armor_engine"  t(10 10 10 10))
 	("armor_mantlet" t(68))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet front mantlet 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell su100.ext:69; was 75
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (gun housing body 75 and casemate front 75; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
@@ -223,4 +229,7 @@
 	{tag "sgf_80 sgr_45"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 45 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, T-34 hull, V-2-34 V-12 diesel [H] (Zaloga, T-34-85 Medium Tank 1944-94, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_68 robz_nxr_8 robz_ckv robz_pm_su100 robz_prk_180 robz_cktail robz_cks_8 robz_cki_s_bullet100_rus_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 33.64 kg (count 277.9, other 21), explodes over 5.05 kg = count 62.68 (bucket 68), 8.26 counts per kg (bucket 8); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 190.4 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

@@ -76,18 +76,18 @@
 }
 ("vol_body_hole_only" name(hole_bod))
 {volume "engine"
-	{thickness 10}
+	{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the hull volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not a hull figure. Was: {thickness 10}
 }
 {volume "roll"
 	{thickness 15}
 }
 {volume "inventory"	;правая боеукладка
-	{thickness 0.1
+	{thickness 0.2	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0048 stowage base 0.2 (RULES B16: inventory of non-tanks 0.2-5), outer wall 5 kept [R]. Was: {thickness 0.1
 		{left	5}
 	}
 }
 {volume "inventory1"	;левая боеукладка
-	{thickness 0.1
+	{thickness 0.2	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0048 stowage base 0.2 (RULES B16), outer wall 5 kept [R]. Was: {thickness 0.1
 		{right	5}
 	}
 }

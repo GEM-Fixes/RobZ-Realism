@@ -141,6 +141,18 @@
 	{Bone "body"}
 	{Position -0.608414	8.40441	0.773942}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0175 turret volumes start 7 cm above the platform (body top z 0.17 m, turret volumes 0.23): ring band cylinder
+; r 0.40 m, z 0.15 to 0.25 on the body bone, value in the def [I]. Was: no volume (open slot all round)
+{Volume "ring"
+	{Cylinder 8.00 2.00}
+	{Bone "body"}
+	{Matrix34
+		1.0000	0.0000	0.0000
+		0.0000	-1.0000	0.0000
+		0.0000	0.0000	1.0000
+		8.1026	0.1195	3.2007
+	}
+}
 {Volume "gun"
 	{Polyhedron "gun.vol"}
 	{Bone "gun"}

@@ -857,6 +857,28 @@
 	{Bone "body"}
 	{Position -25.53	-0.052	11.646}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0040/W0045 interior set copied from m16.mdl:779-788 (same hull mesh and body bone position): inbody under the floor, inbody1 behind the dash; this model had none, so a round that pierced the hull met no inside part. No interior engine box: the name engine is the hood polyhedron here (B13). Was: no inbody, inbody1
+{Volume "inbody"
+	{Box 50.0 18.0 3.0}
+	{Bone "body"}
+	{Position -4.0	0.0	0.0}
+}
+{Volume "inbody1"
+	{Box 8.0 19.0 15.0}
+	{Bone "body"}
+	{Position 18.0	4.8	8.0}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1024 gun = new barrel cylinder on bone gun for the 81 mm M1 tube (gun.ply measured along the muzzle line to foresight1: 33.7 units = 1.69 m long, radius 1.2 units); the model had no gun volume. Was: no volume gun
+{Volume "gun"
+	{Cylinder 1.2 33.7}
+	{Bone "gun"}
+	{Matrix34
+		-0.8374	0.54658	0
+		0	0	1
+		0.54658	0.8374	0
+		9.46959	13.68376	0
+	}
+}
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}

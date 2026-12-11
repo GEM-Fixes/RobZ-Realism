@@ -56,13 +56,20 @@
 	;   Model: "turret" = the ball (tall, about 1.4 m), "gun_rot" = the wide flat housing ring (about 2 m) [I] by shape. gun_rot gets
 	;   its own area 30 before the class gun area (first matching area wins); was the class gun area 25
 	{armor {setting "gun_rot" {thickness 30} {volumes "gun_rot"}}}
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (30 mm MK 103 twin); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_medium" turret(20) body(0 0 0 0))	; was turret(30) body(80 30 30 20) ; 2026-12-03 (owner task: kblitz lookup): turret (ball) 20 [H], see the comment above; was turret(30), no source
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.98 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion, centred between the two barrels (one gun_breech part), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position 3 -0.23 -0.3}}
+	; 2026-12-11 owner: "6 add them": hull MG 34 barrel volume mgun (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "mgun" {thickness 6}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
-	{volume "gun" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": dead line, the model has no volume gun (only gun1 and gun2), turned into a comment. Was a live line:
+	; {volume "gun" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 25/25/25/25/25/25 (reading unchanged)
 	{volume "gun1" {thickness 16}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun1 16 = 30mm_mk103x2 mean wall 22.2 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun2" {thickness 16}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 16 = 30mm_mk103x2 mean wall 22.2 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
-	("armor_engine"  t(30 30 30 20))
+	("armor_engine"  t(10 30 20 10))	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": engine front 10, sides 30, rear 20, deck 10 [G] Gates of Hell panzer4j.ext engine1 (front 10, sides 30, rear 20) and engine2 (top 10), rolled 1:1; the upper engine sides there are 20 (would need a split, not done). Was: t(30 30 30 20)
 	("shield" args 20)
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 1200 (box + loaded in the weapons); [H] Kugelblitz: 1200 rounds of 30 mm in belts (valka.cz; War Thunder 1200 [W])
@@ -159,4 +166,7 @@
 	}
 	{tag "sgf_20 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_kblitz robz_prk_180 robz_cksa robz_ckc_4 robz_cki_c_bullet30_ger_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 165 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

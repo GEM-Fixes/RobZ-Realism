@@ -75,15 +75,31 @@
 }
 {volume "fork"
 	{able clear {bullet} {select} {contact_ground} {touch} {contact}}
-	{thickness 800}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0598 estimated real thickness, blast immunity is the able line above (owner 2026-12-10 "These should be estimated thickneses but be immune to blast damages", MINECLEAR.md) [I]. Was: 800
+	{thickness 15}
 }
 {volume "fork1"
 	{able clear {bullet} {select} {contact_ground} {touch} {contact}}
-	{thickness 800}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0598 estimated real thickness, blast immunity is the able line above (owner 2026-12-10 "These should be estimated thickneses but be immune to blast damages", MINECLEAR.md) [I]. Was: 800
+	{thickness 15}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0598 fork2 had no def block (blast target at 0 mm); same able line as fork, estimated 10 (MINECLEAR.md) [I]. Was: no block
+{volume "fork2"
+	{able clear {bullet} {select} {contact_ground} {touch} {contact}}
+	{thickness 10}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0598 fork3 had no def block (blast target at 0 mm); same able line as fork, estimated 10 (MINECLEAR.md) [I]. Was: no block
+{volume "fork3"
+	{able clear {bullet} {select} {contact_ground} {touch} {contact}}
+	{thickness 10}
 }
 ; --- end Godny hitbox armor ---
 ;("vol_body_part_lower" name(body6))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (ss-d.mdl) has no volume "body6"; commented out, was active
 ("armor_spa_light" armor(0 0))	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): area 0, own plates read (eGameEntityArmor.cpp:135); was armor(25 15)
+; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (no face shows in any of the six armorview views), so it reads an engine figure, not hull plates: 10 on every face (inner engine faces 10, BALANCE wave 18b) [I]. Was: 20 on every face (class tank_unarmed.ext spa engine area)
+("armor_engine" t(10))
+; 2026-12-11 owner: "1 move": no main gun (flame throwers and MGs only), so no breech box to hit: gun_breech is no target and clear (robz_breech_none, BREECH.md step 6) [I]. Was: 0.5 m box at the model origin, read 15 / 25
+("robz_breech_none")
 ("shield" args 10)
 
 {extender "inventory"
@@ -187,4 +203,8 @@
 	}
 	{speed {Normal 24.67} {Fast 24.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 37 km/h); was {speed {Normal 37} {Fast 37}} (set 2026-12-04 from {speed {Normal 18} {Slow 18}})
 }
+; 2026-12-11 owner: "6 add them": Type 97 (hull, right) mgun barrel volume (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+{volume "mgun" {thickness 6}}
+; 2026-12-11 owner: "6 add them": Type 97 (hull, right) mgun1 barrel volume (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+{volume "mgun1" {thickness 6}}
 {Extension "ss-d.mdl"}

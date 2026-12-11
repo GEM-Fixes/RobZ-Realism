@@ -30,6 +30,12 @@
 
 	}
 
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0093 turret ring band (Q1 rule [I]): no GoH ring figure, so the thinner of hull upper side 15 and turret side 15 (both p204_f.ext figures in this def), body component. Was: no volume
+	{volume "ring"
+		{tags "body"}
+		{component "body"}
+		{thickness 15}
+	}
 	{volume "body2"
 		{tags "body"}
 
@@ -95,15 +101,15 @@
 
 	{volume "engine"
 
-		{thickness 10
+		{thickness 5	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: {thickness 10 {rear 15}} (rear 15 sub-block commented out below)
 
-			{rear	15}
+			;{rear	15}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": rear slot folded into the engine figure 5 above. Was: {rear 15}
 
 		}
 
 	}
 
-	{Volume "Gun"
+	{Volume "gun"	; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
 
 		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [G] gun 20 (p204_f.ext)
 			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] gun 20 (p204_f.ext); was read 7
@@ -115,7 +121,10 @@
 		}
 
 	}
-	{volume "Gun" {thickness 13}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 13 = 25mm_sa35 mean wall 18.5 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{volume "gun" {thickness 13}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 13 = 25mm_sa35 mean wall 18.5 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20 ; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
+	; 2026-12-11 owner: "6 add them": turret MG (W1139): new MG barrel volume, box fitted to the barrel part of mgun.ply (whole mesh, 0.53 x 0.13 x 0.14 m) on bone mgun (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun1" {Box 10.64 2.6 2.74} {Bone "mgun"} {Position 3.82 0 0} {thickness 6}}
 
 	{component "Gun"
 
@@ -203,4 +212,7 @@
 
 	{tag "sgf_20 sgr_16"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_panhard_rom robz_prk_12 robz_cksa robz_ckc_4 robz_cki_c_bullet25_fra_ap"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 13.41 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

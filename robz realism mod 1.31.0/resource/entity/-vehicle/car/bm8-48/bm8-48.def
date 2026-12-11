@@ -111,4 +111,16 @@
 	)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:bm8)
 	{tag "robz_nxt_82 robz_nxr_8 robz_ckv robz_pm_bm8_48 robz_prk_120 robz_cktail robz_cks_8 robz_cki_s_bm8"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 61.44 kg (count 510.72, other 0), explodes over 9.22 kg = count 76.61 (bucket 82), 8.31 counts per kg (bucket 8); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 111.36 kg, events s8, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): gun and turret parts (repair times as bm13 and cannon.ext); the rail volumes gun, gun2, gun_rot
+	;   name part gun and the volume turret names part turret, which did not exist (robz_rocket_launchers.inc alert
+	;   robz_rl_no_component: "Add {component gun} to the def"). Was: no gun or turret part, the launcher could not break
+	{component "gun"
+		{RepairTime 20}
+	}
+	{component "turret"
+		{RepairTime 30}
+	}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

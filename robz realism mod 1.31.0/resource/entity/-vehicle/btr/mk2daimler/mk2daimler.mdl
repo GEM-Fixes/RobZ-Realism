@@ -310,8 +310,9 @@
 	{Bone "body"}
 	{Position 0	0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0055 inbody shrunk 8 cm off the roof and floor, 5 cm off each side so it stays inside the hull skin [M]. Was: {Box 19.0 20.0 19.0}
 {Volume "inbody"
-	{Box 19.0 20.0 19.0}
+	{Box 17.0 18.0 16.0}
 	{Bone "body"}
 	{Position 2.0	0.0	14.0}
 }
@@ -387,9 +388,9 @@
 }
 {Volume "inturret"
 	;{Box 17.0 17.0 10.0}
-	{Cylinder 10.0 11.0}
+	{Cylinder 8.5 8.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0055 inturret kept above the ring and inside the sloped turret walls (z 1.59..2.02 m, r 0.43 m) [M]. Was: {Cylinder 10.0 11.0} {Position 0.0 0.0 3.5}
 	{Bone "turret"}
-	{Position 0.0	0.0	3.5}
+	{Position 0.0	0.0	4.25}
 }
 {Volume "wheelleft1"
 	{Cylinder 10.2561 5.42746}
@@ -442,6 +443,12 @@
 	{Position -0.2	0	0.2}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 4.65 x 2.58 x 1.66 m
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1191/W1192/W1193 coaxial MG barrel volume on bone coaxial_mgun, fitted to the barrel mesh [M]. Was: none
+{Volume "mgun1"
+	{Box 3.02 2.38 7.86}
+	{Bone "coaxial_mgun"}
+	{Position 0 0 3.72}
+}
 {Volume "ram"
 	{Box 93.05 51.69 33.12}
 	{Bone "body"}

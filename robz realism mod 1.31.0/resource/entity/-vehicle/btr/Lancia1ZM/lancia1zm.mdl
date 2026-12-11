@@ -319,14 +319,10 @@
     }
 }
 {Volume "fuel"
-    {Box 16.6790 27.0599 5.7882}
+    ; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0031 fuel box scaled out of the hull floor by its matrix; plain box under the floor plate inside the hull (z 0.66..0.85 m, y -0.6..0.6 m) [M]. Was: {Box 16.6790 27.0599 5.7882} with a scaled Matrix34, translation -8.1695 -0.2482 7.7286
+    {Box 21.56 24.0 3.8}
     {Bone "body"}
-    {Matrix34
-        0.0000 -1.9301 -0.0000
-        0.7967 0.0000 0.0000
-        0.0000 0.0000 1.0000
-        -8.1695 -0.2482 7.7286
-    }
+    {Position -8.1695 -0.2482 8.70}
 }
 {Volume "body1"
     {Polyhedron "body1.vol"}
@@ -379,7 +375,7 @@
     {Position 0.0000 -0.2100 2.0300}
 }
 {Volume "wheelleft1"
-    {Cylinder 10.00000 2.00000}
+    {Cylinder 10.00000 3.00000}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0034 front tyre width to the wheel mesh (with the matrix scale 1.2555) [M]. Was: {Cylinder 10.00000 2.00000}
     {Bone "WheelL1"}
     {Matrix34
         -0.0098 1.1221 0.0111
@@ -389,7 +385,7 @@
     }
 }
 {Volume "wheelright1"
-    {Cylinder 10.00000 2.00000}
+    {Cylinder 10.00000 2.80000}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0034 front tyre width to the wheel mesh (with the matrix scale 1.3477) [M]. Was: {Cylinder 10.00000 2.00000}
     {Bone "WheelR1"}
     {Matrix34
         -1.1261 0.0000 0.0000
@@ -419,6 +415,28 @@
     }
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.94 x 2.35 x 2.00 m
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0029 turret ring band in the open gap under the raised turret, on the body bone, body component; 9 = the thinner of hull side and turret side (both 9) [Q1][I]. Was: none
+{Volume "ring"
+    {Cylinder 17.5 1.4}
+    {Bone "Body"}
+    {Position -18.6 0 37.3}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1086/W1087/W1088 MG barrel volumes on bones mgun1, mgun2, mgun3, fitted to the barrel meshes [M]. Was: none
+{Volume "mgun1"
+    {Box 17.67 2.35 1.62}
+    {Bone "mgun1"}
+    {Position 8.835 0.495 0.61}
+}
+{Volume "mgun2"
+    {Box 17.67 2.35 1.62}
+    {Bone "mgun2"}
+    {Position 8.835 0.495 0.61}
+}
+{Volume "mgun3"
+    {Box 1.62 2.35 17.68}
+    {Bone "mgun3"}
+    {Position -0.06 -0.065 7.44}
+}
 {Volume "ram"
     {Box 138.72 47.04 40}
     {Bone "Body"}

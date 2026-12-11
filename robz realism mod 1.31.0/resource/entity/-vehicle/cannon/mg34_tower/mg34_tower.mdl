@@ -103,16 +103,17 @@
 	{Bone "stan"}
 	{Position -0.430804	-1.8	13.53254}
 }
-{Volume "shield"
-	{Box 1.32092 14.0943 9.77804}
-	{Bone "shield"}
-	{Matrix34
-		0	0.171949	0.985106
-		1	0	0
-		0	0.985106	-0.171949
-		-0.0182885	0.516186	-0.443174
-	}
-}
+; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A7 "7 recommended": shield volume commented out, an MG 34 on a stand has no gun shield [I]; the shield mesh still draws. Was: the block below
+;{Volume "shield"
+;	{Box 1.32092 14.0943 9.77804}
+;	{Bone "shield"}
+;	{Matrix34
+;		0	0.171949	0.985106
+;		1	0	0
+;		0	0.985106	-0.171949
+;		-0.0182885	0.516186	-0.443174
+;	}
+;}
 {Volume "touch"
 	{Box 14.6637 12.7125 25.6316}
 	{Bone "stan"}

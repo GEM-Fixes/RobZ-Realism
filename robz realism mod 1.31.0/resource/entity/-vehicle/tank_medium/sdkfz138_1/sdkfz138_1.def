@@ -137,11 +137,16 @@
 	;   read (eGameEntityArmor.cpp:135). Gates of Hell has no Grille H: the Grille M figures are brought over (owner: "If versions
 	;   are different and the only option in robz then just bring the info over and note it"); the Godny front 15 agrees.
 	;   Was body(50 15 15 15): every hull slot read 50 / 15 / 15 / 15, the inner faces too.
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m, one size under the calibre norm of BREECH.md (150 mm: 0.9 x 0.6 x 0.6 m; 0.7 x 0.5 x 0.5 m would stand 0.03 m above the fighting compartment wall top (box top 2.23 m against 2.20 m), BREECH.md section 3 next smaller size); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_medium" body(0 0 0 0) turret(15 15 15 15))	; was body(50 15 15 15) turret(15 15 15 15)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.98 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, rear 0.5 m of the modelled gun mass (tube rear 0.72 m behind the trunnion), inside the walls of the open-topped fighting compartment (seen from above only, as the crew), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -9.4 -0.03 0.01}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 48 = 150mm_sig33a mean wall 68.5 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
-	("armor_engine"  t(15 15 15 15))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box is interior (no face seen in any of the six sheet views; the hull plates around it carry the plate figures), so it reads a realistic engine figure, not the hull plates: 5 all round, the [I] figure for light armour in ANSWERS.md A8 (Grille: 38(t) hull, plates 8-15 mm). Was: t(15 15 15 15)
+	("armor_engine"  t(5 5 5 5))
 
 	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 15 (box + loaded in the weapons); as grille
 	{extender "inventory"
@@ -224,4 +229,7 @@
 	)
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_47 robz_nxr_4 robz_ckv robz_pm_sdkfz138_1 robz_prk_220 robz_cktail robz_cks_6 robz_cki_s_bullet150_gers_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 39.12 kg (count 150.4, other 21), explodes over 5.87 kg = count 43.56 (bucket 47), 3.84 counts per kg (bucket 4); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 207.9 kg, events s6 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

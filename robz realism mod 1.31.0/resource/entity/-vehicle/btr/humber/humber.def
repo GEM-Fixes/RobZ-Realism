@@ -1,7 +1,10 @@
 {ArmoredCar
 	(include "/properties/armoredcar.ext")
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": W0028 interior engine box (no face seen in any view, enclosed by Body1) read the shared armoredcar.ext engine 15; light armour engine figure 5 [I] (A8 default). Was: 15 from armoredcar.ext:108
+	{volume "engine" {thickness 5}}
 	; earlier: 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; gun barrel 20 [G] GoH humber_mk2.ext gun thickness(20); was no line (read 0)
-	{volume "Gun" {thickness 12}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 12 = 15mm_besa mean wall 17.8 (hmg scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	; 2026-12-11 owner: "9 rename": def block name Gun to lower-case gun (names match without case, no value change; the model blocks Crew, Body1, Turret, Gun in humber.mdl need the same, that file is not in this batch). Was: {volume "Gun" {thickness 12}}
+	{volume "gun" {thickness 12}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 12 = 15mm_besa mean wall 17.8 (hmg scale, measured) x 0.7 [E], was 20/20/20/20/20/20
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2548) sy(0.4405))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.40 x 2.23 m [I] from the model, box 5.55 x 3.21 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	(include "/properties/tank_crew.ext")
 	{extension "crew.ext"}
@@ -127,4 +130,7 @@
 	}
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_humber robz_prk_0 robz_cksa"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

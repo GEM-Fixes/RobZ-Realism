@@ -537,14 +537,15 @@
 	{Bone "body"}
 	{Position -9.228	0	-4.611}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0014 engine box shortened to the engine mesh (x -1.20..-0.45 m), it reached past the engine into the rear [M]. Was: {Box 19.5344 7.21279 14.637} translation x -19.5783
 {Volume "engine"
-	{Box 19.5344 7.21279 14.637}
+	{Box 15.0 7.21279 14.637}
 	{Bone "body"}
 	{Matrix34
 		-1	0	0
 		0	-1	0
 		0	0	1
-		-19.5783	0.457288	-2.59743
+		-17.3	0.457288	-2.59743
 	}
 }
 {Volume "inventory"
@@ -573,6 +574,17 @@
 	}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 4.88 x 2.39 x 1.57 m
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0012 3 inch mortar tube had no volume; tube on bone gun fitted to the tube mesh, named mortar so the class gun area 25 does not apply [M][I]. Was: none
+{Volume "mortar"
+	{Cylinder 1.0 27.8}
+	{Bone "gun"}
+	{Matrix34
+		0.816	0	-0.579
+		0	1	0
+		0.579	0	0.816
+		8.85	-0.52	12.15
+	}
+}
 {Volume "ram"
 	{Box 97.62 47.84 31.5}
 	{Bone "body"}

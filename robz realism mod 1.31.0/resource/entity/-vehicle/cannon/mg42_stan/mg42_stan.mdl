@@ -166,16 +166,17 @@
 	{Bone "body"}
 	{Position -0.430804	0.0198159	1.53254}
 }
-{Volume "shield"
-	{Box 1.32092 12.1775 8.82957}
-	{Bone "shield"}
-	{Matrix34
-		0	0.171949	0.985106
-		1	0	0
-		0	0.985106	-0.171949
-		-0.0190169	3.85885	0.572144
-	}
-}
+; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A7 "7 recommended": shield volume commented out, the MG 42 Lafette 42 and the Type 1 tripod had no shield [I]; the shield mesh still draws. Was: the block below
+;{Volume "shield"
+;	{Box 1.32092 12.1775 8.82957}
+;	{Bone "shield"}
+;	{Matrix34
+;		0	0.171949	0.985106
+;		1	0	0
+;		0	0.985106	-0.171949
+;		-0.0190169	3.85885	0.572144
+;	}
+;}
 {Volume "touch"
 	{Box 14.6637 17.4162 25.6316}
 	{Bone "body"}

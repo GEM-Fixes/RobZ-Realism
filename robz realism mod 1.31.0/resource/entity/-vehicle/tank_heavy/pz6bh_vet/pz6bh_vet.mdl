@@ -919,6 +919,27 @@
 	{Bone "turret"}
 	{Position -4.1992	9.1359	14.7554}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new interior boxes inbody, inbody1, inturret, inturret1 (W0484, sisters match the base): copied from pz6bh.mdl:727-736 and :907-916, same body.ply / turret.ply mesh and the same body / turret bone places (scn.js); values from the class (tank_unarmed.ext:1763-1785, 2, able clear). Was: no interior boxes
+{Volume "inbody"
+	{Box 62.0 34.0 22.0}
+	{Bone "body"}
+	{Position 12.0	0.0	1.0}
+}
+{Volume "inbody1"
+	{Box 10.0 34.0 18.0}
+	{Bone "body"}
+	{Position 48.0	0.0	-1.0}
+}
+{Volume "inturret"
+	{Box 24.0 26.0 17.0}
+	{Bone "turret"}
+	{Position -2.0	0.0	2.5}
+}
+{Volume "inturret1"
+	{Cylinder 19.0 4.0}
+	{Bone "turret"}
+	{Position 0.0	0.0	-8.0}
+}
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 8.08 x 3.71 x 2.00 m
 {Volume "ram"
 	{Box 161.62 74.22 40}

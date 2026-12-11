@@ -1,4 +1,4 @@
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,60 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Breech box is part of the gun (2026-12-11)
+
+Owner 2026-12-11: "breach box should be a gun component". Backups: backups/breech-gun. Not run in the game [T].
+- properties/tank_unarmed.ext: the gun_breech volume of new_components gets {component "gun"}; the component
+  gun_breech line of components_tank is commented out (one wear pool, one picture part, one repair: the gun).
+- properties/new_components_vol.ext (13 single player mdls): same {component "gun"} on its gun_breech volume.
+- interaction_entity/tank.inc: the three breech rolls of damage_process_pierce now break part gun (text "Gun
+  breech damaged"); a red gun goes black at 0.2 (was 0.3 for the breech). Old blocks kept as comments.
+- tank/general_scripts_defines.inc: cook-off barrel smoke and the breech roll on firing test part gun; the second
+  gun has no breech roll; the 0.3 breech destroy in gun_breech_fire is commented out (no double gun roll).
+- robz_redblack.inc, safeties/safety_pool.inc: the component gun_breech rows are commented out (gun rows apply;
+  the volume row of the pool stays).
+- Alerts robz_breech_part_left, robz_breech_no_gun_part, robz_breech_fire_broken_gun
+  (notes/robz-script-alerts.md). Open items N-654 to N-658.
+
+## Price model changes and full re-price of breeds and buy cards (2026-12-11)
+
+Owner 2026-12-11: "For the pricing model / jap knee mortar sequence for regular infantry / move japan regular
+sequence to russian sequence otherwise / move at rifle prices to at prices. compensate both single buy modifiers so
+they stay close to squad price while being 80% of single 1.30 price / Suggest how to fix the issues mentioned /
+Suggest any changes to the charts from a balance perspective. / Update all breeds and buys to the chart."
+- price_model.inc: Japanese regular sequences take the Russian list 100 88 88 82 82 (a sequence holding the knee
+  mortar would keep the knee list; none does) [I]; at_rifles MP rows = at rows; single buy mult AT launcher 2 ->
+  1.45, AT rifle 1.5 -> 1.75 (fitted to 80 % of the 1.30.10 team prices); AT and AT rifle team cards of the single
+  buy panel take the single mult. Same rules in tools/pricecalc/rules/robz.rules.inc.
+- soldiers.set, years_soldiers.set: 1104 breed rows set to the model MP, CP and capture weight (new level_N and
+  <name>_m<k> defines); tank crew, vehicle crew and miner capture weight kept (95 rows).
+- 73 buy cards re-priced (AT and AT rifle teams, Japanese regular sequences, cards holding AT rifle men); 1011 cards
+  change CP through their members. Vehicles, guns, heroes and specialist cards unchanged.
+- Suggestions for the open price issues and the charts: notes/robz-price-models-mp-cp.md 4.5 and 4.6.
+- Tables: notes/robz-price-models-mp-cp.md Part 4, notes/robz-price-changes-2026-12-11.html; every old and new
+  value: notes/robz-reprice-2026-12-11.tsv; backups/reprice-2026-12-11. Not run in the game.
+
+## Buy card fixes: Teishin AT rifle teams, OT-34 hero riders, PTR hero vet 3 (2026-12-11)
+
+Owner 2026-12-11: "Make sure the teishin at rifle single buy has one guy with at rifle the other is to be an
+assists", then "The teishin at should be 1 gunner 3 assts" and "The teishin at squad should also have a similar
+layout they should also get explosive atr rounds scaled appropriatly if they do not have"; "The guys on the ot t34
+hero buy are supposed to be a special breed each with a panzerfaust 60"; "The AT rifle men in the ptr attachment
+hero buy are supposed to be vet 3".
+- Teishin AT rifles (teishin_at_rifles(jap)): already 1 gunner + 3 assistants (as in 1.30.10); assistants carry
+  no AT rifle, a Type 99 rifle and 10 AP + 10 HE rounds. Nothing changed.
+- Teishin squads elites(jap) and elites_drop(jap): AT rifle team now 1 gunner + 3 assistants (was 1 + 1); size 15
+  kept by 2 fewer Type 2 riflemen [I]. Card texts updated.
+- HE round for the Type 97: it exists (ammo ptr_fg, the same blast as every 20 mm HE in the mod) and all Teishin
+  AT men carry it already (gunner 15 AP + 20 HE, assistant 10 + 10). Nothing changed. Base Gates of Hell has no
+  Type 97 and gives its AT rifle teams AP only.
+- OT-34 hero (dual_ot_34s_w_tank_riders_hero(rus)): riders are the new breed rus_tank_rider_pzf60
+  (rus_shock_smg plus one Panzerfaust 60), still 4 per card. Name "Tankodesantnik (Panzerfaust 60)".
+- PTR hero (ptr_anti_tank_detachment_hero(rus)): PTRD men are the new breed rus_at_rifle_vet3 (vet start 3);
+  rus_at_rifle_ptrs set to vet start 3 (only on this card). Assistants unchanged.
+- Roster keys for the new breeds in soldiers.set at the level of the breed they copy. Prices not changed (the
+  price worker re-prices next). Not run in the game [T].
 
 ## Red parts can go black; torn-off parts are always black (2026-12-10)
 

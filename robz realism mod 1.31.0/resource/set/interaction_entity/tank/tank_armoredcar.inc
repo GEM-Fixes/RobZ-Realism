@@ -235,7 +235,7 @@
 
 			pierce_engine__engine_brake(0.15)
 			pierce_engine__engine_burn(0.10)
-			fire_engine(0.10)
+			fire_engine(0.20)	; 2026-12-10 (merge for worker I) owner: "greatly increase fire chance on engine hits via incendiary ammo" - "engine penetrations that is. Go by realistic numbers". Was: 0.10
 			pierce_engine__fuel_leak(0.1)
 			shell_shatter(0)
 
@@ -349,7 +349,7 @@
 
 			pierce_engine__engine_brake(0.30)
 			pierce_engine__engine_burn(0.10)
-			fire_engine(0.10)
+			fire_engine(0.40)	; 2026-12-10 (merge for worker I) owner: "greatly increase fire chance on engine hits via incendiary ammo" - "engine penetrations that is. Go by realistic numbers". Was: 0.10
 			pierce_engine__fuel_leak(0.1)
 			shell_shatter(0)
 
@@ -1813,6 +1813,9 @@
 	; 2026-11-29 W2 (owner: "31.4 drop"; O1 two pools): the direct HE feed of the wear pool, safety_pool.inc. Here and
 	;   not in the tank block: that block has {on bullet_hit} from com_mode already. Runs on HE only (stuff fg).
 	("robz_pool_direct")
+	; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
+	;   minimum band and sure part damage of 149 mm class direct hits (safety_bighe.inc). Was: none
+	("robz_bighe_direct")
 
 	;{if stuff "big shell extra"
 	;    ;{ani_play "hit"}
@@ -1920,6 +1923,9 @@
 ;   armoured car block (open half-tracks and carriers got no crew shock from blast). It was a disabled block (##on blast)
 ;   in RobZ 1.31.0 as shipped (no reason in the files); rows as the base game armoured car. Was: ##on blast (disabled)
 {on blast ;higher energy must be first
+	; 2026-12-10 (merge for worker G) owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges":
+	;   fragment roll on open parts, tracks and gun (robz_frag.inc). Was: none
+	("robz_frag_part")
 	("blast_damage_contusion"
 		blast_rand_contusion(1.00)
 		blast_energy(8)

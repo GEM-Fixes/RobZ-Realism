@@ -668,6 +668,28 @@
 		}
 	}
 }
+; 2026-12-11 owner: "6 add them": hull 37 mm gun (bone gun2): barrel volume fitted to the mesh gun2.ply tube x 7.25..22.73 at y 1.51 z -0.89, r 0.67; the mount behind it sits in the hull face (bone frame, FIX\08-w2\tubefit.js) [I]. Was: no volume
+{Volume "hull_gun"
+	{Cylinder 0.9 15.48}
+	{Bone "gun2"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		14.99	1.51	-0.89
+	}
+}
+; 2026-12-11 owner: "6 add them": hull MG: barrel volume fitted to the mesh mgun.ply x 0.3..8.06 at y -2.1 z 0.45, r 0.68 (bone frame, FIX\08-w2\tubefit.js) [I]. Was: no volume
+{Volume "mgun"
+	{Cylinder 0.68 7.76}
+	{Bone "mgun"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		4.18	-2.1	0.45
+	}
+}
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}

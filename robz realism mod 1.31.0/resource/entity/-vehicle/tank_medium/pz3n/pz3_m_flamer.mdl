@@ -820,14 +820,15 @@
 		1.76604	-0.14613	-1.85008
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": flame tube fitted to the flamer mesh: x 1.18..3.50 m (was 0.88..3.08: 0.3 m inside the turret and 0.4 m short of the muzzle). Was: Cylinder 1.06493 44, centre 5.65309
 {Volume "gun"
-	{Cylinder 1.06493 44}
+	{Cylinder 1.06493 46.25}
 	{Bone "flamer1"}
 	{Matrix34
 		0	1	0
 		0	0	1
 		1	0	0
-		5.65309	0.0307404	-0.0226463
+		12.877	0.0307404	-0.0226463
 	}
 }
 {Volume "mantled"
@@ -1011,6 +1012,32 @@
 	{Bone "turret"}
 	{Position -8.911	0	15.5842}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": interior set added (inbody, inbody1, inventory, inventory1, inturret), copied from pz3j.mdl / pz3n.mdl: same body and turret bones and the same hull, boxes measured inside the skin; tank.ext defaults apply. Was: no interior volumes, a pierce hit nothing inside
+{Volume "inbody"
+	{Box 36.0 34.0 18.0}
+	{Bone "body"}
+	{Position 11.0	-0.174	1.0}
+}
+{Volume "inbody1"
+	{Box 9.0 34.0 11.0}
+	{Bone "body"}
+	{Position 33.0	-0.174	-2.5}
+}
+{Volume "inventory1"
+	{Box 10.0 11.0 14.0}
+	{Bone "body"}
+	{Position -7.0	-11.174	-1.0}
+}
+{Volume "inventory"
+	{Box 10.0 11.0 14.0}
+	{Bone "body"}
+	{Position -7.0	10.826	-1.0}
+}
+{Volume "inturret"
+	{Cylinder 11.0 14.0}
+	{Bone "turret"}
+	{Position -3.0	0.0	4.5}
+}
 ; 2026-11-29 armour split (owner: "40.1 approved"): new volume zip1 on bone turret, turret stowage bin, box copied bone-local from pz3_m.mdl Volume zip1 (same turret.ply); thickness in the def; was: no volume
 {Volume "zip1"
 	{Box 13.8 18.7 8.46}
@@ -1022,6 +1049,28 @@
 	{Box 35 1.02 7}
 	{Bone "detail6"}
 	{Position 0	-0.6	0}
+}
+; 2026-12-11 owner: "6 add them": MG barrel volume on bone mgun1 (hull MG34 in the ball mount): Cylinder r 0.28 u, length 2.91 u (0.15 m) = the front 60 % of the MG mesh mgun1.ply (the barrel jacket), on the bore axis along the bone x, measured from the mesh [M] [I]. Value 6 in the defs. Was: none
+{Volume "mgun1"
+	{Cylinder 0.28 2.91}
+	{Bone "mgun1"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		3.35	0	0
+	}
+}
+; 2026-12-11 owner: "6 add them": MG barrel volume on bone mgun2 (coaxial MG34 beside the main gun): Cylinder r 0.28 u, length 2.91 u (0.15 m) = the front 60 % of the MG mesh mgun2.ply (the barrel jacket), on the bore axis along the bone x, measured from the mesh [M] [I]. Value 6 in the defs. Was: none
+{Volume "mgun2"
+	{Cylinder 0.28 2.91}
+	{Bone "mgun2"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		2.75	0	0
+	}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.26 x 3.00 x 1.64 m
 {Volume "ram"

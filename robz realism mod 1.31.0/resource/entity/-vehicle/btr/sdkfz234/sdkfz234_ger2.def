@@ -41,12 +41,17 @@
 		{RepairTime 20}
 	}
 
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0105 engine deck 5 (BALANCE 234 engine deck 5, wave 18d); the deck faces read the top slot (engine.vol faces 2 and 3, measured). Was: thickness 10, rear 15 (deck read 10)
 	{volume "engine"
 		{thickness 10
 			{rear 15}
+			{top	5}
 		}
 	}
-	{Volume "Gun"
+	; 2026-12-11 owner: "6 add them": coaxial MG 42 muzzle: new MG barrel volume, box fitted to the barrel part of mgun.ply (whole mesh, the 0.08 m muzzle out of the mantlet) on bone mgun (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun1" {Box 1.59 0.56 0.56} {Bone "mgun"} {Position 3.115 0.47 4.99} {thickness 6}}
+	{Volume "gun"	; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
 		; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"; "Assume goh is right"): base kept for the barrel faces (left slot) and the muzzle (front slot); value unchanged 10
 		{thickness 26	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel faces (front left bottom) Gun 26 = 50mm_kwk39 mean wall 37.0 (small scale, measured) x 0.7 [E], was 10/0.1/10/40.3/80.6/10; mantlet faces on the side lines below unchanged
 			{right	40.3}	; 2026-11-30 (owner: "Then keep working on the armor updates"; "Assume goh is right"): cast Saukopf mantlet, cone sides and collar (gun.vol form b (owner 2026-11-30 "Then keep working on the armor updates"): triangles 8-39 left -> right), [G] Gates of Hell germany/btr/sdkfz234_2/sdkfz234.ext:62-75 (turret2 30, mantlet1 sides 50, mantlet2 50, CastSteel); cast: nominal 50 mm x 0.8063 = 40.3; was 10 (read through the left slot with the barrel)
@@ -204,5 +209,8 @@
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 50 mm)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Sd.Kfz. 234 series, Tatra 103 V-12 diesel [H] (Jentz and Doyle, Panzer Tracts 13); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_56 robz_nxr_27 robz_ckv robz_pm_sdkfz234_ger2 robz_prk_39 robz_cksa robz_cktail robz_ckg_3 robz_cki_g_m39 robz_cks_8 robz_cki_s_bullet50_gerl_apc"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.37 kg (count 111.9, other 5.4), explodes over 2 kg = count 56.66 (bucket 56), 25.63 counts per kg (bucket 27); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 37.8 kg, events g3 s8 + small arms, box 0.34 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel (as its ff_diesel line).
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }
 

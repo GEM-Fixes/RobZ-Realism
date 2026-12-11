@@ -13,7 +13,27 @@
 
 
 	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(10 10 10 7))
-	("armor_engine"  t(10 10 10 7))
+	; 2026-12-11 owner: "1 move": no main gun (DT hull MG only), so no breech box to hit: ("robz_breech_none") per BREECH.md step 6 makes
+	;   gun_breech no target with no ables (no hit, no blast) [I]. Was: gun_breech 0.5 m box at the model origin, read 25
+	;   (area gun, tank_unarmed.ext), seen solid at the rear bench on the sheet (W0141)
+	("robz_breech_none")
+	; 2026-12-11 owner: "do as you think for these": W0422: internal_components (new_components 0.5 m box, no armour value) sat at the
+	;   model origin 1 m up and showed through the open top once gun_breech was cleared (changes-03-w2.md); moved into
+	;   the front lower hull (body2, driver and transmission bay): centre x 0.9, y 0, z 0.55 m, the place form of BREECH.md
+	;   step 7 as on L3 [I]. Was: at the model origin (x 0, z 1.0 m)
+	{volume "internal_components" {Position 18 0 11}}
+	; 2026-12-11 owner: "do as you think for these": the other new_components boxes turret_drive, vertical_drive and
+	;   transmission (0 mm, the T-20 has no turret) stood at the same origin spot and showed once internal_components moved;
+	;   moved to the same hull place (as the three on L3) [I]. Was: at the model origin (x 0, z 1.0 m)
+	{volume "turret_drive" {Position 18 0 11}}
+	{volume "vertical_drive" {Position 18 0 11}}
+	{volume "transmission" {Position 18 0 11}}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number":
+	;   the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: ("armor_engine"  t(10 10 10 7))
+	("armor_engine"  t(5 5 5 5))
+	; 2026-12-11 owner: "6 add them": DT hull MG (W1100 / W1101): new MG barrel volume, box fitted to the barrel part of mgun.ply (barrel ahead of the ball mount, z 3.93..7.86, 0.20 m) on bone mgun (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun1" {Box 0.45 0.71 3.93} {Bone "mgun"} {Position -0.025 -0.225 5.895} {thickness 6}}
 
 	; --- Godny hitbox armor (ported from GodnyMod: t20.def) ---
 	{volume "body1"	;каморка мехвода )
@@ -106,12 +126,13 @@
 		{component "zip1"}
 		{thickness 6}
 	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0142 inventory is inside the hull now: 0.2 by rule 4 (interior box). Was: thickness 12, front rear top bottom 1
 	{volume "inventory"
-		{thickness 12	;закрыт сидениями десанта
-			{front	1}
-			{rear	1}
-			{top	1}
-			{bottom	1}
+		{thickness 0.2	;закрыт сидениями десанта
+		;	{front	1}
+		;	{rear	1}
+		;	{top	1}
+		;	{bottom	1}
 		}
 	}
 	; --- end Godny hitbox armor ---
@@ -203,4 +224,7 @@
 	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
 	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
 	{tag "robz_ckv robz_pm_t20_fin robz_prk_0 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

@@ -739,6 +739,12 @@
 		-29.4071	-21.6799	8.4617
 	}
 }
+; 2026-12-11 owner: "6 add them": hull MG (Besa) barrel volume on bone mgun (the weapon bone, so it turns and elevates with the MG), box over the front 60 % of mgun.ply (the barrel; cross-section from the front 30 %, at least 1 unit), measured with mgfit2.js [M] [I]. No component: tank MGs have none (as the wave 1 MG barrels). Was: none
+{Volume "mgun"
+	{Box 6.99 1 1}
+	{Bone "mgun"}
+	{Position 8.31 0 0.11}
+}
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.95 x 3.06 x 1.68 m
 {Volume "ram"
 	{Box 139.08 61.19 33.56}

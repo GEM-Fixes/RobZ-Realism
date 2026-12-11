@@ -72,9 +72,14 @@
 	}
 	; --- end Godny hitbox armor ---
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body1 front = upper glacis 150 [G] :48 (body1 top "Glacis"); side, top args 0 and body3 front 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135-137): body1 sides 80 / lower nose 100 / roof 0.1 / belly 40 [G] :46-50, body2 rear 0.1 / roof 50 / floor 25, body3 front 0.1 / deck 40 / floor 25; casemate front 250, sides and rear 80 [G] :63-67 stay on body4 own; was body_mm(250 80 80 40) body2(150 80 80 40) body3(150 80 80 40)
+	; 2026-12-11 owner: "1 move": breech box 0.7 x 0.5 x 0.5 m by the calibre norm of BREECH.md (128 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 14 10 10})
 	("armor_spa_heavy_advanced" body_mm(150 0 80 0) body2(150 80 0 0) body3(0 80 80 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.2 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion (tube rear 1.16 m ahead of it); moved back 0.15 m along the bore after the first draw (at the trunnion the box showed beside the mantlet in the side views), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -10 -2.31 0.27}}
 	{armor {setting "gun" {thickness 57}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 57 (gun 57 = 128mm_pak44 mean wall 80.8 (hv scale, measured) x 0.7 [E], was 35/35/35/35/35/35)
-	("armor_engine"  t(40 80 80 40))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull (enclosed by the hull plates on every side, interior on the armour sheet), so the shell meets the hull plate first; the engine reads a realistic engine figure, not the hull figure again, 10 on tanks per ANSWERS.md A8 [I]. Was: ("armor_engine"  t(40 80 80 40))
+	("armor_engine"  t(10 10 10 10))
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): gun mount (mantlet volume), cast: nominal 200 mm x 1 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 200 = 1.107, capped at 1; owner 2026-11-29 "As recommended"; jagdtiger.ext:92-100 barrel1 / barrel2 200 CastSteel) = 200.0; layered: gun mount 200.0 in front of the casemate front 250 (owner 2026-11-29: "use layered plates"); was 500 (game value)
 	("armor_mantlet" t(200.0))
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; owner 2026-11-29 "move the mantlet to gun group , remove it from the spalling"): the gun mount has a plate behind it
@@ -208,6 +213,9 @@
 	}
 	{tag "sgf_260 sgr_80"}	; SAFETYGEN: hidden wear pool rungs, front 260 mm, rear 80 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_68 robz_nxr_7 robz_ckv robz_pm_jagdtiger robz_prk_470 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet128_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 46.51 kg (count 317.37, other 21), explodes over 6.98 kg = count 68.61 (bucket 68), 6.82 counts per kg (bucket 7); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 457.86 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 
 

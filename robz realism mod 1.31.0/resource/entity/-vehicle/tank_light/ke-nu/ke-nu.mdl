@@ -537,6 +537,18 @@
 	{Bone "turret"}
 	{Position 1.0	0.0	0.0}
 }
+; 2026-12-11 owner: "6 add them": hull Type 97 barrel volume, cylinder fitted to the barrel mesh of bone mgun1 (r 0.8, length 8.4 units = 0.42 m), on the weapon bone [I]. Was: none
+{Volume "mgun1"
+	{Cylinder 0.8 8.4}
+	{Bone "mgun1"}
+	{Position 0.04 0 4.25}
+}
+; 2026-12-11 owner: "6 add them": turret Type 97 barrel volume, cylinder fitted to the barrel mesh of bone mgun2 (r 0.8, length 8.4 units = 0.42 m), on the weapon bone [I]. Was: none
+{Volume "mgun2"
+	{Cylinder 0.8 8.4}
+	{Bone "mgun2"}
+	{Position 0.05 0 4.54}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

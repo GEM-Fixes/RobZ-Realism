@@ -86,9 +86,16 @@
 	; --- end Godny hitbox armor ---
 	; 2026-12-03 (owner: "get all the entities done"): the model m19.mdl has no volume body, so this line was dead (never read); turned into a comment, was a live line
 	;("vol_body_part_lower" name(body))
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (40 mm M2 twin); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was turret(15) body(25 25 10 22)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.22 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion, centred between the two barrels (one gun_breech part), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -3 -0.02 0}}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull (enclosed by the hull plates on every side, interior on the armour sheet), so the shell meets the hull plate first; the engine reads a realistic engine figure, not the hull figure again, 10 on tanks per ANSWERS.md A8 [I]. Was: class area engine 25 (armor_medium, tank_unarmed.ext)
+	("armor_engine" t(10 10 10 10))
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
-	{volume "gun" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": dead line, the model has no volume gun (only gun1 and gun2), turned into a comment. Was a live line:
+	; {volume "gun" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 25/25/25/25/25/25 (reading unchanged)
 	{volume "gun1" {thickness 21}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun1 21 = 40mm_m19 mean wall 29.6 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun2" {thickness 21}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 21 = 40mm_m19 mean wall 29.6 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
@@ -204,4 +211,25 @@
 	}
 	{tag "sgf_13 sgr_13"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_68 robz_nxr_22 robz_ckv robz_pm_m19 robz_prk_150 robz_cktail robz_cks_8 robz_cki_s_bullet40_us_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 13.6 kg (count 280, other 21), explodes over 2.04 kg = count 63 (bucket 68), 20.59 counts per kg (bucket 22); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 151.2 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret1 gets the tag turret; it was in part turret without the tag "turret" the scripts test. Was: no tag turret
+	{volume "turret1" {tags "turret"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret2 gets the tag turret; it was in part turret without the tag "turret" the scripts test. Was: no tag turret
+	{volume "turret2" {tags "turret"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret3 gets the tag turret; it was in part turret without the tag "turret" the scripts test. Was: no tag turret
+	{volume "turret3" {tags "turret"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret4 gets the tag turret; it was in part turret without the tag "turret" the scripts test. Was: no tag turret
+	{volume "turret4" {tags "turret"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret5 gets the tag turret; it was in part turret without the tag "turret" the scripts test. Was: no tag turret
+	{volume "turret5" {tags "turret"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret6 gets the tag turret; it was in part turret without the tag "turret" the scripts test. Was: no tag turret
+	{volume "turret6" {tags "turret"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret7 gets the tag turret; it was in part turret without the tag "turret" the scripts test. Was: no tag turret
+	{volume "turret7" {tags "turret"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret8 gets the tag turret; it was in part turret without the tag "turret" the scripts test. Was: no tag turret
+	{volume "turret8" {tags "turret"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

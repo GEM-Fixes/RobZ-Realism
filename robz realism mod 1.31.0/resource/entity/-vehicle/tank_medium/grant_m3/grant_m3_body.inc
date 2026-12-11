@@ -4,8 +4,17 @@
 
 {extender "enumerator"}
 
+; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+(define "robz_breech_box" {Box 10 7 7})
 ("armor_medium_custom" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0) body4(0 0 0 0) body5(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(76 51 51 32) body(51 38 38 51) body2(51 38 38 25) body3(51 38 38 25) body4(38 38 38 25) body5(51 38 38 25)
-("armor_engine"  t(40 38 38 25))
+; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.76 m under the gun) to the breech of the main gun, the 75 mm in the hull sponson (the 37 mm turret gun has no breech box; one gun_breech part per tank): elevating bone gun_rot, on the bore axis, box centre -0.25 m from the trunnion (box front face at the trunnion or the rear of the breech mesh), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+{volume "gun_breech" {Bone "gun_rot"} {Position 5 -0.3 0.09}}
+; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull (interior on the armour sheet: enclosed by the hull plates on every side), so the shell meets the hull plate first; the engine reads a realistic engine figure, not the hull figure again, 10 on tanks per ANSWERS.md A8 [I]. Was: ("armor_engine"  t(40 38 38 25))
+("armor_engine"  t(10 10 10 10))
+; 2026-12-11 owner: "3 give value": gun_breech read 0 (area gun 0 in grant_m3.def and grant_m3r.def, no own slot); it gets the main gun figure, 26 as the 75 mm barrel (own gun line of both defs), like m3grant [I]. Was: 0
+{volume "gun_breech" {thickness 26}}
+{volume "mgun01" {thickness 6}}	; 2026-12-11 owner: "6 add them": new coaxial MG barrel volume (in the .mdl), 6 = MG barrel 6 mm (ANSWERS.md A6) [E]. Was: none
+{volume "mgun" {thickness 6}}	; 2026-12-11 owner: "6 add them": new cupola MG barrel volume (in the .mdl), 6 = MG barrel 6 mm (ANSWERS.md A6) [E]. Was: none
 ("armor_mantlet" t(38.1))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 75 mm sponson gun shield, [G] Gates of Hell m3_lee.ext:87 (barrel11 38.1); was 76
 ; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (sponson front 38.1), so it is part of the gun
 ;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,

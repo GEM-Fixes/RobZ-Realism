@@ -21,6 +21,24 @@
 	}
 	; --- end Godny hitbox armor ---
 	("armor_light" turret(10 5 5 5) body(10 5 5 5))
+	; 2026-12-11 owner: "1 move": new_components box at the hull centre (body bone, z 0.32 m; hull 1.46 x 0.65 x 0.43 m) instead of 0.2 m above the hull top (z 0.75..1.25 m); the 0.5 m cube is taller than the hull, so it shows about 4 cm at top and bottom (place form, BREECH.md step 7) [I]. Was: bone additional_components/internal_components
+	{volume "internal_components" {Bone "body"} {Position 0 0 6}}
+	; 2026-12-11 owner: "1 move": new_components box at the hull centre (body bone, z 0.32 m; hull 1.46 x 0.65 x 0.43 m) instead of 0.2 m above the hull top (z 0.75..1.25 m); the 0.5 m cube is taller than the hull, so it shows about 4 cm at top and bottom (place form, BREECH.md step 7) [I]. Was: bone additional_components/turret_drive
+	{volume "turret_drive" {Bone "body"} {Position 0 0 6}}
+	; 2026-12-11 owner: "1 move": new_components box at the hull centre (body bone, z 0.32 m; hull 1.46 x 0.65 x 0.43 m) instead of 0.2 m above the hull top (z 0.75..1.25 m); the 0.5 m cube is taller than the hull, so it shows about 4 cm at top and bottom (place form, BREECH.md step 7) [I]. Was: bone additional_components/vertical_drive
+	{volume "vertical_drive" {Bone "body"} {Position 0 0 6}}
+	; 2026-12-11 owner: "1 move": new_components box at the hull centre (body bone, z 0.32 m; hull 1.46 x 0.65 x 0.43 m) instead of 0.2 m above the hull top (z 0.75..1.25 m); the 0.5 m cube is taller than the hull, so it shows about 4 cm at top and bottom (place form, BREECH.md step 7) [I]. Was: bone additional_components/transmission
+	{volume "transmission" {Bone "body"} {Position 0 0 6}}
+	; 2026-12-11 owner: "do as you think for these": the four new_components boxes get a 0.3 m cube so they fit inside the 0.43 m hull (the 0.5 m
+	;   cube showed about 4 cm at top and bottom). Shape line at def level: it replaces the macro {Box 10 10 10}
+	;   (eGameEntityVolumeGeneric.cpp:76-80); the game writes one "box already configured" warning per box to
+	;   game.log at load, no other effect [I]. Was: {Box 10 10 10} from new_components (tank_unarmed.ext)
+	{volume "internal_components" {Box 6 6 6}}
+	{volume "turret_drive" {Box 6 6 6}}
+	{volume "vertical_drive" {Box 6 6 6}}
+	{volume "transmission" {Box 6 6 6}}
+	; 2026-12-11 owner: "1 move": no main gun (Goliath demolition carrier, unarmed), so no breech box to hit: gun_breech is no target and clear (robz_breech_none, BREECH.md step 6) [I]. Was: 0.5 m box at the model origin, read 15 / 25
+	("robz_breech_none")
 
 	{sensor
 		{visor "main"
@@ -78,4 +96,7 @@
 	{tag "sgf_5 sgr_5"}	; SAFETYGEN: hidden wear pool rungs, front 5 mm, rear 5 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: Goliath demolition charge)
 	{tag "robz_ckv robz_pm_sdkfz303 robz_prk_3"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (tag pass robz_he_stock, unchanged); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 3 kg only (tag pass). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

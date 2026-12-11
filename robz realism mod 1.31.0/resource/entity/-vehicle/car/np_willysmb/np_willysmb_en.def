@@ -13,7 +13,8 @@
 
 	{extender "enumerator"}
 
-	("vol_body_part" name(Body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 1.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
+	; 2026-12-11 owner: "9 rename": volume name Body -> body, the lower-case name of the model volume, so this def block names it the standard way [I: reading unchanged where names match without case; where the engine matches case-sensitively the block was dead and now gives the body volume its tag body / component body]. Was: Body
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 1.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
 
 	("wheel" args "wheelright1")
 	("wheel" args "wheelleft1")
@@ -108,4 +109,9 @@
 		{speed 0.005}
 	}
 	{tag "robz_ckv robz_pm_np_willysmb_en robz_prk_0 robz_cksa"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body2 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	{volume "body2" {component "body"} {tags "body"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

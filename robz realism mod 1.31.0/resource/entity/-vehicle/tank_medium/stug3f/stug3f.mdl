@@ -648,6 +648,17 @@
 		1.76604	-0.14613	-1.85008
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new interior boxes crew and inventory, same size and place as the stug3e crew.vol / inventory.vol (same hull), as text boxes on the body bone [I]. Was: no interior volumes
+{Volume "crew"
+	{Box 13.2 12.8 25.0}
+	{Bone "body"}
+	{Position 0.0	-2.6	0.74}
+}
+{Volume "inventory"
+	{Box 13.4 13.0 9.2}
+	{Bone "body"}
+	{Position -7.3	8.5	-6.76}
+}
 {Volume "gun"
 	{Polyhedron "gun.vol"}
 	{Bone "gun"}

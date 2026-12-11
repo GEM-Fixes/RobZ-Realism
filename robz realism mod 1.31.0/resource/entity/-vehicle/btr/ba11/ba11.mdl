@@ -563,6 +563,24 @@
 	{Position 0	0	0.0}
 }
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 6.12 x 2.72 x 2.32 m, now box 6.08 x 2.52 x 1.77 m: too tall
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0007 crew box (crew named in the def, no volume in the model), fitted inside the hull mesh x -2.0..0.4 m [M][I]. Was: none
+{Volume "crew"
+	{Box 48.0 20.0 13.0}
+	{Bone "body"}
+	{Position -16.0 0.0 1.9}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1198 hull MG barrel volume on bone mgun1, fitted to the barrel mesh [M]. Was: none
+{Volume "mgun1"
+	{Box 7.68 1.53 0.76}
+	{Bone "mgun1"}
+	{Position -6.64 0.715 -3.94}
+}
+; 2026-12-11 owner: "6 add them": hull MG (DT ball mount, place mgun1, bone mgun under mgun_rot1) barrel volume, fitted to mgun.ply (x -3.84..3.84, y -0.38..0.38, z -0.76..0.76 units) [M]. The wave 1 box "mgun1" sits on the coaxial DT (bone mgun1, place mgun2), not the hull MG. Was: none
+{Volume "mgun"
+	{Box 7.68 0.76 1.52}
+	{Bone "mgun"}
+	{Position 0 0 0}
+}
 {Volume "ram"
 	{Box 121.55 50.38 35.46}
 	{Bone "body"}
@@ -614,7 +632,8 @@
 		0	0	-0.075438
 	}
 }
-{Volume "wheellleft3"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0005 volume name fixed to the wheel macro name [R]. Was: {Volume "wheellleft3"
+{Volume "wheelleft3"
 	{Cylinder 8.90853 8.71228}
 	{Bone "wheell3"}
 	{Matrix34
@@ -624,7 +643,8 @@
 		0	0	-0.0796037
 	}
 }
-{Volume "wheelr1"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0005 volume name fixed to the wheel macro name [R]. Was: {Volume "wheelr1"
+{Volume "wheelright1"
 	{Cylinder 8.90853 3.92468}
 	{Bone "wheelright1"}
 	{Matrix34

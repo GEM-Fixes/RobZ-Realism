@@ -702,6 +702,12 @@
 		}
 	}
 }
+; 2026-12-11 owner: "6 add them": rear turret MG barrel volume on bone mgun1, box fitted to the barrel mesh mgun3_s.ply 0.25 x 0.07 m (tube rear to muzzle, measured with E:/arsenal-tmp/wave28/FIX/09-w2/mgfit.js on measurelib), thickness 6 in each def [M][I]. Was: none
+{Volume "mgun1"
+	{Box 5.04 1.4 1.4}
+	{Bone "mgun1"}
+	{Position 2.31 -0.34 0}
+}
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
@@ -717,14 +723,15 @@
 	{Bone "body"}
 	{Position 8.77455	0.00564918	-12.2205}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": crew box top lowered from z 1.25 to 1.10 m (bottom kept at 0.65 m), it showed through the hairline slots at z 1.14-1.16 m between the hull and turret volumes; height 12.0458 -> 9.0 units, centre z -0.346939 -> -1.869839 [I]. Was: Box 29.7938 23.3434 12.0458, z -0.346939
 {Volume "crew"
-	{Box 29.7938 23.3434 12.0458}
+	{Box 29.7938 23.3434 9.0}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
 		0	1	0
 		0	0	1
-		1.99827	-5.53369	-0.346939
+		1.99827	-5.53369	-1.869839
 	}
 }
 {Volume "engine"

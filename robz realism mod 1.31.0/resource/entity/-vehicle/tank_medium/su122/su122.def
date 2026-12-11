@@ -90,9 +90,14 @@
 		;	;	{thickness 75}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 75 reads 45.2, top 75 reads 45.2, left 75 reads 45.2, right 75 reads 45.2, rear 75 reads 45.2, bottom 75 reads 45.2; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	;	}
 
+	; 2026-12-11 owner: "1 move": breech box 0.7 x 0.5 x 0.5 m by the calibre norm of BREECH.md (122 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 14 10 10})
 	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(45 45 45 22)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.4 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion (tube rear 0.59 m in front of it), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -7 -1.24 -0.25}}
 	{armor {setting "gun" {thickness 39}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 122mm_m30s mean wall 55.8 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
-	("armor_engine"  t(30 45 45 22))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box is interior (no face seen in any of the six sheet views; the hull plates around it carry the plate figures), so it reads a realistic engine figure, not the hull plates: 10 all round, the [I] figure for tanks in ANSWERS.md A8. Was: t(30 45 45 22)
+	("armor_engine"  t(10 10 10 10))
 	("armor_mantlet" t(45.2))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet and mantlet2 (recoil housing, Gates of Hell barrel2 :84) mantlet 45.2 (cast: nominal 52 mm x 0.8698 (0.7866 + 0.0016 x 52, capped at 1; owner 2026-11-29 "As recommended") = 45.2, owner: "Build the cast factor in but comment it"), [G] Gates of Hell su122.ext:79; was 65
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (gun housing body 45; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (2 blocks in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
@@ -100,6 +105,12 @@
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet2 has a plate behind it (gun housing body 45; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
 	; 2026-12-06 (owner 2026-12-06: "do the mantlet fix and wreck fix as you suggest", open item N-531): mantlet2 (recoil housing) also gets the mantlet tag, its own string, so a pierce runs the mantlet rows like the main mantlet (gun only); was {tags "-turret" "mantlet_gun"}, which matched no mantlet branch in tank.inc
 	{volume "mantlet2" {tags "-turret" "mantlet" "mantlet_gun"}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": zipl1 box 6 as the same-hull sisters su85.def:100 and su100 (rule 13). Was: no def entry, 0 on every face
+	{volume "zipl1"
+		{tags "zipl1"}
+		{component "zipl1"}
+		{thickness 6}
+	}
 	("rus_2-5x_sight")
 
 	("crew_4_human_extended")
@@ -199,5 +210,13 @@
 	{tag "sgf_45 sgr_45"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 45 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, T-34 hull, V-2-34 V-12 diesel [H] (Zaloga, T-34-85 Medium Tank 1944-94, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_82 robz_nxr_5 robz_ckv robz_pm_su122 robz_prk_330 robz_cktail robz_cks_8 robz_cki_s_bullet122_rus_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 99.15 kg (count 446.18, other 21), explodes over 14.87 kg = count 87.93 (bucket 82), 4.5 counts per kg (bucket 5); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 345.78 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   plate behind the mantlet2 (casemate front 49 of 49 rays, mantletplate survey), so it is its own part mantlet.
+	;   Was: part gun ({component "gun"})
+	{volume "mantlet2" {component "mantlet"}}
+
 }
 

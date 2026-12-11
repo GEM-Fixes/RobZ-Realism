@@ -82,6 +82,8 @@
 			{bottom	33.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (Gates of Hell crusader_mk1_cs.ext); cast: nominal 39 mm x 0.8490 = 33.1; was own 20, read 20 own
 		}
 	}
+	; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm turret plate behind the mantlet (crusaderics.mdl plate_mantlet.vol, turret bone): the turret is cut open behind the mantlet down to this plate, so the mantlet alone is the turret armour there; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing); full-sphere ray check: 0 of 308700 rays reach it without passing the mantlet or the turret first. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	("shield" args 10)
 
 	{extender "shield"
@@ -238,5 +240,8 @@
 
 	{tag "sgf_20 sgr_13"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_47 robz_nxr_12 robz_ckv robz_pm_crusaderics robz_prk_68 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_engs_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 14.4 kg (count 170.1, other 21), explodes over 2.16 kg = count 46.52 (bucket 47), 11.81 counts per kg (bucket 12); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 73.8 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

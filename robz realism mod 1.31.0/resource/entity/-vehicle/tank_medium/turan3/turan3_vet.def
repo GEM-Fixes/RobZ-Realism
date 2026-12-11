@@ -33,10 +33,16 @@
 		{thickness 60}
 	}
 
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm, 75 mm 43M); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_medium" turret(75 35 25 10) body(0 0 0 0))	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): turret sides 30 -> 35, rear 30 -> 25, [W] War Thunder wiki page Turan III (hull 75/35/35, turret 75/35/25); front 50 kept ([W] 75 is far, listed for the owner); body sides 0 (own plates read), first pass was body(80 30 20 22) | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): turret front 50 -> 75 [H1] English Wikipedia 40M Turan (Turan III turret front 75, one plate; Hungarian Wikipedia gives 80); hull front 75, hull rear 20, turret sides 35 and rear 25 kept; the mantlet 50 stays the layer in front of it; was turret(50 35 25 10)
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 33}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 33 = 75mm_43m mean wall 47.3 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "mgun2" {thickness 6}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1160-W1165 new coaxial MG barrel volume mgun2 (model), 6 = MG barrel figure as the Maxim 6 (BALANCE.md:4524 barrel table) and the csaba40m mgun1 of this wave [E]; no area covers mgun*, own slots read. Was: none
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.72 m under the gun) to the breech: elevating bone mantlet, on the bore axis, box 0 to 0.5 m behind the trunnion (the tube mesh ends 0.01 m ahead of it), measured with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "mantlet"} {Position -5 0.17 0.01}}
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume "mgun1" (model, bone mgun1), 6 = MG barrel figure of ANSWERS.md A6 (no own figure in this def). Was: none
 	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
 		{thickness 25	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): base, hull side 25 [H1] Hungarian Wikipedia 40M Turan (Turan III hull side 25); was 35; sourced pass: base, hull side 35, [W] War Thunder wiki page Turan III (hull 75/35/35, turret 75/35/25); was 30
 			{front	75}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): hull front plate 75, [W] War Thunder wiki page Turan III (hull 75/35/35, turret 75/35/25); was 80 [I/old, no source]
@@ -183,4 +189,7 @@
 ;("ger_4_sight")
 	{tag "sgf_80 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_47 robz_nxr_12 robz_ckv robz_pm_turan3_vet robz_prk_120 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 10.88 kg (count 126.12, other 21), explodes over 2 kg = count 44.18 (bucket 47), 11.59 counts per kg (bucket 12); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 120.36 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

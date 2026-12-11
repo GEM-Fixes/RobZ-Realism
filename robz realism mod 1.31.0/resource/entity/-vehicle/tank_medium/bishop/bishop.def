@@ -5,23 +5,28 @@
 	
 	{extender "enumerator"}	
 
-	{volume "body1"
+	{volume "body1"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 casemate own plates 40, roof 22 [G] Gates of Hell eng/tank_medium/bishop/bishop.ext body4 cabin main and body5 cabin front thickness 40, top 22; the body area is now 0 so the own slots are read (RULES area rule). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 40 {top 22} {bottom 22}}
 		{component "body"}
 		{tags "body"}
 	}
-	{volume "body2"
+	{volume "body2"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 casemate own plates 40, roof 22 [G] Gates of Hell eng/tank_medium/bishop/bishop.ext body4 cabin main and body5 cabin front thickness 40, top 22; the body area is now 0 so the own slots are read (RULES area rule). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 40 {top 22} {bottom 22}}
 		{component "body"}
 		{tags "body"}
 	}
-	{volume "body3"
+	{volume "body3"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 lower hull own plates 60, roof and belly 22: the same reading as before, now as own slots because the body area is 0 (Valentine hull 60, Gates of Hell bishop.ext). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 60 {top 22} {bottom 22}}
 		{component "body"}
 		{tags "body"}
 	}
-	{volume "body4"
+	{volume "body4"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 lower hull own plates 60, roof and belly 22: the same reading as before, now as own slots because the body area is 0 (Valentine hull 60, Gates of Hell bishop.ext). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 60 {top 22} {bottom 22}}
 		{component "body"}
 		{tags "body"}
 	}
-	{volume "body5"
+	{volume "body5"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 lower hull own plates 60, roof and belly 22: the same reading as before, now as own slots because the body area is 0 (Valentine hull 60, Gates of Hell bishop.ext). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 60 {top 22} {bottom 22}}
 		{component "body"}
 		{tags "body"}
 	}
@@ -30,7 +35,12 @@
 		{tags "engine"}
 	}
 
-	("armor_medium" turret(40 40 22 12) body(60 60 60 22))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 body area 0 so the casemate (body1, body2) can read 40 while the lower hull keeps 60; each body volume has own slots now. Was: body(60 60 60 22)
+	; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m by the calibre norm of BREECH.md (87.6 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_medium" turret(40 40 22 12) body(0 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.07 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre -0.86 m from the trunnion (box front face at the trunnion or the rear of the breech mesh), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -17.14 1.58 -1.27}}
 
 	("crew_4_human")
 
@@ -105,4 +115,10 @@
 	)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Valentine II / III hull, AEC A190 diesel [H] (Fletcher, Valentine Infantry Tank 1938-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_150 robz_nxr_18 robz_ckv robz_pm_bishop robz_prk_220 robz_cktail robz_cks_8 robz_cki_s_bullet89_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 49.5 kg (count 906, other 21), explodes over 7.43 kg = count 156.9 (bucket 150), 18.3 counts per kg (bucket 18); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 237 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body6 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 body6 own plates 60, roof and belly 22, the same reading as before (body area now 0). Was: read 60 front, side, rear, 22 top (area body)
+	{volume "body6" {component "body"} {tags "body"} {thickness 60 {top 22} {bottom 22}}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

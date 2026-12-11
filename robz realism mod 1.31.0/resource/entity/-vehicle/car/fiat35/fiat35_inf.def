@@ -48,14 +48,14 @@
 
 	{volume "tarp"
 		{able {nowounddecal}}
-		{thickness 1}
+		{thickness 0.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": canvas tarp 1 -> 0.5, the canvas figure of this mod (BAL:4725 canvas 0.5; W0369). Was: {thickness 1}
 	}
 	{component "tarp"
 		{RepairTime 10}
 	}
 	{volume "shield01"
 		{able {nowounddecal}}
-		{thickness 1}
+		{thickness 0.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": shield01 is the canvas cab roll on the mesh, 1 -> 0.5 canvas figure (BAL:4725 canvas 0.5; W0369) [I]. Was: {thickness 1}
 	}
 	{component "shield01"
 		{RepairTime 15}
@@ -117,7 +117,13 @@
 	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 4 -> 2 mm; was 4
 	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area cabin 1.5 -> 2 mm; was 1.5
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": engine volume added in the model; it joins part engine and takes the Opel Blitz engine figure 1.5 (Opel family, owner "give them opel", Gates of Hell car.ext:198 engine 1.5; W0367 / W0372). Was: no engine volume
+	{volume "engine" {component "engine"}}
+	{armor {setting "engine" {thickness 1.5}}}
 	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
 	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: ammunition truck truck_ammo_axm_inf)
 	{tag "robz_ckv robz_pm_fiat35_inf robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (tag pass robz_he_stock, unchanged); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg only (tag pass). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

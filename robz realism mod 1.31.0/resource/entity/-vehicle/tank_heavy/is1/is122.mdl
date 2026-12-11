@@ -681,6 +681,23 @@
 		-42.9919	28.0961	9.94281
 	}
 }
+; 2026-12-11 owner: "6 add them": turret rear MG barrel: barrel volume fitted to the mesh back_mgun.ply x 4.71..8.34, r 0.45 (bone frame, FIX\08-w2\tubefit.js) [I]. Was: no volume
+{Volume "back_mgun"
+	{Cylinder 0.45 3.63}
+	{Bone "back_mgun"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		6.525	0	0
+	}
+}
+; 2026-12-11 owner: "2 approve": turret ring band: the turret floor (1.58 m) sits 2 cm above the hull roof (1.56 m), open all round; band z 1.545..1.615 m, radius 1.1 m about the turret axis (turret base 1.0-1.33 m, inside the turret footprint), on the body bone, component body (def) [I]. Was: no volume
+{Volume "ring"
+	{Cylinder 22 1.4}
+	{Bone "body"}
+	{Position 12.4 0.1 11.31}
+}
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
@@ -846,4 +863,53 @@
 		-0.368645	0	0.92957
 		25.9919	0	7.5
 	}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new box cupola on bone turret, 15.2 x 15.2 x 5.4 units, measured on is122__turret.ply: cupola ring x -19.3..-1.5,
+;   y -0.8..15.6 at z 7.8 (diameter ~17.2, side 0.886 x 17.2 = 15.2), lid z 10.38; turret roof here z 5.0 (turret.vol top 16.09
+;   lowered 11.1 by the turret volume matrix); centre x -10.4 y 7.2, z 5.0..10.4. [G] Gates of Hell is1_43.mdl cupola on the turret [I]. Was: no volume
+{Volume "cupola"
+	{Box 15.2 15.2 5.4}
+	{Bone "turret"}
+	{Position -10.4	7.2	7.7}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": interior set copied from is1.mdl (same IS-1 hull and turret; is122 body volumes sit at
+;   is1 + (0.6, -y, -13) on body and (0.6, -y, -11.1) on turret, see the body1 and turret notes above), so crew, ammo and turret hits
+;   meet an interior box after the plate as on the IS-1. Was: no inbody, inventory or inturret volume [I]
+{Volume "inbody"
+	{Box 44.0 28.0 18.0}
+	{Bone "body"}
+	{Position 17.6	0.5	1.0}
+}
+{Volume "inbody1"
+	{Box 10.0 28.0 10.0}
+	{Bone "body"}
+	{Position 44.6	0.5	-3.0}
+}
+{Volume "inventory"
+	{Box 20.0 28.0 6.0}
+	{Bone "body"}
+	{Position 6.6	0.0	-6.0}
+}
+{Volume "inventory1"
+	{Box 20.0 8.0 6.0}
+	{Bone "body"}
+	{Position 6.6	18.0	7.5}
+}
+{Volume "inventory2"
+	{Box 8.0 20.0 12.0}
+	{Bone "turret"}
+	{Position -17.4	-5.0	-3.1}
+}
+{Volume "inturret"
+	{Box 26.0 28.0 14.0}
+	{Bone "turret"}
+	{Position -5.4	0.0	-3.1}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inturret1 set
+;   2.2 units lower than the is1 copy so its top (world 1.55 m) stays under the hull roof (body2 / body3 top 1.56); the is122 turret
+;   floor is 1.58, so at the is1 height it showed through the 2 cm ring slit. Was: Position 0.6 0.0 -12.1 (this wave)
+{Volume "inturret1"
+	{Cylinder 18.0 5.0}
+	{Bone "turret"}
+	{Position 0.6	0.0	-14.3}
 }

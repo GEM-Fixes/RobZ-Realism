@@ -31,7 +31,10 @@
 	}
 
 	
-	("armor_heavy" turret(152 95 95 50) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": turret top 50 -> 25 [I]. No Gates of Hell or MACE Black Prince; Gates of Hell churchill_mk7.ext
+	;   turret1 top 20 (the Churchill VII turret it grew from); A43 specification minimum armour 25 mm [H1] (warhistory.org A43 article);
+	;   War Thunder wiki (last backup) roof table unclear (38 at 73 deg front, 18). Nominal, as the other turret figures here. Was: turret(152 95 95 50)
+	("armor_heavy" turret(152 95 95 25) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
 	("armor_engine"  t(10 95 51 20))
 	("armor_mantlet" t(152))
 
@@ -144,5 +147,8 @@
 	}
 
 	{tag "robz_nxt_47 robz_nxr_15 robz_ckv robz_pm_black_prince robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 12.96 kg (count 189.85, other 21), explodes over 2 kg = count 50.3 (bucket 47), 14.65 counts per kg (bucket 15); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 196.8 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

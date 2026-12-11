@@ -505,6 +505,12 @@
 	}
 }
 ;{Extension "/properties/damage_components_vol.ext"}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0128 / W0134 turret ring band (Q1 rule [I]): the turret volume floats 5 to 11 cm over the hull roof (measured: body top z 1.62..1.65 m, turret bottom z 1.70..1.73 m, wedge open at the rear), side shots at ring height met nothing. Cylinder r 0.75 m on the turret axis (inside the 0.86 m turret half width at every turn), z 1.60..1.75 m, on bone body. Was: no volume
+{Volume "ring"
+	{Cylinder 15 3}
+	{Bone "body"}
+	{Position 6.0028	-0.0158	12.16}
+}
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}

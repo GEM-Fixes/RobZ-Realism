@@ -95,13 +95,14 @@
 			{rear	10}	;орудие дает небольшую броню
 		}
 	}
-	{Volume "Gun"
+	; 2026-12-11 owner: "9 rename": def block name Gun -> gun (the model volume is gun; component "Gun" below is a part name, not changed). Was: block name Gun
+	{Volume "gun"
 		{tags "no_target"}
 		{able {Visible 0} {Obstacle 0} {Contact 0}}
 		{thickness 23}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 23 = 45mm_20k mean wall 33.3 (small scale, measured) x 0.7 [E], was 10/10/10/10/10/10
 	}
 	{volume "engine"
-		{thickness 10}
+		{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the hull volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not a hull figure. Was: {thickness 10}
 	}
 	{volume "detail2"
 		{component "detail2"}
@@ -112,6 +113,8 @@
 		{thickness 6}
 	}
 	; --- end Godny hitbox armor ---
+	{volume "mgun" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume (ba11.mdl, bone mgun), MG barrel 6 (ANSWERS.md A6) [E]. Was: none
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1198 new MG barrel volume, 6 = MG barrel precedent (DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
 	{volume "crew"
 		{able {contact_ground 0}}
 	}
@@ -187,8 +190,9 @@
 	("wheel" args "wheelleft3")
 	; 2026-11-30 owner: "56.1 sure"
 	; damage audit: the model names two wheel volumes wheellleft3 (typo) and wheelr1 (base game fault)
-	{volume "wheellleft3" {thickness 0.5} {tags "wheel"} {component "wheelleft3"} {able {NoWoundDecal}}}
-	{volume "wheelr1" {thickness 0.5} {tags "wheel"} {component "wheelright1"} {able {NoWoundDecal}}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0005 the model now names wheelleft3 and wheelright1, so the two workaround lines below are dead; kept as comments. Was live
+	;{volume "wheellleft3" {thickness 0.5} {tags "wheel"} {component "wheelleft3"} {able {NoWoundDecal}}}
+	;{volume "wheelr1" {thickness 0.5} {tags "wheel"} {component "wheelright1"} {able {NoWoundDecal}}}
 
 	{mass 5000}
 	{Chassis
@@ -232,4 +236,7 @@
 	{tag "sgf_13 sgr_13"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 45 mm)
 	{tag "robz_nxt_56 robz_nxr_33 robz_ckv robz_pm_ba11 robz_prk_39 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet45_rus_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 5.51 kg (count 167.4, other 0), explodes over 2 kg = count 60.73 (bucket 56), 30.36 counts per kg (bucket 33); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 39.27 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol [I] BA-11 ZIS-16 petrol (BA-11D was diesel).
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

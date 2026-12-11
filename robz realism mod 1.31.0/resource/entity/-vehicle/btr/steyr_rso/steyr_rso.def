@@ -10,6 +10,10 @@
 	{tag "heavy_tow"}
 
 	("armor_medium" turret(0) body(0 0 0 0))	; 2026-12-03 (owner: "get all the entities done"; soft vehicle with no reference: Opel Blitz family figures): body area 0 so the own plates below count (the area 7 hid body 6 and bodyback 5); was body(7 7 7 7)
+	; 2026-12-11 owner: "1 move": no main gun (unarmed tractor), so no breech box to hit: ("robz_breech_none") per BREECH.md step 6 makes
+	;   gun_breech no target with no ables (no hit, no blast) [I]. Was: gun_breech 0.5 m box at the model origin, read 25
+	;   (area gun, tank_unarmed.ext), seen solid on the cargo bed on the sheet (W0139)
+	("robz_breech_none")
 	("armor_engine"  t(0 0 0 0))	; 2026-12-03 (owner: "get all the entities done"; soft vehicle with no reference: Opel Blitz family figures): engine area 0 so the own engine value counts (the area 7 hid the own 10); was t(7 7 7 7)
 
 	{boarder
@@ -133,4 +137,7 @@
 ;	{component "shield"}
 	{tag "sgf_5 sgr_5"}	; SAFETYGEN: hidden wear pool rungs, front 5 mm, rear 5 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_steyr_rso robz_prk_0 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol [I] RSO/01 Steyr petrol (RSO/03 Deutz diesel).
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

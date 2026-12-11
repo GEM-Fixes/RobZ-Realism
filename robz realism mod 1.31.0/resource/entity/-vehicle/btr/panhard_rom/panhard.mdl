@@ -354,6 +354,12 @@
 	{Bone "body"}
 	{Position -0.325837	-3.79303	6.75135}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0093 ring band over the 1 cm seam between body2 top (z 1.60 m) and the turret bottom (z 1.61 m) that let shots reach the crew box; box from the mesh gap, turret footprint 1.6 x 1.5 m, z 1.58..1.64 m, on bone body [I]. Was: no volume
+{Volume "ring"
+	{Box 30 32 1.2}
+	{Bone "body"}
+	{Position 0.14	-2.96	12.44}
+}
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}

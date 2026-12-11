@@ -721,8 +721,9 @@
 		-4.82719	-3.86212	4.10845
 	}
 }
+; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret now pz3e__turret.vol = this mod pz3f/turret.vol (shared with pz3f, so a new file) with a pit cut under the mantled volume (x 16.2792 and up, window y -12.1026..12.0365 z 3.6149..10.7101), was turret.vol; new plate_mantlet box 0.6 x 24.1391 x 7.0953 at x 16.2792..16.8792 (the pit floor, exact box); new seal_mantlet pz3e__seal_mantlet.vol fills the wedge between the mantled rear face and the sloped turret front (0.1 to 1.4 units) so no ray reaches the pit past the mantled; was no volumes
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "pz3e__turret.vol"}
 	{Bone "turret"}
 	{Matrix34
 		-1	0	0
@@ -730,6 +731,16 @@
 		0	1	0
 		1.23474	0	7.12371
 	}
+}
+{Volume "plate_mantlet"
+	{Box 0.6 24.13913 7.095292}
+	{Bone "turret"}
+	{Position 16.579165	-0.03304	7.1625}
+}
+{Volume "seal_mantlet"
+	{Polyhedron "pz3e__seal_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.07 x 3.00 x 1.64 m
 {Volume "ram"

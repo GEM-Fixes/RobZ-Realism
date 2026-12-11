@@ -52,6 +52,10 @@
 	;("vol_body_part_lower" name(body3))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (bm_8_24.mdl) has no volume "body3"; commented out, was active
 	;("vol_body_part_lower" name(body4))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (bm_8_24.mdl) has no volume "body4"; commented out, was active
 	("armor_light" turret(20 20 20 10) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was body(35 15 25 15)
+	; 2026-12-11 owner: "1 move": BM-8-24: rocket rails only, no gun with a breech, so no breech box to hit: skip form robz_breech_none (BREECH.md step 6) [I]. Was: 0.5 m gun_breech box at the model origin (hit and blast)
+	("robz_breech_none")
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (armorview: no face seen from any of the six sides, the hull plates enclose it), so it reads a realistic engine figure, 5 on light armour [I] (ANSWERS A8; RULES / BALANCE give no interior engine figure). Was: class engine area 12 (tank_unarmed.ext:717)
+	("armor_engine"  t(5))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): launcher rails 2.5, [G] Gates of Hell t60_bm8_24.ext:10 (gun 2.5); was 15 (class macro armor_light). Same-name settings merge, the later {thickness} wins
 	{armor {setting "gun" {thickness 2.5}}}
 
@@ -137,4 +141,7 @@
 	}
 	{tag "sgf_20 sgr_16"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_56 robz_nxr_8 robz_ckv robz_pm_bm_8_24 robz_prk_56 robz_cktail robz_cks_8 robz_cki_s_bm8 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 30.72 kg (count 255.36, other 21), explodes over 4.61 kg = count 59.3 (bucket 56), 8.31 counts per kg (bucket 8); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 55.68 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

@@ -213,7 +213,9 @@
 {"robz_rl"
 	{on bullet_hit
 		{if tagged "robz_rl_on"
-			{if volume "gun"
+			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 2, a hit on any tube volume of the part gun (gun1 ..,
+			;   any capitals) runs the tube row, not only a volume named gun (bullet_hit). Was: {if volume "gun"
+			{if component "gun"
 				("robz_rl_break_gun")
 				;("robz_rl_hit_round")	; 2026-12-06 owner (N-511, launcherfix): "yes but it should require penetration of the ammo if it is loaded as the cutoff for the no explosion cook off": the cook-off test moved to {on pierce} below. Was: active here
 			}
@@ -224,14 +226,18 @@
 	;   New handler, was: none (the test ran in bullet_hit).
 	{on pierce
 		{if tagged "robz_rl_on"
-			{if volume "gun"
+			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 2, a hit on any tube volume of the part gun (gun1 ..,
+			;   any capitals) runs the tube row, not only a volume named gun (pierce). Was: {if volume "gun"
+			{if component "gun"
 				("robz_rl_hit_round")
 			}
 		}
 	}
 	{on blast
 		{if tagged "robz_rl_on"
-			{if volume "gun"
+			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 2, a hit on any tube volume of the part gun (gun1 ..,
+			;   any capitals) runs the tube row, not only a volume named gun (blast). Was: {if volume "gun"
+			{if component "gun"
 				{if min_energy 0.0002 ("robz_rl_break_gun")}
 				;{if min_energy 4 ("robz_rl_cook_try")}	; 2026-12-06 owner (N-513, launcherfix round 2): "yes": a burst on a tube no longer cooks it off by itself, only a piercing fragment does (on pierce). Was: active, chance 1
 			}

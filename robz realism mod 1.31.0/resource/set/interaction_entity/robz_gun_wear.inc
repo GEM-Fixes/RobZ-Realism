@@ -78,7 +78,12 @@
 		{call "explosion"}
 		{delay 1
 			{if not able "exploded"
-				{if not tagged "destroyed"
+				; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": a small HE near burst
+				;   holds the explosion on purpose (cannon.inc robz_cf_held, tag cf_held), so no failure alert then.
+				;   Was: {if not tagged "destroyed" {con ...}} alone.
+				{if tagged "cf_held"
+				else tagged "destroyed"
+				else
 					{con "ROBZ-ALERT robz_gw_ko_failed: a gun wear pool called explosion but the gun is neither exploded nor destroyed 1 s later, in robz_gun_wear.inc robz_gw_ko"}
 				}
 			}

@@ -43,6 +43,14 @@
 	{Volume "gun2"
 		{component "gun"}
 	}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": body volumes added on bone body, measured from body.ply (game e2.pak 120mm_l50, bone space, 20 units per metre):
+	;   body = base plate (z 2.4..4.5, 42.8 x 43.1), body1 = pedestal and mount above it (z 13.7..44.6, x -19.5..13.0, y +-10.8).
+	;   Component body; value from the def body area 10 (donor bl45 body, [E]). Both lie inside the turret.vol housing, so a shell
+	;   reaches them only through it [I]. Was: no body volume (part body never hit)
+	{Volume "body" {Box 42.82 43.13 2.08} {Bone "body"} {Position 0.13 -0.03 3.48}}
+	{Volume "body1" {Box 32.42 21.66 30.91} {Bone "body"} {Position -3.26 0.04 29.14}}
+	{volume "body" {tags "body"} {component "body"}}
+	{volume "body1" {tags "body"} {component "body"}}
 
 	{extender "inventory"
 		{box

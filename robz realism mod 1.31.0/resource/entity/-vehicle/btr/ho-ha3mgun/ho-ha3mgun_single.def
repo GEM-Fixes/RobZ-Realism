@@ -3,4 +3,8 @@
 	(include "ho-ha3mgun_body.inc")
 	{tag "sgf_8 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_ho_ha3mgun_single robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_type99 robz_ckt_6 robz_cki_t_type3at_a robz_ckd_1 robz_ckk_12 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events g6 t6 d1 + small arms, box 11.95 kg, mass small. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel [I] Ho-Ha diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	{tag "ff_diesel"}	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): the older diesel tag (safety_fire.inc engine fire roll) completed to match fuel_diesel. Was: no ff_diesel (safety_fire took petrol)
 }

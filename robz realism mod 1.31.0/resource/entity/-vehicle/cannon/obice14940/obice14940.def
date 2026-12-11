@@ -1,9 +1,14 @@
 {entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_large_nodust"}
 	{props "robz_gun_g4"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g4 (over 8 t): Obice da 149/40 mod 35, 11340 kg [H1r][I], rules in robz_crash.inc
 	("armor_medium")
-	{armor {setting "gun" {thickness 67}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 67 (gun 67 = 210mm_gun mean wall 96.0 (how scale, measured) x 0.7 [E], was 7/7/7/7/7/7)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": area gun 67 -> 48, barrel rule A14 (owner 119.1): 149mm_obice mean wall 68.1 (how scale, measured) x 0.7, as m149.def:32; 67 came from the wrong weapon 210mm_gun, the gun fires 149mm_obice since 2026-12-05. Was: {armor {setting "gun" {thickness 67}}}
+	{armor {setting "gun" {thickness 48}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 67 (gun 67 = 210mm_gun mean wall 96.0 (how scale, measured) x 0.7 [E], was 7/7/7/7/7/7)
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 86.1: "yes, some tires were puncture resistant"): tyres 0.5, rubber-tyred road wheels [I], tyre type not confirmed by a source; the wheel area now reads the tyre figure, so the own 0.5 on the wheel lines counts; was 14 (armor_medium class figure)
 	{PatherID  "cannon.large"}
 

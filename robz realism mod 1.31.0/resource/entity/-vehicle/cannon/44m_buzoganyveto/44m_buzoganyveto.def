@@ -13,6 +13,9 @@
 
 	{Volume "body" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 1 hidden by the area body 10 that the sheet reads; no source for either figure, the read one kept and listed; was own 1 (vol_body_plate_no_obstacle_blast mm 1)
 	("vol_gun_part" name(gun2))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1042 W1043 new rocket volumes (shape in the .mdl): own 2 as the rocket tube figure (area gun 2 above, the names do not match gun*), gun part, see-through and no obstacle like the class gun volume [I]. Was: no volume
+	{volume "rocket_a00" {thickness 2} {tags "gun"} {component "gun"} {able {Visible 0} {Obstacle 0} {Contact 0} {nolook 1}}}
+	{volume "rocket_a01" {thickness 2} {tags "gun"} {component "gun"} {able {Visible 0} {Obstacle 0} {Contact 0} {nolook 1}}}
 	;{volume "turret"	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume turret (it has turret only as a bone; own 3 was hidden by the class area 7); was a live line
 		;{thickness 3}
 	;}

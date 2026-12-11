@@ -111,7 +111,14 @@
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): the armour macro sides are 0, so the own plates above are read (eGameEntityArmor.cpp:135,
 	;   E:\arsenal-tmp\wave5\armour\MACRO0.md). Figures: Gates of Hell panzer1b (Panzer I B), real nominal mm, no cast parts.
 	("armor_light" turret(0) body(0 0 0 0))	; was turret(15) body(13 10 10 6)
+	; 2026-12-11 owner: "1 move": no main gun (twin MG only), so no breech box to hit: gun_breech is no target and clear (robz_breech_none, BREECH.md step 6) [I]. Was: 0.5 m box at the model origin, read 15 / 25
+	("robz_breech_none")
 	("armor_engine"  t(5 10 10 6))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (no face shows in any of the six armorview views), so it reads an engine figure, not hull plates: 10 on every face (inner engine faces 10, BALANCE wave 18b) [I]. Was: t(5 10 10 6), front 5 sides 10 top and bottom 6
+	;("armor_engine" t(10))
+	; 2026-12-11 owner: "do as you think for these": interior engine 5 on all faces (light armour figure of ANSWERS.md A8): the A8 figure 10 raised
+	;   the front 5 and rear 6 above the thin hull plates of a Panzer I [I]. Was: t(10) (before A8: t(5 10 10 6))
+	("armor_engine" t(5))
 
 	("crew_2_human_inside_left")
 	("seat_3_human")
@@ -177,6 +184,10 @@
 		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}} (set 2026-12-04 from {speed {Normal 30} {Slow 30}})
 	}
 
+	; 2026-12-11 owner: "6 add them": twin turret MG13 mgun barrel volume (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "mgun" {thickness 6}}
+	; 2026-12-11 owner: "6 add them": twin turret MG13 mgun1 barrel volume (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "mgun1" {thickness 6}}
 	{Extension "pz1b.mdl"}
 
 	{bone "gun_rot"
@@ -187,4 +198,7 @@
 	}
 	{tag "sgf_13 sgr_13"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_pz1b_ger2 robz_prk_0 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

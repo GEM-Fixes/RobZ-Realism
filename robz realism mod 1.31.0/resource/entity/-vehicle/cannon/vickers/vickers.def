@@ -1,5 +1,13 @@
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": these volumes named a part that was never declared, so a hit could never turn it red
+	;   or black; parts declared (wheels with RepairTime 10 and tag wheel). Was: no part.
+	{component "standl1_a" {RepairTime 20}}	; volume standl1_a
+	{component "standl" {RepairTime 20}}	; volume standl1, standl2
+	{component "standl2_a" {RepairTime 20}}	; volume standl2_a
+	{component "standr1_a" {RepairTime 20}}	; volume standr1_a
+	{component "standr" {RepairTime 20}}	; volume standr1, standr2
+	{component "standr2_a" {RepairTime 20}}	; volume standr2_a
 	{volume "standl1" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl1 7, the old carriage figure; was 0 (no area, no own figure)
 	{volume "standl1_a" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): leg foot standl1_a 7, the old carriage figure; was 0 (no area, no own figure)
 	{volume "standl2" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl2 7, the old carriage figure; was 0 (no area, no own figure)

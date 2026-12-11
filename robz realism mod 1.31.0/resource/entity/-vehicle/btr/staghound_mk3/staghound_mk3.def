@@ -20,6 +20,12 @@
 			{front	22}
 		}
 	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0136 turret ring band (Q1 rule [I]): GoH staghound_mk3.ext turret2 "Turret Ring" 20, rolled 1:1 = 20 (below turret side 23.5); body component. Was: no volume
+	{volume "ring"
+		{tags "body"}
+		{component "body"}
+		{thickness 20}
+	}
 	{volume "turret"
 		{thickness 23.5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 23.5 [G] staghound_mk3.ext turret1 left; base; was 23
 			{rear	29.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret rear 29.7 [G] staghound_mk3.ext turret1 rear; was own 23, read 23 own
@@ -28,16 +34,19 @@
 			{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front 50.8 [G] staghound_mk3.ext turret4; was own 42, read 42 own
 		}
 	}
+	; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet 50.8 on every slot = the Crusader III turret front the mod mk6 carries (mk6.def mantlet, Gates of Hell crusader_mk3.ext turret front plate 50.8; mantlet sources Crusader III 51 mm, OnWar and Quartermaster Section), rolled plate, no cast factor [I]; the 0.1 plate_mantlet below is the turret behind it. Was: 25 on every slot (the slot notes below are the 2026-11-30 history)
 	{Volume "mantlet"
-		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; base; was one-line {thickness 20}
-			{front	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
-			{rear	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
-			{left	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
-			{right	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
-			{top	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
-			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+		{thickness 50.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; base; was one-line {thickness 20}
+			{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{left	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{right	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{top	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{bottom	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
 		}
 	}
+	; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm turret plate behind the mantlet (staghound_mk3.mdl plate_mantlet.vol, turret bone): the turret is cut open behind the mantlet down to this plate, so the mantlet alone is the turret armour there; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing); full-sphere ray check: 0 of 321300 rays reach it without passing the mantlet or the turret first. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	("armor_medium" args 1.2)
 	; 2026-12-03 (owner 122.2 "maybe keep a script to cause shot tires by classes to go damaged"): combat tyre durability pierce 240 [E] (about 120 rifle hits wear it through,
 	;   was 96, about 48) and tag robz_tyre_combat: the car.inc tyre script lets it down only after 3 holes, in 60 to
@@ -136,4 +145,7 @@
 	{tag "sgf_20 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 75 mm)
 	{tag "robz_nxt_33 robz_nxr_10 robz_ckv robz_pm_staghound_mk3 robz_prk_150 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_us_fg_art"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 19.6 kg (count 201.08, other 0), explodes over 2.94 kg = count 30.16 (bucket 33), 10.26 counts per kg (bucket 10); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 160.48 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

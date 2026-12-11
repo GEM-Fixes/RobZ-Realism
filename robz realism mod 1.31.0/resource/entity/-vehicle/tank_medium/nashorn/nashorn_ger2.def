@@ -80,22 +80,28 @@
 	}
 	("vol_body_hole_only" name(hole_bod))
 	("vol_body_hole_only" name(hole_man))
-	{volume "engine"
-		; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine box (inside the hull, every face covered; the box is turned: slot top / bottom face the hull sides, slot left the belly, slot right the deck), own slots carry the Gates of Hell engine plates nashorn.ext:66-77; was own 10 hidden, read the class engine area 30 on every face
-		{thickness 20	; sides (slots top and bottom): hull side 20 [G] nashorn.ext:67 (engine1 base; the engine housing above, engine2 base 15 :74, shares the face)
-			{front	10}	; bulkhead to the driver compartment 10 [G] :69 (engine1 front)
-			{rear	10}	; bulkhead to the rear hull 10 [G] :68, :76 (engine1 / engine2 rear)
-			{left	15}	; belly face 15 [G] :70 (engine1 bottom)
-			{right	10}	; deck face 10 [G] :75 (engine2 top)
-		}
-	}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box has no face in any of the six views (armorview interior true, it lies inside the hull volumes), so a realistic engine figure, not hull figures: 10 = the A8 figure for tanks [I] (no interior engine figure in RULES / BALANCE); the old block (GoH nashorn.ext engine1 / engine2 faces, hull figures 10-20) is kept below as a comment. Was: thickness 20, front 10, rear 10, left 15, right 10
+	{volume "engine" {thickness 10}}
+	;{volume "engine"
+		;; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine box (inside the hull, every face covered; the box is turned: slot top / bottom face the hull sides, slot left the belly, slot right the deck), own slots carry the Gates of Hell engine plates nashorn.ext:66-77; was own 10 hidden, read the class engine area 30 on every face
+		;{thickness 20	; sides (slots top and bottom): hull side 20 [G] nashorn.ext:67 (engine1 base; the engine housing above, engine2 base 15 :74, shares the face)
+			;{front	10}	; bulkhead to the driver compartment 10 [G] :69 (engine1 front)
+			;{rear	10}	; bulkhead to the rear hull 10 [G] :68, :76 (engine1 / engine2 rear)
+			;{left	15}	; belly face 15 [G] :70 (engine1 bottom)
+			;{right	10}	; deck face 10 [G] :75 (engine2 top)
+		;}
+	;}
 	{volume "inventory"
 		{thickness 2}
 	}
 	; --- end Godny hitbox armor ---
 	{component "sticky_body"}
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own slots of body1-5 count (as the built hetzer)
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (88 mm Pak 43); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_spa_heavy" armor(0 0 0 0))	; was armor(30 20 20 15)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.33 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box over the rear end of the breech mesh, 0.95 to 1.45 m behind the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -24.03 -2.71 0.34}}
 	{armor {setting "gun" {thickness 39}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 88mm_pak43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine area 0 so the engine box shows its own slots (its engine block above); armor_spa_heavy sets the engine area after armor_engine, so it is named again here (same-name settings merge, the later {thickness} wins, eGameEntityArmor.cpp:316-329, as su152.def); was 30 (class engine area of armor_spa_heavy)
 	{armor {setting "engine" {thickness 0}}}
@@ -205,4 +211,7 @@
 
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_56 robz_nxr_15 robz_ckv robz_pm_nashorn_ger2 robz_prk_150 robz_cktail robz_cks_8 robz_cki_s_bullet88_gerl_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 14.92 kg (count 216.15, other 21), explodes over 2.24 kg = count 53.42 (bucket 56), 14.49 counts per kg (bucket 15); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 148.98 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

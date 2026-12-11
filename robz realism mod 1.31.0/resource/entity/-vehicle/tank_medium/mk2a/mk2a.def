@@ -57,7 +57,8 @@
 		;   was base 70 / 75 / 12 / 10 own, read 70 / 78 / 22 / 22 (body area)
 		{thickness 62.9
 			{front	68.0}
-			{rear	55}
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": rear slot 20: only the sloped engine deck faces (normal up 0.96, 2.18 m2) carry the rear byte; rear deck 20 [G] matilda2_mk3.ext engine3 Rear Top 20, rolled 1:1; the 55 above cites the engine3 base, not this deck. Was: 55
+			{rear	20}
 			{top	16.4}	;לעמ
 			{bottom	16.4}
 		}
@@ -192,10 +193,14 @@
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): macro sides set to 0 so the volumes' own slots show
 	;   (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137, proof E:\arsenal-tmp\wave5\armour\MACRO0.md);
 	;   own values above from Gates of Hell matilda2_mk3.ext:22-122; was turret(75 75 75 20) body(78 70 55 22)
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (40 mm 2 pdr); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_medium" turret(0 0 0 0) body(0 0 0 0))
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 21}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 21 = 40mm_oqf2pdr mean wall 29.6 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.81 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion (the model shows no breech mesh behind the pivot), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -3 -0.08 0}}
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal box of "new_components", falls
 	;   in the turret area ("turret*") and has no own thickness, so with the turret macro sides at 0 it would read 0;
 	;   it keeps today's values here; was the macro 75 / 75 / 75 / 20
@@ -203,7 +208,8 @@
 	;   (no own value, no area) wherever its turret area side is 0; was own 75, top 20, bottom 20
 	; 2026-12-03 (owner: "get all the entities done"): the model mk2a.mdl has no volume turret_drive, so this block was dead (never read); turned into a comment, was a live block
 	;{volume "turret_drive"	{thickness 0}}	; was 75, top 20, bottom 20; internal part, owner 2026-11-29: "0 for now store otherwise"
-	("armor_engine"  t(30 70 55 22))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box has no face in any of the six views (armorview interior true, it lies inside the hull volumes), so a realistic engine figure, not hull figures: 10 = the A8 figure for tanks [I] (no interior engine figure in RULES / BALANCE). Was: t(30 70 55 22)
+	("armor_engine"  t(10))
 	("eng_1-9x_sight")
 
 	("crew_4_human")
@@ -295,4 +301,9 @@
 	{tag "sgf_60 sgr_60"}	; SAFETYGEN: hidden wear pool rungs, front 60 mm, rear 60 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Matilda II, twin AEC or Leyland diesels [H] (Fletcher, Matilda Infantry Tank 1938-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_never robz_ckv robz_pm_mk2a robz_prk_33 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 33.48 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume cupola joins part turret; it was no part (hits on it fed no part). Was: no {component} line, part none
+	{volume "cupola" {component "turret"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

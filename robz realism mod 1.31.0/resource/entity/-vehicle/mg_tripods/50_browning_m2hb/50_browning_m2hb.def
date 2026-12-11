@@ -1,5 +1,8 @@
 {actor
 	(include "/properties/cannon_mgun.ext")	; 2026-12-06 owner: "Send the stripped files to fix only this crash": this include must come first, it carries the entity type word (actor); the selection box include stood above it and the map did not load (Block terminator expected)
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": these volumes named a part that was never declared, so a hit could never turn it red
+	;   or black; parts declared (wheels with RepairTime 10 and tag wheel). Was: no part.
+	{component "support" {RepairTime 20}}	; volume support1, support2, support3
 	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l1w1.ebm") sx(0.146) sy(0.1452) ox(-2.6) oy(-4.2))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 0.95 x 0.96 m [I] from the model, box 1.83 x 1.84 m, class l1w1, centre -0.13 m fore, centre -0.21 m along model Y; was the class line of /properties/cannon_mgun.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
 	; 2026-11-30 owner: "59.6 a": body (tripod or stand frame) 10 -> 3 mm, tube and sheet steel of the mount [I], design 6.1;
 	; calibre 12 gate: rifle-calibre rounds add no wear (eGameEntityArmor.cpp:156-157), coordinator interim until a wear system;
@@ -62,6 +65,11 @@
 		{rotate_ik_Limit 0}
 	}
 	{Extension "50_browning_m2hb.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.55 length 18 along bone mgun +x,
+	;   measured from the weapon item mesh browningm2hb_m2 (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 27.82 back to x 9.82 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.55 18} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 18.8188 -1.5913 -0.0056}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 
 	{Texmod "vert_olive"}
 }

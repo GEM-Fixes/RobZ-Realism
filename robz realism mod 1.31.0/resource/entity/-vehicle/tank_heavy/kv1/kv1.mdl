@@ -715,6 +715,12 @@
 		}
 	}
 }
+; 2026-12-11 owner: "6 add them": rear turret MG barrel volume on bone mgun1, box fitted to the barrel mesh mgun1.ply 0.31 x 0.08 m (tube rear to muzzle, measured with E:/arsenal-tmp/wave28/FIX/09-w2/mgfit.js on measurelib), thickness 6 in each def [M][I]. Was: none
+{Volume "mgun1"
+	{Box 6.28 1.6 1.6}
+	{Bone "mgun1"}
+	{Position 2.7 -0.35 0.05}
+}
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}

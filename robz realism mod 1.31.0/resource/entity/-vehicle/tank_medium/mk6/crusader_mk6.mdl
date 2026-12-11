@@ -748,10 +748,16 @@
 		0.0382566	-7.33977	1.89519
 	}
 }
+; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret now crusader_mk6__turret.vol = this game base tank_medium/mk6/turret.vol with a pit cut under the mantlet (x 19.5829 and up, same window as staghound_mk3), was turret.vol (base game file); new plate_mantlet.vol (0.6 deep at x 19.5829..20.1829), was no volume
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "crusader_mk6__turret.vol"}
 	{Bone "turret"}
 	{Position 0.311405	-0.00178826	-5.83797}
+}
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
 }
 {Volume "inturret"
 	{Box 22.0 18.0 14.0}

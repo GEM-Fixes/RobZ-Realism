@@ -703,6 +703,12 @@
 	{Bone "engine"}
 	{Position -0.0373077	0.00530624	-8.504}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new box cupola, the commander cupola on the turret roof, measured on the turret mesh (ring diameter, area-equal side 0.886 x diameter) (rule 15, GoH model has the cupola). Was: no volume
+{Volume "cupola"
+	{Box 14.4 14.4 6.6}
+	{Bone "turret"}
+	{Position -6.47	6.59	15.67}
+}
 {Volume "gun"
 	{Cylinder 1.99831 79.8088}
 	{Bone "gun_rot"}

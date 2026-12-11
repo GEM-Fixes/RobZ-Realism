@@ -54,6 +54,11 @@
 
 
 	{Extension "303_vickers_mki.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 1.1 length 12 along bone mgun +x,
+	;   measured from the weapon item mesh vickers_mk_i (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 21.68 back to x 9.68 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 1.1 12} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 15.6823 -1.1933 0.0072}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 	;	{bone "turret"
 	;		{limits -60 60}
 	;	}

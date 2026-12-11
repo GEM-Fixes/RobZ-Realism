@@ -526,6 +526,12 @@
 		17.1864	4.30265	-1.51539
 	}
 }
+; 2026-12-11 owner: "6 add them": new volume "mgun1" on the hull DT (place mgun1) barrel, bone mgun1; box = mgun1.ply bounds in bone space (x, y, z -2.33..2.33, -0.37..0.37, -0.58..0.58 units), as the wave 1 Turan mgun2 box. Was: no volume
+{Volume "mgun1"
+	{Box 4.6618 0.7477 1.1646}
+	{Bone "mgun1"}
+	{Position 0 0 0}
+}
 {Volume "engine"
 	{Box 22.4138 16.6667 23.5632}
 	{Bone "engine"}
@@ -536,14 +542,15 @@
 		1.47198	0	1.67993
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1098/W1099 gun cylinder ran 0.54 m past the muzzle (gun scan); front cut back to the muzzle (gun.ply / gun_stz.ply max x 15.96, foresight1 at 15.98 units), rear end kept at -32.91 units. Was: {Cylinder 1.14022 59.648}, x -3.08734
 {Volume "gun"
-	{Cylinder 1.14022 59.648}
+	{Cylinder 1.14022 48.8901}
 	{Bone "gun"}
 	{Matrix34
 		0	1	0
 		0	0	1
 		1	0	0
-		-3.08734	0	0.040904
+		-8.46627	0	0.040904
 	}
 }
 {Volume "inventory"

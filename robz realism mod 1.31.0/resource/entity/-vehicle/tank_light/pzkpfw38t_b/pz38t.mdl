@@ -642,10 +642,17 @@
 	{Bone "body"}
 	{Position -0.0937219	-0.0197738	-4.90454}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0594 crew box top stuck through the hull roof; top lowered about 0.1 m, bottom kept (mesh measure). Was: Box 16.003 16.5745 19.9635 at z -0.714643
 {Volume "crew"
-	{Box 16.003 16.5745 19.9635}
+	{Box 16.003 16.5745 18.0}
 	{Bone "body"}
-	{Position 13.8737	0.00505125	-0.714643}
+	{Position 13.8737	0.00505125	-1.70}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0593 turret raised over the hull roof with an open gap (body1 top 28.49, turret volume bottom 29.7 units); ring band on the body bone closing the gap, radius 12 units around the turret axis (mesh measure) [I]
+{Volume "ring"
+	{Cylinder 12.0 1.6}
+	{Bone "body"}
+	{Position 7.701 0.0 9.796}
 }
 {Volume "engine"
 	{Polyhedron "engine.vol"}
@@ -715,10 +722,33 @@
 		1	0.0071	0
 		-0.0071	1	0.0015
 		0	-0.0015	1
-		-1.2909	2.5914	12.1879
+		-1.2909	2.5914	11.7879
+	}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0595 cupola box lowered 0.4 units onto the turret roof (closed a 2 cm gap at its rear) [I]. Was: z 12.1879
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1109 turret MG had no volume; Cylinder on bone mgun along its barrel mesh (local x -0.05..14.01, mesh measure)
+{Volume "mgun"
+	{Cylinder 0.6 10}
+	{Bone "mgun"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		9	0	0.2
 	}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 5.39 x 2.17 x 1.60 m
+; 2026-12-11 owner: "6 add them": hull MG (bone mgun2), same block as the turret mgun had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun2"
+	{Cylinder 0.6 10}
+	{Bone "mgun2"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		9	0	0.2
+	}
+}
 {Volume "ram"
 	{Box 107.75 43.49 31.92}
 	{Bone "body"}

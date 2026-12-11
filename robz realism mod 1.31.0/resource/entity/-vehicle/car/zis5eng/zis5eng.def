@@ -212,4 +212,9 @@
 	; 2026-12-04 owner: "Engineering trucks need not explode" (job noexplode2): was {tag "robz_he_stock"} (always explodes);
 	;   now untagged: the normal rule for cars, it burns out (mines and charges not counted).
 	{tag "robz_ckv robz_pm_zis5eng robz_prk_0 robz_cka_4 robz_cki_a_antipersonnel robz_ckm_6 robz_ckd_3 robz_ckk_120 robz_ckq_big"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events a4 m6 d3, box 132 kg, mass big. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume bodyback_11 joins part bodyback and gets the tag bodyback; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag bodyback
+	{volume "bodyback_11" {component "bodyback"} {tags "bodyback"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

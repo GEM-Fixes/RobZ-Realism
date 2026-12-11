@@ -478,6 +478,28 @@
 	{Bone "body"}
 	{Position 2.0	0.0	-5.0}
 }
+; 2026-12-11 owner: "6 add them": left twin MG (bone shooter00) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun"
+	{Cylinder 0.45 10.3}
+	{Bone "shooter00"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		-4.72	0	0
+	}
+}
+; 2026-12-11 owner: "6 add them": right twin MG (bone shooter01) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun1"
+	{Cylinder 0.45 10.3}
+	{Bone "shooter01"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		-4.79	0	0
+	}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

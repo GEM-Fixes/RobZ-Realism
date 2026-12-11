@@ -1,6 +1,9 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/cannon_mgun.ext")	; 2026-12-06 owner: "Send the stripped files to fix only this crash": this include must come first, it carries the entity type word (actor); the selection box include stood above it and the map did not load (Block terminator expected)
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": these volumes named a part that was never declared, so a hit could never turn it red
+	;   or black; parts declared (wheels with RepairTime 10 and tag wheel). Was: no part.
+	{component "support" {RepairTime 20}}	; volume support01, support02, support03
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.1429))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 0.90 x 0.60 m [I] from the model, box 1.80 x 1.80 m (minimum size), class l1w1; was the class line of /properties/cannon_mgun.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
 	; 2026-11-30 owner: "59.6 a": body (tripod or stand frame) 10 -> 3 mm, tube and sheet steel of the mount [I], design 6.1;
 	; calibre 12 gate: rifle-calibre rounds add no wear (eGameEntityArmor.cpp:156-157), coordinator interim until a wear system;
@@ -30,6 +33,11 @@
 	}
 
 	{Extension "30_browning_m1917a1.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.57 length 12 along bone mgun +x,
+	;   measured from the weapon item mesh browningm1919a4 (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 19.69 back to x 7.69 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.57 12} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 13.6869 -1.401 0.0016}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 
 	{boarder
 		{anm "gunner"

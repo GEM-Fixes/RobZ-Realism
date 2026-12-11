@@ -36,7 +36,15 @@
 	}
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own plates of body1 and body2 above
 	;   are read (was body(50 30 20 22)). turret 30 20 20 10 = [G] Gates of Hell panzer4d.ext:57-60, the D figure brought over (real Ausf E turret front 30, sides 20 [K]; the F brought 50 / 30) [I]; was 50 30 30 10, the Ausf F figures.
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_medium" turret(30 20 20 10) body(0 0 0 0))	; was turret(50 30 30 10) body(50 30 20 22)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.02 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box 0.25 to 0.75 m behind the trunnion, as the pz4h trial (same turret: at the trunnion the 0.5 m box shows through the turret front edge), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -10 0.09 -1.28}}
+	; 2026-12-11 owner: "6 add them": new hull MG barrel volume mgun1 (place mgun1), box on the barrel mesh in the mdl; 6 = MG barrel figure of ANSWERS.md A6 (no figure in this def) [I]. Was: none
+	{volume "mgun1" {thickness 6}}
+	; 2026-12-11 owner: "6 add them": new coaxial MG barrel volume mgun2 (place mgun2), box on the barrel mesh in the mdl; 6 = MG barrel figure of ANSWERS.md A6 (no figure in this def) [I]. Was: none
+	{volume "mgun2" {thickness 6}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 24}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 24 = 75mm_kwk37 mean wall 34.3 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
@@ -53,7 +61,8 @@
 	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
 	{volume "body5" {tags "body"} {component "body"} {thickness 20 {rear 0.1}}}
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine box (inside the hull, every face covered; turned: area front = bulkhead, side = deck and belly faces, rear = rear, top = hull side faces), Gates of Hell engine plates panzer4d.ext:43-55 = panzer4f1.ext:37-49 (no Ausf E: brought over [I]): bulkhead 10 [G] 4d:45, deck 10 :53 and belly 10 :47, rear 20 :46, side 30 :44 (engine1 hull side; the superstructure band above, engine2 base 20 :51, shares the face); was t(30 30 20 22): bulkhead 30, deck and belly 30, rear 20, sides 22
-	("armor_engine"  t(10 10 20 30))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box is interior (no face seen in any of the six sheet views; the hull plates around it carry the plate figures), so it reads a realistic engine figure, not the hull plates: 10 all round, the [I] figure for tanks in ANSWERS.md A8. Was: t(10 10 20 30)
+	("armor_engine"  t(10 10 10 10))
 	("armor_mantlet" t(50))
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): the model names its mantlet "mantled", which the "mantlet*" area does not cover
 	;   (its first tag is the model name "mantled"): it read 0 on every slot. Own figure 35 on every slot (layered,
@@ -178,4 +187,7 @@
 	}
 	{tag "sgf_30 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_68 robz_nxr_10 robz_ckv robz_pm_pz4e robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_gers_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 27.41 kg (count 285.29, other 21), explodes over 4.11 kg = count 63.79 (bucket 68), 10.41 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 186.44 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

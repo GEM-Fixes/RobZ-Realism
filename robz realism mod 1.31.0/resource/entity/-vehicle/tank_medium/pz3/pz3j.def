@@ -40,11 +40,18 @@
 
 	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"): body side and top 0 so the own plates of body1 and
 	;   body2 above are read. Front 50 and rear 50 stay on the area. Turret 50 30 30 10 = [G] Gates of Hell panzer3j.ext turret (front 50, base 30, top 10), not changed.
+	; 2026-12-11 owner: "1 move": breech box 0.4 x 0.3 x 0.3 m by the calibre norm of BREECH.md (50 mm KwK 38); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 8 6 6})
 	("armor_medium" turret(50 30 30 10) body(50 0 50 0))	; was body(50 30 50 22)
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 50mm_kwk38 mean wall 37.0 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
-	("armor_engine"  t(30 30 50 20))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.87 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box moved back along the bore until its front face is 0.2 m behind the trunnion: at the trunnion it showed through the narrow turret front (armorview left / top / right), so it now sits inside the turret volume, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -8 -0.05 -0.93}}
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new MG barrel volume (hull MG34, Cylinder in the mdl on bone mgun1), MG barrel 6 = the A6 MG barrel figure, no figure in the def [I]. Name matches no area (own value read). Was: none
+	{volume "mgun2" {thickness 6}}	; 2026-12-11 owner: "6 add them": new MG barrel volume (coaxial MG34, Cylinder in the mdl on bone mgun2), MG barrel 6 = the A6 MG barrel figure, no figure in the def [I]. Name matches no area (own value read). Was: none
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box has no face in any of the six views (armorview interior true, it lies inside the hull volumes), so a realistic engine figure, not hull figures: 10 = the A8 figure for tanks [I] (no interior engine figure in RULES / BALANCE). Was: t(30 30 50 20)
+	("armor_engine"  t(10))
 	("armor_mantlet" t(50))
 	; 2026-11-29 (owner: "fix it"; "Assume goh is right"): pz3j_kwk38.mdl names its mantlet "mantled", which the "mantlet*" area does not
 	;   cover (its first tag is the model name "mantled"): it read 0 on every slot. Own figure 30 on every slot (layered,
@@ -174,5 +181,10 @@
 	}
 	{tag "sgf_50 sgr_30"}	; SAFETYGEN: hidden wear pool rungs, front 50 mm, rear 30 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_68 robz_nxr_27 robz_ckv robz_pm_pz3j robz_prk_68 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet50_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 8.34 kg (count 208, other 21), explodes over 2 kg = count 70.9 (bucket 68), 24.95 counts per kg (bucket 27); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 68.6 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume cupola joins part turret; it was no part (hits on it fed no part). Was: no {component} line, part none
+	{volume "cupola" {component "turret"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

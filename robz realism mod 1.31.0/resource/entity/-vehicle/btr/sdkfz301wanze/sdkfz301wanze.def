@@ -4,6 +4,10 @@
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2198) sy(0.3992) ox(-1.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.92 x 1.82 m [I] from the model, box 5.03 x 2.77 m, class l3w2, centre -0.07 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 	{collider "tank.light"}
 	{props "vehicle" "car" "truck" "wheeled" "vision_vehicle_high" "opened"}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): class prop light,
+	;   so the light tank class rows and the class flag light_tank apply (it has the prop tank from tank_unarmed.ext).
+	;   Was: no light, medium or heavy prop
+	{props "light"}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
 	;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
 	;   interior boxes listed get op_in (inside burst, contract.md); body2 opened by the hole; body2 10 mm top over the
@@ -23,7 +27,13 @@
 	; 2026-11-30 armour split ("yes begin doing it"): body area 0 so the own slots of body1-3 below are read
 	;   (eGameEntityArmor.cpp:135). Figures from [M] MACE wanze.ext:27-52 (Gates of Hell has no Wanze). Was body(10 10 10 10).
 	("armor_medium" turret(0) body(0 0 0 0))	; was body(10 10 10 10)
-	("armor_engine"  t(10 10 10 10))
+	; 2026-12-11 owner: "1 move": no main gun (8.8 cm launcher rack only, no breech), so no breech box to hit: ("robz_breech_none") per BREECH.md step 6 makes
+	;   gun_breech no target with no ables (no hit, no blast) [I]. Was: gun_breech 0.5 m box at the model origin, read 25
+	;   (area gun, tank_unarmed.ext)
+	("robz_breech_none")
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number":
+	;   the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: ("armor_engine"  t(10 10 10 10))
+	("armor_engine"  t(5 5 5 5))
 	{boarder
 		{anm "driver"
 			{forward	{begin	"board_tank_left"} {end "pose_flak38-1_charger"}}
@@ -147,4 +157,7 @@
 	}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:panzershreck)
 	{tag "robz_nxt_39 robz_nxr_10 robz_ckv robz_pm_sdkfz301wanze robz_prk_0 robz_cktail robz_cks_8 robz_cki_s_panzershreck robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 11.92 kg (count 123.3, other 21), explodes over 2 kg = count 41.69 (bucket 39), 10.35 counts per kg (bucket 10); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

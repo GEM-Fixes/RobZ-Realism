@@ -467,14 +467,15 @@
 		-32.0622	1.18419	-22.2561
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0572 W0576 body1_vol01 was a copy of body1.vol shifted 4.75 units forward, its sides and front stuck out of the hull reading 0.1; now a text Box over only the forward strip it covered (x -19.44..-14.69, full width 44.88, height 6.66 as body1.vol, mesh measure). Was: {Polyhedron "body1_vol01.vol"} at -27.31 1.04712 -22.2561
 {Volume "body1_vol01"
-	{Polyhedron "body1_vol01.vol"}
+	{Box 4.75 44.88 6.66}
 	{Bone "body"}
 	{Matrix34
 		0.999964	0.00850477	0
 		-0.00850477	0.999964	0
 		0	0	1
-		-27.31	1.04712	-22.2561
+		-17.0654	1.13425	-18.9261
 	}
 }
 {Volume "body2"
@@ -567,14 +568,15 @@
 	{Bone "gun"}
 	{Position 0.0545769	-0.351894	1.18225}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0573 W0575 inventory box stuck out of the hull side and roof; shrunk to the ammunition rack inside the fighting compartment (world x -1.42..-0.62, y -0.65..-0.37, z 1.48..2.01 m, mesh measure) [I]. Was: Box 27.4453 8.14042 15.816 at -16.9374 -10.2312 -13.9773
 {Volume "inventory"
-	{Box 27.4453 8.14042 15.816}
+	{Box 16.0 5.6 10.6}
 	{Bone "body"}
 	{Matrix34
 		0.999964	0.00850477	0
 		-0.00850477	0.999964	0
 		0	0	1
-		-16.9374	-10.2312	-13.9773
+		-22.64	-8.93	-11.38
 	}
 }
 {Volume "trackleft"

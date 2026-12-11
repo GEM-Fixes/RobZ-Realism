@@ -897,7 +897,39 @@
 		2.0	0	-9.0
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": the two RP-3 rockets on the rails had no volume; cylinders on the rocket00 / rocket01 bones sized from rocket00.ply (36.3 x 4.2 units, centre y 0.33 z -0.18), [I]. Was: no volume
+{Volume "guns1"
+	{Cylinder 2.1 36.3}
+	{Bone "rocket00"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		0	0.33	-0.18
+	}
+}
+{Volume "guns2"
+	{Cylinder 2.1 36.3}
+	{Bone "rocket01"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		0	0.33	-0.18
+	}
+}
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.78 x 2.65 x 1.95 m
+; 2026-12-11 owner: "6 add them": hull MG barrel volume on bone mgun: Cylinder r 0.45 u, length 5.25 u (0.26 m) = the front 60 % of the MG mesh mgun.ply (the barrel out of the ball mount), on the bore axis along the bone x, measured from the mesh [M] [I]. Value 6 in the defs. Was: none
+{Volume "mgun"
+	{Cylinder 0.45 5.25}
+	{Bone "mgun"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		5.68	0	-0.01
+	}
+}
 {Volume "ram"
 	{Box 135.66 52.99 39.09}
 	{Bone "body"}

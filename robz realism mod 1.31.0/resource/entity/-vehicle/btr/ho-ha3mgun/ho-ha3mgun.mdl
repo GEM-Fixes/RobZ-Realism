@@ -743,10 +743,11 @@
 	{Bone "body"}
 	{Position 0.0	0.15	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0023 inbody top was flush with the floor (z 0.77 m) and showed through; lowered 3 cm and narrowed 5 cm a side [M]. Was: {Box 70.0 24.0 4.0} {Position -7.0 0.0 0.0}
 {Volume "inbody"
-	{Box 70.0 24.0 4.0}
+	{Box 70.0 22.0 3.0}
 	{Bone "body"}
-	{Position -7.0	0.0	0.0}
+	{Position -7.0	0.0	-0.6}
 }
 {Volume "inbody1"
 	{Box 10.0 32.0 16.0}
@@ -789,13 +790,13 @@
 	{Position -6.0	0.0	-3.4}
 }
 {Volume "fuel"
-	{Box 14.3113 3.27607 13.2767}
+	{Box 14.3113 3.27607 11.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0022 fuel box stuck 5 cm out of the lower hull side; width cut and centre moved in (world y 0.03..0.60 m) [M]. Was: {Box 14.3113 3.27607 13.2767} translation y -6.98314
 	{Bone "body"}
 	{Matrix34
 		1	0	0
 		0	0	1
 		0	-1	0
-		5.86222	-6.98314	-0.901536
+		5.86222	-6.5	-0.901536
 	}
 }
 {Volume "hole_bod"
@@ -814,6 +815,17 @@
 	{Position -21.0	-12.0	4.6}
 }
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 8.07 x 2.93 x 1.75 m, now box 7.05 x 2.23 x 2.00 m: far too long, too wide
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0024 sponson floor strips: the upper hull (body1, body2, body5, doors) overhangs the lower hull, its floor reads the 0.1 inner bottom slot from below; thin plates under the overhang [M][I]. Was: none
+{Volume "body6"
+	{Box 109.4 8.4 0.5}
+	{Bone "body"}
+	{Position -7.5	-17.6	1.75}
+}
+{Volume "body7"
+	{Box 109.4 8.4 0.5}
+	{Bone "body"}
+	{Position -7.5	16.4	1.75}
+}
 {Volume "ram"
 	{Box 141.09 44.6 40}
 	{Bone "body"}

@@ -387,7 +387,7 @@
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}
-	{Position -3.00035	-2.86029	3.21166}
+	{Position -1.00035	-2.86029	3.21166}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0009 engine box moved 0.1 m forward so it sits inside the rear plate, not flush with it [M]. Was: {Position -3.00035 -2.86029 3.21166}
 }
 {Volume "gun"
 	{Cylinder 0.623082 22.422}
@@ -408,6 +408,12 @@
 		0	-1	0
 		-12.9012	-0.00475462	0.32655
 	}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1090/W1091 turret MG barrel volume on bone mgun1, fitted to the barrel mesh [M]. Was: none
+{Volume "mgun1"
+	{Box 16.89 3.98 5.28}
+	{Bone "mgun1"}
+	{Position 0.515 0 -0.65}
 }
 {Volume "ram"
 	{Polyhedron "ram.vol"}

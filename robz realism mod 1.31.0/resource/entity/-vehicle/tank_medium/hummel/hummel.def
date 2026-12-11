@@ -92,7 +92,13 @@
 	; --- end Godny hitbox armor ---
 	{component "sticky_body"}
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own slots of body1-5 count (as the built hetzer)
+	; 2026-12-11 owner: "1 move": breech box 0.9 x 0.6 x 0.6 m by the calibre norm of BREECH.md (150 mm sFH 18); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 18 12 12})
 	("armor_spa_heavy" armor(0 0 0 0))	; was armor(30 20 20 15)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.42 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -9 0.58 -0.16}}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull (enclosed by the hull plates on every side, interior on the armour sheet), so the shell meets the hull plate first; the engine reads a realistic engine figure, not the hull figure again, 10 on tanks per ANSWERS.md A8 [I]. Was: own slots 20 sides (hull side), front 10, rear 10, top 10, bottom 15 (engine block above); the later thickness resets all six
+	{volume "engine" {thickness 10}}
 	{armor {setting "gun" {thickness 48}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 48 (gun 48 = 150mm_sfh18 mean wall 68.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine area 0 so the engine box shows its own slots (its engine block above); armor_spa_heavy sets the engine area after armor_engine, so it is named again here (same-name settings merge, the later {thickness} wins, eGameEntityArmor.cpp:316-329, as su152.def); was 30 (class engine area of armor_spa_heavy)
 	{armor {setting "engine" {thickness 0}}}
@@ -211,4 +217,12 @@
 	)
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_39 robz_nxr_3 robz_ckv robz_pm_hummel robz_prk_270 robz_cktail robz_cks_8 robz_cki_s_bullet150_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 38.61 kg (count 129.96, other 21), explodes over 5.79 kg = count 40.49 (bucket 39), 3.37 counts per kg (bucket 3); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 283.5 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   no plate behind the mantlet (body 19 of 43 rays, open mount [I] borderline); it is the front armour, so not its own thing: 2026-11-29 rule "it stays turret", body here (no turret bone).
+	;   Was: part mantlet
+	{volume "mantlet" {component "body"}}
+
 }

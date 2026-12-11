@@ -1,6 +1,10 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_maximum_nodust" "gun_mode_change_art"}
 	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 15 cm sFH 18, 5512 kg [H1r], rules in robz_crash.inc
 	{PatherID  "cannon.large"}
@@ -8,13 +12,16 @@
 	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [G] 150mm_sfh18.def:13 barrel and cradle, was 7
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 48 = 150mm_sfh18 mean wall 68.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
-	{volume "Gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
+	; 2026-12-11 owner: "9 rename" and "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": renamed Gun_rot -> gun_rot, the name of the model volume (sfh18.mdl:255); line below kept as it was otherwise.
+	;   Was: {volume "Gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
 	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 10 [G] 150mm_sfh18.def:10-11 solid wheel, was 14
 	{armor {setting "wheel" {thickness 4}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): steel disc or cast wheel with a solid rubber tyre 4 [E]: the disc counts (3 to 5 mm), the rubber adds no steel; [H1] sFH 18 cast wheels, solid rubber rims on the motor-towed version (Wikipedia, historyofwar); was 10
 	{collider "cannon_heavy"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: sfh18_ger2.def) ---
-	("vol_gun_part" name(Gun_rot))
+	; 2026-12-11 owner: "9 rename" and "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": renamed Gun_rot -> gun_rot as the model volume. Was: ("vol_gun_part" name(Gun_rot))
+	("vol_gun_part" name(gun_rot))
 	; --- end Godny hitbox armor ---
 	("crew_wheeled_gun")
 	{boarder

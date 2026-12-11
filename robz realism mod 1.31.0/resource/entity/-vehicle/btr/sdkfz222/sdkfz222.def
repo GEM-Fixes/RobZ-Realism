@@ -61,7 +61,7 @@
 			{front	10}	; 2026-11-30 armour split ("yes begin doing it"): all turret walls sit on the front slot of this vol, [G] Gates of Hell sdkfz222a.ext:61; was 15
 		}
 	}
-	{Volume "Gun"
+	{Volume "gun"	; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
 		{tags "no_target"}
 		{able {Visible 0} {Obstacle 0} {Contact 0}}
 		{thickness 10}
@@ -152,4 +152,7 @@
 	}
 	{tag "sgf_16 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_sdkfz222 robz_prk_7 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 6.8 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

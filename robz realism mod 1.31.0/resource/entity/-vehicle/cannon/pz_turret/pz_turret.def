@@ -3,6 +3,10 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "turret_rotator" "vision_cannon_medium" "muzzle_medium"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 4, the fixed tank turret had no gun class, so no crash, big-hit
+	;   or wear rules; fixed mount (rgs_s3) and the wear pool of a 0.6-2 t gun. Was: none.
+	{props "robz_gun_fixed"}
+	{props "robz_gun_wear_g2"}
 
 	{simulation {able 0}}
 	{volume "gun" {thickness 26}}	; 2026-12-05 owner: "fix them" (job softwrecks): barrel 26 [E] = 50mm_kwk38 mean wall 37.0 (small scale, measured) x 0.7, as on pz3j.def and pz3f.def, barrel rule (owner: Gun barrel thicknesses should be sourced or approximated; 119.1 measured mean wall x 0.7); was 3 (model own figure)

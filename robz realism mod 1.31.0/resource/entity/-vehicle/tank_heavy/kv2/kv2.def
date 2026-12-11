@@ -100,7 +100,13 @@
 	; --- end Godny hitbox armor ---
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of body1-3, turret, turret1 show (area 0 = own slot,
 	;   eGameEntityArmor.cpp:135-137); was turret(75 75 75 35) body(75 75 70 30) body2(40 75 70 30) body3(75 75 70 30)
+	; 2026-12-11 owner: "1 move": breech box 0.9 x 0.6 x 0.6 m by the calibre norm of BREECH.md (152 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 18 12 12})
 	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.42 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, rear 0.9 m of the modelled gun mass (tube rear 1.47 m behind the trunnion), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -20.43 0.46 -0.36}}
+	; 2026-12-11 owner: "6 add them": rear turret MG barrel, new volume mgun (box in kv2.mdl), 6 = MG barrel figure (BALANCE barrel rule, as the wave 1 MG barrels) [I]. Was: none
+	{volume "mgun" {thickness 6}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 49}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 49 = 152mm_m10t mean wall 69.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
@@ -109,7 +115,8 @@
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
 	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
 	{armor {setting "track" {thickness 20}}}
-	("armor_engine"  t(30 75 30 30))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull (enclosed by the hull plates on every side, interior on the armour sheet), so the shell meets the hull plate first; the engine reads a realistic engine figure, not the hull figure again, 10 on tanks per ANSWERS.md A8 [I]. Was: ("armor_engine"  t(30 75 30 30))
+	("armor_engine"  t(10 10 10 10))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet area 0 so its own slots show (face 90, rest 75, inner rear 0.1); was t(110)
 	("armor_mantlet" t(0))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 75), so it is part of the gun
@@ -233,4 +240,7 @@
 	{tag "sgf_80 sgr_70"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 70 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, V-2K V-12 diesel [H] (Zaloga, KV-1 and 2 Heavy Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_100 robz_nxr_3 robz_ckv robz_pm_kv2 robz_prk_680 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet152_rus_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 198.44 kg (count 562.08, other 21), explodes over 29.77 kg = count 105.31 (bucket 100), 2.83 counts per kg (bucket 3); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 708.12 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

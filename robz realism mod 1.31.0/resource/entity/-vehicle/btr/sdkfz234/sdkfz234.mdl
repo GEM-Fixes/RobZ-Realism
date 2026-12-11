@@ -564,6 +564,27 @@
 	}
 }
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 5.83 x 2.16 x 2.47 m, now box 6.76 x 2.54 x 1.99 m: shorter than the model, narrower than the model, too tall
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0104 interior set as on the sister sdkfz234_1 (inbody, inbody1, inventory, inventory1); boxes sized inside the hull skin from the mesh (bodyinside.ply x -0.61..2.85 m), 0 of 294 sample points outside each; values come from armoredcar.ext (inbody 2 no bullet, inventory 2 explosive, inventory1 0.1) [I]. World m: inbody x -0.40..1.60 y -0.45..0.45 z 0.95..1.75; inbody1 (driver) x 1.60..2.20 z 0.95..1.50; inventory / inventory1 x -0.20..0.80 y -0.70..-0.50 / 0.50..0.70 z 1.20..1.60. Was: no interior volumes
+{Volume "inbody"
+	{Box 40.0 18.0 16.0}
+	{Bone "body"}
+	{Position 11.86	-0.04	4.16}
+}
+{Volume "inbody1"
+	{Box 12.0 16.0 11.0}
+	{Bone "body"}
+	{Position 37.86	-0.04	1.66}
+}
+{Volume "inventory"
+	{Box 20.0 4.0 8.0}
+	{Bone "body"}
+	{Position 5.86	11.96	5.16}
+}
+{Volume "inventory1"
+	{Box 20.0 4.0 8.0}
+	{Bone "body"}
+	{Position 5.86	-12.04	5.16}
+}
 {Volume "ram"
 	{Box 135.21 50.76 39.79}
 	{Bone "body"}

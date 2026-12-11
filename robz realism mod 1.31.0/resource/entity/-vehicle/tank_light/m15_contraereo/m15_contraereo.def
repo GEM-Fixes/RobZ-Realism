@@ -13,9 +13,23 @@
 
 	{component "sticky_body"}
 
+	; 2026-12-11 owner: "1 move": breech box 0.30 x 0.25 x 0.25 m by the calibre norm of BREECH.md (20 mm (quad mount; box centred between the four receivers)); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_medium" turret(0 25 25 6) body(30 25 25 6))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front area 0 so the turret own front slot reads (eGameEntityArmor.cpp:135); that slot is the open top of the AA turret (turret.vol, faces up); was turret(42 25 25 6)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.92 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box over the last 0.30 m of the gun behind the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -15 -0.155 0.13}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_scotti_x4 mean wall 14.8 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0980-W0983 barrels gun1-gun4: gun component, 10 = same 20mm_scotti_x4 wall as gun [I]; W0556 ring band 25 = hull side 25 = turret side 25 [I]. Was: none
+	("vol_gun_part" name(gun1))
+	("vol_gun_part" name(gun2))
+	("vol_gun_part" name(gun3))
+	("vol_gun_part" name(gun4))
+	{volume "gun1" {thickness 10}}
+	{volume "gun2" {thickness 10}}
+	{volume "gun3" {thickness 10}}
+	{volume "gun4" {thickness 10}}
+	("vol_body_plate_lower" name(ring) mm(25))
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own slot for the open top only (the other turret sides keep the class values)
 		{thickness 0.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open-topped AA turret, no roof plate; the turret.vol front slot is the top opening (normal up); was read 42 (area turret)
@@ -154,8 +168,9 @@
 	{volume "body1" {able {holed}} {tags "op_bay"}}
 	; sticky grenade box over the open turret: holed as well, so a thrown grenade passes into hole_tur instead of resting on its top
 	{volume "sticky" {able {holed}}}
-	{volume "Crew" {tags "op_in"}}
-	{volume "Inventory" {tags "op_in"}}
+	; 2026-12-11 owner: "9 rename": Crew, Inventory renamed to crew, inventory with the .mdl volumes. Was: "Crew", "Inventory"
+	{volume "crew" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
 	{Extension "m15_contraereo.mdl"}
 	{bone "turret"
 		{speed 0.004}
@@ -178,4 +193,7 @@
 	}
 	{tag "sgf_30 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_m15_contraereo robz_prk_22 robz_ckc_4 robz_cki_c_bullet20_ita_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 20.8 kg, events c4 d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

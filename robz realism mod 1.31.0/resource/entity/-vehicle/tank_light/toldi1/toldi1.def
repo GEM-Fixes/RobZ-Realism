@@ -25,10 +25,15 @@
 	{extender "enumerator"
 		{digit_folder "ger"}
 	}
+	; 2026-12-11 owner: "1 move": breech box 0.30 x 0.25 x 0.25 m by the calibre norm of BREECH.md (20 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_light" turret(13 13 13 8) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body sides 0, own plates read (eGameEntityArmor.cpp:135); turret front 13, [I] turret front; no Gates of Hell Toldi; Toldi I armour 7-13, so no plate is above 13 (Wikipedia 38M Toldi); was turret(20 13 13 8) body(20 13 13 8)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.65 m under the gun) to the breech: elevating bone mantlet, on the bore axis, box centre -0.15 m from the trunnion (box front face at the trunnion or the rear of the breech mesh), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "mantlet"} {Position -3 -0.24 -3.09}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
 	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_solothurn mean wall 14.8 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new coaxial MG barrel volume (in the .mdl), 6 = MG barrel 6 mm (ANSWERS.md A6) [E]. Was: none
 	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
 		{thickness 13	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, kept: no sure source (value read before); base
 			{front	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower hull front plate; no Gates of Hell Toldi; Toldi I armour 7-13, so no plate is above 13 (Wikipedia 38M Toldi); was read 20 (area body)
@@ -134,4 +139,7 @@
 ;("turret_speed_zenite")
 	{tag "sgf_13 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_toldi1 robz_prk_8 robz_cksa robz_ckc_4 robz_cki_c_bullet20_hun_zenite_ap robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 8.16 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

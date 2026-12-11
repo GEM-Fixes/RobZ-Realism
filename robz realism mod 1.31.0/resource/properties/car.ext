@@ -164,7 +164,9 @@ actor
 			;{thickness (* %b %k)}
 			; 2026-11-30 owner: "59.1 b": body and cargo bed (area body*) per-volume 1-20 -> 4 mm, sheet 1-2 mm on a frame [I];
 			; 4 stays above the pierce threshold 3 below. The area value wins over every body* volume value (eGameEntityArmor.cpp:135-137)
-			{thickness 4} ; body area
+			; 2026-12-11 owner: "4 guide" (wave 28 A4, car class values to the review guide: body / cab / bed / fuel 2, engine 1.5, wheels 0.5): body and cargo bed area 4 -> 2 mm (soft vehicle sheet on a frame, the Opel figure the soft trucks already carry per def, BALANCE owner 86.6); pierce threshold 3 and the calibre 12 gate kept as they are (open question in changes-coord.md). Not run in the game. Was: {thickness 4}
+			;{thickness 4} ; body area	; old line, kept as a comment
+			{thickness 2} ; body area
 			{threshold
 				{blast
 					{value 5}
@@ -190,7 +192,9 @@ actor
 			;{thickness (* 2.5 %b)}
 			; 2026-11-30 owner: "59.1 b": engine (area engine*) per-volume 3-15 -> 6 mm, stand-in for block, radiator and fittings [I];
 			; rifle fire passes only at short range and the engine stops by wear (durability 75 below), design 6.1
-			{thickness 6} ; engine area
+			; 2026-12-11 owner: "4 guide" (wave 28 A4, car class values to the review guide: body / cab / bed / fuel 2, engine 1.5, wheels 0.5): engine area 6 -> 1.5 mm (bonnet sheet; per-def Opel figure 1.5, owner 86.6); pierce threshold 3 kept. Not run in the game. Was: {thickness 6}
+			;{thickness 6} ; engine area	; old line, kept as a comment
+			{thickness 1.5} ; engine area
 			{threshold
 				{blast
 					{value 5}
@@ -212,7 +216,9 @@ actor
 		}
 		{setting "wheel"
 			; 2026-11-30 owner: "59.1 b": wheels (area wheel*) 5 -> 2 mm, tyre on a pressed steel disc [I]; wear breaks the wheel (repairable)
-			{thickness 2} ; wheel area
+			; 2026-12-11 owner: "4 guide" (wave 28 A4, car class values to the review guide: body / cab / bed / fuel 2, engine 1.5, wheels 0.5): wheel area 2 -> 0.5 mm (pneumatic tyre, BALANCE 0zzx and owner 86.1); motorcycles read moto.ext / moto.inc, not this area: unchanged. Not run in the game. Was: {thickness 2}
+			;{thickness 2} ; wheel area	; old line, kept as a comment
+			{thickness 0.5} ; wheel area
 			{threshold
 				{blast
 					{value 10}
@@ -234,7 +240,9 @@ actor
 		}
 		{setting "cabin"
 			; 2026-11-30 owner: "59.1 b": cabin (area cabin*) 5 -> 1.5 mm, cab sheet about 1 mm [I]; the bullet that passes can hit the crew
-			{thickness 1.5} ; cabin area
+			; 2026-12-11 owner: "4 guide" (wave 28 A4, car class values to the review guide: body / cab / bed / fuel 2, engine 1.5, wheels 0.5): cabin area 1.5 -> 2 mm (guide: cab 2). Not run in the game. Was: {thickness 1.5}
+			;{thickness 1.5} ; cabin area	; old line, kept as a comment
+			{thickness 2} ; cabin area
 			{threshold
 				{blast
 					{value 1}
@@ -269,7 +277,9 @@ actor
 				}
 			}
 			; 2026-12-03 owner: "106.4 yes all" (answers 107.4, areas for volumes no area catches): added "shiel2", the second gun shield of vanilla willysat.mdl (model spelling), read 0; was not in the list
-			{volumes "shield1*" "shield2*" "shield3*" "shiel2"} ; 2026-12-03 (owner: "yes", fix the spelling faults; armour split) pattern shiel2* -> shield2* (typo), was "shiel2*"
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh" (wave 1 request, batch 07): the willysat.mdl copy in the mod now names the volume shield2 (W0424), which shield2* catches; the vanilla spelling shiel2 is dead and leaves the list. Was the line below
+			;{volumes "shield1*" "shield2*" "shield3*" "shiel2"}	; old line, kept as a comment
+			{volumes "shield1*" "shield2*" "shield3*"} ; 2026-12-03 (owner: "yes", fix the spelling faults; armour split) pattern shiel2* -> shield2* (typo), was "shiel2*"
 		}
 		; 2026-12-03 owner: "106.4 yes all" (answers 107.4, areas for volumes no area catches): fuel tanks fuel* 2 mm, the Opel Blitz figure [G]
 		; (Gates of Hell properties/vehicle.ext:440-444 internals fuel 2, as cited in blitz3_6.def); thickness only, threshold and durability stay engine default

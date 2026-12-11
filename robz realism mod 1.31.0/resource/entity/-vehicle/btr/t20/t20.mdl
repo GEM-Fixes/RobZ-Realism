@@ -484,10 +484,11 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0142 inventory stuck out above the rear hull; lowered 0.26 m and 0.05 m thinner, fully inside the skin (measured, 0 of 180 sample points outside). Was: Box 28.0 6.0 6.0, Position -11.0 0.0 24.0
 {Volume "inventory"
-	{Box 28.0 6.0 6.0}
+	{Box 28.0 6.0 5.0}
 	{Bone "body"}
-	{Position -11.0	0.0	24.0}
+	{Position -11.0	0.0	18.8}
 }
 {Volume "ram"
 	{Polyhedron "ram.vol"}

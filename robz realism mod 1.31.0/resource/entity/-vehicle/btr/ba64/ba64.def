@@ -43,7 +43,7 @@
 		}
 	}
 	{volume "engine"
-		{thickness 10}
+		{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the hull volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not a hull figure. Was: {thickness 10}
 	}
 	; --- end Godny hitbox armor ---
 	;("vol_body_plate_lower" name(body) mm(9))	; 2026-12-03 (owner: "get all the entities done"): dead line, ba64.mdl (body1, body2 only) has no volume body; kept as a comment, was live
@@ -123,4 +123,7 @@
 	{volume "inturret" {tags "op_in"}}
 	("vol_body_hole_only" name(hole_tur))
 	{tag "robz_ckv robz_pm_ba64 robz_prk_0 robz_cksa"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

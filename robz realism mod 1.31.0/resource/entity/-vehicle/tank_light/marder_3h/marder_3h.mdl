@@ -639,6 +639,17 @@
 	{Position 4.0	0.0	-4.2}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 5.38 x 2.21 x 2.00 m
+; 2026-12-11 owner: "6 add them": ZB 53 barrel volume, cylinder fitted to the barrel mesh of bone mgun (r 1.2, length 14 units = 0.70 m), on the weapon bone [I]. Was: none
+{Volume "mgun"
+	{Cylinder 1.2 14}
+	{Bone "mgun"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		4.94	0	0.48
+	}
+}
 {Volume "ram"
 	{Box 107.53 44.12 40}
 	{Bone "body"}

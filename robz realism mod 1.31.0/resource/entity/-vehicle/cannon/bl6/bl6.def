@@ -55,6 +55,8 @@
 		{component "gun"}
 	}
 	; --- end Godny hitbox armor ---
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0183 new axle volume (shape in bl6.mdl): own 10, the carriage body figure, body part [I]. Was: no volume
+	{volume "axle" {thickness 10} {tags "body"} {component "body"}}
 	("wheel" args "wheelright")
 	("wheel" args "wheelleft")
 

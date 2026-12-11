@@ -510,10 +510,11 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0566 inturret stuck out of the turret sides and below it; cut inside the turret vol, world z 31.5-34.5 [M mesh]. Was: {Cylinder 14.0 5.0} {Position 0.0 0.0 -5.0}
 {Volume "inturret"
-	{Cylinder 14.0 5.0}
+	{Cylinder 13.0 3.0}
 	{Bone "turret"}
-	{Position 0.0	0.0	-5.0}
+	{Position 0.0	0.0	-4.0}
 }
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
 ;   hole volume hole_ring (otlight): turret ring opening down into the turret basket (hull roof body2, joint body1); world centre x 0.06 y 0, radius 0.66, z 0.45..1.7 m;

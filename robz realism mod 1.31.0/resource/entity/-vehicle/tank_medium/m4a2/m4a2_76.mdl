@@ -739,6 +739,13 @@
 		53.6817	13.594	-9.02312
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": turret ring band added (Q1 coordinator exception): the turret stands above the hull roof with an open
+; gap; cylinder on the turret axis, sized from the mesh gap, on the body bone; thickness 19.5 [G] Gates of Hell m4_75_early.ext armor1 (turret ring armor), rolled 1:1 [I]. Was: no volume
+{Volume "ring"
+	{Cylinder 19.6 1.2}
+	{Bone "body"}
+	{Position 4.0461	-0.0254	13.332}
+}
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}
@@ -840,6 +847,17 @@
 	}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.33 x 2.71 x 1.86 m
+; 2026-12-11 owner: "6 add them": hull MG barrel volume on the weapon bone, barrel radius 0.45, bone x 1.79 (ball mount face) to 7.81 (muzzle) (mgun.ply), from the mesh in the bone frame (E:/arsenal-tmp/wave28/FIX/14-w2/mgprof.js); on the traverse bone mgun2_turret (same origin and forward axis) because the turret AA bone is also named mgun2 and {Bone} takes the first [M]. Was: none
+{Volume "mgun2"
+	{Cylinder 0.45 6.02}
+	{Bone "mgun2_turret"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		4.8	0	0
+	}
+}
 {Volume "ram"
 	{Box 126.58 54.19 37.25}
 	{Bone "body"}

@@ -7,6 +7,12 @@
 ; ==============================================================================================================
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	; 2026-12-11 later the same day: the wheel macro lines below now name the model volumes wheelr1 wheelr2 wheell1
+	;   wheell2, each with its own part, so these two parts have no volume. Was:
+	;{component "wheell" {RepairTime 10} {tags "wheel"}}	; volume wheell1, wheell2
+	;{component "wheelr" {RepairTime 10} {tags "wheel"}}	; volume wheelr1, wheelr2
 	{props "vehicle" "cannon" "flak" "barrel1" "turret" "turret_rotator" "vision_cannon_medium" "muzzle_zenite"}
 	{Extension "k61_fix.mdl"}
 	{PatherID "cannon.large"}
@@ -36,10 +42,11 @@
 		{thickness 10}
 	}
 
-	("wheel" args "wheelright1")
-	("wheel" args "wheelright2")
-	("wheel" args "wheelleft1")
-	("wheel" args "wheelleft2")
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": dead wheel lines: the model k61_fix.mdl has volumes wheelr1, wheelr2, wheell1, wheell2 (not wheelright/wheelleft), as k61.def:41-44. Was: args wheelright1, wheelright2, wheelleft1, wheelleft2
+	("wheel" args "wheelr1")
+	("wheel" args "wheelr2")
+	("wheel" args "wheell1")
+	("wheel" args "wheell2")
 
 	("crew_2_human")
 	{boarder

@@ -1,5 +1,9 @@
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
 	{props "vehicle" "cannon" "cannon_small" "flak" "barrel1" "wheeled" "round_sandbag2" "vision_cannon_medium" "muzzle_zenite" "turret" "turret_rotator"}
 	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Scotti-Isotta Fraschini 20 mm, 225 kg [H1r], rules in robz_crash.inc
 	{placer	{place "gunner" {UseVision 0}}}
@@ -54,6 +58,10 @@
 	{mass 502}
 	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
 	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0169 turret raised 0.25 m on a pedestal with no volume: ring band cylinder on the body bone over the pedestal mesh
+	; (body.ply post r 0.12 m, world z 0.15 to 0.40 under the turret box), body component. 7 = thinner of body 10 and turret 7 [I]
+	; (no GoH ring figure used; Q1 coordinator rule); shape in 20mmScotti.mdl. Was: no volume (open gap)
+	{volume "ring" {thickness 7} {tags "body"} {component "body"}}
 	{Extension "20mmScotti.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w3.ebm") sx(0.2873) sy(0.3183) ox(-9.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.97 x 2.61 m [I] from the model, box 4.01 x 3.62 m, class l2w3, centre -0.46 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{extender "cannon"
@@ -80,4 +88,6 @@
 		{speed 0.0006}
 	}
 
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun_rot" {component "gun"} {tags "gun"}}
 }

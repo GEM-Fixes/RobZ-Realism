@@ -75,7 +75,11 @@
 {volume "turret_drive"	{thickness 0}}	; was 80, front 185, top 40, bottom 40; internal part, owner 2026-11-29: "0 for now store otherwise"
 ; --- end Godny hitbox armor ---
 ; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret side and body1 side and top args 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135); turret right = turret front roof 40 [G] tiger2h.ext:82, turret side 80 [G] :80, body1 lower side 80 [G] :44; was turret(185 80 80 40) body_mm(150 80 80 40)
+; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m by the calibre norm of BREECH.md (88 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+(define "robz_breech_box" {Box 10 7 7})
 ("armor_heavy_advanced" turret(185 0 80 40) body_mm(150 0 80 0) body2(150 80 0 40) body3(0 80 80 40)) ; 2026-12-03 (owner 105.1: "fix"): inner-face fix: area body2 rear 0 and area body3 front 0, so body2 rear and body3 front read their own 0.1 (inner faces, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); every outer face reads as before; was body2(150 80 80 40) body3(100 80 80 40)
+; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.28 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, 0.25 m to 0.75 m behind the trunnion (breech.js gave -5; there the box front showed through the turret front, as on the pz4h trial, so moved back 5 units), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+{volume "gun_breech" {Bone "gun_rot"} {Position -10 -0.23 -0.55}}
 ; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"); "Build the cast factor in but comment it": mantlet,
 ;   layered: mantlet 105.9 in front of turret 185 (owner 2026-11-29: "use layered plates");
 ;   cast: nominal 110 mm x 0.9626 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 110, capped at 1; owner 2026-11-29 "As recommended") = 105.9,
@@ -88,7 +92,8 @@
 ;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
 ; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 {volume "mantlet" {tags "-turret" "mantlet_gun"}}
-("armor_engine"  t(40 80 80 40))
+; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (armorview: no face seen from any of the six sides, the hull plates enclose it), so it reads a realistic engine figure, 10 on tanks [I] (ANSWERS A8; RULES / BALANCE give no interior engine figure). Was: t(40 80 80 40), front 40, sides and rear 80
+("armor_engine"  t(10))
 ("ger_2-5x_sight")
 ("ger_5x_sight")
 

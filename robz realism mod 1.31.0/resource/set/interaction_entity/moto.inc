@@ -77,7 +77,7 @@
 				}
 				{if tagged "sac_rinc"
 					{if rand 0.1 {components "engine" break}}
-					{if rand 0.1 {call "_burn"}}
+					("robz_ff_engine_rinc")	; 2026-12-10 owner (incendiary fire, worker I item 3, placed by worker H): petrol / diesel engine fire define of robz_fuelfire.inc. Was: {if rand 0.1 {call "_burn"}}
 				}
 				{if tagged "sac_hmg"
 					{if rand 0.3 {components "engine" break}}
@@ -85,7 +85,7 @@
 				}
 				{if tagged "sac_hinc"
 					{if rand 0.3 {components "engine" break}}
-					{if rand 0.2 {call "_burn"}}
+					("robz_ff_engine_hinc")	; 2026-12-10 owner (incendiary fire, worker I item 3, placed by worker H): petrol / diesel engine fire define of robz_fuelfire.inc. Was: {if rand 0.2 {call "_burn"}}
 				}
 				; ALERT robz_sa_moto_row_missed: no calibre class tag on a bullet pierce, so no row above ran
 				{if not tagged "sac_pis" {if not tagged "sac_rb" {if not tagged "sac_rap" {if not tagged "sac_rinc" {if not tagged "sac_hmg" {if not tagged "sac_hinc"
@@ -163,6 +163,11 @@
 			else min_energy 0.5
 			{impulse up 1 1 dir 1 1}
 		}
+	}
+	; 2026-12-10 owner: "at mine should destroy and tear the wheel if it has one" (worker H): the wheel an AT mine reaches first is torn off and
+	;   black, always (robz_mine.inc robz_mine_wheel_blast_moto). Was: no blast handler in block moto.
+	{on blast
+		("robz_mine_wheel_blast_moto")
 	}
 	{on break_armor
 		{component break}

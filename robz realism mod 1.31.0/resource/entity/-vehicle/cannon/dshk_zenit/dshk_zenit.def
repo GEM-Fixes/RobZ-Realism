@@ -44,8 +44,18 @@
 		}
 	}
 	{mass 250}
-	{armor {setting "stand" {thickness 7} {volumes "stan*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": tripod legs stan1 to stan3 7 mm, the old carriage figure; was 0 (no area, no own value)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0210 tripod legs stan1 to stan3 5, MG tripod leg rule BAL:4582. Was: {thickness 7} (old carriage figure)
+	{armor {setting "stand" {thickness 5} {volumes "stan*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": tripod legs stan1 to stan3 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "dshk_zenit.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": part turret (the traverse head) had no volume (pnv), so it could never be destroyed: text Box over the
+	;   turret.ply mesh (bone turret, x -3.79..2.28 y -2.28..3.19 z 0..4.72 units), component turret, thickness 5 [I] (MG mount steel). Was: no turret volume
+	{Volume "turret" {Box 6.07 5.47 4.72} {Bone "turret"} {Position -0.755 0.455 2.36}}
+	{volume "turret" {tags "turret"} {component "turret"} {thickness 5}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun (pnv: part gun had no volume), text Cylinder r 0.8 length 26 along bone gun +x,
+	;   measured from the barrel.ply mesh of bone barrel: muzzle x 35.8 back to x 9.8 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 11 = the DShK barrel figure of dshk_stank. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.8 26} {Bone "gun"} {Matrix34 0 1 0 0 0 1 1 0 0 22.8018 -0.0119 -0.0771}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 11}}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2516) sy(0.2571) ox(2.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.26 x 2.19 m [I] from the model, box 3.24 x 3.17 m, class l2w2, centre 0.11 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{bone "basis"
 	}

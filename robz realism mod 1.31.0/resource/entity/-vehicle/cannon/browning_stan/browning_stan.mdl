@@ -146,16 +146,17 @@
 		-1.0	0.0	3.0
 	}
 }
-{Volume "shield"
-	{Box 1.32092 14.0943 10.7558}
-	{Bone "shield"}
-	{Matrix34
-		0	0.130078	0.991504
-		1	0	0
-		0	0.991504	-0.130078
-		-0.0168047	6.20842	1.67185
-	}
-}
+; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A7 "7 recommended": shield volume commented out, M1919A4 and Vickers tripods had no shield [I]; the shield mesh still draws. Was: the block below
+;{Volume "shield"
+;	{Box 1.32092 14.0943 10.7558}
+;	{Bone "shield"}
+;	{Matrix34
+;		0	0.130078	0.991504
+;		1	0	0
+;		0	0.991504	-0.130078
+;		-0.0168047	6.20842	1.67185
+;	}
+;}
 {Volume "touch"
 	{Box 21.6143 12.7125 27.7206}
 	{Bone "stan"}

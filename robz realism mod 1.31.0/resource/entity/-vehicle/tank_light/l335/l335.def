@@ -8,8 +8,22 @@
 	{patherId "tank.light"}
 
 	("armor_light" turret(15) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): body area 0 so the own plates below are read (eGameEntityArmor.cpp:135); the .vol slots are rotated (front = roof); was body(13 10 10 6)
+	; 2026-12-11 owner: "1 move": L3/33: two 8 mm machine guns, no main gun, so no breech box to hit: skip form robz_breech_none (BREECH.md step 6) [I]. Was: 0.5 m gun_breech box at the model origin (hit and blast)
+	("robz_breech_none")
+	; 2026-12-11 owner: "1 move": BREECH.md step 7 place form: the new_components boxes internal_components, turret_drive, vertical_drive (and transmission) sat at the model origin, 1 m up (z 0.75-1.25 m), above the L3 superstructure front roof 0.98 m (W0545 / W0549); moved inside the hull: the three to x -0.5 m, z 0.6 m (crew compartment, under body2), transmission to x 0, z 0.55 m (front drive), centres in model units on their own bones (frame = model frame) [I]. Was: Position 0 0 20
+	{volume "internal_components" {Position -10 0 12}}
+	{volume "turret_drive" {Position -10 0 12}}
+	{volume "vertical_drive" {Position -10 0 12}}
+	{volume "transmission" {Position 0 0 11}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
-	{volume "gun" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 15/15/15/15/15/15 (reading unchanged)
+	;{volume "gun" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 15/15/15/15/15/15 (reading unchanged)
+	; 2026-12-11 owner: "do as you think for these": gun = 8 mm Fiat MG barrel, 15 -> 6 by the MG barrel rule (BALANCE barrel rule, MG 6; changes-10-w2.md
+	;   question 5) [E]. Was: {volume "gun" {thickness 15}}
+	{volume "gun" {thickness 6}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": second machine gun barrel volume gun1 (W0544, new in l335.mdl): part gun, tag gun, 15 as the existing gun line (kept, the gun area is 0 so own lines are read) [I]. Was: no volume
+	;{volume "gun1" {tags "gun"} {component "gun"} {thickness 15}}
+	; 2026-12-11 owner: "do as you think for these": gun1 = second 8 mm Fiat MG barrel, 15 -> 6 by the MG barrel rule (as gun above) [E]. Was: thickness 15
+	{volume "gun1" {tags "gun"} {component "gun"} {thickness 6}}
 	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	{volume "gun_rot1" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot1 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
 	("armor_engine"  t(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): engine area 0, own plates below; was t(5 10 10 6)
@@ -150,4 +164,18 @@
 	}
 	{tag "sgf_13 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_l335 robz_prk_0 robz_cksa robz_ckg_4 robz_cki_g_oto_mod35 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events g4 d1 + small arms, box 2.18 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot1 joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun_rot1" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body1 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	{volume "body1" {component "body"} {tags "body"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body2 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	{volume "body2" {component "body"} {tags "body"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body3 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	{volume "body3" {component "body"} {tags "body"}}
+	; 2026-12-10 (owner: "mantlet should be its own component"): volume mantlet1 joins the new part mantlet like the main mantlet volume.
+	;   Was: no {component} line, its first tag mantlet1 named no part, so hits on it fed no part
+	{volume "mantlet1" {component "mantlet"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

@@ -561,6 +561,17 @@
 	}
 }
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 4.91 x 2.14 x 1.74 m, now box 5.99 x 2.34 x 1.78 m: shorter than the model
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0076 gun = new barrel cylinder on bone gun for the 8 cm sGrW 34 tube (gun.ply measured along the muzzle line to foresight1: 23.3 units = 1.17 m long, radius 1.1 units); the model had no gun volume. Was: no volume gun
+{Volume "gun"
+	{Cylinder 1.1 23.3}
+	{Bone "gun"}
+	{Matrix34
+		0	1	0
+		-0.85543	0	0.51791
+		0.51791	0	0.85543
+		4.17958	0.02896	7.68076
+	}
+}
 {Volume "ram"
 	{Box 119.76 46.77 35.68}
 	{Bone "body"}

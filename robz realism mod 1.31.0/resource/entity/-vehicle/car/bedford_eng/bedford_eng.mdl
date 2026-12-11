@@ -418,10 +418,11 @@
 	{Bone "bodyback"}
 	{Position -22.8371	0	15.2252}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inventory centred and narrowed inside the bed sides (world y -0.97..0.97 like the other side); it stuck out to y 1.07 past bodyback 1.04 and formed that bed side, rule 1 interior inside the skin, [M]. Was: {Box 67.7672 40.9477 11.0511} {Position -22.5888 -1.00901 3.53157}
 {Volume "inventory"
-	{Box 67.7672 40.9477 11.0511}
+	{Box 67.7672 38.8 11.0511}
 	{Bone "bodyback"}
-	{Position -22.5888	-1.00901	3.53157}
+	{Position -22.5888	0	3.53157}
 }
 {Volume "wheelleft1"
 	{Cylinder 9.35594 4.83242}

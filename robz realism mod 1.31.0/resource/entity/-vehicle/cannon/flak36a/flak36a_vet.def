@@ -1,6 +1,9 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{Extension "Flak36a.mdl"}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0217 new outrigger arm volumes standl and standr (shape in flak36a.mdl): 7, the old carriage trail and leg figure (RULES A12, BAL:4580), body part [I]. Was: no volume
+	{volume "standl" {thickness 7} {tags "body"} {component "body"}}
+	{volume "standr" {thickness 7} {tags "body"} {component "body"}}
 	(include "/properties/selection/robz_selbox_cannon.inc" tex("robz_selbox_l3w3.ebm") sx(0.5262) sy(0.527))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.41 x 5.40 m [I] from the model, box 6.64 x 6.63 m, class l3w3; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{props "vehicle" "cannon" "wheeled" "vision_cannon_high_vet" "muzzle_large" "gun_mode_change"}
 	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 8.8 cm Flak 36, 7407 kg [H1], rules in robz_crash.inc

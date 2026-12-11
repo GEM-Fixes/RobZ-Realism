@@ -17,7 +17,13 @@
 		{component "body"}
 	}
 
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (76.2 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_heavy" turret(165 112 90 30) body(118 51 51 30))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin to the breech: elevating bone gun_rot, on the bore axis, 3 units behind the trunnion so the box stays inside the turret, measured with breech.js (FIX\coord), recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -8 -1.17 0}}
+	; 2026-12-11 owner: "6 add them": new barrel volume mgun1 (model) on the coaxial MG (place mgun1, browning_m19), W1278: visible barrel mesh with no volume; 6 = MG barrel figure of ANSWERS A6 (as the wave 1 MG barrels, Maxim 6 BALANCE.md:4524); no MG component in the def, so a hit stops on it and damages no part [I]. Was: no volume
+	{volume "mgun1" {thickness 6}}
 	("armor_engine"  t(80 51 32 26))
 	("armor_mantlet" t(200))
 	("shield" args 10)
@@ -157,4 +163,7 @@
 		{terminator}
 	}
 	{tag "robz_nxt_47 robz_nxr_15 robz_ckv robz_pm_centurion robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 12.96 kg (count 184.85, other 21), explodes over 2 kg = count 49.53 (bucket 47), 14.26 counts per kg (bucket 15); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 184.5 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

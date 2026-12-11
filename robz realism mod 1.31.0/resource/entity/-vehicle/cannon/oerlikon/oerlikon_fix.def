@@ -7,6 +7,13 @@
 ; ==============================================================================================================
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "shield" {RepairTime 20}}	; volume shield
+	{component "standl1_" {RepairTime 20}}	; volume standl1_1
+	{component "standl2_" {RepairTime 20}}	; volume standl2_1
+	{component "standr1_" {RepairTime 20}}	; volume standr1_1
+	{component "standr2_" {RepairTime 20}}	; volume standr2_1
 	{props "vehicle" "cannon" "cannon_small" "flak" "barrel1" "vision_cannon_low"}
 	{collider "cannon_small"}
 	
@@ -165,5 +172,13 @@
 			{durability {blast {value 15}}}
 			{volumes "body*"}
 		}
+		; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun area 0 so the barrel reads its own figure as on oerlikon.def:68-73 (gun_rot cradles keep their own 7). Was: gun area 7 from cannon_armor.ext:30 on every gun* volume
+		{setting "gun"
+			{thickness 0}
+			{volumes "gun*"}
+		}
 	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": barrel gun and gun1 10 = 20mm_oerlikon mean wall 14.8 (small scale, measured) x 0.7, rule A14, as oerlikon.def:95-96. Was: 7 by the gun area
+	{volume "gun" {thickness 10}}
+	{volume "gun1" {thickness 10}}
 }

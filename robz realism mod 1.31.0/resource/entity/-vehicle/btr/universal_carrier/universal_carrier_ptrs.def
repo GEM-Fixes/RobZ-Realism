@@ -73,8 +73,9 @@
 		{able clear {hole}}
 		{component "body"}
 	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0144 inventory is inside the hull now: 0.2 by rule 4. Was: thickness 3
 	{volume "inventory"
-		{thickness 3
+		{thickness 0.2
 			{bottom	0.1}
 		}
 	}
@@ -90,6 +91,13 @@
 	;("vol_body_plate_component_first" name(body12) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body12; kept as a comment, was live
 
 	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(12 8 8 8))
+	; 2026-12-11 owner: "1 move": no main gun (Bren MG and PTRS rifle only), so no breech box to hit: ("robz_breech_none") per BREECH.md step 6 makes
+	;   gun_breech no target with no ables (no hit, no blast) [I]. Was: gun_breech 0.5 m box at the model origin, read 25
+	;   (area gun, tank_unarmed.ext)
+	("robz_breech_none")
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number":
+	;   the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: engine area 25 (tank_unarmed.ext armor_tank, W0146)
+	("armor_engine"  t(5 5 5 5))
 
 
 	{boarder
@@ -189,4 +197,7 @@
 	{volume "inbody1" {tags "op_in"}}
 	{placer {place "gunner2" {linkbone "seat03"}}}
 	{tag "robz_ckv robz_pm_universal_carrier_ptrs robz_prk_0 robz_cksa robz_ckd_2 robz_ckk_4 robz_ckq_mid"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d2 + small arms, box 4 kg, mass mid. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

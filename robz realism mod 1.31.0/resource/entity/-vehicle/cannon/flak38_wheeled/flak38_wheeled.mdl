@@ -316,24 +316,28 @@
 		-2.59617	0.12069	0.0360889
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0222 shield names crossed: volume shield_left sat over the right shield mesh and shield_right over the left one
+; (mesh measure, world y). Names and bones swapped, each shape kept where it is (matrix re-based on its new bone), RULES rule 12.
+; Was: shield_left = shield_left.vol on bone shield_left, matrix 0.997139 0.0755952 0 / 0 0 -1 / -0.0755952 0.997139 0 / -1.04473 -7.76202 -9.56907;
+; shield_right = shield_right.vol on bone shield_right, matrix 0.996195 -0.0871566 0 / 0 0 -1 / 0.0871566 0.996195 0 / 0.678507 -9.48332 8.50832
 {Volume "shield_left"
-	{Polyhedron "shield_left.vol"}
+	{Polyhedron "shield_right.vol"}
 	{Bone "shield_left"}
 	{Matrix34
-		0.997139	0.0755952	0
-		0	0	-1
-		-0.0755952	0.997139	0
-		-1.04473	-7.76202	-9.56907
+		0.9848	-0.1736	0.0000
+		0.0000	0.0000	-1.0000
+		0.1736	0.9848	0.0000
+		-0.1689	-9.4904	4.0822
 	}
 }
 {Volume "shield_right"
-	{Polyhedron "shield_right.vol"}
+	{Polyhedron "shield_left.vol"}
 	{Bone "shield_right"}
 	{Matrix34
-		0.996195	-0.0871566	0
-		0	0	-1
-		0.0871566	0.996195	0
-		0.678507	-9.48332	8.50832
+		0.9868	0.1622	0.0000
+		0.0000	0.0000	-1.0000
+		-0.1622	0.9868	0.0000
+		-0.3447	-7.8378	-5.1429
 	}
 }
 {Volume "turret"

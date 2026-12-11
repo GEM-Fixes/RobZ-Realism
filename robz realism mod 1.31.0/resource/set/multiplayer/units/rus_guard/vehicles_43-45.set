@@ -103,7 +103,7 @@
 ;   Button Hero
 
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 71.36}}
-("squad_4" side(rus_guard) name(guards_recon_squad_hero) member1(guard_recon_sl:1) member2(guard_recon_smg2:1) member3(guard_recon_smg:3) member4(guard_recon_rifle:1) charge(60) tags(all hero 43 44 45) group(h1) button(hero) level(1) cost(1) fore(-0.5))
+("squad_4" side(rus_guard) name(guards_recon_squad_hero) member1(guard_recon_sl:1) member2(guard_recon_smg2:1) member3(guard_recon_smg:3) member4(guard_recon_rifle:1) charge(60) tags(all hero 44 45) group(h1) button(hero) level(1) cost(1) fore(-0.5))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("squad_4" side(rus_guard) name(guards_recon_squad_hero) member1(guard_recon_sl:1) member2(guard_recon_smg2:1) member3(guard_recon_smg:3) member4(guard_recon_rifle:1) charge(60) tags(all hero 43 44 45) group(h1) button(hero) level(1) cost(1) fore(-0.5))
 
 ("unit_vehicle_members_sided" side(rus_guard) name(lend_lease_apc_hero) vehicle1(universal_carrier_ptrs) member1(vehicle_supporter:2) member2(tankman:0) charge(60) tags(all hero 44 45) group(h3) button(hero) level(1) cost(1.0) fore(-0.5))
 
@@ -128,4 +128,4 @@
 ("unit_vehicle_members_sided" side(rus_guard) name(bm_31_12_heavy_rocket_artillery_hero) vehicle1(np_bm31) member1(vehicle_supporter:2) member2(vehicle_supporter:0) charge(900) tags(all hero artillery rocket 44 45) group(h7) button(hero) level(1) cost(13.0) fore(-0.5))
 
 ("unit_vehicle_members_sided" side(rus_guard) name(elite_is_2_hero) vehicle1(is2_elite) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(all hero 45 sheavy) group(h12) button(hero) level(1) cost(20.0) fore(-0.44)) ;2160sec	; 1945 only, BR-471B; 1944 card is elite_is_2_hero_44 (rounds audit X10) 2026-11-29
-("unit_vehicle_members_sided" side(rus_guard) name(elite_is_2_hero_44) vehicle1(is2_elite_44) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(hero 44 sheavy) group(h12) button(hero) level(1) cost(19.0) fore(-0.44)) ;2160sec	; 1944 card: BR-471 in place of BR-471B, cost 20.0 -> 19.0 (rounds audit X10, owner) 2026-11-29
+; 2026-12-11 owner: "Take out the split cards with the lesser shells for now": 1944 half of the year split, taken out. Was: ("unit_vehicle_members_sided" side(rus_guard) name(elite_is_2_hero_44) vehicle1(is2_elite_44) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(hero 44 sheavy) group(h12) button(hero) level(1) cost(19.0) fore(-0.44)) ;2160sec	; 1944 card: BR-471 in place of BR-471B, cost 20.0 -> 19.0 (rounds audit X10, owner) 2026-11-29

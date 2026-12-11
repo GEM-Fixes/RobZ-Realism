@@ -82,22 +82,22 @@
 	}
 	{Volume "barrel1"
 	; earlier: 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel1 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
-		{thickness 54}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel1 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 5/5/5/5/5/5
+		{thickness 5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": barrel1 is an external fuel drum on the body bone (gun scan: 1.40 m beside the gun, on body), not a gun barrel; the 12-03 barrel pass took it for one by its name. Back to the fuel tank figure, IS-2 outer fuel tanks 5 (wave 21, BALANCE.md:4618), [G] Gates of Hell is2_43.ext:9-12 / is1_43.ext:9-12 shield detail5-8 5. Was: {thickness 54} (barrel wall 122mm_d25)
 		{component "shield"}
 	}
 	{Volume "barrel2"
 	; earlier: 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel2 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
-		{thickness 54}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel2 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 5/5/5/5/5/5
+		{thickness 5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": barrel2 is an external fuel drum on the body bone (gun scan: 1.40 m beside the gun, on body), not a gun barrel; the 12-03 barrel pass took it for one by its name. Back to the fuel tank figure, IS-2 outer fuel tanks 5 (wave 21, BALANCE.md:4618), [G] Gates of Hell is2_43.ext:9-12 / is1_43.ext:9-12 shield detail5-8 5. Was: {thickness 54} (barrel wall 122mm_d25)
 		{component "shield"}
 	}
 	{Volume "barrel3"
 	; earlier: 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel3 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
-		{thickness 54}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel3 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 5/5/5/5/5/5
+		{thickness 5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": barrel3 is an external fuel drum on the body bone (gun scan: 1.40 m beside the gun, on body), not a gun barrel; the 12-03 barrel pass took it for one by its name. Back to the fuel tank figure, IS-2 outer fuel tanks 5 (wave 21, BALANCE.md:4618), [G] Gates of Hell is2_43.ext:9-12 / is1_43.ext:9-12 shield detail5-8 5. Was: {thickness 54} (barrel wall 122mm_d25)
 		{component "shield"}
 	}
 	{Volume "barrel4"
 	; earlier: 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel4 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
-		{thickness 54}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel4 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 5/5/5/5/5/5
+		{thickness 5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": barrel4 is an external fuel drum on the body bone (gun scan: 1.40 m beside the gun, on body), not a gun barrel; the 12-03 barrel pass took it for one by its name. Back to the fuel tank figure, IS-2 outer fuel tanks 5 (wave 21, BALANCE.md:4618), [G] Gates of Hell is2_43.ext:9-12 / is1_43.ext:9-12 shield detail5-8 5. Was: {thickness 54} (barrel wall 122mm_d25)
 		{component "shield"}
 	}
 	{Volume "tools_box1"
@@ -138,11 +138,20 @@
 	;   all. Own values above, from Gates of Hell is2_43.ext:26-69 (= is1_43.ext, the same hull and turret); was
 	;   turret(100 90 90 30) body_mm(120 90 60 30) body2(60 90 60 30) body3(100 90 60 30): the driver plate read 60 and the
 	;   upper glacis 90
+	; 2026-12-11 owner: "1 move": breech box 0.7 x 0.5 x 0.5 m by the calibre norm of BREECH.md (122 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 14 10 10})
 	("armor_heavy_advanced" turret(0 0 0 0) body_mm(0 0 60 0) body2(0 0 0 0) body3(0 0 60 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin to the breech: elevating bone gun_rot, on the bore axis, front face at the trunnion, measured with breech.js (FIX\coord), recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -7 -0.33 0}}
+	; 2026-12-11 owner: "6 add them": new barrel volume back_mgun (model) on the turret rear MG (place mgun1, dt): visible barrel mesh with no volume; 6 = MG barrel figure of ANSWERS A6 (as the wave 1 MG barrels, Maxim 6 BALANCE.md:4524); no MG component in the def, so a hit stops on it and damages no part [I]. Was: no volume
+	{volume "back_mgun" {thickness 6}}
+	; 2026-12-11 owner: "2 approve": new turret ring band "ring" (model): the turret floor (1.58 m) sits 2 cm above the hull roof (1.56 m), an open slit all round (seen by the first worker, changes-08.md). No GoH ring figure (is2_43.ext has none); the thinner of hull upper side (body3 side 90) and turret side (94.7) = 90 [I]. Was: no volume
+	{volume "ring" {tags "body"} {component "body"} {thickness 90}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 54}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
-	("armor_engine"  t(20 20 20 30))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed by the hull volumes (interior on every view of the before sheet), so it gets an engine figure, 10 = the tank figure of ANSWERS A8 (no interior engine figure in RULES / BALANCE) [I]. Was: ("armor_engine" t(20 20 20 30))
+	("armor_engine"  t(10 10 10 10))
 	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): mantlet, Gates of Hell turret3 base 100
 	;   (is2_43.ext:75-80; its face 110 is not used under the layered rule, not cast); the turret front (94.7, cast 100) sits behind it
 	;   (ray check E:/arsenal-tmp/wave11/splits/is/behind.txt: plate behind on 49 of 49 rays), so the base figure is entered:
@@ -153,7 +162,11 @@
 	;   spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun branch
 	;   only (damage_process_pierce); "-turret" drops the turret tag set by armor_mantlet; was: counted as turret
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
-	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new volume "cupola", a box on the turret bone added to the model (side 0.886 x ring diameter, as is2.mdl);
+	;   a cupola hit counts as a turret hit; no area, own slots. [G] Gates of Hell is1_43.ext cupola 90, top 30, CastSteel 0.8063
+	;   (same as is2_43.ext:81-87): cast: nominal 90 mm x 0.9306 = 83.8; top cast: nominal 30 mm x 0.8346 = 25.0 (formula BALANCE.md:9256). Was: no volume
+	{volume "cupola" {tags "turret"} {component "turret"} {thickness 83.8 {top 25.0}}}
 	("rus_4x_sight")
 
 	{extender "enumerator"}
@@ -294,4 +307,7 @@
 	{tag "sgf_90 sgr_60"}	; SAFETYGEN: hidden wear pool rungs, front 90 mm, rear 60 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, V-2IS V-12 diesel [H] (Zaloga, IS-2 Heavy Tank 1944-73, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_68 robz_nxr_5 robz_ckv robz_pm_is122 robz_prk_270 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet122_rusl_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 66.29 kg (count 342.36, other 21), explodes over 9.94 kg = count 72.35 (bucket 68), 5.16 counts per kg (bucket 5); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 274.59 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

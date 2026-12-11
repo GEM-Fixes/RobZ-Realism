@@ -40,7 +40,11 @@
 ; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): macro values front / sides / rear per body area from jagdpanzer4_l48_early.ext:31-62;
 ;   top 0 everywhere so the own top and bottom above are read; body4 rear 0 (inner wall, own 0.1); body5 only front (own 75).
 ;   was body_mm(60 40 20 22) body2(60 30 20 22) body3(60 30 20 22) body4(60 30 20 22) body5(60 30 20 22)
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm Pak 39); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 ("armor_jagdpanzer" body_mm(60 40 30 0) body2(60 30 30 0) body3(60 30 30 0) body4(50 30 0 0) body5(75 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.42 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 0.72 -0.08}}
 ; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): gun mantlet,
 ;   cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0,
 ;   jagdpanzer4_l48_early.ext mantlet 75 CastSteel; the gun housing (body5) and the casemate front sit behind it and are not added in; was 80

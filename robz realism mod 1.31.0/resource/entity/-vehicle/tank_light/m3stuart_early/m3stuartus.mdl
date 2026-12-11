@@ -552,6 +552,12 @@
         -11.4996 1.6382 1.6098
     }
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0563 missing mantlet: gun mount box on gun_rot, size from the mantlet mesh, place as GoH stuart turret4 [G]. Was: none
+{Volume "mantlet"
+    {Box 3.3 8.9 10.9}
+    {Bone "gun_rot"}
+    {Position 1.35 0.05 0.05}
+}
 {Volume "inventory"
     {Box 21.4631 23.2798 17.3892}
     {Bone "body"}
@@ -584,7 +590,8 @@
         -8.0333 -19.2523 -12.0024
     }
 }
-{Volume "Turret"
+; 2026-12-11 owner: "9 rename": volume Turret renamed to the standard lower-case name (scripts test the exact name). Was: Turret
+{Volume "turret"
     {Polyhedron "Turret.vol"}
     {Bone "Turret"}
     {Matrix34

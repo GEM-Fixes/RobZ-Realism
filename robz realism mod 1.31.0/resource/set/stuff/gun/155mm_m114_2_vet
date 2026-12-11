@@ -1,4 +1,5 @@
 {from "155mm_m114_2"		; m114 direct fire
+	{tag "gc_he150"}	; 2026-12-10 (owner: "very large hits 149+ with direct hits should be more consistent and cause more damage"): HE gun class 149-170 mm for blast scripts (a blast reads the gun tags). Was: no class tag
 	("range_grazing_howitzer")
 	{RelaxationTime 0.0001}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix E-155mm_m114_2_vet: as the 14 other direct-fire howitzers; was RelaxationTime 1 (range_grazing_howitzer)
 	("caliber_maximum")

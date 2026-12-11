@@ -719,6 +719,17 @@
 		}
 	}
 }
+; 2026-12-11 owner: "6 add them": hull MG ball and barrel: barrel volume fitted to the mesh mgun.ply x 1.6..9.78 (the part ahead of the hull face), r 1.2 of the 2.0 ball sleeve (bone frame, FIX\08-w2\tubefit.js) [I]. Was: no volume
+{Volume "mgun"
+	{Cylinder 1.2 8.18}
+	{Bone "mgun"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		5.69	0	0
+	}
+}
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
@@ -829,22 +840,30 @@
 		4.41093	6.62868	-3.08659
 	}
 }
-{Volume "strutl1"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": volume renamed strutl1 -> strutr1: it sits on the right (-y) side (sheet bbox), its old name said the other side.
+;   The .vol file name is not the volume name and stays. Def blocks of both names hold the same figures. Was: {Volume "strutl1"
+{Volume "strutr1"
 	{Polyhedron "strutl1.vol"}
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-{Volume "strutl2"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": volume renamed strutl2 -> strutr2: it sits on the right (-y) side (sheet bbox), its old name said the other side.
+;   The .vol file name is not the volume name and stays. Def blocks of both names hold the same figures. Was: {Volume "strutl2"
+{Volume "strutr2"
 	{Polyhedron "strutl2.vol"}
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-{Volume "strutr1"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": volume renamed strutr1 -> strutl1: it sits on the left (+y) side (sheet bbox), its old name said the other side.
+;   The .vol file name is not the volume name and stays. Def blocks of both names hold the same figures. Was: {Volume "strutr1"
+{Volume "strutl1"
 	{Polyhedron "strutr1.vol"}
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-{Volume "strutr2"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": volume renamed strutr2 -> strutl2: it sits on the left (+y) side (sheet bbox), its old name said the other side.
+;   The .vol file name is not the volume name and stays. Def blocks of both names hold the same figures. Was: {Volume "strutr2"
+{Volume "strutl2"
 	{Polyhedron "strutr2.vol"}
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}

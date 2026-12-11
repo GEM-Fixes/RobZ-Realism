@@ -102,7 +102,8 @@
 	(mod "game:escort"
 		{props "escort_truck"}
 	)
-	("vol_body_part" name(Body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
+	; 2026-12-11 owner: "9 rename": volume name Body -> body, the lower-case name of the model volume, so this def block names it the standard way [I: reading unchanged where names match without case; where the engine matches case-sensitively the block was dead and now gives the body volume its tag body / component body]. Was: Body
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
 	{extender "inventory"
 		{box
 			{clear}
@@ -120,4 +121,7 @@
 	("truck_ammo_rus_inf")
 	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: ammunition truck truck_ammo_rus_inf)
 	{tag "robz_ckv robz_pm_zis5inf robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (tag pass robz_he_stock, unchanged); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg only (tag pass). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

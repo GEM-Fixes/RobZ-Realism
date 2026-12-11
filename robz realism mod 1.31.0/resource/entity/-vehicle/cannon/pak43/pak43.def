@@ -1,6 +1,11 @@
 (include "/properties/robz/volumes.inc")
 {entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "shield" {RepairTime 20}}	; volume shield1, shield
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_large_sides"}
 	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 8.8 cm Pak 43, 3700 kg [H1r], rules in robz_crash.inc
 	{PatherId "cannon.large"}
@@ -8,7 +13,10 @@
 
 	("armor_heavy")
 	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [G] 88mm_pak4341.def:19 barrel (Pak 43/41, the split-trail version of the same gun), was 7
-	{armor {setting "gun" {thickness 39}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 88mm_pak43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30; gun2 39 = 88mm_pak43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun2 is the cradle under the barrel (box on bone gun_rot filled by cradle mesh along its length), so the gun area goes to 0 and each part reads its own: barrel gun 39 (rule A14, 88mm_pak43 mean wall 55.5 x 0.7), cradle gun2 7 (rule A12, owner 93.2 / 119.2). Was: {armor {setting "gun" {thickness 39}}} on gun and gun2
+	{volume "gun" {thickness 39}}
+	{volume "gun2" {thickness 7}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 88mm_pak43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30; gun2 39 = 88mm_pak43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] vehicle.ext:546 pneumatic wheel, was 14
 
 	; --- Godny hitbox armor (ported from GodnyMod: pak43.def) ---

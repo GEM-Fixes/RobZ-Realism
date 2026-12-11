@@ -471,14 +471,15 @@
 		16.0934	11.2344	0.0646753
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0527 inventory stuck 0.2 out of the right hull side (body5, world y 15.4) under the superstructure; narrowed 0.75 toward the centre, world y 7.5-14.9; height in the open bay left (W0528 question) [M mesh]. Was: {Box 27.4453 8.14042 15.816}, translation y -10.2312
 {Volume "inventory"
-	{Box 27.4453 8.14042 15.816}
+	{Box 27.4453 7.4 15.816}
 	{Bone "body"}
 	{Matrix34
 		0.999964	0.00850477	0
 		-0.00850477	0.999964	0
 		0	0	1
-		-16.9374	-10.2312	-13.9773
+		-16.9374	-9.7	-13.9773
 	}
 }
 {Volume "trackleft"

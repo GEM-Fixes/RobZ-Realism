@@ -17,11 +17,14 @@
 	("crew_human" place(commander2)		bone(commander2)		door(emit3) animation(gunner))
 	("crew_human" place(gunner)			bone(gunner)		door(emit4) animation(gunner))
 
-	{Volume "Gun_rot"
+	; 2026-12-11 owner: "9 rename" and "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": block renamed Gun_rot -> gun_rot, the name of the model volume (k18.mdl:153); the engine matches names exactly [I], so
+	;   the capital block did not reach the model volume. Was: {Volume "Gun_rot"
+	{Volume "gun_rot"
 		{thickness 7}	; 2026-12-05 owner: "fix them" (job softwrecks): cradle 7 as on every gun (119.2), was 0 (model own 0 under the area gun 0)
 		{able {obstacle 0}}
 	}
-	{Volume "Gun"
+	; 2026-12-11 owner: "9 rename" and "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": block renamed Gun -> gun, the name of the model volume (k18.mdl:163). Was: {Volume "Gun"
+	{Volume "gun"
 		{thickness 59}	; 2026-12-05 owner: "fix them" (job softwrecks): barrel 59 [E] = 170mm_kanone_18 mean wall 83.6 (mv scale, measured) x 0.7, as on 17cm_kanone.def, barrel rule (owner: Gun barrel thicknesses should be sourced or approximated; 119.1 measured mean wall x 0.7); was 3 (model own figure under the area gun 0)
 		{able {obstacle 0}}
 	}
@@ -79,4 +82,12 @@
 	{tag "robz_he_load"}
 	{tag "robz_nxt_10 robz_nxr_3"}
 	{tag "robz_nxt_never"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 21.99 kg, mortar: never explodes, quiet wreck (owner, standing: "small guns and mortars neither explode nor burn out"); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume Gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	; 2026-12-11 owner: "9 rename" and "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": renamed Gun_rot -> gun_rot as the model volume. Was: {volume "Gun_rot" {component "gun"} {tags "gun"}}
+	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": the stand box (k18.mdl stand, firing platform deck of body.ply) joins part body, so the platform is the body part and a hit
+	;   on it can turn body red or black; the model has no other piece on bone body. Name kept (stand area 7). [I] Was: stand had no part, part body no volume
+	{volume "stand" {component "body"} {tags "body"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret1 joins part turret and gets the tag turret; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag turret
+	{volume "turret1" {component "turret"} {tags "turret"}}
 }

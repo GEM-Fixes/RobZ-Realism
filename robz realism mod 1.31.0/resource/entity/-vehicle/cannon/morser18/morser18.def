@@ -28,7 +28,10 @@
 	{Volume "body2" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
 	{Volume "body3" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
 	{Volume "body4" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
-	{Volume "body5" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": body5 is the box on bone turret inside the turret pivot (turret.ply, 0.56 x 0.9 x 0.35 m); it joins
+	;   part turret so a hit on the pivot can turn the turret red or black (part turret had no volume). Name kept, so it still reads
+	;   the body area 25 (carriage value untouched, owner A5 "5 just note for now"). [I] Was: {Volume "body5" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
+	{Volume "body5" {tags "turret"} {component "turret"}}
 	{Volume "body6" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
 	{Volume "body" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
 	("vol_gun_part" name(gun2))

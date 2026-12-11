@@ -9,7 +9,8 @@
 ("vol_body_part_lower" name(body))
 ("vol_body_part_lower" name(body2))
 ("vol_body_part_lower" name(body3))
-	{volume "Turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+	; 2026-12-11 owner: "9 rename": Turret renamed to turret with the .mdl volume. Was: "Turret"
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
 		{thickness 31.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side, [G] Gates of Hell m3_stuart_early.ext:58; base
 			{front	31.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret rear (front slot faces back), [G] Gates of Hell m3_stuart_early.ext:58; was read 38 (area turret)
 			{rear	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front (rear slot faces forward), [G] Gates of Hell m3_stuart_early.ext:60; was read 25 (area turret)
@@ -26,17 +27,20 @@
 			{left	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side (engine2), [G] Gates of Hell m3_stuart_early.ext:53; was read 25 (area body)
 			{right	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side (engine2), [G] Gates of Hell m3_stuart_early.ext:53; was read 25 (area body)
 			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell m3_stuart_early.ext:54; was read 13 (area body)
-			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 13 (area body)
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0562 belly faces of body3 show from below, 10 = GoH stuart superstructure bottom 10 [G]. Was: 0.1
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 13 (area body)
 		}
 	}
 	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
 		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell m3_stuart_early.ext:27; base
 			{front	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure front, [G] Gates of Hell m3_stuart_early.ext:29; was read 29 (area body)
-			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 25 (area body)
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0562 sponson rear corners are outside faces, 10 = GoH stuart rear 10 [G]. Was: 0.1
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 25 (area body)
 			{left	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell m3_stuart_early.ext:27; was read 25 (area body)
 			{right	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell m3_stuart_early.ext:27; was read 25 (area body)
 			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure roof, [G] Gates of Hell m3_stuart_early.ext:28; was read 13 (area body)
-			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 13 (area body)
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0562 belly faces of body2 show from below, 10 = GoH stuart superstructure bottom 10 [G]. Was: 0.1
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 13 (area body)
 		}
 	}
 	{volume "body"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
@@ -50,9 +54,15 @@
 		}
 	}
 
+; 2026-12-11 owner: "1 move": breech box 0.30 x 0.25 x 0.25 m by the calibre norm of BREECH.md (37 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+(define "robz_breech_box" {Box 6 5 5})
 ("armor_light" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(38 25 25 13) body(29 25 25 13)
+; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box over the last 0.30 m of the gun behind the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+{volume "gun_breech" {Bone "gun_rot"} {Position 3 -0.07 0.01}}
 ; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun barrel 20, [G] Gates of Hell m3_stuart_early.ext:10; was 15 (class macro armor_light). Same-name settings merge, the later {thickness} wins
 {armor {setting "gun" {thickness 20}}}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0563 missing mantlet: 38.1 = GoH stuart turret4 mantlet 38.1 [G]; turret plate behind it. Was: none
+("armor_mantlet" t(38.1))
 ("us_3x_sight")
 
 ("crew_4_human")

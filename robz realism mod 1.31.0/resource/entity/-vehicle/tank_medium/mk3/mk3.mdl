@@ -540,10 +540,11 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.3}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inbody kept inside the hull: height 16 -> 12 units, centre raised 2 -> 0, now z 0.53..1.13 m, below the sloped upper sides (body1 slopes in from z 1.13; box poked through left and right). Was: Box 30.0 16.0 26.0, Position 11.6 2.0 0.48061
 {Volume "inbody"
-	{Box 30.0 16.0 26.0}
+	{Box 30.0 12.0 26.0}
 	{Bone "body"}
-	{Position 11.6	2.0	0.48061}
+	{Position 11.6	0.0	0.48061}
 }
 {Volume "inbody1"
 	{Box 11.0 14.0 21.0}
@@ -630,10 +631,11 @@
 	{Bone "turret"}
 	{Position 10.0	0.0	5.8}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inturret kept inside the turret: length 12 -> 10 units, centre up 1 unit, now z 1.39..1.89 m (turret floor 1.36; it hung 7 cm below the turret into the ring gap). Was: Cylinder 12.8 12.0, Position -2.0 0.0 4.5
 {Volume "inturret"
-	{Cylinder 12.8 12.0}
+	{Cylinder 12.8 10.0}
 	{Bone "turret"}
-	{Position -2.0	0.0	4.5}
+	{Position -2.0	0.0	5.5}
 }
 {Volume "zipr1"
 	{Polyhedron "zipr1.vol"}

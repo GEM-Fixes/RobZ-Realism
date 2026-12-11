@@ -43,6 +43,9 @@
 		;{thickness 15}
 	;}
 	("vol_body_plate_lower" name(body7) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower rear body under the floor: 1/4 inch plate 6.35 [G] m2_halftrack.ext body 6.4; was ("vol_body_plate_lower" name(body7) mm(15))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0041/W0044 body8 = new plate box behind the cab under the compartment floor: the cab rear face (body2, one quad) reads its inner 0.1 slot there and was open to the rear between floor body6, under-floor box body7 and the hull sides; box from the mesh measure (world x -0.10..-0.02 m, y +-1.0 m, z 0.53..1.07 m), 1/4 inch 6.35 as body7 [G] m2_halftrack.ext body 6.4 [I]. Was: no volume
+	{Volume "body8" {Box 1.6 40 10.8} {Bone "body"} {Position -1.6 0 1.3}}
+	("vol_body_plate_lower" name(body8) mm(6.35))
 	{volume "engine"
 		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] m2_halftrack.ext engine 6.4; base; was one-line {thickness 10}
 			{front	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): radiator armour 12.7 [G] m2_halftrack.ext armor1; was own 10, read not drawn (armorview finds no model for this def)
@@ -163,4 +166,7 @@
 	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
 	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
 	{tag "robz_ckv robz_pm_m2halftrack robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_m61 robz_ckt_6 robz_cki_t_n73at robz_ckd_1 robz_ckk_18 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events g6 t6 d1 + small arms, box 19.43 kg, mass small. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

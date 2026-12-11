@@ -556,6 +556,12 @@
 	{Bone "turret"}
 	{Position 0.0	0.3	0.0}
 }
+; 2026-12-11 owner: "6 add them": hull MG (Type 97) barrel volume on bone mgun1 (the weapon bone, so it turns and elevates with the MG), box over the front 60 % of mgun1.ply (the barrel; cross-section from the front 30 %, at least 1 unit), measured with mgfit2.js [M] [I]. No component: tank MGs have none (as the wave 1 MG barrels). Was: none
+{Volume "mgun1"
+	{Box 1.06 1.06 3.6}
+	{Bone "mgun1"}
+	{Position 0 0 4.79}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

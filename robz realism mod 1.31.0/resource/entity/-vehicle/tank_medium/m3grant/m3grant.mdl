@@ -618,24 +618,28 @@
 		1.64686	-0.480043	-2.21599
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": 37 mm gun cylinder ran past the muzzle; now spans x 0.72 to 1.50 m, muzzle at the mesh muzzle 1.50 m.
+; Was: {Cylinder 1.53525 21.8528}, centre z 10.1774
 {Volume "gun2"
-	{Cylinder 1.53525 21.8528}
+	{Cylinder 1.53525 15.6}
 	{Bone "gun2"}
 	{Matrix34
 		-0.999984	-1.92385e-005	-0.00561721
 		0	0.999994	-0.00339941
 		0.00561716	-0.00339934	-0.999978
-		-0.189855	-0.0411861	10.1774
+		-0.189855	-0.0411861	6.94
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": 75 mm gun cylinder stopped short of the muzzle; now spans x 1.09 to 2.47 m, muzzle at the mesh muzzle 2.47 m.
+; Was: {Cylinder 0.9 21}, centre z 4.1589
 {Volume "gun"
-	{Cylinder 0.9 21}
+	{Cylinder 0.9 27.6}
 	{Bone "gun"}
 	{Matrix34
 		0	0.999998	0.0017457
 		0.999988	0	-0.00487495
 		-0.0048755	0.00174568	-0.999987
-		-0.0589633	0.023345	4.1589
+		-0.0589633	0.023345	7.42
 	}
 }
 {Volume "mantlet"
@@ -681,6 +685,12 @@
 	}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.40 x 2.70 x 2.00 m
+; 2026-12-11 owner: "6 add them": twin fixed hull MG barrel volume on the weapon bone, one box over both barrels, bone x -0.52 to 6.72, y -0.89 to 0.80, z -2.08 to 2.01 (mgun.ply) [I], from the mesh in the bone frame (E:/arsenal-tmp/wave28/FIX/14-w2/mgprof.js) [M]. Was: none
+{Volume "mgun"
+	{Box 7.24 1.69 4.09}
+	{Bone "mgun"}
+	{Position 3.1	-0.045	-0.035}
+}
 {Volume "ram"
 	{Box 127.92 54.01 40}
 	{Bone "body"}

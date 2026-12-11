@@ -93,9 +93,16 @@
 			else volume "noga_r"	;do nothing
 			else volume "wheelleft"	;do nothing
 			else volume "wheelright"	;do nothing
-			else volume "gun"
+			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 2, the barrel row matches the part gun, so barrels named gun1, gun_rot1,
+			;   barrel or Gun_rot (flak38, 120mm_l50, flakvierling, dshk_stank, maxson, k18) take it; volumes of other names
+			;   in the part gun (a cradle box) are the gun as well. Was: else volume "gun"
+			else component "gun"
 			; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): the destroy roll now needs the unit tag robz_gun_bighit (robz_gun_bighit.inc, same chance);
 			;   was: the destroy roll of the row value x 0.5 on every pierce of the towed barrel, tagged or not
+			; 2026-12-11 owner: "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer" (rule A): a shell through the part gun is rolled once by robz_cf_gun_hit
+			;   (end of this file, calibre tiers); only the AT rifle row (staff ptr) keeps the old barrel rows below.
+			;   Was: the rows below for shell ap too (big-hit roll x 0.5, else break, broken again 0.5).
+			{if stuff "ptr"
 			("robz_rgb_pre_towed" p(%pierce_turret__gun_brake))
 			{if tagged "rgb_d"
 				{components "gun" destroy}
@@ -106,6 +113,7 @@
 				else
 				{components "gun" break}
 			}
+			}	; end of the AT rifle only rows (rule A)
 			else
 			{burn fx "smoke_dead_tank3" fake}
 			{if rand %pierce_turret__crew_die
@@ -138,11 +146,11 @@
 					}
 				}
 			}
-			{if rand %pierce_turret__gun_brake
-				; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken gun pierced again: 0.5 destroy (robz_redblack.inc).
-				;   Was: {components "gun" break} alone.
-				{if broken "gun" 1 ("robz_rb" p(gun) k(0.5) r(gun_destroyed)) else {components "gun" break}}
-			}
+			; 2026-12-11 owner: "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer" (rules B, C): the gun break of a shell through the carriage is rolled by
+			;   robz_cf_carr_hit (end of this file, by calibre); a shell through a shield does nothing to the gun. Was:
+			;{if rand %pierce_turret__gun_brake
+			;	{if broken "gun" 1 ("robz_rb" p(gun) k(0.5) r(gun_destroyed)) else {components "gun" break}}
+			;}
 		}
 	}
 )
@@ -349,7 +357,10 @@
 		{call "do_armor_break"}
 	}
 	{on "do_armor_break"
-		{if name "blast"
+		; 2026-12-10 owner: "Near misses of super large (203+) should cause extensive damage to vehicles of all types, but not cause them to explode or get wrecked immeidatly. Be realistic" (worker H):
+		;   a near miss (rz_nm, robz_nearmiss.inc) never blows a gun up here. Was: the blast test alone for every blast.
+		{if tagged "rz_nm"
+			else name "blast"
 			{if volume "body"
 				{call "explosion"}
 				else volume "turret"
@@ -461,6 +472,7 @@
 	;   carriage bone, flat only. Was: no blast handler here; shields torn only on flak18a and flak36a.
 	; ALERT robz_tear_no_bone (robz_tear_bone), robz_tear_wheel_no_part (robz_tear_flat), robz_stand_link_twice (kept)
 	{on blast overload
+		("robz_frag_part")	; 2026-12-10 owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges" (worker G hook, first line, placed by worker H). Was: none
 		{if volume "shield_front" ("robz_tear_gun_shield_blast" args shield_front)
 			else volume "shield_left1" ("robz_tear_gun_shield_blast" args shield_left1)
 			else volume "shield_right1" ("robz_tear_gun_shield_blast" args shield_right1)
@@ -481,7 +493,11 @@
 			else volume "shield1" ("robz_tear_gun_shield_blast" args shield1)
 			else volume "shield" ("robz_tear_gun_shield_blast" args shield)
 		}
-		{if volume "wheel"
+		; 2026-12-10 owner: "at mine should destroy and tear the wheel if it has one" (worker H): a wheel an AT mine reaches first is torn
+		;   off and black, always (robz_mine.inc robz_mine_wheel_pick); the rows below then skip that wheel. Was: the rows below alone.
+		("robz_mine_wheel_pick")
+		{if tagged "rzm_wn" {tags remove "rzm_wn"} {call "tear_wheel"} ("robz_mine_wheel_check")
+			else volume "wheel"
 			{if tagged "robz_tear_no_wheel"
 				{if min_energy 1.5 ("robz_tear_flat")}
 				else min_energy 6
@@ -941,14 +957,17 @@
 	}
 }
 {"mgun_tripod"
-	{on pierce
-		{if stuff "shell"
-			{call "explosion"}
-		}
-		{if stuff "zenite"
-			{call "explosion"}
-		}
-	}
+	; 2026-12-11 owner: "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer" (rule D): a shell through a leg, wheel or shield no longer blows the weapon
+	;   up; a shell through the weapon (part gun) destroys it by robz_cf_gun_hit, and robz_cf_out then calls the explosion
+	;   (the explosion gate of vehicle.inc: quiet wreck unless an HE load). Was (mgun_tripod):
+	;{on pierce
+	;	{if stuff "shell"
+	;		{call "explosion"}
+	;	}
+	;	{if stuff "zenite"
+	;		{call "explosion"}
+	;	}
+	;}
 	{on blast_hit
 		{if min_energy 1.1
 			{call "explosion"}
@@ -968,13 +987,19 @@
 	}
 }
 {"small_weapons"
-	{on pierce
-		{if stuff "shell"
-			{call "explosion"}
-		}
-		{if stuff "zenite"
-			{call "explosion"}
-		}
+	; 2026-12-11 owner: "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer" (rule D): a shell through a leg, wheel or shield no longer blows the weapon
+	;   up; a shell through the weapon (part gun) destroys it by robz_cf_gun_hit, and robz_cf_out then calls the explosion
+	;   (the explosion gate of vehicle.inc: quiet wreck unless an HE load). Was (small_weapons):
+	;{on pierce
+	;	{if stuff "shell"
+	;		{call "explosion"}
+	;	}
+	;	{if stuff "zenite"
+	;		{call "explosion"}
+	;	}
+	;}
+	{on spawn	; tag cf_sw: robz_cf_out ends this weapon by the explosion event (gate decides), as mgun_tripod
+		{tags add "cf_sw"}
 	}
 	{on blast_hit
 		{if min_energy 1.1
@@ -1013,11 +1038,13 @@
 		{impulse up 0.2 dir 0.3}
 	}
 	;	{on contact overload}
-	{on break
-		{if component "shield"
-			{call "explosion"}
-		}
-	}
+	; 2026-12-11 owner: "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer" (rule C): a shell through a shield does nothing to the gun, so a broken
+	;   shield no longer ends the MG. Was:
+	;{on break
+	;	{if component "shield"
+	;		{call "explosion"}
+	;	}
+	;}
 }
 {"maxim_1910_30"
 	{on bullet_hit
@@ -1579,5 +1606,409 @@
 	{on spawn
 		("robz_gw_size_check")
 		{tags add "gw_size_g4"}
+	}
+}
+
+; ============================================================================================================
+; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed":
+;   the small HE rule, flag 2 (barrel marks for barrels not named gun) and, with it,
+; 2026-12-11 owner: "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer"
+;   (coordinator rules A to E [I]): what a shell that pierces a towed gun does, by calibre.
+; Wave 28 CFIX, notes/robz-cannon-fix.md. Every chance [I]; nothing here has run in the game [T]. New, was: none.
+;
+; ---- small HE near bursts (owner rule) ----------------------------------------------------------------------
+;   HE under 105 mm (no gun class tag gc_he105 / gc_he150 / gc_he203, energy under 10.6) destroys a gun only by a
+;   direct hit. A near burst still runs every blast row (wear pool, part breaks, fragments, crew), so parts go red
+;   or black, but the death call it makes (explosion, destroy_energy_overload) is held: the gun stays, with its gun
+;   part one step worse at 0.5 [I] (working -> red, never black). 105 mm class (gc_he105): the first near burst on a gun
+;   is held the same way, later ones are let through, as robz_nearmiss_cap.inc does for the 150 and 203 classes
+;   (a first near miss never destroys). 150 / 203 class bursts are not touched here (robz_nearmiss_cap.inc owns them).
+;   Not gated: thrown charges and grenades (stuff throwable), mines, bullets.
+;   Direct hit (rule E) = a round, not a bullet or AT rifle round, that struck the part gun, body, turret or a
+;   shield (bullet_hit) in the last 0.2 s: tag cf_dh. A strike on a wheel, trail leg, outrigger or support is no
+;   direct hit (its tear and flat rows still run). Also direct: the big HE marks sg_bh sg_dh bh_hit.
+;   Window: cf_sn 0.5 s from the first gated layer (a salvo is one near burst). cf_c1 = a 105 mm window,
+;   cf_nm1 = a 105 mm near burst has happened (stays), cf_kb = a death call was held in this window,
+;   cf_held = a hold in the last 1.5 s (read by robz_gun_wear.inc robz_gw_ko so its failure alert stays quiet).
+;   A held wear pool knock-out leaves the pool full: robz_nm_step_back (robz_nearmiss.inc) steps it back at the end.
+;
+; ---- shells that pierce a gun (rules A to D) ------------------------------------------------------------------
+;   Shell = any round that is not a bullet, AT rifle round (ptr ptr20), HE (fg; its blast and the rule above own
+;   it) or thrown charge. Calibre scale: the round classes of robz_gun_bighit.inc (cf_r3 = robz_rgb_ge3, 75 mm AP
+;   and up; cf_r2 = ge2, 50-57 mm; cf_r1 = shell_minimum size_minimum cumulative_tiny, 37-47 mm; none = 20-36 mm)
+;   against the gun class rgs_s0..s5 of robz_gun_bighit_hits.inc (S0 MG / mortar, S1 20-47, S3 75, S4 88-122,
+;   S5 150 up) for "at least half the calibre of the struck gun".
+;   A part gun (barrel, breech, cradle box):  tier 1 (half calibre or more, or 75 mm and up): black 0.9, else red.
+;     tier 2 (37 mm and up, under half): black 0.5, else red. tier 3 (20-36 mm): red; a red gun pierced again
+;     black 0.5 (robz_redblack.inc rule). Tier by class:  cf_r3 any S: 1 | cf_r2: S0 S1 S3 1, S4 S5 2 |
+;     cf_r1: S0 S1 1, S3 S4 S5 2 | none: S0 1, else 3. This pierce takes the big-hit mark (rgb_pend_t), so
+;     robz_rgb_late does not roll the same shell again.
+;   B part body or turret (carriage, cradle outside the part gun): gun red 0.5 (37 mm and up) or 0.3 (under);
+;     75 mm and up: a red gun then black 0.3. Never an explosion from the shell itself.
+;   C shield, wheels, trail legs, outriggers: nothing to the gun (crew, tear and flat rows as before).
+;   Gun black = out of the fight for good (robz_cf_out): a quiet wreck (robz_nx_burnout: crew thrown off, no
+;     death roll, no blast); MG mounts and small weapons (mgun_tripod, small_weapons: rule D) take the explosion
+;     event instead, whose gate gives the quiet wreck unless the weapon has an HE load.
+;
+; ---- alerts ------------------------------------------------------------------------------------------------
+;   robz_cf_near_burst_held  a small HE near burst (or the first 105 mm one) asked a gun for a death, held (once per
+;                            window; expected, logged as H logs robz_nm_wreck_blocked). Cost: one tag test.
+;   robz_cf_held_no_gun      the held near burst found no gun part to step. Cost: none (last else).
+;   robz_cf_blast_unknown    a blast over 0.0002 on a gun carried no known round tag; gated as small. Cost: none.
+;   robz_cf_no_class         a shell pierced a gun that has no rgs_ class tag; tier 3 / break 0.3 used. Cost: none.
+;   robz_cf_gun_no_part      a shell pierced the part gun but no gun part state was found. Cost: none (last else).
+;   robz_cf_gun_kill_failed  the gun was set black but does not read black after it. Cost: one test per kill.
+;   robz_cf_out_failed       a black gun was sent to its wreck but 1 s later is neither destroyed nor exploded
+;                            (a near-miss hold of robz_nearmiss_cap.inc also shows here). Cost: one timer per kill.
+; ============================================================================================================
+
+; ---- small HE window ----
+; robz_cf_sn_end: the end of a small HE window (delay, no hit context)
+(define "robz_cf_sn_end"
+	{if tagged "cf_c1" {tags add "cf_nm1"}}
+	{if tagged "cf_kb" ("robz_nm_step_back")}
+	{tags remove "cf_sn cf_c1 cf_kb"}
+)
+; robz_cf_sn_open: a gated layer opens the window (once per salvo)
+(define "robz_cf_sn_open"
+	{if tagged "cf_sn"
+		else
+		{tags add "cf_sn"}
+		{delay 0.5 ("robz_cf_sn_end")}
+	}
+)
+; robz_cf_sn_mark: first line of the blast_hit overload below: is this layer a small HE near burst?
+(define "robz_cf_sn_mark"
+	{if tagged "destroyed"
+		else able "exploded"
+		else tagged "rz_nm"	; a 150 / 203 class near miss window: robz_nearmiss_cap.inc owns it
+		else tagged "cf_dh"
+		else tagged "sg_bh"
+		else tagged "sg_dh"
+		else tagged "bh_hit"
+		else stuff "throwable"	; thrown grenades and charges: not a shell, not gated
+		else stuff "mine"
+		else stuff "mine_heavy"
+		else stuff "mine_light"
+		else stuff "bullet"
+		else stuff "gc_he203"
+		else stuff "gc_he150"
+		else min_energy 10.6	; an untagged heavy core (robz_frag_class energy fallback): not small
+		else stuff "gc_he105"
+		{if tagged "cf_nm1"	; a later 105 mm near burst: let through
+			else tagged "rz_nm_1"
+			else
+			{tags add "cf_c1"}
+			("robz_cf_sn_open")
+		}
+		else min_energy 0.0002
+		{if stuff "weapon" ("robz_cf_sn_open")
+			else stuff "gun" ("robz_cf_sn_open")
+			else stuff "mrl" ("robz_cf_sn_open")
+			else stuff "fg" ("robz_cf_sn_open")
+			else stuff "shell" ("robz_cf_sn_open")
+			else stuff "grenade" ("robz_cf_sn_open")
+			else
+			("robz_cf_sn_open")
+			{con "ROBZ-ALERT robz_cf_blast_unknown: a blast on a gun carried no known round tag, gated as a small blast, in cannon.inc robz_cf_sn_mark"}
+		}
+	}
+)
+; robz_cf_held: a death call inside a small HE window without a direct hit (w = what was held)
+(define "robz_cf_held"
+	{tags add "cf_held"}
+	{delay 1.5 {tags remove "cf_held"}}
+	{if tagged "cf_kb"
+		else
+		{tags add "cf_kb"}
+		{con "ROBZ-ALERT robz_cf_near_burst_held: a small HE near burst asked a gun for %w, held, the gun stays with its damage, in cannon.inc robz_cf_held"}
+		{if rand 0.5
+			{if work "gun" 1
+				{components "gun" break}
+				{damage_report "gun" "<c(FFFF00)>Near Burst: Gun Damaged<c(FFFFFF)>"}
+				else broken "gun" 1	; never black from a near burst step (owner: damaged, not destroyed)
+				else destroyed "gun" 1
+				else
+				{con "ROBZ-ALERT robz_cf_held_no_gun: a held near burst found no gun part to step, in cannon.inc robz_cf_held"}
+			}
+		}
+	}
+)
+; robz_cf_dh: the direct-hit mark (rule E), bullet_hit context
+(define "robz_cf_dh"
+	{tags add "cf_dh"}
+	{delay 0.2 {tags remove "cf_dh"}}
+)
+
+; ---- shells that pierce (rules A to D) ----
+; robz_cf_rclass: round class tags of this round (robz_gun_bighit.inc ladders)
+(define "robz_cf_rclass"
+	{tags remove "cf_r3 cf_r2 cf_r1"}
+	("robz_rgb_ge3" t(cf_r3))
+	("robz_rgb_ge2" t(cf_r2))
+	{if stuff "shell_minimum" {tags add "cf_r1"}
+		else stuff "size_minimum" {tags add "cf_r1"}
+		else stuff "cumulative_tiny" {tags add "cf_r1"}
+	}
+)
+; robz_cf_out: the gun is black, out of the fight for good
+(define "robz_cf_out"
+	{if tagged "destroyed"
+		else able "exploded"
+		else tagged "cf_sw" {call "explosion"}	; rule D: the explosion gate decides (HE load)
+		else tagged "mgun_tripod" {call "explosion"}
+		else
+		{damage_report "body" "<c(FF1F00)>Gun Destroyed: Out Of Action<c(FFFFFF)>"}
+		{tags remove "nx_ok"}	; a shell through the gun does not fire its ammunition: quiet even for a gun over the gate
+		{call "robz_nx_burnout"}
+	}
+	{delay 1
+		{if tagged "destroyed"
+			else able "exploded"
+			else
+			{con "ROBZ-ALERT robz_cf_out_failed: a gun with a black gun part was sent to its wreck but is neither destroyed nor exploded 1 s later, in cannon.inc robz_cf_out"}
+		}
+	}
+)
+(define "robz_cf_gun_kill"
+	{components "gun" destroy}
+	{damage_report "gun" "component/gun_destroyed"}
+	{if destroyed "gun" 1
+		("robz_cf_out")
+		else
+		{con "ROBZ-ALERT robz_cf_gun_kill_failed: a pierced gun part was set black but does not read black, no wreck, in cannon.inc robz_cf_gun_kill"}
+	}
+)
+(define "robz_cf_gun_red"
+	{components "gun" break}
+	{damage_report "gun" "<c(FFFF00)>Shell Hit: Gun Damaged<c(FFFFFF)>"}
+)
+; robz_cf_gun_hit: rule A, a shell pierced the part gun
+(define "robz_cf_gun_hit"
+	{tags remove "rgb_d rgb_pend_t cf_t1 cf_t2"}	; this pierce takes the big-hit mark: robz_rgb_late does not roll it again
+	("robz_cf_rclass")
+	{if tagged "cf_r3" {tags add "cf_t1"}
+		else tagged "cf_r2"
+		{if tagged "rgs_s5" {tags add "cf_t2"}
+			else tagged "rgs_s4" {tags add "cf_t2"}
+			else {tags add "cf_t1"}
+		}
+		else tagged "cf_r1"
+		{if tagged "rgs_s0" {tags add "cf_t1"}
+			else tagged "rgs_s1" {tags add "cf_t1"}
+			else {tags add "cf_t2"}
+		}
+		else tagged "rgs_s0" {tags add "cf_t1"}
+	}
+	{if tagged "rgs_s0"
+		else tagged "rgs_s1"
+		else tagged "rgs_s3"
+		else tagged "rgs_s4"
+		else tagged "rgs_s5"
+		else
+		{con "ROBZ-ALERT robz_cf_no_class: a shell pierced a gun that has no rgs_ class tag, read as the larger gun classes, in cannon.inc robz_cf_gun_hit"}
+	}
+	{if destroyed "gun" 1
+		else tagged "cf_t1"
+		{if rand 0.9 ("robz_cf_gun_kill")
+			else work "gun" 1 ("robz_cf_gun_red")
+		}
+		else tagged "cf_t2"
+		{if rand 0.5 ("robz_cf_gun_kill")
+			else work "gun" 1 ("robz_cf_gun_red")
+		}
+		else work "gun" 1 ("robz_cf_gun_red")
+		else broken "gun" 1 {if rand 0.5 ("robz_cf_gun_kill")}
+		else
+		{con "ROBZ-ALERT robz_cf_gun_no_part: a shell pierced the part gun but no gun part state was found, in cannon.inc robz_cf_gun_hit"}
+	}
+	{tags remove "cf_r3 cf_r2 cf_r1 cf_t1 cf_t2"}
+)
+; robz_cf_carr_hit: rule B, a shell pierced the carriage (part body or turret)
+(define "robz_cf_carr_hit"
+	("robz_cf_rclass")
+	{if destroyed "gun" 1
+		else work "gun" 1
+		{if tagged "cf_r3" {if rand 0.5 ("robz_cf_gun_red")}
+			else tagged "cf_r2" {if rand 0.5 ("robz_cf_gun_red")}
+			else tagged "cf_r1" {if rand 0.5 ("robz_cf_gun_red")}
+			else {if rand 0.3 ("robz_cf_gun_red")}
+		}
+	}
+	{if tagged "cf_r3"
+		{if broken "gun" 1 {if rand 0.3 ("robz_cf_gun_kill")}}
+	}
+	{tags remove "cf_r3 cf_r2 cf_r1"}
+)
+; robz_cf_carr_once: one carriage roll per shell (a shell through several carriage volumes rolls once)
+(define "robz_cf_carr_once"
+	{if tagged "cf_ch"
+		else
+		{tags add "cf_ch"}
+		{delay 0 {tags remove "cf_ch"}}
+		("robz_cf_carr_hit")
+	}
+)
+; robz_cf_pierce: pierce context, which rule
+(define "robz_cf_pierce"
+	{if tagged "destroyed"
+		else able "exploded"
+		else stuff "bullet"
+		else stuff "ptr"
+		else stuff "ptr20"
+		else stuff "fg"
+		else stuff "throwable"
+		else component "gun"
+		{if tagged "cf_gh"	; one roll per shell: a shell through two volumes of the part gun rolls once
+			else
+			{tags add "cf_gh"}
+			{delay 0 {tags remove "cf_gh"}}
+			("robz_cf_gun_hit")
+		}
+		; rule C: wheels, trail legs, outriggers, supports (the volume list of damage_cannon_process_pierce)
+		else volume "standl"
+		else volume "standr"
+		else volume "wheell"
+		else volume "wheelr"
+		else volume "wheell1"
+		else volume "wheell2"
+		else volume "wheell3"
+		else volume "wheell4"
+		else volume "wheelr1"
+		else volume "wheelr2"
+		else volume "wheelr3"
+		else volume "wheelr4"
+		else volume "standl1"
+		else volume "standl2"
+		else volume "standr1"
+		else volume "standr2"
+		else volume "stand_back"
+		else volume "stand_front"
+		else volume "wheel"
+		else volume "standl1_1"
+		else volume "standl2_1"
+		else volume "standr1_1"
+		else volume "standr2_1"
+		else volume "standl1_a"
+		else volume "standl2_a"
+		else volume "standr1_a"
+		else volume "standr2_a"
+		else volume "support01"
+		else volume "support02"
+		else volume "support03"
+		else volume "sup1"
+		else volume "sup2"
+		else volume "noga_l"
+		else volume "noga_r"
+		else volume "wheelleft"
+		else volume "wheelright"
+		else component "wheel"
+		else component "body" ("robz_cf_carr_once")
+		else component "turret" ("robz_cf_carr_once")
+	}
+)
+
+{"cannon"
+	{on bullet_hit
+		; rule E: the direct-hit mark, only for a strike on the gun, carriage or a shield
+		{if stuff "bullet"
+			else stuff "ptr"
+			else stuff "ptr20"
+			; rule E: a wheel, trail leg, outrigger or support is no direct hit
+			else volume "standl"
+			else volume "standr"
+			else volume "wheell"
+			else volume "wheelr"
+			else volume "wheell1"
+			else volume "wheell2"
+			else volume "wheell3"
+			else volume "wheell4"
+			else volume "wheelr1"
+			else volume "wheelr2"
+			else volume "wheelr3"
+			else volume "wheelr4"
+			else volume "standl1"
+			else volume "standl2"
+			else volume "standr1"
+			else volume "standr2"
+			else volume "stand_back"
+			else volume "stand_front"
+			else volume "wheel"
+			else volume "standl1_1"
+			else volume "standl2_1"
+			else volume "standr1_1"
+			else volume "standr2_1"
+			else volume "standl1_a"
+			else volume "standl2_a"
+			else volume "standr1_a"
+			else volume "standr2_a"
+			else volume "support01"
+			else volume "support02"
+			else volume "support03"
+			else volume "sup1"
+			else volume "sup2"
+			else volume "noga_l"
+			else volume "noga_r"
+			else volume "wheelleft"
+			else volume "wheelright"
+			else component "wheel"
+			else component "gun" ("robz_cf_dh")
+			else component "body" ("robz_cf_dh")
+			else component "turret" ("robz_cf_dh")
+			else component "shield" ("robz_cf_dh")
+			else component "shieldl" ("robz_cf_dh")
+			else component "shieldr" ("robz_cf_dh")
+			else component "shieldb" ("robz_cf_dh")
+			else component "shieldbl" ("robz_cf_dh")
+			else component "shieldbr" ("robz_cf_dh")
+			else component "shield_left" ("robz_cf_dh")
+			else component "shield_right" ("robz_cf_dh")
+			else component "shield_front" ("robz_cf_dh")
+			else volume "shield" ("robz_cf_dh")
+		}
+		; flag 2: the big-hit mark of robz_gun_bighit_hits.inc for barrels not named gun (that block tests volume "gun")
+		{if volume "gun"
+			else component "gun"
+			{tags remove "rgb_big"}
+			("robz_rgb_size")
+			{if tagged "rgb_big"
+				{tags remove "rgb_big"}
+				("robz_rgb_mark" k(t))
+				{delay 0 ("robz_rgb_late")}
+			}
+		}
+	}
+	{on pierce
+		("robz_cf_pierce")
+	}
+	{on blast_hit overload
+		("robz_cf_sn_mark")
+		{inherited}
+	}
+	{on "explosion" overload
+		{if tagged "cf_sn"
+			{if tagged "cf_dh" {inherited}
+				else tagged "sg_bh" {inherited}
+				else tagged "sg_dh" {inherited}
+				else tagged "bh_hit" {inherited}
+				else ("robz_cf_held" w(explosion))
+			}
+			else
+			{inherited}
+		}
+	}
+	{on "destroy_energy_overload" overload
+		{if tagged "cf_sn"
+			{if tagged "cf_dh" {inherited}
+				else tagged "sg_bh" {inherited}
+				else tagged "sg_dh" {inherited}
+				else tagged "bh_hit" {inherited}
+				else
+				{tags remove "energy_overload"}
+				("robz_cf_held" w(quiet_blast_wreck))
+			}
+			else
+			{inherited}
+		}
 	}
 }

@@ -724,6 +724,16 @@
 	{Bone "body"}
 	{Position -49.8301	0.0380626	-1.21858}
 }
+{Volume "body_floor" ; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new floor plate under the troop well, from the hull mesh (well floor mesh z -0.31 to -0.33 m, x 0.32 to 4.66 m, between body_l and body_r; levelled against the 2 deg body bone tilt; W0917). Was: no floor volume
+	{Box 86.0 46.0 2.0}
+	{Bone "body"}
+	{Matrix34
+		0.999391	0	0.0348995
+		0	1	0
+		-0.0348995	0	0.999391
+		51.4875	0.0381	-14.6821
+	}
+}
 {Volume "door"
 	{Box 1.26919 46.6821 39.5757}
 	{Bone "door"}

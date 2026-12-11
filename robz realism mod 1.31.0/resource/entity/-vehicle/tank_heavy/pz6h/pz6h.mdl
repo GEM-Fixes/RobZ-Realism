@@ -774,6 +774,17 @@
 		39.1726	0.0618021	0.907896
 	}
 }
+; 2026-12-11 owner: "6 add them": new hull MG34 (ball mount) barrel volume (A6): cylinder radius 0.55 units, 5.24 units long, on bone mgun, sized on mgun.ply (barrel jacket x 2.17..7.41, radius 0.5 units; the ball x < 1.8 is left to the hull plate) [I]. Was: no volume
+{Volume "mgun"
+	{Cylinder 0.55 5.24}
+	{Bone "mgun"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		4.79	0.03	0.03
+	}
+}
 {Volume "inventory"
 	{Box 21.6687 19.9849 11.8177}
 	{Bone "body"}

@@ -942,6 +942,17 @@
 	}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.51 x 2.22 x 2.00 m
+; 2026-12-11 owner: "6 add them": twin .50 MG (browning_x2, place mgun) barrel volumes on bone mgun, one per barrel, fitted to mgun_m15.ply (barrels x 10.21..26.27, y 2.31..3.83, z 3.37..4.66 and -4.83..-3.37 units; receivers and ammo boxes behind x 10 left out) [M][I]. Was: none
+{Volume "mgun1"
+	{Box 16.06 1.52 1.29}
+	{Bone "mgun"}
+	{Position 18.24 3.07 4.02}
+}
+{Volume "mgun2"
+	{Box 16.06 1.52 1.46}
+	{Bone "mgun"}
+	{Position 18.24 3.07 -4.10}
+}
 {Volume "ram"
 	{Box 130.21 44.46 39.94}
 	{Bone "body"}

@@ -1,6 +1,12 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	(include "churchill_mk_vii.inc" maxspeed(13.4) starttime(6.2) stoptime(7.6))	; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 13.4 km/h = 2/3 x real 20.1 km/h [H] passed to churchill_mk_vii.inc; was maxspeed(20.1) (set 2026-12-04, real figure) | 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): StartTime 6.2 s: power to weight 8.6 hp/t (350 hp [H], 40.6 t [H]): pull in top gear = 0.75 x P / (m x 0.79 x V real 20.1 km/h, middle of the top gear) = 1.09 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling). StopTime 7.6 s: rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin to the breech: elevating bone gun_rot, on the bore axis, front face at the trunnion, measured with breech.js (FIX\coord), recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 0.67 1.07}}
+	; 2026-12-11 owner: "6 add them": new barrel volume mgun (model) on the hull MG (place mgun1, besa): visible barrel mesh with no volume; 6 = MG barrel figure of ANSWERS A6 (as the wave 1 MG barrels, Maxim 6 BALANCE.md:4524); no MG component in the def, so a hit stops on it and damages no part [I]. Was: no volume
+	{volume "mgun" {thickness 6}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_mk5 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
@@ -163,6 +169,8 @@
 		{thickness 6}
 	}
 	; --- end Godny hitbox armor ---
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed by the hull volumes (interior on every view of the before sheet), so it gets an engine figure, 10 = the tank figure of ANSWERS A8 (no interior engine figure in RULES / BALANCE) [I]. Was: own slots front 10 top 20 left 95 right 95 rear 51 bottom 20 (engine block above; inc armor_engine t(0 0 0 0)) The later thickness line resets all six slots (RULES.md 22).
+	{volume "engine" {thickness 10}}
 	{Extension "churchill_mk_vii.mdl"}
 	{bone "turret"
 		{speed 0.0025}
@@ -172,5 +180,8 @@
 	}
 	{tag "sgf_60 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 60 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_68 robz_nxr_8 robz_ckv robz_pm_churchill_mk_vii robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_us_fg_art robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 36.5 kg (count 323.28, other 21), explodes over 5.48 kg = count 69.49 (bucket 68), 8.86 counts per kg (bucket 8); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 198.24 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

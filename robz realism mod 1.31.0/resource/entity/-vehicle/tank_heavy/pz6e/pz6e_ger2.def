@@ -56,7 +56,8 @@
 			{rear	82}
 			; 2026-11-29 (owner: "split them", "Assume goh is right", armour split): body4 top, hull roof, 26 (tiger1e.ext:68); was 20
 			{top	26}
-			{bottom	28}
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": body4 bottom = rear sponson floor over the tracks 25 [G] Gates of Hell tiger1e.ext:69 (engine2 bottom 25), same as body2 / body3 bottom 25 (W0485). Was: 28
+			{bottom	25}
 		}
 	}
 	{volume "turret"
@@ -103,11 +104,18 @@
 	;   slots show (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137): turret front, sides, top/bottom; body1
 	;   sides; body2 front, sides, top/bottom; body3 sides. Own values above, from Gates of Hell tiger1e.ext:41-79;
 	;   was turret(102 82 82 25) body_mm(102 82 82 25) body2(62 62 82 25) body3(102 62 82 25)
+	; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m by the calibre norm of BREECH.md (88 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_heavy_advanced" turret(0 0 82 0) body_mm(102 0 82 25) body2(0 0 0 0) body3(0 0 0 25)) ; 2026-12-03 (owner 105.1: "fix"): inner-face fix: area body2 rear 0 and area body3 front and rear 0, so body2 rear, body3 front and body3 rear read their own 0.1 (inner faces, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); every outer face reads as before; was body2(0 0 82 0) body3(102 0 82 25)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.10 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, last 0.50 m of the gun mass behind the trunnion, measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 0.08 0.91}}
+	; 2026-12-11 owner: "6 add them": new hull machine gun (ball mount) barrel volume mgun (model), 6 = MG barrel figure (A6 "MG barrel 6 mm", Maxim 6 BAL:4524); no MG component exists in this def, so no component line (as t60, mk2daimler wave 1) [I]. Was: none
+	{volume "mgun" {thickness 6}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 39}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 39 = 88mm_kwk36 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
-	("armor_engine"  t(10 82 82 25))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (armorview: no face seen from any of the six sides, the hull plates enclose it), so it reads a realistic engine figure, 10 on tanks [I] (ANSWERS A8; RULES / BALANCE give no interior engine figure). Was: t(10 82 82 25), sides and rear 82, top 25
+	("armor_engine"  t(10))
 	; 2026-11-29 (owner: "Assume goh is right", "Build the cast factor in but comment it"): mantlet
 	;   cast: nominal 130 mm x 0.9946 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 130, capped at 1; owner 2026-11-29 "As recommended") = 129.3
 	;   source tiger1e.ext:82-83 (one mantlet figure, 130, no larger face: the full-thickness rule changes nothing); was 130
@@ -275,4 +283,9 @@
 	}
 	{tag "sgf_100 sgr_80"}	; SAFETYGEN: hidden wear pool rungs, front 100 mm, rear 80 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_100 robz_nxr_15 robz_ckv robz_pm_pz6e_ger2 robz_prk_330 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet88_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 42.51 kg (count 588.8, other 21), explodes over 6.38 kg = count 109.32 (bucket 100), 13.85 counts per kg (bucket 15); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 347.62 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume cupola joins part turret; it was no part (hits on it fed no part). Was: no {component} line, part none
+	{volume "cupola" {component "turret"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

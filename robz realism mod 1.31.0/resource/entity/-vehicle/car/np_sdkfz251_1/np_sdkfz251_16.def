@@ -76,6 +76,9 @@
 		{RepairTime 20}
 	}
 	("armor_medium" args 1.0)
+	; 2026-12-11 owner: "6 add them": new nozzle tubes flamer1 / flamer2 (model blocks): 6 = MG barrel figure of the A6 answer (light tube, no source for the projector wall) [I]; no component (MG barrel precedent ba11, mk2daimler). Was: no volumes
+	{volume "flamer1" {thickness 6}}
+	{volume "flamer2" {thickness 6}}
 
 	{extender "inventory"
 		{weapon "mgun"
@@ -165,4 +168,7 @@
 	{mass 8500}
 	{tag "sgf_10 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_car_np_sdkfz251_1_np_sdkfz251_16 robz_prk_0 robz_cksa"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

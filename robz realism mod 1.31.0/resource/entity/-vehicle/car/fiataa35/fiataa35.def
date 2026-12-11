@@ -122,6 +122,14 @@
 	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 4 -> 2 mm; was 4
 	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area cabin 1.5 -> 2 mm; was 1.5
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": engine volume added in the model; it joins part engine and takes the Opel Blitz engine figure 1.5 (Opel family, owner "give them opel", Gates of Hell car.ext:198 engine 1.5; W0367 / W0372). Was: no engine volume
+	{volume "engine" {component "engine"}}
+	{armor {setting "engine" {thickness 1.5}}}
 	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
 	{tag "robz_ckv robz_pm_fiataa35 robz_prk_18 robz_ckc_4 robz_cki_c_bullet20_ita_zenite_ap"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 19.2 kg, events c4, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol [I] as fiat35.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

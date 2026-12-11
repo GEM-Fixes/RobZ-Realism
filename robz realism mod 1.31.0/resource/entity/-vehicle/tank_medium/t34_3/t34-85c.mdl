@@ -599,6 +599,12 @@
 		17.1864	4.30265	-1.51539
 	}
 }
+; 2026-12-11 owner: "6 add them": new volume "mgun" on the hull DT (place mgun1, bone mgun under mgun_rot1) barrel, bone mgun; box = mgun.ply bounds in bone space (x, y, z -2.33..2.33, -0.37..0.37, -0.58..0.58 units), as the wave 1 Turan mgun2 box. Was: no volume
+{Volume "mgun"
+	{Box 4.6618 0.7477 1.1646}
+	{Bone "mgun"}
+	{Position 0 0 0}
+}
 {Volume "engine"
 	{Box 22.4138 16.6667 23.5632}
 	{Bone "engine"}
@@ -656,7 +662,8 @@
 		2.76791	-0.00361926	0.908492
 	}
 }
-{Volume "shieldl3"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0886 this screen sits on the right side (y -0.87..-1.07 m), renamed shieldl3 -> shieldr3 (volume name only; bone and component shieldl3 kept; both names are on the tank.inc shield lists). Was: shieldl3
+{Volume "shieldr3"
 	{Box 27.9544 12.1852 0.836242}
 	{bone "shieldl3"}
 	{Matrix34
@@ -686,7 +693,8 @@
 		1.29958	-0.0793583	1.22318
 	}
 }
-{Volume "shieldl6"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0886 this screen sits on the right side (y -1.12..-1.44 m), renamed shieldl6 -> shieldr6 (volume name only; bone and component shieldl6 kept; both names are on the tank.inc shield lists). Was: shieldl6
+{Volume "shieldr6"
 	{Box 28 9 0.8}
 	{bone "shieldl6"}
 	{Matrix34

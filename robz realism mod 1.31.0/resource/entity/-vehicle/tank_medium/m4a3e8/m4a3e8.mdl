@@ -865,6 +865,17 @@
 	}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.74 x 2.93 x 1.87 m
+; 2026-12-11 owner: "6 add them": hull MG barrel volume on bone mgun: Cylinder r 0.49 u, length 5.04 u (0.25 m) = the front 60 % of the MG mesh mgun.ply (the barrel out of the ball mount), on the bore axis along the bone x, measured from the mesh [M] [I]. Value 6 in the defs. Was: none
+{Volume "mgun"
+	{Cylinder 0.49 5.04}
+	{Bone "mgun"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		5.63	0	0
+	}
+}
 {Volume "ram"
 	{Box 134.73 58.65 37.39}
 	{Bone "body"}

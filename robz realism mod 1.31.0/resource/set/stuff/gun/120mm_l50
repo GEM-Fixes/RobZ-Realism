@@ -10,6 +10,7 @@
 ;   speed 0.33 x 900 = 297; gravity fitted: range reached at 45 deg (9.82); reload 5.6 s = 6 s real x 14/15
 ;   (114mm_bl45 ratio) [E]. 2 rounds per fill: twin mount, as the base file.
 {from "pattern gun_art"		; twin 12 cm L/50
+	{tag "gc_he105"}	; 2026-12-10 (owner: "Rng chance of damage into opens from long range shrapnel"): HE gun class 105-128 mm for blast scripts (a blast reads the gun tags). Was: no class tag
 	{filling "bullet120 l50" 2}
 	{fireSound "gun/howitzer/203mm"}
 	{reloadSound "tankgun_r04"}

@@ -7,6 +7,9 @@
 ; ==============================================================================================================
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "shield_front" {RepairTime 20}}	; volume shield_front
 	{Extension "/entity/-vehicle/cannon/flak41/Flak41.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{props "vehicle" "cannon" "vision_cannon_high" "muzzle_large"}

@@ -1,0 +1,20 @@
+; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3".
+;   PTRD man of card ptr_anti_tank_detachment_hero(rus): copy of rus_at_rifle.set at vet start 3
+;   (rus_at_rifle stays vet 1: it is on the at_rifles cards too). Name text: desc/mod/human/rus.inc.
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rus-smg) portrait(rus_soldier2) icon(at_rifle) priority(3) nation(rus))
+	("breed_armor_vest" vest(ammo_rus) head(helmet1_rus))
+	{perks
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(3))
+	{inventory
+		{item "ptrd" filled}
+		{item "bandage" 5}
+		("give" item(grenade rpg40) count(1))
+		{item "ammo ptr" 25}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

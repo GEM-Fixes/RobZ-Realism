@@ -122,9 +122,15 @@
 	}
 
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body area 0 so the own slots of body1-7 show (area 0 = own slot, eGameEntityArmor.cpp:135-137); turret area kept (no Gates of Hell figure); was ("armor_light_custom" turret(10 10) body(30 15 15 7) )
+	; 2026-12-11 owner: "1 move": breech box 0.40 x 0.30 x 0.30 m by the calibre norm of BREECH.md (57 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 8 6 6})
 	("armor_light_custom" turret(10 10) body(0 0 0 0) )
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.70 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre -0.45 m from the trunnion (box front face at the trunnion or the rear of the breech mesh), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -8.91 2.05 0.03}}
+	{volume "mgun" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume (in the .mdl), 6 = MG barrel 6 mm (ANSWERS.md A6) [E]. Was: none
 	{armor {setting "gun" {thickness 29}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 29 (gun 29 = 57mm_zis2 mean wall 42.1 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
-	("armor_engine"  t(10 15 15 7))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0625 engine plates 7 all round [G] Gates of Hell ussr/tank_light/zis30/zis30.ext engine1 and engine2 thickness 7 (T-20 Komsomolets engine housing). Was: t(10 15 15 7)
+	("armor_engine"  t(7 7 7 7))
 	("rus_2-5x_sight")
 
 
@@ -242,4 +248,7 @@
 	}
 	{tag "sgf_10 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_56 robz_nxr_18 robz_ckv robz_pm_zis_30 robz_prk_68 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet57_rus_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 7.51 kg (count 147.89, other 21), explodes over 2 kg = count 60.4 (bucket 56), 19.7 counts per kg (bucket 18); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 65.52 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

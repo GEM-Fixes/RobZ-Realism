@@ -56,6 +56,9 @@
 	(include "tank/safeties/safety_open.inc")
 	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 include, was none
 	(include "tank/safeties/safety_fire.inc")
+	; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
+	;   direct hits of 149 mm class HE (safety_bighe.inc, called in each class file {on bullet_hit}). Was: none
+	(include "tank/safeties/safety_bighe.inc")
 
 	;MEGA BUILDING BEGIN
 	=============================================================================================================================================================================
@@ -438,23 +441,45 @@
 							}
 						}
 						{if rand (* %pierce_gun_breech 0.2)
-							{if work "gun_breech"
-								{components "gun_breech" break}
-								{damage_report "gun_breech" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
-							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken breech hit again: 0.3 destroy (robz_redblack.inc).
-							;   Was: nothing on a broken breech (if work only).
-							else broken "gun_breech" 1 ("robz_rb" p(gun_breech) k(0.3) r(empty))
+							;{if work "gun_breech"
+								;{components "gun_breech" break}
+								;{damage_report "gun_breech" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
+							;; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken breech hit again: 0.3 destroy (robz_redblack.inc).
+							;;   Was: nothing on a broken breech (if work only).
+							;else broken "gun_breech" 1 ("robz_rb" p(gun_breech) k(0.3) r(empty))
+							;}
+							; 2026-12-11 owner: "breach box should be a gun component": this roll damages the main gun, by the gun rules (red when it works, then 0.2 to
+							;   black with the gun text, robz_redblack.inc; was 0.3 to a black breech); the report still names the breech.
+							;   ALERT robz_breech_part_left: a part gun_breech still exists (a def keeps its own). ALERT robz_breech_no_gun_part:
+							;   the roll found no gun part to break. Was: the commented block above, on part gun_breech
+							{if work "gun_breech" 1 {con "ROBZ-ALERT robz_breech_part_left: a part gun_breech exists, the breech box should be part gun (tank_unarmed.ext), in tank.inc damage_process_pierce body, turret"}}
+							{if work "gun"
+								{components "gun" break}
+								{if not broken "gun" 1 {if not destroyed "gun" 1 {con "ROBZ-ALERT robz_breech_no_gun_part: a breech roll found no gun part to break, in tank.inc damage_process_pierce body, turret"}}}
+								{damage_report "gun" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
+							else broken "gun" 1 ("robz_rb" p(gun) k(0.2) r(gun_destroyed))
 							}
 						}
 					}
 					{if not "turret"
 						{if rand %pierce_gun_breech
-							{if work "gun_breech"
-								{components "gun_breech" break}
-								{damage_report "gun_breech" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
-							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken breech hit again: 0.3 destroy (robz_redblack.inc).
-							;   Was: nothing on a broken breech (if work only).
-							else broken "gun_breech" 1 ("robz_rb" p(gun_breech) k(0.3) r(empty))
+							;{if work "gun_breech"
+								;{components "gun_breech" break}
+								;{damage_report "gun_breech" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
+							;; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken breech hit again: 0.3 destroy (robz_redblack.inc).
+							;;   Was: nothing on a broken breech (if work only).
+							;else broken "gun_breech" 1 ("robz_rb" p(gun_breech) k(0.3) r(empty))
+							;}
+							; 2026-12-11 owner: "breach box should be a gun component": this roll damages the main gun, by the gun rules (red when it works, then 0.2 to
+							;   black with the gun text, robz_redblack.inc; was 0.3 to a black breech); the report still names the breech.
+							;   ALERT robz_breech_part_left: a part gun_breech still exists (a def keeps its own). ALERT robz_breech_no_gun_part:
+							;   the roll found no gun part to break. Was: the commented block above, on part gun_breech
+							{if work "gun_breech" 1 {con "ROBZ-ALERT robz_breech_part_left: a part gun_breech exists, the breech box should be part gun (tank_unarmed.ext), in tank.inc damage_process_pierce body, no turret"}}
+							{if work "gun"
+								{components "gun" break}
+								{if not broken "gun" 1 {if not destroyed "gun" 1 {con "ROBZ-ALERT robz_breech_no_gun_part: a breech roll found no gun part to break, in tank.inc damage_process_pierce body, no turret"}}}
+								{damage_report "gun" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
+							else broken "gun" 1 ("robz_rb" p(gun) k(0.2) r(gun_destroyed))
 							}
 						}
 					}
@@ -683,12 +708,23 @@
 							}
 						}
 						{if rand %pierce_gun_breech
-							{if work "gun_breech"
-								{components "gun_breech" break}
-								{damage_report "gun_breech" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
-							; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken breech hit again: 0.3 destroy (robz_redblack.inc).
-							;   Was: nothing on a broken breech (if work only).
-							else broken "gun_breech" 1 ("robz_rb" p(gun_breech) k(0.3) r(empty))
+							;{if work "gun_breech"
+								;{components "gun_breech" break}
+								;{damage_report "gun_breech" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
+							;; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a broken breech hit again: 0.3 destroy (robz_redblack.inc).
+							;;   Was: nothing on a broken breech (if work only).
+							;else broken "gun_breech" 1 ("robz_rb" p(gun_breech) k(0.3) r(empty))
+							;}
+							; 2026-12-11 owner: "breach box should be a gun component": this roll damages the main gun, by the gun rules (red when it works, then 0.2 to
+							;   black with the gun text, robz_redblack.inc; was 0.3 to a black breech); the report still names the breech.
+							;   ALERT robz_breech_part_left: a part gun_breech still exists (a def keeps its own). ALERT robz_breech_no_gun_part:
+							;   the roll found no gun part to break. Was: the commented block above, on part gun_breech
+							{if work "gun_breech" 1 {con "ROBZ-ALERT robz_breech_part_left: a part gun_breech exists, the breech box should be part gun (tank_unarmed.ext), in tank.inc damage_process_pierce turret"}}
+							{if work "gun"
+								{components "gun" break}
+								{if not broken "gun" 1 {if not destroyed "gun" 1 {con "ROBZ-ALERT robz_breech_no_gun_part: a breech roll found no gun part to break, in tank.inc damage_process_pierce turret"}}}
+								{damage_report "gun" "<c(FFFF00)>Gun breech damaged<c(FFFFFF)>"}
+							else broken "gun" 1 ("robz_rb" p(gun) k(0.2) r(gun_destroyed))
 							}
 						}
 					}
@@ -847,6 +883,9 @@
 					;   was: the destroy roll of the row value x 0.1 on every mantlet pierce, tagged or not
 					; 2026-12-06 (owner 2026-12-06: "do the mantlet fix and wreck fix as you suggest", open item N-532): one gun roll per pierce. A mantlet the def also tags gun (26 defs: su76, grant_m3, hetzer, flammpz38, jagdpanzer_iv_l48, cometa34, black_prince, 13 M4, su122 mantlet2) already rolled gun_hit above (pierce_gun_main, destroy and break), so it skips the mantlet gun rows; as the mantlet1 branch below does. Was: both rolls ran
 					{if not volume "gun"
+					; 2026-12-10 owner: "mantlet penetration and wear should be able to break gun elevation and the gun itself":
+					;   elevation jam roll by shell class (safety_pool.inc). Was: none
+					("robz_mantlet_pierce")
 					("robz_rgb_pre_mantlet" p(%pierce_mantlet__gun_destroy))
 					{if tagged "rgb_d"
 						{if not "gun_destroyed"
@@ -898,6 +937,10 @@
 						{call "explosion"}
 						{damage_report "body" "component/inventory_broken"}
 					}
+					else volume "fuel"
+					; 2026-12-10 (merge for worker I) owner: "fuel tanks should probably have their own fire control since most of them are outside and had controls for this."
+					;   owner: "greatly increase fire chance on engine hits via incendiary ammo" - "engine penetrations that is. Go by realistic numbers": a pierced fuel volume rolls the engine fire chance of the row. Was: none
+					{if rand (* %fire_engine 1000000) ("robz_fire_engine_pierce" petrol(%fire_engine))}
 					else volume "engine"
 					; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 engine fire roll on every engine pierce (safety_fire.inc), was the dead
 					;   _burn row below (commented out, inside the brake roll)
@@ -1349,7 +1392,10 @@
 							else {con "ROBZ-ALERT robz_hew_lodged_no_half: a burst inside the plate has no face tag, in tank.inc damage_process_bullet_hit"}
 						}
 					else
-					{if tagged "sp_c_fg"
+					; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
+					;   149 mm class HE: one crew roll in safety_bighe.inc instead of these. Was: the sp_c_fg rows for every fg hit
+					{if tagged "sp_c_maximum"
+						else tagged "sp_c_fg"
 						{if rand (* %hit_tank__kill_charger 0.7){kill_crew "charger"}}
 						{if rand (* %hit_tank__kill_gunner 0.7) {kill_crew "gunner"}}
 						{if rand (* %hit_tank__kill_driver 0.7) {kill_crew "driver"}}
@@ -1419,7 +1465,10 @@
 								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
 							}
 							{if tagged "sp_c_fg"
-								{if rand (* %hit_tank__inter_spall 0.3)
+								; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
+								;   no knock-out lottery for 149 mm class HE: safety_bighe.inc gives the minimum band. Was: the roll for every fg hit
+								{if tagged "sp_c_maximum"
+									else rand (* %hit_tank__inter_spall 0.3)
 									{if not "internal_damage"
 										{set "internal_damage" 1}
 										;{components "internal_components" break}
@@ -1505,7 +1554,10 @@
 								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
 							}
 							{if tagged "sp_c_fg"
-								{if rand (* %hit_tank__inter_spall 0.3)
+								; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
+								;   no knock-out lottery for 149 mm class HE: safety_bighe.inc gives the minimum band. Was: the roll for every fg hit
+								{if tagged "sp_c_maximum"
+									else rand (* %hit_tank__inter_spall 0.3)
 									{if not "internal_damage"
 										{set "internal_damage" 1}
 										;{components "internal_components" break}
@@ -1591,7 +1643,10 @@
 								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
 							}
 							{if tagged "sp_c_fg"
-								{if rand (* %hit_tank__inter_spall 0.3)
+								; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
+								;   no knock-out lottery for 149 mm class HE: safety_bighe.inc gives the minimum band. Was: the roll for every fg hit
+								{if tagged "sp_c_maximum"
+									else rand (* %hit_tank__inter_spall 0.3)
 									{if not "internal_damage"
 										{set "internal_damage" 1}
 										;{components "internal_components" break}
@@ -1846,6 +1901,10 @@
 			}
 			else component "turret_drive"
 			{call "update_turret"}
+			;2026-12-10 owner: "mantlet penetration and wear should be able to break gun elevation and the gun itself":
+			;   a gun repair frees the elevation jam. Was: none
+			else component "gun"
+			{if tagged "robz_elev_jam" {tags remove "robz_elev_jam"}{ik_enable "gun_rot" 1}}
 			else component "vertical_drive"
 			{ik_enable "gun_rot"}
 			else component "body"

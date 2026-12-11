@@ -1,5 +1,10 @@
 {entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": these volumes named a part that was never declared, so a hit could never turn it red
+	;   or black; parts declared (wheels with RepairTime 10 and tag wheel). Was: no part.
+	{component "shield" {RepairTime 20}}	; volume shield (Kolesnikov wheeled mount shield, kept)
+	{component "wheell" {RepairTime 10} {tags "wheel"}}	; volume wheell
+	{component "wheelr" {RepairTime 10} {tags "wheel"}}	; volume wheelr
 	{props "vehicle"  "cannon" "cannon_small" "flak" "barrel1" "wheeled" "vision_cannon_low" "mgun_tripod"}
 	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): DShK on wheeled mounting, 157 kg [H1], rules in robz_crash.inc
 	("armor_medium")
@@ -55,6 +60,10 @@
 	{volume "wheell" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
 	{volume "wheelr" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
 	{Extension "dshk_stan.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": part turret (the traverse head) had no volume (pnv), so it could never be destroyed: text Box over the
+	;   turret.ply mesh (bone turret, x -3.79..2.28 y -2.28..3.19 z 0..4.72 units), component turret, thickness 5 [I] (MG mount steel). Was: no turret volume
+	{Volume "turret" {Box 6.07 5.47 4.72} {Bone "turret"} {Position -0.755 0.455 2.36}}
+	{volume "turret" {tags "turret"} {component "turret"} {thickness 5}}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w1.ebm") sx(0.1429) sy(0.2389) ox(-15.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.05 x 0.85 m [I] from the model, box 3.01 x 1.80 m (minimum size), class l2w1, centre -0.76 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{bone "basis"
 	}
@@ -77,7 +86,8 @@
 	}
 	; 2026-11-30 owner: "57.3 a" - was 0 mm with no part. 7 mm and part gun, the gun volume value of the other
 	; machine gun stands (cannon_armor.ext setting gun of armor_medium: 7 mm; bredaM31, maxim, vickers_mgun, browning_m2hb)
-	{Volume "barrel"
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": volume barrel renamed gun with the mdl, tags gun added. Was: {Volume "barrel" (no tags)
+	{Volume "gun" {tags "gun"}
 		{thickness 11}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel 11 = 12,7mm_dshk mean wall 15.1 (hmg scale, measured) x 0.7 [E], was 7/7/7/7/7/7
 		{component "gun"}
 	}

@@ -655,14 +655,15 @@
 		1.76604	-0.14613	-1.85008
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun tube fitted to the short KwK 38 barrel mesh: x 1.18..2.51 m (it reached 3.55 m, the long gun muzzle, 1 m in front of this barrel). Was: Cylinder 1.06493 47.25, centre 13.3791
 {Volume "gun"
-	{Cylinder 1.06493 47.25}
+	{Cylinder 1.06493 26.65}
 	{Bone "gun"}
 	{Matrix34
 		0	1	0
 		0	0	1
 		1	0	0
-		13.3791	0.030541	-0.0226222
+		3.077	0.030541	-0.0226222
 	}
 }
 {Volume "mantled"
@@ -722,6 +723,28 @@
 	{Box 35 1.02 7}
 	{Bone "detail6"}
 	{Position 0	-0.6	0}
+}
+; 2026-12-11 owner: "6 add them": MG barrel volume on bone mgun1 (hull MG34 in the ball mount): Cylinder r 0.28 u, length 2.91 u (0.15 m) = the front 60 % of the MG mesh mgun1.ply (the barrel jacket), on the bore axis along the bone x, measured from the mesh [M] [I]. Value 6 in the defs. Was: none
+{Volume "mgun1"
+	{Cylinder 0.28 2.91}
+	{Bone "mgun1"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		3.35	0	0
+	}
+}
+; 2026-12-11 owner: "6 add them": MG barrel volume on bone mgun2 (coaxial MG34 beside the main gun): Cylinder r 0.28 u, length 2.91 u (0.15 m) = the front 60 % of the MG mesh mgun2.ply (the barrel jacket), on the bore axis along the bone x, measured from the mesh [M] [I]. Value 6 in the defs. Was: none
+{Volume "mgun2"
+	{Cylinder 0.28 2.91}
+	{Bone "mgun2"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		2.75	0	0
+	}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.07 x 3.00 x 1.64 m
 {Volume "ram"

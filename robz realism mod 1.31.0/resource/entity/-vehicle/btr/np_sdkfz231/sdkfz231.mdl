@@ -427,6 +427,12 @@
 	{Bone "gun"}
 	{Position 0.00618172	0.0093837	-7.60825}
 }
+; 2026-12-11 owner: "6 add them": W1107 mgun = coaxial MG34 barrel: mgun.ply on bone mgun measured, z -13.5..0.4 units, radius 0.6 units [M]. Was: no volume
+{Volume "mgun"
+	{Cylinder 0.6 13.9}
+	{Bone "mgun"}
+	{Position 0 0 -6.55}
+}
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}

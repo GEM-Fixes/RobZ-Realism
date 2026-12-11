@@ -76,7 +76,7 @@
 			{bottom	75.3}	; cheek 82 cast (no face), was 90
 			{left	0.1}	; inner face, was 90
 			; cast: nominal 5 mm x 0.7946 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 4
-			{right	4}	; gun opening behind the mantlet 5 cast, was 90
+			{right	75.3}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": the right byte holds the FRONT faces of the centre cheek block, seen from the front and top around the mantlet; 4 (Gates of Hell kv1s.ext turret5 front 5, the gun opening) only fits a face hidden behind the mantlet, so the turret front 82 cast = 75.3 as its other slots, [G] kv1s.ext turret3/4 82 x 0.9180 [I]. Was: right 4 (gun opening behind the mantlet 5 cast, was 90)
 		}
 	}
 	{Volume "engine"
@@ -107,7 +107,13 @@
 	}
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of the body and turret volumes show (area 0 = own slot,
 	;   eGameEntityArmor.cpp:135-137); was turret(82 75 75 35) body(75 60 60 35) body2(40 60 60 35) body3(75 60 60 35)
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (76.2 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.01 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion (tube rear 0.38 m ahead of it), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 1.94 -0.08}}
+	; 2026-12-11 owner: "6 add them": rear turret MG barrel, new volume mgun1 (box in kv-1s.mdl), 6 = MG barrel figure (BALANCE barrel rule, as the wave 1 MG barrels) [I]. Was: none
+	{volume "mgun1" {thickness 6}}
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] kv1s.ext:15; was 30
 	;   (class macro armor_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
@@ -121,6 +127,12 @@
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0 so the engine volume (deck, upper rear) shows its own slots; was t(40 60 60 40)
 	("armor_engine"  t(0 0 0 0))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet area 0 so its own slots show; was t(90)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": turret ring band (coordinator Q1): new box ringband on the body bone closes the open slot under the turret (gap scan: slot z 1.55..1.69 m, x -0.88..1.36, y -0.90..0.90; box world x -0.89..1.37, y -0.91..0.91, z 1.545..1.69); 68 = Gates of Hell kv1s.ext turret7 Turret base ring 75 cast 0.8063, by rule A1 75 x 0.9066 = 68.0 (equal to the turret side 68); top 40 as the hull roof, bottom inner 0.1 [I]. Was: no volume
+	{Volume "ringband" {Box 45.2 36.4 2.9} {Bone "body"} {Position 6.9 0 12.95}}
+	{volume "ringband" {tags "body"} {component "body"} {thickness 68 {top 40} {bottom 0.1}}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": commander cupola, no volume before (rule 15): new box cupola on the turret bone, size from the turret mesh (turret_s.ply slab z >= 16 units, y >= 0: Box 20.8 10.5 2.4 as tested in HOWTO d, then taken down 2.6 units to the turret volume top so no slot stays open under it: Box 20.8 10.5 5.0, centre z 16.1); 53 = Gates of Hell kv1s.ext cupola 60 cast 0.8063 by rule A1 (60 x 0.8826), top 25 = 30 x 0.8346, bottom inner 0.1 [G][I]. Was: no volume
+	{Volume "cupola" {Box 20.8 10.5 5.0} {Bone "turret"} {Position -2.9 5.7 16.1}}
+	{volume "cupola" {tags "turret"} {component "turret"} {thickness 53 {top 25} {bottom 0.1}}}
 	("armor_mantlet" t(0))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (mantlet2 and turret front 75.3), so it is part of the gun
 	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
@@ -250,4 +262,11 @@
 	{tag "sgf_80 sgr_60"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 60 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, V-2K V-12 diesel [H] (Zaloga, KV-1 and 2 Heavy Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_100 robz_nxr_10 robz_ckv robz_pm_kv1s_42 robz_prk_270 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_rus_fg_art robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 53.51 kg (count 507.93, other 21), explodes over 8.03 kg = count 97.19 (bucket 100), 9.49 counts per kg (bucket 10); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 277.98 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body2 gets the tag body; it was in part body without the tag "body" the scripts test. Was: no tag body
+	{volume "body2" {tags "body"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body3 gets the tag body; it was in part body without the tag "body" the scripts test. Was: no tag body
+	{volume "body3" {tags "body"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

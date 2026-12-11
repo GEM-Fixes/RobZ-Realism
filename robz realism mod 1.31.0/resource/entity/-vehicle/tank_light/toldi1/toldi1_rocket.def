@@ -26,6 +26,9 @@
 		{digit_folder "ger"}
 	}
 	("armor_light" turret(13 13 13 8) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body sides 0, own plates read (eGameEntityArmor.cpp:135); turret front 13, [I] turret front; no Gates of Hell Toldi; Toldi I armour 7-13, so no plate is above 13 (Wikipedia 38M Toldi); was turret(20 13 13 8) body(20 13 13 8)
+	; 2026-12-11 owner: "1 move": no main gun (the 215 mm launcher is the only big weapon; launcher only = skip form of BREECH.md step 6), so no breech box to hit [I]. Was: bone additional_components/gun_breech at the model origin, 15 own
+	("robz_breech_none")
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new coaxial MG barrel volume (in the .mdl), 6 = MG barrel 6 mm (ANSWERS.md A6) [E]. Was: none
 	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
 		{thickness 13	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, kept: no sure source (value read before); base
 			{front	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower hull front plate; no Gates of Hell Toldi; Toldi I armour 7-13, so no plate is above 13 (Wikipedia 38M Toldi); was read 20 (area body)
@@ -52,6 +55,12 @@
 	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0620 W1052 W1053 launcher gun volume added [I]: the 215 mm rocket pair had no hit volume (rule 15). Box from the mesh, rocket00.ply and rocket01.ply in the 215_gun_rot_1 frame x -10.90..10.89, y -4.21..0.84, z -6.22..6.22 units (both rockets and the gap); no Gates of Hell Toldi. Was: no gun volume
+	{Volume "gun" {Box 21.79 5.05 12.44} {Bone "215_gun_rot_1"} {Position 0 -1.69 0}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0620 launcher rails 2 [E] [I], the same as the Calliope tubes (BALANCE.md rocket tubes 25 -> 2); area gun 0 so the own value is read; gun_breech keeps its 15 as an own value. Was: area gun 15 (armor_light), no gun volume
+	{armor {setting "gun" {thickness 0}}}
+	{volume "gun" {thickness 2}}
+	{volume "gun_breech" {thickness 15}}
 	("armor_engine"  t(13))
 	("crew_3_human_extended")
 	{boarder
@@ -130,4 +139,7 @@
 ;("turret_speed_zenite")
 	{tag "sgf_13 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_47 robz_nxr_10 robz_ckv robz_pm_toldi1_rocket robz_prk_0 robz_cksa robz_cktail robz_cks_8 robz_cki_s_buzoganyveto215 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 15 kg (count 150, other 21), explodes over 2.25 kg = count 43.5 (bucket 47), 10 counts per kg (bucket 10); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

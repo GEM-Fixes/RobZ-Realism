@@ -560,10 +560,10 @@
 		37.6	0.0955033	14.4
 	}
 }
-{Volume "inbody"
+{Volume "inbody" ; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inbody x 26.0 -> 22.6 so the box lies inside the cab box (it straddled cabin and cabin1 and showed from outside; mesh measure, rule 1; W0431). Was: {Position 26.0 5.0 22.0}
 	{Box 6.0 11.0 12.0}
 	{Bone "cabin"}
-	{Position 26.0	5.0	22.0}
+	{Position 22.6	5.0	22.0}
 }
 {Volume "engine"
 	{Box 18.0 12.0 14.0}

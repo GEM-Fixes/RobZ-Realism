@@ -17,6 +17,11 @@
 		}
 	}
 	{Extension "bredasafat77_stan.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.4 length 8 along bone mgun +x,
+	;   measured from the weapon item mesh bredasafat88 (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 17.57 back to x 9.57 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.4 8} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 13.5696 -1.2034 -0.0833}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 
 	{boarder
 		{anm "gunner"

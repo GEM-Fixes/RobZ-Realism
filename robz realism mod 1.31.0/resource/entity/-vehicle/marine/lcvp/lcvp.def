@@ -49,6 +49,12 @@
 		{able {touch 0}}
 	}
 	; --- end Godny hitbox armor ---
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new floor plate body_floor (W0917): part body, tag body, 1 [I] (plywood bottom; the sides are 6.35, BAL:4626). Was: no floor
+	{Volume "body_floor"
+		{tags "body"}
+		{component "body"}
+		{thickness 1}
+	}
 	;{Volume "body_B"	; 2026-12-03 (owner: "get all the entities done"): dead line, lcvp.mdl (body_l, body_r, body_rear, door) has no volume body_B; kept as a comment, was live
 		;{tags "body"}
 		;{thickness 20}

@@ -121,6 +121,7 @@
 	{Extension "ab41.mdl"}
 	; earlier: 2026-12-03 (owner 110.5: "110.5 yes"): 20 mm Breda 35 barrel 20 [G] as the like 20 mm barrels (GoH sdkfz250a_9.ext gun 20, staghound_mk1.ext gun 20); was 0 (no line)
 	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_m35 mean wall 14.8 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{volume "mgun2" {thickness 6}}	; 2026-12-11 owner: "6 add them": new rear MG barrel volume (ab41.mdl), MG barrel 6 (ANSWERS.md A6; DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
 	{volume "detail1" {thickness 0.5}}	; 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): detail1 is the spare wheel on the hull side (ab41.mdl cylinder like the road wheels): a tyre, 0.5 [E] = owner 86.1 tyre figure (road wheels read the armoredcar.ext class 5, listed for 110.2); was 0 (no line)
 	{volume "detail2" {thickness 0.5}}	; 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): detail2 is the spare wheel on the other hull side: a tyre, 0.5 [E] = owner 86.1 tyre figure; was 0 (no line)
 	{bone "turret"
@@ -132,4 +133,7 @@
 ;("turret_speed_zenite")
 	{tag "sgf_16 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_ckv robz_pm_ab41 robz_prk_18 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ita_zenite_fg robz_ckg_4 robz_cki_g_oto_mod35"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 17.92 kg, events c4 g4 + small arms, box 0.18 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

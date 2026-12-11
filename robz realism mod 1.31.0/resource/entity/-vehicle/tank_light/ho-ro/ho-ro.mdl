@@ -640,6 +640,12 @@
 	{Bone "detail6"}
 	{Position -0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0541 the right fender stowage box (mesh detail5.ply, world x -31.7..-21.1 y 19.8..23.8 z 22.6..27.0) had no volume while the left one (detail6) has; box from the mesh [M mesh]. Was: none
+{Volume "detail5"
+	{Box 10.6 4.0 4.4}
+	{Bone "detail5"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "engine"
 	{Box 32.0 26.0 15.0}
 	{Bone "engine"}

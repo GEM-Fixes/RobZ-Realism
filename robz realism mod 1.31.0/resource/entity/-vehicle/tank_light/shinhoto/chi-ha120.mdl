@@ -695,6 +695,12 @@
 	{Bone "turret"}
 	{Position 9.3778	1.0611	0.9788}
 }
+; 2026-12-11 owner: "6 add them": hull MG (bone mgun, tube z 1.64..9.83) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun"
+	{Cylinder 0.65 8.2}
+	{Bone "mgun"}
+	{Position 0.02	0	5.73}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

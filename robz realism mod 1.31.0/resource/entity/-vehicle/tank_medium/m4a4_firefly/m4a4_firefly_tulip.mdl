@@ -860,6 +860,53 @@
 		14.6458	0.116593	0.232639
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": the two RP-3 rockets on the rails had no volume; cylinders on the rocket00 / rocket01 bones sized from rocket00.ply (36.3 x 4.2 units, centre y 0.33 z -0.18), [I]. Was: no volume
+{Volume "guns1"
+	{Cylinder 2.1 36.3}
+	{Bone "rocket00"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		0	0.33	-0.18
+	}
+}
+{Volume "guns2"
+	{Cylinder 2.1 36.3}
+	{Bone "rocket01"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		0	0.33	-0.18
+	}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": radio bustle zip1, glacis applique plates plate1 / plate2 and highlights_mto copied from m4a4_firefly.mdl:764-773, :839-853: same body.ply / turret.ply and the same bone matrices, plate1.vol / plate2.vol in this folder. Was: missing
+{Volume "plate1"
+	{Polyhedron "plate1.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "plate2"
+	{Polyhedron "plate2.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "zip1"
+	{Box 10.8 17.6 8.0}
+	{Bone "turret"}
+	{Position -26.7	0.0	0.3}
+}
+{Volume "highlights_mto"
+	{Box 30.0 34.0 20.0}
+	{Bone "engine"}
+	{Matrix34
+		0.990268	0	0.139173
+		0	1	0
+		-0.139173	0	0.990268
+		2.0	0	-9.0
+	}
+}
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.78 x 2.71 x 1.87 m
 {Volume "ram"
 	{Box 135.66 54.14 37.48}

@@ -61,7 +61,8 @@
 		("car_trace" fx("tracewheel04") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
 	}
 	{Extension "gaz67.mdl"}
-	{Volume "Body"
+	; 2026-12-11 owner: "9 rename": volume name Body -> body, the lower-case name of the model volume, so this def block names it the standard way [I: reading unchanged where names match without case; where the engine matches case-sensitively the block was dead and now gives the body volume its tag body / component body]. Was: Body
+	{Volume "body"
 		{tags "body"}
 		{component "body"}
 		{thickness 7}
@@ -74,4 +75,11 @@
 		{density 0}
 	}
 	{tag "robz_ckv robz_pm_gaz67 robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body1 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	{volume "body1" {component "body"} {tags "body"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume bodyback1 joins part bodyback and gets the tag bodyback; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag bodyback
+	{volume "bodyback1" {component "bodyback"} {tags "bodyback"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

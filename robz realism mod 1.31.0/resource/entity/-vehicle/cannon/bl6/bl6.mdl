@@ -365,6 +365,18 @@
 		1.38716	0.389897	0
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0183 the wheels had no axle between them (0.5 m clear gap from the front); axle cylinder from the mesh: along y from -1.08
+; to 1.14 m at x 0.10, z 0.54, r 0.06 m, on the body bone [I]. Was: no volume
+{Volume "axle"
+	{Cylinder 1.20 44.40}
+	{Bone "body"}
+	{Matrix34
+		0.0000	-1.0000	0.0000
+		1.0000	0.0000	0.0000
+		0.0000	0.0000	-1.0000
+		-0.0782	0.0455	0.0221
+	}
+}
 {Volume "wheelleft"
 	{Cylinder 10.8962 7.52819}
 	{Bone "wheell"}

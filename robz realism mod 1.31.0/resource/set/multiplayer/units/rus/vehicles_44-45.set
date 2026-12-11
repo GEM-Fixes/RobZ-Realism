@@ -127,7 +127,7 @@
 ("unit_vehicle_members_sided" side(rus) name(veteran_sniper_hero) vehicle1(gaz67) member1(rus_vetsniper:2) member2(tankman2:0) charge(240) tags(all hero 44 45 sniper_h_g) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 44.25} {note "no breed file, not in the sum: rus/rus_at_rifle_ptrs"}}
-("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle:2) member2(rus_at_rifleassist:3) member3(rus_at_rifle_ptrs:1) charge(120) tags(all hero 44 45) group(h9) button(hero) level(1) cost(1.0) fore(-1.5))	; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) (no breed file)
+("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle_vet3:2) member2(rus_at_rifleassist:3) member3(rus_at_rifle_ptrs:1) charge(120) tags(all hero 44 45) group(h9) button(hero) level(1) cost(1.0) fore(-1.5))	; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) (no breed file) ; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": PTRD men use their own breed rus_at_rifle_vet3 (rus_at_rifle at vet start 3), PTRS man breed set to vet start 3; assistants unchanged. Was: member1(rus_at_rifle:2)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 395.37}}
 ("unit_infantry_sided_members6" side(rus) name(rifle_platoon_hero) member1(rus_squadleader_smg:3) member2(rus_rifle_sa:6) member3(rus_rifle:6) member4(rus_smg:9) member5(rus_mgun_asst:3) member6(rus_mgun:3) charge(120) tags(all hero 44 45) group(h2) button(hero) level(1) cost(3.0) fore(-0.5))
@@ -143,10 +143,10 @@
 ("unit_vehicle_pair_sided" side(rus) name(bs_3_w_t34m_hero) vehicle1(t34m) vehicle2(bs3) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(all hero 44 45) group(h4) button(hero) level(1) cost(7.0) fore(-0.5))
 
 ;{price {rule hero_squad} {paid "sp"} {cost 5} {members 97.68} {note "vehicle not in the sum: ot34_2 x2"}}
-("unit_vehicles1_members3_sided" side(rus) name(dual_ot_34s_w_tank_riders_hero) vehicle1(ot34_2) member1(tankman:3) member2(tankman:1) member3(rus_shock_smg:4) charge(750) tags(all hero 44 45 flamethrower) group(h7) button(hero) level(1) cost(5.0) fore(0))
+("unit_vehicles1_members3_sided" side(rus) name(dual_ot_34s_w_tank_riders_hero) vehicle1(ot34_2) member1(tankman:3) member2(tankman:1) member3(rus_tank_rider_pzf60:4) charge(750) tags(all hero 44 45 flamethrower) group(h7) button(hero) level(1) cost(5.0) fore(0))	; 2026-12-11 owner: "The guys on the ot t34 hero buy are supposed to be a special breed each with a panzerfaust 60": tank riders get their own breed rus_tank_rider_pzf60 (rus_shock_smg + one Panzerfaust 60), count 4 kept. Was: member3(rus_shock_smg:4)
 
 ("unit_vehicle_members_sided" side(rus) name(isu_122_hero) vehicle1(isu122) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 45 sheavy) group(h5) button(hero) level(1) cost(8.0) fore(-1.5)) ;2000 sec	; 1945 only, BR-471B; 1944 card is isu_122_hero_44 (rounds audit X10) 2026-11-29
-("unit_vehicle_members_sided" side(rus) name(isu_122_hero_44) vehicle1(isu122_44) member1(tankman:3) member2(tankman2:1) charge(800) tags(hero 44 sheavy) group(h5) button(hero) level(1) cost(7.0) fore(-1.5)) ;2000 sec	; 1944 card: BR-471 in place of BR-471B, cost 8.0 -> 7.0 (rounds audit X10, owner) 2026-11-29
+; 2026-12-11 owner: "Take out the split cards with the lesser shells for now": 1944 half of the year split, taken out. Was: ("unit_vehicle_members_sided" side(rus) name(isu_122_hero_44) vehicle1(isu122_44) member1(tankman:3) member2(tankman2:1) charge(800) tags(hero 44 sheavy) group(h5) button(hero) level(1) cost(7.0) fore(-1.5)) ;2000 sec	; 1944 card: BR-471 in place of BR-471B, cost 8.0 -> 7.0 (rounds audit X10, owner) 2026-11-29
 
 ("unit_vehicles2_members1_sided" side(rus) name(dual_d_1_152mm_artillery_w_t34ms_hero) vehicle1(d1) vehicle2(t34m) member1(vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h8) button(hero) level(1) cost(12.0) fore(-0.5))
 

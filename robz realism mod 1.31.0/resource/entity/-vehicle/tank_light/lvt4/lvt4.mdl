@@ -618,10 +618,11 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0553 inturret stuck out under the turret; cut inside the turret vol, world z 45.4-47.4; turret bottom 44.7 meets deck top 44.9, no ring band needed [M mesh]. Was: {Cylinder 14.0 5.0} {Position 0.0 0.0 0.0}
 {Volume "inturret"
-	{Cylinder 14.0 5.0}
+	{Cylinder 13.0 2.0}
 	{Bone "turret"}
-	{Position 0.0	0.0	0.0}
+	{Position 0.0	0.0	1.5}
 }
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
 ;   hole volume hole_ring (otlight): turret ring opening through the deck body1; the basket floor is the top of body (not holed: the old hole_bod would open its sides); world centre x -0.92 y 0, radius 0.62, z 1.85..2.4 m;

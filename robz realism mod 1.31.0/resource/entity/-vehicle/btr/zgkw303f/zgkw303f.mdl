@@ -1235,6 +1235,12 @@
 	{Bone "body"}
 	{Position -4.75134	0.0394531	5.36859}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0152 interior set: crew box inbody in the cab (body + body2), inside the skin (measured, 0 sample points outside), world m x -0.30..0.50 y -0.60..0.60 z 0.85..1.35; value car.ext inbody 2, no bullet [I]. The engine volume stays: it is the hood armour in front of the cab. Was: no interior volume
+{Volume "inbody"
+	{Box 16.0 24.0 10.0}
+	{Bone "body"}
+	{Position 10.04	0	0.96}
+}
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}
@@ -1255,10 +1261,11 @@
 		9.82401	3.42678	0.192092
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0153 inventory sat in the open gap between body3 and body5, 2 m wide; moved 0.53 m back into body3 under the turret and narrowed to 1.30 m, fully inside (measured). Was: Box 9.89353 39.2873 12.3311, Position -14.5023 -0.0835614 0.75847
 {Volume "inventory"
-	{Box 9.89353 39.2873 12.3311}
+	{Box 9.89353 26.0 11.0}
 	{Bone "body"}
-	{Position -14.5023	-0.0835614	0.75847}
+	{Position -25.0023	-0.0835614	0.75847}
 }
 {Volume "trackleft"
 	{Box 44.5 7.35089 15.3909}

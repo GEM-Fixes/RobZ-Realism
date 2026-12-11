@@ -141,14 +141,16 @@
 		}
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0211 body box floated above the tripod legs (box bottom z 0.91 m, leg volume tops 0.87, mesh measure); bottom lowered
+; 0.05 m to z 0.86 so it meets the legs, top kept. Was: {Box 8.85902 5.23487 3.22146}, translation z 0.181684
 {Volume "body"
-	{Box 8.85902 5.23487 3.22146}
+	{Box 8.85902 5.23487 4.22146}
 	{Bone "body"}
 	{Matrix34
 		1	1.57356e-005	0
 		-1.57356e-005	1	0
 		0	0	1
-		0.871643	-0.11919	0.181684
+		0.871643	-0.11919	-0.318316
 	}
 }
 {Volume "stan1"

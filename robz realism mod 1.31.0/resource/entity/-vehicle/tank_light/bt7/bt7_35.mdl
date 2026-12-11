@@ -459,14 +459,15 @@
 		26.8803	1.41121	-0.873039
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": crew box shrunk inside the hull (W0507 / W0515 / W0519): its top stood at z 1.60 m, above the hull roof (1.48 m) in the turret base gap, so it showed as a 1 mm face around the turret base; height 20.7453 -> 18.0 units, centre moved down 1.37265 units along the box z axis, bottom kept, top now 1.46 m (mesh measure, scn.js). Was: {Box 14.761 16.3401 20.7453}, Matrix34 row t 12.2758 -0.292446 2.0414
 {Volume "crew"
-	{Box 14.761 16.3401 20.7453}
+	{Box 14.761 16.3401 18.0}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
 		0	0.999847	-0.0174524
 		0	0.0174524	0.999847
-		12.2758	-0.292446	2.0414
+		12.2758	-0.316402	0.66896
 	}
 }
 {Volume "engine"
@@ -488,6 +489,12 @@
 		1	0	0
 		0.81674	1.835235	-0.1611301
 	}
+}
+; 2026-12-11 owner: "6 add them": new coaxial DT machine gun barrel volume (A6): cylinder radius 0.45 units, 8.36 units long, on bone coaxial_mgun, sized on coaxial_mgun.ply (z -0.85..7.52, x 0.76, y 1.1 units) [I]. Was: no volume
+{Volume "mgun"
+	{Cylinder 0.45 8.36}
+	{Bone "coaxial_mgun"}
+	{Position 0 -0.06 3.33}
 }
 {Volume "inventory"
 	{Box 24.0605 15.2712 17.6252}

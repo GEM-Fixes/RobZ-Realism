@@ -9,7 +9,8 @@
 	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell ds39_stand.def (real mm)
 		{setting "shield" {thickness 6}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 6 [G] ds39_stand.def shield 6; was 4 (armor_light class of cannon_mgun.ext)
 	}
-	{props "vision_cannon_low" "cannon" "round_sandbag" "cannon_small"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": prop small_weapons (cannon.inc: a shell or zenite pierce, or a blast over 1.1, destroys the MG). Was: {props "vision_cannon_low" "cannon" "round_sandbag" "cannon_small"}
+	{props "vision_cannon_low" "cannon" "round_sandbag" "cannon_small" "small_weapons"}
 	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): Degtyarev MG on stand, 50 kg [E], rules in robz_crash.inc
 	{collider "cannon_small"}
 
@@ -39,6 +40,11 @@
 	}
 
 	{Extension "Degtyarev_stan.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.49 length 12 along bone mgun +x,
+	;   measured from the weapon item mesh ds39 (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 21.55 back to x 9.55 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.49 12} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 15.5511 -1.3652 -0.0216}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 	{bone "turret"
 		{limits -60 60}
 	}

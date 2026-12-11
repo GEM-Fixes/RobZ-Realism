@@ -601,6 +601,12 @@
 	{Bone "wheelsr"}
 	{Position -4.109	-4.19956	0.218674}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0643 turret ring band [I] added: the turret sits raised, open gap between the body.vol top (z 30.7) and the turret.vol bottom (z 33.0, world units); cylinder axis z, radius 18 (ring about 1.8 m, turret.ply base), length 2.9 so it overlaps both. Was: no ring volume
+{Volume "ring"
+	{Cylinder 18 2.9}
+	{Bone "body"}
+	{Position 4.69 -0.12 10.66}
+}
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}

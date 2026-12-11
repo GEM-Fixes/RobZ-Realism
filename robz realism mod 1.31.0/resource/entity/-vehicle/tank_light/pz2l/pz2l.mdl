@@ -463,14 +463,15 @@
 	{Bone "body"}
 	{Position 0.0	0.6	0.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1092 gun cylinder ran 0.6 m back through the mantlet and turret; shortened to the barrel, muzzle kept at 2.25 m (mesh measure). Was: Cylinder 1.16064 40.1702, translation 6.7417 -0.197508 0.407758
 {Volume "gun"
-	{Cylinder 1.16064 40.1702}
+	{Cylinder 1.16064 28}
 	{Bone "gun_rot"}
 	{Matrix34
 		0.0025406	-0.999844	-0.0174818
 		-0.00011173	0.0174816	-0.999847
 		0.999997	0.00254216	-6.72995e-005
-		6.7417	-0.197508	0.407758
+		12.8267	-0.1820	0.4074
 	}
 }
 {Volume "inventory"

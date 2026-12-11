@@ -31,6 +31,7 @@
 		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): hull sides (top and front slots), belly (rear slot) and lower rear (left slot), [G] sdkfz251d_1.ext:18; was 15
 			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): lower nose, [G] sdkfz251d_1.ext:19; was 15
 			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face: top of the tub is the compartment floor (open top above); was 15
+			{rear	5.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0081 belly (rear slot of body.vol = belly faces 12-17, mesh measure) 5.5 [G] GoH sdkfz251b.ext body1-3 bottom 5.5. Was: base 8
 		}
 	}
 	{volume "body2"	; engine hood
@@ -69,7 +70,7 @@
 	{Volume "turret"
 		{tags "turret"}
 		{component "turret"}
-		{thickness 15}
+		{thickness 5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0083/W0411 the turret volume is the 3.7 cm Pak 36 shield: gun shield 5 by the gun shield rule (owner 59.7 a, BALANCE gun shields Pak 36 5). Was: {thickness 15}
 	}
 	{component "body"
 		{RepairTime 15}
@@ -181,4 +182,7 @@
 	{tag "sgf_10 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
 	{tag "robz_nxt_120 robz_nxr_68 robz_ckv robz_pm_btr_np_sdkfz251_1_np_sdkfz251_10 robz_prk_47 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet37_ger_ap"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.37 kg (count 271.16, other 0), explodes over 2 kg = count 124.24 (bucket 120), 62.12 counts per kg (bucket 68); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 46.76 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

@@ -10230,6 +10230,45 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   medium_tank, light_tank and the tag armored_car; tank_sounds.inc sets heavy_tank 0 and
                   super_heavy_tank 1 on the Maus, so a ground burst on the Maus keeps the old rule (crew 0.5,
                   wreck) [I, read in code]. Owner: add super_heavy_tank?
+            N-654 T    2026-12-11 owner: "breach box should be a gun component": the gun_breech box is a volume of part
+                  gun (tank_unarmed.ext new_components, new_components_vol.ext); part gun_breech commented out; script
+                  rolls fold into the gun (CHANGES / BALANCE 2026-12-11, breechgun). Game checks owed, nothing was run:
+                  a shell through the hull into the breech box turns the gun red (gun picture, gun repair); a blast
+                  reaching gun and breech gives one gun event; a breech roll on a red gun can make it black (0.2);
+                  a robz_breech_none vehicle takes no breech hit; game.log free of robz_breech_part_left,
+                  robz_breech_no_gun_part, robz_breech_fire_broken_gun.
+            N-655 OPEN 2026-12-11 owner call [I]: with the breech in part gun, a damaged breech is a broken gun, and
+                  a broken gun does not fire, so the breech explosion on firing (gun_breech_fire, 0.5 per shot) now
+                  practically never runs; the cook-off barrel smoke now follows the gun state (any broken gun), not a
+                  breech hit. Keep, or give a red gun its own firing risk?
+            N-656 OPEN 2026-12-11 engine [I, read in code]: a part repair clears the wear spots only of the volume
+                  named like the part (eActorComponent.cpp:179-185), so after a gun repair the breech box keeps its
+                  wear spots (spots are local, the area gun has no whole_wound). Same as body1 / body2 in part body.
+            N-657 OPEN 2026-12-11 def follow-up: a vehicle whose breech box is still at the model origin now loses
+                  part gun to a hit on that stray box (before only part gun_breech broke).
+                  DONE 2026-12-11 (breechnone): the 16 candidates have no gun_breech box at all [V armorview]: btr and
+                  car defs include car.ext / armoredcar.ext, whose own armor_light / armor_medium / armor_light_btr
+                  do not call new_components; the towed / stand defs show none in the JSON either. No change.
+                  Scan of all vehicle defs: 7 cannon defs still had the box at the origin; box moved to the breech
+                  (BREECH.md form, gun bone, interior, avdiff gun_breech rows only): isu122, isu122_44,
+                  isu122_guard, isu122_guard_44, isu152, isu152_guard, hetzer_ger2.
+                  LEFT, box still at the origin: mantlet first lot (churchill_mk_ix, churchill_mk_v_cs, mk4, mk4_42,
+                  mk6, mk6_42, crusaderi, crusaderics, crusaderii, crusaderaa2, pz3e), black_prince, and
+                  -vehicle/cannon 203b4, 280br5, karlthor (cannon worker). Not run in the game [T].
+                  Table: armour-sheets/review-2026-12-11/changes-breechnone.md.
+            N-658 OPEN 2026-12-11 owner call [I]: one pierce can now roll the gun twice (the breech roll, then the
+                  turret gun rolls), so a working gun can go black in one pierce, worst case about 0.75 % (0.25 x
+                  0.15 x 0.2); before the two rolls hit two parts. Accept, or let only one gun roll act per pierce?
+            N-659 OPEN 2026-12-11 owner call [I]: "jap knee mortar sequence for regular infantry / move japan regular
+                  sequence to russian sequence otherwise" read as: a regular sequence holding the knee mortar takes the knee
+                  list, all others the Russian list. No 1.31.0 regular sequence holds a knee mortar (1.30.10 buy 4 did), so all
+                  four take 100 88 88 82 82 (riflemans 44-45 five buys 769 -> 789). Other reading: the knee list for the regulars.
+            N-660 OPEN 2026-12-11 owner call: re-price suggestions, robz-price-models-mp-cp.md 4.5 (fixes for Part 3) and
+                  4.6 (chart balance: Japanese AT rifles 47 vs 67 target, AT launchers +45 %, usa stormtrooper_at 80 -> 58,
+                  Soviet AT rifle sequence 66 -> 51). Not built.
+            N-661 OPEN 2026-12-11 housekeeping: the ;{price} comments above cards still show the pre re-price figures
+                  (pricecalc apply would also add card_price lines to about 40 files); 95 crew and miner breed rows keep their
+                  capture weight off the model (cw = cp gives 0). Re-price not run in the game [T].
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

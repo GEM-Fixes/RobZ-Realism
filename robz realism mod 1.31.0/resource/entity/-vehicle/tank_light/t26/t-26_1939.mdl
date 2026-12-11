@@ -700,6 +700,34 @@
 		5.13141	0.0295393	0.113126
 	}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0604 turret volume 5 cm over the superstructure volume (body1 top 30.04, turret bottom 31.0 units) where the mesh is closed; ring band on the body bone, radius 10 units around the turret axis (mesh measure) [I]
+{Volume "ring"
+	{Cylinder 10.0 1.2}
+	{Bone "body"}
+	{Position 1.84 3.01 14.35}
+}
+; 2026-12-11 owner: "6 add them": coaxial DT (bone mgun1, mesh x 0.68..5.57) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun1"
+	{Cylinder 0.55 4.9}
+	{Bone "mgun1"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		3.13	0	0
+	}
+}
+; 2026-12-11 owner: "6 add them": turret rear DT (bone mgun2, mesh x -0.16..4.06) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
+{Volume "mgun2"
+	{Cylinder 0.4 4.22}
+	{Bone "mgun2"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		1.95	0	0
+	}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

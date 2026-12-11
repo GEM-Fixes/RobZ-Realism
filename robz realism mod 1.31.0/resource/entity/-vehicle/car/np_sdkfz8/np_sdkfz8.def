@@ -1,5 +1,10 @@
 ; same as the other 1 def here; body in np_sdkfz8_body.inc
 {entity
 	(include "np_sdkfz8_body.inc")
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": windscreen glass read 0 (no area or own value reaches it); glass 0.1, the glass figure of this mod (Gates of Hell vehicle.ext:502-504 glass 0.1; W0416). Was: no line, glass 0
+	{volume "glass" {thickness 0.1}}
 	{tag "robz_ckv robz_pm_np_sdkfz8 robz_prk_0 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

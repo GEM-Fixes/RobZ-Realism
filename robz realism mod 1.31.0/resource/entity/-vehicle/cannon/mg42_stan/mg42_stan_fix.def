@@ -6,7 +6,8 @@
 	; calibre 12 gate: rifle-calibre rounds add no wear (eGameEntityArmor.cpp:156-157), coordinator interim until a wear system;
 	; durability pierce 9: a 12.7 mm or AT rifle round that passes wears 3/9 of one spot, not the whole body at once
 	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
-	{props "vision_cannon_minimum" "cannon_small"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": prop small_weapons (cannon.inc: a shell or zenite pierce, or a blast over 1.1, destroys the MG). Was: {props "vision_cannon_minimum" "cannon_small"}
+	{props "vision_cannon_minimum" "cannon_small" "small_weapons"}
 	{props "robz_gun_fixed"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): MG 42 on a fixed stand, 50 kg [E], rules in robz_crash.inc
 	{props "robz_gun_wear_g0"}	; 2026-12-05 owner: "186 add wear classes": wear class g0 of the gun blast wear pool (robz_gun_wear.inc, 4 steps to the knock-out), by real weight like the towed classes: MG 42 on a fixed stand, 50 kg [E]. robz_gun_fixed above stays for the crash rules (emplaced, not pushed). Was: none, the fixed class used the g1 table (5 steps)
 	{collider "cannon_small"}
@@ -24,6 +25,11 @@
 		}
 	}
 	{Extension "mg42_stan_fix.mdl"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": A6 "6 add them": barrel volume gun, text Cylinder r 0.5 length 9 along bone mgun +x,
+	;   measured from the weapon item mesh mg42_t (linked at bone mgun by cannon_mgun.ext, item root taken as the bone [I]): muzzle x 17.89 back to x 8.89 units, centre line from the barrel bins;
+	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
+	{Volume "gun" {Cylinder 0.5 9} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 13.3915 -1.4756 0.1535}}
+	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
 	{bone "turret" {limits}}
 
 	; --- Godny hitbox armor (ported from GodnyMod: mg42_stan_fix.def) ---

@@ -803,14 +803,45 @@
 	{Bone "engine"}
 	{Position -4.0	0.0	2.5}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0036/W0958/W1014-W1017 the one gun box (0.49 m bar across the quad mount, crossed 90 deg) is replaced by one cylinder per M2 HB barrel on its own bone gun1-gun4 (barrel mesh along bone x, 1.63 m, mesh measure; radius 1.0 unit over barrel and jacket [I]); the first keeps the name gun (B13). Was: {Volume "gun" {Box 41.4447 15.0288 9.79014} {Bone "gun_rot"} {Matrix34 0 0 -1 0 1 0 1 0 0 0.918271 1.33569 -0.0789528}}
 {Volume "gun"
-	{Box 41.4447 15.0288 9.79014}
-	{Bone "gun_rot"}
+	{Cylinder 1.0 32.6}
+	{Bone "gun1"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		0.918271	1.33569	-0.0789528
+		0	0	0
+	}
+}
+{Volume "gun2"
+	{Cylinder 1.0 32.6}
+	{Bone "gun2"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		0	0	0
+	}
+}
+{Volume "gun3"
+	{Cylinder 1.0 32.6}
+	{Bone "gun3"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		0	0	0
+	}
+}
+{Volume "gun4"
+	{Cylinder 1.0 32.6}
+	{Bone "gun4"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		0	0	0
 	}
 }
 {Volume "inventory"

@@ -726,6 +726,12 @@
 		0.4	0.0	0.0
 	}
 }
+; 2026-12-11 owner: "6 add them": new volume "mgun1" on the hull MG 34 (place mgun1) barrel, bone mgun1; box = mgun1.ply bounds in bone space (x, y, z -2.43..2.43, -0.28..0.28, -0.28..0.28 units), as the wave 1 Turan mgun2 box. Was: no volume
+{Volume "mgun1"
+	{Box 4.8514 0.5639 0.5639}
+	{Bone "mgun1"}
+	{Position 0 0 0}
+}
 {Volume "engine"
 	{Box 24.0 32.0 21.0}
 	{Bone "engine"}

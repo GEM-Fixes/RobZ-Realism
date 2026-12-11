@@ -1,6 +1,12 @@
 {game_entity
 	(include "/properties/cannon.ext")
-	{props "vehicle" "cannon" "cannon_small" "flak" "turret_rotator" "vision_cannon_low" "medium_weapons" "switch_mgun"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": these volumes named a part that was never declared, so a hit could never turn it red
+	;   or black; parts declared (wheels with RepairTime 10 and tag wheel). Was: no part.
+	{component "shield" {RepairTime 20}}	; volume shield (M45 mount armour shields, kept)
+	{component "wheelleft" {RepairTime 10} {tags "wheel"}}	; volume wheelleft
+	{component "wheelright" {RepairTime 10} {tags "wheel"}}	; volume wheelright
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": prop small_weapons (cannon.inc: a shell or zenite pierce, or a blast over 1.1, destroys the MG). Was: {props "vehicle" "cannon" "cannon_small" "flak" "turret_rotator" "vision_cannon_low" "medium_weapons" "switch_mgun"}
+	{props "vehicle" "cannon" "cannon_small" "flak" "turret_rotator" "vision_cannon_low" "medium_weapons" "switch_mgun" "small_weapons"}
 	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): M45 quadmount (Maxson), 1087 kg [H1], rules in robz_crash.inc
 	{collider "cannon_small"}
 	{targetSelector "cannon_bullet"}
@@ -77,6 +83,14 @@
 	{volume "wheelleft" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
 	{volume "wheelright" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
 	{Extension "maxson.mdl"}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new barrel volumes gun1..gun4 read 11 = browning_x4 mean wall 15.1 x 0.7 (m16.def:80, rule 119.1);
+	; area gun 0 so each reads its own line. Was: no barrel volumes (area gun 7)
+	{armor {setting "gun" {thickness 0}}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": gun part had no volume (pnv): the four barrel cylinders gun1..gun4 join component and tags gun (shape kept). Was: {volume "gunN" {thickness 11}}
+	{volume "gun1" {thickness 11} {tags "gun"} {component "gun"}}
+	{volume "gun2" {thickness 11} {tags "gun"} {component "gun"}}
+	{volume "gun3" {thickness 11} {tags "gun"} {component "gun"}}
+	{volume "gun4" {thickness 11} {tags "gun"} {component "gun"}}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2159) sy(0.2992) ox(-9))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.75 x 1.78 m [I] from the model, box 3.77 x 2.72 m, class l2w2, centre -0.45 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{Chassis "track"
 		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))

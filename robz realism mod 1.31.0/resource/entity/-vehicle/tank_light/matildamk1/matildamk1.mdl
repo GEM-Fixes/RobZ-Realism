@@ -576,6 +576,17 @@
     {Position -1.3688 -0.1230 13.4369}
 }
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 4.31 x 2.18 x 1.28 m, now box 5.61 x 2.40 x 1.29 m: shorter than the model
+; 2026-12-11 owner: "11 it is definitely a cannon in the multiplayer card": main gun barrel had no volume; Cylinder r 1.6 on bone gun_rot along the barrel mesh in front of the mantlet ball (local x -2.6..-8.4, bone x points back; mesh measure) [I]. Was: none
+{Volume "gun"
+    {Cylinder 1.6 5.8}
+    {Bone "gun_rot"}
+    {Matrix34
+        0	0	-1
+        0	1	0
+        1	0	0
+        -5.51	0.03	0
+    }
+}
 {Volume "ram"
     {Box 112.26 48.04 25.84}
     {Bone "body"}

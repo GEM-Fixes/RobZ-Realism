@@ -30,7 +30,8 @@
 	{Volume "turret1" {tags "turret"} {component "turret"} {thickness 82 {top 40} {bottom 25}}}
 	;   turret2 is the turret stowage bin (Gates of Hell tiger1e.ext:97 basket 5), but it carries the turret tag and component:
 	;   it keeps the turret values it read (front 100, sides 82, rear 82, top / bottom 25), owner to decide (see records)
-	{Volume "turret2" {tags "turret"} {component "turret"} {thickness 82 {top 25} {bottom 25}}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": turret2 is the turret stowage bin (rule 4 soft stowage, Gates of Hell tiger1e.ext:97 basket 5, as pz6e zip1 5): renamed zip1 in this def and in the .mdl so the turret area no longer covers it, own component zip1, 5 all faces. Was: Volume "turret2" tags "turret" component "turret" thickness 82 top 25 bottom 25
+	{volume "zip1" {component "zip1"} {thickness 5}}
 	{volume "engine"
 		{tags "engine"}
 		{component "engine"}
@@ -45,7 +46,11 @@
 	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): macro values front / sides / rear from tiger1e.ext:41-79 (T-12 figures),
 	;   top 0 so each volume own top and bottom above are read; body_mm rear 0 (inner wall, own 0.1);
 	;   was turret(100 80 80 25) body_mm(100 80 80 25) body2(60 80 80 25) body3(100 80 80 25), engine t(10 80 80 25)
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (88 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_heavy_advanced" turret(100 82 82 0) body_mm(102 82 0 0) body2(62 62 82 0) body3(102 62 82 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.1 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion (tube rear 0.31 m ahead of it), barrel gun, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 0.08 0.91}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 39}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 39 = 88mm_kwk36 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
@@ -186,4 +191,7 @@
 	("ger_2-5x_sight")
 	{tag "sgf_100 sgr_80"}	; SAFETYGEN: hidden wear pool rungs, front 100 mm, rear 80 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_82 robz_nxr_15 robz_ckv robz_pm_pz6e_hun_vet robz_prk_330 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet88_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 25.23 kg (count 412.94, other 21), explodes over 3.78 kg = count 82.94 (bucket 82), 16.37 counts per kg (bucket 15); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 313.24 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

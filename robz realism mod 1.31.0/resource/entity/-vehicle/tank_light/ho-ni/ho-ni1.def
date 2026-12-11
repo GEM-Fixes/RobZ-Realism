@@ -6,9 +6,14 @@
 
 	{extender "enumerator"}
 
+	; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(25 25 7 8)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.9 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box over the last 0.50 m of the gun behind the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -6.53 0.09 0.21}}
 	{armor {setting "gun" {thickness 26}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 26 (gun 26 = 75mm_type90 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25; gun01 26 = 75mm_type90 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
-	("armor_engine"  t(25 25 17 18))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box fully enclosed (armorview: no face seen in any view), so a realistic engine figure, 10 for a tank [I] (ANSWERS A8). Was: t(25 25 17 18)
+	("armor_engine"  t(10))
 	("shield" args 0)	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): shield area 0, own plates of the shield volume read; was 10
 
 	{extender "shield"
@@ -242,4 +247,7 @@
 	{tag "sgf_20 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Type 97 Chi-Ha chassis, Mitsubishi SA12200VD diesel [H] (Zaloga, Japanese Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_56 robz_nxr_10 robz_ckv robz_pm_ho_ni1 robz_prk_180 robz_cktail robz_cks_8 robz_cki_s_bullet75_jap_aphe robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 23.31 kg (count 234.25, other 21), explodes over 3.5 kg = count 56.14 (bucket 56), 10.05 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 165.2 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

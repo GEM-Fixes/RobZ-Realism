@@ -1,4 +1,4 @@
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzz3. Breech box is part of the gun (2026-12-11)
+0zzzzzzzz2. Price model 2026-12-11: Japanese sequences, AT rifle prices, AT single buys, full re-price (2026-12-11)
 0zzzzzzzz1. Blast fix: engine box no blast, track values, side wear pool, floor rule, share per hit (2026-12-10)
 0zzzzzzzZ. Red to black: a red part hit again can be destroyed; torn-off parts are black (2026-12-10)
 0zzzzzzzY. 76 old ram volumes resized; pushing vehicle takes crash damage on its ram box (2026-12-10)
@@ -204,6 +206,57 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzz3. Breech box is part of the gun
+
+Owner 2026-12-11: "breach box should be a gun component". Backups: backups/breech-gun. Not run in the game [T].
+Thickness and place of the box are unchanged (armorview before / after: no value change).
+
+| value                                   | before                    | now                                    |
+|-----------------------------------------|---------------------------|----------------------------------------|
+| part of the gun_breech volume           | own part gun_breech       | part gun                               |
+| wear pool, picture, repair of the box   | own (repair 30)           | those of the gun                       |
+| pierce breech roll, working part        | gun_breech broken         | gun broken                             |
+| pierce breech roll, red part to black   | 0.3 (gun_breech)          | 0.2 (gun row) [I]                      |
+| blast reaching gun and breech           | two part events           | one gun event                          |
+| near miss cap                           | gun only                  | gun only (unchanged)                   |
+| breech explosion on firing (0.5)        | after a breech hit        | only on a broken gun: almost never [I] |
+| cook-off barrel smoke                   | breech not working        | gun not working [I]                    |
+| second gun (gun2) breech roll on firing | yes                       | none (no box for a second gun)         |
+
+[I] picks for the owner: N-655 (breech explosion, cook-off smoke), N-658 (two gun rolls in one pierce).
+
+## 0zzzzzzzz2. Price model 2026-12-11: Japanese sequences, AT rifle prices, AT single buys, full re-price
+
+Owner 2026-12-11: "jap knee mortar sequence for regular infantry / move japan regular sequence to russian sequence
+otherwise / move at rifle prices to at prices. compensate both single buy modifiers so they stay close to squad price
+while being 80% of single 1.30 price / ... / Update all breeds and buys to the chart." Full tables:
+notes/robz-price-models-mp-cp.md Part 4; every row: notes/robz-reprice-2026-12-11.tsv; summary page:
+notes/robz-price-changes-2026-12-11.html. Backups: backups/reprice-2026-12-11. Not run in the game [T].
+
+| value                                         | before                        | now                                 |
+|-----------------------------------------------|-------------------------------|-------------------------------------|
+| Japanese regular sequence list (4 sequences)  | 100 90 90 80 70               | 100 88 88 82 82 (Russian) [I]       |
+| riflemans (44-45), 5 buys                     | 179 161 161 143 125           | 179 158 158 147 147                 |
+| at_rifles MP low / medium / high, level 1     | 24 / 35 / 40                  | 14 / 20 / 35 (= at rows)            |
+| at_rifles MP low / medium / high, level 10    | 51 / 80 / 95                  | 38 / 50 / 65                        |
+| single buy mult, AT launcher                  | 2                             | 1.45                                |
+| single buy mult, AT rifle                     | 1.5 (with snipers, flame)     | 1.75 (own row)                      |
+| AT and AT rifle team cards (squad2, 1-4 men)  | squad price (mult 1)          | single mult of the gunner           |
+| German bazookers / stormtrooper5              | 63 / 72                       | 92 / 104                            |
+| German, SS at_rifles                          | 70 (44: 68)                   | 91 (44: 88)                         |
+| Soviet at_rifles sequence, 43-45              | 66 58 50 41 33                | 51 45 38 32 26                      |
+| Soviet, US bazookers                          | 29-32 / 33                    | 42-47 / 48                          |
+| Japanese Teishin AT rifles (1 + 3 assistants) | 72                            | 99                                  |
+| usa stormtrooper_at (1 man)                   | 80                            | 58                                  |
+| breed rows (soldiers.set, years_soldiers.set) | define CP off the model       | model MP, CP, cw = CP (1104 rows)   |
+| infantry card CP                              | sum of the old breed CP       | sum of the model CP (1011 cards)    |
+
+- 73 cards changed MP, 1104 breed rows changed. Vehicle, gun, hero and specialist (miners, crews, radiomen, mine
+  disposal, German 5 cm mortar, engineering trucks) prices unchanged; officers, kamikaze, throwgun cost kept.
+- Capture weight of tank crew, vehicle crew and miners kept at the 2026-12-05 values (95 rows, model would give 0).
+- Picks marked [I], owner to confirm: the reading of "knee mortar sequence for regular infantry" (no regular
+  sequence holds a knee mortar in 1.31.0, so all four take the Russian list).
 
 ## 0zzzzzzzz1. Blast fix: engine box off for blasts, track values, side wear pool, floor rule, share per hit
 

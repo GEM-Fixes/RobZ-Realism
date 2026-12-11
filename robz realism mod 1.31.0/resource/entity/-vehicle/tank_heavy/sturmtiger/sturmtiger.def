@@ -87,7 +87,13 @@
 	}
 	; --- end Godny hitbox armor ---
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): areas (front side rear top): casemate front 150 [G] sturmtiger.ext:40, :46, upper side 80 [G] :39, rear 80 [G] :57, :65; lower nose base 100 in the own slot of body3 (the bolted-on 50 is the new volume body6); lower front plate under the nose 82 carried over from the built Tiger I E (pz6e, tiger1h.ext:40); a 0 lets the own slot be read (eGameEntityArmor.cpp:135-137); was body_mm(150 82 82 40) body2(150 82 82 40) body3(150 62 82 62) body4(62 62 82 70)
+	; 2026-12-11 owner: "1 move": breech box 0.90 x 0.60 x 0.60 m by the calibre norm of BREECH.md (380 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 18 12 12})
 	("armor_spa_heavy_sturmtiger" body_mm(150 80 80 0) body2(150 80 0 0) body3(0 0 80 0) body4(82 0 80 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.00 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, last 0.90 m of the launcher behind the trunnion (rear of the breech, tube rear 0.2 m behind the pivot), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -9 0.01 0.27}}
+	; 2026-12-11 owner: "6 add them": new hull machine gun (ball mount) barrel volume mgun (model), 6 = MG barrel figure (A6 "MG barrel 6 mm", Maxim 6 BAL:4524); no MG component exists in this def, so no component line (as t60, mk2daimler wave 1) [I]. Was: none
+	{volume "mgun" {thickness 6}}
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new volume body6, the 50 mm plate bolted on the lower nose,
 	;   its own layer in front of the 100 mm base plate of body3 (form c; box in sturmtiger.mdl); "100mm base + 50mm plate bolted on" [G] sturmtiger.ext:33;
 	;   tag and component body; the body6 name has no class area, so its own slots are read; outer face and edges 50, back face 0.1; was: no volume
@@ -98,7 +104,8 @@
 	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows (tank.inc); figure 110 kept; was: counted as turret
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
-	("armor_engine"  t(40 82 82 40))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (armorview: no face seen from any of the six sides, the hull plates enclose it), so it reads a realistic engine figure, 10 on tanks [I] (ANSWERS A8; RULES / BALANCE give no interior engine figure). Was: t(40 82 82 40), sides and rear 82
+	("armor_engine"  t(10))
 	("ger_5x8_sight")
 
 
@@ -223,4 +230,7 @@
 	)
 	{tag "sgf_150 sgr_80"}	; SAFETYGEN: hidden wear pool rungs, front 150 mm, rear 80 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_180 robz_nxr_1 robz_ckv robz_pm_sturmtiger robz_prk_150 robz_cksa robz_cktail robz_ckb_6 robz_cki_b_sturmtiger robz_ckd_1 robz_ckk_1500 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1625 kg (count 1040, other 21), explodes over 243.75 kg = count 177 (bucket 180), 0.64 counts per kg (bucket 1); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 146.64 kg, events b6 d1 + small arms, box 1627 kg, mass small, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

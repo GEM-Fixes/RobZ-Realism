@@ -84,15 +84,22 @@
 	;   lower nose), nose 80, glacis 20 (right), belly 10, rear 20 (engine rear, [G] Gates of Hell wirbelwind.ext:32 area), top 0.1 inner;
 	;   body2 walls 30, driver plate 80, roof 12, rear 10; body3 sides 30, deck 10, rear 20; turret [G] Gates of Hell wirbelwind.ext:58 all round,
 	;   open top 0.1. Was ("armor_medium" turret(20) body(80 30 30 20)) (every hull slot read 80 / 30 / 30 / 20).
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (20 mm, 2 cm Flakvierling 38); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
 	("armor_medium" turret(0) body(0 0 0 0))	; was ("armor_medium" turret(20) body(80 30 30 20))
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
-	{volume "gun" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 25/25/25/25/25/25 (reading unchanged)
+	;	{volume "gun" {thickness 25}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0895 wirbelwind.mdl has no volume "gun" (the four barrels are gun1-gun4, each with its own line below), so this line set nothing; now a comment, no figure changes. Was: active line. Older note:	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 25/25/25/25/25/25 (reading unchanged)
 	{volume "gun1" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun1 10 = 20mm_flak38_x4 mean wall 14.8 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun2" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 10 = 20mm_flak38_x4 mean wall 14.8 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun3" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun3 10 = 20mm_flak38_x4 mean wall 14.8 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun4" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun4 10 = 20mm_flak38_x4 mean wall 14.8 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
-	("armor_engine"  t(30 30 30 20))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.18 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, one box in the middle of the four breeches (centre of the four barrel axes, breech.js gun1-gun4 at y -4.48 / 1.49, z -6.49 / 7.15), 0.26 to 0.56 m behind the trunnion where the tubes end [I], measured with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -8.25 -1.5 0.33}}
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume "mgun1" (model, bone mgun1), 6 = MG barrel figure of ANSWERS.md A6 (no own figure in this def). Was: none
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box fully inside the hull (armorview: interior, no face seen from outside), so a realistic engine figure, not the hull plate: 10 as the inner engine boxes of BALANCE.md (Panzer IV E, SU-100, captured KV-1: 10) [I]. Was: ("armor_engine"  t(30 30 30 20)) (line kept below as a comment)
+	("armor_engine" t(10))
+	;("armor_engine"  t(30 30 30 20))
 	; 2026-12-03 (owner 109.1: "lookup"): volume "mantlet" = the mount (cradle and pedestal) of the 2 cm Flakvierling 38 (a polyhedron on bone turret); the
 	;   Wirbelwind mount had its gun shields removed, the 16 mm open turret is its protection [I]; Gates of Hell wirbelwind.ext gives only the
 	;   class gun figure (owner 85.1). Same part on the towed gun in this mod: cannon/2cm_flakvierling38/2cm_flakvierling38.def:10 top carriage
@@ -203,4 +210,7 @@
 	}
 	{tag "sgf_80 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_welberwind robz_prk_120 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 128 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

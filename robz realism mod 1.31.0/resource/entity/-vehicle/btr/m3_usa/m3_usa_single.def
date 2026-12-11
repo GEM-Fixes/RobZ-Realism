@@ -9,4 +9,7 @@
 	{tag "sgf_8 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	; 2026-12-04 halftrack fix X08 (owner: "Make sure all the half-tracks are setup correctly."): tag robz_he_load removed, kit bazooka rockets of the passengers are no vehicle shell load (m3_usa.def has none); was: tag robz_he_load (noexplode, rockets r:bazooka)
 	{tag "robz_ckv robz_pm_m3_usa_single robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_m61 robz_ckt_6 robz_cki_t_n73at robz_ckr_4 robz_cki_r_bazooka robz_ckd_1 robz_ckk_22 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events g6 t6 r4 d1 + small arms, box 20.35 kg, mass small. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

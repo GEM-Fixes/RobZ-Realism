@@ -705,14 +705,14 @@
 		12.2582	8.14584	0.34169
 	}
 }
-{Volume "inventory"
-	{Box 46.6849 23.4403 10.3191}
+{Volume "inventory" ; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inventory cut to the bed body box (width 23.4 -> 17.0, height 10.3 -> 4.0, centre y -0.24 -> 0, z 14.84 -> 14.0) so it no longer shows outside; mesh measure, rule 1; W0356. Was: {Box 46.6849 23.4403 10.3191}, translation 0.74973 -0.244551 14.8401
+	{Box 46.6849 17.0 4.0}
 	{Bone "body"}
 	{Matrix34
 		0.99994	0	0.0109761
 		0	1	0
 		-0.0109761	0	0.99994
-		0.74973	-0.244551	14.8401
+		0.74973	0.0	14.0
 	}
 }
 {Volume "turret"

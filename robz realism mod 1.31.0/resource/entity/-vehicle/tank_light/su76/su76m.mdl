@@ -577,7 +577,27 @@
 {Volume "engine"
 	{Box 27 5.52276 9}
 	{Bone "body"}
-	{Position 8.58652	-22.8445	13.7622}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0599 engine box stuck out of the right hull side; moved 6 units (0.30 m) inward, inside the hull mesh (mesh measure). Was: y -22.8445
+	{Position 8.58652	-16.84	13.7622}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0603 interior set, none before (rule 1 / 15). Sized inside the hull mesh, body bone units (20 per m): body.vol hull x -5.4..45.6, y -20.2..20.4, z -3.0..18.3, glacis down to z 15.3 at x 28; open compartment floor body2 top z -1.0, walls body7 / body8 inner y -19.2 / 19.4. Values from the shared defaults (tank_unarmed.ext: inbody 2, crew 1, inventory 0.1) [I] sizes. Was: no inbody, crew, inventory volume
+; inbody: driver and hull interior left of the engine box (x -4..28, y -12..18, z -2..15)
+{Volume "inbody"
+	{Box 32 30 17}
+	{Bone "body"}
+	{Position 12 3 6.5}
+}
+; crew: gun crew in the open fighting compartment (x -36..-13, y -13..13, z -0.8..22), behind the mantlet
+{Volume "crew"
+	{Box 23 26 22.8}
+	{Bone "body"}
+	{Position -24.5 0 10.6}
+}
+; inventory: ammunition rack low along the right wall of the fighting compartment (x -38..-14, y -18.8..-14.8, z -0.8..8.2)
+{Volume "inventory"
+	{Box 24 4 9}
+	{Bone "body"}
+	{Position -26 -16.8 3.7}
 }
 {Volume "gun_rot"
 	{Polyhedron "gun_rot.vol"}

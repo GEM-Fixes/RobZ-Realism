@@ -1,3 +1,4 @@
+; 2026-12-11 owner: "Update all breeds and buys to the chart": prices recomputed by the price model (notes/robz-price-models-mp-cp.md); old values in backups/reprice-2026-12-11 and in notes/robz-reprice-2026-12-11.tsv
 ;==============================================================================================================
 ; ger/squads_40.set
 ; Holds   : infantry buy cards - squads, then single soldiers - of ONE side only
@@ -79,7 +80,7 @@
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 
 ;{price {rule squad} {members 69.65} {cost 70}}
-("squad_2" side(ger) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(70) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(70) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(84) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+("squad_2" side(ger) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(91) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(70) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(84) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------MG infantry || vet 2-------------------------------------------------------------
 

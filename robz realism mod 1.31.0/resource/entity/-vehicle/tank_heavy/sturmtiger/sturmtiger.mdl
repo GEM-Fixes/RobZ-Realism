@@ -720,19 +720,31 @@
 		3.67307	-0.264279	0.0387688
 	}
 }
+; 2026-12-11 owner: "6 add them": new hull MG34 (ball mount) barrel volume (A6): cylinder radius 0.55 units, 5.24 units long, on bone mgun, sized on mgun.ply (barrel jacket x 2.32..7.56, radius 0.5 units; the ball x < 1.9 is left to the hull plate) [I]. Was: no volume
+{Volume "mgun"
+	{Cylinder 0.55 5.24}
+	{Bone "mgun"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		4.94	0	0.11
+	}
+}
 {Volume "inventory"
 	{Box 26.0 38.0 14.0}
 	{Bone "body"}
 	{Position 0.0	-8.0	8.0}
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": mantlet moved from bone gun_rot2 (traverse) to bone gun_rot (elevation) so the ball mount follows the gun (gun scan W1337 wrong-bone); matrix = inverse of the gun_rot bone matrix times the old placement, rest pose unchanged [I]. Was: {Bone "gun_rot2"}, Matrix34 -1 0 0 / 0 0 1 / 0 1 0 / -0.750317 -0.138199 -1.24407
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
-	{Bone "gun_rot2"}
+	{Bone "gun_rot"}
 	{Matrix34
-		-1	0	0
-		0	0	1
-		0	1	0
-		-0.750317	-0.138199	-1.24407
+		-1	-0.000721408	0.0000252338
+		-0.000721455	0.999998	-0.0019087
+		-0.0000238568	-0.00190872	-0.999998
+		-0.750038	-1.24163	0.44979
 	}
 }
 {Volume "shieldl2"

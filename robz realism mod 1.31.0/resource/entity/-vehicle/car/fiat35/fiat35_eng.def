@@ -48,14 +48,14 @@
 
 	{volume "tarp"
 		{able {nowounddecal}}
-		{thickness 1}
+		{thickness 0.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": canvas tarp 1 -> 0.5, the canvas figure of this mod (BAL:4725 canvas 0.5; W0369). Was: {thickness 1}
 	}
 	{component "tarp"
 		{RepairTime 10}
 	}
 	{volume "shield01"
 		{able {nowounddecal}}
-		{thickness 1}
+		{thickness 0.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": shield01 is the canvas cab roll on the mesh, 1 -> 0.5 canvas figure (BAL:4725 canvas 0.5; W0369) [I]. Was: {thickness 1}
 	}
 	{component "shield01"
 		{RepairTime 15}
@@ -124,9 +124,15 @@
 	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 15 -> 2 mm; was 15
 	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area cabin 3 -> 2 mm; was 3
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 5 -> 0.5 mm; was 5
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": engine volume added in the model; it joins part engine and takes the Opel Blitz engine figure 1.5 (Opel family, owner "give them opel", Gates of Hell car.ext:198 engine 1.5; W0367 / W0372). Was: no engine volume
+	{volume "engine" {component "engine"}}
+	{armor {setting "engine" {thickness 1.5}}}
 	{volume "inventory" {thickness 1}}	; 2026-12-03 armour check (owner on the engineer truck box: "Inventory box should be thickness of whatever it would contain that is explosive. In this case crates of tnt and ammo"): engineer crate box 1, the wooden ammunition crate figure of this mod (ammo_box/ammo_box_ger_inf.def:12, properties/box.ext:6), as blitz3_6eng; was 0.2 (the shared inventory box line, car.ext:60 or car1.ext:72, no own line)
 	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
 	; 2026-12-04 owner: "Engineering trucks need not explode" (job noexplode2): was {tag "robz_he_stock"} (always explodes);
 	;   now untagged: the normal rule for cars, it burns out (mines and charges not counted).
 	{tag "robz_ckv robz_pm_fiat35_eng robz_prk_0 robz_cka_4 robz_cki_a_antipersonnel robz_ckm_6 robz_ckd_3 robz_ckk_220 robz_ckq_big"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events a4 m6 d3, box 242 kg, mass big. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

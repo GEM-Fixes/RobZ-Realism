@@ -506,6 +506,17 @@
         -23.2630 0.5425 -6.5810
     }
 }
+; 2026-12-11 owner: "6 add them": new Breda 38 machine gun barrel volume (A6): cylinder radius 0.35 units, 4.2 units long, on bone shooter01, sized on shooter01.ply (same mesh and bone place as l335 gun1) [I]. Was: no volume
+{Volume "mgun1"
+	{Cylinder 0.35 4.2}
+	{Bone "shooter01"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		-2.184	0.026	-0.05
+	}
+}
 {Volume "inventory"
     {Box 8.7495 4.4998 6.1497}
     {Bone "body"}
@@ -560,4 +571,15 @@
     {Box 7.6326 7.5310 2.5357}
     {Bone "gun_rot1"}
     {Position 2.4736 0.0000 2.2535}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new gun volume on the flame gun tube (W0551 / W1056: the def names gun, the model had none): cylinder radius 0.8 units (0.04 m), 13.2 units long (x 0.47-1.13 m), on bone flamegun, sized on flamegun.ply (tube radius 0.035 m); Gates of Hell has no L3. Was: no volume
+{Volume "gun"
+    {Cylinder 0.8 13.2}
+    {Bone "flamegun"}
+    {Matrix34
+        0 1 0
+        0 0 1
+        1 0 0
+        -0.744 -0.064 -0.12
+    }
 }

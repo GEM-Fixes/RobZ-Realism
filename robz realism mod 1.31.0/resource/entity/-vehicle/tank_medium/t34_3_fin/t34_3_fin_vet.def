@@ -9,7 +9,8 @@
 
 	("vol_body_part_component_first" name(body1))
 	("vol_body_part_component_first" name(body2))
-	{Volume "Gun"
+	; 2026-12-11 owner: "9 rename": block name "Gun" -> "gun" (the model volume is "gun"; the block holds only a comment, no figure changes). Was: {Volume "Gun"
+	{volume "gun"
 		;	{thickness 30}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "gun" area (front 30 reads 25, top 30 reads 25, left 30 reads 25, right 30 reads 25, rear 30 reads 25, bottom 30 reads 25; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
 	("vol_turret_part_component_first" name(turret1))
@@ -52,12 +53,19 @@
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret_drive (internal module box) own 0, as on t34_2 (owner 2026-11-29 "3.2 0"); was the turret area
 	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): t34-85_fin.mdl has no volume "turret_drive", so this line set nothing (armour tool: not in the model); now a comment, no figure changes; was a 1-line volume block
 	;	{volume "turret_drive"	{thickness 0}}
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (85 mm, 85 mm ZiS-S-53); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
 	("armor_medium"  turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates below read (eGameEntityArmor.cpp:135); was turret(90 75 75 20) body(47 45 45 22)
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 38}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 38 = 85mm_zis53 mean wall 53.6 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.99 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box 0 to 0.5 m behind the trunnion (the tube mesh ends 0.59 m ahead of it), measured with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 -0.12 0}}
+	{volume "mgun" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume "mgun" (model, bone mgun), 6 = MG barrel figure of ANSWERS.md A6 (no own figure in this def). Was: none
 	("armor_mantlet" t(90))
-	("armor_engine"  t(30 60 45 22))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box fully inside the hull (armorview: interior, no face seen from outside), so a realistic engine figure, not the hull plate: 10 as the inner engine boxes of BALANCE.md (Panzer IV E, SU-100, captured KV-1: 10) [I]. Was: ("armor_engine"  t(30 45 45 22)) (line kept below as a comment)
+	("armor_engine" t(10))
+	;("armor_engine"  t(30 45 45 22))	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0884 engine box sides 60 -> 45 as the sisters t34_3 / t34_3_43 t(45 45 45 20) (same T-34-85 hull, side 45; sister rule). Was: t(30 60 45 22)
 
 	("crew_4_human_extended")
 	{boarder
@@ -164,4 +172,7 @@
 	{tag "sgf_45 sgr_45"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 45 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, V-2-34 V-12 diesel [H] (Zaloga, T-34/76 Medium Tank 1941-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_nxt_82 robz_nxr_15 robz_ckv robz_pm_t34_3_fin_vet robz_prk_220 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet85_rus_aphebc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 25.86 kg (count 401.52, other 21), explodes over 3.88 kg = count 81.23 (bucket 82), 15.53 counts per kg (bucket 15); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 209.84 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
 }

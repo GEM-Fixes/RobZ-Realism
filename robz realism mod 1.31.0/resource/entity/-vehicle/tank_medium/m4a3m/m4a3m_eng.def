@@ -7,9 +7,13 @@
 	{extender "enumerator"}
 
 	("armor_medium_advanced" turret(0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was body(64 38 38 22) body2(51 38 38 22) body3(51 38 38 22)
-	("armor_engine"  t(40 38 38 22))
+	("armor_engine"  t(10))	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull volumes on every side (sheet: interior, bbox 0.1-0.6 m inside the hull skin), so a realistic engine figure, not hull figures: 10 = A8 figure for tanks [I] (no interior engine figure in RULES / BALANCE). Was: t(40 38 38 22)
 	("shield" args 5)	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mud guards, [G] Gates of Hell m4a3_75_early.ext:12-17 (5); was 10
 	("us_3x_sight")
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": the model has no main gun (no turret bone, only turret_mgun), so the gun_breech box of the class macro at the model origin is set no target and not hit as on the unarmed tanks (tank_unarmed.ext:162-165) [I]. Was: gun_breech read 25 (area gun, tank_unarmed.ext:765)
+	; 2026-12-11 owner: "1 move": no main gun, so no breech box to hit: the skip form of BREECH.md (no target, able clear: no hit, no blast) replaces the hand line of wave 1 (that one still took bullets and blast) [I]. Was: {volume "gun_breech" {tags "no_target"} {able {Visible 0} {Obstacle 0} {Contact 0}}}
+	;{volume "gun_breech" {tags "no_target"} {able {Visible 0} {Obstacle 0} {Contact 0}}}
+	("robz_breech_none")
 
 	("shield" args 5)	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mud guards, [G] Gates of Hell m4a3_75_early.ext:12-17 (5); was 8 (the later line wins)
 	{extender "shield"
@@ -165,4 +169,11 @@
 	{Extension "m4a3m.mdl"}
 	{tag "sgf_45 sgr_40"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 40 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_nxt_never robz_ckv robz_pm_m4a3m_eng robz_prk_0 robz_cksa robz_ckd_3 robz_ckk_6 robz_ckq_mid"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d3 + small arms, box 6 kg, mass mid. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body4 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	{volume "body4" {component "body"} {tags "body"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body5 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	{volume "body5" {component "body"} {tags "body"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

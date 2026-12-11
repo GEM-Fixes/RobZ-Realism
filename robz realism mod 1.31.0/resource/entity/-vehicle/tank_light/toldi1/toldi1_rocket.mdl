@@ -551,6 +551,12 @@
 		1.1406	0.0500641	-0.0181892
 	}
 }
+; 2026-12-11 owner: "6 add them": coaxial MG (Gebauer) barrel volume on bone mgun1 (the weapon bone, so it turns and elevates with the MG), box over the front 60 % of mgun1.ply (the barrel; cross-section from the front 30 %, at least 1 unit), measured with mgfit2.js [M] [I]. No component: tank MGs have none (as the wave 1 MG barrels). Was: none
+{Volume "mgun1"
+	{Box 3.5 1 1}
+	{Bone "mgun1"}
+	{Position 1.17 0 0.03}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "body"}

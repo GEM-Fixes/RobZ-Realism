@@ -363,13 +363,20 @@
     }
 }
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 5.09 x 2.02 x 1.78 m, now box 6.42 x 2.38 x 1.89 m: shorter than the model, narrower than the model
+; 2026-12-11 owner: "6 add them": rear hull MG (Breda 38, place mgun2) barrel volume on bone mgun_rear, fitted to the barrel part of mgun_rear.ply (z 2.0..10.87, x -1.22..1.04, y -0.46..0.62 units; the mount below z 2 left out) [M]. Was: none
+{Volume "mgun2"
+    {Box 2.26 1.08 8.87}
+    {Bone "mgun_rear"}
+    {Position -0.09 0.08 6.44}
+}
 {Volume "ram"
     {Box 128.36 47.66 37.78}
     {Bone "body"}
     {Position 0.51 1.759 -1.202}
     {Density 0}
 }
-{Volume "Turret"
+; 2026-12-11 owner: "9 rename": volume name Turret -> turret (standard lower-case name; the def block "turret" already merged with it, names match without case). Bone "Turret" and file Turret.vol not renamed (not volume names). Was: volume name Turret
+{Volume "turret"
     {Polyhedron "Turret.vol"}
     {Bone "Turret"}
     {Matrix34

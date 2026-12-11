@@ -1,3 +1,4 @@
+; 2026-12-11 owner: "Update all breeds and buys to the chart": prices recomputed by the price model (notes/robz-price-models-mp-cp.md); old values in backups/reprice-2026-12-11 and in notes/robz-reprice-2026-12-11.tsv
 ; price_model.inc: price model of the pricecalc tool (tools/pricecalc). INCLUDED BY NOTHING: no game exe reads it.
 ;   The retail 32-bit exe only reads the plain numbers the tool writes (level_N defines in soldiers.set, cost(N) on the cards).
 ;   This file is the tool's only model (and input for a later as64 engine function). Edit it by hand; `seed` never overwrites
@@ -156,14 +157,16 @@
 	}
 	{weapon_group "at_rifles" {label "AT Rifles"} {skill "at_rifle"}
 		{tier "low" {label "low"}
-			{mp 24 27 30 33 36 39 42 45 48 51}
+			; 2026-12-11 owner: "move at rifle prices to at prices": MP = at low. Was: {mp 24 27 30 33 36 39 42 45 48 51}
+			{mp 14 17 20 23 25.5 28 30.5 33 35.5 38}
 			{cp 0.4 0.4 0.58 0.97 1.44 1.93 2.44 2.97 3.52 4.09}
 			{items
 				"boyes"	; [I] sheet at_rifles low "boys"
 			}
 		}
 		{tier "medium" {label "medium"}
-			{mp 35 40 45 50 55 60 65 70 75 80}
+			; 2026-12-11 owner: "move at rifle prices to at prices": MP = at medium. Was: {mp 35 40 45 50 55 60 65 70 75 80}
+			{mp 20 25 30 35 37.5 40 42.5 45 47.5 50}
 			{cp 0.4 0.4 0.58 0.97 1.44 1.93 2.44 2.97 3.52 4.09}
 			{items
 				"ptrd"	; [I] sheet at_rifles medium "ptrd"
@@ -172,7 +175,8 @@
 			}
 		}
 		{tier "high" {label "high (ptrs)"}
-			{mp 40 45 55 60 70 75 80 85 90 95}
+			; 2026-12-11 owner: "move at rifle prices to at prices": MP = at high. Was: {mp 40 45 55 60 70 75 80 85 90 95}
+			{mp 35 40 45 50 52.5 55 57.5 60 62.5 65}
 			{cp 0.4 0.4 0.58 0.97 1.44 1.93 2.44 2.97 3.52 4.09}
 			{items
 				"ptrs"	; [I] sheet at_rifles high "ptrs"
@@ -1137,8 +1141,12 @@
 		; vehicle add-ons include their driver: vehicle_supporter members of a card with a vehicle add-on are left out of the sum (was: both).
 		{addon "para" {price 0} {share 0.2} {match "airborne" "para" "spawner"}}	; sheet "Para" [I] vehicle name patterns; was {price 50}
 		{addon "250" {price 50} {crew "(^|_)vehicle_supporter$"} {match "sdkfz_?250" "sd_kfz_250"}}	; [I] no sheet column: priced as "251" (owner 2026-11-28: the 250 costs as the 251)
-		{single "at_launcher" {classes "at"} {mult 2}}
-		{single "sniper_flame_at_rifle" {classes "snipers" "flame" "at_rifles"} {mult 1.5}}
+		; 2026-12-11 owner: "compensate both single buy modifiers so they stay close to squad price while being 80% of single 1.30 price".
+		; at_launcher and at_rifle fitted (least squares) to 80 % of the 1.30.10 AT and AT rifle team cards; snipers and flame keep 1.5.
+		; Was: {single "at_launcher" {classes "at"} {mult 2}} and {single "sniper_flame_at_rifle" {classes "snipers" "flame" "at_rifles"} {mult 1.5}}
+		{single "at_launcher" {classes "at"} {mult 1.45}}
+		{single "at_rifle" {classes "at_rifles"} {mult 1.75}}
+		{single "sniper_flame" {classes "snipers" "flame"} {mult 1.5}}
 		{single "elite" {classes "*"} {min_level 6} {mult 1.3}}	; [I] elite = breed skill level 6+
 		{single "regular" {classes "*"} {mult 1.15}}
 		{card_macros "^squad" "^unit_vehicles1_crews[0-9]+_sided$"}
@@ -1152,6 +1160,10 @@
 		{sequence "jap_knee" {sides "jap"} {cards "^type89mortarinf"} {percent 100 87.5 75 62.5 50}}	; buy 1 = formula x single buy multiplier ({single_buy "jap_knee_mortar"}), equal steps to half at buy 5
 		; 2026-12-05 job pricetune, owner 2026-12-05: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys." New family (was: the model default "infantry" 100 90 90 80 70).
 		{sequence "rus_at_rifle" {sides "rus"} {cards "^at_rifles(v[2-5])?$"} {percent 100 87.5 75 62.5 50}}	; buy 1 = formula x single buy multiplier ({single_buy "soviet_at_rifle"})
+		; 2026-12-11 owner: "jap knee mortar sequence for regular infantry / move japan regular sequence to russian sequence otherwise". Japanese
+		; regular infantry sequences take the Russian list; a sequence holding the knee mortar keeps jap_knee (no regular sequence holds
+		; one in 1.31.0). Was: these cards took the default "infantry" list 100 90 90 80 70.
+		{sequence "jap_regular" {sides "jap"} {cards "^riflemans(_t96)?(_42)?(_[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82, as rus_rifle
 		{sequence "infantry" {percent 100 90 90 80 70}}	; [I] model default list (average 0.86) for every other infantry sequence (jap rifle sequences too)
 		{modifier "rus_partisans" {label "partisans"} {sides "rus"} {cards "^home_guards(_4[12])?$"} {scale 0.88}}	; sheet "partisans" 0.88
 		{modifier "rus_smg" {label "smg squad"} {sides "rus"} {cards "^smgs(v[2-5])?$" "^smgs_mot$"} {scale 0.88} {on_sequence "percent"}}	; sheet "smg squad" 0.88
@@ -1193,6 +1205,17 @@
 		; the buy 1 price, and the sequence family then steps down to half of buy 1 at buy 5. Was: no such rule (team and sequence cards mult 1).
 		{single_buy "jap_knee_mortar" {sides "jap"} {cards "^type89mortarinf"} {why "owner 2026-12-05: japan mortar buy uses the single buy modifier"}}
 		{single_buy "soviet_at_rifle" {sides "rus" "rus_guard"} {cards "^at_rifles(v[2-5])?$"} {why "owner 2026-12-05: soviet at rifle buy uses the single buy modifier"}}
+		; 2026-12-11 owner: "compensate both single buy modifiers ...": every AT and AT rifle team card of the single buy panel (button squad2, up to
+		; 4 men, no vehicle) takes the single buy multiplier of its gunner, like soviet_at_rifle. Was: priced as a squad (mult 1).
+		{single_buy "at_team_axis_minor" {sides "axis_minor"} {cards "^boys_at_rifle$" "^pzb_at_rifle$" "^panzershreck$"} {why "owner 2026-12-11: compensate both single buy modifiers (AT and AT rifle team cards)"}}
+		{single_buy "at_team_eng" {sides "eng"} {cards "^at_rifles$" "^bazookers$" "^stormtrooper5$"} {why "owner 2026-12-11: compensate both single buy modifiers (AT and AT rifle team cards)"}}
+		{single_buy "at_team_ger" {sides "ger"} {cards "^at_rifles$" "^bazookers$" "^stormtrooper5$"} {why "owner 2026-12-11: compensate both single buy modifiers (AT and AT rifle team cards)"}}
+		{single_buy "at_team_ger2" {sides "ger2"} {cards "^at_rifles$" "^at_rifles2$" "^bazooker3$"} {why "owner 2026-12-11: compensate both single buy modifiers (AT and AT rifle team cards)"}}
+		{single_buy "at_team_ger_ss" {sides "ger_ss"} {cards "^at_rifles$" "^bazookers$"} {why "owner 2026-12-11: compensate both single buy modifiers (AT and AT rifle team cards)"}}
+		{single_buy "at_team_jap" {sides "jap"} {cards "^at_rifles$" "^bazookers$" "^stormtrooper5$" "^teishin_at_rifles$"} {why "owner 2026-12-11: compensate both single buy modifiers (AT and AT rifle team cards)"}}
+		{single_buy "at_team_rus" {sides "rus"} {cards "^bazookers$"} {why "owner 2026-12-11: compensate both single buy modifiers (AT and AT rifle team cards)"}}
+		{single_buy "at_team_rus_guard" {sides "rus_guard"} {cards "^bazookers$" "^bazookers_piat$"} {why "owner 2026-12-11: compensate both single buy modifiers (AT and AT rifle team cards)"}}
+		{single_buy "at_team_usa" {sides "usa"} {cards "^bazookers$" "^stormtrooper5$" "^stormtrooper_at$"} {why "owner 2026-12-11: compensate both single buy modifiers (AT and AT rifle team cards)"}}
 		; 2026-12-05 job noanchor, owner 2026-12-05 "No drop the an hors. It all comes from the formula and a few set specialist price".
 		; The 20 {anchor} rows of job pricemodel (plan step 1, one rifle squad per army and year at its old hand price, scaling every
 		; calculator priced card of that army and year by 0.86 to 1.36) are gone: card price = formula only; the six {hand_priced}

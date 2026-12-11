@@ -348,7 +348,10 @@
 	{Bone "turret"}
 	{Position -0.692143	0.611312	6.8106}
 }
-{Volume "wheell1"
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0229 wheel volume names swapped: bones wheell1/wheell2 and their meshes sit on the right side, wheelr1/wheelr2 on the left
+; (mesh measure, world y), so each volume now carries the name of its real side; bones kept (HOWTO b), RULES rule 12.
+; Was: volume wheell1 on bone wheell1, wheell2 on wheell2, wheelr1 on wheelr1, wheelr2 on wheelr2
+{Volume "wheelr1"
 	{Cylinder 7.28346 3.98013}
 	{Bone "wheell1"}
 	{Matrix34
@@ -358,7 +361,7 @@
 		-0.00505855	-0.0577872	2.61288
 	}
 }
-{Volume "wheell2"
+{Volume "wheelr2"
 	{Cylinder 7.28346 3.98013}
 	{Bone "wheell2"}
 	{Matrix34
@@ -368,7 +371,7 @@
 		0	0	2.61288
 	}
 }
-{Volume "wheelr1"
+{Volume "wheell1"
 	{Cylinder 7.28346 3.98013}
 	{Bone "wheelr1"}
 	{Matrix34
@@ -378,7 +381,7 @@
 		0.00505832	0.0578046	-2.42023
 	}
 }
-{Volume "wheelr2"
+{Volume "wheell2"
 	{Cylinder 7.28346 3.98013}
 	{Bone "wheelr2"}
 	{Matrix34

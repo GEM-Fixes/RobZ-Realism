@@ -35,8 +35,20 @@
 		{thickness 2}
 	}
 
+	; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m by the calibre norm of BREECH.md (3 inch mortar, 81 mm: 61-90 mm row; bore along bone z of gun); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	; 2026-12-11 owner: "do as you think for these": breech box size commented out: the mortar has no breech block, robz_breech_none below. Was: live
+	;(define "robz_breech_box" {Box 7 7 10})
 	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(12 8 8 8))
 
+
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin to the mortar: elevating bone gun (turret1/gun), on the tube axis, box rear face at the base of the tube (world x -0.62..-0.27 m, z 0.57..1.07 m, in the centre tunnel between engine and stowage), measured from the mortar cylinder of gun_carrier.mdl (tube base 0.80 -0.52 0.81, axis 0.579 0 0.816) with conv.js; breech.js gave a WEAK fit (gun.ply holds the stand), recipe BREECH.md [I]. A mortar has no breech block: the box stands for the tube base. Value stays the class gun area 25. Was: bone additional_components/gun_breech at the model origin
+	; 2026-12-11 owner: "do as you think for these": place line commented out (mortar, no breech block). Was: live
+	;{volume "gun_breech" {Bone "gun"} {Position 3.70 -0.52 4.89}}
+	; 2026-12-11 owner: "do as you think for these": 3 inch mortar carrier: a muzzle-loaded mortar has no breech block, so no breech box to hit: ("robz_breech_none")
+	;   per BREECH.md step 6 (no target, able clear: no hit, no blast) [I]. Was: gun_breech box at the tube base, read 25 (area gun)
+	("robz_breech_none")
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the tub volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not the class engine area 25 (tank_unarmed.ext armor_tank). Area set, it covers engine* = engine only. Was: area engine 25
+	{armor {setting "engine" {thickness 5}}}
 
 	{boarder
 		{anm "driver"
@@ -128,6 +140,7 @@
 	;{DisableMoveWhileFiring}
 	}
 
+	{volume "mortar" {thickness 5}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0012 mortar tube 5 [E] = the mortar tube figure of this mod (Isuzu Type 97 tube 5, BALANCE). Was: none
 	{Extension "gun_carrier.mdl"}
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
@@ -146,4 +159,7 @@
 	{placer {place "gunner2" {linkbone "seat01"}}}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar81)
 	{tag "robz_nxt_56 robz_nxr_8 robz_ckv robz_pm_gun_carrier_3_inch robz_prk_4 robz_cksa robz_cktail robz_cks_8 robz_cki_s_mortar81_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 24.2 kg (count 213.84, other 21), explodes over 3.63 kg = count 53.08 (bucket 56), 8.84 counts per kg (bucket 8); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 4.4 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }

@@ -54,7 +54,7 @@
 		;{thickness 5}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 5 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 5
 	}
 	{volume "shieldr1"
-		{thickness 1}
+		{thickness 0.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": shieldr1 is the canvas cover, 1 -> 0.5 canvas figure (BAL:4725 canvas 0.5; W0360) [I]. Was: {thickness 1}
 	}
 	{component "shieldr1"
 		{RepairTime 10}
@@ -68,7 +68,8 @@
 	{volume "engine"
 		;{thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area engine figure 1.5 of this def, which is what the volume reads (said once there); was 3
 	}
-	("vol_body_part" name(Body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
+	; 2026-12-11 owner: "9 rename": volume name Body -> body, the lower-case name of the model volume, so this def block names it the standard way [I: reading unchanged where names match without case; where the engine matches case-sensitively the block was dead and now gives the body volume its tag body / component body]. Was: Body
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
 
 
 	{mass 2000}
@@ -119,5 +120,8 @@
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
 	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
 	{tag "robz_ckv robz_pm_botond2 robz_prk_0 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
 }
 

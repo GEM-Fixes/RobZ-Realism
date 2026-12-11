@@ -640,6 +640,7 @@
         -2.4585 3.9150 0.1754
     }
 }
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0558 trackright sat 1.75 inboard of the track mesh (world y 15.8-21.7 vs mesh 17.6-23.3); moved out to the mesh; height already fits the mesh [M mesh]. Was: translation z 0.0982
 {Volume "trackright"
     {Box 98.3268 5.9055 22.3622}
     {Bone "wheelsr"}
@@ -647,7 +648,7 @@
         1.0000 0.0000 0.0000
         0.0000 0.0000 1.0000
         0.0000 1.0000 0.0000
-        -2.4290 4.0375 0.0982
+        -2.4290 4.0375 -1.6518
     }
 }
 {Volume "body1"
@@ -680,20 +681,29 @@
         34.8874 0.0000 -7.9620
     }
 }
-{Volume "Engine"
+; 2026-12-11 owner: "9 rename": volume Engine renamed to the standard lower-case name (scripts test the exact name). Was: Engine
+{Volume "engine"
     {Box 15.6506 33.0759 15.4736}
     {Bone "Body"}
     {Position -26.5445 0.0203 -2.9919}
 }
-{Volume "Inventory"
+; 2026-12-11 owner: "9 rename": volume Inventory renamed to the standard lower-case name (scripts test the exact name). Was: Inventory
+{Volume "inventory"
     {Box 14.7610 30.5118 17.2593}
     {Bone "Body"}
     {Position 9.2065 0.0203 -3.0471}
 }
-{Volume "Crew"
+; 2026-12-11 owner: "9 rename": volume Crew renamed to the standard lower-case name (scripts test the exact name). Was: Crew
+{Volume "crew"
     {Box 19.6814 19.6850 22.1273}
     {Bone "Body"}
     {Position 2.3026 0.0203 11.9452}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0556 Q1 ring band in the gap between hull top (body2, z 32.5) and turret (z 33.1); hides the Crew strip, Crew box kept for the open mount [I]. Was: none
+{Volume "ring"
+    {Cylinder 14.5 1.6}
+    {Bone "Body"}
+    {Position 0.25 0.0 12.9}
 }
 {Volume "gun"
 	{Box 9.65263 11.276 6.80071}
@@ -703,6 +713,47 @@
 		0	0	-1
 		0	1	0
 		2.89412	-0.611618	0.0139956
+	}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0980-W0983 the four 20 mm barrels had no volume; one cylinder per barrel bone, length 19.0 r 1.1 from the barrel meshes [M mesh]. Was: none
+{Volume "gun1"
+	{Cylinder 1.1 19.0}
+	{Bone "barrel0"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		0	-0.35	0.6
+	}
+}
+{Volume "gun2"
+	{Cylinder 1.1 19.0}
+	{Bone "barrel1"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		0	-0.3	0.6
+	}
+}
+{Volume "gun3"
+	{Cylinder 1.1 19.0}
+	{Bone "barrel2"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		0	-0.3	0.65
+	}
+}
+{Volume "gun4"
+	{Cylinder 1.1 19.0}
+	{Bone "barrel3"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		0	-0.35	0.65
 	}
 }
 {Volume "sticky"

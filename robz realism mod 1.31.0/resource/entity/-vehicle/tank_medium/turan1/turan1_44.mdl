@@ -822,6 +822,12 @@
 	{Bone "body"}
 	{Position 8.74938	0.000575048	10.4834}
 }
+; 2026-12-11 owner: "6 add them": new volume "mgun1" on the hull Gebauer (place mgun1) barrel, bone mgun1; box = mgun1.ply bounds in bone space (x, y, z -2.30..2.30, -2.30..2.30, -1.97..8.72 units), as the wave 1 Turan mgun2 box. Was: no volume
+{Volume "mgun1"
+	{Box 4.6076 4.6076 10.6892}
+	{Bone "mgun1"}
+	{Position 0 0 3.3723}
+}
 {Volume "engine"
 	{Box 13.608 37.6869 11.8573}
 	{Bone "engine"}
@@ -846,6 +852,12 @@
 	{Box 15.608 22.1869 17.5948}
 	{Bone "body"}
 	{Position -7.88274	0.000576502	9.0513}
+}
+; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1160-W1165 new volume mgun2 on the coaxial MG barrel (gun scan: 0.46 m barrel mesh, no volume held it); box = whole mgun2.ply bounds in bone space (x -1.71..1.71, y -1.80..1.80, z -1.53..7.73 units), no Gates of Hell Turan model. Was: no volume
+{Volume "mgun2"
+	{Box 3.4246 3.6008 9.2582}
+	{Bone "mgun2"}
+	{Position 0 0 3.0976}
 }
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}

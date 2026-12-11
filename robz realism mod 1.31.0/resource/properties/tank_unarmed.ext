@@ -182,6 +182,26 @@ actor
 	{tags "turret"}
 }
 
+; 2026-12-11 owner: "No game test" / "1 move" (wave 28 A1, gun_breech at the model origin): the gun_breech box goes to the
+;   real breech, measured per def from the mesh. Mechanism (nothing changes for a def that does not use it):
+;   - place: AFTER its class macro call a def adds {volume "gun_breech" {Bone "<elevating bone>"} {Position x y z}};
+;     a later Bone / Position replaces those of the block below (eGameEntityVolumeGeneric.cpp:107-111); with no shape
+;     line there is no "box already configured" warning (:76-80). The box then moves with the gun.
+;   - size: robz_breech_box is the shape of the gun_breech block below; a def that needs another size (calibre norm)
+;     redefines it BEFORE its class macro call: (define "robz_breech_box" {Box L W H}) (last define read wins,
+;     eSDLReader.cpp:394)
+;   - skip: ("robz_breech_none") after the class macro call, for a vehicle with no main gun: the box is no target and
+;     takes no hit and no blast ({able clear}, eBitsetIO.h:10-12)
+;   The same Bone / Position form places internal_components, turret_drive, vertical_drive and transmission per def.
+;   Recipe for the unit workers: E:/arsenal-tmp/wave28/FIX/BREECH.md. Not run in the game.
+;   Was: {Box 10 10 10} written in the gun_breech block below; no skip form
+(define "robz_breech_box"
+	{Box 10 10 10}
+)
+(define "robz_breech_none"
+	{volume "gun_breech" {tags "no_target"} {able clear}}
+)
+
 ; new_components: {skeleton} {Volume "internal_components"} {Volume "turret_drive"} {Volume "vertical_drive"} {Volume "gun_breech"} {Volume "transmission"}
 ;   e.g. ("new_components")
 (define "new_components"
@@ -270,8 +290,13 @@ actor
 		}
 	}
 	{Volume "gun_breech"
-		{Box 10 10 10}
+		("robz_breech_box")	; 2026-12-11 owner: "1 move": shape from the define above, so a def can size it; was {Box 10 10 10}
 		{Bone "gun_breech"}
+		; 2026-12-11 owner: "breach box should be a gun component": the breech box is a volume of part gun. A volume joins the part its {component} line
+		;   names, else the part named like the volume (eGameEntityVolume.cpp:167), so a pierce or blast that damages the
+		;   breech damages the main gun: one wear pool, one damage picture part, one repair. Thickness unchanged (area gun
+		;   by "gun*" or the def own line). Was: no line, so the box fed its own part gun_breech
+		{component "gun"}
 		{Matrix34
 			1	0	0
 			0	-1	0
@@ -324,10 +349,21 @@ actor
 	{component "gun"
 		{RepairTime (* %repair 35)}
 	}
-	{component "gun_breech"
-		{RepairTime (* %repair 30)}
-		{tags "noDestroyedView"}
+	; 2026-12-10 (owner: "mantlet should be its own component"; "Make sure all components are part of their right group and with the right tags as well"): the mantlet is its own part, so the volumes the macros armor_mantlet and armor_spa_mantlet
+	;   put in part mantlet feed it; same repair time as the gun. A pierce never breaks it (mantlet durability koef 99999);
+	;   what a broken mantlet does is left to the scripts (owner 2026-12-10: mantlet hits and wear may break elevation and gun).
+	;   Was: no part mantlet, so the mantlet volumes fed no part
+	{component "mantlet"
+		{RepairTime (* %repair 35)}
 	}
+	; 2026-12-11 owner: "breach box should be a gun component": no part gun_breech any more; the breech box is in part gun (new_components below
+	;   and properties/new_components_vol.ext), repaired with the gun (35). Nothing needs an empty part gun_breech: the
+	;   scripts that named it now name the gun (tank.inc, general_scripts_defines.inc, robz_redblack.inc,
+	;   safety_pool.inc). Was: the block below, live
+	;{component "gun_breech"
+		;{RepairTime (* %repair 30)}
+		;{tags "noDestroyedView"}
+	;}
 	{component "trackleft"
 		{RepairTime (* %repair 25)}
 	}
