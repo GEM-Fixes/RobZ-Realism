@@ -9,6 +9,8 @@
 ; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
 ;   other bones and the volumes keep their place. Each changed matrix says what it was.
 ;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+; 2026-12-11 barrel fix (owner 2026-12-11: "barrel on this one"; old files: E:/RobZ Realism/backups/barrel-upright-2026-12-11/):
+;   turret_b_fit_m42_guard_x.anm (turret): its mesh frames still held the vertices from before xrefit 2026-12-10, so the part was drawn turned or moved while the animation played (pak40 gun barrel upright); now re-based like the mesh.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation

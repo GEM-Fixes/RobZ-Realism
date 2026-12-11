@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Barrel fix: x/xx break animations and wreck bounds after xrefit (2026-12-11, not run)
+
+Owner 2026-12-11: "barrel on this one" (pak40 review cell, barrel upright beside the shield; Tiger wreck invisible).
+Open items N-783 to N-787. Backups: backups/barrel-upright-2026-12-11/ (same relative paths).
+- 93 .anm files in 66 x/xx models: the mesh frames of the break animations still held the vertices from before
+  xrefit (2026-12-10), so parts jumped back to the old frame when broken (pak40_x gun barrel upright). Re-based
+  like the mesh. pak40_x gun_b frame 0 now equals gun.ply.
+- 31 .ply files: BNDS bounds of about 1e34 from a stray vertex (xrefit rebake) made the game drop the model
+  ("invalid bounding box"; pz6e_xx Tiger wreck invisible). Now the box of the real vertices; vertices unchanged.
+- 89 x/xx .mdl files got a dated comment "2026-12-11 barrel fix" naming what was fixed in them.
+- Left as they are (cause unclear): chi-he_xx gun_r, bedford_eng_xx and is3_x engine, kv1_40 xx engine fit,
+  kv2_x and kv-85_x left track. entity.pak not repacked yet.
+
 ## Resita 75 mm AP: just above the PaK 40, 829 m/s (2026-12-11, not run)
 
 Owner 2026-12-11: "Its not as long at the /70 so shouldnt have its performance no?"

@@ -9,6 +9,13 @@
 ; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
 ;   other bones and the volumes keep their place. Each changed matrix says what it was.
 ;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+; 2026-12-11 barrel fix (owner 2026-12-11: "barrel on this one"; old files: E:/RobZ Realism/backups/barrel-upright-2026-12-11/):
+;   body_b.anm (body): its mesh frames still held the vertices from before xrefit 2026-12-10, so the part was drawn turned or moved while the animation played (pak40 gun barrel upright); now re-based like the mesh.
+;   turret_b.anm (body): its mesh frames still held the vertices from before xrefit 2026-12-10, so the part was drawn turned or moved while the animation played (pak40 gun barrel upright); now re-based like the mesh.
+;   gun_b.anm (body): its mesh frames still held the vertices from before xrefit 2026-12-10, so the part was drawn turned or moved while the animation played (pak40 gun barrel upright); now re-based like the mesh.
+;   trackl_b.anm (body): its mesh frames still held the vertices from before xrefit 2026-12-10, so the part was drawn turned or moved while the animation played (pak40 gun barrel upright); now re-based like the mesh.
+;   trackr_b.anm (body): its mesh frames still held the vertices from before xrefit 2026-12-10, so the part was drawn turned or moved while the animation played (pak40 gun barrel upright); now re-based like the mesh.
+;   body.ply: bounds were about 1e34 (xrefit 2026-12-10 counted a stray vertex), the model failed the view check ("invalid bounding box") and was not drawn; now the box of the real vertices.
 {Skeleton
 	{bone "basis"
 		{parameters "Wheelradius=0.8;"}

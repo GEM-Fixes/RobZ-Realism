@@ -10612,6 +10612,45 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   at 10: 4 prints commented out (tank 1, fortify 2, blast 1), backups
                   backups/degraded-text-2026-12-11b/, script E:/arsenal-tmp/wave30/DEGRADED/remove_both.js.
                   Game check in N-770 [T].
+            N-780 TEST 2026-12-11 entity review sub-mod built (owner: "Build a test map sub mod with every single
+                  entity in every single possible levels of broken or forms so I can review them all").
+                  Folder "robz entity review" (repo root, not committed, 1.3 GB), junction in the game mods folder.
+                  289 missions, 38778 placed objects; legend REVIEW-LIST.md. Static checks pass; not run in game.
+                  Generator E:/arsenal-tmp/wave31/review-map/build/reviewmap.js.
+            N-781 TEST 2026-12-11 entity review: pilot mission (000_pilot) must settle: stored part states and the
+                  wreck set show at load, dead soldiers, burned texture on soldiers, felled trees, the play-only
+                  columns (burning, exploded, turret torn off, gun cut, hatches, sunk), editor view, load time.
+            N-782 OPEN 2026-12-11 entity review: each mission carries its own 4 MB terrain copy (1.3 GB in all);
+                  21 variant cells will show the default skin (texture name does not fit the model).
+            N-783 TEST 2026-12-11 barrel fix (owner: "barrel on this one", pak40 review cell: barrel upright beside
+                  the shield). Cause: xrefit 2026-12-10 re-keyed the bone matrices of the x/xx .anm files but left
+                  their MESH frames (vertex switches, eMeshSwitch::ApplyData, gem/anim/eBoneStateAnimationAction.cpp
+                  :240-284) in the old model frame; when "break" plays the old-frame vertices land on the new frame.
+                  Proof: x/pak40_x/gun_b.anm frame 0 = backup gun.ply (mean 0.00), 43.13 off the current one; the
+                  barrel then lands turned 89.8 degrees. Fixed: 93 .anm in 66 x/xx models (positions by the refit
+                  matrix O, normals by its 3x3, Box3 rebuilt); after: pak40_x gun_b frame 0 = gun.ply (mean 0.00),
+                  sweep 0 stale left. pak40_xx has no anm (destroyed state was fine). zis3_x / zis3_xx not affected.
+                  Table E:/arsenal-tmp/wave31/barrel/meshsweep.applied.json, script meshsweep.js. Game check [T]:
+                  pak40 "all broken" barrel along the carriage; a few tanks with engine / track break animations.
+            N-784 TEST 2026-12-11 Tiger wreck invisible (pz6e every part destroyed, SkeletonSrc pz6e_xx; game.log
+                  "invalid bounding box pz6e[..]"): model fault, not the mission. xrefit rebake
+                  (wave24/xfix/refit/plyfix.js:31-46) put a stray unused vertex into BNDS (about 1e34);
+                  eViewPyramid::Insert (gem/anim/eViewPyramid.cpp:81-90) drops models with a bound >= 1e6. Fixed the
+                  BNDS of 31 xrefit plys (pz6e_xx and veteran_tiger_xx gun, m4a3 family body, m26, m24, kv2_xx,
+                  marder_3h_xx, vickers_mgun_x/xx, pak38_xx, ss-d_xx doors, others: barrel/bndsfix.json); vertices
+                  unchanged. Recheck: 0 bad of 5420. "can't find enumerator bones" for pz6e_xx is older than xrefit
+                  (no number bones ever), harmless. Game check [T]: Tiger destroyed and wreck cells visible.
+            N-785 OPEN 2026-12-11 barrel fix left unchanged (cause unclear): chi-he_xx gun_r.anm (1 of 21 mesh
+                  events not decodable), bedford_eng_xx and is3_x engine_b (0.04 off both frames), kv1_40 xx
+                  engine_b_fit_kv1_40_xx.anm (3 models, 13.5 off both), kv2_x and kv-85_x trackl_b (0.7 / 1.4).
+                  Check in game if any of these parts jump when broken.
+            N-786 OPEN 2026-12-11 wreck landing sweep (E:/arsenal-tmp/wave31/barrel/land.all.before.json and
+                  land.summary.before.txt): 43 long meshes turned over 30 degrees vs the live part on copyPose; most
+                  were the same before xrefit (design of the old wreck, e.g. crusaderi_xx gun 62, 2cm_flak38_xx,
+                  37mm_flak_36 pivot_front 55, pz6bh_vet_xx gun 44). Not changed; review cells will show which matter.
+                  cometa34 live mdl has a stray "}" near line 747 (parse error in the tool; check the game log).
+            N-787 OPEN 2026-12-11 barrel fix is in the loose tree only: entity.pak in the game copy still has the old
+                  .anm / .ply (repack with the packer --package when the owner is not playing).
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
