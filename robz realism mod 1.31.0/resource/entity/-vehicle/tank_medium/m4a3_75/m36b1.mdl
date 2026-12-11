@@ -721,8 +721,9 @@
 	{Bone "turret"}
 	{Position 0.0640457	0.0104863	-3.59401}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": turret2 now m36b1__turret2.vol = Box with a pit cut behind the mantlet (window [-11.099,0.1475] [10.779,0.1475] [10.779,9.8539] [-11.099,9.8539] in the turret bone frame y z, x 20.8811 and up), new plate_mantlet m36b1__plate_mantlet.vol (0.1 behind the mantlet) fills the pit floor, box x 20.88..21.48 y -11.1..10.78 z 0.15..9.85 (bone frame units, 20 per m), sized so the mantlet covers it at every gun elevation. Was: turret2 Box, no plate_mantlet
 {Volume "turret2"
-	{Box 9.54623 24.044 10.8171}
+	{Polyhedron "m36b1__turret2.vol"}
 	{Bone "turret"}
 	{Matrix34
 		1	0	0
@@ -730,6 +731,11 @@
 		0	0	1
 		17.008	0.0268381	4.94533
 	}
+}
+{Volume "plate_mantlet"
+	{Polyhedron "m36b1__plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
 }
 {Volume "turret3"
 	{Polyhedron "turret3_M36.vol"}

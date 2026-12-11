@@ -54,14 +54,16 @@
 		}
 	}
 	("armor_engine"  t(25 25 25 20))
-	("armor_mantlet" t(50))
+	; 2026-12-11 owner: "you can change the paper designs and those that disagree" / "Use sourced values"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet 10.0 = Turan I gun shield two 4-5 mm plates with a 25 mm gap, rolled: nominal 10 mm 1:1 = 10.0; the gun sits in a 175 mm opening between the two 50 mm turret front plates (warthunder.hu 40.M Turan, itthonrolhaza.hu Turani atok part 3, War Thunder forum Magyar harckocsik, all search extracts of pages now offline; Tanks Encyclopedia 40M Turan; Hungarian Wikipedia 41M Turan); one source for the shield, the mod 50 disagrees [I]. Was: t(50)
+	("armor_mantlet" t(10.0))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 50), so it is part of the gun
 	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,
 	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box"; "Just piercing the mantlet should only damage the gun"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): plate_mantlet is the turret hit box behind mantlet (box in the model, bone basis/body/turret): tag turret, so a shell that goes through the mantlet and on into the turret runs the turret rows; 0.1 mm on every side (the mantlet figure is the armour there); tag mantlet_plate keeps it out of the shatter roll (tank.inc); no armour area covers the name plate_*; was: no volume
-	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": 0.1 mm turret plate in the gun opening behind the mantlet (box in the model, turret bone); the turret is cut open behind the mantlet down to this plate only in the opening, the turret front round it keeps its value; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast on its own; shells that pierce the mantlet still hit it); full-sphere ray check (10313 directions, about 2 deg, independent review checker) at gun -15 / -8.75 / -2.5 / 0 / 3.75 / 10 deg (limits and 3 between): 0 of 1650080 rays meet it first or before both the mantlet and the turret, and no ray reaches the cut pit from outside. Was: the same line without {able {blast 0}} (box below the opening)
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	{extender "enumerator"
 		{digit_folder "ger"}
 	}

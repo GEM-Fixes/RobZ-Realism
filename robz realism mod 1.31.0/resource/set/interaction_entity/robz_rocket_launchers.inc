@@ -184,6 +184,10 @@
 		else tagged "rl_fired"
 		else tagged "robz_rlck"
 		{tags add "rl_cooked rl_fired"}
+		; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 4, G4): rl_ckw marks the cook-off for 8 s (robz_rl_wreck at 7.5 s); the black-gun watch of cannon.inc stays
+		;   quiet only inside it. Was: the watch read rl_cooked, which is never removed
+		{tags add "rl_ckw"}
+		{delay 8 {tags remove "rl_ckw"}}
 		("robz_rl_count")
 		("robz_rl_slots")
 		{delay 7.5 {call "robz_rl_wreck"}}
@@ -228,7 +232,13 @@
 		{if tagged "robz_rl_on"
 			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 2, a hit on any tube volume of the part gun (gun1 ..,
 			;   any capitals) runs the tube row, not only a volume named gun (pierce). Was: {if volume "gun"
-			{if component "gun"
+			; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 5, M1): a plain bullet (stuff bullet) starts the cook-off only through a volume named gun, as before
+			;   review 3 (44m_buzoganyveto: its 2 mm rocket_a00 / rocket_a01 and gun2 volumes were new reach for one rifle
+			;   bullet); other rounds keep the part test. nebelwerfer42 (volume gun) is unchanged.
+			;   Was: {if component "gun" ("robz_rl_hit_round")} for every round
+			{if stuff "bullet"
+				{if volume "gun" ("robz_rl_hit_round")}
+				else component "gun"
 				("robz_rl_hit_round")
 			}
 		}
@@ -268,6 +278,9 @@
 		{weapon_work "gun" 0}
 		{weapon_work "gun2" 0}
 		{weapon_work "gun3" 0}
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F2): a towed launcher (prop cannon: nebelwerfer42, 44m_buzoganyveto) whose gun is now black goes to
+		;   robz_cf_out (rule D) by the cannon.inc event robz_cf_black; vehicle launchers have no such event: unchanged. Was: black gun, unit alive
+		{call "robz_cf_black"}
 	}
 }
 

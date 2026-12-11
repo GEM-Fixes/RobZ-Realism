@@ -151,4 +151,6 @@
 	{tag "robz_nxt_18 robz_nxr_8"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.39 kg (count 37.85, other 0), explodes over 2 kg = count 17.24 (bucket 18), 8.62 counts per kg (bucket 8); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
 	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, low): gun mount box on the body bone volume mount had no part: part body (rule B: it carries the gun, carriage roll, direct hit); last in the entity (last write wins). Was: no part
+	{volume "mount" {component "body"}}
 }

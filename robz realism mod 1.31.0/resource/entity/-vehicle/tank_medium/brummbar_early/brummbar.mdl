@@ -808,6 +808,12 @@
 	{Bone "body"}
 	{Position 8.00121	0.0184525	3.41368}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": body2.vol cut: only the gun opening, a box window centred on the gun axis (bone frame, x 22.73 and up, 4-gon window y -4.67..-0.27 z 12.86..18.36); the body2 plate round it keeps its value, was the whole front; new plate_mantlet.vol (body bone, about 0.60 x 4.40 x 5.50 units, fills the pit floor from x 22.73 to 23.33, no gap or overlap with the body2), was no volume
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "engine"
 	{Box 20.6883 13.411 26.0232}
 	{Bone "engine"}

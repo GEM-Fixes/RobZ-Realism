@@ -14,6 +14,10 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzz7. Cannon fix: towed guns destroyed by parts, AP tiers, small HE needs a direct hit (2026-12-11)
+0zzzzzzzz6. Mantlets: 0.1 mm dummy turret plate behind mantlets; sourced mantlet values (2026-12-11)
+0zzzzzzzz5. Japanese prices: Type 3 AT grenade now counted, 72 breed rows and 14 cards (2026-12-11)
+0zzzzzzzz4. Buy cards: Teishin AT rifle teams, OT-34 hero riders, PTR hero vet 3 (2026-12-11)
 0zzzzzzzz3. Breech box is part of the gun (2026-12-11)
 0zzzzzzzz2. Price model 2026-12-11: Japanese sequences, AT rifle prices, AT single buys, full re-price (2026-12-11)
 0zzzzzzzz1. Blast fix: engine box no blast, track values, side wear pool, floor rule, share per hit (2026-12-10)
@@ -206,6 +210,380 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzz7. Cannon fix: towed guns destroyed by parts, AP tiers, small HE needs a direct hit
+
+Owner 2026-12-11: "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer";
+"small caliber he do need a direct hit to be destroyed. They can be damaged otherwise". Changes: CHANGES.md entry
+"Cannon fix" (2026-12-11); full record notes/robz-cannon-fix.md. Backups: backups/cannonfix. Simulator only;
+review 6 PASS. Not run in the game [T].
+
+| hit                                           | gun result                                              |
+|-----------------------------------------------|---------------------------------------------------------|
+| AP through part gun, half calibre+ or 75 mm+  | black 0.9, else red                                     |
+| AP through part gun, 37 mm+ under half        | black 0.5, else red                                     |
+| AP through part gun, 20-36 mm                 | red; red gun pierced again: black 0.5                   |
+| AP through carriage (body / turret)           | red 0.5 (37 mm+) or 0.3; 75 mm+ then black 0.3          |
+| shield, wheel, leg, trail, support            | nothing to the gun (crew, tear, flat rows as before)    |
+| HE near burst below the 105 class             | red at most, never black                                |
+| HE 105 class near burst                       | first held (red at most), later ones pass               |
+| HE 150 / 203 class near miss                  | first red at most; a later one can blacken the gun      |
+| HE direct hit on gun or carriage              | rolls as before (can blacken)                           |
+| rifle / MG bullet                             | never black                                             |
+| AT rifle (ptr, ptr20), classes g1-g4, fixed   | red at most                                             |
+| AT rifle, class g0 (MG stands, mortars)       | old rows: can still knock out                           |
+| gun black, any path                           | quiet wreck (no blast unless HE-loaded)                 |
+
+Simulator, 198 units, mean black gun first hit / within hits (summ-after): ap37 on gun 0.56 / 0.92, ap75 0.85 /
+0.98, ap75 on carriage 0.34 / 0.78, he75 direct on gun 0.68 / 0.99, he105 near burst 0.00 / 0.01, explosion
+0.00-0.01. After review 4: PTRD on gun 0.93 -> 0.28 (g0 only), rifle on gun 0.27 -> 0.03 (44m_buzoganyveto
+rocket cook-off, N-681).
+
+## 0zzzzzzzz6. Mantlets: 0.1 mm dummy turret plate behind mantlets; sourced mantlet values
+
+Owner 2026-12-11: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the
+mantlet was the actual turret armor"; "Remember that any changed numbers still need to keep the earlier applied
+cast numbers"; "Use sourced values". Backups: backups/mantlet/<group>. Not run in the game [T].
+Rule: RULES.md section 3a. Build and review files: armour-sheets/review-2026-12-11/. Changes: CHANGES.md entry
+"Mantlet is the turret front" (2026-12-11). Plate: plate_mantlet 0.1, component turret (body on casemates),
+blast off. Replaces, for these units, the plate list of section 0zzzzzzzP (2026-12-06).
+
+### Value changes (cast rule A1: written = nominal x min(1, 0.7866 + 0.0016 x nominal), one decimal)
+
+Rolled and welded plates stay nominal (factor 1). Source "LOOKUP n" = the numbered source list of the first lot
+build (changes-mant.md); "plan" = E:\arsenal-tmp\wave28\MANTL\BUILDPLAN.tsv value_source column.
+
+| unit                  | part                   | old -> new     | nominal | cast factor  | source                 |
+|-----------------------|------------------------|----------------|--------:|--------------|------------------------|
+| staghound_mk3         | mantlet                | 25 -> 50.8     |    50.8 | rolled [I]   | LOOKUP 1,2,10,42       |
+| mk6, mk6_42           | turret front           | 0.1 -> 50.8    |    50.8 | rolled       | 31.75+19.05, Crusader  |
+| churchill_mk_ix       | mantlet (area)         | 110 -> 152.4   |   152.4 | x 1 (capped) | LOOKUP 15,16,18,19     |
+| churchill_mk_v_cs     | mantlet (area)         | 110 -> 82.7    |      89 | x 0.9290     | LOOKUP 17,18           |
+| mk4, mk4_42           | armor_mantlet          | 89 -> 82.7     |      89 | x 0.9290     | as churchill_mk_v_cs   |
+| crusaderii            | mantlet                | 33.1 -> 42.4   |      49 | x 0.8650     | LOOKUP 4,5,6           |
+| crusaderaa2           | mantlet (area)         | 44.1 -> 30     |      30 | welded [I]   | LOOKUP 8,9; owner call |
+| pz3e                  | mantlet                | 20 -> 30       |      30 | rolled [I]   | LOOKUP 11-14           |
+| chi-ha57              | mantlet                | 35 -> 25.0     |      25 | rolled [I]   | JP, Tomczyk via wiki   |
+| ke-nu                 | mantlet (rear 10 kept) | 30 -> 25.0     |      25 | rolled [I]   | JP, Tomczyk via wiki   |
+| m18                   | gun shield             | 25.4 -> 15.6   |   19.05 | x 0.8171     | AFV Database / Osprey  |
+| ba11                  | turret right slot      | 0.1 -> 13      |      13 | rolled       | real turret front      |
+| chi-ri, chi-ri_2      | mantlet, armor_mantlet | 100 -> 75.0    |      75 | rolled [I]   | JP (prototype)         |
+| ho-ri, ho-ri_1        | armor_mantlet          | 250 -> 125.0   |     125 | rolled [I]   | JP (paper design)      |
+| elefant, elefant_ger2 | mantlet, gun_rot1      | 123.3 -> 105.9 |     110 | x 0.9626 [V] | DB                     |
+| chi-ha47, chi-ha120   | turret front           | 57 -> 33.0     |      33 | rolled [I]   | Zaloga 2012            |
+| pz6h                  | turret1                | 130 -> 100.0   |     100 | rolled [V]   | SX, decision list      |
+| jagdpanther x3        | mantlet                | 120 -> 94.7    |     100 | x 0.9466     | DB [V]; cast: plan [I] |
+| pz4e                  | armor_mantlet macro    | t(50) -> 35.0  |      35 | rolled       | plan; macro has no vol |
+| su85, su85_guard      | armor_mantlet          | 45.2 -> 53.0   |      60 | x 0.8826     | DB (plan column)       |
+| turan1, turan1_44     | mantlet                | 50 -> 10.0     |      10 | rolled       | ithu LOOKUP 11-20      |
+| turan2, turan2_vet    | mantlet                | 50 -> 25.0     |      25 | rolled       | ithu LOOKUP 11-20      |
+| turan3, turan3_vet    | mantlet                | 50 -> 33.0     |      33 | rolled       | ithu LOOKUP 11-20      |
+| t34_0                 | mantlet                | 12.2 -> 38.6   |      45 | x 0.8586     | LostHistory T-34       |
+| stug3f_8              | sills body2_sill_l / r | 30 -> 10       |      10 | rolled [I]   | none (open item)       |
+| plate_mantlet, all    | plate                  | - -> 0.1       |       - | -            | owner rule             |
+
+- Plan differs from written (files win): staghound_mk3 plan 44.1 cast, written 50.8 rolled; mk6 plan mantlet
+  50.8 -> 44.1, built turret front 0.1 -> 50.8 with the mantlet 50.8 kept; m18 plan 19.1 rolled, written 15.6
+  cast (real construction cast; GoH has no cast key). turan2 / turan3 rest on a game wiki only.
+- Not applied: centurion mantlet 200 -> 152.4 (base game files, waits for the owner); is3 250.0 (not built);
+  stug4g engine 30 -> 80.
+- Wrecks keep the old values: ho-ri_xx and ho-ri_1_xx armor_mantlet 250; jagdpanther_xx reads the new 94.7.
+
+### Mantlets at a glance (2026-12-11, 244 defs of the build plan)
+
+Treatment: full plate = plate behind the whole mantlet; port box = box or window cut in the turret or casemate
+.vol with the plate on the pit floor (with ring or filler volumes where needed); pieces = several Box volumes on
+gun_rot inside the mantlet; rotor = turret_rotor 44.3 (Shermans, tried); none = no plate. Mantlet value = the
+mantlet thickness now (two figures: two mantlet volumes). State: built (review pass), restored (built, failed
+twice, geometry back, values kept), not built, value only, no plate. "12-06 plate" = a plate of section
+0zzzzzzzP: m3grant kept with blast off; staghound x2 rebuilt as 18 Box pieces inside the mantlet, blast off;
+ostwind x2 plate removed (it was hit first; no earlier figure, the cradle "mantlet" 7 tagged mantlet_gun stays).
+Replaces the older table "Mantlets at a glance (after the mantlet job ...)" further down for these units.
+
+| unit                   | treatment  | mantlet value   | state                         |
+|------------------------|------------|-----------------|-------------------------------|
+| achilles               | port box   | 50.2            | built                         |
+| achilles_elite_gun     | port box   | 50.2            | built                         |
+| ba11                   | none       | 13              | value only                    |
+| black_prince           | none       | 152             | not touched                   |
+| brummbar               | port box   | 250             | built                         |
+| brummbar_early         | port box   | 250             | built                         |
+| bt42                   | none       | 13              | no plate (plan NONE)          |
+| centurion              | port box   | 200             | not built                     |
+| chi-ha120              | full plate | 35              | built                         |
+| chi-ha47               | full plate | 35              | built                         |
+| chi-ha57               | full plate | 25.0            | built                         |
+| chi-he                 | full plate | 50              | built                         |
+| chi-nu                 | full plate | 50              | built                         |
+| chi-ri                 | full plate | 75.0            | built                         |
+| chi-ri_2               | full plate | 75.0            | built                         |
+| chi-to                 | full plate | 75              | built                         |
+| chi-to_2               | full plate | 75              | built                         |
+| churchill_mk_ix        | full plate | 152.4           | built                         |
+| churchill_mk_v_cs      | full plate | 82.7            | built                         |
+| cometa34               | port box   | 102             | built                         |
+| cometa34_elite_gun     | port box   | 102             | built                         |
+| crusaderaa2            | full plate | 30              | built                         |
+| crusaderi              | full plate | 33.1            | built                         |
+| crusaderics            | full plate | 33.1            | built                         |
+| crusaderii             | full plate | 42.4            | built                         |
+| elefant                | port box   | 105.9           | restored                      |
+| elefant_ger2           | port box   | 105.9           | restored                      |
+| flammpz38              | port box   | 53              | built                         |
+| grant_m3               | none       | 38.1            | no plate (plan NONE)          |
+| grant_m3r              | none       | 38.1            | no plate (plan NONE)          |
+| ha-go                  | full plate | 12              | built                         |
+| hetzer                 | port box   | 53              | built                         |
+| hetzer_ger2            | port box   | 53              | restored                      |
+| hetzer_ss              | port box   | 53              | built                         |
+| ho-i                   | full plate | 50              | not built                     |
+| ho-ni_3                | full plate | 30              | not built                     |
+| ho-ri                  | none       | 125.0           | value only                    |
+| ho-ri_1                | none       | 125.0           | value only                    |
+| hummel                 | none       | 15              | no plate (plan NONE)          |
+| is1                    | port box   | 100             | built                         |
+| is122                  | port box   | 100             | built                         |
+| is122_guard            | port box   | 100             | built                         |
+| is1_guard              | port box   | 100             | built                         |
+| is2                    | port box   | 100             | built                         |
+| is2_44                 | port box   | 100             | built                         |
+| is2_elite              | port box   | 100             | built                         |
+| is2_elite_44           | port box   | 100             | built                         |
+| is2_guard              | port box   | 100             | built                         |
+| is2_guard_44           | port box   | 100             | built                         |
+| is3                    | port box   | -               | not built                     |
+| isu122                 | port box   | 94.7            | restored                      |
+| isu122_44              | port box   | 94.7            | restored                      |
+| isu122_guard           | port box   | 94.7            | restored                      |
+| isu122_guard_44        | port box   | 94.7            | restored                      |
+| isu152                 | port box   | 94.7            | restored                      |
+| isu152_guard           | port box   | 94.7            | restored                      |
+| jagdpanther            | port box   | 94.7            | built                         |
+| jagdpanther_ss         | port box   | 94.7            | built                         |
+| jagdpanther_vet        | port box   | 94.7            | built                         |
+| jagdpanzer_iv          | port box   | 68              | not built                     |
+| jagdpanzer_iv_l48      | port box   | 68              | restored                      |
+| jagdpanzer_iv_l48_ss   | port box   | 68              | restored                      |
+| jagdpanzer_iv_ss       | port box   | 68              | not built                     |
+| jagdpanzer_iv_vet      | port box   | 68              | not built                     |
+| jagdtiger              | port box   | 200             | not built                     |
+| jagdtiger_ger2         | port box   | 200             | not built                     |
+| ke-nu                  | full plate | 25.0            | built                         |
+| kv1                    | port box   | 83.8            | built                         |
+| kv1_40                 | port box   | 68              | built                         |
+| kv1_41                 | port box   | 83.8            | built                         |
+| kv1_42                 | port box   | 83.8            | built                         |
+| kv1_guard              | port box   | 83.8            | built                         |
+| kv1s                   | port box   | 75.3 / 48.1     | built                         |
+| kv1s_42                | port box   | 75.3 / 48.1     | built                         |
+| kv1s_guard             | port box   | 75.3 / 48.1     | built                         |
+| kv2                    | port box   | 90              | built                         |
+| kv85                   | port box   | 100             | built                         |
+| kv85_guard             | port box   | 100             | built                         |
+| kv8_41                 | port box   | 68              | built                         |
+| l335                   | none       | 14 / 14         | no plate (plan NONE)          |
+| l335c                  | none       | 14 / 14         | no plate (plan NONE)          |
+| l35lf                  | none       | 14 / 14         | no plate (plan NONE)          |
+| lvt4                   | port box   | 38.1            | built                         |
+| m10wolverine           | port box   | 57              | not built                     |
+| m10wolverine_42        | port box   | 57              | not built                     |
+| m10wolverine_eng       | port box   | 57              | not built                     |
+| m12gmc                 | none       | 15 / 15 / 15    | no plate (plan NONE)          |
+| m12gmc_vet             | none       | 15 / 15 / 15    | no plate (plan NONE)          |
+| m18                    | none       | 15.6            | value only                    |
+| m24                    | pieces     | 38              | built                         |
+| m26_pershing           | port box   | 110.5           | built                         |
+| m26_pershing_vet       | port box   | 110.5           | built                         |
+| m26e4                  | port box   | 110.5           | built                         |
+| m26e4_ace              | port box   | 110.5           | built                         |
+| m36                    | full plate | 76              | restored                      |
+| m36_vet                | full plate | 76              | restored                      |
+| m36b1                  | full plate | 76              | built                         |
+| m3grant                | full plate | 38.1            | built (12-06, blast off)      |
+| m4a1                   | rotor      | 69.2            | restored                      |
+| m4a1_eng               | rotor      | 69.2            | restored                      |
+| m4a2                   | rotor      | 69.2            | restored                      |
+| m4a2_76w               | port box   | 83.8            | built                         |
+| m4a3_105               | port box   | 84.8            | restored                      |
+| m4a3_75                | none       | 82.7            | no plate (plan NONE)          |
+| m4a3_zippo             | none       | 82.7            | no plate (plan NONE)          |
+| m4a3c                  | none       | 82.7            | no plate (plan NONE)          |
+| m4a3e2_jumbo           | rotor      | 178             | not built                     |
+| m4a3e2_jumbo_76        | rotor      | 178             | not built                     |
+| m4a3e2_jumbo_76_vet    | rotor      | 178             | not built                     |
+| m4a3e8                 | port box   | 83.8            | built                         |
+| m4a3e8_fury            | port box   | 83.8            | restored                      |
+| m4a4                   | none       | 44.3            | no plate (plan NONE)          |
+| m4a4_firefly           | none       | 44.3            | no plate (plan NONE)          |
+| m4a4_firefly_elite_gun | none       | 44.3            | no plate (plan NONE)          |
+| m4a4_firefly_tulip     | none       | 44.3            | no plate (plan NONE)          |
+| m4a4_firefly_vet       | none       | 44.3            | no plate (plan NONE)          |
+| m4a4_tulip             | none       | 44.3            | no plate (plan NONE)          |
+| m4sherman              | rotor      | 82.7            | restored                      |
+| m5a1                   | pieces     | 50.8            | built                         |
+| m5a1_eng               | pieces     | 50.8            | built                         |
+| m7                     | none       | 12.7            | no plate (plan NONE)          |
+| m7_eng                 | none       | 13              | no plate (plan NONE)          |
+| m8                     | port box   | 38.1            | built                         |
+| m8grayhound            | pieces     | 25.4            | built                         |
+| marder_3h              | none       | 10              | no plate (plan NONE)          |
+| matildamk1             | none       | 60              | no plate (plan NONE)          |
+| mk2a                   | full plate | 68              | built                         |
+| mk2daimler             | none       | 16              | no plate (plan NONE)          |
+| mk2daimler_43          | none       | 16              | no plate (plan NONE)          |
+| mk2daimler_lj          | none       | 16              | no plate (plan NONE)          |
+| mk3                    | port box   | 57.9            | built                         |
+| mk3_43                 | port box   | 57.9            | built                         |
+| mk4                    | full plate | 82.7            | built                         |
+| mk4_42                 | full plate | 82.7            | built                         |
+| mk6                    | full plate | 50.8            | built                         |
+| mk6_42                 | full plate | 50.8            | built                         |
+| mk7                    | none       | 16              | no plate (plan NONE)          |
+| mk7_43                 | none       | 16              | no plate (plan NONE)          |
+| nashorn                | none       | 30              | no plate (plan NONE)          |
+| nashorn_ger2           | none       | 30              | no plate (plan NONE)          |
+| nashorn_ss             | none       | 30              | no plate (plan NONE)          |
+| np_sdkfz234_3          | none       | 14.5            | no plate (plan NONE)          |
+| ostwind                | none       | 7               | plate removed (12-06 plate)   |
+| ostwind_ger2           | none       | 7               | plate removed (12-06 plate)   |
+| ot34_2                 | port box   | 45              | not built                     |
+| ot_t34_3               | port box   | 83.8            | built                         |
+| p40                    | port box   | 60              | built                         |
+| panther5g_hungarian    | port box   | 105.9           | built                         |
+| pz2l                   | port box   | 30              | restored                      |
+| pz3                    | port box   | 30              | built                         |
+| pz3_ger2               | port box   | 30              | built                         |
+| pz3_l                  | port box   | 30              | built                         |
+| pz3_m                  | port box   | 30              | built                         |
+| pz3_m_flamer           | port box   | 30              | built                         |
+| pz3_m_ss               | port box   | 30              | built                         |
+| pz3e                   | full plate | 30              | built                         |
+| pz3f                   | port box   | 20              | built                         |
+| pz3f_ger2              | port box   | 20              | built                         |
+| pz3j                   | port box   | 30              | built                         |
+| pz3n                   | port box   | 30              | built                         |
+| pz3n_42                | port box   | 30              | built                         |
+| pz3n_ss                | port box   | 30              | built                         |
+| pz4d                   | port box   | 35              | built                         |
+| pz4e                   | port box   | 35 (macro 35.0) | built                         |
+| pz4f                   | port box   | 50              | built                         |
+| pz4g                   | port box   | 50              | built                         |
+| pz4g_42                | port box   | 50              | built                         |
+| pz4g_ger2              | port box   | 50              | built                         |
+| pz4h                   | port box   | 50              | built                         |
+| pz4h_ger2              | port box   | 50              | built                         |
+| pz4h_vet               | port box   | 50              | built                         |
+| pz4j                   | port box   | 50              | built                         |
+| pz4j_vet               | port box   | 50              | built                         |
+| pz5a                   | port box   | 94.7            | not built                     |
+| pz5d                   | port box   | 94.7            | built                         |
+| pz5g                   | port box   | 105.9           | not built                     |
+| pz5g_ace               | port box   | 105.9           | built                         |
+| pz5g_ger2              | port box   | 105.9           | not built                     |
+| pz5g_veteran           | port box   | 105.9           | built                         |
+| pz6bh                  | port box   | 105.9           | built                         |
+| pz6bh_ace              | port box   | 105.9           | built                         |
+| pz6bh_ger2             | port box   | 105.9           | built                         |
+| pz6bh_ss               | port box   | 105.9           | built                         |
+| pz6bh_vet              | port box   | 105.9           | built                         |
+| pz6e                   | pieces     | 129.3           | built                         |
+| pz6e_ace               | pieces     | 129.3           | built                         |
+| pz6e_ger2              | pieces     | 129.3           | built                         |
+| pz6e_hun               | port box   | 129.3           | not built                     |
+| pz6e_hun_vet           | port box   | 129.3           | not built                     |
+| pz6e_hungarian         | pieces     | 129.3           | built                         |
+| pz6h                   | pieces     | 129.3           | built                         |
+| pzkpfw38t_aufk         | pieces     | 30              | built                         |
+| pzkpfw38t_b            | port box   | 25              | built                         |
+| pzkpfw756              | none       | 90              | no plate (plan NONE)          |
+| sdkfz182b              | port box   | 117.4           | built                         |
+| sdkfz250_11            | none       | 25              | no plate (plan NONE)          |
+| sdkfz7_2               | none       | 4.5             | no plate (plan NONE)          |
+| sig33b                 | port box   | 30              | restored                      |
+| staghound              | pieces     | 25              | built (12-06 plate rebuilt)   |
+| staghound_e1           | pieces     | 25              | built (12-06 plate rebuilt)   |
+| staghound_mk3          | full plate | 50.8            | built                         |
+| stug3f                 | port box   | 50              | restored                      |
+| stug3f_8               | port box   | 50              | built                         |
+| stug3g                 | port box   | 50 / 50         | built                         |
+| stug3g_ace             | port box   | 50 / 50         | built                         |
+| stug3g_vet             | port box   | 50 / 50         | built                         |
+| stug4g                 | port box   | 50              | restored                      |
+| stug4g_vet             | port box   | 50              | restored                      |
+| stuh42                 | port box   | 50 / 50         | built                         |
+| stuh42_vet             | port box   | 50 / 50         | built                         |
+| sturmtiger             | port box   | 80 / 110        | not built                     |
+| su100                  | port box   | 68              | built                         |
+| su100_guard            | port box   | 68              | built                         |
+| su122                  | port box   | 45.2 / 45.2     | restored                      |
+| su152                  | port box   | 94.7            | built (fins merged)           |
+| su76                   | none       | 10              | no plate (plan NONE)          |
+| su76_guard             | none       | 10              | no plate (plan NONE)          |
+| su85                   | none       | 53.0            | value only                    |
+| su85_guard             | none       | 53.0            | value only                    |
+| t26                    | none       | 15              | no plate (plan NONE)          |
+| t34_0                  | port box   | 38.6            | restored                      |
+| t34_1                  | port box   | 45              | built                         |
+| t34_2                  | port box   | 45              | built                         |
+| t34_2_ger              | port box   | 45              | built                         |
+| t34_2_guard            | port box   | 45              | built                         |
+| t34_3                  | port box   | 83.8            | built                         |
+| t34_3_ger2             | port box   | 83.8            | built                         |
+| t34_3_guard            | port box   | 83.8            | built                         |
+| t60                    | none       | 20              | no plate (plan NONE)          |
+| t70                    | none       | 43.3            | no plate (plan NONE)          |
+| t70_guard              | none       | 43.3            | no plate (plan NONE)          |
+| toldi1                 | full plate | 13              | built                         |
+| toldi1_rocket          | full plate | 13              | built                         |
+| toldi2                 | full plate | 33              | built                         |
+| turan1                 | port box   | 10.0            | built                         |
+| turan1_44              | port box   | 10.0            | built                         |
+| turan2                 | port box   | 25.0            | built                         |
+| turan2_vet             | port box   | 25.0            | built                         |
+| turan3                 | port box   | 33.0            | built                         |
+| turan3_vet             | port box   | 33.0            | built                         |
+| veteran_tiger          | pieces     | 129.3           | built                         |
+| welberwind             | none       | 7               | no plate (blast off only)     |
+| wespe                  | none       | 10              | no plate (plan NONE)          |
+| wespe_ger2             | none       | 10              | no plate (plan NONE)          |
+
+## 0zzzzzzzz5. Japanese prices: Type 3 AT grenade now counted, 72 breed rows and 14 cards
+
+Fault of the 2026-12-11 re-price (section 0zzzzzzzz2): it ran pricecalc without the game folder, so the base-game
+Type 3 AT grenade (grenade type3at_a) counted 0. Re-run with --game; formula results only. Every changed Japanese
+breed is +0.05 MP per grenade and +0.01 to +0.02 CP (72 rows: soldiers.set 47, years_soldiers.set 25); cards that
+hold them gain that CP. No other army changes. Full list: notes/robz-at-price-check-2026-12-11.md, section
+"Japanese grenade fault fixed 2026-12-11". Backups: backups/pricefix. Not run in the game [T].
+
+| card (cost)                                      |    before |       now |
+|--------------------------------------------------|----------:|----------:|
+| at_rifles(jap), 42-43 and 44-45 lists            |        47 |        48 |
+| teishin_at_rifles(jap)                           |        99 |       100 |
+| elites_ig_42(jap) / elites_ig(jap)               |       244 |       246 |
+| elites_42_takasago(jap) / elites_takasago(jap)   |       249 |       250 |
+| elites_42(jap) / elites(jap)                     | 265 / 268 | 266 / 269 |
+| elites_42_drop(jap) / elites_drop(jap)           | 318 / 323 | 319 / 324 |
+| stormtroopers_42(jap) / stormtroopers(jap)       | 295 / 267 | 296 / 268 |
+| stormtrooper6(jap)                               |        81 |        82 |
+
+## 0zzzzzzzz4. Buy cards: Teishin AT rifle teams, OT-34 hero riders, PTR hero vet 3
+
+Owner 2026-12-11: "Make sure the teishin at rifle single buy has one guy with at rifle the other is to be an
+assists", "The teishin at should be 1 gunner 3 assts", "The teishin at squad should also have a similar layout they
+should also get explosive atr rounds scaled appropriatly if they do not have", "The guys on the ot t34 hero buy are
+supposed to be a special breed each with a panzerfaust 60", "The AT rifle men in the ptr attachment hero buy are
+supposed to be vet 3". Backups: backups/unitfix. Not run in the game [T]. Prices: section 0zzzzzzzz2 (price worker).
+
+| card                                   | before                                  | now                                        |
+|----------------------------------------|-----------------------------------------|--------------------------------------------|
+| teishin_at_rifles(jap)                 | 1 gunner + 3 assistants                 | unchanged (already as ordered)             |
+| elites(jap), 15 men                    | Type 2 rifle 6, AT rifle 1 + 1 assistant | Type 2 rifle 4, AT rifle 1 + 3 assistants  |
+| elites_drop(jap), 15 men               | Type 2 rifle 4, AT rifle 1 + 1 assistant | Type 2 rifle 2, AT rifle 1 + 3 assistants  |
+| dual_ot_34s_w_tank_riders_hero(rus)    | 4 riders rus_shock_smg (PPSh-41)        | 4 riders rus_tank_rider_pzf60 (PPSh-41 + Panzerfaust 60 each) |
+| ptr_anti_tank_detachment_hero(rus)     | PTRD x2 and PTRS x1 at vet 1            | PTRD x2 (rus_at_rifle_vet3) and PTRS x1 at vet 3; assistants vet 1 |
+
+- Type 97 HE (ammo ptr_fg): unchanged. Same inline blast as every 20 mm HE in the mod (0.8 in 0.1-0.2 m, 0.2 in
+  1.5-2.5 m); Teishin gunner carries 15 AP + 20 HE, each assistant 10 AP + 10 HE.
 
 ## 0zzzzzzzz3. Breech box is part of the gun
 
@@ -555,6 +933,9 @@ properties/tank_unarmed.ext armor_mantlet / armor_spa_mantlet now {tags "mantlet
 {tags "mantlet turret"}). Mantlet thickness figures unchanged.
 Other fix (N-533): ju-52 / ju-52_single engine volume {tags "-body"} -> {tags "-body" "-body"}; the engine now
 really loses the body tag that airborne.ext:59 gives it (one string removed nothing).
+Later (2026-12-11, section 0zzzzzzzz6): every plate here now has {able {blast 0}}; staghound and staghound_e1
+plates rebuilt as 18 Box pieces on gun_rot inside the mantlet; ostwind and ostwind_ger2 plates removed (hit
+first on about 100k..260k rays per pose); the others were rebuilt or checked by the mantlet build.
 Limits [I]: HE stops on the mantlet (any plate of 2 mm and up), so only AP-type rounds reach the plate; a rifle
 or MG round that pierces a thin mantlet also pierces the 0.1 mm plate and runs the turret bullet rows; a
 round through mantlet and plate shows the "Penetration" popup twice (mantlet, then turret).

@@ -736,8 +736,14 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": body2 now jagdpanther__body2.vol = body2.vol with a pit cut behind the mantlet (window [27.2172,-3.3208] [31.5788,-3.3208] [31.5788,3.6228] [27.2172,3.6228] in the body bone frame y z, x 34.6133 and up), new plate_mantlet jagdpanther__plate_mantlet.vol (0.1 behind the mantlet) fills the pit floor, box x 34.61..35.21 y 27.22..31.58 z -3.32..3.62 (bone frame units, 20 per m), sized so the mantlet covers it at every gun elevation. Was: body2 body2.vol (body2.vol), no plate_mantlet
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "jagdpanther__body2.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "plate_mantlet"
+	{Polyhedron "jagdpanther__plate_mantlet.vol"}
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }

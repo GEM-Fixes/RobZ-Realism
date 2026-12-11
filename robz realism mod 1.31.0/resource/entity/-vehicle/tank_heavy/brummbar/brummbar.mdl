@@ -723,6 +723,12 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": body6.vol (gun ball ring) cut: cut only where the body6 front lies inside the ball mantlet with 0.2 margin at every gun pose (elevation -30 / 0 / 8 x traverse -10 / 0 / 10): window y -10.597..-2.997 z -5.929..2.671 in the frame pitched 36.02 deg to the sloped front, closed box plate 0.4 deep at x 33.4295..33.8295; new plate_mantlet.vol fills the cut, its front face inside the ball. Was: the whole ring front, no plate
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "body7"
 	{Polyhedron "body7.vol"}
 	{Bone "body"}

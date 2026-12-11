@@ -8,6 +8,16 @@
 
 	("vol_body_part_component_first" name(body1))
 	("vol_body_part_component_first" name(body2))
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons"; owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm turret plate (p40.mdl plate_mantlet.vol, bone turret) = the turret part behind the mantlet; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285); targeted ray check (FASTER.md: 210 points on every plate face, 734 directions: front hemisphere 5 deg steps, above, below, sides; gun at 0 / -5 / 17 / 5 / -17 deg): 0 of 770700 rays reach it first. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": filler volumes round the plate opening, they close the slot between the turret face and the mantlet so the 0.1 plate is reached only through the mantlet or a filler; every face reads the real front figure, turret front 60 of this def (P40.def turret block, rotated slot right 60) [H]. Was: no volume
+	{volume "fill_mantlet1" {tags "turret"} {component "turret"} {thickness 60}}
+	{volume "fill_mantlet2" {tags "turret"} {component "turret"} {thickness 60}}
+	{volume "fill_mantlet3" {tags "turret"} {component "turret"} {thickness 60}}
+	{volume "fill_mantlet4" {tags "turret"} {component "turret"} {thickness 60}}
+	; 2026-12-11 owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": fill_mantlet5 = upper slice of the old plate (z above 20.95 in the turret frame), first written 60 like the other fillers (now 15, next line); the 0.1 plate is no longer reached through the mantlet inner face {left 0.1} at gun +17. Was: plate_mantlet 0.1 up to the opening top
+	; 2026-12-11 owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": fill_mantlet5 sits between the mantlet and the turret face that reads 45 since the cut; 15 keeps that path at the HEAD total 120 (mantlet 60 + fill 15 + turret 45), 60 made it 165 (review-mant-D.md re-review). Was: 60
+	{volume "fill_mantlet5" {tags "turret"} {component "turret"} {thickness 15}}
 	{volume "turret"
 		{thickness 45	; 2026-11-30 (owner: "yes begin doing it", armour split): base; turret side 45 [class side]
 			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret roof 20 [class top], slot front faces up; was read 60

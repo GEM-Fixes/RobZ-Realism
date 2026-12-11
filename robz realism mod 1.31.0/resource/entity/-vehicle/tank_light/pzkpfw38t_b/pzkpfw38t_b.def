@@ -39,6 +39,13 @@
 	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (37 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
 	(define "robz_breech_box" {Box 6 5 5})
 	("armor_light" turret(25 15 15 8) body(25 15 15 0))
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons"; owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm turret plate (pz38t.mdl plate_mantlet.vol, bone turret) = the turret part behind the mantlet; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285); targeted ray check (FASTER.md: 210 points on every plate face, 734 directions: front hemisphere 5 deg steps, above, below, sides; gun at 0 / -7 / 15 / 7 / -15 deg): 0 of 770700 rays reach it first. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": filler volumes round the plate opening, they close the slot between the turret face and the mantlet so the 0.1 plate is reached only through the mantlet or a filler; every face reads the real front figure, turret front 25 of this def (armor_light turret 25, Gates of Hell pz38t_a.ext:58) [G]. Was: no volume
+	{volume "fill_mantlet1" {tags "turret"} {component "turret"} {thickness 25}}
+	{volume "fill_mantlet2" {tags "turret"} {component "turret"} {thickness 25}}
+	{volume "fill_mantlet3" {tags "turret"} {component "turret"} {thickness 25}}
+	{volume "fill_mantlet4" {tags "turret"} {component "turret"} {thickness 25}}
 	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.71 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre 0.25 m behind the trunnion (breech.js gave x -3; moved back in 2-3 unit steps until no face showed in the six armorview views), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
 	{volume "gun_breech" {Bone "gun_rot"} {Position -5 -0.99 -0.27}}
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15

@@ -481,10 +481,16 @@
 	{Bone "wheelsr"}
 	{Position -1.36956	0.559538	5.44239}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": turret (turret.vol) cut: a pit behind the mantlet from x 9.3 forward, window y z -9.2 4.4 / 9.5 4.4 / 9.5 13.9 / -9.2 13.9; new plate_mantlet.vol (0.6 deep at x 8.7..9.3, fills the pit floor). Was: no plate
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.5	0.0}
+}
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
 }
 {Volume "turret1"
 	{Cylinder 16.0 2.0}

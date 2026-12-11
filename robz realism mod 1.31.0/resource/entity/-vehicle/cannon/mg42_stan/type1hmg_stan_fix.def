@@ -45,4 +45,9 @@
 	{Volume "body2" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2 (vol_body_plate_no_obstacle_blast mm 2)
 	{Volume "body3" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2 (vol_body_plate_no_obstacle_blast mm 2)
 ; --- end Godny hitbox armor ---
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, M1): tripod / stand legs: own part trail, so a shell or small HE on a leg does nothing to the gun (rule C, no direct hit). Was: part body (carriage roll, direct hit) or no part
+	{component "trail" {RepairTime 20}}
+	{volume "body1" {component "trail"}}
+	{volume "body2" {component "trail"}}
+	{volume "body3" {component "trail"}}
 }

@@ -145,10 +145,12 @@
 	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box fully inside the hull (armorview: interior, no face seen from outside), so a realistic engine figure, not the hull plate: 10 as the inner engine boxes of BALANCE.md (Panzer IV E, SU-100, captured KV-1: 10) [I]. Was: ("armor_engine"  t(45 40 40 20)) (line kept below as a comment)
 	("armor_engine" t(10))
 	;("armor_engine"  t(45 40 40 20))
-	("armor_mantlet" t(12.2))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet L-11 mantlet 12.2 (cast: nominal 15 mm x 0.8106 (0.7866 + 0.0016 x 15, capped at 1; owner 2026-11-29 "As recommended") = 12.2, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3476_40.ext:89; was 40
+	; 2026-12-11 owner: "you can change the paper designs and those that disagree" / "Use sourced values"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet 38.6 = T-34 1940 cast gun mantlet nominal 45 mm, cast: nominal 45 mm x 0.8586 = 38.6 (0.7866 + 0.0016 x 45); nominal 15 has no historical source; every T-34 figure is 40-45 (Lost History, The T-34 Medium Tank, losthistory.net/vif2/t34_76_4.html; mantlet decision list) [I]. Was: t(12.2) (cast: nominal 15 mm x 0.8106, [G] Gates of Hell t3476_40.ext:89)
+	("armor_mantlet" t(38.6))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (turret front 45; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 t34_0 fix, owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": no 0.1 plate behind the mantlet for now; the hole_man opening spans the whole turret front behind the mantlet, so with the gun raised a 0.1 plate was met first (turret-bone box: 1289 rays at gun +10; gun_rot box: 244; 9 gun_rot pieces: up to 3133 per piece, also at gun 0); model and turret.vol back to the state before the mantlet build, the mantlet value row above is kept; see changes-mant-I.md section t34_0 fix. Was: plate_mantlet 0.1 (turret bone) and a cut turret front
 	("rus_2-5x_sight")
 
 	("crew_4_human_extended")

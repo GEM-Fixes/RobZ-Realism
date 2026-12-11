@@ -68,6 +68,12 @@
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: no armour and no mantlet tag
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantled" {tags "-turret" "mantlet" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new plate_mantlet (pz3_l.mdl, pz3_l__port_plate.vol, on the elevating bone gun_rot so it moves with the mantlet; component turret):
+	;   the turret volume is cut open behind the mantlet (port, opening 40 % of the mantlet face, inset 10 % or more), so the mantlet alone is the armour over the gun port; 0.1 on every side;
+	;   blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285); full-sphere ray check (2 deg steps, gun at 0 / min / max and 3 elevations between): 0 rays reach it without the mantlet or a real plate first. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new plate_ring (gap filler round plate_mantlet on gun_rot), the turret front figure 50 on every face (no 0.1 face), component turret. Was: no volume
+	{volume "plate_ring" {tags "turret"} {component "turret"} {thickness 50}}
 	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"; box pass as T-45): new volume "cupola" (box on the turret bone, added to
 	;   pz3_l.mdl), the commander cupola; tag turret (owner: "yes" (new cupola boxes count as turret)); no armour area covers
 	;   the name, so these own slots are read. [G] Gates of Hell panzer3l.ext:61-65 cupola 50, top 10, rolled; was: no volume

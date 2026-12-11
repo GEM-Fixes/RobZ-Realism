@@ -81,6 +81,20 @@
 	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": 13 0.1 mm plate piece(s) behind the mantlet on the elevating bone (gun_rot), the turret front there is see-through (holed turret inside hole_man); ray check (pieces.js, FASTER.md: gun 0/min/max, 12x12 targets per face, azimuth -75..75 elevation -20..75 in 5 degree steps + above/below/sides) exposed/rays 0 0/7008768, -10 0/7008768, 15 0/7008768; rear and side-rear directions not checked; full-sphere review check (rv3.js, 10313 directions, 40 targets per piece) piece-first / piece before mantlet and turret / thin faces only: 0 / 0 / 0 at gun 0, -10, 15. Was: no plate
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet2" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet3" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet4" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet5" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet6" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet7" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet8" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet9" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet10" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet11" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet12" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet13" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	("us_3x_sight")
 
 	("crew_4_human")

@@ -770,8 +770,9 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": body2 now stug3g__port_body2.vol = body2.vol with a pit cut under the mantlet (body bone frame x 16.6821 and up, window y -4.0365..-0.5941 z 8.9699..11.8507); pit walls read the front figure, the pit floor sits behind plate_mantlet at every gun pose. Was: body2.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "stug3g__port_body2.vol"}
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
@@ -862,6 +863,18 @@
 }
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new plate_mantlet stug3g__port_plate.vol on the elevating bone gun_rot (moves with the mantlet), box 3.7183 x 3.4424 x 2.8808 units; at elevation 0 it spans x 15.7974..19.5157 y -4.0365..-0.5941 z 8.9699..11.8507 in the body bone frame, front face inside the mantlet; was no volume
+{Volume "plate_mantlet"
+	{Polyhedron "stug3g__port_plate.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new plate_ring stug3g__port_ring.vol on gun_rot, a ring 1 unit wide round plate_mantlet (y -5.0365..0.4059 z 7.9699..12.8507), same depth: fills the pit mouth round the plate at every gun elevation; reads the body2 front figure on every face (def); was no volume
+{Volume "plate_ring"
+	{Polyhedron "stug3g__port_ring.vol"}
 	{Bone "gun_rot"}
 	{Position 0.0	0.0	0.0}
 }
@@ -995,10 +1008,11 @@
 	{Bone "gun_rot"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": hole_bod back face moved forward to x 16.7021 (just ahead of the pit floor), front kept at x 19.4, so the hole drops the old front only ahead of the pit and the pit floor behind plate_mantlet is read (TraceHoles, eRayTrace.cpp:432). Was: Box 16.4 8.0 8.0 at x 11.2
 {Volume "hole_bod"
-	{Box 16.4 8.0 8.0}
+	{Box 2.6979 8.0 8.0}
 	{Bone "body"}
-	{Position 11.2	-2.1	11.0}
+	{Position 18.051	-2.1	11.0}
 }
 {Volume "hole_bod1"
 	{Box 12.0 6.0 12.9}

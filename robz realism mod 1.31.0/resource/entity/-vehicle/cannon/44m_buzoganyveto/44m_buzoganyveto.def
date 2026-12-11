@@ -4,6 +4,7 @@
 	(include "/properties/cannon_mgun.ext")
 	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l1w1.ebm") sx(0.1444) sy(0.1802) ox(-5.4) oy(-3.6))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 1.36 x 0.94 m [I] from the model, box 2.27 x 1.82 m, class l1w1, centre -0.27 m fore, centre -0.18 m along model Y; was the class line of /properties/cannon_mgun.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
 	{armor {setting "gun" {thickness 2}}}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launch rails and tubes, thin sheet steel about 2 mm [E] (no measured figure), easy to break; placed before the include so it is the first gun area read (the first matching area wins); was the class gun area 7 of cannon_mgun.ext
+	{armor {setting "shield" {thickness 4}}}	; 2026-12-11 second wave, owner: "Fix all of these as suggested." (GUNQ shields with no source): shield 4 kept and written out, [I]: no GoH model of the 44M Buzoganyveto and no published shield figure found; 4 = the class figure (cannon_mgun.ext armor_light), a light splinter shield. Was: 4 (area shield of the class)
 	{props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small"}
 	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
 	{tag "robz_rl_on robz_rlt_20 robz_rln_2 robz_rlck robz_cki_s_buzoganyveto215"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 20 s (buzoganyveto.weapon), 2 rockets, cook-off armed with the item row robz_cki_s_buzoganyveto215. Was: none
@@ -90,4 +91,7 @@
 		("loco_small")
 	}
 	{tag "robz_nxt_22 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 6 kg (count 60, other 0), explodes over 2 kg = count 20 (bucket 22), 10 counts per kg (bucket 10); was the gate never burns out. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, low): launcher frame volume stanina had no part: part trail (rule C: no direct hit, nothing to the gun); last in the entity (last write wins). Was: no part
+	{component "trail" {RepairTime 20}}
+	{volume "stanina" {component "trail"}}
 }

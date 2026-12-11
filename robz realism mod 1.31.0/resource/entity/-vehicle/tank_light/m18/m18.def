@@ -86,7 +86,9 @@
 	("vol_turret_hole_only" name(hole_man))
 	("vol_turret_hole_only" name(hole_tur))
 	{volume "mantlet"
-		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield, [G] Gates of Hell m18_hellcat.ext:95-96 (turret4 25.4); was 19 own
+		; 2026-12-11 owner: "you can change the paper designs and those that disagree" / "Use sourced values"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet 19.1 on every slot but the rear (15 kept) = M18 gun shield 0.75 in = 19.05 mm (AFV Database; Quartermaster Section; Osprey) [V]; rolled: nominal 19.05 mm 1:1 = 19.1; the 25.4 (Gates of Hell turret4) disagrees with both. Was: 25.4
+		; 2026-12-11 owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": cast check (rule A1): the M18 gun shield was a casting (AFV Database "cast gun mantlet 19 mm"; Osprey cast gun shield 19 to 25 mm); cast: nominal 19.05 mm x 0.8171 = 15.6. Was: 19.1 (written as rolled)
+		{thickness 15.6	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield, [G] Gates of Hell m18_hellcat.ext:95-96 (turret4 25.4); was 19 own
 			;	{front	19}
 			{rear	15}	;орудие дает некоторую броню
 		}

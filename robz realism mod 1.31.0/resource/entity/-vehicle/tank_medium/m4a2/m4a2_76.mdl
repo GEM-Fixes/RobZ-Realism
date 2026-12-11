@@ -836,8 +836,9 @@
 		0	0	-0.826363
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": turret2 now m4a2_76__turret2.vol = Box with a pit cut behind the mantlet (window [-6.0478,3.5088] [7.4678,3.5088] [7.4678,9.2052] [-6.0478,9.2052] in the turret bone frame y z, x 19.168 and up), new plate_mantlet m4a2_76__plate_mantlet.vol (0.1 behind the mantlet) fills the pit floor, box x 19.17..19.77 y -6.05..7.47 z 3.51..9.21 (bone frame units, 20 per m), sized so the mantlet covers it at every gun elevation. Was: turret2 Box, no plate_mantlet
 {Volume "turret2"
-	{Box 5.74071 22.2116 8.16038}
+	{Polyhedron "m4a2_76__turret2.vol"}
 	{Bone "turret"}
 	{Matrix34
 		1	0	0
@@ -845,6 +846,11 @@
 		0	0	1
 		17.1976	-0.00802435	6.68002
 	}
+}
+{Volume "plate_mantlet"
+	{Polyhedron "m4a2_76__plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.33 x 2.71 x 1.86 m
 ; 2026-12-11 owner: "6 add them": hull MG barrel volume on the weapon bone, barrel radius 0.45, bone x 1.79 (ball mount face) to 7.81 (muzzle) (mgun.ply), from the mesh in the bone frame (E:/arsenal-tmp/wave28/FIX/14-w2/mgprof.js); on the traverse bone mgun2_turret (same origin and forward axis) because the turret AA bone is also named mgun2 and {Bone} takes the first [M]. Was: none

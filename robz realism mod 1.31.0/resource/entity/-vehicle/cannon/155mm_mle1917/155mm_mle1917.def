@@ -1,6 +1,9 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part trail and part shield for the volumes named below. Was: no such part
+	{component "trail" {RepairTime 20}}
+	{component "shield" {RepairTime 20}}
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_large" "turret" "turret_rotator"}
 	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): Canon de 155 C mle 1917 Schneider, 3300 kg [H1r], rules in robz_crash.inc
 	{PatherID  "cannon.large"}
@@ -117,4 +120,7 @@
 	{tag "robz_nxt_33 robz_nxr_3"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 79.2 kg (count 220.8, other 0), explodes over 11.88 kg = count 33.12 (bucket 33), 2.79 counts per kg (bucket 3); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
 	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0160, volume turret is the trail (x -4.24 to -0.79 m): part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "turret" {component "trail"}}
 }

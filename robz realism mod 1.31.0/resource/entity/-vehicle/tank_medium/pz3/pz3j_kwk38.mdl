@@ -676,6 +676,18 @@
 		0.386286	0.0876236	-0.00765634
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new plate_mantlet pz3j_kwk38__port_plate.vol on the elevating bone gun_rot (moves with the mantlet), box 4.4271 x 16.2162 x 5.4392 units; at elevation 0 it spans x 15.142..19.5691 y -8.1081..8.1081 z 4.2411..9.6803 in the turret bone frame, front face inside the mantlet; was no volume
+{Volume "plate_mantlet"
+	{Polyhedron "pz3j_kwk38__port_plate.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new plate_ring pz3j_kwk38__port_ring.vol on gun_rot, a ring 1 unit wide round plate_mantlet (y -9.1081..9.1081 z 3.2411..10.03), same depth: fills the pit mouth round the plate at every gun elevation; reads the turret front figure on every face (def); was no volume. 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": ring top lowered to z 10.03 (review note N1: the top stood above the turret roof behind the mantlet, so shells from above met the ring figure where they met the roof; now under the roof at elevation 0 / -8 / 22). Was: top z 10.6803
+{Volume "plate_ring"
+	{Polyhedron "pz3j_kwk38__port_ring.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "trackleft"
 	{Box 101.107 22.9442 8.7601}
 	{Bone "wheelsl"}
@@ -696,8 +708,9 @@
 		-4.82719	-3.86212	4.10845
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": turret now pz3j_kwk38__port_pz3j_kwk38__turret.vol = pz3j_kwk38__turret.vol with a pit cut under the mantlet (turret bone frame x 16.5854 and up, window y -8.1081..8.1081 z 4.2411..9.6803); pit walls read the front figure, the pit floor sits behind plate_mantlet at every gun pose. Was: pz3j_kwk38__turret.vol
 {Volume "turret"
-	{Polyhedron "pz3j_kwk38__turret.vol"}
+	{Polyhedron "pz3j_kwk38__port_pz3j_kwk38__turret.vol"}
 	{Bone "turret"}
 	{Matrix34
 		-1	0	0

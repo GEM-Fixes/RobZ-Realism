@@ -1,5 +1,8 @@
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: part trail for the trail legs (body1, body2); they were part body, so a 75 mm shell
+	;   through a leg could turn the gun black by the carriage rule B. Was: no part trail
+	{component "trail" {RepairTime 20}}
 	{props "vehicle" "cannon" "nebelwerfer" "round_sandbag2" "wheeled" "vision_cannon_maximum"}
 	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
 	{tag "robz_rl_on robz_rlt_330 robz_rln_24 robz_rl_nock"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 330 s (lm.weapon), 32 rockets (events capped at 24); no item blast row for lm_ammo, so it only breaks (robz_rl_nock). Was: none
@@ -46,11 +49,13 @@
 	; --- Godny hitbox armor (ported from GodnyMod: land_mattress.def) ---
 	{volume "body1"	;сошка левая
 		{tags "body"}
-		{component "body"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: a trail leg is no carriage: own part trail, so a shell through it does nothing to the gun (rule C). Was: {component "body"}
+		{component "trail"}
 	}
 	{volume "body2"	;сошка правая
 		{tags "body"}
-		{component "body"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: a trail leg is no carriage: own part trail, so a shell through it does nothing to the gun (rule C). Was: {component "body"}
+		{component "trail"}
 	}
 	; --- end Godny hitbox armor ---
 	("wheel" args "wheelright")

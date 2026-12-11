@@ -82,4 +82,7 @@
 	}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar150)
 	{tag "robz_nxt_never"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 42 kg, mortar: never explodes, quiet wreck (owner, standing: "small guns and mortars neither explode nor burn out"); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, low): bipod column volume stoika had no part: part trail (rule C: no direct hit, nothing to the gun); last in the entity (last write wins). Was: no part
+	{component "trail" {RepairTime 20}}
+	{volume "stoika" {component "trail"}}
 }

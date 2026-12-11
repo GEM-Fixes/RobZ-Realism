@@ -737,9 +737,10 @@
 	{Bone "turret"}
 	{Position 16.579165	-0.03304	7.1625}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": review 2026-12-11 (review-mant.md): at gun elevation the mantlet swings off part of the old cut (-8..22) and bared the 0.1 front of the old static seal, so seal_mantlet now rides on bone gun_rot: its 0.1 front face sits 0.05 units inside the mantled (never hit first), its other faces read 30 and it reaches 1.5 units behind the turret front, so it covers the pit opening at every elevation (vertices in the gun_rot frame). Was: bone turret, wedge from the mantled rear face to the turret front only
 {Volume "seal_mantlet"
 	{Polyhedron "pz3e__seal_mantlet.vol"}
-	{Bone "turret"}
+	{Bone "gun_rot"}
 	{Position 0.0	0.0	0.0}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.07 x 3.00 x 1.64 m

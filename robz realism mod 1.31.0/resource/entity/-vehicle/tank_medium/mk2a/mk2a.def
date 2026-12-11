@@ -109,6 +109,8 @@
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new 0.1 plate behind the mantlet (FULL, plate_mantlet.vol on bone turret, x 8.7..9.3, y -9.2..9.5, z 4.4..13.9 (bone frame)): the turret is cut open behind the mantlet down to this plate, so the mantlet alone is the armour there (mantlet 68 kept; turret 68 elsewhere, values unchanged); blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing); full-sphere ray check (2 deg, gun at rest): 0 of 332800 rays reach it without passing the mantlet or another real plate first; the review checker (fixed dump, 2026-12-11 re-review) found 0 at elevation 0, min -15 and max 20 too. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (30/22/70/55); turned into a comment, was a live line
 	;{volume "engine"
 		;{thickness 10}

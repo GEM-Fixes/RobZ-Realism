@@ -450,6 +450,12 @@
         -29.1100 -0.1000 12.1200
     }
 }
+; 2026-12-11 second wave, owner: "Fix all of these as suggested." (W0338) crew box in the open fighting compartment, body frame: driver x 23.5, commander x 10, behind it the inventory box (x -14.7..-7.2); box x -6..30, y -12..12, z -10..8, inside body2 / body3 (y +-17, z -11..10.7), measured with armorsim scene bones [I]. Was: no crew volume (def line dead)
+{Volume "crew"
+    {Box 36.0 24.0 18.0}
+    {Bone "Body"}
+    {Position 12.0 0.0 -1.0}
+}
 {Volume "engine"
     {Box 7.0648 18.6961 11.6199}
     {Bone "engine"}

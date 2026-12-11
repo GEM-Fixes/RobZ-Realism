@@ -22,7 +22,7 @@
 	; --- Godny hitbox armor (ported from GodnyMod: pak43.def) ---
 	("vol_gun_part" name(gun2))
 	{Volume "shield1"
-		{component "shield1"}
+		{component "shield"}	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: part shield1 is not declared, the plate is part shield. Was: {component "shield1"}
 	}
 	; --- end Godny hitbox armor ---
 	("vol_gun_part" name(gun))

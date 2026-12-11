@@ -111,6 +111,14 @@ actor
 {component "body"
 	{RepairTime 15}
 }
+; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F2,
+;   MG stands had no part gun, so the barrel volumes ({component "gun"} or a volume named gun) linked to nothing:
+;   rule A of cannon.inc never fired and robz_cf_held always ended in robz_cf_held_no_gun. Part gun here for every
+;   user of this file (MG stands and tripods; also crate6_b, crate7_b, crate8_art, crate8_inf, which have no gun
+;   volume, so the part stays unused there). A def that declares part gun too merges with it. Was: no part gun
+{component "gun"
+	{RepairTime 10}
+}
 
 {extender "talk"
 	{talker "cannon"}

@@ -908,6 +908,32 @@
 		-5.11466	-12.6157	-0.110161
 	}
 }
+; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": turret.vol cut in place: the part of the turret inside an opening box (turret bone frame y -5.4982..3.3056, z -3.6042..5.4617, front cap at x 29.64 inside the mantlet at gun 0 / -7 / 15 / 7 / -15 deg) is now plate_mantlet.vol; 4 filler volumes (fill_mantlet1, fill_mantlet2, fill_mantlet3, fill_mantlet4) close the slot between the turret face and the cap round the opening, 0.3 units wide. All on bone turret, Position 0. Was: whole turret front, no plate or filler volumes
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "fill_mantlet1"
+	{Polyhedron "fill_mantlet1.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "fill_mantlet2"
+	{Polyhedron "fill_mantlet2.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "fill_mantlet3"
+	{Polyhedron "fill_mantlet3.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "fill_mantlet4"
+	{Polyhedron "fill_mantlet4.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}

@@ -120,5 +120,10 @@
 	{volume "turret2" {component "turret"} {tags "turret"}}
 	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0175 new ring band volume (shape in the .mdl): 7 = thinner of body 10 and turret 7 (Q1 coordinator rule; GoH ring figure not checked) [I], body part. Was: no volume
 	{volume "ring" {thickness 7} {tags "body"} {component "body"}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, M1): flak platform (lafet) volumes: part body, so a shell through the mount rolls the carriage rule B and small HE on it is a direct hit. Was: no part
+	{volume "lafet" {component "body"}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F3): drawbar and arms lafet1: part trail (rule C, no direct hit, nothing to the gun); trailer beds and sides stay body. Was: part body
+	{component "trail" {RepairTime 20}}
+	{volume "lafet1" {component "trail"}}
 }
 

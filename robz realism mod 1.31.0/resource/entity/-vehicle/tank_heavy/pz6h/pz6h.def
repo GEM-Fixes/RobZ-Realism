@@ -51,12 +51,15 @@
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm turret piece inside the mantlet (pz6h.mdl plate_mantlet.vol, bone turret): blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285); targeted ray check (FASTER.md: 70 points on every piece face, 734 directions: front hemisphere 5 deg steps, above, below, sides; gun at 0 / -10 / 15 / 10 / -15 deg): 0 of 256900 rays reach it first; it lies inside the mantlet at every checked pose. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	; 2026-11-29 (owner: "split them", "Assume goh is right", armour split): the turret macro front is 0, so each turret volume
 	;   shows its own front (the base number below; its other slots come from the turret area): turret1 130
 	;   (tiger1h.ext:74); turret2 (rear part, its front face is inside the turret) and turret_drive (internal 0.5 m box
 	;   of "new_components", matched by "turret*") keep today's 100 (owner question: 0 like the other internal
 	;   modules?); was 100 from the macro
-	{volume "turret1"	{thickness 130}}
+	; 2026-12-11 owner: "Use sourced values"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": turret1 (the turret front plate volume) 100.0 = rolled: nominal 100 mm 1:1 = 100.0 (Tiger I turret front 100 mm in two sources; the other Tiger I defs already read 100); the plan row and decision list value. Behind the mantlet the turret front is now the 0.1 mm piece plate_mantlet (the plate line above: turret1.vol cut in place, the cut part inside the mantlet at every gun pose); the rest of turret1 reads 100.0. Was: 130
+	{volume "turret1"	{thickness 100.0}}
 	; 2026-11-29 wave7 boxes (owner: "if they have a hit box and or armor then they need to be in the split"): zip1 (was turret2) is the turret stowage bin at the
 	;   turret rear (x -31.9..-18.8, same place as pz6e zip1); Gates of Hell tiger1h.ext:96 basket 5; own name, no armour
 	;   area, so all six slots read 5; was turret2: front 100, sides / rear 82, top / bottom 26 from the turret area

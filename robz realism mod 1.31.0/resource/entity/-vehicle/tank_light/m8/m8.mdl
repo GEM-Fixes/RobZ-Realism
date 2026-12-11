@@ -505,6 +505,12 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret.vol cut: a prism pit through the turret front under the mantlet (window y -3.56..3.481 z -3.051..2.707 in the gun-forward frame, x 19.115 and up); new plate_mantlet.vol box x 19.115..19.715 y -3.56..3.481 z -3.051..2.707 (turret bone frame), 0.6 deep, fills the pit floor exactly (no gap, no overlap). Was: the whole turret front, no plate_mantlet volume
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "hole_tur"
 	{Polyhedron "hole_tur.vol"}
 	{Bone "turret"}

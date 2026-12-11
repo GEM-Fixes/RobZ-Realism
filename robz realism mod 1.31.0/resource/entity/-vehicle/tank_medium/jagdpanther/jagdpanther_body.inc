@@ -75,7 +75,8 @@
 ; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet, layered: mantlet 120 in front of body2 (casemate front) 80 (owner 2026-11-29: "use layered plates"); Gates of Hell base 120,
 ;   rolled [G] jagdpanther.ext:73-77 (its face figure 250 is not used: the plate behind takes the shell next, eBullet.cpp:696-720, :893);
 ;   was 250 (full-thickness rule, replaced for a mantlet with a plate behind it)
-("armor_mantlet" t(120))
+; 2026-12-11 owner: "Use sourced values"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet 94.7 = cast: nominal 100 mm x 0.9466 = 94.7 (Jagdpanther gun mantlet 100 mm in two sources [V], DB; A1 cast factor kept). Was: 120
+("armor_mantlet" t(94.7))
 ; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
 ;   (body2 casemate front 80; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
 ;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun

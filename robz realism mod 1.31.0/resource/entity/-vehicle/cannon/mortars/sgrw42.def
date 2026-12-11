@@ -147,7 +147,7 @@
 	{Extension "sgrw42.mdl"}
 	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": bipod legs noga_l / noga_r 5 mm, mortar bipod figure (owner 112.2, BAL:4537, precedent sgrw_34.def). Was: no legs
 	{Volume "noga_l" {thickness 5}}
-	{Volume "noga_r" {thickness 5}}
+	{Volume "noga_r" {thickness 5}}	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch questions, second wave): bipod legs 5 kept [I] (mortar bipod figure, no measured source); base plate reads body 5 of armor_mortar, kept [I]
 
 	{bone "turret"
 
@@ -172,7 +172,8 @@
 	; ---- RobZ block (build/singleonly/inplace.js), values from the donor sgrw_42 [E] ----
 	{props "robz_gun_g1"}	; crash class by the def mass 150 kg, rules in robz_crash.inc
 	; armour areas of sgrw_42 (an area the donor leaves at 0 for its own volumes is left out)
-	{armor {setting "gun" {thickness 7}}}
+	; 2026-12-11 second wave, owner: "Gun barrel thicknesses should be sourced or approximated" (A6, barrel rule mean wall x 0.7): mortar tube 5 = 8 cm GrW 34 tube 19 kg, 1.14 m, bore 81.4 mm gives a mean wall about 7.6 mm x 0.7 [I], the same 5 the sister mortars bm37, m1mortar, ml3 read from armor_mortar (their tubes give 6.6 to 7.6 mm x 0.7). Was: {thickness 7} (donor sgrw_42 area figure, no source)
+	{armor {setting "gun" {thickness 5}}}
 	{tag "robz_he_load"}
 	{tag "robz_nxt_never"}
 	{tag "robz_nxt_never"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 16.73 kg, mortar: never explodes, quiet wreck (owner, standing: "small guns and mortars neither explode nor burn out"); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit

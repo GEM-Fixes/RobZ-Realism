@@ -5,6 +5,10 @@
 	{component "standl" {RepairTime 20}}	; volume standl
 	{component "standr" {RepairTime 20}}	; volume standr
 	{component "shield" {RepairTime 20}}	; volume shield1, shield2
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: a {component} line alone does not link a volume (the engine takes the part from the
+	;   volume own {component} or its first tag, eGameEntityVolume.cpp:167): each volume below names its part. Was: no link
+	{volume "shield1" {component "shield"}}
+	{volume "shield2" {component "shield"}}
 	{props "vehicle" "cannon" "wheeled" "vision_cannon_medium" "muzzle_small" "medium_weapons"}
 	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): QF 6-pounder, 1140 kg [H1r], rules in robz_crash.inc
 	; --- Godny hitbox armor (ported from GodnyMod: qf6.def) ---

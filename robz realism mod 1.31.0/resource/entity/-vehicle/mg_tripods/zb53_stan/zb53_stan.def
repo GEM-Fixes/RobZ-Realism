@@ -76,4 +76,7 @@
 		{limits -20 20}
 	}
 
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, M1): tripod / stand legs: own part trail, so a shell or small HE on a leg does nothing to the gun (rule C, no direct hit). Was: part body (carriage roll, direct hit) or no part
+	{component "trail" {RepairTime 20}}
+	{volume "stan" {component "trail"}}
 }

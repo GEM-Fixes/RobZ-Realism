@@ -67,6 +67,7 @@
 	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 11 = the DShK barrel figure of dshk_stank. Was: no barrel volume
 	{Volume "gun" {Cylinder 0.8 20} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 19.8317 -0.74 -0.02}}
 	{volume "gun" {tags "gun"} {component "gun"} {thickness 11}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-11 second wave, owner: "6 add them" (A6: MG barrel 6 mm unless the def has a figure): area gun 0 so the own barrel figure 11 of the gun volume reads; the armor_cannon area gun (7, the class turret figure, a placeholder) replaced it (an area value not 0 wins over the own slot, eGameEntityArmor.cpp:135-137; sheet json CFIX avjson read gun 7 area gun). Same form as 155mm_mle1917.def:11. Was: barrel read 7 (area gun)
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{bone "basis"
 	      {limits}

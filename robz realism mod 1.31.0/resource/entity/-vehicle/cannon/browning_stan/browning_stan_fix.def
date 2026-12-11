@@ -38,6 +38,7 @@
 	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 6, the MG barrel figure. Was: no barrel volume
 	{Volume "gun" {Cylinder 0.57 11} {Bone "mgun"} {Matrix34 0 1 0 0 0 1 1 0 0 14.1869 -1.401 0.0016}}
 	{volume "gun" {tags "gun"} {component "gun"} {thickness 6}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-11 second wave, owner: "6 add them" (A6: MG barrel 6 mm unless the def has a figure): area gun 0 so the own barrel figure 6 of the gun volume reads; the armor_cannon area gun (7, the class turret figure, a placeholder) replaced it (an area value not 0 wins over the own slot, eGameEntityArmor.cpp:135-137; sheet json CFIX avjson read gun 7 area gun). Same form as 155mm_mle1917.def:11. Was: barrel read 7 (area gun)
 	{bone "turret" {limits}}
 
 	; --- Godny hitbox armor (ported from GodnyMod: browning_stan_fix.def) ---
@@ -60,4 +61,10 @@
 		{component "body"}
 	}
 ; --- end Godny hitbox armor ---
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, M1): tripod / stand legs: own part trail, so a shell or small HE on a leg does nothing to the gun (rule C, no direct hit). Was: part body (carriage roll, direct hit) or no part
+	{component "trail" {RepairTime 20}}
+	{volume "body1" {component "trail"}}
+	{volume "body2" {component "trail"}}
+	{volume "body3" {component "trail"}}
+	{volume "body4" {component "trail"}}
 }

@@ -726,10 +726,24 @@
 		-6.50113	-8.94027	2.9966
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": gap filler now part of turret.vol (fixes F3 / F6): joined onto the flat turret front as ONE closed shell (no inner faces;
+;   the front face is the old front less the ring outline, the sloped roof edge split at the ring), ring x 10.41..13.40 y -12.78..12.38 z -3.95..5.17
+;   (bone frame) less the tunnel y -9.63..9.31 z -3.26..4.09 straight behind the mantlet over the plate, every face side front (102);
+;   it closes the 1.9-unit gap and the side slots round the mantlet; one volume with the turret front, so a path through both reads 102 once;
+;   the engine takes one hit per volume (first to last crossing) and an odd crossing count gives no hit, so the shell must stay single
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	-0.2	0.0}
+}
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret.vol cut: only the gun opening, a box window centred on the gun axis (bone frame, x 9.51 and up, 4-gon window y -9.63..9.31 z -3.26..4.09); the turret plate round it keeps its value, was the whole front; new plate_mantlet.vol (turret bone, about 0.60 x 18.94 x 7.35 units, fills the pit floor from x 9.51 to 10.11, no gap or overlap with the turret), was no volume
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
 }
 {Volume "turret1"
 	{Polyhedron "turret1.vol"}
@@ -746,10 +760,11 @@
 	{Bone "turret"}
 	{Position 0.0	-0.2	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": mantlet build, fixes F1 and F3: hole_man cut back to x -2.0..9.6 and fitted to the gun window y -9.633..9.307 z -3.257..4.089 (was Box 20.0 19.0 6.6 at 8.0 0.0 0.4, x -2.0..18.0): it ends 0.09 inside the plate_mantlet (back face x 9.51), so along the gun axis the shell meets mantlet + 0.1 plate and no turret front behind it (was mantlet only), and it stays inside the window so the turret round the plate is not see-through; the gun opening in front of the plate is the window cut in turret.vol
 {Volume "hole_man"
-	{Box 20.0 19.0 6.6}
+	{Box 11.6 18.94 7.346}
 	{Bone "turret"}
-	{Position 8.0	0.0	0.4}
+	{Position 3.8	-0.163	0.416}
 }
 {Volume "inturret"
 	{Box 24.0 27.0 16.0}

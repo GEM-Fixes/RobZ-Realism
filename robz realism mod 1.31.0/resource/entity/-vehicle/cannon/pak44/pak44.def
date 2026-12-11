@@ -1,5 +1,7 @@
 {entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part shield for the volumes named below. Was: no such part
+	{component "shield" {RepairTime 20}}
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_maximum" "gun_mode_change"}
 	{props "robz_gun_g4"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g4 (over 8 t): 12.8 cm Pak 44 (K 81), 10160 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_heavy"}
@@ -31,7 +33,8 @@
 	{Volume "turret1"
 		; {thickness 15}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 15 was hidden by the turret area 7 and never read; the area figure stays (top carriage or shield not told apart, no source placed)
 		{tags "turret"}
-		{component "turret"}
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0287, volume turret1 is the sloped shield plate: part shield (rule C, nothing to the gun), name kept (scripts test it). Was: {component "turret"}
+		{component "shield"}
 	}
 	{Volume "turret2"
 		; {thickness 10}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 10 was hidden by the turret area 7 and never read; the area figure stays (top carriage, no source)

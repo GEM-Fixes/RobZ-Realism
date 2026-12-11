@@ -1,5 +1,7 @@
 {entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part shield for the volumes named below. Was: no such part
+	{component "shield" {RepairTime 20}}
 	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_medium" "round_sandbag2" "muzzle_medium" "gun_mode_change" "medium_weapons"}
 	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 7.5 cm leIG 18, 400 kg [H1r], rules in robz_crash.inc
 	{PatherID "cannon.small"}
@@ -90,4 +92,7 @@
 	}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 75 mm)
 	{tag "robz_nxt_18 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 6.39 kg (count 62.82, other 0), explodes over 2 kg = count 19.65 (bucket 18), 9.82 counts per kg (bucket 10); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0177, volume turret is the shield plate (1.3 m wide, to 1.3 m high): part shield (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "turret" {component "shield"}}
 }

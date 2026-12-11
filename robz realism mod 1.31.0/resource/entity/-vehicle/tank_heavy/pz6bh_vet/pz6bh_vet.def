@@ -47,6 +47,13 @@
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons"; owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm turret plate (pz6bh_vet.mdl plate_mantlet.vol, bone turret) = the turret part behind the mantlet; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285); targeted ray check (FASTER.md: 210 points on every plate face, 734 directions: front hemisphere 5 deg steps, above, below, sides; gun at 0 / -7 / 15 / 7 / -15 deg): 0 of 770700 rays reach it first. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": filler volumes round the plate opening, they close the slot between the turret face and the mantlet so the 0.1 plate is reached only through the mantlet or a filler; every face reads the real front figure, turret front 185 of this def (armor_heavy_advanced turret 185, figure as written, not changed). Was: no volume
+	{volume "fill_mantlet1" {tags "turret"} {component "turret"} {thickness 185}}
+	{volume "fill_mantlet2" {tags "turret"} {component "turret"} {thickness 185}}
+	{volume "fill_mantlet3" {tags "turret"} {component "turret"} {thickness 185}}
+	{volume "fill_mantlet4" {tags "turret"} {component "turret"} {thickness 185}}
 	("armor_engine"  t(40 80 80 40))
 	("ger_2-5x_sight")
 	("ger_5x_sight")

@@ -239,31 +239,35 @@
 	}
 )
 ; robz_nm_roll_gun: the rolls of group gun by class and band (generated, wave27/H/r4/gen_cap.js).
+; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 4, G1): owner "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": the 9 gun rows of this define call robz_cf_nm_gun (cannon.inc):
+;   the first near miss leaves the gun red at most, a later one that sets it black ends the unit (robz_cf_black).
+;   Only the cannon block below uses this define: cars, tanks and other vehicles are unchanged. A rerun of gen_cap.js
+;   must keep this. Was: ("robz_nm_deg_h" p(gun) n(Gun)) in each of the 9 rows
 (define "robz_nm_roll_gun"
 	{if tagged "nm_c3"
 		{if tagged "nm_k1"
-			{if rand 0.98 ("robz_nm_deg_h" p(gun) n(Gun))}
+			{if rand 0.98 ("robz_cf_nm_gun")}
 			{if rand 0.90 ("robz_nm_deg_h" p(wheel) n(Wheels))}
 			{if rand 0.99 ("robz_nm_deg_h" p(shield) n(Shield))}
 			{if rand 0.89 ("robz_nm_hull_gun")}
 		else tagged "nm_k2"
-			{if rand 0.94 ("robz_nm_deg_h" p(gun) n(Gun))}
+			{if rand 0.94 ("robz_cf_nm_gun")}
 			{if rand 0.90 ("robz_nm_deg_h" p(wheel) n(Wheels))}
 			{if rand 0.96 ("robz_nm_deg_h" p(shield) n(Shield))}
 			{if rand 0.84 ("robz_nm_hull_gun")}
 		else tagged "nm_k3"
-			{if rand 0.90 ("robz_nm_deg_h" p(gun) n(Gun))}
+			{if rand 0.90 ("robz_cf_nm_gun")}
 			{if rand 0.86 ("robz_nm_deg_h" p(wheel) n(Wheels))}
 			{if rand 0.92 ("robz_nm_deg_h" p(shield) n(Shield))}
 			{if rand 0.77 ("robz_nm_hull_gun")}
 		else tagged "nm_cl"
 		{if tagged "nm_e10"	; close band, a layer over 10
-			{if rand 0.76 ("robz_nm_deg_h" p(gun) n(Gun))}
+			{if rand 0.76 ("robz_cf_nm_gun")}
 			{if rand 0.77 ("robz_nm_deg_h" p(wheel) n(Wheels))}
 			{if rand 0.79 ("robz_nm_deg_h" p(shield) n(Shield))}
 			{if rand 0.63 ("robz_nm_hull_gun")}
 			else
-			{if rand 0.56 ("robz_nm_deg_h" p(gun) n(Gun))}
+			{if rand 0.56 ("robz_cf_nm_gun")}
 			{if rand 0.63 ("robz_nm_deg_h" p(wheel) n(Wheels))}
 			{if rand 0.59 ("robz_nm_deg_h" p(shield) n(Shield))}
 			{if rand 0.45 ("robz_nm_hull_gun")}
@@ -271,22 +275,22 @@
 		}
 	else tagged "nm_c2"
 		{if tagged "nm_k1"
-			{if rand 0.87 ("robz_nm_deg_h" p(gun) n(Gun))}
+			{if rand 0.87 ("robz_cf_nm_gun")}
 			{if rand 0.77 ("robz_nm_deg_h" p(wheel) n(Wheels))}
 			{if rand 0.89 ("robz_nm_deg_h" p(shield) n(Shield))}
 			{if rand 0.74 ("robz_nm_hull_gun")}
 		else tagged "nm_k2"
-			{if rand 0.82 ("robz_nm_deg_h" p(gun) n(Gun))}
+			{if rand 0.82 ("robz_cf_nm_gun")}
 			{if rand 0.77 ("robz_nm_deg_h" p(wheel) n(Wheels))}
 			{if rand 0.85 ("robz_nm_deg_h" p(shield) n(Shield))}
 			{if rand 0.68 ("robz_nm_hull_gun")}
 		else tagged "nm_k3"
-			{if rand 0.76 ("robz_nm_deg_h" p(gun) n(Gun))}
+			{if rand 0.76 ("robz_cf_nm_gun")}
 			{if rand 0.73 ("robz_nm_deg_h" p(wheel) n(Wheels))}
 			{if rand 0.79 ("robz_nm_deg_h" p(shield) n(Shield))}
 			{if rand 0.63 ("robz_nm_hull_gun")}
 		else tagged "nm_cl"
-			{if rand 0.44 ("robz_nm_deg_h" p(gun) n(Gun))}
+			{if rand 0.44 ("robz_cf_nm_gun")}
 			{if rand 0.54 ("robz_nm_deg_h" p(wheel) n(Wheels))}
 			{if rand 0.47 ("robz_nm_deg_h" p(shield) n(Shield))}
 			{if rand 0.35 ("robz_nm_hull_gun")}

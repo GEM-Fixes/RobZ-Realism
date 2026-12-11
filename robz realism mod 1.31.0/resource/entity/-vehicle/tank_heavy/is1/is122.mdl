@@ -758,6 +758,18 @@
 		-19.45	-7.6	-0.2
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": new plate_mantlet is122__port_plate.vol on the elevating bone gun_rot (moves with the mantlet), box 3.0106 x 10.2 x 5.2 units; at elevation 0 it spans x 24.2449..27.2555 in the window y -4.956..5.244 z -4.296..0.904 (turret bone frame), front face inside the mantlet. Was: no volume
+{Volume "plate_mantlet"
+	{Polyhedron "is122__port_plate.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": new plate_ring is122__port_ring.vol on gun_rot, a ring 1 unit wide round plate_mantlet (y -5.956..6.244 z -5.296..1.904), same depth: fills the pit mouth round the plate at every gun elevation; reads the turret front figure on every face. Was: no volume
+{Volume "plate_ring"
+	{Polyhedron "is122__port_ring.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "tools_box1"
 	{Box 24.6063 4.25197 3.74016}
 	{Bone "body"}
@@ -778,8 +790,9 @@
 	{Bone "wheelsr"}
 	{Position -5.73265	-5.03964	3.14559}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": turret now is122__port_turret.vol = turret.vol with a pit cut under the mantlet from x 26.5412 forward in the window y -4.956..5.244 z -4.296..0.904 (turret bone frame) (same matrix below); pit walls read the turret front figure; turret.vol itself (also used by is1.mdl) is unchanged.; second review (coordinator order): on the gun axis the armour may not be higher than before the build, apart from the 0.1 plate: the cap of the cut (the box round the plug front) now ends at x 29.6 in the turret bone frame (world x 42.6 at traverse 0), inside the mantlet at every elevation -4..23 (over the plug window the mantlet back lies at most at x 40.17 and its front at least at x 43.76), so the turret is no longer hit before the mantlet. Was: turret.vol (first build: cap at x 33.61, world 46.61, in front of the mantlet)
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "is122__port_turret.vol"}
 	{Bone "turret"}
 	; 2026-11-29 (owner: "is122 ... is all messed up on the armor views"): the .vol is the IS-1 one (turret ring at z 0); this
 	;   turret bone sits mid-turret, so it is lowered 11.1 onto is122__turret.ply, y mirrored back to the IS-1 frame.

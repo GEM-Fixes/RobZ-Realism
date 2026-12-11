@@ -21,9 +21,12 @@
 	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: bs3.def) ---
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 leftovers, cannon worker) (GUNQ recoil / cradle rule, as bs3_guard.def): area gun 0 so each gun volume reads its own line below. Was: area gun 44 on every gun volume
+	{volume "gun" {thickness 44}}	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 leftovers, cannon worker): the barrel keeps the barrel wall figure 44 (2026-12-03 rule). Was: 44 (area gun)
+	{volume "gun2" {thickness 7}}	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 leftovers, cannon worker): gun2 (box 0.41 x 0.27 x 2.59 m under the barrel on bone gun_rot) is the cradle with the recoil cylinders: cradle 7 [I]. Was: 44 (area gun)
 	("vol_gun_part" name(gun2))
 	{Volume "shield1"
-		{component "shield1"}
+		{component "shield"}	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: part shield1 is not declared, the plate is part shield. Was: {component "shield1"}
 	}
 	; --- end Godny hitbox armor ---
 	("vol_gun_part" name(gun))

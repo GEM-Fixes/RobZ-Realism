@@ -1,6 +1,8 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part trail for the volumes named below. Was: no such part
+	{component "trail" {RepairTime 20}}
 	{props "vehicle" "cannon" "nebelwerfer" "wheeled" "round_sandbag2" "vision_cannon_medium"}
 	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
 	{tag "robz_rl_on robz_rlt_250 robz_rln_6 robz_rlck robz_cki_s_nebel_fg"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 250 s (swg41.weapon), 6 Wurfkoerper fired from their crates, cook-off armed with the item row robz_cki_s_nebel_fg. Was: none
@@ -104,4 +106,9 @@
 	}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:nebel)
 	{tag "robz_nxt_56 robz_nxr_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 306 kg (count 363, other 0), explodes over 45.9 kg = count 54.45 (bucket 56), 1.19 counts per kg (bucket 1); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0307, volume body1 is the left trail leg: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "body1" {component "trail"}}
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0307, volume body2 is the right trail leg: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "body2" {component "trail"}}
 }

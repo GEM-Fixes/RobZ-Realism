@@ -80,6 +80,7 @@
 	("crew_human_no_bone" place(passenger2) bone(seat02) door(emit5) 	animation(passenger2))
 	{volume "crew"
 		{able {contact_ground 0}}
+		{thickness 1}	; 2026-12-11 second wave, owner: "Fix all of these as suggested." (W0338) crew 1 (guide G4:28-30), the box is new in as423.mdl. Was: no figure, no model box
 	}
 	{sensor
 		{visor "driver"

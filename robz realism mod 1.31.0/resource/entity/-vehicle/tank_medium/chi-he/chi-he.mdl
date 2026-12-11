@@ -612,10 +612,11 @@
 	{Position 0.0	0.0	0.0}
 }
 ; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box. Just piercing the mantlet should only damage the gun. It has to go inside what would be the actual turret to damage the turret. Some models already have a turret piece behind it"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): new box plate_mantlet on bone turret (turret bone), the turret hit box behind mantlet: 0.6 x 7.7217 x 1.547 units (3 x 38.6 x 7.7 cm), front face 0.1 unit behind the rear of the mantlet, over the part of the mantlet with no turret volume behind it (rays 6 of 49); made by build/mantletplate/mantletplate.js; was: no volume
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret.vol cut: a pit through the turret front under the mantlet (bone frame, pitched 12.4 deg to the front face, x 9.72 and up, 5-gon window y -2.17..5.84 z -10.94..-2.60 (frame pitched 12.4 deg to the front face), the part of the face the mantlet covers at every gun elevation, inset 0.5), was the whole front; plate_mantlet now plate_mantlet.vol (turret bone, about 2.38 x 8.01 x 8.27 units, fills the pit floor, no gap or overlap with the turret). Was: a 0.6 x 7.72 x 1.55 box at 9.38 1.19 0.98 that the rays did not reach first (the turret front lay ahead of it)
 {Volume "plate_mantlet"
-	{Box 0.6 7.7217 1.547}
+	{Polyhedron "plate_mantlet.vol"}
 	{Bone "turret"}
-	{Position 9.3778	1.1907	0.9788}
+	{Position 0.0	0.0	0.0}
 }
 ; 2026-12-11 owner: "6 add them": hull MG (Type 97) barrel volume on bone mgun1 (the weapon bone, so it turns and elevates with the MG), box over the front 60 % of mgun1.ply (the barrel; cross-section from the front 30 %, at least 1 unit), measured with mgfit2.js [M] [I]. No component: tank MGs have none (as the wave 1 MG barrels). Was: none
 {Volume "mgun1"

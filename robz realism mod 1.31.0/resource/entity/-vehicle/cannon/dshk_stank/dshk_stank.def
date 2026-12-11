@@ -87,6 +87,7 @@
 	; 2026-11-30 owner: "57.3 a" - was 0 mm with no part. 7 mm and part gun, the gun volume value of the other
 	; machine gun stands (cannon_armor.ext setting gun of armor_medium: 7 mm; bredaM31, maxim, vickers_mgun, browning_m2hb)
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": volume barrel renamed gun with the mdl, tags gun added. Was: {Volume "barrel" (no tags)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-11 second wave, owner: "6 add them" (A6: MG barrel 6 mm unless the def has a figure): area gun 0 so the own barrel figure 11 of the gun volume reads; the armor_cannon area gun (7, the class turret figure, a placeholder) replaced it (an area value not 0 wins over the own slot, eGameEntityArmor.cpp:135-137; sheet json CFIX avjson read gun 7 area gun). Same form as 155mm_mle1917.def:11. Was: barrel read 7 (area gun)
 	{Volume "gun" {tags "gun"}
 		{thickness 11}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel 11 = 12,7mm_dshk mean wall 15.1 (hmg scale, measured) x 0.7 [E], was 7/7/7/7/7/7
 		{component "gun"}
@@ -101,4 +102,7 @@
 	}
 	{Volume "wheelr"
 	}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, M1): tripod / stand legs: own part trail, so a shell or small HE on a leg does nothing to the gun (rule C, no direct hit). Was: part body (carriage roll, direct hit) or no part
+	{component "trail" {RepairTime 20}}
+	{volume "stan" {component "trail"}}
 }

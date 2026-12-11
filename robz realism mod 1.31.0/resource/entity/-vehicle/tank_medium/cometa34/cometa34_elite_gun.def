@@ -164,6 +164,8 @@
 	{volume "mgun" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume (in the .mdl), 6 = MG barrel 6 mm (ANSWERS.md A6) [E]. Was: none
 	("armor_engine"  t(10 43 25 25))
 	("armor_mantlet" t(102))
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm plate behind the mantlet (cometa34.mdl plate_mantlet.vol, turret bone, component turret): only the gun opening is cut (gun opening estimate 947 x 371 mm (DB), height held by the 10 % inset, box 18.94 x 7.35 units centred on the gun axis, inset at least 10 % from the mantlet outline at every elevation); the turret front 102 round it keeps its value; mantlet value unchanged (102); blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing; shells that pierce the mantlet still meet it); full-sphere ray check (2600 directions, about 2 deg steps, gun at 0 / -10 / 15 deg): 0 of 842400 rays reach it without passing the mantlet or a real plate first, no new gap into the interior (same model as cometa34). Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	("eng_3x_sight")
 
 

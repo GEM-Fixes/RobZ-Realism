@@ -1,6 +1,9 @@
 (include "/properties/robz/volumes.inc")
 {entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part trail and part shield for the volumes named below. Was: no such part
+	{component "trail" {RepairTime 20}}
+	{component "shield" {RepairTime 20}}
 	{props  "cannon"   "wheeled"   "vehicle"  "vision_cannon_low" "muzzle_small" "medium_weapons" "gun_mode_change"}
 	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Type 41 75 mm mountain gun, 544 kg [H1r], rules in robz_crash.inc
 
@@ -120,4 +123,11 @@
 	}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 75 mm)
 	{tag "robz_nxt_18 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 6.73 kg (count 62.36, other 0), explodes over 2 kg = count 18.53 (bucket 18), 9.26 counts per kg (bucket 10); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0318, volume body1 is the left trail leg: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "body1" {component "trail"}}
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0318, volume body2 is the right trail leg: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "body2" {component "trail"}}
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0317, volume turret is the shield plate: part shield (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "turret" {component "shield"}}
 }

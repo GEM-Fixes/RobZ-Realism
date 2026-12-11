@@ -85,7 +85,8 @@
 	}
 	("vol_turret_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 30
+		; 2026-12-11 owner: "you can change the paper designs and those that disagree" / "Use sourced values"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet 25.0 on every slot but the rear (10 kept) = Type 97 Chi-Ha 57 mm turret mantlet 25 (Tomczyk via en Wikipedia; combat1 spec; US Special Series 34 front 25 to 33; one source 50, ja Wikipedia / Kamado) [I]; rolled: nominal 25 mm 1:1 = 25.0, same turret as chi-ha57. Was: 30
+		{thickness 25.0
 			;	{front	30}
 			{rear	10}	;орудие дает небольшую броню
 		}
@@ -112,6 +113,8 @@
 	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm plate_mantlet behind the mantlet (ke-nu.mdl plate_mantlet.vol, turret bone, FULL): the turret is cut open behind the whole mantlet down to this plate, so the mantlet alone is the turret armour there; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast on its own; a shell that pierced the mantlet still hits it); full-sphere ray check (10313 directions, about 2 degree steps), exposed/rays at gun elevation 0 0/495024, +15 0/495024, -15 0/495024; interior gap rays before->after 0->0, 0->0, 0->0. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 
 	{extender "inventory"
 		{box

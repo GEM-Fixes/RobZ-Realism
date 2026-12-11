@@ -88,10 +88,10 @@
 	("vol_body_hole_only" name(hole_bod))
 	("vol_body_hole_only" name(hole_bod2))
 	{volume "mantlet"
-		; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 75 reads 45.2, top 75 reads 45.2, left 75 reads 45.2, right 75 reads 45.2, bottom 75 reads 45.2; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+		; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 75 reads 53.0 (2026-12-11, was 45.2), top 75 reads 53.0 (2026-12-11, was 45.2), left 75 reads 53.0 (2026-12-11, was 45.2), right 75 reads 53.0 (2026-12-11, was 45.2), bottom 75 reads 53.0 (2026-12-11, was 45.2); eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		;	{thickness 75
 			;	{front	75}
-			;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 45.2; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+			;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 53.0 (2026-12-11, was 45.2); eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		;	}
 	}
 	{volume "engine"
@@ -119,7 +119,8 @@
 	{armor {setting "gun" {thickness 38}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 38 (gun 38 = 85mm_d5s mean wall 53.6 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box is interior (no face seen in any of the six sheet views; the hull plates around it carry the plate figures), so it reads a realistic engine figure, not the hull plates: 10 all round, the [I] figure for tanks in ANSWERS.md A8. Was: t(30 45 45 22)
 	("armor_engine"  t(10 10 10 10))
-	("armor_mantlet" t(45.2))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet front mantlet 45.2 (cast: nominal 52 mm x 0.8698 (0.7866 + 0.0016 x 52, capped at 1; owner 2026-11-29 "As recommended") = 45.2, owner: "Build the cast factor in but comment it"), [G] Gates of Hell su85.ext:81; was 75
+	; 2026-12-11 owner: "you can change the paper designs and those that disagree"; owner: "Use sourced values"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet 53.0 (cast: nominal 60 mm x 0.8826 = 53.0; sources disagree, nominal 52 vs 60, the sourced 60 taken, plan row su85). Was: t(45.2)
+	("armor_mantlet" t(53.0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet front mantlet, 2026-12-11 now 53.0 (cast: nominal 60 mm x 0.8826, see the line above; was 45.2 = nominal 52 mm x 0.8698, owner 2026-11-29 "As recommended", owner: "Build the cast factor in but comment it"), [G] Gates of Hell su85.ext:81; was 75
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (gun housing body 45 and casemate front 45; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}

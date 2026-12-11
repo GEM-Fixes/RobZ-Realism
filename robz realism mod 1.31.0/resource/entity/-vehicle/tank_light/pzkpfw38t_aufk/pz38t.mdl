@@ -598,10 +598,16 @@
     }
 }
 ; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box. Just piercing the mantlet should only damage the gun. It has to go inside what would be the actual turret to damage the turret. Some models already have a turret piece behind it"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): new box plate_mantlet on bone turret (turret bone), the turret hit box behind mantlet: 0.6 x 3.3949 x 5.5 units (3 x 17 x 27.5 cm), front face 0.1 unit behind the rear of the mantlet, over the part of the mantlet with no turret volume behind it (rays 49 of 49); made by build/mantletplate/mantletplate.js; was: no volume
+; 2026-12-11 owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": plate_mantlet is now a box wholly inside the mantlet box (same bone gun_rot and axes, 0.02 inside every mantlet face, the rear 0.6 of its 5 depth), so the mantlet is always met first and the box moves with the gun at every elevation; judged with the eBox trace rules (BUILD.md ADDED 7). Was: {Box 0.6 3.3949 5.5} on bone turret at -3.2893 -0.0105 17.6677, behind the mantlet, hit first from above (open-top turret)
 {Volume "plate_mantlet"
-	{Box 0.6 3.3949 5.5}
-	{Bone "turret"}
-	{Position -3.2893	-0.0105	17.6677}
+	{Box 0.6 3.35489 5.46}
+	{Bone "gun_rot"}
+	{Matrix34
+		1	0	0
+		0	0	-1
+		0	1	0
+		0.56064	0.156242	-0.0175595
+	}
 }
 {Volume "turret"
     {Polyhedron "turret.vol"}

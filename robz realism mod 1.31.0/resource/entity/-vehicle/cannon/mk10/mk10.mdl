@@ -117,7 +117,9 @@
 		8.49181	0.00564623	-0.0116952
 	}
 }
-{Volume "turret"
+; 2026-12-11 owner: "Fix all of these as suggested." (gun batch questions, second wave): the gun shield plate was named turret (W0939, W0265); renamed shield so it reads the shield area
+;   and the shield rows of cannon.inc (rule C, no gun or explosion row). Shape kept. Was: {Volume "turret"
+{Volume "shield"
 	{Box 1.40974 17.4501 13.7385}
 	{Bone "turret"}
 	{Position 6.29375	0.0409241	7.0059}

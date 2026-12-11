@@ -805,9 +805,15 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret1 now m26__turret1_port.vol = turret1.vol of this folder (kept for the x files) with a port cut behind the mantlet: a box window y -7.069..7.519 z -2.83..4.721 (turret1 bone frame, 30 % of the mantlet face 26.633 x 13.786, centred on the gun axis, inset at least 10 % from the mantlet outline at the gun limits), cut from x 20.187 forward; new plate_mantlet m26__plate_mantlet.vol fills the floor (0.6 deep, x 20.187..20.787) and hangs on bone gun_rot, the bone of the mantlet, so it elevates with it; no gap, no overlap. Was: turret1 turret1.vol, no plate_mantlet
 {Volume "turret1"
-	{Polyhedron "turret1.vol"}
+	{Polyhedron "m26__turret1_port.vol"}
 	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "plate_mantlet"
+	{Polyhedron "m26__plate_mantlet.vol"}
+	{Bone "gun_rot"}
 	{Position 0.0	0.0	0.0}
 }
 {Volume "inturret"

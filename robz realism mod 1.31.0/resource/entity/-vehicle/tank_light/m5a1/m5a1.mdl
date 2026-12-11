@@ -513,6 +513,47 @@
 	{Bone "gun_rot"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": 8 0.1 mm plate piece(s) behind the mantlet on the elevating bone (gun_rot), the turret front there is see-through (holed turret inside hole_man) (pieces 0.002 inset on the y / z sides so no two share a face; boxes in the gun_rot frame, Position = box centre)
+{Volume "plate_mantlet"
+	{Box 0.395 4.562 1.318}
+	{Bone "gun_rot"}
+	{Position 1.591	0.204	-3.305}
+}
+{Volume "plate_mantlet2"
+	{Box 0.699 5.703 1.318}
+	{Bone "gun_rot"}
+	{Position 1.944	-0.366	-1.983}
+}
+{Volume "plate_mantlet3"
+	{Box 1.119 1.137 1.318}
+	{Bone "gun_rot"}
+	{Position 1.148	3.058	-1.983}
+}
+{Volume "plate_mantlet4"
+	{Box 0.311 6.844 1.318}
+	{Bone "gun_rot"}
+	{Position 1.750	0.204	-0.661}
+}
+{Volume "plate_mantlet5"
+	{Box 0.311 6.844 1.318}
+	{Bone "gun_rot"}
+	{Position 1.750	0.204	0.661}
+}
+{Volume "plate_mantlet6"
+	{Box 0.699 5.703 1.318}
+	{Bone "gun_rot"}
+	{Position 1.944	-0.366	1.983}
+}
+{Volume "plate_mantlet7"
+	{Box 1.097 1.137 1.318}
+	{Bone "gun_rot"}
+	{Position 1.137	3.058	1.983}
+}
+{Volume "plate_mantlet8"
+	{Box 0.390 4.562 1.318}
+	{Bone "gun_rot"}
+	{Position 1.588	0.204	3.305}
+}
 ; 2026-12-11 owner: "6 add them": coaxial Browning barrel volume, cylinder fitted to the barrel mesh of bone mgun_coaxial (r 0.5, length 6.2 units = 0.31 m), on the weapon bone [I]. Was: none
 {Volume "mgun_coaxial"
 	{Cylinder 0.5 6.2}

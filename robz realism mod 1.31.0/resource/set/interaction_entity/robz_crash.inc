@@ -205,6 +205,9 @@
 	}
 	{if effector_velocity %0
 		{component destroy}
+		; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 4, G3): owner "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": a struck gun part set black ends a gun unit (robz_cf_black, cannon.inc; tanks and
+		;   cars have no handler for it, unchanged). Was: black gun, no wreck, no watch
+		{if component "gun" {call "robz_cf_black"}}
 		{if volume "body"
 			("robz_crash_wreck" args %8)
 		}

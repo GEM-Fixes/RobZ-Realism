@@ -805,10 +805,11 @@
 	}
 }
 ; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box. Just piercing the mantlet should only damage the gun. It has to go inside what would be the actual turret to damage the turret. Some models already have a turret piece behind it"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): new box plate_mantlet on bone turret (turret bone), the turret hit box behind mantlet: 0.6 x 5.0012 x 1.2842 units (3 x 25 x 6.4 cm), front face 0.1 unit behind the rear of the mantlet, over the part of the mantlet with no turret volume behind it (rays 7 of 49); made by build/mantletplate/mantletplate.js; was: no volume
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": plate_mantlet box moved to the gun opening: new plate_mantlet box 0.6 x 3.5 x 7.028 at 14.1462 0.007 13.273 (turret bone), exactly the pit floor x 13.8462..14.4462; the mantlet elevates and the plate stays on the turret, so the cut is kept to the area the mantlet covers at every gun elevation. Was: Box 0.6 5.0012 1.2842 at 12.343 0.0077 9.4994 (below the opening, inside the turret volume, never met first)
 {Volume "plate_mantlet"
-	{Box 0.6 5.0012 1.2842}
+	{Box 0.6 3.5 7.028}
 	{Bone "turret"}
-	{Position 12.343	0.0077	9.4994}
+	{Position 14.1462	0.007	13.273}
 }
 {Volume "ram"
 	{Polyhedron "ram.vol"}
@@ -835,6 +836,7 @@
 		1.95825	-18.8521	3.10053
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": turret.vol (this folder) cut: a pit through the turret front behind the gun opening (turret bone frame x 13.8462 and up, window y -1.743..1.757 z 9.759..16.787, 55 % of the mantlet face, at least 10 % inset from the mantlet outline), pit walls read the turret front, pit back wall reads the turret bottom 10; was the whole front
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}

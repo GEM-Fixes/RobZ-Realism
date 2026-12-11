@@ -103,6 +103,11 @@
 			;   (end of this file, calibre tiers); only the AT rifle row (staff ptr) keeps the old barrel rows below.
 			;   Was: the rows below for shell ap too (big-hit roll x 0.5, else break, broken again 0.5).
 			{if stuff "ptr"
+			; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 4, G2): owner "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer" (rule A): an AT rifle round is no hard hit on a gun of
+			;   class g1 and up (rgs_s1 to rgs_s5, or no class tag): the gun goes red at most, never black, never robz_cf_black.
+			;   Class g0 (rgs_s0: MG mounts, mortars, light launchers) keeps the rows below.
+			;   Was: the rows below for every gun unit (PTRD wrecked pak40, zis3, bofors, 76mm, sIG33, mk10 in 2 to 4 hits)
+			{if tagged "rgs_s0"
 			("robz_rgb_pre_towed" p(%pierce_turret__gun_brake))
 			{if tagged "rgb_d"
 				{components "gun" destroy}
@@ -113,7 +118,12 @@
 				else
 				{components "gun" break}
 			}
+			else work "gun" 1
+			{components "gun" break}
+			}
 			}	; end of the AT rifle only rows (rule A)
+			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F2): a gun set black by the rows above goes to robz_cf_out (rule D). Was: black gun, unit alive
+			{call "robz_cf_black"}
 			else
 			{burn fx "smoke_dead_tank3" fake}
 			{if rand %pierce_turret__crew_die
@@ -353,7 +363,22 @@
 	{on break_armor_again
 		; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a part already damaged whose armour is worn again can be destroyed: robz_rb_again (robz_redblack.inc).
 		;   Was: do_armor_break only (blast on body or turret).
-		("robz_rb_again")
+		; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 4, G2): owner "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer" (rule A): a rifle or MG bullet (stuff bullet, every gun unit) and an AT
+		;   rifle round (stuff ptr or ptr20, class g1 and up) never step the gun from red to black here; other parts roll as before.
+		;   Was: ("robz_rb_again") for every round (rifle fire wrecked maxim, maxim_1910_30, ml_3_inch after 4 to 9 bullets)
+		{if component "gun"
+			{if stuff "bullet"
+				else stuff "ptr" {if tagged "rgs_s0" ("robz_rb_again")}
+				else stuff "ptr20" {if tagged "rgs_s0" ("robz_rb_again")}
+				else
+				("robz_rb_again")
+			}
+			else
+			("robz_rb_again")
+		}
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F2): robz_rb_again (shared with tanks and cars, unchanged there) can set the gun black: on a gun that
+		;   goes to robz_cf_out (rule D). Was: black gun, unit alive
+		{if component "gun" {call "robz_cf_black"}}
 		{call "do_armor_break"}
 	}
 	{on "do_armor_break"
@@ -1651,12 +1676,13 @@
 ;     event instead, whose gate gives the quiet wreck unless the weapon has an HE load.
 ;
 ; ---- alerts ------------------------------------------------------------------------------------------------
-;   robz_cf_near_burst_held  a small HE near burst (or the first 105 mm one) asked a gun for a death, held (once per
-;                            window; expected, logged as H logs robz_nm_wreck_blocked). Cost: one tag test.
+;   (robz_cf_near_burst_held removed 2026-12-11, review 4 low: it fired on every designed hold; tag cf_held stays)
+;   robz_cf_held_dh_late     a hold was followed within 0.1 s by the direct-hit mark cf_dh: a direct hit may have been
+;                            held (review 5 L1). Cost: one 0.1 s timer per window with a hold.
 ;   robz_cf_held_no_gun      the held near burst found no gun part to step. Cost: none (last else).
 ;   robz_cf_blast_unknown    a blast over 0.0002 on a gun carried no known round tag; gated as small. Cost: none.
 ;   robz_cf_no_class         a shell pierced a gun that has no rgs_ class tag; tier 3 / break 0.3 used. Cost: none.
-;   robz_cf_gun_no_part      a shell pierced the part gun but no gun part state was found. Cost: none (last else).
+;   (robz_cf_gun_no_part removed 2026-12-11, review W2: it could not fire)
 ;   robz_cf_gun_kill_failed  the gun was set black but does not read black after it. Cost: one test per kill.
 ;   robz_cf_out_failed       a black gun was sent to its wreck but 1 s later is neither destroyed nor exploded
 ;                            (a near-miss hold of robz_nearmiss_cap.inc also shows here). Cost: one timer per kill.
@@ -1710,7 +1736,9 @@
 			else stuff "grenade" ("robz_cf_sn_open")
 			else
 			("robz_cf_sn_open")
-			{con "ROBZ-ALERT robz_cf_blast_unknown: a blast on a gun carried no known round tag, gated as a small blast, in cannon.inc robz_cf_sn_mark"}
+			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, low): the alert waits 0.1 s and stays quiet after a pierce (the burst of an AP shell carries no round
+			;   tag; that is the normal case). Was: the con line at once
+			{delay 0.1 {if not tagged "cf_pc" {con "ROBZ-ALERT robz_cf_blast_unknown: a blast on a gun carried no known round tag and no shell pierced, gated as a small blast, in cannon.inc robz_cf_sn_mark"}}}
 		}
 	}
 )
@@ -1721,7 +1749,12 @@
 	{if tagged "cf_kb"
 		else
 		{tags add "cf_kb"}
-		{con "ROBZ-ALERT robz_cf_near_burst_held: a small HE near burst asked a gun for %w, held, the gun stays with its damage, in cannon.inc robz_cf_held"}
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, low): quiet when a shell pierced in the last 0.5 s (the hold of its own burst is expected). Was: the con line at once
+		; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 4, low): no alert: the hold is the designed case (633 sim rows, all by design); the tag cf_held (1.5 s) still marks it.
+		; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 5, L1): a direct-hit mark (cf_dh, rule E) set after the hold means a direct hit was held as a near burst
+		;   (event order). Once per window, one 0.1 s timer. Was: none
+		{delay 0.1 {if tagged "cf_dh" {con "ROBZ-ALERT robz_cf_held_dh_late: a gun death was held as a small HE near burst but the direct-hit mark came 0.1 s later, a direct hit may have been held, in cannon.inc robz_cf_held"}}}
+		;   Was: {delay 0.1 {if not tagged "cf_pc" {con "ROBZ-ALERT robz_cf_near_burst_held: a small HE near burst asked a gun for %w, held, the gun stays with its damage, in cannon.inc robz_cf_held"}}}
 		{if rand 0.5
 			{if work "gun" 1
 				{components "gun" break}
@@ -1731,6 +1764,27 @@
 				else
 				{con "ROBZ-ALERT robz_cf_held_no_gun: a held near burst found no gun part to step, in cannon.inc robz_cf_held"}
 			}
+		}
+	}
+)
+; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 4, G1): owner "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed"; robz_nearmiss_cap.inc header: a first near miss never knocks out.
+;   robz_cf_nm_gun: the gun roll of a 150 / 203 class near miss (gc_he150, gc_he203, or an untagged burst of 10.6 and
+;   over) on a gun unit; robz_nm_roll_gun (robz_nearmiss_cap.inc, only the cannon block uses it) calls it in place of
+;   robz_nm_deg_h p(gun). No hit context (robz_nm_end, delay). A working gun goes red. A red gun goes black only on a
+;   later near miss (rz_nm_1, set by robz_nm_end after the first) and then the unit ends (robz_cf_black, rule D);
+;   on the first near miss a red gun stays red. Smaller HE never reaches here (no near-miss window below the 150 class,
+;   robz_frag_class; robz_cf_sn_mark holds it: gun red at most).
+;   Was: robz_nm_deg_h p(gun) n(Gun): red, then black on any near miss, black gun on a live unit, no alert
+(define "robz_cf_nm_gun"
+	{tags remove "nmw_gun"}
+	{if work "gun" 1
+		{components "gun" break}
+		{damage_report "gun" "<c(FFFF00)>Near Miss: Gun Damaged<c(FFFFFF)>"}
+		else broken "gun" 1
+		{if tagged "rz_nm_1"
+			{components "gun" destroy}
+			{damage_report "gun" "<c(FF1F00)>Near Miss: Gun Destroyed<c(FFFFFF)>"}
+			{call "robz_cf_black"}
 		}
 	}
 )
@@ -1753,20 +1807,62 @@
 )
 ; robz_cf_out: the gun is black, out of the fight for good
 (define "robz_cf_out"
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F1): tag cf_out in every branch, so the death call it makes passes the small HE hold
+	;   (explosion and destroy_energy_overload overloads below); a gun already sent (cf_out) is not sent twice; a gun
+	;   emptied by a held quiet wreck (nx_out, able exploded set, not destroyed) is wrecked again: robz_nx_burnout
+	;   does nothing a second time. Was: destroyed / able exploded skipped, cf_out only on the explosion rows,
+	;   burnout row without cf_out (its quiet wreck was held inside the window: an empty, undestroyed gun)
 	{if tagged "destroyed"
+		else tagged "cf_out"
+		else tagged "nx_out"
+		{tags add "cf_out"}
+		{damage_report "body" "<c(FF1F00)>Gun Destroyed: Out Of Action<c(FFFFFF)>"}
+		("robz_crash_wreck" args 0)
 		else able "exploded"
-		else tagged "cf_sw" {call "explosion"}	; rule D: the explosion gate decides (HE load)
-		else tagged "mgun_tripod" {call "explosion"}
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, H3): tag cf_out lets this explosion through the small HE hold (an AP
+		;   burst opens the window, a shield hit is no direct hit, so the MG stayed with a black gun). Was: {call "explosion"} alone
+		else tagged "cf_sw" {tags add "cf_out"} {call "explosion"}	; rule D: the explosion gate decides (HE load)
+		else tagged "mgun_tripod" {tags add "cf_out"} {call "explosion"}
 		else
+		{tags add "cf_out"}
 		{damage_report "body" "<c(FF1F00)>Gun Destroyed: Out Of Action<c(FFFFFF)>"}
 		{tags remove "nx_ok"}	; a shell through the gun does not fire its ammunition: quiet even for a gun over the gate
 		{call "robz_nx_burnout"}
 	}
 	{delay 1
+		{tags remove "cf_out"}
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F1): a held quiet wreck sets able exploded too, so tag nx_out without destroyed is now a failure. Was: destroyed or able exploded passed
 		{if tagged "destroyed"
+			else tagged "nx_out"
+			{con "ROBZ-ALERT robz_cf_out_failed: a gun with a black gun part was sent to its wreck but is neither destroyed nor exploded 1 s later, in cannon.inc robz_cf_out"}
 			else able "exploded"
 			else
 			{con "ROBZ-ALERT robz_cf_out_failed: a gun with a black gun part was sent to its wreck but is neither destroyed nor exploded 1 s later, in cannon.inc robz_cf_out"}
+		}
+	}
+)
+; robz_cf_pc: a known shell pierced, its own burst raises no alert for 0.5 s (cannon review 3, F4)
+(define "robz_cf_pc"
+	{tags add "cf_pc"}
+	{delay 0.5 {tags remove "cf_pc"}}
+)
+; robz_cf_black_watch: after a pierce or a blast, a black gun on a unit not destroyed is sent to its end (cannon review 3, F2)
+(define "robz_cf_black_watch"
+	{delay 0.1 {call "robz_cf_black"}}
+	{if not tagged "cf_bl_w"
+		{tags add "cf_bl_w"}
+		{delay 3
+			{tags remove "cf_bl_w"}
+			{if destroyed "gun" 1
+				{if tagged "destroyed"
+					; 2026-12-11 owner: "Fix all of these as suggested." (cannon review 4, G4): the launcher quiet window is timed: rl_ckw lasts 8 s from the cook-off start (robz_rl_cook_try);
+					;   a unit already sent to its end (cf_out) is left to robz_cf_out_failed. Was: else tagged "rl_cooked" (set for good)
+					else tagged "rl_ckw"	; a launcher cook-off runs 7.5 s; robz_rl_wreck (robz_rocket_launchers.inc) then sends it to robz_cf_out
+					else tagged "cf_out"
+					else
+					{con "ROBZ-ALERT robz_cf_black_live: the gun part is black but the unit is not destroyed 3 s after the hit (after the out window), in cannon.inc robz_cf_black_watch"}
+				}
+			}
 		}
 	}
 )
@@ -1819,8 +1915,8 @@
 		}
 		else work "gun" 1 ("robz_cf_gun_red")
 		else broken "gun" 1 {if rand 0.5 ("robz_cf_gun_kill")}
-		else
-		{con "ROBZ-ALERT robz_cf_gun_no_part: a shell pierced the part gun but no gun part state was found, in cannon.inc robz_cf_gun_hit"}
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (review W2): alert robz_cf_gun_no_part removed, it could not fire (component gun is true
+		;   only when the part exists, and work / broken / destroyed cover every state). Was: else {con robz_cf_gun_no_part}
 	}
 	{tags remove "cf_r3 cf_r2 cf_r1 cf_t1 cf_t2"}
 )
@@ -1902,6 +1998,8 @@
 		else volume "noga_r"
 		else volume "wheelleft"
 		else volume "wheelright"
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: part trail (trail legs with their own part) is rule C too
+		else component "trail"
 		else component "wheel"
 		else component "body" ("robz_cf_carr_once")
 		else component "turret" ("robz_cf_carr_once")
@@ -1951,20 +2049,17 @@
 			else volume "noga_r"
 			else volume "wheelleft"
 			else volume "wheelright"
+			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: part trail is no direct hit either (rule E)
+			else component "trail"
 			else component "wheel"
 			else component "gun" ("robz_cf_dh")
 			else component "body" ("robz_cf_dh")
 			else component "turret" ("robz_cf_dh")
-			else component "shield" ("robz_cf_dh")
-			else component "shieldl" ("robz_cf_dh")
-			else component "shieldr" ("robz_cf_dh")
-			else component "shieldb" ("robz_cf_dh")
-			else component "shieldbl" ("robz_cf_dh")
-			else component "shieldbr" ("robz_cf_dh")
-			else component "shield_left" ("robz_cf_dh")
-			else component "shield_right" ("robz_cf_dh")
-			else component "shield_front" ("robz_cf_dh")
-			else volume "shield" ("robz_cf_dh")
+			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (rule E, coordinator decision 2026-12-11 for the owner rule shield, wheels and legs do not kill
+			;   the gun): a small HE strike on a shield is no direct hit, so its burst is held like a near burst (gun red at
+			;   most); an AP shell through the shield into the gun is still a gun hit (pierce, rule A). Was: the shield
+			;   parts shield shieldl shieldr shieldb shieldbl shieldbr shield_left shield_right shield_front and volume
+			;   shield each called robz_cf_dh
 		}
 		; flag 2: the big-hit mark of robz_gun_bighit_hits.inc for barrels not named gun (that block tests volume "gun")
 		{if volume "gun"
@@ -1974,20 +2069,45 @@
 			{if tagged "rgb_big"
 				{tags remove "rgb_big"}
 				("robz_rgb_mark" k(t))
-				{delay 0 ("robz_rgb_late")}
+				; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F2): the late roll can set the gun black: robz_cf_black sends it to robz_cf_out. Was: {delay 0 ("robz_rgb_late")}
+				{delay 0 ("robz_rgb_late") {call "robz_cf_black"}}
 			}
 		}
 	}
 	{on pierce
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, low): tag cf_pc for 0.5 s marks a shell that pierced, so its own burst raises no
+		;   robz_cf_blast_unknown or robz_cf_near_burst_held (that alert was removed in review 4; cf_pc still quiets
+		;   robz_cf_blast_unknown). Was: ("robz_cf_pierce") alone
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F4): cf_pc only for a known shell (no bullet); a round with no known tag keeps robz_cf_blast_unknown.
+		;   Was: {tags add "cf_pc"} {delay 0.5 {tags remove "cf_pc"}} on every pierce
+		{if stuff "bullet"
+			else stuff "shell" ("robz_cf_pc")
+			else stuff "gun" ("robz_cf_pc")
+			else stuff "weapon" ("robz_cf_pc")
+			else stuff "mrl" ("robz_cf_pc")
+			else stuff "fg" ("robz_cf_pc")
+		}
 		("robz_cf_pierce")
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F2): a black gun on a unit not destroyed goes to robz_cf_out; alert robz_cf_black_live after 3 s. Was: none
+		("robz_cf_black_watch")
 	}
 	{on blast_hit overload
 		("robz_cf_sn_mark")
 		{inherited}
+		; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F2): as on pierce. Was: none
+		("robz_cf_black_watch")
+	}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F2): robz_cf_black, called after every path that can set the gun black (robz_rb_again, robz_rgb_late,
+	;   the AT rifle rows, the watch): a black gun ends the unit by robz_cf_out (rule D; it skips a unit already destroyed or sent).
+	;   Only gun units have this event: tanks and cars are unchanged. Was: none
+	{on "robz_cf_black"
+		{if destroyed "gun" 1 ("robz_cf_out")}
 	}
 	{on "explosion" overload
 		{if tagged "cf_sn"
 			{if tagged "cf_dh" {inherited}
+				; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, H3): a black gun sent to its end by robz_cf_out passes. Was: held
+				else tagged "cf_out" {inherited}
 				else tagged "sg_bh" {inherited}
 				else tagged "sg_dh" {inherited}
 				else tagged "bh_hit" {inherited}
@@ -2000,6 +2120,8 @@
 	{on "destroy_energy_overload" overload
 		{if tagged "cf_sn"
 			{if tagged "cf_dh" {inherited}
+				; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F1): the quiet wreck of a black gun sent by robz_cf_out passes. Was: held (empty, undestroyed gun)
+				else tagged "cf_out" {inherited}
 				else tagged "sg_bh" {inherited}
 				else tagged "sg_dh" {inherited}
 				else tagged "bh_hit" {inherited}

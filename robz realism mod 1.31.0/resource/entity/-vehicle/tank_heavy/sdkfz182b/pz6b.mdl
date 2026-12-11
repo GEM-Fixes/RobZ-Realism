@@ -887,8 +887,9 @@
 	{Bone "turret"}
 	{Position -11.9973	-0.169332	-4.93539}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret now sdkfz182b__turret_port.vol = turret.vol of this folder (kept for the x files) with a port cut behind the mantlet: a box window y -3.456..2.449 z -0.866..5.556 (turret bone frame, 30 % of the mantlet face 10.78 x 11.725, centred on the gun axis, inset at least 10 % from the mantlet outline at the gun limits), cut from x 28.5261 forward; new plate_mantlet sdkfz182b__plate_mantlet.vol fills the floor (0.6 deep, x 28.5261..29.1261) and hangs on bone gun_rot, the bone of the mantlet, so it elevates with it; no gap, no overlap. Was: turret turret.vol, no plate_mantlet
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "sdkfz182b__turret_port.vol"}
 	{Bone "turret"}
 	{Matrix34
 		0.99589	0	0.0905659
@@ -896,6 +897,11 @@
 		-0.0905659	0	0.99589
 		29.7061	0.0464625	-4.66116
 	}
+}
+{Volume "plate_mantlet"
+	{Polyhedron "sdkfz182b__plate_mantlet.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 8.08 x 3.71 x 2.00 m
 {Volume "ram"

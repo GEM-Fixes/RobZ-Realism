@@ -134,6 +134,15 @@
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": 8 0.1 mm plate piece(s) behind the mantlet on the elevating bone (gun_rot), the turret front there is see-through (holed turret inside hole_man); ray check (pieces.js, FASTER.md: gun 0/min/max, 12x12 targets per face, azimuth -75..75 elevation -20..75 in 5 degree steps + above/below/sides) exposed/rays 0 0/4313088, -12 0/4313088, 20 0/4313088; rear and side-rear directions not checked; full-sphere review check (rv3.js, 10313 directions, 40 targets per piece) piece-first / piece before mantlet and turret / thin faces only: 0 / 0 / 0 at gun 0, -12, 20. Was: no plate
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet2" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet3" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet4" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet5" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet6" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet7" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet8" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal box of "new_components", falls
 	;   in the turret area ("turret*") and has no own thickness, so with the turret macro sides at 0 it would read 0;
 	;   it keeps the values it read before here; was the macro 38 / 32 / 25 / 38

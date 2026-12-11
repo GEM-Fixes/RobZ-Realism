@@ -758,6 +758,12 @@
 	{Bone "turret"}
 	{Position 0	0	0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret.vol (shared by chi-ri, chi-ri_2) cut: a pit through the sloped turret front behind the whole mantlet (window y -3.3337..6.0209 z 3.3828..15.4958 in the turret bone frame, plate 0.6 deep at x 19.1879..19.7879); new plate_mantlet.vol fills the pit floor (no gap, no overlap). Was: the whole turret front, no plate
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0	0	0}
+}
 {Volume "hole_man"
 	{Box 26.0 8.6 11.6}
 	{Bone "turret"}

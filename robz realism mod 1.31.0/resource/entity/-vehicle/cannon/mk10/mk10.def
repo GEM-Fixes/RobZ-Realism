@@ -7,6 +7,8 @@
 ; ==============================================================================================================
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch questions, second wave): part shield for the renamed shield volume (was named turret), declared like m42.def. Was: no part
+	{component "shield" {RepairTime 20}}	; volume shield (mk10.mdl)
 	{props "vehicle" "cannon" "flak" "barrel1" "turret_rotator" "vision_cannon_low" "muzzle_zenite"}
 	
 	("armor_medium")
@@ -56,7 +58,10 @@
 			{volumes "turret*"}
 		}
 		{setting "shield"
-			{thickness 4}
+			; 2026-12-11 owner: "Fix all of these as suggested." (gun batch questions, second wave): Oerlikon 20 mm single mount shield 0.5 inch = 12.7 mm (navweaps.com 2 cm/70 Oerlikon page,
+			;   single mountings with a 0.5 inch shield) [I] the figure is given for the British single mounts, no US Mk 4 / Mk 10
+			;   figure found; GoH 20mm_oerlikon is the wheeled army mount with no shield. Rolled plate, no cast factor. Was: {thickness 4}
+			{thickness 12.7}
 			{durability
 				{blast {value (* 7 3)}}
 				{pierce {value 999}}

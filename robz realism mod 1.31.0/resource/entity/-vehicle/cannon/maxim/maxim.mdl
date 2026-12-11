@@ -215,7 +215,9 @@
 	{Bone "shield"}
 	{Position 0.287066	0	2.6515}
 }
-{Volume "turret"
+; 2026-12-11 owner: "Fix all of these as suggested." (gun batch questions, second wave): the traverse mount under the gun was named turret and read 7 above its 6 mm shield (W0255);
+;   renamed mount (not part gun, not shield), maxim.def gives it part turret and 3. Shape kept. Was: {Volume "turret"
+{Volume "mount"
 	{Box 6.79308 2.53719 2.84774}
 	{Bone "turret"}
 	{Matrix34

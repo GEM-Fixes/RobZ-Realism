@@ -786,6 +786,18 @@
 		3.79277	0.134201	0.0407333
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new plate_mantlet pz4g__port_plate.vol on the elevating bone gun_rot (moves with the mantlet), box 3.9906 x 9.1453 x 5.496 units; at elevation 0 it spans x 15.4571..19.4476 y -5.8581..3.2872 z 3.3187..8.8147 in the turret frame, front face inside the mantlet; was no volume
+{Volume "plate_mantlet"
+	{Polyhedron "pz4g__port_plate.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new plate_ring pz4g__port_ring.vol on gun_rot, a ring 1 unit wide round plate_mantlet (y -6.8581..4.2872 z 2.3187..9.8147), same depth: fills the pit mouth round the plate at every gun elevation; reads the turret front figure on every face (def); was no volume
+{Volume "plate_ring"
+	{Polyhedron "pz4g__port_ring.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
 ; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 6.97 x 3.83 x 2.54 m, now box 6.65 x 2.91 x 1.73 m: too wide, too tall
 {Volume "ram"
 	{Box 132.94 58.2 34.53}
@@ -813,8 +825,9 @@
 		56.2413	6.15334	-3.87678
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": turret now pz4g__port_turret.vol = turret.vol with a pit cut under the mantlet (turret bone frame x 16.9111 and up, window y -5.8581..3.2872 z 3.3187..8.8147); pit walls read the front figure, the pit floor sits behind plate_mantlet at every gun elevation. Was: turret.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "pz4g__port_turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
@@ -823,10 +836,11 @@
 	{Bone "turret"}
 	{Position 18.2	-1.4	6.2}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": hole_man back face moved forward to x 16.9311 (just ahead of the pit floor), front kept at x 22, so the hole drops the old front only where the mantlet lies and the pit floor behind plate_mantlet is read (TraceHoles, eRayTrace.cpp:432). Was: Box 20.0 12.0 6.6 at x 12.0
 {Volume "hole_man"
-	{Box 20.0 12.0 6.6}
+	{Box 5.0689 12.0 6.6}
 	{Bone "turret"}
-	{Position 12.0	-1.4	6.2}
+	{Position 19.4656	-1.4	6.2}
 }
 ; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": inturret kept inside the turret skin (rule 1, interior boxes inside skin; measured on the turret mesh, HOWTO fix). Was: Cylinder 14.0 13.0 at -2.0 0.0 3.0
 {Volume "inturret"

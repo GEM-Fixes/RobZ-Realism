@@ -1,8 +1,21 @@
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part trail for the volumes named below. Was: no such part
+	{component "trail" {RepairTime 20}}
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
 	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
 	{component "shield" {RepairTime 20}}	; volume shield1, shield2, shield3, shield4, shield5, shield6, shield7, shield8, shield9, shield
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: a {component} line alone does not link a volume (the engine takes the part from the
+	;   volume own {component} or its first tag, eGameEntityVolume.cpp:167): each volume below names its part. Was: no link
+	{volume "shield1" {component "shield"}}
+	{volume "shield2" {component "shield"}}
+	{volume "shield3" {component "shield"}}
+	{volume "shield4" {component "shield"}}
+	{volume "shield5" {component "shield"}}
+	{volume "shield6" {component "shield"}}
+	{volume "shield7" {component "shield"}}
+	{volume "shield8" {component "shield"}}
+	{volume "shield9" {component "shield"}}
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_medium" "muzzle_small"}
 	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): 76 mm mountain gun M1909, 627 kg [H1], rules in robz_crash.inc
 
@@ -127,4 +140,7 @@
 	{tag "robz_nxt_82 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 62.1 kg (count 567, other 0), explodes over 9.32 kg = count 85.05 (bucket 82), 9.13 counts per kg (bucket 10); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
 	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0180, volume turret is the pole trail (x -2.77 to -0.42 m): part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "turret" {component "trail"}}
 }

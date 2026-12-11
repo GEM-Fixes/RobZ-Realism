@@ -510,8 +510,9 @@
 	}
 }
 {extension "/properties/new_components_vol.ext"}
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": body3 now hetzer__body3.vol = body3.vol with a pit cut behind the mantlet (window [-8.8181,2.904] [-4.8759,2.904] [-4.8759,4.344] [-8.8181,4.344] in the body bone frame y z, x 35.1744 and up), new plate_mantlet hetzer__plate_mantlet.vol (0.1 behind the mantlet) fills the pit floor, box x 35.17..35.77 y -8.82..-4.88 z 2.9..4.34 (bone frame units, 20 per m), sized so the mantlet covers it at every gun elevation. Was: body3 body3.vol (body3.vol), no plate_mantlet
 {Volume "body3"
-	{Polyhedron "body3.vol"}
+	{Polyhedron "hetzer__body3.vol"}
 	{Bone "body"}
 	{Matrix34
 		0.864718	0	-0.502258
@@ -519,6 +520,11 @@
 		0	-1	0
 		31.4792	-0.544738	7.96576
 	}
+}
+{Volume "plate_mantlet"
+	{Polyhedron "hetzer__plate_mantlet.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
 }
 {Volume "body2"
 	{Polyhedron "body2.vol"}

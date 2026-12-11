@@ -1,5 +1,8 @@
 {game_entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: part trail for the trail legs (body1); they were part body, so a 75 mm shell
+	;   through a leg could turn the gun black by the carriage rule B. Was: no part trail
+	{component "trail" {RepairTime 20}}
 	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_low" "muzzle_medium_no_blast" "gun_mode_change" "medium_weapons"}
 	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): 75 mm pack howitzer M1, 653 kg [H1r], rules in robz_crash.inc
 	{PatherID "cannon.small"}
@@ -100,5 +103,6 @@
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
 	{volume "gun_rot" {component "gun"} {tags "gun"}}
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body1 joins part body; it was no part (hits on it fed no part). Was: no {component} line, part none
-	{volume "body1" {component "body"}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: a trail leg is no carriage: own part trail, so a shell through it does nothing to the gun (rule C). Was: {component "body"}
+	{volume "body1" {component "trail"}}
 }

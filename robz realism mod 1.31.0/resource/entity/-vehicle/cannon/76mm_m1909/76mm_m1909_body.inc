@@ -1,4 +1,6 @@
 (include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part trail for the volumes named below. Was: no such part
+	{component "trail" {RepairTime 20}}
 {props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_medium" "muzzle_small"}
 
 ("armor_medium")
@@ -115,3 +117,6 @@
 }	; cannonarc2-20261128
 
 {Texmod "bo4"}
+	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0180, volume turret is the pole trail (x -2.77 to -0.42 m): part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "turret" {component "trail"}}

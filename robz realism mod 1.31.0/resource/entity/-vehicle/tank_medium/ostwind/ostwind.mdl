@@ -721,11 +721,7 @@
 	}
 }
 ; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box. Just piercing the mantlet should only damage the gun. It has to go inside what would be the actual turret to damage the turret. Some models already have a turret piece behind it"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): new box plate_mantlet on bone turret (turret bone), the turret hit box behind mantlet: 0.6 x 6.9943 x 10.2853 units (3 x 35 x 51.4 cm), front face 0.1 unit behind the rear of the mantlet, over the part of the mantlet with no turret volume behind it (rays 49 of 49); made by build/mantletplate/mantletplate.js; was: no volume
-{Volume "plate_mantlet"
-	{Box 0.6 6.9943 10.2853}
-	{Bone "turret"}
-	{Position -17.181	-0.0526	8.461}
-}
+; 2026-12-11 owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": (a) one try left no piece inside the mantlet (the mantlet here is the open gun cradle box, 7); (b): the 0.1 plate_mantlet box added on 2026-12-06 (git 6fdc59aed) was a new volume with no figure before it, and the real Ostwind mount had no plate of its own (open 25 turret, see the mantlet comment above), so the volume is taken out and the 2026-11-16 start state is back; rays reached it first from above and the sides (102728 to 258547 of 1650080 per gun pose, rv3.js). Was: 0.1 plate (mdl block plate_mantlet: Box 0.6 6.9943 10.2853, Bone turret, Position -17.181 -0.0526 8.461)
 {Volume "sticky"
 	{Polyhedron "sticky.vol"}
 	{Bone "turret"}

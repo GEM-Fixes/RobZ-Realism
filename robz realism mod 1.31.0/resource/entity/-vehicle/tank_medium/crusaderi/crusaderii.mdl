@@ -688,6 +688,7 @@
 	{Position -1.22969	-0.261061	-2.2044}
 }
 ; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret.vol (this folder, shared by crusaderi, crusaderics, crusaderii) cut: a pit under the mantlet (x 15.2177 and up, 11-gon window, z from -1.7044); new plate_mantlet.vol (0.6 deep at x 15.2177..15.8177), was no volume
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": review 2026-12-11 (review-mant.md): at gun elevation the mantlet swings off part of the old cut (Crusader I -10..10, I CS -5..16, II -10..10), so turret.vol is re-cut from the original with the window trimmed 2 units (100 mm) at the top, 1 unit (50 mm) at the bottom and 0.5 unit (25 mm) at the sides (y -4.16..4.06, z -0.70..2.99), and plate_mantlet.vol is the new pit floor (x 15.73..16.33, turret bone, unchanged block). Was: window y -4.68..4.58, z -1.70..5.51, plate x 15.22..15.82
 {Volume "plate_mantlet"
 	{Polyhedron "plate_mantlet.vol"}
 	{Bone "turret"}

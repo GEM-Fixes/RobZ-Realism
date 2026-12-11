@@ -11,6 +11,9 @@
 	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell maxim.def (real mm)
 		{setting "shield" {thickness 6}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 6 [G] maxim.def shield 6; was 4 (armor_light class of cannon_mgun.ext)
 	}
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch questions, second wave): mount (was the volume turret, area turret 7, above the 6 mm shield): part turret so a hit still stops the
+	;   traverse; 3 = tube and sheet steel of the Sokolov mount as the body (59.6 a) [I], not above the shield. Was: volume turret 7
+	{volume "mount" {component "turret"} {tags "turret"} {thickness 3}}
 
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": prop small_weapons (cannon.inc: a shell or zenite pierce, or a blast over 1.1, destroys the MG). Was: {props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small"}
 	{props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small" "small_weapons"}
@@ -84,9 +87,10 @@
 		;{thickness 2}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2
 		{component "body"}
 	}
-	{volume "turret"
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch questions, second wave): block commented out, the model volume turret is now mount (line 16). Was: the block below
+	;{volume "turret"
 		;{thickness 6}	; 2026-12-03 ("get all the entities done"): leftover own 6 hidden by the area turret 7 that the sheet reads; no source for either figure, the read one kept and listed; was own 6
-	}
+	;}
 	; --- end Godny hitbox armor ---
 	{component "turret"
 		{RepairTime 15}

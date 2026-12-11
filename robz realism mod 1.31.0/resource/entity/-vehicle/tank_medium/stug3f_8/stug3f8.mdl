@@ -619,8 +619,9 @@
 	}
 }
 {extension "/properties/new_components_vol.ext"}
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": body2 now stug3f8__port_body2.vol = body2.vol with a pit cut under the mantlet (body bone frame x 17.7 and up, window y -3.4456..-0.8969 z 9.0801..11.213); pit walls read the front figure, the pit floor sits behind plate_mantlet at every gun pose. Was: body2.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "stug3f8__port_body2.vol"}
 	{Bone "body"}
 	{Position 8.63911	-0.00958487	5.91116}
 }
@@ -716,6 +717,39 @@
 		0	0	-1
 		0	1	0
 		10.5325	-4.585	0.0417206
+	}
+}
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new plate_mantlet stug3f8__port_plate.vol on the elevating bone gun_rot (moves with the mantlet), box 4.8337 x 2.5487 x 2.1329 units; at elevation 0 it spans x 16.9432..21.7769 y -3.4456..-0.8969 z 9.0801..11.213 in the body bone frame, front face inside the mantlet; was no volume
+{Volume "plate_mantlet"
+	{Polyhedron "stug3f8__port_plate.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new plate_ring stug3f8__port_ring.vol on gun_rot, a ring 1 unit wide round plate_mantlet (y -4.4456..0.1031 z 8.0801..12.213), same depth: fills the pit mouth round the plate at every gun elevation; reads the body2 front figure on every face (def); was no volume
+{Volume "plate_ring"
+	{Polyhedron "stug3f8__port_ring.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": two sill boxes on bone body inside the casemate (body2) along its lower side edges, x -15.9..31.4, |y| 14.0..19.03, z 26.28..27.6 world (inside the HEAD outline of body2: |y| up to 19.03, z from 26.27; round 3 review H; was 5.3 wide at y +-16.65, z 26.0..27.6, 0.27 outside), so rays from the side below that come in past the 0.1 bottom face of body2 meet real armour before plate_mantlet or the gun pit (group H reviewer batch 17); thickness in the def. Was: no volume
+{Volume "body2_sill_l"
+	{Box 47.28 5.03 1.32}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	1	0
+		0	0	1
+		7.736	16.515	6.587
+	}
+}
+{Volume "body2_sill_r"
+	{Box 47.28 5.03 1.32}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	1	0
+		0	0	1
+		7.736	-16.515	6.587
 	}
 }
 {Volume "trackleft"

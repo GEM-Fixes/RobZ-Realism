@@ -86,7 +86,8 @@
 			;	{rear	13}
 			{top	6}
 			{bottom	6}
-			{right	0.1}	;внутренн€€ стенка
+			; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": the right slot is used only by the turret faces behind the mantlet; no shell reaches them first (0 of 987543 rays per elevation, gun 0 / -15 / 12 / -8.25 / -1.5 / 5.25), but a blast reads the nearest face of the volume (edamageblastwave.cpp:289) and that is one of these faces for 2174 of 23277 blast centres round the turret; a face cannot have blast off on its own, so it now reads the real turret front 13. Was: 0.1
+			{right	13}	;внутренн€€ стенка
 		}
 	}
 	{volume "mantlet"

@@ -726,6 +726,14 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret.vol cut: only the gun opening, a box window centred on the gun axis (bone frame, x 16.28 and up, 4-gon window y -8.07..7.93 z -0.31..8.29); the turret plate round it keeps its value, was the whole front; new plate_mantlet.vol (turret bone, about 0.60 x 16.00 x 8.60 units, fills the pit floor from x 16.28 to 16.88, no gap or overlap with the turret), was no volume
+;   2026-12-11 review round 4: turret.vol T-junctions repaired (14 triangles split at vertices that lay on their edges, 76 -> 90 triangles,
+;   same solid), so every edge is shared by exactly two faces and no ray slips through a crack (odd crossing count = no turret hit)
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "turret1"
 	{Polyhedron "turret1.vol"}
 	{Bone "turret"}
@@ -741,10 +749,11 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": mantlet fix F1 (review: rays from above through the open roof met the 0.1 plate_mantlet first): hole_man cut back to x 5.0..15.8 (was Box 28.0 15.0 9.8 at 19.0 0.0 4.2, x 5.0..33.0); it now ends 0.48 behind the plate back face (x 16.28); the gun opening in front of the plate is the window cut in turret.vol
 {Volume "hole_man"
-	{Box 28.0 15.0 9.8}
+	{Box 10.8 15.0 9.8}
 	{Bone "turret"}
-	{Position 19.0	0.0	4.2}
+	{Position 10.4	0.0	4.2}
 }
 {Volume "hole_tur"
 	{Polyhedron "hole_tur.vol"}
@@ -763,8 +772,37 @@
 }
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: hole over the whole open turret (shrunk copy of the turret volume), down past the turret ring
 ;   polyhedron hole_ot_tur.vol = volume turret shrunk to 0.88 in x and y about its centre, z 1.75..2.62 m (walls stay outside, checked)
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves":
+;   mantlet fix F1 (review: rays from above through the open roof met the 0.1 plate_mantlet first) and F4 (clean pieces):
+;   the old hole_ot_tur (a convex shrunk turret copy) cut into 5 convex pieces, each = the old hole face planes plus axis cuts
+;   (no slivers: least triangle height 0.08, closed, convex; fix F7: every piece also kept 0.06 inside the turret wall and
+;   sloped front faces, so no piece starts outside a turret face; the flat roof and the floor are not limits): hole_ot_tur x <= 15.9; hole_ot_tur2 x >= 15.7 z >= 8.9;
+;   hole_ot_tur3 / hole_ot_tur4 x >= 15.7 z <= 9.1 beside the gun, y >= 8.4 / y <= -8.5; hole_ot_tur5 x 15.7..16.2 y -8.7..8.6 z 8.4..9.1
+;   over the plate back; pieces overlap 0.2 so no seam. Together they cover the old hole less a keep-solid box x >= 15.9,
+;   y -8.4..8.4, z <= 8.9 round the plate_mantlet and the cut pit (gun window y -8.07..7.93 z -0.31..8.29);
+;   pieces, not one notched hole, because the engine traces one span per volume (first to last crossing)
 {Volume "hole_ot_tur"
 	{Polyhedron "hole_ot_tur.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "hole_ot_tur2"
+	{Polyhedron "hole_ot_tur2.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "hole_ot_tur3"
+	{Polyhedron "hole_ot_tur3.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "hole_ot_tur4"
+	{Polyhedron "hole_ot_tur4.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "hole_ot_tur5"
+	{Polyhedron "hole_ot_tur5.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }

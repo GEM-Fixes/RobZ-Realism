@@ -10,4 +10,11 @@
 	{armor {setting "body" {thickness 5} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
 	; 2026-12-03 owner: "Assume goh is right" (MACE same rule): body area 3 -> 5 [M] MACE +japan/cannon/stationary_type_92_hmg_short/stationary_type_92_hmg_short.def:6-14 (leg1-3 thickness 5);
 	; body2-4 are the tripod legs, body1 the centre post (no own figure, takes the area: listed); was 3 (owner "59.6 a")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, M1): tripod / stand legs: own part trail, so a shell or small HE on a leg does nothing to the gun (rule C, no direct hit). Was: part body (carriage roll, direct hit) or no part
+	{component "trail" {RepairTime 20}}
+	{volume "body2" {component "trail"}}
+	{volume "body3" {component "trail"}}
+	{volume "body4" {component "trail"}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, low): MG cradle box volume turret had no part: part body (rule B: it carries the gun, carriage roll, direct hit); last in the entity (last write wins). Was: no part
+	{volume "turret" {component "body"}}
 }

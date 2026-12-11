@@ -4327,12 +4327,18 @@
 }
 {"203b4 tank"
 	("bishop_sound")
-	("burn_by_engine" args 0.3)
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 leftovers, cannon worker): a towed howitzer with no engine or fuel does not burn from an engine hit. The event burn_by_engine is
+	;   sent by no line in the mod (general_scripts_defines.inc keeps both calls commented), so this was inert and does
+	;   not drive the ammunition fire. Was: ("burn_by_engine" args 0.3)
+	;("burn_by_engine" args 0.3)
 	("gun_mode_reloadtimer" gun_reload(90) gun1_2_reload(60))
 }
 {"280br5 tank"
 	("bishop_sound")
-	("burn_by_engine" args 0.3)
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 leftovers, cannon worker): a towed howitzer with no engine or fuel does not burn from an engine hit. The event burn_by_engine is
+	;   sent by no line in the mod (general_scripts_defines.inc keeps both calls commented), so this was inert and does
+	;   not drive the ammunition fire. Was: ("burn_by_engine" args 0.3)
+	;("burn_by_engine" args 0.3)
 	("gun_mode_reloadtimer" gun_reload(120) gun1_2_reload(90))
 }
 {"m24 tank"

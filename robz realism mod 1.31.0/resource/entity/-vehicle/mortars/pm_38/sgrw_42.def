@@ -102,4 +102,7 @@
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w1.ebm") sx(0.1944) sy(0.4889) ox(-32.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.96 x 1.53 m [I] from the model, box 6.16 x 2.45 m, class l3w1, centre -1.63 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar120)
 	{tag "robz_nxt_never"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 16.73 kg, mortar: never explodes, quiet wreck (owner, standing: "small guns and mortars neither explode nor burn out"); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, low): wheeled cart volume telega had no part: part trail (rule C: no direct hit, nothing to the gun); last in the entity (last write wins). Was: no part
+	{component "trail" {RepairTime 20}}
+	{volume "telega" {component "trail"}}
 }

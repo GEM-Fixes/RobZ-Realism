@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-12-10.
+Last updated: 2026-12-11.
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -10269,6 +10269,84 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-661 OPEN 2026-12-11 housekeeping: the ;{price} comments above cards still show the pre re-price figures
                   (pricecalc apply would also add card_price lines to about 40 files); 95 crew and miner breed rows keep their
                   capture weight off the model (cw = cp gives 0). Re-price not run in the game [T].
+            N-662 OPEN 2026-12-11 elefant, elefant_ger2 weak spot, older than the mantlet work (HEAD files): at gun 25,
+                  1684..1742 rays per pose reach the casemate crew space through less than 200; 267..414 meet only
+                  shield1 80, the rest shield1 80 plus barrel 39; also 2..23 rays at the -10 / -7 poses. The mantlet
+                  build was restored (no plate; owner or coordinator call: accept the casemate front 200 on about
+                  330..780 gun-axis rays per pose, or leave it). changes-mant-B.md "Open", review-mant-B.md. [I]
+            N-663 OPEN 2026-12-11 p40 turret.vol rear cracks (HEAD, up to 1.6 mm): weld the points
+                  (-7.7172,-8.5994,15.6568) and (-7.7172,7.9043,15.6568) onto their long edges; 2..4 odd-count rays per
+                  pose. changes-mant-D.md fix-later. (The stale "60" comment at P40.def:18 is fixed 2026-12-11; the
+                  group D final check passed p40 and pzkpfw38t_aufk.) [I]
+            N-664 OPEN 2026-12-11 StuG underside: body2 bottom 0.1 (inner face since 2026-11-30) lets side shots 8..15
+                  deg below level into the casemate at HEAD. stug3f_8 is now covered by the sills (N-668); the other
+                  StuG defs (stug3f, stug3g x3, stuh42 x2, stug4g x2) are not checked. changes-mant-H.md,
+                  review-mant-H.md fix order 2. [I]
+            N-665 OPEN 2026-12-11 Mantlet units restored (built, failed review twice or three times, geometry back to
+                  the pre-build files, values kept, no plate): elefant x2, t34_0, pz2l, m4sherman, m4a2, m4a1, m4a1_eng
+                  (rotor 44.3 tried), m4a3e8_fury, m4a3_105, m36, m36_vet, jagdpanzer_iv_l48 x2, isu152 x2, isu122 x4,
+                  hetzer_ger2, stug3f, su122, sig33b, stug4g x2. Later try with a different cut (several volumes, plate
+                  on the elevating bone). Tries: changes-mant-B/D/F/G/H/I.md; moved vols:
+                  E:/arsenal-tmp/wave28/MANTL/build-F/restored.
+            N-666 OPEN 2026-12-11 owner call: mantlet units not built because the plate needs copies of base game files
+                  (none copied without an owner OK): ho-ni_3 (body5.vol), centurion (turret.vol, mantlet.vol; mantlet
+                  200 -> 152.4 also waits), pz6e_hun, pz6e_hun_vet (turret1.vol), sturmtiger (body1.vol), jagdpanzer_iv,
+                  _ss, _vet (body5.vol), is3 (base def; 250.0 not applied), pz5a, pz5g, pz5g_ger2 (base vols), ot34_2
+                  (turret2.vol). Also not built, no fit: jagdtiger x2 (no window fits), m10wolverine x3 and m4a3e2_jumbo
+                  x3 (in hole spans), ho-i (reversed frame).
+            N-667 OPEN 2026-12-11 owner call: crusaderaa2 mantlet 44.1 -> 30 written as welded [I] (LOOKUP 8,9); the
+                  plan had 44.1 kept. Keep 30, or go back to 44.1? changes-mant.md, review-mant-2.md advisory 2.
+            N-668 OPEN 2026-12-11 stug3f_8 sills body2_sill_l / body2_sill_r read 10 [I], no source (was 30); they close
+                  the underside path of N-664. Find a source or accept. changes-mant-H.md.
+            N-669 OPEN 2026-12-11 optional: pz3n, pz3n_42, pz3n_ss roof strip at gun -8: the ring reads 50 where the
+                  roof read 10 (about 384 cm2), accepted in review. Fix: slope the ring top rear edge to bone z about
+                  10.10. review-mant-G2.md.
+            N-670 OPEN 2026-12-11 optional: pz3e seal_mantlet over the roof at gun -8..-4 reads 30 where the roof was
+                  10. Give the seal top slot 10, or trim the seal. review-mant-2.md advisory 1.
+            N-671 DONE 2026-12-11 su152: the five fins are merged into su152__body3_port.vol as one closed shell (352
+                  tris, 0 open or uncovered edges, genus 5), fill_mantlet1..5 removed. review-mant-C.md "Final check 2":
+                  PASS (0 plate-first, 0 pit open, 0 thin-only at every pose). changes-mant-C.md "su152 fin merge (final
+                  fix)". Not run in the game [T].
+            N-672 OPEN 2026-12-11 armour sheets owed for 135 defs of the mantlet build: drawing paused by the owner
+                  (2026-12-11). List: notes/robz-mantlet-sheets-owed.md (from
+                  E:/arsenal-tmp/wave28/MANTL/build-*/sheets-owed.txt). Draw when the owner turns drawing back on.
+            N-673 OPEN 2026-12-11 deploy: build/deploy/strip.js:255 places files with fs.linkSync (hard links from the
+                  mod tree to scratch) unless o.copy is set; an edit of the scratch copy then changes the mod file. It
+                  should copy (fs.copyFileSync). Not changed, recorded only. Related: N-614.
+            N-674 OPEN 2026-12-11 wreck follow-ups of the mantlet build (wrecks not edited): staghound_mk3_xx,
+                  churchill_mk_vii_xx, mk4_xx (own turret vols, uncut), chi-ri_xx (turret_live.vol, mantlet.vol),
+                  ho-ri_xx and ho-ri_1_xx (armor_mantlet still 250). Also m5a1 turret.vol front reads 10 behind turret1
+                  (not mantlet work). changes-mant*.md.
+            N-675 DONE 2026-12-11 old 2026-12-06 plates: blast off added on staghound, staghound_e1, m3grant; staghound
+                  and staghound_e1 plate rebuilt as 18 0.1 Box pieces on gun_rot inside the mantlet; ostwind,
+                  ostwind_ger2 0.1 plate removed (hit first on about 100k..260k rays per pose; no earlier figure; the
+                  cradle "mantlet" 7 with tag mantlet_gun stays, see N-679). review-mant-A.md "Old plates check": all 5
+                  PASS. Sheets owed: notes/robz-mantlet-sheets-owed.md. Not run in the game [T].
+            N-676 OPEN 2026-12-11 the first mantlet lot (12 units) and its values are in commit 809495198; groups A to I
+                  are not committed. The older BALANCE table "Mantlets at a glance (after the mantlet job ...)" is
+                  superseded by BALANCE 0zzzzzzzz6 for these units; not edited.
+            N-677 T    2026-12-11 Mantlet build, every unit not run in the game [T]. In-game test: a pierce of the
+                  mantlet should hit the gun and go into the turret (crew or turret damage), a hit on the turret rim
+                  must not read 0.1, HE near the mantlet must not reach the plate (blast off). Units to try first: is122
+                  (port + ring), su152 (fins), pz6h (piece), pz3n (port), stug3f_8 (sills), turan2, chi-ri, m24 (Box
+                  pieces). Read game.log after.
+            N-678 OPEN 2026-12-11 optional: tank.inc:371 alert robz_mantlet_plate_no_turret tests volume
+                  "plate_mantlet", so the numbered plate pieces (staghound x2, m24, m8grayhound, m5a1, m5a1_eng:
+                  plate_mantlet2.. and other piece names) are never checked by it. Change the test to the tag
+                  mantlet_plate. Nothing breaks now; the alert only covers less. [I]
+            N-679 OPEN 2026-12-11 owner may revisit: ostwind, ostwind_ger2 gun cradle "mantlet" (7) carries tag
+                  mantlet_gun, so a pierced cradle damages the gun only (owner rule of 2026-12-06) and never the open
+                  turret behind it. The 0.1 plate behind it is removed (N-675).
+            N-680 NOTE 2026-12-11 tool: reviewer C edgecov.js had a collinear-edge counting bug; a fixed copy is in
+                  E:/arsenal-tmp/wave28/MANTL/review-C. Earlier "uncovered edge" counts from the old script may be too
+                  high; use the fixed copy for new counts.
+            N-681 OPEN 2026-12-11 owner question: may rifle and MG bullets cook off rocket launchers? 44m_buzoganyveto
+                  rocket volumes (2 mm) carry {tags "gun"} (in HEAD before the cannon fix), so one rifle bullet can cook
+                  it off and wreck it; MG fire does the same to nebelwerfer42 (sim 6 of 6). Recommended answer: no
+                  bullet cook-off. notes/robz-cannon-fix.md sections 11-12.
+            N-682 OPEN 2026-12-11 owner question: AT rifle against towed guns: now an AT rifle round only damages the
+                  gun (red) on classes g1 and up and fixed guns; g0 (MG stands, mortars, light launchers) can still be
+                  knocked out. Keep "only damage", or let it knock out? notes/robz-cannon-fix.md section 11 G2.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

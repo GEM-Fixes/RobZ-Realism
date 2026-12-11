@@ -81,7 +81,8 @@
 	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
 	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed by the hull volumes (interior on every view of the before sheet), so it gets an engine figure, 10 = the tank figure of ANSWERS A8 (no interior engine figure in RULES / BALANCE) [I]. Was: ("armor_engine" t(10 80 80 40))
 	("armor_engine"  t(10 10 10 10))
-	("armor_mantlet" t(250))
+	; 2026-12-11 owner: "you can change the paper designs and those that disagree" / "Use sourced values": mantlet 125.0, rolled: nominal 125 mm 1:1 = 125.0 [I] (Ho-Ri paper design, never completed: the design front 125 is the best figure, wave 28 Japanese lookup; 250 had no source); front 125 untouched, no geometry change. Was: t(250)
+	("armor_mantlet" t(125.0))
 
 	("crew_4_human")
 

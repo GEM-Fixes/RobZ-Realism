@@ -107,7 +107,9 @@
 		}
 		{if tagged "rgb_big"
 			{tags remove "rgb_big"}
-			{delay 0 ("robz_rgb_late")}
+			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F2): the late roll can set the gun black: robz_cf_black (cannon.inc) sends it to robz_cf_out. Tank block above unchanged.
+			;   Was: {delay 0 ("robz_rgb_late")}
+			{delay 0 ("robz_rgb_late") {call "robz_cf_black"}}
 		}
 	}
 }

@@ -690,10 +690,11 @@
 	{Position 0.0	0.0	0.0}
 }
 ; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box. Just piercing the mantlet should only damage the gun. It has to go inside what would be the actual turret to damage the turret. Some models already have a turret piece behind it"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): new box plate_mantlet on bone turret (turret bone), the turret hit box behind mantlet: 0.6 x 7.7217 x 1.547 units (3 x 38.6 x 7.7 cm), front face 0.1 unit behind the rear of the mantlet, over the part of the mantlet with no turret volume behind it (rays 6 of 49); made by build/mantletplate/mantletplate.js; was: no volume
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret.vol (this folder, shared by chi-ha47 and chi-ha120) cut in place: FULL window = the mantlet outline shrunk by 1.5 units, pit floor x 10.7508..11.3508 (turret bone frame); new plate_mantlet.vol on bone turret (same place at gun elevation 0), 0.6 deep, fills the pit floor. Was: Box 0.6 x 7.7217 x 1.547 at 9.3778 1.0611 0.9788 (a strip that covered part of the mantlet only), turret front whole
 {Volume "plate_mantlet"
-	{Box 0.6 7.7217 1.547}
+	{Polyhedron "plate_mantlet.vol"}
 	{Bone "turret"}
-	{Position 9.3778	1.0611	0.9788}
+	{Position 0.0	0.0	0.0}
 }
 ; 2026-12-11 owner: "6 add them": hull MG (bone mgun, tube z 1.64..9.83) had no volume; Cylinder along its barrel mesh (mesh measure, cyl.js) [I]. Was: none
 {Volume "mgun"

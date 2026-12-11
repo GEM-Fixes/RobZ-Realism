@@ -90,6 +90,12 @@ actor
 {component "body"
 	{RepairTime 15}
 }
+; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, H2): part gun for the users of this file (browning, vickers, degtyarev, mg42 and type1hmg _stan_fix,
+;   mg34_tower): their barrel volumes say {component "gun"}, which linked to nothing, so rule A never fired. As
+;   cannon_mgun.ext. Was: no part gun
+{component "gun"
+	{RepairTime 10}
+}
 
 {extender "talk"
 	{talker "cannon"}

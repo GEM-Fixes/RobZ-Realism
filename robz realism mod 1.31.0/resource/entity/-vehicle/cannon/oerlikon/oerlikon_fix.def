@@ -14,6 +14,12 @@
 	{component "standl2_" {RepairTime 20}}	; volume standl2_1
 	{component "standr1_" {RepairTime 20}}	; volume standr1_1
 	{component "standr2_" {RepairTime 20}}	; volume standr2_1
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: a {component} line alone does not link a volume (the engine takes the part from the
+	;   volume own {component} or its first tag, eGameEntityVolume.cpp:167): each volume below names its part. Was: no link
+	{volume "standl1_1" {component "standl1_"}}
+	{volume "standl2_1" {component "standl2_"}}
+	{volume "standr1_1" {component "standr1_"}}
+	{volume "standr2_1" {component "standr2_"}}
 	{props "vehicle" "cannon" "cannon_small" "flak" "barrel1" "vision_cannon_low"}
 	{collider "cannon_small"}
 	

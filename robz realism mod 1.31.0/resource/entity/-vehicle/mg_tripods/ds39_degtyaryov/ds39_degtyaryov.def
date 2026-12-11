@@ -84,4 +84,9 @@
 	; 2026-12-03 owner: "get all the entities done": was ("vol_body_plate_no_obstacle_blast" name(body3) mm(1)), own 1 hidden by the body area (armor setting body above); same volume without the dead figure
 
 	{Texmod "bo4"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, M1): tripod / stand legs: own part trail, so a shell or small HE on a leg does nothing to the gun (rule C, no direct hit). Was: part body (carriage roll, direct hit) or no part
+	{component "trail" {RepairTime 20}}
+	{volume "body1" {component "trail"}}
+	{volume "body2" {component "trail"}}
+	{volume "body3" {component "trail"}}
 }

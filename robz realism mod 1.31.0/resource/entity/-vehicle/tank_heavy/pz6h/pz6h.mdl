@@ -901,6 +901,12 @@
 		0.0480182	-5.83006	10.6636
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner 2026-12-11: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": turret1.vol cut in place: the part of the turret that lies inside the mantlet box at gun 0 / -10 / 15 / 10 / -15 deg (box moved 1 mm inside) is now plate_mantlet.vol (bone turret, turret bone frame x 25.0851..25.4927, y -14.8693..16.5707, z -4.3831..-1.3403, volume 19.4997); the piece fills that part exactly (no pit, no gap); the new inner faces of turret1 against it read the bottom slot (reached only through the piece). Was: whole turret1, no plate volume
+{Volume "plate_mantlet"
+	{Polyhedron "plate_mantlet.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "turret1"
 	{Polyhedron "turret1.vol"}
 	{Bone "turret"}

@@ -11,6 +11,111 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Cannon fix: towed guns, MG stands and mortars destroyed by parts, small HE needs a direct hit (2026-12-11)
+
+Owner 2026-12-11: "Batch test that all cannons can be consistently and uniformally destroyed entirely and by
+component based on how the systems suggest"; "small caliber he do need a direct hit to be destroyed. They can be
+damaged otherwise"; "an ap kill is probably fair it the main gun is h it hard. Come up with a realistic answer".
+Backups: backups/cannonfix. Simulator only (armorsim cannontest and sims under E:/arsenal-tmp/wave28/CFIX); six
+reviews, review 6 PASS on all items. Not run in the game [T]. Details: notes/robz-cannon-fix.md sections 1-12.
+- Parts: every gun volume has a part. gun = barrel and cradle; body = carriage; shield; trail = legs, trails,
+  stands and outriggers (new part on pdr25, land_mattress, m8_howitzer, nebelwerfer42, MG tripods, flak lafets,
+  mortars). Scripts test component "gun", not volume "gun". 143 defs got part lines in the first pass, more
+  in reviews 2-3; MG barrels got cylinders, MG shields only where the real mount had one.
+- AP through the gun: one roll per shell. Half the gun calibre or more, or 75 mm and up: black 0.9; 37 mm and up:
+  black 0.5; 20-36 mm: red, a red gun pierced again black 0.5. Through the carriage: gun red 0.5 (0.3 under 37
+  mm), 75 mm and up then black 0.3. Shield, wheels, legs, trails: nothing to the gun (a shell that goes on into
+  the gun counts as a gun hit). Never an explosion from the shell itself.
+- A black gun ends the unit as a quiet wreck (crew thrown off, no blast; HE-loaded weapons keep their explosion).
+  Every path that sets the gun black (AT rifle rows, red-to-black, big hit, near miss, crush, launcher cook-off)
+  now calls robz_cf_black, so no unit stays alive with a black gun.
+- Small HE: near bursts of HE below the 105 class never blacken a gun (red at most); only a direct hit on gun or
+  carriage can. A hit on a shield, wheel, leg or trail is not a direct hit. 105 class: the first near burst is
+  held, later ones pass. 150 and 203 classes: near-miss ladder (first near miss red at most, a later one can set
+  the gun black and end the unit).
+- Bullets: rifle and MG rounds never take a gun to black. AT rifle rounds stop at red on real guns (classes g1 to
+  g4 and fixed); MG stands, mortars and light launchers (g0) stay killable by AT rifles.
+- Alerts (notes/robz-script-alerts.md, section cannonfix): robz_cf_held_no_gun, robz_cf_held_dh_late,
+  robz_cf_blast_unknown, robz_cf_no_class, robz_cf_gun_kill_failed, robz_cf_out_failed, robz_cf_black_live.
+- Files: cannon.inc, robz_redblack.inc, robz_rocket_launchers.inc, robz_nearmiss_cap.inc (gun rows of the
+  cannon block), robz_crash.inc, robz_gun_bighit_hits.inc, robz_gun_wear.inc (one line), tank.inc (203b4 /
+  280br5 inert burn_by_engine line), properties/cannon_mgun.ext and cannon_mgun_1.ext, about 150 gun defs, 6 MG
+  mdl, 3 tripod body inc; partly in commit 809495198, the rest not committed. Not touched: canister sub-mod (its
+  13 stale cannon def copies lose this fix while it is on), wrecks.
+- Owner questions open: N-681 (bullet cook-off of rocket launchers), N-682 (AT rifle on towed guns).
+
+## Mantlet is the turret front: 0.1 mm dummy plate behind mantlets, first lot and groups A to I (2026-12-11)
+
+Owner 2026-12-11: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the
+mantlet was the actual turret armor"; "Just make sure none of the 0.1 backing turret dummy plates are exposed to
+blasts or hits by themselves"; "any changed numbers still need to keep the earlier applied cast numbers"; "Use
+sourced values"; "You can use multiple polygons"; "Ignore black prince, copy crusader aa."; "brumbar at 250".
+Backups: backups/mantlet/<group> (first lot: backups/mantlet). Not run in the game [T]. Base game files were not
+copied (except the crusaderaa2 turret, owner order). Wrecks (_x, _xx) not edited.
+- The plate: volume plate_mantlet, 0.1 mm, component turret (body on casemates), tags "turret" "mantlet_plate",
+  {able {blast 0}} so the blast wave skips it; shells still hit it. It sits behind the mantlet where the mantlet
+  was the real turret front, so a pierce of the mantlet meets 0.1 and reaches the turret inside. Where the plate
+  would show at some gun pose, the turret or casemate .vol got a port (box or window cut, plate on the pit floor),
+  a plate_ring reading the real front figure, filler volumes fill_mantletN, or Box pieces on gun_rot inside the
+  mantlet (several volumes where one box does not fit). Review: 0 rays reach a 0.1 face first at every pose.
+- First lot (2026-12-11 morning, committed in 809495198): staghound_mk3, mk6, mk6_42, churchill_mk_ix,
+  churchill_mk_v_cs, mk4, mk4_42, crusaderi, crusaderics, crusaderii, crusaderaa2 (base turret copied, owner
+  order), pz3e (seal_mantlet 30, front 0.1, on gun_rot). Re-review: 12 of 12 pass.
+- Group A: chi-ha57, ke-nu, ha-go (full plate); lvt4, m8 (port); m24, m8grayhound, m5a1, m5a1_eng (Box pieces).
+- Group B: chi-ri, chi-ri_2 (full); is1, is1_guard, is122, is122_guard (port, new is1__port_turret.vol and
+  is122__port_turret.vol, plate_ring 94.7); brummbar (ball cut, plate 0.4 deep, mantlet 250 kept).
+- Group C: is2 x6, kv1 x3, kv1_40, kv1_41, kv8_41, kv1s x3, kv2, kv85 x2, m26_pershing x2, m26e4 x2,
+  sdkfz182b; su152 (plate on the body bone; the fins merged into su152__body3_port.vol as one closed shell,
+  fill_mantlet1..5 removed; review-mant-C.md "Final check 2": pass).
+- Group D: chi-ha47, chi-ha120, pz6h, pz6e, pz6e_ger2, pz6e_hungarian, pz6e_ace, veteran_tiger, p40 (fillers
+  60, fill_mantlet5 15), pzkpfw38t_b (fillers 25), pz6bh x5 (fillers 185), pzkpfw38t_aufk (Box plate).
+- Group E: chi-he, chi-nu, chi-to, chi-to_2, toldi1, toldi1_rocket, toldi2 (full); achilles x2, brummbar_early
+  (250 kept), cometa34 x2 (filler ring 102 in turret.vol) (port).
+- Group F: hetzer, hetzer_ss, flammpz38, jagdpanther x3, m36b1, m4a2_76w, m4a3e8.
+- Group G: mk2a, mk3, mk3_43; pz3f, pz3f_ger2, pz3_l, pz3j, pz3_m, pz3_m_ss, pz3_m_flamer, pz4f, pz4d, pz3,
+  pz3_ger2 (ring 30 or 50); pz3n, pz3n_42, pz3n_ss (port).
+- Group H: pz4e, pz4g x3, pz4h x3, pz4j x2, pz5d, pz5g_veteran, pz5g_ace, panther5g_hungarian, stug3g x3, stuh42
+  x2, su100 x2, stug3f_8 (with sills body2_sill_l / _r 10, was 30, no source [I]).
+- Group I: t34_3, t34_3_guard, ot_t34_3, t34_3_ger2, t34_2, t34_2_guard, t34_2_ger, t34_1, turan1, turan1_44,
+  turan2, turan2_vet, turan3, turan3_vet. welberwind: blast off added to its plate line.
+- Old 2026-12-06 plates (changes-mant-A.md "Blast off on old plates", "Old plates fix"): blast off added on
+  staghound, staghound_e1, m3grant; staghound and staghound_e1 plate rebuilt as 18 0.1 Box pieces on gun_rot,
+  wholly inside the mantlet 25 (the old box was hit first on 54050..276836 rays per pose); ostwind, ostwind_ger2
+  0.1 plate removed (hit first on about 100k..260k rays per pose; it had no earlier figure, so the 2026-11-16
+  state is back; the gun cradle "mantlet" 7 with tag mantlet_gun stays). Review "Old plates check": all 5 pass.
+- Restored (no plate; two or three tries failed, geometry back to the pre-build files; values kept): elefant x2,
+  t34_0, pz2l, m4sherman, m4a2, m4a1, m4a1_eng (rotor 44.3 tried), m4a3e8_fury, m4a3_105, m36, m36_vet,
+  jagdpanzer_iv_l48 x2, isu152 x2, isu122 x4, hetzer_ger2, stug3f, su122, sig33b, stug4g x2.
+- Not built, base game files would need copies (owner OK needed): ho-ni_3, centurion, pz6e_hun x2, sturmtiger,
+  jagdpanzer_iv x3, is3, pz5a, pz5g, pz5g_ger2, ot34_2.
+- Not built, no fit: jagdtiger x2 (no window fits), m10wolverine x3 and m4a3e2_jumbo x3 (in hole spans), ho-i
+  (reversed frame). Not touched: black prince. No plate needed (mantlet not the turret front, plan NONE): many
+  open-top, casemate and small turret units, full list in BALANCE 0zzzzzzzz6.
+- Values changed (nominal and cast per rule A1; "cast: nominal N x F" in the def comment):
+  staghound_mk3 mantlet 25 -> 50.8 rolled [I]; mk6, mk6_42 turret front 0.1 -> 50.8 rolled (mantlet 50.8 kept);
+  churchill_mk_ix mantlet 110 -> 152.4 (cast 152.4 x 1, capped); churchill_mk_v_cs mantlet 110 -> 82.7 (cast 89
+  x 0.9290); mk4, mk4_42 armor_mantlet 89 -> 82.7 (cast 89 x 0.9290); crusaderii mantlet 33.1 -> 42.4 (cast 49 x
+  0.8650); crusaderaa2 mantlet 44.1 -> 30 welded [I] (owner call open); pz3e mantlet 20 -> 30 rolled;
+  chi-ha57 mantlet 35 -> 25.0 rolled [I]; ke-nu mantlet 30 -> 25.0 rolled [I]; m18 gun shield 25.4 -> 15.6 (cast
+  19.05 x 0.8171); ba11 turret right slot 0.1 -> 13; chi-ri x2 mantlet and armor_mantlet 100 -> 75.0 rolled [I];
+  ho-ri, ho-ri_1 armor_mantlet 250 -> 125.0 rolled [I] (paper design); elefant x2 mantlet and gun_rot1 123.3 ->
+  105.9 (cast 110 x 0.9626); chi-ha47, chi-ha120 turret front 57 -> 33.0 rolled [I]; pz6h turret1 130 -> 100.0
+  rolled; jagdpanther x3 mantlet 120 -> 94.7 (cast 100 x 0.9466); pz4e armor_mantlet macro 50 -> 35.0 rolled;
+  su85, su85_guard armor_mantlet 45.2 -> 53.0 (cast 60 x 0.8826); turan1 x2 50 -> 10.0, turan2 x2 50 -> 25.0,
+  turan3 x2 50 -> 33.0 rolled; t34_0 12.2 -> 38.6 (cast 45 x 0.8586). Sources: BALANCE 0zzzzzzzz6.
+- Rule text: RULES.md section 3a (scratch E:\arsenal-tmp\wave28\P\RULES.md). Review and change files:
+  armour-sheets/review-2026-12-11/ (changes-mant.md, changes-mant-A.md to -I.md, review-mant*.md). Armour
+  sheets not drawn (owner paused drawing); list in notes/robz-mantlet-sheets-owed.md. Open items N-662 to N-680.
+
+## Japanese prices: Type 3 AT grenade now counted (2026-12-11)
+
+Fix of the 2026-12-11 re-price, which ran pricecalc without the game folder: the base-game Type 3 AT grenade
+counted 0, so Japanese breeds carrying it were 0.05 MP low each. Backups: backups/pricefix. Not run in the game [T].
+- soldiers.set, years_soldiers.set: 72 Japanese breed rows point at new or reused defines with the model MP / CP
+  (+0.05 MP per grenade, +0.01 to +0.02 CP); new level_629 to level_651 and <name>_m<k> defines.
+- jap/squads_42-43.set, jap/squads_44-45.set: 14 card costs +1 or +2 (at_rifles 47 -> 48, teishin_at_rifles
+  99 -> 100, elite and storm squads). Table: notes/robz-at-price-check-2026-12-11.md.
+
 ## Breech box is part of the gun (2026-12-11)
 
 Owner 2026-12-11: "breach box should be a gun component". Backups: backups/breech-gun. Not run in the game [T].

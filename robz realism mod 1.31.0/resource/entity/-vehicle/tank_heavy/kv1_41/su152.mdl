@@ -650,8 +650,9 @@
 		21.5203	-0.346722	6.15851
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": body3 now su152__body3_port.vol = body3_su.vol of this folder (kept for the x files) with a port cut behind the mantlet: a box window y -8.461..0.231 z 12..20.351 (body3 bone frame, 24.8 % of the mantlet face 15.868 x 18.479: the size box, centred on the gun axis and inset at least 10 % from the mantlet outline at the gun limits, with its bottom raised from z 10.229 to 12 so no grazing ray reaches the pit at 18 deg elevation; checked at traverse -6 / 0 / +6 x elevation -5 / 0 / 18 with the fins, which are inside this volume since the 2026-12-11 fin merge (was: with the fins below)), cut from x 52.5371 forward; new plate_mantlet su152__plate_mantlet.vol fills the floor (0.6 deep, x 52.5371..53.1371) and hangs on bone body (the mantlet elevates; the window is the part it covers at every elevation); no gap, no overlap. Was: body3 body3_su.vol, no plate_mantlet
 {Volume "body3"
-	{Polyhedron "body3_su.vol"}
+	{Polyhedron "su152__body3_port.vol"}
 	{Bone "body"}
 	{Matrix34
 		0.999733	4.37699e-005	-0.0231074
@@ -660,6 +661,12 @@
 		50.8547	1.76962	14.5312
 	}
 }
+{Volume "plate_mantlet"
+	{Polyhedron "su152__plate_mantlet.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": the fins are merged into body3 (su152__body3_port.vol, one closed shell of 352 triangles, 0 open edges), so fin and pit wall are one volume; the files su152__fill_mantlet1..5.vol are moved to the backups. Was: volumes fill_mantlet1..5 (su152__fill_mantlet1..5.vol, 0.15 thick slabs at y -6.9 / -5.45 / -4 / -2.55 / -1.1, bone body, Position 0)
 ; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b): new box body4 on bone body, the lower hull between the tracks (form c),
 ;   world x -3.30..2.98 m, y -0.92..0.92 m, z 0.40..1.12 m (hull mesh body_su.ply); thickness in su152.def; was: no volume
 {Volume "body4"

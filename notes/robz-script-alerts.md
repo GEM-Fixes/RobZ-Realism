@@ -497,6 +497,12 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | word; treated as g0                |
 | robz_crash_wreck_failed        | robz_crash.inc, robz_crash_wreck          | the quiet wreck ran but the entity |
 |                                |                                           | is not tagged destroyed            |
+|                                |                                           | (on a gun: its destroy_energy_     |
+|                                |                                           | overload was held by the small HE  |
+|                                |                                           | window of cannon.inc; since cannon |
+|                                |                                           | review 3 a black gun passes, tag   |
+|                                |                                           | cf_out; the crew is thrown, the    |
+|                                |                                           | gun stays a live empty shell)      |
 | robz_open_inside_no_host      | grenade.inc, robz_open_inside_nohost      | armed grenade in the hole of a     |
 |                                |                                           | vehicle without the prop opened    |
 | robz_open_inside_tag_stuck    | safety_open_inside.inc,                   | grenade mark still set after 15 s  |
@@ -1382,3 +1388,61 @@ rolls that named it now act on the gun. Nothing has run in the game [T]; none of
 
 Cost: the two pierce alerts run only after a breech roll passed (rare), never per hit; the fire alert is free.
 No flag name added (the flag gun_breech_destroyed is no longer set).
+
+## Cannon gun kill and small HE hold, cannonfix (main mod, set/interaction_entity/cannon.inc, 2026-12-11)
+
+Owner 2026-12-11: "small caliber he do need a direct hit to be destroyed" and "an ap kill is probably fair it the
+main gun is h it hard. Come up with a realistic answer". Notes: notes/robz-cannon-fix.md. Nothing has run in the
+game [T]; since review 4 no alert of this table is expected in a match.
+
+| alert                       | where                                      | means                                    |
+|-----------------------------|--------------------------------------------|------------------------------------------|
+| robz_cf_near_burst_held     | REMOVED 2026-12-11 (review 4, low)         | it fired on every designed hold (633 sim |
+|                             | (cannon.inc define robz_cf_held keeps the  | rows, all expected), so it hid nothing   |
+|                             | tag cf_held for 1.5 s as the trace)        | and buried real alerts. The hold itself  |
+|                             |                                            | is unchanged (gun red at most)           |
+| robz_cf_held_dh_late        | cannon.inc define robz_cf_held (one 0.1 s  | a gun death was held as a small HE near  |
+|                             | timer per window with a hold; review 5 L1) | burst, but the direct-hit mark cf_dh was |
+|                             |                                            | set within 0.1 s after: a direct hit may |
+|                             |                                            | have been held (event order). Should not |
+|                             |                                            | fire                                     |
+| robz_cf_held_no_gun         | cannon.inc define robz_cf_held (last else, | the held near burst found no part gun    |
+|                             | free)                                      | to step red. Rare since 2026-12-11: MG   |
+|                             |                                            | stands now have part gun (review F2,     |
+|                             |                                            | review 2 H2 for cannon_mgun_1.ext)       |
+| robz_cf_blast_unknown       | cannon.inc define robz_cf_sn_mark (last    | a blast over 0.0002 on a gun carried no  |
+|                             | else, free)                                | known round tag; gated as small. Since   |
+|                             |                                            | review 2: waits 0.1 s, quiet after a     |
+|                             |                                            | pierce (the burst of an AP shell)        |
+| robz_cf_no_class            | cannon.inc define robz_cf_gun_hit (free)   | a shell pierced a gun with no rgs_ class |
+|                             |                                            | tag; tier 3 / break 0.3 used             |
+| robz_cf_gun_no_part         | REMOVED 2026-12-11 (review W2)             | it could not fire: component gun is true |
+|                             |                                            | only when the part exists, and work /    |
+|                             |                                            | broken / destroyed cover every state     |
+| robz_cf_gun_kill_failed     | cannon.inc define robz_cf_gun_kill (one    | the gun was set black but does not read  |
+|                             | part test per kill)                        | black after it                           |
+| robz_cf_out_failed          | cannon.inc define robz_cf_out (one 1 s     | a black gun sent to its quiet wreck is   |
+|                             | timer per kill)                            | neither destroyed nor exploded 1 s later |
+|                             |                                            | (an H near-miss hold also shows here).   |
+|                             |                                            | Since review 3: a held quiet wreck (tag  |
+|                             |                                            | nx_out, not destroyed) counts as failed; |
+|                             |                                            | before, its able exploded passed         |
+| robz_cf_black_live          | cannon.inc define robz_cf_black_watch      | the gun part is black but the unit is    |
+|                             | (one 3 s timer per pierce / blast, at most | not destroyed 3 s after the hit (after   |
+|                             | one running; tag cf_bl_w)                  | the out window). Review 3, F2. Should    |
+|                             |                                            | not fire: every black gun is sent to     |
+|                             |                                            | robz_cf_out by robz_cf_black. Quiet      |
+|                             |                                            | while a launcher cook-off runs (review 4 |
+|                             |                                            | G4: tag rl_ckw, 8 s from the cook-off    |
+|                             |                                            | start; was rl_cooked, never removed) and |
+|                             |                                            | when the unit was already sent (cf_out:  |
+|                             |                                            | robz_cf_out_failed owns that case)       |
+
+robz_cf_black callers since review 4 (no new alert; a failed end shows as robz_cf_out_failed): robz_cf_nm_gun
+(cannon.inc, the gun roll of a 150 / 203 class near miss, called from robz_nm_roll_gun of robz_nearmiss_cap.inc;
+black only on a later near miss) and robz_crash_hit (robz_crash.inc, a struck gun part set black by a crush; tanks
+and cars have no handler, a silent no-op there).
+
+Cost: all rare paths (a kill, a hold or a last else), except robz_cf_black_watch (review 3): one 0.1 s and at most
+one 3 s timer per pierce or blast on a gun. Flag names added in review 3: cf_out (all branches), cf_bl_w, event
+robz_cf_black (gun units only). Review 4: rl_ckw (8 s, robz_rocket_launchers.inc robz_rl_cook_try).

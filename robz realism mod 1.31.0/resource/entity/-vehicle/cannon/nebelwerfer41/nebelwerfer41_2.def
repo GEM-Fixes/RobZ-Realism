@@ -73,8 +73,8 @@
 	{mass 770}
 	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
 	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
-	{volume "sup1" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): support leg sup1 7, the old carriage figure; was 0 (no area, no own figure)
-	{volume "sup2" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): support leg sup2 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "sup1" {component "sup"} {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): support leg sup1 7, the old carriage figure; was 0 (no area, no own figure)	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: component added (volume to part link). Was: no component
+	{volume "sup2" {component "sup"} {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): support leg sup2 7, the old carriage figure; was 0 (no area, no own figure)	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: component added (volume to part link). Was: no component
 	{Extension "Nebelwerfer41.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w3.ebm") sx(0.304) sy(0.3524) ox(-17.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.37 x 2.81 m [I] from the model, box 4.44 x 3.83 m, class l2w3, centre -0.88 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 

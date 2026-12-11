@@ -1,11 +1,15 @@
 {entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part trail and part shield for the volumes named below. Was: no such part
+	{component "trail" {RepairTime 20}}
+	{component "shield" {RepairTime 20}}
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l1w1.ebm") sx(0.173) sy(0.2325) ox(-11.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 1.97 x 1.28 m [I] from the model, box 2.93 x 2.18 m, class l1w1, centre -0.57 m fore; was (include "/properties/selection/vehicle.inc" scale(0.9))
 	{props "vehicle" "cannon" "wheeled" "vision_cannon_medium" "muzzle_minimum" "medium_weapons"}
 	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): 8.8 cm Raketenwerfer 43, 143 kg [H1], rules in robz_crash.inc
 
 	("armor_medium")
-	{armor {setting "gun" {thickness 20}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 20 [M] 88mm-raketenwerfer43.def:17 barrel, was 7
+	{armor {setting "gun" {thickness 5}}}	; 2026-12-11 second wave, owner: "Fix all of these as suggested." launcher tube 5 [I] = mean wall 7.7 x 0.7 (owner 119.1): 88 mm bore, tube about 1.6 m and about 30 kg of the 143 kg weapon [I], steel 7.85 t/m3 gives an outer radius 51.7 mm, wall 7.7 mm; the 20 came from another mod (MACE 88mm-raketenwerfer43.def:17). Was: {armor {setting "gun" {thickness 20}}}
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 20 [M] 88mm-raketenwerfer43.def:17 barrel, was 7
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [M] 88mm-raketenwerfer43.def:22-23 wheel (last wheel line wins), was 14
 
 	("crew_wheeled_gun")
@@ -74,7 +78,8 @@
 	{Volume "body"
 	}
 	{Volume "body2"
-		{tags "body"} {component "body"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): carriage box on the body bone (205 own vertices), now body like body; was no tag, no component
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0296, volume body2 is the trail cross block: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: {component "body"}
+		{tags "body"} {component "trail"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): carriage box on the body bone (205 own vertices), now body like body; was no tag, no component
 	}
 	{Volume "gun"
 	}
@@ -88,6 +93,11 @@
 	}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:panzershreck)
 	{tag "robz_nxt_22 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 5.3 kg (count 54.8, other 0), explodes over 2 kg = count 20.69 (bucket 22), 10.35 counts per kg (bucket 10); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0296, volume body is the trail: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "body" {component "trail"}}
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0295, volume turret is the shield plate: part shield (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "turret" {component "shield"}}
 }
 
 

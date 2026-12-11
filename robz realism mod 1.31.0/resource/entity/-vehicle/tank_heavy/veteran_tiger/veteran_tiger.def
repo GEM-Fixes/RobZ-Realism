@@ -126,6 +126,8 @@
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm turret piece inside the mantlet (pz6e.mdl plate_mantlet.vol, bone turret): blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285); targeted ray check (FASTER.md: 154 points on every piece face, 734 directions: front hemisphere 5 deg steps, above, below, sides; gun at 0 / -10 / 15 / 10 / -15 deg): 0 of 565180 rays reach it first; it lies inside the mantlet at every checked pose. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	; 2026-11-29 (owner: "split them", armour split): turret_drive, the internal 0.5 m box of "new_components", falls
 	;   in the turret area ("turret*") and has no own thickness, so with the turret macro sides at 0 it would read 0;
 	;   it keeps today's values here (owner question: 0 like the other internal modules?); was the macro 102 / 82 / 82 / 25

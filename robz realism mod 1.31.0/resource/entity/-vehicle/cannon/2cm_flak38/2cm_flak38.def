@@ -3,6 +3,21 @@
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
 	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
 	{component "shield" {RepairTime 20}}	; volume shield10, shield11, shield12, shield13, shield1, shield2, shield3, shield4, shield5, shield6, shield7, shield8, shield9
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: a {component} line alone does not link a volume (the engine takes the part from the
+	;   volume own {component} or its first tag, eGameEntityVolume.cpp:167): each volume below names its part. Was: no link
+	{volume "shield10" {component "shield"}}
+	{volume "shield11" {component "shield"}}
+	{volume "shield12" {component "shield"}}
+	{volume "shield13" {component "shield"}}
+	{volume "shield1" {component "shield"}}
+	{volume "shield2" {component "shield"}}
+	{volume "shield3" {component "shield"}}
+	{volume "shield4" {component "shield"}}
+	{volume "shield5" {component "shield"}}
+	{volume "shield6" {component "shield"}}
+	{volume "shield7" {component "shield"}}
+	{volume "shield8" {component "shield"}}
+	{volume "shield9" {component "shield"}}
 	{props "vehicle" "cannon" "cannon_small" "flak" "barrel1" "wheeled" "vision_cannon_low" "muzzle_zenite" "medium_weapons"}
 	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 2 cm Flak 38, 405 kg [H1], rules in robz_crash.inc
 	{placer	{place "gunner" {UseVision 0}}}
@@ -105,4 +120,12 @@
 		("loco_medium")
 	}
 ;	{Texmod "camo"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, M1): flak platform (lafet) volumes: part body, so a shell through the mount rolls the carriage rule B and small HE on it is a direct hit. Was: no part
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, F3): drawbar and arms lafet1 lafet2 lafet3: part trail (rule C, no direct hit, nothing to the gun); trailer beds and sides stay body. Was: part body
+	{component "trail" {RepairTime 20}}
+	{volume "lafet1" {component "trail"}}
+	{volume "lafet2" {component "trail"}}
+	{volume "lafet3" {component "trail"}}
+	{volume "lafet4" {component "body"}}
+	{volume "lafet5" {component "body"}}
 }

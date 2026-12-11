@@ -855,8 +855,9 @@
 	{Bone "turret"}
 	{Position -6.37674	-0.265884	0.440454}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": turret2 now kv1_40__turret2_port.vol = turret2_41.vol of this folder (kept for the x files) with a port cut behind the mantlet: a box window y -0.505..0.815 z 6.799..8.277 (turret2 bone frame, 3.9 % of the mantlet face 6.702 x 7.5, centred on the gun axis, inset at least 10 % from the mantlet outline at the gun limits), cut from x 20.2118 forward; new plate_mantlet kv1_40__plate_mantlet.vol fills the floor (0.6 deep, x 20.2118..20.8118) and hangs on bone gun_rot, the bone of the mantlet, so it elevates with it; no gap, no overlap. Was: turret2 turret2_41.vol, no plate_mantlet
 {Volume "turret2"
-	{Polyhedron "turret2_41.vol"}
+	{Polyhedron "kv1_40__turret2_port.vol"}
 	{Bone "turret"}
 	{Matrix34
 		0.962109	0	0.272665
@@ -864,6 +865,11 @@
 		-0.272665	0	0.962109
 		20.1555	-0.369129	4.53761
 	}
+}
+{Volume "plate_mantlet"
+	{Polyhedron "kv1_40__plate_mantlet.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
 }
 ; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 7.33 x 3.37 x 1.61 m
 {Volume "ram"

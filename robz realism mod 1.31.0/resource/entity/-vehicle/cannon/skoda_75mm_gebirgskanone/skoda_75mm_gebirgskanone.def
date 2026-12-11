@@ -1,5 +1,7 @@
 {entity
 	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part shield for the volumes named below. Was: no such part
+	{component "shield" {RepairTime 20}}
 	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_medium" "round_sandbag2" "muzzle_medium" "gun_mode_change" "medium_weapons"}
 	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): Skoda 75 mm Model 15, 613 kg [H1], rules in robz_crash.inc
 
@@ -83,7 +85,8 @@
 		}
 	}
 	{mass 800}
-	{volume "body1" {tags "body"} {component "body"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage 1.1 x 1.63 x 1.47 m, the largest hit box, now body; was no tag, no component
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0301, volume body1 is the sloped shield (x 0.17 to 1.27 m, 1.6 m wide, to 1.66 m high): part shield (rule C, nothing to the gun), name kept (scripts test it). Was: {component "body"}
+	{volume "body1" {tags "body"} {component "shield"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage 1.1 x 1.63 x 1.47 m, the largest hit box, now body; was no tag, no component
 	{Extension "skoda_75mm_gebirgskanone.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2048) sy(0.3175) ox(-4.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.96 x 1.65 m [I] from the model, box 4.00 x 2.58 m, class l2w2, centre -0.22 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{bone "basis"

@@ -12,6 +12,80 @@ Owner words this batch carries out:
 Nothing was run in the game. All checks below are tool checks (ray tracing on the model volumes, armorview,
 defcheck). Every in-game effect is [T].
 
+## Order 4 (review-mant.md failed 8 of 12): what changed, 2026-12-11
+
+The review found the 0.1 plate (pz3e: the seal 0.1 face) bared at gun elevation on the 7 gun_rot units, and a
+zero-area triangle 32 in staghound / mk6. Fixes, all built from the first-change backups:
+
+| unit                      | fix chosen                                         | result per pose            |
+|---------------------------|----------------------------------------------------|----------------------------|
+| churchill_mk_ix, _v_cs,   | option B: cut only the part the mantlet covers at  | 0 plate-first, 0 pit open, |
+| mk4, mk4_42               | every elevation; window trimmed 112.5 mm top and   | 0 gap worse               |
+|                           | bottom (try 2; try 1 = 62.5 mm top left 22 gap     |                            |
+|                           | rays onto the gun at +15); plate box trimmed with  |                            |
+|                           | it, stays on bone turret                           |                            |
+| crusaderi, ics, ii        | option B: window trimmed 100 mm top, 50 mm bottom, | 0 / 0 / 0                  |
+|                           | 25 mm sides; new plate_mantlet.vol pit floor       |                            |
+| pz3e                      | seal_mantlet moved onto bone gun_rot (0.1 front    | 0 plate-first, 0 seal 0.1  |
+|                           | face 0.05 units inside the mantled, 30 elsewhere,  | face first, 0 pit open     |
+|                           | reaches 1.5 units behind the turret front)         |                            |
+| staghound_mk3, mk6, _42   | turret vol: zero-area tri 32 dropped (89 tris)     | 0 / 0 / 0                  |
+| crusaderaa2               | none (passed); stays 30                            | 0 / 0 / 0                  |
+| mk4, mk4_42 values        | armor_mantlet 89 -> 82.7 (cast: nominal 89 mm x    | -                          |
+|                           | 0.9290 = 82.7, same as churchill_mk_v_cs)          |                            |
+
+Why option B and not the plate on gun_rot: a plate riding gun_rot leaves the pit back wall reachable at
+elevation, and that wall would then have to read front (double armour). The gun_rot plate trial kept 508 / 3735
+(churchill) and 3334 (crusader) plate-first rays. With option B the plate stays static on bone turret, the pit
+side walls read front, the back wall reads a real slot and is reachable only through the plate.
+
+Values: staghound_mk3 / mk6 / mk6_42 50.8 confirmed (rolled, nominal). crusaderaa2 30 kept (welded [I]). mk4 /
+mk4_42 82.7 is the rule A1 cast figure of nominal 89 (the mod figure for this cast turret; A1 on 88.9 = 82.6).
+
+### Ray check after order 4 (reviewer review.js, copy rev2 for mid poses)
+
+Per pose: plate rays traced (directions x plate targets), plate-first = rays meeting a 0.1 face first, pit open
+= rays entering the turret through the cut without meeting mantlet, plate or a real plate, gap worse = pit rays
+thinner than the old turret (analyze.js; gun_rot units only). All 0 at every pose listed.
+
+| unit              | rays per pose | poses (deg): min, max, 0, 3 mids        | plate-first | pit open | worse |
+|-------------------|---------------|-----------------------------------------|-------------|----------|-------|
+| staghound_mk3     | 1753210       | -6, 15, 0, -0.75, 4.5, 9.75             | 0           | 0        | -     |
+| mk6, mk6_42       | 1753210       | -10, 10, 0, -5, 0, 5                    | 0           | 0        | -     |
+| churchill_mk_ix   | 1650080       | -10, 15, 0, -3.75, 2.5, 8.75            | 0           | 0        | 0     |
+| churchill_mk_v_cs | 1650080       | -10, 15, 0, -3.75, 2.5, 8.75            | 0           | 0        | 0     |
+| mk4, mk4_42       | 1650080       | -10, 15, 0, -3.75, 2.5, 8.75            | 0           | 0        | 0     |
+| crusaderi, ii     | 1660393       | -10, 10, 0, -5, 0, 5                    | 0           | 0        | 0     |
+| crusaderics       | 1660393       | -5, 16, 0, 0.25, 5.5, 10.75             | 0           | 0        | 0     |
+| crusaderaa2       | 1701645       | -15, 65, 0, 5, 25, 45                   | 0           | 0        | -     |
+| pz3e              | 1650080       | -8, 22, 0, -0.5, 7, 14.5                | 0           | 0        | 0     |
+
+- pz3e: seal 0.1 face first = 0 at all 6 poses. Rays meeting the seal (30 faces) before mantled or turret:
+  73803 / 101574 / 57497 at 0 / -8 / 22, 75619 / 58356 / 49217 at the mids; they read 30 and are accepted.
+- The reviewer check covers the full sphere, so it is a superset of the owner speed order (front hemisphere,
+  gun at 0 / min / max): rear and side-rear directions were traced too, but the owner order only asks for the
+  front, and rear results are not claimed as reviewed.
+- Accepted as is (lesson 7): plate cells outside the mantlet silhouette = 0 at every pose; pit back walls read
+  a real slot (top on churchill_mk_ix and crusaders, bottom on the others) and no ray reaches them except
+  through the plate.
+- Hatch / hole check (lesson 2): only crusaderaa2 has holes near the plate (hole_ot_tur, hole_ot_ring); the
+  checker applies TraceHoles there and finds 0 plate-first. No hole_man or hatch box overlaps a turret front
+  on the other units.
+- Two-try rule (lesson 8): no unit still exposed after try 2; nothing restored.
+
+### Text checks after order 4
+
+- Sheets not drawn (owner 2026-12-11): no armorview, no avdiff for order 4. Defs owed a sheet:
+  E:\arsenal-tmp\wave28\MANTB\sheets-owed.txt.
+- Blast off: every plate_mantlet and the pz3e seal_mantlet block read `{able {blast 0}}` (def text check).
+- defcheck on the mod after order 4: the same 2 old flashlight LAMP_GLASS_BONE_MISSING findings, none in these
+  files.
+- Def vs mdl volumes (scr/volcheck.js, now vs the first-change backups): the only change is plate_mantlet (and
+  pz3e seal_mantlet) added on both sides, and mk6 / crusaderaa2 turret.vol now the mod copies. Mismatches that
+  were already there are unchanged: gun_breech (and crusaderaa2 gun) named in the def but not in the hull mdl,
+  mk4 turret_ring def-only, mdl-only shields / tracks / ram / inventory / crew, and Polyhedron files not loose
+  in the mod or the game folder (mk6, churchill, crusaderaa2; read from paks [I]). Notes only, not changed.
+
 ## How it is built (all units)
 
 - Turret .vol: a pit is cut through the turret front under the mantlet. Prism C = {x >= x0, (y,z) in window Q},
@@ -67,7 +141,8 @@ still takes blast as before. Def side only; no shared file needed. Not modelled 
 | crusaderii        | mantlet          | 33.1  | 49      | yes, x0.8650    | 42.4    | LOOKUP 4,5,6                 |
 | crusaderaa2       | mantlet (area)   | 44.1  | 30      | no [I] welded   | 30      | LOOKUP 8,9                   |
 | pz3e              | mantled          | 20    | 30      | no [I] rolled   | 30      | LOOKUP 11-14                 |
-| mk4, crusaderi/ics| mantlet          | kept  | -       | -               | 89/33.1 | unchanged by order           |
+| mk4, mk4_42       | mantlet          | 89    | 89      | yes, x0.9290    | 82.7    | order 4 (as churchill_mk_v_cs)|
+| crusaderi/ics     | mantlet          | kept  | -       | -               | 33.1    | unchanged by order           |
 | every plate       | plate_mantlet    | -     | -       | -               | 0.1     | owner rule                   |
 
 - churchill_mk_v_cs: 82.7 = the mod own cast figure for this plate (19 uses of "nominal 89 mm x 0.9290 = 82.7",
@@ -87,6 +162,8 @@ still takes blast as before. Def side only; no shared file needed. Not modelled 
 - Files: turret_75.vol (replaced), plate_mantlet.vol (new), staghound_mk3.mdl:432-437, staghound_mk3.def:37
   (note), :39-45 (values), :48-49 (plate).
 - Sliver: smallest turret triangle height 0.0012 units (thin but valid; owner point).
+- Order 4: zero-area triangle 32 dropped from turret_75.vol and crusader_mk6__turret.vol (90 -> 89 tris, same
+  file for both, md5 9ba23b68); smallest triangle height now 0.0123 units.
 
 ### mk6, mk6_42 (crusader_mk6.mdl)
 
@@ -105,6 +182,11 @@ still takes blast as before. Def side only; no shared file needed. Not modelled 
   their own copies in x/); churchill_mk_ix.def:14-17, churchill_mk_v_cs.def:9-12 (blast off + mantlet area),
   mk4.def:90-91, mk4_42.def:90-91 (blast off).
 - churchill_mk_v_cs__turret.vol and mkiv__turret.vol come out byte-identical (same source turret).
+- Order 4 (lot 1 numbers above are superseded): window trimmed 112.5 mm top and bottom so the mantlet covers it
+  at -10..15: y -5.0633..6.1464, z -7.2261..0.8594, x >= 20.2267. Plate box in each mdl now
+  {Box 0.6 11.2097 8.0855} at 20.5267 0.5415 -3.1834 (bone turret, dated note in the mdl). Turret
+  22713.86 -> 22476.03 u3, 64 tris. mk4 / mk4_42 armor_mantlet 89 -> 82.7 (cast). Def notes added above the
+  plate line.
 
 ### crusaderi, crusaderics, crusaderii (shared crusaderi/turret.vol)
 
@@ -113,7 +195,9 @@ still takes blast as before. Def side only; no shared file needed. Not modelled 
 - crusaderii mantlet 33.1 -> 42.4 (crusaderii.def:75 note, :77-83 values); crusaderi / ics values kept.
 - Files: turret.vol (replaced), plate_mantlet.vol (new), crusaderi.mdl:788-793, crusaderics.mdl:788-793,
   crusaderii.mdl:690-695, crusaderi.def:85-86, crusaderics.def:85-86, crusaderii.def:86-87.
-- Note: the mantlet is on gun_rot; elevation moves it over the pit edges [T].
+- Order 4 (lot 1 numbers above are superseded): turret.vol re-cut from the original with the window trimmed
+  100 mm top, 50 mm bottom, 25 mm sides: y -4.16..4.06, z -0.70..2.99. New plate_mantlet.vol x 15.73..16.33,
+  16.72 u3. Turret 10652.42 -> 10617.35 u3, 76 tris. Dated notes in the 3 mdl files and the 3 defs.
 
 ### crusaderaa2
 
@@ -132,6 +216,9 @@ still takes blast as before. Def side only; no shared file needed. Not modelled 
   units) between the mantled rear face and the sloped turret front, so no ray reaches the pit past the mantled.
   Def: `{thickness 30 {front 0.1}} {able {blast 0}}`, tag turret; sides read 30 (turret front), the front face
   (on the mantled rear face) 0.1. [I] new volume.
+- Order 4 (supersedes the seal bullet above): seal_mantlet rebuilt on bone gun_rot (pz3e.mdl, dated note): a
+  prism (12 tris) whose 0.1 front face sits 0.05 units inside the mantled, other faces 30, reaching 1.5 units
+  behind the turret front, so it covers the window opening at -8..22. Def unchanged except a note line.
 - New pz3e__turret.vol from the mod pz3f/turret.vol (shared with pz3f, so pz3f untouched). pz3e.mdl:724-743.
 
 ## Checks
@@ -149,14 +236,15 @@ still takes blast as before. Def side only; no shared file needed. Not modelled 
 - x/staghound_mk3_xx, x/churchill_mk_vii_xx (churchill_mk_v_cs_xx), x/mk4_xx keep their own turret vols; they have
   no mantlet plate and keep the full turret front. If wrecks should match, cut their own copies the same way.
 - Crusader, crusaderaa2, mk6, pz3e wrecks: not checked for a mantlet window.
+- Order 4 did not touch any wreck; the same list stands (x follow-up).
 
 ## Owner points
 
 1. Back wall of each pit reads a real turret slot (bottom or top), since the engine charges one entry per volume.
-2. staghound_mk3 / mk6 turret: one sliver triangle 0.0012 units high.
-3. Mantlets on gun_rot (churchill, crusaders, pz3e mantled) move with elevation; at full elevation a ray may meet
-   the pit rim [T].
-4. pz3e seal_mantlet is a new volume with a 0.1 front face that lies on the mantled rear face [I].
+2. staghound_mk3 / mk6 turret: the zero-area triangle is gone (order 4); smallest triangle now 0.0123 units.
+3. Mantlets on gun_rot (churchill, crusaders, pz3e mantled): order 4 trimmed the cuts so the mantlet covers the
+   pit at every elevation (0 plate-first, 0 pit open at min / max / 0 / 3 mids). In game [T].
+4. pz3e seal_mantlet rides gun_rot; its 0.1 front face sits inside the mantled [I].
 5. crusaderaa2 plate in a 6.5 deg pitched frame [I].
 6. churchill_mk_v_cs 82.7 kept over the rule figure 82.6 (order 3).
 7. mk6 crusader_mk6__turret.vol is derived from a base-game file (copy not separately approved).

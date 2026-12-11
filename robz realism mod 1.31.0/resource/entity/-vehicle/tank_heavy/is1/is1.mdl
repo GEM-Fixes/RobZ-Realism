@@ -695,6 +695,18 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": new plate_mantlet is1__port_plate.vol on the turret bone (the IS-1 mantlet bone), box 0.4 x 6.634 x 4.539 units at x 26.6543..27.0543 in the window y -3.276..3.358 z 4.593..9.132 (turret bone frame), front face inside the mantlet. Was: no volume
+{Volume "plate_mantlet"
+	{Polyhedron "is1__port_plate.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": new plate_ring is1__port_ring.vol on the turret bone, a ring 1 unit wide round plate_mantlet (y -4.276..4.358 z 3.593..10.132), same depth; reads the turret front figure on every face. Was: no volume
+{Volume "plate_ring"
+	{Polyhedron "is1__port_ring.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "ram"
 	{Polyhedron "ram.vol"}
 	{Bone "basis"}
@@ -725,8 +737,9 @@
 		-7.24167	2.925817	5.5
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": turret now is1__port_turret.vol = turret.vol with a pit cut under the mantlet from x 26.7043 forward in the window y -3.276..3.358 z 4.593..9.132 (turret bone frame); pit walls read the turret front figure; turret.vol itself (also used by is122.mdl) is unchanged. Was: turret.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "is1__port_turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }

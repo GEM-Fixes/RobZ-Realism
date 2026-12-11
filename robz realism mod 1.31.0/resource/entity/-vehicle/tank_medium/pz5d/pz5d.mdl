@@ -739,6 +739,18 @@
 		3.09481	0.0809441	0.393509
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new plate_mantlet pz5d__port_plate.vol on the elevating bone gun_rot (moves with the mantlet), box 5.7763 x 20.1891 x 8.4067 units; at elevation 0 it spans x 17.969..23.7453 y -10.1144..10.0747 z 1.3311..9.7378 in the turret frame, front face inside the mantlet; was no volume
+{Volume "plate_mantlet"
+	{Polyhedron "pz5d__port_plate.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new plate_ring pz5d__port_ring.vol on gun_rot, a ring 1 unit wide round plate_mantlet (y -11.1144..11.0747 z 0.3311..10.7378), same depth: fills the pit mouth round the plate at every gun elevation; reads the turret front figure on every face (def); was no volume
+{Volume "plate_ring"
+	{Polyhedron "pz5d__port_ring.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
 {Volume "shieldl1"
 	{Polyhedron "shieldl1.vol"}
 	{Bone "shieldl1"}
@@ -879,8 +891,9 @@
 		-55.9659	-10.8996	-4.38037
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": turret1 now pz5d__port_turret1.vol = turret1.vol with a pit cut under the mantlet (turret bone frame x 19.2778 and up, window y -10.1144..10.0747 z 1.3311..9.7378); pit walls read the front figure, the pit floor sits behind plate_mantlet at every gun elevation. Was: turret1.vol
 {Volume "turret1"
-	{Polyhedron "turret1.vol"}
+	{Polyhedron "pz5d__port_turret1.vol"}
 	{Bone "turret"}
 	{Matrix34
 		-0.998437	0.0449877	0.0331584
@@ -889,8 +902,9 @@
 		3.41652	17.863	6.92417
 	}
 }
+; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": turret2 now pz5d__port_turret2.vol = turret2.vol with a tunnel cut through it in the same window (walls read the front figure), so the pit in turret1 opens to the mantlet. Was: turret2.vol
 {Volume "turret2"
-	{Polyhedron "turret2.vol"}
+	{Polyhedron "pz5d__port_turret2.vol"}
 	{Bone "turret"}
 	{Position 23.2774	0.0384271	-0.72657}
 }

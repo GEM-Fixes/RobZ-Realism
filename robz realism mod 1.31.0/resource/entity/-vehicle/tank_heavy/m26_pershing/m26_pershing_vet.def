@@ -144,6 +144,8 @@
 	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm plate_mantlet in the gun port behind the mantlet (m26_pershing/m26__plate_mantlet.vol, bone gun_rot, the bone of the mantlet, so it elevates with it, 30 % of the mantlet face, turret1 kept at its value round it): only the opening reads 0.1, the mantlet in front of it is the armour there; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast on its own); pit walls read the turret1 front figure, the back wall behind the plate its rear slot (reached only through the mantlet); reviewer ray check (10313 directions, about 2 deg apart, 160 points on the plate, gun elevation 0, -10, 15, -3.75, 2.5, 8.75): 0 of 9900480 rays reach the plate first, 0 open pit rays of 1136200. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	("shield" args 10)
 	("us_5x_sight")
 

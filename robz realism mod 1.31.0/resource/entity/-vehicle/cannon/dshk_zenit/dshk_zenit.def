@@ -56,6 +56,7 @@
 	;   component and tags gun (cannon.inc gun rows match the name gun), thickness 11 = the DShK barrel figure of dshk_stank. Was: no barrel volume
 	{Volume "gun" {Cylinder 0.8 26} {Bone "gun"} {Matrix34 0 1 0 0 0 1 1 0 0 22.8018 -0.0119 -0.0771}}
 	{volume "gun" {tags "gun"} {component "gun"} {thickness 11}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-11 second wave, owner: "6 add them" (A6: MG barrel 6 mm unless the def has a figure): area gun 0 so the own barrel figure 11 of the gun volume reads; the armor_cannon area gun (7, the class turret figure, a placeholder) replaced it (an area value not 0 wins over the own slot, eGameEntityArmor.cpp:135-137; sheet json CFIX avjson read gun 7 area gun). Same form as 155mm_mle1917.def:11. Was: barrel read 7 (area gun)
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2516) sy(0.2571) ox(2.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.26 x 2.19 m [I] from the model, box 3.24 x 3.17 m, class l2w2, centre 0.11 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{bone "basis"
 	}
@@ -84,4 +85,9 @@
 	}
 	{Volume "stan3"
 	}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, M1): tripod / stand legs: own part trail, so a shell or small HE on a leg does nothing to the gun (rule C, no direct hit). Was: part body (carriage roll, direct hit) or no part
+	{component "trail" {RepairTime 20}}
+	{volume "stan1" {component "trail"}}
+	{volume "stan2" {component "trail"}}
+	{volume "stan3" {component "trail"}}
 }

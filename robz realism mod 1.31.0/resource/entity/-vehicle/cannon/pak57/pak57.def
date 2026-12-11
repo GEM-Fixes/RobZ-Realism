@@ -12,6 +12,7 @@
 
 	; --- end Godny hitbox armor ---
 	("armor_medium")
+	{armor {setting "shield" {thickness 4}}}	; 2026-12-11 second wave, owner: "Fix all of these as suggested." shield kept at the class figure 4 [I]: the model is not identified, no source found (BALANCE: unchanged for want of a reference). Was: 4 from armor_medium (no own line)
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 7/7/7/7
 	{volume "gun" {thickness 18}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 18 = 57mm_type2 mean wall 26.0 (how scale, measured) x 0.7 [E], was 7/7/7/7/7/7
 	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot kept at 7/7/7/7/7/7 (reading unchanged)
