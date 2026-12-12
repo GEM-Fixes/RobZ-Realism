@@ -10689,6 +10689,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   tanks 240 to 250. Any new {on "name"} in the vehicle or tank blocks can crash the game for some
                   unit: run evcount after script work. Ideas if more room is needed: fold the 18 terrain_fx and
                   the robz_asv_* events. Owner: say if the M15 Contraereo should get its smoke box back that way.
+            N-794 TEST 2026-12-11 owner: "no still getting crash petrol, you were wrong" and "No it has to do with the
+                  way you did that tag". Third crash (22:18, joining a lobby): access violation as sdkfz303 (Goliath)
+                  finished loading; the box again shows {tag "fuel_petrol"}, the last line of the unit. Loading goes
+                  by unit name and stopped later each time: cometa34, m15_contraereo, sdkfz303. Tag checked on the
+                  owner's word: the bytes in the pak are plain ({tag "fuel_petrol"} CR LF), the engine adds each tag
+                  line to a list with no limit (eGameEntitySerialize.cpp:387), and sdkfz250_1, sdkfz251_1 and others
+                  with the same line loaded in the same run. Changed on the Goliath since it last loaded (12-10):
+                  moved component boxes, no-breech macro, stop time, ram volume, fuel tag (all also on units that
+                  loaded) and four {volume "x" {Box 6 6 6}} lines that give a volume a second shape: only this unit
+                  (4 "box already configured" lines in the log just before the stop). Those four lines are taken
+                  out [I]; merged into the game entity.pak. Not proven: the engine build in the game (22:06, commit
+                  6c8fa9dc2) has no symbols and its source is not in C:devas64, so the crash address could not
+                  be named. If it still stops on the Goliath: next suspects robz_breech_none on a unit with no
+                  turret, then the moved boxes. Game check [T]: join a lobby.
+            N-795 OPEN 2026-12-11 the engine in the game was rebuilt today (as64.exe 22:06; it has new stops such as
+                  "at most 255 events" and "names bone, which its model lacks"). Units that loaded on 12-10 can
+                  stop on it. as64.pdb is from 12-10: a fresh pdb beside the exe would name crash functions.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

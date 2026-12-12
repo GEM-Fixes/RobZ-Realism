@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Goliath crash: second shape lines on four component boxes taken out (2026-12-11, not run)
+
+Owner 2026-12-11: "no still getting crash petrol, you were wrong". Open items N-794, N-795.
+- Third crash on joining a lobby: access violation as the Goliath (sdkfz303) finished loading. The four
+  {Box 6 6 6} lines of 2026-12-11 (smaller component boxes) are taken out; the boxes are 0.5 m cubes again.
+  Cause not proven (no symbols for the engine build in the game). The fuel tag was checked and is not it.
+- Game copy: sdkfz303.def merged into entity.pak by pakpatch.
+
 ## M15 Contraereo crash fix: too many script events (2026-12-11, not run)
 
 Owner 2026-12-11: "new crash". Open items N-792, N-793.

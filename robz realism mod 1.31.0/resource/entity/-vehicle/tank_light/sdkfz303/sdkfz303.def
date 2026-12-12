@@ -33,10 +33,10 @@
 	;   cube showed about 4 cm at top and bottom). Shape line at def level: it replaces the macro {Box 10 10 10}
 	;   (eGameEntityVolumeGeneric.cpp:76-80); the game writes one "box already configured" warning per box to
 	;   game.log at load, no other effect [I]. Was: {Box 10 10 10} from new_components (tank_unarmed.ext)
-	{volume "internal_components" {Box 6 6 6}}
-	{volume "turret_drive" {Box 6 6 6}}
-	{volume "vertical_drive" {Box 6 6 6}}
-	{volume "transmission" {Box 6 6 6}}
+	; 2026-12-11 owner: "no still getting crash": the four {Box 6 6 6} lines are taken out. The game stopped with an access violation as this
+	;   unit finished loading (22:18); a second shape line on a volume is the one thing only this unit had [I]. The boxes are the
+	;   0.5 m cubes of new_components again (about 4 cm show at top and bottom of the hull). Was:
+	;   {volume "internal_components" {Box 6 6 6}} {volume "turret_drive" {Box 6 6 6}} {volume "vertical_drive" {Box 6 6 6}} {volume "transmission" {Box 6 6 6}}
 	; 2026-12-11 owner: "1 move": no main gun (Goliath demolition carrier, unarmed), so no breech box to hit: gun_breech is no target and clear (robz_breech_none, BREECH.md step 6) [I]. Was: 0.5 m box at the model origin, read 15 / 25
 	("robz_breech_none")
 
