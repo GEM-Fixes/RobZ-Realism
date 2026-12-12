@@ -19,7 +19,8 @@ Owner 2026-12-11: "Did the sand undo take place? Some maps in the spawn. Selecto
   out in one pale sand colour (winter maps too).
 - Restored: minimap.dds of those 50 maps to the imported pictures (commit before 8c8750af5). Game copy: merged
   into map.pak by pakpatch.
-- Left: four a_frontlines maps with no imported minimap.dds and the lobby previews (open items N-799).
+- The four a_frontlines maps with no imported minimap.dds (the_hill_138, dead_hils, durst, 5v5_factory) got a
+  minimap.dds made from their old pictures. Lobby previews checked: no fault (N-799).
 
 ## Goliath crash: second shape lines on four component boxes taken out (2026-12-11, run in game)
 

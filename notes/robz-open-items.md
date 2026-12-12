@@ -10726,7 +10726,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   minimap.dds are back at the imported pictures and merged into the game map.pak (read back equal).
                   List: E:/arsenal-tmp/crashfix/mm/restore.list; scan script scan.js beside it. Not seen in the
                   game yet [T].
-            N-799 OPEN 2026-12-11 minimaps still pale with no imported dds to go back to: a_frontlines
+            N-799 DONE 2026-12-11 (owner: "Fix them all proper") the_hill_138, 5v5_factory, dead_hils: minimap.dds
+                  made from the old jpg / png (1024 px long side, DXT1); durst: minimap.dds = its old picture (the
+                  misnamed minimap.dds.dds, a real desert map). Merged into the game map.pak. Lobby previews scanned:
+                  none has the fault (pale ones are desert maps and were pale before). Not seen in the game [T].
+                  Text before the fix: minimaps still pale with no imported dds to go back to: a_frontlines
                   2v2_the_hill_138 and 5v5_factory (had minimap.jpg), 3v3_dead_hils (had minimap.png), 3v3_durst
                   (had minimap.dds.dds); the old pictures were deleted 2026-12-10 and are in git history.
                   3v3_tobruk_outskirts is pale too but is a desert map. Lobby preview pictures were not checked
