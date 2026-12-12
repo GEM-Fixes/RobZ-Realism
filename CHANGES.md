@@ -27,6 +27,10 @@ CP and score. [...] Note that it's based on 1.30 so you are using it only for re
   Brixia defs got a comment-only resync), wear pool tags (safetygen).
 - Game copy: merged into entity.pak, interface.pak, gamelogic.pak by pakpatch; localization files copied stripped.
 - Test: 8-bot match on 4v4_castle with a British bot, 90 s: no crash, no Skink error in game.log.
+- Later the same day (owner answers, N-803, N-804): 20 mm load 960 AP + 960 HE (estimate, was 1200 + 1200);
+  card and entity text get the pack's history after the generated lines; the 43-44 British hero cards
+  skink_hero and cromwell_mk_vi_hero bring a regular commander (tankman2, was vet_tankman2). Merged into
+  entity.pak and gamelogic.pak, localization copied; bot match run again, no crash.
 
 ## Minimaps: 50 pale sand pictures back to the imported ones (2026-12-11, not seen in game)
 

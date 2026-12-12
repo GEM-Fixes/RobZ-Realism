@@ -14,11 +14,11 @@
 ; carddesc v1 e36ff406 2026-12-10
 {"universal_carrier_wasp_hero(eng)" "Brings: Universal Carrier 'Wasp'\n Armoured vehicle, light armour | Crew 2\n Flamer: Flamethrower\n Does: tows guns\n Notes: open top"}
 ; -- button hero, group h_skink --
-; [new] card "skink_hero(eng)" cost 3 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles skink | tags all hero 44 45 | units/eng/vehicles_43-44.set | 2026-12-11 Skink added
+; [new] card "skink_hero(eng)" cost 3 lvl 1 | soldiers tankman x3, tankman2 | vehicles skink | tags all hero 44 45 | units/eng/vehicles_43-44.set | 2026-12-11 Skink added
 ; written by hand in the carddesc form (no marker line): 2026-12-11 Skink added
-{"skink_hero(eng)" "Brings: Skink AA\n AA tank, medium armour | Crew 4 | Riders 4\n Gun: 20mm Polsten x4 | range 160 m | pen 19 mm at 160 m (AP)\n Rounds: AP 1200, HE 1200\n MGs: hull .30 cal M1919"}
+{"skink_hero(eng)" "Brings: Skink AA\n AA tank, medium armour | Crew 4 | Riders 4\n Gun: 20mm Polsten x4 | range 160 m | pen 19 mm at 160 m (AP)\n Rounds: AP 960, HE 960\n MGs: hull .30 cal M1919\n\nOne of only three Skink anti-aircraft tanks ever completed: a Grizzly hull with four 20mm Polsten cannons in a cast turret. There are few enemy aircraft left in the sky, but its storm of 20mm shells tears through infantry, trucks and light armour alike."}
 ; -- button hero, group h23 --
-; [new] card "cromwell_mk_vi_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles cromwell_mk_vi | tags all hero 44 45 | units/eng/vehicles_43-44.set:154 | copy of cromwell_mk_vi (with crew)
+; [new] card "cromwell_mk_vi_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles cromwell_mk_vi | tags all hero 44 45 | units/eng/vehicles_43-44.set:154 | copy of cromwell_mk_vi (with crew)
 ; carddesc v1 22e5e85f 2026-12-10
 {"cromwell_mk_vi_hero(eng)" "Brings: Cruiser Mk.VIII Cromwell VI CS\n Medium self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 95mm OQF | range 190 m | pen 110 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 27, Smoke 27\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; -- button hero, group h7 --

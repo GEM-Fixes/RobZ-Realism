@@ -231,18 +231,19 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 Owner 2026-12-11: "Integrate the skink from the two downloaded files". Open items N-800 to N-803. Loaded in a bot
 match (no crash); not seen by eye. Values marked [P] come from the 1.30 pack, [M] from the M4A1 of this mod,
-[I] are estimates. Owner questions on the [P] values: N-803.
+[I] and [E] are estimates. Owner answers on the [P] values: N-803 (card, mass, turret and gun stay the pack's).
+Cromwell Mk. VI hero card, 43-44 British list: commander now regular (tankman2), was veteran (N-804).
 
 | item            | value                                                                      | from |
 |-----------------|----------------------------------------------------------------------------|------|
 | card            | skink_hero, British list, years 44 and 45, 3 SP, charge 360 s, first 15:00 | [P]  |
-| crew            | 3 tank crew + commander (veteran in 43-44 list, regular in 45 list)        | [P]  |
+| crew            | 3 tank crew + regular commander in both lists (owner, N-804)               | owner |
 | hull armour     | plates, engine armour, ring 15.9 of the M4A1                               | [M]  |
 | turret armour   | cast: front 50.0, sides 43.3, rear / roof / floor 20.7 (nominal 57/50/25)  | [P]  |
 | gun             | 20mm_polsten_x4: 4 barrels, belt 120, reload 10 s, 1800 rpm, range 160 m   | [I]  |
 | gun elevation   | -5 to 80 degrees; turret speed 0.005, gun 0.003                            | [P]  |
 | barrel / breech | barrel wall 10, breech 25, hull MG barrel 6                                | [I]  |
-| ammunition      | 1200 AP + 1200 HE 20 mm; hull MG 2050 + 300 AP                             | [P]/[M] |
+| ammunition      | 960 AP + 960 HE 20 mm (64 magazines of 30, estimate); hull MG 2050 + 300 AP | [E]/[M] |
 | mobility        | chassis, gears, top speed 26, fuel 660 of the M4A1; mass 29.5 t            | [M]/[P] |
 | fire / wear     | petrol; load gate tags by the generator; wear pool front 45, rear 20       | generated |
 

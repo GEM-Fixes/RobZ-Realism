@@ -10736,13 +10736,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   measured on the mesh); barrel wall 10 (Wirbelwind 20 mm figure); gun 20mm_polsten_x4 built
                   from 20mm_oerlikon (belt 120, reload 10 s, 1800 rpm for the four); turret speeds 0.005 /
                   0.003. Known model limits from the pack: one elevation bone for all four guns, no hatch bones.
-            N-803 OPEN  Skink, owner to say: (a) ammunition load, now the pack's placeholder 1200 AP + 1200 HE;
-                  (b) card: hero card 3 SP, charge 360, first at 15:00, years 44 and 45, British list, as in
-                  the pack, or a normal vehicle card priced by the price rule; (c) mass 29.5 t (pack) against
-                  31.8 t of the M4A1 of this mod; (d) turret plates 57 front / 50 sides / 25 rear and roof
-                  nominal from the pack, written cast-reduced (50.0 / 43.3 / 20.7): sourced figures wanted?
-                  (e) the pack's history texts were not carried over; card text is in the 1.31 card form.
-                  The 43-44 copy has a veteran commander, the 45 copy a regular one (as the Cromwell hero).
+            N-803 DONE 2026-12-11 Skink, owner answers "1 yes 2 estimate 3 what it had 4 pack 5 whatever the pack
+                  came with 6 the style generated for others then the history": (1) stays the pack's hero card
+                  (3 SP, charge 360, first 15:00, years 44 45); (2) load estimated: 64 magazines of 30 = 1920,
+                  960 AP + 960 HE [E], no source figure at hand, was the placeholder 1200 + 1200; load gate tags
+                  regenerated (robz_prk_82); (3) mass stays 29.5 t, read as the pack's own figure [I]; (4) turret
+                  plates stay the pack's; (5) gun stays the pack's 20mm_polsten_x4, unchanged; (6) card and
+                  entity text: generated card form, then the pack's history text after an empty line.
+            N-804 DONE 2026-12-11 owner: "They should have regular commander same with cromwell": in the
+                  43-44 British list skink_hero and cromwell_mk_vi_hero now bring tankman2, was vet_tankman2
+                  (the 45 list had tankman2 already). Marker lines in the localization part files follow.
+                  Merged into the game paks; bot match loaded, no crash, no line on either card in game.log.
             N-798 DONE 2026-12-11 owner: "Did the sand undo take place? Some maps in the spawn. Selector still all
                   look like sand now". The map.net undo (N-683) is in place, loose tree and game map.pak. The sand
                   look came from the minimap pictures: the redraw of 2026-12-04 (commit 8c8750af5) drew 50 maps in

@@ -127,8 +127,8 @@
 	; ---------------------------------------------------------------- loads and weapons
 	{extender "inventory"
 		{box
-			{item "bullet20 eng zenite ap" 1200}	; pack figure, marked there as a placeholder [T]: owner to confirm (open items)
-			{item "bullet20 eng zenite fg" 1200}	; pack figure, placeholder [T]
+			{item "bullet20 eng zenite ap" 960}	; 2026-12-11 owner: "estimate": 64 magazines of 30 rounds = 1920, half AP half HE [E], no source figure at hand. Was the pack placeholder 1200
+			{item "bullet20 eng zenite fg" 960}	; 2026-12-11 owner: "estimate" [E]. Was the pack placeholder 1200
 			{item "ammo springfield_belt" 2050}	; hull MG load of the M4A1 of this mod
 			{item "ammo springfield_belt ap" 300}
 		}
@@ -188,6 +188,6 @@
 	}
 	; fuel type of the real vehicle: petrol (Continental R-975). Read by robz_fuelfire.inc.
 	{tag "fuel_petrol"}
-	{tag "robz_nxt_never robz_ckv robz_pm_skink robz_prk_100 robz_cksa robz_ckc_4 robz_cki_c_bullet20_eng_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 96 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_never robz_ckv robz_pm_skink robz_prk_82 robz_cksa robz_ckc_4 robz_cki_c_bullet20_eng_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 76.8 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	{tag "sgf_45 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-11 Skink added
 }

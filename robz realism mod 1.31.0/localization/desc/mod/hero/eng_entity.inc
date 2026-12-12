@@ -10,7 +10,7 @@
 ; [new] card "skink_hero(eng)" cost 3 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles skink | tags all hero 44 45 | units/eng/vehicles_43-44.set | 2026-12-11 Skink added | in {content} of card "skink_hero(eng)"
 {"skink" "Skink AA"}
 ; -- button hero, group h23 --
-; [changed] card "cromwell_mk_vi_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles cromwell_mk_vi | tags all hero 44 45 | units/eng/vehicles_43-44.set:154 | in {content} of card "cromwell_mk_vi_hero(eng)"; also under eng/v4; cards cromwell_mk_vi, heronew2(eng); copy of cromwell_mk_vi (with crew)
+; [changed] card "cromwell_mk_vi_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles cromwell_mk_vi | tags all hero 44 45 | units/eng/vehicles_43-44.set:154 | in {content} of card "cromwell_mk_vi_hero(eng)"; also under eng/v4; cards cromwell_mk_vi, heronew2(eng); copy of cromwell_mk_vi (with crew)
 {"cromwell_mk_vi" "Cruiser Mk.VIII Cromwell VI CS"}
 ; -- button hero, group h6 --
 ; [new] card "royal_artillery_hero(eng)" cost 3 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_eng, pdr25_vet | tags all hero artillery 40 41 42 43 44 45 | units/eng/vehicles_43-44.set:164 | in {content} of card "royal_artillery_hero(eng)"

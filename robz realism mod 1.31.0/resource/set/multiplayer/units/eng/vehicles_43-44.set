@@ -163,8 +163,8 @@
 ("unit_tank_sequence" side(eng) name(smoke_seq6) vehicle1(84_smoke_off_map) breed1(tankman) breed2(tankman2) crew1(0) crew2(0) charge(300) tags(all medium 44 45) group(gjgh) button(hero) icon(90) score(100) weight(0) points(2) level(1) cost(0) fore(-0.0))	; 30 mins
 
 ; 2026-12-11 Skink added (owner: "Integrate the skink from the two downloaded files"): Skink hero card, 3 special points; first at 15:00 (360 x (1 + 1.5) = 900 s), then every 360 s; before the Cromwell hero card.
-("unit_vehicle_members_sided" side(eng) name(skink_hero) vehicle1(skink) member1(tankman:3) member2(vet_tankman2:1) charge(360) tags(all hero 44 45) group(h_skink) button(hero) level(1) cost(3.0) fore(-1.5))	;900sec
-("unit_vehicle_members_sided" side(eng) name(cromwell_mk_vi_hero) vehicle1(cromwell_mk_vi) member1(tankman:3) member2(vet_tankman2:1) charge(480) tags(all hero 44 45) group(h23) button(hero) level(1) cost(4.0) fore(-0.4375)) ;690sec
+("unit_vehicle_members_sided" side(eng) name(skink_hero) vehicle1(skink) member1(tankman:3) member2(tankman2:1) charge(360) tags(all hero 44 45) group(h_skink) button(hero) level(1) cost(3.0) fore(-1.5))	;900sec
+("unit_vehicle_members_sided" side(eng) name(cromwell_mk_vi_hero) vehicle1(cromwell_mk_vi) member1(tankman:3) member2(tankman2:1) charge(480) tags(all hero 44 45) group(h23) button(hero) level(1) cost(4.0) fore(-0.4375)) ;690sec	; 2026-12-11 owner: "They should have regular commander same with cromwell": member2 tankman2, was vet_tankman2 (Skink line above too)
 
 ("unit_vehicle_members_sided" side(eng) name(churchill_avre_hero) vehicle1(churchill_avre) member1(tankman:3) member2(vet_tankman2:1) charge(600) tags(all hero 44 45) group(h7) button(hero) level(1) cost(4.0) fore(-0.867)) ;1120sec
 
