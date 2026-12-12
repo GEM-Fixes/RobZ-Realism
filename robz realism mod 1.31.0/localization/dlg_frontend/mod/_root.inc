@@ -68,5 +68,5 @@
 "<s(18)f(impact)>www.bestway.com.ua"
 "%Based on"
 "|Men of War developed by Best Way."}
-{"version_string" "<c(204 204 204)>%1% <c(a75f01)>version - %2% <s(25)><c(204 204 204)> RobZ Realism mod: <c(20a601)>1.31.2<c(204 204 204)> <s(25)><c(204 204 204)>"}
+{"version_string" "<c(204 204 204)>%1% <c(a75f01)>version - %2% <s(25)><c(204 204 204)> RobZ Realism mod: <c(20a601)>1.31.3<c(204 204 204)> <s(25)><c(204 204 204)>"}
 ; new

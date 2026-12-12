@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Comet crash fix, version 1.31.3, changed files merged into the game paks (2026-12-11, not run)
+
+Owner 2026-12-11: "fix the latest crash for the 1.31 then update the files in game instead of complete redeploy"
+and "Itterate version to 1.31.3". Open items N-789 to N-791.
+- Crash on joining a lobby ("End of SDL file expected", cometa34.mdl): three leftover lines after the new
+  plate_mantlet volume closed the file one brace early. Removed; no other entity file has the fault.
+- Version 1.31.3 in mod.info and the menu version line.
+- Game copy: cometa34.mdl into entity.pak and 23 soldier, squad and gun files that the last deploy missed into
+  gamelogic.pak, by build/deploy/pakpatch.js; mod.info and the menu line copied loose. No full deploy.
+- Not changed: FileId "610304528" in mod.info (the Workshop item of base RobZ), see N-791.
+
 ## Barrel fix: x/xx break animations and wreck bounds after xrefit (2026-12-11, not run)
 
 Owner 2026-12-11: "barrel on this one" (pak40 review cell, barrel upright beside the shield; Tiger wreck invisible).

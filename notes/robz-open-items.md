@@ -10654,6 +10654,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-788 TEST 2026-12-11 owner: "deploy only files changed and merge". The 213 changed wreck model files
                   (commit c7dfd75f8) merged into the game entity.pak by build/deploy/pakpatch.js; read back equal,
                   61110 entries. Old pak: build/deploy/backup/pakpatch-2026-12-11-23-57-20/. Not seen in game.
+            N-789 TEST 2026-12-11 owner: "fix the latest crash for the 1.31 then update the files in game instead of
+                  complete redeploy". Crash 21:48 on joining a lobby: "End of SDL file expected" in cometa34.mdl
+                  (Comet): 3 leftover lines ({Bone} {Position} }) after the new plate_mantlet volume closed the
+                  file one brace early (the stray "}" named under N-786). Removed. Brace scan of resource/entity
+                  (11172 text files): no other file. Game check [T]: join a lobby, buy the Comet.
+            N-790 TEST 2026-12-11 game copy updated by pakpatch, no full deploy: entity.pak 1 file (cometa34.mdl),
+                  gamelogic.pak 23 files that the 16:57 deploy missed (17 MG assistant / engineer breeds, Japanese
+                  squads 42-43 and 44-45, soldiers.set, years_soldiers.set, 75mm_dt, 75mm_dt_elite); read back equal.
+                  All 271 files changed since commit 88905abeb now equal the game copy. Old paks:
+                  build/deploy/backup/pakpatch-2026-12-12-03-00-53/; old mod.info and _root.inc: backup/loc-2026-12-12-03-05-00/.
+            N-791 OPEN 2026-12-11 owner: "some people were stuggling to download, could it be from the same steam id
+                  as base robz? Itterate version to 1.31.3". Version 1.31.3 in mod.info and the menu line (loose tree
+                  and game copy). mod.info still has FileId "610304528" = the Workshop item of base RobZ (copied in
+                  by the game when it installed that item). Loading ignores the line; the Workshop uploader takes
+                  it as "update item 610304528", which Steam refuses for anyone but RobZ. Not changed: the owner
+                  decides (remove the line, or the id of an own item).
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
