@@ -10670,6 +10670,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   by the game when it installed that item). Loading ignores the line; the Workshop uploader takes
                   it as "update item 610304528", which Steam refuses for anyone but RobZ. Not changed: the owner
                   decides (remove the line, or the id of an own item).
+                  DONE 2026-12-11 owner: "Yes, remove it". FileId line removed from mod.info, loose tree and game
+                  copy. An own Workshop item gets its id written by the uploader on the first upload.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

@@ -20,7 +20,7 @@ and "Itterate version to 1.31.3". Open items N-789 to N-791.
 - Version 1.31.3 in mod.info and the menu version line.
 - Game copy: cometa34.mdl into entity.pak and 23 soldier, squad and gun files that the last deploy missed into
   gamelogic.pak, by build/deploy/pakpatch.js; mod.info and the menu line copied loose. No full deploy.
-- Not changed: FileId "610304528" in mod.info (the Workshop item of base RobZ), see N-791.
+- FileId "610304528" (the Workshop item of base RobZ) removed from mod.info, loose tree and game copy (N-791).
 
 ## Barrel fix: x/xx break animations and wreck bounds after xrefit (2026-12-11, not run)
 
