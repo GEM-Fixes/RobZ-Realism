@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Small unit icons for every card (2026-12-12, not seen in the game)
+
+Owner 2026-12-12: "build and launch a script to copy the unit icons make them the proper size of unit icon small
+and move them into the correct location... many units are missing this". Open item N-807.
+
+- New script `build/smallicons/smallicons.js` (run from the repo root; preview by default, `--write` to write,
+  `--list <file>` for the pak merge list). It only adds files, it never overwrites.
+- interface/scene/unit_icon_small: 2800 new files for 1450 card names (1803 scaled TGA frames, 997 .ebm frame
+  lists). Before, 391 of 1841 card names had a small picture; the after-battle list of units bought showed the
+  stub for the rest.
+- Game copy: merged into interface.pak by pakpatch.
+
 ## Calliope: rockets ranked above the 75 mm rounds again; Toldi I target selectors (2026-12-11, loaded, not watched)
 
 Owner 2026-12-11: "pu the calliope rockets back on top of targeting of its main gun". Open items N-805, N-806.

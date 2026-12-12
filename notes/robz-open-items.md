@@ -10719,6 +10719,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   bullet47 cu (shell_cu_47.def), bullet105_hun cu (hun_shell_105_heat.def), bazooka ap
                   cumulative_small ammo (ammo_box_us_inf.def 25), 9x19b ammo and 7,5x55 ammo
                   (ammo_box_axm_inf.def 12, 10); (c) unknown sound human/talk/ger2/scream_of_pain/v1.
+            N-807 DONE 2026-12-12 owner: "build and launch a script to copy the unit icons make them the proper
+                  size of unit icon small and move them into the correct location... many units are missing
+                  this". Script build/smallicons/smallicons.js (preview by default, --write). The after-battle
+                  list of units bought reads interface/scene/unit_icon_small/<card name> and shows the stub
+                  when there is none (eGUI_GameStatisticsPopup.cpp:46, eSceneStats.cpp:423). Of the 1841 icon
+                  names in the mod's unit_icon folder, 391 had a small picture; the run added the other 1450:
+                  453 names scaled from the big frames (1803 files, kept in proportion, 96x48 centred on a
+                  clear 112x48) and 997 frame lists (.ebm) copied where every frame already had a small
+                  picture. Nothing overwritten. Merged into the game interface.pak (2800 entries, read back
+                  equal). Not seen in the game [T]: the after-battle list, and whether a small picture named
+                  like a card changes any in-game unit list that showed the stub before.
             N-805 DONE 2026-12-11 owner: "pu the calliope rockets back on top of targeting of its main gun. Are any
                   things missing from targeting? Dont write anything else". set/target/ammo.set: the 2026-11-29
                   lowering ("lower calliope rocket below its ap specifically") is undone; the rocket is ranked
