@@ -1,0 +1,138 @@
+{mission
+	; RobZ entity review: Buildings small-medium-large 35: wounded_rus .. rstag_main
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "wounded_rus" 0x8100
+		{Position -2336.9 -3540}
+		{Impregnability full}
+	}
+	{Entity "yama" 0x8101
+		{Position -2336.9 -3240}
+		{Impregnability full}
+	}
+	{Entity "cs01_main" 0x8102
+		{Position -2336.9 -2675.7}
+		{Impregnability full}
+	}
+	{Entity "ferry" 0x8103
+		{Position -2336.9 -2171.3}
+		{Impregnability full}
+	}
+	{Entity "ferry_winch" 0x8104
+		{Position -2336.9 -1918.1}
+		{Impregnability full}
+	}
+	{Entity "ferry_winch" 0x8105
+		{Position -2336.9 -1425.2}
+		{Extender "window"
+			{window1 0}
+		}
+		{Impregnability full}
+	}
+	{Entity "rstag_main" 0x8106
+		{Position -2336.9 461.1}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8107
+		{Position -3850 -3540}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8108
+		{Position -3850 -1918.1}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8109
+		{Position -2336.9 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810a
+		{Position 389.4 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x810b
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 1}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x810b}
+	{Brain 0x810b
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -2336.9 -4250 600}
+					{look_at -2336.9 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

@@ -1,0 +1,642 @@
+{mission
+	; RobZ entity review: Buildings small 14: container2 .. crate_one_b
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "container2" 0x8100
+		{Position -3437.9 -3539.3}
+		{Impregnability full}
+	}
+	{Entity "container2" 0x8101
+		{Position -2913.8 -3539.3}
+		{SkeletonSrc "container2_x"}
+		{Impregnability full}
+	}
+	{Entity "container2" 0x8102
+		{Position 755.3 -3539.3}
+	}
+	{Entity "container2" 0x8103
+		{Position 2327.8 -3539.3}
+	}
+	{Entity "container3" 0x8104
+		{Position -3437.9 -3318}
+		{Impregnability full}
+	}
+	{Entity "container3" 0x8105
+		{Position -2913.8 -3318}
+		{SkeletonSrc "container3_x"}
+		{Impregnability full}
+	}
+	{Entity "container3" 0x8106
+		{Position 755.3 -3318}
+	}
+	{Entity "container3" 0x8107
+		{Position 2327.8 -3318}
+	}
+	{Entity "control_tower_a1" 0x8108
+		{Position -3437.9 -3090.3}
+		{Impregnability full}
+	}
+	{Entity "control_tower_a1" 0x8109
+		{Position -2913.8 -3090.3}
+		{SkeletonSrc "control_tower_a1_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "control_tower_a1" 0x810a
+		{Position 755.3 -3090.3}
+	}
+	{Entity "control_tower_a2" 0x810b
+		{Position -3437.9 -2842.4}
+		{Impregnability full}
+	}
+	{Entity "control_tower_f1p1" 0x810c
+		{Position -3437.9 -2561.1}
+		{Impregnability full}
+	}
+	{Entity "control_tower_f1p1" 0x810d
+		{Position 755.3 -2561.1}
+	}
+	{Entity "control_tower_f1p2" 0x810e
+		{Position -3437.9 -2283.5}
+		{Impregnability full}
+	}
+	{Entity "control_tower_f1p2" 0x810f
+		{Position 755.3 -2283.5}
+	}
+	{Entity "control_tower_lamp" 0x8110
+		{Position -3437.9 -2046.4}
+		{Impregnability full}
+	}
+	{Entity "control_tower_lamp" 0x8111
+		{Position -2913.8 -2046.4}
+		{SkeletonSrc "control_tower_lamp_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "control_tower_lamp" 0x8112
+		{Position -293 -2046.4}
+		{Extender "light"
+			{lamp "1" on}
+		}
+		{Impregnability full}
+	}
+	{Entity "control_tower_lamp" 0x8113
+		{Position 231.2 -2046.4}
+		{Extender "light"
+			{lamp "1" broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "control_tower_lamp" 0x8114
+		{Position 755.3 -2046.4}
+	}
+	{Entity "control_tower_lamp2" 0x8115
+		{Position -3437.9 -1826.4}
+		{Impregnability full}
+	}
+	{Entity "control_tower_lamp2" 0x8116
+		{Position -293 -1826.4}
+		{Extender "light"
+			{lamp "1" on}
+		}
+		{Impregnability full}
+	}
+	{Entity "control_tower_lamp2" 0x8117
+		{Position 231.2 -1826.4}
+		{Extender "light"
+			{lamp "1" broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "control_tower_lamp2" 0x8118
+		{Position 755.3 -1826.4}
+	}
+	{Entity "cooling_tower" 0x8119
+		{Position -3437.9 -1574.3}
+		{Impregnability full}
+	}
+	{Entity "corner16" 0x811a
+		{Position -3437.9 -1293.8}
+		{Impregnability full}
+	}
+	{Entity "corner16" 0x811b
+		{Position -2913.8 -1293.8}
+		{SkeletonSrc "corner16_x"}
+		{Impregnability full}
+	}
+	{Entity "corner16" 0x811c
+		{Position -1341.3 -1293.8}
+		{Extender "window"
+			{window1 0}
+			{window2 0}
+			{window3 0}
+			{window4 0}
+		}
+		{Impregnability full}
+	}
+	{Entity "corner16" 0x811d
+		{Position 755.3 -1293.8}
+	}
+	{Entity "corner16" 0x811e
+		{Position 2327.8 -1293.8}
+	}
+	{Entity "corner17" 0x811f
+		{Position -3437.9 -1016.3}
+		{Impregnability full}
+	}
+	{Entity "corner17" 0x8120
+		{Position -2913.8 -1016.3}
+		{SkeletonSrc "corner17_x"}
+		{Impregnability full}
+	}
+	{Entity "corner17" 0x8121
+		{Position -1341.3 -1016.3}
+		{Extender "window"
+			{window1 0}
+			{window2 0}
+			{window3 0}
+		}
+		{Impregnability full}
+	}
+	{Entity "corner17" 0x8122
+		{Position 755.3 -1016.3}
+	}
+	{Entity "corner17" 0x8123
+		{Position 2327.8 -1016.3}
+	}
+	{Entity "corps1" 0x8124
+		{Position -3437.9 -767.2}
+		{Impregnability full}
+	}
+	{Entity "corps1" 0x8125
+		{Position -2913.8 -767.2}
+		{SkeletonSrc "corps1_x"}
+		{Impregnability full}
+	}
+	{Entity "corps1" 0x8126
+		{Position -2389.6 -767.2}
+		{TexMod "1burned"}
+		{Impregnability full}
+	}
+	{Entity "corps1" 0x8127
+		{Position -1865.4 -767.2}
+		{SkeletonSrc "corps1_x"}
+		{TexMod "1burned"}
+		{Impregnability full}
+	}
+	{Entity "corps1" 0x8128
+		{Position 755.3 -767.2}
+	}
+	{Entity "cover_skirmisher" 0x8129
+		{Position -3437.9 -467.2}
+		{Impregnability full}
+	}
+	{Entity "cower_u_boat" 0x812a
+		{Position -3437.9 -87.2}
+		{Impregnability full}
+	}
+	{Entity "crate" 0x812b
+		{Position -3437.9 215.9}
+		{Impregnability full}
+	}
+	{Entity "crate" 0x812c
+		{Position -2913.8 215.9}
+		{SkeletonSrc "crate_x"}
+		{Impregnability full}
+	}
+	{Entity "crate" 0x812d
+		{Position 755.3 215.9}
+	}
+	{Entity "crate" 0x812e
+		{Position 2327.8 215.9}
+	}
+	{Entity "crate1" 0x812f
+		{Position -3437.9 456.1}
+		{Impregnability full}
+	}
+	{Entity "crate1" 0x8130
+		{Position -2913.8 456.1}
+		{SkeletonSrc "crate1_x"}
+		{Impregnability full}
+	}
+	{Entity "crate1" 0x8131
+		{Position 755.3 456.1}
+	}
+	{Entity "crate2" 0x8132
+		{Position -3437.9 693.3}
+		{Impregnability full}
+	}
+	{Entity "crate2" 0x8133
+		{Position -2913.8 693.3}
+		{SkeletonSrc "crate2_x"}
+		{Impregnability full}
+	}
+	{Entity "crate2" 0x8134
+		{Position 755.3 693.3}
+	}
+	{Entity "crate2_b" 0x8135
+		{Position -3437.9 913.3}
+		{Impregnability full}
+	}
+	{Entity "crate2_b" 0x8136
+		{Position -2913.8 913.3}
+		{SkeletonSrc "crate2_b_x"}
+		{Impregnability full}
+	}
+	{Entity "crate2_b" 0x8137
+		{Position 755.3 913.3}
+	}
+	{Entity "crate3" 0x8138
+		{Position -3437.9 1133.3}
+		{Impregnability full}
+	}
+	{Entity "crate3" 0x8139
+		{Position -2913.8 1133.3}
+		{SkeletonSrc "crate3_x"}
+		{Impregnability full}
+	}
+	{Entity "crate3" 0x813a
+		{Position 755.3 1133.3}
+	}
+	{Entity "crate4" 0x813b
+		{Position -3437.9 1353.3}
+		{Impregnability full}
+	}
+	{Entity "crate4" 0x813c
+		{Position -2913.8 1353.3}
+		{SkeletonSrc "crate4_x"}
+		{Impregnability full}
+	}
+	{Entity "crate4" 0x813d
+		{Position 755.3 1353.3}
+	}
+	{Entity "crate4" 0x813e
+		{Position 2327.8 1353.3}
+	}
+	{Entity "crate4_b" 0x813f
+		{Position -3437.9 1573.3}
+		{Impregnability full}
+	}
+	{Entity "crate4_b" 0x8140
+		{Position -2913.8 1573.3}
+		{SkeletonSrc "crate4_b_x"}
+		{Impregnability full}
+	}
+	{Entity "crate4_b" 0x8141
+		{Position 755.3 1573.3}
+	}
+	{Entity "crate4_b" 0x8142
+		{Position 2327.8 1573.3}
+	}
+	{Entity "crate5" 0x8143
+		{Position -3437.9 1796.4}
+		{Impregnability full}
+	}
+	{Entity "crate5" 0x8144
+		{Position -2913.8 1796.4}
+		{SkeletonSrc "crate5_x"}
+		{Impregnability full}
+	}
+	{Entity "crate5" 0x8145
+		{Position 755.3 1796.4}
+	}
+	{Entity "crate6" 0x8146
+		{Position -3437.9 2037.1}
+		{Impregnability full}
+	}
+	{Entity "crate6" 0x8147
+		{Position 755.3 2037.1}
+	}
+	{Entity "crate6" 0x8148
+		{Position 2327.8 2037.1}
+	}
+	{Entity "crate6" 0x8149
+		{Position 2852 2037.1}
+	}
+	{Entity "crate6_b" 0x814a
+		{Position -3437.9 2292.3}
+		{Impregnability full}
+	}
+	{Entity "crate6_b" 0x814b
+		{Position 2852 2292.3}
+	}
+	{Entity "crate7" 0x814c
+		{Position -3437.9 2547.5}
+		{Impregnability full}
+	}
+	{Entity "crate7" 0x814d
+		{Position 755.3 2547.5}
+	}
+	{Entity "crate7" 0x814e
+		{Position 2327.8 2547.5}
+	}
+	{Entity "crate7" 0x814f
+		{Position 2852 2547.5}
+	}
+	{Entity "crate7_b" 0x8150
+		{Position -3437.9 2802.7}
+		{Impregnability full}
+	}
+	{Entity "crate7_b" 0x8151
+		{Position 2852 2802.7}
+	}
+	{Entity "crate8_art" 0x8152
+		{Position -3437.9 3058}
+		{Impregnability full}
+	}
+	{Entity "crate8_art" 0x8153
+		{Position 2852 3058}
+	}
+	{Entity "crate8_inf" 0x8154
+		{Position -3437.9 3313.2}
+		{Impregnability full}
+	}
+	{Entity "crate8_inf" 0x8155
+		{Position 2852 3313.2}
+	}
+	{Entity "crate_one" 0x8156
+		{Position -3437.9 3550.8}
+		{Impregnability full}
+	}
+	{Entity "crate_one" 0x8157
+		{Position -2913.8 3550.8}
+		{SkeletonSrc "crate_one_x"}
+		{Impregnability full}
+	}
+	{Entity "crate_one" 0x8158
+		{Position 755.3 3550.8}
+	}
+	{Entity "crate_one" 0x8159
+		{Position 2327.8 3550.8}
+	}
+	{Entity "crate_one_b" 0x815a
+		{Position -3437.9 3770.8}
+		{Impregnability full}
+	}
+	{Entity "crate_one_b" 0x815b
+		{Position -2913.8 3770.8}
+		{SkeletonSrc "crate_one_b_x"}
+		{Impregnability full}
+	}
+	{Entity "crate_one_b" 0x815c
+		{Position 755.3 3770.8}
+	}
+	{Entity "crate_one_b" 0x815d
+		{Position 2327.8 3770.8}
+	}
+	{Entity "post-wood3" 0x815e
+		{Position -3850 -3539.3}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x815f
+		{Position -3850 -2561.1}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8160
+		{Position -3850 -1293.8}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8161
+		{Position -3790 -1293.8}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8162
+		{Position -3850 215.9}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8163
+		{Position -3850 1353.3}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8164
+		{Position -3790 1353.3}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8165
+		{Position -3850 2547.5}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8166
+		{Position -3850 3770.8}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8167
+		{Position -3790 3770.8}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8168
+		{Position -3437.9 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8169
+		{Position -2913.8 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816a
+		{Position -2389.6 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816b
+		{Position -1865.4 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816c
+		{Position -1341.3 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816d
+		{Position -817.1 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816e
+		{Position -293 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816f
+		{Position 231.2 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8170
+		{Position 755.3 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8171
+		{Position 1279.5 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8172
+		{Position 1803.7 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8173
+		{Position 2327.8 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8174
+		{Position 2852 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x8175
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 1}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x8175}
+	{Tags "rv_animate_close" 0x8149}
+	{Tags "rv_animate_close" 0x814b}
+	{Tags "rv_animate_close" 0x814f}
+	{Tags "rv_animate_close" 0x8151}
+	{Tags "rv_animate_close" 0x8153}
+	{Tags "rv_animate_close" 0x8155}
+	{Tags "rv_break1" 0x8102}
+	{Tags "rv_break1" 0x8106}
+	{Tags "rv_break1" 0x810a}
+	{Tags "rv_break1" 0x810d}
+	{Tags "rv_break1" 0x810f}
+	{Tags "rv_break1" 0x8114}
+	{Tags "rv_break1" 0x8118}
+	{Tags "rv_break1" 0x811d}
+	{Tags "rv_break1" 0x8122}
+	{Tags "rv_break1" 0x8128}
+	{Tags "rv_break1" 0x812d}
+	{Tags "rv_break1" 0x8131}
+	{Tags "rv_break1" 0x8134}
+	{Tags "rv_break1" 0x8137}
+	{Tags "rv_break1" 0x813a}
+	{Tags "rv_break1" 0x813d}
+	{Tags "rv_break1" 0x8141}
+	{Tags "rv_break1" 0x8145}
+	{Tags "rv_break1" 0x8147}
+	{Tags "rv_break1" 0x814d}
+	{Tags "rv_break1" 0x8158}
+	{Tags "rv_break1" 0x815c}
+	{Tags "rv_effect_burn_end" 0x8103}
+	{Tags "rv_effect_burn_end" 0x8107}
+	{Tags "rv_effect_burn_end" 0x811e}
+	{Tags "rv_effect_burn_end" 0x8123}
+	{Tags "rv_effect_burn_end" 0x812e}
+	{Tags "rv_effect_burn_end" 0x813e}
+	{Tags "rv_effect_burn_end" 0x8142}
+	{Tags "rv_effect_burn_end" 0x8148}
+	{Tags "rv_effect_burn_end" 0x814e}
+	{Tags "rv_effect_burn_end" 0x8159}
+	{Tags "rv_effect_burn_end" 0x815d}
+	{Brain 0x8175
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -3437.9 -4250 600}
+					{look_at -3437.9 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+			; play-only columns: the start trigger sets them; they show only when the mission is played
+			{"review:play_columns"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 2}
+					}
+					{"animate"
+						{selector
+							{tag rv_animate_close}
+						}
+						{animation close}
+						{speed 1}
+					}
+					{"effect"
+						{selector
+							{tag rv_effect_burn_end}
+						}
+						{effect burn_end}
+					}
+					{"effect"
+						{selector
+							{tag rv_break1}
+						}
+						{effect break}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

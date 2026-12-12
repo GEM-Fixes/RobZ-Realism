@@ -1,0 +1,183 @@
+{mission
+	; RobZ entity review: Weapons 02: type99rifle_g .. zbrojovka_brno_vz26
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "type99rifle_g" 0x8100
+		{Position -3620 -3570}
+		{Impregnability full}
+	}
+	{Entity "type99rifle_s" 0x8101
+		{Position -3620 -3410}
+		{Impregnability full}
+	}
+	{Entity "type99sniper" 0x8102
+		{Position -3620 -3280}
+		{Impregnability full}
+	}
+	{Entity "type_4at" 0x8103
+		{Position -3620 -3150}
+		{Impregnability full}
+	}
+	{Entity "type_97_antitank" 0x8104
+		{Position -3620 -2990}
+		{Impregnability full}
+	}
+	{Entity "valter" 0x8105
+		{Position -3620 -2830}
+		{Impregnability full}
+	}
+	{Entity "vickers_k" 0x8106
+		{Position -3620 -2670}
+		{Impregnability full}
+	}
+	{Entity "vickers_mk_i" 0x8107
+		{Position -3620 -2540}
+		{Impregnability full}
+	}
+	{Entity "vickers_mk_iv" 0x8108
+		{Position -3620 -2440}
+		{Impregnability full}
+	}
+	{Entity "vis_wz_35" 0x8109
+		{Position -3620 -2340}
+		{Impregnability full}
+	}
+	{Entity "vsg" 0x810a
+		{Position -3620 -2240}
+		{Impregnability full}
+	}
+	{Entity "winchester_model_12" 0x810b
+		{Position -3620 -2110}
+		{Impregnability full}
+	}
+	{Entity "zb30" 0x810c
+		{Position -3620 -1980}
+		{Impregnability full}
+	}
+	{Entity "zb53" 0x810d
+		{Position -3620 -1850}
+		{Impregnability full}
+	}
+	{Entity "zb_24rifle" 0x810e
+		{Position -3620 -1720}
+		{Impregnability full}
+	}
+	{Entity "zb_30lmg" 0x810f
+		{Position -3620 -1620}
+		{Impregnability full}
+	}
+	{Entity "zbrojovka_brno_vz26" 0x8110
+		{Position -3620 -1520}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8111
+		{Position -3850 -3570}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8112
+		{Position -3850 -2990}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8113
+		{Position -3850 -2340}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8114
+		{Position -3790 -2340}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8115
+		{Position -3850 -1720}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8116
+		{Position -3620 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x8117
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 1}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x8117}
+	{Brain 0x8117
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -3620 -4250 600}
+					{look_at -3620 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

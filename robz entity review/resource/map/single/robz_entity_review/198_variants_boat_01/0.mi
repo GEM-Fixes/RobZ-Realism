@@ -1,0 +1,138 @@
+{mission
+	; RobZ entity review: Variants Boats 01: adn_destroyer .. lci(l)
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "adn_destroyer" 0x8100
+		{Position -2602.4 -3338.2}
+		{Player 3}
+		{MID 1}
+		{TexMod "1"}
+		{Impregnability full}
+	}
+	{Entity "armor_barge_cs1" 0x8101
+		{Position -2602.4 -2540.4}
+		{Player 3}
+		{MID 2}
+		{TexMod "eng"}
+		{Impregnability full}
+	}
+	{Entity "armor_barge_cs2" 0x8102
+		{Position -2602.4 -1568.3}
+		{Player 3}
+		{MID 3}
+		{TexMod "eng"}
+		{Impregnability full}
+	}
+	{Entity "lci(l)" 0x8103
+		{Position -2602.4 -909.8}
+		{Player 3}
+		{MID 4}
+		{TexMod "1"}
+		{Impregnability full}
+	}
+	{Entity "lci(l)" 0x8104
+		{Position -407.3 -909.8}
+		{Player 3}
+		{MID 5}
+		{TexMod "2"}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8105
+		{Position -3850 -3338.2}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8106
+		{Position -2602.4 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8107
+		{Position -407.3 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x8108
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 6}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x8108}
+	{Brain 0x8108
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -2602.4 -4250 600}
+					{look_at -2602.4 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

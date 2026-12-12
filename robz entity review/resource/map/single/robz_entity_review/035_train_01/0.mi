@@ -1,0 +1,812 @@
+{mission
+	; RobZ entity review: Trains 01: cistern .. tramway
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "cistern" 0x8100
+		{Position -3448.6 -3500}
+		{Player 3}
+		{MID 1}
+		{Impregnability full}
+	}
+	{Entity "cistern" 0x8101
+		{Position -2945.7 -3500}
+		{Player 3}
+		{MID 2}
+		{Component "fuel"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "wheelleft1"
+			{State broken}
+		}
+		{Component "wheelright1"
+			{State broken}
+		}
+		{Component "wheelleft2"
+			{State broken}
+		}
+		{Component "wheelright2"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "cistern" 0x8102
+		{Position -2442.9 -3500}
+		{Player 3}
+		{MID 3}
+		{Component "fuel"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "wheelleft1"
+			{State destroyed}
+		}
+		{Component "wheelright1"
+			{State destroyed}
+		}
+		{Component "wheelleft2"
+			{State destroyed}
+		}
+		{Component "wheelright2"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "cistern" 0x8103
+		{Position -1940.1 -3500}
+		{Player 3}
+		{MID 4}
+		{SkeletonSrc "cistern_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Chassis
+			{Broken}
+		}
+		{Component "fuel"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "wheelleft1"
+			{State destroyed}
+		}
+		{Component "wheelright1"
+			{State destroyed}
+		}
+		{Component "wheelleft2"
+			{State destroyed}
+		}
+		{Component "wheelright2"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "cistern" 0x8104
+		{Position 574.1 -3500}
+		{Player 3}
+		{MID 5}
+	}
+	{Entity "cistern" 0x8105
+		{Position 1076.9 -3500}
+		{Player 3}
+		{MID 6}
+	}
+	{Entity "crane_m" 0x8106
+		{Position -3448.6 -3200}
+		{Player 3}
+		{MID 7}
+		{Impregnability full}
+	}
+	{Entity "crane_m" 0x8107
+		{Position -2945.7 -3200}
+		{Player 3}
+		{MID 8}
+		{Component "body"
+			{State broken}
+		}
+		{Component "turret"
+			{State broken}
+		}
+		{Component "engine"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "crane_m" 0x8108
+		{Position -2442.9 -3200}
+		{Player 3}
+		{MID 9}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "crane_m" 0x8109
+		{Position -1940.1 -3200}
+		{Player 3}
+		{MID 10}
+		{SkeletonSrc "crane_m_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Chassis
+			{Broken}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "crane_m" 0x810a
+		{Position 574.1 -3200}
+		{Player 3}
+		{MID 11}
+	}
+	{Entity "crane_m" 0x810b
+		{Position 1076.9 -3200}
+		{Player 3}
+		{MID 12}
+	}
+	{Entity "platform" 0x810c
+		{Position -3448.6 -2900}
+		{Player 3}
+		{MID 13}
+		{Impregnability full}
+	}
+	{Entity "platform" 0x810d
+		{Position -2945.7 -2900}
+		{Player 3}
+		{MID 14}
+		{Component "body"
+			{State broken}
+		}
+		{Component "wheelright1"
+			{State broken}
+		}
+		{Component "wheelleft1"
+			{State broken}
+		}
+		{Component "wheelright2"
+			{State broken}
+		}
+		{Component "wheelleft2"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "platform" 0x810e
+		{Position -2442.9 -2900}
+		{Player 3}
+		{MID 15}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "wheelright2"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "platform" 0x810f
+		{Position -1940.1 -2900}
+		{Player 3}
+		{MID 16}
+		{SkeletonSrc "platform_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Chassis
+			{Broken}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "wheelright2"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "platform" 0x8110
+		{Position 574.1 -2900}
+		{Player 3}
+		{MID 17}
+	}
+	{Entity "platform" 0x8111
+		{Position 1076.9 -2900}
+		{Player 3}
+		{MID 18}
+	}
+	{Entity "platform_can" 0x8112
+		{Position -3448.6 -2600}
+		{Player 3}
+		{MID 19}
+		{Impregnability full}
+	}
+	{Entity "platform_can" 0x8113
+		{Position -2945.7 -2600}
+		{Player 3}
+		{MID 20}
+		{Component "body"
+			{State broken}
+		}
+		{Component "wheelright1"
+			{State broken}
+		}
+		{Component "wheelleft1"
+			{State broken}
+		}
+		{Component "wheelright2"
+			{State broken}
+		}
+		{Component "wheelleft2"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "platform_can" 0x8114
+		{Position -2442.9 -2600}
+		{Player 3}
+		{MID 21}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "wheelright2"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "platform_can" 0x8115
+		{Position -1940.1 -2600}
+		{Player 3}
+		{MID 22}
+		{SkeletonSrc "platform_can_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Chassis
+			{Broken}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "wheelright2"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "platform_can" 0x8116
+		{Position 574.1 -2600}
+		{Player 3}
+		{MID 23}
+	}
+	{Entity "platform_can" 0x8117
+		{Position 1076.9 -2600}
+		{Player 3}
+		{MID 24}
+	}
+	{Entity "steam_locomotive" 0x8118
+		{Position -3448.6 -2300}
+		{Player 3}
+		{MID 25}
+		{Impregnability full}
+	}
+	{Entity "steam_locomotive" 0x8119
+		{Position -2945.7 -2300}
+		{Player 3}
+		{MID 26}
+		{Component "body"
+			{State broken}
+		}
+		{Component "engine"
+			{State broken}
+		}
+		{Component "cabin"
+			{State broken}
+		}
+		{Component "wheels_left"
+			{State broken}
+		}
+		{Component "wheels_right"
+			{State broken}
+		}
+		{Component "fore-part"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "steam_locomotive" 0x811a
+		{Position -2442.9 -2300}
+		{Player 3}
+		{MID 27}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "engine"
+			{State destroyed}
+		}
+		{Component "cabin"
+			{State destroyed}
+		}
+		{Component "wheels_left"
+			{State destroyed}
+		}
+		{Component "wheels_right"
+			{State destroyed}
+		}
+		{Component "fore-part"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "steam_locomotive" 0x811b
+		{Position -1940.1 -2300}
+		{Player 3}
+		{MID 28}
+		{SkeletonSrc "steam_locomotive_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Chassis
+			{Broken}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "engine"
+			{State destroyed}
+		}
+		{Component "cabin"
+			{State destroyed}
+		}
+		{Component "wheels_left"
+			{State destroyed}
+		}
+		{Component "wheels_right"
+			{State destroyed}
+		}
+		{Component "fore-part"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "steam_locomotive" 0x811c
+		{Position 574.1 -2300}
+		{Player 3}
+		{MID 29}
+	}
+	{Entity "steam_locomotive" 0x811d
+		{Position 1076.9 -2300}
+		{Player 3}
+		{MID 30}
+	}
+	{Entity "tendor" 0x811e
+		{Position -3448.6 -2000}
+		{Player 3}
+		{MID 31}
+		{Impregnability full}
+	}
+	{Entity "tendor" 0x811f
+		{Position -2945.7 -2000}
+		{Player 3}
+		{MID 32}
+		{Component "body"
+			{State broken}
+		}
+		{Component "body1"
+			{State broken}
+		}
+		{Component "suspender_right"
+			{State broken}
+		}
+		{Component "suspender_right1"
+			{State broken}
+		}
+		{Component "suspender_left"
+			{State broken}
+		}
+		{Component "suspender_left1"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "tendor" 0x8120
+		{Position -2442.9 -2000}
+		{Player 3}
+		{MID 33}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "body1"
+			{State destroyed}
+		}
+		{Component "suspender_right"
+			{State destroyed}
+		}
+		{Component "suspender_right1"
+			{State destroyed}
+		}
+		{Component "suspender_left"
+			{State destroyed}
+		}
+		{Component "suspender_left1"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "tendor" 0x8121
+		{Position -1940.1 -2000}
+		{Player 3}
+		{MID 34}
+		{SkeletonSrc "tendor_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Chassis
+			{Broken}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "body1"
+			{State destroyed}
+		}
+		{Component "suspender_right"
+			{State destroyed}
+		}
+		{Component "suspender_right1"
+			{State destroyed}
+		}
+		{Component "suspender_left"
+			{State destroyed}
+		}
+		{Component "suspender_left1"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "tendor" 0x8122
+		{Position 574.1 -2000}
+		{Player 3}
+		{MID 35}
+	}
+	{Entity "tendor" 0x8123
+		{Position 1076.9 -2000}
+		{Player 3}
+		{MID 36}
+	}
+	{Entity "tradevan" 0x8124
+		{Position -3448.6 -1700}
+		{Player 3}
+		{MID 37}
+		{Impregnability full}
+	}
+	{Entity "tradevan" 0x8125
+		{Position -2945.7 -1700}
+		{Player 3}
+		{MID 38}
+		{Component "body"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "tradevan" 0x8126
+		{Position -2442.9 -1700}
+		{Player 3}
+		{MID 39}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "tradevan" 0x8127
+		{Position -1940.1 -1700}
+		{Player 3}
+		{MID 40}
+		{SkeletonSrc "tradevan_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Chassis
+			{Broken}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "tradevan" 0x8128
+		{Position 71.3 -1700}
+		{Player 3}
+		{MID 41}
+	}
+	{Entity "tradevan" 0x8129
+		{Position 574.1 -1700}
+		{Player 3}
+		{MID 42}
+	}
+	{Entity "tradevan" 0x812a
+		{Position 1076.9 -1700}
+		{Player 3}
+		{MID 43}
+	}
+	{Entity "tradevan_explosive" 0x812b
+		{Position -3448.6 -1400}
+		{Player 3}
+		{MID 44}
+		{Impregnability full}
+	}
+	{Entity "tradevan_explosive" 0x812c
+		{Position -2945.7 -1400}
+		{Player 3}
+		{MID 45}
+		{Component "body"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "tradevan_explosive" 0x812d
+		{Position -2442.9 -1400}
+		{Player 3}
+		{MID 46}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "tradevan_explosive" 0x812e
+		{Position -1940.1 -1400}
+		{Player 3}
+		{MID 47}
+		{SkeletonSrc "tradevan_explosive_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Chassis
+			{Broken}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "tradevan_explosive" 0x812f
+		{Position 71.3 -1400}
+		{Player 3}
+		{MID 48}
+	}
+	{Entity "tradevan_explosive" 0x8130
+		{Position 574.1 -1400}
+		{Player 3}
+		{MID 49}
+	}
+	{Entity "tradevan_explosive" 0x8131
+		{Position 1076.9 -1400}
+		{Player 3}
+		{MID 50}
+	}
+	{Entity "tramway" 0x8132
+		{Position -3448.6 -1100}
+		{Player 3}
+		{MID 51}
+		{Impregnability full}
+	}
+	{Entity "tramway" 0x8133
+		{Position -1940.1 -1100}
+		{Player 3}
+		{MID 52}
+		{SkeletonSrc "tramway_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Chassis
+			{Broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "tramway" 0x8134
+		{Position 71.3 -1100}
+		{Player 3}
+		{MID 53}
+	}
+	{Entity "tramway" 0x8135
+		{Position 574.1 -1100}
+		{Player 3}
+		{MID 54}
+	}
+	{Entity "tramway" 0x8136
+		{Position 1076.9 -1100}
+		{Player 3}
+		{MID 55}
+	}
+	{Entity "post-wood3" 0x8137
+		{Position -3850 -3500}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8138
+		{Position -3850 -2300}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8139
+		{Position -3448.6 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813a
+		{Position -2945.7 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813b
+		{Position -2442.9 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813c
+		{Position -1940.1 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813d
+		{Position -1437.2 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813e
+		{Position -934.4 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813f
+		{Position -431.6 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8140
+		{Position 71.3 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8141
+		{Position 574.1 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8142
+		{Position 1076.9 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x8143
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 56}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x8143}
+	{Tags "rv_animate_doorleft" 0x8128}
+	{Tags "rv_animate_doorleft" 0x812f}
+	{Tags "rv_animate_doorright" 0x8128}
+	{Tags "rv_animate_doorright" 0x812f}
+	{Tags "rv_animate_doorright" 0x8134}
+	{Tags "rv_effect__burn" 0x8104}
+	{Tags "rv_effect__burn" 0x810a}
+	{Tags "rv_effect__burn" 0x8110}
+	{Tags "rv_effect__burn" 0x8116}
+	{Tags "rv_effect__burn" 0x811c}
+	{Tags "rv_effect__burn" 0x8122}
+	{Tags "rv_effect__burn" 0x8129}
+	{Tags "rv_effect__burn" 0x8130}
+	{Tags "rv_effect__burn" 0x8135}
+	{Tags "rv_effect_explosion" 0x8105}
+	{Tags "rv_effect_explosion" 0x810b}
+	{Tags "rv_effect_explosion" 0x8111}
+	{Tags "rv_effect_explosion" 0x8117}
+	{Tags "rv_effect_explosion" 0x811d}
+	{Tags "rv_effect_explosion" 0x8123}
+	{Tags "rv_effect_explosion" 0x812a}
+	{Tags "rv_effect_explosion" 0x8131}
+	{Tags "rv_effect_explosion" 0x8136}
+	{Brain 0x8143
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -3448.6 -4250 600}
+					{look_at -3448.6 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+			; play-only columns: the start trigger sets them; they show only when the mission is played
+			{"review:play_columns"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 2}
+					}
+					{"animate"
+						{selector
+							{tag rv_animate_doorleft}
+						}
+						{animation doorleft}
+						{speed 1}
+					}
+					{"animate"
+						{selector
+							{tag rv_animate_doorright}
+						}
+						{animation doorright}
+						{speed 1}
+					}
+					{"effect"
+						{selector
+							{tag rv_effect__burn}
+						}
+						{effect _burn}
+					}
+					{"effect"
+						{selector
+							{tag rv_effect_explosion}
+						}
+						{effect explosion}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

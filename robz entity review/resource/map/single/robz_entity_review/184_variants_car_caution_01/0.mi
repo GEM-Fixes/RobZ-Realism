@@ -1,0 +1,186 @@
+{mission
+	; RobZ entity review: CAUTION variants Cars trucks 01: fiat35_inf .. gmc
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "fiat35_inf" 0x8100
+		{Position -3542.3 -3550}
+		{Player 3}
+		{MID 1}
+		{TexMod "1"}
+		{Impregnability full}
+	}
+	{Entity "fiat35_inf" 0x8101
+		{Position -3227 -3550}
+		{Player 3}
+		{MID 2}
+		{TexMod "2"}
+		{Impregnability full}
+	}
+	{Entity "gmc" 0x8102
+		{Position -3542.3 -3350}
+		{Player 3}
+		{MID 3}
+		{TexMod "1"}
+		{Impregnability full}
+	}
+	{Entity "gmc" 0x8103
+		{Position -3227 -3350}
+		{Player 3}
+		{MID 4}
+		{TexMod "2"}
+		{Impregnability full}
+	}
+	{Entity "gmc" 0x8104
+		{Position -2911.7 -3350}
+		{Player 3}
+		{MID 5}
+		{TexMod "4"}
+		{Impregnability full}
+	}
+	{Entity "gmc" 0x8105
+		{Position -2596.3 -3350}
+		{Player 3}
+		{MID 6}
+		{TexMod "d"}
+		{Impregnability full}
+	}
+	{Entity "gmc" 0x8106
+		{Position -2281 -3350}
+		{Player 3}
+		{MID 7}
+		{TexMod "d_eng"}
+		{Impregnability full}
+	}
+	{Entity "gmc" 0x8107
+		{Position -1965.7 -3350}
+		{Player 3}
+		{MID 8}
+		{TexMod "merhabi"}
+		{Impregnability full}
+	}
+	{Entity "gmc" 0x8108
+		{Position -1650.3 -3350}
+		{Player 3}
+		{MID 9}
+		{TexMod "wueste"}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8109
+		{Position -3850 -3550}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810a
+		{Position -3542.3 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810b
+		{Position -3227 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810c
+		{Position -2911.7 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810d
+		{Position -2596.3 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810e
+		{Position -2281 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810f
+		{Position -1965.7 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8110
+		{Position -1650.3 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x8111
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 10}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x8111}
+	{Brain 0x8111
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -3542.3 -4250 600}
+					{look_at -3542.3 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

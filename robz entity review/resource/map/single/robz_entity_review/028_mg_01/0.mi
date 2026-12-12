@@ -1,0 +1,1379 @@
+{mission
+	; RobZ entity review: MGs 01: 303_bren_tripod .. zb53_stan
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "303_bren_tripod" 0x8100
+		{Position -3540 -3564.5}
+		{Player 3}
+		{MID 1}
+		{Impregnability full}
+	}
+	{Entity "303_bren_tripod" 0x8101
+		{Position -2900 -3564.5}
+		{Player 3}
+		{MID 2}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_bren_tripod" 0x8102
+		{Position -2580 -3564.5}
+		{Player 3}
+		{MID 3}
+		{SkeletonSrc "303_bren_tripod_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_bren_tripod" 0x8103
+		{Position -1940 -3564.5}
+		{Player 3}
+		{MID 4}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_bren_tripod" 0x8104
+		{Position -1620 -3564.5}
+		{Player 3}
+		{MID 5}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_bren_tripod" 0x8105
+		{Position -660 -3564.5}
+		{Player 3}
+		{MID 6}
+	}
+	{Entity "303_vickers_mki" 0x8106
+		{Position -3540 -3398.9}
+		{Player 3}
+		{MID 7}
+		{Impregnability full}
+	}
+	{Entity "303_vickers_mki" 0x8107
+		{Position -3220 -3398.9}
+		{Player 3}
+		{MID 8}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_vickers_mki" 0x8108
+		{Position -2900 -3398.9}
+		{Player 3}
+		{MID 9}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_vickers_mki" 0x8109
+		{Position -2580 -3398.9}
+		{Player 3}
+		{MID 10}
+		{SkeletonSrc "303_vickers_mki_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_vickers_mki" 0x810a
+		{Position -660 -3398.9}
+		{Player 3}
+		{MID 11}
+	}
+	{Entity "303_vickers_mkiv" 0x810b
+		{Position -3540 -3238.9}
+		{Player 3}
+		{MID 12}
+		{Impregnability full}
+	}
+	{Entity "303_vickers_mkiv" 0x810c
+		{Position -3220 -3238.9}
+		{Player 3}
+		{MID 13}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_vickers_mkiv" 0x810d
+		{Position -2900 -3238.9}
+		{Player 3}
+		{MID 14}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_vickers_mkiv" 0x810e
+		{Position -2580 -3238.9}
+		{Player 3}
+		{MID 15}
+		{SkeletonSrc "303_vickers_mkiv_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "303_vickers_mkiv" 0x810f
+		{Position -660 -3238.9}
+		{Player 3}
+		{MID 16}
+	}
+	{Entity "30_browning_m1919a4" 0x8110
+		{Position -3540 -3078.9}
+		{Player 3}
+		{MID 17}
+		{Impregnability full}
+	}
+	{Entity "30_browning_m1919a4" 0x8111
+		{Position -2900 -3078.9}
+		{Player 3}
+		{MID 18}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "30_browning_m1919a4" 0x8112
+		{Position -2580 -3078.9}
+		{Player 3}
+		{MID 19}
+		{SkeletonSrc "30_browning_m1919a4_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "30_browning_m1919a4" 0x8113
+		{Position -1940 -3078.9}
+		{Player 3}
+		{MID 20}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "30_browning_m1919a4" 0x8114
+		{Position -1620 -3078.9}
+		{Player 3}
+		{MID 21}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "30_browning_m1919a4" 0x8115
+		{Position -660 -3078.9}
+		{Player 3}
+		{MID 22}
+	}
+	{Entity "50_browning_m2hb" 0x8116
+		{Position -3540 -2918.9}
+		{Player 3}
+		{MID 23}
+		{Impregnability full}
+	}
+	{Entity "50_browning_m2hb" 0x8117
+		{Position -2900 -2918.9}
+		{Player 3}
+		{MID 24}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "50_browning_m2hb" 0x8118
+		{Position -2580 -2918.9}
+		{Player 3}
+		{MID 25}
+		{SkeletonSrc "50_browning_m2hb_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "50_browning_m2hb" 0x8119
+		{Position -1940 -2918.9}
+		{Player 3}
+		{MID 26}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "50_browning_m2hb" 0x811a
+		{Position -1620 -2918.9}
+		{Player 3}
+		{MID 27}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "50_browning_m2hb" 0x811b
+		{Position -660 -2918.9}
+		{Player 3}
+		{MID 28}
+	}
+	{Entity "besa_stan" 0x811c
+		{Position -3540 -2698.9}
+		{Player 3}
+		{MID 29}
+		{Impregnability full}
+	}
+	{Entity "besa_stan" 0x811d
+		{Position -3220 -2698.9}
+		{Player 3}
+		{MID 30}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "besa_stan" 0x811e
+		{Position -2900 -2698.9}
+		{Player 3}
+		{MID 31}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "besa_stan" 0x811f
+		{Position -2580 -2698.9}
+		{Player 3}
+		{MID 32}
+		{SkeletonSrc "besa_stan_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "besa_stan" 0x8120
+		{Position -1940 -2698.9}
+		{Player 3}
+		{MID 33}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "besa_stan" 0x8121
+		{Position -1620 -2698.9}
+		{Player 3}
+		{MID 34}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "besa_stan" 0x8122
+		{Position -660 -2698.9}
+		{Player 3}
+		{MID 35}
+	}
+	{Entity "browning_30cal" 0x8123
+		{Position -3540 -2478.9}
+		{Player 3}
+		{MID 36}
+		{Impregnability full}
+	}
+	{Entity "browning_30cal" 0x8124
+		{Position -2900 -2478.9}
+		{Player 3}
+		{MID 37}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "browning_30cal" 0x8125
+		{Position -2580 -2478.9}
+		{Player 3}
+		{MID 38}
+		{SkeletonSrc "browning_30cal_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "browning_30cal" 0x8126
+		{Position -660 -2478.9}
+		{Player 3}
+		{MID 39}
+	}
+	{Entity "browning_m2hb" 0x8127
+		{Position -3540 -2318.9}
+		{Player 3}
+		{MID 40}
+		{Impregnability full}
+	}
+	{Entity "browning_m2hb" 0x8128
+		{Position -2900 -2318.9}
+		{Player 3}
+		{MID 41}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "browning_m2hb" 0x8129
+		{Position -2580 -2318.9}
+		{Player 3}
+		{MID 42}
+		{SkeletonSrc "browning_m2hb_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "support"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "browning_m2hb" 0x812a
+		{Position -660 -2318.9}
+		{Player 3}
+		{MID 43}
+	}
+	{Entity "ds39_degtyaryov" 0x812b
+		{Position -3540 -2158.9}
+		{Player 3}
+		{MID 44}
+		{Impregnability full}
+	}
+	{Entity "ds39_degtyaryov" 0x812c
+		{Position -3220 -2158.9}
+		{Player 3}
+		{MID 45}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "ds39_degtyaryov" 0x812d
+		{Position -2900 -2158.9}
+		{Player 3}
+		{MID 46}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "ds39_degtyaryov" 0x812e
+		{Position -2580 -2158.9}
+		{Player 3}
+		{MID 47}
+		{SkeletonSrc "ds39_degtyaryov_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "ds39_degtyaryov" 0x812f
+		{Position -660 -2158.9}
+		{Player 3}
+		{MID 48}
+	}
+	{Entity "maxim_1910_30" 0x8130
+		{Position -3540 -1998.9}
+		{Player 3}
+		{MID 49}
+		{Impregnability full}
+	}
+	{Entity "maxim_1910_30" 0x8131
+		{Position -3220 -1998.9}
+		{Player 3}
+		{MID 50}
+		{Component "wheelleft"
+			{State broken}
+		}
+		{Component "wheelright"
+			{State broken}
+		}
+		{Component "turret"
+			{State broken}
+		}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "maxim_1910_30" 0x8132
+		{Position -2900 -1998.9}
+		{Player 3}
+		{MID 51}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "maxim_1910_30" 0x8133
+		{Position -2580 -1998.9}
+		{Player 3}
+		{MID 52}
+		{SkeletonSrc "maxim_1910_30_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "maxim_1910_30" 0x8134
+		{Position -660 -1998.9}
+		{Player 3}
+		{MID 53}
+	}
+	{Entity "mg34_lafette" 0x8135
+		{Position -3540 -1838.9}
+		{Player 3}
+		{MID 54}
+		{Impregnability full}
+	}
+	{Entity "mg34_lafette" 0x8136
+		{Position -2900 -1838.9}
+		{Player 3}
+		{MID 55}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg34_lafette" 0x8137
+		{Position -2580 -1838.9}
+		{Player 3}
+		{MID 56}
+		{SkeletonSrc "mg34_lafette_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg34_lafette" 0x8138
+		{Position -660 -1838.9}
+		{Player 3}
+		{MID 57}
+	}
+	{Entity "mg34_lafette_ger2" 0x8139
+		{Position -3540 -1678.9}
+		{Player 3}
+		{MID 58}
+		{Impregnability full}
+	}
+	{Entity "mg34_lafette_ger2" 0x813a
+		{Position -2900 -1678.9}
+		{Player 3}
+		{MID 59}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg34_lafette_ger2" 0x813b
+		{Position -2580 -1678.9}
+		{Player 3}
+		{MID 60}
+		{SkeletonSrc "mg34_lafette_ger2_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg34_lafette_ger2" 0x813c
+		{Position -660 -1678.9}
+		{Player 3}
+		{MID 61}
+	}
+	{Entity "mg34_lafette_ss" 0x813d
+		{Position -3540 -1518.9}
+		{Player 3}
+		{MID 62}
+		{Impregnability full}
+	}
+	{Entity "mg34_lafette_ss" 0x813e
+		{Position -2900 -1518.9}
+		{Player 3}
+		{MID 63}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg34_lafette_ss" 0x813f
+		{Position -2580 -1518.9}
+		{Player 3}
+		{MID 64}
+		{SkeletonSrc "mg34_lafette_ss_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg34_lafette_ss" 0x8140
+		{Position -660 -1518.9}
+		{Player 3}
+		{MID 65}
+	}
+	{Entity "mg42_lafette" 0x8141
+		{Position -3540 -1358.9}
+		{Player 3}
+		{MID 66}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette" 0x8142
+		{Position -2900 -1358.9}
+		{Player 3}
+		{MID 67}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette" 0x8143
+		{Position -2580 -1358.9}
+		{Player 3}
+		{MID 68}
+		{SkeletonSrc "mg42_lafette_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette" 0x8144
+		{Position -660 -1358.9}
+		{Player 3}
+		{MID 69}
+	}
+	{Entity "mg42_lafette_ger2" 0x8145
+		{Position -3540 -1198.9}
+		{Player 3}
+		{MID 70}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette_ger2" 0x8146
+		{Position -2900 -1198.9}
+		{Player 3}
+		{MID 71}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette_ger2" 0x8147
+		{Position -2580 -1198.9}
+		{Player 3}
+		{MID 72}
+		{SkeletonSrc "mg42_lafette_ger2_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette_ger2" 0x8148
+		{Position -660 -1198.9}
+		{Player 3}
+		{MID 73}
+	}
+	{Entity "mg42_lafette_ss" 0x8149
+		{Position -3540 -1038.9}
+		{Player 3}
+		{MID 74}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette_ss" 0x814a
+		{Position -2900 -1038.9}
+		{Player 3}
+		{MID 75}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette_ss" 0x814b
+		{Position -2580 -1038.9}
+		{Player 3}
+		{MID 76}
+		{SkeletonSrc "mg42_lafette_ss_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette_ss" 0x814c
+		{Position -660 -1038.9}
+		{Player 3}
+		{MID 77}
+	}
+	{Entity "mg42_lafette_vet" 0x814d
+		{Position -3540 -878.9}
+		{Player 3}
+		{MID 78}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette_vet" 0x814e
+		{Position -2900 -878.9}
+		{Player 3}
+		{MID 79}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette_vet" 0x814f
+		{Position -2580 -878.9}
+		{Player 3}
+		{MID 80}
+		{SkeletonSrc "mg42_lafette_vet_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "mg42_lafette_vet" 0x8150
+		{Position -660 -878.9}
+		{Player 3}
+		{MID 81}
+	}
+	{Entity "sg43_goryunov" 0x8151
+		{Position -3540 -718.9}
+		{Player 3}
+		{MID 82}
+		{Impregnability full}
+	}
+	{Entity "sg43_goryunov" 0x8152
+		{Position -3220 -718.9}
+		{Player 3}
+		{MID 83}
+		{Component "wheelleft"
+			{State broken}
+		}
+		{Component "wheelright"
+			{State broken}
+		}
+		{Component "turret"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "sg43_goryunov" 0x8153
+		{Position -2580 -718.9}
+		{Player 3}
+		{MID 84}
+		{SkeletonSrc "sg43_goryunov_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Impregnability full}
+	}
+	{Entity "sg43_goryunov" 0x8154
+		{Position -660 -718.9}
+		{Player 3}
+		{MID 85}
+	}
+	{Entity "type1_stan" 0x8155
+		{Position -3540 -558.9}
+		{Player 3}
+		{MID 86}
+		{Impregnability full}
+	}
+	{Entity "type1_stan" 0x8156
+		{Position -3220 -558.9}
+		{Player 3}
+		{MID 87}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "type1_stan" 0x8157
+		{Position -2900 -558.9}
+		{Player 3}
+		{MID 88}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "type1_stan" 0x8158
+		{Position -2580 -558.9}
+		{Player 3}
+		{MID 89}
+		{SkeletonSrc "type1_stan_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "type1_stan" 0x8159
+		{Position -660 -558.9}
+		{Player 3}
+		{MID 90}
+	}
+	{Entity "type92_stan" 0x815a
+		{Position -3540 -398.9}
+		{Player 3}
+		{MID 91}
+		{Impregnability full}
+	}
+	{Entity "type92_stan" 0x815b
+		{Position -3220 -398.9}
+		{Player 3}
+		{MID 92}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "type92_stan" 0x815c
+		{Position -2900 -398.9}
+		{Player 3}
+		{MID 93}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "type92_stan" 0x815d
+		{Position -2580 -398.9}
+		{Player 3}
+		{MID 94}
+		{SkeletonSrc "type92_stan_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "type92_stan" 0x815e
+		{Position -660 -398.9}
+		{Player 3}
+		{MID 95}
+	}
+	{Entity "type92_stan_mohpa" 0x815f
+		{Position -3540 -238.9}
+		{Player 3}
+		{MID 96}
+		{Impregnability full}
+	}
+	{Entity "type92_stan_mohpa" 0x8160
+		{Position -3220 -238.9}
+		{Player 3}
+		{MID 97}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "type92_stan_mohpa" 0x8161
+		{Position -2900 -238.9}
+		{Player 3}
+		{MID 98}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "type92_stan_mohpa" 0x8162
+		{Position -2580 -238.9}
+		{Player 3}
+		{MID 99}
+		{SkeletonSrc "type92_stan_mohpa_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "type92_stan_mohpa" 0x8163
+		{Position -660 -238.9}
+		{Player 3}
+		{MID 100}
+	}
+	{Entity "zb53_stan" 0x8164
+		{Position -3540 -18.9}
+		{Player 3}
+		{MID 101}
+		{Impregnability full}
+	}
+	{Entity "zb53_stan" 0x8165
+		{Position -3220 -18.9}
+		{Player 3}
+		{MID 102}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "zb53_stan" 0x8166
+		{Position -2900 -18.9}
+		{Player 3}
+		{MID 103}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zb53_stan" 0x8167
+		{Position -2580 -18.9}
+		{Player 3}
+		{MID 104}
+		{SkeletonSrc "zb53_stan_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zb53_stan" 0x8168
+		{Position -1940 -18.9}
+		{Player 3}
+		{MID 105}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "zb53_stan" 0x8169
+		{Position -1620 -18.9}
+		{Player 3}
+		{MID 106}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "zb53_stan" 0x816a
+		{Position -660 -18.9}
+		{Player 3}
+		{MID 107}
+	}
+	{Entity "post-wood3" 0x816b
+		{Position -3850 -3564.5}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816c
+		{Position -3850 -2918.9}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816d
+		{Position -3850 -1998.9}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816e
+		{Position -3790 -1998.9}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x816f
+		{Position -3850 -1198.9}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8170
+		{Position -3850 -398.9}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8171
+		{Position -3790 -398.9}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8172
+		{Position -3540 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8173
+		{Position -3220 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8174
+		{Position -2900 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8175
+		{Position -2580 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8176
+		{Position -2260 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8177
+		{Position -1940 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8178
+		{Position -1620 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8179
+		{Position -1300 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x817a
+		{Position -980 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x817b
+		{Position -660 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x817c
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 108}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x817c}
+	{Tags "rv_effect_explosion" 0x8105}
+	{Tags "rv_effect_explosion" 0x810a}
+	{Tags "rv_effect_explosion" 0x810f}
+	{Tags "rv_effect_explosion" 0x8115}
+	{Tags "rv_effect_explosion" 0x811b}
+	{Tags "rv_effect_explosion" 0x8122}
+	{Tags "rv_effect_explosion" 0x8126}
+	{Tags "rv_effect_explosion" 0x812a}
+	{Tags "rv_effect_explosion" 0x812f}
+	{Tags "rv_effect_explosion" 0x8134}
+	{Tags "rv_effect_explosion" 0x8138}
+	{Tags "rv_effect_explosion" 0x813c}
+	{Tags "rv_effect_explosion" 0x8140}
+	{Tags "rv_effect_explosion" 0x8144}
+	{Tags "rv_effect_explosion" 0x8148}
+	{Tags "rv_effect_explosion" 0x814c}
+	{Tags "rv_effect_explosion" 0x8150}
+	{Tags "rv_effect_explosion" 0x8154}
+	{Tags "rv_effect_explosion" 0x8159}
+	{Tags "rv_effect_explosion" 0x815e}
+	{Tags "rv_effect_explosion" 0x8163}
+	{Tags "rv_effect_explosion" 0x816a}
+	{Brain 0x817c
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -3540 -4250 600}
+					{look_at -3540 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+			; play-only columns: the start trigger sets them; they show only when the mission is played
+			{"review:play_columns"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 2}
+					}
+					{"effect"
+						{selector
+							{tag rv_effect_explosion}
+						}
+						{effect explosion}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

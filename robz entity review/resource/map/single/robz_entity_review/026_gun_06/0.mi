@@ -1,0 +1,812 @@
+{mission
+	; RobZ entity review: Guns 06: vickers_stan .. zis3_guard
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "vickers_stan" 0x8100
+		{Position -3560 -3540}
+		{Player 3}
+		{MID 1}
+		{Impregnability full}
+	}
+	{Entity "vickers_stan" 0x8101
+		{Position -3280 -3540}
+		{Player 3}
+		{MID 2}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "vickers_stan" 0x8102
+		{Position -3000 -3540}
+		{Player 3}
+		{MID 3}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "vickers_stan" 0x8103
+		{Position -2720 -3540}
+		{Player 3}
+		{MID 4}
+		{SkeletonSrc "vickers_stan_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "vickers_stan" 0x8104
+		{Position -1040 -3540}
+		{Player 3}
+		{MID 5}
+	}
+	{Entity "vickers_stan_fix" 0x8105
+		{Position -3560 -3320}
+		{Player 3}
+		{MID 6}
+		{Impregnability full}
+	}
+	{Entity "vickers_stan_fix" 0x8106
+		{Position -3280 -3320}
+		{Player 3}
+		{MID 7}
+		{Component "trail"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "vickers_stan_fix" 0x8107
+		{Position -3000 -3320}
+		{Player 3}
+		{MID 8}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "vickers_stan_fix" 0x8108
+		{Position -2720 -3320}
+		{Player 3}
+		{MID 9}
+		{SkeletonSrc "vickers_stan_fix_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "trail"
+			{State destroyed}
+		}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "vickers_stan_fix" 0x8109
+		{Position -1040 -3320}
+		{Player 3}
+		{MID 10}
+	}
+	{Entity "zis2" 0x810a
+		{Position -3560 -3100}
+		{Player 3}
+		{MID 11}
+		{Impregnability full}
+	}
+	{Entity "zis2" 0x810b
+		{Position -3280 -3100}
+		{Player 3}
+		{MID 12}
+		{Component "standl"
+			{State broken}
+		}
+		{Component "standr"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "turret"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Component "wheelright"
+			{State broken}
+		}
+		{Component "wheelleft"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2" 0x810c
+		{Position -3000 -3100}
+		{Player 3}
+		{MID 13}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2" 0x810d
+		{Position -2720 -3100}
+		{Player 3}
+		{MID 14}
+		{SkeletonSrc "zis2_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2" 0x810e
+		{Position -2160 -3100}
+		{Player 3}
+		{MID 15}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2" 0x810f
+		{Position -1880 -3100}
+		{Player 3}
+		{MID 16}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2" 0x8110
+		{Position -1040 -3100}
+		{Player 3}
+		{MID 17}
+	}
+	{Entity "zis2_guard" 0x8111
+		{Position -3560 -2880}
+		{Player 3}
+		{MID 18}
+		{Impregnability full}
+	}
+	{Entity "zis2_guard" 0x8112
+		{Position -3280 -2880}
+		{Player 3}
+		{MID 19}
+		{Component "standl"
+			{State broken}
+		}
+		{Component "standr"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "turret"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Component "wheelright"
+			{State broken}
+		}
+		{Component "wheelleft"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2_guard" 0x8113
+		{Position -3000 -2880}
+		{Player 3}
+		{MID 20}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2_guard" 0x8114
+		{Position -2720 -2880}
+		{Player 3}
+		{MID 21}
+		{SkeletonSrc "zis2_guard_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2_guard" 0x8115
+		{Position -2160 -2880}
+		{Player 3}
+		{MID 22}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2_guard" 0x8116
+		{Position -1880 -2880}
+		{Player 3}
+		{MID 23}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis2_guard" 0x8117
+		{Position -1040 -2880}
+		{Player 3}
+		{MID 24}
+	}
+	{Entity "zis3" 0x8118
+		{Position -3560 -2660}
+		{Player 3}
+		{MID 25}
+		{Impregnability full}
+	}
+	{Entity "zis3" 0x8119
+		{Position -3280 -2660}
+		{Player 3}
+		{MID 26}
+		{Component "standl"
+			{State broken}
+		}
+		{Component "standr"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "turret"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Component "wheelright"
+			{State broken}
+		}
+		{Component "wheelleft"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3" 0x811a
+		{Position -3000 -2660}
+		{Player 3}
+		{MID 27}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3" 0x811b
+		{Position -2720 -2660}
+		{Player 3}
+		{MID 28}
+		{SkeletonSrc "zis3_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3" 0x811c
+		{Position -2160 -2660}
+		{Player 3}
+		{MID 29}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3" 0x811d
+		{Position -1880 -2660}
+		{Player 3}
+		{MID 30}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3" 0x811e
+		{Position -1040 -2660}
+		{Player 3}
+		{MID 31}
+	}
+	{Entity "zis3_41" 0x811f
+		{Position -3560 -2440}
+		{Player 3}
+		{MID 32}
+		{Impregnability full}
+	}
+	{Entity "zis3_41" 0x8120
+		{Position -3000 -2440}
+		{Player 3}
+		{MID 33}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_41" 0x8121
+		{Position -2720 -2440}
+		{Player 3}
+		{MID 34}
+		{SkeletonSrc "zis3_41_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_41" 0x8122
+		{Position -2160 -2440}
+		{Player 3}
+		{MID 35}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_41" 0x8123
+		{Position -1880 -2440}
+		{Player 3}
+		{MID 36}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_41" 0x8124
+		{Position -1040 -2440}
+		{Player 3}
+		{MID 37}
+	}
+	{Entity "zis3_42" 0x8125
+		{Position -3560 -2220}
+		{Player 3}
+		{MID 38}
+		{Impregnability full}
+	}
+	{Entity "zis3_42" 0x8126
+		{Position -3000 -2220}
+		{Player 3}
+		{MID 39}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_42" 0x8127
+		{Position -2720 -2220}
+		{Player 3}
+		{MID 40}
+		{SkeletonSrc "zis3_42_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_42" 0x8128
+		{Position -2160 -2220}
+		{Player 3}
+		{MID 41}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_42" 0x8129
+		{Position -1880 -2220}
+		{Player 3}
+		{MID 42}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_42" 0x812a
+		{Position -1040 -2220}
+		{Player 3}
+		{MID 43}
+	}
+	{Entity "zis3_guard" 0x812b
+		{Position -3560 -2000}
+		{Player 3}
+		{MID 44}
+		{Impregnability full}
+	}
+	{Entity "zis3_guard" 0x812c
+		{Position -3280 -2000}
+		{Player 3}
+		{MID 45}
+		{Component "standl"
+			{State broken}
+		}
+		{Component "standr"
+			{State broken}
+		}
+		{Component "shield"
+			{State broken}
+		}
+		{Component "body"
+			{State broken}
+		}
+		{Component "turret"
+			{State broken}
+		}
+		{Component "gun"
+			{State broken}
+		}
+		{Component "wheelright"
+			{State broken}
+		}
+		{Component "wheelleft"
+			{State broken}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_guard" 0x812d
+		{Position -3000 -2000}
+		{Player 3}
+		{MID 46}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_guard" 0x812e
+		{Position -2720 -2000}
+		{Player 3}
+		{MID 47}
+		{SkeletonSrc "zis3_guard_xx"}
+		{Able "-repaired" "-select" "-minimap" "exploded"}
+		{Component "shield"
+			{State destroyed}
+		}
+		{Component "body"
+			{State destroyed}
+		}
+		{Component "turret"
+			{State destroyed}
+		}
+		{Component "gun"
+			{State destroyed}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_guard" 0x812f
+		{Position -2160 -2000}
+		{Player 3}
+		{MID 48}
+		{Extender "cannon"
+			{state move}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_guard" 0x8130
+		{Position -1880 -2000}
+		{Player 3}
+		{MID 49}
+		{Extender "cannon"
+			{state trailing}
+		}
+		{Impregnability full}
+	}
+	{Entity "zis3_guard" 0x8131
+		{Position -1040 -2000}
+		{Player 3}
+		{MID 50}
+	}
+	{Entity "post-wood3" 0x8132
+		{Position -3850 -3540}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8133
+		{Position -3850 -2660}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8134
+		{Position -3560 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8135
+		{Position -3280 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8136
+		{Position -3000 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8137
+		{Position -2720 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8138
+		{Position -2440 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8139
+		{Position -2160 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813a
+		{Position -1880 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813b
+		{Position -1600 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813c
+		{Position -1320 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x813d
+		{Position -1040 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x813e
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 51}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x813e}
+	{Tags "rv_effect_explosion" 0x8104}
+	{Tags "rv_effect_explosion" 0x8109}
+	{Tags "rv_effect_explosion" 0x8110}
+	{Tags "rv_effect_explosion" 0x8117}
+	{Tags "rv_effect_explosion" 0x811e}
+	{Tags "rv_effect_explosion" 0x8124}
+	{Tags "rv_effect_explosion" 0x812a}
+	{Tags "rv_effect_explosion" 0x8131}
+	{Brain 0x813e
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -3560 -4250 600}
+					{look_at -3560 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+			; play-only columns: the start trigger sets them; they show only when the mission is played
+			{"review:play_columns"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 2}
+					}
+					{"effect"
+						{selector
+							{tag rv_effect_explosion}
+						}
+						{effect explosion}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

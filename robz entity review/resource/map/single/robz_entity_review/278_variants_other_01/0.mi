@@ -1,0 +1,113 @@
+{mission
+	; RobZ entity review: Variants Other 01: chicken .. chicken
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "chicken" 0x8100
+		{Position -3540 -3490}
+		{TexMod "1"}
+		{Impregnability full}
+	}
+	{Entity "chicken" 0x8101
+		{Position -3220 -3490}
+		{TexMod "2"}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8102
+		{Position -3850 -3490}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8103
+		{Position -3540 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8104
+		{Position -3220 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x8105
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 1}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x8105}
+	{Brain 0x8105
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -3540 -4250 600}
+					{look_at -3540 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

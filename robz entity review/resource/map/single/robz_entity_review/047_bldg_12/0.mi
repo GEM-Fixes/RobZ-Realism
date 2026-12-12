@@ -1,0 +1,600 @@
+{mission
+	; RobZ entity review: Buildings small 12: car-dead1 .. clothes2_hs2
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "car-dead1" 0x8100
+		{Position -3510 -3460}
+		{Impregnability full}
+	}
+	{Entity "car-dead1" 0x8101
+		{Position -3130 -3460}
+		{SkeletonSrc "car-dead1_x"}
+		{Impregnability full}
+	}
+	{Entity "car-dead2" 0x8102
+		{Position -3510 -3080}
+		{Impregnability full}
+	}
+	{Entity "car-dead2" 0x8103
+		{Position -3130 -3080}
+		{SkeletonSrc "car-dead2_x"}
+		{Impregnability full}
+	}
+	{Entity "cargo_explosive" 0x8104
+		{Position -3510 -2741.5}
+		{Impregnability full}
+	}
+	{Entity "cargo_explosive" 0x8105
+		{Position -3130 -2741.5}
+		{SkeletonSrc "cargo_explosive_x"}
+		{Impregnability full}
+	}
+	{Entity "cargo_explosive" 0x8106
+		{Position -470 -2741.5}
+	}
+	{Entity "cargo_steel" 0x8107
+		{Position -3510 -2443.2}
+		{Impregnability full}
+	}
+	{Entity "cargo_steel" 0x8108
+		{Position -3130 -2443.2}
+		{SkeletonSrc "cargo_steel_x"}
+		{Impregnability full}
+	}
+	{Entity "cargo_steel" 0x8109
+		{Position -470 -2443.2}
+	}
+	{Entity "carriage" 0x810a
+		{Position -3510 -2183.3}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner01" 0x810b
+		{Position -3510 -1906.8}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner01" 0x810c
+		{Position -3130 -1906.8}
+		{SkeletonSrc "ch_farm_corner01_x"}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner01" 0x810d
+		{Position -470 -1906.8}
+	}
+	{Entity "ch_farm_corner01" 0x810e
+		{Position 670 -1906.8}
+	}
+	{Entity "ch_farm_corner03" 0x810f
+		{Position -3510 -1569.2}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner03" 0x8110
+		{Position -3130 -1569.2}
+		{SkeletonSrc "ch_farm_corner03_x"}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner03" 0x8111
+		{Position -470 -1569.2}
+	}
+	{Entity "ch_farm_corner03" 0x8112
+		{Position 670 -1569.2}
+	}
+	{Entity "ch_farm_corner12" 0x8113
+		{Position -3510 -1269.8}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner12" 0x8114
+		{Position -3130 -1269.8}
+		{SkeletonSrc "ch_farm_corner12_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner12" 0x8115
+		{Position -470 -1269.8}
+	}
+	{Entity "ch_farm_corner12" 0x8116
+		{Position 670 -1269.8}
+	}
+	{Entity "ch_farm_corner13" 0x8117
+		{Position -3510 -983.6}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner13" 0x8118
+		{Position -3130 -983.6}
+		{SkeletonSrc "ch_farm_corner13_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner13" 0x8119
+		{Position -470 -983.6}
+	}
+	{Entity "ch_farm_corner13" 0x811a
+		{Position 670 -983.6}
+	}
+	{Entity "ch_farm_corner17" 0x811b
+		{Position -3510 -693.3}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner17" 0x811c
+		{Position -3130 -693.3}
+		{SkeletonSrc "ch_farm_corner17_x"}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner17" 0x811d
+		{Position -470 -693.3}
+	}
+	{Entity "ch_farm_corner17" 0x811e
+		{Position 670 -693.3}
+	}
+	{Entity "ch_farm_corner19" 0x811f
+		{Position -3510 -414.5}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner19" 0x8120
+		{Position -3130 -414.5}
+		{SkeletonSrc "ch_farm_corner19_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner19" 0x8121
+		{Position -470 -414.5}
+	}
+	{Entity "ch_farm_corner19" 0x8122
+		{Position 670 -414.5}
+	}
+	{Entity "ch_farm_corner22" 0x8123
+		{Position -3510 -141.4}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner22" 0x8124
+		{Position -3130 -141.4}
+		{SkeletonSrc "ch_farm_corner22_x"}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner22" 0x8125
+		{Position -1990 -141.4}
+		{Extender "window"
+			{window3 0}
+		}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner22" 0x8126
+		{Position -470 -141.4}
+	}
+	{Entity "ch_farm_corner22" 0x8127
+		{Position 670 -141.4}
+	}
+	{Entity "ch_farm_corner23" 0x8128
+		{Position -3510 116.9}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner23" 0x8129
+		{Position -3130 116.9}
+		{SkeletonSrc "ch_farm_corner23_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner23" 0x812a
+		{Position -470 116.9}
+	}
+	{Entity "ch_farm_corner23" 0x812b
+		{Position 670 116.9}
+	}
+	{Entity "ch_farm_corner_inner01" 0x812c
+		{Position -3510 395.7}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner_inner01" 0x812d
+		{Position -3130 395.7}
+		{SkeletonSrc "ch_farm_corner_inner01_x"}
+		{Impregnability full}
+	}
+	{Entity "ch_farm_corner_inner01" 0x812e
+		{Position -470 395.7}
+	}
+	{Entity "ch_farm_corner_inner01" 0x812f
+		{Position 670 395.7}
+	}
+	{Entity "ch_roof1" 0x8130
+		{Position -3510 688.3}
+		{Impregnability full}
+	}
+	{Entity "ch_roof1" 0x8131
+		{Position -3130 688.3}
+		{SkeletonSrc "ch_roof1_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "ch_roof1" 0x8132
+		{Position -470 688.3}
+	}
+	{Entity "ch_roof4" 0x8133
+		{Position -3510 949.9}
+		{Impregnability full}
+	}
+	{Entity "ch_roof4" 0x8134
+		{Position -3130 949.9}
+		{SkeletonSrc "ch_roof4_x"}
+		{Impregnability full}
+	}
+	{Entity "ch_roof4" 0x8135
+		{Position -470 949.9}
+	}
+	{Entity "ch_roof4" 0x8136
+		{Position 670 949.9}
+	}
+	{Entity "ch_roof5" 0x8137
+		{Position -3510 1175.9}
+		{Impregnability full}
+	}
+	{Entity "ch_roof5" 0x8138
+		{Position -3130 1175.9}
+		{SkeletonSrc "ch_roof5_x"}
+		{Impregnability full}
+	}
+	{Entity "ch_roof5" 0x8139
+		{Position -470 1175.9}
+	}
+	{Entity "chick_rack01" 0x813a
+		{Position -3510 1395.9}
+		{Impregnability full}
+	}
+	{Entity "chick_rack01" 0x813b
+		{Position -3130 1395.9}
+		{SkeletonSrc "chick_rack01_x"}
+		{Impregnability full}
+	}
+	{Entity "chick_rack01" 0x813c
+		{Position -470 1395.9}
+	}
+	{Entity "chick_rack02" 0x813d
+		{Position -3510 1615.9}
+		{Impregnability full}
+	}
+	{Entity "chick_rack02" 0x813e
+		{Position -3130 1615.9}
+		{SkeletonSrc "chick_rack02_x"}
+		{Impregnability full}
+	}
+	{Entity "chick_rack02" 0x813f
+		{Position -470 1615.9}
+	}
+	{Entity "chick_rack05" 0x8140
+		{Position -3510 1835.9}
+		{Impregnability full}
+	}
+	{Entity "chick_rack05" 0x8141
+		{Position -3130 1835.9}
+		{SkeletonSrc "chick_rack05_x"}
+		{Impregnability full}
+	}
+	{Entity "chick_rack05" 0x8142
+		{Position -470 1835.9}
+	}
+	{Entity "chick_rack08" 0x8143
+		{Position -3510 2055.9}
+		{Impregnability full}
+	}
+	{Entity "chick_rack08" 0x8144
+		{Position -3130 2055.9}
+		{SkeletonSrc "chick_rack08_x"}
+		{Impregnability full}
+	}
+	{Entity "chick_rack08" 0x8145
+		{Position -470 2055.9}
+	}
+	{Entity "cloth" 0x8146
+		{Position -3510 2276.9}
+		{Impregnability full}
+	}
+	{Entity "cloth" 0x8147
+		{Position -3130 2276.9}
+		{SkeletonSrc "cloth_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "cloth" 0x8148
+		{Position -470 2276.9}
+	}
+	{Entity "cloth" 0x8149
+		{Position 670 2276.9}
+	}
+	{Entity "clothes1_hs1" 0x814a
+		{Position -3510 2577.8}
+		{Impregnability full}
+	}
+	{Entity "clothes1_hs1" 0x814b
+		{Position -3130 2577.8}
+		{SkeletonSrc "clothes1_hs1_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "clothes1_hs1" 0x814c
+		{Position -470 2577.8}
+	}
+	{Entity "clothes1_hs2" 0x814d
+		{Position -3510 2957.8}
+		{Impregnability full}
+	}
+	{Entity "clothes1_hs2" 0x814e
+		{Position -3130 2957.8}
+		{SkeletonSrc "clothes1_hs2_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "clothes1_hs2" 0x814f
+		{Position -470 2957.8}
+	}
+	{Entity "clothes2_hs1" 0x8150
+		{Position -3510 3337.8}
+		{Impregnability full}
+	}
+	{Entity "clothes2_hs1" 0x8151
+		{Position -3130 3337.8}
+		{SkeletonSrc "clothes2_hs1_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "clothes2_hs1" 0x8152
+		{Position -470 3337.8}
+	}
+	{Entity "clothes2_hs2" 0x8153
+		{Position -3510 3717.8}
+		{Impregnability full}
+	}
+	{Entity "clothes2_hs2" 0x8154
+		{Position -3130 3717.8}
+		{SkeletonSrc "clothes2_hs2_x"}
+		{Extender "structure_bone"
+			{crushed}
+		}
+		{Impregnability full}
+	}
+	{Entity "clothes2_hs2" 0x8155
+		{Position -470 3717.8}
+	}
+	{Entity "post-wood3" 0x8156
+		{Position -3850 -3460}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8157
+		{Position -3850 -2183.3}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8158
+		{Position -3850 -693.3}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8159
+		{Position -3790 -693.3}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x815a
+		{Position -3850 688.3}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x815b
+		{Position -3850 1835.9}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x815c
+		{Position -3790 1835.9}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x815d
+		{Position -3850 3337.8}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x815e
+		{Position -3510 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x815f
+		{Position -3130 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8160
+		{Position -2750 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8161
+		{Position -2370 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8162
+		{Position -1990 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8163
+		{Position -1610 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8164
+		{Position -1230 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8165
+		{Position -850 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8166
+		{Position -470 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8167
+		{Position -90 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8168
+		{Position 290 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8169
+		{Position 670 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x816a
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 1}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x816a}
+	{Tags "rv_break1" 0x8106}
+	{Tags "rv_break1" 0x8109}
+	{Tags "rv_break1" 0x810d}
+	{Tags "rv_break1" 0x8111}
+	{Tags "rv_break1" 0x8115}
+	{Tags "rv_break1" 0x8119}
+	{Tags "rv_break1" 0x811d}
+	{Tags "rv_break1" 0x8121}
+	{Tags "rv_break1" 0x8126}
+	{Tags "rv_break1" 0x812a}
+	{Tags "rv_break1" 0x812e}
+	{Tags "rv_break1" 0x8132}
+	{Tags "rv_break1" 0x8135}
+	{Tags "rv_break1" 0x8139}
+	{Tags "rv_break1" 0x813c}
+	{Tags "rv_break1" 0x813f}
+	{Tags "rv_break1" 0x8142}
+	{Tags "rv_break1" 0x8145}
+	{Tags "rv_break1" 0x8148}
+	{Tags "rv_break1" 0x814c}
+	{Tags "rv_break1" 0x814f}
+	{Tags "rv_break1" 0x8152}
+	{Tags "rv_break1" 0x8155}
+	{Tags "rv_effect_burn_end" 0x810e}
+	{Tags "rv_effect_burn_end" 0x8112}
+	{Tags "rv_effect_burn_end" 0x8116}
+	{Tags "rv_effect_burn_end" 0x811a}
+	{Tags "rv_effect_burn_end" 0x811e}
+	{Tags "rv_effect_burn_end" 0x8122}
+	{Tags "rv_effect_burn_end" 0x8127}
+	{Tags "rv_effect_burn_end" 0x812b}
+	{Tags "rv_effect_burn_end" 0x812f}
+	{Tags "rv_effect_burn_end" 0x8136}
+	{Tags "rv_effect_burn_end" 0x8149}
+	{Brain 0x816a
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -3510 -4250 600}
+					{look_at -3510 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+			; play-only columns: the start trigger sets them; they show only when the mission is played
+			{"review:play_columns"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 2}
+					}
+					{"effect"
+						{selector
+							{tag rv_effect_burn_end}
+						}
+						{effect burn_end}
+					}
+					{"effect"
+						{selector
+							{tag rv_break1}
+						}
+						{effect break}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

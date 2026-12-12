@@ -1,0 +1,210 @@
+{mission
+	; RobZ entity review: Flora 06: tsuga_new_03 .. tsuga_new_04
+	; made by reviewmap.js 2026-12-11 (E:/arsenal-tmp/wave31/review-map/build); only the pilot mission ran in the game
+	; rows south to north, columns west to east; legend: REVIEW-LIST.md of the sub-mod
+	{Entity "tsuga_new_03" 0x8100
+		{Position -3495 -3445}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_03" 0x8101
+		{Position -3085 -3445}
+		{TexMod "1burned"}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_03" 0x8102
+		{Position -2675 -3445}
+		{TexMod "2burned"}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_03" 0x8103
+		{Position -2265 -3445}
+		{TexMod "burned"}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_03" 0x8104
+		{Position -1445 -3445}
+		{PillarFallen}
+		{Simulation
+			{Able 1}
+		}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_03" 0x8105
+		{Position -625 -3445}
+	}
+	{Entity "tsuga_new_04" 0x8106
+		{Position -3495 -3035}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_04" 0x8107
+		{Position -3085 -3035}
+		{TexMod "1burned"}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_04" 0x8108
+		{Position -2675 -3035}
+		{TexMod "2burned"}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_04" 0x8109
+		{Position -2265 -3035}
+		{TexMod "burned"}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_04" 0x810a
+		{Position -1445 -3035}
+		{PillarFallen}
+		{Simulation
+			{Able 1}
+		}
+		{Impregnability full}
+	}
+	{Entity "tsuga_new_04" 0x810b
+		{Position -625 -3035}
+	}
+	{Entity "post-wood3" 0x810c
+		{Position -3850 -3445}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810d
+		{Position -3495 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810e
+		{Position -3085 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x810f
+		{Position -2675 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8110
+		{Position -2265 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8111
+		{Position -1855 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8112
+		{Position -1445 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8113
+		{Position -1035 -3780}
+		{Impregnability full}
+	}
+	{Entity "post-wood3" 0x8114
+		{Position -625 -3780}
+		{Impregnability full}
+	}
+	{Human "mp/ger/rifle" 0x8115
+		{Position -4150 -4050}
+		{Player 2}
+		{MID 1}
+		{Impregnability full}
+	}
+	{Tags "player" "player_start" 0x8115}
+	{Tags "rv_effect_burn" 0x8105}
+	{Tags "rv_effect_burn" 0x810b}
+	{Brain 0x8115
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Helpers
+		{event "start"}
+		{cameras
+			{"startview"
+				{"key000"
+					{position -3495 -4250 600}
+					{look_at -3495 -3450 0}
+					{fov 65}
+				}
+			}
+		}
+		{triggers
+			{"start"
+				{condition}
+				{actions
+					{"fade"
+						{time 5}
+						{color 0xff000000}
+					}
+					{"delay"
+						{time 0.01}
+					}
+					{"scenario"
+						{camera
+							{name "startview"}
+							{smooth_begin 0}
+							{smooth_end 0}
+						}
+						{event_on_next "start"}
+						{force_auto_complete}
+					}
+				}
+			}
+			{"review:observer"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"autoassign"
+						{selector
+							{tag player_start}
+						}
+					}
+				}
+			}
+			; play-only columns: the start trigger sets them; they show only when the mission is played
+			{"review:play_columns"
+				{condition
+					{terms
+						{"1.event"
+							{id "start"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 2}
+					}
+					{"effect"
+						{selector
+							{tag rv_effect_burn}
+						}
+						{effect burn}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{user 0}
+		{alias 0 "player"}
+		{alias 1 "enemy"}
+		{alias 2 "allied"}
+		{alias 3 "neutral"}
+		{diplomacy
+			1 1 2 0 1 1 1 1
+			1 1 1 0 1 1 1 1
+			2 1 1 0 1 1 1 1
+			0 0 0 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+			1 1 1 1 1 1 1 1
+		}
+	}
+	{Fog 0}
+}

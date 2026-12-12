@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RobZ Scaling Explained</title>
+<style>
+  :root {
+    --bg: #f6f4ee; --panel: #ffffff; --text: #22241f; --muted: #666a5e;
+    --line: #d9d5c8; --accent: #5b6b2f; --accent-soft: #e9edd9; --bar: #8a9a4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d18; --panel: #25281f; --text: #e6e6dc; --muted: #a2a694;
+      --line: #3a3e31; --accent: #b5c77a; --accent-soft: #333a22; --bar: #8a9a4f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 {
+    font-size: 1.25rem; margin: 40px 0 12px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  h3 { font-size: 1.05rem; margin: 28px 0 8px; }
+  p { margin: 8px 0; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .rule {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    padding: 14px 16px; border-radius: 4px; font-size: 1.05rem;
+  }
+  .rule strong { color: var(--accent); }
+  .wrap { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; background: var(--panel); }
+  th, td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
+  td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: var(--accent-soft); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  .tag { color: var(--muted); font-size: 0.8em; font-weight: 600; }
+  .note { color: var(--muted); font-size: 0.92rem; }
+  .formula {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+    padding: 10px 14px; font-family: Consolas, monospace; display: inline-block;
+  }
+  /* cannon scale bar */
+  .scale { margin: 18px 0 6px; }
+  .scale .label { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+  .bar { display: flex; height: 34px; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+  .bar div {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; color: #fff; background: var(--bar);
+    border-right: 1px solid var(--bg); white-space: nowrap; overflow: hidden;
+  }
+  .bar div:last-child { border-right: 0; }
+  .bar .s1 { opacity: 1; } .bar .s2 { opacity: 0.85; } .bar .s3 { opacity: 0.7; } .bar .s4 { opacity: 0.55; }
+  footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>RobZ Realism 1.31.0: penetration and range scaling</h1>
+<p class="sub">The simple version, per weapon class. Written 2026-12-11 from the mod files; not run in the game for this page.</p>
+
+<h2>1. The one rule to remember</h2>
+<p class="rule"><strong>Only distance is scaled.</strong> Armour thickness and penetration are written in real millimetres, 1 to 1. What changes is how far away a real distance sits in the game.</p>
+
+<h2>2. Penetration by class</h2>
+
+<h3>2.1 Cannons (tank guns, AT guns, AA guns)</h3>
+<p>The real fight from 0 to 2,000 m is squeezed into 250 game metres, about 8 to 1. The squeeze is uneven: close distances get more game metres than far ones.</p>
+
+<div class="scale">
+  <div class="label">250 game metres, split by the real distance each part stands for</div>
+  <div class="bar">
+    <div class="s1" style="flex:100">real 0 to 500 m</div>
+    <div class="s2" style="flex:70">500 to 1,000 m</div>
+    <div class="s3" style="flex:45">1,000 to 1,500</div>
+    <div class="s4" style="flex:35">1,500 to 2,000</div>
+  </div>
+  <div class="label" style="margin-top:10px">The same, if the squeeze were even</div>
+  <div class="bar">
+    <div class="s1" style="flex:1">real 0 to 500 m</div>
+    <div class="s2" style="flex:1">500 to 1,000 m</div>
+    <div class="s3" style="flex:1">1,000 to 1,500</div>
+    <div class="s4" style="flex:1">1,500 to 2,000</div>
+  </div>
+</div>
+
+<div class="wrap">
+<table>
+  <tr><th class="n">Real distance</th><th class="n">Game distance</th><th class="n">Real m per game m in that stretch</th></tr>
+  <tr><td class="n">100 m</td><td class="n">20 m</td><td class="n">5</td></tr>
+  <tr><td class="n">500 m</td><td class="n">100 m</td><td class="n">5</td></tr>
+  <tr><td class="n">1,000 m</td><td class="n">170 m</td><td class="n">7</td></tr>
+  <tr><td class="n">1,500 m</td><td class="n">215 m</td><td class="n">11</td></tr>
+  <tr><td class="n">2,000 m</td><td class="n">250 m</td><td class="n">14</td></tr>
+</table>
+</div>
+
+<ul>
+  <li><strong>Stretched up close:</strong> an even squeeze would put real 500 m at game 62.5 m. RobZ puts it at game 100 m, so a shell keeps its close-range penetration for longer.</li>
+  <li><strong>Reason in the file:</strong> "changed the scale to simulate close range tank combat where penetration remains high at shorter distances".</li>
+  <li><strong>Cut-off:</strong> each table ends at the gun's own range; 5 m past it penetration is 0. A gun with range 170 never uses the far part of the table.</li>
+  <li><strong>Autocannons:</strong> 20 mm and similar use the same points, but the table ends early, at about game 160 m.</li>
+  <li><strong>Example:</strong> 88 mm KwK 36 AP is 162 / 151 / 138 / 126 mm at game 20 / 100 / 170 / 215 m, and the table ends at its range of 230 m.</li>
+</ul>
+<p class="note">The real distances behind the five table points are a reading of the file comments and the 88 mm values, not a sourced statement. <span class="tag">[inferred]</span></p>
+
+<h3>2.2 Small arms (pistol, SMG, rifle, MG, AT rifle)</h3>
+<p>A different line is used:</p>
+<p class="formula">game m = 45 + real m / 6</p>
+
+<div class="wrap">
+<table>
+  <tr><th class="n">Game distance</th><th class="n">Real distance</th><th>What happens</th></tr>
+  <tr><td class="n">0 to 47 m</td><td class="n">10 m</td><td>Full penetration, flat. All of it counts as point blank.</td></tr>
+  <tr><td class="n">62 m</td><td class="n">100 m</td><td>Fall-off starts, 6 real m per game m.</td></tr>
+  <tr><td class="n">95 m</td><td class="n">300 m</td><td></td></tr>
+  <tr><td class="n">128 m</td><td class="n">500 m</td><td></td></tr>
+  <tr><td class="n">160 m</td><td class="n">690 m</td><td>Last value.</td></tr>
+  <tr><td class="n">from 165 m</td><td class="n">-</td><td>Every bullet is 0 mm.</td></tr>
+</table>
+</div>
+<ul>
+  <li>The 165 m cut is on purpose: nothing damages armour from far away.</li>
+  <li><strong>Example:</strong> rifle and MG ball is 6.1 mm up close, 4.6 mm at game 95 m, 3 mm at game 160 m.</li>
+</ul>
+
+<h3>2.3 HEAT shells and AT launchers</h3>
+<p>No fall-off at all. Penetration is the same from 0 m to the weapon's range, then 0 just past it.</p>
+<div class="wrap">
+<table>
+  <tr><th>Weapon</th><th class="n">Penetration</th><th class="n">Up to game range</th></tr>
+  <tr><td>Faustpatrone</td><td class="n">140 mm</td><td class="n">30 m</td></tr>
+  <tr><td>Panzerfaust 30</td><td class="n">200 mm</td><td class="n">30 m</td></tr>
+  <tr><td>Panzerfaust 60</td><td class="n">200 mm</td><td class="n">45 m</td></tr>
+  <tr><td>Panzerfaust 100</td><td class="n">200 mm</td><td class="n">60 m</td></tr>
+  <tr><td>Bazooka</td><td class="n">100 mm</td><td class="n">75 m</td></tr>
+  <tr><td>Panzerschreck</td><td class="n">160 mm</td><td class="n">75 m</td></tr>
+  <tr><td>M18 recoilless</td><td class="n">76 mm</td><td class="n">90 m</td></tr>
+  <tr><td>Raketenwerfer 43</td><td class="n">160 mm</td><td class="n">120 m</td></tr>
+</table>
+</div>
+
+<h2>3. Ranges as a whole</h2>
+<p>Outside artillery, a game range is the <strong>effective</strong> range against the weapon's usual target, picked from fixed tiers. Only artillery is scaled from the real maximum range.</p>
+<div class="wrap">
+<table>
+  <tr><th>Class</th><th>Game range</th><th>How it is set</th></tr>
+  <tr><td>Howitzers, barrage mode of field and AA guns</td><td>real max range / 30</td><td>Shell at 1/3 real speed, gravity fitted so the range is reached at 45 degrees.</td></tr>
+  <tr><td>Infantry guns (barrage)</td><td>real max range / 15</td><td>Real speed, 45 degree fit.</td></tr>
+  <tr><td>Heavy mortars</td><td>226 m + 12 m per real km</td><td>A line: longer real range gives slightly longer game range.</td></tr>
+  <tr><td>Rocket artillery</td><td>204 m + 15 m per real km</td><td>1/3 real speed.</td></tr>
+  <tr><td>High-velocity tank and AT guns</td><td>170 / 190 / 200 / 230 / 250 m</td><td>Tiers by calibre and velocity, +10 veteran, +20 elite.</td></tr>
+  <tr><td>Low-velocity guns, direct howitzers</td><td>180 to 210 m</td><td>Tiers.</td></tr>
+  <tr><td>AA guns and autocannons</td><td>110 to 180 m</td><td>Tiers.</td></tr>
+  <tr><td>Light mortars</td><td>100 to 150 m</td><td>Band.</td></tr>
+  <tr><td>Small arms</td><td>55 to 150 m</td><td>Tiers by class (table below).</td></tr>
+  <tr><td>AT launchers</td><td>30 to 90 m</td><td>Tiers.</td></tr>
+  <tr><td>Grenades</td><td>6 to 30 m thrown, 95 m rifle grenade</td><td>Per item.</td></tr>
+  <tr><td>Flamethrowers</td><td>35 to 40 m portable, 70 to 75 m vehicle</td><td>About real.</td></tr>
+</table>
+</div>
+
+<h3>Small-arms tiers</h3>
+<div class="wrap">
+<table>
+  <tr><th>Class</th><th class="n">Game range</th></tr>
+  <tr><td>Pistol</td><td class="n">55 m</td></tr>
+  <tr><td>SMG</td><td class="n">70 m</td></tr>
+  <tr><td>Assault rifle</td><td class="n">90 m</td></tr>
+  <tr><td>Carbine</td><td class="n">95 m</td></tr>
+  <tr><td>Rifle</td><td class="n">100 m</td></tr>
+  <tr><td>Automatic rifle</td><td class="n">120 m</td></tr>
+  <tr><td>AT rifle</td><td class="n">120 m</td></tr>
+  <tr><td>LMG</td><td class="n">130 m</td></tr>
+  <tr><td>Sniper</td><td class="n">140 m</td></tr>
+  <tr><td>Mounted MG</td><td class="n">150 m</td></tr>
+</table>
+</div>
+
+<h2>4. The short version</h2>
+<p>The shorter a weapon's real reach, the closer it is to real scale.</p>
+<div class="wrap">
+<table>
+  <tr><th>Weapon kind</th><th class="n">Rough scale (game to real)</th></tr>
+  <tr><td>Flamethrowers, hand grenades</td><td class="n">1 to 1</td></tr>
+  <tr><td>Small arms</td><td class="n">1 to 5</td></tr>
+  <tr><td>Tank and AT guns</td><td class="n">1 to 8</td></tr>
+  <tr><td>Infantry guns (barrage)</td><td class="n">1 to 15</td></tr>
+  <tr><td>Howitzers and barrage guns</td><td class="n">1 to 30</td></tr>
+</table>
+</div>
+
+<footer class="note">
+  Sources: <code>resource/set/stuff/gun/.presets</code> (lines 77 to 132), the small-arms <code>.pattern</code> files, the bazooka weapon files, and <code>notes/robz-weapon-scales.md</code> (full range rules and per-weapon exceptions).
+</footer>
+
+</main>
+</body>
+</html>
