@@ -231,11 +231,12 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 ## 0zzzzzzzzQ. Calliope: rockets chosen before the 75 mm again
 
 Owner 2026-12-11: "pu the calliope rockets back on top of targeting of its main gun". Undoes the Calliope part
-of the 2026-11-29 change. Open item N-805. Not in the game copy yet, not run.
+of the 2026-11-29 change. Open items N-805, N-806. In the game copy; loaded, behaviour not watched.
 
 | unit  | before (2026-11-29)                          | now                                             |
 |-------|----------------------------------------------|-------------------------------------------------|
 | m4a3c | rocket priority 0, below 75 mm AP and HE     | rocket priority 205 to 212, above the 75 mm     |
+| toldi1, toldi1_rocket | selector "tank_aa" (not defined: no own target choice [I]) | "tank_bullet" / "cannon_rocket" (N-806) |
 
 ## 0zzzzzzzzP. New unit: Skink AA, British hero card
 

@@ -11,13 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
-## Calliope: rockets ranked above the 75 mm rounds again (2026-12-11, not in the game copy yet)
+## Calliope: rockets ranked above the 75 mm rounds again; Toldi I target selectors (2026-12-11, loaded, not watched)
 
 Owner 2026-12-11: "pu the calliope rockets back on top of targeting of its main gun". Open items N-805, N-806.
 
 - set/target/ammo.set: the three {"calliope" {disable}} rows and the three second class blocks added on
   2026-11-29 are removed. Nothing else changed.
-- Not merged into gamelogic.pak: the game was running. No load test.
+- Toldi I (owner: "toldi should be moved then"): toldi1.def selector "tank_bullet", toldi1_rocket.def
+  "cannon_rocket"; both named "tank_aa", which no file defines (N-806).
+- Merged into gamelogic.pak and entity.pak. Bot match loaded with no crash; behaviour not watched.
 
 ## Skink AA added (2026-12-11, loaded in a bot match, not seen by eye)
 

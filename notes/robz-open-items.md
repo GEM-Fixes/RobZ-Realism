@@ -10719,17 +10719,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   bullet47 cu (shell_cu_47.def), bullet105_hun cu (hun_shell_105_heat.def), bazooka ap
                   cumulative_small ammo (ammo_box_us_inf.def 25), 9x19b ammo and 7,5x55 ammo
                   (ammo_box_axm_inf.def 12, 10); (c) unknown sound human/talk/ger2/scream_of_pain/v1.
-            N-805 OPEN  2026-12-11 owner: "pu the calliope rockets back on top of targeting of its main gun. Are any
+            N-805 DONE 2026-12-11 owner: "pu the calliope rockets back on top of targeting of its main gun. Are any
                   things missing from targeting? Dont write anything else". set/target/ammo.set: the 2026-11-29
                   lowering ("lower calliope rocket below its ap specifically") is undone; the rocket is ranked
-                  again by the "shell_verybig fg" rows (priority 205 to 212), above the 75 mm rounds. Loose tree
-                  only: the game was running (owner's own session), so gamelogic.pak could not be written and
-                  no load test ran. To do once the game is closed: pakpatch with E:/arsenal-tmp/skink/cal.list.
-            N-806 OPEN  Targeting, found and not changed (owner: "Dont write anything else"): toldi1.def and
-                  toldi1_rocket.def name targetSelector "tank_aa"; no file under set/target defines that type
-                  (vanilla has none either), so both get no selector and pick no target by themselves [I,
-                  limits AI-24]. The same name is commented out on nimrod, csaba40m, ab41, panhard_rom,
-                  m15_contraereo; tank_at, tank_sup, cannon_aa, cannon_sup, flak are commented out everywhere.
+                  again by the "shell_verybig fg" rows (priority 205 to 212), above the 75 mm rounds. Merged
+                  into gamelogic.pak after the owner closed the game ("merge"). Bot match loaded with no
+                  crash and no ammo.set error; the Calliope firing order was not watched [T].
+            N-806 DONE 2026-12-11 owner: "toldi should be moved then, merge". toldi1.def targetSelector
+                  "tank_bullet" (20 mm gun tank), toldi1_rocket.def "cannon_rocket" (as the Wanze); both
+                  were "tank_aa", a type no file under set/target defines (vanilla neither), so no selector
+                  [I, limits AI-24]. Merged into entity.pak. Loaded in the same bot match (Hungarian bot on),
+                  no error; its target picking was not watched [T]. Still commented out and left so: tank_aa
+                  on nimrod, csaba40m, ab41, panhard_rom, m15_contraereo; tank_at, tank_sup, cannon_aa,
+                  cannon_sup, flak.
             N-800 DONE 2026-12-11 owner: "Integrate the skink from the two downloaded files. It should have all
                   the information except CP and score. Ask me if there are any other questions in adding it
                   proper. Note that it's based on 1.30 so you are using it only for references". Skink AA added

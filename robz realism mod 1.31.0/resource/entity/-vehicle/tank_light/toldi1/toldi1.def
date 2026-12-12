@@ -6,7 +6,7 @@
 	{patherId "tank.light"}
 	{props "light" "turret_rotator" "vision_vehicle_low" "muzzle_small"}
 	{targetClass "light_tank"}
-	{targetSelector "tank_aa"}
+	{targetSelector "tank_bullet"}	; 2026-12-11 owner: "toldi should be moved then": 20 mm gun tank; was "tank_aa", a type no file under set/target defines (no selector, N-806)
 	("vol_body_part_lower" name(body1))
 	("vol_body_part_lower" name(body2))
 	{volume "turret"
