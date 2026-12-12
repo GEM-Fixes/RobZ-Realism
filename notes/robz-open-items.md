@@ -10678,6 +10678,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Fix: smoke box (robz_smoke_ita_box, tagged [I], low confidence for this variant) taken off the
                   M15 Contraereo in robz_smoke_launchers.inc: 247. Merged into the game gamelogic.pak by pakpatch.
                   Game check [T]: join a lobby, buy the M15 Contraereo.
+                  2026-12-11 owner: "There was a crash about petrol was that just the events?" Yes, the same crash.
+                  The crash box prints the last line the game had read of the file it was in: line 172 of
+                  m15_contraereo.def, {tag "fuel_petrol"}, the last line of the unit. The event count is made when
+                  the unit is finished, so the line shown is only where reading stood. 367 vehicle defs carry
+                  that tag and load. Rule for reading a crash box: the error text names the fault, the file
+                  line under it is only the place reached.
             N-793 OPEN 2026-12-11 event budget is tight: counted by build/evcount/evcount.js (matches the engine: 257
                   for the M15). After the fix 0 of 6316 entities over 255; pz2f and pz2l at 253, most turreted
                   tanks 240 to 250. Any new {on "name"} in the vehicle or tank blocks can crash the game for some
