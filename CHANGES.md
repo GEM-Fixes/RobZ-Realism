@@ -11,7 +11,9 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
-## Goliath crash: second shape lines on four component boxes taken out (2026-12-11, not run)
+## Goliath crash: second shape lines on four component boxes taken out (2026-12-11, run in game)
+
+- Run in the game 2026-12-11: two bot matches, all 9 armies, 4 minutes each, no crash (open items N-796).
 
 Owner 2026-12-11: "no still getting crash petrol, you were wrong". Open items N-794, N-795.
 - Third crash on joining a lobby: access violation as the Goliath (sdkfz303) finished loading. The four

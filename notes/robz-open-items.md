@@ -10706,6 +10706,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-795 OPEN 2026-12-11 the engine in the game was rebuilt today (as64.exe 22:06; it has new stops such as
                   "at most 255 events" and "names bone, which its model lacks"). Units that loaded on 12-10 can
                   stop on it. as64.pdb is from 12-10: a fresh pdb beside the exe would name crash functions.
+            N-796 DONE 2026-12-11 bot skirmish run twice from the tools (4v4_castle battle zones, 8 normal bots,
+                  one army each, host watching, 4 minutes of match each): run 1 ger, ger2, ger_ss, jap, usa, eng,
+                  rus, rus_guard; run 2 axis_minor, jap, ger2, ger_ss, rus_guard, eng, usa, rus. All 9 armies
+                  played. No crash, no Exception block, no new minidump; bots bought units and took flags. Both
+                  runs loaded past the Comet, the M15 and the Goliath [V load]. Which of the Goliath changes
+                  cured its stop stays [I]. Not covered: a human buying each card, longer matches, other maps.
+            N-797 OPEN 2026-12-11 seen in the log of those runs, none fatal: (a) the bot script asks for the
+                  groups snipers(rus) and snipers(rus_guard) about 5,700 times each in 4 minutes and gets none
+                  (no such group for these armies: bots there field no snipers and the log fills up);
+                  (b) "No Stuff found" for the tags: modele_1935 (steyer_pistol_1912.def), grenade_type97_dummy,
+                  bullet47 cu (shell_cu_47.def), bullet105_hun cu (hun_shell_105_heat.def), bazooka ap
+                  cumulative_small ammo (ammo_box_us_inf.def 25), 9x19b ammo and 7,5x55 ammo
+                  (ammo_box_axm_inf.def 12, 10); (c) unknown sound human/talk/ger2/scream_of_pain/v1.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
