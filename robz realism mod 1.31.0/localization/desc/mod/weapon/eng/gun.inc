@@ -3,6 +3,8 @@
 ; changed from vanilla
 ; [changed] stuff gun/20mm_oerlikon | cal 20mm | takes bullet20.eng.zenite.ap, bullet20.eng.zenite.fg
 {"20mm_oerlikon" "20mm Oerlikon<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffaf00)>40 - 8 mm<c(ffffff)>\n Muzzle velocity - 820 m/s\n Cycling rate - <c(78ff02)>450 rpm"}
+; [new] stuff gun/20mm_polsten_x4 | cal 20mm | takes bullet20.eng.zenite.ap, bullet20.eng.zenite.fg | 2026-12-11 Skink added
+{"20mm_polsten_x4" "20mm Polsten x4<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffaf00)>40 - 8 mm<c(ffffff)>\n Muzzle velocity - 820 m/s\n Cycling rate - <c(00ff04)>1800 rpm"}
 ; [changed] stuff gun/40mm_oqf2pdr | cal 40mm | takes bullet40.eng.ap, bullet40.eng.apcbc
 {"40mm_oqf2pdr" "40mm QF 2pdr<c(ffffff)>\n Range - <c(ff5a00)>170 m<c(ffffff)>\n Penetration APCBC - <c(ff0000)>73 - 43 mm<c(ffffff)>\n Muzzle velocity - 808 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [changed] stuff gun/57mm_oqf | cal 57mm | takes bullet57.us-eng.eng.ap, bullet57.us-eng.eng.apc, bullet57.us-eng.eng.apcbc, bullet57.us-eng.eng.apcr +5 more

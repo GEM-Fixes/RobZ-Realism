@@ -36,6 +36,7 @@
 {"staghound" "<c(c3baae)>armoured car</c>"}
 {"staghound_mk3" "<c(c3baae)>armoured car</c>"}
 {"crusaderaa1" "<c(c3baae)>AA tank</c>"}
+{"skink" "<c(c3baae)>AA tank</c>"}	; 2026-12-11 Skink added
 {"cromwell_mk_viii" "<c(c3baae)>medium self-propelled gun</c>"}
 {"m10wolverine_eng" "<c(c3baae)>medium tank destroyer</c>"}
 {"achilles_elite_gun" "<c(c3baae)>heavy tank destroyer</c>"}

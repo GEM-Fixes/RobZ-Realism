@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Skink AA added (2026-12-11, loaded in a bot match, not seen by eye)
+
+Owner 2026-12-11: "Integrate the skink from the two downloaded files. It should have all the information except
+CP and score. [...] Note that it's based on 1.30 so you are using it only for references". Open items N-800 to N-803.
+
+- New entity `skink` with wreck `skink_x` and `skink_xx` (entity/-vehicle/tank_medium), gun `20mm_polsten_x4`
+  (set/stuff/gun), muzzle props `muzzle_skink` (set/interaction_entity/skink_muzzle.inc, included from
+  entity.set), two fx defs, structure picture, card icons.
+- Card `skink_hero` on the British list, years 44 and 45 (set/multiplayer/units/eng/vehicles_43-44.set and
+  vehicles_45.set). Texts: six localization part files (name, card text, gun text, entity text, special line).
+- The pack was made for 1.30.10. Only its binary files were copied. The def, gun, card and texts are written in
+  the 1.31 form by `build/skink/skink_add.js` (run: node build/skink/skink_add.js <pack 1> <pack 2> <mod>).
+- Generated with it: load gate tags (robz_cookoff_gen.inc, notes/robz-vehicle-load-gates.md; the Wanze and
+  Brixia defs got a comment-only resync), wear pool tags (safetygen).
+- Game copy: merged into entity.pak, interface.pak, gamelogic.pak by pakpatch; localization files copied stripped.
+- Test: 8-bot match on 4v4_castle with a British bot, 90 s: no crash, no Skink error in game.log.
+
 ## Minimaps: 50 pale sand pictures back to the imported ones (2026-12-11, not seen in game)
 
 Owner 2026-12-11: "Did the sand undo take place? Some maps in the spawn. Selector still all look like sand now".

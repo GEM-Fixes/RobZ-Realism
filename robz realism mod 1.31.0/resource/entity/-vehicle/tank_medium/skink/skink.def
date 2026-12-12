@@ -1,0 +1,193 @@
+; Skink AA (Canada, 1944): Grizzly (M4A1) hull, cast turret with four 20 mm Polsten guns.
+; 2026-12-11 Skink added (owner: "Integrate the skink from the two downloaded files").
+;   Reference: the Skink pack made for 1.30.10. Hull, chassis, crew, seats = m4a1.def of this mod (same hull bones).
+;   Quad gun layout = welberwind.def (gun1-4). Closed cast turret: no props "opened".
+(include "/properties/robz/volumes.inc")
+{entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2817) sy(0.5373) ox(-1))	; selection box of the M4A1 (same hull)
+	{props "medium" "turret_rotator" "flak" "turret" "vision_vehicle_high" "muzzle_skink"}
+
+	{extender "enumerator"}
+
+	{Extension "skink.mdl"}
+
+	; ---------------------------------------------------------------- volumes
+	{Volume "body"
+		{component "body"}
+		{tags "body"}
+	}
+	{Volume "body2"
+		{component "body"}
+		{tags "body"}
+	}
+	{Volume "body3"
+		{component "body"}
+		{tags "body"}
+	}
+	{Volume "body4"
+		{component "body"}
+		{tags "body"}
+	}
+	{volume "ring"	; turret ring band, as on the M4A1
+		{component "body"}
+		{tags "body"}
+		{thickness 15.9}
+	}
+	{Volume "turret1"
+		{tags "turret"}
+		{component "turret"}
+	}
+	{volume "gun1"
+		{tags "gun"}
+		{component "gun"}
+	}
+	{volume "gun2"
+		{tags "gun"}
+		{component "gun"}
+	}
+	{volume "gun3"
+		{tags "gun"}
+		{component "gun"}
+	}
+	{volume "gun4"
+		{tags "gun"}
+		{component "gun"}
+	}
+
+	; ---------------------------------------------------------------- armour
+	; breech box 0.3 x 0.25 x 0.25 m, the 20 mm norm (as the Wirbelwind); read by the gun_breech block of new_components
+	(define "robz_breech_box" {Box 6 5 5})
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0))	; class sides 0, so the own plates below are read
+	{armor {setting "gun" {thickness 0}}}	; barrel wall rule: area "gun" 0, each barrel carries its own figure
+	{volume "gun1" {thickness 10}}	; 20 mm barrel wall, figure of the Wirbelwind barrels [I]
+	{volume "gun2" {thickness 10}}
+	{volume "gun3" {thickness 10}}
+	{volume "gun4" {thickness 10}}
+	{volume "gun_breech" {thickness 25}}
+	{volume "gun_breech" {Bone "gun_rot"} {Position -4 0 0}}	; behind the trunnion between the four guns [I], not measured on the mesh
+	{volume "mgun1" {thickness 6}}	; hull MG barrel, MG barrel rule
+	; Hull = the M4A1 figures of this mod (Gates of Hell m4a1_75_early.ext, cast parts = nominal x (0.7866 + 0.0016 x mm)).
+	{volume "body"	; upper hull (crew compartment)
+		{thickness 32.3	; upper sides, cast: nominal 38.1
+			{front	44.1}	; glacis, cast: nominal 50.8
+			{rear	0.1}	; inner face against the engine volume
+			{top	15.9}	; hull roof, cast: nominal 19.5
+			{bottom	25.4}	; sponson floor
+		}
+	}
+	{volume "body2"	; lower hull
+		{thickness 38.1	; lower sides and lower rear
+			{front	44.1}	; nose, cast: nominal 50.8
+			{top	0.1}	; inner face under body and engine
+			{bottom	25.4}	; belly
+		}
+	}
+	{volume "body3"	{thickness 96.4}}	; final drive housing, cast: nominal 101.6
+	{volume "body4"	{thickness 96.4}}	; final drive housing, cast: nominal 101.6
+	; Turret = the Skink cast turret as ordered (Tank Archives 2023, from the pack): nominal 57 front, 50 sides,
+	;   25 rear and roof; written cast-reduced by the same rule (rule A1). [T] not run in the game.
+	{volume "turret1"
+		{thickness 43.3	; sides, cast: nominal 50 x 0.8666
+			{front	50.0}	; front, cast: nominal 57 x 0.8778
+			{rear	20.7}	; rear, cast: nominal 25 x 0.8266
+			{top	20.7}	; roof, cast: nominal 25 x 0.8266
+			{bottom	20.7}	; turret floor on the ring, kept equal to the roof
+		}
+	}
+	("armor_engine"  t(10 38.1 38.1 19.5))	; engine compartment, as the M4A1
+
+	; ---------------------------------------------------------------- crew
+	("crew_4_human")
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_Kv"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {end "pose_mgun_pz6"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} {end "seat_armor"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	; ---------------------------------------------------------------- loads and weapons
+	{extender "inventory"
+		{box
+			{item "bullet20 eng zenite ap" 1200}	; pack figure, marked there as a placeholder [T]: owner to confirm (open items)
+			{item "bullet20 eng zenite fg" 1200}	; pack figure, placeholder [T]
+			{item "ammo springfield_belt" 2050}	; hull MG load of the M4A1 of this mod
+			{item "ammo springfield_belt ap" 300}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "20mm_polsten_x4" filling "bullet20 eng zenite ap" 120}
+			("abm_zenite")
+			{charger "gunner"}
+			{Barrels 4}
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "browning_m19" filled}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+			{basic}	; as on the Wirbelwind (quad 20 mm + hull MG)
+		}
+	}
+
+	; ---------------------------------------------------------------- chassis: the M4A1 of this mod (Grizzly = M4A1), mass from the pack
+	{mass 29500}
+	{Chassis
+		("tank_trace" fx("tracks_sm") step(0.3) len(0.6))
+		{Locomotion ("locomotion")
+			{MaxSpeed 26}	; 2/3 x real 39 km/h (speed rule of 2026-12-04, M4A1)
+			{maxSpeedAtMaxTurn 4}
+			{StartTime 22.1}	; M4A1 figure
+			{TurnTime   20}
+			{TurnStart  1.6}
+			{TurnRadius 8}
+			{TurnStop   0.8}
+			{BrakeTime  1.5}
+			{StopTime   2.5}
+			{Gears 0.098 0.236 0.41 0.657 1}	; Spicer synchromesh 5F 1R (M3/M4 medium family)
+			{RearGears 0.129}
+			{MaxSlope 31}
+		}
+		{FuelBag
+			{volume 660 }
+			{rate	34 }
+			{remain 660 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 26} {Fast 26}}
+	}
+	{bone "turret"
+		{speed 0.005}
+	}
+	{bone "gun_rot"
+		{speed 0.003}
+		{limits -5 80}
+	}
+	; fuel type of the real vehicle: petrol (Continental R-975). Read by robz_fuelfire.inc.
+	{tag "fuel_petrol"}
+	{tag "robz_nxt_never robz_ckv robz_pm_skink robz_prk_100 robz_cksa robz_ckc_4 robz_cki_c_bullet20_eng_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 96 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "sgf_45 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-11 Skink added
+}

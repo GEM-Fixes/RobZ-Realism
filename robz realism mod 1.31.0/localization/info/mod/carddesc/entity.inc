@@ -354,3 +354,5 @@
 {"pz3e" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 37mm KwK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 58, APCR 8, HE 58\n MGs: coaxial 2x MG 34, hull MG 34 (optic)"}
 ; carddesc v1 0b3f9fcc 2026-12-10
 {"pz4d" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: AP 31, HEAT 8, HE 36, Smoke 4\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; 2026-12-11 Skink added: entity text, written by hand in the carddesc form (no marker line)
+{"skink" "AA tank, medium armour | Crew 4 | Riders 4\n Gun: 20mm Polsten x4 | range 160 m | pen 19 mm at 160 m (AP)\n Rounds: AP 1200, HE 1200\n MGs: hull .30 cal M1919"}

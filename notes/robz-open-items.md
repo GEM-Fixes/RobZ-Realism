@@ -10719,6 +10719,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   bullet47 cu (shell_cu_47.def), bullet105_hun cu (hun_shell_105_heat.def), bazooka ap
                   cumulative_small ammo (ammo_box_us_inf.def 25), 9x19b ammo and 7,5x55 ammo
                   (ammo_box_axm_inf.def 12, 10); (c) unknown sound human/talk/ger2/scream_of_pain/v1.
+            N-800 DONE 2026-12-11 owner: "Integrate the skink from the two downloaded files. It should have all
+                  the information except CP and score. Ask me if there are any other questions in adding it
+                  proper. Note that it's based on 1.30 so you are using it only for references". Skink AA added
+                  as entity skink (+ skink_x, skink_xx), British hero card skink_hero in the 43-44 and 45 lists
+                  (tags 44 45). Binary files (model, textures, icons, structure picture, two fx) copied from
+                  the pack; every text file written new in 1.31 form by build/skink/skink_add.js: volumes.inc,
+                  selection box, armour split, breech box, barrel walls, ring / mgun1 / ram volumes, M4A1 hull
+                  plates and chassis of this mod, fuel tag, load gate tags, wear pool tags. 243 script events
+                  (limit 255). Merged into entity / interface / gamelogic pak and the game localization.
+                  Loaded in a bot match with a British bot: no crash, no Skink error in game.log [V load only].
+            N-801 OPEN  Skink, not seen by eye in the game [T]: the card in the buy menu, the icon, the four
+                  barrels firing with flash and sound, turret traverse and elevation -5 to 80, the damage
+                  picture, the wreck, cook-off.
+            N-802 OPEN  Skink figures taken as estimates [I]: gun_breech box position (gun_rot, -4 0 0, not
+                  measured on the mesh); barrel wall 10 (Wirbelwind 20 mm figure); gun 20mm_polsten_x4 built
+                  from 20mm_oerlikon (belt 120, reload 10 s, 1800 rpm for the four); turret speeds 0.005 /
+                  0.003. Known model limits from the pack: one elevation bone for all four guns, no hatch bones.
+            N-803 OPEN  Skink, owner to say: (a) ammunition load, now the pack's placeholder 1200 AP + 1200 HE;
+                  (b) card: hero card 3 SP, charge 360, first at 15:00, years 44 and 45, British list, as in
+                  the pack, or a normal vehicle card priced by the price rule; (c) mass 29.5 t (pack) against
+                  31.8 t of the M4A1 of this mod; (d) turret plates 57 front / 50 sides / 25 rear and roof
+                  nominal from the pack, written cast-reduced (50.0 / 43.3 / 20.7): sourced figures wanted?
+                  (e) the pack's history texts were not carried over; card text is in the 1.31 card form.
+                  The 43-44 copy has a veteran commander, the 45 copy a regular one (as the Cromwell hero).
             N-798 DONE 2026-12-11 owner: "Did the sand undo take place? Some maps in the spawn. Selector still all
                   look like sand now". The map.net undo (N-683) is in place, loose tree and game map.pak. The sand
                   look came from the minimap pictures: the redraw of 2026-12-04 (commit 8c8750af5) drew 50 maps in

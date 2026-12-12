@@ -13,6 +13,10 @@
 ; [new] card "universal_carrier_wasp_hero(eng)" cost 2 lvl 1 | soldiers vehicle_supporter x2, eng_saper1 | vehicles wasp | tags all hero 41 42 43 44 45 flamethrower | units/eng/vehicles_43-44.set:135
 ; carddesc v1 e36ff406 2026-12-10
 {"universal_carrier_wasp_hero(eng)" "Brings: Universal Carrier 'Wasp'\n Armoured vehicle, light armour | Crew 2\n Flamer: Flamethrower\n Does: tows guns\n Notes: open top"}
+; -- button hero, group h_skink --
+; [new] card "skink_hero(eng)" cost 3 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles skink | tags all hero 44 45 | units/eng/vehicles_43-44.set | 2026-12-11 Skink added
+; written by hand in the carddesc form (no marker line): 2026-12-11 Skink added
+{"skink_hero(eng)" "Brings: Skink AA\n AA tank, medium armour | Crew 4 | Riders 4\n Gun: 20mm Polsten x4 | range 160 m | pen 19 mm at 160 m (AP)\n Rounds: AP 1200, HE 1200\n MGs: hull .30 cal M1919"}
 ; -- button hero, group h23 --
 ; [new] card "cromwell_mk_vi_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles cromwell_mk_vi | tags all hero 44 45 | units/eng/vehicles_43-44.set:154 | copy of cromwell_mk_vi (with crew)
 ; carddesc v1 22e5e85f 2026-12-10

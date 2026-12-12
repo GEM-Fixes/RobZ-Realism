@@ -58,9 +58,9 @@ Owner 2026-12-04: "set blast loads thresholds and sizes based on individual vehi
 
 ## Counts
 
-- Vehicle and gun defs of the mod (fielded or not): 704. Tagged with a threshold: 402; robz_nxt_never: 91; tag pass (unchanged):
+- Vehicle and gun defs of the mod (fielded or not): 705. Tagged with a threshold: 402; robz_nxt_never: 92; tag pass (unchanged):
   26; no tag (no class gate, B not over 2 kg): 185.
-- Answer at full load changed: 64 (to explode: 13, to burn out or quiet wreck: 51).
+- Answer at full load changed: 65 (to explode: 13, to burn out or quiet wreck: 52).
 
 ## Table (every def of the mod, path under resource/entity/-vehicle/)
 
@@ -163,7 +163,7 @@ Owner 2026-12-04: "set blast loads thresholds and sizes based on individual vehi
 | btr/sdkfz251_1/sdkfz251_1_late_ss.def        | armored_car  | 0       | 137        | 137    | 2      | -         | -               | -     | -    | -     | burns out   | burns out   | 0       | g 4.13, t 11.55, d 2     | small            | -     | -      |
 | btr/sdkfz251_1/sdkfz251_1_single.def         | armored_car  | 0       | 137        | 137    | 2      | -         | -               | -     | -    | -     | burns out   | burns out   | 0       | g 4.13, t 11.55, d 2     | small            | -     | -      |
 | btr/sdkfz251_1_stuka/sdkfz251_1_stuka.def    | armored_car  | 612     | 726        | 0      | 91.8   | 100       | nxt_100         | 1     | 7    | 21    | explodes    | explodes    | 328.44  | -                        | no mass          | 0.4   | 0.8    |
-| btr/sdkfz301wanze/sdkfz301wanze.def          | tank_noclass | 11.92   | 144.3      | 21     | 2      | 39        | nxt_39          | 10    | 2    | 16    | explodes    | explodes    | 0       | d 2                      | no mass          | 0.15  | 0.3    |
+| btr/sdkfz301wanze/sdkfz301wanze.def          | light_tank   | 11.92   | 144.3      | 21     | 2      | 39        | nxt_39          | 10    | 2    | 16    | explodes    | explodes    | 0       | d 2                      | no mass          | 0.15  | 0.3    |
 | btr/sdkfz4/sdkfz4.def                        | armored_car  | 25      | 106        | 0      | 3.75   | 15        | nxt_15          | 4     | 3    | 9     | explodes    | explodes    | 54      | -                        | no mass          | 0.2   | 0.4    |
 | btr/sdkfz7/sdkfz7.def                        | armored_car  | 0       | 0          | 0      | 2      | -         | -               | -     | -    | -     | burns out   | burns out   | 0       | -                        | nothing          | -     | -      |
 | btr/sdkfz7_2/sdkfz7_2.def                    | armored_car  | 6       | 210        | 0      | 2      | 68        | nxt_68          | 33    | 1    | 102   | explodes    | explodes    | 81.76   | -                        | no mass          | 0.1   | 0.2    |
@@ -727,6 +727,7 @@ Owner 2026-12-04: "set blast loads thresholds and sizes based on individual vehi
 | tank_medium/pz5g_veteran/pz5g_veteran.def    | heavy_tank   | 20.29   | 306.28     | 21     | 3.04   | 68        | nxt_68          | 15    | 3    | 68    | explodes    | explodes    | 191.16  | d 2                      | no mass          | 0.2   | 0.4    |
 | tank_medium/sdkfz138_1/sdkfz138_1.def        | light_tank   | 39.12   | 171.4      | 21     | 5.87   | 47        | nxt_47          | 4     | 4    | 6     | explodes    | explodes    | 207.9   | d 2                      | no mass          | 0.25  | 0.5    |
 | tank_medium/sig33b/sig33b.def                | medium_tank  | 177.6   | 600.2      | 21     | 26.64  | 100       | nxt_100         | 3     | 6    | 23    | explodes    | explodes    | 567     | d 2                      | no mass          | 0.35  | 0.7    |
+| tank_medium/skink/skink.def                  | medium_tank  | 0       | 1221       | 1221   | 2      | -         | never           | -     | -    | -     | explodes    | burns out   | 96      | d 2                      | no mass          | -     | -      |
 | tank_medium/stug3e/stug3e.def                | medium_tank  | 17.89   | 203.32     | 21     | 2.68   | 47        | nxt_47          | 10    | 3    | 39    | explodes    | explodes    | 115.64  | d 2                      | no mass          | 0.2   | 0.4    |
 | tank_medium/stug3f/stug3f.def                | medium_tank  | 15.34   | 175.94     | 21     | 2.3    | 47        | nxt_47          | 10    | 3    | 36    | explodes    | explodes    | 101.48  | d 2                      | no mass          | 0.2   | 0.4    |
 | tank_medium/stug3f_8/stug3f_8.def            | medium_tank  | 15.34   | 175.94     | 21     | 2.3    | 47        | nxt_47          | 10    | 3    | 36    | explodes    | explodes    | 101.48  | d 2                      | no mass          | 0.2   | 0.4    |

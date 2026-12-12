@@ -12,6 +12,9 @@
 ; -- button hero, group h22 --
 ; [new] card "staghound_mk_iii_hero(eng)" cost 3 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles staghound_e1 | tags all hero 44 45 | units/eng/vehicles_43-44.set:139 | copy of staghound_e1 (with crew)
 {"staghound_mk_iii_hero(eng)" "Staghound Mk III"}
+; -- button hero, group h_skink --
+; [new] card "skink_hero(eng)" cost 3 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles skink | tags all hero 44 45 | units/eng/vehicles_43-44.set | 2026-12-11 Skink added
+{"skink_hero(eng)" "Skink AA"}
 ; -- button hero, group h23 --
 ; [new] card "cromwell_mk_vi_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles cromwell_mk_vi | tags all hero 44 45 | units/eng/vehicles_43-44.set:154 | copy of cromwell_mk_vi (with crew)
 {"cromwell_mk_vi_hero(eng)" "Cromwell Mk. VI"}
