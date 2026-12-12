@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzO. M15 Contraereo: smoke box launcher removed (crash fix) (2026-12-11)
 0zzzzzzzzN. Resita 75 mm AP: 153/139/123/110/97 at 829 m/s, just above the PaK 40 (2026-12-11)
 0zzzzzzzzJ. Similar-named guns: 3 veteran AP tables to the range, 3 range fixes, reload rule, names (2026-12-11)
 0zzzzzzzzM. No balance change: "N% Degraded" pop-up text switched off, damage count unchanged (2026-12-11)
@@ -224,6 +225,16 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzO. M15 Contraereo: smoke box launcher removed (crash fix)
+
+Owner 2026-12-11: "new crash". Open items N-792, N-793. Not run in the game.
+
+| unit           | before                               | now          | why                                                    |
+|----------------|--------------------------------------|--------------|--------------------------------------------------------|
+| m15_contraereo | Italian rear smoke box (ita_box) [I] | no launcher  | 257 script events on the unit, the engine allows 255   |
+
+Price and card unchanged. The launcher can come back once other events of the tank blocks are folded (N-793).
 
 ## 0zzzzzzzzN. Resita 75 mm AP: 153/139/123/110/97 at 829 m/s, just above the PaK 40
 
