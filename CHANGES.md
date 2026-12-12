@@ -11,6 +11,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Minimaps: 50 pale sand pictures back to the imported ones (2026-12-11, not seen in game)
+
+Owner 2026-12-11: "Did the sand undo take place? Some maps in the spawn. Selector still all look like sand now".
+
+- The map.net undo was in place. The sand look was in the minimap pictures redrawn on 2026-12-04: 50 maps came
+  out in one pale sand colour (winter maps too).
+- Restored: minimap.dds of those 50 maps to the imported pictures (commit before 8c8750af5). Game copy: merged
+  into map.pak by pakpatch.
+- Left: four a_frontlines maps with no imported minimap.dds and the lobby previews (open items N-799).
+
 ## Goliath crash: second shape lines on four component boxes taken out (2026-12-11, run in game)
 
 - Run in the game 2026-12-11: two bot matches, all 9 armies, 4 minutes each, no crash (open items N-796).

@@ -10719,6 +10719,18 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   bullet47 cu (shell_cu_47.def), bullet105_hun cu (hun_shell_105_heat.def), bazooka ap
                   cumulative_small ammo (ammo_box_us_inf.def 25), 9x19b ammo and 7,5x55 ammo
                   (ammo_box_axm_inf.def 12, 10); (c) unknown sound human/talk/ger2/scream_of_pain/v1.
+            N-798 DONE 2026-12-11 owner: "Did the sand undo take place? Some maps in the spawn. Selector still all
+                  look like sand now". The map.net undo (N-683) is in place, loose tree and game map.pak. The sand
+                  look came from the minimap pictures: the redraw of 2026-12-04 (commit 8c8750af5) drew 50 maps in
+                  one pale sand colour, winter maps too (ground texture not found by the render [I]). Those 50
+                  minimap.dds are back at the imported pictures and merged into the game map.pak (read back equal).
+                  List: E:/arsenal-tmp/crashfix/mm/restore.list; scan script scan.js beside it. Not seen in the
+                  game yet [T].
+            N-799 OPEN 2026-12-11 minimaps still pale with no imported dds to go back to: a_frontlines
+                  2v2_the_hill_138 and 5v5_factory (had minimap.jpg), 3v3_dead_hils (had minimap.png), 3v3_durst
+                  (had minimap.dds.dds); the old pictures were deleted 2026-12-10 and are in git history.
+                  3v3_tobruk_outskirts is pale too but is a desert map. Lobby preview pictures were not checked
+                  for the same fault. Owner to say: old pictures back for these four, previews checked too?
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
