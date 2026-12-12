@@ -10672,6 +10672,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   decides (remove the line, or the id of an own item).
                   DONE 2026-12-11 owner: "Yes, remove it". FileId line removed from mod.info, loose tree and game
                   copy. An own Workshop item gets its id written by the uploader on the first upload.
+            N-792 TEST 2026-12-11 owner: "new crash" (22:08, joining a lobby; the Comet fix N-789 held). m15_contraereo:
+                  "reacts to 0x101 events, at most 255 can be numbered". Every entity gets the events of all
+                  interaction blocks its props match; this one (tank + flak + opened + its smoke launcher) had 257.
+                  Fix: smoke box (robz_smoke_ita_box, tagged [I], low confidence for this variant) taken off the
+                  M15 Contraereo in robz_smoke_launchers.inc: 247. Merged into the game gamelogic.pak by pakpatch.
+                  Game check [T]: join a lobby, buy the M15 Contraereo.
+            N-793 OPEN 2026-12-11 event budget is tight: counted by build/evcount/evcount.js (matches the engine: 257
+                  for the M15). After the fix 0 of 6316 entities over 255; pz2f and pz2l at 253, most turreted
+                  tanks 240 to 250. Any new {on "name"} in the vehicle or tank blocks can crash the game for some
+                  unit: run evcount after script work. Ideas if more room is needed: fold the 18 terrain_fx and
+                  the robz_asv_* events. Owner: say if the M15 Contraereo should get its smoke box back that way.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

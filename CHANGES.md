@@ -11,6 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## M15 Contraereo crash fix: too many script events (2026-12-11, not run)
+
+Owner 2026-12-11: "new crash". Open items N-792, N-793.
+- Crash on joining a lobby: the M15 Contraereo reacted to 257 script events, the engine allows 255 per unit.
+  Its smoke box launcher (a low-confidence fit for this variant) is taken off: 247. BALANCE: the unit has no smoke now.
+- New check build/evcount/evcount.js counts the events per unit like the engine does; no unit is over the limit,
+  Panzer II F and L are at 253.
+- Game copy: robz_smoke_launchers.inc merged into gamelogic.pak by pakpatch.
+
 ## Comet crash fix, version 1.31.3, changed files merged into the game paks (2026-12-11, not run)
 
 Owner 2026-12-11: "fix the latest crash for the 1.31 then update the files in game instead of complete redeploy"

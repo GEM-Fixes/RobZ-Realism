@@ -1270,7 +1270,9 @@
 {"turan2"                  ("robz_smoke_hun_rack")}       ; [H] Turan II same bins, probable (L); was ger_turret
 {"turan3"                  ("robz_smoke_hun_rack")}       ; [K] report silent; mod had ger_turret; Turan hull bins [I]
 {"turan3_vet"              ("robz_smoke_hun_rack")}       ; [K] as turan3
-{"m15_contraereo"          ("robz_smoke_ita_box")}        ; [I] Semovente M15/42 Contraereo on the M15/42 hull (1943 on): rear box (M for M15/42, L for this variant)
+; 2026-12-11 owner: "new crash": m15_contraereo smoke box taken off. Its tag set (tank + flak + opened + this launcher) reacted to 257 events,
+;   the engine numbers at most 255 per tag set and stops the game when the unit loads. Without the launcher: 247. Was:
+;   {"m15_contraereo" ("robz_smoke_ita_box")} [I] Semovente M15/42 Contraereo on the M15/42 hull (1943 on): rear box (M for M15/42, L for this variant)
 {"t34_3"                   ("robz_smoke_sov_mdsh")}       ; [H] T-34-85 1944: Factory 183 MDSh holder from Jan 1944 (H device), by no means all (L-M)
 {"mk2a"                    ("robz_smoke_gb_4inch")}       ; [H] Matilda II twin 4-inch (M)
 {"matildamk1"              ("robz_smoke_gb_4inch")}       ; [I] Matilda I: report silent; the model has a smoke_dispenser bone; Matilda pattern
