@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzQ. Calliope: rockets chosen before the 75 mm again (2026-12-11)
 0zzzzzzzzP. New unit: Skink AA, British hero card (2026-12-11)
 0zzzzzzzzO. M15 Contraereo: smoke box launcher removed (crash fix) (2026-12-11)
 0zzzzzzzzN. Resita 75 mm AP: 153/139/123/110/97 at 829 m/s, just above the PaK 40 (2026-12-11)
@@ -226,6 +227,15 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzQ. Calliope: rockets chosen before the 75 mm again
+
+Owner 2026-12-11: "pu the calliope rockets back on top of targeting of its main gun". Undoes the Calliope part
+of the 2026-11-29 change. Open item N-805. Not in the game copy yet, not run.
+
+| unit  | before (2026-11-29)                          | now                                             |
+|-------|----------------------------------------------|-------------------------------------------------|
+| m4a3c | rocket priority 0, below 75 mm AP and HE     | rocket priority 205 to 212, above the 75 mm     |
 
 ## 0zzzzzzzzP. New unit: Skink AA, British hero card
 

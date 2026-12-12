@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Calliope: rockets ranked above the 75 mm rounds again (2026-12-11, not in the game copy yet)
+
+Owner 2026-12-11: "pu the calliope rockets back on top of targeting of its main gun". Open items N-805, N-806.
+
+- set/target/ammo.set: the three {"calliope" {disable}} rows and the three second class blocks added on
+  2026-11-29 are removed. Nothing else changed.
+- Not merged into gamelogic.pak: the game was running. No load test.
+
 ## Skink AA added (2026-12-11, loaded in a bot match, not seen by eye)
 
 Owner 2026-12-11: "Integrate the skink from the two downloaded files. It should have all the information except
