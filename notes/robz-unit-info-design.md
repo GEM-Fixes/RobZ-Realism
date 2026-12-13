@@ -110,12 +110,21 @@ So nothing is restored from git: every text is written anew. **[agreed]**
 - **Stats, vehicle**: today's rows (kind, speed, crew and passengers), then per gun a block:
   - the **round table** **[agreed]**, no chart: one row per round type carried, columns round, quantity, m/s, then
     penetration at four distances; a round without penetration (HE, smoke) shows a low number or "-" **[agreed]**;
-  - the four distances follow the weapon **[agreed]**: its minimum range (or 0), two steps between, its maximum range,
-    rounded (a flamethrower 0 / 10 / 20 / 30 m, a tank gun 0 / 80 / 170 / 250 m, a howitzer 50 / 300 / 550 / 800 m)
-    **[proposal: the rounding and the steps]**;
+  - the four distances follow the weapon **[agreed]**, the last its maximum range; the first three **[proposal]**:
+    the gun's own `projectileDamageTable` points (the mod author's chosen distances: RobZ's `damage_170` macro writes
+    20 / 100 / 170 / max, so a Pz IV's KwK 40 reads 20 / 100 / 170 / 200 m, and every RobZ tank gun lines up on
+    the same columns). One set of columns per gun, from its first armour-piercing round; every round of the gun is
+    read at those distances. A gun without a table (vanilla's `curve` over the aim range) or with more than four
+    points: 10 %, 40 %, 70 % of the max range, rounded to 5 m below 100 m and to 10 m above (a 30 m flamethrower
+    5 / 10 / 20 / 30, an 800 m howitzer 80 / 320 / 560 / 800);
   - machine guns, a row per slot;
   - armour: every armour volume, its sides' mm (the numbers the hover line shows).
-- **Stats, infantry**: a row per man **[agreed]**: breed, weapon, skill, grenades, AT weapon, tools.
+- **Stats, infantry**: a row per man, identical men as one row with a count ("Rifleman x4") **[agreed]**:
+  - the soldier's localised name (it says the role, no role name of our own) **[agreed]**;
+  - weapon, items and counts: the breed's `{inventory}` (vanilla data);
+  - skill: the primary weapon's skill **[agreed]**, the breed's perk value for that weapon kind (vanilla data). In
+    RobZ it equals the soldier's level: `soldier_mgun_7` writes `breed_skills ... mgun(7)` (breed_soldier.inc 315);
+  - veterancy start rank: the breed's `{veterancy}` (vanilla data).
 - **Not shown** **[agreed]**: era, cost / limit / cooldown (on the buy button already), more mobility figures, view
   range, a comparison with units on the field.
 
