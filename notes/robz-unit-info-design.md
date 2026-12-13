@@ -127,7 +127,16 @@ entity or the cursor moved.
   the root (AS64.md "Legacy mods with an Enhanced version"), so AS64 shows flavour + the computed card, vanilla the
   generated text.
 - **The texts are rewritten, not restored** (Pannoniae 2026-12-13: the old ones were incomplete, crude or wrong).
-  Read at 9bb03fde2 (2026-11-29, the last state before carddesc's cbe3bb6e2): squads are the stats as prose
+  Three states in git: the owner's originals at efd0c93aa (2026-11-16, info.lng), reworded by the 2026-11-18
+  localisation passes (353b75b28 and before it), replaced by carddesc (cbe3bb6e2, 2026-12-10). The originals hold,
+  besides vanilla's history texts: troll texts shipped to players (radioman_155(usa) "...make him call you daddy",
+  radioman_240(usa) "U.S. Army Catgirl Corps ... OwO", radioman_mortar(usa) "eliminate furries", panther_hero's
+  Pantherfibel "naked girls"), in-jokes (Hans's leg on three paratrooper cards, "Steiner", "Keikaku"), vanilla's
+  propaganda voice ("our superior German engineers", "worth our fatherland", Japanese "dishonourable enemies"),
+  errors (hero_ger_tiger2_ace's "8mm KwK 43"; M2 flamethrowers in Soviet Guards squads), loadouts as prose lists
+  ("Primary Weapons:4x PPSh-41 SMG6x PPS-43 SMg"), and a machine-written batch for the minor Axis (dashes,
+  "Notably high stamina", "Leverage range and flanking for consistent outcomes").
+  At 9bb03fde2 (2026-11-29, after the rewording): squads are the stats as prose
   ("squad of 9 with 1 MG42, 5 K98 rifles, 2 G43s... skill 4"), which the stats page now shows and which go stale;
   vanilla's advert tone kept on Soviet cards ("Don't give..."); copies (riflemans_3 = riflemans_t96_3); vehicles one
   line, some empty ("The M4A3(105) is an M4A3 armed with a 105mm M4 howitzer"), some wrong (key flak37_ger2 called
