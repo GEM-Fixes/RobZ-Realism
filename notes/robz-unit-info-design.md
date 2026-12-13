@@ -131,7 +131,8 @@ entity or the cursor moved.
   ("squad of 9 with 1 MG42, 5 K98 rifles, 2 G43s... skill 4"), which the stats page now shows and which go stale;
   vanilla's advert tone kept on Soviet cards ("Don't give..."); copies (riflemans_3 = riflemans_t96_3); vehicles one
   line, some empty ("The M4A3(105) is an M4A3 armed with a 105mm M4 howitzer"), some wrong (key flak37_ger2 called
-  the FlaK 18); hero cards list their contents ("Two FlaK 18 ... towed by two SdKfz 8s, with 8 crew"). The rewrite:
+  the FlaK 18; radio_operator_hero(ger2) is "PzKpfw 38(t) Aufk vehicle with a crew of 4", radioman_mortar(ger) "for
+  anyone who envies the Americans their mortar call-in", one radio operator text copied onto six cards); hero cards list their contents ("Two FlaK 18 ... towed by two SdKfz 8s, with 8 crew"). The rewrite:
   history and role, no numbers (the stats page holds them), one text per distinct model and per squad, checked
   against sources, not invented.
 
