@@ -58,6 +58,15 @@ Read in AS64's GoH transcription (branch goh_vault, D:/vault/as2_gohvault):
 - Direct control's reticle colours by pierce (the arcade part, left out); `ui_armorDisplay` is an editor debug text;
   the encyclopedia lists armour per part as text.
 
+### 2.2b GoH's ammunition rows
+
+GoH's `eUnitInfo` (the transcription's src/game/gui/eUnitInfoCollect.cpp ~240-300) already lists each kind of
+ammunition a gun's unit carries (`Actor::Weapon::eAmmo::FindSupplies`, one entry per stuff), loading each into the
+magazine for the reading: armour-piercing rounds (stuff tagged `pierce`) get penetration at 10 m, 100 m and the
+farthest range (cut to the range), others only their range; each with its own reload time. AS64 has no
+FindSupplies (eWeapon.h's eAmmo has FindSource / FindAmmo, one source for a reload): the port starts from GoH's.
+GoH's card also drops volumes equally thick on every side and shows each armour kind as least-most per side.
+
 ### 2.3 RobZ's card texts, three states
 
 - **efd0c93aa (2026-11-16)**, the owner's originals: vanilla's history texts, plus troll texts shipped to players
@@ -83,12 +92,14 @@ So nothing is restored from git: every text is written anew. **[agreed]**
 │ [Pz IV H] [Sd.Kfz. 251] [Grenadiers] │  members, only on a mixed multibuy
 │ Stats | Description                  │  tabs
 │──────────────────────────────────────│
-│  ... the tab, scrolling ...          │
+│  ... the tab ...                     │
 └──────────────────────────────────────┘
 ```
 
+- **Size**: Enhanced need not keep vanilla's 380 x 560: the window is as large as its content, nothing scrolls
+  **[agreed: no scrolling, no headline block]**.
 - **Tabs**: Stats and Description, as vanilla's two panels, as tabs. Not more: splitting Weapons / Armour off gains
-  nothing that scrolling does not. The tab shown is kept for the next card (vanilla's `g_unitInfoMode`); a card
+  nothing. The tab shown is kept for the next card (vanilla's `g_unitInfoMode`); a card
   without text has no Description tab.
 - **Members**: one entry per distinct unit of the card's `content`, only when there are two or more. Selecting one
   shows its Stats and Description. Rules:
@@ -97,8 +108,11 @@ So nothing is restored from git: every text is written anew. **[agreed]**
   - a vehicle's bracketed crew is its crew, not a member;
   - infantry with no vehicle is one entry ("Grenadiers"), its men listed per man on Stats.
 - **Stats, vehicle**: today's rows (kind, speed, crew and passengers), then per gun a block:
-  - the **penetration chart**: x from 0 to the gun's max range, y in mm, one line per round type carried;
-  - the **round table**: type, rounds aboard, muzzle velocity, reload **[agreed: ammo types, counts, muzzle velocity]**;
+  - the **round table** **[agreed]**, no chart: one row per round type carried, columns round, quantity, m/s, then
+    penetration at four distances; a round without penetration (HE, smoke) shows a low number or "-" **[agreed]**;
+  - the four distances follow the weapon **[agreed]**: its minimum range (or 0), two steps between, its maximum range,
+    rounded (a flamethrower 0 / 10 / 20 / 30 m, a tank gun 0 / 80 / 170 / 250 m, a howitzer 50 / 300 / 550 / 800 m)
+    **[proposal: the rounding and the steps]**;
   - machine guns, a row per slot;
   - armour: every armour volume, its sides' mm (the numbers the hover line shows).
 - **Stats, infantry**: a row per man **[agreed]**: breed, weapon, skill, grenades, AT weapon, tools.
@@ -146,7 +160,7 @@ Engine, AS64 (Enhanced):
 - [ ] E2 The card's members from `content`, the sequence rule, the member list.
 - [ ] E3 Stats and Description as tabs; Stats scrolls.
 - [ ] E4 Every carried round: the round table.
-- [ ] E5 The penetration chart.
+- [ ] E5 The penetration columns per weapon (min, two steps, max).
 - [ ] E6 Infantry per man.
 - [ ] E7 Every armour volume on Stats.
 - [ ] E8 Pinning, if wanted (open question 2).
