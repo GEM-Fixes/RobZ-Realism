@@ -160,11 +160,10 @@ Texts, RobZ:
 - [ ] T5 carddesc writes both outputs (5.2).
 - [ ] T6 The troll texts gone from every pak and history-free copy that ships.
 
-## 7. Open questions
+## 7. Answered (Pannoniae, 2026-12-13)
 
-1. **Tone** (for the owner): the rules in 5.1, Hans's leg as the ceiling for jokes?
-2. **Pinning**: two cards side by side in the first version, later, or never?
-3. **The chart on a pinned pair**: one shared range axis (the longer gun's)?
-4. **Vanilla's text** (5.2): text + generated stats in the root, or the new text alone everywhere?
-5. **The member rule**: sequence buys detected from the content (one distinct model = one unit), or a flag on the
-   card?
+1. Tone: the rules in 5.1 stand for now; judged again on the T3 samples.
+2. Pinning: part of the design, not of the first version (E8 after the rest). The shared chart axis goes with it.
+3. Enhanced shows no generated stat text: the native panels hold the stats, `as64/localization/` the text alone.
+   What the root (vanilla) carries is RobZ's call (5.2).
+4. Sequence buys are marked on the card, not detected: a card flag (name to be chosen) makes the card one unit.
