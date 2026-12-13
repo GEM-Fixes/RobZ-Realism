@@ -35,7 +35,7 @@ Draft. Most of these changes have loaded in the game but have not been played th
 - Each vehicle explodes as hard as its own load.
 - Burning vehicles cook off slowly, with popping rounds, for about a minute and a half.
 - Petrol engines catch fire more easily than diesel engines.
-- Ammunition crates make a smaller blast.
+- Ammunition crates make a small blast.
 - Loaded rocket launchers can go off when the tube is pierced.
 
 ## Open-topped vehicles
@@ -49,10 +49,9 @@ Draft. Most of these changes have loaded in the game but have not been played th
 - Real, thin gun shields. Some guns have double shields.
 - Guns are now destroyed part by part.
 - Small HE needs a direct hit to destroy a gun. Many near misses still wear it out.
-- Towed guns no longer turn on the spot by themselves. They hold a fixed firing arc.
-- Tanks can crush guns, by weight.
+- Tanks can crush guns by weight classes.
 - Towed guns no longer clip into their tractor.
-- Guns, cars and armoured cars can now take flags.
+- Guns, cars and armoured cars can now take flags uniformaly.
 
 ## Trucks, cars and motorcycles
 
@@ -72,15 +71,15 @@ Draft. Most of these changes have loaded in the game but have not been played th
 
 ## Weapons and ranges
 
-- Every weapon follows one clear range rule for its type.
+- Every weapon follows one clear range scale rule for its type.
 - Rocket artillery flies slower and takes longer to land.
 - Bazooka, Panzerschreck and PIAT rockets fly at their real speed.
 - Howitzers hit the aim point instead of landing long.
 - Some guns can only raise their barrel as far as the real gun.
 - Every gun has a penalty for firing on the move.
-- Veteran artillery aims faster. Veteran cannons are harder to spot.
-- Bolt-action rifles fire a little slower. Rifle grenades are more accurate.
-- Smoke barrage lasts 60 seconds instead of 90.
+- Veteran artillery uniformaly aims faster. Veteran cannons uniformally are harder to spot.
+- Bolt-action rifles made more uniform. Rifle grenades are more accurate.
+- Commonwealth SP smoke barrage lasts 60 seconds instead of 90.
 - Stand machine guns use the same gun as their mounted version.
 - Weapon and shell weights are real. The heaviest rounds can no longer be carried by one man.
 
@@ -91,7 +90,6 @@ Draft. Most of these changes have loaded in the game but have not been played th
 - Vehicles carry their real number of rounds.
 - Captured vehicles carry only one rare round.
 - Rifles and machine guns carry some armour-piercing rounds, by nation.
-- Shrapnel and canister rounds moved to a separate add-on mod.
 
 ## Resupply
 
@@ -130,9 +128,7 @@ Draft. Most of these changes have loaded in the game but have not been played th
 ## Prices and buy menu
 
 - All prices recalculated by one formula.
-- Infantry squads are bought in steps of five with an even discount.
-- Self-propelled artillery, rocket and mortar cards cost more.
-- Kill score of a vehicle follows its price.
+- Self-propelled versions of artillery, rocket and mortar cards cost more.
 - New units: Skink AA, Littlejohn Daimler, Japanese Sniper Team, Japanese Tunnel Digger, Japanese HE rifle grenadier.
 - Staghound is one single buy at full price.
 - Several hero cards rebuilt to match history.
@@ -147,8 +143,7 @@ Draft. Most of these changes have loaded in the game but have not been played th
 - Most vehicles now have a working damage picture.
 - Selection marks fit the size of each unit and show its front.
 - One clear message when a vehicle dies or its crew leaves.
-- Hit messages show once per hit. The "Degraded" message is off.
-- New buttons: holster and take weapon, smoke buttons, fortification tab.
+- New buttons: smoke buttons and fortification tab.
 - A bell and a text remind you to buy officers at minute 10 and 40.
 
 ## Maps
@@ -173,11 +168,6 @@ Draft. Most of these changes have loaded in the game but have not been played th
 - Paratrooper planes can be heard from far away.
 - Cleaner ground hit effects.
 
-## Crash fixes
-
-- Comet, Goliath, M15 Contraereo, Wanze, Type 97 anti-tank rifle, Nebelwerfer, ammunition crates and the Sturmkampfgruppe card.
-- About 55 other units that crashed on load or in the editor.
-
 ## Credits
 
 - Get Over It - SDT: climbing.
@@ -186,4 +176,4 @@ Draft. Most of these changes have loaded in the game but have not been played th
 - AI Spawn Improved by marcohwlam: the bot.
 - Vanilla Skirmish Missions for RobZ by bro918: single-player missions.
 - Valour mod: some damage pictures.
-- GodnyMod (Igetfer): small shovel model.
+- GodnyMod (Igetfer): Models

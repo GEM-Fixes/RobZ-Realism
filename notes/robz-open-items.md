@@ -10778,6 +10778,15 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   zf_ssg46, porsche_electric, chi_4x2). Records: E:/arsenal-tmp/reverse-apply; applied rows marked
                   in notes/robz-reverse-sources.md section 4. Check: Churchill reverse, 1.0 km/h applied, a
                   second reading of the same sheet gives 1.6 (section 6 there).
+            N-816 TEST 2026-12-13 owner: "fix ot t34s not able to use their flamethrowers". OT-34: tank_balloon
+                  dropped from a full 6 x 10 box (MG AP split) -> box 6 x 12 in ot34_2.def; same on m4a3_zippo.def.
+                  OT-34-85: tank.inc "ot_t34_3 tank" on fire "flamer1" -> "mgun1" (place name). Version 1.31.4
+                  (menu line, as64/mod.info). Game check [T]: buy each, balloon in inventory, flame shows, targets
+                  burn, game.log clean. Not from this job, left alone: IS-2 / ISU-122 1945 cards commented out in
+                  the rus and rus_guard vehicle sets (uncommitted, another session).
+                  Audit (owner: "make sure flamethrower fuel tank drop didnt happen to any other flame thrower
+                  vehicles"): 14 flame vehicles fill-simulated (E:/arsenal-tmp/ot34flame/audit); OT-34-85 box 6 x 12 too
+                  (0 spare before); the rest 1 to 3 spare. Zippo tight (9 free cells) after its fix.
             N-807 DONE 2026-12-12 owner: "build and launch a script to copy the unit icons make them the proper
                   size of unit icon small and move them into the correct location... many units are missing
                   this". Script build/smallicons/smallicons.js (preview by default, --write). The after-battle

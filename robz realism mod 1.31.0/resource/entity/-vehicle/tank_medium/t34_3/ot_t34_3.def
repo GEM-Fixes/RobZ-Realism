@@ -184,6 +184,7 @@
 
 	{extender "inventory"
 		{box
+			{size 6 12}	; 2026-12-13 owner: "make sure flamethrower fuel tank drop didnt happen to any other flame thrower vehicles": box 6 x 10 -> 6 x 12, tank_balloon still fit in 6 x 10 but on the last free 4x2 place (rows 8-9, 0 spare): repair kits, dynamite and can (rows 1-2), three 85 mm stacks (rows 3-5), dt29_mag and the new dt29_mag ap stack (2x2 each, small arms AP split 2026-12-04, rows 6-7) come first, so one more stack in front of it and the game drops it as on the OT-34 (first fit, an item that finds no place is deleted: as64 src eInventoryBox.cpp:229-257, eInventoryLocation.cpp:277-330; no balloon = no fuel, the flamethrower never fires: eWeaponAmmo.cpp:557-567, eWeaponShooterFlame.cpp:35-43). Now one spare 4x2 place stays after the balloon [I] [T]. Was: default 6 x 10
 			{item "ammo bullet85 rus aphebc" 14}
 			{item "ammo bullet85 rus fg" 36}
 			{item "ammo bullet85 rus apcr" 5}

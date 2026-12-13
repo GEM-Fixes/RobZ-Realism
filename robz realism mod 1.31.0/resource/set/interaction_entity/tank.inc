@@ -3253,7 +3253,7 @@
 		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
-	{on fire "flamer1"
+	{on fire "mgun1"	; 2026-12-13 owner: "fix ot t34s not able to use their flamethrowers": the "fire" event goes by the weapon place name (as64 src game/entity/eWeaponShooterFlame.cpp:26, fires.Find(place name)) and ot_t34_3.def fires flamer_t_rus from place "mgun1", so "flamer1" never ran: no flame view, no fx_piece_flame fire pieces, no burning; as the "ot34_2 tank" block (new/tank_sounds.inc). Was: {on fire "flamer1"
 		{view start	"flame1"}
 		{kill_delay "fire1"}
 		{delay 0.5 "fire1"

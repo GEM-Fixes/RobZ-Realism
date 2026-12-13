@@ -1,4 +1,4 @@
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzS. OT-34, OT-34-85, M4A3 Zippo: flamethrowers work again; version 1.31.4 (2026-12-13)
 0zzzzzzzzR. Vehicles: reverse at the full real speed, forward stays 2/3 (2026-12-12)
 0zzzzzzzzQ. Calliope: rockets chosen before the 75 mm again (2026-12-11)
 0zzzzzzzzP. New unit: Skink AA, British hero card (2026-12-11)
@@ -228,6 +229,22 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzS. OT-34, OT-34-85, M4A3 Zippo: flamethrowers work again; version 1.31.4
+
+Owner 2026-12-13: "fix ot t34s not able to use their flamethrowers. Update version is bottem left to 1.31.4".
+Open item N-816. Found by an opencode (Opus 5.5) run, reviewed in the main session. Game check [T].
+
+| unit (file)                                        | field              | old -> new                  | why |
+|----------------------------------------------------|--------------------|-----------------------------|-----|
+| OT-34 (entity/-vehicle/tank_medium/t34_2/ot34_2.def) | inventory box size | 6 x 10 (tank_unarmed.ext) -> 6 x 12 | the 2026-12-04 MG AP split (new dt29_mag ap stack) filled the box; tank_balloon (the flamer fuel) no longer fit and was dropped, so the flamer had no fuel (as64 eWeaponAmmo.cpp:557-567, eWeaponShooterFlame.cpp:35-43) |
+| M4A3 Zippo (entity/-vehicle/tank_medium/m4a3_zippo/m4a3_zippo.def) | inventory box size | 6 x 10 -> 6 x 12 | same fault (hmgun ball / AP split) |
+| OT-34-85 (entity/-vehicle/tank_medium/t34_3/ot_t34_3.def) | inventory box size | 6 x 10 -> 6 x 12 | owner: "make sure flamethrower fuel tank drop didnt happen to any other flame thrower vehicles": balloon took the last free 4x2 place (0 spare); audit of all 14 flame vehicles, the other 11 keep 1 to 3 spare places [V by fill simulation, T in game] |
+| OT-34-85 (set/interaction_entity/tank.inc, block "ot_t34_3 tank") | fire event | on fire "flamer1" -> "mgun1" | the event goes by the firing place name (eWeaponShooterFlame.cpp:26); the def fires from mgun1, so no flame view and no fire pieces ran. Already wrong in 1.30.10 |
+| menu line (localization/dlg_frontend/mod/_root.inc), as64/mod.info | version | 1.31.3 -> 1.31.4 | owner |
+
+Checked and not the cause: the model files (new barrel and fender boxes do not sit ahead of the muzzle; traces
+skip own volumes) and the ram box (owner: "its not the ram").
 
 ## 0zzzzzzzzR. Vehicles: reverse at the full real speed, forward stays 2/3
 

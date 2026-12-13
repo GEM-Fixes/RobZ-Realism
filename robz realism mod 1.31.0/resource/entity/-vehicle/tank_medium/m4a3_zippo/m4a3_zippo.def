@@ -159,6 +159,7 @@
 
 	{extender "inventory"
 		{box
+			{size 6 12}	; 2026-12-13 owner: "fix ot t34s not able to use their flamethrowers": box 6 x 10 -> 6 x 12, same fault as the OT-34. The 6 x 10 box (tank_unarmed.ext) was full before tank_balloon: kits, dynamite, can, three 75 mm stacks, the browning (6x2, placed in the box when the box is read), then ammo hmgun, hmgun ap and springfield_belt (2x2 each; the hmgun ball stack is new from the small arms AP split 2026-12-04), so the game dropped tank_balloon and springfield_belt ap (first fit, an item that finds no place is deleted: as64 src eInventoryBox.cpp:229-257, eInventoryLocation.cpp:277-330). With no balloon the flamethrower has no fuel and never fires (eWeaponAmmo.cpp:557-567, eWeaponShooterFlame.cpp:35-43). Now both fit in rows 10-11 [I] [T]. Was: no size line (6 x 10 from tank_unarmed.ext)
 			{item "ammo bullet75 us apcbc" 38}
 			{item "ammo bullet75 us fg" 55}
 			{item "ammo bullet75 us wp" 10}

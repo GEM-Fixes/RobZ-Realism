@@ -1,4 +1,4 @@
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,12 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Flame tanks fixed: OT-34, OT-34-85, M4A3 Zippo; version 1.31.4 (2026-12-13, not run in the game)
+
+Owner 2026-12-13: "fix ot t34s not able to use their flamethrowers. Update version is bottem left to 1.31.4".
+OT-34 and Zippo: inventory box 6 x 12, so the flamer fuel (tank_balloon) fits again. OT-34-85: its fire script
+listens to place mgun1. Menu version line 1.31.4. BALANCE.md 0zzzzzzzzS, open item N-816.
 
 ## Reverse at the full real speed (2026-12-12, not run in the game)
 

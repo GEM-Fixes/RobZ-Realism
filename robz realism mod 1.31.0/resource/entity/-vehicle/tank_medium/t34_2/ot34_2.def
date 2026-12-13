@@ -121,6 +121,7 @@
 
 	{extender "inventory"
 		{box
+			{size 6 12}	; 2026-12-13 owner: "fix ot t34s not able to use their flamethrowers": box 6 x 10 -> 6 x 12. The 6 x 10 box (tank_unarmed.ext) was full before the last line: repair kits, dynamite and can (rows 1-2), five 76 mm stacks (one row each, 5 of 6 cells), then dt29_mag and the new dt29_mag ap stack (2x2 each, small arms AP split 2026-12-04) leave no 4x2 place, so the game dropped tank_balloon (first fit, an item that finds no place is deleted: as64 src eInventoryBox.cpp:229-257, eInventoryLocation.cpp:277-330). With no balloon the flamethrower has no fuel and never fires (eWeaponAmmo.cpp:557-567, eWeaponShooterFlame.cpp:35-43). Now the balloon gets rows 10-11 and every load line is kept [I] [T]. Was: no size line (6 x 10 from tank_unarmed.ext)
 			{item "ammo bullet76 rus br350b" 20}
 			{item "ammo bullet76 rus br350sp" 5}
 			{item "ammo bullet76 rus fg" 65} ; 2026-12-04 owner: "batch you can split the shrapnel and canister files into their own mod": was 60; 5 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 1, canister 4), total kept | before: was 61; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 "yes": by year) | before: was 65; 4 moved to canister, total kept (canister build 2026-11-29)

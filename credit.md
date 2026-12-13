@@ -1,10 +1,18 @@
 # RobZ Realism - credits for integrated mods
 
-Parts of four Steam Workshop mods for Men of War: Assault Squad 2 are built into RobZ Realism 1.31.0.
+Parts of four Steam Workshop mods for Men of War: Assault Squad 2 are built into RobZ Realism 1.31.4.
 The owner asked for it on 2026-12-04: "batch integrate the following mods and make a credit.md file.
 You can ignore the no copy rule for theses".
 Names, authors and ids below are written as the mods themselves state them (mod.info, readme, changelog).
 Paths are inside `robz realism mod 1.31.0/resource/`.
+
+- Get Over It - SDT: climbing.
+- Cover Snipe Re-animation: cover and fire animations.
+- Leaning Animation Replacement (Cold War mod): leaning.
+- AI Spawn Improved by marcohwlam: the bot.
+- Vanilla Skirmish Missions for RobZ by bro918: single-player missions.
+- Valour mod: some damage pictures.
+- GodnyMod (Igetfer): Models
 
 ## 1. Get Over It - SDT
 
