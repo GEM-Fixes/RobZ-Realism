@@ -1272,7 +1272,11 @@
 				else
 				{call "_burn"}
 			}
-			{able "exploded" 1}
+			; 2026-12-13 Steam report (1.31.4 on vanilla 3.262.1: "APP_ERROR: invalid ability" at this line on every start
+			; with the mod active): vanilla's {able} action only looks an ability name up, {if able} registers it, and
+			; the interactions are read before the entity definitions. This is the first "exploded" the game reads (the
+			; earlier ones are inside defines), so the test goes first and registers the name. Was: {able "exploded" 1}
+			{if not able "exploded" {able "exploded" 1}}
 			{tags remove "ammo_overload"}
 			{tags remove "ammo_normal_load"}
 			{tags remove "instant_explosion"}
