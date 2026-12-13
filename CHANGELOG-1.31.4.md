@@ -1,7 +1,4 @@
-# RobZ Realism 1.31.3: change log
-
-Everything that changed since 1.30.10, in short and simple words.
-Draft. Most of these changes have loaded in the game but have not been played through yet.
+# RobZ Realism 1.31.4: change log
 
 ## Tanks and armour
 
@@ -131,8 +128,6 @@ Draft. Most of these changes have loaded in the game but have not been played th
 - Self-propelled versions of artillery, rocket and mortar cards cost more.
 - New units: Skink AA, Littlejohn Daimler, Japanese Sniper Team, Japanese Tunnel Digger, Japanese HE rifle grenadier.
 - Staghound is one single buy at full price.
-- Several hero cards rebuilt to match history.
-- Japanese knee mortar group is back in the rifle squads.
 - Every buy card has a new, clear description with range, penetration and weapons.
 - Unit names use one spelling, with a capital on every word.
 - Missing names, pictures and small unit icons added.
@@ -166,7 +161,7 @@ Draft. Most of these changes have loaded in the game but have not been played th
 ## Sound and effects
 
 - Paratrooper planes can be heard from far away.
-- Cleaner ground hit effects.
+- Updated effects and sounds for many things
 
 ## Credits
 
