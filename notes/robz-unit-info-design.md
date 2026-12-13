@@ -110,15 +110,7 @@ So nothing is restored from git: every text is written anew. **[agreed]**
 - **Stats, vehicle**: today's rows (kind, speed, crew and passengers), then per gun a block:
   - the **round table** **[agreed]**, no chart: one row per round type carried, columns round, quantity, m/s, then
     penetration at four distances; a round without penetration (HE, smoke) shows a low number or "-" **[agreed]**;
-  - four distances that follow the weapon **[agreed]**, the last its maximum range; the others **[proposal]**:
-    the gun's own `projectileDamageTable` points (the mod author's chosen distances: RobZ's `damage_170` macro writes
-    20 / 100 / 170 / max, so a Pz IV's KwK 40 reads 20 / 100 / 170 / 200 m, and every RobZ tank gun lines up on
-    the same columns). One set of columns per gun, from its first armour-piercing round; every round of the gun is
-    read at those distances. Always four columns **[agreed]**: the table's points up to the max range (the closing
-    zero point past the range, RobZ's max + 5 m, is not one); with more than four, the first, the max, and the
-    points nearest a third and two thirds of the max range; with fewer than four, or a gun without a table (vanilla's `curve` over the aim range): 10 %, 40 %, 70 % of the
-    max range and the max, rounded to 5 m below 100 m and to 10 m above (a 30 m flamethrower 5 / 10 / 20 / 30, an
-    800 m howitzer 80 / 320 / 560 / 800);
+  - four distances that follow the weapon **[agreed]**, chosen as in 3c;
   - machine guns, a row per slot;
   - armour: every armour volume, its sides' mm (the numbers the hover line shows).
 - **Stats, infantry**: a row per man, identical men as one row with a count ("Rifleman x4") **[agreed]**:
@@ -129,6 +121,108 @@ So nothing is restored from git: every text is written anew. **[agreed]**
   - veterancy start rank: the breed's `{veterancy}` (vanilla data).
 - **Not shown** **[agreed]**: era, cost / limit / cooldown (on the buy button already), more mobility figures, view
   range, a comparison with units on the field.
+
+### 3b. Whitebox **[proposal]**
+
+Grey boxes, not art. Numbers marked * are illustrative; the KwK 40 rows are RobZ's pak39 data (`damage_170`
+at20(135) at100(123) at170(109), APCR at20(176) at100(154) at170(130), HEAT 87, speeds 750 / 930 / 450 / 570).
+
+A. Single vehicle card, Stats tab (columns from the mod's set for tank guns, section 3c):
+
+```
++----------------------------------------------------------+
+| [ picture ]                                              |
+| Pz.Kpfw. IV Ausf. H                                      |
+| [ Stats ] [ Description ]                                |
+|----------------------------------------------------------|
+| Medium tank                                              |
+| Speed 38 km/h*        Crew 5 (+0)                        |
+|                                                          |
+| 7.5 cm KwK 40 L/48                       reload 8 s      |
+|  Round        Qty   m/s    20 m  100 m  170 m  250 m     |
+|  PzGr 39       50*  750     135    123    109      -     |
+|  PzGr 40        5*  930     176    154    130      -     |
+|  Gr 38 HL       8*  450      87     87     87      -     |
+|  Sprgr 34      32*  570       -      -      -      -     |
+|                                                          |
+| Machine guns                                             |
+|  Coaxial MG 34, hull MG 34                3150 rounds*   |
+|                                                          |
+| Armour (mm)          Front   Side   Rear   Top           |
+|  Hull upper            80*    30*    20*    12*          |
+|  Hull lower            80*    30*    20*     -           |
+|  Turret                50*    30*    30*    10*          |
+|  Mantlet               50*     -      -      -           |
++----------------------------------------------------------+
+```
+
+"-" at 250 m: past this gun's 200 m range. The same columns on every tank gun, so a 200 m and a 250 m tank compare
+column by column.
+
+B. Mixed multibuy (two or more distinct units, not flagged a sequence): a member row above the tabs, each member's
+Stats is A, D or E.
+
+```
++----------------------------------------------------------+
+| [ picture ]                                              |
+| Panzer platoon (mechanised)*                             |
+| ( Pz IV H x2 ) ( Sd.Kfz. 251/1 ) ( Grenadiers )          |
+| [ Stats ] [ Description ]                                |
+|----------------------------------------------------------|
+|  ... the selected member's Stats ...                     |
++----------------------------------------------------------+
+```
+
+C. Sequence card (flagged): looks like A; the count is only in the card's name ("StuG III G x3").
+
+D. Gun (AT gun, howitzer): A without speed; armour is the shield; "Towed by Sd.Kfz. 7" when the card brings one.
+
+E. Infantry, Stats tab (RobZ's fallschirm_mg_39 card: ger_fallschirm_mg_39 + ger_fallschirm_mg_asst_39 x2):
+
+```
++----------------------------------------------------------+
+| [ picture ]                                              |
+| MG 34 team (Fallschirmjager)*                            |
+| [ Stats ] [ Description ]                                |
+|----------------------------------------------------------|
+| 3 men                                                    |
+|  Soldier (loc name)         Weapon   Skill  Items        |
+|  Fallschirmjager MG gunner  MG 34      7    bandage 5,   |
+|                                             sandbag kit, |
+|                                             barrel case, |
+|                                             shovel       |
+|  Fallschirmjager MG asst x2 Kar98k*    6*   ...          |
++----------------------------------------------------------+
+```
+
+F. Description tab: the card's text (section 5), nothing else.
+
+G. In battle, the unit hint with the cursor on a vehicle's plate (GoH's line added under vanilla's hint):
+
+```
+  [Player name]
+  Pz.Kpfw. IV Ausf. H
+  7.5 cm KwK 40 L/48
+  Armour 80 mm
+```
+
+### 3c. Which four distances **[proposal]**
+
+Fixed distances per weapon class, written by the mod (Enhanced, `<mod>/as64/`), so units of a class compare column
+by column; a round past its gun's range shows "-". The class is matched on the weapon (its stuff's tags or its place
+type; which one to be read in the data first, E0). A weapon in no class: 10 / 40 / 70 / 100 % of its max range,
+rounded (5 m below 100 m, 10 m above). A RobZ example (distances to be chosen with the owner):
+
+| class | columns, m |
+|---|---|
+| tank and AT guns | 20 / 100 / 170 / 250 |
+| autocannons | 20 / 100 / 200 / 300* |
+| howitzers, mortars | ... |
+| flamethrowers | 5 / 10 / 20 / 30* |
+| infantry AT (rifles, rockets) | ... |
+
+Rejected: the gun's own table points (a 200 m and a 250 m gun no longer share columns), fractions of each gun's range
+(the same problem for every column).
 
 ## 4. The armour hover line **[agreed]**
 
