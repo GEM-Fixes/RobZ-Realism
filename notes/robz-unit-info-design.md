@@ -38,18 +38,26 @@ the history texts: men, skill and weapons; class, crew, riders, the gun's longes
 any carried round at that range, rounds by type, the MG per slot; group cards' "Brings:" lines. It covers exactly the
 limits above, as text: English only, stale after every balance change until the tool is rerun, RobZ only.
 
-## Decisions
+## Requirements (Pannoniae, 2026-12-13)
 
-| # | question | decision | date |
-|---|---|---|---|
-| D1 | what the stats are for | the unit info card, to choose what to buy: vanilla's card extended, a coarse and a detailed view | 2026-12-13 |
-| D2 | in battle | an armour inspector as in GoH: the cursor on a plate shows its thickness. No "my gun against yours, will it pierce" (arcade) | 2026-12-13 |
-| D3 | modes | Enhanced only (AS64+); Classic keeps vanilla's card | 2026-12-13 |
-| D4 | RobZ's wear pool (safeties) | stays hidden: never on the card or in the inspector | 2026-12-13 |
-| D5 | coarse and detailed | one card, tabs: vanilla's description / technical toggle becomes Summary, Details, Description | 2026-12-13 |
-| D6 | comparing | a pin keeps one card open; the next card opens beside it | 2026-12-13 |
-| D7 | inspector trigger | always on, no delay: the cursor over a vehicle shows the plate at once | 2026-12-13 |
-| D8 | inspector targets | any vehicle the player can see: own, allied, enemy in sight; in replays and for spectators all | 2026-12-13 |
+Earlier decisions D1-D8 were answers to options this note proposed; these are the requirements in his own words, and
+they replace them where they differ. Enhanced only and the wear pool hidden stand (his answers).
+
+1. **Armour display as GoH's**: one number in mm, nothing else (no pierce verdict, no second figure).
+2. **Unit info with more tabs** than vanilla's description / technical pair.
+3. **Multibuys**: a card that buys several units (two tanks, a gun with its crew, a squad) shows them.
+4. **Ammunition types** the unit carries.
+5. **Infantry**: weapons, skill and the like.
+6. **Flavour kept**: the history text stays.
+7. Enhanced only; RobZ's wear pool never shown.
+
+What the code does today, for 3 (read in AS64, `eUnitSpawnButton::OnCommand`, `eUnitInfoDialog::SetUnit`): the info
+button sends the card's `info` entity if the card names one, else the card's own name. An entity that is an actor
+gets the technical panel; anything else (every squad and multi-unit card without an `info` entity) gets only the
+text `desc/squad/<card>` + `info/squad/<card>`. So multibuys have no stats at all today, only text.
+
+Open: which of GoH's numbers (the plate's own thickness, or the thickness along the line of sight); to be read in
+GoH, not guessed.
 
 ## The design
 
