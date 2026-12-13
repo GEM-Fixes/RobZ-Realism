@@ -158,7 +158,7 @@ Engine, AS64 (Enhanced):
       weapons, skill and items; every armour volume and its sides (1.31 uses six sides, `GetArmorThickness` reads four).
 - [ ] E1 The armour hover line (section 4).
 - [ ] E2 The card's members from `content`, the sequence rule, the member list.
-- [ ] E3 Stats and Description as tabs; Stats scrolls.
+- [ ] E3 Stats and Description as tabs; the window sized to its content.
 - [ ] E4 Every carried round: the round table.
 - [ ] E5 The penetration columns per weapon (min, two steps, max).
 - [ ] E6 Infantry per man.
