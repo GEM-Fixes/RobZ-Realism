@@ -126,8 +126,14 @@ entity or the cursor moved.
   better), and RobZ's `as64/localization/` overrides the same keys with the flavour texts. `as64/` is mounted over
   the root (AS64.md "Legacy mods with an Enhanced version"), so AS64 shows flavour + the computed card, vanilla the
   generated text.
-- The flavour texts are in RobZ's git history before 2026-12-10 (carddesc overwrote them): cards whose content has
-  not changed take theirs back by tool; the 148 year-split cards and new units (Skink) are written.
+- **The texts are rewritten, not restored** (Pannoniae 2026-12-13: the old ones were incomplete, crude or wrong).
+  Read at 9bb03fde2 (2026-11-29, the last state before carddesc's cbe3bb6e2): squads are the stats as prose
+  ("squad of 9 with 1 MG42, 5 K98 rifles, 2 G43s... skill 4"), which the stats page now shows and which go stale;
+  vanilla's advert tone kept on Soviet cards ("Don't give..."); copies (riflemans_3 = riflemans_t96_3); vehicles one
+  line, some empty ("The M4A3(105) is an M4A3 armed with a 105mm M4 howitzer"), some wrong (key flak37_ger2 called
+  the FlaK 18); hero cards list their contents ("Two FlaK 18 ... towed by two SdKfz 8s, with 8 crew"). The rewrite:
+  history and role, no numbers (the stats page holds them), one text per distinct model and per squad, checked
+  against sources, not invented.
 
 ### 4. Mod-written extras
 
