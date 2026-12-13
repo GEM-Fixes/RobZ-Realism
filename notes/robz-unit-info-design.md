@@ -217,7 +217,7 @@ magazines. A mod lists exceptions by stuff name (RobZ might hide `bandage` and `
 in the same file as 3c's distances (section 3e). The kinds come from the stuff classes the engine already knows (to
 be read, E0).
 
-### 3e. Where the mod writes 3c and 3d **[proposal]**
+### 3e. Where the mod writes 3c and 3d **[agreed: one separate file]**
 
 One set file the Enhanced game reads and vanilla never sees: `<mod>/as64/resource/set/unit_info.set`. AS64+ ships
 one with defaults for vanilla's weapons in its own `as64/`; a mod's file replaces it (the mod's `as64/` mounts over
@@ -250,6 +250,26 @@ rounded (5 m below 100 m, 10 m above). A RobZ example (distances to be chosen wi
 
 Rejected: the gun's own table points (a 200 m and a 250 m gun no longer share columns), fractions of each gun's range
 (the same problem for every column).
+
+Why a separate file, not keywords in the weapon and item files: those files are the mod's root data, which vanilla
+reads, and a word vanilla does not know is not a keyword token to its reader (`eSDLReader::ReadKeyword` fails with
+"unexpected token"), so vanilla would stop on it; putting the keywords only in `as64/` copies of those files would
+copy whole files (`as64/` replaces a file, it does not merge), hundreds of them, to drift from the root. One file
+holds it all, and a name in it that matches no stuff, card or weapon is logged once at load (no silent failure).
+
+The sequence flag (section 7, 4) goes in the same file: `{sequence "stug3gx3" ...}`, the cards that count as one
+unit.
+
+### 3f. Panels and gating **[proposal]**
+
+- Two panels, vanilla's technical and description, one switch button **[agreed]**; the member row on a mixed
+  multibuy is not a third panel.
+- Gate: an Enhanced feature in features.set (name provisional: `unitInfo`), off in Classic, on in AS64+'s file; a
+  mod's features file can turn it off and keep vanilla's card.
+- It needs no mod data: without a `unit_info.set` from the mod, AS64+'s defaults apply (distances by its classes,
+  else fractions of the range; items by kind; every distinct member shown; volume names from their tags). A mod's
+  data only refines it: its distance classes, item lists, sequence cards, `info/armor_volume/*` names.
+- Classic, and vanilla itself, keep the vanilla card and the root's texts.
 
 ## 4. The armour hover line **[agreed]**
 
