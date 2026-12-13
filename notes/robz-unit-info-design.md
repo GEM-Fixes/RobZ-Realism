@@ -98,7 +98,7 @@ So nothing is restored from git: every text is written anew. **[agreed]**
 
 - **Size**: Enhanced need not keep vanilla's 380 x 560: the window is as large as its content, nothing scrolls
   **[agreed: no scrolling, no headline block]**.
-- **Tabs**: Stats and Description, as vanilla's two panels, as tabs. Not more: splitting Weapons / Armour off gains
+- **Panels**: vanilla's two (technical, description) and its switch button at the bottom right **[agreed]**. Not more: splitting Weapons / Armour off gains
   nothing. The tab shown is kept for the next card (vanilla's `g_unitInfoMode`); a card
   without text has no Description tab.
 - **Members**: one entry per distinct unit of the card's `content`, only when there are two or more. Selecting one
@@ -127,32 +127,34 @@ So nothing is restored from git: every text is written anew. **[agreed]**
 Grey boxes, not art. Numbers marked * are illustrative; the KwK 40 rows are RobZ's pak39 data (`damage_170`
 at20(135) at100(123) at170(109), APCR at20(176) at100(154) at170(130), HEAT 87, speeds 750 / 930 / 450 / 570).
 
-A. Single vehicle card, Stats tab (columns from the mod's set for tank guns, section 3c):
+Vanilla's order, kept **[agreed]** (eUnitInfoDialog::FillUnitInfo): the title on top, the picture, speed and crew
+under it, then armour, then the guns, then the machine guns; the panel switch is a button at the bottom right
+(`btn_info` / `btn_tech`, one shown at a time, POSITION_FAR).
+
+A. Single vehicle card, the technical side:
 
 ```
 +----------------------------------------------------------+
-| [ picture ]                                              |
-| Pz.Kpfw. IV Ausf. H                                      |
-| [ Stats ] [ Description ]                                |
+|                   Pz.Kpfw. IV Ausf. H                    |
+|        [ picture ]                                       |
+|        Speed 38 km/h*        Crew 5 (+0)                 |
 |----------------------------------------------------------|
-| Medium tank                                              |
-| Speed 38 km/h*        Crew 5 (+0)                        |
-|                                                          |
+| Armour (mm)          Front   Side   Rear   Top           |
+|  Hull upper            80*    30*    20*    12*          |
+|  Hull lower            80*    30*    20*     -           |
+|  Turret                50*    30*    30*    10*          |
+|  Mantlet               50*     -      -      -           |
+|----------------------------------------------------------|
 | 7.5 cm KwK 40 L/48                       reload 8 s      |
 |  Round        Qty   m/s    20 m  100 m  170 m  250 m     |
 |  PzGr 39       50*  750     135    123    109      -     |
 |  PzGr 40        5*  930     176    154    130      -     |
 |  Gr 38 HL       8*  450      87     87     87      -     |
 |  Sprgr 34      32*  570       -      -      -      -     |
-|                                                          |
+|----------------------------------------------------------|
 | Machine guns                                             |
 |  Coaxial MG 34, hull MG 34                3150 rounds*   |
-|                                                          |
-| Armour (mm)          Front   Side   Rear   Top           |
-|  Hull upper            80*    30*    20*    12*          |
-|  Hull lower            80*    30*    20*     -           |
-|  Turret                50*    30*    30*    10*          |
-|  Mantlet               50*     -      -      -           |
+|                                       [ Description ]    |
 +----------------------------------------------------------+
 ```
 
@@ -165,11 +167,12 @@ Stats is A, D or E.
 ```
 +----------------------------------------------------------+
 | [ picture ]                                              |
-| Panzer platoon (mechanised)*                             |
-| ( Pz IV H x2 ) ( Sd.Kfz. 251/1 ) ( Grenadiers )          |
-| [ Stats ] [ Description ]                                |
+|               Panzer platoon (mechanised)*               |
+|    ( Pz IV H x2 ) ( Sd.Kfz. 251/1 ) ( Grenadiers )       |
+|        [ picture of the selected member ]                |
 |----------------------------------------------------------|
-|  ... the selected member's Stats ...                     |
+|  ... the selected member's technical side ...            |
+|                                       [ Description ]    |
 +----------------------------------------------------------+
 ```
 
@@ -181,9 +184,8 @@ E. Infantry, Stats tab (RobZ's fallschirm_mg_39 card: ger_fallschirm_mg_39 + ger
 
 ```
 +----------------------------------------------------------+
-| [ picture ]                                              |
-| MG 34 team (Fallschirmjager)*                            |
-| [ Stats ] [ Description ]                                |
+|               MG 34 team (Fallschirmjager)*              |
+|        [ picture ]                                       |
 |----------------------------------------------------------|
 | 3 men                                                    |
 |  Soldier (loc name)         Weapon   Skill  Items        |
@@ -192,10 +194,11 @@ E. Infantry, Stats tab (RobZ's fallschirm_mg_39 card: ger_fallschirm_mg_39 + ger
 |                                             barrel case, |
 |                                             shovel       |
 |  Fallschirmjager MG asst x2 Kar98k*    6*   ...          |
+|                                       [ Description ]    |
 +----------------------------------------------------------+
 ```
 
-F. Description tab: the card's text (section 5), nothing else.
+F. The description side: the card's text (section 5), the button reads [ Technical ].
 
 G. In battle, the unit hint with the cursor on a vehicle's plate (GoH's line added under vanilla's hint):
 
@@ -205,6 +208,30 @@ G. In battle, the unit hint with the cursor on a vehicle's plate (GoH's line add
   7.5 cm KwK 40 L/48
   Armour 80 mm
 ```
+
+### 3d. Which items an infantry row lists **[proposal]**
+
+By the item's kind, with a mod's list over it: shown by default: weapons other than the main one, grenades and
+smoke, mines, AT weapons, tools and kits (shovel, binoculars, repair, medical); hidden by default: ammunition and
+magazines. A mod lists exceptions by stuff name (RobZ might hide `bandage` and `barrel_case`, show `sandbag_kit`)
+in the same file as 3c's distances (section 3e). The kinds come from the stuff classes the engine already knows (to
+be read, E0).
+
+### 3e. Where the mod writes 3c and 3d **[proposal]**
+
+One set file the Enhanced game reads and vanilla never sees: `<mod>/as64/resource/set/unit_info.set`. AS64+ ships
+one with defaults for vanilla's weapons in its own `as64/`; a mod's file replaces it (the mod's `as64/` mounts over
+it). Sketch, the keywords to be fixed when E0 has shown what a weapon class can be matched on:
+
+```
+{distances "tank_gun"   20 100 170 250  {match ...}}
+{distances "flamethrower" 5 10 20 30    {match ...}}
+{items_hide "bandage" "barrel_case"}
+{items_show "sandbag_kit"}
+```
+
+Armour volume names ("Hull upper") are texts, so they are localisation keys (`info/armor_volume/<volume tag>`, the
+tag itself when missing), not entries here.
 
 ### 3c. Which four distances **[proposal]**
 
