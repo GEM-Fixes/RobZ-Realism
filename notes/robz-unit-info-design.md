@@ -110,13 +110,15 @@ So nothing is restored from git: every text is written anew. **[agreed]**
 - **Stats, vehicle**: today's rows (kind, speed, crew and passengers), then per gun a block:
   - the **round table** **[agreed]**, no chart: one row per round type carried, columns round, quantity, m/s, then
     penetration at four distances; a round without penetration (HE, smoke) shows a low number or "-" **[agreed]**;
-  - the four distances follow the weapon **[agreed]**, the last its maximum range; the first three **[proposal]**:
+  - the distances follow the weapon **[agreed]**, the last its maximum range; the others **[proposal]**:
     the gun's own `projectileDamageTable` points (the mod author's chosen distances: RobZ's `damage_170` macro writes
     20 / 100 / 170 / max, so a Pz IV's KwK 40 reads 20 / 100 / 170 / 200 m, and every RobZ tank gun lines up on
     the same columns). One set of columns per gun, from its first armour-piercing round; every round of the gun is
-    read at those distances. A gun without a table (vanilla's `curve` over the aim range) or with more than four
-    points: 10 %, 40 %, 70 % of the max range, rounded to 5 m below 100 m and to 10 m above (a 30 m flamethrower
-    5 / 10 / 20 / 30, an 800 m howitzer 80 / 320 / 560 / 800);
+    read at those distances. As many columns as the table has points up to the max range (the window grows; the
+    closing zero point past the range, RobZ's max + 5 m, is not a column), at most 7, else 7 picked evenly with the
+    first and the last kept. A gun without a table (vanilla's `curve` over the aim range): 10 %, 40 %, 70 % of the
+    max range and the max, rounded to 5 m below 100 m and to 10 m above (a 30 m flamethrower 5 / 10 / 20 / 30, an
+    800 m howitzer 80 / 320 / 560 / 800);
   - machine guns, a row per slot;
   - armour: every armour volume, its sides' mm (the numbers the hover line shows).
 - **Stats, infantry**: a row per man, identical men as one row with a count ("Rifleman x4") **[agreed]**:
