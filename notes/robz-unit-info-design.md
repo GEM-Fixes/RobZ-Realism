@@ -38,73 +38,94 @@ the history texts: men, skill and weapons; class, crew, riders, the gun's longes
 any carried round at that range, rounds by type, the MG per slot; group cards' "Brings:" lines. It covers exactly the
 limits above, as text: English only, stale after every balance change until the tool is rerun, RobZ only.
 
+## Decisions
+
+| # | question | decision | date |
+|---|---|---|---|
+| D1 | what the stats are for | the unit info card, to choose what to buy: vanilla's card extended, a coarse and a detailed view | 2026-12-13 |
+| D2 | in battle | an armour inspector as in GoH: the cursor on a plate shows its thickness. No "my gun against yours, will it pierce" (arcade) | 2026-12-13 |
+| D3 | modes | Enhanced only (AS64+); Classic keeps vanilla's card | 2026-12-13 |
+| D4 | RobZ's wear pool (safeties) | stays hidden: never on the card or in the inspector | 2026-12-13 |
+
 ## The design
 
-**Stats are computed by the game from the data; the description goes back to being flavour.**
+**Stats are computed by the game from the data; the description goes back to being flavour.** All of it is
+Enhanced only (D3): an AS64+ feature, so a mod can turn it off like any other.
 
-### 1. The technical panel, extended (both modes)
+### 1. The unit card, coarse and detailed (D1)
 
-Computed from the data, so it is allowed in Classic too (AS64.md: "Classic gets what is computed from the data").
-It changes no rule, only what the card shows.
+**Coarse**: what a buy decision needs at a glance, the top of the card.
+
+- one summary line per unit: main gun and its best penetration at its max range, armour front / side / rear of the
+  hull, speed; for infantry: men, the main weapons, AT weapons;
+- bars for the comparable numbers (penetration, armour, speed, men), against the largest value in the same buy
+  list, so cards compare by eye.
+
+**Detailed**: everything the data says, below or behind a switch.
 
 | unit | shows |
 |---|---|
-| vehicle / gun | class, crew, riders, speed (road; reverse once known), armour diagram, every gun with **every carried round**, rounds aboard by type, MG per slot, roles (tows, supplies, repairs, builds) |
+| vehicle / gun | class, crew, riders, speed (road, reverse), armour diagram, every gun with **every carried round**, rounds aboard by type, MG per slot, roles (tows, supplies, repairs, builds) |
 | infantry card | men, skill / veterancy, weapons grouped by type with counts, AT weapons, grenades and smoke, tools, what they build |
 | group card | one block per distinct unit with a count ("2 x"), the men summed |
 
-Graphical parts:
-
 - **Penetration over range**, one small chart per gun: a line per carried round (AP, APCR, HEAT, HE, colours by
-  type), x = 0 to the gun's max range, y = mm; the four vanilla distances become ticks. Answers "does this go through
-  that from here" at a glance.
+  type), x = 0 to the gun's max range, y = mm. Replaces vanilla's 10 / 30 / 70 / max columns.
 - **Armour diagram**: the hull from above and the side, each face coloured by thickness with its mm, every armour
   volume the unit has (the 1.31 plates included), not only body and turret.
-- **Bars** for the comparable numbers (speed, crew, rounds), against the largest value in the same buy list, so two
-  cards compare by eye.
 
-### 2. The description, flavour again
+### 2. The armour inspector in battle (D2)
 
-- The info text is history and flavour, written by people, translatable as any text.
+The cursor on a vehicle's plate shows that plate: its name (glacis, turret side, mantlet, roof...) and its
+thickness in mm, the face hovered highlighted on the model. Thickness only, never a pierce verdict. No wear pool
+(D4).
+
+### 3. The description, flavour again
+
+- The info text is history and flavour, written by people, translatable as any text; the card's description panel
+  shows it as vanilla's does.
 - RobZ, which still targets vanilla: the root keeps `carddesc`'s generated text (vanilla has no panel that does
   better), and RobZ's `as64/localization/` overrides the same keys with the flavour texts. `as64/` is mounted over
-  the root (AS64.md "Legacy mods with an Enhanced version"), so AS64 shows flavour + the computed panel, vanilla
-  the generated text.
+  the root (AS64.md "Legacy mods with an Enhanced version"), so AS64 shows flavour + the computed card, vanilla the
+  generated text.
 - The flavour texts are in RobZ's git history before 2026-12-10 (carddesc overwrote them): cards whose content has
   not changed take theirs back by tool; the 148 year-split cards and new units (Skink) are written.
 
-### 3. Mod-written extras (Enhanced only)
+### 4. Mod-written extras
 
-What the data cannot say (a unit's role in a sentence, a historical note next to a stat, a mod's own number such as
-RobZ's wear pool) comes from the mod through `<mod>/as64/`, which only Enhanced mounts. Format to be decided: keys in
-the localization (`info/as64/<model>/...`) or a small set file. Only once something needs it.
+What the data cannot say (a unit's role in a sentence, a historical note next to a stat) comes from the mod through
+`<mod>/as64/`. Format to be decided: keys in the localization (`info/as64/<model>/...`) or a small set file. Only
+once something needs it.
 
 ## Data sources to check before building
 
-Docs are claims (CLAUDE.md): each of these is to be read in the code first.
+Docs are claims (AS64's CLAUDE.md): each of these is to be read in the code first.
 
 - every carried round: the inventory's ammo items matching the gun's calibre / filling list, each round's own damage
   table for the curve;
 - riders and seats: the boarder places beyond the crew;
 - roles: the unit's extenders and props (tow hook, supply box, repair, build lists);
 - infantry: the breed's inventory and skill; group cards: the card's content as `mp_player.cpp` reads it (RobZ's
-  carddesc reads it the same way, 177-215).
+  carddesc reads it the same way, 177-215);
+- the inspector: which volume and which face the cursor ray meets first (the cursor's pick traces), and each
+  volume's thickness per face (`GetArmorThickness` reads four sides of one volume; the 1.31 plates use six:
+  front, rear, sides, top, bottom).
 
 ## Steps
 
-1. The panel's contents, kept as text rows: every carried round, the armour volumes, infantry and group cards. Fixes
-   limits 1, 3, 4 and 5 for every mod at once.
-2. The penetration chart and the armour diagram (GUI2 drawing in the card).
-3. RobZ: flavour texts restored into `as64/localization/` (a RobZ PR, the tool from its git history).
-4. The mod-written extras, if a mod asks.
+1. The detailed card's contents, as text rows: every carried round, the armour volumes, infantry and group cards.
+2. The coarse block with its bars; then the penetration chart and the armour diagram (GUI2 drawing in the card).
+3. The armour inspector.
+4. RobZ: flavour texts restored into `as64/localization/` (a RobZ PR, the tool from its git history).
+5. The mod-written extras, if a mod asks.
 
 ## Open questions
 
-1. **Where it is used**: in the buy menu while choosing (a few headline numbers to compare), on a selected unit in
-   battle (its current state: rounds left, broken parts), or both? They are different panels.
-2. **The one comparison players get wrong today**: if it is "will my gun go through that tank from here", the chart
-   is the headline and could also show the target's face when the cursor rests on an enemy.
-3. **Comparison**: two cards side by side (a pin), or the bars alone?
-4. **Classic**: the extended panel in both modes (computed, no rule changed), or Enhanced only as a reason to switch?
-5. **RobZ's own numbers**: should the card show the wear pool's state or the safety class, or is that hidden by
-   design ("hidden and not repairable", the owner's words)?
+1. **Coarse and detailed**: one card with the detail below a fold, or the coarse block on hover over a buy button
+   and the full card on click (vanilla opens it on the info button)?
+2. **Comparison**: the bars alone, or a pin that keeps one card open beside the next?
+3. **The inspector's trigger**: always on the cursor over a vehicle, while a key is held, or a toggle mode?
+4. **The inspector's targets**: own units only, allies, or any vehicle the player can see (the data is in every
+   copy's files anyway)? In replays and for spectators?
+5. **Effective thickness**: the plate's figure only, or also its slope (vanilla has optional angle texts,
+   `info/armor_angle/<model>/<volume>`, read nowhere else)?
