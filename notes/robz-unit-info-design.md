@@ -56,8 +56,20 @@ button sends the card's `info` entity if the card names one, else the card's own
 gets the technical panel; anything else (every squad and multi-unit card without an `info` entity) gets only the
 text `desc/squad/<card>` + `info/squad/<card>`. So multibuys have no stats at all today, only text.
 
-Open: which of GoH's numbers (the plate's own thickness, or the thickness along the line of sight); to be read in
-GoH, not guessed.
+GoH's armour number, read in AS64's GoH transcription (branch goh_vault, D:/vault/as2_gohvault), 2026-12-13:
+
+- The **hover hint** (`eGameControl` mouse-over, eGameControl.cpp ~495-517, `GetUnitHint` eGC_Input.cpp 1044-1087):
+  a ray from the cursor collects the hits, the first armour volume that is not the selection box gives volume and
+  side (`hit.material`), and the unit's hint gains one line `mp/scene/hint_armor_thickness` with
+  `volume->m_desc->m_thickness.sides[side]`: the **plate's own thickness**, no slope, shown only when > 0 and not on
+  infantry. Part of the normal unit hint (owner, card, weapon), no key, no delay of its own.
+- Direct control's aim (`eAimState`): GoH computes the shot's penetration at the distance against the aimed face
+  (slope as 1 / cos, at least 0.1) and colours the reticle by pierce; that is the "will it pierce" this design
+  leaves out. Its `ui_armorDisplay` console flag (editor) prints volume, thickness, effective thickness and angle:
+  a debug text, not the player's display.
+- The unit encyclopedia (`ui_viewentity.cpp`): armour per part with each side's thickness, as text.
+
+So requirement 1 is GoH's hover line: one number, the plate's own mm, in the unit's hint.
 
 ## The design
 
