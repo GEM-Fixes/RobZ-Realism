@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Vanilla start crash "invalid ability" fixed (2026-12-13, not run in the game)
+
+Steam report on 1.31.4, vanilla 3.262.1 without AS64: the game ends about 10 s into every start with the mod
+active ("APP_ERROR: invalid ability", vehicle.inc {able "exploded" 1} in robz_nx_burnout); turning the mod on from
+the Mods menu after a start without mods works. Vanilla's {able} action only looks an ability name up, while
+{if able} registers it, and interactions are read before the entity definitions. The burn-out code (2026-12-04)
+made that {able "exploded" 1} the first "exploded" the game reads (the earlier ones are inside defines). It is now
+{if not able "exploded" {able "exploded" 1}}: the same effect, and the test registers the name first. Every other
+ability name is first read in an {if able}. AS64 registers names in both, so it never crashed there.
+Game copy: vehicle.inc to merge into gamelogic.pak.
+
 ## Flame tanks fixed: OT-34, OT-34-85, M4A3 Zippo; version 1.31.4 (2026-12-13, not run in the game)
 
 Owner 2026-12-13: "fix ot t34s not able to use their flamethrowers. Update version is bottem left to 1.31.4".
