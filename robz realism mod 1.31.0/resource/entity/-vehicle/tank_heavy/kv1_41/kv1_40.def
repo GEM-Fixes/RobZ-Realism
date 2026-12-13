@@ -305,7 +305,7 @@
 			{TurnRadius 10}
 			{TurnStop   1}
 			{Gears 0.151 0.271 0.451 0.691 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of KV 5F 1R tractor-type (kv_5sp), 5 forward [E]: real 5.3 9.5 15.8 24.2 35 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears	0.1 0.18 0.26 1.0}
-			{RearGears 0.12}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of kv_5sp, 1 gear [E]: real 4.2 km/h as share of the top forward speed; was {RearGears 0.1 0.2}
+			{RearGears 0.18}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), kv_5sp, 1 gear [E]: real 4.2 km/h (old share x real top 35 km/h) = game 4.2 km/h, share = real / MaxSpeed 23.33; was {RearGears 0.12} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of kv_5sp, 1 gear [E]: real 4.2 km/h as share of the top forward speed; was {RearGears 0.1 0.2}
 			{MaxSlope 36}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 36 deg [H1] (72.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag

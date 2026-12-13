@@ -4,7 +4,8 @@ Owner, 2026-12-04: "Move vehicle speeds to 2/3 of real, except goliath can be 1:
 gear ratios and slope modifiers and limits as well"
 
 Built in wave 23 job speed23 (loose tree, not packed). NOTHING in this note has run in the game [T].
-Open items: notes/robz-open-items.md N-181. Balance: BALANCE.md 0zzzw. Records: E:\arsenal-tmp\wave23\speed23\
+2026-12-12: reverse gears now give the full real reverse speed (1:1) while forward stays 2/3: section 9.
+Open items: notes/robz-open-items.md N-181, N-808 to N-812. Balance: BALANCE.md 0zzzw. Records: E:\arsenal-tmp\wave23\speed23\
 (speed23.records.md, loco.tsv, loco.report.tsv, untouched.tsv, research\families_*.tsv).
 Tags: [V] read in engine code, [I] inferred, [H] historical source, [H1] one source or a near variant,
 [E] estimate (class figure, relative to a related vehicle, or scaled), [T] needs a game test.
@@ -117,6 +118,7 @@ Not scaled (todays speed kept), 267 Locomotion rows; full list with every figure
 - Gears: the historical box of the vehicle family (section 4), each gear as its real speed / real top speed.
   More than 5 gears: keep 1st and top plus the 3 nearest an even log spread. Low range or converter added in
   front for the families named in section 4 (1st / factor). Reverse: the real reverse speeds the same way.
+  2026-12-12: reverse is now at the full real speed (1:1), not 2/3: section 9.
 - MaxSlope: the historical gradient (wave 23 mob research, grade_deg) on 427 defs; else a class figure [E] on
   44: tracked 30, half-track 24, all-wheel drive 25, rear drive 17, motorcycle 20, wheeled drive unknown 20.
 - StartTime and StopTime from power and weight (450 defs):
@@ -236,22 +238,22 @@ variorex_250: no per-gear data: 7 gears on a log spread from 6 to 76 km/h [E].
     fetch)
     note: forward [H1]; reverse speeds [E] = forward gears 1-4 x0.93 (reverse idler), no reverse figure found. Governed
     2500 rpm gives 37.7 km/h top with the same shares
-- olvar_tiger2 ([E]): Maybach Olvar OG 40 12 16 B. Reverse km/h (real): 2.4 3.7 5.3 7.8. Sources: gear count 8F 4R:
+- olvar_tiger2 ([E]): Maybach Olvar OG 40 12 16 B. Reverse km/h (real): 3.4 5.1 7.5 11.1 [H1] (IL-2 Tiger I sheet shares, at 41.5 top), sourced 2026-12-12 (robz-reverse-sources.md), was 2.4 3.7 5.3 7.8. Sources: gear count 8F 4R:
     Wikipedia Tiger II; speeds from relative olvar_tiger1 scaled to 41.5 km/h top
     note: relative olvar_tiger1, same box family with heavier final drive; shares identical
 - porsche_electric ([E]): Porsche-Siemens petrol-electric drive (no gearbox). Reverse km/h (real): 9.0. Sources:
     electric drive per Wikipedia Elefant; no per-step data found
     note: stepless; for the game use evenly spread shares (0.2 0.4 0.6 0.8 1.0) or one gear. Reverse 9 km/h is an
     estimate (about 0.3 of top)
-- ak7200 ([E]): ZF AK 7-200 (7F 1R synchromesh). Reverse km/h (real): 4.1. Sources: gear count: panther1944.de motor and
+- ak7200 ([E]): ZF AK 7-200 (7F 1R synchromesh). Reverse km/h (real): 4.1 [H] (IL-2 Panther D sheet, at 55 top), sourced 2026-12-12 (robz-reverse-sources.md), was 4.1 [E], the same. Sources: gear count: panther1944.de motor and
     transmission page, Wikipedia Panther; speeds = typical ZF synchromesh spread
     note: no per-gear source reachable (Spielberger Panther appendix holds it). Governed 2500 rpm (Ausf A/G, Jagdpanther
     46 km/h) = same shares
-- ssg76 ([E]): ZF SSG 76 (6F 1R synchromesh). Reverse km/h (real): 4.6. Sources: gear count: Wikipedia StuG IV, WW2 ZF
+- ssg76 ([E]): ZF SSG 76 (6F 1R synchromesh). Reverse km/h (real): 5.8 [H] (IL-2 Pz IV G sheet, at 42 top), sourced 2026-12-12 (robz-reverse-sources.md), was 4.6. Sources: gear count: Wikipedia StuG IV, WW2 ZF
     gearbox draft page (Spielberger p143); 6th gear 1:1 and final ratios from forum.il2sturmovik.com 78767 citing
     Spielberger/Doyle/Jentz Panzer IV und seine Abarten
     note: top 40.5 km/h at 3000 rpm in 6th (same post); lower gear shares are a typical spread estimate
-- ssg77 ([E]): ZF SSG 77 (6F 1R synchromesh). Reverse km/h (real): 4.4. Sources: gear count 6F 1R: WW2 ZF gearbox draft
+- ssg77 ([E]): ZF SSG 77 (6F 1R synchromesh). Reverse km/h (real): 5.5 [H] (IL-2 Pz III M / StuG III G sheets, at 40 top), sourced 2026-12-12 (robz-reverse-sources.md), was 4.4. Sources: gear count 6F 1R: WW2 ZF gearbox draft
     page (Chamberlain p64; Jentz Pz Tracts 3-2 p84) - a redesigned SSG 76
     note: relative ssg76 shares; Pz III top 40 km/h was a wear limit, last 2 gears used as Schongaenge per
     forum.warthunder.com 239576
@@ -274,7 +276,7 @@ variorex_250: no per-gear data: 7 gears on a log spread from 6 to 76 km/h [E].
 - hydramatic_m24 ([E]): Twin Hydra-Matic 4F 1R + 2-range transfer (8F 4R). Reverse km/h (real): 13.0. Sources: M24
     chassis drive type: Hunnicutt Stuart (recalled); Hydra-Matic ratios recalled, not re-checked online
     note: fwd_kmh lists the 4 high-range speeds only; low range about x0.6 of these [E]
-- mb_h4_churchill ([E]): Merritt-Brown H4 (4F 1R, regenerative steer). Reverse km/h (real): 3.0. Sources: gear count 4F
+- mb_h4_churchill ([E]): Merritt-Brown H4 (4F 1R, regenerative steer). Reverse km/h (real): 1.4 [H] (IL-2 Churchill IV sheet, at 24.9 top), sourced 2026-12-12 (robz-reverse-sources.md), was 3.0. Sources: gear count 4F
     1R: Science Museum Group object co24578, Wikipedia Churchill
     note: shares are a typical spread; Churchill top differs by variant (20-25 km/h), shares the same. Black Prince =
     strengthened H41 same family
@@ -294,17 +296,17 @@ variorex_250: no per-gear data: 7 gears on a log spread from 6 to 76 km/h [E].
 - leyland_matilda ([E]): Leyland/Wilson 6F 1R preselector. Reverse km/h (real): 3.6. Sources: gear count 6F 1R:
     Wikipedia Matilda II (recalled)
     note: geometric spread estimate
-- t34_4sp ([E]): T-34 4F 1R sliding-mesh. Reverse km/h (real): 7.5. Sources: gear count 4F: ru.wikipedia T-34 (T-34M
+- t34_4sp ([E]): T-34 4F 1R sliding-mesh. Reverse km/h (real): 7.7 [H] (T-34-85 manual 1949, at 54 top), sourced 2026-12-12 (robz-reverse-sources.md), was 7.5. Sources: gear count 4F: ru.wikipedia T-34 (T-34M
     brief: replace 4-speed by 5-speed), chris-intel-corner.blogspot.com 2013/01 (4-speed, hard 2nd-3rd shift)
     note: large gap 3rd to 4th is historical; speeds are an estimate
-- t34_5sp ([E]): T-34 5F 1R constant mesh (from 1943). Reverse km/h (real): 7.2. Sources: gear count 5F: ru.wikipedia
+- t34_5sp ([E]): T-34 5F 1R constant mesh (from 1943). Reverse km/h (real): 8.2 [H] (T-34-85 manual 1949, at 53 top), sourced 2026-12-12 (robz-reverse-sources.md), was 7.2. Sources: gear count 5F: ru.wikipedia
     T-34, chris-intel-corner.blogspot.com 2013/01 (5-speed standard from 1943, some T-34-85 still 4-speed)
     note: speeds an estimate; the T-34-85 manual on archive.org (rukovodstvo po materialnoj chasti T-34-85) has the
     table, scanned PDF not read
 - kv_5sp ([E]): KV 5F 1R tractor-type. Reverse km/h (real): 4.2. Sources: gear count: ru.wikipedia KV-1 (five-speed
     tractor-type box)
     note: shares a typical spread; KV-2 and KV-8 same box
-- kv_4x2 ([E]): KV-1S / IS 4F 1R + 2-range demultiplier (8F 2R). Reverse km/h (real): 5.4 8.0. Sources: tankarchives.com
+- kv_4x2 ([E]): KV-1S / IS 4F 1R + 2-range demultiplier (8F 2R). Reverse km/h (real): 4.1 14.4 [H] (IS manual 1944, at 37 top; high range doubted as usable), sourced 2026-12-12 (robz-reverse-sources.md), was 5.4 8.0. Sources: tankarchives.com
     2016/05 IS-2 vs IS-3 (gearbox 8 gear); ru.ruwiki IS-2 (four-stage box) via search snippet
     note: speeds = 4-speed typical spread x range step 1.46 (estimate). KV-1S/SU-152 top 43, KV-85 40, IS 37: same
     shares
@@ -347,7 +349,7 @@ variorex_250: no per-gear data: 7 gears on a log spread from 6 to 76 km/h [E].
 - synchro5_light ([E]): synchromesh 5F1R (M3 light tank, LVT). Reverse km/h (real): 7.5. Sources: estimate from relative
     M4 Synchromesh 7.56/3.11/1.78/1.11/0.73 R5.65
     note: M3 light 5F1R synchromesh known; per-gear spread borrowed from M4 box; LVT-4 same shares at 32 km/h
-- torqmatic_900t ([E]): Torqmatic 900T converter + 3F1R (M18). Reverse km/h (real): 21.7. Sources:
+- torqmatic_900t ([E]): Torqmatic 900T converter + 3F1R (M18). Reverse km/h (real): 32 [H] (TM 9-755 via en.wikipedia, reverse cruising), sourced 2026-12-12 (robz-reverse-sources.md), was 21.7. Sources:
     https://www.usautoindustryworldwartwo.com/General%20Motors/detroit-transmission.htm (3F1R; M26 Torqmatic ratios
     4.105/2.337/1.0)
     note: shares borrowed from M26 Torqmatic; torque converter blurs gear speeds; reverse assumed = 1st
@@ -423,13 +425,13 @@ variorex_250: no per-gear data: 7 gears on a log spread from 6 to 76 km/h [E].
     afvdatabase gearbox name
     note: TM gives cruising speed per gear (high range); reverse [E] ~8 mph (near 1st); low range factor not found [E]
     ~1.9
-- m5ht_ihc ([E]): IHC 4F1R + two-speed transfer (M5/M5A1/M14/M17). Reverse km/h (real): 12.1. Sources: TM 9-2800 M5
+- m5ht_ihc ([E]): IHC 4F1R + two-speed transfer (M5/M5A1/M14/M17). Reverse km/h (real): 15.5 [H] (TM 9-707, at 67.6 top), sourced 2026-12-12 (robz-reverse-sources.md), was 12.1. Sources: TM 9-2800 M5
     page: 4 speeds, max 42 mph, governed 2600 rpm; per-gear not given
     note: shares from relative M3 half-track (TM 9-2800), scaled to 42 mph
 - m3a1_scout ([H]): Spicer/Clark 4F1R + two-speed transfer (Hercules JXD). Reverse km/h (real): 15.3. Sources: TM 9-2800
     scout car M3A1 (cruising speed per gear); TM 9-705 (rev 9.5/5.05 mph, 4th 55.5/29.5 mph high/low)
     note: high range; low range factor 1.88 (TM 9-705)
-- m8_m20 ([E]): Warner Gear synchronized 4F1R + two-speed transfer (Hercules JXD). Reverse km/h (real): 15.2. Sources:
+- m8_m20 ([E]): Warner Gear synchronized 4F1R + two-speed transfer (Hercules JXD). Reverse km/h (real): 12.7 [H1] (TM 9-1743 ratios, at 89 top), sourced 2026-12-12 (robz-reverse-sources.md), was 15.2. Sources:
     afvdatabase M8 (gearbox name, 4F1R); per-gear not found (TM 9-743 not readable here)
     note: shares from relative M3A1 scout car (same Hercules JXD engine), scaled to 89 km/h; low range ~1.9 [E]
 - staghound_hydramatic ([E]): 2x GM Hydramatic 4F1R + two-speed transfer (8F2R). Reverse km/h (real): 20.7. Sources:
@@ -452,13 +454,13 @@ variorex_250: no per-gear data: 7 gears on a log spread from 6 to 76 km/h [E].
     note: speeds = typical 5-speed spread (relative Warner T93 shares) scaled to 80; 1st is an off-road crawler gear
 - horch_901 ([E]): Horch 4F + Gelandegang 1R (Kfz 15, Horch 901). Reverse km/h (real): 12. Sources: none found this run
     note: relative Horch 801 armoured car box (same maker); typical 5-speed shares
-- opel_blitz ([E]): Opel Blitz 3.6 5F1R. Reverse km/h (real): 11.3. Sources: de.wikipedia Opel Blitz 3,6: 5-Gang, 85
+- opel_blitz ([E]): Opel Blitz 3.6 5F1R. Reverse km/h (real): 11.5 [H1] (Opel table 1934-37, OCR, at 85 top), sourced 2026-12-12 (robz-reverse-sources.md), was 11.3. Sources: de.wikipedia Opel Blitz 3,6: 5-Gang, 85
     km/h (gear count [H1]); per-gear not found (D 669/19 cited)
     note: shares from relative Warner T93 (also GM 5-speed with tall top); Maultier uses same box, scale to its top
 - hanomag_u50 ([E]): Hanomag U 50 4F1R x 2 ranges (8F2R), Sd.Kfz. 11 / 251. Reverse km/h (real): 9.3. Sources:
     en.wikipedia Sd.Kfz. 11 (Hanomag U 50, 4F1R, high/low) = gear count [H1]; per-gear not found
     note: high range shares from relative M3 half-track (TM 9-2800); low range factor unknown [E] ~2
-- variorex_250 ([E]): Maybach Variorex SRG 102 128 H semi-automatic 7F3R (Sd.Kfz. 10 / 250). Reverse km/h (real): none.
+- variorex_250 ([E]): Maybach Variorex SRG 102 128 H semi-automatic 7F3R (Sd.Kfz. 10 / 250). Reverse km/h (real): 6.4 10.5 15.2 at 76 top [H1] (IL-2 Sd.Kfz. 10/5 sheet shares), sourced 2026-12-12 (robz-reverse-sources.md), was none.
     Sources: MinorProphet ZF-gearbox draft (wikipedia user page) lists Sd.Kfz.10 D7 Variorex 7/3; per-gear not found
     note: game max 5: use top 5 forward; suggest shares 0.25 0.4 0.55 0.75 1.0 [E] typical; reverse ~8 km/h [E]
 - zf_g55_8t ([E]): ZF G 55 4F1R x 2 ranges (8F2R), Sd.Kfz. 7. Reverse km/h (real): 8.9. Sources: MinorProphet ZF draft
@@ -498,10 +500,10 @@ variorex_250: no per-gear data: 7 gears on a log spread from 6 to 76 km/h [E].
 - universal_carrier ([E]): Ford 4F1R (Ford V8). Reverse km/h (real): 6.1. Sources: en.wikipedia Universal Carrier: Ford
     V8 with four-speed gearbox (count [H1]); per-gear not found
     note: typical 4-speed spread (relative GAZ-AA, also Ford-type box)
-- vw_typ82 ([E]): VW unsynchronised 4F1R + portal hubs. Reverse km/h (real): 15.1. Sources: de.wikipedia VW Kubelwagen:
+- vw_typ82 ([E]): VW unsynchronised 4F1R + portal hubs. Reverse km/h (real): 9.0 [H] (TM E9-803, at 80 top), sourced 2026-12-12 (robz-reverse-sources.md), was 15.1. Sources: de.wikipedia VW Kubelwagen:
     unsynchronised 4-speed, ca. 80 km/h (count [H1]); ratios from memory, not confirmed
     note: reverse ~ 0.85 of 1st [E]
-- vw_typ166 ([E]): VW 4F + Gelandegang 1R, 4WD (Schwimmwagen). Reverse km/h (real): 12. Sources: none found this run
+- vw_typ166 ([E]): VW 4F + Gelandegang 1R, 4WD (Schwimmwagen). Reverse km/h (real): 9.7 [H1] (de.wikipedia Typ 166 ratios and TM E9-803, at 80 top), sourced 2026-12-12 (robz-reverse-sources.md), was 12. Sources: none found this run
     note: relative Typ 82 box plus a crawler gear (~6 km/h) engaged with 4WD
 - moto_4sp ([E]): motorcycle 4F, no reverse (BMW R12, M-72, Guzzi Alce). Reverse km/h (real): none. Sources: none found
     this run
@@ -1435,3 +1437,71 @@ not from the Locomotion. The owner profile plan is still open. Proposal: one pro
 half-track, all-wheel drive, rear drive, motorcycle) with off-road factors from the mob research offroad_kmh /
 road_kmh ratios and slope rows that end at the class MaxSlope. Not built.
 
+
+## 9. Reverse at the full real speed (2026-12-12)
+
+Owner, 2026-12-12: "amend all entity reverse speeds to their full realistic value and to handle the issues found
+here just now". Loose tree only, not packed, not run in the game [T]. Records and report: E:\arsenal-tmp\reverse-full\
+(REPORT.md, defs.tsv = every def, loco.tsv, plan-default, plan-mp, orig = the files as they were).
+
+Rule. Forward MaxSpeed stays 2/3 of real. Reverse share = real reverse km/h per gear / game MaxSpeed, so for a def
+at 2/3 every share of the list is the old share x 1.5 (rounded to 3 places); a def at 1:1 (Goliath) is unchanged.
+The real reverse figures are the ones of section 4 (old share x real top); no new figure was made up and every tag
+stays on its line ([E] 373 defs, [H] 62, [H1] 34, "[H1] box, [E] fit" 2). Engine: reverse top = last RearGears share
+x MaxSpeed x terrain factor (eChassisVehicle.cpp:198, 653, 1088); no reverse-only cap and no clamp on the share;
+at most 5 shares, strictly ascending (1365 area) [V].
+
+Reverse = forward boxes. 18 defs have a box that gives the same gears both ways (rear driver). Their RearGears
+stay the mirror of their forward Gears, so reverse top = forward top at the game scale (2/3 of real), unchanged
+from 2026-12-04. A x 1.5 list capped at share 1 was written first on 2026-12-12 and taken back at review: a
+vehicle never reverses faster than its game forward top, and the mirror keeps the gear steps of both ways equal.
+
+| def                                   | family               | tag  | RearGears (= Gears)        | game reverse top km/h |
+|---------------------------------------|----------------------|------|----------------------------|-----------------------|
+| btr/ab41/ab41                         | dualdrive_ac_generic | [E]  | 0.132 0.228 0.444 0.799 1  | 52                    |
+| btr/csaba39m/csaba39m, csaba40m       | dualdrive_ac_generic | [E]  | 0.132 0.228 0.444 0.799 1  | 43.3                  |
+| btr/panhard_rom/panhard_rom           | dualdrive_ac_generic | [E]  | 0.132 0.228 0.444 0.799 1  | 48                    |
+| car/as423/as423                       | dualdrive_ac_generic | [E]  | 0.132 0.228 0.444 0.799 1  | 56                    |
+| btr/mk2daimler (mk2daimler, _43, _lj) | daimler_preselector  | [E]  | 0.131 0.229 0.444 0.799 1  | 53.3                  |
+| btr/sdkfz234 family (8 defs)          | tatra_234            | [E]  | 0.109 0.196 0.288 0.679 1  | 60                    |
+| btr/sdkfz232/sdkfz232                 | eight_rad            | [H1] | 0.099 0.18 0.28 0.66 1     | 56.7                  |
+| tank_light/tacam_r2/tacam_r2          | vz35_6x6             | [E]  | 0.1 0.171 0.279 0.679 1    | 20                    |
+
+Open: np_sdkfz231 (six-wheeled, rear driving position) has one slow reverse gear; whether it belongs here needs a
+source (open item N-814).
+
+Sourced figures applied 2026-12-12 (owner: "Manuals and IL-2"). The reverse figures of section 4 of
+notes/robz-reverse-sources.md that rest on period manuals, reference books, encyclopedia pages or IL-2 game-studio
+sheets (rank 1 to 4) are in the data: 15 families, 151 defs, 138 RearGears lines (speedset loco-write, no hand
+edit). Share per def = source reverse share of top x def real top / game MaxSpeed. Families: ssg76, ssg77, ak7200,
+mb_h4_churchill, olvar_tiger2, variorex_250 (IL-2 sheets); kv_4x2 (IS manual 1944, both reverse gears, the high
+one doubted as usable), t34_5sp, t34_4sp (T-34-85 manual 1949), m5ht_ihc (TM 9-707), vw_typ82 (TM E9-803),
+m8_m20 (TM 9-1743), opel_blitz (Opel table), vw_typ166 (de.wikipedia ratios + TM E9-803), torqmatic_900t (TM 9-755).
+The section 4 entries of these families give the new figure with the old one as "was". Not applied: the War
+Thunder only and suspect families, the rear-driver defs waiting for the owner (ab41, panhard_rom, np_sdkfz231,
+ba11), the mirror defs, and rows with no change (warner_t93, gaz_aa_demult, bm13). loco-check 151 ok in the
+default and the mp view. Records: E:\arsenal-tmp\reverse-apply\ (rows.tsv, loco.tsv, orig). The table the pass
+worked from is section 4 of notes/robz-reverse-sources.md, with the applied rows marked. Not run in the game [T].
+
+Gear switch delay (owner 2026-12-12: "gear switch delay can go"). The wait at standstill after a reversal is off:
+the GearSwitchDelay line is a comment in properties/tank_unarmed.ext:576 (macro "locomotion", was 2.0 s, read
+through the base game tank.ext by tanks and other tracked vehicles) and properties/spawner.ext:116
+("locomotion_v2", was 1.5 s). Engine default 0 (eChassisVehicle.cpp:159, 1102) [V]. Cars and armoured cars never
+had it. Not run in the game [T] (N-813).
+
+Left as they are (reason): 121 towed guns, kitchen and trailer read {RearGears 0.33 0.5} from
+properties/cannon_armor.ext (class file, push speeds, not on the 2/3 scale, no figure); karlthor {RearGears 0.43}
+(no figure, open item); Goliath (1:1, share 1); airborne_spawner x3 and 84_smoke_off_map (not driven). Not read by
+any def: properties car.ext, car1.ext, armoredcar.ext, tank_unarmed.ext, spawner.ext (every def has its own line),
+guzzi-sa500 wreck .inc copies (_x, _xx), pz1 / pz1_ger2 (commented out), sdkfz301wanze.def:99 (mp section line, a
+later line wins). Planes (wheel chassis) and 203b4 / 280br5 have no RearGears: engine default 0.2 0.3 0.5 0.7 1.
+Hand edits: the five moto.inc include lines (hd, type97, m72, r12_34, r12_body.inc) take reargears(..); skink got
+the m4_synchro reverse (M4A1 chassis, 5.4 of 42 [H]) though its line had no comment.
+
+Reverse acceleration (explained, not changed). Net pull in a gear = (MaxSpeed/StartTime + MaxSpeed/StopTime) /
+share - MaxSpeed/StopTime (eChassisVehicle.cpp:541-543) [V]. With StopTime back at the 1.30.10 values (2 s on the
+StuG, owner 2026-12-11) the MaxSpeed/StopTime part is large and a small share divides it, so reverse starts almost
+at once. StuG III G (MaxSpeed 26.67 km/h = 7.41 m/s, StartTime 19.5, StopTime 2): sa = 0.38 + 3.70 = 4.08 m/s2;
+reverse share 0.11 (before) 33.4 m/s2, share 0.165 (now) about 21 m/s2: 4.4 km/h is reached in about 0.06 s.
+A larger share lowers the pull, so the full-speed reverse starts a little softer than before, but still near
+instant. Only StartTime / StopTime could change that; they are not touched (owner decision of 2026-12-11).

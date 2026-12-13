@@ -113,7 +113,7 @@ actor
 	{TurnStop	1.5}
 	{Gears	0.45 1.0}
 	{RearGears	0.2 0.4}
-	{GearSwitchDelay 1.5}
+	;	{GearSwitchDelay 1.5}	; 2026-12-12 owner: "gear switch delay can go": line off, the engine default is 0 (no wait at standstill after a reversal)
 )
 
 

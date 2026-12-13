@@ -171,7 +171,7 @@
 			{TurnStop     1}
 			{TurnRadius   14}
 			{Gears 0.111 0.2 0.334 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Japanese 4F 1R x high/low range 8F 2R (chi_4x2), 8 forward [E]: real 4.9 8.8 9 14.7 16.3 24.4 26.4 44 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears     0.1 0.2 0.3 1.0}
-			{RearGears 0.111 0.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of chi_4x2, 2 gears [E]: real 4.9 8.8 km/h as share of the top forward speed; was {RearGears 0.1 0.2}
+			{RearGears 0.167 0.3}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), chi_4x2, 2 gears [E]: real 4.7 8.4 km/h (old share x real top 42 km/h) = game 4.7 8.4 km/h, share = real / MaxSpeed 28; was {RearGears 0.111 0.2} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of chi_4x2, 2 gears [E]: real 4.9 8.8 km/h as share of the top forward speed; was {RearGears 0.1 0.2}
 			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag

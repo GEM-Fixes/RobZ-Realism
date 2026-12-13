@@ -117,7 +117,7 @@
 			{maxSpeedAtMaxTurn 6}
 			{StartTime	25}
 			{Gears 0.131 0.229 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Daimler-Benz/Buessing-NAG/Magirus 6x4 truck box, front + rear driver (sixrad_231), 5 forward [E]: real 9.2 16 31.1 55.9 70 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
-			{RearGears 0.133}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of sixrad_231, 1 gear [E]: real 9.3 km/h as share of the top forward speed; was {RearGears 0.25}
+			{RearGears 0.2}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), sixrad_231, 1 gear [E]: real 9.3 km/h (old share x real top 70 km/h) = game 9.3 km/h, share = real / MaxSpeed 46.67; was {RearGears 0.133} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of sixrad_231, 1 gear [E]: real 9.3 km/h as share of the top forward speed; was {RearGears 0.25}
 			{MaxSlope 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [H1] (36.4 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{speed {Normal 46.67} {Fast 46.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 70 km/h); was {speed {Normal 70} {Fast 70}}

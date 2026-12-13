@@ -71,7 +71,7 @@
 		{StopTime	4	}		;  ६    ⠭       ᫥  ⪫ 祭        ⥫        . ᪮       0, seconds
 		{TurnRadius	3	}		;    . ࠤ    ࠧ    , meter
 		{Gears 0.331 0.551 0.771 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of motorcycle 4F, no reverse BMW R12, M-72, Guzzi Alce (moto_4sp), 4 forward [E]: real 28.1 46.8 65.5 85 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears		0.35 0.5 0.7 1.0} ;   ।         -     ஡     ।
-		{RearGears 0.047}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): no reverse gear on the real bike [H]; the engine always has one (eChassisVehicle.cpp:1349-1356, default = full speed), so a walking pace of about 4 km/h real [E], the rider pushing back; was {RearGears	0.33 0.5} ;   ।         -     ஡     ।
+		{RearGears 0.071}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), moto_4sp (no reverse, push), 1 gear [E]: real 4.2 km/h (old share x real top 90 km/h) = game 4.3 km/h, share = real / MaxSpeed 60; was {RearGears 0.047} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): no reverse gear on the real bike [H]; the engine always has one (eChassisVehicle.cpp:1349-1356, default = full speed), so a walking pace of about 4 km/h real [E], the rider pushing back; was {RearGears	0.33 0.5} ;   ।         -     ஡     ।
 		{SteerOn	30}			; ᪮                 ,  ࠤ ᮢ   ᥪ㭤
 		{SteerOff	40}         ; ᪮                       .    ﭨ ,  ࠤ ᮢ   ᥪ㭤
 		{SplineRadius 2}		;   ࠭ 祭   ࠤ              ᯫ     ,    ஢

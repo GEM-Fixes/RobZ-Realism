@@ -573,7 +573,7 @@ actor
 	{TurnStop       0.5} ; время остановки с макс. угловой скорости до 0, seconds
 	{Gears 0.2 0.3 0.5 0.7 1.0} ; передаточные коэф-ты коробки передач
 	{RearGears 0.2 0.5} ; передаточные коэф-ты коробки передач
-	{GearSwitchDelay 2.0}   ; время смены направления движения, sec
+	;	{GearSwitchDelay 2.0}   ; время смены направления движения, sec	2026-12-12 owner: "gear switch delay can go": line off, the engine default is 0 (no wait at standstill after a reversal)
 )
 
 ; armor_mantlet: {volume "mantlet" {tags} {component}} {armor {setting}}

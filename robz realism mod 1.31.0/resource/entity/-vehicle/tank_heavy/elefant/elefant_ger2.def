@@ -208,7 +208,7 @@
 			{TurnStop     1}
 			{TurnRadius   14}
 			{Gears 0.1 0.178 0.316 0.562 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Porsche-Siemens petrol-electric drive no gearbox (porsche_electric), 5 forward [E]: real 3 5.3 9.5 16.9 30 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears     0.1 0.2 0.28 1.0}
-			{RearGears 0.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of porsche_electric, 1 gear [E]: real 9 km/h as share of the top forward speed; was {RearGears 0.1 0.2}
+			{RearGears 0.45}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), porsche_electric, 1 gear [E]: real 9 km/h (old share x real top 30 km/h) = game 9 km/h, share = real / MaxSpeed 20; was {RearGears 0.3} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of porsche_electric, 1 gear [E]: real 9 km/h as share of the top forward speed; was {RearGears 0.1 0.2}
 			{MaxSlope 22}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 22 deg [H1] (40.4 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag

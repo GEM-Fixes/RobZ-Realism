@@ -152,7 +152,7 @@
 			{TurnRadius         8}
 			{TurnStop         0.7}
 			{Gears 0.136 0.255 0.406 0.632 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of T-34 5F 1R constant mesh from 1943 (t34_5sp), 5 forward [E]: real 7.2 13.5 21.5 33.5 53 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.25 0.35 1.0}
-			{RearGears 0.136}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of t34_5sp, 1 gear [E]: real 7.2 km/h as share of the top forward speed; was {RearGears       0.27}
+			{RearGears 0.233}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), t34_5sp, 1 gear [H] T-34-85 manual 1949, 5-speed: 7.50 at 48.3 top: real 8.2 km/h at real top 53 km/h = game 8.2 km/h (was 7.2), share = real / MaxSpeed 35.33; was {RearGears 0.204} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), t34_5sp, 1 gear [E]: real 7.2 km/h (old share x real top 53 km/h) = game 7.2 km/h, share = real / MaxSpeed 35.33; was {RearGears 0.136} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of t34_5sp, 1 gear [E]: real 7.2 km/h as share of the top forward speed; was {RearGears       0.27}
 			{MaxSlope 35}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 35 deg [H1] (70 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag

@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-12-11.
+Last updated: 2026-12-12.
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -10719,6 +10719,65 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   bullet47 cu (shell_cu_47.def), bullet105_hun cu (hun_shell_105_heat.def), bazooka ap
                   cumulative_small ammo (ammo_box_us_inf.def 25), 9x19b ammo and 7,5x55 ammo
                   (ammo_box_axm_inf.def 12, 10); (c) unknown sound human/talk/ger2/scream_of_pain/v1.
+            N-808 DONE 2026-12-12 owner: "amend all entity reverse speeds to their full realistic value and to handle
+                  the issues found here just now". RearGears of 471 vehicle defs x 1.5 = full real reverse (forward
+                  MaxSpeed stays 2/3); 18 "reverse = forward" defs (rear driver) keep RearGears as the mirror of
+                  the forward Gears (x 1.5 with a cap taken back at review); skink set from its M4A1 chassis family; 5 moto.inc include lines by hand.
+                  speedset loco-check 465 ok in the default and the mp view. Loose tree only, not packed.
+                  notes/robz-gearboxes-and-slopes.md section 9; BALANCE.md 0zzzzzzzzR; E:/arsenal-tmp/reverse-full.
+            N-809 T    2026-12-12 reverse not run in the game [T]: (a) reverse top speed of StuG III G (stug3g, 4.4
+                  km/h), Willys MB (29.1 km/h), Tiger I (pz6e, top reverse gear 7.2 km/h) on road, direct control
+                  and ordered move; (b) one mirror def: AB 41 reverses up to its game forward top 52 km/h;
+                  (c) reverse with a turn (ordered back-up around a corner) on a tank and a car; (d) the near
+                  instant reverse start (N-812) and that no vehicle shakes when switching direction; (e) sourced
+                  reverse (N-815): one IS (is2) reversing in both reverse gears (4.1 and 14.4 km/h), a Churchill
+                  (black_prince or churchill_mk_vii) reversing at about 1 km/h, a Kuebelwagen (kubel, 9 km/h).
+            N-810 OPEN 2026-12-12 reverse with no figure, left as it is: karlthor.def {RearGears 0.43} (Karl-Geraet,
+                  family not in the gearbox note, MaxSpeed 7 not on the 2/3 scale); 121 towed guns, kitchen and
+                  trailer read {RearGears 0.33 0.5} from properties/cannon_armor.ext (class file, push speeds);
+                  planes on wheels and 203b4 / 280br5 have no RearGears (engine default 0.2 0.3 0.5 0.7 1, reverse
+                  at full MaxSpeed). Dead lines not touched: sdkfz301wanze.def:99 (mp section, a later line wins),
+                  guzzi-sa500 wreck .inc copies, pz1 / pz1_ger2 commented lines, unused class templates car.ext,
+                  car1.ext, armoredcar.ext, tank_unarmed.ext, spawner.ext.
+            N-811 OPEN 2026-12-12 owner: "have open code find sources for those first 2 open". Sources found for the
+                  69 [E] reverse families (374 defs): 15 now [H] (146 defs), 8 [H1] (36 defs), 46 stay [E] (192
+                  defs). [H] from period manuals: kv_4x2 (IS manual 1944), t34_5sp / t34_4sp (T-34-85 manual 1949),
+                  warner_t93 (TM 9-807 / 9-801), m5ht_ihc (TM 9-707), vw_typ82 (TM E9-803); torqmatic_900t (TM
+                  9-755 via Wikipedia); tatra_234, sixrad_231, goliath303, dualdrive_ac_generic per car; ssg76,
+                  ssg77, ak7200, mb_h4_churchill on IL-2 game-studio sheets only. [H1]: opel_blitz, olvar_tiger2,
+                  variorex_250, daimler_preselector, gaz_aa_demult, zis6_demult, m8_m20, vw_typ166. Still [E]
+                  (searched, nothing): the other 46, among them hanomag_u50, srg_variorex, zf_ssg46,
+                  porsche_electric, chi_4x2 (War Thunder only) and torqmatic_m26 (suspect page). Side finds:
+                  olvar_tiger1 and hydramatic_m24 / m5 reverse look wrong. Data not changed (N-815).
+                  notes/robz-reverse-sources.md; raw research E:/arsenal-tmp/reverse-sources.
+            N-812 NOTE 2026-12-12 reverse acceleration: net pull = (MaxSpeed/StartTime + MaxSpeed/StopTime) / share
+                  - MaxSpeed/StopTime (eChassisVehicle.cpp:541-543). With StopTime 2 (1.30.10, owner 2026-12-11) the
+                  StuG pulls about 21 m/s2 in reverse (33 before the change): near instant start. Not changed
+                  (StartTime / StopTime are owner decisions); only a StopTime or StartTime change would soften it.
+                  Also: the canister sub-mod vehicle copies keep the old reverse until regenerated (as N-685).
+            N-813 T    2026-12-12 owner: "gear switch delay can go". GearSwitchDelay is a comment now in
+                  properties/tank_unarmed.ext:576 (macro "locomotion", was 2.0 s, read through the base game
+                  tank.ext by tanks and other tracked vehicles) and properties/spawner.ext:116 ("locomotion_v2",
+                  was 1.5 s); engine default 0 (eChassisVehicle.cpp:159, 1102). Not run in the game [T]: a tank
+                  driving forward, ordered back, reverses with no wait at standstill; no shake at the switch.
+            N-814 OPEN 2026-12-12 np_sdkfz231 (six-wheeled, family sixrad_231) has one slow reverse gear (9.3 km/h).
+                  Answered [H]: the 6-Rad had a full rear driving position and reversed fast: Daimler-Benz G 3a/p
+                  52 km/h, Buessing-NAG G 31 p 32 km/h, Magirus M 206a 62 km/h (= forward) (de.wikipedia citing
+                  Spielberger, panzerworld citing the D-manual, historyofwar). How many gears worked backwards is
+                  not stated [I]. Open: which chassis the def is (70 km/h fits Daimler-Benz or Buessing): DB =
+                  mirror of its Gears (52 is above the game top 46.67), Buessing = 0.197 0.343 0.686. Data not
+                  changed. notes/robz-reverse-sources.md section 3.
+            N-815 OPEN 2026-12-12 owner: "Manuals and IL-2". Applied (loose tree, not packed, not run in the game):
+                  sourced RearGears for 15 families, 151 defs, 138 lines by speedset loco-write: ssg76, ssg77,
+                  ak7200, mb_h4_churchill, olvar_tiger2, variorex_250 (IL-2 sheets), kv_4x2 (IS manual 1944, both
+                  reverse gears, high one doubted), t34_5sp, t34_4sp, m5ht_ihc, vw_typ82, m8_m20, opel_blitz,
+                  vw_typ166, torqmatic_900t. loco-check 151 ok, default and mp view. No change: warner_t93,
+                  gaz_aa_demult, bm13, mirror defs. Still waiting: ab41, panhard_rom, np_sdkfz231, ba11 (owner
+                  decision); AS 42 (as423, one reverse gear, speed not found); Turan (and Zrinyi, no speeds);
+                  Goliath (sdkfz303, no reverse); the War Thunder only families (hanomag_u50, srg_variorex,
+                  zf_ssg46, porsche_electric, chi_4x2). Records: E:/arsenal-tmp/reverse-apply; applied rows marked
+                  in notes/robz-reverse-sources.md section 4. Check: Churchill reverse, 1.0 km/h applied, a
+                  second reading of the same sheet gives 1.6 (section 6 there).
             N-807 DONE 2026-12-12 owner: "build and launch a script to copy the unit icons make them the proper
                   size of unit icon small and move them into the correct location... many units are missing
                   this". Script build/smallicons/smallicons.js (preview by default, --write). The after-battle

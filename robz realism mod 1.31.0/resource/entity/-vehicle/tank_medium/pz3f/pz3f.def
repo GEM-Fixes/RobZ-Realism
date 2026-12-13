@@ -155,7 +155,7 @@
 			{TurnRadius  8}
 			{TurnStop   0.7}
 			{Gears 0.066 0.121 0.221 0.546 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Maybach SRG 328 145 Variorex 10F 1R preselector (srg_variorex), 10 forward [E]: real 4.4 6 8.1 10.9 14.8 20 27 36.6 49.5 67 km/h, share of top; 10 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
-			{RearGears 0.066}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of srg_variorex, 1 gear [E]: real 4.4 km/h as share of the top forward speed; was {RearGears 0.28}
+			{RearGears 0.099}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), srg_variorex, 1 gear [E]: real 2.6 km/h (old share x real top 40 km/h) = game 2.6 km/h, share = real / MaxSpeed 26.67; was {RearGears 0.066} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of srg_variorex, 1 gear [E]: real 4.4 km/h as share of the top forward speed; was {RearGears 0.28}
 			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag

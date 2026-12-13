@@ -1,4 +1,4 @@
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,44 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Reverse at the full real speed (2026-12-12, not run in the game)
+
+Owner 2026-12-12: "amend all entity reverse speeds to their full realistic value and to handle the issues found
+here just now". Open items N-808 to N-812. BALANCE.md 0zzzzzzzzR; rule, capped list and acceleration:
+notes/robz-gearboxes-and-slopes.md section 9. Records: E:\arsenal-tmp\reverse-full\ (REPORT.md).
+
+- RearGears on 471 vehicle defs: every share x 1.5, so reverse = the real reverse speed (forward MaxSpeed stays
+  2/3 of real). 445 lines in 445 files: 440 written by tools/speedset loco-write, 5 moto.inc include lines
+  (hd, type97, m72, r12_34, r12_body.inc) by hand. Each line keeps its tag, the real km/h and the old value.
+- 18 defs with "reverse = forward" boxes (rear driver: AB 41, Csaba, Panhard, AS 42, Daimler Mk II, Sd.Kfz. 234
+  family, Sd.Kfz. 232, TACAM R-2) keep RearGears as the mirror of their forward Gears: reverse top = forward top
+  at the game scale. The x 1.5 list with a cap written first was taken back at review the same day.
+- GearSwitchDelay off (owner 2026-12-12: "gear switch delay can go"): the line is a comment now in
+  properties/tank_unarmed.ext:576 (macro "locomotion", was 2.0 s; read by every def that includes the base game
+  tank.ext, so tanks and other tracked vehicles) and properties/spawner.ext:116 (macro "locomotion_v2", was 1.5 s).
+  Engine default 0: no wait at standstill after a reversal. Cars and armoured cars never had it. Open item N-813.
+- skink (no comment before) set from its M4A1 chassis family. Left: towed guns and trailers (class file),
+  karlthor (no figure, N-810), Goliath (already 1:1), spawners.
+- loco-check: 465 ok in the default and the mp view. No StartTime, StopTime, Gears, MaxSpeed or MaxSlope change.
+  Not packed; the game copy still has the old reverse.
+- Sourced reverse figures applied (owner 2026-12-12: "Manuals and IL-2"; notes/robz-reverse-sources.md section 4,
+  sources of rank 1 to 4, applied rows marked there): 15 families, 151 defs, 138 RearGears lines by
+  speedset loco-write (no hand edit).
+  Game reverse km/h of the sample def, before -> after:
+  - Panzer IV family (ssg76, 29 defs) and Panzer III / StuG III (ssg77, 18): 4.4 -> 5.5, IL-2 sheets.
+  - IS, ISU, KV-1S, KV-85, SU-152 (kv_4x2, 22): 5.4 8.0 -> 4.1 14.4, IS manual 1944 (high gear doubted as usable).
+  - T-34 5-speed (t34_5sp, 12): 6.5 -> 7.5; T-34 4-speed (t34_4sp, 12): 7.7 -> 7.8; T-34-85 manual 1949.
+  - Panther family (ak7200, 10): 3.4 -> 3.4 (share 0.112 -> 0.111), IL-2 sheet.
+  - Opel Blitz family (opel_blitz, 10): 5.3 -> 5.4 on sdkfz4, 11.3 -> 11.5 on blitz3_6, Opel table (OCR).
+  - Churchill (mb_h4_churchill, 9): 2.1 -> 1.0 on black_prince, IL-2 sheet.
+  - Tiger II family (olvar_tiger2, 8): top 6.4 -> 9.1 on jagdtiger, IL-2 Tiger I sheet shares.
+  - M3 / M5 half-tracks (m5ht_ihc, 7): 12.1 -> 15.5, TM 9-707.
+  - Sd.Kfz. 250 (variorex_250, 7): top 14.0 -> 15.2, IL-2 Sd.Kfz. 10/5 sheet.
+  - Kuebelwagen (vw_typ82, 3): 15.1 -> 9.0, TM E9-803; Schwimmwagen (vw_typ166, 1): 12.0 -> 9.7.
+  - M8 / M20 (m8_m20, 2): 15.2 -> 12.8, TM 9-1743; M18 (torqmatic_900t, 1): 21.7 -> 32, TM 9-755.
+  - loco-check 151 ok in the default and the mp view. Still waiting: ab41, panhard_rom, np_sdkfz231, ba11 (owner),
+    AS 42, Turan, Goliath and the War Thunder only families (open item N-815). Records: E:\arsenal-tmp\reverse-apply\.
 
 ## Small unit icons for every card (2026-12-12, not seen in the game)
 

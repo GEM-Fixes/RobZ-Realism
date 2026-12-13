@@ -138,7 +138,7 @@
 			{TurnRadius   8}
 			{TurnStop   0.8}
 			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Landsverk L-60 type 5-speed planetary Toldi (toldi_l60), 5 forward [E]: real 6 11 19 31 50 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
-			{RearGears 0.12}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of toldi_l60, 1 gear [E]: real 6 km/h as share of the top forward speed; was {RearGears 0.28}
+			{RearGears 0.18}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), toldi_l60, 1 gear [E]: real 6 km/h (old share x real top 50 km/h) = game 6 km/h, share = real / MaxSpeed 33.33; was {RearGears 0.12} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of toldi_l60, 1 gear [E]: real 6 km/h as share of the top forward speed; was {RearGears 0.28}
 			{MaxSlope 40}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 40 deg [H1] (83.9 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag

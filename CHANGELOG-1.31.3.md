@@ -8,19 +8,15 @@ Draft. Most of these changes have loaded in the game but have not been played th
 - Every tank, armoured car and half-track now has its real armour, plate by plate.
 - Cast armour is a little weaker than rolled armour of the same thickness.
 - Mantlets, gun barrels, tracks, cupolas, bins and fenders are their own parts with real thickness.
-- A shot through the mantlet alone damages the gun, not the crew.
-- Guns, barrels and tracks can be shot off.
+- A shot through the mantlet alone and not the turret damages the gun, not the crew.
 - A badly damaged (red) part can be destroyed by another hit.
 - Many load crashes and broken damage models fixed.
 
 ## Shells against armour
 
 - Rounds bounce by their real angle and lose power after a bounce.
-- A bounced shell no longer hurts infantry standing next to the tank.
 - Crew losses from spall come only from hits that do not go through.
-- The old rule that killed a tank on its third armour hit is gone.
 - A few guns lost all penetration at their longest range. Fixed.
-- Rifle and pistol bullets no longer wear down armoured vehicles.
 
 ## High explosive against vehicles
 

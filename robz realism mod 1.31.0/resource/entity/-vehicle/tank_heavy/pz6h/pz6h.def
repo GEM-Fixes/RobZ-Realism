@@ -197,7 +197,7 @@
 			{TurnRadius 11}
 			{TurnStop   1}
 			{Gears 0.062 0.137 0.203 0.46 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Maybach Olvar OG 40 12 16 preselector, semi-automatic (olvar_tiger1), 8 forward [H1]: real 2.8 4.3 6.2 9.2 14.1 20.9 30.5 45.4 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.18 0.25 1}
-			{RearGears 0.057 0.088 0.128 0.189}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of olvar_tiger1, 4 gears [H1]: real 2.6 4 5.8 8.6 km/h as share of the top forward speed; was {RearGears  0.1 0.2}
+			{RearGears 0.086 0.132 0.192 0.284}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), olvar_tiger1, 4 gears [H1]: real 2.6 4 5.8 8.5 km/h (old share x real top 45 km/h) = game 2.6 4 5.8 8.5 km/h, share = real / MaxSpeed 30; was {RearGears 0.057 0.088 0.128 0.189} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of olvar_tiger1, 4 gears [H1]: real 2.6 4 5.8 8.6 km/h as share of the top forward speed; was {RearGears  0.1 0.2}
 			{MaxSlope 35}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 35 deg [H] (70 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag

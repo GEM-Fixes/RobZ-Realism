@@ -1,4 +1,4 @@
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzR. Vehicles: reverse at the full real speed, forward stays 2/3 (2026-12-12)
 0zzzzzzzzQ. Calliope: rockets chosen before the 75 mm again (2026-12-11)
 0zzzzzzzzP. New unit: Skink AA, British hero card (2026-12-11)
 0zzzzzzzzO. M15 Contraereo: smoke box launcher removed (crash fix) (2026-12-11)
@@ -227,6 +228,65 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzR. Vehicles: reverse at the full real speed, forward stays 2/3
+
+Owner 2026-12-12: "amend all entity reverse speeds to their full realistic value and to handle the issues found
+here just now". Changes the reverse part of section 0zzzw. Open items N-808 to N-812. Loose tree only, not run in
+the game [T]. Rule, capped list and acceleration: notes/robz-gearboxes-and-slopes.md section 9.
+
+- 471 defs (81 gearbox families) now reverse at the real reverse speed: every RearGears share x 1.5 (the shares
+  were of the real top, MaxSpeed is 2/3 of it). MaxSpeed, Gears, StartTime, StopTime, MaxSlope unchanged.
+- 18 defs with "reverse = forward" boxes (rear driver) keep RearGears as the mirror of their forward Gears:
+  reverse top = forward top at the game scale, as before (the x 1.5 list with a cap was taken back at review).
+- GearSwitchDelay off (owner 2026-12-12: "gear switch delay can go"): tanks and other tracked vehicles (macro
+  "locomotion" of properties/tank_unarmed.ext) no longer wait 2 s at standstill after a reversal; the spawner
+  macro lost its 1.5 s. Cars and armoured cars never had the wait. Open item N-813.
+- Left: towed guns and trailers (class file, push speeds), karlthor (no figure), Goliath (already 1:1),
+  spawners. Reverse figures are mostly estimates [E] (373 of 471), as before.
+
+| unit (def)               | family               | RearGears before -> now            | real reverse km/h | game reverse km/h before -> now |
+|--------------------------|----------------------|------------------------------------|-------------------|---------------------------------|
+| StuG III G (stug3g)      | ssg77 [E]            | 0.11 -> 0.165                      | 4.4               | 2.9 -> 4.4                      |
+| Tiger I (pz6e)           | olvar_tiger1 [H1]    | 0.057 0.088 0.128 0.189 -> 0.086 0.132 0.192 0.284 | 2.2 3.3 4.9 7.2 | top 4.8 -> 7.2           |
+| KV-1 (kv1_41)            | kv_5sp [E]           | 0.12 -> 0.18                       | 4.2               | 2.8 -> 4.2                      |
+| M26 Pershing             | torqmatic_m26 [E]    | 0.208 -> 0.312                     | 10                | 6.7 -> 10                       |
+| Skink (M4A1 chassis)     | m4_synchro [H]       | 0.129 -> 0.194                     | 5.0               | 3.4 -> 5.0                      |
+| Churchill Mk VII         | mb_h4_churchill [E]  | 0.12 -> 0.18                       | 2.4               | 1.6 -> 2.4                      |
+| Sd.Kfz. 251/1            | hanomag_u50 [E]      | 0.177 -> 0.265                     | 9.3               | 6.2 -> 9.3                      |
+| Willys MB                | willys_t84 [H]       | 0.277 -> 0.416                     | 29.1              | 19.4 -> 29.1                    |
+| Opel Blitz (blitz3_6)    | opel_blitz [E]       | 0.133 -> 0.2                       | 11.3              | 7.5 -> 11.3                     |
+| AB 41 (mirror, unchanged)       | dualdrive_ac_generic [E] | 0.132 0.228 0.444 0.799 1 (= Gears) | 10.3 17.8 34.6 62.3 78 | top 52 -> 52 |
+| Sd.Kfz. 234 (mirror, unchanged) | tatra_234 [E]            | 0.109 0.196 0.288 0.679 1 (= Gears) | 9.8 17.6 25.9 61.1 90  | top 60 -> 60 |
+
+Sourced reverse figures applied (owner 2026-12-12: "Manuals and IL-2"): 15 families, 151 defs, sources of rank 1
+to 4 in notes/robz-reverse-sources.md section 4 (applied rows marked there). Share = real reverse / MaxSpeed, per
+def. Sample def per group:
+
+| unit group (family, defs)                    | sample def    | game reverse km/h before -> now | source                         |
+|----------------------------------------------|---------------|---------------------------------|--------------------------------|
+| Panzer IV, StuG IV, Nashorn (ssg76, 29)      | brummbar      | 4.4 -> 5.5                      | IL-2 sheet Pz IV G             |
+| Panzer III, StuG III (ssg77, 18)             | pz3           | 4.4 -> 5.5                      | IL-2 sheets Pz III M, StuG III |
+| IS, ISU, KV-1S, KV-85, SU-152 (kv_4x2, 22)   | is1           | 5.4 8.0 -> 4.1 14.4             | IS manual 1944                 |
+| T-34-85, SU-85, SU-100 (t34_5sp, 12)         | su100         | 6.5 -> 7.5                      | T-34-85 manual 1949            |
+| T-34 4-speed, SU-122 (t34_4sp, 12)           | su122         | 7.7 -> 7.8                      | T-34-85 manual 1949            |
+| Panther, Jagdpanther (ak7200, 10)            | jagdpanther   | 3.4 -> 3.4                      | IL-2 sheet Panther D           |
+| Opel Blitz family (opel_blitz, 10)           | sdkfz4        | 5.3 -> 5.4                      | Opel table 1934-37 (OCR)       |
+| Churchill (mb_h4_churchill, 9)               | black_prince  | 2.1 -> 1.0                      | IL-2 sheet Churchill IV        |
+| Tiger II, Jagdtiger (olvar_tiger2, 8)        | jagdtiger     | 2.0 3.0 4.4 6.4 -> 2.8 4.1 6.1 9.1 | IL-2 sheet Tiger I (shares) |
+| M3, M5 half-tracks (m5ht_ihc, 7)             | m3            | 12.1 -> 15.5                    | TM 9-707                       |
+| Sd.Kfz. 250 (variorex_250, 7)                | np_sdkfz250_1 | 6.0 9.2 14.0 -> 6.4 10.5 15.2   | IL-2 sheet Sd.Kfz. 10/5        |
+| Kuebelwagen (vw_typ82, 3)                    | kubel         | 15.1 -> 9.0                     | TM E9-803                      |
+| Schwimmwagen (vw_typ166, 1)                  | schwimmwagen  | 12.0 -> 9.7                     | de.wikipedia ratios, TM E9-803 |
+| M8, M20 (m8_m20, 2)                          | m20           | 15.2 -> 12.8                    | TM 9-1743                      |
+| M18 Hellcat (torqmatic_900t, 1)              | m18           | 21.7 -> 32                      | TM 9-755 (cruising)            |
+
+The high IS reverse (14.4) is doubted as usable (ru.wikipedia) and may be cut to one gear later. Not applied: the
+rear-driver defs ab41, panhard_rom, np_sdkfz231, ba11 (owner decision), AS 42, Turan, Goliath, the War Thunder
+only families (open item N-815).
+
+Reverse acceleration: with StopTime 2 (1.30.10) the StuG pulls about 21 m/s2 in reverse (33 before): the
+start is near instant, as it was. Explained in the gearbox note; StartTime / StopTime not changed.
 
 ## 0zzzzzzzzQ. Calliope: rockets chosen before the 75 mm again
 
