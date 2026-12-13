@@ -46,6 +46,10 @@ limits above, as text: English only, stale after every balance change until the 
 | D2 | in battle | an armour inspector as in GoH: the cursor on a plate shows its thickness. No "my gun against yours, will it pierce" (arcade) | 2026-12-13 |
 | D3 | modes | Enhanced only (AS64+); Classic keeps vanilla's card | 2026-12-13 |
 | D4 | RobZ's wear pool (safeties) | stays hidden: never on the card or in the inspector | 2026-12-13 |
+| D5 | coarse and detailed | one card, tabs: vanilla's description / technical toggle becomes Summary, Details, Description | 2026-12-13 |
+| D6 | comparing | a pin keeps one card open; the next card opens beside it | 2026-12-13 |
+| D7 | inspector trigger | always on, no delay: the cursor over a vehicle shows the plate at once | 2026-12-13 |
+| D8 | inspector targets | any vehicle the player can see: own, allied, enemy in sight; in replays and for spectators all | 2026-12-13 |
 
 ## The design
 
@@ -54,14 +58,21 @@ Enhanced only (D3): an AS64+ feature, so a mod can turn it off like any other.
 
 ### 1. The unit card, coarse and detailed (D1)
 
-**Coarse**: what a buy decision needs at a glance, the top of the card.
+One card with three tabs (D5): **Summary**, **Details**, **Description**, replacing vanilla's two-button toggle.
+The tab shown is kept for the next card, as vanilla keeps its mode (`g_unitInfoMode`). A card without a
+description has no Description tab (vanilla hides its buttons then).
+
+A **pin** on the card (D6) keeps it open; the next card opened goes beside it, on the same tab, so two units read
+side by side. Unpinning or closing the pinned card ends it.
+
+**Summary**: what a buy decision needs at a glance.
 
 - one summary line per unit: main gun and its best penetration at its max range, armour front / side / rear of the
   hull, speed; for infantry: men, the main weapons, AT weapons;
 - bars for the comparable numbers (penetration, armour, speed, men), against the largest value in the same buy
   list, so cards compare by eye.
 
-**Detailed**: everything the data says, below or behind a switch.
+**Details**: everything the data says.
 
 | unit | shows |
 |---|---|
@@ -76,9 +87,16 @@ Enhanced only (D3): an AS64+ feature, so a mod can turn it off like any other.
 
 ### 2. The armour inspector in battle (D2)
 
-The cursor on a vehicle's plate shows that plate: its name (glacis, turret side, mantlet, roof...) and its
-thickness in mm, the face hovered highlighted on the model. Thickness only, never a pierce verdict. No wear pool
-(D4).
+The cursor on a vehicle's plate shows that plate at once (D7, no delay): its name (glacis, turret side, mantlet,
+roof...) and its thickness in mm, the face hovered highlighted on the model. Thickness only, never a pierce verdict.
+No wear pool (D4).
+
+Any vehicle the player can see (D8): own, allied, and an enemy in sight; one in the fog or hidden shows nothing.
+Replays and spectators: every vehicle. It reads only the vehicle's data and the local player's sight, never sends
+anything, so it cannot desync.
+
+It must not cost the cursor's pick: one ray against the hovered vehicle's armour volumes, only when the hovered
+entity or the cursor moved.
 
 ### 3. The description, flavour again
 
@@ -121,11 +139,5 @@ Docs are claims (AS64's CLAUDE.md): each of these is to be read in the code firs
 
 ## Open questions
 
-1. **Coarse and detailed**: one card with the detail below a fold, or the coarse block on hover over a buy button
-   and the full card on click (vanilla opens it on the info button)?
-2. **Comparison**: the bars alone, or a pin that keeps one card open beside the next?
-3. **The inspector's trigger**: always on the cursor over a vehicle, while a key is held, or a toggle mode?
-4. **The inspector's targets**: own units only, allies, or any vehicle the player can see (the data is in every
-   copy's files anyway)? In replays and for spectators?
-5. **Effective thickness**: the plate's figure only, or also its slope (vanilla has optional angle texts,
+1. **Effective thickness**: the plate's figure only, or also its slope (vanilla has optional angle texts,
    `info/armor_angle/<model>/<volume>`, read nowhere else)?
