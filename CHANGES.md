@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Borrowed gearboxes geared to the vehicle's top speed (2026-12-16, not run in the game)
+
+Owner 2026-12-16: "Fix all of these" (edge case review finding 6; checked against real ratios). Nine Enhanced
+{DriveGears} lists used a truck's or a generic gearbox with the truck's own top speed, so the top gear sat 1.8 to
+3.7 times above the vehicle's top speed and the vehicle pulled like a truck geared for that speed (weak starts and
+climbs). These vehicles drive the box through their own final drive or track drive, so the same box now has its top
+gear at the vehicle's top speed (the gear steps are unchanged; they match the Classic {Gears}): Matilda I (Fordson
+box), Opel Maultier and the Panzerwerfer 42 on it (Opel Blitz box on Panzer I track assemblies), SU-76M, its guards
+version and the ZSU-37 (ZIS-5 type box through side drives), SOMUA MCG half-track, K50 tractor and LVT-4. Vehicles
+whose own gearbox has a governed top gear above the top speed (StuIG 33B, Pz III E and F, KV-2 and others) keep it.
+
 ## SOMUA half-track drives as a half-track (2026-12-16, not run in the game)
 
 Owner 2026-12-16: "Fix all of these" (edge case review finding 5). The ZgKw S 303(f) (SOMUA MCG) took the
