@@ -11,6 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Drive model keys behind the lobby switch (2026-12-16, not run in the game)
+
+Owner 2026-12-16: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like
+reverse has". AS64+ now has a "Realistic vehicle driving" advanced lobby setting (on by default, always on in
+ranked). So that a match with it off drives exactly as before, the Enhanced lists no longer change the game's own
+keys: {Gears} is now {DriveGears} (222 defs) and {BrakeTime} is {DriveBrakeTime} (425 lists), and the 7 vehicle
+pather profiles keep "ground" 0.75 in every mode, with the Enhanced cost (0.54 / 0.67 / 0.82) in a {DriveTerrain}
+row. The values are unchanged; AS64+ reads the new keys only while the drive model drives the match.
+
 ## Towed guns at their real weight; AS 42 empty (2026-12-16, not run in the game)
 
 Owner 2026-12-16: "Do towed guns, approximate unknown weights after looking harder". 101 towed gun defs now weigh what the real gun weighed on the move, in every mode (they had

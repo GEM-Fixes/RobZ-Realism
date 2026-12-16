@@ -143,3 +143,11 @@ it; a Classic start with the RobZ Classic copy must log nothing new; the game ex
 ## Open
 
 Open items N-817 to N-821 (notes/robz-open-items.md).
+
+## Lobby switch (2026-12-16)
+
+Owner: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like reverse
+has". The Enhanced lists now carry {DriveGears} and {DriveBrakeTime} in place of {Gears} and {BrakeTime}, and the
+pather profiles carry {DriveTerrain "ground" x} in place of the Enhanced "ground" Terrain row. AS64+ reads them only
+while its "Realistic vehicle driving" lobby setting is on; off, every vehicle keeps the game's Gears, BrakeTime and
+route costs. Same values as before.

@@ -65,8 +65,7 @@
 		{BattleCrusher}
 		{Terrain
 			"road"			1.5
-			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.54)	; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (tracked, speed share 0.65; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.55 (brief 3, the share itself), before that 0.75
+			"ground"		0.75	; 2026-12-16 owner: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like reverse has": the game's route cost in every mode, the Enhanced one moved to DriveTerrain below, which AS64+ reads only while the drive model drives the match; was (mod not "as64_enhanced" "ground" 0.75) and (mod "as64_enhanced" "ground" 0.54)
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -75,6 +74,7 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+			{DriveTerrain "ground" 0.54}	; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.54) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (tracked, speed share 0.65; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.55 (brief 3, the share itself), before that 0.75
 			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
 			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
 			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
@@ -92,8 +92,7 @@
 		{Priority 2}
 		{Terrain
 			"road"			1.5
-			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.54)	; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (tracked, speed share 0.65; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.55 (brief 3, the share itself), before that 0.75
+			"ground"		0.75	; 2026-12-16 owner: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like reverse has": the game's route cost in every mode, the Enhanced one moved to DriveTerrain below, which AS64+ reads only while the drive model drives the match; was (mod not "as64_enhanced" "ground" 0.75) and (mod "as64_enhanced" "ground" 0.54)
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -102,6 +101,7 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+			{DriveTerrain "ground" 0.54}	; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.54) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (tracked, speed share 0.65; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.55 (brief 3, the share itself), before that 0.75
 			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
 			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
 			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
@@ -120,8 +120,7 @@
 		{BattleCrusher}
 		{Terrain
 			"road"			1.5
-			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.54)	; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (tracked, speed share 0.65; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.55 (brief 3, the share itself), before that 0.75
+			"ground"		0.75	; 2026-12-16 owner: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like reverse has": the game's route cost in every mode, the Enhanced one moved to DriveTerrain below, which AS64+ reads only while the drive model drives the match; was (mod not "as64_enhanced" "ground" 0.75) and (mod "as64_enhanced" "ground" 0.54)
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -130,6 +129,7 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+			{DriveTerrain "ground" 0.54}	; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.54) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (tracked, speed share 0.65; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.55 (brief 3, the share itself), before that 0.75
 			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
 			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
 			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
@@ -147,8 +147,7 @@
 		{Priority 3}
 		{Terrain
 			"road"			1.5
-			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.67)	; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (halftrack, speed share 0.6; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.5 (brief 3, the share itself), before that 0.75
+			"ground"		0.75	; 2026-12-16 owner: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like reverse has": the game's route cost in every mode, the Enhanced one moved to DriveTerrain below, which AS64+ reads only while the drive model drives the match; was (mod not "as64_enhanced" "ground" 0.75) and (mod "as64_enhanced" "ground" 0.67)
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -157,6 +156,7 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+			{DriveTerrain "ground" 0.67}	; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.67) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (halftrack, speed share 0.6; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.5 (brief 3, the share itself), before that 0.75
 			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
 			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
 			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
@@ -174,8 +174,7 @@
 		{Priority 2}
 		{Terrain
 			"road"			1.5
-			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.82)	; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (wheeled, speed share 0.55; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.45 (brief 3, the share itself), before that 0.75
+			"ground"		0.75	; 2026-12-16 owner: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like reverse has": the game's route cost in every mode, the Enhanced one moved to DriveTerrain below, which AS64+ reads only while the drive model drives the match; was (mod not "as64_enhanced" "ground" 0.75) and (mod "as64_enhanced" "ground" 0.82)
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -184,6 +183,7 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+			{DriveTerrain "ground" 0.82}	; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.82) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (wheeled, speed share 0.55; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.45 (brief 3, the share itself), before that 0.75
 			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
 			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
 			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
@@ -201,8 +201,7 @@
 		{Priority 2}
 		{Terrain
 			"road"			1.5
-			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.82)	; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (wheeled, speed share 0.55; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.45 (brief 3, the share itself), before that 0.75
+			"ground"		0.75	; 2026-12-16 owner: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like reverse has": the game's route cost in every mode, the Enhanced one moved to DriveTerrain below, which AS64+ reads only while the drive model drives the match; was (mod not "as64_enhanced" "ground" 0.75) and (mod "as64_enhanced" "ground" 0.82)
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -211,6 +210,7 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+			{DriveTerrain "ground" 0.82}	; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.82) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (wheeled, speed share 0.55; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.45 (brief 3, the share itself), before that 0.75
 			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
 			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
 			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
@@ -228,8 +228,7 @@
 		{Priority 2}
 		{Terrain
 			"road"			1.5
-			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.82)	; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (wheeled, speed share 0.55; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.45 (brief 3, the share itself), before that 0.75
+			"ground"		0.75	; 2026-12-16 owner: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like reverse has": the game's route cost in every mode, the Enhanced one moved to DriveTerrain below, which AS64+ reads only while the drive model drives the match; was (mod not "as64_enhanced" "ground" 0.75) and (mod "as64_enhanced" "ground" 0.82)
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -238,6 +237,7 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+			{DriveTerrain "ground" 0.82}	; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.82) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (wheeled, speed share 0.55; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.45 (brief 3, the share itself), before that 0.75
 			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
 			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
 			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
