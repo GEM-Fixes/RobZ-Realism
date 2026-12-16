@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-12-12.
+Last updated: 2026-12-16.
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -10787,6 +10787,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Audit (owner: "make sure flamethrower fuel tank drop didnt happen to any other flame thrower
                   vehicles"): 14 flame vehicles fill-simulated (E:/arsenal-tmp/ot34flame/audit); OT-34-85 box 6 x 12 too
                   (0 spare before); the rest 1 to 3 spare. Zippo tight (9 free cells) after its fix.
+            N-817 TEST 2026-12-16 owner brief 3: the drive model (AS64 branch vehicle-drive-model, not merged) and
+                  its RobZ data inside (mod "as64_enhanced" ...) on 471 defs, 3 macros, pather.set. Game check [T]:
+                  rework.md section 8, tests D1-D24 (E:/arsenal-tmp/oc-accel), on an AS64 build of the branch in
+                  Enhanced. Note: notes/robz-drive-model-2026-12-16.md.
+            N-818 TEST 2026-12-16 Classic and vanilla must load RobZ with nothing new in game.log: the game exe skips
+                  (mod "as64_enhanced" ...) as it skips (mod "mp" ...); a Classic copy of RobZ (without as64/) the
+                  same. Check a vanilla start and an AS64 Classic start [T].
+            N-819 OPEN 2026-12-16 16 defs have no hp or mass in loco.report (ab41, gun_carrier_3_inch, np_sdkfz231,
+                  universal_carrier x2, wasp, fiat626 x3, horch, isuzutx40 x6): they take the model through the
+                  macro but drive by the old pull formula (level 1). Need hp and t to get Power.
+            N-820 OPEN 2026-12-16 entity {mass} differs from the real weight on about 60 defs (Opel Blitz 2000 kg vs
+                  5.8 t, Staghound 4800 kg vs 13.9 t, Ho-Ri 71.7 t vs 40 t...). The drive model uses DriveMass (the
+                  real t); collisions and pushing still use {mass}. Owner: align {mass} too?
+            N-821 NOTE 2026-12-16 the moto M-72 and other bikes do not move on swamp (grip of a bike with MaxSlope 20
+                  on swamp 0.13 g < rolling 0.14 g); swamp is closed to the path search anyway. Wheeled vehicles slide
+                  on 30 deg (grip 0.55 x ground). Say if bikes need more grip.
             N-807 DONE 2026-12-12 owner: "build and launch a script to copy the unit icons make them the proper
                   size of unit icon small and move them into the correct location... many units are missing
                   this". Script build/smallicons/smallicons.js (preview by default, --write). The after-battle

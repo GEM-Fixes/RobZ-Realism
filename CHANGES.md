@@ -1,4 +1,4 @@
-Last updated: 2026-12-13
+Last updated: 2026-12-16
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,22 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Vehicle drive model, AS64 Enhanced only (2026-12-16, not run in the game)
+
+Owner brief 3: "build the realistic vehicle drive model (AS64 engine, Enhanced only) and wire RobZ to it". AS64
+branch vehicle-drive-model (not merged) gives the engine; RobZ gives the data, all inside (mod "as64_enhanced" ...),
+which the game exe, AS64 Classic and a Classic copy of RobZ skip. Note: notes/robz-drive-model-2026-12-16.md.
+BALANCE.md 0zzzzzzzzT, open items N-817 to N-821.
+
+- 471 vehicle defs (434 Locomotion lines or include lines): Power (real hp x 2/3; Goliath x 1), DriveMass (real t),
+  RollingResistance (tracked and half-tracks: the 2026-12-04 StopTime as rolling drag), the whole historical gearbox
+  (up to 10 gears), DriveClass for half-tracks, bikes and a wheeled carrier. RearGears unchanged.
+- properties/tank_unarmed.ext, car.ext, armoredcar.ext: DriveClass in the "locomotion" macro.
+- set/pather.set: rolling, grip and speed share per drive class on ground, shallow water and swamp; off-road route
+  cost per profile (Enhanced only).
+- In Enhanced: firm brake on key release, 0.5 s roll then brake when the driver or drive is lost, one gear at a time
+  on hills with a hold speed set by power and grip, a pull dip per gear change, AI and orders slow for curves.
 
 ## Vanilla start crash "invalid ability" fixed (2026-12-13, not run in the game)
 

@@ -1,4 +1,4 @@
-Last updated: 2026-12-13
+Last updated: 2026-12-16
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzT. Vehicles: the drive model, AS64 Enhanced only (2026-12-16)
 0zzzzzzzzS. OT-34, OT-34-85, M4A3 Zippo: flamethrowers work again; version 1.31.4 (2026-12-13)
 0zzzzzzzzR. Vehicles: reverse at the full real speed, forward stays 2/3 (2026-12-12)
 0zzzzzzzzQ. Calliope: rockets chosen before the 75 mm again (2026-12-11)
@@ -229,6 +230,32 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzT. Vehicles: the drive model, AS64 Enhanced only
+
+Owner brief 3 (2026-12-16) with the answers to rework.md section 10: firm brake on key release; reverse as it is;
+hills by progressive downshift, power-limited; 0.5 s roll then brake when the driver or drive is lost; all engine
+work; AI and orders slow for curves; a shift dip for direct control and orders; pather profiles per drive class.
+Enhanced only: every line is inside (mod "as64_enhanced" ...); Classic, vanilla and the game exe keep every value of
+this file's earlier sections. Not run in the game [T]. Note: notes/robz-drive-model-2026-12-16.md.
+
+| what (file) | field | old -> new (Enhanced) | why |
+|---|---|---|---|
+| 471 vehicle defs (entity/-vehicle/...) | Power | none -> real hp x 2/3 (Goliath x 1) | force = power / speed is real at the 2/3 speeds |
+| same | DriveMass | none (entity {mass}) -> real t x 1000 | loco.report.tsv; some entity masses differ (Opel Blitz 2000 kg vs 5.8 t), they stay for collisions |
+| tracked and half-track defs (331) | RollingResistance | StopTime 3 as pull and coast -> (MaxSpeed / 3.6) / StopTime(2026-12-04) / g, e.g. IS-2 0.047 | owner: "restore physical StopTime as rolling drag" |
+| 233 defs | Gears | 5 of the box -> the whole box (up to 10), shares of the real top, governed last gear above 1 | hills settle in the right gear |
+| 56 half-tracks, 7 bikes, 1 carrier | DriveClass | chassis class -> halftrack / moto / tracked | class defaults |
+| tank_unarmed.ext / car.ext / armoredcar.ext "locomotion" | DriveClass | none -> tracked / wheeled / wheeled | every vehicle of the macro takes the model |
+| set/pather.set, 7 vehicle profiles | Drive rows | none -> rolling / grip / speed share per class (ground, shallow water, swamp) | terrain acts on the pull |
+| set/pather.set tank, tank.light, amphibia / armored / vehicle.large, vehicle.small, moto | Terrain "ground" | 0.75 -> 0.55 / 0.5 / 0.45 | route cost of the off-road speed; AI keeps to roads more |
+| behaviour (engine) | key release | coast StopTime -> brake MaxSpeed / BrakeTime | owner answer 1 |
+| behaviour (engine) | driver lost | 1-4 s full speed (tracked), drives on (wheeled) -> 0.5 s roll, then brake | owner answer 4 |
+| behaviour (engine) | hold on 10 deg (IS-2, road, game km/h) | 9.6 (old pull) -> 6.6 in gear 3 of 8 | owner answer 3; real power-limited 11.1 km/h real = 7.4 game |
+
+IS-2 example: 0-10 km/h 0.55 s -> 4.6 s; 0-20 km/h 6.7 s -> 14.5 s; stop on release 3.0 s / 10.3 m -> 1.5 s / 5.3 m;
+ground top 18.5 -> 13.6 km/h; reverse 14.4 km/h (unchanged top, 5 s to 90 % instead of 1.3 s). Twelve vehicles:
+the note's table.
 
 ## 0zzzzzzzzS. OT-34, OT-34-85, M4A3 Zippo: flamethrowers work again; version 1.31.4
 
