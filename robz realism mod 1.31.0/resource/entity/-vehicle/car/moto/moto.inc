@@ -51,7 +51,7 @@
 		{mask "weapon mgun"}
 	}
 }
-{mass 200}
+{mass %dmass}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): the real weight per bike from the include line of each def (dmass, loco.report.tsv); was: {mass 200}
 {Chassis
 	{Locomotion ("locomotion")
 		{MaxSpeed %maxspeed}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed per bike from the include line of each def (hd 105 [H1], r12 85 [H1], m72 85 [E], type97 90 [H1]); was {MaxSpeed 45}
@@ -66,7 +66,7 @@
 		{SteerOff	40}         ; скорость возврата колес в исх. состояние, градусов в секунду
 		{SplineRadius 2}		; ограничение радиуса поворота на сплайнах, метров
 		{MaxSlope	%maxslope}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): per bike from the include line of each def (hd, r12, r12_34, m72, type97; see the line there); was the engine default 30 deg
-		(mod "as64_enhanced" {Power %dpower} {DriveMass %dmass} {RollingResistance %drolling} {Gears %dgears} {DriveClass "moto"})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power, DriveMass, RollingResistance and Gears per vehicle from the include line of each def (dpower, dmass, drolling, dgears); was: no drive model keys
+		(mod "as64_enhanced" {Power %dpower} {RollingResistance %drolling} {Gears %dgears} {DriveClass "moto"} {BrakeTime %dbrake})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power, DriveMass, RollingResistance and Gears per vehicle from the include line of each def (dpower, dmass, drolling, dgears); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime per vehicle from the include line of each def (dbrake): no sourced brake figure, fallback rule 0.5 g; was: BrakeTime 2 (outside this list; Classic keeps it); {DriveMass %dmass} dropped: the entity {mass} is now dmass (brief 4), was: {DriveMass %dmass}
 	}
 	{FuelBag
 		{volume 50 }	; liters

@@ -114,7 +114,7 @@
 	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor1))
 	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
 	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor))
-	{mass 18900}
+	{mass 15000}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 15000 kg = 15 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 18900}
 	{Chassis
 		("tank_trace_ex" fx("tracks_sm") step(0.3) len(1.0) boneleft("wheell4") boneright("wheelr4"))
 		{Locomotion ("locomotion")
@@ -130,7 +130,7 @@
 			{Gears 0.25 0.55 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of BT-7 1937 3F1R (bt7_3sp), 3 forward [E]: real 13 28.6 52 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.2 0.5 1}
 			{RearGears 0.375}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), bt7_3sp, 1 gear [E]: real 13.3 km/h (old share x real top 53 km/h) = game 13.2 km/h, share = real / MaxSpeed 35.33; was {RearGears 0.25} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of bt7_3sp, 1 gear [E]: real 13 km/h as share of the top forward speed; was {RearGears  0.27}
 			{MaxSlope 35}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 35 deg [H1] (70 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 333.333} {DriveMass 15000} {RollingResistance 0.05})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 500 hp [H1] x 2/3 (the speed scale, so power / speed is the real force); DriveMass 15000 kg = 15 t (loco.report; the entity {mass} 18900 stays for the physics); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 20 s as rolling drag ((MaxSpeed 35.33 / 3.6) / 20 / g); was: no drive model keys
+			(mod "as64_enhanced" {Power 333.333} {RollingResistance 0.05} {BrakeTime 2.86})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 500 hp [H1] x 2/3 (the speed scale, so power / speed is the real force); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 20 s as rolling drag ((MaxSpeed 35.33 / 3.6) / 20 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.86 s = MaxSpeed 35.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 15000} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 15000}
 		}
 		{FuelBag
 			{volume 790 }
