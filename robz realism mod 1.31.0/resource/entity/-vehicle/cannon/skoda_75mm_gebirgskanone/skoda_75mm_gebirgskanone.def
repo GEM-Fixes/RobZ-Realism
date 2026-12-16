@@ -84,7 +84,7 @@
 			("abm_howitzer")
 		}
 	}
-	{mass 800}
+	{mass 613}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Skoda 75 mm Model 15 mountain gun: weight 613 kg [H1], the one figure the page gives (not marked travelling or in action) (https://en.wikipedia.org/wiki/%C5%A0koda_75_mm_Model_15); was {mass 800}
 	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0301, volume body1 is the sloped shield (x 0.17 to 1.27 m, 1.6 m wide, to 1.66 m high): part shield (rule C, nothing to the gun), name kept (scripts test it). Was: {component "body"}
 	{volume "body1" {tags "body"} {component "shield"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage 1.1 x 1.63 x 1.47 m, the largest hit box, now body; was no tag, no component
 	{Extension "skoda_75mm_gebirgskanone.mdl"}

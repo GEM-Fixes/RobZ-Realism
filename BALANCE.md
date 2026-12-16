@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzV. Towed guns at their real weight; AS 42 empty (2026-12-16)
 0zzzzzzzzU. Drive model: full horsepower, empty truck weights, BS-3 tow limit off in Enhanced (2026-12-16)
 0zzzzzzzzT. Vehicles: the drive model, AS64 Enhanced only (2026-12-16)
 0zzzzzzzzS. OT-34, OT-34-85, M4A3 Zippo: flamethrowers work again; version 1.31.4 (2026-12-13)
@@ -231,6 +232,109 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty
+
+Owner 2026-12-16: "Do towed guns, approximate unknown weights after looking harder". Closes N-825, open item N-827. git only (no undo folder). Game check [T].
+
+Each towed gun's {mass} (cannon/*, both modes) is now the gun's real travelling weight: the gun alone, without
+limber or tractor. Exceptions: an emplaced (_fix, stand) def takes the in-action weight; where the page's travel
+figure carries a limber (leFH 18, M-30, 53-K, M-42, M1943, ZiS-3) the in-action weight stands for the gun alone; the
+guns moved in two loads (17 cm K 18 twice, 21 cm Moerser 18, Obice 210/22, Type 89) take the in-action weight of the
+one assembled gun the game shows. Sources and figures are in each def's comment (Wikipedia, quartermastersection.com,
+historyofwar.org, navweaps.com, lonesentry.com). 101 defs in 100 files (flak36a and _fin share flak36a_body.inc);
+bofors and type4_75mm had two {mass} lines, both set. Unchanged, already right (20): 155mm_mle1917, 37mm_bofors,
+leIG 18, 76mm_m1909 x3, flak41, longtom x2, m42 x2, m43, nebelwerfer42, np_pak40, pak36 x3, pak40 x2. Not done:
+120mm_l50 (emplaced naval twin mount, not towed).
+
+The drive model counts a boarded gun's {mass} on the tractor (TowedMass), so towing in Enhanced now feels the real
+load. Crash classes (props robz_gun_g0..g4) kept as set on 2026-12-04; six defs now sit across a class line by the new
+mass (2cm_flak38 and flak38_wheeled 748 in g1, 2cm_flakvierling38 and flak38 2207 in g2, mk10 499 in g2, pak47 800 in
+g1) [I]: the class was set from the in-action figure there. Guns have no propellant band rows (robz_cookoff_gen.inc).
+
+| gun: defs | {mass} old -> new | basis |
+|---|---|---|
+| 10.5 cm leFH 18: lefh18, lefh18_ger2 | 1500 -> 1985 | H1 source read |
+| 100 mm field gun M1944 (BS-3): bs3, bs3_guard | 1500 -> 3650 | H1 source read |
+| 105 mm howitzer M2A1 (M101): m2a1l, m2a1l_vet | 1500 -> 2260 | H1 source read |
+| 12.8 cm Pak 44 (K 81): pak44 | 12000 -> 10160 | H1 source read |
+| 122 mm howitzer M1938 (M-30): m30_1938, m30_1938_41 | 1500 -> 2450 | H1 source read |
+| 15 cm Nebelwerfer 41: nebelwerfer41, nebelwerfer41_2 | 770 -> 510 | H1 source read |
+| 15 cm sFH 18: sfh18, sfh18_ger2 | 10000 -> 6304 | H1 source read |
+| 15 cm sIG 33: 15_cm_sig33 | 1750 -> 1825 | H1 source read |
+| 152 mm howitzer M1943 (D-1): d1 | 3000 -> 3600 | H1 source read |
+| 152 mm howitzer-gun M1937 (ML-20): np_ml20 | 3000 -> 7930 | H1 source read |
+| 155 mm howitzer M1 (M114): m114, m114_vet | 1428 -> 5800 | H1 source read |
+| 17 cm Kanone 18 in Moerserlafette: k18 | 20000 -> 17520 | H1 in action, one assembled gun (travel figure is two loads) |
+| 17 cm Kanone 18 in Morserlafette: 17cm_kanone | 4000 -> 17520 | H1 in action, one assembled gun (travel figure is two loads) |
+| 2 cm Flak 38: 2cm_flak38, flak38_wheeled | 1500 -> 748 | H1 source read |
+| 2 cm Flak 38: 2cm_flak38_fix | 1000 -> 411 | H1 source read |
+| 2 cm Flakvierling 38: 2cm_flakvierling38 | 1500 -> 2207 | H1 source read |
+| 2 cm Flakvierling 38: 2cm_flakvierling38_fix | 1500 -> 1351 | H1 source read |
+| 2 cm Flakvierling 38 (weapon 20mm_flak38_x4; def has no wheel parts): flak38 | 1500 -> 2207 | H1 source read |
+| 21 cm Morser 18: morser18 | 4000 -> 16700 | H1 in action, one assembled gun (travel figure is two loads) |
+| 3-inch Gun M5: m5 | 2215 -> 2210 | H1 source read |
+| 3-inch Gun M5 (carriage M1/M6): np_m5cannon, np_m5cannon_43 | 2215 -> 2654 | H1 source read |
+| 3.7 cm Flak 36: 37mm_flak_36 | 1550 -> 2400 | H1 source read |
+| 37 mm AA gun M1939 (61-K): k61, k61_fix | 7800 -> 2100 | H1 source read |
+| 37 mm Gun M3 (on carriage M4): m3cannon | 1428 -> 414 | H1 source read |
+| 45 mm anti-tank gun M1937 (53-K): m37 | 1200 -> 560 | H1 source read |
+| 5 cm Pak 38: pak38, pak38_elite, pak38_ger2 | 1500 -> 1062 | H1 source read |
+| 57 mm anti-tank gun (Japanese 57mm_type2; no real towed model identified): pak57 | 1428 -> 1143 | E estimate |
+| 57 mm anti-tank gun M1943 (ZiS-2): zis2, zis2_guard | 1800 -> 1250 | H1 source read |
+| 57 mm Gun M1 (US): m1_57mm | 1150 -> 1215 | H1 source read |
+| 75 mm pack howitzer M1A1 on carriage M8: m8_howitzer | 1500 -> 653 | H1 source read |
+| 75 mm Resita Model 1943: elite_resita, resita | 1760 -> 1470 | H1 source read |
+| 76 mm divisional gun M1942 (ZiS-3): zis3, zis3_41, zis3_42, zis3_guard | 1760 -> 1116 | H1 source read |
+| 8-inch howitzer M115 (M1): m115, m115_vet | 13880 -> 14515 | H1 source read |
+| 8.8 cm Flak 18: flak18 | 7800 -> 7400 | H1 source read |
+| 8.8 cm Flak 18 (def weapon 88mm_flak18; crash comment says Flak 36): flak18a | 7800 -> 7400 | H1 source read |
+| 8.8 cm Flak 36: flak36a, flak36a_fin, flak36a_vet | 7800 -> 7650 | H1 source read |
+| 8.8 cm Flak 37: flak37 | 7800 -> 7650 | H1 source read |
+| 8.8 cm Pak 43 (cruciform carriage): pak43, pak43_vet | 1500 -> 4750 | H1 source read |
+| 8.8 cm Raketenwerfer 43 Puppchen: raketenwerfer | 860 -> 143 | H1 source read |
+| 85 mm air defense gun M1939 (52-K): np_52k, np_52k_43, np_52k_43_guard | 7800 -> 4500 | H1 source read |
+| BL 4.5-inch medium field gun: bl45 | 3000 -> 7251 | H1 source read |
+| BL 6-inch 26 cwt howitzer: bl6 | 3528 -> 3693 | H1 source read |
+| BL 7.2-inch howitzer Mk 6 on US M1 carriage: bl72 | 13880 -> 13209 | H1 source read |
+| Bofors 40 mm L/60 (US M1 on carriage M2): bofors | 1500/7800 -> 2653 | H1 source read |
+| Breda 20/65 mod. 35: 20mm_breda_1935 | 307 -> 330 | H1 source read |
+| Cannone da 149/40 modello 35: obice14940 | 1200 -> 11340 | H1 source read |
+| Cannone da 75/27 modello 11: cannone7527 | 900 -> 1076 | H1 source read |
+| Cannone da 90/53: cannone9053 | 7800 -> 8950 | H1 source read |
+| Cannone-Mitragliera da 20/70 (Scotti-Isotta Fraschini): 22 | 502 -> 228 | H1 source read |
+| Canon de 155 GPF mle 1917: 155gpf | 4000 -> 13000 | H1 source read |
+| Land Mattress 3-inch rocket launcher: land_mattress | 1200 -> 1118 | H1 source read |
+| M45 quadmount (Maxson): maxson, maxson_fix | 500 -> 1087 | H1 source read |
+| Obice da 210/22 modello 35: obice210 | 4000 -> 15885 | H1 in action, one assembled gun (travel figure is two loads) |
+| Oerlikon 20 mm on US Navy Mk 10 single mount: mk10 | 800 -> 499 | H1 source read |
+| Oerlikon 20 mm on wheeled field mount (M.1928 type): oerlikon | 300 -> 510 | H1 source read |
+| Oerlikon 20 mm, fixed/emplaced: oerlikon_fix | 300 -> 366 | H1 source read |
+| Ordnance QF 17-pounder: qf17, qf17_43 | 2000 -> 2100 | H1 source read |
+| Ordnance QF 2-pounder: qf2, qf2_40 | 840 -> 800 | H1 source read |
+| Ordnance QF 25-pounder Mk II on Carriage Mk I: pdr25, pdr25_vet | 1800 -> 1633 | H1 source read |
+| Ordnance QF 6-pounder Mk II: qf6, qf6_42, qf6_43 | 1150 -> 1143 | H1 source read |
+| QF 3.7-inch AA gun (mobile mounting): vickers | 10000 -> 9317 | H1 source read |
+| Skoda 75 mm Model 15 mountain gun: skoda_75mm_gebirgskanone | 800 -> 613 | H1 source read |
+| Type 1 47 mm anti-tank gun: pak47 | 753 -> 800 | H1 source read |
+| Type 2 20 mm AA machine cannon: type2_20mm | 1500 -> 550 | H1 source read |
+| Type 2 20 mm AA machine cannon, fixed stand: type2_20mm_stand | 1500 -> 550 | H1 source read |
+| Type 4 75 mm AA gun: type4_75mm, type4_75mm_elite | 1500/7800 -> 5850 | H1 source read |
+| Type 41 75 mm mountain gun: type41_mountaingun | 800 -> 544 | H1 source read |
+| Type 89 15 cm cannon: type_89 | 4000 -> 10360 | H1 in action, one assembled gun (travel figure is two loads) |
+| Type 90 75 mm field gun: t90_75m | 1428 -> 2000 | H1 source read |
+| Type 91 10 cm howitzer: t91_105m | 1428 -> 1979 | H1 source read |
+| Type 96 15 cm howitzer: type96_150mm | 1500 -> 4920 | H1 source read |
+| AS 42 Sahariana: as423 | 6000 -> 4000 | H1 empty, tanks-encyclopedia.com ("4 tonnes in an empty AS42", battle ready 6.5 t) |
+
+Looked again, no change: Kfz 15 stays 2700 (Wikipedia "Einheits-PKW der Wehrmacht": medium car curb weight 2,700 kg;
+the open Horch version 3,080 kg); k50_tractor stays 4750 [E] (the Hanomag K 50 crawler pages would not load; 4.75 t
+fits a 50 hp crawler). The as423 propellant band row (robz_pm_as423) still reads the 4.5 t mass of 2026-12-04;
+build/loadgate/loadgate_gen.js does not run here, rerun it to move the band.
+
+Identity notes: pak47 fires the Japanese 47mm_type1, so the Type 1 47 mm figure (800 kg) is used; its crash comment
+says KPUV vz. 38. pak57 has no real Japanese 57 mm towed gun, so the QF 6-pounder's 1143 kg [E]. flak18a fires the
+88mm_flak18 (Flak 18, 7400). mk10 is a deck mount (navweaps 431 to 499 kg, top used).
 
 ## 0zzzzzzzzU. Drive model: full horsepower, empty truck weights, BS-3 tow limit off in Enhanced
 

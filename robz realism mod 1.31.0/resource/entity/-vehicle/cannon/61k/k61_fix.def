@@ -82,7 +82,7 @@
 		("car_trace" fx("tracewheel03") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("loco_big")
 	}
-	{mass 7800}
+	{mass 2100}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 37 mm AA gun M1939 (61-K) (fixed): in-action weight 2100 kg [H1], the emplaced gun (https://dic.academic.ru/dic.nsf/ruwiki/93014); was {mass 7800}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	; ---- RobZ block (build/singleonly/inplace.js), values from the donor k61 [E] ----
 	{props "robz_gun_g3"}	; crash class by the def mass 7800 kg, rules in robz_crash.inc

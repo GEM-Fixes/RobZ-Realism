@@ -157,7 +157,7 @@
 		}
 	}
 
-	{mass 1500}
+	{mass 2207}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 2 cm Flakvierling 38: travelling weight 2207 kg [H1] (https://lonesentry.com/manuals/german_aa/gaa7_german_antiaircraft_aa_guns.html); was {mass 1500}
 	{armor {setting "lafet" {thickness 7} {volumes "lafet*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": carriage lafet 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{volume "turret1" {tags "turret"} {component "turret"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage box on the turret bone (672 own vertices), now turret; was no tag, no component
 	{volume "turret2" {tags "turret"} {component "turret"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage box on the turret bone (284 own vertices), now turret; was no tag, no component

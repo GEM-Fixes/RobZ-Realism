@@ -56,7 +56,7 @@
 			("abm_howitzer")
 		}
 	}
-	{mass 4000}
+	{mass 13000}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Canon de 155 GPF mle 1917: travelling weight 13000 kg [H1] (https://en.wikipedia.org/wiki/155_mm_gun_M1918); was {mass 4000}
 	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "155gpf.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.573) sy(0.6079) ox(-51))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.35 x 5.94 m [I] from the model, box 7.66 x 7.22 m, class l4w3, centre -2.55 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))

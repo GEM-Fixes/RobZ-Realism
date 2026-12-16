@@ -61,7 +61,7 @@
 			("abm_field_gun")
 		}
 	}
-	{mass 1428}
+	{mass 414}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 37 mm Gun M3 (on carriage M4): weight 414 kg [H1], the one figure the page gives (not marked travelling or in action) (https://en.wikipedia.org/wiki/37_mm_gun_M3); was {mass 1428}
 	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "m3cannon.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2063) sy(0.2611) ox(-15.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.31 x 1.67 m [I] from the model, box 3.29 x 2.60 m, class l2w2, centre -0.79 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))

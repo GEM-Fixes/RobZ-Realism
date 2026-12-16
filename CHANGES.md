@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Towed guns at their real weight; AS 42 empty (2026-12-16, not run in the game)
+
+Owner 2026-12-16: "Do towed guns, approximate unknown weights after looking harder". 101 towed gun defs now weigh what the real gun weighed on the move, in every mode (they had
+template figures such as 1500 kg for a Pak 43 or 1428 kg for an M114). In AS64+ Enhanced the tractor now pulls the
+real load. The AS 42 Sahariana weighs empty, 4 t (was 6 t). BALANCE.md 0zzzzzzzzV, N-827 (closes N-825).
+
 ## Drive model: full horsepower, empty truck weights, BS-3 tow limit (2026-12-16, not run in the game)
 
 Owner 2026-12-16: "Horsepower should be full, but top speed stays the same restricted", "Fix the not done" and "You

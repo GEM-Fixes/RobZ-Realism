@@ -10819,6 +10819,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   off-road route cost 1/share - 1 (0.54 / 0.67 / 0.82). Game check [T]: 500 m of grass with an IS-2,
                   a T-34, a Blitz and a Kuebel against BALANCE.md 0zzzzzzzzT brief 6; AI route choice (wheels keep to
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
+            N-827 TEST 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder". 101 towed gun defs {mass} = real
+                  travelling weight (in action for emplaced defs, limbered figures and two-load guns), sources in
+                  each def; AS 42 6000 -> 4000 (empty [H1]); Kfz 15 2700 and k50_tractor 4750 kept. BALANCE
+                  0zzzzzzzzV. Game check [T] in Enhanced: an Opel Blitz with a Pak 43 (4750) against a Pak 40 (1500)
+                  0-20 km/h and on a hill; a Kuebel with a Pak 36 still moves. Open: robz_pm_as423 band reads the old
+                  mass (rerun build/loadgate/loadgate_gen.js); six crash classes across a line (BALANCE 0zzzzzzzzV).
             N-826 TEST 2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; "Fix
                   the not done"; "You can remove the heavy tow script unlinker since this effectively supplements
                   it". Power x 1 real hp on 425 entries (was x 2/3; Goliath already x 1); type97 dpower 24 [H1];
@@ -10827,9 +10833,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   hills (quicker than the 2/3 table in notes/robz-drive-model-2026-12-16.md); a light tractor with
                   the BS-3 hooks and crawls; Classic: the BS-3 still unhooks. Open: AS 42, k50_tractor, Kfz 15 masses
                   (no figure found).
-            N-825 OPEN 2026-12-16 gun {mass} (cannon/*) are template values far from the real travelling weight
+            N-825 DONE 2026-12-16 (by N-827, owner: "Do towed guns") gun {mass} (cannon/*) were template values far from the real travelling weight
                   (m114 1428 kg vs 5800, pak43 1500 vs 4400, m3cannon 1428 vs 414; plan 5 table). Owner (brief 6
-                  answer 2): NOT now. Towing feels light until they are aligned.
+                  answer 2): NOT now. Towing feels light until they are aligned. Done 2026-12-16, N-827.
             N-807 DONE 2026-12-12 owner: "build and launch a script to copy the unit icons make them the proper
                   size of unit icon small and move them into the correct location... many units are missing
                   this". Script build/smallicons/smallicons.js (preview by default, --write). The after-battle

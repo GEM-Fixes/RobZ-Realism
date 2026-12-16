@@ -113,7 +113,7 @@
 		}
 	}
 
-	{mass 1500}
+	{mass 2653}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Bofors 40 mm L/60 (US M1 on carriage M2): travelling weight 2653 kg [H1] (https://www.quartermastersection.com/american/artillery/227/40mmM1); was {mass 1500} (the def had two mass lines, 1500 and 7800; both now 2653)
 
 	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{volume "wheelleft" {tags "wheel"} {component "wheelleft"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelleft now takes its hits too
@@ -137,7 +137,7 @@
 		("car_trace" fx("tracewheel03") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("loco_big")
 	}
-	{mass 7800}
+	{mass 2653}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Bofors 40 mm L/60 (US M1 on carriage M2): travelling weight 2653 kg [H1] (https://www.quartermastersection.com/american/artillery/227/40mmM1); was {mass 7800} (the def had two mass lines, 1500 and 7800; both now 2653)
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.4214) sy(0.4532) ox(-4.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.55 x 4.18 m [I] from the model, box 5.71 x 5.31 m, class l3w3, centre -0.23 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 40 mm)
 	{tag "robz_nxt_39 robz_nxr_22"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 5.44 kg (count 112, other 0), explodes over 2 kg = count 41.18 (bucket 39), 20.59 counts per kg (bucket 22); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit

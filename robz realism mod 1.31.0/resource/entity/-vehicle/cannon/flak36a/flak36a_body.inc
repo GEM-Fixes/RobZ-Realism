@@ -151,4 +151,4 @@
 {bone "gun_rot"
 	{speed 0.0005}
 }
-{mass 7800}
+{mass 7650}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 8.8 cm Flak 36: travelling weight 7650 kg [H1] (https://www.quartermastersection.com/german/artillery/543/8.8cmFlak3637); was {mass 7800}

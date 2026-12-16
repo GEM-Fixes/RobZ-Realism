@@ -105,7 +105,7 @@
 		}
 	}
 
-	{mass 1550}
+	{mass 2400}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 3.7 cm Flak 36: travelling weight 2400 kg [H1] (https://en.wikipedia.org/wiki/3.7_cm_Flak_18/36/37); was {mass 1550}
 	{armor {setting "lafet" {thickness 7} {volumes "lafet*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": carriage lafet 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "37_mm_flak_36.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.2611) sy(0.746) ox(-62.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 7.96 x 2.31 m [I] from the model, box 9.40 x 3.29 m, class l4w3, centre -3.14 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
