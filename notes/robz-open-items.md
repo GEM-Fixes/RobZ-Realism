@@ -10808,7 +10808,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-821 NOTE 2026-12-16 the moto M-72 and other bikes do not move on swamp (grip of a bike with MaxSlope 20
                   on swamp 0.13 g < rolling 0.14 g); swamp is closed to the path search anyway. Wheeled vehicles slide
                   on 30 deg (grip 0.55 x ground). Say if bikes need more grip. (Brief 4: no answer yet; still a note.)
-            N-822 OPEN 2026-12-16 passengers (infantry on seats) add no mass to a vehicle in the drive model (about 1 t
+            N-822 DONE 2026-12-16 (owner: "Add into the formula for mass inventory and passenger weights", "Engine side": AS64 vehicle-drive-model 54b23d7, PassengerMass, each rider 70 kg + kit) passengers (infantry on seats) added no mass to a vehicle in the drive model (about 1 t
                   in a full truck); only the inventory load and towed cargo count. Owner (brief 4): not now.
             N-823 TEST 2026-12-16 brief 4 brakes: BrakeTime by the fallback rule (0.35 g tracked, 0.42 g half-track,
                   0.5 g wheeled and moto) inside (mod "as64_enhanced" ...) on 455 defs; no sourced brake figure was
