@@ -31,6 +31,13 @@ BALANCE.md 0zzzzzzzzT, open items N-817 to N-821.
   weight on 90 defs, in BOTH modes on purpose (Opel Blitz 2000 -> 5800 kg, Ho-Ri 71700 -> 40000 ...): collisions,
   pushing and crushing change in Classic too. DriveMass dropped where it now equals {mass}. A raw scripted move that
   needs a pivot now replans after braking (engine). Passengers' mass: not now (N-822).
+- Brief 6 (owner answer 1 to plan 5, off-road "YES to the proposal"): set/pather.set Drive ground rows in all 7
+  profiles: tracked 1.6 / 1.0 / 0.65 (was 2.0 / 1.0 / 0.55), half-track 1.8 / 0.9 / 0.6 (was 2.4 / 0.9 / 0.5), wheeled
+  and moto 2.5 / 0.8 / 0.55 (was 3.3 / 0.8 / 0.45 and 3.0 / 0.8 / 0.45); swamp and shallow water unchanged. The
+  Enhanced off-road route cost is now 1/share - 1 of the profile's main class (0.54 / 0.67 / 0.82; it was the share
+  itself, 0.55 / 0.5 / 0.45, which the game reads as a cost). Gun {mass}: not now (owner answer 2). Engine side (AS64
+  branch vehicle-drive-model, brief 6): no stop for an order along the heading, arcs instead of pivots up to 120 deg,
+  towed guns unbraked, air drag, jerk limits. Undo copy: backups/drive-model-brief6-2026-12-16. N-824, N-825.
 
 ## Vanilla start crash "invalid ability" fixed (2026-12-13, not run in the game)
 

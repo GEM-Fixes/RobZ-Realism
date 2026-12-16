@@ -265,6 +265,20 @@ IS-2 example: 0-10 km/h 0.55 s -> 4.6 s; 0-20 km/h 6.7 s -> 14.5 s; stop on rele
 ground top 18.5 -> 13.6 km/h; reverse 14.4 km/h (unchanged top, 5 s to 90 % instead of 1.3 s). Twelve vehicles:
 the note's table.
 
+Brief 6 (owner answer 1 to plan 5: "Off-road: YES to the proposal", firm-ground speeds; Enhanced only):
+
+| what (file) | field | old -> new | why |
+|---|---|---|---|
+| set/pather.set, 7 profiles | Drive "tracked" "ground" rolling / grip / share | 2.0 / 1.0 / 0.55 -> 1.6 / 1.0 / 0.65 | the game's one "ground" is every non-road surface, firm fields and dirt tracks included; tracks on firm soil roll 1.5-2 x road |
+| same | Drive "halftrack" "ground" | 2.4 / 0.9 / 0.5 -> 1.8 / 0.9 / 0.6 | between tracks and wheels |
+| same | Drive "wheeled" "ground" | 3.3 / 0.8 / 0.45 -> 2.5 / 0.8 / 0.55 | trucks on firm dirt 0.6-0.7 of road, rough country 0.35-0.47 |
+| same | Drive "moto" "ground" | 3.0 / 0.8 / 0.45 -> 2.5 / 0.8 / 0.55 | as wheeled |
+| same, (mod "as64_enhanced" "ground" ...) | off-road route cost | 0.55 / 0.5 / 0.45 -> 0.54 / 0.67 / 0.82 (tracked / half-track / wheeled profiles) | the game reads a cost c as the speed 1 / (1 + c): cost = 1 / share - 1 (Classic 0.75 = share 0.57) |
+
+Ground tops after (plan 5, game km/h, share x road top): IS-2 13.6 -> 16.0, Tiger E 13.9 -> 16.5, T-34-85 19.4 ->
+23.0, Opel Blitz 25.5 -> 31.2, Kuebelwagen 24.0 -> 29.3. Wheeled and half-track profiles now cost more off-road than
+before (the AI keeps to roads more), tracked about the same. Swamp and shallow water unchanged.
+
 ## 0zzzzzzzzS. OT-34, OT-34-85, M4A3 Zippo: flamethrowers work again; version 1.31.4
 
 Owner 2026-12-13: "fix ot t34s not able to use their flamethrowers. Update version is bottem left to 1.31.4".

@@ -10814,6 +10814,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   0.5 g wheeled and moto) inside (mod "as64_enhanced" ...) on 455 defs; no sourced brake figure was
                   found for any vehicle (replace a line when one turns up). Game check [T]: stop on release from the
                   top, notes/robz-drive-model-2026-12-16.md table (Pz IV H 1.6 s / 5.7 m, Blitz 2.9 s / 22.9 m).
+            N-824 TEST 2026-12-16 brief 6 (owner answer 1 to plan 5): pather.set Drive ground rows tracked
+                  1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55 in all 7 profiles; Enhanced
+                  off-road route cost 1/share - 1 (0.54 / 0.67 / 0.82). Game check [T]: 500 m of grass with an IS-2,
+                  a T-34, a Blitz and a Kuebel against BALANCE.md 0zzzzzzzzT brief 6; AI route choice (wheels keep to
+                  roads more). Undo: backups/drive-model-brief6-2026-12-16.
+            N-825 OPEN 2026-12-16 gun {mass} (cannon/*) are template values far from the real travelling weight
+                  (m114 1428 kg vs 5800, pak43 1500 vs 4400, m3cannon 1428 vs 414; plan 5 table). Owner (brief 6
+                  answer 2): NOT now. Towing feels light until they are aligned.
             N-807 DONE 2026-12-12 owner: "build and launch a script to copy the unit icons make them the proper
                   size of unit icon small and move them into the correct location... many units are missing
                   this". Script build/smallicons/smallicons.js (preview by default, --write). The after-battle
