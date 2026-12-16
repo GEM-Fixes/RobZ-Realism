@@ -18,7 +18,7 @@ branch vehicle-drive-model (not merged) gives the engine; RobZ gives the data, a
 which the game exe, AS64 Classic and a Classic copy of RobZ skip. Note: notes/robz-drive-model-2026-12-16.md.
 BALANCE.md 0zzzzzzzzT, open items N-817 to N-821.
 
-- 471 vehicle defs (434 Locomotion lines or include lines): Power (real hp x 2/3; Goliath x 1), DriveMass (real t),
+- 471 vehicle defs (433 Locomotion lines or include lines): Power (real hp x 2/3; Goliath x 1), DriveMass (real t),
   RollingResistance (tracked and half-tracks: the 2026-12-04 StopTime as rolling drag), the whole historical gearbox
   (up to 10 gears), DriveClass for half-tracks, bikes and a wheeled carrier. RearGears unchanged.
 - properties/tank_unarmed.ext, car.ext, armoredcar.ext: DriveClass in the "locomotion" macro.

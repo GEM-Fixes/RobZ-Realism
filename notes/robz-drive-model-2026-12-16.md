@@ -44,7 +44,7 @@ RearGears are read by the model too. StartTime and StopTime are not used when Po
 
 ## Files
 
-- 471 vehicle defs (loco.report.tsv), 434 Locomotion blocks or include lines: one `(mod "as64_enhanced" ...)` line
+- 471 vehicle defs (loco.report.tsv), 433 lines (423 Locomotion blocks, 2 shared includes, 8 include lines): one `(mod "as64_enhanced" ...)` line
   each, with the reason and sources in its comment. Shared Locomotion includes of different vehicles (moto.inc,
   churchill_mk_vii.inc) take the values as include parameters (dpower, dmass, drolling, dgears) from each def's
   include line. Generator: E:\arsenal-tmp\oc-accel\drive-gen.js (drive-plan.tsv lists every def and its keys).
