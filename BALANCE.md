@@ -242,7 +242,7 @@ this file's earlier sections. Not run in the game [T]. Note: notes/robz-drive-mo
 | what (file) | field | old -> new (Enhanced) | why |
 |---|---|---|---|
 | 471 vehicle defs (entity/-vehicle/...) | Power | none -> real hp x 2/3 (Goliath x 1) | force = power / speed is real at the 2/3 speeds |
-| same | DriveMass | none (entity {mass}) -> real t x 1000 | loco.report.tsv; some entity masses differ (Opel Blitz 2000 kg vs 5.8 t), they stay for collisions |
+| same | DriveMass | none (entity {mass}) -> real t x 1000 | loco.report.tsv; some entity masses differed (Opel Blitz 2000 kg vs 5.8 t): set to the real weight in brief 4 below |
 | tracked and half-track defs (331) | RollingResistance | StopTime 3 as pull and coast -> (MaxSpeed / 3.6) / StopTime(2026-12-04) / g, e.g. IS-2 0.047 | owner: "restore physical StopTime as rolling drag" |
 | 233 defs | Gears | 5 of the box -> the whole box (up to 10), shares of the real top, governed last gear above 1 | hills settle in the right gear |
 | 56 half-tracks, 7 bikes, 1 carrier | DriveClass | chassis class -> halftrack / moto / tracked | class defaults |
@@ -252,6 +252,14 @@ this file's earlier sections. Not run in the game [T]. Note: notes/robz-drive-mo
 | behaviour (engine) | key release | coast StopTime -> brake MaxSpeed / BrakeTime | owner answer 1 |
 | behaviour (engine) | driver lost | 1-4 s full speed (tracked), drives on (wheeled) -> 0.5 s roll, then brake | owner answer 4 |
 | behaviour (engine) | hold on 10 deg (IS-2, road, game km/h) | 9.6 (old pull) -> 6.6 in gear 3 of 8 | owner answer 3; real power-limited 11.1 km/h real = 7.4 game |
+
+Brief 4 (owner answers to build-report section 7, same day):
+
+| what (file) | field | old -> new | why |
+|---|---|---|---|
+| 455 vehicle defs, inside (mod "as64_enhanced" ...) | BrakeTime (Enhanced) | the def's or macro's (IS-2 2, Pz IV 1, T-34-85 4, trucks 2) -> (MaxSpeed / 3.6) / (9.81 x 0.35 tracked / 0.42 half-track / 0.5 wheeled, moto): IS-2 2, Pz IV 2.05, T-34-85 2.86, Blitz 3.21 | owner: sourced brakes, else the fallback rule; no sourced figure exists, all fallback; Classic keeps the old value |
+| 90 defs (86 files, moto.inc by dmass) | entity {mass} (BOTH modes) | e.g. Blitz 2000 -> 5800, Bedford 2000 -> 6570, Ho-Ri 71700 -> 40000, M10 42500 -> 29900, Kfz 15 630 -> 2700 | owner: yes to N-820; real weight for collisions, pushing, crushing |
+| 198 defs | DriveMass (Enhanced) | real kg -> dropped (equals {mass} now) | simpler data; the model's default is {mass} |
 
 IS-2 example: 0-10 km/h 0.55 s -> 4.6 s; 0-20 km/h 6.7 s -> 14.5 s; stop on release 3.0 s / 10.3 m -> 1.5 s / 5.3 m;
 ground top 18.5 -> 13.6 km/h; reverse 14.4 km/h (unchanged top, 5 s to 90 % instead of 1.3 s). Twelve vehicles:

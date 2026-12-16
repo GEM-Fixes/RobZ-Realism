@@ -26,6 +26,11 @@ BALANCE.md 0zzzzzzzzT, open items N-817 to N-821.
   cost per profile (Enhanced only).
 - In Enhanced: firm brake on key release, 0.5 s roll then brake when the driver or drive is lost, one gear at a time
   on hills with a hold speed set by power and grip, a pull dip per gear change, AI and orders slow for curves.
+- Brief 4 (owner answers): BrakeTime in the Enhanced list of 455 defs by the rule 0.35 g tracked, 0.42 g half-track,
+  0.5 g wheeled and moto (no sourced brake figures exist; Classic keeps its BrakeTime). Entity {mass} = the real
+  weight on 90 defs, in BOTH modes on purpose (Opel Blitz 2000 -> 5800 kg, Ho-Ri 71700 -> 40000 ...): collisions,
+  pushing and crushing change in Classic too. DriveMass dropped where it now equals {mass}. A raw scripted move that
+  needs a pivot now replans after braking (engine). Passengers' mass: not now (N-822).
 
 ## Vanilla start crash "invalid ability" fixed (2026-12-13, not run in the game)
 

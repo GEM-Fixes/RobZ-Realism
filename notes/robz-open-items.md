@@ -10790,19 +10790,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-817 TEST 2026-12-16 owner brief 3: the drive model (AS64 branch vehicle-drive-model, not merged) and
                   its RobZ data inside (mod "as64_enhanced" ...) on 471 defs, 3 macros, pather.set. Game check [T]:
                   rework.md section 8, tests D1-D24 (E:/arsenal-tmp/oc-accel), on an AS64 build of the branch in
-                  Enhanced. Note: notes/robz-drive-model-2026-12-16.md.
+                  Enhanced. Note: notes/robz-drive-model-2026-12-16.md. Brief 4: still TEST; plus the replan of a raw
+                  scripted move after a pivot brake (AS64 8d956a16e) and the new brakes (N-823).
             N-818 TEST 2026-12-16 Classic and vanilla must load RobZ with nothing new in game.log: the game exe skips
                   (mod "as64_enhanced" ...) as it skips (mod "mp" ...); a Classic copy of RobZ (without as64/) the
-                  same. Check a vanilla start and an AS64 Classic start [T].
+                  same. Check a vanilla start and an AS64 Classic start [T]. Brief 4: still TEST; note Classic now
+                  changes on purpose in one way, the entity {mass} of 90 defs (N-820).
             N-819 OPEN 2026-12-16 16 defs have no hp or mass in loco.report (ab41, gun_carrier_3_inch, np_sdkfz231,
                   universal_carrier x2, wasp, fiat626 x3, horch, isuzutx40 x6): they take the model through the
-                  macro but drive by the old pull formula (level 1). Need hp and t to get Power.
-            N-820 OPEN 2026-12-16 entity {mass} differs from the real weight on about 60 defs (Opel Blitz 2000 kg vs
-                  5.8 t, Staghound 4800 kg vs 13.9 t, Ho-Ri 71.7 t vs 40 t...). The drive model uses DriveMass (the
-                  real t); collisions and pushing still use {mass}. Owner: align {mass} too?
+                  macro but drive by the old pull formula (level 1). Need hp and t to get Power. Brief 4: still OPEN;
+                  they have no Enhanced list, so no new BrakeTime either.
+            N-820 DONE 2026-12-16 entity {mass} differed from the real weight on 90 defs (Opel Blitz 2000 kg vs
+                  5.8 t, Staghound 4800 kg vs 13.9 t, Ho-Ri 71.7 t vs 40 t...). Owner (brief 4): yes, align {mass}, both
+                  modes. Done on 90 defs (86 files, moto.inc by dmass), "was:" on each line; DriveMass dropped on 198
+                  defs where it equals {mass}. Defs within 15 % keep their {mass} and DriveMass. Game check [T]:
+                  collisions / pushing / crushing with the heavier trucks in Classic and Enhanced.
             N-821 NOTE 2026-12-16 the moto M-72 and other bikes do not move on swamp (grip of a bike with MaxSlope 20
                   on swamp 0.13 g < rolling 0.14 g); swamp is closed to the path search anyway. Wheeled vehicles slide
-                  on 30 deg (grip 0.55 x ground). Say if bikes need more grip.
+                  on 30 deg (grip 0.55 x ground). Say if bikes need more grip. (Brief 4: no answer yet; still a note.)
+            N-822 OPEN 2026-12-16 passengers (infantry on seats) add no mass to a vehicle in the drive model (about 1 t
+                  in a full truck); only the inventory load and towed cargo count. Owner (brief 4): not now.
+            N-823 TEST 2026-12-16 brief 4 brakes: BrakeTime by the fallback rule (0.35 g tracked, 0.42 g half-track,
+                  0.5 g wheeled and moto) inside (mod "as64_enhanced" ...) on 455 defs; no sourced brake figure was
+                  found for any vehicle (replace a line when one turns up). Game check [T]: stop on release from the
+                  top, notes/robz-drive-model-2026-12-16.md table (Pz IV H 1.6 s / 5.7 m, Blitz 2.9 s / 22.9 m).
             N-807 DONE 2026-12-12 owner: "build and launch a script to copy the unit icons make them the proper
                   size of unit icon small and move them into the correct location... many units are missing
                   this". Script build/smallicons/smallicons.js (preview by default, --write). The after-battle

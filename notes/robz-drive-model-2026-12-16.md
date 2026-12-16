@@ -20,17 +20,55 @@ E:\arsenal-tmp\oc-accel\build-report.md.
 - Every gear change while moving dips the pull: tracked 0.8 s, half-track 0.6 s, wheeled 0.5 s, moto 0.3 s; a change
   down 0.3 of that; none at a crawl (answer 7). Same for AI and ordered moves.
 - AI and ordered moves slow down ahead of curves (track turn rate x radius, side grip for wheels) and ahead of stop
-  points, with the slope (answer 6). A moving vehicle ordered to a point it must pivot for brakes first.
+  points, with the slope (answer 6). A moving vehicle ordered to a point it must pivot for brakes first, then plans again from where it stopped (a raw scripted move too, brief 4).
 - Terrain changes the pull: rolling resistance and grip per drive class and ground (pather.set Drive rows), and the
   off-road speed per drive class (answer 8).
 - Reverse: the RearGears values stay as they are (answer 2); reverse runs through the same model.
+
+## Brief 4 (owner answers, same day)
+
+- Brakes (answer 1): `{BrakeTime x}` inside each `(mod "as64_enhanced" ...)` list, 455 defs (423 lists, plus the
+  include parameter `dbrake` of moto.inc and churchill_mk_vii.inc). No sourced brake figure exists for any of them
+  (loco.report.tsv, gearboxes.md, the defs' comments and these notes have none), so every one uses the fallback rule:
+  0.35 g tracked, 0.42 g half-track, 0.5 g wheeled and moto, BrakeTime = (MaxSpeed / 3.6) / (9.81 x share). Each
+  line says "fallback rule" and "was: ..." (the def's own BrakeTime, or the ("locomotion") macro's: car.ext and
+  armoredcar.ext 2, tank_unarmed.ext 0.6). Classic keeps the old BrakeTime (outside the list, unchanged). The grip
+  still caps the brakes (bikes: tan(MaxSlope 20) + rolling = 0.38 g, under the 0.5 g rule).
+- Mass (answer 2, both modes on purpose): entity `{mass}` set to the real weight on 90 defs (86 files; the ones more
+  than 15 % off loco.report.tsv), e.g. Opel Blitz 2000 -> 5800, Bedford 2000 -> 6570, Ho-Ri 71700 -> 40000, M10
+  42500 -> 29900; moto.inc takes `{mass %dmass}` from each bike's include line. Collisions, pushing and crushing in
+  Classic and Enhanced now use the real weight. Defs within 15 % keep their {mass} and their DriveMass.
+  `{DriveMass}` dropped from the Enhanced list on 198 defs where it now equals {mass} (the model's default).
+- Pivot under a raw scripted move (answer 4): engine only (AS64 commit 8d956a16e): the move plans again from where
+  the vehicle braked to a stop, pivots and goes on.
+- Passengers' mass (answer 5): not now (owner); open item N-822.
+- Undo copies: E:\RobZ Realism\backups\drive-model-brief4-2026-12-16\. Generator: E:\arsenal-tmp\oc-accel\drive-gen4.js
+  (+ drive-gen4-fixwas.js for the macro "was:"), list drive-gen4-brakes.tsv.
+
+Stop on release from the top (game km/h; old BrakeTime -> new; s / m):
+
+| vehicle | BrakeTime | old stop | new stop |
+|---|---|---|---|
+| IS-2 | 2 -> 2 | 1.5 s / 5.3 m | 1.5 s / 5.3 m |
+| T-34-85 | 4 -> 2.86 | 2.8 / 14.2 | 2.2 / 11.0 |
+| Pz IV H | 1 -> 2.05 | 1.0 / 3.5 | 1.6 / 5.7 |
+| Tiger E | 2.5 -> 2.05 | 1.8 / 6.6 | 1.6 / 5.7 |
+| Panther G | 2 -> 2.48 | 1.6 / 7.0 | 1.9 / 8.3 |
+| M4A3 | 1.5 -> 2.27 | 1.2 / 4.9 | 1.7 / 6.9 |
+| SdKfz 251/1 | 1.5 -> 2.36 | 1.8 / 8.7 | 2.0 / 9.8 |
+| M3A1 half-track | 2 -> 3.24 | 1.9 / 13.1 | 2.8 / 18.8 |
+| Opel Blitz | 2 -> 3.21 | 2.6 / 21.0 | 2.9 / 22.9 |
+| Kuebelwagen | 2 -> 3.02 | 2.5 / 18.7 | 2.7 / 20.4 |
+| M-72 | 2 -> 3.21 | 3.5 / 28.4 | 3.5 / 28.4 (grip-limited both) |
+| Goliath | 0.6 -> 0.93 | 0.6 / 0.8 | 0.8 / 1.2 |
 
 ## The keys (inside `(mod "as64_enhanced" ...)` in each def's Locomotion block)
 
 | key               | unit | RobZ value                                                    | default when absent |
 |-------------------|------|---------------------------------------------------------------|---------------------|
 | Power             | hp   | real hp x 2/3 (the speed scale; force = power / speed stays real); Goliath x 1 | none: the old pull formula (level 1) |
-| DriveMass         | kg   | real t x 1000 from loco.report.tsv (the entity {mass} stays for collisions) | entity {mass} |
+| DriveMass         | kg   | real t x 1000 from loco.report.tsv where it differs from {mass} (brief 4: {mass} is the real weight where it was more than 15 % off; DriveMass dropped where equal) | entity {mass} |
+| BrakeTime (brief 4) | s  | fallback rule (MaxSpeed / 3.6) / (9.81 x 0.35 tracked / 0.42 half-track / 0.5 wheeled, moto); Classic keeps the old value | the def's BrakeTime |
 | RollingResistance | x g  | tracked and half-tracks: the 2026-12-04 physical StopTime as rolling drag, (MaxSpeed / 3.6) / StopTime / 9.81 (IS-2 0.047); wheels and bikes: class figure | tracked 0.035, half-track 0.025, wheeled 0.015, moto 0.02 |
 | Gears             | shares | the whole historical gearbox (up to 10 gears, AS64 Enhanced takes 12), shares of the real top; a governed box (last gear above the real top, e.g. Tiger 45.4 vs 38) has a last share above 1 | the Classic list |
 | DriveClass        | name | macros: "tracked" (tank_unarmed.ext), "wheeled" (car.ext, armoredcar.ext); defs: "halftrack" (56), "moto" (7), "tracked" (1, a carrier on a wheel chassis); 16 defs without hp or mass in loco.report get no keys of their own and drive by the old pull formula with the model's brakes, gears and terrain (level 1) | from the chassis |
