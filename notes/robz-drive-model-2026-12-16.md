@@ -127,6 +127,13 @@ The full table with ground and mud holds and the comparison with real figures is
 "slides": steeper than the grip of that class on that ground (the def's MaxSlope caps the grip). "stops": the power
 or grip in the lowest gear cannot hold the grade; the vehicle stands on its brakes, it does not roll back.
 
+## Full horsepower (owner, 2026-12-16, after brief 6)
+
+"Horsepower should be full, but top speed stays the same restricted": Power is now the real hp x 1 on every entry
+(BALANCE.md 0zzzzzzzzU, N-826). The table above was worked out at 2/3 power, so in the game the pick-up times are
+shorter and the slope holds higher than it shows; the top speeds and stops are unchanged. The Blitz and Bedford
+now weigh empty (3200, 3277 kg), not 5.8 and 6.57 t.
+
 ## How to test (AS64 Enhanced, RobZ applied)
 
 The steps and expected numbers per vehicle are in E:\arsenal-tmp\oc-accel\rework.md section 8 (D1-D24). Quick

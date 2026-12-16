@@ -2291,6 +2291,7 @@
 ;	}
 }
 {"tractor"
+	(mod not "as64_enhanced"	; 2026-12-16 owner: "You can remove the heavy tow script unlinker since this effectively supplements it": skipped in AS64+ Enhanced, where the drive model pulls the towed gun's weight on the tractor's own grip; kept in Classic and the game exe, which have no such physics. Was: read in every mode
 	{on accelerate on
 		{if tagged "heavy_tow"
 			;{spawn "tow_check_heavy" "link2" offset 0 0 500}
@@ -2298,6 +2299,7 @@
 			{spawn "tow_checker" "link2"}
 		}
 	}
+	)
 ;{on contact
 ;	{if effector "tow_gun_signal"
 ;		{damage_report "tow" "tow"}

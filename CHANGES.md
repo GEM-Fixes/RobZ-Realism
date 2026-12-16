@@ -11,6 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Drive model: full horsepower, empty truck weights, BS-3 tow limit (2026-12-16, not run in the game)
+
+Owner 2026-12-16: "Horsepower should be full, but top speed stays the same restricted", "Fix the not done" and "You
+can remove the heavy tow script unlinker since this effectively supplements it". In AS64+ Enhanced every vehicle's
+Power is now its real horsepower (was 2/3 of it); top speeds stay 2/3 of real, so vehicles pick up speed and climb
+better than before. The Rikuo Type 97 gets 24 hp. The Opel Blitz (9 defs) and Bedford QL (4 defs) weigh empty,
+3200 and 3277 kg, in every mode (they had near laden weights). The BS-3's unlinker for light tractors is skipped in
+Enhanced, where the drive model limits towing by weight; Classic and vanilla keep it. BALANCE.md 0zzzzzzzzU, N-826.
+
 ## Vehicle drive model, AS64 Enhanced only (2026-12-16, not run in the game)
 
 Owner brief 3: "build the realistic vehicle drive model (AS64 engine, Enhanced only) and wire RobZ to it". AS64

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzU. Drive model: full horsepower, empty truck weights, BS-3 tow limit off in Enhanced (2026-12-16)
 0zzzzzzzzT. Vehicles: the drive model, AS64 Enhanced only (2026-12-16)
 0zzzzzzzzS. OT-34, OT-34-85, M4A3 Zippo: flamethrowers work again; version 1.31.4 (2026-12-13)
 0zzzzzzzzR. Vehicles: reverse at the full real speed, forward stays 2/3 (2026-12-12)
@@ -230,6 +231,26 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzU. Drive model: full horsepower, empty truck weights, BS-3 tow limit off in Enhanced
+
+Owner 2026-12-16 (after brief 6): "Horsepower should be full, but top speed stays the same restricted"; "Fix the not
+done"; "You can remove the heavy tow script unlinker since this effectively supplements it". Open item N-826. git
+only (no undo folder). Game check [T].
+
+| what (file) | field | old -> new | why |
+|---|---|---|---|
+| 425 Power entries in 425 defs and includes (the bikes and Churchills by dpower() on the include line) | Power (Enhanced) | real hp x 2/3 -> real hp x 1 | owner: full horsepower; MaxSpeed stays 2/3, so the pull is 1.5 x real: faster pick-up, better climbing, same top speeds |
+| type97.def (Rikuo Type 97) | dpower (Enhanced) | 0 (no figure, old pull formula) -> 24 | 24 hp at 4000 rpm [H1], Wikipedia "Type 97 motorcycle" |
+| sdkfz303 (Goliath) | Power | 12.5 x 1, unchanged | already the real figure (1:1 speed) |
+| Opel Blitz 3.6: blitz3_6, _ger2, art, art_ger2, inf; blitz3_6eng, _ger2; blitz3_6f; blitz3_6m (9 defs) | {mass}, both modes | 5800 -> 3200 | 3.2 t [H], ww2db Kfz. 305 Blitz (one weight, for a 3 t payload truck); 5.8 t was near laden |
+| Bedford QL: bedford, art, inf; bedford_eng (4 defs) | {mass}, both modes | 6570 -> 3277 | 3,277 kg empty [H1], Wikipedia "Bedford QL" (loaded 6,985 kg) |
+| set/interaction_entity/cannon.inc "bs3", dummy.inc "tractor" | tow_checker unlinker | every mode -> inside (mod not "as64_enhanced" ...) | Enhanced: the drive model limits what a light tractor can pull (the gun's weight on the tractor's own grip); Classic and vanilla keep the unlinker |
+
+Not changed, no figure found that settles laden or empty: AS 42 (as423, 6 t), k50_tractor (4.75 t, type not
+confirmed), Kfz 15 (2.7 t). The numbers table in notes/robz-drive-model-2026-12-16.md is at 2/3 power. The loads a
+truck carries still count on top (inventory, towed cargo; passengers do not, N-822). Towed guns still have template
+masses (N-825), so towing in Enhanced stays lighter than real until those are aligned.
 
 ## 0zzzzzzzzT. Vehicles: the drive model, AS64 Enhanced only
 

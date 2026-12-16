@@ -10819,6 +10819,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   off-road route cost 1/share - 1 (0.54 / 0.67 / 0.82). Game check [T]: 500 m of grass with an IS-2,
                   a T-34, a Blitz and a Kuebel against BALANCE.md 0zzzzzzzzT brief 6; AI route choice (wheels keep to
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
+            N-826 TEST 2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; "Fix
+                  the not done"; "You can remove the heavy tow script unlinker since this effectively supplements
+                  it". Power x 1 real hp on 425 entries (was x 2/3; Goliath already x 1); type97 dpower 24 [H1];
+                  Blitz {mass} 3200 [H], Bedford 3277 [H1] (empty, both modes); BS-3 tow unlinker inside (mod not
+                  "as64_enhanced"). BALANCE 0zzzzzzzzU. Game check [T] in Enhanced: Blitz and M-72 0-20 km/h and
+                  hills (quicker than the 2/3 table in notes/robz-drive-model-2026-12-16.md); a light tractor with
+                  the BS-3 hooks and crawls; Classic: the BS-3 still unhooks. Open: AS 42, k50_tractor, Kfz 15 masses
+                  (no figure found).
             N-825 OPEN 2026-12-16 gun {mass} (cannon/*) are template values far from the real travelling weight
                   (m114 1428 kg vs 5800, pak43 1500 vs 4400, m3cannon 1428 vs 414; plan 5 table). Owner (brief 6
                   answer 2): NOT now. Towing feels light until they are aligned.
