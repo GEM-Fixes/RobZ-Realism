@@ -66,7 +66,7 @@
 		{Terrain
 			"road"			1.5
 			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.65)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.65), the AI keeps to roads more; was "ground" 0.75
+			(mod "as64_enhanced" "ground"		0.55)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.55), the AI keeps to roads more; was "ground" 0.75
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -75,10 +75,10 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows
-			{Drive "tracked" "ground" 2.0 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 2.4 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 3.3 0.8 0.5 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 3.0 0.8 0.5 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 2.0 1.0 0.55 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.4 0.9 0.5 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.3 0.8 0.45 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.0 0.8 0.45 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  0  0  1  2 ;//  0...6..12..18..24..29
@@ -93,7 +93,7 @@
 		{Terrain
 			"road"			1.5
 			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.65)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.65), the AI keeps to roads more; was "ground" 0.75
+			(mod "as64_enhanced" "ground"		0.55)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.55), the AI keeps to roads more; was "ground" 0.75
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -102,10 +102,10 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows
-			{Drive "tracked" "ground" 2.0 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 2.4 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 3.3 0.8 0.5 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 3.0 0.8 0.5 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 2.0 1.0 0.55 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.4 0.9 0.5 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.3 0.8 0.45 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.0 0.8 0.45 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  0  0  1  2 ;//  0...6..12..18..24..29
@@ -121,7 +121,7 @@
 		{Terrain
 			"road"			1.5
 			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.65)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.65), the AI keeps to roads more; was "ground" 0.75
+			(mod "as64_enhanced" "ground"		0.55)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.55), the AI keeps to roads more; was "ground" 0.75
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -130,10 +130,10 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows
-			{Drive "tracked" "ground" 2.0 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 2.4 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 3.3 0.8 0.5 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 3.0 0.8 0.5 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 2.0 1.0 0.55 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.4 0.9 0.5 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.3 0.8 0.45 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.0 0.8 0.45 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  0  1  2  3 ;  0...6..12..18..24..29
@@ -148,7 +148,7 @@
 		{Terrain
 			"road"			1.5
 			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.55)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.55), the AI keeps to roads more; was "ground" 0.75
+			(mod "as64_enhanced" "ground"		0.5)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.5), the AI keeps to roads more; was "ground" 0.75
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -157,10 +157,10 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows
-			{Drive "tracked" "ground" 2.0 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 2.4 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 3.3 0.8 0.5 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 3.0 0.8 0.5 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 2.0 1.0 0.55 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.4 0.9 0.5 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.3 0.8 0.45 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.0 0.8 0.45 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  0  1  2  3 ;//  0...6..12..18..24..29
@@ -175,7 +175,7 @@
 		{Terrain
 			"road"			1.5
 			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.5)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.5), the AI keeps to roads more; was "ground" 0.75
+			(mod "as64_enhanced" "ground"		0.45)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.45), the AI keeps to roads more; was "ground" 0.75
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -184,10 +184,10 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows
-			{Drive "tracked" "ground" 2.0 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 2.4 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 3.3 0.8 0.5 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 3.0 0.8 0.5 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 2.0 1.0 0.55 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.4 0.9 0.5 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.3 0.8 0.45 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.0 0.8 0.45 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  1  1  2  3 ;//  0...6..12..18..24..29
@@ -202,7 +202,7 @@
 		{Terrain
 			"road"			1.5
 			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.5)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.5), the AI keeps to roads more; was "ground" 0.75
+			(mod "as64_enhanced" "ground"		0.45)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.45), the AI keeps to roads more; was "ground" 0.75
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -211,10 +211,10 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows
-			{Drive "tracked" "ground" 2.0 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 2.4 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 3.3 0.8 0.5 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 3.0 0.8 0.5 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 2.0 1.0 0.55 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.4 0.9 0.5 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.3 0.8 0.45 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.0 0.8 0.45 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  1  1  2  3 ;//  0...6..12..18..24..29
@@ -229,7 +229,7 @@
 		{Terrain
 			"road"			1.5
 			(mod not "as64_enhanced" "ground"		0.75)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): Classic keeps the old route cost
-			(mod "as64_enhanced" "ground"		0.5)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.5), the AI keeps to roads more; was "ground" 0.75
+			(mod "as64_enhanced" "ground"		0.45)	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (speed share 0.45), the AI keeps to roads more; was "ground" 0.75
 			;"snow"			0.6	; 2026-12-05 owner: "Remove the snow path". Was active; no ground type snow exists, so the line set the undef cost. Commented as in base (0.6)
 			"no_pass"		0.0000001
 			"swamp"		    0.0000001
@@ -238,10 +238,10 @@
 			"deep_water"	0.0000001
 		}
 		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows
-			{Drive "tracked" "ground" 2.0 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 2.4 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 3.3 0.8 0.5 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 3.0 0.8 0.5 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 2.0 1.0 0.55 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.4 0.9 0.5 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.3 0.8 0.45 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.0 0.8 0.45 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  1  1  2  3 ;//  0...6..12..18..24..29
