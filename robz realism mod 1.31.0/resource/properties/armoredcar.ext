@@ -164,6 +164,7 @@ actor
 	{SteerOn    20}         ; скорость поворота колес, градусов в секунду
 	{SteerOff   40}         ; скорость возврата колес в исх. состояние, градусов в секунду
 	{SplineRadius 3}        ; ограничение радиуса поворота на сплайнах, метров
+	(mod "as64_enhanced" {DriveClass "wheeled"})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): the drive class of every vehicle that takes this macro, for the class defaults of the model (efficiency, rolling, grip, shift time, steering drag); half-tracks, carriers and bikes set their own in their def; with it the vehicle drives by the model in Enhanced; was: no drive model keys
 )
 
 ; armor_btr: {armor {setting}}
