@@ -73,12 +73,12 @@
 			"water"			0.0000001
 			"deep_water"	0.0000001
 		}
-		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged; 2026-12-16 owner (overloaded tows: "Offroad and slope resistance don't feel like they matter enough ... Is it realistic?"): rolling resistance raised toward what tracks and tyres measure on fields and in swamp, as far as each class still keeps its off-road speed share alone: ground tracked 1.9, half-track 2.2, wheeled and moto 3.2, swamp half-track 6, wheeled and moto 10, was 1.6 / 1.8 / 2.5 / 2.5 and 5 / 7 / 7
 			{DriveTerrain "ground" 0.65}	; 2026-12-16 fix (edge case review): the value is the speed share, as in a Terrain row (AS64+ takes the route cost 1/share - 1 itself, so 0.54 / 0.67 / 0.82 gave tracked the dearest off-road route and wheeled the cheapest), was 0.54; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.54) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (tracked, speed share 0.65; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.55 (brief 3, the share itself), before that 0.75
-			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 2.5 0.8 0.55 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 1.9 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.2 0.9 0.6 "swamp" 6 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.2 0.8 0.55 "swamp" 10 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.2 0.8 0.55 "swamp" 10 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  0  0  1  2 ;//  0...6..12..18..24..29
@@ -100,12 +100,12 @@
 			"water"			0.0000001
 			"deep_water"	0.0000001
 		}
-		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged; 2026-12-16 owner (overloaded tows: "Offroad and slope resistance don't feel like they matter enough ... Is it realistic?"): rolling resistance raised toward what tracks and tyres measure on fields and in swamp, as far as each class still keeps its off-road speed share alone: ground tracked 1.9, half-track 2.2, wheeled and moto 3.2, swamp half-track 6, wheeled and moto 10, was 1.6 / 1.8 / 2.5 / 2.5 and 5 / 7 / 7
 			{DriveTerrain "ground" 0.65}	; 2026-12-16 fix (edge case review): the value is the speed share, as in a Terrain row (AS64+ takes the route cost 1/share - 1 itself, so 0.54 / 0.67 / 0.82 gave tracked the dearest off-road route and wheeled the cheapest), was 0.54; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.54) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (tracked, speed share 0.65; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.55 (brief 3, the share itself), before that 0.75
-			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 2.5 0.8 0.55 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 1.9 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.2 0.9 0.6 "swamp" 6 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.2 0.8 0.55 "swamp" 10 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.2 0.8 0.55 "swamp" 10 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  0  0  1  2 ;//  0...6..12..18..24..29
@@ -128,12 +128,12 @@
 			"water"			0.0000001
 			"deep_water"	0.0000001
 		}
-		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged; 2026-12-16 owner (overloaded tows: "Offroad and slope resistance don't feel like they matter enough ... Is it realistic?"): rolling resistance raised toward what tracks and tyres measure on fields and in swamp, as far as each class still keeps its off-road speed share alone: ground tracked 1.9, half-track 2.2, wheeled and moto 3.2, swamp half-track 6, wheeled and moto 10, was 1.6 / 1.8 / 2.5 / 2.5 and 5 / 7 / 7
 			{DriveTerrain "ground" 0.65}	; 2026-12-16 fix (edge case review): the value is the speed share, as in a Terrain row (AS64+ takes the route cost 1/share - 1 itself, so 0.54 / 0.67 / 0.82 gave tracked the dearest off-road route and wheeled the cheapest), was 0.54; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.54) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (tracked, speed share 0.65; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.55 (brief 3, the share itself), before that 0.75
-			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 2.5 0.8 0.55 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 1.9 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.2 0.9 0.6 "swamp" 6 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.2 0.8 0.55 "swamp" 10 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.2 0.8 0.55 "swamp" 10 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  0  1  2  3 ;  0...6..12..18..24..29
@@ -155,12 +155,12 @@
 			"water"			0.0000001
 			"deep_water"	0.0000001
 		}
-		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged; 2026-12-16 owner (overloaded tows: "Offroad and slope resistance don't feel like they matter enough ... Is it realistic?"): rolling resistance raised toward what tracks and tyres measure on fields and in swamp, as far as each class still keeps its off-road speed share alone: ground tracked 1.9, half-track 2.2, wheeled and moto 3.2, swamp half-track 6, wheeled and moto 10, was 1.6 / 1.8 / 2.5 / 2.5 and 5 / 7 / 7
 			{DriveTerrain "ground" 0.6}	; 2026-12-16 fix (edge case review): the value is the speed share, as in a Terrain row (AS64+ takes the route cost 1/share - 1 itself, so 0.54 / 0.67 / 0.82 gave tracked the dearest off-road route and wheeled the cheapest), was 0.67; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.67) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (halftrack, speed share 0.6; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.5 (brief 3, the share itself), before that 0.75
-			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 2.5 0.8 0.55 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 1.9 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.2 0.9 0.6 "swamp" 6 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.2 0.8 0.55 "swamp" 10 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.2 0.8 0.55 "swamp" 10 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  0  1  2  3 ;//  0...6..12..18..24..29
@@ -182,12 +182,12 @@
 			"water"			0.0000001
 			"deep_water"	0.0000001
 		}
-		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged; 2026-12-16 owner (overloaded tows: "Offroad and slope resistance don't feel like they matter enough ... Is it realistic?"): rolling resistance raised toward what tracks and tyres measure on fields and in swamp, as far as each class still keeps its off-road speed share alone: ground tracked 1.9, half-track 2.2, wheeled and moto 3.2, swamp half-track 6, wheeled and moto 10, was 1.6 / 1.8 / 2.5 / 2.5 and 5 / 7 / 7
 			{DriveTerrain "ground" 0.55}	; 2026-12-16 fix (edge case review): the value is the speed share, as in a Terrain row (AS64+ takes the route cost 1/share - 1 itself, so 0.54 / 0.67 / 0.82 gave tracked the dearest off-road route and wheeled the cheapest), was 0.82; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.82) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (wheeled, speed share 0.55; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.45 (brief 3, the share itself), before that 0.75
-			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 2.5 0.8 0.55 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 1.9 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.2 0.9 0.6 "swamp" 6 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.2 0.8 0.55 "swamp" 10 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.2 0.8 0.55 "swamp" 10 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  1  1  2  3 ;//  0...6..12..18..24..29
@@ -209,12 +209,12 @@
 			"water"			0.0000001
 			"deep_water"	0.0000001
 		}
-		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged; 2026-12-16 owner (overloaded tows: "Offroad and slope resistance don't feel like they matter enough ... Is it realistic?"): rolling resistance raised toward what tracks and tyres measure on fields and in swamp, as far as each class still keeps its off-road speed share alone: ground tracked 1.9, half-track 2.2, wheeled and moto 3.2, swamp half-track 6, wheeled and moto 10, was 1.6 / 1.8 / 2.5 / 2.5 and 5 / 7 / 7
 			{DriveTerrain "ground" 0.55}	; 2026-12-16 fix (edge case review): the value is the speed share, as in a Terrain row (AS64+ takes the route cost 1/share - 1 itself, so 0.54 / 0.67 / 0.82 gave tracked the dearest off-road route and wheeled the cheapest), was 0.82; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.82) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (wheeled, speed share 0.55; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.45 (brief 3, the share itself), before that 0.75
-			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 2.5 0.8 0.55 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 1.9 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.2 0.9 0.6 "swamp" 6 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.2 0.8 0.55 "swamp" 10 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.2 0.8 0.55 "swamp" 10 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  1  1  2  3 ;//  0...6..12..18..24..29
@@ -236,12 +236,12 @@
 			"water"			0.0000001
 			"deep_water"	0.0000001
 		}
-		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged
+		(mod "as64_enhanced"	; 2026-12-16 drive model (owner brief 3: "Pather terrain profiles per drive class (tracked, half-track, wheeled, moto): yes, now, accepting AI route changes"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): per drive class and ground, rolling resistance factor, grip factor and the share of MaxSpeed kept (road: 1 1 and the Terrain row); was: no Drive rows; brief 6 (owner answer 1): ground rows tracked 1.6/1.0/0.65, half-track 1.8/0.9/0.6, wheeled and moto 2.5/0.8/0.55, was: 2.0/1.0/0.55, 2.4/0.9/0.5, 3.3/0.8/0.45, 3.0/0.8/0.45; swamp and shallow water unchanged; 2026-12-16 owner (overloaded tows: "Offroad and slope resistance don't feel like they matter enough ... Is it realistic?"): rolling resistance raised toward what tracks and tyres measure on fields and in swamp, as far as each class still keeps its off-road speed share alone: ground tracked 1.9, half-track 2.2, wheeled and moto 3.2, swamp half-track 6, wheeled and moto 10, was 1.6 / 1.8 / 2.5 / 2.5 and 5 / 7 / 7
 			{DriveTerrain "ground" 0.55}	; 2026-12-16 fix (edge case review): the value is the speed share, as in a Terrain row (AS64+ takes the route cost 1/share - 1 itself, so 0.54 / 0.67 / 0.82 gave tracked the dearest off-road route and wheeled the cheapest), was 0.82; 2026-12-16 owner (lobby switch, as above): the route cost while the drive model drives, was the (mod "as64_enhanced" "ground" 0.82) Terrain row; 2026-12-16 drive model brief 6 (owner: "Off-road: YES to the proposal ... the Enhanced route costs to 1/share - 1"; AS64+ Enhanced only, vanilla, Classic and the game skip this list): off-road route cost of the profile's main drive class (wheeled, speed share 0.55; the game turns a cost c into the speed 1 / (1 + c)); was "ground" 0.45 (brief 3, the share itself), before that 0.75
-			{Drive "tracked" "ground" 1.6 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
-			{Drive "halftrack" "ground" 1.8 0.9 0.6 "swamp" 5 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
-			{Drive "wheeled" "ground" 2.5 0.8 0.55 "swamp" 7 0.4 0.2 "shallow_water" 4 0.6 0.3}
-			{Drive "moto" "ground" 2.5 0.8 0.55 "swamp" 7 0.35 0.15 "shallow_water" 4 0.5 0.25}
+			{Drive "tracked" "ground" 1.9 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.2 0.9 0.6 "swamp" 6 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.2 0.8 0.55 "swamp" 10 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.2 0.8 0.55 "swamp" 10 0.35 0.15 "shallow_water" 4 0.5 0.25}
 		)
 		{Height
 			0  1  1  2  3 ;//  0...6..12..18..24..29

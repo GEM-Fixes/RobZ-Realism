@@ -398,6 +398,8 @@ Brief 6 (owner answer 1 to plan 5: "Off-road: YES to the proposal", firm-ground 
 | same | Drive "halftrack" "ground" | 2.4 / 0.9 / 0.5 -> 1.8 / 0.9 / 0.6 | between tracks and wheels |
 | same | Drive "wheeled" "ground" | 3.3 / 0.8 / 0.45 -> 2.5 / 0.8 / 0.55 | trucks on firm dirt 0.6-0.7 of road, rough country 0.35-0.47 |
 | same | Drive "moto" "ground" | 3.0 / 0.8 / 0.45 -> 2.5 / 0.8 / 0.55 | as wheeled |
+| same (2026-12-16, overloaded tows) | Drive "ground" rolling, tracked / half-track / wheeled / moto | 1.6 / 1.8 / 2.5 / 2.5 -> 1.9 / 2.2 / 3.2 / 3.2 | tyres on fields roll 0.05-0.08, tracks 0.05-0.08: raised as far as each class alone still holds its off-road share |
+| same (2026-12-16, overloaded tows) | Drive "swamp" rolling, half-track / wheeled / moto | 5 / 7 / 7 -> 6 / 10 / 10 | tyres in soft soil 0.15-0.3; tracked stays 4 (0.14) |
 | same, {DriveTerrain "ground" x} (was (mod "as64_enhanced" "ground" ...)) | off-road route share | 0.55 / 0.5 / 0.45 -> 0.65 / 0.6 / 0.55 (tracked / half-track / wheeled profiles; first written as the costs 0.54 / 0.67 / 0.82, fixed 2026-12-16 in the edge case review) | the value is a speed share, as in a Terrain row: AS64+ takes the route cost 1 / share - 1 itself (Classic 0.75 = cost 0.33), so the costs written as values gave wheeled the cheapest off-road route |
 
 Ground tops after (plan 5, game km/h, share x road top): IS-2 13.6 -> 16.0, Tiger E 13.9 -> 16.5, T-34-85 19.4 ->

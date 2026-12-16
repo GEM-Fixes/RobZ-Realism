@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Off-road rolling resistance raised for loaded vehicles (2026-12-16, not run in the game)
+
+Owner 2026-12-16: "Offroad and slope resistance don't feel like they matter enough for overloaded towing, especially
+once moving. Is it realistic?" The Enhanced Drive rows in set/pather.set (all 7 profiles) gave wheeled vehicles and
+half-tracks about half the rolling resistance that tyres measure on fields and in swamp. Raised as far as each class
+still holds its off-road speed share when alone, so unloaded tops stay as brief 6 set them: ground tracked 1.6 -> 1.9,
+half-track 1.8 -> 2.2, wheeled and moto 2.5 -> 3.2; swamp half-track 5 -> 6, wheeled and moto 7 -> 10 (tracked swamp
+stays 4). Grip and speed shares unchanged. Effect (unit test vehicles): Kuebelwagen + 3.65 t gun on a field 28 -> 23
+km/h; Opel Blitz + 3.65 t gun in swamp 11 km/h -> stuck. AS64 branch vehicle-drive-model: the tow no longer adds
+drivetrain inertia, and a loaded driver changes up at any gain.
+
 ## Borrowed gearboxes geared to the vehicle's top speed (2026-12-16, not run in the game)
 
 Owner 2026-12-16: "Fix all of these" (edge case review finding 6; checked against real ratios). Nine Enhanced
