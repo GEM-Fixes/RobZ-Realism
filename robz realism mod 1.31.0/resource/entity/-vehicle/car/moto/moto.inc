@@ -66,6 +66,7 @@
 		{SteerOff	40}         ; скорость возврата колес в исх. состояние, градусов в секунду
 		{SplineRadius 2}		; ограничение радиуса поворота на сплайнах, метров
 		{MaxSlope	%maxslope}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): per bike from the include line of each def (hd, r12, r12_34, m72, type97; see the line there); was the engine default 30 deg
+		(mod "as64_enhanced" {Power %dpower} {DriveMass %dmass} {RollingResistance %drolling} {Gears %dgears} {DriveClass "moto"})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power, DriveMass, RollingResistance and Gears per vehicle from the include line of each def (dpower, dmass, drolling, dgears); was: no drive model keys
 	}
 	{FuelBag
 		{volume 50 }	; liters

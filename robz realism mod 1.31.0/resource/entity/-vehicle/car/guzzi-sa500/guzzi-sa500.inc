@@ -76,6 +76,7 @@
 		{SteerOff	40}         ; ᪮                       .    ﭨ ,  ࠤ ᮢ   ᥪ㭤
 		{SplineRadius 2}		;   ࠭ 祭   ࠤ              ᯫ     ,    ஢
 		{MaxSlope 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [E], wheeled class figure, drive not known, no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+		(mod "as64_enhanced" {DriveClass "moto"})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): no hp in loco.report: level 1 (StartTime pull); DriveClass moto; was: no drive model keys
 	}
 	{FuelBag
 		{volume 50 }	; liters
