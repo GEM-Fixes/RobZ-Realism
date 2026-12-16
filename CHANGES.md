@@ -11,6 +11,13 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## SOMUA half-track drives as a half-track (2026-12-16, not run in the game)
+
+Owner 2026-12-16: "Fix all of these" (edge case review finding 5). The ZgKw S 303(f) (SOMUA MCG) took the
+"wheeled" drive class from properties/car.ext, so in Enhanced it braked, gripped and slowed off-road like a truck.
+It now has {DriveClass "halftrack"} and the half-track brake fallback, {DriveBrakeTime 1.39} (0.42 g; was 1.17 at
+0.5 g). Its gearbox stays (the real vehicle had a truck gearbox). Classic is unchanged.
+
 ## Drive model off-road route preference the right way round (2026-12-16, not run in the game)
 
 Found in the edge case review: the {DriveTerrain "ground" x} rows held the route costs 0.54 / 0.67 / 0.82, but
