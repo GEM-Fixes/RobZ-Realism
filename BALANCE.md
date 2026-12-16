@@ -398,7 +398,7 @@ Brief 6 (owner answer 1 to plan 5: "Off-road: YES to the proposal", firm-ground 
 | same | Drive "halftrack" "ground" | 2.4 / 0.9 / 0.5 -> 1.8 / 0.9 / 0.6 | between tracks and wheels |
 | same | Drive "wheeled" "ground" | 3.3 / 0.8 / 0.45 -> 2.5 / 0.8 / 0.55 | trucks on firm dirt 0.6-0.7 of road, rough country 0.35-0.47 |
 | same | Drive "moto" "ground" | 3.0 / 0.8 / 0.45 -> 2.5 / 0.8 / 0.55 | as wheeled |
-| same, (mod "as64_enhanced" "ground" ...) | off-road route cost | 0.55 / 0.5 / 0.45 -> 0.54 / 0.67 / 0.82 (tracked / half-track / wheeled profiles) | the game reads a cost c as the speed 1 / (1 + c): cost = 1 / share - 1 (Classic 0.75 = share 0.57) |
+| same, {DriveTerrain "ground" x} (was (mod "as64_enhanced" "ground" ...)) | off-road route share | 0.55 / 0.5 / 0.45 -> 0.65 / 0.6 / 0.55 (tracked / half-track / wheeled profiles; first written as the costs 0.54 / 0.67 / 0.82, fixed 2026-12-16 in the edge case review) | the value is a speed share, as in a Terrain row: AS64+ takes the route cost 1 / share - 1 itself (Classic 0.75 = cost 0.33), so the costs written as values gave wheeled the cheapest off-road route |
 
 Ground tops after (plan 5, game km/h, share x road top): IS-2 13.6 -> 16.0, Tiger E 13.9 -> 16.5, T-34-85 19.4 ->
 23.0, Opel Blitz 25.5 -> 31.2, Kuebelwagen 24.0 -> 29.3. Wheeled and half-track profiles now cost more off-road than

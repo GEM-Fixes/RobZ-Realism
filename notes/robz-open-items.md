@@ -10819,6 +10819,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   off-road route cost 1/share - 1 (0.54 / 0.67 / 0.82). Game check [T]: 500 m of grass with an IS-2,
                   a T-34, a Blitz and a Kuebel against BALANCE.md 0zzzzzzzzT brief 6; AI route choice (wheels keep to
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
+                  Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
+                  1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
             N-827 TEST 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder". 101 towed gun defs {mass} = real
                   travelling weight (in action for emplaced defs, limbered figures and two-load guns), sources in
                   each def; AS 42 6000 -> 4000 (empty [H1]); Kfz 15 2700 and k50_tractor 4750 kept. BALANCE

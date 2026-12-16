@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Drive model off-road route preference the right way round (2026-12-16, not run in the game)
+
+Found in the edge case review: the {DriveTerrain "ground" x} rows held the route costs 0.54 / 0.67 / 0.82, but
+AS64+ reads the value as a speed share and works out the cost 1/share - 1 itself, as for a Terrain row. In Enhanced
+with the drive model on, tanks treated open ground as the slowest and trucks as the fastest, so wheeled vehicles
+left roads more than tanks. The rows now hold the shares 0.65 (tracked profiles) / 0.6 (half-track) / 0.55
+(wheeled), the costs the owner approved in brief 6. N-824.
+
 ## Drive model keys behind the lobby switch (2026-12-16, not run in the game)
 
 Owner 2026-12-16: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like
