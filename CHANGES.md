@@ -30,6 +30,14 @@ do not have rials or tubes like the stuka should never suffer this since each am
   (btr and car), the 28/32 cm Nebelwerfer 41 and the sWG 41: their Wurfkoerper fire from their own packing crates.
   These no longer break or cook off from this file.
 - New alerts robz_rl_round_unknown and robz_rl_mend_failed; robz_rl_no_component can now show.
+- Review fixes (same day): the mend now undoes only the engine's own armour break of the launcher part (marked in
+  {on break_armor}, tag rl_eng, with the engine's "pierce" or "blast" sender); breaks by other rules (AT rifle, near
+  burst, near miss, red-to-black, crash rows) stand again and their messages are true. {on break} and {on repair} of
+  both blocks are overload: a mend runs no lower handler (robz_elev_jam, gun_brake untouched), every other break and
+  repair runs them as before. A near-miss mend (nm_mend) no longer clears the tally. The crate launchers
+  (robz_rl_cased) get the same mend, so a tube hit never breaks them. AT rifle HE rounds (ptr20) count 8 points
+  (were 2 with an alert). Header: the btr 251/1 Wurfrahmen has place gun only. A muzzle_maximum gun firing within
+  4 m adds blast points: documented, no clean test.
 
 ## Obstacle and wreck contact changes withdrawn (2026-12-17)
 

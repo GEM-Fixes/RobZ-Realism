@@ -1488,3 +1488,8 @@ tag [V eIA_If.cpp:836-860]; it now tests {if work "gun" 1}. Cost: one class ladd
 direct hit on a tube, one or two min_energy tests per blast layer, up to 24 tag tests per point added (at most 12
 points per hit); {on break} costs one tag test. Runtime tags: rl_d1..rl_d23, rl_brk, rl_own, rl_mend, rl_shot (3 s
 after each shot, one delay restarted per shot), rl_go; rl_hi used again.
+
+Review fix (same day): no new alert. robz_rl_mend_failed now follows only a mend of the engine's own armour break
+(tag rl_eng, set in {on break_armor}, taken off in {on break} and by a 0.1 s delay), not other rules' breaks.
+robz_rl_round_unknown no longer prints for the ptr_fg rounds ("fg ptr20"): row ptr20, 8 points. Cost: {on
+break_armor} two tag tests and a part test per armour break on a launcher def; {on break} one tag test as before.

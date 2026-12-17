@@ -253,6 +253,7 @@ Tally per launcher [E]: 24 points break it. No chance. Cleared on repair, on the
 | 20-47 mm shell (shell_minimum, size_minimum, cumulative_tiny) | 12                | break      |
 | other shell (no class word)                                   | 12                | break      |
 | AT rifle (ptr), 20mm                                          | 8                 | break      |
+| AT rifle HE (ptr20, the ptr_fg rounds; review fix 2026-12-17) | 8                 | 2 (unknown row, with an alert); before the tally: break |
 | heavy MG (hmgun, bullet15)                                    | 6                 | break      |
 | rifle / MG AP or incendiary                                   | 3                 | break      |
 | rifle / MG ball, carbine, kurz, unknown bullet                | 2                 | break      |
@@ -268,6 +269,12 @@ Tally per launcher [E]: 24 points break it. No chance. Cleared on repair, on the
 So 12 rifle ball hits, 4 heavy MG hits, 3 AT rifle hits or 2 small cannon shells break a launcher. Its own rockets
 leaving the rails count nothing; while it fires (until 3 s after the last shot) a blast with no source is not
 counted. The engine's own part break of a pierced thin tube is mended at once so the tally decides.
+Review fix (2026-12-17): only that engine armour break is mended now; breaks of the launcher part by other rules
+(cannon.inc AT rifle, near burst, near miss and red-to-black rows, tank/general_scripts_defines.inc, robz_crash.inc)
+stand again, as before this topic. A mend no longer runs the lower break and repair handlers, and a near-miss mend
+keeps the tally. The crate launchers below get the same mend: an engine armour break of their rack is undone, so a
+tube hit never breaks them (other rules' gun breaks still do). A muzzle_maximum gun firing within 4 m of a launcher
+adds blast points (no script test can tell its blast apart; documented, not changed).
 
 | other value                          | now                                  | was                             |
 |--------------------------------------|--------------------------------------|---------------------------------|

@@ -10839,6 +10839,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and the cannon.inc AT rifle / class 1 gun rows. (d) Calliope: an armour break of the rack no longer
                   breaks it by itself (robz_rl2_armor body commented out). (e) a blast with no source counts unless
                   the launcher fired in the last 3 s.
+                  Review fix 2026-12-17: (c) withdrawn: the mend now undoes only the engine's own armour break (rl_eng
+                  set in {on break_armor} after every lower handler, the engine's "pierce" or "blast" sender, no
+                  rl_own) [V eBullet.cpp:1002-1008, edamageblastwave.cpp:358-363, eGameEntityArmor.cpp:488-501]; other
+                  rules' breaks of the launcher part stand. {on break} and {on repair} are overload: a mend runs no
+                  lower handler. nm_mend keeps the tally. (b) the crate launchers get the same mend (an engine
+                  armour break of the rack is undone; cannon.inc and tank.inc gun rows still break their part gun, as
+                  on any gun: say if those should be cut too). ptr20 rounds count 8. (f) a muzzle_maximum gun firing
+                  within 4 m adds blast points: no script test can tell its blastwave apart, left as is.
             N-837 LEFT 2026-12-17 owner: "leave the shrapnel canister sub mod alone" (found by the second data review pass) the sub-mod "robz shrapnel canister" holds 49
                   whole copies of main-mod files (48 defs + resupply_generic.inc) that are stale against the main mod
                   (gen_copies.js would rewrite all 49: components, breech boxes, masses, crash tags; t90_75m and the

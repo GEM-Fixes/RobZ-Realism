@@ -193,6 +193,22 @@ Engine break [V]: a round that pierces a 2-5 mm tube (or a blast over its durabi
 (eBullet.cpp:1002-1009, edamageblastwave.cpp:357-363). {on break} mends that at once (component repair), so only the
 tally breaks it. Side effect: a break of the launcher part from another rule (robz_frag.inc fittings roll,
 cannon.inc AT rifle and class 1 rows on gun parts) is mended too and counted only by the tally [I].
+Review fix (2026-12-17), replaces the side effect above: only the engine's own armour break is mended. The engine
+calls {on break_armor} (part still working; break_armor_again if not) right before its SetDamage of the part, in the
+same call [V eBullet.cpp:1002-1008, edamageblastwave.cpp:358-363, eGameEntityArmor.cpp:488-501]. {on break_armor}
+of both blocks (inherit, after every lower handler) tags rl_eng when the hit volume is on the launcher part and the
+part still works, for robz_rl_on and robz_rl_cased; {on break} mends only with rl_eng, the engine's sender ("pierce"
+or "blast", copied into the break command [V eActorComponent.cpp:171-175]) and no rl_own, and always takes rl_eng
+off; a delay takes it off 0.1 s later when no break follows (a round stopped by bullet_detonate [V
+eBullet.cpp:1003]). Breaks from cannon.inc (AT rifle, near burst, near miss, red-to-black), tank/
+general_scripts_defines.inc (bm_8_24, sdkfz4) and robz_crash.inc stand, with their messages. {on break} and
+{on repair} are overload: the mend runs no lower handler (tank.inc robz_elev_jam, vehicle.inc gun_brake and
+update_gun), every other break and repair runs them first ({inherited}) [V eInteractionEntityInfo.cpp:181-193,
+eInteractionInfo.cpp:91-108]. A near-miss mend (nm_mend, robz_nearmiss_cap.inc) keeps the tally. Crate launchers
+(robz_rl_cased) get the same mend: an engine armour break of their rack is undone; other rules' breaks of their part
+gun stay, as on any gun. ptr20 rounds (the ptr_fg rounds, "fg ptr20") count 8 like ptr. Known gap: a muzzle_maximum
+gun of another unit firing within 4 m adds blast points (sourceless blastwave, no instigator on the blast command:
+no script test) [V eIA_GameEntity.cpp:335-346].
 
 Message: component/launcher_broken, "Launcher damaged" (localization/dlg_ingame/mod/component.inc; the mod has one
 language). It is shown after the engine's own part line and overwrites it (same entity and part within 1 s [V]).
@@ -228,3 +244,8 @@ Game checks [T]:
 4. Calliope: HMG on the rack, 4 hits: rack broken ("Launcher damaged"), 75 mm still fires.
 5. Fire a full salvo of each in-rule launcher: no tally (no break after many salvos).
 6. game.log: no robz_rl_round_unknown, robz_rl_mend_failed, robz_rl_no_component.
+7. (review fix) Katusha empty, AT rifle rows of cannon.inc or a near miss break the rails: "Launcher damaged" or the
+   rule's own line stays and the rails stay broken (no mend). A pierced tube, few hits: no break, no extra repair
+   line, a BM-8-24 elevation jam stays.
+8. (review fix) Stuka zu Fuss: rifle rounds that pierce a crate: no launcher break (the engine break is mended); a
+   PTRS HE (ptr20) on a Katusha counts 8 (3 hits break it), no robz_rl_round_unknown.

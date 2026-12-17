@@ -5,6 +5,8 @@
 ;   its ammo should cook off if loaded" (job gunrocket, part 2). New file, was: none.
 ; Included by entity.set after robz_gun_bighit_hits.inc (a level above the tank, car and gun blocks; no overload, so
 ;   every lower level still runs first). Notes: notes/robz-rocket-launchers.md. Values [E]; not run in the game [T].
+;   2026-12-17 review fix (N-838): {on break} and {on repair} of both blocks are overload; they run the lower levels
+;   first ({inherited}) on every break and repair but the mend of the engine's armour break (header below).
 ;
 ; 2026-12-17 owner (job launcherbreak, N-838): "Rocket launchers rails should be more resistant to bullets and shrapnel
 ;   in terms of total damage needed to shift. It should also say launcher damaged. It also needs to give the right
@@ -22,6 +24,22 @@
 ;   engine break the part itself (eBullet.cpp:1002-1009, edamageblastwave.cpp:357-363: armour broken -> part broken).
 ;   That would skip the tally, so {on break} mends a launcher part that broke without this file's own break (tag
 ;   rl_own) at once; the hit was already counted by bullet_hit or blast (both run before the penetration [V]).
+;   2026-12-17 review fix (N-838): was: every break of the launcher part not tagged rl_own was mended, so designed
+;   breaks of other rules (cannon.inc AT rifle, near burst, near miss and red-to-black rows, tank/general_scripts_
+;   defines.inc on bm_8_24 and sdkfz4, robz_crash.inc) were undone and their damage_report showed on a working
+;   launcher. Now only the engine's own armour break is mended: the engine runs {on break_armor} (the part still
+;   working, else break_armor_again) right before its SetDamage of the part, in the same call [V eBullet.cpp:1002-1008,
+;   edamageblastwave.cpp:358-363, eGameEntityArmor.cpp:488-501]. {on break_armor} here (after every lower handler,
+;   inherit) tags rl_eng when the hit volume is on the launcher part and that part still works; {on break} mends only
+;   with rl_eng, the engine's sender ("pierce" or "blast", set by BreakArmor and copied into the break command [V
+;   eActorComponent.cpp:171-175]) and no rl_own, and always takes rl_eng off. rl_eng is also taken off 0.1 s later
+;   (a round stopped by bullet_detonate after the armour break gets no part break [V eBullet.cpp:1003]). The mend
+;   overloads {on break} and {on repair}, so the lower handlers (tank.inc gun repair: robz_elev_jam; vehicle.inc
+;   with_gun: gun_brake, update_gun) do not run for it; every other break and repair runs them as before
+;   ({inherited}; overload and inherited [V eInteractionEntityInfo.cpp:181-193, eInteractionInfo.cpp:91-108]).
+;   The same mend runs for the crate launchers (robz_rl_cased): the engine's armour break of their rack is undone,
+;   so they never break from a tube hit; breaks by other rules of their part gun (cannon.inc and tank.inc gun rows)
+;   are kept, as on any gun.
 ;
 ; ---- tally (2026-12-17, one labelled place) [E] ------------------------------------------------------------------
 ;   full tally = 24 points (tags rl_d1 .. rl_d23, one swapped up a point; the 24th point breaks)
@@ -31,6 +49,7 @@
 ;     round class 1: shell_minimum size_minimum cumulative_tiny (20-47 mm shells)                 12
 ;     any other round tagged shell (no class word)                                                12
 ;     AT rifle (ptr) or 20mm without a class word                                                 8
+;     AT rifle HE round (ptr20, the ptr_fg rounds tagged "fg ptr20"; 2026-12-17 review fix)         8
 ;     heavy MG (hmgun, bullet15: 12.7-15 mm)                                                      6
 ;     rifle / MG AP or incendiary (ap, inc)                                                       3
 ;     rifle / MG ball, carbine, kurz, a bullet of no known calibre                                2
@@ -51,6 +70,10 @@
 ;   no blast (no muzzle blastwave on these defs [V]); while the launcher fires (rl_shot, until 3 s after its last
 ;   shot) a blast with no source (a script blastwave) is not counted either. A rocket of the launcher's own that
 ;   bursts right next to it counts like any shell.
+;   2026-12-17 review (N-838), not changed: a muzzle_maximum gun of another unit firing within 4 m of a tube (muzzle.inc
+;   {blastwave c4 0.5 r0 2 r1 4}) adds blast points like any sourceless blast. No clean test: the script blastwave
+;   carries no stuff and its blast command no instigator, so the script cannot tell it from another sourceless
+;   blast [V eIA_GameEntity.cpp:335-346, edamageblastwave.cpp:318-325]. Rare (a heavy gun parked next to a launcher).
 ;   The tally is cleared when the launcher breaks, when its part is repaired, and when it is wrecked. A broken or
 ;   destroyed launcher counts nothing. No chance anywhere in the break: the tally is deterministic.
 ;
@@ -68,11 +91,13 @@
 ;   cannon/44m_buzoganyveto              gun              gun             mgun (cannon_mgun.ext, no weapon)  in: rails
 ;   tank_medium/m4a3c (Calliope)         gun2             guns            gun (75 mm), mgun1, mgun2          in: tubes
 ;   btr/sdkfz251_1_stuka (Wurfrahmen 40) gun              gun             mgun (MG 34)                       OUT: crates
-;   btr/np_sdkfz251_1/np_sdkfz251_1w     gun gun2 gun3    gun             mgun (MG 34)                       OUT: crates
+;   btr/np_sdkfz251_1/np_sdkfz251_1w     gun              gun             mgun (MG 34)                       OUT: crates
+;     (2026-12-17 review fix: places gun2, gun3 are commented out in this def; was: gun gun2 gun3 in this row)
 ;   car/np_sdkfz251_1/np_sdkfz251_1w     gun gun2 gun3    gun             mgun (MG 34)                       OUT: crates
 ;   cannon/nebelwerfer42 (28/32 cm NbW 41) gun            gun             -                                  OUT: crates
 ;   cannon/swg41 (sWG 41)                gun              gun             -                                  OUT: crates
-;   OUT = def tag robz_rl_cased in place of robz_rl_on: this file never breaks or cooks it off (the 28/32 cm
+;   OUT = def tag robz_rl_cased in place of robz_rl_on: this file never breaks or cooks it off, and mends the engine's
+;   armour break of its rack (2026-12-17 review fix, header above) (the 28/32 cm
 ;   Wurfkoerper were fired from their own packing crates on the frame [H]; notes/robz-rocket-launchers.md section 7).
 ;   Every def still in the rule has its launcher on the place gun alone (the Calliope: gun2), so the break switches
 ;   off only that place; was gun, gun2 and gun3 on every launcher (a no-op on places a def does not have [V
@@ -140,6 +165,9 @@
 ;   rl_own      the launcher part is being broken or destroyed     rl_mend  a part the engine broke is being mended
 ;               by this file (on break keeps it)                            (on repair keeps the tally)
 ;   rl_shot     the launcher fired in the last 3 s                 rl_go    one blast layer: it is counted
+;   2026-12-17 review fix (N-838):
+;   rl_eng      the engine is about to break the working launcher part after an armour break ({on break_armor});
+;               taken off in {on break} and 0.1 s later
 ;
 ; ---- alerts --------------------------------------------------------------------------------------------------------
 ; ALERT robz_rl_no_component: a launcher tube was hit but the launcher component is missing (neither working, broken
@@ -159,6 +187,7 @@
 ;   flame, grenade or throwable); counted as 2 points. Free (the last else of the round chain).
 ; ALERT robz_rl_mend_failed: the engine broke the launcher part, {on break} mended it, but it still reads broken; the
 ;   launcher shows broken while it can still fire. Free (one test after a mend, which is rare).
+;   2026-12-17 review fix: a mend now follows only the engine's own armour break (rl_eng), not other rules' breaks.
 ; =====================================================================================================================
 
 ; ---- break -------------------------------------------------------------------------------------------------------
@@ -268,6 +297,7 @@
 		else stuff "size_minimum" ("robz_rl_add12" c(%c))
 		else stuff "cumulative_tiny" ("robz_rl_add12" c(%c))
 		else stuff "ptr" ("robz_rl_add8" c(%c))
+		else stuff "ptr20" ("robz_rl_add8" c(%c))	; 2026-12-17 review fix (N-838): the ptr_fg rounds ("fg ptr20", no ptr or 20mm word) fell to the unknown row (2 points and an alert). New line, was: none
 		else stuff "20mm" ("robz_rl_add8" c(%c))
 		else stuff "bullet"
 		{if stuff "hmgun" ("robz_rl_add6" c(%c))
@@ -321,9 +351,12 @@
 )
 ; robz_rl_mend: {on break} of part %c that this file did not break (the engine's armour break of a thin tube, or
 ;   another rule): mended at once, the tally decides. "component/empty" takes the place of the engine's hit line.
+; 2026-12-17 review fix (N-838): the test of which break is mended moved to robz_rl_eng_break (only the engine's own
+;   armour break, rl_eng); this define is the mend alone. Was: {if tagged "rl_own" else broken <the lines below>}
+;   (every break not tagged rl_own, other rules' designed breaks too).
 (define "robz_rl_mend"
-	{if tagged "rl_own"	; this file's own break or wreck: kept
-		else broken
+	;{if tagged "rl_own"	; this file's own break or wreck: kept
+	;	else broken
 		{tags add "rl_mend"}
 		{component repair}
 		{tags remove "rl_mend"}
@@ -331,6 +364,43 @@
 		{if broken
 			{con "ROBZ-ALERT robz_rl_mend_failed: the engine broke a launcher part, it was mended but still reads broken, in robz_rocket_launchers.inc robz_rl_mend"}
 		}
+	;}
+)
+; 2026-12-17 review fix (N-838): new defines, was: none.
+; robz_rl_eng_mark: {on break_armor} on a tube volume of the launcher part %c that still works, for a def in the rule
+;   (robz_rl_on) or a crate launcher (robz_rl_cased): rl_eng marks the engine's part break that follows in the same
+;   call. Taken off by {on break} and, if no break follows (bullet_detonate), 0.1 s later.
+(define "robz_rl_eng_mark"
+	{if tagged "robz_rl_on" ("robz_rl_eng_mark_part" c(%c))
+		else tagged "robz_rl_cased" ("robz_rl_eng_mark_part" c(%c))
+	}
+)
+(define "robz_rl_eng_mark_part"
+	{if component "%c"
+		{if work
+			{tags add "rl_eng"}
+			{delay 0.1 {tags remove "rl_eng"}}
+		}
+	}
+)
+; robz_rl_eng_break: the body of {on break overload} for launcher part %c. With rl_eng (always taken off here), the
+;   engine's sender and no rl_own, a break of part %c is mended and no lower handler runs; any other break runs the
+;   lower handlers ({inherited}) as before.
+(define "robz_rl_eng_break"
+	{if tagged "rl_eng"
+		{tags remove "rl_eng"}
+		{if tagged "rl_own" {inherited}	; this file's own break or wreck: kept
+			else component "%c"
+			{if name "pierce" ("robz_rl_mend" c(%c))
+				else name "blast" ("robz_rl_mend" c(%c))
+				else
+				{inherited}
+			}
+			else
+			{inherited}
+		}
+		else
+		{inherited}
 	}
 )
 
@@ -510,15 +580,25 @@
 	{on fire "gun3"
 		("robz_rl_fired")
 	}
-	{on repair
-		{if component "gun"
-			; 2026-12-17 owner (N-838): "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of total damage needed to shift": "The total resets on repair" (brief). A part the engine broke and
-			;   {on break} mended (rl_mend) keeps its tally. New line, was: none
-			{if tagged "rl_mend" else {tags remove "rl_brk rl_d1 rl_d2 rl_d3 rl_d4 rl_d5 rl_d6 rl_d7 rl_d8 rl_d9 rl_d10 rl_d11 rl_d12 rl_d13 rl_d14 rl_d15 rl_d16 rl_d17 rl_d18 rl_d19 rl_d20 rl_d21 rl_d22 rl_d23"}}
-			{if work "gun"
-				{weapon_work "gun" 1}
-				{weapon_work "gun2" 1}
-				{weapon_work "gun3" 1}
+	; 2026-12-17 review fix (N-838): overload. The repair of a mend (rl_mend) runs nothing, no lower handler either
+	;   (tank.inc took robz_elev_jam off, vehicle.inc with_gun took gun_brake off and ran update_gun); every other
+	;   repair runs the lower handlers first ({inherited}) and then this one, as before. Was: {on repair (inherit)
+	;   with the tally line {if tagged "rl_mend" else <remove the tally>}.
+	{on repair overload
+		{if tagged "rl_mend"	; a mend of the engine's armour break: the tally and every handler stay as they were
+			else
+			{inherited}
+			{if component "gun"
+				; 2026-12-17 owner (N-838): "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of total damage needed to shift": "The total resets on repair" (brief). A part the engine broke and
+				;   {on break} mended (rl_mend) keeps its tally. New line, was: none
+				; 2026-12-17 review fix: a near-miss mend (nm_mend, robz_nearmiss_cap.inc {on break overload}) keeps it too.
+				;   Was: {if tagged "rl_mend" else <remove the tally>} (rl_mend now tested above)
+				{if tagged "nm_mend" else {tags remove "rl_brk rl_d1 rl_d2 rl_d3 rl_d4 rl_d5 rl_d6 rl_d7 rl_d8 rl_d9 rl_d10 rl_d11 rl_d12 rl_d13 rl_d14 rl_d15 rl_d16 rl_d17 rl_d18 rl_d19 rl_d20 rl_d21 rl_d22 rl_d23"}}
+				{if work "gun"
+					{weapon_work "gun" 1}
+					{weapon_work "gun2" 1}
+					{weapon_work "gun3" 1}
+				}
 			}
 		}
 	}
@@ -526,10 +606,23 @@
 	;   break of a thin tube on a pierce or a blast, a fragment or AT rifle row of another file) is mended at once: the
 	;   hit is already on the tally (bullet_hit and blast run before the penetration, eBullet.cpp:915-1009,
 	;   edamageblastwave.cpp:336-363 [V]). Its own break and the wreck carry rl_own and stay. New handler, was: none.
-	{on break
-		{if tagged "robz_rl_on"
-			{if component "gun" ("robz_rl_mend" c(gun))}
-		}
+	; 2026-12-17 review fix (N-838): was the handler below (inherit): it mended every break of the part not tagged
+	;   rl_own (other rules' designed breaks too) and the lower handlers ran on the mend.
+	;{on break
+	;	{if tagged "robz_rl_on"
+	;		{if component "gun" ("robz_rl_mend" c(gun))}
+	;	}
+	;}
+	; Now: only the engine's armour break (rl_eng, set below), for robz_rl_on and robz_rl_cased; overload, so a mend
+	;   runs no lower handler; every other break runs them ({inherited}).
+	{on break overload
+		("robz_rl_eng_break" c(gun))
+	}
+	; 2026-12-17 review fix (N-838): marks the engine's part break that follows (robz_rl_eng_mark). Inherit: every lower
+	;   handler runs first, so a lower rule that breaks the part here is not mended (the part no longer works). New
+	;   handler, was: none.
+	{on break_armor
+		("robz_rl_eng_mark" c(gun))
 	}
 	{on "robz_rl_wreck"
 		{tags remove "rl_brk rl_d1 rl_d2 rl_d3 rl_d4 rl_d5 rl_d6 rl_d7 rl_d8 rl_d9 rl_d10 rl_d11 rl_d12 rl_d13 rl_d14 rl_d15 rl_d16 rl_d17 rl_d18 rl_d19 rl_d20 rl_d21 rl_d22 rl_d23"}	; 2026-12-17 owner (N-838): "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of total damage needed to shift": the tally ends with the launcher. New line, was: none
@@ -585,13 +678,20 @@
 	{on fire "gun2"
 		("robz_rl_fired")
 	}
-	{on repair
-		{if component "guns"
-			; 2026-12-17 owner (N-838): "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of total damage needed to shift": "The total resets on repair" (brief). A mended engine break
-			;   (rl_mend) keeps its tally. New line, was: none
-			{if tagged "rl_mend" else {tags remove "rl_brk rl_d1 rl_d2 rl_d3 rl_d4 rl_d5 rl_d6 rl_d7 rl_d8 rl_d9 rl_d10 rl_d11 rl_d12 rl_d13 rl_d14 rl_d15 rl_d16 rl_d17 rl_d18 rl_d19 rl_d20 rl_d21 rl_d22 rl_d23"}}
-			{if not "roof_broken"
-				{if work "guns" {weapon_work "gun2" 1}}
+	; 2026-12-17 review fix (N-838): overload, as the robz_rl block. Was: {on repair (inherit) with the tally line
+	;   {if tagged "rl_mend" else <remove the tally>}.
+	{on repair overload
+		{if tagged "rl_mend"	; a mend of the engine's armour break: the tally and every handler stay as they were
+			else
+			{inherited}
+			{if component "guns"
+				; 2026-12-17 owner (N-838): "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of total damage needed to shift": "The total resets on repair" (brief). A mended engine break
+				;   (rl_mend) keeps its tally. New line, was: none
+				; 2026-12-17 review fix: a near-miss mend (nm_mend) keeps it too. Was: {if tagged "rl_mend" else <remove the tally>}
+				{if tagged "nm_mend" else {tags remove "rl_brk rl_d1 rl_d2 rl_d3 rl_d4 rl_d5 rl_d6 rl_d7 rl_d8 rl_d9 rl_d10 rl_d11 rl_d12 rl_d13 rl_d14 rl_d15 rl_d16 rl_d17 rl_d18 rl_d19 rl_d20 rl_d21 rl_d22 rl_d23"}}
+				{if not "roof_broken"
+					{if work "guns" {weapon_work "gun2" 1}}
+				}
 			}
 		}
 	}
@@ -607,10 +707,18 @@
 		}
 	}
 	; 2026-12-17 owner (N-838): "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of total damage needed to shift": as the robz_rl block, for the rack part guns. New handler, was: none
-	{on break
-		{if tagged "robz_rl_on"
-			{if component "guns" ("robz_rl_mend" c(guns))}
-		}
+	; 2026-12-17 review fix (N-838): was the handler below (inherit), as in the robz_rl block.
+	;{on break
+	;	{if tagged "robz_rl_on"
+	;		{if component "guns" ("robz_rl_mend" c(guns))}
+	;	}
+	;}
+	{on break overload
+		("robz_rl_eng_break" c(guns))
+	}
+	; 2026-12-17 review fix (N-838): as the robz_rl block, for the rack part guns. New handler, was: none.
+	{on break_armor
+		("robz_rl_eng_mark" c(guns))
 	}
 	{on "robz_rl_wreck"
 		{tags remove "rl_brk rl_d1 rl_d2 rl_d3 rl_d4 rl_d5 rl_d6 rl_d7 rl_d8 rl_d9 rl_d10 rl_d11 rl_d12 rl_d13 rl_d14 rl_d15 rl_d16 rl_d17 rl_d18 rl_d19 rl_d20 rl_d21 rl_d22 rl_d23"}	; 2026-12-17 owner (N-838): "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of total damage needed to shift": the tally ends with the rack. New line, was: none
