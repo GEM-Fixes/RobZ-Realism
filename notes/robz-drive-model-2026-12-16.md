@@ -99,7 +99,10 @@ RearGears are read by the model too. StartTime and StopTime are not used when Po
 
 (rolling factor / grip factor / share of MaxSpeed.) Off-road route cost (Terrain "ground", Enhanced): tank,
 tank.light, amphibia 0.75 -> 0.55; armored 0.75 -> 0.5; vehicle.large, vehicle.small, moto 0.75 -> 0.45. The AI keeps
-to roads more. Swamp and deep water stay closed to the path search.
+to roads more. [Superseded 2026-12-16/17: the Terrain "ground" row is 0.75 again in every mode; while the drive model
+drives, a {DriveTerrain} row gives the speed share (ground 0.65 / 0.6 / 0.55 tracked / half-track / wheeled profile,
+shallow water 0.4 / 0.35 / 0.3), and AS64+ takes the route cost 1 / share - 1. Power is the real horsepower while top
+speeds stay 2/3 of real (CHANGES.md).] Swamp and deep water stay closed to the path search.
 
 Undo: git (commits e16c65f98, 6f46034a5, 108c12ede) or the copies in backups/drive-model-2026-12-16/.
 

@@ -85,10 +85,15 @@ left roads more than tanks. The rows now hold the shares 0.65 (tracked profiles)
 
 Owner 2026-12-16: "make the adaptations of the existing keys and the use of the new keys into a toggle in lobby like
 reverse has". AS64+ now has a "Realistic vehicle driving" advanced lobby setting (on by default, always on in
-ranked). So that a match with it off drives exactly as before, the Enhanced lists no longer change the game's own
-keys: {Gears} is now {DriveGears} (222 defs) and {BrakeTime} is {DriveBrakeTime} (425 lists), and the 7 vehicle
-pather profiles keep "ground" 0.75 in every mode, with the Enhanced cost (0.54 / 0.67 / 0.82) in a {DriveTerrain}
-row. The values are unchanged; AS64+ reads the new keys only while the drive model drives the match.
+ranked). So that a match with it off drives with the game's own keys, the Enhanced lists no longer change them:
+{Gears} is now {DriveGears} (222 defs) and {BrakeTime} is {DriveBrakeTime} (425 lists), and the 7 vehicle pather
+profiles keep "ground" 0.75 in every mode, with the Enhanced off-road value in a {DriveTerrain} row. AS64+ reads the
+new keys only while the drive model drives the match.
+[Corrected 2026-12-17, data findings review: a match with the switch off is not exactly as before. The vehicle and gun
+masses changed in every mode ({mass}, entries below), and in Enhanced a vehicle that gives the drive keys still slows
+by what it tows (AS64+ TowSpeedShare). The {DriveTerrain} value is a speed share, not a cost: 0.65 / 0.6 / 0.55 for
+the tracked / half-track / wheeled profiles (the costs 0.54 / 0.67 / 0.82 first written here were fixed the same day),
+and AS64+ takes the route cost 1 / share - 1 itself.]
 
 ## Towed guns at their real weight; AS 42 empty (2026-12-16, not run in the game)
 

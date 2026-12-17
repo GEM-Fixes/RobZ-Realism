@@ -458,7 +458,7 @@ this file's earlier sections. Not run in the game [T]. Note: notes/robz-drive-mo
 | 56 half-tracks, 7 bikes, 1 carrier | DriveClass | chassis class -> halftrack / moto / tracked | class defaults |
 | tank_unarmed.ext / car.ext / armoredcar.ext "locomotion" | DriveClass | none -> tracked / wheeled / wheeled | every vehicle of the macro takes the model |
 | set/pather.set, 7 vehicle profiles | Drive rows | none -> rolling / grip / speed share per class (ground, shallow water, swamp) | terrain acts on the pull |
-| set/pather.set tank, tank.light, amphibia / armored / vehicle.large, vehicle.small, moto | Terrain "ground" | 0.75 -> 0.55 / 0.5 / 0.45 | route cost of the off-road speed; AI keeps to roads more |
+| set/pather.set tank, tank.light, amphibia / armored / vehicle.large, vehicle.small, moto | Terrain "ground" | 0.75 -> 0.55 / 0.5 / 0.45 | route cost of the off-road speed; AI keeps to roads more. Superseded: 0.75 in every mode again, the drive model's share in {DriveTerrain} (row below) |
 | behaviour (engine) | key release | coast StopTime -> brake MaxSpeed / BrakeTime | owner answer 1 |
 | behaviour (engine) | driver lost | 1-4 s full speed (tracked), drives on (wheeled) -> 0.5 s roll, then brake | owner answer 4 |
 | behaviour (engine) | hold on 10 deg (IS-2, road, game km/h) | 9.6 (old pull) -> 6.6 in gear 3 of 8 | owner answer 3; real power-limited 11.1 km/h real = 7.4 game |
