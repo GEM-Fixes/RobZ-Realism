@@ -11,6 +11,13 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Obstacle and wreck contact changes withdrawn (2026-12-17)
+
+Owner 2026-12-17: "you werent supposed to remove the damage groups in robz, just make it less likely to
+accidentily path into something and cause damage". Commits 00a638418 and 61ef2e665 (speed gates on wreck strikers,
+boarded-crew contacts, debris and landslip rocks) are reverted; every crash, contact and damage rule is as before.
+Avoidance is done in the engine instead (drive routes keep clear of wrecks and solid obstacles, slow approach).
+
 ## Cook-off rows regenerated, Flakvierling weight, gun crash classes, BS-3 unlinker note (2026-12-17, not run in the game)
 
 Owner 2026-12-17: "Fix all of these" (data findings review, second pass). BALANCE.md 0zzzzzzzzW, N-834 to N-837.
