@@ -32,9 +32,6 @@
 ;   A new vehicle or gun carries the tag robz_crash_grace for 10 s (vehicle.inc block vehicle, and
 ;   robz_gun_spawn below for guns): no crash damage then. A wreck (tag destroyed) takes no crash rule.
 ;   Real weapon hits, blasts and the killzone lines in cannon.inc are not touched here: contact only.
-;   2026-12-17 owner: "Wrecks also cause issues in robz where they are touched and a track breaks": a wreck
-;   STRIKER (the other side tagged destroyed, read with with_effector) counts only from real 30 km/h closing (game 20):
-;   below that a touch or a push of a wreck breaks nothing on this side. See robz_crash_chain.
 ;   2026-12-10 owner: "Make sure the collision script is equipped to handle this."
 ;   (ram volumes, job crashram). A ram box (volume "ram") is live only on the vehicle that pushes the other (it
 ;   moves, colliders.set canPush or canPushBroken, eGameEntityPhysics.cpp:565-578), and that vehicle gets volume
@@ -66,7 +63,6 @@
 ;              cars never harm a fixed or g4 gun. A gun striker never crushes (it does not move by itself).
 ;   - walls:   a construction of concrete or steel (not small debris) counts as heavier than any vehicle.
 ;   - never:   an explosion or fire from a contact. Bike against bike breaks nothing.
-;   - wrecks:  a wreck striker uses the row of its class, but only from 30 closing (2026-12-17).
 ;
 ; ALERTS (ROBZ-ALERT, console)
 ;   robz_crash_armored_with_class      striker has armored_car and a tank class: treated as armoured car
@@ -80,7 +76,6 @@
 ;   robz_crash_old_heavy_contact       the retired moto event test_heavy_contact was called (moto.inc)
 ;   robz_crash_ram_crush               a crush speed reached a vehicle on its own ram box: wrecked as a body touch
 ;   robz_crash_gun_ram                 a gun made a contact with its own ram box: the gun tables have no ram rule
-;   robz_crash_wreck_striker_moving    a striker tagged destroyed moves over 20 km/h toward this side (2026-12-17)
 ; ============================================================================================================
 
 
@@ -264,101 +259,70 @@
 	}
 )
 
-; robz_crash_pick: picks the vehicle row by the striker class, first match wins (was the body of robz_crash_chain).
-;   Tank rows come before the gun rows: the tracked guns 203b4, 280br5 and karlthor carry tank props and strike as
-;   tanks. An ammunition box striker does nothing.
-(define "robz_crash_pick"
-	{if effector "railway"
-		("robz_crash_hit" args %rail)
-		else effector "armored_car"
-		{if effector "light tank"
-			{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and light tank, treated as armoured car, robz_crash.inc robz_crash_pick"}
-			else effector "medium tank"
-			{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and medium tank, treated as armoured car, robz_crash.inc robz_crash_pick"}
-			else effector "heavy tank"
-			{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and heavy tank, treated as armoured car, robz_crash.inc robz_crash_pick"}
-		}
-		("robz_crash_hit" args %armored)
-		else effector "heavy tank"
-		("robz_crash_hit" args %heavy)
-		else effector "medium tank"
-		("robz_crash_hit" args %medium)
-		else effector "light tank"
-		("robz_crash_hit" args %light)
-		else effector "tank"
-		{con "ROBZ-ALERT robz_crash_tank_unclassed: striker has tank but no light, medium or heavy, treated as light tank, robz_crash.inc robz_crash_pick"}
-		("robz_crash_hit" args %light)
-		else effector "ammo_box"
-		; an ammunition box: nothing
-		else effector "robz_gun_g0"
-		("robz_crash_hit" args %g0)
-		else effector "robz_gun_g1"
-		("robz_crash_hit" args %g1)
-		else effector "robz_gun_g2"
-		("robz_crash_hit" args %g2)
-		else effector "robz_gun_g3"
-		("robz_crash_hit" args %g3)
-		else effector "robz_gun_g4"
-		("robz_crash_hit" args %g4)
-		else effector "robz_gun_fixed"
-		("robz_crash_hit" args %fixed)
-		else effector "cannon"
-		{con "ROBZ-ALERT robz_crash_gun_striker_unclassed: striker has cannon but no robz_gun class word, treated as g0, robz_crash.inc robz_crash_pick"}
-		("robz_crash_hit" args %g0)
-		else effector "truck"
-		("robz_crash_hit" args %truck)
-		else effector "car"
-		("robz_crash_hit" args %car)
-		else effector "moto"
-		("robz_crash_hit" args %moto)
-		else effector "airborne"
-		; a plane: vehicle.inc block vehicle, contact_airborne, as before
-		else effector "vehicle"
-		{if not effector "marine"
-			{con "ROBZ-ALERT robz_crash_vehicle_unclassed: striker is a vehicle of no crash class, row other used, robz_crash.inc robz_crash_pick"}
-		}
-		("robz_crash_hit" args %other)
-		else effector "construction"
-		{if not effector "small"
-			{if effector "concrete"
-				("robz_crash_hit" args %wall)
-				else effector "steel"
-				("robz_crash_hit" args %wall)
-			}
-		}
-	}
-)
-
-; robz_crash_chain: the guards, then the row pick (robz_crash_pick).
+; robz_crash_chain: picks the vehicle row by the striker class, first match wins.
 ;   rows: rail armored heavy medium light g0 g1 g2 g3 g4 fixed truck car moto other wall, eleven figures each
-;   as robz_crash_hit.
-; 2026-12-17 owner: "Need to greatly improve obstacle handling" and "Wrecks also cause issues in robz where they are
-;   touched and a track breaks"; coordinator: do not add any new damage, only reduce what exists. A wreck keeps the def
-;   (and so the props) of the live vehicle or gun (tag destroyed only, the same entity), so the striker class test read
-;   a dead medium tank as a live one: touching or pushing it at real 20 km/h closing broke the touched track every time
-;   (tank tables, column light, chance 1), and a tank pushing a wreck on its ram box broke one track the same way
-;   (robz_crash_ram_track). Now a wreck striker counts only from real 30 km/h closing (game 20): a slow touch or a push
-;   of a wreck breaks nothing on this vehicle; a real high-speed hit on a wreck runs the row of its class as before.
-;   The striker tag is read with with_effector (eIA_Generic.cpp:525-535: target and instigator swapped, not swapped
-;   back), so every branch swaps back before the pick; a contact always has an instigator (eGameEntityPhysics.cpp:658).
-;   Was: the row pick ran for a wreck striker as for a live one.
+;   as robz_crash_hit. Tank rows come before the gun rows: the tracked guns 203b4, 280br5 and karlthor carry
+;   tank props and strike as tanks. An ammunition box striker does nothing.
 (define "robz_crash_chain"
 	{if not impregnable
 		{if not tagged "robz_crash_grace"
 			{if not tagged "destroyed"
-				{with_effector
-					{if tagged "destroyed"
-						{with_effector
-							{if effector_velocity 20	; a wreck does not drive: a fast one was thrown, or a live vehicle carries tag destroyed
-								{con "ROBZ-ALERT robz_crash_wreck_striker_moving: a striker tagged destroyed moves at over 20 km/h toward this vehicle (thrown by a blast, or a live vehicle tagged destroyed), row used from 20 closing as for any wreck, robz_crash.inc robz_crash_chain"}
-							}
-							{if min_speed 20	; real 30 km/h x 2/3 [E]
-								("robz_crash_pick" rail(%rail) armored(%armored) heavy(%heavy) medium(%medium) light(%light) g0(%g0) g1(%g1) g2(%g2) g3(%g3) g4(%g4) fixed(%fixed) truck(%truck) car(%car) moto(%moto) other(%other) wall(%wall))
-							}
-						}
-						else
-						{with_effector
-							("robz_crash_pick" rail(%rail) armored(%armored) heavy(%heavy) medium(%medium) light(%light) g0(%g0) g1(%g1) g2(%g2) g3(%g3) g4(%g4) fixed(%fixed) truck(%truck) car(%car) moto(%moto) other(%other) wall(%wall))
+				{if effector "railway"
+					("robz_crash_hit" args %rail)
+					else effector "armored_car"
+					{if effector "light tank"
+						{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and light tank, treated as armoured car, robz_crash.inc robz_crash_chain"}
+						else effector "medium tank"
+						{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and medium tank, treated as armoured car, robz_crash.inc robz_crash_chain"}
+						else effector "heavy tank"
+						{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and heavy tank, treated as armoured car, robz_crash.inc robz_crash_chain"}
+					}
+					("robz_crash_hit" args %armored)
+					else effector "heavy tank"
+					("robz_crash_hit" args %heavy)
+					else effector "medium tank"
+					("robz_crash_hit" args %medium)
+					else effector "light tank"
+					("robz_crash_hit" args %light)
+					else effector "tank"
+					{con "ROBZ-ALERT robz_crash_tank_unclassed: striker has tank but no light, medium or heavy, treated as light tank, robz_crash.inc robz_crash_chain"}
+					("robz_crash_hit" args %light)
+					else effector "ammo_box"
+					; an ammunition box: nothing
+					else effector "robz_gun_g0"
+					("robz_crash_hit" args %g0)
+					else effector "robz_gun_g1"
+					("robz_crash_hit" args %g1)
+					else effector "robz_gun_g2"
+					("robz_crash_hit" args %g2)
+					else effector "robz_gun_g3"
+					("robz_crash_hit" args %g3)
+					else effector "robz_gun_g4"
+					("robz_crash_hit" args %g4)
+					else effector "robz_gun_fixed"
+					("robz_crash_hit" args %fixed)
+					else effector "cannon"
+					{con "ROBZ-ALERT robz_crash_gun_striker_unclassed: striker has cannon but no robz_gun class word, treated as g0, robz_crash.inc robz_crash_chain"}
+					("robz_crash_hit" args %g0)
+					else effector "truck"
+					("robz_crash_hit" args %truck)
+					else effector "car"
+					("robz_crash_hit" args %car)
+					else effector "moto"
+					("robz_crash_hit" args %moto)
+					else effector "airborne"
+					; a plane: vehicle.inc block vehicle, contact_airborne, as before
+					else effector "vehicle"
+					{if not effector "marine"
+						{con "ROBZ-ALERT robz_crash_vehicle_unclassed: striker is a vehicle of no crash class, row other used, robz_crash.inc robz_crash_chain"}
+					}
+					("robz_crash_hit" args %other)
+					else effector "construction"
+					{if not effector "small"
+						{if effector "concrete"
+							("robz_crash_hit" args %wall)
+							else effector "steel"
+							("robz_crash_hit" args %wall)
 						}
 					}
 				}

@@ -14,7 +14,6 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
-0zzzzzzzzX. Obstacle and wreck contacts: harm only from real impacts (2026-12-17)
 0zzzzzzzzW. Data findings review: masses, cook-off bands, crash tags, shallow water routes, towed gun brakes (2026-12-17)
 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty (2026-12-16)
 0zzzzzzzzU. Drive model: full horsepower, empty truck weights, BS-3 tow limit off in Enhanced (2026-12-16)
@@ -234,72 +233,6 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
-
-## 0zzzzzzzzX. Obstacle and wreck contacts: harm only from real impacts
-
-Owner 2026-12-17: "Need to greatly improve obstacle handling. The negative effects both engine side, like slow down, or
-things that could hurt the crew like cannons into walls, or buildings falling on open top, or scripts for things that
-can break tracks." and "Wrecks also cause issues in robz where they are touched and a track breaks". Coordinator: do not
-add any new damage, chance or harmful effect; only reduce the existing ones so they come from real causes. Open items
-N-838 to N-841. git only (no undo folder). Game check [T]. All speeds game km/h (real x 2/3 for vehicles), [E].
-
-### Map: every RobZ script that harms a vehicle, gun or crew on a contact
-
-| file:line (after) | trigger | effect | speed / chance | verdict |
-|---|---|---|---|---|
-| robz_crash.inc robz_crash_hit (207-265), tables 380-600 | any vehicle struck by a vehicle, gun or wall (concrete or steel, not small) | crush, wreck, disable, any part, wheel or track, engine, crew thrown with death chance, stall, push | by class; tank tables: touched track from 13.33 closing at chance 1 (tank strikers), 0.15 (truck, g2+ gun strikers), 26.67 (walls) | kept; wreck strikers gated (below) |
-| robz_crash.inc robz_crash_ram_part / ram_track (170-190) | the pusher's own ram box is the touched volume | body break / one track | as the row | kept; wreck pushes gated |
-| robz_crash.inc robz_crash_gun_hit (tables 722-797) | a gun struck by a vehicle | wreck, disable, any part, wheel | 3.33 to 26.67 by class | kept |
-| cannon.inc 690 block cannon | a "big part" (building debris) on a gun | touched part breaks | was 3, now 10 km/h | reduced |
-| cannon.inc 929 ammo_box | train, tank, armoured car or truck toward a box | box crushed quietly | 5 km/h | kept |
-| vehicle.inc 1128 block vehicle | a stone landslip rock (piece_big_stone) | touched part breaks | was 3, now 10 km/h | reduced |
-| vehicle.inc 1150 contact_airborne | a plane hits a vehicle | part break, second hit explodes | 3 km/h | kept (a plane crash) |
-| human.inc 184-210 | tank or vehicle touches a man | crushed / dies | was any speed; boarded now 13.33 | reduced for boarded men |
-| human.inc 245-271 contact_part_v2 | building_part, big, medium, small part on a man | 120 / 120 / 80 / 40 HP, counted twice, minor bleed | was 3/3/6/10 km/h; boarded now 15/15/15/20, once | reduced for boarded men |
-| construction/*.inc, flora.inc, dummy.inc | obstacles, fences, hedgehogs, trees, bushes on contact | only change themselves (crushed, fall, delete) | - | no harm to the vehicle from data |
-| explosive.inc, grenade.inc, tank/safeties/safety_open_inside.inc | mines, charges, bottles, grenades in an open top | blast or fire | - | real causes, kept |
-
-### Wreck strikers (robz_crash.inc robz_crash_chain, robz_crash_pick)
-
-A wreck is the same entity as the live vehicle, tagged destroyed, with the same def and props; the effector test reads
-the def (eIA_If.cpp:443-462), so a dead tank struck as a live one. Tank tables give tank strikers the touched track at
-13.33 closing, chance 1, and a tank pushing a wreck on its ram box lost a track the same way (robz_crash_ram_track).
-Now robz_crash_chain reads the striker's tag destroyed through with_effector (both branches swap back before the pick):
-
-| striker | before | now |
-|---|---|---|
-| live vehicle, gun or wall | row of its class | same |
-| wreck (tag destroyed), closing below 20 (real 30) | row of its class (track at 13.33, chance 1; crush of a car by a pushed tank wreck from 3.33) | nothing on this side |
-| wreck, closing 20 or more | row of its class | same row |
-
-Pushed wrecks against guns (robz_crash_gun_chain) are not gated: open item N-840.
-
-### Crew boarded in a vehicle (human.inc)
-
-| contact on a boarded man | before | now |
-|---|---|---|
-| tank | crushed at any speed | crushed from 13.33 closing (real 20, crash column "all") |
-| other vehicle (incl. a wreck) | dies at any speed | dies from 13.33 closing |
-| building_part, big part | 120 x 2 from 3 km/h | 120 once from 15 km/h (a drop of about 0.9 m) |
-| medium part | 80 x 2 from 6 km/h | 80 once from 15 km/h |
-| small part | 40 x 2 from 10 km/h | 40 once from 20 km/h |
-
-linked "vehicle" is the same test the killzone lines use. Men on foot keep every old figure. Gun crews boarded on a gun
-whose def has the vehicle prop count as boarded [I].
-
-### Debris on vehicles and guns
-
-| contact | before | now |
-|---|---|---|
-| stone landslip rock (piece_big_stone) on a vehicle | touched part breaks from 3 km/h | from 10 km/h |
-| big part (debris) on a gun | touched part breaks from 3 km/h | from 10 km/h |
-
-### Checked and kept
-
-Track breaks on walls, hedgehogs and other concrete or steel constructions only from real 40 km/h closing (tank and
-armoured car wall rows, column light); fences, wood and small objects never harm a vehicle from data; a gun barrel
-against a wall breaks only for cars and trucks from real 20 km/h closing (wall row, column all), never for tanks;
-closing speed is along the contact normal, so a slow traverse or a brush along a wall gives no speed [I].
 
 ## 0zzzzzzzzW. Data findings review: masses, cook-off bands, crash tags, shallow water routes, towed gun brakes
 

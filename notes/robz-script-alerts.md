@@ -1453,24 +1453,6 @@ Cost: all rare paths (a kill, a hold or a last else), except robz_cf_black_watch
 one 3 s timer per pierce or blast on a gun. Flag names added in review 3: cf_out (all branches), cf_bl_w, event
 robz_cf_black (gun units only). Review 4: rl_ckw (8 s, robz_rocket_launchers.inc robz_rl_cook_try).
 
-## Wreck strikers in the crash rule, obstacles (main mod, set/interaction_entity/robz_crash.inc, 2026-12-17)
-
-Owner 2026-12-17: "Wrecks also cause issues in robz where they are touched and a track breaks". BALANCE.md 0zzzzzzzzX.
-Nothing has run in the game [T]; it should not print in a normal match.
-
-| alert                            | where                                         | means                                   |
-|----------------------------------|-----------------------------------------------|-----------------------------------------|
-| robz_crash_wreck_striker_moving  | robz_crash.inc define robz_crash_chain, wreck | a striker tagged destroyed moves at     |
-|                                  | branch (cost: one test, only when the striker | over 20 km/h toward this vehicle; a     |
-|                                  | is a wreck)                                   | wreck does not drive, so it was thrown  |
-|                                  |                                               | by a blast or a live vehicle carries    |
-|                                  |                                               | tag destroyed; the row runs from 20     |
-|                                  |                                               | closing as for any wreck                |
-
-Checked and not alerted: human.inc boarded crew and debris lines, vehicle.inc and cannon.inc debris gates take only
-speeds and props the engine always gives on a contact (value, instigator: eGameEntityPhysics.cpp:645-660); nothing
-unexpected can reach them.
-
 ## Degraded pop-up text off (main mod, set/interaction_entity, 2026-12-11)
 
 Owner 2026-12-11: "remove only the text pop up for degraded". 153 `damage_report` lines with "N% Degraded From

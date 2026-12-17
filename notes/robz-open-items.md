@@ -10823,26 +10823,6 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
-            N-841 TEST 2026-12-17 obstacle debris (BALANCE 0zzzzzzzzX): vehicle.inc piece_big_stone and cannon.inc big part
-                  break the touched part only from 10 km/h (was 3). Game check [T]: a stone landslip onto a halted
-                  truck (rocks that roll in break parts, rocks settling do not); a house collapsing beside a towed
-                  gun (a barrel under resting rubble stays whole).
-            N-840 EDGE 2026-12-17 a tank pushing a wreck into a gun: robz_crash_gun_chain reads the wreck as a live tank
-                  (wreck g0 to g3 from 3.33 km/h toward the gun). Not gated: a pushed hull of tonnes against a gun is a
-                  real cause. Say so to gate it as the vehicle chain (no harm below 20 closing).
-            N-839 TEST 2026-12-17 boarded crew contacts (human.inc): a man boarded in a vehicle dies from a tank or
-                  vehicle contact only from 13.33 closing; building debris on him from 15 km/h (small 20), damage once.
-                  Game check [T]: an open halftrack in a queue brushed by a tank (crew lives); a house collapsing on an
-                  open top (crew hit by pieces that land, not by pieces that slide). Whether the engine sends contacts to
-                  boarded men at all is [I]: if it never does, these lines are idle. Gun crews on a gun with the vehicle
-                  prop count as boarded [I].
-            N-838 TEST 2026-12-17 wreck strikers (robz_crash.inc robz_crash_chain, BALANCE 0zzzzzzzzX): a striker tagged
-                  destroyed counts only from 20 closing (real 30). Game check [T]: a T-34 drives into a Panzer IV wreck
-                  at half speed and pushes it (no track lost, no robz_crash_* line); the same at full speed into the
-                  wreck (track may break); a truck at walking pace against a tank wreck (nothing); a tank pushing a wreck
-                  into a jeep (jeep not crushed below 20 closing). Alert robz_crash_wreck_striker_moving should not print.
-                  with_effector swaps target and instigator and does not swap back (eIA_Generic.cpp:525-535): both
-                  branches swap back; iasim does not model with_effector, so this is read only [V code, T game].
             N-837 LEFT 2026-12-17 owner: "leave the shrapnel canister sub mod alone" (found by the second data review pass) the sub-mod "robz shrapnel canister" holds 49
                   whole copies of main-mod files (48 defs + resupply_generic.inc) that are stale against the main mod
                   (gen_copies.js would rewrite all 49: components, breech boxes, masses, crash tags; t90_75m and the
