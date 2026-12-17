@@ -36,7 +36,7 @@
 ;   (a round stopped by bullet_detonate after the armour break gets no part break [V eBullet.cpp:1003]). The mend
 ;   overloads {on break} and {on repair}, so the lower handlers (tank.inc gun repair: robz_elev_jam; vehicle.inc
 ;   with_gun: gun_brake, update_gun) do not run for it; every other break and repair runs them as before
-;   ({inherited}; overload and inherited [V eInteractionEntityInfo.cpp:181-193, eInteractionInfo.cpp:91-108]).
+;   ({inherited}; overload and inherited [V eInteractionEntityInfo.cpp:155-168, eInteractionInfo.cpp:91-108]).
 ;   The same mend runs for the crate launchers (robz_rl_cased): the engine's armour break of their rack is undone,
 ;   so they never break from a tube hit; breaks by other rules of their part gun (cannon.inc and tank.inc gun rows)
 ;   are kept, as on any gun.
@@ -201,9 +201,13 @@
 		{tags add "rl_own"}
 		{components "gun" break}
 		{tags remove "rl_own"}
-		;{damage_report "gun" "component/gun_broken"}	; was, 2026-12-17 N-838: the launcher has its own line
-		{damage_report "gun" "component/launcher_broken"}
-		{weapon_work "gun" 0}
+		; 2026-12-17 review: the report and the switch-off run only if the part is still broken (a near-miss cap mend,
+		;   robz_nearmiss_cap.inc {on break overload}, can undo the break at once). Was: both ran unconditionally.
+		{if broken "gun" 1
+			;{damage_report "gun" "component/gun_broken"}	; was, 2026-12-17 N-838: the launcher has its own line
+			{damage_report "gun" "component/launcher_broken"}
+			{weapon_work "gun" 0}
+		}
 		;{weapon_work "gun2" 0}	; was, 2026-12-17 N-838: no def in the rule has a launcher on gun2 or gun3 (header, table "who")
 		;{weapon_work "gun3" 0}	; was, 2026-12-17 N-838
 		else broken "gun" 1
@@ -218,9 +222,12 @@
 		{tags add "rl_own"}
 		{components "guns" break}
 		{tags remove "rl_own"}
-		;{damage_report "guns" "component/gun_broken"}	; was, 2026-12-17 N-838: the launcher has its own line
-		{damage_report "guns" "component/launcher_broken"}
-		{weapon_work "gun2" 0}
+		; 2026-12-17 review: only if the part is still broken (see robz_rl_break_gun). Was: unconditional.
+		{if broken "guns" 1
+			;{damage_report "guns" "component/gun_broken"}	; was, 2026-12-17 N-838: the launcher has its own line
+			{damage_report "guns" "component/launcher_broken"}
+			{weapon_work "gun2" 0}
+		}
 		else broken "guns" 1
 		else destroyed "guns" 1
 		else

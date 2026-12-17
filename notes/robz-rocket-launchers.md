@@ -203,7 +203,7 @@ off; a delay takes it off 0.1 s later when no break follows (a round stopped by 
 eBullet.cpp:1003]). Breaks from cannon.inc (AT rifle, near burst, near miss, red-to-black), tank/
 general_scripts_defines.inc (bm_8_24, sdkfz4) and robz_crash.inc stand, with their messages. {on break} and
 {on repair} are overload: the mend runs no lower handler (tank.inc robz_elev_jam, vehicle.inc gun_brake and
-update_gun), every other break and repair runs them first ({inherited}) [V eInteractionEntityInfo.cpp:181-193,
+update_gun), every other break and repair runs them first ({inherited}) [V eInteractionEntityInfo.cpp:155-168,
 eInteractionInfo.cpp:91-108]. A near-miss mend (nm_mend, robz_nearmiss_cap.inc) keeps the tally. Crate launchers
 (robz_rl_cased) get the same mend: an engine armour break of their rack is undone; other rules' breaks of their part
 gun stay, as on any gun. ptr20 rounds (the ptr_fg rounds, "fg ptr20") count 8 like ptr. Known gap: a muzzle_maximum
