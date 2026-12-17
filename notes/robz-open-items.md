@@ -10823,11 +10823,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
-            N-837 OPEN 2026-12-17 (found by the second data review pass) the sub-mod "robz shrapnel canister" holds 49
+            N-837 LEFT 2026-12-17 owner: "leave the shrapnel canister sub mod alone" (found by the second data review pass) the sub-mod "robz shrapnel canister" holds 49
                   whole copies of main-mod files (48 defs + resupply_generic.inc) that are stale against the main mod
                   (gen_copies.js would rewrite all 49: components, breech boxes, masses, crash tags; t90_75m and the
-                  dodgewc55 of N-830 among them). Not rerun in this pass (outside the review's file set). To do:
-                  node "robz shrapnel canister/build/gen_copies.js", check the diff, commit; then repack the sub-mod.
+                  dodgewc55 of N-830 among them). Not rerun. Owner: leave the sub-mod alone; do not rerun gen_copies.js,
+                  repack it or report it as stale.
             N-836 EDGE 2026-12-17 BS-3 tow unlinker (cannon.inc "bs3", dummy.inc "tractor") is inside (mod not
                   "as64_enhanced" ...): data cannot see the lobby switch "Realistic vehicle driving". AS64+ with the
                   switch OFF: no unlinker, a light tractor tows the BS-3, held back only by the engine tow slowdown

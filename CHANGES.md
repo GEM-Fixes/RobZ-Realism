@@ -29,7 +29,7 @@ Owner 2026-12-17: "Fix all of these" (data findings review, second pass). BALANC
   keeps the BS-3 hooked and only the engine's tow slowdown (AS64+ TowSpeedShare) holds it back, not the drive model.
   Classic and vanilla keep the unlinker. notes/robz-drive-model-2026-12-16.md.
 - Not done here: the sub-mod "robz shrapnel canister" holds 49 stale whole copies (t90_75m among them); its
-  build/gen_copies.js must be rerun (N-837).
+  build/gen_copies.js is not rerun: the owner said to leave the sub-mod alone (N-837).
 
 ## Drive model: shallow water route share (2026-12-17, not run in the game)
 
