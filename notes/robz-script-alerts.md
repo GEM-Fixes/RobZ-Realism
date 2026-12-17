@@ -1460,7 +1460,8 @@ Nothing has run in the game [T]; it should not print in a normal match.
 
 | alert                            | where                                         | means                                   |
 |----------------------------------|-----------------------------------------------|-----------------------------------------|
-| robz_crash_wreck_striker_moving  | robz_crash.inc define robz_crash_chain, wreck | a striker tagged destroyed moves at     |
+| robz_crash_wreck_striker_moving  | robz_crash.inc defines robz_crash_chain and   |
+|                                  | robz_crash_gun_chain (guns, N-840), wreck     | a striker tagged destroyed moves at     |
 |                                  | branch (cost: one test, only when the striker | over 20 km/h toward this vehicle; a     |
 |                                  | is a wreck)                                   | wreck does not drive, so it was thrown  |
 |                                  |                                               | by a blast or a live vehicle carries    |

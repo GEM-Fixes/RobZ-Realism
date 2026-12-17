@@ -21,7 +21,8 @@ robz where they are touched and a track breaks". Coordinator: no new damage, onl
   struck as a live one: a touch or a push at real 20 km/h closing broke the touched track every time (and on the ram
   box one track). Now a striker tagged destroyed counts only from real 30 km/h closing; below that nothing breaks on
   either side. The row pick moved unchanged into the new define robz_crash_pick. New alert
-  robz_crash_wreck_striker_moving.
+  robz_crash_wreck_striker_moving. Guns the same (robz_crash_gun_chain, N-840 closed): a wreck pushed into a gun
+  harms it only from real 30 km/h closing (was: wrecked or disabled from 3.33 km/h as by a live tank).
 - Open-top crews and riders (human.inc): a man boarded in a vehicle dies from a tank or vehicle contact only from real
   20 km/h closing (was any speed), and building debris hurts him only when it lands at 15 km/h (small pieces 20) and
   counts once (was from 3 to 10 km/h, counted twice). Men on foot unchanged.
