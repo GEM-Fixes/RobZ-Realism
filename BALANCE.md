@@ -281,6 +281,24 @@ rows. Check: every robz_pm_ row now reads its def's {mass} (the review's cookoff
 | heavier: ba11, bishop, black_prince, brummbar_early, centurion, dodgewc55, m149, m149_vet, pz2l, sdkfz303, sdkfz8, staghound, staghound_e1, staghound_mk3 | 14 |
 | heavier, this review: m4halftrack 7000 -> 7870 | 1 |
 
+### Crash table of a car-block vehicle (robz_crash.inc robz_crash_car)
+
+A car-block vehicle that is struck picks its table by its own min_mass: truck from 2500 kg, closed car from 1500 kg,
+else open car. With the real weights of 2026-12-16 three vehicles crossed a line against their body; no line moves
+both right (the GAZ-AAA truck at 2480 kg is lighter than the Kfz 15 car at 2700), so a def tag now names the table
+and is read before the mass: robz_crash_as_truck, robz_crash_as_closed, robz_crash_as_open.
+
+| unit (def) | {mass} | table by mass now | tag -> table (as before 2026-12-16) |
+|---|---|---|---|
+| GAZ-AAA with 4M quad mount (car/gazaaa4m) | 3200 -> 2480 | closed car | robz_crash_as_truck -> truck |
+| Kfz 15 Horch, open body (car/kfz15, kfz15_gun) | 630 -> 2700 | truck | robz_crash_as_open -> open car |
+| Dodge WC-55 (car/dodgewc55) | 2300 -> 3200 | truck | robz_crash_as_closed -> closed car (as dodge.def, 2300) |
+
+Scan of all 71 car-block defs against 2026-12-15 (commit 9c9475fb9): no other def changes table except the trucks that
+now weigh their real empty weight and move up to the truck table as intended (Opel Blitz 9 defs incl. the Maultier,
+Bedford QL 3 defs, 2000 -> 3200 / 3930 / 3277). Still in the closed car table at the template 2000 kg, unchanged
+and not looked into: botond, botond2, universal (props truck).
+
 ## 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty
 
 Owner 2026-12-16: "Do towed guns, approximate unknown weights after looking harder". Closes N-825, open item N-827. git only (no undo folder). Game check [T].

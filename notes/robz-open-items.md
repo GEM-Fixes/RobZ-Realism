@@ -10821,6 +10821,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-830 TEST 2026-12-17 owner: "Fix all of these" (data findings review). robz_crash_car reads a def tag
+                  before the mass: robz_crash_as_truck (gazaaa4m 2480 kg), robz_crash_as_open (kfz15, kfz15_gun
+                  2700), robz_crash_as_closed (dodgewc55 3200): each keeps its table of before 2026-12-16. Scan: no
+                  other car-block def changes table but the Blitz / Bedford trucks (now truck, as meant). Open, not
+                  looked into: botond, botond2, universal (props truck, template 2000 kg, closed car table). The
+                  sub-mod copy of dodgewc55 ("robz shrapnel canister") is stale and lacks the tag (N-833). Game check
+                  [T]: a T-34 at 10 km/h into a GAZ-AAA (crushed, truck) and into a Kfz 15 (open car).
             N-829 TEST 2026-12-17 owner: "Fix all of these" (data findings review). robz_prop_band_gen: 48 rows
                   (33 lighter defs stuck in pb_under with the alert robz_prop_mass_under_empty, 14 heavier stuck in
                   pb_e / pb_over, plus m4halftrack) moved to the current {mass} by propRow's own formula (edges +

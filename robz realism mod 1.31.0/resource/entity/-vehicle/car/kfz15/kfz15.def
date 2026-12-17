@@ -64,5 +64,6 @@
 	{volume "body2" {component "body"} {tags "body"}}
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "robz_crash_as_open"}	; 2026-12-17 (owner: "Fix all of these", data findings review): crash table by body, read before the mass (robz_crash.inc robz_crash_car): Kfz 15 (Horch medium car, open body): its real weight 2700 kg (N-820) passed the 2500 kg truck line of robz_crash_car; it keeps the open car table it had at 630 kg
 	{tag "fuel_petrol"}
 }

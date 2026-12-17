@@ -360,7 +360,8 @@
 	}
 	{on contact
 		; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule
-		;   (robz_crash.inc, robz_crash_car: open car below 1500 kg, closed car, truck from 2500 kg) decides.
+		;   (robz_crash.inc, robz_crash_car: open car below 1500 kg, closed car, truck from 2500 kg; 2026-12-17: a def
+		;   tag robz_crash_as_truck, _closed or _open goes first) decides.
 		;   Was: a tank, armoured cars too as they carry the tank tag, or a train moving toward the car faster than
 		;   5 km/h crushed it (call crush); nothing else hurt a car in a crash.
 		("robz_crash_car")

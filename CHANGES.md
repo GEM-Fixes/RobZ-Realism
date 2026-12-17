@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Crash table by body for three vehicles the new weights moved (2026-12-17, not run in the game)
+
+Owner 2026-12-17: "Fix all of these" (data findings review). The crash rule picks a struck car's table by its
+weight (truck from 2.5 t, closed car from 1.5 t). With the real weights, the GAZ-AAA AA truck (2.48 t) took the
+closed car table and the Kfz 15 (2.7 t) and Dodge WC-55 (3.2 t) the truck table. A def tag now names the table first
+(robz_crash_as_truck, _closed, _open): the three keep the table they had. Opel Blitz and Bedford trucks now reach the
+truck table by their real weight. BALANCE.md 0zzzzzzzzW, N-830.
+
 ## Cook-off propellant bands follow the new masses (2026-12-17, not run in the game)
 
 Owner 2026-12-17: "Fix all of these" (data findings review). 48 rows of robz_prop_band_gen (robz_cookoff_gen.inc)

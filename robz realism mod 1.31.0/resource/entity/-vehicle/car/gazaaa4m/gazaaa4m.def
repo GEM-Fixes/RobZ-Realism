@@ -181,5 +181,6 @@
 	{tag "robz_ckv robz_pm_gazaaa4m robz_prk_0 robz_cksa"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "robz_crash_as_truck"}	; 2026-12-17 (owner: "Fix all of these", data findings review): crash table by body, read before the mass (robz_crash.inc robz_crash_car): GAZ-AAA with the 4M quad mount, a 1.5 t six-wheel truck: its real weight 2480 kg (N-820) fell under the 2500 kg truck line of robz_crash_car, so it took the closed car table; it keeps the truck table it had at 3200 kg
 	{tag "fuel_petrol"}
 }

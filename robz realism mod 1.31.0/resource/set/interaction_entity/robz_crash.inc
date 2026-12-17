@@ -429,11 +429,21 @@
 )
 
 ; struck: car block (car.inc): truck, closed car or open car by own mass.
+; 2026-12-17 (owner: "Fix all of these", data findings review): a def may name its table with a tag, read before the mass: robz_crash_as_truck,
+;   robz_crash_as_closed or robz_crash_as_open. For the few defs whose real weight (2026-12-16, N-820) puts them in the
+;   table of another body: GAZ-AAA AA truck 2480 kg (truck), Kfz 15 2700 kg (open car, as at 630 kg before), Dodge
+;   WC-55 3200 kg (closed car, as at 2300 kg before). Was: mass only.
 (define "robz_crash_car"
 	{if min_mass 20000
 		{con "ROBZ-ALERT robz_crash_car_heavy_self: a car block vehicle weighs over 20 t, truck table used, robz_crash.inc robz_crash_car"}
 	}
-	{if min_mass 2500
+	{if tagged "robz_crash_as_truck"
+		("robz_crash_truck")
+		else tagged "robz_crash_as_closed"
+		("robz_crash_car_closed")
+		else tagged "robz_crash_as_open"
+		("robz_crash_car_open")
+		else min_mass 2500
 		("robz_crash_truck")
 		else min_mass 1500
 		("robz_crash_car_closed")
