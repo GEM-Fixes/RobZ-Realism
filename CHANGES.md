@@ -73,6 +73,12 @@ the M2's), Opel Maultier 3200 -> 3930 kg (the half-track's empty weight, not the
 2654 kg (travelling weight, as np_m5cannon). Sd.Kfz. 8 (the 8.8 cm Flak 18 Sfl., 20 t) and QF 17-pounder (2.1 t)
 checked and kept, sources added. BALANCE.md 0zzzzzzzzW, N-828.
 
+## Less stutter in matches with bots (2026-12-16)
+
+Each bot reads flag ownership once per simulation step and reuses the results when choosing targets and
+reinforcements. Spawn orders and delayed orders still check current ownership. This reduced the time spent
+on simulation in five-bot Battle Zones matches on Cirenaica, especially under Windows 8 compatibility mode.
+
 ## Off-road rolling resistance raised for loaded vehicles (2026-12-16, not run in the game)
 
 Owner 2026-12-16: "Offroad and slope resistance don't feel like they matter enough for overloaded towing, especially
