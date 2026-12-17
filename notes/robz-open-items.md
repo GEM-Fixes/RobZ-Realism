@@ -10821,6 +10821,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-831 TEST 2026-12-17 owner: "Fix all of these" (data findings review). pather.set: {DriveTerrain
+                  "shallow_water" x} in the 7 vehicle profiles (tank, tank.light, amphibia 0.4; armored 0.35;
+                  vehicle.large, vehicle.small 0.3; moto 0.25), the main class's Drive share as for "ground". Game
+                  check [T] in Enhanced with the switch on: a T-34 and an Opel Blitz ordered across a river with a
+                  bridge 200 m away (they take the bridge more often than with the switch off); game.log clean.
             N-830 TEST 2026-12-17 owner: "Fix all of these" (data findings review). robz_crash_car reads a def tag
                   before the mass: robz_crash_as_truck (gazaaa4m 2480 kg), robz_crash_as_open (kfz15, kfz15_gun
                   2700), robz_crash_as_closed (dodgewc55 3200): each keeps its table of before 2026-12-16. Scan: no

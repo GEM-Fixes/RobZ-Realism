@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Drive model: shallow water route share (2026-12-17, not run in the game)
+
+Owner 2026-12-17: "Fix all of these" (data findings review). With the drive model on, the AI's route search still
+priced shallow water by the game's Terrain row (0.5 for tanks, 0.33 for trucks) while the model drives there at 0.25
+to 0.4 of the top. Each of the 7 vehicle profiles in set/pather.set now has {DriveTerrain "shallow_water" x}, the
+share of its main drive class as for "ground": tracked 0.4, half-track 0.35, wheeled 0.3, moto 0.25. Classic and the
+switch off keep the Terrain rows. BALANCE.md 0zzzzzzzzW, N-831.
+
 ## Crash table by body for three vehicles the new weights moved (2026-12-17, not run in the game)
 
 Owner 2026-12-17: "Fix all of these" (data findings review). The crash rule picks a struck car's table by its

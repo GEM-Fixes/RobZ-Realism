@@ -299,6 +299,25 @@ now weigh their real empty weight and move up to the truck table as intended (Op
 Bedford QL 3 defs, 2000 -> 3200 / 3930 / 3277). Still in the closed car table at the template 2000 kg, unchanged
 and not looked into: botond, botond2, universal (props truck).
 
+### Shallow water route share (set/pather.set, Enhanced, drive switch on)
+
+The 7 vehicle profiles had a {DriveTerrain "ground" x} row (the route share of the profile's main drive class while
+the drive model drives) but none for shallow water, so the route search kept the Terrain row (0.5 / 0.7 / 0.33) while
+the model drove the vehicle at its Drive share there (0.25 to 0.4): fords looked up to twice as cheap as they drive.
+New rows, the same rule as "ground" (the main class's Drive share; AS64+ takes the cost 1/share - 1):
+
+| profile | main drive class | Terrain "shallow_water" (all modes) | DriveTerrain "shallow_water" (new) |
+|---|---|---|---|
+| tank, tank.light | tracked | 0.5 | 0.4 |
+| amphibia (LVT-4, Schwimmwagen) | tracked | 0.7 | 0.4 |
+| armored | halftrack | 0.5 | 0.35 |
+| vehicle.large, vehicle.small | wheeled | 0.33 | 0.3 |
+| moto | moto | 0.33 | 0.25 |
+
+Amphibians take the land Drive rows of their class in shallow water (no swimming class in the model), so their
+profile reads the tracked share as on "ground". Swamp stays closed to the path search (Terrain 0.0000001), so it has
+no DriveTerrain row.
+
 ## 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty
 
 Owner 2026-12-16: "Do towed guns, approximate unknown weights after looking harder". Closes N-825, open item N-827. git only (no undo folder). Game check [T].
