@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-12-16.
+Last updated: 2026-12-17.
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -10821,6 +10821,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-828 TEST 2026-12-17 owner: "Fix all of these" (data findings review). {mass} both modes: kubel 630 -> 730
+                  (DriveMass dropped), m4halftrack 7000 -> 7870 (combat weight, afvdatabase; DriveMass 8070 dropped),
+                  blitz3_6m 3200 -> 3930 (Maultier empty, quartermastersection), m5 2210 -> 2654 (travelling weight
+                  as np_m5cannon). Kept with sources: sdkfz8 20 t (the Flak 18 Sfl., not the 14.7 t tractor), qf17
+                  2.1 t. BALANCE 0zzzzzzzzW. Game check [T]: a Kuebelwagen with a Pak 36 and a Maultier with a gun in
+                  Enhanced; collisions of the three vehicles in Classic.
             N-827 TEST 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder". 101 towed gun defs {mass} = real
                   travelling weight (in action for emplaced defs, limbered figures and two-load guns), sources in
                   each def; AS 42 6000 -> 4000 (empty [H1]); Kfz 15 2700 and k50_tractor 4750 kept. BALANCE

@@ -172,7 +172,7 @@
 		}
 	}
 
-	{mass 20000}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 20000 kg = 20 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 14700}
+	{mass 20000}	; 2026-12-17 (owner: "Fix all of these", data findings review): checked, kept: this def is the 8.8 cm Flak 18 (Sfl.) auf schwerer Zugkraftwagen 12 t (armoured cab and engine, 88 mm gun), which weighed 20 t [H1] (Wikipedia "Sd.Kfz. 8": "The vehicle weighed 20 tonnes", https://en.wikipedia.org/wiki/Sd.Kfz._8); 14.7 t is the plain DB 10 tractor (Wikipedia infobox; tanks-encyclopedia.com repeats 14,700 kg for the Flak version too), so 20 t is not a laden figure | 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 20000 kg = 20 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 14700}
 	{Chassis
 		{Locomotion ("locomotion")
 			{MaxSpeed 34}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 34 km/h = 2/3 x real 51 km/h [H]; was {MaxSpeed 51} (set 2026-12-04 from {MaxSpeed	28})

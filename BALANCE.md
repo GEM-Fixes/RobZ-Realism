@@ -1,4 +1,4 @@
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzW. Data findings review: masses, cook-off bands, crash tags, shallow water routes, towed gun brakes (2026-12-17)
 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty (2026-12-16)
 0zzzzzzzzU. Drive model: full horsepower, empty truck weights, BS-3 tow limit off in Enhanced (2026-12-16)
 0zzzzzzzzT. Vehicles: the drive model, AS64 Enhanced only (2026-12-16)
@@ -233,6 +234,32 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzzW. Data findings review: masses, cook-off bands, crash tags, shallow water routes, towed gun brakes
+
+Owner 2026-12-17: "Fix all of these" (data findings review of the 2026-12-16 drive model and mass work). Open items
+N-828 to N-832. git only (no undo folder). Game check [T].
+
+### Masses (both modes)
+
+The N-820 rule (brief 4): {mass} = the real weight where the def was more than 15 % off; within 15 % the def kept its
+{mass} and the Enhanced DriveMass. Two defs were within 15 % of the real figure but more than 15 % under it measured on
+their own {mass}; both now carry the sourced weight and lose the DriveMass (it would equal {mass}). Towed guns follow
+the rule of 0zzzzzzzzV: the travelling weight, in action only for emplaced defs, limbered figures and two-load guns.
+
+| unit (def) | {mass} old -> new | source and why |
+|---|---|---|
+| Kuebelwagen (car/kubel/kubel.def) | 630 -> 730; DriveMass 730 dropped | 0.73 t (loco.report.tsv), the figure kubel_mgun and kubel_mgun_34 (the same car) have had since brief 4 |
+| M4 81 mm mortar carrier (btr/m2halftrack/m4halftrack.def) | 7000 -> 7870; DriveMass 8070 dropped | combat weight 17,350 lb = 7870 kg [H1], afvdatabase.com; 8070 was the M2's gross weight (TM 9-2800), the M2 defs keep it |
+| Opel Maultier (car/blitz3_6m/blitz3_6m.def) | 3200 -> 3930 | 3,930 kg [H1], quartermastersection.com Sd.Kfz. 3 (payload 2,000 kg listed apart, so empty; Wikipedia 3,930 to 5,500 kg); the empty-truck rule of 0zzzzzzzzU on the half-track conversion, not the plain Blitz's 3.2 t |
+| 3-inch Gun M5 (cannon/m5/m5.def) | 2210 -> 2654 | travelling weight 2,654 kg on carriage M6 [H1], quartermastersection.com (in action 2,210); np_m5cannon and np_m5cannon_43 already had 2654; crash class g3 unchanged |
+
+Checked and kept, source added to the def comment: btr/sdkfz8/sdkfz8.def 20000 is the 8.8 cm Flak 18 (Sfl.) auf
+schwerer Zugkraftwagen 12 t (armoured cab, 88 mm gun), 20 t in Wikipedia "Sd.Kfz. 8"; 14.7 t is the plain DB 10
+tractor (tanks-encyclopedia.com gives 14,700 kg for the Flak version too, apparently the tractor's figure), so 20 t is
+not a laden weight. cannon/qf17 (qf17, qf17_43) 2100: in action 4,624 lb = 2,097 kg (ra39-45.co.uk), and the
+17-pounder travelled on its own wheels with no limber; the round 3 t figures (Wikipedia carriage line,
+dday-overlord.com total) are not marked in action or travelling, so they do not override it.
+
 ## 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty
 
 Owner 2026-12-16: "Do towed guns, approximate unknown weights after looking harder". Closes N-825, open item N-827. git only (no undo folder). Game check [T].
@@ -273,7 +300,7 @@ g1) [I]: the class was set from the in-action figure there. Guns have no propell
 | 2 cm Flakvierling 38: 2cm_flakvierling38_fix | 1500 -> 1351 | H1 source read |
 | 2 cm Flakvierling 38 (weapon 20mm_flak38_x4; def has no wheel parts): flak38 | 1500 -> 2207 | H1 source read |
 | 21 cm Morser 18: morser18 | 4000 -> 16700 | H1 in action, one assembled gun (travel figure is two loads) |
-| 3-inch Gun M5: m5 | 2215 -> 2210 | H1 source read |
+| 3-inch Gun M5: m5 | 2215 -> 2210 (2654 since 2026-12-17, 0zzzzzzzzW: travelling weight) | H1 source read |
 | 3-inch Gun M5 (carriage M1/M6): np_m5cannon, np_m5cannon_43 | 2215 -> 2654 | H1 source read |
 | 3.7 cm Flak 36: 37mm_flak_36 | 1550 -> 2400 | H1 source read |
 | 37 mm AA gun M1939 (61-K): k61, k61_fix | 7800 -> 2100 | H1 source read |

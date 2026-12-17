@@ -1,4 +1,4 @@
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,14 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Masses: Kuebelwagen, M4 mortar carrier, Maultier, 3-inch M5 (2026-12-17, not run in the game)
+
+Owner 2026-12-17: "Fix all of these" (data findings review). Both modes: Kuebelwagen 630 -> 730 kg (as the two
+Kuebelwagen MG defs), M4 81 mm mortar carrier 7000 -> 7870 kg (its own combat weight; the Enhanced DriveMass 8070 was
+the M2's), Opel Maultier 3200 -> 3930 kg (the half-track's empty weight, not the Blitz's), 3-inch Gun M5 (m5) 2210 ->
+2654 kg (travelling weight, as np_m5cannon). Sd.Kfz. 8 (the 8.8 cm Flak 18 Sfl., 20 t) and QF 17-pounder (2.1 t)
+checked and kept, sources added. BALANCE.md 0zzzzzzzzW, N-828.
 
 ## Off-road rolling resistance raised for loaded vehicles (2026-12-16, not run in the game)
 

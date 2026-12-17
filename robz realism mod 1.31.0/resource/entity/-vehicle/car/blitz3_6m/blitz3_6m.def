@@ -36,7 +36,7 @@
   {Volume "bodyback"
     {thickness 6}
   }
-  {mass 3200}	; 2026-12-16 owner: "Fix the not done" (empty instead of laden weights for the trucks), both modes: 3.2 t [H] (ww2db Kfz. 305 Blitz lists one weight, 3.2 t, for a 3 t payload truck, so the empty weight); 5.8 t was near the laden weight; was {mass 5800} | 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 5800 kg = 5.8 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 2000}
+  {mass 3930}	; 2026-12-17 (owner: "Fix all of these", data findings review): Opel Maultier (Sd.Kfz. 3): 3930 kg [H1] (quartermastersection.com, https://www.quartermastersection.com/german/support-vehicles/529/SdKfz3: weight 3,930 kg, payload 2,000 kg; Wikipedia "Maultier" 3,930 to 5,500 kg), the empty weight of the half-track conversion by the empty-truck rule (the Blitz 3.2 t plus the Panzer I track assemblies); 3200 was the plain Blitz truck; both modes; was {mass 3200} | 2026-12-16 owner: "Fix the not done" (empty instead of laden weights for the trucks), both modes: 3.2 t [H] (ww2db Kfz. 305 Blitz lists one weight, 3.2 t, for a 3 t payload truck, so the empty weight); 5.8 t was near the laden weight; was {mass 5800} | 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 5800 kg = 5.8 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 2000}
   {Chassis
     {Locomotion ("locomotion")
     	{MaxSpeed 25.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 25.33 km/h = 2/3 x real 38 km/h [H]; was {MaxSpeed 38} (set 2026-12-04 from 25 (not on a line of this def))
