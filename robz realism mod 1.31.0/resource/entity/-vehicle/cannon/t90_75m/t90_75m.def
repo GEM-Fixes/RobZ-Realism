@@ -6,7 +6,7 @@
 	{component "standr" {RepairTime 20}}	; volume standr
 	{component "shield" {RepairTime 20}}	; volume shield
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_medium" "big_weapons" "gun_mode_change"}
-	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): Type 90 75 mm field gun, 1400 kg [H1r], rules in robz_crash.inc
+	{props "robz_gun_g2"}	; 2026-12-17 data review (owner: "Fix all of these"): crash class g2 (0.6 to 2 t) by the def mass 2000 kg, on the line: upper edge counts to the lighter class (as m43 at 600 kg = g1), rules in robz_crash.inc; class kept, was 1400 kg [H1r] (2026-12-04)
 
 	; --- Godny hitbox armor (ported from GodnyMod: t90_75m.def) ---
 

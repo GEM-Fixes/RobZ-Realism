@@ -237,7 +237,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 ## 0zzzzzzzzW. Data findings review: masses, cook-off bands, crash tags, shallow water routes, towed gun brakes
 
 Owner 2026-12-17: "Fix all of these" (data findings review of the 2026-12-16 drive model and mass work). Open items
-N-828 to N-832. git only (no undo folder). Game check [T].
+N-828 to N-837 (second pass: N-834 to N-837). git only (no undo folder). Game check [T].
 
 ### Masses (both modes)
 
@@ -271,7 +271,7 @@ the 48th. The 48 rows now read the current def mass: every edge moved by (new - 
 which is what propRow gives for an unchanged load. The kit, rounds and class reference of each row are unchanged.
 The generator itself does not run here (it needs the AS64 tools blastscale/lib.js and lib/sdlx.js and the game
 install for the vanilla item files, C:/dev/as64/src/tools and F:/SteamLibrary/...; neither is on this machine);
-`node build/loadgate/loadgate_gen.js --check` on the owner's machine must pass, or a full --apply rerun replaces these
+[Second pass, below: the generator does run on the owner's machine.] `node build/loadgate/loadgate_gen.js --check` on the owner's machine must pass, or a full --apply rerun replaces these
 rows. Check: every robz_pm_ row now reads its def's {mass} (the review's cookoff scan finds none off). robz_pm_as423
 (AS 42, 4.5 -> 4 t): pb_none 4455 -> 3960, pb_a 4703.5 -> 4203.5, pb_e 5143.78 -> 4643.78.
 
@@ -318,6 +318,50 @@ Amphibians take the land Drive rows of their class in shallow water (no swimming
 profile reads the tracked share as on "ground". Swamp stays closed to the path search (Terrain 0.0000001), so it has
 no DriveTerrain row.
 
+### Second pass (2026-12-17): cook-off rows by the generator, Flakvierling weight, gun classes, BS-3 unlinker
+
+Cook-off rows. Six robz_prop_band_gen rows were still on the old def masses. `node build/loadgate/loadgate_gen.js
+--apply` (it runs on the owner's machine) rewrote robz_cookoff_gen.inc; `--check` passes ("tags, include and table
+match the loads"). Same rule as the first pass: every edge moved by (new - old mass), pb_none = def mass x 0.99.
+
+| row | def {mass} old -> new | pb_none old -> new | pb_over old -> new |
+|---|---|---|---|
+| robz_pm_3ro (car/3ro) | 2750 -> 5610 | 2722.5 -> 5553.9 | 3664 -> 6524 |
+| robz_pm_bm_8_24 (tank_light/bm_8_24) | 9800 -> 5800 | 9702 -> 5742 | 10363 -> 6363 |
+| robz_pm_np_bm31 (car/np_bm31) | 8000 -> 4480 | 7920 -> 4435.2 | 11523.2 -> 8003.2 |
+| robz_pm_np_sdkfz250_10 (btr/np_sdkfz250_11) | 8200 -> 5700 | 8118 -> 5643 | 8715.83 -> 6215.83 |
+| robz_pm_np_sdkfz250_7 | 8200 -> 5700 | 8118 -> 5643 | 8496 -> 5996 |
+| robz_pm_np_sdkfz250_9 | 8200 -> 5700 | 8118 -> 5643 | 8380.32 -> 5880.32 |
+| robz_pm_ke_nu (no mass change) | 8400 | 8316 | 8884.93 -> 8884.92 (rounding) |
+
+2 cm Flakvierling 38 without wheels (cannon/flak38/flak38.def). The def has no wheel parts, so it is an emplaced gun:
+{mass} 2207 -> 1351, the in-action weight of the mobile version, 2979 lb [H1] (lonesentry.com, the page the comment
+already cited; draft weight 4866 lb = 2207 kg). The review figure of about 1520 kg is the Wikipedia in-action weight;
+1351 is kept because it is the same source and the same figure as 2cm_flakvierling38_fix. The wheeled
+2cm_flakvierling38 has wheel parts ("wheel" wheelr / wheell) and keeps the travelling weight 2207. Nothing else reads
+the flak38 mass (no wheels, so no tow; guns have no cook-off band rows).
+
+Gun crash and wear classes. The class word (props robz_gun_g0..g4) picks the crash rules (robz_crash.inc), the blast
+wear pool (cannon.inc, robz_gun_wear.inc) and the big-hit size (robz_gun_bighit_hits.inc). Bands (robz_crash.inc
+GUN CLASSES): g0 under 150 kg, g1 150 to 600 kg, g2 0.6 to 2 t, g3 2 to 8 t, g4 over 8 t. An edge value goes to the
+lighter class, as m43 at exactly 600 kg is g1 (crash2/gun_weights.tsv: "exactly on the line, g1 = 150-600").
+
+| def | {mass} | class old -> new |
+|---|---|---|
+| cannon/2cm_flak38/2cm_flak38.def | 748 | g1 -> g2 |
+| cannon/flak38_wheeled/flak38_wheeled.def | 748 | g1 -> g2 |
+| cannon/pak47/pak47.def | 800 | g1 -> g2 |
+| cannon/mk10/mk10.def | 499 | g2 -> g1 |
+| cannon/2cm_flakvierling38/2cm_flakvierling38.def | 2207 | g2 -> g3 |
+| cannon/flak38/flak38.def | 1351 | g2 kept (comment said 1500 kg) |
+| cannon/t90_75m/t90_75m.def | 2000 | g2 kept (top edge of g2) |
+
+BS-3 tow unlinker (set/interaction_entity/cannon.inc "bs3" on contact, dummy.inc "tractor"), no data change. The
+unlinker sits in (mod not "as64_enhanced" ...). A data list sees which mod is loaded, not the lobby switch
+"Realistic vehicle driving". So with AS64+ loaded and the switch off the unlinker stays off: a light tractor keeps
+the BS-3 hooked, and only the engine's tow slowdown (AS64+ TowSpeedShare) holds it back, not the drive model.
+Classic and vanilla keep the unlinker. N-836.
+
 ## 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty
 
 Owner 2026-12-16: "Do towed guns, approximate unknown weights after looking harder". Closes N-825, open item N-827. git only (no undo folder). Game check [T].
@@ -335,7 +379,7 @@ leIG 18, 76mm_m1909 x3, flak41, longtom x2, m42 x2, m43, nebelwerfer42, np_pak40
 The drive model counts a boarded gun's {mass} on the tractor (TowedMass), so towing in Enhanced now feels the real
 load. Crash classes (props robz_gun_g0..g4) kept as set on 2026-12-04; six defs now sit across a class line by the new
 mass (2cm_flak38 and flak38_wheeled 748 in g1, 2cm_flakvierling38 and flak38 2207 in g2, mk10 499 in g2, pak47 800 in
-g1) [I]: the class was set from the in-action figure there. Guns have no propellant band rows (robz_cookoff_gen.inc).
+g1) [I]: the class was set from the in-action figure there. [Re-classed 2026-12-17, 0zzzzzzzzW second pass.] Guns have no propellant band rows (robz_cookoff_gen.inc).
 
 | gun: defs | {mass} old -> new | basis |
 |---|---|---|
@@ -356,7 +400,7 @@ g1) [I]: the class was set from the in-action figure there. Guns have no propell
 | 2 cm Flak 38: 2cm_flak38_fix | 1000 -> 411 | H1 source read |
 | 2 cm Flakvierling 38: 2cm_flakvierling38 | 1500 -> 2207 | H1 source read |
 | 2 cm Flakvierling 38: 2cm_flakvierling38_fix | 1500 -> 1351 | H1 source read |
-| 2 cm Flakvierling 38 (weapon 20mm_flak38_x4; def has no wheel parts): flak38 | 1500 -> 2207 | H1 source read |
+| 2 cm Flakvierling 38 (weapon 20mm_flak38_x4; def has no wheel parts): flak38 | 1500 -> 2207 (1351 since 2026-12-17, 0zzzzzzzzW: in action, no wheels) | H1 source read |
 | 21 cm Morser 18: morser18 | 4000 -> 16700 | H1 in action, one assembled gun (travel figure is two loads) |
 | 3-inch Gun M5: m5 | 2215 -> 2210 (2654 since 2026-12-17, 0zzzzzzzzW: travelling weight) | H1 source read |
 | 3-inch Gun M5 (carriage M1/M6): np_m5cannon, np_m5cannon_43 | 2215 -> 2654 | H1 source read |

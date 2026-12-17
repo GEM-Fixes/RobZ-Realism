@@ -11,6 +11,26 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Cook-off rows regenerated, Flakvierling weight, gun crash classes, BS-3 unlinker note (2026-12-17, not run in the game)
+
+Owner 2026-12-17: "Fix all of these" (data findings review, second pass). BALANCE.md 0zzzzzzzzW, N-834 to N-837.
+- Cook-off: six propellant band rows still held old def masses (3RO 2750 -> 5610 kg, BM-8-24 9800 -> 5800, BM-31
+  truck 8000 -> 4480, Sd.Kfz. 250/7, /9, /10 8200 -> 5700). build/loadgate/loadgate_gen.js runs on the owner's
+  machine after all: --apply rewrote robz_cookoff_gen.inc (those six rows, plus a 0.01 kg rounding on robz_pm_ke_nu)
+  and --check passes.
+- 2 cm Flakvierling 38 (cannon/flak38/flak38.def, no wheel parts): {mass} 2207 -> 1351, the in-action weight from the
+  same source (lonesentry.com: 2979 lb, mobile version; the figure 2cm_flakvierling38_fix has). The wheeled
+  2cm_flakvierling38 keeps its travelling weight 2207.
+- Gun crash and wear classes (props robz_gun_gN by the def mass; g1 150-600 kg, g2 0.6-2 t, g3 2-8 t): 2cm_flak38
+  and flak38_wheeled g1 -> g2 (748 kg), pak47 g1 -> g2 (800), mk10 g2 -> g1 (499), 2cm_flakvierling38 g2 -> g3
+  (2207). Kept: flak38 g2 (1351), t90_75m g2 (2000 kg is the top edge of g2, as m43 at 600 kg is g1).
+- BS-3 tow unlinker, no data change: it sits in (mod not "as64_enhanced" ...), and a data list cannot see the lobby
+  switch "Realistic vehicle driving". With AS64+ loaded and the switch off, the unlinker stays off: a light tractor
+  keeps the BS-3 hooked and only the engine's tow slowdown (AS64+ TowSpeedShare) holds it back, not the drive model.
+  Classic and vanilla keep the unlinker. notes/robz-drive-model-2026-12-16.md.
+- Not done here: the sub-mod "robz shrapnel canister" holds 49 stale whole copies (t90_75m among them); its
+  build/gen_copies.js must be rerun (N-837).
+
 ## Drive model: shallow water route share (2026-12-17, not run in the game)
 
 Owner 2026-12-17: "Fix all of these" (data findings review). With the drive model on, the AI's route search still
@@ -34,6 +54,8 @@ still held the def masses of before 2026-12-16: 33 lighter defs always read pb_u
 robz_prop_mass_under_empty, 14 heavier defs always read the top band, and the M4 mortar carrier would have joined
 them. Every edge of those rows moved by the mass change, as build/loadgate/loadgate_gen.js computes it (that tool
 needs the AS64 tools and the game install, so it did not run here; its --check must pass on the owner's machine).
+[2026-12-17 second pass: the generator does run on the owner's machine; its --apply found six more rows, and
+--check passes. Entry above.]
 BALANCE.md 0zzzzzzzzW, N-829.
 
 ## Masses: Kuebelwagen, M4 mortar carrier, Maultier, 3-inch M5 (2026-12-17, not run in the game)

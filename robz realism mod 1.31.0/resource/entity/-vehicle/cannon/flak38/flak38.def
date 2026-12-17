@@ -59,14 +59,14 @@
 		}
 	}
 	
-	{mass 2207}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 2 cm Flakvierling 38 (weapon 20mm_flak38_x4; def has no wheel parts): travelling weight 2207 kg [H1] (https://lonesentry.com/manuals/german_aa/gaa7_german_antiaircraft_aa_guns.html); was {mass 1500}
+	{mass 1351}	; 2026-12-17 data review (owner: "Fix all of these"): 2 cm Flakvierling 38 (weapon 20mm_flak38_x4): the def has no wheel parts, so the in-action weight (mobile version) 2979 lb = 1351 kg [H1] (https://lonesentry.com/manuals/german_aa/gaa7_german_antiaircraft_aa_guns.html, the same figure as 2cm_flakvierling38_fix); was {mass 2207} (travelling weight in draft, 2026-12-16), before that {mass 1500}
 	{Extension "Flak38.mdl"}
 	{bone "turret"
 		{speed 0.015}
 	}					
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	; ---- RobZ block (build/singleonly/inplace.js), values from the donor 2cm_flakvierling38_fix [E] ----
-	{props "robz_gun_g2"}	; crash class by the def mass 1500 kg, rules in robz_crash.inc
+	{props "robz_gun_g2"}	; crash class g2 (0.6 to 2 t) by the def mass 1351 kg, rules in robz_crash.inc (2026-12-17 data review (owner: "Fix all of these"): comment said 1500 kg; class unchanged)
 	; armour areas of 2cm_flakvierling38_fix (an area the donor leaves at 0 for its own volumes is left out)
 	{armor
 		{setting "turret"

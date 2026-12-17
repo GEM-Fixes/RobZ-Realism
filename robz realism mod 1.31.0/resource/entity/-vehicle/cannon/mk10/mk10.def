@@ -48,7 +48,7 @@
 	}					
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	; ---- RobZ block (build/singleonly/inplace.js), values from the donor oerlikon [E] ----
-	{props "robz_gun_g2"}	; crash class by the def mass 800 kg, rules in robz_crash.inc
+	{props "robz_gun_g1"}	; 2026-12-17 data review (owner: "Fix all of these"): crash class g1 (150 to 600 kg) by the def mass 499 kg, in-action weight, rules in robz_crash.inc; was g2 (def mass 800 kg)
 	; armour areas of oerlikon (an area the donor leaves at 0 for its own volumes is left out)
 	{armor
 		{setting "turret"

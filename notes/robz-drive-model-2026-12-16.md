@@ -153,4 +153,11 @@ Owner: "make the adaptations of the existing keys and the use of the new keys in
 has". The Enhanced lists now carry {DriveGears} and {DriveBrakeTime} in place of {Gears} and {BrakeTime}, and the
 pather profiles carry {DriveTerrain "ground" x} in place of the Enhanced "ground" Terrain row. AS64+ reads them only
 while its "Realistic vehicle driving" lobby setting is on; off, every vehicle keeps the game's Gears, BrakeTime and
-route costs. Same values as before.
+route costs. Same values as before.## BS-3 unlinker and the lobby switch (2026-12-17)
+
+The BS-3's tow unlinker (cannon.inc "bs3" on contact, dummy.inc "tractor": a light tractor drops the gun) sits inside
+`(mod not "as64_enhanced" ...)`. A data list can test which mod is loaded, not the lobby switch, so it cannot follow
+"Realistic vehicle driving". With AS64+ loaded and the switch OFF the unlinker stays off: a light tractor keeps the
+BS-3 hooked and drives with the game's own keys, held back only by the engine's tow slowdown (AS64+ TowSpeedShare),
+not by the drive model's weight pull. With the switch on, the drive model limits the tow by weight, as planned.
+AS64 Classic and vanilla keep the unlinker. No data change (owner review 2026-12-17); open item N-836.

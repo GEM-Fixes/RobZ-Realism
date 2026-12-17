@@ -3112,6 +3112,8 @@ E-32  Seen on the redrawn armour sheet (2026-11-29, all 42 sheets redrawn after 
       the Panzer IV chassis (class medium: 20). It is not in the pass's list of units whose Gates of Hell
       figure differs from the class. Check its Gates of Hell figure with the per-unit track pass (Q-42),
       and look for other units whose class macro does not match their chassis.
+E-33  BS-3 tow unlinker with AS64+ loaded and the lobby drive switch off: the unlinker stays off (data cannot see
+      the switch); only the engine's tow slowdown holds a light tractor back. N-836.
 ----------------------------------------------------------------------------------------------------------------
 
 ## 5. Left out on purpose
@@ -10821,6 +10823,26 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-837 OPEN 2026-12-17 (found by the second data review pass) the sub-mod "robz shrapnel canister" holds 49
+                  whole copies of main-mod files (48 defs + resupply_generic.inc) that are stale against the main mod
+                  (gen_copies.js would rewrite all 49: components, breech boxes, masses, crash tags; t90_75m and the
+                  dodgewc55 of N-830 among them). Not rerun in this pass (outside the review's file set). To do:
+                  node "robz shrapnel canister/build/gen_copies.js", check the diff, commit; then repack the sub-mod.
+            N-836 EDGE 2026-12-17 BS-3 tow unlinker (cannon.inc "bs3", dummy.inc "tractor") is inside (mod not
+                  "as64_enhanced" ...): data cannot see the lobby switch "Realistic vehicle driving". AS64+ with the
+                  switch OFF: no unlinker, a light tractor tows the BS-3, held back only by the engine tow slowdown
+                  (TowSpeedShare), not by the drive model. Owner: no data change. Fix needs AS64+ to expose the switch
+                  to data (a mod-list name or a tag); say so to change it. Game check [T]: AS64+, switch off, a light
+                  tractor with the BS-3 (hooked, slow); switch on (hooked, crawls by weight); Classic (unhooks).
+            N-835 TEST 2026-12-17 gun weights and crash / wear classes (BALANCE 0zzzzzzzzW second pass): flak38.def
+                  (no wheel parts) {mass} 2207 -> 1351 in action (lonesentry 2979 lb; the review's ~1520 is the
+                  Wikipedia figure); robz_gun_g: 2cm_flak38, flak38_wheeled g1 -> g2 (748), pak47 g1 -> g2 (800),
+                  mk10 g2 -> g1 (499), 2cm_flakvierling38 g2 -> g3 (2207, has wheels, travelling weight kept);
+                  kept flak38 g2, t90_75m g2 (2000 = top edge of g2, as m43 600 = g1). Game check [T]: a T-34 at
+                  15 km/h into a 2cm_flak38 (g2 now) and into a Flakvierling 38 (g3: track break 0.15 above 20).
+            N-834 DONE 2026-12-17 cook-off rows: loadgate_gen.js runs on the owner's machine; --apply rewrote six
+                  stale robz_prop_band_gen rows (3ro, bm_8_24, np_bm31, np_sdkfz250_7/_9/_10) plus a rounding on
+                  ke_nu; --check passes. Closes the "to do on the owner's machine" step of N-829.
             N-831 TEST 2026-12-17 owner: "Fix all of these" (data findings review). pather.set: {DriveTerrain
                   "shallow_water" x} in the 7 vehicle profiles (tank, tank.light, amphibia 0.4; armored 0.35;
                   vehicle.large, vehicle.small 0.3; moto 0.25), the main class's Drive share as for "ground". Game
