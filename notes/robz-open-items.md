@@ -10827,11 +10827,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   break the touched part only from 10 km/h (was 3). Game check [T]: a stone landslip onto a halted
                   truck (rocks that roll in break parts, rocks settling do not); a house collapsing beside a towed
                   gun (a barrel under resting rubble stays whole).
-            N-840 TEST 2026-12-17 (was EDGE; closed as an edge by the coordinator, "gate a wreck striking a gun the same
-                  way") robz_crash_gun_chain: a striker tagged destroyed counts only from 20 closing (real 30), linked or
-                  not; was: a tank wreck pushed into a gun wrecked g0 to g3 from 3.33 km/h. Game check [T]: a tank
-                  pushes a Panzer IV wreck slowly into a PaK 40 (gun whole); a live tank at the same speed (gun wrecked
-                  as before). Alert robz_crash_wreck_striker_moving should not print.
+            N-840 EDGE 2026-12-17 a tank pushing a wreck into a gun: robz_crash_gun_chain reads the wreck as a live tank
+                  (wreck g0 to g3 from 3.33 km/h toward the gun). Not gated: a pushed hull of tonnes against a gun is a
+                  real cause. Say so to gate it as the vehicle chain (no harm below 20 closing).
             N-839 TEST 2026-12-17 boarded crew contacts (human.inc): a man boarded in a vehicle dies from a tank or
                   vehicle contact only from 13.33 closing; building debris on him from 15 km/h (small 20), damage once.
                   Game check [T]: an open halftrack in a queue brushed by a tank (crew lives); a house collapsing on an

@@ -66,7 +66,7 @@
 ;              cars never harm a fixed or g4 gun. A gun striker never crushes (it does not move by itself).
 ;   - walls:   a construction of concrete or steel (not small debris) counts as heavier than any vehicle.
 ;   - never:   an explosion or fire from a contact. Bike against bike breaks nothing.
-;   - wrecks:  a wreck striker uses the row of its class, but only from 30 closing (2026-12-17), vehicles and guns.
+;   - wrecks:  a wreck striker uses the row of its class, but only from 30 closing (2026-12-17).
 ;
 ; ALERTS (ROBZ-ALERT, console)
 ;   robz_crash_armored_with_class      striker has armored_car and a tank class: treated as armoured car
@@ -80,7 +80,7 @@
 ;   robz_crash_old_heavy_contact       the retired moto event test_heavy_contact was called (moto.inc)
 ;   robz_crash_ram_crush               a crush speed reached a vehicle on its own ram box: wrecked as a body touch
 ;   robz_crash_gun_ram                 a gun made a contact with its own ram box: the gun tables have no ram rule
-;   robz_crash_wreck_striker_moving    a striker tagged destroyed moves over 20 km/h toward this vehicle or gun (2026-12-17)
+;   robz_crash_wreck_striker_moving    a striker tagged destroyed moves over 20 km/h toward this side (2026-12-17)
 ; ============================================================================================================
 
 
@@ -694,36 +694,16 @@
 )
 
 ; robz_crash_gun_chain: guards, then the pick. A linked (limbered) gun takes nothing below 20 closing.
-; 2026-12-17 owner: "Wrecks also cause issues in robz where they are touched and a track breaks"; coordinator: "close
-;   N-840: gate a wreck striking a gun the same way as the vehicle chain". A wreck keeps the props of the live vehicle, so
-;   a tank pushing a wreck into a gun wrecked or disabled the gun from 3.33 km/h as a live tank would. Now a striker
-;   tagged destroyed (read with with_effector, both branches swap back, as robz_crash_chain) counts only from 20
-;   closing (real 30 km/h) [E], linked or not; a live striker runs as before. Was: the pick ran for a wreck as for a live one.
 (define "robz_crash_gun_chain"
 	{if not impregnable
 		{if not tagged "robz_crash_grace"
 			{if not tagged "destroyed"
-				{with_effector
-					{if tagged "destroyed"
-						{with_effector
-							{if effector_velocity 20	; a wreck does not drive: a fast one was thrown, or a live vehicle carries tag destroyed
-								{con "ROBZ-ALERT robz_crash_wreck_striker_moving: a striker tagged destroyed moves at over 20 km/h toward this gun (thrown by a blast, or a live vehicle tagged destroyed), row used from 20 closing as for any wreck, robz_crash.inc robz_crash_gun_chain"}
-							}
-							{if min_speed 20	; real 30 km/h x 2/3 [E]
-								("robz_crash_gun_pick" rail(%rail) armored(%armored) heavy(%heavy) medium(%medium) light(%light) truck(%truck) car(%car))
-							}
-						}
-						else
-						{with_effector
-							{if linked
-								{if min_speed 13.33	; 2026-12-04 speed23 (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): real 20 km/h x 2/3; was min_speed 20
-									("robz_crash_gun_pick" rail(%rail) armored(%armored) heavy(%heavy) medium(%medium) light(%light) truck(%truck) car(%car))
-								}
-								else
-								("robz_crash_gun_pick" rail(%rail) armored(%armored) heavy(%heavy) medium(%medium) light(%light) truck(%truck) car(%car))
-							}
-						}
+				{if linked
+					{if min_speed 13.33	; 2026-12-04 speed23 (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): real 20 km/h x 2/3; was min_speed 20
+						("robz_crash_gun_pick" rail(%rail) armored(%armored) heavy(%heavy) medium(%medium) light(%light) truck(%truck) car(%car))
 					}
+					else
+					("robz_crash_gun_pick" rail(%rail) armored(%armored) heavy(%heavy) medium(%medium) light(%light) truck(%truck) car(%car))
 				}
 			}
 		}

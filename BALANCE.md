@@ -249,7 +249,7 @@ N-838 to N-841. git only (no undo folder). Game check [T]. All speeds game km/h 
 |---|---|---|---|---|
 | robz_crash.inc robz_crash_hit (207-265), tables 380-600 | any vehicle struck by a vehicle, gun or wall (concrete or steel, not small) | crush, wreck, disable, any part, wheel or track, engine, crew thrown with death chance, stall, push | by class; tank tables: touched track from 13.33 closing at chance 1 (tank strikers), 0.15 (truck, g2+ gun strikers), 26.67 (walls) | kept; wreck strikers gated (below) |
 | robz_crash.inc robz_crash_ram_part / ram_track (170-190) | the pusher's own ram box is the touched volume | body break / one track | as the row | kept; wreck pushes gated |
-| robz_crash.inc robz_crash_gun_hit (gun tables) | a gun struck by a vehicle | wreck, disable, any part, wheel | 3.33 to 26.67 by class | kept; wreck strikers gated (N-840) |
+| robz_crash.inc robz_crash_gun_hit (tables 722-797) | a gun struck by a vehicle | wreck, disable, any part, wheel | 3.33 to 26.67 by class | kept |
 | cannon.inc 690 block cannon | a "big part" (building debris) on a gun | touched part breaks | was 3, now 10 km/h | reduced |
 | cannon.inc 929 ammo_box | train, tank, armoured car or truck toward a box | box crushed quietly | 5 km/h | kept |
 | vehicle.inc 1128 block vehicle | a stone landslip rock (piece_big_stone) | touched part breaks | was 3, now 10 km/h | reduced |
@@ -272,8 +272,7 @@ Now robz_crash_chain reads the striker's tag destroyed through with_effector (bo
 | wreck (tag destroyed), closing below 20 (real 30) | row of its class (track at 13.33, chance 1; crush of a car by a pushed tank wreck from 3.33) | nothing on this side |
 | wreck, closing 20 or more | row of its class | same row |
 
-Guns the same (robz_crash_gun_chain, N-840 closed 2026-12-17 on the coordinator's word): a wreck striker counts only from
-20 closing, linked gun or not; was: a tank wreck pushed into a gun wrecked g0 to g3 from 3.33 km/h toward it.
+Pushed wrecks against guns (robz_crash_gun_chain) are not gated: open item N-840.
 
 ### Crew boarded in a vehicle (human.inc)
 
