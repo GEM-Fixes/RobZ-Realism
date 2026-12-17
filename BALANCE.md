@@ -260,6 +260,27 @@ not a laden weight. cannon/qf17 (qf17, qf17_43) 2100: in action 4,624 lb = 2,097
 17-pounder travelled on its own wheels with no limber; the round 3 t figures (Wikipedia carriage line,
 dday-overlord.com total) are not marked in action or travelling, so they do not override it.
 
+### Cook-off propellant bands (robz_cookoff_gen.inc, robz_prop_band_gen)
+
+Each propellant band row is a ladder of min_mass edges: def mass + kit + a share of the rounds (pb_a to pb_e, the
+over-base alert pb_over) and def mass x 0.99 (pb_none: no rounds left), else pb_under (build/loadgate/loadgate_gen.js
+propRow). The rows were written before the mass changes of 2026-12-16, so 48 defs no longer fitted their row: 33
+lighter defs were always below the def mass x 0.99 (pb_under, console alert robz_prop_mass_under_empty), 14 heavier
+defs were always over the top edge (pb_e and pb_over at any load), and m4halftrack (0zzzzzzzzW above) would have been
+the 48th. The 48 rows now read the current def mass: every edge moved by (new - old mass), pb_none = new mass x 0.99,
+which is what propRow gives for an unchanged load. The kit, rounds and class reference of each row are unchanged.
+The generator itself does not run here (it needs the AS64 tools blastscale/lib.js and lib/sdlx.js and the game
+install for the vanilla item files, C:/dev/as64/src/tools and F:/SteamLibrary/...; neither is on this machine);
+`node build/loadgate/loadgate_gen.js --check` on the owner's machine must pass, or a full --apply rerun replaces these
+rows. Check: every robz_pm_ row now reads its def's {mass} (the review's cookoff scan finds none off). robz_pm_as423
+(AS 42, 4.5 -> 4 t): pb_none 4455 -> 3960, pb_a 4703.5 -> 4203.5, pb_e 5143.78 -> 4643.78.
+
+| rows (def mass old -> new) | count |
+|---|---|
+| lighter: as423, bm13, bt42, chi_nu, cometa34, cometa34_elite_gun, gmc_fuel, ha_go, ho_i, ho_ri, ho_ri_1, ke_nu, m10wolverine (3), m1139, m12gmc (2), m3stuart_early, m3stuart_eng, m4a4_tulip, marder_3h, nimrod, p40, pz4d, sdkfz251_1_stuka, t60, toldi1, turan1, wespe, wespe_ger2, zgkw303f, zis_30 | 33 |
+| heavier: ba11, bishop, black_prince, brummbar_early, centurion, dodgewc55, m149, m149_vet, pz2l, sdkfz303, sdkfz8, staghound, staghound_e1, staghound_mk3 | 14 |
+| heavier, this review: m4halftrack 7000 -> 7870 | 1 |
+
 ## 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty
 
 Owner 2026-12-16: "Do towed guns, approximate unknown weights after looking harder". Closes N-825, open item N-827. git only (no undo folder). Game check [T].
@@ -356,8 +377,8 @@ g1) [I]: the class was set from the in-action figure there. Guns have no propell
 
 Looked again, no change: Kfz 15 stays 2700 (Wikipedia "Einheits-PKW der Wehrmacht": medium car curb weight 2,700 kg;
 the open Horch version 3,080 kg); k50_tractor stays 4750 [E] (the Hanomag K 50 crawler pages would not load; 4.75 t
-fits a 50 hp crawler). The as423 propellant band row (robz_pm_as423) still reads the 4.5 t mass of 2026-12-04;
-build/loadgate/loadgate_gen.js does not run here, rerun it to move the band.
+fits a 50 hp crawler). The as423 propellant band row (robz_pm_as423) read the 4.5 t mass of 2026-12-04; moved to 4 t on 2026-12-17
+(0zzzzzzzzW, with 47 other rows).
 
 Identity notes: pak47 fires the Japanese 47mm_type1, so the Type 1 47 mm figure (800 kg) is used; its crash comment
 says KPUV vz. 38. pak57 has no real Japanese 57 mm towed gun, so the QF 6-pounder's 1143 kg [E]. flak18a fires the

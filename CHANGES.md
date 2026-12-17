@@ -11,6 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Cook-off propellant bands follow the new masses (2026-12-17, not run in the game)
+
+Owner 2026-12-17: "Fix all of these" (data findings review). 48 rows of robz_prop_band_gen (robz_cookoff_gen.inc)
+still held the def masses of before 2026-12-16: 33 lighter defs always read pb_under and raised the console alert
+robz_prop_mass_under_empty, 14 heavier defs always read the top band, and the M4 mortar carrier would have joined
+them. Every edge of those rows moved by the mass change, as build/loadgate/loadgate_gen.js computes it (that tool
+needs the AS64 tools and the game install, so it did not run here; its --check must pass on the owner's machine).
+BALANCE.md 0zzzzzzzzW, N-829.
+
 ## Masses: Kuebelwagen, M4 mortar carrier, Maultier, 3-inch M5 (2026-12-17, not run in the game)
 
 Owner 2026-12-17: "Fix all of these" (data findings review). Both modes: Kuebelwagen 630 -> 730 kg (as the two

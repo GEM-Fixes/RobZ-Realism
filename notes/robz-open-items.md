@@ -10821,6 +10821,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-829 TEST 2026-12-17 owner: "Fix all of these" (data findings review). robz_prop_band_gen: 48 rows
+                  (33 lighter defs stuck in pb_under with the alert robz_prop_mass_under_empty, 14 heavier stuck in
+                  pb_e / pb_over, plus m4halftrack) moved to the current {mass} by propRow's own formula (edges +
+                  new - old, pb_none new x 0.99), incl. robz_pm_as423 (4.5 -> 4 t). loadgate_gen.js cannot run here
+                  (C:/dev/as64/src/tools blastscale/lib.js, lib/sdlx.js and the game install missing). To do on the
+                  owner's machine: node build/loadgate/loadgate_gen.js --check (must pass; else --apply). Game check
+                  [T]: a burning AS 42 and a burning Ho-Ri log no robz_prop_mass_under_empty.
             N-828 TEST 2026-12-17 owner: "Fix all of these" (data findings review). {mass} both modes: kubel 630 -> 730
                   (DriveMass dropped), m4halftrack 7000 -> 7870 (combat weight, afvdatabase; DriveMass 8070 dropped),
                   blitz3_6m 3200 -> 3930 (Maultier empty, quartermastersection), m5 2210 -> 2654 (travelling weight
@@ -10831,8 +10838,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   travelling weight (in action for emplaced defs, limbered figures and two-load guns), sources in
                   each def; AS 42 6000 -> 4000 (empty [H1]); Kfz 15 2700 and k50_tractor 4750 kept. BALANCE
                   0zzzzzzzzV. Game check [T] in Enhanced: an Opel Blitz with a Pak 43 (4750) against a Pak 40 (1500)
-                  0-20 km/h and on a hill; a Kuebel with a Pak 36 still moves. Open: robz_pm_as423 band reads the old
-                  mass (rerun build/loadgate/loadgate_gen.js); six crash classes across a line (BALANCE 0zzzzzzzzV).
+                  0-20 km/h and on a hill; a Kuebel with a Pak 36 still moves. robz_pm_as423 band moved to 4 t
+                  2026-12-17 (N-829); six crash classes across a line (BALANCE 0zzzzzzzzV).
             N-826 TEST 2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; "Fix
                   the not done"; "You can remove the heavy tow script unlinker since this effectively supplements
                   it". Power x 1 real hp on 425 entries (was x 2/3; Goliath already x 1); type97 dpower 24 [H1];
