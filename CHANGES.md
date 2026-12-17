@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Less stutter in matches with bots (2026-12-16)
+
+Each bot reads flag ownership once per simulation step and reuses the results when choosing targets and
+reinforcements. Spawn orders and delayed orders still check current ownership. This reduced the time spent
+on simulation in five-bot Battle Zones matches on Cirenaica, especially under Windows 8 compatibility mode.
+
 ## Off-road rolling resistance raised for loaded vehicles (2026-12-16, not run in the game)
 
 Owner 2026-12-16: "Offroad and slope resistance don't feel like they matter enough for overloaded towing, especially

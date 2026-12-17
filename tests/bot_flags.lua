@@ -1,0 +1,182 @@
+-- From the repository root: lua tests/bot_flags.lua [path/to/original/bot.lua]
+-- Lua 5.2+. The optional baseline runs against the same roster, clock and inputs.
+local dir = "robz realism mod 1.31.0/resource/script/multiplayer/"
+local current = dir .. "bot.lua"
+
+local function game(script, n, team)
+	local g = {board = {}, reads = 0, time = 1000, orders = {}, buys = {}, draws = 0}
+	for i = 1, n do g.board[i] = {name = "f"..i, occupant = ""} end
+	local scene = {Squads = {}}
+	function scene:IsSquadExists(id) return self.Squads[id] ~= nil end
+	setmetatable(scene, {__index = function(_, key)
+		if key ~= "Flags" then return nil end
+		g.reads = g.reads + 1
+		local list = {}
+		for i, f in ipairs(g.board) do
+			-- Like AS64, return fresh objects with no element at index 1.
+			list[i+1] = {name = f.name, occupant = f.occupant}
+		end
+		return list
+	end})
+	local events = {Subscribe = function() end, KillQuantTimer = function() end}
+	function events:SetQuantTimer(fn) return fn end
+	local commands = {}
+	function commands:Income() return 1000 end
+	function commands:EnemyHasTanks() return g.time % 7 < 4 end
+	function commands:Spawn(unit, size)
+		table.insert(g.buys, unit.."/"..size)
+		return #g.buys % 5 ~= 0
+	end
+	function commands:CaptureFlag(id, name)
+		assert(scene:IsSquadExists(id))
+		table.insert(g.orders, id.."/"..name)
+	end
+	local instance = {team = team, enemyTeam = team == "a" and "b" or "a", teamSize = 3,
+		army = team == "a" and "usa" or "ger", playerId = 4, hostId = 3}
+	local env = setmetatable({
+		BotApi = {Scene = scene, Events = events, Commands = commands, Instance = instance},
+		print = function() end, io = {}, os = {time = function() return g.time end},
+		math = setmetatable({}, {__index = math}),
+	}, {__index = _G})
+	env._G = env
+	local seed
+	function env.math.randomseed(value) seed = value end
+	function env.math.random()
+		g.draws = g.draws + 1
+		seed = (seed * 16807) % 2147483647
+		return seed / 2147483647
+	end
+	function env.require(name)
+		return assert(loadfile(dir..name:match("[^/]+$")..".lua", "t", env))()
+	end
+	assert(loadfile(script, "t", env))()
+	env.ReadMapName = function() if n == 11 then return "3v3_cirenaica" end end
+	env.OnGameStart()
+	g.bot, g.ctx, g.squads = env, env.Context, scene.Squads
+	-- Inspect the decision without exposing test hooks in the mod.
+	local track = env.TrackLostFlags
+	function env.TrackLostFlags(flags)
+		g.view = flags
+		track(flags)
+	end
+	function g:tick()
+		local before = self.reads
+		env.OnGameQuant()
+		if script == current then assert(self.reads == before + 1, "expected one flag read per quant") end
+	end
+	return g
+end
+
+-- Fresh ownership even between callbacks with the same match clock.
+local g = game(current, 3, "a")
+local b, c = g.bot, g.ctx
+g.board[1].occupant, g.board[2].occupant = "a", "b"
+c.FlagLabel.f1 = {x = 0, y = 0, sector = "OWN"}
+c.FlagLabel.f2 = {x = 3, y = 4, sector = "CONTESTED", nb = {"f1"}}
+c.FlagOwner.f2 = {mine = true}
+g:tick()
+assert(b.FlagDeficit(g.view) == 0 and b.EnemyFlagPct(g.view) == 1/3)
+assert(b.FlagTier(g.view, "f2") == 2 and b.NearestOwnedDist(g.view, c.FlagLabel.f2) == 25)
+assert(b.NearestOwnedDist(g.view, c.FlagLabel.f1) == 0)
+assert(b.NearestOwnedDist(g.view, c.FlagLabel.f3) == nil)
+g.squads[9], c.Cappers[9] = 9, true
+c.CapperTarget[9] = "f3"
+g:tick()
+assert(g.orders[#g.orders] == "9/f3")
+g.board[3].occupant, g.board[1].occupant = "a", ""
+c.FlagOwner.f2.mine = false -- leave f1 as the only legal destination
+c.SquadTimers[9]()
+c.FlagOwner.f2.mine = true
+assert(g.orders[#g.orders] == "9/f1", "timer used stale flags")
+g:tick()
+assert(b.FlagTier(g.view, "f2") == 2.5 and b.NearestOwnedDist(g.view, c.FlagLabel.f2) == nil)
+assert(g.view.distances[c.FlagLabel.f2] == false, "missing distance was not cached")
+assert(b.FlagTier(g.view, "f3") == 2)
+c.GameClock = 29
+g:tick()
+assert(b.FlagJustCaptured(g.view, "f3"))
+c.GameClock = 30
+g:tick()
+assert(not b.FlagJustCaptured(g.view, "f3"))
+c.GameClock = 239
+g:tick()
+assert(b.FlagTier(g.view, "f1") == nil and g.view.tiers.f1 == false)
+c.GameClock = 240
+g:tick()
+assert(b.FlagTier(g.view, "f1") == 1)
+g.board[3].name = "f1"
+g:tick()
+assert(b.FlagNeutralByName(g.view, "f1") and b.IsFrontier(g.view, "f2"))
+
+-- Re-pick only after the timeout. Exclude both the old and the other group's target.
+local stuck = game(current, 3, "a")
+for _, f in ipairs(stuck.board) do f.occupant = "b" end
+for i = 1, 2 do
+	stuck.squads[i] = i
+	stuck.ctx.SquadGroup[i] = i
+	stuck.ctx.Groups[i] = {target = "f"..i, targetSince = 0,
+		members = {[i] = true}, auxMembers = {}, pending = 0, size = 4}
+end
+stuck.ctx.GameClock = 480
+stuck:tick()
+assert(stuck.ctx.Groups[1].target == "f1")
+stuck.ctx.GameClock = 481
+stuck:tick()
+assert(stuck.ctx.Groups[1].target == "f3" and stuck.ctx.Groups[2].target == "f1")
+assert(stuck.orders[#stuck.orders - 1] == "1/f3" and stuck.orders[#stuck.orders] == "2/f1")
+
+local empty = game(current, 0, "b")
+empty:tick()
+assert(empty.bot.FlagWinPct(empty.view) == 0 and empty.bot.EnemyFlagPct(empty.view) == 0)
+assert(empty.bot.PickGroupTarget(empty.view) == nil)
+
+-- A spawn between quants must not inherit the last quant's ownership.
+local spawn = game(current, 2, "b")
+spawn.board[1].occupant = "b"
+spawn:tick()
+spawn.squads[1] = 1
+spawn.ctx.PendingSpawn = {kind = "capper"}
+spawn.board[1].occupant, spawn.board[2].occupant = "", "b"
+spawn.bot.OnGameSpawn({squadId = 1})
+assert(spawn.orders[1] == "1/f1")
+
+local function run(script, n, team)
+	local sim = game(script, n, team)
+	local ctx, trace = sim.ctx, {}
+	local id, startReads = 0, sim.reads
+	for t = 1, 600 do
+		sim.time = sim.time + 1
+		if n > 0 then
+			local flag = sim.board[(t * 7) % n + 1]
+			flag.occupant = ({"a", "b", ""})[(t + math.floor(t / 4)) % 3 + 1]
+		end
+		sim:tick()
+		if ctx.PendingSpawn then
+			id = id + 1
+			sim.squads[id] = id
+			sim.bot.OnGameSpawn({squadId = id})
+		end
+		if t % 17 == 0 then
+			for i = 1, id do
+				if sim.squads[i] and ctx.SquadTimers[i] then ctx.SquadTimers[i]() end
+			end
+		end
+		local main, sub = ctx.Groups[1], ctx.Groups[2]
+		trace[t] = table.concat({tostring(main and main.target), tostring(sub and sub.target),
+			tostring(ctx.LastPickTier), sim.draws, #sim.orders, #sim.buys}, ":")
+	end
+	assert(#sim.buys > 0 and (n == 0 or #sim.orders > 0))
+	return table.concat(trace, "|"), table.concat(sim.orders, "|"), table.concat(sim.buys, "|"), sim.reads - startReads
+end
+
+for _, n in ipairs({0, 1, 3, 11, 17, 25}) do
+	for _, team in ipairs({"a", "b"}) do
+		local trace, orders, buys, reads = run(current, n, team)
+		if arg[1] then
+			local oldTrace, oldOrders, oldBuys, oldReads = run(arg[1], n, team)
+			assert(reads < oldReads, "no reduction in engine reads")
+			assert(trace == oldTrace and orders == oldOrders and buys == oldBuys, "decision mismatch "..n..team)
+		end
+	end
+end
+print("PASS bot flag snapshots and 7200 quants" .. (arg[1] and " against baseline" or ""))

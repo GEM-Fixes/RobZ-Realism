@@ -4,8 +4,8 @@
 -- Source mod: "AI Spawn Improved for RobZ 1.30.x" (mod.info Name), Steam Workshop id 3756666257,
 --   author marcohwlam (LICENSE copyright line), made for RobZ 1.30.x on game 3.262.
 --   mod.info: "Based on cbyyy2013 Better AI and frontlines AI concepts."
--- File taken: resource/script/multiplayer/bot.lua of that mod. Everything below this block is the source file
---   byte for byte, except two removals marked "RobZ Realism 2026-12-04" (owner: "149.3 a"): the printing of
+-- File taken: resource/script/multiplayer/bot.lua of that mod. Local changes include a per-decision flag
+--   snapshot for bot performance and two removals marked "RobZ Realism 2026-12-04" (owner: "149.3 a"): the printing of
 --   environment values (user name, profile path) to game.log and the write of aispawn_probe.txt.
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
@@ -383,46 +383,67 @@ function GetRandomItem(items, getRate)
 	return item_rates[#item_rates].i
 end
 
-function IsCapturedFlag(flag) return flag.occupant == BotApi.Instance.team end
-function IsEnemyFlag(flag)    return flag.occupant == BotApi.Instance.enemyTeam end
-function IsNeutralFlag(flag)
-	return flag.occupant ~= BotApi.Instance.team
-	   and flag.occupant ~= BotApi.Instance.enemyTeam
+-- Scene.Flags materializes a new Lua table on every read. Keep one per decision,
+-- never on Context. Iterate the original sparse list for selection and random
+-- weights. The indexes are for lookups only, so ties retain engine order.
+local function ReadFlags()
+	local flags = {
+		list = BotApi.Scene.Flags, team = BotApi.Instance.team, enemyTeam = BotApi.Instance.enemyTeam,
+		byName = {}, owned = {}, held = 0, enemyHeld = 0, total = 0,
+		tiers = {}, distances = {},
+	}
+	for _, flag in pairs(flags.list) do
+		local name = flag.name
+		-- Named lookups used the first match. Frontier checks accept any owned match.
+		flags.byName[name] = flags.byName[name] or flag
+		flags.total = flags.total + 1
+		if flag.occupant == flags.team then
+			flags.held = flags.held + 1
+			flags.owned[name] = true
+		end
+		if flag.occupant == flags.enemyTeam then flags.enemyHeld = flags.enemyHeld + 1 end
+	end
+	return flags
+end
+
+function IsCapturedFlag(flags, flag) return flag.occupant == flags.team end
+function IsEnemyFlag(flags, flag)    return flag.occupant == flags.enemyTeam end
+function IsNeutralFlag(flags, flag)
+	return flag.occupant ~= flags.team
+	   and flag.occupant ~= flags.enemyTeam
 end
 
 -- True if the named flag exists and is currently neutral (capture in progress, not yet
 -- ours and not taken by the enemy). Used to keep a capper committed to its flag.
-function FlagNeutralByName(name)
-	for _, f in pairs(BotApi.Scene.Flags) do
-		if f.name == name then return IsNeutralFlag(f) end
-	end
-	return false
+function FlagNeutralByName(flags, name)
+	local flag = flags.byName[name]
+	return flag ~= nil and IsNeutralFlag(flags, flag)
 end
 
-function GetFlagPriority(flag)
-	if     IsCapturedFlag(flag) then return FlagPriority.Captured
-	elseif IsEnemyFlag(flag)    then return FlagPriority.Enemy
+function GetFlagPriority(flags, flag)
+	if     IsCapturedFlag(flags, flag) then return FlagPriority.Captured
+	elseif IsEnemyFlag(flags, flag)    then return FlagPriority.Enemy
 	else                             return FlagPriority.Neutral
 	end
 end
 
 -- Defenders weight owned flags highest, but still drift forward if the bot holds
 -- none so they never sit idle.
-function DefenderFlagPriority(flag)
-	if     IsCapturedFlag(flag) then return 3.0
-	elseif IsNeutralFlag(flag)  then return 1.0
+function DefenderFlagPriority(flags, flag)
+	if     IsCapturedFlag(flags, flag) then return 3.0
+	elseif IsNeutralFlag(flags, flag)  then return 1.0
 	else                             return 0.5
 	end
 end
 
 -- Distance to the nearest enemy-held or contested flag from (x, y), or nil if there are
 -- no targets or no coords. The firing-position test below reads this distance directly.
-function ArtyNearestTarget(x, y)
+function ArtyNearestTarget(flags, x, y)
 	if not x or not y then return nil end
 	local best = nil
-	for _, f in pairs(BotApi.Scene.Flags) do
+	for _, f in pairs(flags.list) do
 		local lab = Context.FlagLabel[f.name]
-		local isTarget = IsEnemyFlag(f) or (lab and lab.sector == "CONTESTED")
+		local isTarget = IsEnemyFlag(flags, f) or (lab and lab.sector == "CONTESTED")
 		if isTarget and lab and lab.x and lab.y then
 			local dx, dy = lab.x - x, lab.y - y
 			local d = math.sqrt(dx * dx + dy * dy)
@@ -438,13 +459,13 @@ end
 -- the rearmost (lowest team-axis) scores highest, so a piece sits as far back as it can
 -- while still reaching a target. A non-qualifying flag scores 0 -- the router then parks
 -- the piece at base rather than sending it somewhere too exposed or out of range.
-function ArtilleryFlagPriority(flag, entry)
-	if not IsCapturedFlag(flag) then return 0 end
+function ArtilleryFlagPriority(flags, flag, entry)
+	if not IsCapturedFlag(flags, flag) then return 0 end
 	local label = Context.FlagLabel[flag.name]
 	if not label then return 0 end
 	local sub = entry and entry.arty
 	local reach = ArtyReach[sub] or ArtyReach.field
-	local d = ArtyNearestTarget(label.x, label.y)
+	local d = ArtyNearestTarget(flags, label.x, label.y)
 	if not d or d < ArtySafeMin or d > reach then return 0 end
 	return 3.0 - (label.axis or 0.5)
 end
@@ -452,10 +473,10 @@ end
 -- The owned flag an artillery piece should hold, or nil to stay parked at base. Picks the
 -- highest-scoring (rearmost qualifying) flag deterministically; ties break toward the
 -- first scanned, which is good enough since equal scores mean equal safety.
-function ArtilleryTargetFlag(entry)
+function ArtilleryTargetFlag(flags, entry)
 	local best, bestK = nil, 0
-	for _, f in pairs(BotApi.Scene.Flags) do
-		local k = ArtilleryFlagPriority(f, entry)
+	for _, f in pairs(flags.list) do
+		local k = ArtilleryFlagPriority(flags, f, entry)
 		if k > bestK then best, bestK = f.name, k end
 	end
 	return best
@@ -466,11 +487,11 @@ end
 -- teammates agree). As each base falls it stops being enemy-held, so successive calls roll
 -- inward through the remaining bases. When no enemy base remains, fold into the main group
 -- target (Context.Groups[1]); nil if there is nothing to attack.
-function DeepStrikeTarget()
+function DeepStrikeTarget(flags)
 	local best, bestAxis
-	for i, flag in pairs(BotApi.Scene.Flags) do
+	for i, flag in pairs(flags.list) do
 		local label = Context.FlagLabel[flag.name]
-		if label and label.sector == "ENEMY" and IsEnemyFlag(flag) then
+		if label and label.sector == "ENEMY" and IsEnemyFlag(flags, flag) then
 			local axis = label.axis or 0.5
 			if not best or axis > bestAxis or (axis == bestAxis and flag.name < best) then
 				best, bestAxis = flag.name, axis
@@ -494,14 +515,14 @@ function IsDefender(squad)
 	return entry ~= nil and DefenderClasses[entry.class] == true
 end
 
-function GetFlagToCapture(flagPoints, getPriority)
+function GetFlagToCapture(flags, getPriority)
 	-- consider every flag (stock-game behavior); the frontlines name filter was
 	-- mis-routing squads and stalling them at the spawn point
-	local flags = {}
-	for i, flag in pairs(flagPoints) do
-		table.insert(flags, {name = flag.name, k = getPriority(flag)})
+	local choices = {}
+	for i, flag in pairs(flags.list) do
+		table.insert(choices, {name = flag.name, k = getPriority(flags, flag)})
 	end
-	return GetRandomItem(flags, function(f) return f.k end)
+	return GetRandomItem(choices, function(f) return f.k end)
 end
 
 -- Cappers grab uncontested ground inside this bot's own lane: neutral flags first,
@@ -510,21 +531,21 @@ end
 --   * a teammate's partition -- each bot's cappers stay in their own sector.
 -- A flag we already own also returns 0 so a capper moves on to the next target after
 -- a capture instead of sitting on the flag it just took.
-function CapperFlagPriority(flag)
+function CapperFlagPriority(flags, flag)
 	local label = Context.FlagLabel[flag.name]
 	if label and label.sector == "ENEMY" then return 0 end
 	local owner = Context.FlagOwner[flag.name]
 	if owner and not owner.mine then return 0 end
 	local base
-	if     IsNeutralFlag(flag)  then base = 5.0
-	elseif IsEnemyFlag(flag)    then base = 1.0
+	if     IsNeutralFlag(flags, flag)  then base = 5.0
+	elseif IsEnemyFlag(flags, flag)    then base = 1.0
 	else                             return 0
 	end
 	-- Favor the nearest candidate flag to our own ground (see CapperNearRange comment):
 	-- skip the discount when position data is unavailable (unit-test flags, or a map
 	-- with no flag_sectors.lua coords) so the base weight is unaffected.
 	if label and label.x then
-		local d = NearestOwnedDist(label)
+		local d = NearestOwnedDist(flags, label)
 		if d then
 			local r2 = CapperNearRange * CapperNearRange
 			base = base * r2 / (r2 + d)
@@ -541,9 +562,9 @@ end
 -- that mismatch produced a capper with no CaptureFlag order at all (GetFlagToCapture returns
 -- nil, CaptureFlag's `if flag then` just skips the order) -- one of the "capper stuck at base"
 -- symptoms, distinct from the SpawnQueue FIFO desync fixed earlier.
-function AnyCapperTarget()
-	for _, flag in pairs(BotApi.Scene.Flags) do
-		if CapperFlagPriority(flag) > 0 then return true end
+function AnyCapperTarget(flags)
+	for _, flag in pairs(flags.list) do
+		if CapperFlagPriority(flags, flag) > 0 then return true end
 	end
 	return false
 end
@@ -586,12 +607,8 @@ function GetMGUnit()
 end
 
 -- Flags we currently own (something worth defending).
-function HeldFlagCount()
-	local n = 0
-	for i, flag in pairs(BotApi.Scene.Flags) do
-		if IsCapturedFlag(flag) then n = n + 1 end
-	end
-	return n
+function HeldFlagCount(flags)
+	return flags.held
 end
 
 -- Live MG teams we have fielded (the defender cap).
@@ -1051,16 +1068,16 @@ function ApportionArmor(phase)
 end
 
 -- Create groups: the 1st whenever none exist; the 2nd only once the 1st is full.
-function ManageGroups()
+function ManageGroups(flags)
 	local phase = CurrentPhase(Elapsed())
 	if not Context.Groups[1] then
-		local t = PickGroupTarget(nil)
+		local t = PickGroupTarget(flags, nil)
 		Context.Groups[1] = { members = {}, auxMembers = {}, size = phase.mainGroup or MainGroupSize, target = t, pending = 0,
 			phase = phase.name, targetSince = Elapsed() }
 		print("[AISPAWN] GROUP_NEW id=1 target=" .. tostring(t) .. PidTag())
 	elseif MaxGroups >= 2 and not Context.Groups[2]
 	   and GroupMemberCount(Context.Groups[1]) >= Context.Groups[1].size then
-		local t = PickSubTarget(Context.Groups[1].target)
+		local t = PickSubTarget(flags, Context.Groups[1].target)
 		Context.Groups[2] = { members = {}, auxMembers = {}, size = phase.subGroup or SubGroupSize, target = t, pending = 0,
 			phase = phase.name }
 		print("[AISPAWN] GROUP_NEW id=2 target=" .. tostring(t) .. PidTag())
@@ -1069,12 +1086,12 @@ end
 
 -- Re-issue the capture order to every live member of a group immediately, so a
 -- target change takes effect without waiting for the OrderRotationPeriod timer.
-function ReorderGroup(gi)
+function ReorderGroup(flags, gi)
 	local g = Context.Groups[gi]
 	if not g then return end
 	for squad in pairs(g.members) do
 		if BotApi.Scene:IsSquadExists(squad) then
-			CaptureFlag(squad)
+			CaptureFlag(squad, flags)
 		end
 	end
 end
@@ -1082,13 +1099,13 @@ end
 -- The sub group's flag: the attackable objective nearest the main group's target
 -- (by flag coords), excluding the main target. Falls back to the main target when
 -- no other objective exists, so the sub never idles. nil when there is no main.
-function PickSubTarget(mainTarget)
+function PickSubTarget(flags, mainTarget)
 	if not mainTarget then return nil end
 	local mainLabel = Context.FlagLabel[mainTarget]
 	local best, bestKey
-	for _, flag in pairs(BotApi.Scene.Flags) do
+	for _, flag in pairs(flags.list) do
 		local name = flag.name
-		if name ~= mainTarget and FlagTier(name) ~= nil then
+		if name ~= mainTarget and FlagTier(flags, name) ~= nil then
 			local label = Context.FlagLabel[name]
 			local key = 1e18
 			if mainLabel and mainLabel.x and label and label.x then
@@ -1104,18 +1121,18 @@ function PickSubTarget(mainTarget)
 end
 
 -- Refresh each group's target: if nil or the flag is gone, re-pick de-conflicted from the other.
-function UpdateGroupTargets()
+function UpdateGroupTargets(flags)
 	local g1 = Context.Groups[1]
 	local g2 = Context.Groups[2]
 	if g1 then
 		local other = g2 and g2.target
 		local newT, stuck
-		if not g1.target or not FlagAttackable(g1.target) then
-			newT = PickGroupTarget(other)
+		if not g1.target or not FlagAttackable(flags, g1.target) then
+			newT = PickGroupTarget(flags, other)
 		else
-			local cand = PickGroupTarget(other)
-			local ct = cand and FlagTier(cand)
-			local gt = FlagTier(g1.target)
+			local cand = PickGroupTarget(flags, other)
+			local ct = cand and FlagTier(flags, cand)
+			local gt = FlagTier(flags, g1.target)
 			if ct and gt and ct < gt then
 				newT = cand
 			elseif Elapsed() - (g1.targetSince or Elapsed()) > GroupTargetStuckSec then
@@ -1123,7 +1140,7 @@ function UpdateGroupTargets()
 				-- GroupTargetStuckSec: force a re-pick excluding both the stuck flag and the
 				-- sub group's target, so escaping a stuck flag can't just hand group 1 group 2's
 				-- own objective (the plain `other` exclude above is not in scope here).
-				newT = PickGroupTarget(g1.target, other)
+				newT = PickGroupTarget(flags, g1.target, other)
 				stuck = true
 			end
 		end
@@ -1133,17 +1150,17 @@ function UpdateGroupTargets()
 				.. " tier=" .. tostring(Context.LastPickTier) .. PidTag())
 			g1.target = newT
 			g1.targetSince = Elapsed()
-			ReorderGroup(1)
+			ReorderGroup(flags, 1)
 		end
 	end
 	if g2 then
 		local mainT = g1 and g1.target
-		local newT = PickSubTarget(mainT)
+		local newT = PickSubTarget(flags, mainT)
 		if newT and newT ~= g2.target then
 			print("[AISPAWN] GROUP_TARGET id=2 target=" .. tostring(newT)
 				.. " reason=sub" .. PidTag())
 			g2.target = newT
-			ReorderGroup(2)
+			ReorderGroup(flags, 2)
 		end
 	end
 end
@@ -1225,18 +1242,13 @@ function OwnedSquadCount()
 	return n
 end
 
-function IsLosing()
-	return FlagDeficit() > 0
+function IsLosing(flags)
+	return FlagDeficit(flags) > 0
 end
 
 -- How many more flags the enemy holds than we do (negative = we are ahead).
-function FlagDeficit()
-	local captured, enemy = 0, 0
-	for i, flag in pairs(BotApi.Scene.Flags) do
-		if IsCapturedFlag(flag) then captured = captured + 1 end
-		if IsEnemyFlag(flag)    then enemy = enemy + 1 end
-	end
-	return enemy - captured
+function FlagDeficit(flags)
+	return flags.enemyHeld - flags.held
 end
 
 -- Live artillery cap right now. Artillery is MP-heavy rear support: drop it to 0 while badly
@@ -1244,27 +1256,22 @@ end
 -- and to 0 while the armor-bank window is active (banking must not bleed MP into the rear).
 -- Otherwise the baseline ArtyCap. The trickle's `live >= cap` check hard-gates on this, so a
 -- FactionBias artillery floor cannot bypass a 0 cap.
-function ArtyCapNow()
+function ArtyCapNow(flags)
 	if Elapsed() < (Context.ArmorBankUntil or 0) then return 0 end
-	if FlagDeficit() >= BadlyLosingDeficit then return 0 end
+	if FlagDeficit(flags) >= BadlyLosingDeficit then return 0 end
 	return ArtyCap
 end
 
 -- Share of all flags currently held by the enemy, in [0,1]. 0 when there are no flags.
-function EnemyFlagPct()
-	local enemy, total = 0, 0
-	for i, flag in pairs(BotApi.Scene.Flags) do
-		total = total + 1
-		if IsEnemyFlag(flag) then enemy = enemy + 1 end
-	end
-	if total == 0 then return 0 end
-	return enemy / total
+function EnemyFlagPct(flags)
+	if flags.total == 0 then return 0 end
+	return flags.enemyHeld / flags.total
 end
 
 -- Wave budget multiplier that scales with how badly we are losing on flags.
 -- Even (or ahead) -> 1.0; each flag behind adds 0.25, capped so it cannot run away.
-function LosingBudgetMult()
-	local deficit = FlagDeficit()
+function LosingBudgetMult(flags)
+	local deficit = FlagDeficit(flags)
 	if deficit <= 0 then return 1.0 end
 	return math.min(1.0 + 0.25 * deficit, 2.5)
 end
@@ -1274,15 +1281,9 @@ end
 -- natural range cannot exceed +-1, but WaveIntervalNow's formula is defined over the wider
 -- clamp band so a transient counting edge case (e.g. a flag briefly counted in both/neither
 -- bucket) cannot silently exceed the intended +-150% swing.
-function FlagWinPct()
-	local captured, enemy, total = 0, 0, 0
-	for i, flag in pairs(BotApi.Scene.Flags) do
-		total = total + 1
-		if IsCapturedFlag(flag) then captured = captured + 1 end
-		if IsEnemyFlag(flag)    then enemy = enemy + 1 end
-	end
-	if total == 0 then return 0 end
-	local pct = (captured - enemy) / total
+function FlagWinPct(flags)
+	if flags.total == 0 then return 0 end
+	local pct = (flags.held - flags.enemyHeld) / flags.total
 	return math.max(-1.5, math.min(1.5, pct))
 end
 
@@ -1301,10 +1302,10 @@ end
 -- (shorter gap, keep pressure on), swinging the base gap by up to +-150% -- and finally by
 -- IntervalMult (heavy-fail slowdown). Floored at MinWaveIntervalSec so a bad enough deficit
 -- still can't spawn waves faster than that.
-function WaveIntervalNow()
+function WaveIntervalNow(flags)
 	local phase = CurrentPhase(Elapsed())
 	local base = WaveIntervalSec * (phase.waveMult or 1.0)
-	local winPct = FlagWinPct()
+	local winPct = FlagWinPct(flags)
 	return math.max(MinWaveIntervalSec, math.floor(base * (1.0 + winPct) * IntervalMult()))
 end
 
@@ -1318,12 +1319,12 @@ end
 -- A1 filter: which aux units may spawn right now. ATTank is not in this pool (own dedicated
 -- trickle, see TryCappedTrickle/collectAux exclusion) -- its enemyHasTanks gate lives at the
 -- ATTANK call site instead.
-function AuxEligible(t, enemyHasTanks)
+function AuxEligible(flags, t, enemyHasTanks)
 	local c = t.class
 	if c == UnitClass.ATInfantry then
 		return enemyHasTanks            -- AT only matters against enemy armor
 	elseif c == UnitClass.MG then
-		return not IsLosing()           -- MG holds ground; skip when retaking flags
+		return not IsLosing(flags)           -- MG holds ground; skip when retaking flags
 	else
 		return true                     -- sniper, officer, flamer, vehicle, AA, SPG
 	end
@@ -1423,11 +1424,11 @@ function CycleSize(phase)
 	return n
 end
 
-function GetNextUnitToSpawn(purchase)
+function GetNextUnitToSpawn(flags, purchase)
 	for attempt = 1, #Purchases do
 		local units = purchase:current()
 		if units then
-			local unit = GetUnitToSpawn(units[BotApi.Instance.army])
+			local unit = GetUnitToSpawn(flags, units[BotApi.Instance.army])
 			if unit then
 				purchase:moveNext()
 				if unit.class == UnitClass.Airborne then Context.SpawnFlags.isAirborne = true end
@@ -1440,7 +1441,7 @@ function GetNextUnitToSpawn(purchase)
 	return nil
 end
 
-function GetUnitToSpawn(units)
+function GetUnitToSpawn(flags, units)
 	if not units then return nil end
 
 	local teamSize = BotApi.Instance.teamSize
@@ -1481,7 +1482,7 @@ function GetUnitToSpawn(units)
 	local function collectAux()
 		local out = {}
 		for i, t in pairs(pool) do
-			if TierOf(t) == nil and AuxEligible(t, enemyHasTanks) then
+			if TierOf(t) == nil and AuxEligible(flags, t, enemyHasTanks) then
 				if t.class ~= UnitClass.Airborne         -- airborne ONLY via the deep-strike trickle (late + losing gate)
 				and not (t.class == UnitClass.Rare and Context.SpawnFlags.isRare)
 				and t.class ~= UnitClass.Howitzrer
@@ -1562,15 +1563,15 @@ function GetUnitToSpawn(units)
 		end
 	end
 
-	local tier = DecideTier(phase, field, enemyHasTanks, tierEligible, FlagDeficit() > 0,
+	local tier = DecideTier(phase, field, enemyHasTanks, tierEligible, FlagDeficit(flags) > 0,
 		FactionBias[BotApi.Instance.army])
 	local cands = byTier[tier]
 	if not cands or #cands == 0 then cands = pool end
 	return GetRandomItem(cands, weightOf)
 end
 
-function UpdateUnitToSpawn(purchase)
-	Context.SpawnInfo = GetNextUnitToSpawn(purchase)
+function UpdateUnitToSpawn(flags, purchase)
+	Context.SpawnInfo = GetNextUnitToSpawn(flags, purchase)
 end
 
 -- The sorted, comma-joined set of current flag names. The engine exposes no map id, so
@@ -1693,19 +1694,17 @@ end
 
 -- A flag is on the frontier if a neighbor is held by our team, or it is adjacent to our base.
 -- Needs the offline adjacency graph (Context.FlagLabel[name].nb/base); false without it.
-function IsFrontier(name)
+function IsFrontier(flags, name)
 	local label = Context.FlagLabel[name]
 	if not label or not label.nb then return false end
-	local team = BotApi.Instance.team
+	local team = flags.team
 	if label.base then
 		for _, t in ipairs(label.base) do
 			if t == team then return true end
 		end
 	end
 	for _, nbname in ipairs(label.nb) do
-		for _, flag in pairs(BotApi.Scene.Flags) do
-			if flag.name == nbname and flag.occupant == team then return true end
-		end
+		if flags.owned[nbname] then return true end
 	end
 	return false
 end
@@ -1932,7 +1931,7 @@ function OnGameStart()
 	Context.Groups = {}
 	Context.SquadGroup = {}
 	Context.FillGroup = nil
-	UpdateUnitToSpawn(Context.Purchase)
+	UpdateUnitToSpawn(ReadFlags(), Context.Purchase)
 end
 
 function OnGameStop()
@@ -1945,8 +1944,8 @@ end
 -- On failure the unit is benched (FailCooldown) so the picker falls through to a
 -- cheaper tier next time. Returns "ok", "fail", or "empty" (nothing spawnable).
 -- Shared by the wave driver and the between-wave backfill (tag distinguishes them).
-function AttemptSpawn(tag)
-	if not Context.SpawnInfo then UpdateUnitToSpawn(Context.Purchase) end
+function AttemptSpawn(flags, tag)
+	if not Context.SpawnInfo then UpdateUnitToSpawn(flags, Context.Purchase) end
 	if not Context.SpawnInfo then return "empty" end
 	local unit = Context.SpawnInfo
 	local ok = BotApi.Commands:Spawn(unit.unit, MaxSquadSize)
@@ -2043,7 +2042,7 @@ function AttemptSpawn(tag)
 			end
 		end
 	end
-	UpdateUnitToSpawn(Context.Purchase)
+	UpdateUnitToSpawn(flags, Context.Purchase)
 	if ok then return "ok" else return "fail" end
 end
 
@@ -2056,9 +2055,9 @@ end
 -- FlagJustCaptured approximate "how long have we held this" from that one bit of information.
 -- Triggers on owned->neutral (enemy mid-capture), not only owned->enemy, so FlagTier
 -- can escalate an own-sector flag to tier 1 before the enemy finishes capturing it.
-function TrackLostFlags()
-	for i, flag in pairs(BotApi.Scene.Flags) do
-		local ownedNow = (flag.occupant == BotApi.Instance.team)
+function TrackLostFlags(flags)
+	for i, flag in pairs(flags.list) do
+		local ownedNow = (flag.occupant == flags.team)
 		if Context.PrevOwned[flag.name] and not ownedNow then
 			Context.LostStamp[flag.name] = Elapsed()
 		elseif ownedNow and not Context.PrevOwned[flag.name] then
@@ -2072,11 +2071,11 @@ end
 -- elite airborne squad on its own cooldown (capped). The squad is queued as kind="airborne"
 -- so OnGameSpawn tags it for the deep-strike router instead of a group. Mirrors the MG/arty
 -- trickle shape; runs as an independent trickle because its trigger differs from theirs.
-function DeepStrikeTrickle()
+function DeepStrikeTrickle(flags)
 	if Elapsed() - Context.LastDeepStrikeTime < DeepStrikeIntervalSec * IntervalMult() then return end
 	local phaseName = CurrentPhase(Elapsed()).name
 	if phaseName ~= "mid" and phaseName ~= "late" then return end
-	if EnemyFlagPct() <= DeepStrikePct and not IsLosing() then return end
+	if EnemyFlagPct(flags) <= DeepStrikePct and not IsLosing(flags) then return end
 	if LiveAirborneCount() >= DeepStrikeCap then return end
 	local u = GetAirborneUnit()
 	if not u then return end
@@ -2085,7 +2084,7 @@ function DeepStrikeTrickle()
 	Context.SpawnInfo = u
 	local ok = BotApi.Commands:Spawn(u.unit, MaxSquadSize)
 	print("[AISPAWN] DEEPSTRIKE try=" .. tostring(u.unit) .. " ok=" .. tostring(ok)
-		.. " pct=" .. string.format("%.2f", EnemyFlagPct()))
+		.. " pct=" .. string.format("%.2f", EnemyFlagPct(flags)))
 	if ok then
 		ClaimSpawnSlot({ kind = "airborne", info = u })
 	else
@@ -2101,14 +2100,14 @@ end
 -- the attempt itself succeeded), so a caller's if/elseif chain treats this the same as any
 -- other trickle branch (at most one attempt per tick). Used by the ARTY, MORTAR, ATTANK, and
 -- SNIPER trickles.
-function TryCappedTrickle(cfg)
+function TryCappedTrickle(flags, cfg)
 	local live = cfg.liveCountFn()
 	local floorUnmet = live < (cfg.floorValue or 0)
 	local intervalOk = Elapsed() - Context[cfg.lastTimeField] >= cfg.interval * IntervalMult()
 	if not (floorUnmet or intervalOk) then return false end
 	if live >= cfg.cap then return false end
 	if cfg.phaseGate and not cfg.phaseGate() then return false end
-	if HeldFlagCount() <= 0 then return false end
+	if HeldFlagCount(flags) <= 0 then return false end
 	if not SpawnSlotFree() then return false end
 	-- An escort trickle rides a group and follows its target; if that group does not exist
 	-- yet, skip WITHOUT stamping lastTimeField so it fires promptly once the group forms.
@@ -2129,39 +2128,40 @@ function TryCappedTrickle(cfg)
 	else
 		Context.FailCooldown[unit.unit] = Elapsed()
 	end
-	UpdateUnitToSpawn(Context.Purchase)
+	UpdateUnitToSpawn(flags, Context.Purchase)
 	return true
 end
 
 function OnGameQuant()
 	Context.MatchQuants = Context.MatchQuants + 1
 	AdvanceClock()
+	local flags = ReadFlags()
 
 	-- Stamp flags we just lost so FlagTier can prioritise recapture (see TrackLostFlags).
-	TrackLostFlags()
+	TrackLostFlags(flags)
 
 	-- Refresh group targets each quant (re-pick if gone or nil).
-	UpdateGroupTargets()
+	UpdateGroupTargets(flags)
 
 	-- Start a wave every WaveIntervalNow() quants (shorter when losing on flags, longer when
 	-- winning; only when no wave is in progress).
-	if Elapsed() - Context.LastWaveTime >= WaveIntervalNow() and Context.WaveRemaining == 0 then
+	if Elapsed() - Context.LastWaveTime >= WaveIntervalNow(flags) and Context.WaveRemaining == 0 then
 		Context.LastWaveTime = Elapsed()
 		local phase = CurrentPhase(Elapsed())
-		local budget = math.floor(phase.budget * LosingBudgetMult())
+		local budget = math.floor(phase.budget * LosingBudgetMult(flags))
 		Context.WaveRemaining = budget
 		Context.WaveFails = 0
 		Context.WaveCooldown = 0
 		-- Build/refresh the groups, then split the phase's armor quota across them so
 		-- each prong leads with armor (front-load is gated by the army-wide deficit).
-		ManageGroups()
+		ManageGroups(flags)
 		ApportionArmor(phase)
 		local ng = 0
 		for i = 1, MaxGroups do if Context.Groups[i] then ng = ng + 1 end end
 		print("[AISPAWN] WAVE mq=" .. tostring(Context.MatchQuants)
 			.. " t=" .. tostring(math.floor(Elapsed()))
 			.. " phase=" .. phase.name .. " budget=" .. tostring(budget)
-			.. " deficit=" .. tostring(FlagDeficit())
+			.. " deficit=" .. tostring(FlagDeficit(flags))
 			.. " groups=" .. tostring(ng))
 	end
 
@@ -2180,7 +2180,7 @@ function OnGameQuant()
 					-- next tick instead of racing it (see SpawnSlotFree comment).
 					Context.WaveCooldown = 0
 				else
-					local r = AttemptSpawn("SPAWN")
+					local r = AttemptSpawn(flags, "SPAWN")
 					if r == "ok" then
 						Context.WaveRemaining = Context.WaveRemaining - 1
 						Context.WaveFails = 0
@@ -2216,7 +2216,7 @@ function OnGameQuant()
 		-- bypasses the interval cooldown when unmet, same shape as ARTY/MORTAR/ATTANK.
 		local mgFloorUnmet = LiveMGCount() < BiasFloor(FactionBias[BotApi.Instance.army], "mg", CurrentPhase(Elapsed()).name)
 		if (mgFloorUnmet or Elapsed() - Context.LastDefenderTime >= DefenderIntervalSec * IntervalMult())
-		and HeldFlagCount() > 0 and LiveMGCount() < DefenderCap and SpawnSlotFree() then
+		and HeldFlagCount(flags) > 0 and LiveMGCount() < DefenderCap and SpawnSlotFree() then
 			Context.LastDefenderTime = Elapsed()
 			local mg = GetMGUnit()
 			if mg then
@@ -2228,27 +2228,27 @@ function OnGameQuant()
 				else
 					Context.FailCooldown[mg.unit] = Elapsed()
 				end
-				UpdateUnitToSpawn(Context.Purchase)
+				UpdateUnitToSpawn(flags, Context.Purchase)
 			end
-		elseif TryCappedTrickle({
-			lastTimeField = "LastArtyTime", interval = ArtyIntervalSec, cap = ArtyCapNow(),
+		elseif TryCappedTrickle(flags, {
+			lastTimeField = "LastArtyTime", interval = ArtyIntervalSec, cap = ArtyCapNow(flags),
 			liveCountFn = LiveArtyCount, unitPickerFn = GetArtyUnit, label = "ARTY",
 			phaseGate = function() return CurrentPhase(Elapsed()).name ~= "early" end,
 			floorValue = BiasFloor(FactionBias[BotApi.Instance.army], "artillery", CurrentPhase(Elapsed()).name),
 		}) then
-		elseif TryCappedTrickle({
+		elseif TryCappedTrickle(flags, {
 			lastTimeField = "LastMortarTime", interval = MortarIntervalSec, cap = MortarCap,
 			liveCountFn = LiveMortarCount, unitPickerFn = GetMortarUnit, label = "MORTAR",
 			floorValue = BiasFloor(FactionBias[BotApi.Instance.army], "mortar", CurrentPhase(Elapsed()).name),
 		}) then
-		elseif TryCappedTrickle({
+		elseif TryCappedTrickle(flags, {
 			lastTimeField = "LastAtTankTime", interval = AtTankIntervalSec, cap = AtTankCap,
 			liveCountFn = LiveAtTankCount, unitPickerFn = GetAtTankUnit, label = "ATTANK",
 			phaseGate = function() return BotApi.Commands:EnemyHasTanks() end,
 			floorValue = BiasFloor(FactionBias[BotApi.Instance.army], "attank", CurrentPhase(Elapsed()).name),
 			groupSlot = 1, aux = true,   -- escort the main group and follow its target
 		}) then
-		elseif TryCappedTrickle({
+		elseif TryCappedTrickle(flags, {
 			lastTimeField = "LastSniperTime", interval = SniperIntervalSec, cap = SniperCap,
 			liveCountFn = LiveSniperCount, unitPickerFn = GetSniperUnit, label = "SNIPER",
 			floorValue = BiasFloor(FactionBias[BotApi.Instance.army], "sniper", CurrentPhase(Elapsed()).name),
@@ -2258,7 +2258,7 @@ function OnGameQuant()
 			Context.LastBackfillTime = Elapsed()
 			Context.FillGroup = GroupToFill()
 			if Context.FillGroup ~= nil and OwnedSquadCount() < CurrentSquadCap() then
-				AttemptSpawn("BACKFILL")
+				AttemptSpawn(flags, "BACKFILL")
 			end
 		end
 	end
@@ -2266,7 +2266,7 @@ function OnGameQuant()
 	-- Neutral-flag capper trickle, independent of the wave cadence.
 	if Elapsed() - Context.LastNeutralTime >= NeutralIntervalSec * IntervalMult() and SpawnSlotFree() then
 		Context.LastNeutralTime = Elapsed()
-		if AnyCapperTarget() and LiveCapperCount() < CapperCap then
+		if AnyCapperTarget(flags) and LiveCapperCount() < CapperCap then
 			local line = GetCapperUnit()
 			if line then
 				local ok = BotApi.Commands:Spawn(line.unit, 1) -- single-soldier capper entity (riflemans2)
@@ -2296,7 +2296,7 @@ function OnGameQuant()
 				else
 					Context.FailCooldown[off.unit] = Elapsed()
 				end
-				UpdateUnitToSpawn(Context.Purchase)
+				UpdateUnitToSpawn(flags, Context.Purchase)
 			end
 		end
 	end
@@ -2331,7 +2331,7 @@ function OnGameQuant()
 					else
 						Context.FailCooldown[atr.unit] = Elapsed()
 					end
-					UpdateUnitToSpawn(Context.Purchase)
+					UpdateUnitToSpawn(flags, Context.Purchase)
 				end
 			end
 		end
@@ -2371,7 +2371,7 @@ function OnGameQuant()
 				else
 					Context.FailCooldown[ag.unit] = Elapsed()
 				end
-				UpdateUnitToSpawn(Context.Purchase)
+				UpdateUnitToSpawn(flags, Context.Purchase)
 			end
 		end
 	end
@@ -2405,13 +2405,13 @@ function OnGameQuant()
 					else
 						Context.FailCooldown[sv.unit] = Elapsed()
 					end
-					UpdateUnitToSpawn(Context.Purchase)
+					UpdateUnitToSpawn(flags, Context.Purchase)
 				end
 			end
 		end
 	end
 
-	DeepStrikeTrickle()
+	DeepStrikeTrickle(flags)
 
 	for squadId in pairs(Context.FieldUnits) do
 		if not BotApi.Scene:IsSquadExists(squadId) then
@@ -2433,42 +2433,38 @@ function OnGameQuant()
 		if not Context.SquadTimers[squad] then
 			local entry = Context.FieldUnits[squad]
 			if not (entry and entry.class == UnitClass.Officer) then
-				SetSquadOrder(CaptureFlag, squad, OrderRotationPeriod) -- officers stay parked
+				SetSquadOrder(CaptureFlag, squad, OrderRotationPeriod, flags) -- officers stay parked
 			end
 		end
 	end
 end
 
 -- True if a flag (by name) is still worth attacking: it exists and is not already ours.
-function FlagAttackable(name)
-	for i, flag in pairs(BotApi.Scene.Flags) do
-		if flag.name == name then
-			return flag.occupant ~= BotApi.Instance.team
-		end
-	end
-	return false
+function FlagAttackable(flags, name)
+	local flag = flags.byName[name]
+	return flag ~= nil and flag.occupant ~= flags.team
 end
 
 -- True if we currently own this flag AND captured it within the last CaptureSettleSec
 -- seconds (see the constant's comment). Requires the CURRENT occupant to still be us, not
 -- just a recent-enough CapturedStamp -- a flag captured, then lost, then not yet recaptured
 -- must not read as "settling" off a stale timestamp.
-function FlagJustCaptured(name)
+function FlagJustCaptured(flags, name)
 	local stamp = Context.CapturedStamp[name]
 	if not stamp or Elapsed() - stamp >= CaptureSettleSec then return false end
-	for i, flag in pairs(BotApi.Scene.Flags) do
-		if flag.name == name then return flag.occupant == BotApi.Instance.team end
-	end
-	return false
+	local flag = flags.byName[name]
+	return flag ~= nil and flag.occupant == flags.team
 end
 
 -- Squared distance from a flag's coords to the nearest flag our team currently owns.
 -- nil when the flag has no coords or we own no coord-bearing flag (triggers legacy ordering).
-function NearestOwnedDist(label)
+function NearestOwnedDist(flags, label)
 	if not (label and label.x) then return nil end
-	local team = BotApi.Instance.team
+	local cached = flags.distances[label]
+	if cached ~= nil then return cached or nil end
+	local team = flags.team
 	local best
-	for _, flag in pairs(BotApi.Scene.Flags) do
+	for _, flag in pairs(flags.list) do
 		if flag.occupant == team then
 			local o = Context.FlagLabel[flag.name]
 			if o and o.x then
@@ -2478,6 +2474,7 @@ function NearestOwnedDist(label)
 			end
 		end
 	end
+	flags.distances[label] = best or false
 	return best
 end
 
@@ -2489,20 +2486,16 @@ end
 --           unconfirmed (still ranked ahead of tier 3 so a frontier gap never sends the
 --           group past the frontline at the enemy's OWN/base flag).
 -- Tier 3:   every other enemy/attacked flag (expand).
-function FlagTier(name)
-	local team = BotApi.Instance.team
-	local enemy = BotApi.Instance.enemyTeam
-	local flag
-	for _, f in pairs(BotApi.Scene.Flags) do
-		if f.name == name then flag = f; break end
-	end
+local function ClassifyFlag(flags, name)
+	local team, enemy = flags.team, flags.enemyTeam
+	local flag = flags.byName[name]
 	if not flag then return nil end
 	-- Hold newly-won ground for CaptureSettleSec before it can be dropped as a target: an
 	-- owned flag would otherwise fall straight through to nil below (neither held nor
 	-- lostNeutral) the instant occupant flips, which is not proof the capture is secure (see
 	-- CaptureSettleSec's comment). Same tier as an active frontier fight so this never loses
 	-- out to a genuinely better candidate, but also never permanently outranks one.
-	if FlagJustCaptured(name) then return 2 end
+	if FlagJustCaptured(flags, name) then return 2 end
 	local held = flag.occupant == enemy
 	local neutral = flag.occupant ~= team and flag.occupant ~= enemy
 	local lostNeutral = neutral and Context.LostStamp[name] ~= nil
@@ -2512,7 +2505,7 @@ function FlagTier(name)
 	-- holds it OR it is still neutral. This keeps groups fighting at the contested boundary
 	-- instead of marching past a neutral center straight into the enemy base.
 	if owner and owner.mine and label.sector == "CONTESTED" and (held or neutral) then
-		if IsFrontier(name) then return 2 end
+		if IsFrontier(flags, name) then return 2 end
 		-- IsFrontier can go transiently false (a neighbor flag briefly recontested, or not
 		-- yet registered right at match start) even though this is still our lane's own
 		-- CONTESTED flag. Once we actually hold ground somewhere (HeldFlagCount() > 0 --
@@ -2521,7 +2514,7 @@ function FlagTier(name)
 		-- momentary frontier gap never sends the group past the frontline straight at the
 		-- enemy's OWN/base flag. Guarded on HeldFlagCount() so the all-neutral/nothing-
 		-- captured-anywhere case still falls through to nil below, unchanged.
-		if HeldFlagCount() > 0 then return 2.5 end
+		if HeldFlagCount(flags) > 0 then return 2.5 end
 	end
 	-- Everything below is a recapture/deep target: the flag must be enemy-held or freshly lost.
 	if not (held or lostNeutral) then return nil end
@@ -2535,33 +2528,42 @@ function FlagTier(name)
 	return 3
 end
 
+function FlagTier(flags, name)
+	local tier = flags.tiers[name]
+	if tier == nil then
+		tier = ClassifyFlag(flags, name) or false -- false caches an ineligible flag
+		flags.tiers[name] = tier
+	end
+	return tier or nil
+end
+
 -- The group's attack flag, by the FlagTier ladder over candidates, excluding excludeName and
 -- (optionally) excludeName2 -- the stuck-timeout re-pick in UpdateGroupTargets passes both the
 -- stuck flag AND the other group's target, so forcing group 1 off a stuck flag can never just
 -- hand it group 2's own objective. Within a tier, lower key wins (tier 1/2 by lane axis, tier 3
 -- by distance to our nearest owned flag, then recapture recency). Sets Context.LastPickTier for
 -- logging. Returns nil only when no candidate exists.
-function PickGroupTarget(excludeName, excludeName2)
+function PickGroupTarget(flags, excludeName, excludeName2)
 	local best
-	for _, flag in pairs(BotApi.Scene.Flags) do
+	for _, flag in pairs(flags.list) do
 		local name = flag.name
 		if name ~= excludeName and name ~= excludeName2 then
-			local tier = FlagTier(name)
+			local tier = FlagTier(flags, name)
 			if tier then
 				local label = Context.FlagLabel[name] or {}
 				local key
 				if tier == 1 or tier == 2 or tier == 2.5 then
 					-- Within the frontier tier, contest enemy-held flags before advancing onto
 					-- still-neutral ones (bias held ahead); ties break by axis (rear first).
-					local heldHere = flag.occupant == BotApi.Instance.enemyTeam
+					local heldHere = flag.occupant == flags.enemyTeam
 					key = (heldHere and 0 or 1000) + (label.axis or 1)
 				else
-					local d = NearestOwnedDist(label)
+					local d = NearestOwnedDist(flags, label)
 					if d then
 						key = d
 					else
 						local stamp = Context.LostStamp[name]
-						key = (stamp and -stamp or (1e9 - GetFlagPriority(flag)))
+						key = (stamp and -stamp or (1e9 - GetFlagPriority(flags, flag)))
 					end
 				end
 				if not best or tier < best.tier
@@ -2576,7 +2578,9 @@ function PickGroupTarget(excludeName, excludeName2)
 	return best and best.name
 end
 
-function CaptureFlag(squad)
+function CaptureFlag(squad, flags)
+	-- Spawn and timer callbacks must see current ownership, even in the same quant.
+	flags = flags or ReadFlags()
 	-- Group members: attack the group's shared target (membership overrides class role).
 	-- FlagJustCaptured also qualifies: a freshly-taken flag still orders the group there
 	-- (the command holds/garrisons an owned flag, same mechanism defenders use) instead of
@@ -2584,14 +2588,14 @@ function CaptureFlag(squad)
 	-- as the group's target but CaptureFlag itself refuses to route to an owned flag.
 	local gi = Context.SquadGroup[squad]
 	if gi and Context.Groups[gi] and Context.Groups[gi].target
-	   and (FlagAttackable(Context.Groups[gi].target) or FlagJustCaptured(Context.Groups[gi].target)) then
+	   and (FlagAttackable(flags, Context.Groups[gi].target) or FlagJustCaptured(flags, Context.Groups[gi].target)) then
 		BotApi.Commands:CaptureFlag(squad, Context.Groups[gi].target)
 		return
 	end
 	-- Airborne deep-strike squads: drive at the deepest enemy base, then the main target.
 	if Context.AirborneSquads[squad] then
-		local name = DeepStrikeTarget()
-		if name and FlagAttackable(name) then BotApi.Commands:CaptureFlag(squad, name) end
+		local name = DeepStrikeTarget(flags)
+		if name and FlagAttackable(flags, name) then BotApi.Commands:CaptureFlag(squad, name) end
 		return
 	end
 	-- Cappers chase neutral flags (trickle; never group members).
@@ -2604,11 +2608,11 @@ function CaptureFlag(squad)
 		-- undefended, barely-won flag back for free. Only actually moves on once the flag has
 		-- been ours long enough to count as settled, lost again, or unset.
 		local cur = Context.CapperTarget[squad]
-		if cur and (FlagNeutralByName(cur) or FlagJustCaptured(cur)) then
+		if cur and (FlagNeutralByName(flags, cur) or FlagJustCaptured(flags, cur)) then
 			BotApi.Commands:CaptureFlag(squad, cur)
 			return
 		end
-		local flag = GetFlagToCapture(BotApi.Scene.Flags, CapperFlagPriority)
+		local flag = GetFlagToCapture(flags, CapperFlagPriority)
 		if flag then
 			Context.CapperTarget[squad] = flag.name
 			BotApi.Commands:CaptureFlag(squad, flag.name)
@@ -2623,21 +2627,21 @@ function CaptureFlag(squad)
 			-- Artillery holds the rearmost owned flag in its safe band, or stays parked
 			-- at base (no order) when no held flag is both in range and far enough from
 			-- enemy fire -- never advances into a position where it gets killed.
-			local name = ArtilleryTargetFlag(entry)
+			local name = ArtilleryTargetFlag(flags, entry)
 			if name then BotApi.Commands:CaptureFlag(squad, name) end
 			return
 		end
-		local flag = GetFlagToCapture(BotApi.Scene.Flags, DefenderFlagPriority)
+		local flag = GetFlagToCapture(flags, DefenderFlagPriority)
 		if flag then BotApi.Commands:CaptureFlag(squad, flag.name) end
 		return
 	end
 	-- Fallback: best flag by priority.
-	local flag = GetFlagToCapture(BotApi.Scene.Flags, GetFlagPriority)
+	local flag = GetFlagToCapture(flags, GetFlagPriority)
 	if flag then BotApi.Commands:CaptureFlag(squad, flag.name) end
 end
 
-function SetSquadOrder(order, squad, delay)
-	order(squad)
+function SetSquadOrder(order, squad, delay, flags)
+	order(squad, flags)
 	local setTimer = function(callback)
 		Context.SquadTimers[squad] = BotApi.Events:SetQuantTimer(
 			function()
