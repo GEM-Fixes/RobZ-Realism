@@ -1463,3 +1463,28 @@ with tag 1_dam to 9_dam out of it.
 Owner answer "Remove both" (same day): "No Sustained Damage" (0_dam; tank 1, fortification 1, retired blast file
 1) and the fortification "Near Ineffective From Total Damage" (10_dam, 1) commented out too. No logic added, no
 new alert; the 0_dam and 10_dam branches stay, now empty.
+
+## Launcher hits add up, launcherbreak (main mod, robz_rocket_launchers.inc, 2026-12-17)
+
+Owner 2026-12-17 (N-838): "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of
+total damage needed to shift. It should also say launcher damaged. It also needs to give the right damaged
+components. Things that do not have rials or tubes like the stuka should never suffer this since each ammo is
+cased." Hits on a tube add to a tally (24 points) in place of breaking at once; BALANCE.md 0zzzzzzzzX. Nothing has
+run in the game [T]; none should print.
+
+| alert                   | where                                       | means                                   |
+|-------------------------|---------------------------------------------|-----------------------------------------|
+| robz_rl_round_unknown   | robz_rl_round, last else (direct hit on a   | a round with none of the tally's words  |
+|                         | tube, {on bullet_hit})                      | (not bullet, shell, ptr, 20mm, flame,   |
+|                         |                                             | grenade, throwable); counted 2 points   |
+| robz_rl_mend_failed     | robz_rl_mend ({on break} of the launcher    | the engine broke the launcher part, it  |
+|                         | part not made by this file)                 | was repaired at once but still reads    |
+|                         |                                             | broken: shows broken, can still fire    |
+| robz_rl_no_component    | robz_rl_up (new) and robz_rl_break_gun /    | a hit was counted on a def with no      |
+|                         | _guns (existing)                            | launcher part (gun; Calliope guns)      |
+
+robz_rl_no_component could not print before: the break tested {if work "gun"}, which holds when no part has the
+tag [V eIA_If.cpp:836-860]; it now tests {if work "gun" 1}. Cost: one class ladder and a short stuff chain per
+direct hit on a tube, one or two min_energy tests per blast layer, up to 24 tag tests per point added (at most 12
+points per hit); {on break} costs one tag test. Runtime tags: rl_d1..rl_d23, rl_brk, rl_own, rl_mend, rl_shot (3 s
+after each shot, one delay restarted per shot), rl_go; rl_hi used again.

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzX. Rocket launchers: hits add up to a break, "Launcher damaged", crate launchers out (2026-12-17)
 0zzzzzzzzW. Data findings review: masses, cook-off bands, crash tags, shallow water routes, towed gun brakes (2026-12-17)
 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty (2026-12-16)
 0zzzzzzzzU. Drive model: full horsepower, empty truck weights, BS-3 tow limit off in Enhanced (2026-12-16)
@@ -233,6 +234,53 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzX. Rocket launchers: hits add up to a break, "Launcher damaged", crate launchers out
+
+Owner 2026-12-17: "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of total damage
+needed to shift. It should also say launcher damaged. It also needs to give the right damaged components. Things that
+do not have rials or tubes like the stuka should never suffer this since each ammo is cased." ("shift" read as
+"break".) Job launcherbreak, N-838. git only (no undo folder). Not run in the game [T].
+Files: set/interaction_entity/robz_rocket_launchers.inc (blocks robz_rl and m4calliope; the table is in its header),
+localization/dlg_ingame/mod/component.inc, five defs (below). Builds on 0zzzzzl, 0zzzzzzzJ and 0zzzzzzzL; the
+cook-off values there are unchanged.
+
+Tally per launcher [E]: 24 points break it. No chance. Cleared on repair, on the break and on the wreck.
+
+| hit on a launcher tube                                        | points now        | was        |
+|---------------------------------------------------------------|-------------------|------------|
+| round class 2 and up (50 mm class shells, cumulative_small+)  | break at once     | break      |
+| 20-47 mm shell (shell_minimum, size_minimum, cumulative_tiny) | 12                | break      |
+| other shell (no class word)                                   | 12                | break      |
+| AT rifle (ptr), 20mm                                          | 8                 | break      |
+| heavy MG (hmgun, bullet15)                                    | 6                 | break      |
+| rifle / MG AP or incendiary                                   | 3                 | break      |
+| rifle / MG ball, carbine, kurz, unknown bullet                | 2                 | break      |
+| pistol, SMG, shotgun, bayonet                                 | 1                 | break      |
+| flame, grenade, throwable body                                | 0                 | break      |
+| blast layer E 0.0002 or less                                  | 0                 | nothing    |
+| blast layer E over 0.0002 to 0.1162                           | 1                 | break      |
+| blast layer E over 0.1162 to 0.4141                           | 3                 | break      |
+| blast layer E over 0.4141 to 0.9295                           | 6                 | break      |
+| blast layer E over 0.9295 to 2                                | 12                | break      |
+| blast layer E over 2                                          | break at once     | break      |
+
+So 12 rifle ball hits, 4 heavy MG hits, 3 AT rifle hits or 2 small cannon shells break a launcher. Its own rockets
+leaving the rails count nothing; while it fires (until 3 s after the last shot) a blast with no source is not
+counted. The engine's own part break of a pierced thin tube is mended at once so the tally decides.
+
+| other value                          | now                                  | was                             |
+|--------------------------------------|--------------------------------------|---------------------------------|
+| break message                        | component/launcher_broken "Launcher damaged" | component/gun_broken "Main gun damaged" |
+| places switched off by the break     | gun (Calliope: gun2)                 | gun, gun2, gun3                 |
+| Calliope: armour break of the rack   | counted only by its hit (no break)   | broke the rack                  |
+
+Out of the rule (def tag robz_rl_cased in place of robz_rl_on; no break and no cook-off from this file; the
+Wurfkoerper fire from their own packing crates [H]): btr/sdkfz251_1_stuka, btr/np_sdkfz251_1/np_sdkfz251_1w,
+car/np_sdkfz251_1/np_sdkfz251_1w, cannon/nebelwerfer42 (28/32 cm Nebelwerfer 41), cannon/swg41. Their other tags
+(robz_rlt_, robz_rln_, robz_rlck) stay for a return to the rule. Still in: BM-13, BM-8-48, BM-8-24, BM-31 truck,
+S 303(f), Panzerwerfer 42, 15 cm Nebelwerfer 41, Land Mattress, Type 4 20 cm, 44M Buzoganyveto, T34 Calliope.
+A round that pierces the tube of a loaded launcher still cooks it off (0zzzzzzzL, unchanged).
 
 ## 0zzzzzzzzW. Data findings review: masses, cook-off bands, crash tags, shallow water routes, towed gun brakes
 

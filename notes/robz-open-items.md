@@ -10823,6 +10823,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-838 TEST 2026-12-17 owner: "Rocket launchers rails should be more resistant to bullets and shrapnel in
+                  terms of total damage needed to shift. It should also say launcher damaged. It also needs to give
+                  the right damaged components. Things that do not have rials or tubes like the stuka should never
+                  suffer this since each ammo is cased." (job launcherbreak, BALANCE 0zzzzzzzzX,
+                  notes/robz-rocket-launchers.md section 7). Built: tally of 24 points per launcher [E] (rifle ball 2,
+                  AP 3, HMG 6, AT rifle 8, 20-47 mm shell 12, blast 1-12; class 2+ shell or blast over E 2 at once),
+                  "Launcher damaged" (component/launcher_broken), only the launcher place switched off, crate
+                  launchers out (robz_rl_cased: stuka, 251/1 Wurfrahmen btr and car, nebelwerfer42, swg41).
+                  Game check [T]: notes section 7. Open for the owner (built as written, say to change):
+                  (a) a round that pierces the tube of a LOADED launcher still cooks it off (N-513), so rifle ball on
+                  2 mm rails still ends a loaded Katusha at once; the tally only spares empty launchers and hits that
+                  do not pierce. (b) the crate launchers lost their cook-off from this file too. (c) {on break} mends
+                  every break of a launcher part that the tally did not make: also the robz_frag.inc fittings roll
+                  and the cannon.inc AT rifle / class 1 gun rows. (d) Calliope: an armour break of the rack no longer
+                  breaks it by itself (robz_rl2_armor body commented out). (e) a blast with no source counts unless
+                  the launcher fired in the last 3 s.
             N-837 LEFT 2026-12-17 owner: "leave the shrapnel canister sub mod alone" (found by the second data review pass) the sub-mod "robz shrapnel canister" holds 49
                   whole copies of main-mod files (48 defs + resupply_generic.inc) that are stale against the main mod
                   (gen_copies.js would rewrite all 49: components, breech boxes, masses, crash tags; t90_75m and the

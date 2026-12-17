@@ -25,6 +25,10 @@
 {"hatch_mode_down" "Commander mode down"}
 {"hatch_mode_up" "Commander mode up"}
 {"hatch_mode_active" "Commander mode active"}
+; 2026-12-17 owner (N-838, job launcherbreak): "It should also say launcher damaged.": the break message of a rocket
+;   launcher (robz_rocket_launchers.inc robz_rl_break_gun and robz_rl_break_guns). Same yellow as gun_broken. Not run in
+;   the game. New key, was: the launcher showed component/gun_broken "Main gun damaged"
+{"launcher_broken" "<c(FFFF00)>Launcher damaged<c(FFFFFF)>"}
 ; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": auto smoke messages moved here from the scripts (damage_report reads
 ;   its text as a localization key, ui_damage_report.cpp:168). Texts unchanged.
 ;   human.inc robz_auto_smoke_arm (soldier auto smoke button)

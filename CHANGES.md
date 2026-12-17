@@ -11,6 +11,26 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Rocket launchers: hits add up to a break, "Launcher damaged", crate launchers out (2026-12-17, not run in the game)
+
+Owner 2026-12-17: "Rocket launchers rails should be more resistant to bullets and shrapnel in terms of total damage
+needed to shift. It should also say launcher damaged. It also needs to give the right damaged components. Things that
+do not have rials or tubes like the stuka should never suffer this since each ammo is cased." ("shift" read as
+"break".) BALANCE.md 0zzzzzzzzX, N-838, notes/robz-rocket-launchers.md section 7.
+- Was: any bullet or fragment hit, and any blast over 0.0002, on a launcher tube broke the launcher at once. Now each
+  hit adds points to a tally per launcher (24 points break it): rifle or MG ball 2, AP 3, heavy MG 6, AT rifle 8,
+  20-47 mm shell 12, blast layers 1 to 12 by energy. A shell of 50 mm class and up, a HEAT or rocket round of the
+  same class, or a blast over 2 still breaks it at once. No chance: the tally is fixed. It clears on repair. The
+  launcher's own rockets leaving the rails never count.
+- The engine also broke a thin tube by itself when a round pierced it (armour break); that break is now mended at
+  once so the tally decides (robz_rocket_launchers.inc {on break}).
+- The break message is the new key component/launcher_broken, "Launcher damaged" (was "Main gun damaged").
+- Only the launcher part and its own weapon place are switched off (was gun, gun2 and gun3 on every launcher).
+- Out of the rule (def tag robz_rl_cased, was robz_rl_on): Sd.Kfz. 251/1 Stuka zu Fuss, the 251/1 Wurfrahmen
+  (btr and car), the 28/32 cm Nebelwerfer 41 and the sWG 41: their Wurfkoerper fire from their own packing crates.
+  These no longer break or cook off from this file.
+- New alerts robz_rl_round_unknown and robz_rl_mend_failed; robz_rl_no_component can now show.
+
 ## Obstacle and wreck contact changes withdrawn (2026-12-17)
 
 Owner 2026-12-17: "you werent supposed to remove the damage groups in robz, just make it less likely to

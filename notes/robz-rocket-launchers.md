@@ -174,3 +174,57 @@ The cook-off events also reach robz_ck_item_row_missing of robz_cookoff_gen.inc 
 6. Land Mattress or Type 4: heavy hit only breaks the launcher, no alert.
 7. game.log: no robz_rl_clock_missing, robz_rl_count_missing, robz_rl_no_component.
 8. Part 3: M-13 on a Karl: big hit (wreck); 15 cm Wgr 41 on a Karl: no big hit, wear only.
+
+## 7. 2026-12-17: hits add up, "Launcher damaged", crate launchers out (job launcherbreak, N-838)
+
+Owner 2026-12-17, word for word: "Rocket launchers rails should be more resistant to bullets and shrapnel in terms
+of total damage needed to shift. It should also say launcher damaged. It also needs to give the right damaged
+components. Things that do not have rials or tubes like the stuka should never suffer this since each ammo is
+cased." ("shift" read as "break".) BALANCE.md 0zzzzzzzzX. Not run in the game [T]. Section 2's "break on any
+hit" and the game check 1 above are replaced by this (kept as history).
+
+Tally: every direct hit and every blast layer on a tube adds points; 24 points break the launcher (table "tally" in
+the header of robz_rocket_launchers.inc [E]). A round of class 2 and up, or a blast layer over E 2, still breaks it
+at once. The tally is tags rl_d1..rl_d23 on the vehicle (one at a time), cleared on the break, on a repair of the
+launcher part and on the wreck. A broken or destroyed launcher counts nothing, so the tags stop at rl_d23.
+Own fire: the launch gives no hit on the launcher [V eBullet.cpp:731] and no blast (no muzzle blast props on these
+defs [V]); a sourceless blast within 3 s of a shot is not counted.
+Engine break [V]: a round that pierces a 2-5 mm tube (or a blast over its durability) breaks the part in the engine
+(eBullet.cpp:1002-1009, edamageblastwave.cpp:357-363). {on break} mends that at once (component repair), so only the
+tally breaks it. Side effect: a break of the launcher part from another rule (robz_frag.inc fittings roll,
+cannon.inc AT rifle and class 1 rows on gun parts) is mended too and counted only by the tally [I].
+
+Message: component/launcher_broken, "Launcher damaged" (localization/dlg_ingame/mod/component.inc; the mod has one
+language). It is shown after the engine's own part line and overwrites it (same entity and part within 1 s [V]).
+
+Right components (places and parts per def; the "who" table in the header): every def in the rule has its launcher
+on place gun and part gun, except the Calliope (place gun2, part guns). The break now switches off only that place;
+was gun, gun2 and gun3 everywhere (a no-op on places a def does not have). MGs (mgun, mgun1, mgun2) and the
+Calliope's 75 mm (gun) were never touched and still are not.
+
+Out of the rule (def tag robz_rl_cased in place of robz_rl_on; robz_rlt_, robz_rln_, robz_rlck kept):
+
+| def                                   | why out                                                        |
+|---------------------------------------|----------------------------------------------------------------|
+| btr/sdkfz251_1_stuka                  | Wurfrahmen 40: 28/32 cm Wurfkoerper fired from their own       |
+|                                       | packing crates (schwere Wurfgeraet) on side frames [H]         |
+| btr and car np_sdkfz251_1w            | as above (Wurfrahmen on the 251/1)                             |
+| cannon/nebelwerfer42                  | 28/32 cm Nebelwerfer 41: frame takes the crates (section 3     |
+|                                       | correction, 2026-12-05 owner) [H]                              |
+| cannon/swg41                          | schweres Wurfgeraet 41: crates on a ground frame [H]           |
+
+Sources [H] (general knowledge, not fetched for this job): the 28 cm Wurfkoerper Spreng and 32 cm Wurfkoerper
+Flamm were issued and fired in their wooden or steel packing crates (Packkiste) from the sWG 40/41, the Wurfrahmen
+40 and the 28/32 cm Nebelwerfer 41; each crate held one rocket. Those defs fall out of the file entirely: no break
+and no cook-off from robz_rocket_launchers.inc (the owner's "never suffer this"); the vehicle keeps its own rules.
+Whether a crate should still cook off when pierced is asked in N-838.
+
+Game checks [T]:
+1. Katusha empty (after a salvo), rifle rounds on the rails: no break for 11, "Launcher damaged" on the 12th;
+   repair clears it (the next round does not break). Loaded, a rifle round that pierces still cooks it off
+   (0zzzzzzzL, N-513, unchanged): see N-838.
+2. Katusha empty, heavy MG: break on the 4th hit. One 37 mm shell: no break; a second: break.
+3. Stuka zu Fuss, 251/1 Wurfrahmen, 28/32 cm NbW 41, sWG 41: any hit, no launcher break, no cook-off from this file.
+4. Calliope: HMG on the rack, 4 hits: rack broken ("Launcher damaged"), 75 mm still fires.
+5. Fire a full salvo of each in-rule launcher: no tally (no break after many salvos).
+6. game.log: no robz_rl_round_unknown, robz_rl_mend_failed, robz_rl_no_component.
