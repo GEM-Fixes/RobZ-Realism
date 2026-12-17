@@ -11,6 +11,25 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Obstacle and wreck contacts: harm only from real impacts (2026-12-17, not run in the game)
+
+Owner 2026-12-17: "Need to greatly improve obstacle handling ... things that could hurt the crew like cannons into
+walls, or buildings falling on open top, or scripts for things that can break tracks" and "Wrecks also cause issues in
+robz where they are touched and a track breaks". Coordinator: no new damage, only reduce what exists. BALANCE.md
+0zzzzzzzzX, N-838 to N-841. Engine side (pathing around wrecks, slow down) is done apart in AS64.
+- Wrecks (robz_crash.inc robz_crash_chain): a wreck keeps the def and props of the live vehicle, so a dead medium tank
+  struck as a live one: a touch or a push at real 20 km/h closing broke the touched track every time (and on the ram
+  box one track). Now a striker tagged destroyed counts only from real 30 km/h closing; below that nothing breaks on
+  either side. The row pick moved unchanged into the new define robz_crash_pick. New alert
+  robz_crash_wreck_striker_moving.
+- Open-top crews and riders (human.inc): a man boarded in a vehicle dies from a tank or vehicle contact only from real
+  20 km/h closing (was any speed), and building debris hurts him only when it lands at 15 km/h (small pieces 20) and
+  counts once (was from 3 to 10 km/h, counted twice). Men on foot unchanged.
+- Debris on vehicles and guns: a stone landslip rock (vehicle.inc) and a big building part on a gun (cannon.inc)
+  break the touched part only from 10 km/h, a real fall; was from 3 km/h (a piece settling against a barrel broke it).
+- Checked and kept (already only from real impacts): track breaks on walls, hedgehogs and steel obstacles (real 40 km/h),
+  tank against tank (real 20 km/h closing), barrels against walls (tanks: never; cars and trucks: real 20 km/h).
+
 ## Cook-off rows regenerated, Flakvierling weight, gun crash classes, BS-3 unlinker note (2026-12-17, not run in the game)
 
 Owner 2026-12-17: "Fix all of these" (data findings review, second pass). BALANCE.md 0zzzzzzzzW, N-834 to N-837.

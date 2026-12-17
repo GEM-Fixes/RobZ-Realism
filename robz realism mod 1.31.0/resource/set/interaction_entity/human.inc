@@ -176,15 +176,28 @@
 					{call "explosion_fg"}
 				}
 			}
+			; 2026-12-17 owner: "Need to greatly improve obstacle handling ... things that could hurt the crew" (coordinator: no new
+			;   damage, only reduce what exists): a man boarded in a vehicle (an open top crew or rider) is killed by a
+			;   tank or vehicle contact only at a real impact, 13.33 km/h closing (real 20 km/h x 2/3, the crash rule
+			;   column "all", robz_crash.inc) [E]; a slower touch (a brush in a queue, a slow push, a wreck nudged into
+			;   him) does nothing. On foot nothing changes: run over is death as before. Was: death at any closing speed.
 			{if effector "tank"
-				{if not user_control
+				{if linked "vehicle"
+					{if contact_velocity 13.33
+						{health_damage_crush "die" "crush"}
+					}
+					else not user_control
 					{health_damage_crush "die" "crush"}
 					else
 					{health_damage_crush "die" "crush"}
 				}
 				else effector "vehicle"
 				{if not dead
-					{if not user_control
+					{if linked "vehicle"
+						{if contact_velocity 13.33
+							{call "die"}
+						}
+						else not user_control
 						{call "die"}
 						else
 						{call "die"}
@@ -223,9 +236,20 @@
 				;   v - {if}, [?]
 				;   d - {health_damage_count}, [?] via "health_damage"
 				;   e.g. ("contact_part_v2" e("big part")  v(3) ud(20) d(120))
+				;   bv - (2026-12-17) km/h above which the piece hurts a man boarded in a vehicle (open top crew, rider)
+				; 2026-12-17 owner: "buildings falling on open top" (obstacle handling; coordinator: no new damage, only reduce
+				;   what exists): a man boarded in a vehicle is hurt by building debris only when the piece lands on him at a
+				;   falling speed, bv km/h (a drop of about 0.9 m gives 15 km/h; a small piece 20) [E], and takes the damage
+				;   once. A piece settling, sliding or rolling against the seat at walking pace does nothing. On foot nothing
+				;   changes (from v km/h, the damage counted twice as in the original mod). Was: from v km/h (3 to 10), twice.
 				(define "contact_part_v2"
 					else effector %e
-					{if contact_velocity %v
+					{if linked "vehicle"
+						{if contact_velocity %bv
+							("health_damage" c(%d))
+							{call "bleed_minor"}
+						}
+						else contact_velocity %v
 						{if difficulty "easy"
 							{if user_control
 								("health_damage" c(%d))
@@ -241,10 +265,10 @@
 					}
 
 				)
-				("contact_part_v2" e("building_part")	v(3)	ud(20)	d(120))
-				("contact_part_v2" e("big part")		v(3)	ud(20)	d(120))
-				("contact_part_v2" e("medium part")	v(6)	ud(10)	d(80))
-				("contact_part_v2" e("small part")		v(10)	ud(3)	d(40))
+				("contact_part_v2" e("building_part")	v(3)	bv(15)	ud(20)	d(120))
+				("contact_part_v2" e("big part")		v(3)	bv(15)	ud(20)	d(120))
+				("contact_part_v2" e("medium part")	v(6)	bv(15)	ud(10)	d(80))
+				("contact_part_v2" e("small part")		v(10)	bv(20)	ud(3)	d(40))
 				else effector "chicken"
 				{health_damage_count 0
 					{effects "" "hit" "hit" "hit" "hit"}

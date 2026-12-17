@@ -1126,7 +1126,13 @@
 				{if effector "airborne"
 					{call "contact_airborne"}
 					else effector "piece_big_stone"
-					{component break}
+					; 2026-12-17 owner: "Need to greatly improve obstacle handling" (coordinator: no new damage, only reduce what
+					;   exists): a rock of a stone landslip (construction/special.inc stone_landslip, piece_big_stone) breaks the
+					;   touched part only when it strikes at 10 km/h or more, a falling or rolling rock [E]; a rock settling or
+					;   sliding against the vehicle at walking pace breaks nothing. Was: from 3 km/h (the gate above).
+					{if effector_velocity 10
+						{component break}
+					}
 				}
 			}
 		}

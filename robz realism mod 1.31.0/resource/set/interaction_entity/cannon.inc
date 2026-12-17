@@ -683,8 +683,12 @@
 			;   an armoured car) at any speed destroyed the touched part, a body touch crushed the gun with an explosion call.
 			{if not effector "armored_car"
 				{if not effector "tank"
-					{if effector "big part"	; unchanged: a big part (debris) above 3 km/h breaks the touched part
-						{if effector_velocity 3
+					; 2026-12-17 owner: "Need to greatly improve obstacle handling" (coordinator: no new damage, only reduce what
+					;   exists): building debris (a big part) breaks the touched part of a gun only when it lands at 10 km/h or
+					;   more, a falling piece [E]; a piece settling or sliding against the gun breaks nothing, a barrel resting
+					;   in rubble is not broken by it. Was: from 3 km/h.
+					{if effector "big part"
+						{if effector_velocity 10
 							{component break}
 						}
 					}
