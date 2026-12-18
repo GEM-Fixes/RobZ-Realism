@@ -10823,6 +10823,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-839 TEST 2026-12-18 owner: realistic driving off in AS64+ unless a mod turns it on. RobZ now ships
+                  resource/set/features.set {vehicleDriveModel 1} (AS64+ ships 0). Game check [T]: RobZ on, vehicles
+                  drive by the drive model (gear shifts, tow slowdown); RobZ off, the game's own driving; lobby
+                  shows Realistic vehicle driving only with RobZ.
             N-838 TEST 2026-12-17 owner: "Rocket launchers rails should be more resistant to bullets and shrapnel in
                   terms of total damage needed to shift. It should also say launcher damaged. It also needs to give
                   the right damaged components. Things that do not have rials or tubes like the stuka should never
