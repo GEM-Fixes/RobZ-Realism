@@ -1,0 +1,30 @@
+; AS64 Dig in (the Spread order's rule wheel, AS64's SPREAD.md "Dig in"): what a RobZ soldier on open ground builds
+; before he takes his place, in order of preference. The player puts the entries in his own order and switches them
+; on and off in the game options ("Spread: dig-in order"). Replaces AS64+'s list whole.
+{dig_in
+	; Sandbag wall: 30 s in RobZ, a sandbag kit in the inventory. He lies behind it.
+	{entry "barricade"
+		{offset 1.2}
+		{lay across}
+		{end behind}
+		{stance lie}
+		{maxSeconds 30}
+	}
+	; Scrape: a small shovel, dug where he lies, leaving cover_skirmisher (human.inc install_cover). Its time is not
+	; in the data (no totaltime; 64 pick animations in a row), so it counts as within the limit.
+	{entry "scrape"
+		{offset 0}
+		{end here}
+		{stance lie}
+		{maxSeconds 60}
+	}
+	; One-man foxhole: 120 s, a sandbag kit. Too long for a quick order, so off until the player switches it on.
+	{entry "hedgehog"
+		{offset 1}
+		{lay across}
+		{end in}
+		{stance crouch}
+		{maxSeconds 120}
+		{off}
+	}
+}

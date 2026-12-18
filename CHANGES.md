@@ -11,6 +11,13 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## AS64 Dig in list (2026-12-18, not run in the game)
+
+Owner 2026-12-18: "Robz sand bag wall should be highest by default in its mod files". New
+as64/resource/set/as64/dig_in.set, read by AS64's Spread order when the player has Dig in on: sandbag wall first
+(barricade, 30 s), then the scrape (its time is not in the data, so it is never passed over as too long), then the
+one-man foxhole (hedgehog, 120 s), off until the player switches it on. Nothing else changes.
+
 ## AS64+ drive model switched on by RobZ itself (2026-12-18, not run in the game)
 
 Owner 2026-12-18: realistic driving is off by default in AS64+ unless a mod setting file turns it on. AS64+ now ships
