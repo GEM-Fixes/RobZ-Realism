@@ -11,6 +11,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Bots buy the new units, and know every unit's card name (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "Add them for bots, make sure bots have all the updated names for eveything"
+BALANCE.md 0zzzzzzzzZ (bots), N-841. Files: resource/script/multiplayer bot.data.lua, bot.lua, gun_ratings.lua; tests/bot_flags.lua.
+- 28 of the 35 new 1944-45 cards are in the bots' buy lists. Not in: the six guns and the Buzoganyveto hero card.
+- 7 names that no longer matched a 1944-45 card corrected: Tetrarch and Valentine (Commonwealth), IS-2 and ISU-122 (both Soviet
+  armies), the axis minors' flag runner.
+- 1941, 1942, 1943 and 1945: 64 units now also know their card name of the other years, so bots there buy that year's
+  riflemen, assault troops and tanks. A unit that is not sold in the preset drops out of the list for the match.
+
 ## 33 more units in the 1944-45 preset (2026-12-22, not run in the game)
 
 Owner 2026-12-22: "Add the 33 except those that are hero card only currently like the lvt. Also add the m17 to red army. Make sure the weapons and models were updated to the new stnadards"

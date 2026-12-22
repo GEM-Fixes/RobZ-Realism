@@ -6,6 +6,9 @@
 --   mod.info: "Based on cbyyy2013 Better AI and frontlines AI concepts."
 -- File taken: resource/script/multiplayer/bot.data.lua of that mod. Everything below this block is the source file
 --   byte for byte, except: 38 unit names changed to the RobZ 1.31.0 buy card names (each line says what it was).
+-- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything":
+--   6 more names changed (each line says what it was), 28 rows added for the new 1944-45 cards, `also` lists and
+--   CapperUnits added (both explained above Purchases).
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
 -- Licence of the source, kept as its terms ask:
@@ -178,6 +181,18 @@ FactionBias = {
 	},
 }
 
+-- RobZ Realism 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything"
+-- `also` = names of the same unit's card in the other year presets (the 1943 grenadiers are grenadiers_43(ger), the 1944
+-- ones grenadiers_44(ger)). The engine says "bought" for a name that is not on sale and then nothing arrives; bot.lua
+-- (TryOtherName) then tries the next name and keeps the one that arrives. A unit none of whose names arrives leaves the
+-- list for that match. Not listed on purpose: towed and fixed guns (bots place them once and leave them) and hero cards.
+
+-- One man for GetCapperUnit (bot.lua) where the card is not riflemans2(<army>) in every year.
+CapperUnits = {
+	eng        = { class=UnitClass.Infantry, unit="riflemans2(eng)", line=true, inf="rifle", also={"riflemans2_40(eng)"} },
+	axis_minor = { class=UnitClass.Infantry, unit="zb_24rifle(axis_minor)", line=true, inf="rifle" }, -- was "riflemans2(axis_minor)": no such card; zb_24rifle is one rifleman
+}
+
 Purchases = {
 
 	-- Per-unit spawn-window fields: `unlock` = earliest elapsed seconds a unit may spawn;
@@ -190,8 +205,8 @@ Purchases = {
 		Repeat = 0,
 		Units = {
 			["eng"] = {
-				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(eng)", line=true, inf="rifle",},
-				{priority=2.0, class=UnitClass.Infantry,   unit="smgs(eng)", line=true, smg=true, inf="smg",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(eng)", line=true, inf="rifle", also={"riflemans_40(eng)"},},
+				{priority=2.0, class=UnitClass.Infantry,   unit="smgs(eng)", line=true, smg=true, inf="smg", also={"smgs_40(eng)"},},
 				{priority=1.5, class=UnitClass.Infantry,   unit="riflemans_at(eng)", line=true, inf="rifle",},
 				{priority=1.5, class=UnitClass.Infantry,   unit="riflemans_scot(eng)", line=true, inf="rifle",},
 				{priority=1.0, class=UnitClass.Infantry,   unit="pioneers(eng)", inf="rifle",},
@@ -199,30 +214,33 @@ Purchases = {
 				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(eng)",},
 				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(eng)",},
 				{priority=0.3, class=UnitClass.Officer,    unit="officers(eng)",},
-				{priority=2.5, class=UnitClass.Infantry,   unit="elites(eng)", inf="smg", elite=true,},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites(eng)", inf="smg", elite=true, also={"elites_40(eng)"},},
 				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers(eng)", inf="smg", elite=true,},
 				{priority=2.0, class=UnitClass.Infantry,   unit="paratroopers(eng)", inf="rifle", elite=true,},
 				{priority=1.5, class=UnitClass.Infantry,   unit="mech_rifles(eng)", mech=true,},
 				{priority=1.5, class=UnitClass.ATInfantry, unit="stormtrooper5(eng)",},
 				{priority=1.0, class=UnitClass.MG      ,   unit="stormtrooper6(eng)",}, -- SAS Bren LMG team
 				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(eng)", flame=true,},
-				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(eng)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(eng)", also={"mgs2_40(eng)"},},
 				{priority=2.0, class=UnitClass.Airborne,   unit="paratroopers_drop(eng)",},
 				{priority=1.5, class=UnitClass.Airborne,   unit="stormtroopers_drop(eng)",},
-				{priority=1.5, class=UnitClass.Vehicle,    unit="m3_eng_single", unlock=240,},
-				{priority=1.5, class=UnitClass.Vehicle,    unit="universal_carrier_seq(eng)", unlock=180,}, -- 2026-12-04 was "universal_carrier_seq": the 1.31.0 buy card is "universal_carrier_seq(eng)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Vehicle,    unit="m3_eng_single", unlock=240, also={"m3_eng"},},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="universal_carrier_seq(eng)", unlock=180, also={"universal_carrier"},}, -- 2026-12-04 was "universal_carrier_seq": the 1.31.0 buy card is "universal_carrier_seq(eng)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.5, class=UnitClass.Vehicle,    unit="churchill_kangaroo", unlock=750,},
-				{priority=1.5, class=UnitClass.Tank,       unit="mk7",                min_income=1.0, unlock=300,},
+				{priority=1.5, class=UnitClass.Tank,       unit="mk7_43",                min_income=1.0, unlock=300, also={"mk7"},}, -- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything": was "mk7", from 1943 the card is mk7_43; mk7 is the 1941-42 card
 				{priority=1.5, class=UnitClass.Tank,       unit="m3stuart_eng",        min_income=1.0, unlock=460,},
 				{priority=1.0, class=UnitClass.Tank,       unit="humber",              min_income=1.0, unlock=300,},
 				{priority=1.0, class=UnitClass.Tank,       unit="staghound",       min_income=1.0, unlock=420,}, -- 2026-12-11 owner: "Remove the staghound sequence buy, convert it to one single buy at full price, remove its local text color": was "staghound_seq(eng)" (sequence card archived; the single buy card is "staghound"); before 2026-12-04 "staghound_seq"
 				{priority=1.5, class=UnitClass.AATank,     unit="crusaderaa1",         min_income=1.5, unlock=550,},
-				{priority=2.0, class=UnitClass.Tank,          unit="cromwell_mk_iv_seq(eng)",   min_income=1.5, unlock=750, retire=1130, weight="medium",}, -- 2026-12-04 was "cromwell_mk_iv_seq": the 1.31.0 buy card is "cromwell_mk_iv_seq(eng)"; owner "batch integrate just the non test lua scripts from here with credit"
-				{priority=1.5, class=UnitClass.Tank,          unit="mk3",                  min_income=1.5, unlock=480,},
+				{priority=2.0, class=UnitClass.Tank,          unit="cromwell_mk_iv_seq(eng)",   min_income=1.5, unlock=750, retire=1130, weight="medium", also={"cromwell_mk_iv"},}, -- 2026-12-04 was "cromwell_mk_iv_seq": the 1.31.0 buy card is "cromwell_mk_iv_seq(eng)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.0, class=UnitClass.Tank,       unit="m4a1_eng", min_income=1.5, unlock=750, retire=1130, weight="medium",}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
+				{priority=1.0, class=UnitClass.Tank,       unit="m4a4", min_income=1.5, unlock=750, retire=1130, weight="medium",},
+				{priority=0.8, class=UnitClass.Tank,       unit="grant_m3", min_income=1.5, unlock=680, retire=1130, weight="medium", also={"m3grant"},},
+				{priority=1.5, class=UnitClass.Tank,          unit="mk3_43",                  min_income=1.5, unlock=480, also={"mk3"},}, -- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything": was "mk3", from 1943 the card is mk3_43; mk3 is the 1941-42 card
 				{priority=1.5, class=UnitClass.Tank,          unit="cromwell_mk_vi",        min_income=1.5, unlock=750, weight="medium",},
 				{priority=1.5, class=UnitClass.Tank,          unit="m4a1_76w_eng",          min_income=1.5, unlock=1128, weight="medium",},
 				{priority=1.0, class=UnitClass.Tank,          unit="cometa34",              min_income=2.0, unlock=1320, weight="medium",},
-				{priority=1.5, class=UnitClass.HeavyTank,     unit="mk4",                  min_income=2.0, min_team=1, unlock=820,},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="mk4",                  min_income=2.0, min_team=1, unlock=820, also={"mk4_42"},},
 				{priority=1.5, class=UnitClass.HeavyTank,     unit="churchill_mk_vii",     min_income=2.0, min_team=1, unlock=1260,},
 				{priority=1.0, class=UnitClass.HeavyTank,     unit="m4a4_firefly",         min_income=2.0, min_team=1, unlock=1781,},
 				{priority=2.0, class=UnitClass.ATTank,        unit="m10wolverine_eng",     min_income=1.5, unlock=820, retire=1500,},
@@ -231,22 +249,22 @@ Purchases = {
 			},
 			["ger"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="volksgrens(ger)", line=true, inf="rifle",},
-				{priority=2.0, class=UnitClass.Infantry,   unit="grenadiers_44(ger)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="grenadiers_44(ger)", line=true, inf="rifle", also={"grenadiers_43(ger)", "grenadiers_42(ger)", "grenadiers_40(ger)"},},
 				{priority=1.5, class=UnitClass.Infantry,   unit="volksgrens_sturm(ger)", line=true, inf="smg",},
-				{priority=1.5, class=UnitClass.Infantry,   unit="fusiliers_44(ger)", line=true, inf="rifle",},
-				{priority=1.0, class=UnitClass.Infantry,   unit="jagers_44(ger)", line=true, inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="fusiliers_44(ger)", line=true, inf="rifle", also={"fusiliers_43(ger)", "fusiliers_42(ger)", "fusiliers_40(ger)"},},
+				{priority=1.0, class=UnitClass.Infantry,   unit="jagers_44(ger)", line=true, inf="rifle", also={"jagers_43(ger)", "jagers_42(ger)"},},
 				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(ger)",},
 				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(ger)",},
 				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(ger)",},
 				{priority=0.3, class=UnitClass.Officer,    unit="officers(ger)",},
-				{priority=2.5, class=UnitClass.Infantry,   unit="elites_44(ger)", inf="smg", elite=true,},
-				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers_44(ger)", smg=true, inf="smg", elite=true,},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites_44(ger)", inf="smg", elite=true, also={"elites_43(ger)", "elites_42(ger)", "elites_41(ger)"},},
+				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers_44(ger)", smg=true, inf="smg", elite=true, also={"stormtroopers_43(ger)", "stormtroopers_42(ger)", "stormtroopers_41(ger)"},},
 				{priority=2.0, class=UnitClass.Infantry,   unit="sturmgrens_44(ger)", phase="mid", inf="smg",},
 				{priority=1.5, class=UnitClass.Infantry,   unit="sturmgrens_44_mech(ger)", mech=true,},
 				{priority=2.0, class=UnitClass.Infantry,   unit="volksgrens_heavy(ger)", line=true, phase="early", inf="rifle",},
 				{priority=2.0, class=UnitClass.Infantry,   unit="pzgren_pios(ger)", inf="rifle",},
-				{priority=1.5, class=UnitClass.Infantry,   unit="gebirgsjager_44(ger)", inf="rifle",},
-				{priority=1.5, class=UnitClass.Infantry,   unit="grenadiers_elite(ger)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="gebirgsjager_44(ger)", inf="rifle", also={"gebirgsjager_43(ger)", "gebirgsjager_42(ger)", "gebirgsjager_41(ger)"},},
+				{priority=1.5, class=UnitClass.Infantry,   unit="grenadiers_elite(ger)", inf="rifle", also={"grenadiers_elite_43(ger)"},},
 				{priority=1.5, class=UnitClass.Infantry,   unit="pzgren_mech(ger)", mech=true,},
 				{priority=1.0, class=UnitClass.ATInfantry, unit="stormtrooper5(ger)",},
 				{priority=1.0, class=UnitClass.MG      ,   unit="fallschirm_mg(ger)",},
@@ -258,9 +276,9 @@ Purchases = {
 				{priority=1.0, class=UnitClass.MG      ,   unit="stormtrooper6(ger)",},
 				{priority=1.0, class=UnitClass.MG      ,   unit="stormtrooper6_39(ger)",},
 				{priority=1.0, class=UnitClass.MG      ,   unit="mg2(ger)",},
-				{priority=2.0, class=UnitClass.Airborne,   unit="elites_44_drop(ger)",},
+				{priority=2.0, class=UnitClass.Airborne,   unit="elites_44_drop(ger)", also={"elites_43_drop(ger)", "elites_42_drop(ger)", "elites_41_drop(ger)"},},
 				{priority=1.5, class=UnitClass.Vehicle,    unit="np_sdkfz250_1", unlock=180,},
-				{priority=1.5, class=UnitClass.Vehicle,    unit="np_sdkfz251_1_late_single", unlock=180,},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="np_sdkfz251_1_late_single", unlock=180, also={"np_sdkfz251_1_late", "np_sdkfz251_1"},},
 				-- support=true routes these three to the aux pool (bot.lua TierOf), where they
 				-- compete purely by priority against ~7 duplicate MG entries + 3 AT entries above
 				-- (each priority=1.0) plus sniper/flame, for only AuxPerCycle=2 picks per full
@@ -273,20 +291,24 @@ Purchases = {
 				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz250_10", unlock=240, support=true,},
 				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz251_9", unlock=370, support=true,},
 				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz234_3", unlock=530, support=true,},
-				{priority=1.5, class=UnitClass.Tank,       unit="pz2l",               min_income=1.0, unlock=420,},
+				{priority=1.5, class=UnitClass.Tank,       unit="pz2l",               min_income=1.0, unlock=420, also={"pz2f"},},
 				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz222",            min_income=1.0, unlock=380,},
 				{priority=1.0, class=UnitClass.Tank,       unit="np_sdkfz234_1",       min_income=1.0, unlock=420,},
 				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz234",            min_income=1.0, unlock=530,},
-				{priority=1.0, class=UnitClass.Tank,       unit="pz3_m",               min_income=1.0, unlock=630, retire=950, weight="medium",},
+				{priority=1.0, class=UnitClass.Tank,       unit="pz3_m",               min_income=1.0, unlock=630, retire=950, weight="medium", also={"pz3j"},},
 				{priority=1.5, class=UnitClass.AATank,     unit="welberwind",          min_income=1.5, unlock=420,},
-				{priority=2.0, class=UnitClass.Tank,          unit="pz4h_seq(ger)",             min_income=1.5, unlock=950, weight="medium",}, -- 2026-12-04 was "pz4h_seq": the 1.31.0 buy card is "pz4h_seq(ger)"; owner "batch integrate just the non test lua scripts from here with credit"
-				{priority=1.5, class=UnitClass.Tank,          unit="pz3n",                 min_income=1.5, unlock=630, retire=1300, weight="medium",},
-				{priority=1.5, class=UnitClass.HeavyTank,     unit="pz5g",                 min_income=2.0, min_team=1, unlock=1500,},
-				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6e",                 min_income=2.0, min_team=1, unlock=1752,},
+				{priority=2.0, class=UnitClass.Tank,          unit="pz4h_seq(ger)",             min_income=1.5, unlock=950, weight="medium", also={"pz4h", "pz4g_42", "pz4e"},}, -- 2026-12-04 was "pz4h_seq": the 1.31.0 buy card is "pz4h_seq(ger)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,       unit="pz4j", min_income=1.5, unlock=950, weight="medium",}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
+				{priority=1.0, class=UnitClass.Tank,       unit="flammpz38(ger)", min_income=1.5, unlock=900, weight="medium", also={"flammpz38"},},
+				{priority=1.5, class=UnitClass.Tank,          unit="pz3n",                 min_income=1.5, unlock=630, retire=1300, weight="medium", also={"pz3n_42"},},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="pz5g",                 min_income=2.0, min_team=1, unlock=1500, also={"pz5a"},},
+				{priority=1.0, class=UnitClass.HeavyTank,  unit="pz5a(ger)", min_income=2.0, min_team=1, unlock=1500,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6e",                 min_income=2.0, min_team=1, unlock=1752, also={"pz6h"},},
 				{priority=0.5, class=UnitClass.HeavyTank,     unit="sdkfz182b",            min_income=2.5, min_team=2, unlock=2160,},
-				{priority=2.0, class=UnitClass.ATTank,        unit="stug3g_seq(ger)",           min_income=1.5, unlock=950,}, -- 2026-12-04 was "stug3g_seq": the 1.31.0 buy card is "stug3g_seq(ger)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=2.0, class=UnitClass.ATTank,        unit="stug3g_seq(ger)",           min_income=1.5, unlock=950, also={"stug3g", "stug3f_8", "stug3e"},}, -- 2026-12-04 was "stug3g_seq": the 1.31.0 buy card is "stug3g_seq(ger)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.ATTank,     unit="stug4g(ger)", min_income=1.5, unlock=950, also={"stug4g"},}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.5, class=UnitClass.ATTank,        unit="hetzer",               min_income=1.5, unlock=880,},
-				{priority=1.5, class=UnitClass.ATTank,        unit="marder_3m",            min_income=1.5, unlock=750, retire=880,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="marder_3m",            min_income=1.5, unlock=750, retire=880, also={"marder_3h"},},
 				{priority=1.0, class=UnitClass.ATTank,        unit="jagdpanzer_iv",        min_income=2.0, unlock=1500,},
 				{priority=1.0, class=UnitClass.ATTank,        unit="jagdpanther",          min_income=2.5, min_team=1, unlock=1998,},
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="wespe", min_income=2.0, min_team=1, unlock=900, arty="field",},
@@ -305,18 +327,18 @@ Purchases = {
 				{priority=1.0, class=UnitClass.AATank,        unit="ostwind",             min_income=1.5, unlock=550,},
 			},
 			["ger_ss"] = {
-				{priority=2.0, class=UnitClass.Infantry,   unit="grenadiers_44(ger_ss)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="grenadiers_44(ger_ss)", line=true, inf="rifle", also={"grenadiers_43(ger_ss)", "grenadiers_42(ger_ss)", "grenadiers_41(ger_ss)"},},
 				{priority=2.0, class=UnitClass.Infantry,   unit="sturmgrens(ger_ss)", smg=true, inf="smg",},
-				{priority=1.5, class=UnitClass.Infantry,   unit="pzgrens_44(ger_ss)", inf="rifle",},
-				{priority=1.5, class=UnitClass.Infantry,   unit="gebirgs_44(ger_ss)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="pzgrens_44(ger_ss)", inf="rifle", also={"pzgrens_43(ger_ss)", "pzgrens_42(ger_ss)", "pzgrens_41(ger_ss)"},},
+				{priority=1.5, class=UnitClass.Infantry,   unit="gebirgs_44(ger_ss)", inf="rifle", also={"gebirgs_43(ger_ss)", "gebirgs_42(ger_ss)"},},
 				{priority=1.0, class=UnitClass.Infantry,   unit="kosaken_44(ger_ss)", line=true, inf="rifle",},
 				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(ger_ss)",},
 				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(ger_ss)",},
 				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(ger_ss)",},
 				{priority=0.3, class=UnitClass.Officer,    unit="officers(ger_ss)",},
 				{priority=2.5, class=UnitClass.Infantry,   unit="elites_44(ger_ss)", inf="smg", elite=true,},
-				{priority=2.0, class=UnitClass.Infantry,   unit="lssah_pzgrens_44(ger_ss)", inf="rifle", elite=true,},
-				{priority=2.0, class=UnitClass.Infantry,   unit="tk_pzgrens_44(ger_ss)", inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="lssah_pzgrens_44(ger_ss)", inf="rifle", elite=true, also={"lssah_pzgrens_43(ger_ss)", "lssah_pzgrens_42(ger_ss)", "lssah_pzgrens_41(ger_ss)"},},
+				{priority=2.0, class=UnitClass.Infantry,   unit="tk_pzgrens_44(ger_ss)", inf="rifle", also={"tk_pzgrens_43(ger_ss)", "tk_pzgrens_42(ger_ss)", "tk_pzgrens_41(ger_ss)"},},
 				{priority=1.5, class=UnitClass.Infantry,   unit="sturmgrens_heavy(ger_ss)", inf="smg",},
 				{priority=1.5, class=UnitClass.Infantry,   unit="pzgren_mech(ger_ss)", mech=true,},
 				{priority=1.5, class=UnitClass.Infantry,   unit="lssah_mech(ger_ss)", mech=true,},
@@ -346,7 +368,7 @@ Purchases = {
 				-- type, which bakes crew into the SAME entry via n1/n2, same as tanks -- no
 				-- wrapper, so the bare v1() id is directly spawnable there.)
 				{priority=1.5, class=UnitClass.Vehicle,    unit="np_sdkfz250_1_ss(ger_ss)", unlock=180,}, -- 2026-12-04 was "np_sdkfz250_1_ss": the 1.31.0 buy card is "np_sdkfz250_1_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
-				{priority=1.5, class=UnitClass.Vehicle,    unit="sdkfz251_1_ss(ger_ss)", unlock=180,}, -- 2026-12-04 was "sdkfz251_1_ss": the 1.31.0 buy card is "sdkfz251_1_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Vehicle,    unit="sdkfz251_1_ss(ger_ss)", unlock=180, also={"np_sdkfz251_1_ss(ger_ss)"},}, -- 2026-12-04 was "sdkfz251_1_ss": the 1.31.0 buy card is "sdkfz251_1_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
 				-- np_sdkfz251_10_ss has no ger equivalent (ger's vehicles_44.set doesn't define
 				-- this id at all) -- it's a ger_ss-only support gun-car, not an alternate name
 				-- for one of the others above.
@@ -355,18 +377,18 @@ Purchases = {
 				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz251_9_ss(ger_ss)", unlock=370, support=true,}, -- 2026-12-04 was "np_sdkfz251_9_ss": the 1.31.0 buy card is "np_sdkfz251_9_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz234_3_ss(ger_ss)", unlock=530, support=true,}, -- 2026-12-04 was "np_sdkfz234_3_ss": the 1.31.0 buy card is "np_sdkfz234_3_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz234_ss(ger_ss)",         min_income=1.0, unlock=530,}, -- 2026-12-04 was "sdkfz234_ss": the 1.31.0 buy card is "sdkfz234_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
-				{priority=1.5, class=UnitClass.Tank,       unit="pz2l_ss(ger_ss)",            min_income=1.0, unlock=420,}, -- 2026-12-04 was "pz2l_ss": the 1.31.0 buy card is "pz2l_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,       unit="pz2l_ss(ger_ss)",            min_income=1.0, unlock=420, also={"pz2f_ss(ger_ss)"},}, -- 2026-12-04 was "pz2l_ss": the 1.31.0 buy card is "pz2l_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz222_ss",         min_income=1.0, unlock=380,},
-				{priority=1.0, class=UnitClass.Tank,       unit="pz3_m_ss",            min_income=1.0, unlock=630, retire=830, weight="medium",},
+				{priority=1.0, class=UnitClass.Tank,       unit="pz3_m_ss",            min_income=1.0, unlock=630, retire=830, weight="medium", also={"pz3j_ss(ger_ss)"},},
 				{priority=1.5, class=UnitClass.Tank,          unit="pz3n_ss",              min_income=1.5, unlock=630, retire=1300, weight="medium",},
-				{priority=2.0, class=UnitClass.Tank,          unit="pz4g_ss",              min_income=1.5, unlock=830, weight="medium",},
+				{priority=2.0, class=UnitClass.Tank,          unit="pz4g_ss",              min_income=1.5, unlock=830, weight="medium", also={"pz4h_ss(ger_ss)", "pz4g_42_ss(ger_ss)", "pz4e_ss(ger_ss)"},},
 				{priority=1.0, class=UnitClass.Tank,          unit="flammpz38_ss(ger_ss)",         min_income=1.5, unlock=900, weight="medium",}, -- 2026-12-04 was "flammpz38_ss": the 1.31.0 buy card is "flammpz38_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
-				{priority=1.5, class=UnitClass.HeavyTank,     unit="pz5a_ss(ger_ss)",              min_income=2.0, min_team=1, unlock=1750,}, -- 2026-12-04 was "pz5a_ss": the 1.31.0 buy card is "pz5a_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
-				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6h_ss(ger_ss)",              min_income=2.0, min_team=1, unlock=1500,}, -- 2026-12-04 was "pz6h_ss": the 1.31.0 buy card is "pz6h_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="pz5a_ss(ger_ss)",              min_income=2.0, min_team=1, unlock=1750, also={"pz5g_ss(ger_ss)"},}, -- 2026-12-04 was "pz5a_ss": the 1.31.0 buy card is "pz5a_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6h_ss(ger_ss)",              min_income=2.0, min_team=1, unlock=1500, also={"pz6e_ss(ger_ss)"},}, -- 2026-12-04 was "pz6h_ss": the 1.31.0 buy card is "pz6h_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=0.5, class=UnitClass.HeavyTank,     unit="pz6bh_ss",             min_income=2.5, min_team=2, unlock=2160,},
 				{priority=1.5, class=UnitClass.ATTank,        unit="hetzer_ss",            min_income=1.5, unlock=880,},
-				{priority=1.5, class=UnitClass.ATTank,        unit="marder_3m_ss",         min_income=1.5, unlock=750, retire=830,},
-				{priority=1.5, class=UnitClass.ATTank,        unit="stug3f_ss(ger_ss)",            min_income=1.0, unlock=830,}, -- 2026-12-04 was "stug3f_ss": the 1.31.0 buy card is "stug3f_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.ATTank,        unit="marder_3m_ss",         min_income=1.5, unlock=750, retire=830, also={"marder_3h_ss(ger_ss)"},},
+				{priority=1.5, class=UnitClass.ATTank,        unit="stug3f_ss(ger_ss)",            min_income=1.0, unlock=830, also={"stug3g_ss(ger_ss)", "stug3e_ss(ger_ss)"},}, -- 2026-12-04 was "stug3f_ss": the 1.31.0 buy card is "stug3f_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=2.0, class=UnitClass.ATTank,        unit="stug4g_ss(ger_ss)",            min_income=1.5, unlock=950,}, -- 2026-12-04 was "stug4g_ss": the 1.31.0 buy card is "stug4g_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.5, class=UnitClass.ATTank,        unit="jagdpanzer_iv_l48_ss",    min_income=1.5, unlock=950,},
 				{priority=1.0, class=UnitClass.ATTank,        unit="jagdpanzer_iv_ss",     min_income=2.0, unlock=1500,},
@@ -406,20 +428,23 @@ Purchases = {
 				{priority=2.0, class=UnitClass.Airborne,   unit="elites_drop(usa)",},
 				{priority=2.0, class=UnitClass.Airborne,   unit="elites_101st_drop(usa)",},
 				{priority=1.5, class=UnitClass.Airborne,   unit="paramarines_drop(usa)",},
-				{priority=1.5, class=UnitClass.Vehicle,    unit="m3_seq(usa)", unlock=240,}, -- 2026-12-04 was "m3_usa_seq": the 1.31.0 buy card is "m3_seq(usa)" [I] the 1.30.10 card m3_usa_seq is now m3_seq(usa), same vehicle m3_usa_single, usa/vehicles_43-45.set line 9; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Vehicle,    unit="m3_seq(usa)", unlock=240, also={"m3_usa"},}, -- 2026-12-04 was "m3_usa_seq": the 1.31.0 buy card is "m3_seq(usa)" [I] the 1.30.10 card m3_usa_seq is now m3_seq(usa), same vehicle m3_usa_single, usa/vehicles_43-45.set line 9; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.5, class=UnitClass.Vehicle,    unit="m2halftrack", unlock=240,},
 				{priority=1.5, class=UnitClass.Tank,       unit="m8grayhound",         min_income=1.0, unlock=420,},
 				{priority=1.5, class=UnitClass.Tank,       unit="m5a1",                min_income=1.0, unlock=460,},
 				{priority=1.0, class=UnitClass.Tank,       unit="m8",                  min_income=1.0, unlock=530, weight="medium",},
 				{priority=1.0, class=UnitClass.Tank,       unit="m24",                 min_income=1.0, unlock=620,},
 				{priority=1.5, class=UnitClass.AATank,     unit="m16",                 min_income=1.5, unlock=360,},
-				{priority=2.0, class=UnitClass.Tank,          unit="m4a3_75_seq(usa)",          min_income=1.5, unlock=750, retire=1120, weight="medium",}, -- 2026-12-04 was "m4a3_75_seq": the 1.31.0 buy card is "m4a3_75_seq(usa)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=2.0, class=UnitClass.Tank,          unit="m4a3_75_seq(usa)",          min_income=1.5, unlock=750, retire=1120, weight="medium", also={"m4sherman"},}, -- 2026-12-04 was "m4a3_75_seq": the 1.31.0 buy card is "m4a3_75_seq(usa)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.0, class=UnitClass.Tank,       unit="m4a1", min_income=1.5, unlock=750, retire=1120, weight="medium",}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
+				{priority=1.0, class=UnitClass.Tank,       unit="m4a2(usa)", min_income=1.5, unlock=750, retire=1120, weight="medium",},
 				{priority=2.0, class=UnitClass.Tank,          unit="m4a3e8_seq(usa)",           min_income=1.5, unlock=1110, weight="medium",}, -- 2026-12-04 was "m4a3e8_seq": the 1.31.0 buy card is "m4a3e8_seq(usa)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.0, class=UnitClass.Tank,       unit="m4a1_76w", min_income=1.5, unlock=1110, weight="medium",}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.5, class=UnitClass.Tank,          unit="m4a3_105",             min_income=1.5, unlock=950, weight="medium",},
 				{priority=1.5, class=UnitClass.HeavyTank,     unit="m4a3e2_jumbo",        min_income=2.0, min_team=1, unlock=1200,},
 				{priority=1.0, class=UnitClass.HeavyTank,     unit="m26_pershing",        min_income=2.5, min_team=1, unlock=1780,},
 				{priority=2.0, class=UnitClass.ATTank,        unit="m18",                  min_income=1.5, unlock=820,},
-				{priority=1.5, class=UnitClass.ATTank,        unit="m10wolverine",         min_income=1.5, unlock=820,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="m10wolverine",         min_income=1.5, unlock=820, also={"m10wolverine_42"},},
 				{priority=1.0, class=UnitClass.ATTank,        unit="m36",                  min_income=2.0, min_team=1, unlock=1500,},
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="m7", min_income=2.0, min_team=1, unlock=900, arty="field",},
 				{priority=0.5, class=UnitClass.ArtilleryTank, unit="m12gmc", min_income=2.5, min_team=1, unlock=1200, arty="heavy",},
@@ -427,8 +452,8 @@ Purchases = {
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="np_t19", min_income=2.0, min_team=1, unlock=900, arty="field",},
 			},
 			["rus"] = {
-				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(rus)", line=true, inf="rifle",},
-				{priority=2.0, class=UnitClass.Infantry,   unit="smgs(rus)", line=true, smg=true, inf="smg",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(rus)", line=true, inf="rifle", also={"riflemans_42(rus)", "riflemans_41(rus)"},},
+				{priority=2.0, class=UnitClass.Infantry,   unit="smgs(rus)", line=true, smg=true, inf="smg", also={"smg3(rus)"},},
 				{priority=1.5, class=UnitClass.Infantry,   unit="smgsv2(rus)", line=true, inf="smg",},
 				{priority=1.5, class=UnitClass.Infantry,   unit="shock_assault(rus)", inf="smg", elite=true,},
 				{priority=1.0, class=UnitClass.Infantry,   unit="sapper_squad(rus)", inf="rifle",},
@@ -436,28 +461,37 @@ Purchases = {
 				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(rus)",},
 				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(rus)",},
 				{priority=0.3, class=UnitClass.Officer,    unit="officers(rus)",},
-				{priority=2.5, class=UnitClass.Infantry,   unit="elites(rus)", inf="smg", elite=true,},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites(rus)", inf="smg", elite=true, also={"elites_42(rus)", "elites_40(rus)"},},
 				{priority=2.0, class=UnitClass.Infantry,   unit="shock(rus)", inf="smg", elite=true,},
 				{priority=2.0, class=UnitClass.Infantry,   unit="bsf_marines(rus)", inf="rifle",},
 				{priority=1.5, class=UnitClass.Infantry,   unit="smgsv3(rus)", inf="smg",},
 				{priority=1.5, class=UnitClass.Infantry,   unit="shock_assault_mech(rus)", mech=true,},
 				{priority=1.0, class=UnitClass.ATInfantry, unit="at_riflesv2(rus)",},
 				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(rus)", flame=true,},
-				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(rus)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(rus)", also={"mgs2_41(rus)"},},
 				{priority=2.0, class=UnitClass.Airborne,   unit="paras_drop(rus)",},
 				{priority=1.5, class=UnitClass.Tank,       unit="t60",                 min_income=1.0, unlock=420,},
 				{priority=1.5, class=UnitClass.Tank,       unit="t70",                 min_income=1.0, unlock=440,},
 				{priority=1.0, class=UnitClass.Tank,       unit="bt5",                 min_income=1.0, unlock=440,},
-				{priority=2.0, class=UnitClass.Tank,          unit="t34_2_seq(rus)",            min_income=1.5, unlock=750, retire=1170, weight="medium",}, -- 2026-12-04 was "t34_2_seq": the 1.31.0 buy card is "t34_2_seq(rus)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.0, class=UnitClass.Tank,       unit="bt7_37_1", min_income=1.0, unlock=440,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
+				{priority=1.0, class=UnitClass.Tank,       unit="mk3_43(rus)", min_income=1.0, unlock=480,},
+				{priority=1.5, class=UnitClass.AATank,     unit="m16(rus)", min_income=1.5, unlock=360,},
+				{priority=2.0, class=UnitClass.Tank,          unit="t34_2_seq(rus)",            min_income=1.5, unlock=750, retire=1170, weight="medium", also={"t34_2", "t34_42", "t34_41"},}, -- 2026-12-04 was "t34_2_seq": the 1.31.0 buy card is "t34_2_seq(rus)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.0, class=UnitClass.Tank,       unit="m4a2(rus)", min_income=1.5, unlock=750, retire=1170, weight="medium",}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=2.0, class=UnitClass.Tank,          unit="t34_3_seq(rus)",            min_income=1.5, unlock=1170, weight="medium",}, -- 2026-12-04 was "t34_3_seq": the 1.31.0 buy card is "t34_3_seq(rus)"; owner "batch integrate just the non test lua scripts from here with credit"
-				{priority=1.5, class=UnitClass.Tank,          unit="kv1",                  min_income=1.5, unlock=750, weight="heavy",},
+				{priority=1.0, class=UnitClass.Tank,       unit="t34_3_43", min_income=1.5, unlock=1170, weight="medium",}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
+				{priority=1.0, class=UnitClass.Tank,       unit="m4a2_76w(rus)", min_income=1.5, unlock=1110, weight="medium",},
+				{priority=1.5, class=UnitClass.Tank,          unit="kv1",                  min_income=1.5, unlock=750, weight="heavy", also={"kv1_42", "kv1_41"},},
+				{priority=1.0, class=UnitClass.Tank,       unit="kv1s", min_income=1.5, unlock=820, weight="heavy", also={"kv1s_42"},}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.5, class=UnitClass.HeavyTank,     unit="kv2",                  min_income=1.5, min_team=1, unlock=830,},
 				{priority=1.5, class=UnitClass.HeavyTank,     unit="kv85",                 min_income=2.0, min_team=1, unlock=1239,},
 				{priority=1.5, class=UnitClass.HeavyTank,     unit="is1",                  min_income=2.0, min_team=1, unlock=1496,},
-				{priority=1.0, class=UnitClass.HeavyTank,     unit="is2",                  min_income=2.5, min_team=1, unlock=2159,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="is2_44",                  min_income=2.5, min_team=1, unlock=2159, also={"is122"},}, -- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything": was "is2", the card is2 is switched off, is2_44 is the one on sale; is122 is the 1943 card
 				{priority=2.0, class=UnitClass.ATTank,        unit="su85",                 min_income=1.5,},
 				{priority=2.0, class=UnitClass.ATTank,        unit="su76",                 min_income=1.5, retire=1170,},
-				{priority=1.0, class=UnitClass.ATTank,        unit="isu122",               min_income=2.5, min_team=1,},
+				{priority=1.0, class=UnitClass.ATTank,     unit="np_t48(rus)", min_income=1.5, unlock=410, retire=1170,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
+				{priority=1.5, class=UnitClass.ATTank,     unit="m10wolverine(rus)", min_income=1.5, unlock=820,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="isu122_44",               min_income=2.5, min_team=1,}, -- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything": was "isu122", the card isu122 is switched off, isu122_44 is the one on sale
 				-- su122: closed-casemate 122mm howitzer on a T-34 hull, the direct Soviet
 				-- counterpart to StuH42 -- direct-fire infantry support, escorts the main
 				-- group rather than sitting backline (see the ger stuh42/brummbar comment).
@@ -473,18 +507,18 @@ Purchases = {
 				{priority=0.5, class=UnitClass.ArtilleryTank, unit="280br5", min_income=2.5, min_team=1, unlock=1200, arty="heavy",},
 			},
 			["jap"] = {
-				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(jap)", line=true, inf="rifle",},
-				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans_t96(jap)", line=true, inf="rifle",},
-				{priority=1.5, class=UnitClass.Infantry,   unit="smgs(jap)", line=true, smg=true, inf="smg",},
-				{priority=1.5, class=UnitClass.Infantry,   unit="home_guards(jap)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(jap)", line=true, inf="rifle", also={"riflemans_42(jap)"},},
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans_t96(jap)", line=true, inf="rifle", also={"riflemans_t96_42(jap)"},},
+				{priority=1.5, class=UnitClass.Infantry,   unit="smgs(jap)", line=true, smg=true, inf="smg", also={"smgs_42(jap)"},},
+				{priority=1.5, class=UnitClass.Infantry,   unit="home_guards(jap)", line=true, inf="rifle", also={"home_guards_42(jap)"},},
 				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(jap)",},
 				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(jap)",},
 				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(jap)",},
 				{priority=0.3, class=UnitClass.Officer,    unit="officers(jap)",},
-				{priority=2.5, class=UnitClass.Infantry,   unit="elites(jap)", inf="smg", elite=true,},
-				{priority=2.0, class=UnitClass.Infantry,   unit="elites_takasago(jap)", inf="smg", elite=true,},
-				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers(jap)", inf="smg", elite=true,},
-				{priority=1.5, class=UnitClass.Infantry,   unit="elites_ig(jap)", inf="smg", elite=true,},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites(jap)", inf="smg", elite=true, also={"elites_42(jap)"},},
+				{priority=2.0, class=UnitClass.Infantry,   unit="elites_takasago(jap)", inf="smg", elite=true, also={"elites_42_takasago(jap)"},},
+				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers(jap)", inf="smg", elite=true, also={"stormtroopers_42(jap)"},},
+				{priority=1.5, class=UnitClass.Infantry,   unit="elites_ig(jap)", inf="smg", elite=true, also={"elites_ig_42(jap)"},},
 				{priority=1.5, class=UnitClass.ATInfantry, unit="stormtrooper5(jap)",},
 				{priority=1.0, class=UnitClass.ATInfantry, unit="teishin_at_rifles(jap)",},
 				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(jap)", flame=true,},
@@ -493,7 +527,7 @@ Purchases = {
 				{priority=3.0, class=UnitClass.Mortar    ,   unit="type89mortarinfx2(jap)",},
 				{priority=1.0, class=UnitClass.MG      ,   unit="mg3(jap)",},
 				{priority=1.0, class=UnitClass.MG      ,   unit="stormtrooper6(jap)",},
-				{priority=2.0, class=UnitClass.Airborne,   unit="elites_drop(jap)",},
+				{priority=2.0, class=UnitClass.Airborne,   unit="elites_drop(jap)", also={"elites_42_drop(jap)"},},
 				{priority=1.5, class=UnitClass.Vehicle,    unit="ho-ha3mgun_single", unlock=180,},
 				{priority=1.5, class=UnitClass.Vehicle,    unit="type97", unlock=30,},
 				{priority=1.5, class=UnitClass.Tank,       unit="ss-d",                min_income=1.0, unlock=300, weight="light",},
@@ -546,9 +580,11 @@ Purchases = {
 				{priority=2.0, class=UnitClass.Tank,          unit="pz4j_ger2",           min_income=1.5, unlock=830, weight="medium",},
 				{priority=1.5, class=UnitClass.Tank,          unit="pzkpfw756",           min_income=1.5, unlock=1125, weight="heavy",},
 				{priority=1.5, class=UnitClass.HeavyTank,     unit="pz5g_ger2",           min_income=2.0, min_team=1, unlock=1750,},
+				{priority=1.0, class=UnitClass.HeavyTank,  unit="pz5a(ger2)", min_income=2.0, min_team=1, unlock=1750,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6e_ger2",           min_income=2.0, min_team=1, unlock=1750,},
 				{priority=0.5, class=UnitClass.HeavyTank,     unit="sdkfz182b_ger2",      min_income=2.5, min_team=2, unlock=2120,},
 				{priority=2.0, class=UnitClass.ATTank,        unit="stug3g_ger2",         min_income=1.5, unlock=950,},
+				{priority=1.5, class=UnitClass.ATTank,     unit="stug4g(ger2)", min_income=1.5, unlock=950,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.5, class=UnitClass.ATTank,        unit="hetzer_ger2",         min_income=1.5, unlock=840,},
 				{priority=1.0, class=UnitClass.ATTank,        unit="nashorn_ger2",        min_income=2.0, min_team=1, unlock=1960,},
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="wespe_ger2", min_income=2.0, min_team=1, unlock=900, arty="field",},
@@ -577,15 +613,18 @@ Purchases = {
 				{priority=1.5, class=UnitClass.Tank,       unit="t60_guard(rus_guard)",     min_income=1.0, unlock=420,}, -- 2026-12-04 was "t60_guard": the 1.31.0 buy card is "t60_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.5, class=UnitClass.Tank,       unit="t70_guard",     min_income=1.0, unlock=440,},
 				{priority=1.0, class=UnitClass.ATTank,     unit="su76_guard",    min_income=1.5, retire=1170,},
+				{priority=1.0, class=UnitClass.ATTank,     unit="np_t48(rus_guard)", min_income=1.5, unlock=410, retire=1170,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=2.0, class=UnitClass.Tank,          unit="m4a2",           min_income=1.5, unlock=750, retire=1170, weight="medium",},
 				{priority=2.0, class=UnitClass.Tank,          unit="t34_2_guard",    min_income=1.5, unlock=750, retire=1170, weight="medium",},
 				{priority=1.5, class=UnitClass.Tank,          unit="t34_3_guard",    min_income=1.5, unlock=1170, weight="medium",},
+				{priority=1.0, class=UnitClass.Tank,       unit="t34_3_43(rus_guard)", min_income=1.5, unlock=1170, weight="medium",}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.5, class=UnitClass.Tank,          unit="m4a2_76w",       min_income=1.5, unlock=1110, weight="medium",},
+				{priority=1.0, class=UnitClass.HeavyTank,  unit="mk4(rus_guard)", min_income=2.0, min_team=1, unlock=820,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.5, class=UnitClass.HeavyTank,     unit="kv85_guard",    min_income=2.0, min_team=1, unlock=1232,},
 				{priority=1.0, class=UnitClass.HeavyTank,     unit="is1_guard",     min_income=2.0, min_team=1, unlock=1569,},
-				{priority=1.0, class=UnitClass.HeavyTank,     unit="is2_guard",     min_income=2.5, min_team=1, unlock=2157,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="is2_guard_44",     min_income=2.5, min_team=1, unlock=2157,}, -- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything": was "is2_guard", the card is2_guard is switched off, is2_guard_44 is the one on sale
 				{priority=2.0, class=UnitClass.ATTank,        unit="su85_guard",    min_income=1.5,},
-				{priority=1.0, class=UnitClass.ATTank,        unit="isu122_guard",  min_income=2.5, min_team=1,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="isu122_guard_44",  min_income=2.5, min_team=1,}, -- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything": was "isu122_guard", the card isu122_guard is switched off, isu122_guard_44 is the one on sale
 				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm13_guard(rus_guard)", min_income=2.0, min_team=1, unlock=1320, arty="rocket",}, -- 2026-12-04 was "bm13_guard": the 1.31.0 buy card is "bm13_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm_8_24_guard(rus_guard)", min_income=2.0, min_team=1, unlock=1320, arty="rocket",}, -- 2026-12-04 was "bm_8_24_guard": the 1.31.0 buy card is "bm_8_24_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm8-48_guard(rus_guard)", min_income=2.0, min_team=1, unlock=1020, arty="rocket",}, -- 2026-12-04 was "bm8-48_guard": the 1.31.0 buy card is "bm8-48_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
@@ -633,11 +672,15 @@ Purchases = {
 				{priority=2.0, class=UnitClass.Tank,          unit="turan1",               min_income=1.5, unlock=650, weight="medium",},
 				{priority=2.0, class=UnitClass.Tank,          unit="turan2",               min_income=1.5, unlock=850, weight="medium",},
 				{priority=2.0, class=UnitClass.Tank,          unit="turan3",               min_income=1.5, unlock=950, weight="medium",},
+				{priority=1.5, class=UnitClass.Tank,       unit="pz4h(axis_minor)", min_income=1.5, unlock=950, weight="medium",}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
+				{priority=1.0, class=UnitClass.Tank,       unit="t34_3_fin", min_income=1.5, unlock=1170, weight="medium",},
 				{priority=1.0, class=UnitClass.HeavyTank,     unit="panther5g_hungarian",  min_income=2.0, min_team=1, unlock=1500,},
 				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6e_hungarian",       min_income=2.0, min_team=1, unlock=1752,},
 				{priority=1.5, class=UnitClass.ATTank,        unit="tacam_t60",            min_income=1.5, unlock=520,},
 				{priority=1.5, class=UnitClass.ATTank,        unit="tacam_r2",             min_income=1.5, unlock=540,},
 				{priority=1.5, class=UnitClass.ATTank,        unit="zrinyi1",              min_income=1.5, unlock=950,},
+				{priority=1.5, class=UnitClass.ATTank,     unit="stug3g(axis_minor)", min_income=1.5, unlock=950,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
+				{priority=1.5, class=UnitClass.ATTank,     unit="hetzer(axis_minor)", min_income=1.5, unlock=880,},
 				{priority=1.0, class=UnitClass.ATTank,        unit="3ro",                  min_income=1.5, unlock=950,},
 				{priority=1.0, class=UnitClass.ATTank,        unit="m9053",                min_income=2.0, min_team=1, unlock=1080,},
 				{priority=1.5, class=UnitClass.ArtilleryTank, unit="m1139_seq", min_income=1.5, unlock=490, arty="field", assault=true,},

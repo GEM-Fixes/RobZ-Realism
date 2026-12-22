@@ -7,6 +7,7 @@
 -- File taken: resource/script/multiplayer/bot.lua of that mod. Local changes include a per-decision flag
 --   snapshot for bot performance and two removals marked "RobZ Realism 2026-12-04" (owner: "149.3 a"): the printing of
 --   environment values (user name, profile path) to game.log and the write of aispawn_probe.txt.
+--   2026-12-22: TryOtherName and the CapperUnits lookup added (units under their card names of every year preset).
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
 -- Licence of the source, kept as its terms ask:
@@ -589,6 +590,9 @@ function GetCapperUnit()
 	local army = BotApi.Instance.army
 	local roster = Purchases[1] and Purchases[1].Units[army]
 	if not roster then return GetLineUnit() end
+	-- RobZ Realism 2026-12-22: armies whose single rifleman has another card name (bot.data.lua, CapperUnits)
+	local own = CapperUnits and CapperUnits[army]
+	if own then return own.gone and GetLineUnit() or own end
 	return { class = UnitClass.Infantry, unit = "riflemans2(" .. army .. ")", line = true, inf = "rifle" }
 end
 
@@ -898,6 +902,45 @@ function LiveSupportVehicleCount()
 	return n
 end
 
+-- RobZ Realism 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything".
+-- Commands:Spawn answers true for a card that is not on sale in this year preset, and then no squad arrives. So when a
+-- unit that never arrived in this match is lost, try its names in the other year presets (`also` in bot.data.lua) at
+-- once, in the same slot. True = a name is on its way, keep waiting. After NameTries rounds without any arrival the unit
+-- is not in this preset and leaves the list, so it stops using up buys.
+local NameTries = 3
+function TryOtherName(lost)
+	local t = lost.info
+	if not t or t.arrived then return false end
+	if not t.names then
+		t.names, t.at = { t.unit }, 1
+		for _, name in ipairs(t.also or {}) do table.insert(t.names, name) end
+	end
+	lost.tried = (lost.tried or 1) + 1
+	t.at = t.at % #t.names + 1
+	t.unit = t.names[t.at]
+	if lost.tried <= #t.names then
+		local ok = BotApi.Commands:Spawn(t.unit, lost.kind == "capper" and 1 or MaxSquadSize)
+		print("[AISPAWN] OTHERNAME try=" .. tostring(t.unit) .. " ok=" .. tostring(ok))
+		if ok then
+			Context.PendingSpawnQuant = Context.MatchQuants
+		else
+			Context.FailCooldown[t.unit] = Elapsed() -- on sale, but not to be had yet: keep this name
+		end
+		return ok
+	end
+	t.rounds = (t.rounds or 0) + 1
+	if t.rounds >= NameTries then
+		print("[AISPAWN] NOTONSALE unit=" .. tostring(t.unit))
+		t.gone = true
+		local roster = Purchases[1] and Purchases[1].Units[BotApi.Instance.army]
+		for i = #(roster or {}), 1, -1 do
+			if roster[i] == t then table.remove(roster, i) end
+		end
+		if Context.SpawnInfo == t then Context.SpawnInfo = nil end
+	end
+	return false
+end
+
 -- The engine confirms a Spawn() call asynchronously via OnGameSpawn, typically a quant or
 -- more later -- not within the same quant it was issued. Gating on "one claimed slot per
 -- quant" alone (the old approach) only prevented two Commands:Spawn calls landing in the
@@ -916,6 +959,7 @@ function SpawnSlotFree()
 	if Context.PendingSpawn ~= nil then
 		if Context.MatchQuants - Context.PendingSpawnQuant > PendingSpawnTimeoutQuants then
 			local lost = Context.PendingSpawn
+			if TryOtherName(lost) then return false end -- RobZ Realism 2026-12-22, see TryOtherName
 			print("[AISPAWN] SPAWN_LOST try=" .. tostring(lost.info and lost.info.unit))
 			-- A non-aux group fill's g.pending was incremented when this was claimed (see
 			-- AttemptSpawn), expecting OnGameSpawn to decrement it back on confirm. Since that
@@ -2677,6 +2721,7 @@ function OnGameSpawn(args)
 	Context.SpawnFlags.isAirborne = false
 	Context.SpawnFlags.isRare = false
 	if info then
+		info.arrived = true -- RobZ Realism 2026-12-22: this name is on sale (TryOtherName)
 		Context.FieldUnits[args.squadId] = info
 		if info.class == UnitClass.ArtilleryTank and info.assault then
 			print("[AISPAWN] ASSAULTGUN_SPAWNED squad=" .. tostring(args.squadId)

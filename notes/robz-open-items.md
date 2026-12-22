@@ -10828,8 +10828,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   units4445). 35 new cards in the 1944-45 lists, BALANCE.md 0zzzzzzzzZ. Check [T]: 1944-45 preset, buy
                   each new card once: it shows with its picture and name, arrives with its full crew, and drives and
                   fires; 41, 42 and 43 load as before; the Buzoganyveto hero card (2 SP) shows under the special units and lobs both
-                  rockets, good at 40 m and poor past 80 m; a Panther A takes 30 CP; a hull hit on a Churchill IV no longer breaks its gun. Open: bots do not buy the new cards
-                  (bot.data.lua); German crosses on the Hungarian Hetzer and Panzer IV H and the Finnish StuG III;
+                  rockets, good at 40 m and poor past 80 m; a Panther A takes 30 CP; a hull hit on a Churchill IV no longer breaks its gun. Bots, owner the same day: "Add them for bots, make sure bots have all the updated names for eveything":
+                  28 of the cards in bot.data.lua (not the six guns, not the hero card), 7 out-of-date names corrected, names of
+                  the other years added (TryOtherName in bot.lua). Check [T]: a bot match in 1944-45, 1943 and 1945; game.log
+                  shows OTHERNAME and NOTONSALE lines early and few SPAWN_LOST later; each army takes flags. Open: 1945
+                  sells no IS-2 and no ISU-122 (cards commented off); German crosses on the Hungarian Hetzer and Panzer IV H and the Finnish StuG III;
                   churchill_mk_ix, mk6 and crusaderaa2 still have the breech box at the model origin (as mk4 had, N-657).
             N-840 TEST 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail). A
                   broken hull called the missing handler "emit_crew": the crew stayed in a red tank that could still

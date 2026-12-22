@@ -326,8 +326,9 @@ RobZ now uses a new multiplayer bot, the AI Spawn Improved scripts by marcohwlam
 The bot buys in timed waves by game phase, keeps a mix of heavy, medium and light units with riflemen and submachine
 gunners, and tops up with machine guns, mortars, artillery, snipers, officers and paratroopers. It sends groups first to
 the flags next to the ones it already holds, and leans towards strong guns when the enemy fields tanks. The old RobZ bot
-was removed to make room for it. Its buy lists lean on 1944 to 1945 cards, so in early war settings it may buy less, and
-it gets no extra income on hard.
+was removed to make room for it. It buys the new 1944 to 1945 tanks and tank destroyers too, but no towed guns and no special
+units. In 1941 to 1943 and 1945 games it now finds the cards of that year for most of its infantry and tanks; before, it
+kept asking for 1944 cards that were not on sale. It gets no extra income on hard.
 
 ## Soldier animations: climbing, cover and leaning
 

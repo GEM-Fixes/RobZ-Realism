@@ -5,7 +5,7 @@
 --   author marcohwlam (LICENSE copyright line), made for RobZ 1.30.x on game 3.262.
 --   mod.info: "Based on cbyyy2013 Better AI and frontlines AI concepts."
 -- File taken: resource/script/multiplayer/gun_ratings.lua of that mod. Everything below this block is the source file
---   byte for byte, except: 18 keys renamed to match the renamed unit names in bot.data.lua (each line says what it was); values unchanged, they are RobZ 1.30.10 figures.
+--   byte for byte, except: 18 keys renamed to match the renamed unit names in bot.data.lua (each line says what it was); values unchanged, they are RobZ 1.30.10 figures. 2026-12-22: 31 rows added at the end.
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
 -- Licence of the source, kept as its terms ask:
@@ -270,4 +270,37 @@ return {
     zis3_seqx2 = 86,
     zrinyi1 = 135,
     zrinyi2 = 206,
+    -- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything": the new and renamed
+    -- cards of bot.data.lua, each with the value of the card named beside it (same gun)
+    ["mk7_43"] = 82, -- as mk7
+    ["mk3_43"] = 82, -- as mk3
+    ["mk3_43(rus)"] = 82, -- as mk3
+    ["is2_44"] = 201, -- as is2
+    ["isu122_44"] = 201, -- as isu122
+    ["is2_guard_44"] = 201, -- as is2_guard
+    ["isu122_guard_44"] = 201, -- as isu122_guard
+    ["m4a1"] = 109, -- as m4a2
+    ["m4a2(usa)"] = 109, -- as m4a2
+    ["m4a2(rus)"] = 109, -- as m4a2
+    ["m4a1_eng"] = 109, -- as m4a2
+    ["m4a4"] = 109, -- as m4a2
+    ["grant_m3"] = 109, -- as grant_m3r
+    ["m4a1_76w"] = 155, -- as m4a2_76w
+    ["m4a2_76w(rus)"] = 155, -- as m4a2_76w
+    ["bt7_37_1"] = 62, -- as bt5
+    ["np_t48(rus)"] = 135, -- as np_t48
+    ["np_t48(rus_guard)"] = 135, -- as np_t48
+    ["m10wolverine(rus)"] = 155, -- as m10wolverine
+    ["t34_3_43"] = 145, -- as t34_3_guard
+    ["t34_3_43(rus_guard)"] = 145, -- as t34_3_guard
+    ["kv1s"] = 86, -- as kv1s_guard
+    ["mk4(rus_guard)"] = 135, -- as mk4
+    ["pz4j"] = 135, -- as pz4j_ger2
+    ["pz5a(ger)"] = 187, -- as pz5g
+    ["stug4g(ger)"] = 135, -- as stug3g_vet
+    ["stug4g(ger2)"] = 135, -- as stug3g_ger2
+    ["pz5a(ger2)"] = 187, -- as pz5g_ger2
+    ["pz4h(axis_minor)"] = 135, -- as pz4h_vet
+    ["stug3g(axis_minor)"] = 135, -- as stug3g_vet
+    ["hetzer(axis_minor)"] = 135, -- as hetzer
 }

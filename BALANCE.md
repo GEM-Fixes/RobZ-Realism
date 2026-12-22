@@ -302,7 +302,23 @@ with a side in its name come from the vehicle's own row, so one vehicle has one 
 - Two vehicles are not in the lists of the years 41 to 43 themselves but stand on a card of a shared file: set-up rows
   without a card for hetzer (41 to 43) and t34_3_43 (43) are in years_compat.set.
 - The Hungarian Hetzer and Panzer IV H and the Finnish StuG use the German models, so they carry German crosses.
-- Bots do not buy the new cards: their lists (bot.data.lua) are picked by hand and were not changed.
+- Bots buy the new cards, owner later the same day: "Add them for bots, make sure bots have all the updated names for eveything"
+  (bot.data.lua, bot.lua, gun_ratings.lua; were not in the bot lists for the first hours):
+  - 28 of the 35 cards added, with the class, first buy and end time of the closest card of that army. Left out: the five
+    Commonwealth and Red Army guns (bofors(eng), bofors_towed_eng, m8_howitzer(eng), k61(rus), 61k_towed_rus), the Finnish
+    PaK 40 and the Buzoganyveto. Bots own no guns at all today: they push a gun to a flag once and leave it. Hero
+    cards are never in the bot lists.
+  - Names out of date in the 1944-45 preset, 7: mk7 -> mk7_43, mk3 -> mk3_43, is2 -> is2_44, isu122 -> isu122_44,
+    is2_guard -> is2_guard_44, isu122_guard -> isu122_guard_44, and the axis minors' single flag runner
+    riflemans2(axis_minor), which never existed -> zb_24rifle(axis_minor) (one Romanian rifleman, 11 MP).
+  - Other years: 64 units also carry their card names of the other presets (`also`), e.g. grenadiers_44(ger) with
+    grenadiers_43, _42 and _40. Commands:Spawn answers true for a card that is not on sale and nothing arrives, so the
+    bot counted it as bought. Now it tries the next name at once and keeps the one that arrives; after three rounds
+    without any, the unit leaves the list for that match (TryOtherName).
+  - Names of the lists on sale per preset, before -> now (Germany): 1941 12 of 56 -> 23 of 60, 1942 16 -> 30,
+    1943 27 -> 39, 1945 50 -> 56. Not covered: early vehicles that have no entry (Crusader, T-26, Pz 38(t) and so on).
+  - The 1945 preset sells no IS-2 and no ISU-122 to either Soviet army (their 1945 cards are switched off, the 1944
+    cards are tagged 44 only), so nobody can buy them there, bots or players.
 
 Checked against the mod-wide work (own armour plates, breech box, barrel walls, drive model, reverse gears, wear pool,
 ammunition fire, fuel, selection box, rounds): every unit above. Behind, now fixed:
@@ -6012,7 +6028,8 @@ tree only, not run in the game [T].
   old RobZ bot and its 246 per-map files are gone.
 - Buy lists: 389 unit names; 38 renamed to the 1.31.0 card names (m3_usa_seq -> m3_seq(usa) is [I]); every name
   exists as a card except riflemans2(axis_minor).
-- The lists hold mostly 1944-45 cards, so in 1941 to 1943 presets the bot may buy little [I].
+- The lists hold mostly 1944-45 cards, so in 1941 to 1943 presets the bot may buy little [I]. Since 2026-12-22 the units
+  carry their card names of the other years too (0zzzzzzzzZ).
 - No income boost for the AI comes with the script.
 
 ## 0zzzd. Crushing objects and trees, tank pits, obstacles

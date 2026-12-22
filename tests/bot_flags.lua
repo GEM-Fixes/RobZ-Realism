@@ -140,6 +140,40 @@ spawn.board[1].occupant, spawn.board[2].occupant = "", "b"
 spawn.bot.OnGameSpawn({squadId = 1})
 assert(spawn.orders[1] == "1/f1")
 
+-- A name that is not on sale is answered with true and no squad. The bot then tries the names of the other years,
+-- keeps the one that arrives, and drops a unit none of whose names arrives.
+local names = game(current, 3, "a")
+local onSale = {["unit_42"] = true}
+names.bot.BotApi.Commands.Spawn = function(_, unit) table.insert(names.buys, unit) return true end
+local function lose(info)
+	local ctx = names.ctx
+	ctx.PendingSpawn, ctx.PendingSpawnQuant = {kind = "trickle", info = info}, 0
+	for _ = 1, 9 do
+		if onSale[info.unit] then
+			names.squads[1] = 1
+			names.bot.OnGameSpawn({squadId = 1})
+			return
+		end
+		ctx.MatchQuants = ctx.PendingSpawnQuant + 21
+		if names.bot.SpawnSlotFree() then return end
+	end
+	error("the spawn slot never came free")
+end
+local renamed = {unit = "unit_44", also = {"unit_43", "unit_42"}}
+lose(renamed)
+assert(renamed.unit == "unit_42" and renamed.arrived and #names.buys == 2)
+onSale = {}
+lose(renamed)
+assert(renamed.unit == "unit_42" and #names.buys == 2, "a unit that has arrived keeps its name")
+local roster = names.bot.Purchases[1].Units.usa
+local missing, size = {unit = "gone_44", also = {"gone_43"}}, #roster
+table.insert(roster, 2, missing)
+for i = 1, 3 do
+	assert(roster[2] == missing)
+	lose(missing)
+end
+assert(#roster == size and roster[2] ~= missing)
+
 local function run(script, n, team)
 	local sim = game(script, n, team)
 	local ctx, trace = sim.ctx, {}
