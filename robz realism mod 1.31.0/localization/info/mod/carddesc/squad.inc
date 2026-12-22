@@ -1205,3 +1205,7 @@
 {"stalins_organ_hero_y41_42_43(rus)" "Brings: 3 x BM-13-16 Katyusha\n Each: rocket artillery, unarmoured | Crew 2\n Gun: 132mm BM-13 rockets | range 330 m\n Rounds: HE 32\n Does: tows guns"}
 ; carddesc v1 c466ad33 2026-12-10
 {"isu_122_hero_y43(rus)" "Brings: ISU-152\n Heavy self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 152-mm ML20 | range 210 m | pen 102 mm at 210 m (AP)\n Rounds: AP 5, HE 14\n MGs: roof DShK\n Notes: no turret"}
+; 2026-12-22 units added to the 1944-45 lists (BALANCE.md 0zzzzzzzzZ): written by hand in the carddesc form (no marker line)
+{"61k_towed_rus" "Brings: 61-K towed by M5A1\n M5A1: Armoured vehicle, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n 61-K: AA gun, crew 2 | 37-mm 61K, range 170 m, pen 33 mm at 170 m (AP) | AP 160, HE 160 | needs a tow"}
+{"bofors_towed_eng" "Brings: 40mm Bofors towed by M5A1\n M5A1: Half-track, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n 40mm Bofors: AA gun, crew 2 | 40mm M1 Bofors L/60, range 170 m, pen 45 mm at 170 m (AP) | AP 80, HE 80 | needs a tow"}
+{"44m_buzoganyveto_hero(axis_minor)" "Brings: 44M Buzogányvető\n AT rocket launcher | Crew 2\n Gun: 44M Buzogányvető | range 110 m | pen 300 mm at 110 m (HEAT)\n Rounds: HEAT 6\n Notes: fires two rockets at once, high arc, inaccurate past 80 m"}

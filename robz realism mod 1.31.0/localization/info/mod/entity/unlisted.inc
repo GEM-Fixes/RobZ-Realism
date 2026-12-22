@@ -36,8 +36,8 @@
 {"np_t48_us" "The T48 57mm GMC is an M3-based gun motor carriage with the M1 57mm gun, an American copy of the British QF 6 pounder anti-tank gun. It carries 99 rounds."}
 ; [changed] no buy-list card names this key
 {"m19" "The M19 is a self-propelled anti-aircraft gun with twin 40mm Bofors on the fast M24 Chaffee chassis. It can also hit light and even medium tanks, but is an anachronism from 1945."}
-; [new] no buy-list card names this key
-{"m4a1_76w" "The M4A1 76mm has the larger T23 turret with a high-velocity 76mm M1 gun, carrying more anti-tank rounds and fewer HE and smoke rounds."}
+; [new] card "m4a1_76w" cost 480 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a1_76w | tags all 44 45 medium | units/usa/vehicles_43-45.set:108 | 2026-12-22 written by hand in the carddesc form (was a two-sentence text)
+{"m4a1_76w" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 76mm M1A2 | range 200 m | pen 101 mm at 200 m (AP)\n Rounds: AP 28, HE 35, Smoke 4\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
 ; [new] no buy-list card names this key | only on card "wasp" without a buy button (units/vehicles_x.set:61), not in any buy list
 {"wasp" "The Wasp is a Universal Carrier fitted with a Ronson flamethrower, ideal when too many enemies gather in one place."}
 ; [new] no buy-list card names this key

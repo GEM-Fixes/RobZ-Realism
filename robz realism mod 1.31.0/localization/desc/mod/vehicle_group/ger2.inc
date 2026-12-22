@@ -26,3 +26,8 @@
 ; -- button v22, group c13 --
 ; [new] card "sfh18_towed_ger2" cost 790 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, sfh18_ger2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:58
 {"sfh18_towed_ger2" "15cm sFH 18 W/ SdKfz 8"}
+; -- 2026-12-22 units added to the 1944-45 lists (BALANCE.md 0zzzzzzzzZ), written by hand --
+; [new] card "stug4g(ger2)" cost 750 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug4g | tags medium all 44 45 | units/ger2/vehicles_all.set:109
+{"stug4g(ger2)" "StuG IV Ausf. G"}
+; [new] card "pz5a(ger2)" cost 1425 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz5a | tags all 44 45 heavy | units/ger2/vehicles_all.set:130
+{"pz5a(ger2)" "PzKpfw V Panther Ausf. A"}

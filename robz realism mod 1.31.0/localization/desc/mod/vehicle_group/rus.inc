@@ -56,3 +56,20 @@
 {"t34_3_seq(rus)" "<c(FF5733)>T-34-85 1944"}
 ; [new] card "t34_3_seqx2(rus)" cost 937 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles t34_3 x2 | tags all medium 44 45 | units/rus/vehicles_44-45.set:100
 {"t34_3_seqx2(rus)" "<c(00ff04)>2x T-34-85 1944"}
+; -- 2026-12-22 units added to the 1944-45 lists (BALANCE.md 0zzzzzzzzZ), written by hand --
+; [new] card "k61(rus)" cost 250 lvl 1 | soldiers vehicle_supporter x2 | vehicles k61 | tags all medium 44 45 | units/rus/vehicles_44-45.set:36
+{"k61(rus)" "61-K"}
+; [new] card "61k_towed_rus" cost 347 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_rus, k61 | tags all medium 44 45 | units/rus/vehicles_44-45.set:37
+{"61k_towed_rus" "61-K M1939 W/ M3"}
+; [new] card "np_t48(rus)" cost 375 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_t48 | tags all 44 45 | units/rus/vehicles_44-45.set:87
+{"np_t48(rus)" "SU-57"}
+; [new] card "m16(rus)" cost 250 lvl 1 | soldiers vehicle_supporter x3 | vehicles m16 | tags all 45 | units/rus/vehicles_44-45.set:89
+{"m16(rus)" "M17 MGMC"}
+; [new] card "m4a2(rus)" cost 350 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a2 | tags all medium 44 45 | units/rus/vehicles_44-45.set:102
+{"m4a2(rus)" "M4A2 Sherman 'Emcha'"}
+; [new] card "m4a2_76w(rus)" cost 450 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a2_76w | tags all medium 44 45 | units/rus/vehicles_44-45.set:103
+{"m4a2_76w(rus)" "M4A2(76)W Sherman 'Emcha'"}
+; [new] card "mk3_43(rus)" cost 220 lvl 1 | soldiers tankman x3, tankman2 | vehicles mk3_43 | tags all 44 45 | units/rus/vehicles_44-45.set:104
+{"mk3_43(rus)" "Valentine Mk.III"}
+; [new] card "m10wolverine(rus)" cost 450 lvl 1 | soldiers tankman x4, tankman2 | vehicles m10wolverine | tags all medium 44 45 | units/rus/vehicles_44-45.set:133
+{"m10wolverine(rus)" "76mm GMC M10"}

@@ -25,7 +25,7 @@ defs = vehicle and gun defs that carry the round.
 |----------------------------------------------|-----------|--------|------|---------|--------|-----------|-------|
 | bazooka/bazooka.ammo                         | heat      | 0.23   | H    | 1       | 4.08   | 0         | 5     |
 | bazooka/panzershreck.ammo                    | heat      | 0.662  | H    | 1       | 6.85   | 0         | 2     |
-| missile/buzoganyveto215.ammo                 | heat      | 1.5    | E    | 15      | 15     | 4.77      | 2     |
+| missile/buzoganyveto215.ammo                 | heat      | 4.2    | H    | 15      | 15     | -1.95     | 2     |
 | shell/bullet100.rus.aphe.ammo                | aphe      | 0.065  | E    | 3.4     | 2.2    | 0         | 1     |
 | shell/bullet100.rus.aphebc.ammo              | aphe      | 0.065  | E    | 3.4     | 2.2    | 0         | 8     |
 | shell/bullet105.ger.apc.ammo                 | aphe      | 0.074  | E    | 3.4     | 2.34   | 0         | 2     |
@@ -181,7 +181,7 @@ defs = vehicle and gun defs that carry the round.
 
 - bazooka/bazooka.ammo: 0.23 kg [H] M6A1 rocket, 0.23 kg pentolite (standard figure, not reread today)
 - bazooka/panzershreck.ammo: 0.662 kg [H] RPzB Gr 4322, 0.662 kg (standard figure, not reread today)
-- missile/buzoganyveto215.ammo: 1.5 kg [E] Buzoganyveto 44M 215 mm HEAT head, charge not found; 1.5 kg assumed
+- missile/buzoganyveto215.ammo: 4.2 kg [H] Buzoganyveto 44M 215 mm HEAT head (2026-12-22; was 1.5 kg [E], assumed)
 - shell/bullet100.rus.aphe.ammo: 0.065 kg [E] BR-412 / BR-412B, about 65 g as commonly given, not confirmed by a source read today; survey E 0.352
 - shell/bullet100.rus.aphebc.ammo: 0.065 kg [E] BR-412 / BR-412B, about 65 g as commonly given, not confirmed by a source read today; survey E 0.352
 - shell/bullet105.ger.apc.ammo: 0.074 kg [E] German PzGr about 0.3-0.6 %, projectile 18.52 kg

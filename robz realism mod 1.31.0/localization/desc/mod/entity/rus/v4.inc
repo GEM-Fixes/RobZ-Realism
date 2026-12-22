@@ -36,3 +36,5 @@
 {"kv1s_42" "KV-1s"}
 ; [new] card "is2_44" cost 1800 lvl 1 | tags sheavy 44 | units/rus/vehicles_44-45.set | year split of the rounds audit 2026-11-29
 {"is2_44" "IS-2 Mod. 1944"}
+; [new] card "t34_3_43" cost 600 lvl 1 | soldiers tankman x3, tankman2 | vehicles t34_3_43 | tags all medium 44 45 | units/rus/vehicles_44-45.set:116
+{"t34_3_43" "T-34-85 1943"}

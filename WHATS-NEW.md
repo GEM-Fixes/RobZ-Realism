@@ -260,6 +260,10 @@ assault platoon with a Panzerschreck pair, a Soviet anti-tank rifle team with on
 paratrooper platoon. SS infantry cards now sit in their own files apart from the regular German army, with no change to
 any card, price or order.
 
+The 1944-45 preset has 33 more units that fought in those years, among them the M4A1(76)W for the USA, the Sherman V for
+the Commonwealth, Lend-Lease Shermans, the M17 and the SU-57 for the Soviets, the Panther A and StuG IV for Germany, and
+Finnish and Hungarian vehicles and guns for the axis minors. Most of them are also in the 1944 preset and some in 1945.
+
 ## Vehicle damage pictures
 
 Most vehicles that had no damage picture under their unit card, or a broken one, now have one that shows which parts are

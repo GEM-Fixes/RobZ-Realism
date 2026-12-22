@@ -56,3 +56,10 @@
 ; -- button v22, group c155 --
 ; [new] card "long_tom(eng)" cost 1000 lvl 1 | soldiers vehicle_supporter x2 | vehicles longtom_155mm | tags all artillery heavyart heavy 43 44 45 | units/eng/vehicles_45.set:54 | {info longtom_155mm}; also under usa/v22; cards long_tom(eng), longtom_155mm(usa); copy of longtom_155mm (with crew)
 {"longtom_155mm" "Longtom 155mm Howitzer"}
+; -- 2026-12-22 units added to the 1944-45 lists (BALANCE.md 0zzzzzzzzZ), written by hand --
+; [new] card "bofors(eng)" cost 250 lvl 1 | soldiers vehicle_supporter x2 | vehicles bofors | tags all 44 45 | units/eng/vehicles_43-44.set:38
+{"bofors(eng)" "40mm Bofors"}
+; [new] card "bofors_towed_eng" cost 335 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_eng, bofors | tags all medium 44 45 | units/eng/vehicles_43-44.set:39
+{"bofors_towed_eng" "40mm M1 Bofors L/60 W/ M3"}
+; [new] card "m8_howitzer(eng)" cost 320 lvl 1 | soldiers vehicle_supporter x2 | vehicles m8_howitzer | tags artillery all 44 45 | units/eng/vehicles_43-44.set:47
+{"m8_howitzer(eng)" "75mm Pack Howitzer M8"}

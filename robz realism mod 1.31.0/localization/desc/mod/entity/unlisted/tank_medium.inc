@@ -11,7 +11,7 @@
 ; [changed] no buy-list card names this key
 {"pz3m_ger2" "PzKpfw III Sapper"}
 ; -- side: fin --
-; [new] no buy-list card names this key
+; [new] card "t34_3_fin" cost 675 lvl 1 | soldiers axm_fin_tankman x3, axm_fin_tank_commander | vehicles t34_3_fin | tags 44 medium | units/axis_minor/vehicles.set:91
 {"t34_3_fin" "T-34/85"}
 ; [new] no buy-list card names this key
 {"t34_3_fin_vet" "T-34/85"}
@@ -20,7 +20,7 @@
 {"t34_42m" "T-34-76 STZ"}
 ; [new] no buy-list card names this key | only on card "stug4g_vet" without a buy button (units/vehicles_x.set:99), not in any buy list
 {"stug4g_vet" "StuG IV Ausf. G [Veteran]"}
-; [new] no buy-list card names this key
+; [new] card "m4a1_76w" cost 480 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a1_76w | tags all 44 45 medium | units/usa/vehicles_43-45.set:108
 {"m4a1_76w" "M4A1(76)W Sherman"}
 ; [new] no buy-list card names this key
 {"challenger_a30_43" "MK VIII Challenger (A30)"}

@@ -69,3 +69,6 @@
 ; -- button v22, group c11 --
 ; [new] card "m115(usa)" cost 990 lvl 1 | soldiers vehicle_supporter x2 | vehicles m115 | tags all 42 artillery heavyart | units/usa/vehicles_42.set:44 | {info m115}; copy of m115 (with crew)
 {"m115" "M115 203mm Howitzer"}
+; -- 2026-12-22 units added to the 1944-45 lists (BALANCE.md 0zzzzzzzzZ), written by hand --
+; [new] card "m4a2(usa)" cost 350 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a2 | tags all 44 45 medium | units/usa/vehicles_43-45.set:100
+{"m4a2(usa)" "M4A2 Sherman"}

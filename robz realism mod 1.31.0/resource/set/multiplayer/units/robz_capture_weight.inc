@@ -74,6 +74,7 @@
 {"pdr25_vet"                           ("robz_cw_cannon")}
 {"pm_38_vet"                           ("robz_cw_cannon")}
 {"raketenwerfer"                       ("robz_cw_cannon")}
+{"44m_buzoganyveto"                    ("robz_cw_cannon")}
 {"sfh18"                               ("robz_cw_cannon")}
 {"sfh18_ger2"                          ("robz_cw_cannon")}
 {"sgrw_34"                             ("robz_cw_cannon")}

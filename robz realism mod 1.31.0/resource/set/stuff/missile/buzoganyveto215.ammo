@@ -5,12 +5,23 @@
 		{weight 100}
 	}
 	{entity "nebel_ammo215_cu"}
-	{mass 4.2}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, 44M rocket with 215 mm head about 4.2 kg (was 30) [I]; was 30
+	{mass 29}	; 2026-12-22: complete round about 27 to 30 kg [H]; 4.2 kg is the charge alone. Was 4.2 (2026-11-29 [I]), before that 30
 	{view "nebel_ammo215_cu"
 		{tail "rocket_smoke" "tail"}
 	}
+	; 2026-12-22: 4.2 kg charge as the mod's HEAT shells ("heat_dmg", 105 mm HEAT 6.5): 7.8 at the hit, 1.2 around it, and a
+	;   count layer (area 0 0) that keeps the load count at 15. Was: energy 15, area 2 8, stronger than a 122 mm HE shell
+	;   out to 8 m, so a miss counted almost as a hit
 	{damage blastwave
-		{energy 15}
-		{area 2 8}
+		{energy 7.8}
+		{area 0.1 0.2}
+	}
+	{damage add blastwave
+		{energy 1.2}
+		{area 5.12 10.24}
+	}
+	{damage add blastwave
+		{energy 6}
+		{area 0 0}
 	}
 }

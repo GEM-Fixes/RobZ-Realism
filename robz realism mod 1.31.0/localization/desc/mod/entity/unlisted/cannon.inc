@@ -21,8 +21,8 @@
 {"np_m5cannon_43" "M5 AT Gun"}
 ; [new] no buy-list card names this key
 {"zis3_41" "ZiS-3"}
-; [new] no buy-list card names this key
-{"44m_buzoganyveto" "44m Buzoganyveto"}
+; [new] no buy-list card names this key | in {content} of card "44m_buzoganyveto_hero(axis_minor)"
+{"44m_buzoganyveto" "44M Buzogányvető"}
 ; [new] no buy-list card names this key
 {"cannone7527" "Cannone Da 75/27"}
 ; [new] no buy-list card names this key

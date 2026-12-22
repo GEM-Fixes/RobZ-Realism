@@ -34,12 +34,17 @@
 ("unit_vehicle_supporters" side(eng) name(303_vickers_mkiv) breed(vehicle_supporter) crew(2) charge(10) tags(all 43 44 45) group(c2) button(v2) score(100) weight(2) points(5) level(1) cost(100) fore(-2.0))		;30sec
 
 ("unit_vehicle_supporters" side(eng) name(oerlikon) breed(vehicle_supporter) crew(1) charge(30) tags(all 43 44 45) group(c3) button(v2) score(170) weight(2) points(5) level(1) cost(170) fore(-4.0))			;150sec
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_vehicle_supporters_info_sided" side(eng) name(bofors) vehicle1(bofors) crew(2) charge(10) tags(all 44 45) group(c4) button(v2) level(1) cost(250) fore(-6.0))
+("unit_howitzer_tractor" side(eng) name(bofors_towed_eng) vehicle1(m3_eng) vehicle2(bofors) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(30) tags(all medium 44 45) group(c4) button(v2) level(1) cost(335) fore(-7.0))
 
 ("unit_vehicle_supporters" side(eng) name(qf2) breed(vehicle_supporter) crew(2) charge(10) tags(all 43 44 45) group(c7) button(v2) score(150) weight(2) points(5) level(1) cost(150) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(qf6) breed(vehicle_supporter) crew(2) charge(20) tags(all 44 45) group(c9) button(v2) score(350) weight(2) points(10) level(1) cost(350) fore(-14.0))		;300sec
 
 ("unit_vehicle_supporters" side(eng) name(qf17) breed(vehicle_supporter) crew(2) charge(30) tags(all medium 44 45) group(c11) button(v2) score(600) weight(2) points(15) level(1) cost(600) fore(-29.0))		;900sec
 ("unit_howitzer_tractor" side(eng) name(qf17_towed) vehicle1(m3_eng) vehicle2(qf17) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(30) tags(all medium 44 45) group(c11) button(v2) level(1) cost(685) fore(-29.0))	;900sec
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_vehicle_supporters_info_sided" side(eng) name(m8_howitzer) vehicle1(m8_howitzer) crew(2) charge(60) tags(artillery all 44 45) group(c13) button(v2) level(1) cost(320) fore(-1.0))
 
 ("unit_howitzer_tractor" side(eng) name(3.7_towed) vehicle1(m4a3m) vehicle2(vickers) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(heavyaa all medium 43 44 45) group(c12) button(v2) level(1) cost(700) fore(-24.0))		;900sec
 
@@ -106,6 +111,10 @@
 ("unit_tank" side(eng) name(cromwell_mk_viii) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 44 45) group(e3) button(v4) score(500) weight(0) points(15) level(1) cost(500) fore(-81.0))	;820sec
 
 ("unit_tank" side(eng) name(m4a4_tulip) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(all medium 45) group(e8) button(v4) score(400) weight(0) points(15) level(1) cost(400) fore(-14.0))	;900sec
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_tank" side(eng) name(m4a1_eng) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 44 45) group(e8) button(v4) score(340) weight(0) points(15) level(1) cost(340) fore(-74.0))
+("unit_tank" side(eng) name(m4a4) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all medium 44 45) group(e8) button(v4) score(350) weight(0) points(15) level(1) cost(350) fore(-74.0))
+("unit_tank" side(eng) name(grant_m3) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 44 45) group(e5) button(v4) score(270) weight(0) points(15) level(1) cost(270) fore(-67.0))
 
 ("unit_tank" side(eng) name(m4a1_76w_eng) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all medium 44 45) group(e6) button(v4) score(450) weight(0) points(15) level(1) cost(450) fore(-17.8))	;1130sec
 

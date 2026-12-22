@@ -172,6 +172,24 @@
 	}
 )
 
+; unit_vehicle_members_info_sided: unit_vehicle_members_sided with the {info} line of the vehicle (2026-12-22, for the
+;   Axis Minors, whose crews are the breeds of one nation; the unit_tank_info_* macros take mp/<side>/tankman only)
+;   side, name, vehicle1, member1, member2, charge, tags, group, button, level, cost, fore - as in unit_vehicle_members_sided
+;   e.g. ("unit_vehicle_members_info_sided" side(axis_minor) name(stug3g) vehicle1(stug3g) member1(axm_fin_tank_commander:1) member2(axm_fin_tankman:3) ...)
+(define "unit_vehicle_members_info_sided"
+	{"%name(%side)"
+		{charge %charge}
+		{tags "%tags %side"}
+		{group "%group"}
+		{button "%button"}
+		{content "%vehicle1 ( mp/%side/%member1 mp/%side/%member2 )"}
+		{info %vehicle1}
+		{level %level}
+		{cost %cost}
+		{fore %fore}
+	}
+)
+
 ; unit_tank_info_sided: buy card {"%name(%side)" ...} (was "v_ss" 71)
 ;   side - army side folder: ger, eng, rus, usa, jap, ger_ss, ger2, rus_guard, axis_minor
 ;   name - card name (the entity of the first vehicle, or the squad name)

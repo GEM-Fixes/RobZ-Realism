@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzZ. 33 more units in the 1944-45 lists; five put on the current standards (2026-12-22)
 0zzzzzzzzY. Broken hull: the crew gets out until nobody is aboard, guns off (2026-12-22)
 0zzzzzzzzX. Rocket launchers: hits add up to a break, "Launcher damaged", crate launchers out (2026-12-17)
 0zzzzzzzzW. Data findings review: masses, cook-off bands, crash tags, shallow water routes, towed gun brakes (2026-12-17)
@@ -235,6 +236,98 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzZ. 33 more units in the 1944-45 lists; five put on the current standards
+
+Owner 2026-12-22: "What units does robz have that can be added to the 44-45 preset if they saw combat in those years
+under their respective nations", then on the plan of 33: "Add the 33 except those that are hero card only currently like the lvt. Also add the m17 to red army. Make sure the weapons and models were updated to the new stnadards"
+Job units4445, N-841. git only (no undo folder). Not run in the game [T]. Left out: LVT(A)-4 (lvt4), the only one of
+the 33 that is on a hero card only. Files: set/multiplayer/units/*, desc and info texts, unit_icon and unit_icon_small
+(25 cards with a side in their name, pictures of the same vehicle), and the four defs and one weapon named below.
+
+New cards (price, CP; "years" = tags). 35 cards: the two AA guns also have a towed card. CP and kill score of a card
+with a side in its name come from the vehicle's own row, so one vehicle has one CP everywhere.
+
+| army              | card                     | unit                       | price | CP | years |
+|-------------------|--------------------------|----------------------------|-------|----|-------|
+| USA               | m4a1                     | M4A1 Sherman               | 330   | 15 | 44 45 |
+| USA               | m4a2(usa)                | M4A2 Sherman               | 350   | 15 | 44 45 |
+| USA               | m4a1_76w                 | M4A1(76)W Sherman          | 480   | 15 | 44 45 |
+| Commonwealth      | bofors(eng)              | 40mm Bofors                | 250   | 10 | 44 45 |
+| Commonwealth      | bofors_towed_eng         | 40mm Bofors with M5A1      | 335   |    | 44 45 |
+| Commonwealth      | m8_howitzer(eng)         | 75mm pack howitzer         | 320   | 5  | 44 45 |
+| Commonwealth      | m4a1_eng                 | Sherman II                 | 340   | 15 | 44 45 |
+| Commonwealth      | m4a4                     | Sherman V                  | 350   | 15 | 44 45 |
+| Commonwealth      | grant_m3                 | M3 Lee (Burma)             | 270   | 15 | 44 45 |
+| Red Army          | k61(rus)                 | 37mm 61-K                  | 250   | 10 | 44 45 |
+| Red Army          | 61k_towed_rus            | 61-K with M5A1             | 347   |    | 44 45 |
+| Red Army          | bt7_37_1                 | BT-7 (Manchuria)           | 220   | 5  | 45    |
+| Red Army          | np_t48(rus)              | SU-57                      | 375   | 5  | 44 45 |
+| Red Army          | m16(rus)                 | M17 MGMC                   | 250   | 5  | 45    |
+| Red Army          | m4a2(rus)                | M4A2 Sherman               | 350   | 15 | 44 45 |
+| Red Army          | m4a2_76w(rus)            | M4A2(76)W Sherman          | 450   | 15 | 44 45 |
+| Red Army          | mk3_43(rus)              | Valentine                  | 220   | 5  | 44 45 |
+| Red Army          | t34_3_43                 | T-34-85 1943 (D-5T)        | 600   | 10 | 44 45 |
+| Red Army          | kv1s                     | KV-1s                      | 560   | 20 | 44    |
+| Red Army          | m10wolverine(rus)        | M10                        | 450   | 15 | 44 45 |
+| Soviet Guards     | np_t48(rus_guard)        | SU-57                      | 425   | 5  | 44 45 |
+| Soviet Guards     | mk4(rus_guard)           | Churchill Mk.IV            | 650   | 15 | 44    |
+| Soviet Guards     | t34_3_43(rus_guard)      | T-34-85 1943 (D-5T)        | 720   | 10 | 44 45 |
+| Germany           | pz4j                     | Panzer IV J                | 450   | 20 | 44 45 |
+| Germany           | pz5a(ger)                | Panther A                  | 1300  | 30 | 44 45 |
+| Germany           | stug4g(ger)              | StuG IV                    | 550   | 15 | 44 45 |
+| Germany           | flammpz38(ger)           | Flammpanzer 38             | 500   | 15 | 44 45 |
+| Germany, elite    | stug4g(ger2)             | StuG IV                    | 750   | 15 | 44 45 |
+| Germany, elite    | pz5a(ger2)               | Panther A                  | 1425  | 30 | 44 45 |
+| Axis minors       | 44m_buzoganyveto_hero    | 44M Buzoganyveto, Hungary  | 1 SP  | 10 | 44 45 |
+| Axis minors       | np_pak40(axis_minor)     | 75mm PaK 40, Finland       | 400   | 10 | 44    |
+| Axis minors       | t34_3_fin                | T-34/85, Finland           | 675   | 15 | 44    |
+| Axis minors       | pz4h(axis_minor)         | Panzer IV H, Hungary       | 550   | 20 | 44 45 |
+| Axis minors       | stug3g(axis_minor)       | StuG III G, Finland        | 600   | 15 | 44    |
+| Axis minors       | hetzer(axis_minor)       | Hetzer, Hungary            | 650   | 15 | 44 45 |
+
+- Prices after the owner's second pass, 2026-12-22: "Also give me a list of suggested prices, score, CP, unlock time, and
+  cooldown", then on the list: "Build and push make the buzogany an sp units. Price it appropriately". Unlock and
+  cooldown as the closest card of the same preset; pz4j first buy 950 s (as pz4h, was 660 s in the 1945 list),
+  flammpz38(ger) cooldown 900 s (as the SS card and pz3_m_flamer).
+- Buzoganyveto: hero card, 1 SP, cooldown 180 s, first buy after 360 s. Basis: three Raketenwerfer 43 are 2 SP; their
+  kill scores add to 450, so 1 SP is about 225 MP; one Buzoganyveto is worth about 250 MP. Kill score 250, CP 10 (row in vehicles_x.set),
+  capture weight as the other guns. It was first built as a 300 MP card and never shipped as one.
+- pz5a CP 20 -> 30 in vehicles_x.set, as pz5g. This row counts in every year list, so the SS Panther A and the 1943
+  Panther A pay 30 as well.
+- The lists are shared between presets: the 1944 preset gets every card tagged 44, and the 1945 preset gets 20 of them
+  (USA, Red Army, Soviet Guards, elite Germany, axis minors). 1941 to 1943 are the same as before.
+- The M17 uses the M16 half-track (same quad .50 mount on the M5 half-track).
+- Two vehicles are not in the lists of the years 41 to 43 themselves but stand on a card of a shared file: set-up rows
+  without a card for hetzer (41 to 43) and t34_3_43 (43) are in years_compat.set.
+- The Hungarian Hetzer and Panzer IV H and the Finnish StuG use the German models, so they carry German crosses.
+- Bots do not buy the new cards: their lists (bot.data.lua) are picked by hand and were not changed.
+
+Checked against the mod-wide work (own armour plates, breech box, barrel walls, drive model, reverse gears, wear pool,
+ammunition fire, fuel, selection box, rounds): every unit above. Behind, now fixed:
+
+| unit                      | now                                                | was                                |
+|---------------------------|----------------------------------------------------|------------------------------------|
+| m4a1_76w rounds           | 21 M62 APC + 7 M79 AP (as on m4a1_76w_eng)         | 28 M79 AP                          |
+| m4a1_76w ammunition fire  | gun band 179.03 / 133.88 / 88.73 / 52.61 / 30.03;  | 160.65 / 120.75 / 80.85 / 48.93 /  |
+|                           | mass rows for the new load                         | 28.98; mass rows for 28 AP         |
+| t34_3_43 loaded round     | APHEBC, as the box (as is1)                        | APHE                               |
+| t34_3_fin fuel            | 790, rate 24 (as t34_3)                            | 540, rate 110                      |
+| t34_3_fin sight, exhaust  | rus_4x_sight, diesel smoke (as t34_3)              | none                               |
+| mk4 breech                | box 0.4 x 0.3 x 0.3 m at the breech, on gun_rot    | 0.5 m box at the model origin      |
+| buzoganyveto speed        | 56 m/s [E]                                         | 87.5                               |
+| buzoganyveto gravity      | 1: launch 3.6 deg at 40 m, 7.3 at 80, 10 at 110    | 0 (flew straight)                  |
+| buzoganyveto spread       | radius 2 m at 40 m, 4 at 60, 6.5 at 80, 10 at 110  | 1.3, 2, 2.7, 3.7 m                 |
+|                           | [E], no source gives a figure                      |                                    |
+| buzoganyveto range        | 110 (min aim range = max)                          | 100 aimed, 110 max                 |
+| buzoganyveto penetration  | 300 mm to 110 m, 0 at 115 m                        | 300 mm with no end                 |
+| buzoganyveto215 blast     | 7.8 at the hit, 1.2 from 5.1 to 10.2 m (heat_dmg   | 15 from 2 to 8 m                   |
+|                           | for the 4.2 kg charge); load count stays 15        |                                    |
+| buzoganyveto215 mass      | 29 kg [H] complete round                           | 4.2 (the charge alone)             |
+
+Buzoganyveto rule, owner 2026-12-22: "How would the buzogany be made more realistic and in line with other robz values, it
+had issues before. Units cannot have both high arcs and be super accruate, especially over like 80m".
+buzoganyveto.weapon is also on toldi1_rocket, which is on no card.
 
 ## 0zzzzzzzzY. Broken hull: the crew gets out until nobody is aboard, guns off
 

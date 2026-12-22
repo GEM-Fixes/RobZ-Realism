@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-12-17.
+Last updated: 2026-12-22.
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -10823,6 +10823,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-841 TEST 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt. Also
+                  add the m17 to red army. Make sure the weapons and models were updated to the new stnadards" (job
+                  units4445). 35 new cards in the 1944-45 lists, BALANCE.md 0zzzzzzzzZ. Check [T]: 1944-45 preset, buy
+                  each new card once: it shows with its picture and name, arrives with its full crew, and drives and
+                  fires; 41, 42 and 43 load as before; the Buzoganyveto hero card (1 SP) shows under the special units and lobs both
+                  rockets, good at 40 m and poor past 80 m; a Panther A takes 30 CP; a hull hit on a Churchill IV no longer breaks its gun. Open: bots do not buy the new cards
+                  (bot.data.lua); German crosses on the Hungarian Hetzer and Panzer IV H and the Finnish StuG III;
+                  churchill_mk_ix, mk6 and crusaderaa2 still have the breech box at the model origin (as mk4 had, N-657).
             N-840 TEST 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail). A
                   broken hull called the missing handler "emit_crew": the crew stayed in a red tank that could still
                   fire. Now robz_hull_bail (general_scripts_defines.inc): guns off until the mend, crew_emit from 2 s on

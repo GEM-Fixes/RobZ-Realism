@@ -127,8 +127,12 @@
 
 ("unit_tank_sequence_sided" side(ger) name(pz4h_seq) vehicle1(pz4h) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(e14) button(v4) icon(61) score(500) weight(0) points(20) level(1) cost(500) fore(-94.0))	;950sec
 ("unit_tank_sequence_sided" side(ger) name(pz4h_seqx2) vehicle1(pz4h) crew1(4) crew2(1) charge(10) tags(all medium 44 45) group(e14) button(v4) icon(61) score(400) weight(0) points(20) level(1) cost(400) fore(-94.0))	;950sec	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(500)
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_tank" side(ger) name(pz4j) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(e14) button(v4) score(450) weight(0) points(20) level(1) cost(450) fore(-94.0))
 
 ("unit_tank" side(ger) name(pz5g) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(44 heavy) group(e16) button(v4) score(1325) weight(0) points(30) level(1) cost(1325) fore(-24.0))	;1500sec
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_tank_info_sided" side(ger) name(pz5a) vehicle1(pz5a) crew1(4) crew2(1) charge(60) tags(44 45 heavy) group(e16) button(v4) level(1) cost(1300) fore(-24.0))
 
 ("unit_tank" side(ger) name(pz6e) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(600) tags(44 heavy) group(e17) button(v4) score(1300) weight(0) points(30) level(1) cost(1300) fore(-1.92))  ;1750sec
 
@@ -144,6 +148,9 @@
 
 ("unit_tank_sequence_commander_first_sided" side(ger) name(stug3g_seq) vehicle1(stug3g) crew1(3) crew2(1) charge(10) tags(medium 44) group(f6) button(v5) icon(1) score(550) weight(0) points(15) level(1) cost(550) fore(-94.0)) 	;950sec
 ("unit_tanks_sequence_commander_first_sided" side(ger) name(stug3g_seqx2) vehicle1(stug3g) vehicle2(stug3g) crew1(3) crew2(1) charge(10) tags(medium 44) group(f6) button(v5) icon(1) score(825) weight(0) points(15) level(1) cost(825) fore(-94.0))	;950sec
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_tank_info_commander_first_sided" side(ger) name(stug4g) vehicle1(stug4g) crew1(3) crew2(1) charge(10) tags(medium 44 45) group(f7) button(v5) level(1) cost(550) fore(-94.0))
+("unit_tank_info_commander_first_sided" side(ger) name(flammpz38) vehicle1(flammpz38) crew1(3) crew2(1) charge(900) tags(medium 44 45 flamethrower) group(flame) button(v5) level(1) cost(500) fore(0.0))
 
 ("unit_tank" side(ger) name(jagdpanzer_iv_l48) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 44) group(f12) button(v5) score(500) weight(0) points(20) level(1) cost(500) fore(-94.0)) 	;950sec
 ("unit_tank" side(ger) name(jagdpanzer_iv) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(heavy 44) group(f13) button(v5) score(1100) weight(0) points(30) level(1) cost(1100) fore(-24.0)) 	;1500sec

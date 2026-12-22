@@ -84,3 +84,10 @@
 ; [new] card "elites_41_drop(ger)" cost 417 lvl 1 | soldiers fallschirm_sl_40, fallschirm_sl_asst_smg, fallschirm_sniper, fallschirm_sa_41, fallschirm_rifle_39 x3, fallschirm_mg_39 x2, fallschirm_mg_asst_39 x2 | vehicles airborne_spawner | tags infantry 41 only-one | units/ger/squads_41.set:42
 ; ToE:
 {"elites_41_drop(ger)" "Paradropped Fallschirmjäger Squad 1941"}
+; -- 2026-12-22 units added to the 1944-45 lists (BALANCE.md 0zzzzzzzzZ), written by hand --
+; [new] card "pz5a(ger)" cost 1300 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz5a | tags 44 45 heavy | units/ger/vehicles_44.set:135
+{"pz5a(ger)" "PzKpfw V Panther Ausf. A"}
+; [new] card "stug4g(ger)" cost 550 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug4g | tags medium 44 45 | units/ger/vehicles_44.set:152
+{"stug4g(ger)" "StuG IV Ausf. G"}
+; [new] card "flammpz38(ger)" cost 500 lvl 1 | soldiers tankman2, tankman x3 | vehicles flammpz38 | tags medium 44 45 flamethrower | units/ger/vehicles_44.set:153
+{"flammpz38(ger)" "Flammpanzer 38"}

@@ -74,9 +74,13 @@
 		}
 	}
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_heavy" turret(89 76 76 20) body(102 89 51 20) body2(57 89 51 20) body3(102 89 51 25))
+	; 2026-12-22 (N-657, left over on 2026-12-11): breech box 0.4 x 0.3 x 0.3 m by the calibre norm of BREECH.md (57 mm), as on t34_1; stands before the class macro. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 8 6 6})
 	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(57 89 51 20) body3(102 89 51 25))
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 29}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 29 = 57mm_oqf mean wall 42.1 (small scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	; 2026-12-22 owner: "Make sure the weapons and models were updated to the new stnadards": gun_breech moved from the model origin to the breech: elevating bone gun_rot, on the bore axis of mkiv.mdl (bone gun 0.67, 1.07), front face at the trunnion, as on churchill_mk_vii. Was: at the model origin, where a hull hit broke the gun
+	{volume "gun_breech" {Bone "gun_rot"} {Position -4 0.67 1.07}}
 	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_engine"  t(10 89 51 20))
 	("armor_engine"  t(0 0 0 0))

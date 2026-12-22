@@ -37,6 +37,8 @@
 
 ("unit_vehicle_supporters_sequence" side(axis_minor) name(resita_seq) vehicle1(resita) breed(axm_rom_vehicle_supporter) crew1(2) charge(10) tags(all medium 44 45) group(c10) button(v2) icon(345) score(300) weight(0) points(10) level(1) cost(300) fore(-38.0))	;390
 ("unit_vehicles_supporters_sequence" side(axis_minor) name(resita_seqx2) vehicle1(resita) vehicle2(resita) crew1(2) charge(10) tags(all medium 44 45) group(c10) button(v2) icon(345) score(500) weight(0) points(10) level(1) cost(500) fore(-38.0))	;390
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_vehicle_members_info_sided" side(axis_minor) name(np_pak40) vehicle1(np_pak40) member1(axm_fin_vehicle_supporter:1) member2(axm_fin_vehicle_supporter:1) charge(20) tags(44 medium) group(c10) button(v2) level(1) cost(400) fore(-19.0))
 
 ("unit_howitzer_tractor_vehicles2" side(axis_minor) name(cannone9053) vehicle1(k50_tractor) vehicle2(cannone9053) breed1(axm_ita_vehicle_supporter) breed2(axm_ita_vehicle_supporter) charge(60) tags(44) group(c13) button(v2) level(1) cost(750) fore(-14.0));900
 
@@ -85,6 +87,8 @@
 
 
 ("unit_tank" side(axis_minor) name(bt42) breed1(axm_fin_tankman) breed2(axm_fin_tank_commander) crew1(3) crew2(1) charge(60) tags(44) group(e3) button(v4) score(320) weight(0) points(14) level(1) cost(320) fore(-8.0));270
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_tank" side(axis_minor) name(t34_3_fin) breed1(axm_fin_tankman) breed2(axm_fin_tank_commander) crew1(3) crew2(1) charge(60) tags(44 medium) group(e3) button(v4) score(675) weight(0) points(15) level(1) cost(675) fore(-18.5))
 
 
 ("unit_tank" side(axis_minor) name(toldi1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(e4) button(v4) score(250) weight(0) points(14) level(1) cost(250) fore(-36.0))
@@ -93,6 +97,8 @@
 ("unit_tank" side(axis_minor) name(turan1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(10) tags(44 medium) group(e7) button(v4) score(375) weight(0) points(15) level(1) cost(375) fore(-64.0))
 ("unit_tank" side(axis_minor) name(turan2) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(10) tags(44 medium) group(e8) button(v4) score(425) weight(0) points(16) level(1) cost(425) fore(-84.0))
 ("unit_tank" side(axis_minor) name(turan3) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(10) tags(44 medium) group(e9) button(v4) score(500) weight(0) points(18) level(1) cost(500) fore(-94.0))
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_vehicle_members_info_sided" side(axis_minor) name(pz4h) vehicle1(pz4h) member1(axm_hun_tankman:4) member2(axm_hun_tankcommander:1) charge(10) tags(44 45 medium) group(e10) button(v4) level(1) cost(550) fore(-94.0))
 ;{"t34_3_fin"      ("v_fin" c(60) t(44 medium) s(axis_minor) n1(4) n2(1) g(e10) sc(750) b(v4) cw(0) cp(20)) {level 1} {cost 750} {fore -18.5}}
 
 ("unit_tank" side(axis_minor) name(pz6e_hungarian) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(600) tags(44 heavy) group(e11) button(v4) score(1500) weight(0) points(30) level(1) cost(1500) fore(-1.92))
@@ -102,6 +108,9 @@
 
 ("unit_tank" side(axis_minor) name(tacam_t60) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(f1) button(v5) score(290) weight(0) points(10) level(1) cost(290) fore(-51.0));520	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(320)
 ("unit_tank" side(axis_minor) name(tacam_r2) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(f2) button(v5) score(300) weight(0) points(12) level(1) cost(300) fore(-53.0));540	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(340)
+; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
+("unit_vehicle_members_info_sided" side(axis_minor) name(stug3g) vehicle1(stug3g) member1(axm_fin_tank_commander:1) member2(axm_fin_tankman:3) charge(10) tags(44 medium) group(f6) button(v5) level(1) cost(600) fore(-94.0))
+("unit_vehicle_members_info_sided" side(axis_minor) name(hetzer) vehicle1(hetzer) member1(axm_hun_tankcommander:1) member2(axm_hun_tankman:3) charge(10) tags(44 45 medium) group(f7) button(v5) level(1) cost(650) fore(-87.0))
 
 ("unit_vehicle_supporters" side(axis_minor) name(3ro) breed(axm_ita_vehicle_supporter) crew(4) charge(10) tags(44) group(f3) button(v5) score(700) weight(0) points(15) level(1) cost(700) fore(-94.0))	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(500)
 ("unit_tank" side(axis_minor) name(zrinyi1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44 medium) group(f4) button(v5) score(500) weight(0) points(18) level(1) cost(500) fore(-94.0))
@@ -134,6 +143,9 @@
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 24} {note "vehicle not in the sum: elite_resita; member count 0: axm_ita_bersaglieri_rifle, axm_ita_bersaglieri_mgun_assist, axm_ita_bersaglieri_smg, axm_bersaglieri_mgun"}}
 ("squad_5_vehicle" side(axis_minor) name(elite_resita_hero) vehicle1(elite_resita) member1(axm_rom_elite_vehicle_supporter:2) member2(axm_ita_bersaglieri_rifle:0) member3(axm_ita_bersaglieri_mgun_assist:0) member4(axm_ita_bersaglieri_smg:0) member5(axm_ita_bersaglieri_mgun:0) charge(60) tags(all hero 44 45) group(h155) button(hero) level(1) cost(3) fore(-15.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was axm_bersaglieri_mgun (no breed file)
+
+; 2026-12-22 owner: "Build and push make the buzogany an sp units. Price it appropriately". One launcher for 1 SP (three Raketenwerfer 43 are 2 SP); first buy after 360 s. BALANCE.md 0zzzzzzzzZ
+("unit_vehicle_members_sided" side(axis_minor) name(44m_buzoganyveto_hero) vehicle1(44m_buzoganyveto) member1(axm_hun_vehicle_supporter:1) member2(axm_hun_vehicle_supporter:1) charge(180) tags(all hero rocket 44 45) group(h155) button(hero) level(1) cost(1.0) fore(-1.0)) ;360sec
 
 ("unit_vehicles2_members2_sided" side(axis_minor) name(hungarian_recon_hero) vehicle1(csaba39m) vehicle2(csaba40m) member1(axm_hun_tankman:3) member2(axm_hun_tankcommander:1) charge(320) tags(all hero 44 45) group(h15) button(hero) level(1) cost(3.0) fore(-0.125)) ;360
 

@@ -26,3 +26,9 @@
 		{info %c2}
 	}
 )
+
+; 2026-12-22: set-up entries only (no card) for vehicles that cards of the shared files name in years whose own files do
+;   not set them up: hetzer (axis_minor/vehicles.set, lists 41-43), t34_3_43 (rus_guard/vehicles_43-45.set, list 43).
+;   Same figures as the base cards in ger/vehicles_44.set and rus/vehicles_44-45.set; in list 45 the base card, read later, wins.
+{"hetzer"   ("extra" t() sc(600) cw(0) cp(15))}
+{"t34_3_43" ("extra" t() sc(600) cw(0) cp(10))}

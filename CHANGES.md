@@ -11,6 +11,25 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## 33 more units in the 1944-45 preset (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "Add the 33 except those that are hero card only currently like the lvt. Also add the m17 to red army. Make sure the weapons and models were updated to the new stnadards"
+BALANCE.md 0zzzzzzzzZ (all prices), N-841, job units4445.
+- USA: M4A1, M4A2 and M4A1(76)W Sherman. Commonwealth: 40mm Bofors (also towed), 75mm pack howitzer, Sherman II,
+  Sherman V, M3 Lee.
+- Red Army: 61-K AA gun (also towed), BT-7, SU-57, M17, M4A2, M4A2(76)W, Valentine, T-34-85 1943, KV-1s, M10. Soviet
+  Guards: SU-57, Churchill IV, T-34-85 1943.
+- Germany: Panzer IV J, Panther A, StuG IV, Flammpanzer 38. Elite Germany: StuG IV, Panther A.
+- Axis minors: Hungarian Panzer IV H and Hetzer, and the Buzoganyveto as a hero card for 1 SP; Finnish PaK 40, T-34/85 and StuG III G.
+- Left out: the LVT(A)-4, which is on a hero card only.
+- The 1944 preset gets the same cards (those tagged 44) and the 1945 preset 20 of them, because the lists are shared.
+- Brought up to the current standards: M4A1(76)W (M62 APC rounds), T-34-85 1943 (loaded round), Finnish T-34/85 (fuel,
+  sight, diesel smoke), Churchill IV (breech box at the breech, was at the middle of the tank; it also counts for the
+  Commonwealth), Buzoganyveto rocket (real speed, a high arc, wide spread
+  past 80 m, a smaller blast on a miss).
+- Panther A costs 30 CP like the Panther G (was 20), also on the SS card and in 1943.
+- New macro unit_vehicle_members_info_sided (units/_macros.inc).
+
 ## A tank with a broken (red) hull: the crew gets out and the guns stop (2026-12-22, not run in the game)
 
 Owner 2026-12-22: "Do both, but we need better handling for no valid door". BALANCE.md 0zzzzzzzzY, N-840, job hullbail.

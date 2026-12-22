@@ -27,3 +27,10 @@
 ; -- button v22, group c17 --
 ; [new] card "203b4_guard(rus_guard)" cost 1300 lvl 1 | soldiers vehicle_supporter x2 | vehicles 203b4 | tags all artillery heavyart heavy 43 44 45 | units/rus_guard/vehicles_43-45.set:59 | copy of 203b4 (with crew)
 {"203b4_guard(rus_guard)" "203mm B-4"}
+; -- 2026-12-22 units added to the 1944-45 lists (BALANCE.md 0zzzzzzzzZ), written by hand --
+; [new] card "np_t48(rus_guard)" cost 425 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_t48 | tags all 44 45 | units/rus_guard/vehicles_43-45.set:74
+{"np_t48(rus_guard)" "SU-57"}
+; [new] card "mk4(rus_guard)" cost 650 lvl 1 | soldiers tankman x3, tankman2 | vehicles mk4 | tags all medium 44 | units/rus_guard/vehicles_43-45.set:82
+{"mk4(rus_guard)" "Churchill Mk.IV"}
+; [new] card "t34_3_43(rus_guard)" cost 720 lvl 1 | soldiers tankman x3, tankman2 | vehicles t34_3_43 | tags all medium 44 45 | units/rus_guard/vehicles_43-45.set:88
+{"t34_3_43(rus_guard)" "T-34-85 1943"}
