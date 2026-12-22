@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Type 99 bayonet: 0.05 mm of penetration (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "Yes" (asked: 0.05 mm for the bayonet). N-844.
+- The next AS64 lets a round at 0 mm hurt nobody, and the stab was at 0 mm. It now has 0.05 mm, which pierces nothing.
+- The stab stops at the first man it hits. It went on through him into the men behind.
+
 ## Timer groups: only like with like (2026-12-22, not run in the game)
 
 Owner 2026-12-22: "All sp buys should be unlinked in groups from anything"; "Flame tanks should be grouped with only

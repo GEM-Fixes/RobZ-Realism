@@ -22,5 +22,7 @@
 
 	{healthDamage 5000}
 
-	{projectileDamageTable {0 0}}
+	; 2026-12-22 owner: "Yes" (asked: 0.05 mm for the bayonet): was {0 0}. AS64 from 2026-12-22 on runs no hit script for a round at 0 mm
+	;   (eBullet.cpp HitVolume), so the stab would wound nobody; 0.05 mm pierces nothing. The stab now stops at the first man.
+	{projectileDamageTable {0 0.05}}
 }

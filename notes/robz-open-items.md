@@ -10823,6 +10823,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-844 TEST 2026-12-22 owner: "Yes" (asked: 0.05 mm for the Type 99 bayonet, was 0). Check [T], on the new AS64: a
+                  bayonet stab still kills, and of two men in line only the first is hit.
             N-843 TEST 2026-12-22 owner: "All sp buys should be unlinked in groups from anything"; "Flame tanks should be
                   grouped with only themselves and all grouped" (job timergroups, BALANCE.md 0zzzzzzzzzB). 40 cards.
                   Check [T]: 1944-45, USA: buy the 60mm mortar at 0:30, the M7 Priest still opens at 15:00; Red Army: a
