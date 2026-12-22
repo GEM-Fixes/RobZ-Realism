@@ -11,6 +11,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Smoke blocks from the first moment (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "Opens. Branch for both repos for the targeting change works" (smoke part of the targeting plan).
+BALANCE.md 0zzzzzzzzzC, N-844, job smokestart.
+- Was: nothing solid for the first 5 s of a smoke cloud, so units kept firing through it just after it was thrown.
+- Now the solid zone starts with the cloud and grows with it: 2 m, 4 m after 2 s, the full 6, 8 or 10 m after 5 s. All
+  smoke grenades, launcher grenades and smoke shells; white phosphorus had its zones from the start.
+- The small smoke shell's leftover canister goes after 92 s, not 122 s: it could still block far sight with no smoke left.
+- AS64 has a matching engine change (branch targeting): without an order nobody fires direct weapons through smoke.
+
 ## Timer groups: only like with like (2026-12-22, not run in the game)
 
 Owner 2026-12-22: "All sp buys should be unlinked in groups from anything"; "Flame tanks should be grouped with only

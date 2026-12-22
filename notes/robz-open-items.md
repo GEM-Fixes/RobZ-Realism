@@ -10835,6 +10835,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   at 2:00, then every 0:10; a paradrop, an officer, a hero card and the Guards Bazooka Team wait as
                   before; buying Airborne on foot does not put the paradrop back (group squad_drop, owner: "Own timer
                   for paradrops"). Open: the preset limit flamethrower=3 does not count the 1944-45 cards (their tag is flamer).
+            N-844 TEST 2026-12-22 owner: "Opens. Branch for both repos for the targeting change works" (job
+                  smokestart). Smoke zones from the first moment: smoke_zone_start 2 m, smoke_zone_grow 4 m at 2 s,
+                  the full zone at 5 s as before. Check [T]: throw a smoke grenade between two firing squads, they lose
+                  sight within a second; no gap at 2 s and at 5 s; the same with a launcher grenade, a mortar smoke
+                  round and a 105 mm smoke shell; after 95 s sight is clear again. Open [I]: whether a zone stops aim
+                  as well as sight depends on the base game's piece.ext. One-minute test: a tank inside a full cloud,
+                  direct control, fire. If it can't, zones are solid for aim.
             N-841 TEST 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt. Also
                   add the m17 to red army. Make sure the weapons and models were updated to the new stnadards" (job
                   units4445). 35 new cards in the 1944-45 lists, BALANCE.md 0zzzzzzzzZ. Check [T]: 1944-45 preset, buy

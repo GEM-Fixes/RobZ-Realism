@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzC. Smoke blocks sight and aim from the first moment (2026-12-22)
 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like (2026-12-22)
 0zzzzzzzzzA. Infantry on foot without a cooldown; half-track squads at their half-track's times (2026-12-22)
 0zzzzzzzzZ. 33 more units in the 1944-45 lists; five put on the current standards (2026-12-22)
@@ -238,6 +239,22 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzC. Smoke blocks sight and aim from the first moment
+
+Owner 2026-12-22: "Opens. Branch for both repos for the targeting change works". Job smokestart, N-844. git only (no undo
+folder). Not run in the game [T]. Files: set/interaction_entity/grenade.inc (the six smoke entries),
+set/interaction_entity/dummy.inc, entity/service/zones/smoke/smoke_zone_start.def and smoke_zone_grow.def (new).
+
+| solid smoke zone, from the start of the cloud | now         | was         |
+|-----------------------------------------------|-------------|-------------|
+| 0 to 2 s                                      | 2 m         | none        |
+| 2 to 5 s                                      | 4 m         | none        |
+| from 5 s                                      | 6 / 8 / 10 m| the same    |
+| small smoke shell, canister removed after     | 92 s        | 122 s       |
+
+The new zones are copies of the white phosphorus zones of the same size. All smoke zones rest on the base game's
+/properties/piece.ext, which is not in this repository: that a zone also stops the aim of a gun is an assumption [I].
 
 ## 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like
 

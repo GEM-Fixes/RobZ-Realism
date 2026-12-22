@@ -254,6 +254,16 @@
 		{delete}
 	}
 }
+{"smoke_zone_start"	; 2026-12-22 owner: targeting change: the first 2.2 s of a smoke cloud, 2 m (grenade.inc)
+	{on spawn
+		{delay 2.2{delete}}
+	}
+}
+{"smoke_zone_grow"	; 2 to 5.2 s, 4 m
+	{on spawn
+		{delay 3.2{delete}}
+	}
+}
 {"smoke_zone_grenade"
 	{on spawn
 		{delay 87{delete}}

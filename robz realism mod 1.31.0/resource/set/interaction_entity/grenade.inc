@@ -115,7 +115,12 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
+		{spawn "smoke_zone_start"}	; 2026-12-22 owner: targeting change: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
+		{delay 2
+			{spawn "smoke_zone_grow"}
+			{update_visibility_patch}
+		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -176,7 +181,12 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
+		{spawn "smoke_zone_start"}	; 2026-12-22 owner: targeting change: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
+		{delay 2
+			{spawn "smoke_zone_grow"}
+			{update_visibility_patch}
+		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -240,7 +250,12 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
+		{spawn "smoke_zone_start"}	; 2026-12-22 owner: targeting change: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
+		{delay 2
+			{spawn "smoke_zone_grow"}
+			{update_visibility_patch}
+		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -302,7 +317,12 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
+		{spawn "smoke_zone_start"}	; 2026-12-22 owner: targeting change: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
+		{delay 2
+			{spawn "smoke_zone_grow"}
+			{update_visibility_patch}
+		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -317,7 +337,7 @@
 			{view stop "smoke3"}
 			{stop_sound "smoke"}
 		}
-		{delay 122
+		{delay 92	; 2026-12-22 owner: targeting change: was 122; its ball blocked far sight for 30 s after the cloud was gone
 			{hide 1}
 		}
 	}
@@ -364,7 +384,12 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
+		{spawn "smoke_zone_start"}	; 2026-12-22 owner: targeting change: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
+		{delay 2
+			{spawn "smoke_zone_grow"}
+			{update_visibility_patch}
+		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -426,7 +451,12 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
+		{spawn "smoke_zone_start"}	; 2026-12-22 owner: targeting change: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
+		{delay 2
+			{spawn "smoke_zone_grow"}
+			{update_visibility_patch}
+		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
