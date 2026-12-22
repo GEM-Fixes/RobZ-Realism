@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Bullets out of penetration are stopped by cover again (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "Okay so we need to fix 0 pen bullets phasing through things."
+BALANCE.md 0zzzzzzzzzC (table), N-844, job zeropen.
+- Since 2026-12-04 every small arm fell to 0 mm at game 165 (pistols and SMGs from 128 to 160). The engine stops no round at
+  0 mm, so from there it flew on through houses, trees, sandbags and tanks and still hurt every man behind them.
+- The tables now end at 0.05 mm: 83 tables in 34 files. Rifles, machine guns, SMGs, pistols, the shotgun, anti-tank rifles, .50,
+  15 mm Besa, S-18/100, Solothurn. 0.05 mm pierces nothing and wears no armour.
+- The Type 99 bayonet stab stops at the man it hits. It went on through him into the men behind.
+- The Type 97 rifle's explosive round bursts on the first thing it hits, not only on the ground.
+- Unchanged: ranges, damage to men, spread, how far a round flies (250 m past its target), and every figure above 0.
+- Not touched: tank guns, rifle grenades and rocket launchers, which end at 0 mm 5 m past their range. An AS64 fix for all
+  rounds is on its way.
+
 ## Timer groups: only like with like (2026-12-22, not run in the game)
 
 Owner 2026-12-22: "All sp buys should be unlinked in groups from anything"; "Flame tanks should be grouped with only

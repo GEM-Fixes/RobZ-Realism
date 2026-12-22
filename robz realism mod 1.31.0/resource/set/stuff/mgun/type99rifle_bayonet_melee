@@ -22,5 +22,7 @@
 
 	{healthDamage 5000}
 
-	{projectileDamageTable {0 0}}
+	; 2026-12-22 owner: "we need to fix 0 pen bullets phasing through things": the table ends at 0.05 mm, was 0. A round at 0 mm is stopped by nothing
+	;   and flies on through walls, trees and tanks (eBullet.cpp HitVolume, below 1e-5 = missed); 0.05 mm pierces nothing and wears no armour.
+	{projectileDamageTable {0 0.05}}
 }

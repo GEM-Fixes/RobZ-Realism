@@ -18,7 +18,9 @@
 		; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 7.5 MAS AP (0.85 x S.m.K.) [E]; Reibel loads reibel_belt only, so this block now carries the 7.5 MAS AP table (the "reibel_belt ap" block of mgun.pattern wins first).
 		;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
 		;   = 12.1 / 11 / 8.5 / 6.8 / 5.2 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was 0:13.5 62.5:8 125:4 150:3.5
-		{projectileDamageTable {0 12.1} {46.7 12.1} {61.7 11} {95 8.5} {128.3 6.8} {160 5.2} {165 0}}
+		; 2026-12-22 owner: "we need to fix 0 pen bullets phasing through things": the table ends at 0.05 mm, was 0. A round at 0 mm is stopped by nothing
+		;   and flies on through walls, trees and tanks (eBullet.cpp HitVolume, below 1e-5 = missed); 0.05 mm pierces nothing and wears no armour.
+		{projectileDamageTable {0 12.1} {46.7 12.1} {61.7 11} {95 8.5} {128.3 6.8} {160 5.2} {165 0.05}}
 	}
 
 }

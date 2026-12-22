@@ -10823,6 +10823,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-844 TEST 2026-12-22 owner: "Okay so we need to fix 0 pen bullets phasing through things." (job zeropen, BALANCE.md
+                  0zzzzzzzzzC). 83 tables end at 0.05 mm, was 0. Check [T]: German sniper in direct control, 20 rounds at a
+                  house about 220 m away with an enemy squad behind it, nobody is hit; the same past a tree and past a tank;
+                  two men in line, a Type 99 bayonet stab hits only the first. Open: tank guns, rifle grenades and rocket
+                  launchers still end at 0 mm 5 m past their range (AS64 fix on its way).
             N-843 TEST 2026-12-22 owner: "All sp buys should be unlinked in groups from anything"; "Flame tanks should be
                   grouped with only themselves and all grouped" (job timergroups, BALANCE.md 0zzzzzzzzzB). 40 cards.
                   Check [T]: 1944-45, USA: buy the 60mm mortar at 0:30, the M7 Priest still opens at 15:00; Red Army: a

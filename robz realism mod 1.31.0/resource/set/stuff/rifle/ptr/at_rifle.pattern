@@ -34,7 +34,9 @@
 	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": .55 Boys W Mk1 AP [H].
 	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
 	;   = 24.2 / 23.2 / 20.9 / 18.8 / 16.8 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was 20:23.5 100:18.5 170:13 215:9 250:5
-	{projectileDamageTable {0 24.2} {46.7 24.2} {61.7 23.2} {95 20.9} {128.3 18.8} {160 16.8} {165 0}}
+	; 2026-12-22 owner: "we need to fix 0 pen bullets phasing through things": the table ends at 0.05 mm, was 0. A round at 0 mm is stopped by nothing
+	;   and flies on through walls, trees and tanks (eBullet.cpp HitVolume, below 1e-5 = missed); 0.05 mm pierces nothing and wears no armour.
+	{projectileDamageTable {0 24.2} {46.7 24.2} {61.7 23.2} {95 20.9} {128.3 18.8} {160 16.8} {165 0.05}}
 	{projectileDamageThreshold 1}
 
 	("accuracy_ptr")
