@@ -10823,6 +10823,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-840 TEST 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail). A
+                  broken hull called the missing handler "emit_crew": the crew stayed in a red tank that could still
+                  fire. Now robz_hull_bail (general_scripts_defines.inc): guns off until the mend, crew_emit from 2 s on
+                  every 0.5 s while somebody is aboard. Check [T]: ram a half-track with a tank until its hull is red
+                  (its men get out, no gun fires); the same with the doors blocked by another vehicle (they wait, no
+                  fire, and get out when it moves; an AS64 with the matching fix puts them beside the hull); mend the
+                  hull (selectable, guns back); a crew that bails and comes back to an unbroken tank works as before.
+                  Answers the select half of N-587: select comes back with the mend. The popup half stays open.
             N-839 TEST 2026-12-18 owner: realistic driving off in AS64+ unless a mod turns it on. RobZ now ships
                   resource/set/features.set {vehicleDriveModel 1} (AS64+ ships 0). Game check [T]: RobZ on, vehicles
                   drive by the drive model (gear shifts, tow slowdown); RobZ off, the game's own driving; lobby

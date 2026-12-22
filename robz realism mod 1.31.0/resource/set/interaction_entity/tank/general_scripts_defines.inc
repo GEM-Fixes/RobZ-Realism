@@ -462,16 +462,93 @@
 						;   burnt out (able exploded). Was: both turned back on after 20 s also on a vehicle that died meanwhile.
 						{if not tagged "destroyed"
 							{if not able "exploded"
-								{able select 1}
+								; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): a broken hull stays out of use until
+								;   it is mended ({on repair} of tank.inc gives select back); repair is always allowed again. Was: select 1 on a broken hull too.
+								{if work "body" {able select 1}}
 								{able repaired 1}
 								; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): select is back but no crew aboard after 20 s: grey Abandoned: Can Be Recrewed, once (robz_endstate.inc). Was: none
-								("robz_end_abandon_check")
+								{if work "body" ("robz_end_abandon_check")}	; 2026-12-22 (job hullbail): nobody can use a broken hull. Was: shown on it too
 							}
 						}
 					}
 				}
 			}
 		}
+		}
+	}
+	; robz_guns_off, robz_guns_back: the weapon places of a vehicle with a broken hull. robz_guns_back is the end of crew_shock with
+	;   a test of the gun part and of the rack ("guns": Calliope, Tulip), so a weapon broken by itself stays off.
+	;   e.g. ("robz_guns_off")
+	(define "robz_guns_off"
+		{weapon_work "gun" 0}{weapon_work "gun1_2" 0}{weapon_work "gun2" 0}{weapon_work "gun3" 0}
+		{weapon_work "mgun" 0}{weapon_work "mgun1" 0}{weapon_work "mgun2" 0}{weapon_work "mgun3" 0}{weapon_work "mgun17" 0}{weapon_work "mgun18" 0}
+		{weapon_work "flamer1" 0}{weapon_work "flamer2" 0}{weapon_work "flamer3" 0}{weapon_work "flamer4" 0}{weapon_work "flamer5" 0}
+	)
+	(define "robz_guns_back"
+		{if work "gun"
+			{if not tagged "gun_brake"
+				{if tagged "gun_mode_unit"
+					{if not tagged "gun_changing"
+						{if "gun_mode"
+							{weapon_work "gun1_2" 1}
+							else
+							{weapon_work "gun" 1}
+						}
+					}
+					else tagged "gun_mode_unit_art"
+					{if not tagged "gun_changing"
+						{if "gun_mode"
+							{weapon_work "gun1_2" 1}
+							else
+							{weapon_work "gun" 1}
+						}
+					}
+					else
+					{weapon_work "gun" 1}
+				}
+			}
+		}
+		{if work "guns" {weapon_work "gun2" 1}}
+		{if not tagged "commander_down" {weapon_work "mgun" 1}}
+		{weapon_work "mgun1" 1}{weapon_work "mgun2" 1}{weapon_work "mgun3" 1}
+	)
+	; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): the hull is broken (red), the crew has to leave.
+	;   Called by {on break} of the body, by the body break roll of a shell pierce (tank.inc), by {on repair} of the body, by
+	;   {on operatable on} (vehicle.inc: somebody got into the broken vehicle) and by itself.
+	;   Tag robz_hull_bail: on from the break to the mend. While somebody is aboard the guns are switched off again every 0.5 s (the
+	;   end of a stun, a hatch or a gun change can give them back). Tag robz_hull_bail_out, 2 s after the break: from then on
+	;   everybody aboard is also sent out every 0.5 s. crew_emit does nothing for a man whose doors are all blocked, so with no
+	;   free door he waits inside, unable to fire, and gets out as soon as a door clears; an AS64 with the matching fix puts him
+	;   on free ground beside the hull.
+	;   Was: a call to a missing handler (see {on break}), or three tries 2, 4 and 6 s after a shell broke the hull.
+	;   No new event name for the 255 limit (N-793): {on "rand_burn"}, called by nothing, is commented out below for it.
+	;   The Goliath, which has no crew, overloads this with nothing (tank.inc sdkfz303).
+	; ALERT robz_hull_bail_crew_left: somebody is aboard 22 s after the break, most likely behind blocked doors. They keep trying.
+	{on "robz_hull_bail"
+		{if work "body"
+			{if tagged "robz_hull_bail"
+				{tags remove "robz_hull_bail robz_hull_bail_out"}
+				{able select 1}
+				{if work "gun" {weapon_work "gun3" 1}}	; the places that the end of a stun does not know
+				{weapon_work "mgun17" 1}{weapon_work "mgun18" 1}
+				{weapon_work "flamer1" 1}{weapon_work "flamer2" 1}{weapon_work "flamer3" 1}{weapon_work "flamer4" 1}{weapon_work "flamer5" 1}
+				{if not tagged "robz_stun" ("robz_guns_back")}	; in a stun its own end gives the guns back
+			}
+			else not tagged "robz_hull_bail"
+			{tags add "robz_hull_bail"}
+			{able select 0}
+			{reset_manual_control}
+			{call "robz_asv_watch"}	; a pending auto smoke launch is dropped, as in crew_bail
+			("robz_guns_off")
+			{delay 0.5 "robz_hull_bail" {call "robz_hull_bail"}}
+			{delay 2 "robz_hull_bail_out" {if tagged "robz_hull_bail" {tags add "robz_hull_bail_out"}}}
+			{delay 22 "robz_hull_bail_late"
+				{if tagged "robz_hull_bail" {if operatable {con "ROBZ-ALERT robz_hull_bail_crew_left: somebody aboard 22 s after the hull broke (blocked doors?), guns stay off and they keep trying, in general_scripts_defines.inc robz_hull_bail"}}}
+			}
+			else operatable
+			("robz_guns_off")
+			{if tagged "robz_hull_bail_out" {crew_emit}}
+			{delay 0.5 "robz_hull_bail" {call "robz_hull_bail"}}
 		}
 	}
 	{on "turret_destroyed"
@@ -1638,16 +1715,18 @@
 		{add_view	"fire_napalm"	"fire_napalm"	"engine"}
 		{view start "fire_napalm"}
     }
-    {on "rand_burn"
-		{if rand 0.1
-			{if not burned
-				{burn time 17}
-				{delay 1
-					{call "_burn"}
-				}
-			}
-		}
-	}
+	; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): commented out, no line calls it; its place among the
+	;   255 events of a unit (N-793) goes to {on "robz_hull_bail"}. Was: the handler below, live.
+    ;{on "rand_burn"
+	;	{if rand 0.1
+	;		{if not burned
+	;			{burn time 17}
+	;			{delay 1
+	;				{call "_burn"}
+	;			}
+	;		}
+	;	}
+	;}
 	{on "burn_crew_mp"
 		{if rand 0.6 {kill_crew "gunner"}}
 		{if rand 0.6 {kill_crew "charger"}}
@@ -1799,7 +1878,10 @@
             {tags add "body_brake"}
             {tags add "turret_stopped_by_body"}
 			{spawn "tank_die_particle" "Body"}
-			{call "emit_crew"}
+			; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): the crew leaves a broken hull and its
+			;   guns are off until it is mended ({on "robz_hull_bail"} below crew_bail_timer). Was: {call "emit_crew"}, a name no handler has, so
+			;   after a crash, a ram or a small blast the crew stayed in a red tank that could still fire.
+			{call "robz_hull_bail"}
 			{view start "smoke_hullcrush"}
 			{view start "smoke_hullcrush_engine"}
 			{set "smoke4" 1}

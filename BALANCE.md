@@ -1,4 +1,4 @@
-Last updated: 2026-12-17
+Last updated: 2026-12-22
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzY. Broken hull: the crew gets out until nobody is aboard, guns off (2026-12-22)
 0zzzzzzzzX. Rocket launchers: hits add up to a break, "Launcher damaged", crate launchers out (2026-12-17)
 0zzzzzzzzW. Data findings review: masses, cook-off bands, crash tags, shallow water routes, towed gun brakes (2026-12-17)
 0zzzzzzzzV. Towed guns at their real weight; AS 42 empty (2026-12-16)
@@ -234,6 +235,24 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzY. Broken hull: the crew gets out until nobody is aboard, guns off
+
+Owner 2026-12-22: "Do both, but we need better handling for no valid door". Job hullbail, N-840. git only (no undo folder). Not run in
+the game [T]. Files: set/interaction_entity/tank/general_scripts_defines.inc ({on "robz_hull_bail"}, {on break},
+crew_bail_timer), tank.inc (body break roll of a pierce, {on repair}), vehicle.inc ({on operatable on}).
+
+| broken (red) hull                       | now                                    | was                                |
+|-----------------------------------------|----------------------------------------|------------------------------------|
+| by a crash, a ram, a small blast        | crew and passengers out from 2 s on    | they stayed (call of a missing     |
+|                                         |                                        | handler)                           |
+| by a shell pierce roll                  | the same                               | out at 2, 4 and 6 s, then no more  |
+| all doors blocked                       | tried every 0.5 s until they are out   | stayed for good after 6 s          |
+| guns, machine guns, flamethrower        | off from the break to the mend         | worked                             |
+| select                                  | off until the hull is mended           | on after a crash, ram or blast; off|
+|                                         |                                        | after a pierce; on again 20 s      |
+|                                         |                                        | after a crew bail                  |
+| somebody gets in                        | sent out again at once                 | could use it                       |
 
 ## 0zzzzzzzzX. Rocket launchers: hits add up to a break, "Launcher damaged", crate launchers out
 

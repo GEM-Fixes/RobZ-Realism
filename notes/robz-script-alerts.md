@@ -1493,3 +1493,17 @@ Review fix (same day): no new alert. robz_rl_mend_failed now follows only a mend
 (tag rl_eng, set in {on break_armor}, taken off in {on break} and by a 0.1 s delay), not other rules' breaks.
 robz_rl_round_unknown no longer prints for the ptr_fg rounds ("fg ptr20"): row ptr20, 8 points. Cost: {on
 break_armor} two tag tests and a part test per armour break on a launcher def; {on break} one tag test as before.
+
+## Broken hull, the crew gets out, hullbail (main mod, tank/general_scripts_defines.inc, 2026-12-22)
+
+Owner 2026-12-22 (N-840): "Do both, but we need better handling for no valid door". BALANCE.md 0zzzzzzzzY. Nothing has run in the game [T].
+
+| alert                    | where                                      | means                                   |
+|--------------------------|--------------------------------------------|-----------------------------------------|
+| robz_hull_bail_crew_left | tank/general_scripts_defines.inc,          | somebody is aboard 22 s after the hull  |
+|                          | {on "robz_hull_bail"}, 22 s after the      | broke, most likely behind blocked       |
+|                          | hull broke                                 | doors (or he just got in). The guns     |
+|                          |                                            | stay off and they keep trying           |
+
+Cost: one timer per broken hull, one tag test and one operatable test. The 0.5 s timer that sends the crew out runs
+only while somebody is aboard a broken hull.

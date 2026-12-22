@@ -514,26 +514,11 @@
 							{call "stat_body_break"}
 							{damage_report "body" "component/body_break"}
 							; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "armor_heavydamage" 1}, read only by the old ladder
-							{delay 2
-								{crew_emit}
-							}
-							{delay 4
-								{crew_emit}
-							}
-							{delay 6
-								{crew_emit}
-							}
-							{able "select" 0}
+							; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): {on break} of the body calls
+							;   robz_hull_bail (select off, guns off, everybody out until nobody is aboard); a pierce of an already broken hull
+							;   makes sure that it runs. Was in both branches: crew_emit 2, 4 and 6 s later and no more; and select 0 here.
 							else
-							{delay 2
-								{crew_emit}
-							}
-							{delay 4
-								{crew_emit}
-							}
-							{delay 6
-								{crew_emit}
-							}
+							{call "robz_hull_bail"}
 						}
 						else rand (* %pierce_body__body_destroy 0.75)
 						{call "mp_destroy"}
@@ -1913,6 +1898,7 @@
 			{tags remove "turret_stopped_by_body"}
 			{tags remove "body_brake"}
 			{able "select" 1}
+			{call "robz_hull_bail"}	; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): the hull is whole, the bail ends and the guns come back. Was: none
 			else component "engine"
 			{tags remove "engine_brake"}
 		}
@@ -2953,6 +2939,9 @@
 	{on fire "charge"
 		{call "explosion"}
 	}
+	; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): no crew to send out ({crew 0} counts as
+	;   operatable), and a Goliath with a broken hull can still be selected and set off. Overload with nothing.
+	{on "robz_hull_bail" overload}
 	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A6):
 	;   overload: the Goliath blasts once, with its own charge (the three blastwaves below), then is deleted. Was
 	;   inherit: the vehicle explosion of vehicle.inc ran first (robz_he_stock: c4 20 r0 10 r1 25, train_die, c4 3) and

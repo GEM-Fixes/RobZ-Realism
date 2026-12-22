@@ -993,6 +993,9 @@
 
 	{on operatable on
 		{if "internal_damage" {crew_emit}}
+		; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): somebody got into a vehicle with a broken hull:
+		;   guns off and out again (tank/general_scripts_defines.inc robz_hull_bail; the tag is on only where that handler is). Was: none
+		{if tagged "robz_hull_bail" {delay 0.1 "robz_hull_bail" {call "robz_hull_bail"}}}
 		{call "update_lights"}
 	}
 	{on operatable off

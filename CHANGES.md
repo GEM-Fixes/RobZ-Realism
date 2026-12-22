@@ -1,4 +1,4 @@
-Last updated: 2026-12-18
+Last updated: 2026-12-22
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,24 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## A tank with a broken (red) hull: the crew gets out and the guns stop (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "Do both, but we need better handling for no valid door". BALANCE.md 0zzzzzzzzY, N-840, job hullbail.
+- Was: {on break} of the hull called "emit_crew", a handler that does not exist (since the import), so after a crash,
+  a ram, or a small blast on an open top the hull turned red, the vehicle stopped, and the crew stayed inside and
+  could still fire. After a shell pierce the crew was sent out, but only three times (2, 4 and 6 s): with every door
+  blocked for those moments it stayed for good.
+- Now every broken hull works the same: guns off at once, everybody out from 2 s on, tried again every half second
+  for as long as somebody is aboard. A man whose doors are all blocked waits inside, cannot fire, and gets out as
+  soon as a door clears. AS64 with the matching fix puts him on free ground beside the hull.
+- Whoever gets into a red vehicle is sent out again. Mending the hull ends it: guns back, selectable again.
+- crew_bail_timer no longer makes a vehicle with a broken hull selectable 20 s after a bail, and the popup "Abandoned:
+  Can Be Recrewed" no longer shows on one.
+- This holds for every vehicle with the tank scripts: half-tracks and armoured cars too, passengers included, and
+  the tracked B-4 and Br-5 howitzers. The Goliath has no crew and is left out.
+- A gun or launcher that is broken itself stays off after the hull is mended.
+- The unused handler {on "rand_burn"} is commented out, so no unit gets more script events (limit 255, N-793).
 
 ## AS64 Dig in list (2026-12-18, not run in the game)
 
