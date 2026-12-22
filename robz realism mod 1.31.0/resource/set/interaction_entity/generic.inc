@@ -1,5 +1,7 @@
-{"generic"
-	{on bullet_hit
+; robz_hit_fx: the spark, dust or burst of a round on the first material it hits: effects only, no wound and no roll.
+; 2026-12-22 owner: "Build both" (asked: sparks and dust for bullets out of penetration): moved here unchanged from {on bullet_hit} below, so
+;   {on "bullet_spent"} in robz_bullet_spent.inc of the as64 folder shows the same. Put no wound, break or roll in here.
+(define "robz_hit_fx"
 		{if not under_water
 			; ALERT robz_dead_tag_returned (2026-12-03, owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
 			;   a round carries plasma or size4 again; their branches were removed from this handler. Costs two tag tests per call.
@@ -248,6 +250,11 @@
 				}
 			}
 		}
+)
+
+{"generic"
+	{on bullet_hit
+		("robz_hit_fx")
 	}
 	; 2026-11-30 owner: "54.4 b": the spall blast of AP-type rounds on steel, moved here from {on bullet_hit} above.
 	; {on pierce} runs once for each plate the round goes through (eBullet.cpp:888-891); a hit that does not

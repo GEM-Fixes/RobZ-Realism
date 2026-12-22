@@ -10823,6 +10823,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-845 TEST 2026-12-22 owner: "Build both" (sparks for bullets out of penetration). Check [T], on the new AS64: a
+                  rifle in direct control at 200 m at a tank, a house, sandbags and hay: sparks and dust show, and nobody
+                  is wounded; at 100 m the hits look as before. On AS64 each unit has one event more ("bullet_spent", as64
+                  copy of robz_bullet_spent.inc), of 4,095 (255 in AS64 before 2026-12-17; N-793 counts at most 253).
             N-844 TEST 2026-12-22 owner: "Yes" (asked: 0.05 mm for the Type 99 bayonet, was 0). Check [T], on the new AS64: a
                   bayonet stab still kills, and of two men in line only the first is hit. Also "Fix the round": the Type 97
                   explosive round has 0.05 mm, was 0. Check [T]: it bursts on a wall, and a man hit directly is wounded.

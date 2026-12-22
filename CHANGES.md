@@ -11,6 +11,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Sparks and dust for bullets out of penetration (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "Build both" (asked: sparks and dust for bullets with no penetration left, and no more fires from
+incendiary ones; the fires are done in AS64). N-845. Needs the next AS64; the original game plays as before.
+- Past their penetration range (game 165 for rifles) bullets and AP shells still show their spark, dust or splinters on
+  tanks, houses, wood, sand and ice. They wound nobody there on the next AS64.
+- generic.inc: the hit effects are one define, robz_hit_fx; {on bullet_hit} calls it and is unchanged.
+- New robz_bullet_spent.inc: the handlers {on "bullet_spent"} (generic, hay, tents, sandbags, cabbages) are in its as64
+  copy only. The copy in the root holds none, so no unit gets an event more in the original game (255 a unit, N-793).
+
 ## Type 97 anti-tank rifle, explosive round: 0.05 mm of penetration (2026-12-22, not run in the game)
 
 Owner 2026-12-22: "Fix the round" (asked: 0.05 mm too, as the bayonet). N-844.
