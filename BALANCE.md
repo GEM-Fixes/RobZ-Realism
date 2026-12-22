@@ -14,7 +14,6 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
-0zzzzzzzzzC. Small arms: tables end at 0.05 mm, not 0; rounds no longer fly through cover (2026-12-22)
 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like (2026-12-22)
 0zzzzzzzzzA. Infantry on foot without a cooldown; half-track squads at their half-track's times (2026-12-22)
 0zzzzzzzzZ. 33 more units in the 1944-45 lists; five put on the current standards (2026-12-22)
@@ -239,31 +238,6 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
-
-## 0zzzzzzzzzC. Small arms: tables end at 0.05 mm, not 0; rounds no longer fly through cover
-
-Owner 2026-12-22: "Okay so we need to fix 0 pen bullets phasing through things." Job zeropen, N-844. git only (no undo
-folder). Not run in the game [T]. Files: set/stuff mgun (9), rifle (9), rifle/ptr (6), smg (5), pistol (1), gun (4; 12.7,
-15 and 20 mm); 83 tables, 34 files counted once each.
-
-- Cause [V code]: eBullet::HitVolume runs the target's bullet_hit script first and then returns "missed" for a round whose
-  table gives less than 0.00001, so nothing stops it, and the damage rolls of human.inc do not look at penetration.
-- The common cut at 0 from game 165 came with 0zzzj (2026-12-04). The imported tables reached 0 at 250 (rifles, machine guns),
-  150 (carbines, Kurz) and 100 (pistols, SMGs); the .50, DShK and anti-tank rifles never did.
-
-| table point                                             | old | new  |
-|---------------------------------------------------------|-----|------|
-| every round from game 165 (Solothurn 175)               | 0   | 0.05 |
-| pistols and SMGs from game 128.3 or 160, by cartridge   | 0   | 0.05 |
-| de Lisle from game 160                                  | 0   | 0.05 |
-| 12 gauge shotgun from game 95                           | 0   | 0.05 |
-| Type 99 bayonet stab, all distances                     | 0   | 0.05 |
-| Type 97 20 mm rifle, explosive round, all distances     | 0   | 0.05 |
-
-- 0.05 mm is under the thinnest plate in the mod (0.1 mm) and above the engine's limit after two ricochets.
-- Not changed: a man in the open can still be hit up to 250 m past the shooter's target.
-- Left at 0 past their range: damage_100, damage_170, damage_215, damage and damage_heat of gun/.presets (tank and anti-tank
-  guns), rifle grenades, bazooka/, Buzoganyveto. Planned in the engine (AS64) for every round.
 
 ## 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like
 

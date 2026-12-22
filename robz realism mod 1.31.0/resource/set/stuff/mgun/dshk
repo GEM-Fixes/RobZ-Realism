@@ -23,9 +23,7 @@
 	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 12.7x108 mixed API/T/HEI belt (0.9 x B-32) [E]; dshk_belt is the mixed API/T/HEI belt, its AP is the dshk_belt ap block.
 	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
 	;   = 19.9 / 18.9 / 16.7 / 14.4 / 12.2 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was 0:21 62.5:15 125:9 187.5:6 250:5
-	; 2026-12-22 owner: "we need to fix 0 pen bullets phasing through things": the table ends at 0.05 mm, was 0. A round at 0 mm is stopped by nothing
-	;   and flies on through walls, trees and tanks (eBullet.cpp HitVolume, below 1e-5 = missed); 0.05 mm pierces nothing and wears no armour.
-	{projectileDamageTable {0 19.9} {46.7 19.9} {61.7 18.9} {95 16.7} {128.3 14.4} {160 12.2} {165 0.05}}
+	{projectileDamageTable {0 19.9} {46.7 19.9} {61.7 18.9} {95 16.7} {128.3 14.4} {160 12.2} {165 0}}
 	{projectileDamageThreshold 1.1}
 	{calibre 12}
 	{parameters "ap"
@@ -34,7 +32,7 @@
 		; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 12.7x108 B-32 API [H/E]; dshk_belt ap = B-32 belt.
 		;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
 		;   = 22.1 / 21 / 18.5 / 16 / 13.6 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was 0:23 62.5:17 125:11 187.5:7 250:6
-		{projectileDamageTable {0 22.1} {46.7 22.1} {61.7 21} {95 18.5} {128.3 16} {160 13.6} {165 0.05}}
+		{projectileDamageTable {0 22.1} {46.7 22.1} {61.7 21} {95 18.5} {128.3 16} {160 13.6} {165 0}}
 	}
 
 	("accuracy_dshk")

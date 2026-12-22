@@ -10,9 +10,7 @@
 	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
 	;   = 37.4 / 36 / 33 / 29 / 25.2 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was ("damage_100" at20(46) at100(33) at170(23) at215(15) at250(11) max(160))
 	; 2026-12-10 owner: "The drop to 0 at the guns max is likely a bug", "Fix all of those guns listed": the 128.3-160 m line runs on to the gun range 170 (line 7): 24 mm at 170 m, 0 from 175 m; was {165 0}: 0 from 165 m
-	; 2026-12-22 owner: "we need to fix 0 pen bullets phasing through things": the table ends at 0.05 mm, was 0. A round at 0 mm is stopped by nothing
-	;   and flies on through walls, trees and tanks (eBullet.cpp HitVolume, below 1e-5 = missed); 0.05 mm pierces nothing and wears no armour.
-	{projectileDamageTable {0 37.4} {46.7 37.4} {61.7 36} {95 33} {128.3 29} {160 25.2} {170 24} {175 0.05}}
+	{projectileDamageTable {0 37.4} {46.7 37.4} {61.7 36} {95 33} {128.3 29} {160 25.2} {170 24} {175 0}}
 	{burst
 		{min 1}
 		{short 2}
