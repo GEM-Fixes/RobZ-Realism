@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Type 97 anti-tank rifle, explosive round: 0.05 mm of penetration (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "Fix the round" (asked: 0.05 mm too, as the bayonet). N-844.
+- A direct hit keeps its own wound on the next AS64, beside the burst. It was at 0 mm, which pierces as little as 0.05 mm.
+- The round bursts on the first thing it hits. It flew on through walls before.
+
 ## Type 99 bayonet: 0.05 mm of penetration (2026-12-22, not run in the game)
 
 Owner 2026-12-22: "Yes" (asked: 0.05 mm for the bayonet). N-844.
