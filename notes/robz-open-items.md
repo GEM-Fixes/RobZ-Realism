@@ -10823,6 +10823,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-843 TEST 2026-12-22 owner: "All sp buys should be unlinked in groups from anything"; "Flame tanks should be
+                  grouped with only themselves and all grouped" (job timergroups, BALANCE.md 0zzzzzzzzzB). 40 cards.
+                  Check [T]: 1944-45, USA: buy the 60mm mortar at 0:30, the M7 Priest still opens at 15:00; Red Army: a
+                  T-34-76 no longer restarts the OT-34, an OT-34 does restart the KV-8; two hero cards of the old
+                  groups (Royal Engineers, Typhoon) do not hold each other up; Banzai and smoke still take turns.
             N-842 TEST 2026-12-22 owner: "All mp infantry on foot should have no cooldown. Halftracks should be tied to
                   their halftrack time." (job infcooldown, BALANCE.md 0zzzzzzzzzA). 344 cards. Check [T]: 1944-45, buy the
                   same rifle squad twice in a row (no wait); a flamethrower still first opens at 2:30, then again after

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like (2026-12-22)
 0zzzzzzzzzA. Infantry on foot without a cooldown; half-track squads at their half-track's times (2026-12-22)
 0zzzzzzzzZ. 33 more units in the 1944-45 lists; five put on the current standards (2026-12-22)
 0zzzzzzzzY. Broken hull: the crew gets out until nobody is aboard, guns off (2026-12-22)
@@ -237,6 +238,45 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like
+
+Owner 2026-12-22: "All sp buys should be unlinked in groups from anything"; "Flame tanks should be grouped with only
+themselves and all grouped"; "Only very similar vehicles or they have similar weapons should remain grouped together";
+on the list of 25 groups with 12 close calls: "11 and 12 split do all of it"
+Job timergroups, N-843. git only (no undo folder). Not run in the game [T]. Files: set/multiplayer/units (18 files, 61
+lines, 40 cards; only group() changes, the old one is in the comment behind each line). Unlock times and cooldowns are
+unchanged.
+
+| army          | leaves the group                     | of                                        | new group |
+|---------------|--------------------------------------|-------------------------------------------|-----------|
+| USA           | M7 Priest                            | M2 60mm Mortar                            | c14_m7    |
+| USA           | T19 105mm HMC                        | M8 75mm howitzer                          | c13_t19   |
+| USA           | M8 Scott                             | M4A2                                      | e2_m8     |
+| USA           | M4A3R2 Crocodile                     | M4A3, M4A3(105)                           | flame     |
+| Commonwealth  | 2-inch Mortar                        | 40mm Bofors, fixed and towed              | c4_mortar |
+| Commonwealth  | Churchill Crocodile                  | Churchill IX, VII, VIII CS, AVRE          | flame     |
+| Red Army      | DShK Tripod                          | 61-K, fixed and towed                     | c6_dshk   |
+| Red Army      | BM-8-24                              | ML-20                                     | c22_bm8   |
+| Red Army      | OT-34-76 (from the T-34-76), KV-8 (was alone) |                                  | flame     |
+| Soviet Guards | BM-8-24                              | ML-20                                     | c22_bm8   |
+| SS            | SdKfz 8                              | BMW R12                                   | b1_sdkfz8 |
+| Germany, elite| SdKfz 8                              | Opel Blitz                                | b6_sdkfz8 |
+| Axis minors   | Cannone-Mitragliera 20/77            | 75mm mountain gun                         | c7_2077   |
+| Axis minors   | BT-42                                | T-34/85                                   | e3_bt42   |
+| Japan         | SS-Bo-Gata                           | SS-Ki                                     | flame     |
+| all           | 24 hero cards (SP) of 10 groups      | each other                                | <old group>_sp1, _sp2 ... |
+
+- Why it matters: buying a card restarts every card of its group from that card's own cooldown, also one that has not
+  unlocked yet. So a cheap buy could open a late unit early (60mm mortar at 0:30, M7 Priest at 1:30 instead of 15:00),
+  or hold one up (each T-34-76 put the OT-34 back to 12:30). Both are gone for the groups above.
+- Red Army flame tanks now hold each other up: an OT-34 bought at 12:30 puts the KV-8 at 27:30, not 15:00 (1943: 9:00
+  and 20:00).
+- Kept together as the same vehicle or a similar weapon (owner saw the list): Churchill IX/VII/VIII CS/AVRE, M4A3 and
+  M4A3(105), Red Army M4A2 and M4A2(76)W, Sherman II/V/V Tulip, the Willys with .50 cal and AT, Challenger and
+  Firefly, SS 28/32cm Nebelwerfer and 8cm launcher, 25-pounder and 75mm pack howitzer, PaK 43 and PaK 44, M3A1 Scout
+  Car and M5A1/M3.
+- Banzai waves (h_10) and smoke barrages (gjgh) keep their group: group plus icon makes those cards take turns.
 
 ## 0zzzzzzzzzA. Infantry on foot without a cooldown; half-track squads at their half-track's times
 

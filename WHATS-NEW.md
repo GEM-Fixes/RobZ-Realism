@@ -268,6 +268,10 @@ Infantry on foot has no cooldown any more: you can buy the same squad again as s
 that come with a half-track open and recharge like the half-track itself, and motorized squads open at 2:00 with 10
 seconds between buys. Hero cards, paradrops, officers and the Soviet bazooka and PIAT teams keep their waiting times.
 
+Buying a unit now only holds up units that are really alike, such as the fixed and the towed version of a gun. Hero
+cards each have a timer of their own, the flame tanks of an army share one, and a cheap buy no longer opens a late
+tank or gun before its time.
+
 ## Vehicle damage pictures
 
 Most vehicles that had no damage picture under their unit card, or a broken one, now have one that shows which parts are

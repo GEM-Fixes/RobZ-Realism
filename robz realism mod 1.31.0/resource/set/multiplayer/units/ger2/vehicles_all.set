@@ -20,7 +20,7 @@
 ("unit_vehicle_supporters" side(ger2) name(kfz15_gun) breed(vehicle_supporter) crew(3) charge(30) tags(all 44 45) group(b2) button(v1) score(125) weight(0) points(5) level(1) cost(125) fore(0.0))		;30sec
 ("unit_vehicle_supporters" side(ger2) name(sdkfz250_1_single) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(b1) button(v1) score(140) weight(0) points(5) level(1) cost(140) fore(-17.0)) 	;180sec
 
-("unit_vehicle_supporters_info" side(ger2) name(np_sdkfz8_ger2) vehicle1(np_sdkfz8) crew(2) charge(0) tags(44) group(b6) button(v1) level(1) cost(180) fore(0.0))		;0sec
+("unit_vehicle_supporters_info" side(ger2) name(np_sdkfz8_ger2) vehicle1(np_sdkfz8) crew(2) charge(0) tags(44) group(b6_sdkfz8) button(v1) level(1) cost(180) fore(0.0)) ;0sec ; 2026-12-22 was group(b6) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 
 ("unit_vehicle_supporters" side(ger2) name(blitz3_6_ger2) breed(vehicle_supporter) crew(2) charge(0) tags(all 44 45 supply) group(b4) button(v1) score(100) weight(0) points(3) level(1) cost(100) fore(0.0))
 ("unit_vehicle_supporters" side(ger2) name(blitz3_6art_ger2) breed(vehicle_supporter) crew(2) charge(0) tags(all 44 45 supply) group(b5) button(v1) score(300) weight(0) points(3) level(1) cost(300) fore(0.0))
@@ -139,10 +139,10 @@
 ("unit_vehicles1_members1_sided" side(ger2) name(88mm_raketenwerfer_43_hero) vehicle1(raketenwerfer) member(vehicle_supporter:2) charge(270) tags(all 44 45 hero) group(h4) button(hero) level(1) cost(2.0) fore(-0.5))
 
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 214.62}}
-("unit_infantry_sided_members3" side(ger2) name(strafbataillon_hero) member1(ost_straf_ppsh:6) member2(ost_straf_mauzer:18) member3(ost_straf_mp28:6) charge(240) tags(all 44 45 hero) group(h3) button(hero) level(1) cost(2.0) fore(-0.5))
+("unit_infantry_sided_members3" side(ger2) name(strafbataillon_hero) member1(ost_straf_ppsh:6) member2(ost_straf_mauzer:18) member3(ost_straf_mp28:6) charge(240) tags(all 44 45 hero) group(h3_sp1) button(hero) level(1) cost(2.0) fore(-0.5)) ; 2026-12-22 was group(h3) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 ;{price {rule hero_squad} {paid "sp"} {cost 12} {members 6000}}
-{"veteran_officer_hero(ger2)"		("i1" c(600)					t(all 44 45 hero officer super_officer) s(ger2) n1(ost_officer2:4) g(h3) b(hero)) {level 1} {cost 12.0} {fore 0.0}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i2 (n2 unset: mp/ger2/%n2)
+{"veteran_officer_hero(ger2)"		("i1" c(600)					t(all 44 45 hero officer super_officer) s(ger2) n1(ost_officer2:4) g(h3_sp2) b(hero)) {level 1} {cost 12.0} {fore 0.0}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i2 (n2 unset: mp/ger2/%n2) ; 2026-12-22 was g(h3) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 
 ("unit_vehicle_members_sided" side(ger2) name(radio_operator_hero) vehicle1(pzkpfw38t_aufk) member1(tankman:3) member2(tankman2:1) charge(480) tags(all 44 45 hero) group(h8) button(hero) level(1) cost(4.0) fore(-0.5))

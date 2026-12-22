@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Timer groups: only like with like (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "All sp buys should be unlinked in groups from anything"; "Flame tanks should be grouped with only
+themselves and all grouped"; "Only very similar vehicles or they have similar weapons should remain grouped together";
+on the list of 25 groups with 12 close calls: "11 and 12 split do all of it"
+BALANCE.md 0zzzzzzzzzB (table), N-843, job timergroups.
+- Every hero card (SP) has a timer of its own; only Banzai waves and smoke barrages still take turns.
+- Flame tanks of an army share one timer and nothing else is on it (Red Army: OT-34 and KV-8).
+- 11 more units left a group of unlike units, such as the M7 Priest from the 60mm mortar and the BT-42 from the
+  T-34/85.
+- Unlock times and cooldowns are the same, but late units no longer open early after a cheaper buy of their group.
+
 ## Infantry on foot has no cooldown (2026-12-22, not run in the game)
 
 Owner 2026-12-22: "All mp infantry on foot should have no cooldown. Halftracks should be tied to their halftrack

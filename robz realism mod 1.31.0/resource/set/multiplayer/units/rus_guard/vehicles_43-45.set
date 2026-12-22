@@ -60,7 +60,7 @@
 
 ("unit_vehicle_supporters_guard_noinfo_sided" side(rus_guard) name(203b4_guard) vehicle1(203b4) crew(2) charge(60) tags(all artillery heavyart heavy 43 44 45) group(c17) button(v22) level(1) cost(1300) fore(-19.0)) 		;1200sec
 
-("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm_8_24_guard) vehicle1(bm_8_24) crew(2) charge(60) tags(all artillery heavyart rocket 43 44 45) group(c22) button(v22) level(1) cost(500) fore(-21.0)) 	;1200sec
+("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm_8_24_guard) vehicle1(bm_8_24) crew(2) charge(60) tags(all artillery heavyart rocket 43 44 45) group(c22_bm8) button(v22) level(1) cost(500) fore(-21.0)) ;1200sec ; 2026-12-22 was group(c22) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 ("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm8-48_guard) vehicle1(bm8-48) crew(2) charge(60) tags(artillery heavyart rocket 43 44 45) group(c23) button(v22) level(1) cost(650) fore(-16.0)) 		;900sec
 ("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm13_guard) vehicle1(bm13) crew(2) charge(60) tags(all artillery heavyart rocket 43 44 45) group(c24) button(v22) level(1) cost(850) fore(-21.0)) 		;1200sec
 ("unit_vehicle_supporters_guard_sided" side(rus_guard) name(np_bm31_guard) vehicle1(np_bm31) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c25) button(v22) level(1) cost(1450) fore(-21.0)) 		;1200sec
@@ -111,12 +111,12 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 71.36}}
 ("squad_4" side(rus_guard) name(guards_recon_squad_hero) member1(guard_recon_sl:1) member2(guard_recon_smg2:1) member3(guard_recon_smg:3) member4(guard_recon_rifle:1) charge(60) tags(all hero 44 45) group(h1) button(hero) level(1) cost(1) fore(-0.5))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("squad_4" side(rus_guard) name(guards_recon_squad_hero) member1(guard_recon_sl:1) member2(guard_recon_smg2:1) member3(guard_recon_smg:3) member4(guard_recon_rifle:1) charge(60) tags(all hero 43 44 45) group(h1) button(hero) level(1) cost(1) fore(-0.5))
 
-("unit_vehicle_members_sided" side(rus_guard) name(lend_lease_apc_hero) vehicle1(universal_carrier_ptrs) member1(vehicle_supporter:2) member2(tankman:0) charge(60) tags(all hero 44 45) group(h3) button(hero) level(1) cost(1.0) fore(-0.5))
+("unit_vehicle_members_sided" side(rus_guard) name(lend_lease_apc_hero) vehicle1(universal_carrier_ptrs) member1(vehicle_supporter:2) member2(tankman:0) charge(60) tags(all hero 44 45) group(h3_sp1) button(hero) level(1) cost(1.0) fore(-0.5)) ; 2026-12-22 was group(h3) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {add "truck"} {add_price 16} {members 110} {note "member count 0: tankman2"}}
 ("unit_vehicle_members_sided" side(rus_guard) name(guards_elite_sniper_team_hero) vehicle1(gaz67) member1(guard_sniper_elite:2) member2(tankman2:0) charge(240) tags(all hero 44 45 sniper_h_g) group(h2) button(hero) level(1) cost(3.0) fore(-0.5))
 
-("unit_two_vehicles_members_sided" side(rus_guard) name(sg_43_mg_platoon_hero) vehicle1(sg43_goryunov) member1(vehicle_supporter:2) member2(tankman:0) charge(60) tags(all hero 44 45) group(h3) button(hero) level(1) cost(3.0) fore(-0.5))
+("unit_two_vehicles_members_sided" side(rus_guard) name(sg_43_mg_platoon_hero) vehicle1(sg43_goryunov) member1(vehicle_supporter:2) member2(tankman:0) charge(60) tags(all hero 44 45) group(h3_sp2) button(hero) level(1) cost(3.0) fore(-0.5)) ; 2026-12-22 was group(h3) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 ;{price {rule hero_squad} {paid "sp"} {cost 5} {add "halftrack+halftrack"} {add_price 116} {members 375.5}}
 ("unit_vehicles1_members6_sided" side(rus_guard) name(mechanized_guards_squads_hero) vehicle1(m3_rus) member1(guard_sl:1) member2(guard_smg:2) member3(guard_smg2:1) member4(guard_sa:1) member5(guard_mg:2) member6(guard_mg_asst:2) charge(270) tags(all hero 44 45) group(h4) button(hero) level(1) cost(5.0) fore(-0.5))

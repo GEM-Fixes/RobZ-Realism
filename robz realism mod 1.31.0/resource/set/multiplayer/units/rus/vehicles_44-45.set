@@ -31,7 +31,7 @@
 ("unit_vehicles_supporters_sequence_sided" side(rus) name(maxim_1910_30_seqx2) vehicle1(maxim_1910_30) vehicle2(maxim_1910_30) crew(2) charge(10) tags(all 44 45) group(c3) button(v2) icon(5) score(180) weight(2) points(5) level(1) cost(180) fore(-2.0))	;30sec
 
 ("unit_vehicle_supporters" side(rus) name(dshk_stank) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(c5) button(v2) score(160) weight(2) points(5) level(1) cost(160) fore(-8.0))		;30sec
-("unit_vehicle_supporters" side(rus) name(dshk_zenit) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(c6) button(v2) score(190) weight(2) points(5) level(1) cost(190) fore(-8.0))		;30sec
+("unit_vehicle_supporters" side(rus) name(dshk_zenit) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(c6_dshk) button(v2) score(190) weight(2) points(5) level(1) cost(190) fore(-8.0)) ;30sec ; 2026-12-22 was group(c6) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
 ("unit_vehicle_supporters_info_sided" side(rus) name(k61) vehicle1(k61) crew(2) charge(30) tags(all medium 44 45) group(c6) button(v2) level(1) cost(250) fore(-6.0))
 ("unit_howitzer_tractor" side(rus) name(61k_towed_rus) vehicle1(m3_rus) vehicle2(k61) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(30) tags(all medium 44 45) group(c6) button(v2) level(1) cost(347) fore(-6.0))
@@ -70,7 +70,7 @@
 
 ("unit_vehicle_supporters" side(rus) name(280br5) breed(vehicle_supporter) crew(2) charge(60) tags(all artillery heavyart heavy 44 45) group(c17) button(v22) score(1600) weight(2) points(25) level(1) cost(1600) fore(-19.0)) ;1200sec
 
-("unit_vehicle_supporters" side(rus) name(bm_8_24) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c22) button(v22) score(500) weight(0) points(13) level(1) cost(500) fore(-16.0)) ;900sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(10)
+("unit_vehicle_supporters" side(rus) name(bm_8_24) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c22_bm8) button(v22) score(500) weight(0) points(13) level(1) cost(500) fore(-16.0)) ;900sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(10) ; 2026-12-22 was group(c22) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 ("unit_vehicle_supporters" side(rus) name(bm8-48) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c23) button(v22) score(650) weight(0) points(13) level(1) cost(650) fore(-16.0)) ;900sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(10)
 ("unit_vehicle_supporters" side(rus) name(bm13) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c24) button(v22) score(850) weight(0) points(25) level(1) cost(850) fore(-21.0)) ;1200sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(20)
 ("unit_vehicle_supporters" side(rus) name(np_bm31) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c25) button(v22) score(1450) weight(1) points(25) level(1) cost(1450) fore(-21.0)) ;1200sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(20)	; 2026-12-05 owner: "Make sure cannons, cars, and armored cars have capture weight" - car class capture weight 1 [E]: was weight(0)
@@ -106,7 +106,7 @@
 ("unit_tank_sequence_sided" side(rus) name(t34_2_seq) vehicle1(t34_2) crew1(3) crew2(1) charge(10) tags(all medium 44 45) group(e4) button(v4) icon(3) score(350) weight(0) points(10) level(1) cost(350) fore(-74.0))	;750sec
 ("unit_tanks_sequence_sided" side(rus) name(t34_2_seqx2) vehicle1(t34_2) vehicle2(t34_2) crew1(3) crew2(1) charge(10) tags(all medium 44 45) group(e4) button(v4) icon(3) score(525) weight(0) points(10) level(1) cost(525) fore(-74.0))	;750sec
 
-("unit_tank" side(rus) name(ot34_2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(750) tags(all medium 44 45 flamethrower) group(e4) button(v4) score(520) weight(0) points(10) level(1) cost(520) fore(0.0))		;750sec
+("unit_tank" side(rus) name(ot34_2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(750) tags(all medium 44 45 flamethrower) group(flame) button(v4) score(520) weight(0) points(10) level(1) cost(520) fore(0.0)) ;750sec ; 2026-12-22 was group(e4) (timer groups, owner: "Flame tanks should be grouped with only themselves and all grouped")
 
 ("unit_tank" side(rus) name(t34_1) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(750) tags(all medium 44 45) group(e5) button(v4) score(500) weight(0) points(10) level(1) cost(500) fore(0.0))		;750sec
 
@@ -119,7 +119,7 @@
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
 ("unit_tank" side(rus) name(kv1s) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all heavy 44) group(e10) button(v4) score(560) weight(0) points(20) level(1) cost(560) fore(-12.67))
 
-("unit_tank" side(rus) name(kv8_41) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(900) tags(all heavy 44 45 flamethrower) group(e11) button(v4) score(550) weight(0) points(15) level(1) cost(550) fore(0.0))	;900sec
+("unit_tank" side(rus) name(kv8_41) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(900) tags(all heavy 44 45 flamethrower) group(flame) button(v4) score(550) weight(0) points(15) level(1) cost(550) fore(0.0)) ;900sec ; 2026-12-22 was group(e11) (timer groups, owner: "Flame tanks should be grouped with only themselves and all grouped")
 
 ("unit_tank" side(rus) name(kv85) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(300) tags(all heavy 44 45) group(e12) button(v4) score(750) weight(0) points(25) level(1) cost(750) fore(-3.13))	;1240sec
 ("unit_tank" side(rus) name(is1) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(540) tags(all heavy 44 45) group(e13) button(v4) score(900) weight(0) points(25) level(1) cost(900) fore(-1.77))	;1500sec
@@ -145,7 +145,7 @@
 ("unit_vehicle_members_sided" side(rus) name(veteran_sniper_hero) vehicle1(gaz67) member1(rus_vetsniper:2) member2(tankman2:0) charge(240) tags(all hero 44 45 sniper_h_g) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 44.25} {note "no breed file, not in the sum: rus/rus_at_rifle_ptrs"}}
-("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle_vet3:2) member2(rus_at_rifleassist:3) member3(rus_at_rifle_ptrs:1) charge(120) tags(all hero 44 45) group(h9) button(hero) level(1) cost(1.0) fore(-1.5))	; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) (no breed file) ; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": PTRD men use their own breed rus_at_rifle_vet3 (rus_at_rifle at vet start 3), PTRS man breed set to vet start 3; assistants unchanged. Was: member1(rus_at_rifle:2)
+("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle_vet3:2) member2(rus_at_rifleassist:3) member3(rus_at_rifle_ptrs:1) charge(120) tags(all hero 44 45) group(h9_sp1) button(hero) level(1) cost(1.0) fore(-1.5)) ; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) (no breed file) ; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": PTRD men use their own breed rus_at_rifle_vet3 (rus_at_rifle at vet start 3), PTRS man breed set to vet start 3; assistants unchanged. Was: member1(rus_at_rifle:2) ; 2026-12-22 was group(h9) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 395.37}}
 ("unit_infantry_sided_members6" side(rus) name(rifle_platoon_hero) member1(rus_squadleader_smg:3) member2(rus_rifle_sa:6) member3(rus_rifle:6) member4(rus_smg:9) member5(rus_mgun_asst:3) member6(rus_mgun:3) charge(120) tags(all hero 44 45) group(h2) button(hero) level(1) cost(3.0) fore(-0.5))
@@ -168,7 +168,7 @@
 
 ("unit_vehicles2_members1_sided" side(rus) name(dual_d_1_152mm_artillery_w_t34ms_hero) vehicle1(d1) vehicle2(t34m) member1(vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h8) button(hero) level(1) cost(12.0) fore(-0.5))
 
-("unit_two_vehicles_members_sided" side(rus) name(dual_is_1_heavy_tanks_hero) vehicle1(is1) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 44 45) group(h9) button(hero) level(1) cost(12.0) fore(-0.8)) ;1440 sec
+("unit_two_vehicles_members_sided" side(rus) name(dual_is_1_heavy_tanks_hero) vehicle1(is1) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 44 45) group(h9_sp2) button(hero) level(1) cost(12.0) fore(-0.8)) ;1440 sec ; 2026-12-22 was group(h9) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 ("unit_two_vehicles_members_sided" side(rus) name(stalins_sledgehammers_hero) vehicle1(203b4) member1(vehicle_supporter:2) member2(tankman2:0) charge(1200) tags(all hero artillery heavyart 44 45) group(h11) button(hero) level(1) cost(17.0) fore(-0.5))
 
