@@ -10828,7 +10828,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   same rifle squad twice in a row (no wait); a flamethrower still first opens at 2:30, then again after
                   1 s; Mechanized Rangers open at 4:00 also after buying Rangers on foot; the Motorized SMG Squad opens
                   at 2:00, then every 0:10; a paradrop, an officer, a hero card and the Guards Bazooka Team wait as
-                  before. Open: the preset limit flamethrower=3 does not count the 1944-45 cards (their tag is flamer).
+                  before; buying Airborne on foot does not put the paradrop back (group squad_drop, owner: "Own timer
+                  for paradrops"). Open: the preset limit flamethrower=3 does not count the 1944-45 cards (their tag is flamer).
             N-841 TEST 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt. Also
                   add the m17 to red army. Make sure the weapons and models were updated to the new stnadards" (job
                   units4445). 35 new cards in the 1944-45 lists, BALANCE.md 0zzzzzzzzZ. Check [T]: 1944-45 preset, buy

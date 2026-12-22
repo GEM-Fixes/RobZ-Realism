@@ -23,6 +23,8 @@ BALANCE.md 0zzzzzzzzzA (table), N-842, job infcooldown.
 - Squads with a half-track take its times: first buy 4:00 (USA, Red Army) or 3:00 (German armies), then 0:10.
 - Motorized squads and the Motorcycle Bersaglieri: first buy 2:00, then 0:10.
 - Unchanged: hero cards (SP), paradrops, officers, and the Red Army and Guards bazooka and PIAT teams (5:00).
+- Paradrops have their own timer: buying airborne squads on foot no longer puts them back to 15:00. Owner, later the
+  same day: "Own timer for paradrops".
 - 179 of the 348 infantry cards in 1944-45 change.
 
 ## Bots buy the new units, and know every unit's card name (2026-12-22, not run in the game)

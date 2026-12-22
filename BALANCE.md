@@ -264,6 +264,9 @@ Job infcooldown, N-842. git only (no undo folder). Not run in the game [T]. File
   Germany has no 250/1 card, and Germany no 251/1 card in 1945: SS values.
 - Eight squads with a vehicle have a timer group of their own (squad_mech_*, squad_mot). Buying any card of a group
   restarts the others from their own cooldown, so a foot squad would otherwise unlock the half-track after 10 s.
+- Paradrops have a timer group of their own per army (squad_drop; the Red Army one was alone already), owner, later the
+  same day: "Own timer for paradrops". Was: buying Airborne, Rangers or the like on foot put the drop back to 900 s.
+  Times unchanged; the drops of one army still share theirs.
 - Same rule, left as it is: a foot card that unlocks in the first 30 s opens earlier when a squad of its group is
   bought first (Devil's Brigade, some machine gun teams).
 - Flamethrowers: the preset limit of 3 counts the tag flamethrower, the 1944-45 cards carry flamer. Price and CP alone
