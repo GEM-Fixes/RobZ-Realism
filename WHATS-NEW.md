@@ -264,6 +264,10 @@ The 1944-45 preset has 33 more units that fought in those years, among them the 
 the Commonwealth, Lend-Lease Shermans, the M17 and the SU-57 for the Soviets, the Panther A and StuG IV for Germany, and
 Finnish and Hungarian vehicles and guns for the axis minors. Most of them are also in the 1944 preset and some in 1945.
 
+Infantry on foot has no cooldown any more: you can buy the same squad again as soon as you have the points. Squads
+that come with a half-track open and recharge like the half-track itself, and motorized squads open at 2:00 with 10
+seconds between buys. Hero cards, paradrops, officers and the Soviet bazooka and PIAT teams keep their waiting times.
+
 ## Vehicle damage pictures
 
 Most vehicles that had no damage picture under their unit card, or a broken one, now have one that shows which parts are

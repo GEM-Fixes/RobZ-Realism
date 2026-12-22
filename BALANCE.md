@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzA. Infantry on foot without a cooldown; half-track squads at their half-track's times (2026-12-22)
 0zzzzzzzzZ. 33 more units in the 1944-45 lists; five put on the current standards (2026-12-22)
 0zzzzzzzzY. Broken hull: the crew gets out until nobody is aboard, guns off (2026-12-22)
 0zzzzzzzzX. Rocket launchers: hits add up to a break, "Launcher damaged", crate launchers out (2026-12-17)
@@ -236,6 +237,37 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzA. Infantry on foot without a cooldown; half-track squads at their half-track's times
+
+Owner 2026-12-22: "All mp infantry on foot should have no cooldown. Halftracks should be tied to their halftrack
+time."; "Do not change sp cooldowns"; "Para dropped squad cooldowns also are not to change"; "Officer cooldown also
+does not change"; "Motorized squad should have the 2 minute cooldown and a 10-second wait between"; "Red army and
+guards bazooka and piat should not go down"
+Job infcooldown, N-842. git only (no undo folder). Not run in the game [T]. Files: set/multiplayer/units (34 files,
+344 cards; the old value is in the comment behind each line).
+
+| cards                                                              | unlock           | cooldown     |
+|--------------------------------------------------------------------|------------------|--------------|
+| MP infantry on foot (squads, teams, single men, radiomen)          | unchanged        | none (0)     |
+| the same, where the card has an unlock time                        | unchanged        | 1 s          |
+| Mechanized Rangers (USA), Mechanized Shock SMG (Red Army)          | 240 s            | 10 s         |
+| mechanized squads of Germany (2), SS (2) and elite Germany (1)     | 180 s            | 10 s         |
+| motorized squads: Red Army (2), axis minors (2), Motorcycle Bersaglieri | 120 s       | 10 s         |
+| hero cards (SP), paradrops, officers                               | unchanged        | unchanged    |
+| Red Army Bazooka Team, Guards Bazooka Team, Guards PIAT Infantry   | unchanged        | 300 s, unchanged |
+
+- Why 1 s: the first buy is (1 - fore) x charge, so a charge of 0 would also drop the unlock time. As the officers:
+  charge(1) with a negative fore.
+- Changed cards per preset: 1941 47, 1942 92, 1943 119, 1944 179, 1945 176, 1944-45 179 of 348.
+- Half-track times are those of the half-track bought alone: M3A1 and M5A1 240/10 s, SdKfz 251/1 180/10 s. Elite
+  Germany has no 250/1 card, and Germany no 251/1 card in 1945: SS values.
+- Eight squads with a vehicle have a timer group of their own (squad_mech_*, squad_mot). Buying any card of a group
+  restarts the others from their own cooldown, so a foot squad would otherwise unlock the half-track after 10 s.
+- Same rule, left as it is: a foot card that unlocks in the first 30 s opens earlier when a squad of its group is
+  bought first (Devil's Brigade, some machine gun teams).
+- Flamethrowers: the preset limit of 3 counts the tag flamethrower, the 1944-45 cards carry flamer. Price and CP alone
+  hold them back.
 
 ## 0zzzzzzzzZ. 33 more units in the 1944-45 lists; five put on the current standards
 

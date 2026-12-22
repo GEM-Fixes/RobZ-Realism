@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Infantry on foot has no cooldown (2026-12-22, not run in the game)
+
+Owner 2026-12-22: "All mp infantry on foot should have no cooldown. Halftracks should be tied to their halftrack
+time."; "Do not change sp cooldowns"; "Para dropped squad cooldowns also are not to change"; "Officer cooldown also
+does not change"; "Motorized squad should have the 2 minute cooldown and a 10-second wait between"; "Red army and
+guards bazooka and piat should not go down"
+BALANCE.md 0zzzzzzzzzA (table), N-842, job infcooldown.
+- MP infantry on foot can be bought again at once in every year preset; first-buy times stay. Where a card has a
+  first-buy time the cooldown is 1 s, because 0 would drop that time too.
+- Squads with a half-track take its times: first buy 4:00 (USA, Red Army) or 3:00 (German armies), then 0:10.
+- Motorized squads and the Motorcycle Bersaglieri: first buy 2:00, then 0:10.
+- Unchanged: hero cards (SP), paradrops, officers, and the Red Army and Guards bazooka and PIAT teams (5:00).
+- 179 of the 348 infantry cards in 1944-45 change.
+
 ## Bots buy the new units, and know every unit's card name (2026-12-22, not run in the game)
 
 Owner 2026-12-22: "Add them for bots, make sure bots have all the updated names for eveything"
