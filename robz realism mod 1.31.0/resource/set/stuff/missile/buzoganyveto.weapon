@@ -9,9 +9,9 @@
 	{speed 56}	; 56 m/s [E] top speed, en.wikipedia 44M Buzoganyveto; was speed_v2 s(175) = 87.5
 	{gravity 1}	; 2026-12-22 owner: "Units cannot have both high arcs and be super accruate, especially over like 80m": real gravity at the real speed, launch 3.6 deg at 40 m, 10 deg at 110 m; was 0 (flew straight, pattern value)
 	{projectileDamageTable {0 300} {110 300} {115 0}}	; 300 mm up to the range, as raketenwerfer43 is written; was projectileDamage 300 with no end
-	{spreading	; 2026-12-22 owner: "Units cannot have both high arcs and be super accruate, especially over like 80m": radius in m at 40 / 60 / 80 / 110 m [E], a little wider than the Nebelwerfer 41 at 110 m; was {spreading 3.7} (3.7 m at 110 m, as raketenwerfer43)
+	{spreading	; 2026-12-22 owner: "Units cannot have both high arcs and be super accruate, especially over like 80m": radius in m at 40 / 60 / 80 / 110 m [E], about twice the Nebelwerfer 41 at 110 m; was {spreading 3.7} (3.7 m at 110 m, as raketenwerfer43)
 		{SpreadPower	1}
-		{radiusTable {0 0} {40 2} {60 4} {80 6.5} {110 10} {115 11}}
+		{radiusTable {0 0} {40 2} {60 4.5} {80 9} {110 16} {115 17.5}}	; 2026-12-22 owner: "Buzogany should needs more spread at long range and should be 2 sp"; was 60 4, 80 6.5, 110 10, 115 11
 	}
 	{burst {min 2} {noaiming}}
 	{cursor "cannon_on_fg"}

@@ -10827,7 +10827,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   add the m17 to red army. Make sure the weapons and models were updated to the new stnadards" (job
                   units4445). 35 new cards in the 1944-45 lists, BALANCE.md 0zzzzzzzzZ. Check [T]: 1944-45 preset, buy
                   each new card once: it shows with its picture and name, arrives with its full crew, and drives and
-                  fires; 41, 42 and 43 load as before; the Buzoganyveto hero card (1 SP) shows under the special units and lobs both
+                  fires; 41, 42 and 43 load as before; the Buzoganyveto hero card (2 SP) shows under the special units and lobs both
                   rockets, good at 40 m and poor past 80 m; a Panther A takes 30 CP; a hull hit on a Churchill IV no longer breaks its gun. Open: bots do not buy the new cards
                   (bot.data.lua); German crosses on the Hungarian Hetzer and Panzer IV H and the Finnish StuG III;
                   churchill_mk_ix, mk6 and crusaderaa2 still have the breech box at the model origin (as mk4 had, N-657).

@@ -279,7 +279,7 @@ with a side in its name come from the vehicle's own row, so one vehicle has one 
 | Germany           | flammpz38(ger)           | Flammpanzer 38             | 500   | 15 | 44 45 |
 | Germany, elite    | stug4g(ger2)             | StuG IV                    | 750   | 15 | 44 45 |
 | Germany, elite    | pz5a(ger2)               | Panther A                  | 1425  | 30 | 44 45 |
-| Axis minors       | 44m_buzoganyveto_hero    | 44M Buzoganyveto, Hungary  | 1 SP  | 10 | 44 45 |
+| Axis minors       | 44m_buzoganyveto_hero    | 44M Buzoganyveto, Hungary  | 2 SP  | 10 | 44 45 |
 | Axis minors       | np_pak40(axis_minor)     | 75mm PaK 40, Finland       | 400   | 10 | 44    |
 | Axis minors       | t34_3_fin                | T-34/85, Finland           | 675   | 15 | 44    |
 | Axis minors       | pz4h(axis_minor)         | Panzer IV H, Hungary       | 550   | 20 | 44 45 |
@@ -290,7 +290,8 @@ with a side in its name come from the vehicle's own row, so one vehicle has one 
   cooldown", then on the list: "Build and push make the buzogany an sp units. Price it appropriately". Unlock and
   cooldown as the closest card of the same preset; pz4j first buy 950 s (as pz4h, was 660 s in the 1945 list),
   flammpz38(ger) cooldown 900 s (as the SS card and pz3_m_flamer).
-- Buzoganyveto: hero card, 1 SP, cooldown 180 s, first buy after 360 s. Basis: three Raketenwerfer 43 are 2 SP; their
+- Buzoganyveto: hero card, 2 SP, cooldown 180 s, first buy after 360 s. Owner, later the same day: "Buzogany should needs more spread at long range and should be 2 sp"
+  (was 1 SP; spread table below). Basis of the first price: three Raketenwerfer 43 are 2 SP; their
   kill scores add to 450, so 1 SP is about 225 MP; one Buzoganyveto is worth about 250 MP. Kill score 250, CP 10 (row in vehicles_x.set),
   capture weight as the other guns. It was first built as a 300 MP card and never shipped as one.
 - pz5a CP 20 -> 30 in vehicles_x.set, as pz5g. This row counts in every year list, so the SS Panther A and the 1943
@@ -317,8 +318,8 @@ ammunition fire, fuel, selection box, rounds): every unit above. Behind, now fix
 | mk4 breech                | box 0.4 x 0.3 x 0.3 m at the breech, on gun_rot    | 0.5 m box at the model origin      |
 | buzoganyveto speed        | 56 m/s [E]                                         | 87.5                               |
 | buzoganyveto gravity      | 1: launch 3.6 deg at 40 m, 7.3 at 80, 10 at 110    | 0 (flew straight)                  |
-| buzoganyveto spread       | radius 2 m at 40 m, 4 at 60, 6.5 at 80, 10 at 110  | 1.3, 2, 2.7, 3.7 m                 |
-|                           | [E], no source gives a figure                      |                                    |
+| buzoganyveto spread       | radius 2 m at 40 m, 4.5 at 60, 9 at 80, 16 at 110  | 1.3, 2, 2.7, 3.7 m; for a few hours|
+|                           | [E], no source gives a figure                      | on 2026-12-22 2, 4, 6.5, 10 m      |
 | buzoganyveto range        | 110 (min aim range = max)                          | 100 aimed, 110 max                 |
 | buzoganyveto penetration  | 300 mm to 110 m, 0 at 115 m                        | 300 mm with no end                 |
 | buzoganyveto215 blast     | 7.8 at the hit, 1.2 from 5.1 to 10.2 m (heat_dmg   | 15 from 2 to 8 m                   |

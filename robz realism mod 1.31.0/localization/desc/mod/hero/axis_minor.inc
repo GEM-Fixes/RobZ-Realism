@@ -8,7 +8,7 @@
 ; -- button hero, group h155 --
 ; [new] card "elite_resita_hero(axis_minor)" cost 3 lvl 1 | soldiers axm_rom_elite_vehicle_supporter x2, axm_ita_bersaglieri_rifle, axm_ita_bersaglieri_mgun_assist, axm_ita_bersaglieri_smg, axm_bersaglieri_mgun | vehicles elite_resita | tags infantry all hero 44 45 | units/axis_minor/vehicles.set:127
 {"elite_resita_hero(axis_minor)" "Elite Resita"}
-; [new] card "44m_buzoganyveto_hero(axis_minor)" cost 1 lvl 1 | soldiers axm_hun_vehicle_supporter x2 | vehicles 44m_buzoganyveto | tags all hero rocket 44 45 | units/axis_minor/vehicles.set:148
+; [new] card "44m_buzoganyveto_hero(axis_minor)" cost 2 lvl 1 | soldiers axm_hun_vehicle_supporter x2 | vehicles 44m_buzoganyveto | tags all hero rocket 44 45 | units/axis_minor/vehicles.set:148
 {"44m_buzoganyveto_hero(axis_minor)" "44M Buzogányvető"}
 ; -- button hero, group h15 --
 ; [new] card "hungarian_recon_hero(axis_minor)" cost 3 lvl 1 | soldiers axm_hun_tankman x9, axm_hun_tankcommander x3 | vehicles csaba39m x2, csaba40m | tags all hero 44 45 | units/axis_minor/vehicles.set:129
