@@ -312,7 +312,7 @@ stay at 50.
 |---|---|---|
 | usa mech_armor_rifles (M3) | 144.93 + 116 | 203 -> 261 |
 | eng mech_rifles (M5) | 191.43 + 116 | 249 -> 307 |
-| rus shock_assault_mech (M3) | 143.68 + 116 | 202 -> 260 |
+| rus shock_assault_mech (M5) | 143.68 + 116 | 202 -> 260 |
 | rus_guard mechanized_guards_squads_hero (2 x M5) | 375.5 + 232 | 5 SP, not from the formula: kept |
 
 Open (N-846): Mechanized Rangers (usa storm_mech, 414) ride in an M3 too, but their price is set by hand, not by the
