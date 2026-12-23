@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzE. AT rifle, launcher and Panzerfaust men and their assistants: skill = their own level (2026-12-23)
 0zzzzzzzzzD. Cards off the price formula put on it; Tunnel Digger 150 (2026-12-23)
 0zzzzzzzzzC. Mortars of 107 to 150 mm and rocket launchers over 10 rockets +25 %, their ammo +50 %; .50 cal half-tracks (2026-12-23)
 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like (2026-12-22)
@@ -240,6 +241,54 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzE. AT rifle, launcher and Panzerfaust men and their assistants: skill = their own level
+
+Owner 2026-12-23, on the question whether AT rifle and launcher infantry have the right skill (asked: fix the 6 gunners,
+and raise the assistants to their own level too): "Fix all of them"; "Adjust prices and scores and such as usual"
+N-848. git only. Not run in the game [T]. 47 breed files under set/breed/mp; the old value is in the comment on each line.
+
+Launcher skill (rocketlauncher), old -> new:
+
+| who | breeds (old -> new) |
+|---|---|
+| gunners | rus/rus_tank_rider_pzf60 (1 -> 4) |
+| gunners, single player | rus/single_only elite_at (1 -> 2), sturmovik3 (1 -> 4), sturmovik5 (1 -> 2); usa/single_only elite_at (1 -> 6), scout2 (1 -> 5) |
+| assistants, usa | bazooker2, usa_bazookerassist (1 -> 3); sturmovik5b, usa_ranger_bazookaassist (1 -> 6) |
+| assistants, eng | eng_bazooker_assist (1 -> 3), eng_sas_piat_assist (1 -> 7) |
+| assistants, rus, rus_guard | bazooker2, rus_bazookerassist, guard_bazookerassist, guard_piatassist (1 -> 3) |
+| assistants, ger, ger2 | bazooker2, ger_panzerschreckassist, ost_panzershreckassist (1 -> 5); sturmovik5b (1 -> 6), ger_pzgren_mp40 (5 -> 6) |
+| assistants, ger_ss | lssah_pzgren_at2 (1 -> 5), ss_lssah_pzgren_at2 (4 -> 5); bazooker2, ss_panzershreckassist (1 -> 6) |
+| assistants, jap, axis_minor | jap_snlf_atassist (1 -> 7), axm_rom_bazooker_assist (1 -> 3) |
+
+AT rifle skill (at_rifle), first line of {perks} (reason and accuracy table: 0zzzzzzzzG):
+
+| who | breeds (level) |
+|---|---|
+| gunners, 6 -> 7 | eng/eng_sas_at_rifle, eng/sturmovik4 (2026-12-11 took the rifle skill, 6; their level is 7) |
+| assistants, skill added | axm_fin_at_rifleassist (3), eng/at_rifle2 (2), eng_at_rifle_assist (4), eng_sas_at_rifle_assist (7), jap/at_rifle2 (1), jap_at_rifleassist (1), teishin_type97_atr_asst (7), rus/at_rifle2 (3), rus_at_rifleassist (3), guard_at_rifleassist (3), usa/paramarine_boys_asst (6), usa_paramarine_boys_asst (6) |
+| assistants, line moved up | axm_bul_at_rifle_assist, ger/at_rifle2, ger_at_rifleassist, ost_at_rifleassist, ger_ss/at_rifle2, ss_at_rifleassist (all 5) |
+
+Prices (price formula, pricecalc calc before and after; all other cards and rows unchanged):
+
+| card | lists | old MP | new MP | CP |
+|---|---|---|---|---|
+| stormtroopers(eng), SAS Section | 41 | 259 | 261 | +0.51 |
+| stormtroopers_drop(eng), paradropped | 41 | 310 | 313 | +0.51 |
+| stormtroopers(eng), SAS Section | 43, 44-45, 45 | 245 | 248 | +0.51 |
+| stormtroopers_drop(eng), paradropped | 43, 44-45, 45 | 294 | 297 | +0.51 |
+
+| soldier | kill score | CP and CW | level |
+|---|---|---|---|
+| eng_sas_at_rifle | 28.15 -> 30.65 | 1.96 -> 2.47 | level_702 -> new level_706 |
+| sturmovik4 | 28.15 -> 30.65 | 1.96 -> 2.47 | vet_7_m55, only he uses it |
+| rus_tank_rider_pzf60 | 13.21 -> 14.46 | 1.01 | level_311 -> new level_707; his hero card is paid in SP and stays |
+
+The assistants cost the same: the formula prices the weapon a man carries at the skill of that weapon and gives the launcher
+and AT rifle skill itself no weight ({stat "rocket"}, {stat "at_rifle"} {weight 0}).
+Left as they are: eng/bazooker, eng/bazooker2, jap/bazooker, jap/bazooker2 (launcher skill 3 at level 2, above it), and
+ger/medic, ger/home_guard, ger/single_only/medic, ger/single_only/home_guard (spare rockets only, no launcher team, on no
+card).
 
 ## 0zzzzzzzzzD. Cards off the price formula put on it; Tunnel Digger 150
 

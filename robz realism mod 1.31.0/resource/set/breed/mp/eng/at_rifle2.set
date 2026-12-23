@@ -3,6 +3,7 @@
 	("breed_look" skin(eng-inf-pvt) portrait(eng_soldier2) icon(smg) priority(1) nation(eng))
 	("breed_armor" head(helmet2_eng))
 	{perks
+		{"at_rifle" lvl_2}	; 2026-12-23 owner: "Fix all of them": added, AT rifle skill of the assistant at his own level, above the rifle skill so it applies
 		("soldier_smg_2" rocket(1) body(line) sight(soldier))
 	}
 	("breed_vet" table(standard) start(1))

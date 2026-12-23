@@ -4,6 +4,7 @@
 	("breed_armor" head(jap_army_helmet_para))
 
 	{perks
+		{"at_rifle" lvl_7}	; 2026-12-23 owner: "Fix all of them": added, AT rifle skill of the assistant at his own level, above the rifle skill so it applies
 		("assistant_mgun_rifle_7" rocket(1) body(hardy) sight(soldier))	; 2026-12-11 owner: "All assistants can have their main weapon skill up including their assist". Was: ("soldier_mgun_7" rocket(1) body(hardy) sight(soldier))
 	}
 	("breed_vet" table(elite) start(1))

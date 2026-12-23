@@ -10823,6 +10823,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-848 TEST 2026-12-23 owner: "Fix all of them" (AT rifle and launcher skill at the own level, assistants too;
+                  BALANCE.md 0zzzzzzzzzE). 47 breeds. Check [T]: 1944-45: the SAS Section costs 248 MP; the assistant of a
+                  Panzerschreck team picks up the launcher and hits well with it. Old, not touched: six
+                  paradrop card texts still say "3 men 6" (assistants raised on 2026-12-11); carddesc apply fixes them.
+                  Found, not changed: the SAS AT rifle assistant (member8 of stormtroopers and stormtroopers_drop,
+                  eng/squads_42-45.set) never appears, because squad_7 and squad_7_vehicle read only member1 to 7, so the
+                  squad has 9 men, not 10. With squad_8 and squad_8_vehicle the formula gives 261 and 313 MP.
             N-847 TEST 2026-12-23 owner: "Lower tunnel digger to 150mp", "Adjust mechanized ranger", "Adjust the axis
                   minors", "Adjust the ones with no rules" (BALANCE.md 0zzzzzzzzzD). 13 cards. Check [T]: 1944-45: Tunnel
                   Digger 150 MP, Mechanized Rangers 322, Motorcycle Bersaglieri 162, Teishin Paratroopers 295.

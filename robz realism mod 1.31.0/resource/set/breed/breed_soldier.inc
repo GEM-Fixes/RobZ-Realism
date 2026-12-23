@@ -5,11 +5,14 @@
 ;   level = 1 (militia) to 7 (elite) = his skill with that weapon. Everyone in a squad has the same level;
 ;           the squad leader and assistant leader are one level higher; an MG / AT / ammo assistant has the
 ;           same call as the man he assists.
-;   rocket = rocketlauncher skill: his level if he carries a rocket weapon; level minus 1 for German and Hungarian
-;           soldiers of 1944-45 who are not assistants; 1 for everyone else.
+;   rocket = rocketlauncher skill: his level if he carries a rocket weapon (launcher or Panzerfaust) or assists a man
+;           with a launcher; level minus 1 for German and Hungarian soldiers of 1944-45 who do neither and are not
+;           assistants; 1 for nearly everyone else.
+;           2026-12-23 owner: "Fix all of them": launcher assistants at their level, most were 1.
 ;   body  = line, or hardy for the health bump of the SS (ger_ss) and Japan (jap).
 ;   sight = how far he sees: soldier, officer or sniper (the vision preset mp_<sight>).
-;   The AT rifle skill of an AT rifle man or his assistant is written in the breed and equals his level.
+;   The AT rifle skill of an AT rifle man or his assistant is written in the breed and equals his level. It stands first
+;     in {perks}: an AT rifle also counts as a rifle, and the first weapon skill that fits is used.
 ;   Veterancy (in the breed): ("breed_vet" table(T) start(N)); table standard up to level 5, elite from level 6; start(3) keeps its table.
 ;
 ;   level  health line / hardy   stamina   speed   tank  vehicle  cannon

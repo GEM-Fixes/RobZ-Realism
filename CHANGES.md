@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## AT rifle and launcher infantry: skill at their own level, assistants too (2026-12-23, not run in the game)
+
+Owner 2026-12-23: "Fix all of them" (asked: the 6 gunners with a low launcher skill, and the assistants); "Adjust prices
+and scores and such as usual". BALANCE.md 0zzzzzzzzzE (every soldier), N-848.
+- Gunners: the Soviet tank riders with the Panzerfaust 60 and five single-player soldiers get launcher skill at their level,
+  was 1. The two SAS AT riflemen get AT rifle skill 7, was 6.
+- Assistants: 21 launcher assistants and 18 AT rifle assistants now have the skill of the weapon they assist at their own
+  level, for when they pick it up. The AT rifle skill stands above the rifle skill.
+- Price formula: SAS Section 259 -> 261 (1941) and 245 -> 248 (1943 on), paradropped 310 -> 313 and 294 -> 297, 0.51 CP
+  more each. No other card changes: the formula does not count a skill for a weapon a man does not carry.
+- Kill score: SAS AT riflemen 28.15 -> 30.65, Soviet tank rider 13.21 -> 14.46.
+- breed_soldier.inc: the header says so for assistants; no macro changed.
+
 ## Squads that were off the price formula are on it; Tunnel Digger 150 MP (2026-12-23, not run in the game)
 
 Owner 2026-12-23: "Lower tunnel digger to 150mp", "Adjust mechanized ranger", "Adjust the axis minors", "Adjust the ones
