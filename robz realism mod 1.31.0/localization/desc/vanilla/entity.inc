@@ -154,7 +154,7 @@
 {"gmc_eng" "GMC CCKW"}
 ; [vanilla] no buy-list card names this key
 {"gmc_fuel" "GMC Refueller"}
-; [vanilla] card "grant_m3" cost 380 lvl 1 | soldiers tankman x3, tankman2 | tags all 42 medium | units/usa/vehicles_42.set:63
+; [vanilla] card "grant_m3" cost 380 lvl 1 | soldiers tankman x4, tankman2 | tags all 42 medium | units/usa/vehicles_42.set:63
 {"grant_m3" "M3 Lee"}
 ; [vanilla] no buy-list card names this key
 {"hamilcar" "G.A.L.49 Hamilcar"}

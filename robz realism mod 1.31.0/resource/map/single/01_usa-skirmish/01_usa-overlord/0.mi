@@ -7808,9 +7808,6 @@
 	{Entity "m4a1_76w" 0xd800
 		{Position -3528.22 7913.8}
 		{xform zl -90.32}
-		{Placer
-			{State "gunner2" {Broken}}
-		}
 		{Extender "enumerator"
 			{number 175}
 		}
@@ -17584,7 +17581,10 @@
 			{item "bullet76" "us" "ap" "ammo" 44 {cell 0 2}}
 			{item "bullet76" "us" "fg" "ammo" 35 {cell 0 3}}
 			{item "bullet76" "us" "sm" "ammo" 7 {cell 0 4}}
+			{item "browning" filling "hmgun" "ap" "ammo" 100 {cell 0 6}{user "mgun"}}
 			{item "springfield_belt" "ammo" 2350 {cell 0 8}}
+			{item "hmgun" "ap" "ammo" 200 {cell 2 8}}
+			{item "hmgun" "ammo" 100 {cell 4 8}}
 			{item "bullet76" "us" "hvap" "ammo" 18 {cell 0 5}}
 		}
 	}

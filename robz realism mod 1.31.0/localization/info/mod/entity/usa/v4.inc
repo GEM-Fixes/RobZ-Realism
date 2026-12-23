@@ -15,6 +15,6 @@
 ; [new] card "m4sherman" cost 500 lvl 1 | soldiers tankman x4, tankman2 | tags all 42 medium | units/usa/vehicles_42.set:66
 ; carddesc v1 d02f9343 2026-12-10
 {"m4sherman" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 36, HE 54, Smoke 6\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
-; [new] card "m4a1" cost 500 lvl 1 | soldiers tankman x3, tankman2 | tags all 42 medium | units/usa/vehicles_42.set:67
+; [new] card "m4a1" cost 500 lvl 1 | soldiers tankman x4, tankman2 | tags all 42 medium | units/usa/vehicles_42.set:67
 ; carddesc v1 44759255 2026-12-10
-{"m4a1" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 37, HE 44, Smoke 6\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
+{"m4a1" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 37, HE 44, Smoke 6\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}

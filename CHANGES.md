@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## M4A1 roof gun, M3 Grant gunner and commander (2026-12-23, hidden game test: old files against new)
+
+Owner 2026-12-23: "whatever is realistic for those handlings" and "some of those roof guns are used for opened up visibility only too".
+Loads, crews, sources and estimates: BALANCE.md 0zzzzzzzzzV.
+- US M4A1 and M4A1 76W: the roof .50 cal works. The models had no roof gunner seat, so nobody could fire it. Ammunition: 100 rounds in the gun
+  and 300 beside it. The gun post of the M4A1 is the one of the M4 Sherman. Five men on every card.
+- British M4A1 and M4A1 76W: no roof gun, as on the British M4A4 and Firefly. The fifth man stands in the open hatch as a look-out.
+- M3 Grant (US, British and Soviet Lee): the commander looks along the cupola machine gun he fires. The 37 mm gun and its coaxial machine gun
+  have their own gunner inside, who looks through the 37 mm telescope; the 75 mm loader looks out of the front. Five men on every card.
+- Scripts (general_scripts_defines.inc): new tag robz_gunner2_inside. The seat "gunner2" of the Grant is an inside seat, so the scripts do
+  not take this man for one who stands in the roof hatch. The hatches still open for an empty tank and close with a crew in it.
+- Missions: tanks saved while the seat was missing kept it blocked. Freed on 12 M4A1, 6 Churchill VII and one Panzer IV J in
+  12 missions. The player's M4A1 76W in the Overlord mission has the roof gun in its saved load. Most of these mission crews still
+  have 4 men; a fifth can board.
+- Unit texts: crew 5, and the roof gun in the list of the US tanks.
+
 ## Roof gunners look along the roof gun, drivers look ahead (2026-12-23, hidden game test: old files against new)
 
 Owner 2026-12-23: "Fix those too" (the view points left over in N-922). 23 vehicle files and the model of the Ha-To.
@@ -19,7 +35,7 @@ Owner 2026-12-23: "Fix those too" (the view points left over in N-922). 23 vehic
   looks along his own gun now and turns with it. The DShK of the IS-2 rests to the rear, so its gunner looks back until he aims.
 - Driver: the five Willys jeeps looked to the rear, the Ha-To from the mortar, the Sd.Kfz. 223 from the turret machine gun. They look
   ahead from the hull now.
-- Not changed: the four M4A1 files. Their models have no roof gunner seat (N-922).
+- The four M4A1 files had no roof gunner seat; built the same day, see the section above.
 
 ## Gun telescopes on every gunned vehicle; blind view points (2026-12-23, hidden game test: 55 vehicles seen before and after, 209 more loaded)
 

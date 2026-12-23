@@ -110,8 +110,13 @@
 ("crew_inside_left")
 ("crew_human" place(gunner)		door1(emit1) door2(emit2) visor(main))
 ("crew_human" place(driver)		door1(emit1) door2(emit2) visor(driver))
-("crew_human" place(charger)	door1(emit1) door2(emit2) visor(mgun))
-("crew_human" place(commander)	door1(emit1) door2(emit2) visor(main-l))
+; 2026-12-23 owner: "whatever is realistic for those handlings": on the M3 the commander fired the cupola machine gun from
+;   inside, the 37 mm and the gun beside it had their own gunner. Seat gunner2 is that gunner: inside, no open hatch.
+;   Was: four men, the commander on all three turret guns with the 37 mm telescope, the loader with the cupola view.
+("crew_human" place(charger)	door1(emit1) door2(emit2) visor(main))
+("crew_human" place(commander)	door1(emit1) door2(emit2) visor(mgun))
+("crew_human" place(gunner2)	door1(emit1) door2(emit2) visor(main-l))
+{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: no hatch mode, a bullet hit does not stop the cupola gun
 
 {sensor
 	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well": the 75 mm (main) and the 37 mm (main-l) both have
@@ -180,8 +185,8 @@
 		{type "secondary_main"}
 		{weapon "37mm_m5" filling "bullet37 us ap" 1}
 		{foresight "foresight2"}
-		{gunner "commander"}
-		{charger "commander"}
+		{gunner "gunner2"}	; 2026-12-23 owner: "whatever is realistic for those handlings": the 37 mm gunner, was commander
+		{charger "gunner2"}
 		("abm_stabilized")
 		{basic}
 	}
@@ -190,6 +195,7 @@
 		{weapon "browning_m19" filled}
 		{foresight "foresight3"}
 		{gunner "commander"}
+		{charger "commander"}	; 2026-12-23 owner: "whatever is realistic for those handlings": was the loader of the 75 mm
 		("abm_mgun")
 		{basic}
 	}
@@ -197,8 +203,8 @@
 		{type "mgun_coaxial"}
 		{weapon "browning_m19_optic" filled}
 		{foresight "foresight5"}
-		{gunner "commander"}
-		{charger "commander"}
+		{gunner "gunner2"}	; 2026-12-23 owner: "whatever is realistic for those handlings": the 37 mm gunner, was commander
+		{charger "gunner2"}
 		("abm_mgun")
 	}
 	{place "mgun1"

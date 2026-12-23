@@ -108,7 +108,9 @@
 		{set "engine_running" 0}
 		{view pause "exhaust2"}
 
-		{delay 0.1{if has_place "gunner2" {tags add "com_mode"}}}
+		; 2026-12-23 owner: "whatever is realistic for those handlings": tag robz_gunner2_inside (grant_m3, grant_m3r) = the man in seat
+		;   gunner2 sits inside: no hatch mode, no open hatch. Was: every vehicle with a seat gunner2
+		{delay 0.1{if tagged "robz_gunner2_inside" else has_place "gunner2" {tags add "com_mode"}}}
 
 	}
 	("com_mode" anm(pose_mgun_pz6) mgun(mgun))
@@ -133,7 +135,13 @@
 				{ani_play "open" +1.0 resume}
 			}
 		else
-			{if crew_in_place "gunner2"
+			{if tagged "robz_gunner2_inside"	; 2026-12-23: nobody stands in a hatch, a manned tank closes its hatches (same rows as the last else)
+				{if %wind
+					{ani_wind "open" begin}
+				else
+					{ani_play "open" -1.0 resume}
+				}
+			else crew_in_place "gunner2"
 				{if not tagged "commander_down"
 					{call "gunner_hatch_open"}
 				else
@@ -156,7 +164,7 @@
 	;   e.g. ("update_hatch_event" event(crew in))
 	(define "update_hatch_event"
 		{on %event
-			{delay 0.1{if crew_in_place "gunner2" {tags add "com_mode"}}}
+			{delay 0.1{if tagged "robz_gunner2_inside" else crew_in_place "gunner2" {tags add "com_mode"}}}	; 2026-12-23: see on spawn above
 			("update_hatch" wind(false))
 		}
 	)

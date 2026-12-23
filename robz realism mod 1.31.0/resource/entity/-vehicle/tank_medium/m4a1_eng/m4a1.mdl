@@ -240,6 +240,24 @@
 						-6.14175	-8.5536	7.53489
 					}
 					{VolumeView "mgun_turret.ply"}
+					; 2026-12-23 owner: "whatever is realistic for those handlings": roof gunner seat and gun mount, as on m4.mdl x 0.98 (scale of this ring). Was: missing
+					{bone "gunner2"
+						{Matrix34
+							0.988978	0.00863115	0.14781
+							-0.00872724	0.999962	0
+							-0.147804	-0.00129007	0.989016
+							0.919261	-0.093069	-19.478781
+						}
+					}
+					{bone revolute "mgun_rot"
+						{limits -20 40}
+						{Matrix34
+							1	0	0
+							0	0	1
+							0	-1	0
+							6.262172	0.01894	5.848683
+						}
+					}
 					{bone "door2"
 						{parameters "ID=turret;"}
 						{Matrix34

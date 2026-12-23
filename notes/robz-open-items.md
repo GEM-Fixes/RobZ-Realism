@@ -11258,11 +11258,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-923 TEST 2026-12-23 owner: "whatever is realistic for those handlings": M4A1 roof gun, M3 Grant crew. State: hidden game test: old files against new.
+                  Not run in the game: the 12 repaired missions (read only), a battle with bought tanks, saves. A save made
+                  before this change keeps the blocked roof seat of its M4A1. Estimates: BALANCE 0zzzzzzzzzV.
+                  In a mission, tags set on a unit replace the tags of its file, so a tagged Grant loses robz_gunner2_inside
+                  and its gunner ducks like a man in a hatch (the same holds for all tags of the mod).
             N-922 OPEN 2026-12-23 left over from the sights and view points. The wrong roof gunner and driver views are DONE
-                  2026-12-23, owner: "Fix those too" (CHANGES 2026-12-23). (1) M4A1 and M4A1 76W (4 files): the models have no bone
-                  gunner2, so the roof gunner seat is dead and the cards bring no roof gun; left alone (owner 2026-12-04 on
-                  dead seats: "Keep the rest"). The USA card of the M4A1 76W buys 5 men for 4 crew seats. (2) M3 Grant (2): the
-                  commander fires the cupola machine gun but looks through the 37 mm telescope; the loader has the cupola view.
+                  2026-12-23, owner: "Fix those too" (CHANGES 2026-12-23). (1) M4A1 roof gun and (2) M3 Grant commander: DONE 2026-12-23, N-923.
                   (3) Dead points nobody or one man uses: sdkfz301wanze, 20mm_breda_1935, type2_20mm_stand. (4) Sights that are estimates
                   ([E] in BALANCE 0zzzzzzzzzU) and those where sources disagree. (5) Towed 7.5 cm Type 4 and Type 90 have no
                   telescope, the tanks with these guns have one.

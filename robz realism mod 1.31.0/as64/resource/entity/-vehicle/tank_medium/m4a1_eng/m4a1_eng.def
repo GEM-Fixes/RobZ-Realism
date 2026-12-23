@@ -202,5 +202,11 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "whatever is realistic for those handlings": the British took the .50 off most of these tanks, so the man in the open
+	;   hatch is a look-out only, as on the m4a4.
+	; Was: the seat had no bone in the model, so nobody could use it; view on the coaxial machine gun.
+	{sensor
+		{visor "top" {bone "mgun_rot"}}
+	}
 }
 

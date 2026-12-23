@@ -495,9 +495,22 @@
 				}
 				{bone revolute "turret_mgun"
 					{parameters "ID=turret;"}
+					; 2026-12-23 owner: "whatever is realistic for those handlings": swing, aim limits and gunner seat as on m4a2_76.mdl; the seat stands in the hatch of this turret. Was: no limits, no seat
+					{limits -15 15}
+					{speed 0.03}
 					{Position 2.71981	-8.28992	12.6037}
 					{VolumeView "turret_mgun.ply"}
+					{bone "gunner2"
+						{Matrix34
+							0.996879	0.00870071	0.0784592
+							-0.00872778	0.999962	0
+							-0.0784563	-0.000683481	0.996917
+							-8.3	-0.1	-18.4
+						}
+					}
 					{bone revolute "mgun_rot"
+						{limits -20 40}
+						{speed 0.03}
 						{Matrix34
 							1	0	0
 							0	0.00456127	0.99999

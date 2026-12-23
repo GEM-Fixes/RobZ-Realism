@@ -87,11 +87,11 @@
 			{reverse 	{end	"board_pz4_driver" -1}}	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): the model has no driver hatch and no open_driver sequence (only door1 / door2 turret hatches via open / open2), the base did nothing, was {base "open_driver" -1}
 		}
 		{anm "left"
-			{forward	{begin	"board_sherman_left"} {end "seat_m7_mgunner"}}
+			{forward	{begin	"board_sherman_left"} {end "pose_mgun_pz6"}}	; 2026-12-23 owner: "whatever is realistic for those handlings": standing at the roof gun, was seat_m7_mgunner
 			{reverse 	{end	"emit_tank_2_hold"}}
 		}
 		{anm "right"
-			{forward	{begin	"board_sherman_right"} {end "seat_m7_mgunner"}}
+			{forward	{begin	"board_sherman_right"} {end "pose_mgun_pz6"}}	; 2026-12-23 owner: "whatever is realistic for those handlings": standing at the roof gun, was seat_m7_mgunner
 			{reverse 	{end	"emit_tank_2_hold"}}
 		}
 		{anm "armor"
@@ -211,4 +211,10 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(mantlet) x(17) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "whatever is realistic for those handlings": the British took the .50 off most of these tanks, so the man in the open
+	;   hatch is a look-out only, as on the m4a4.
+	; Was: the seat had no bone in the model, so nobody could use it; view on the coaxial machine gun.
+	{sensor
+		{visor "top" {bone "mgun_rot"}}
+	}
 }

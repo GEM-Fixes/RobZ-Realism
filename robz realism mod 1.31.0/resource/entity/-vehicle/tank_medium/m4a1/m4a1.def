@@ -121,6 +121,10 @@
 			{item "ammo bullet75 us ap" 10}	; M72 AP, was 37 (total kept) 2026-11-29
 			{item "ammo bullet75 us fg" 44}
 			{item "ammo bullet75 us wp" 6}
+			; 2026-12-23 owner: "whatever is realistic for those handlings": roof .50 with 100 rounds in the gun and 300 beside it, as on m4sherman and m4a2_76w. Was: none
+			{item "browning" filling "ammo hmgun ap" 100 {user "mgun"}}
+			{item "ammo hmgun" 100}
+			{item "ammo hmgun ap" 200}
 			{item "ammo springfield_belt" 2050}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 13 %: 300 AP below, was 2350
 			{item "ammo springfield_belt ap" 300}
 		}
@@ -203,5 +207,11 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "whatever is realistic for those handlings": the .50 on the roof was standard on this tank, the commander fires it from
+	;   the open hatch and looks along it.
+	; Was: the seat had no bone in the model, so nobody could use it; view on the coaxial machine gun.
+	{sensor
+		{visor "top" {bone "mgun_rot"}}
+	}
 }
 

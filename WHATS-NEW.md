@@ -201,7 +201,9 @@ its 2.5 power sight, a KV-1 or IS-1 a 2.5 power one with a narrower field, a Pak
 stronger sight sees a little farther ahead and less to the side, so keep infantry or a second vehicle beside a tank hunter.
 On open vehicles the rest of the crew keeps the wide view. About 100 vehicles also had crew members who saw nothing at
 all; they see now. Several hull and side machine guns that could not fire, or had nobody looking along them, work now, and the
-T-34M has a gunner beside the driver.
+T-34M has a gunner beside the driver. The American M4A1 and M4A1 76W can fire their roof .50 cal; on the British ones the
+fifth man looks out of the open hatch instead. In the M3 Grant the commander fires the cupola machine gun and a gunner of
+his own serves the 37 mm gun.
 
 ## Accuracy on the move
 

@@ -1,7 +1,7 @@
 ; desc.lng mod part: desc/entity/* keys of vehicle/gun cards, side rus, button v4 "Tank support"
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group e1 --
-; [new] card "grant_m3r" cost 270 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 medium | units/rus/vehicles_44-45.set:90
+; [new] card "grant_m3r" cost 270 lvl 1 | soldiers tankman x4, tankman2 | tags all 44 45 medium | units/rus/vehicles_44-45.set:90
 {"grant_m3r" "M3 Lee"}
 ; -- group e5 --
 ; [changed] card "t34_1" cost 500 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 44 45 43 42 41 | units/rus/vehicles_44-45.set:97

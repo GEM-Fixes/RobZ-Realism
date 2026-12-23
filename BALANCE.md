@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzV. M4A1 roof gun and M3 Grant crew (2026-12-23)
 0zzzzzzzzzU. Telescopes of guns: every gunned vehicle has its sight, view points that saw nothing (2026-12-23)
 0zzzzzzzzzL. GAZ-AAA DShK: a new AA truck of the Red Army and the Soviet Guards (2026-12-23)
 0zzzzzzzzzE. AT rifle, launcher and Panzerfaust men and their assistants: skill = their own level (2026-12-23)
@@ -256,6 +257,23 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzV. M4A1 roof gun and M3 Grant crew (2026-12-23)
+
+Owner 2026-12-23: "whatever is realistic for those handlings"; "some of those roof guns are used for opened up visibility only too".
+Marks: [H] a source names it, [E] estimate.
+
+| unit | before | now | basis |
+|---|---|---|---|
+| m4a1 | roof gun without a seat, crew 4 | .50 cal M2HB, 100 AP in the gun, 100 ball and 200 AP beside it, crew 5 | 300 rounds carried, 80 % AP [H]; load as on the M4 Sherman |
+| m4a1_76w | roof gun without a seat | same gun and load, crew 5 (the card already had 5 men) | 600 rounds carried [H]; kept at 400 as on the M4A2 76W [E] |
+| m4a1_eng, m4a1_76w_eng | dead roof seat, crew 4 | look-out in the hatch, no gun, crew 5 | British Shermans mostly went without the .50 [E] |
+| grant_m3, grant_m3r | one man for the 37 mm and the cupola gun, crew 4 | commander fires the cupola .30, own gunner for the 37 mm and its coaxial gun, crew 5 | crew duties [H]; real crew 6 to 7, the game has 5 |
+
+- Prices are unchanged. The price tool gives the same result as before.
+- Seat height and place on the M4A1 76W are measured from the hatch opening of the model [E]. Those of the M4A1 come from the M4 Sherman.
+- Sources (secondary): afvdatabase.com/usa/m4sherman.html, afvdatabase.com/usa/m3lee.html, theshermantank.com, FM 17-76 (lonesentry.com),
+  tankarchives.com 2014/03 and 2023/05, canadiansoldiers.com.
 
 ## 0zzzzzzzzzU. Telescopes of guns: every gunned vehicle has its sight, view points that saw nothing (2026-12-23)
 

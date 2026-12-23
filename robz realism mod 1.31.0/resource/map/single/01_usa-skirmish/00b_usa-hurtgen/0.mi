@@ -959,9 +959,6 @@
 	{Entity "m4a1_76w" 0x9800
 		{Position 500.85 6865.57 -53.17}
 		{xform zl -123.1 y 1.46 zw 33.95}
-		{Placer
-			{State "gunner2" {Broken}}
-		}
 		{Impregnability harmless}
 		{Extender "enumerator"
 			{number 659}
@@ -973,7 +970,6 @@
 		{Position 591.62 6871.75 -53.98}
 		{xform zl -144.14 y 2.1 zw 54.45}
 		{Placer
-			{State "gunner2" {Broken}}
 			{State "seat1" {Broken}}
 			{State "seat2" {Broken}}
 		}
@@ -2680,9 +2676,6 @@
 		{TexMod "2"}
 		{Volume "ram"
 			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
-		}
-		{Placer
-			{State "gunner2" {Broken}}
 		}
 		{Extender "enumerator"
 			{number 888}
