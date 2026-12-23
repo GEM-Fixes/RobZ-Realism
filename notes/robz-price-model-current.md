@@ -215,13 +215,15 @@ sniper_flame_at_rifle 1.5). Comment line: ;{price {rule sequence} {members 44.25
 | 251       | 50                         | vehicle_supporter left out | 251, sdkfz_251                            |
 | 250       | 50                         | vehicle_supporter left out | sdkfz_250                                 |
 | truck     | 16                         | vehicle_supporter left out | truck, opel, blitz, gaz, zis, studebaker, |
-|           |                            |                            | bedford, gmc, isuzu, dodge                |
+|           |                            |                            | bedford, gmc, isuzu, dodge, botond, fiat  |
 | para drop | 20 % of the member sum [E] | -                          | airborne, para, spawner                   |
 
 Owner 2026-12-23: "Double the mp price formula addition for halfatracks that have 50 cals like the US mechanized
 infantry". The halftrack row is the American half-tracks, and each has a .50 cal: 58 -> 116. The Sd.Kfz. 250 and 251
 (MG34 / MG42) stay at 50. Cards: usa mech_armor_rifles 203 -> 261, eng mech_rifles 249 -> 307, rus shock_assault_mech
 202 -> 260. BALANCE.md 0zzzzzzzzzC.
+Later that day, owner: "Adjust mechanized ranger", "Adjust the axis minors": the model now covers usa storm_mech (322) and
+the axis_minor truck squads on the Botond (111) and the Fiat 35 (198). BALANCE.md 0zzzzzzzzzD.
 
 Plan step 6: the add-on price includes its driver, so a vehicle_supporter member of a transport card is not also
 summed (4 cards, all 251: ger sturmgrens_44_mech, ger pzgren_mech, ger_ss pzgren_mech, ger_ss lssah_mech).

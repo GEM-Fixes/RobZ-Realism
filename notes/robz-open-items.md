@@ -10823,11 +10823,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-847 TEST 2026-12-23 owner: "Lower tunnel digger to 150mp", "Adjust mechanized ranger", "Adjust the axis
+                  minors", "Adjust the ones with no rules" (BALANCE.md 0zzzzzzzzzD). 13 cards. Check [T]: 1944-45: Tunnel
+                  Digger 150 MP, Mechanized Rangers 322, Motorcycle Bersaglieri 162, Teishin Paratroopers 295.
             N-846 TEST 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more
                   than 10 rockets by 25 percent in mp, sp, and CP" (job mortarmlrs, BALANCE.md 0zzzzzzzzzC). Check [T]:
                   1944-45: the BM-13 shows 1063 MP and 31 CP, the Type 97 150 mm hero card 5 SP, Mechanized Armored
                   Rifles 261; an ammo truck next to a PM-38 gives 9 for a shell, was 6. Mechanized Rangers
-                  472 and Static Defence 11 SP (owner: "Raise both").
+                  472 (322 since N-847) and Static Defence 11 SP (owner: "Raise both").
             N-845 TEST 2026-12-22 owner: "Build both" (sparks for bullets out of penetration). Check [T], on the new AS64: a
                   rifle in direct control at 200 m at a tank, a house, sandbags and hay: sparks and dust show, and nobody
                   is wounded; at 100 m the hits look as before. On AS64 each unit has one event more ("bullet_spent", as64

@@ -14,6 +14,6 @@
 ; [new] card "paramarines_drop(usa)" cost 328 lvl 1 | soldiers usa_paramarine_sgt, usa_paramarine2, usa_paramarine, usa_paramarineb x3, usa_paramarine_grenadier, usa_paramarine3 x2, usa_paramarine3_asst x2 | vehicles airborne_spawner | tags infantry all inf_only 42 43 44 only-one | units/usa/squads_43-45.set:35
 ; carddesc v1 9da651f8 2026-12-10
 {"paramarines_drop(usa)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 6\n Weapons: M1941 Johnson Rifle x3, M1 Garand x3, M50 Reising x2\n AT: Boys .55 Mk.I, Dynamite x3, M9A1 Anti-tank grenade (HEAT) ~1"}
-; [new] card "storm_mech(usa)" cost 414 lvl 1 | soldiers usa_ranger_springfield x6, usa_ranger_barassist x2, usa_ranger_bar x2 | vehicles m3_usa | tags all inf_only 42 43 44 45 | units/usa/squads_43-45.set:49
+; [new] card "storm_mech(usa)" cost 322 lvl 1 | soldiers usa_ranger_springfield x6, usa_ranger_barassist x2, usa_ranger_bar x2 | vehicles m3_usa | tags all inf_only 42 43 44 45 | units/usa/squads_43-45.set:49
 ; carddesc v1 49ca7645 2026-12-10
 {"storm_mech(usa)" "Brings: M3A1, 10 men\n Armoured vehicle, light armour\n MGs: main .50 cal M2HB\n Does: tows guns, resupplies ammunition nearby\n Notes: open top\n Men 10 | Skill 6\n Weapons: M1 Carbine x6, M1 Garand x2, M1918 B.A.R. x2\n AT: Dynamite x4"}

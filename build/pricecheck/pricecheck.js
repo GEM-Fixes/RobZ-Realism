@@ -102,6 +102,7 @@ function runCalc() {
   const out = path.join(os.tmpdir(), 'pricecheck-' + process.pid + '.json');
   const args = [pc, 'calc', MOD, '--rules', TOOLS + '/pricecalc/rules/robz.rules.inc', '--json', '-o', out, '-q'];
   if (fs.existsSync(GAME)) args.splice(3, 0, '--game', GAME);
+  else console.error('WARNING: no game folder at ' + GAME + ': base-game items (the Japanese Type 3 AT grenade) count 0, so Japanese prices come out up to 2 MP low. Give --game <dir>; do not write these prices.');
   cp.execFileSync(process.execPath, args, { stdio: ['ignore', 'ignore', 'inherit'], maxBuffer: 1 << 26 });
   const j = JSON.parse(fs.readFileSync(out, 'utf8')); fs.unlinkSync(out);
   const { cardComment } = require(pc);

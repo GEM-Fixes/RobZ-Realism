@@ -10,7 +10,7 @@
 {"elites_101st_drop(usa)" "Paradropped 101st Airborne Squad"}
 ; [new] card "paramarines_drop(usa)" cost 328 lvl 1 | soldiers usa_paramarine_sgt, usa_paramarine2, usa_paramarine, usa_paramarineb x3, usa_paramarine_grenadier, usa_paramarine3 x2, usa_paramarine3_asst x2 | vehicles airborne_spawner | tags infantry all inf_only 42 43 44 only-one | units/usa/squads_43-45.set:35
 {"paramarines_drop(usa)" "Paradropped Paramarine Squad"}
-; [new] card "storm_mech(usa)" cost 414 lvl 1 | soldiers usa_ranger_springfield x6, usa_ranger_barassist x2, usa_ranger_bar x2 | vehicles m3_usa | tags all inf_only 42 43 44 45 | units/usa/squads_43-45.set:49
+; [new] card "storm_mech(usa)" cost 322 lvl 1 | soldiers usa_ranger_springfield x6, usa_ranger_barassist x2, usa_ranger_bar x2 | vehicles m3_usa | tags all inf_only 42 43 44 45 | units/usa/squads_43-45.set:49
 {"storm_mech(usa)" "Mechanized Rangers"}
 ; -- button v1, group b3 --
 ; [new] card "m3_seq(usa)" cost 175 lvl 1 | soldiers vehicle_supporter x2 | vehicles m3_usa_single | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:9 | copy of m3_usa_single (with crew)

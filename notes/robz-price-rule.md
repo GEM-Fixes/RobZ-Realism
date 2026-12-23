@@ -52,6 +52,11 @@ their live value is a shared level_N define, not one number per row (N-188).
 4. Write the old price as `; <date> was cost(N)` on the card line when a live price changes.
 
 Needs node and the ARSENAL tools (C:\dev\as64\src\tools, or --tools / env PRICECHECK_TOOLS).
+Always give the calculator the game folder (--game / env AS2_GAME). Without it the base-game Type 3 AT grenade counts 0
+and Japanese cards come out 1 or 2 MP low; that happened twice on 2026-12-11. pricecheck.js warns since 2026-12-23.
+{manual} needs an owner ruling. A card whose mark had none was skipped by the re-price of 2026-12-11 and drifted; the
+marks without a ruling were removed 2026-12-23 (BALANCE.md 0zzzzzzzzzD). Left: riflemans_t96_4 and riflemans_4 (100),
+tunnel_digger (150).
 
 ## Hand priced specialist cards
 

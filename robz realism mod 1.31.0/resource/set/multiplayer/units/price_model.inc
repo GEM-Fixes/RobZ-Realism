@@ -1138,7 +1138,7 @@
 		;   The Sd.Kfz. 250 and 251 rows below (MG34 / MG42) stay at 50. A half-track with no .50 cal needs a row of its own, not this one.
 		{addon "halftrack" {price 116} {crew "(^|_)vehicle_supporter$"} {match "halftrack" "^m3" "^m5" "m3a1" "m5a1" "m16"}}	; sheet "M5/3 Halftrack Cost" [I] vehicle name patterns
 		{addon "251" {price 50} {crew "(^|_)vehicle_supporter$"} {match "251" "sdkfz_?251" "sd_kfz_251"}}	; sheet "Sdfkz 251" [I] vehicle name patterns
-		{addon "truck" {price 16} {crew "(^|_)vehicle_supporter$"} {match "truck" "opel" "blitz" "gaz" "zis" "studebaker" "bedford" "gmc" "isuzu" "dodge"}}	; sheet "Truck" [I] vehicle name patterns
+		{addon "truck" {price 16} {crew "(^|_)vehicle_supporter$"} {match "truck" "opel" "blitz" "gaz" "zis" "studebaker" "bedford" "gmc" "isuzu" "dodge" "botond" "fiat"}}	; 2026-12-23 botond, fiat: owner "Adjust the axis minors" ; sheet "Truck" [I] vehicle name patterns
 		; 2026-12-05 job pricemodel, owner 2026-12-05 "Do the price model changes. Also give me a table of the current updated model." Plan step 6: drop surcharge = 20 % of the member sum [E] (was a flat price 50);
 		; vehicle add-ons include their driver: vehicle_supporter members of a card with a vehicle add-on are left out of the sum (was: both).
 		{addon "para" {price 0} {share 0.2} {match "airborne" "para" "spawner"}}	; sheet "Para" [I] vehicle name patterns; was {price 50}
@@ -1151,7 +1151,7 @@
 		{single "sniper_flame" {classes "snipers" "flame"} {mult 1.5}}
 		{single "elite" {classes "*"} {min_level 6} {mult 1.3}}	; [I] elite = breed skill level 6+
 		{single "regular" {classes "*"} {mult 1.15}}
-		{card_macros "^squad" "^unit_vehicles1_crews[0-9]+_sided$"}
+		{card_macros "^squad" "^unit_vehicles1_crews[0-9]+_sided(_2)?$"}	; (_2)? 2026-12-23: usa storm_mech, owner "Adjust mechanized ranger"
 		{sequence "hero_banzai" {cards "^banzai_([0-9]+_)?hero$"} {unpriced 1}}	; jap SP chain banzai_hero, banzai_2_hero .. banzai_31_hero (were hero_banzai_1..31)
 		{sequence "smoke_seq" {cards "^smoke_seq"} {unpriced 1}}	; eng SP chain smoke_seq1..6 (unit_tank_sequence)
 		{sequence "rus_smg" {sides "rus"} {cards "^smgs(v[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82 (average 0.88); [I] sheet smg squad 0.88

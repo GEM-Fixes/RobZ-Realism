@@ -1787,19 +1787,19 @@
   },
   "resource/set/multiplayer/units/jap/squads_42-43.set|elites_42_takasago(jap)": {
    "text": ";{price {rule squad} {members 250.05} {cost 250}}",
-   "live": 249
+   "live": 250
   },
   "resource/set/multiplayer/units/jap/squads_42-43.set|elites_42(jap)": {
    "text": ";{price {rule squad} {members 265.9} {cost 266}}",
-   "live": 265
+   "live": 266
   },
   "resource/set/multiplayer/units/jap/squads_42-43.set|elites_42_drop(jap)": {
    "text": ";{price {rule squad} {add \"para\"} {add_price 53.18} {members 265.9} {cost 319}}",
-   "live": 318
+   "live": 319
   },
   "resource/set/multiplayer/units/jap/squads_42-43.set|stormtroopers_42(jap)": {
    "text": ";{price {rule squad} {members 295.6} {cost 296}}",
-   "live": 295
+   "live": 296
   },
   "resource/set/multiplayer/units/jap/squads_42-43.set|ap_miners(jap)": {
    "text": ";{price {rule squad} {hand \"miners\"} {cost 100}}",
@@ -1846,8 +1846,8 @@
    "live": 18
   },
   "resource/set/multiplayer/units/jap/squads_42-43.set|at_rifles(jap)": {
-   "text": ";{price {rule squad} {members 42.2} {cost 42}}",
-   "live": 42
+   "text": ";{price {rule squad} {members 27.2} {single_buy \"at_team_jap\"} {mult 1.75} {cost 48}}",
+   "live": 48
   },
   "resource/set/multiplayer/units/jap/squads_42-43.set|mg3(jap)": {
    "text": ";{price {rule single} {members 30} {mult 1.15} {cost 35}}",
@@ -1955,19 +1955,19 @@
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|elites_takasago(jap)": {
    "text": ";{price {rule squad} {members 250.05} {cost 250}}",
-   "live": 249
+   "live": 250
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|elites(jap)": {
-   "text": ";{price {rule squad} {members 285.95} {cost 286}}",
-   "live": 285
+   "text": ";{price {rule squad} {members 294.65} {cost 295}}",
+   "live": 295
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|elites_drop(jap)": {
-   "text": ";{price {rule squad} {add \"para\"} {add_price 57.39} {members 286.95} {cost 344}}",
-   "live": 343
+   "text": ";{price {rule squad} {add \"para\"} {add_price 59.13} {members 295.65} {cost 355}}",
+   "live": 355
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|stormtroopers(jap)": {
-   "text": ";{price {rule squad} {members 267.7} {cost 268}}",
-   "live": 267
+   "text": ";{price {rule squad} {members 268.7} {cost 269}}",
+   "live": 269
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|ap_miners(jap)": {
    "text": ";{price {rule squad} {hand \"miners\"} {cost 100}}",
@@ -2034,8 +2034,8 @@
    "live": 18
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|at_rifles(jap)": {
-   "text": ";{price {rule squad} {members 42.2} {cost 42}}",
-   "live": 42
+   "text": ";{price {rule squad} {members 27.2} {single_buy \"at_team_jap\"} {mult 1.75} {cost 48}}",
+   "live": 48
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|bazookers(jap)": {
    "text": ";{price {rule squad} {members 50.1} {cost 50}}",
@@ -2066,8 +2066,8 @@
    "live": 67
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|stormtrooper6(jap)": {
-   "text": ";{price {rule squad} {members 81.55} {cost 82}}",
-   "live": 81
+   "text": ";{price {rule squad} {members 84.55} {cost 85}}",
+   "live": 85
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|flamers(jap)": {
    "text": ";{price {rule squad} {members 48.15} {cost 48}}",
@@ -3072,6 +3072,22 @@
   "resource/set/multiplayer/units/usa/vehicles_43-45.set|veteran_m4a3e2_76_w_jumbo_hero(usa)": {
    "text": ";{price {rule hero_squad} {paid \"sp\"} {cost 10} {members 90.1} {note \"item in no price group: ammo garand_clip ap (usa_elite_101st_para3_asst), ammo bar_mag ap (usa_elite_101st_para3_asst); vehicle not in the sum: m4a3e2_jumbo_76_vet, np_willys50 x2, np_willysat; member count 0: vehicle_supporter\"}}",
    "live": 10
+  },
+  "resource/set/multiplayer/units/jap/squads_44-45.set|tunnel_digger(jap)": {
+   "text": ";{price {rule single} {members 14} {mult 1.15} {cost 150} {manual} {calc 16}}",
+   "live": 150
+  },
+  "resource/set/multiplayer/units/usa/squads_43-45.set|storm_mech(usa)": {
+   "text": ";{price {rule squad} {add \"halftrack\"} {add_price 116} {members 205.78} {cost 322}}",
+   "live": 322
+  },
+  "resource/set/multiplayer/units/axis_minor/squads.set|Motorized_Hungarian_Rifles(axis_minor)": {
+   "text": ";{price {rule squad} {add \"truck\"} {add_price 16} {members 94.65} {cost 111}}",
+   "live": 111
+  },
+  "resource/set/multiplayer/units/axis_minor/squads.set|Bersaglieri_Mot(axis_minor)": {
+   "text": ";{price {rule squad} {add \"truck\"} {add_price 16} {members 181.8} {cost 198}}",
+   "live": 198
   }
  }
 }

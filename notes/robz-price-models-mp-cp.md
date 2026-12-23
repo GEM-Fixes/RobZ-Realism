@@ -245,7 +245,7 @@ Add-on MP for a squad that comes with a vehicle (the price includes the driver):
 |-----------|-------------------:|-------------------------------------------------------------|
 | halftrack | 116 (2026-12-23, was 58) | halftrack ^m3 ^m5 m3a1 m5a1 m16                       |
 | 251       |                 50 | 251 sdkfz_?251 sd_kfz_251                                   |
-| truck     |                 16 | truck opel blitz gaz zis studebaker bedford gmc isuzu dodge |
+| truck     |                 16 | truck opel blitz gaz zis studebaker bedford gmc isuzu dodge botond fiat |
 | para      | 20 % of member sum | airborne para spawner                                       |
 | 250       |                 50 | sdkfz_?250 sd_kfz_250                                       |
 

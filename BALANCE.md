@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzD. Cards off the price formula put on it; Tunnel Digger 150 (2026-12-23)
 0zzzzzzzzzC. Mortars of 107 to 150 mm and rocket launchers over 10 rockets +25 %, their ammo +50 %; .50 cal half-tracks (2026-12-23)
 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like (2026-12-22)
 0zzzzzzzzzA. Infantry on foot without a cooldown; half-track squads at their half-track's times (2026-12-22)
@@ -240,6 +241,35 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzzzD. Cards off the price formula put on it; Tunnel Digger 150
+
+Owner 2026-12-23, on the list of every card that is off the formula: "Lower tunnel digger to 150mp", "Adjust mechanized
+ranger", "Adjust the axis minors", "Adjust the ones with no rules"
+N-847. MP only: no CP, SP or kill score changes. Not run in the game [T].
+
+| card | army | lists | old | new | why |
+|---|---|---|---|---|---|
+| tunnel_digger | jap | 44-45, 45 | 300 | 150 | owner price; the formula gives 16 |
+| storm_mech, Mechanized Rangers | usa | 43, 44-45, 45 | 472 | 322 | men 205.78 + half-track 116 |
+| bersaglieri_motorcycle | axis_minor | 44-45, 45 | 215 | 162 | the men alone; the formula has no price for the 7 motorcycles |
+| Bersaglieri_Mot | axis_minor | 44-45, 45 | 174 | 198 | men 181.8 + truck 16 |
+| Motorized_Hungarian_Rifles | axis_minor | 44-45, 45 | 109 | 111 | men 94.65 + truck 16 |
+| elites_drop | jap | 44-45, 45 | 324 | 355 | men 295.65 + 20 % para |
+| elites | jap | 44-45, 45 | 269 | 295 | men 294.65 |
+| stormtrooper6 | jap | 44-45, 45 | 82 | 85 | men 84.55 |
+| stormtroopers | jap | 44-45, 45 | 268 | 269 | men 268.7 |
+| elites_ig_42, elites_ig | jap | 42, 43; 44-45, 45 | 244 | 246 | men 245.65 |
+| at_rifles | jap | 42, 43; 44-45, 45 | 47 | 48 | men 27.2 x 1.75 |
+
+Why they were off: the four Teishin and SNLF cards carried a {manual} mark without a ruling, so the re-price of
+2026-12-11 skipped them; the mark is gone, also on five cards that already had the formula price (elites_42_takasago,
+elites_42, elites_42_drop, stormtroopers_42, elites_takasago). elites_ig and at_rifles lost the Type 3 AT grenade (0.05 MP
+each) in a run without the game folder; pricecheck.js now warns about that. The model now names the card macro of
+storm_mech and the trucks Botond and Fiat 35.
+Still off the formula, both by owner ruling: riflemans_t96_4 and riflemans_4 (100, formula 167) and tunnel_digger.
+Not changed: the soldier rows of the Japanese grenade carriers stay 0.05 MP kill score and 0.01 CP per grenade low, because
+the CP of cards outside the list would move with them.
+
 ## 0zzzzzzzzzC. Mortars of 107 to 150 mm and rocket launchers over 10 rockets +25 %, their ammo +50 %; .50 cal half-tracks
 
 Owner 2026-12-23: "In robz. Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10
@@ -316,7 +346,7 @@ stay at 50.
 | rus_guard mechanized_guards_squads_hero (2 x M5) | 375.5 + 232 | 5 SP, not from the formula: kept |
 
 Two cards the rule did not settle, owner 2026-12-23: "Raise both". Mechanized Rangers (usa storm_mech) ride in an M3 too,
-but their price is set by hand, not by the formula: 414 -> 472, the 58 MP that the addition rose. Static Defence
+but their price is set by hand, not by the formula: 414 -> 472, the 58 MP that the addition rose (322 since, 0zzzzzzzzzD). Static Defence
 (axis_minor) has one 120 mm mortar among five guns: 10 -> 11 SP, only the mortar's share (650 of 1510 MP) x 1.25; its CP
 goes 39 -> 42 with the mortar.
 
@@ -1598,7 +1628,7 @@ entry "Japanese Sniper Team and Tunnel Digger cards" (2026-12-11). Not run in th
 - Sniper Team: charge 240, fore -0.5 (unlock 360 s as veteran_sniper_hero(rus) and
   guards_elite_sniper_team_hero(rus_guard)), limit tag sniper_h_g, group h_sniper. Formula members 160 MP; the
   model has no SP rate, 3 SP is the owner price. Plain Type 99 breed: Japan has no veteran sniper breed [I].
-- Tunnel Digger: owner price 300 ({manual}); the formula gives 16 MP. Charge 0, fore 0, tag engineers.
+- Tunnel Digger: owner price 300, 150 since 2026-12-23 ({manual}); the formula gives 16 MP. Charge 0, fore 0, tag engineers.
 - Staghound in 1943 and 1944-45: one tank for 300 instead of 250 (or two for 365). Bots buy staghound.
 - Not changed: mk2daimler_lj (Littlejohn) stays 250, although its rule was "match its price to staghound 1"
   (owner call, N-697).

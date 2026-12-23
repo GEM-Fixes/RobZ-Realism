@@ -32,14 +32,14 @@
 ; carddesc v1 ad577bd8 2026-12-10
 {"m7518_seqx2" "Brings: Semovente M40 Da 75/18\n Self-propelled gun, medium armour | Crew 3\n Gun: 7.5cm Ansaldo L/18 | range 190 m | pen 70 mm at 190 m (HEAT)\n Rounds: AP 13, HEAT 5, HE 25\n MGs: main Breda modello 38\n Notes: no turret"}
 ; -- button squad1, group squad_7 --
-; [new] card "Motorized_Hungarian_Rifles(axis_minor)" cost 109 lvl 1 | soldiers axm_hun_squadleader_smg, axm_hun_rifle x3, axm_hun_smg_danuvia x3, axm_hun_smg_ppsh, axm_hun_rifle3 x2 | vehicles botond | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:16
+; [new] card "Motorized_Hungarian_Rifles(axis_minor)" cost 111 lvl 1 | soldiers axm_hun_squadleader_smg, axm_hun_rifle x3, axm_hun_smg_danuvia x3, axm_hun_smg_ppsh, axm_hun_rifle3 x2 | vehicles botond | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:16
 ; carddesc v1 64978380 2026-12-10
 {"motorized_hungarian_rifles(axis_minor)" "Brings: 38/42M Botond B, 10 men\n Truck, unarmoured | Riders 8\n Does: tows guns\n Men 10 | Skill 2 (leader 3)\n Weapons: FEG 35M x3, Danuvia 39M x3, FEG 43M x2"}
 ; -- button squad1, group squad_mot --
-; [new] card "bersaglieri_motorcycle(axis_minor)" cost 215 lvl 1 | soldiers axm_ita_bersaglieri_rifle x3, axm_ita_bersaglieri_smg x4, axm_ita_bersaglieri_mgun_assist x3, axm_ita_bersaglieri_mgun | vehicles guzzi-sa500 x7 | tags all hero 44 45 | units/axis_minor/squads.set:29
+; [new] card "bersaglieri_motorcycle(axis_minor)" cost 162 lvl 1 | soldiers axm_ita_bersaglieri_rifle x3, axm_ita_bersaglieri_smg x4, axm_ita_bersaglieri_mgun_assist x3, axm_ita_bersaglieri_mgun | vehicles guzzi-sa500 x7 | tags all hero 44 45 | units/axis_minor/squads.set:29
 ; carddesc v1 c2e5e3b6 2026-12-10
 {"bersaglieri_motorcycle(axis_minor)" "Brings: 7 x Guzzi 500, 11 men\n Each: motorcycle, unarmoured | Riders 1\n Men 11 | Skill 5 (3 men 3)\n Weapons: Carcano Modello 1891 x6, Beretta Model 38 x4, Breda modello 30\n AT: Breda Mod.42 anticarro x4"}
 ; -- button squad1, group squad_11 --
-; [new] card "Bersaglieri_Mot(axis_minor)" cost 174 lvl 1 | soldiers axm_ita_vehicle_supporter x2, axm_ita_bersaglieri_rifle x3, axm_ita_bersaglieri_mgun_assist, axm_ita_bersaglieri_smg x4, axm_bersaglieri_mgun x2 | vehicles fiat35 | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:31
+; [new] card "Bersaglieri_Mot(axis_minor)" cost 198 lvl 1 | soldiers axm_ita_vehicle_supporter x2, axm_ita_bersaglieri_rifle x3, axm_ita_bersaglieri_mgun_assist, axm_ita_bersaglieri_smg x4, axm_bersaglieri_mgun x2 | vehicles fiat35 | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:31
 ; carddesc v1 6410c2ab 2026-12-10
 {"bersaglieri_mot(axis_minor)" "Brings: Fiat Dovunque M35, 10 men\n Truck, unarmoured | Crew 2 | Riders 9\n Does: tows guns\n Men 10 | Skill 5 (1 man 3)\n Weapons: Carcano Modello 1891 x4, Beretta Model 38 x4, Breda modello 30 x2\n AT: Breda Mod.42 anticarro x4"}

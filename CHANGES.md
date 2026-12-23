@@ -11,6 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Squads that were off the price formula are on it; Tunnel Digger 150 MP (2026-12-23, not run in the game)
+
+Owner 2026-12-23: "Lower tunnel digger to 150mp", "Adjust mechanized ranger", "Adjust the axis minors", "Adjust the ones
+with no rules". BALANCE.md 0zzzzzzzzzD, N-847.
+- Tunnel Digger 300 -> 150. Mechanized Rangers 472 -> 322.
+- Axis Minors: Motorcycle Bersaglieri 215 -> 162, Motorized Bersaglieri 174 -> 198, Motorized Hungarian Rifles 109 -> 111.
+- Japan: Paradropped Teishin 324 -> 355, Teishin Paratroopers 269 -> 295, SNLF Type 99 MG Team 82 -> 85, SNLF Paratroopers
+  268 -> 269, Imperial Guard 244 -> 246, Type 97 Auto-Cannon Team 47 -> 48.
+
 ## Heavy mortars, big rocket launchers and .50 cal half-tracks cost more (2026-12-23, not run in the game)
 
 Owner 2026-12-23: "In robz. Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10
