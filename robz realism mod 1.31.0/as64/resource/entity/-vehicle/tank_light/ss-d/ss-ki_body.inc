@@ -210,3 +210,8 @@
 ; 2026-12-11 owner: "6 add them": Type 97 (hull, right) mgun1 barrel volume (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
 {volume "mgun1" {thickness 6}}
 {Extension "ss-d.mdl"}
+; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": view along the side
+; machine gun. No seat names it, so it is on whenever a man is aboard. Was: nobody looked to that side
+{sensor
+	{visor "side" {bone "foresight4"} {vision "tank_back"}}
+}

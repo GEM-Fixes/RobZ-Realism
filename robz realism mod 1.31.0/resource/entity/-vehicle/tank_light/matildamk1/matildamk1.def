@@ -157,4 +157,7 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	{tag "sgf_70 sgr_60 sgs_60 sgtf_60 sgts_60 sgtr_60"}	; SAFETYGEN: hidden wear pool rungs, front 70 mm, rear 60 mm, side 60 mm, turret front 60 mm, side 60 mm, rear 60 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; low power tank telescope, as on the other early British tanks. Was tank_main-l.
+	("eng_1-9x_sight")
 }

@@ -116,4 +116,8 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(bodyback) x(-20.3) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
 	("robz_repair_spot" part(cabin) x(9.3) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the driver seat, was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. 
+	{sensor
+		{visor "main" {bone "visor1"}}
+	}
 }

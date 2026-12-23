@@ -111,7 +111,7 @@
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
 	{volume "gun" {thickness 34}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 34 = 76mm_m1a2 mean wall 48.0 (hv scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
-	("us_5x_sight")
+	;("us_5x_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 	("shield" args 10)
 
@@ -264,4 +264,7 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; M70H / M76C, 3 x (was 5 x). Was tank_main_us_5x.
+	("us_3x_sight")
 }

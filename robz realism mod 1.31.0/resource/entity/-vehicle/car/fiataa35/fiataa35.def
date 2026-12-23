@@ -135,4 +135,13 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(bodyback) x(-22.5) y(0.8) z(10) l(11) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the views driver and loader named do not exist; the two men on the gun look from the gun, not from the cab
+	{sensor
+		{visor "gunner" {bone "visor3"} {vision "vehicle_main"}}
+	}
+	{placer
+		{place "driver" {visor "main"}}
+		{place "gunner" {visor "gunner"}}
+		{place "charger" {visor "gunner"}}
+	}
 }

@@ -131,7 +131,7 @@
 	{volume "plate_mantlet" {tags "body" "mantlet_plate"} {component "body"} {thickness 0.1} {able {blast 0}}}
 	; 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new plate_ring (gap filler round plate_mantlet on gun_rot1), the body2 front figure 75 on every face (no 0.1 face), component body. Was: no volume
 	{volume "plate_ring" {tags "body"} {component "body"} {thickness 75}}
-	("rus_4x_sight")
+	;("rus_4x_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 	("crew_4_human_extended")
 	{boarder
@@ -240,4 +240,7 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
 	("robz_repair_spot" part(turret) x(22.6) y(5.2) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot2, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TSh-19, 4 x 16 deg, the call was there, a later line replaced it. Was tank_main-h.
+	("rus_4x_sight")
 }

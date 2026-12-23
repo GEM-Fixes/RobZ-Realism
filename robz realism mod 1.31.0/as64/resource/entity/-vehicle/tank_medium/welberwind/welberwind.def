@@ -114,7 +114,7 @@
 	(include "/properties/robz/crew.inc")
 
 	{placer
-		{place "driver" {visor "driver"}}
+		{place "driver" {group "crew"} {visor "driver"}}	; 2026-12-23 group crew added: another man takes the seat when the driver dies (he also fires the hull gun). Was: no group, the seat stayed empty
 		{place "commander" {visor "main"}}
 		{place "gunner" {visor "main"}}
 		{place "charger" {visor "main"}}

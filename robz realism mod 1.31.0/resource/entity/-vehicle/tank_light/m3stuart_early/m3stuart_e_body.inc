@@ -111,8 +111,8 @@
 		{type "mgun_hull"}
 		{weapon "browning_m19" filled}
 		{foresight "foresight4"}
-		{gunner "gunner3"}
-		{charger "gunner3"}
+		{gunner "charger"}	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": was gunner3, a seat this tank does not have, so the bow gun never fired. The fourth man is the bow gunner of the real tank
+		{charger "charger"}	; as above, was gunner3
 		("abm_mgun")
 	}
 	{place "mgun2"
@@ -161,4 +161,11 @@
 {bone "gun_rot"
 	{speed 0.001}
 }
-
+; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": the bow gunner looks
+; along his gun in the hull (was the turret sight). The commander loads the 37 mm
+{sensor
+	{visor "bow" {bone "foresight4"} {vision "tank_driver"}}
+}
+{placer
+	{place "charger" {visor "bow"}}
+}

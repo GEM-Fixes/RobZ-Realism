@@ -193,5 +193,8 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TZF 5d, 2.4 x 25 deg. Was tank_main-m.
+	("ger_2-5x_sight")
 }
 

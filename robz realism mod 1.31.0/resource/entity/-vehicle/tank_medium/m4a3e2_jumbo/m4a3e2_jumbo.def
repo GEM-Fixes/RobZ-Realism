@@ -110,7 +110,7 @@
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	("shield" args 10)
-	("us_3x_sight")
+	;("us_3x_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 	("shield" args 8)
 	{extender "shield"
@@ -243,5 +243,8 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; M71G, 5 x 13 deg (was 3 x). Was tank_main_us_3x.
+	("us_5x_sight")
 }
 

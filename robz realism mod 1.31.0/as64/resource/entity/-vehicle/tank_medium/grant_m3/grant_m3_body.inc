@@ -115,16 +115,19 @@
 ("crew_human" place(commander)	door1(emit1) door2(emit2) visor(main-l))
 
 {sensor
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well": the 75 mm (main) and the 37 mm (main-l) both have
+	; the 3 x telescope now. Was tank_main-m and tank_main-l, which replaced the us_3x_sight called above. Driver and 75 mm points were swapped:
+	; visor1 sits on the 75 mm, visor2 on the hull
 	{visor "driver"
 		{vision "tank_driver"}
-		{bone "visor1"}
-	}
-	{visor "main"
-		{vision "tank_main-m"}
 		{bone "visor2"}
 	}
+	{visor "main"
+		{vision "tank_main_us_3x"}
+		{bone "visor1"}
+	}
 	{visor "main-l"
-		{vision "tank_main-l"}
+		{vision "tank_main_us_3x"}
 		{bone "visor3"}
 	}
 	{visor "mgun"

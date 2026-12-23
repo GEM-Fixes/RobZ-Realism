@@ -112,7 +112,7 @@
 		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("loco_verybig")
 	}
-	("eng_3x_sight_no_visor1")
+	;("eng_3x_sight_no_visor1")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 	{extender "inventory"
 		{box
 			{item "bullet94 eng ap" 3}	; 2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"): was "bullet94 eng apcbc" 5, split half and half (no document), odd round to the shot
@@ -150,4 +150,7 @@
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 94 mm)
 	{tag "robz_nxt_27 robz_nxr_15"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 3.87 kg (count 56.12, other 0), explodes over 2 kg = count 29.03 (bucket 27), 14.52 counts per kg (bucket 15); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(-1.395) y(-0.177) z(-8.189) l(20) w(20) h(2))	; 2026-12-22 repair spot of part turret: the volume turret has under 3 free places
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; the call was there, a later line replaced it. Was cannon_main.
+	("eng_3x_sight_no_visor1")
 }

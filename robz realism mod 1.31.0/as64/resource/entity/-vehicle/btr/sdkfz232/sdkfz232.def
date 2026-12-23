@@ -138,4 +138,7 @@
 	{tag "fuel_petrol"}
 	{tag "sgf_8 sgr_8 sgs_16 sgtf_16 sgts_8 sgtr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm, side 16 mm, turret front 16 mm, side 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	("robz_repair_spot" part(mantlet) x(14.5) y(0.1) z(10) l(8) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TZF 6, 2.4 x 22 deg. Was tank_main-l.
+	("ger_2-5x_sight")
 }

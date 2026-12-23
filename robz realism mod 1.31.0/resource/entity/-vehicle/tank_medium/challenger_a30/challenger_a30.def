@@ -137,4 +137,8 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(mantlet) x(19.5) y(-0.3) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Fix them": view points the model lacks. second loader: the view he named does not exist
+	{placer
+		{place "gunner2" {visor "main"}}
+	}
 }

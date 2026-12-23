@@ -180,4 +180,20 @@
 	("robz_repair_spot" part(turret) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
 	("robz_repair_spot" part(gun) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
 	("robz_repair_spot" part(mantlet) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. from the front gun sight
+	{sensor
+		{visor "main" {bone "visor"}}
+	}
+	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": the two flame gunners
+	; and the rear machine gunner look along their own weapon with their own eyes. Was: no view, they saw nothing to the side
+	{sensor
+		{visor "gunner1" {bone "foresight9"}}
+		{visor "gunner2" {bone "foresight10"}}
+		{visor "gunner3" {bone "foresight6"}}
+	}
+	{placer
+		{place "gunner1" {useVision} {visor "gunner1"}}
+		{place "gunner2" {useVision} {visor "gunner2"}}
+		{place "gunner3" {useVision} {visor "gunner3"}}
+	}
 }

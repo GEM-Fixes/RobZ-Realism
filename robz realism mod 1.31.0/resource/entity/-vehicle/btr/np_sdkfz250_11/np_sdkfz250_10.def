@@ -225,4 +225,22 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(-0.7) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret35), was none
 	("robz_repair_spot" part(mantlet) x(-0.7) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret35), was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the 3.7 cm gunner looks along his gun (was the rear MG view), the rear MG man from his MG
+	{sensor
+		{visor "main" {bone "visor"}}
+	}
+	{placer
+		{place "gunner" {useVision 0} {visor "main"}}
+		{place "gunner1" {useVision} {visor "gunner1"}}
+	}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; ZF 1 x 11 deg of the 3.7 cm Pak 36. Was vehicle_main.
+	("ger_1x11_sight_visor1")
+	{sensor
+		{visor "main" {bone "visor"}}
+		{visor "lookout" {bone "visor"} {vision "vehicle_main"}}	; the wide view stays for the rest of the crew
+	}
+	{placer
+		{place "commander" {visor "lookout"}}
+	}
 }

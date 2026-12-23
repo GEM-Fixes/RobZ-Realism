@@ -179,4 +179,10 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(-14.4) y(1) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
 	("robz_repair_spot" part(mantlet) x(-14.4) y(1) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well": the driver looked
+	; from the gun and the gunner from the hull, swapped back. Was main visor1, driver visor2
+	{sensor
+		{visor "main" {bone "visor2"}}
+		{visor "driver" {bone "visor1"}}
+	}
 }

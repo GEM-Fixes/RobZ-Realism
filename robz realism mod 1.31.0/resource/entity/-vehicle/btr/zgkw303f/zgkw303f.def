@@ -138,5 +138,9 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(bodyback) x(-41) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the load bed, was none
 	("robz_repair_spot" part(cabin) x(-2.8) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the cab doors, was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the view the driver named does not exist
+	{placer
+		{place "driver" {visor "main"}}
+	}
 }
 

@@ -193,4 +193,7 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(mantlet) x(18.6) y(-3.9) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TZF 4, 2.5 x 25 deg. Was tank_main-l.
+	("ger_2-5x_sight")
 }

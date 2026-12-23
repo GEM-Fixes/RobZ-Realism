@@ -9,4 +9,11 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(-10.2) y(0.3) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
 	("robz_repair_spot" part(mantlet) x(-10.2) y(0.3) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; ZF 3 x 8 deg of the 7.5 cm Pak 40 (was 5 x 8). Was tank_main_ger_5x8.
+	("ger_3x8_sight_visor1")
+	{sensor
+		{visor "main" {bone "visor2"}}
+		{visor "driver" {bone "visor1"}}	; the driver looks from the hull, was visor2
+	}
 }

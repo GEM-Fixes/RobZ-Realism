@@ -153,5 +153,8 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	{tag "sgf_150 sgr_50 sgs_100 sgtf_150 sgts_100 sgtr_100"}	; SAFETYGEN: hidden wear pool rungs, front 150 mm, rear 50 mm, side 100 mm, turret front 150 mm, side 100 mm, rear 100 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; 17 pounder sight, as on the Firefly and Challenger. Was tank_main-h.
+	("eng_6x_sight")
 }
 

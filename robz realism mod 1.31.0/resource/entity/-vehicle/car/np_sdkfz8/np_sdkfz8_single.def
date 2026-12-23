@@ -10,4 +10,9 @@
 	("robz_repair_spot" part(turret) x(-21.1) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at the gun mount, was none (owner: "Make sure all repair spots are easily reachable")
 	("robz_repair_spot" part(gun) x(-21.1) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at the gun mount, was none (owner: "Make sure all repair spots are easily reachable")
 	("robz_repair_spot" part(mantlet) x(-21.1) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at the gun mount, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Fix them": view points the model lacks. windscreen
+	{sensor
+		{visor "main" {bone "visor"}}
+		{visor "driver" {bone "visor"}}
+	}
 }

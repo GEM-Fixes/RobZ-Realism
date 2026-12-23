@@ -306,4 +306,11 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the roof MG man looks from the MG mount
+	{sensor
+		{visor "top" {bone "mgun_rot"}}
+	}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; Type 1 telescope, 4 x 14 deg, nearest sight. Was tank_main-l.
+	("rus_4x_sight")
 }

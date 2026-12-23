@@ -145,4 +145,11 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
 	("robz_repair_spot" part(mantlet) x(13) y(8.5) z(10) l(8) w(28) h(2))	; 2026-12-22 repair spot at bone Gun_rot1, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; Italian gun telescope, figures not found, low power and wide, nearest sight by width. Was tank_main-m.
+	("ger_2-5x_sight")
+	; the 37 mm gun is in the hull, so its sight turns with the gun and no longer with the machine-gun turret (was visor1)
+	{sensor
+		{visor "main" {bone "foresight1"}}
+	}
 }

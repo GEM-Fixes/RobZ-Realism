@@ -222,4 +222,17 @@
 	{tag "fuel_diesel"}
 	("robz_repair_spot" part(turret) x(23.6) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
 	("robz_repair_spot_on" part(mantlet) n(1) bone(turret) x(15) y(0.1) z(-28.8) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the commander looks through the sight; the gunner has his own view there
+	{sensor
+		{visor "main" {bone "visor"}}
+	}
+	{placer
+		{place "commander" {visor "main"}}
+	}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; Sfl.ZF 5 x 8 deg of the 7.5 cm K 51. Was tank_main_ger_5x8.
+	{placer
+		{place "gunner" {useVision 0} {visor "main"}}	; the gunner looks through the sight, was gunner with his own eyes
+		{place "commander" {useVision} {visor "gunner"}}	; takes the open view in turn
+	}
 }

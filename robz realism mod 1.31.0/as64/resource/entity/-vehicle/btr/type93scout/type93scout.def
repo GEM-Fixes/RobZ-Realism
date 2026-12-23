@@ -93,12 +93,7 @@
 		;{tags "turret"}
 		;{thickness 20}
 	;}
-	{sensor
-		{visor "top"
-			{vision "vehicle_top_mgun"}
-			{bone "mgun_rot"}
-		}
-	}
+	; 2026-12-23 owner: "Fix them": view point "top" on mgun_rot taken out: the model has no such bone and no seat used it
 
 
 	("armor_medium" args 1)
@@ -144,16 +139,16 @@
 		{place "mgun2"
 			{type "mgun_left"}
 			{weapon "type99_mg" filled}
-			{gunner "commander"}
-			{charger "commander"}
+			{gunner "gunner2"}	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": own man at each side gun, was commander (he looks ahead)
+			{charger "gunner2"}	; as above, was commander
 			{foresight "foresight5"}
 			("abm_mgun")
 		}
 		{place "mgun3"
 			{type "mgun_right"}
 			{weapon "type99_mg" filled}
-			{gunner "commander"}
-			{charger "commander"}
+			{gunner "gunner3"}	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": own man at each side gun, was commander (he looks ahead)
+			{charger "gunner3"}	; as above, was commander
 			{foresight "foresight6"}
 			("abm_mgun")
 		}
@@ -207,4 +202,14 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(mantlet) x(-12.3) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": the men at the two side
+	; guns look along their gun with their own eyes. Was: both looked ahead through the turret view
+	{sensor
+		{visor "gunner2" {bone "foresight5"}}
+		{visor "gunner3" {bone "foresight6"}}
+	}
+	{placer
+		{place "gunner2" {useVision} {visor "gunner2"}}
+		{place "gunner3" {useVision} {visor "gunner3"}}
+	}
 }

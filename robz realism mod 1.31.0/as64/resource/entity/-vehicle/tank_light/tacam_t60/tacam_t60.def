@@ -119,4 +119,12 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(-0.4) y(-0.4) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
 	("robz_repair_spot" part(mantlet) x(-0.4) y(-0.4) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; sight of the 76 mm gun, power not known, as on the ZiS-3 and SU-76. Was tank_main-l.
+	("rus_2-5x_sight")
+	; the driver looked from beside the gun and the gunner from the driver slit: swapped, the sight turns with the gun. Was main visor1, driver visor2
+	{sensor
+		{visor "main" {bone "foresight1"}}
+		{visor "driver" {bone "visor1"}}
+	}
 }

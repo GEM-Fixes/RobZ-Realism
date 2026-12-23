@@ -143,7 +143,7 @@
 			{item "repair_kit" 1}
 		}
 	}
-	("ger_5x8_sight")
+	;("ger_5x8_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 	{Weaponry
 		{place "gun"
 			{weapon "75mm_pak40" filling "ammo bullet75 gerp apcbc" 1}
@@ -204,4 +204,11 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
 	("robz_repair_spot" part(mantlet) x(12.2) y(-0.7) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; ZF 3 x 8 deg of the 7.5 cm Pak 40 (was 5 x 8). Was tank_main_ger_5x8.
+	("ger_3x8_sight_visor1")
+	{placer
+		{place "gunner" {useVision 0} {visor "main"}}	; the gunner looks through the sight, was gunner with his own eyes
+		{place "commander" {useVision} {visor "gunner"}}	; takes the open view in turn
+	}
 }

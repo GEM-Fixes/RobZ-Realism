@@ -94,7 +94,7 @@
 	; 2026-12-11 owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": casemate re-check (BUILD.md ADDED (5)) on the mod files as written, traverse min / 0 / max x elevation min / 0 / max, poses rest, gun_rot1 -10, gun_rot1 20, gun_rot1 -10 / turret -11, gun_rot1 -10 / turret 11, gun_rot1 0 / turret -11, gun_rot1 0 / turret 11, gun_rot1 20 / turret -11, gun_rot1 20 / turret 11: 0 of 3673800 rays reach the plate first (2600 directions, plate interior targets; E:/arsenal-tmp/wave28/MANTL/build-F/scr/livecheck.js). Was: checked at the traverse corners only
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Spaced plates are their own thing"): Schuerzen, own shield* volumes, 5 [G] jagdpanther.ext:7,14-23; was 10
 	("shield" args 5)
-	("ger_5x8_sight")
+	;("ger_5x8_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 	{extender "shield"
 		{on}
@@ -220,4 +220,10 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(29.9) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot1, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; Sfl.ZF 5 x 8 deg gun sight, the call was there, a later line replaced it. Was tank_main-h.
+	("ger_5x8_sight")
+	{sensor
+		{visor "main" {bone "gun"}}
+	}
 }

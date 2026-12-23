@@ -222,5 +222,12 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the view the commander named does not exist
+	{placer
+		{place "commander" {visor "main"}}
+	}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; No. 30, 1.9 x. Was tank_main-l.
+	("eng_1-9x_sight")
 }
 

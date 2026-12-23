@@ -224,4 +224,7 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
 	{tag "ff_diesel"}	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): the older diesel tag (safety_fire.inc engine fire roll) completed to match fuel_diesel. Was: no ff_diesel (safety_fire took petrol)
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TZF 5f of the 7.5 cm KwK 40, 2.4 x 25 deg. Was tank_main-m.
+	("ger_2-5x_sight")
 }

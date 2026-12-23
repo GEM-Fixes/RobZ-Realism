@@ -53,4 +53,11 @@
 	{mass 10000}
 	{Extension "pz_turret.mdl"}
 	{tag "robz_nxt_68 robz_nxr_33"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.48 kg (count 143.7, other 0), explodes over 2 kg = count 64.12 (bucket 68), 32.06 counts per kg (bucket 33); was the gate never burns out. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TZF 5d, 2.4 x 25 deg, Panzer III turret. Was cannon_main.
+	("ger_2-5x_sight_no_visor1")
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the gun crew looks from the gun sight place
+	{sensor
+		{visor "commander" {bone "visor"}}
+	}
 }

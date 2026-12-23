@@ -26,6 +26,15 @@
 				{parameters "ID=body;"}
 				{Position -1.3827 0 1}
 				{VolumeView "Body.ply"}
+				; 2026-12-23 owner: "Fix them": view point, was missing
+				{bone "visor2"
+					{Matrix34
+						1	0	0
+						0	1	0
+						0	0	1
+						34.3827	10.9	8.6426
+					}
+				}
 				{bone "hatch"
 					{Matrix34
 						-1.0000 0.0000 0.0000

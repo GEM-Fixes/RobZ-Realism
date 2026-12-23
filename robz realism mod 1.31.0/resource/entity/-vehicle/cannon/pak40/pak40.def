@@ -49,7 +49,7 @@
 			{forward {end "pose_seat_cannon_right" 10}}
 		}
 	}
-	("ger_5x8_sight_no_visor1")
+	;("ger_5x8_sight_no_visor1")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 	{extender "inventory"
 		{box
 			{item "bullet75 gerp apcbc" 5}
@@ -108,4 +108,7 @@
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 75 mm)
 	{tag "robz_nxt_22 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 7.65 kg (count 76.3, other 0), explodes over 2 kg = count 19.93 (bucket 22), 9.97 counts per kg (bucket 10); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	("robz_repair_spot_on" part(body) n(1) bone(body) x(28) y(0.4) z(-2.485) l(28) w(8) h(2))	; 2026-12-22 repair spot of part body: the volume body is blocked by the obstacle zones
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; ZF 3 x 8 deg of the 7.5 cm Pak 40 (was 5 x 8). Was tank_main_ger_5x8.
+	("ger_3x8_sight")
 }

@@ -11258,13 +11258,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
-            N-920 OPEN 2026-12-23 a second view point named in the def is not in the model, so it sees nothing (found while
-                  the four trucks were fixed, code read only): flammpz38, hetzer_ger2, stug3g (3 defs), stug4g (2 defs)
-                  "top" on foresight3; elefant (2) "back" on foresight4; centurion "side" on foresight6; m3grant "main-l"
-                  and "mgun" on visor3 and visor4; type93scout "top" on mgun_rot; np_sdkfz250_7 "gunner1" on
-                  foresight3; m3a1scout "commander"; 3ro "main"; np_t15, np_t48 (3), m2halftrack_2 "main" on mgun;
-                  np_willysat "main". Some models name the bone inside an include, so look at each first. A fix gives
-                  these vehicles more view than today, so it is a choice for the owner.
+            N-922 OPEN 2026-12-23 left over from the sights and view points. (1) Roof machine gunner looks from the coaxial or hull
+                  machine gun: M4A1 76W (2), IS-2 family (6), M4 Sherman, M4A2, M4A2 76W. (2) Willys jeeps (5): the driver view point of
+                  the model faces to the rear; Ha-To: the driver looks from the mortar.
+                  (3) Dead points nobody or one man uses: sdkfz301wanze, 20mm_breda_1935, type2_20mm_stand. (4) Sights that are estimates
+                  ([E] in BALANCE 0zzzzzzzzzU) and those where sources disagree. (5) Towed 7.5 cm Type 4 and Type 90 have no
+                  telescope, the tanks with these guns have one.
+                  (6) Type 93 armoured car: the scripts take its enclosed side gunner (gunner2) for a man in the roof hatch, so bullet hits
+                  often stop its turret machine gun for about 11 s (from reading the scripts, older than this change).
+            N-921 TEST 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well". State: hidden test of AS64 1.3.0 2026-12-23, new against
+                  old files: 55 vehicles manned, all see ahead, 209 more load without a new error in the log; the T-34M drives with one man
+                  and its gunner fires; the hull guns of the early Stuart and M4A2 76W fire alone, before they did not. Still to see in a
+                  match: (1) a Panzer IV or KV-1 sees farther ahead and less to the side than before; (2) flak on a half-track
+                  (Sd.Kfz. 7/2, 251/17) still finds aircraft with the narrow sight of the gunner; (3) StuG and Jagdtiger with the
+                  sight on the gun.
+            N-920 DONE 2026-12-23 owner: "Fix them": the view points that saw nothing were about 100 vehicle and gun files, not 20.
+                  All repaired (CHANGES 2026-12-23); models with the bone under another name got the def changed, 8 models a bone.
             N-919 TEST 2026-12-23 owner: "Fix the other vehicles then too." (BALANCE 0zzzzzzzzzT). State: driven over open ground in a hidden test game. Still to
                   see in a match: (1) carriers of 3.9 t in crashes and pushed by tanks; (2) GAZ-AAA DShK, GAZ AA-4M and
                   Isuzu mortar truck with a broken cab: the seats take no new men until the repair (in the

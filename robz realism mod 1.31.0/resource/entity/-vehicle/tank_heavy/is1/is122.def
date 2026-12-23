@@ -171,7 +171,7 @@
 	;   a cupola hit counts as a turret hit; no area, own slots. [G] Gates of Hell is1_43.ext cupola 90, top 30, CastSteel 0.8063
 	;   (same as is2_43.ext:81-87): cast: nominal 90 mm x 0.9306 = 83.8; top cast: nominal 30 mm x 0.8346 = 25.0 (formula BALANCE.md:9256). Was: no volume
 	{volume "cupola" {tags "turret"} {component "turret"} {thickness 83.8 {top 25.0}}}
-	("rus_4x_sight")
+	;("rus_4x_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 	{extender "enumerator"}
 
@@ -315,4 +315,7 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TSh-17, 4 x 16 deg, the call was there, a later line replaced it. Was tank_main-h.
+	("rus_4x_sight")
 }

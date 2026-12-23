@@ -232,4 +232,22 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot_on" part(gun2) n(1) bone(turret) x(28.8) y(0.6) z(-38.4) l(8) w(28) h(2))	; 2026-12-22 repair spot below volume gun2, which has too few free places (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Fix them": view points the model lacks. driver and turret points were swapped; 37 mm men look from the turret, the commander seat (fires the 75 mm and both MGs) and the 75 mm loader along the 75 mm, the third gunner seat (fires nothing) past the bow MG
+	{sensor
+		{visor "driver" {bone "visor2"}}
+		{visor "main" {bone "visor1"}}
+		{visor "main-l" {bone "foresight1"}}
+		{visor "mgun" {bone "foresight3"}}
+	}
+	{placer
+		{place "commander" {visor "main-l"}}
+		{place "gunner2" {visor "main-l"}}
+		{place "gunner3" {visor "mgun"}}
+	}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well": the 37 mm (main)
+	; and the 75 mm (main-l, aimed from the commander seat) both have the 3 x telescope now. Was tank_main-m and tank_main-l
+	{sensor
+		{visor "main" {vision "tank_main_us_3x"}}
+		{visor "main-l" {vision "tank_main_us_3x"}}
+	}
 }

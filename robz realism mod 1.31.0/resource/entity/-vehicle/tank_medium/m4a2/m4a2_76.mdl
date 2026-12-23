@@ -458,7 +458,9 @@
 					0	0.000683308	1
 					43.7951	-9.7142	4.35486
 				}
-				{bone revolute "mgun2"
+				; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": hull gun bones named mgun1 and
+				; foresight4 as in m4.mdl. Were mgun2 and foresight5, the names of the turret guns, so the hull gun had no bone to aim with
+				{bone revolute "mgun1"
 					{limits -30 30}
 					{parameters "ID=body;"}
 					{Matrix34
@@ -468,7 +470,7 @@
 						0.000137329	0.00929546	0.0127392
 					}
 					{VolumeView "mgun.ply"}
-					{bone "foresight5"
+					{bone "foresight4"
 						{Matrix34
 							1	0	0
 							0	0	-1
@@ -862,7 +864,7 @@
 ; 2026-12-11 owner: "6 add them": hull MG barrel volume on the weapon bone, barrel radius 0.45, bone x 1.79 (ball mount face) to 7.81 (muzzle) (mgun.ply), from the mesh in the bone frame (E:/arsenal-tmp/wave28/FIX/14-w2/mgprof.js); on the traverse bone mgun2_turret (same origin and forward axis) because the turret AA bone is also named mgun2 and {Bone} takes the first [M]. Was: none
 {Volume "mgun2"
 	{Cylinder 0.45 6.02}
-	{Bone "mgun2_turret"}
+	{Bone "mgun1"}	; 2026-12-23 was mgun2_turret: the elevating bone has its own name now, as in m4.mdl
 	{Matrix34
 		0	0	-1
 		0	1	0

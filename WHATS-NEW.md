@@ -22,6 +22,7 @@ have not been tested in a match.
 - [Tyres and wheels](#tyres-and-wheels)
 - [Weapon ranges and shell flight](#weapon-ranges-and-shell-flight)
 - [Gun elevation, traverse and aim](#gun-elevation-traverse-and-aim)
+- [Gun sights and crew views](#gun-sights-and-crew-views)
 - [Accuracy on the move](#accuracy-on-the-move)
 - [Resupply and captured ammunition](#resupply-and-captured-ammunition)
 - [Bleeding and bandages](#bleeding-and-bandages)
@@ -192,6 +193,15 @@ multiplayer, towed cannons and rocket launchers no longer turn on the spot by th
 real gun. Seven guns got a new turning part so only the barrel or the launch frame moves while the carriage stays put,
 and light mortars still turn all the way round. Face your guns toward the expected attack, because swinging them round
 now takes time.
+
+## Gun sights and crew views
+
+Every vehicle or gun that aims straight at its target now looks through a telescope like the real one. A Panzer IV has
+its 2.5 power sight, a KV-1 or IS-1 a 2.5 power one with a narrower field, a Pak 40 a 3 power one, a Jagdpanther or StuG a 5 power one. A
+stronger sight sees a little farther ahead and less to the side, so keep infantry or a second vehicle beside a tank hunter.
+On open vehicles the rest of the crew keeps the wide view. About 100 vehicles also had crew members who saw nothing at
+all; they see now. Several hull and side machine guns that could not fire, or had nobody looking along them, work now, and the
+T-34M has a gunner beside the driver.
 
 ## Accuracy on the move
 

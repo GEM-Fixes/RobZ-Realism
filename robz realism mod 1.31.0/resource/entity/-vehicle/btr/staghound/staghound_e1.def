@@ -141,8 +141,8 @@
 			{type "mgun_coaxial"}
 			{foresight "foresight4"}
 			{weapon "browning_m19_optic" filled}
-			{gunner "driver"}
-			{charger "driver"}
+			{gunner "gunner"}	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": the turret gunner fires the gun beside his cannon, was driver
+			{charger "gunner"}	; as above, was driver
 			("abm_mgun")
 			{basic}
 		}
@@ -150,8 +150,8 @@
 			{type "mgun_hull"}
 			{weapon "browning_m19" filled}
 			{foresight "foresight5"}
-			{gunner "gunner"}
-			{charger "gunner"}
+			{gunner "driver"}	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": the hull gun belongs to the man in the hull, was gunner
+			{charger "driver"}	; as above, was gunner
 			("abm_mgun")
 		}
 	}
@@ -197,4 +197,14 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; M40 telescope, as on the other 37 mm M6 mounts. Was vehicle_main.
+	("us_3x_sight")
+	{sensor
+		{visor "lookout" {bone "visor1"} {vision "vehicle_main"}}	; the rest of the crew keep the wide view
+	}
+	{placer
+		{place "charger" {visor "lookout"}}
+		{place "commander" {visor "lookout"}}
+	}
 }

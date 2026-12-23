@@ -1473,7 +1473,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_tank_sided" side(rus_guard) name(t34m_guard) vehicle1(t34m_single) crew1(1) crew2(0) charge(60) tags(all 43 44 45) group(b66) button(v1) level(1) cost(300) fore(-19))
+;   e.g. ("unit_tank_sided" side(rus_guard) name(t34m_guard) vehicle1(t34m_single) crew1(1) crew2(1) charge(60) tags(all 43 44 45) group(b66) button(v1) level(1) cost(300) fore(-19))
 (define "unit_tank_sided"
 	{"%name(%side)"
 		{charge %charge}

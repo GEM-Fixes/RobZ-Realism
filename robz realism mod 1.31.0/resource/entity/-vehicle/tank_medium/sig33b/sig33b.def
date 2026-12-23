@@ -126,5 +126,12 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(29.6) y(2.7) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone Gun_rot1, was none (owner: "Make sure all repair spots are easily reachable")
 	("robz_repair_spot_on" part(mantlet) n(1) bone(body) x(27.4) y(-5.1) z(-17.9) l(8) w(14) h(2))	; 2026-12-22 repair spot below volume mantlet, which has too few free places (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the bow MG man looks along his MG (the driver point is new in the model)
+	{sensor
+		{visor "tur3" {bone "foresight4"} {vision "mg_hull"}}
+	}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; Sfl.ZF 1, 5 x 8 deg. Was tank_main-h.
+	("ger_5x8_sight")
 }
 

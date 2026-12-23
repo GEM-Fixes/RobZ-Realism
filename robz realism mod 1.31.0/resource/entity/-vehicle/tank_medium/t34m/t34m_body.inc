@@ -88,6 +88,12 @@
 	}
 }
 ("crew_human" place(driver)	door1(emit1) door2(emit2) visor(driver))
+; 2026-12-23 owner: "also add a gunner seat to the t34m": he fires the hull machine gun and
+; looks through its 2.5 x sight (rus_2-5x_sight above). The driver comes first, so one man alone can still drive. The cards bring 2 men
+("crew_human" place(gunner)	door1(emit1) door2(emit2) visor(main))
+{sensor
+	{visor "main" {bone "foresight4"}}	; on the machine gun; was visor1, which this model does not have
+}
 ("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
 ("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
 ("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
@@ -105,8 +111,8 @@
 		{type "mgun_hull"}
 		{weapon "dt" filled}
 		{foresight "foresight4"}
-		{gunner "driver"}
-		{charger "driver"}
+		{gunner "gunner"}	; 2026-12-23 was driver
+		{charger "gunner"}	; 2026-12-23 was driver
 		("abm_mgun")
 	}
 }

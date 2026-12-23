@@ -209,4 +209,8 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(27.9) y(-5.3) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone gun_rot), was none
 	("robz_repair_spot" part(mantlet) x(27.9) y(-5.3) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone gun_rot), was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the man in the back looks over the front plate
+	{sensor
+		{visor "top" {bone "visor1"}}
+	}
 }

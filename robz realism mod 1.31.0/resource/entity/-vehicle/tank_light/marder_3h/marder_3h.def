@@ -98,7 +98,7 @@
 	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box fully enclosed (armorview: no face seen in any view), so a realistic engine figure, 10 for a tank [I] (ANSWERS A8). Was: t(15 15 15 15)
 	("armor_engine"  t(10))
 	("armor_mantlet" t(10))	; 2026-11-30 armour split ("yes begin doing it"): gun shield 10, [G] Gates of Hell marder3m.ext:9 (Marder III M, brought over); was t(15)
-	("ger_5x8_sight")
+	;("ger_5x8_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 
 	("shield" args 10)	 ; 2026-12-03 (owner: "get all the entities done"): fighting compartment side shields shieldl1 / shieldr1 10, [G] Gates of Hell marder3m.ext:13-19 tshield1-7 10 (Gates of Hell has no Marder III H; M brought over as for the gun shield above); was 15, no source | 2026-12-03 (owner 103.3: "yes"): owner confirmed the side shields 10 (Marder III M figure); value unchanged
@@ -226,4 +226,7 @@
 
 	("robz_repair_spot" part(turret) x(7.7) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
 	("robz_repair_spot" part(mantlet) x(7.7) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; ZF 3 x 8 deg of the 7.5 cm Pak 40 (was 5 x 8). Was tank_main_ger_5x8.
+	("ger_3x8_sight_visor1")
 }

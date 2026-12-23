@@ -125,7 +125,7 @@
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (gun housing body 45 and casemate front 45; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
-	("rus_2-5x_sight")
+	;("rus_2-5x_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 	("crew_4_human_extended")
 	{boarder
@@ -230,4 +230,7 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
 	("robz_repair_spot" part(turret) x(22.6) y(3.7) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot2, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TSh-15, 4 x 16 deg (was 2.5 x). Was tank_main_rus_2-5x.
+	("rus_4x_sight")
 }

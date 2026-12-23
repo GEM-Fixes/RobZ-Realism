@@ -19,4 +19,8 @@
 	{volume "mantlet" {component "mantlet"}}
 
 	("robz_repair_spot" part(turret) x(35.3) y(6.9) z(10) l(8) w(20) h(2))	; 2026-12-22 repair spot at bone gun_rot1, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the roof MG man looks from the MG mount
+	{sensor
+		{visor "top" {bone "mgun"}}
+	}
 }

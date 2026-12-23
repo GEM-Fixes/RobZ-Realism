@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzU. Telescopes of guns: every gunned vehicle has its sight, view points that saw nothing (2026-12-23)
 0zzzzzzzzzL. GAZ-AAA DShK: a new AA truck of the Red Army and the Soviet Guards (2026-12-23)
 0zzzzzzzzzE. AT rifle, launcher and Panzerfaust men and their assistants: skill = their own level (2026-12-23)
 0zzzzzzzzzD. Cards off the price formula put on it; Tunnel Digger 150 (2026-12-23)
@@ -255,6 +256,95 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzU. Telescopes of guns: every gunned vehicle has its sight, view points that saw nothing (2026-12-23)
+
+Owner 2026-12-23: "Fix them" (blind view points) and "Make sure all the vehicles have the correct robz sight macros as well".
+A sight macro sets magnification, field and range of the gunner's view "main". It stands at the END of the def now, because a later
+{visor "main" {vision ...}} replaces it: that had switched off the sight on 31 vehicles that already called one.
+Before: tanks 25 to 30 deg and 120 m, open vehicles 50 deg and 110 m, towed guns 15 deg and 120 m. On vehicles with a wide view the rest of the
+crew keep it (view "lookout"). Marks: [H] a source names this telescope for the vehicle or its gun, [E] estimate or same as a sister.
+
+| sight | vehicles | telescope |
+|---|---|---|
+| eng_1-9x (1.9 x, 9 deg, 122 m) | crusaderi, crusaderii, crusaderics | No. 30, 1.9 x [H] |
+| eng_1-9x (1.9 x, 9 deg, 122 m) | matildamk1 | low power tank telescope, as on the other early British tanks [E] |
+| eng_1-9x (1.9 x, 9 deg, 122 m) | 37mm_bofors | low power, as noted earlier in this file [E] |
+| eng_1-9x (1.9 x, 9 deg, 122 m) | humber | turret telescope of the No. 30 type assumed, as on the Daimler [E] |
+| eng_3x (3 x, 13 deg, 127 m) | mk4, mk4_42, churchill_mk_ix | 6 pounder tank sight, as on the Crusader III [E] |
+| eng_3x (3 x, 13 deg, 127 m) | cannone9053, 3ro, m9053, m9053_vet | 90/53 telescope, power not known, 3 x as noted earlier in 3ro.def [E] |
+| eng_3x (3 x, 13 deg, 127 m) | vickers | the call was there, a later line replaced it [E] |
+| eng_6x (6 x, 9 deg, 140 m) | black_prince, centurion | 17 pounder sight, as on the Firefly and Challenger [E] |
+| eng_6x (6 x, 9 deg, 140 m) | archer | 17 pounder sight; the call was there, a later line replaced it [E] |
+| eng_6x (6 x, 9 deg, 140 m) | chi-to, chi-to_2, chi-ri, chi-ri_2, ho-ri, ho-ri_1 | late tank gun sight, 6 x 8 deg, nearest sight [E] |
+| ger_1x11 (1 x, 11 deg, 120 m) | np_sdkfz250_10 | ZF 1 x 11 deg of the 3.7 cm Pak 36 [H] |
+| ger_1x11 (1 x, 11 deg, 120 m) | sdkfz250_11 | ZF 1 x 11 deg on the 2.8 cm sPzB 41 [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | toldi1, toldi2, csaba39m | Hungarian turret telescope, power not known, as on the Turan [E] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | P40, m1139, ab41 | Italian gun telescope, figures not found, low power and wide, nearest sight by width [E] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | turan1, turan1_44, turan2, turan2_vet, turan3, turan3_vet, zrinyi1, zrinyi2 | MOM telescope, 1.75 x 40 deg, nearest sight by width [E] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz1b, pz1b_ger2 | TZF 2, 2.5 x 28 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pzkpfw38t_b | TZF 38(t), 2.6 x 25 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pzkpfw38t_aufk | TZF 3a of the 2 cm turret, 2.5 x [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | sdkfz222, np_sdkfz250_9, sdkfz234_1, np_sdkfz234_1 | TZF 3a, 2.5 x [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz2f | TZF 4, 2.5 x 25 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | sdkfz234, sdkfz234_ger2 | TZF 4b, 2.4 x 25 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz3e | TZF 5a, 2.4 x 25 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz3n, pz3n_42, pz3n_ss, pz4d, pz4e | TZF 5b series, 2.4 x 25 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz3f, pz3f_ger2, pz3j | TZF 5d, 2.4 x 25 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz_turret | TZF 5d, 2.4 x 25 deg, Panzer III turret [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz3, pz3_ger2, pz3_l, pz3_m, pz3_m_ss | TZF 5e, 2.4 x 25 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pzkpfw756 | TZF 5f of the 7.5 cm KwK 40, 2.4 x 25 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz4f, pz4g, pz4g_42, pz4g_ger2, pz4h, pz4h_ger2, pz4h_vet, pz4j, pz4j_vet | TZF 5f, 2.4 x 25 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz2l, sdkfz232, np_sdkfz231 | TZF 6, 2.4 x 22 deg [H] |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | pz6h | TZF 9b, 2.5 x, about 25 deg [H] |
+| ger_3x8 (3 x, 8 deg, 127 m) | sturmtiger | Pak ZF 3 x 8 deg (was 5 x 8) [H] |
+| ger_3x8 (3 x, 8 deg, 127 m) | flak38, flak38_wheeled, np_sdkfz251_17 | ZF 3 x 8 deg of the 2 cm Flak 38, as on its sister guns [E] |
+| ger_3x8 (3 x, 8 deg, 127 m) | pz1, pz1_ger2 | ZF 3 x 8 deg of the 2 cm Flak 38, as on the towed gun [H] |
+| ger_3x8 (3 x, 8 deg, 127 m) | sdkfz7_2 | ZF 3 x 8 deg of the 3.7 cm Flak 36, as on the towed gun [H] |
+| ger_3x8 (3 x, 8 deg, 127 m) | marder_3h, marder_3m, marder_3m_ss, pak40, pak40_ger2, np_pak40, sdkfz234_4, np_sdkfz234_4 | ZF 3 x 8 deg of the 7.5 cm Pak 40 (was 5 x 8) [H] |
+| ger_3x8 (3 x, 8 deg, 127 m) | resita, elite_resita | ZF 3 x 8 deg type assumed, as on the Pak 40 [E] |
+| ger_5x8 (5 x, 8 deg, 135 m) | flak18a, flak36a, flak36a_fin, flak36a_vet, flak18, flak37, flak41, flak41_single | 8.8 cm Flak telescope ZF 20 E, 4 x 17 deg, the sight the 8.8 cm Flak 36 was given in this mod [E] |
+| ger_5x8 (5 x, 8 deg, 135 m) | sig33b | Sfl.ZF 1, 5 x 8 deg [H] |
+| ger_5x8 (5 x, 8 deg, 135 m) | stug3e | Sfl.ZF 1, 5 x 8 deg, as on the other assault guns [E] |
+| ger_5x8 (5 x, 8 deg, 135 m) | brummbar, brummbar_early | Sfl.ZF 1a, 5 x 8 deg [H] |
+| ger_5x8 (5 x, 8 deg, 135 m) | hetzer_ger2 | Sfl.ZF 1a, 5 x 8 deg, as on the other Hetzers [E] |
+| ger_5x8 (5 x, 8 deg, 135 m) | jagdpanther, jagdpanther_ss, jagdpanther_vet | Sfl.ZF 5 x 8 deg gun sight; the call was there, a later line replaced it [E] |
+| ger_5x8 (5 x, 8 deg, 135 m) | np_sdkfz251_9 | Sfl.ZF 5 x 8 deg of the 7.5 cm K 37 [H] |
+| ger_5x8 (5 x, 8 deg, 135 m) | sdkfz234_3 | Sfl.ZF 5 x 8 deg of the 7.5 cm K 51 [H] |
+| rus_2-5x (2.5 x, 15 deg, 125 m) | is1, is1_guard, kv85, kv85_guard | 10T-15, 2.5 x 16 deg; the call was there, a later line replaced it [E] |
+| rus_2-5x (2.5 x, 15 deg, 125 m) | kv1, kv1_42, kv1_guard | TMFD-7, 2.5 x 15 deg; the call was there, a later line replaced it [E] |
+| rus_2-5x (2.5 x, 15 deg, 125 m) | ba11, bt7_35, bt7_35k, bt7_37_0, bt7_37_1 | TOP, 2.5 x 15 deg; the call was there, a later line replaced it [E] |
+| rus_2-5x (2.5 x, 15 deg, 125 m) | chi-ha57, ke-nu, ho-ro, ha-go | Type 97 tank gun sight, 2 x 20 deg, nearest sight [E] |
+| rus_2-5x (2.5 x, 15 deg, 125 m) | chi-ha120 | low power tank sight as on the Type 97 Chi-Ha [E] |
+| rus_2-5x (2.5 x, 15 deg, 125 m) | tacam_t60, tacam_r2 | sight of the 76 mm gun, power not known, as on the ZiS-3 and SU-76 [E] |
+| rus_4x (4 x, 16 deg, 130 m) | panhard_rom | L.711, 4 x 11 deg, nearest sight [E] |
+| rus_4x (4 x, 16 deg, 130 m) | su85, su85_guard | TSh-15, 4 x 16 deg (was 2.5 x) [H] |
+| rus_4x (4 x, 16 deg, 130 m) | t34_3_fin_vet | TSh-16, 4 x 16 deg, as on t34_3_fin [H] |
+| rus_4x (4 x, 16 deg, 130 m) | is122, is122_guard | TSh-17, 4 x 16 deg; the call was there, a later line replaced it [E] |
+| rus_4x (4 x, 16 deg, 130 m) | su100, su100_guard | TSh-19, 4 x 16 deg; the call was there, a later line replaced it [E] |
+| rus_4x (4 x, 16 deg, 130 m) | chi-nu, ho-i, ho-ni_3, ho-ni1 | Type 1 telescope Ko, 4 x, nearest sight [E] |
+| rus_4x (4 x, 16 deg, 130 m) | chi-ha47, chi-he | Type 1 telescope, 4 x 14 deg, nearest sight [E] |
+| rus_4x (4 x, 16 deg, 130 m) | pak47, pak57 | telescope of the 47 mm Type 1, 4 x, nearest sight [E] |
+| us_3x (3 x, 13 deg, 127 m) | staghound, staghound_e1 | M40 telescope, as on the other 37 mm M6 mounts [E] |
+| us_3x (3 x, 13 deg, 127 m) | m10wolverine, m10wolverine_42, m10wolverine_eng | M51 / M70G, 3 x 13 deg (was 5 x) [H] |
+| us_3x (3 x, 13 deg, 127 m) | m18 | M70H / M76C, 3 x (was 5 x) [H] |
+| us_3x (3 x, 13 deg, 127 m) | np_t15, np_t48, np_t48_en, np_t48_us | straight gun telescope M33 / M18, nearest US sight, as on the 37 mm M3 gun [E] |
+| us_5x (5 x, 13 deg, 135 m) | m4a3e2_jumbo | M71G, 5 x 13 deg (was 3 x) [H] |
+| us_5x (5 x, 13 deg, 135 m) | m24 | M71K, 5 x 13 deg (was 3 x) [H] |
+| us_5x (5 x, 13 deg, 135 m) | m5 | as on the other 3 inch gun M5 [E] |
+| us_3x (3 x, 13 deg, 127 m) | grant_m3, grant_m3r, m3grant | both guns, 75 mm and 37 mm; the call was there, a later line replaced it |
+| ger_2-5x (2.5 x, 28 deg, 125 m) | l335c, as423 | figures not found, as on sisters with such guns [E] |
+| ger_5x, second step (14 deg, 135 m) | pz6e_hun, pz6e_hun_vet | T.Z.F. 9c, as on the other Tigers [E] |
+| none (was 5 x) | flammpz38 | the telescope belonged to the 7.5 cm gun it does not carry |
+
+Sight that turns with the gun (it sat on the hull or on the wrong part): stug3e, stug3g, stug3g_vet, stug3g_ace, stuh42, stuh42_vet, jagdtiger,
+jagdtiger_ger2, sturmtiger, su122, ho-ni1, ho-ni_3, m5, m8_howitzer, m1139, m9053, m9053_vet, zis_30, 3ro.
+Driver and gunner points were swapped, put right: archer, chi-nu, ho-i, chi-he, marder_3m, marder_3m_ss, grille, tacam_t60, grant_m3, grant_m3r.
+Second gun in the hull (owner: "some units only have a gun as a secondary slot weapon"): the 37 mm of chi-ri, chi-ri_2, ho-ri, ho-ri_1 has its own
+view "main2" on the gun, rus_2-5x as on the Ha-Go [E]. T-34M: rus_2-5x on the hull DT, for the new gunner.
+Without a telescope on purpose: howitzers with panoramic sights, light AA guns and AA tanks, mortars, rockets, machine guns and flame-throwers.
+Left at the present value because sources disagree: Achilles, 17-pounder, Challenger (6 x or 3 x), ISU-122 (4 x or 2.5 x), Pak 43 and 44
+(5 x or 3 x), 6-pounder tanks (3 x or 1.9 x), 3 inch gun M5 (5 x or 3 x).
 
 ## 0zzzzzzzzzT. Engine power and real weight of the vehicles that had none (2026-12-23)
 

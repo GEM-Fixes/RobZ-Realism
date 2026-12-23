@@ -85,4 +85,8 @@
 	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": gun 10 as the same gun on oerlikon.def:95 (20mm_oerlikon mean wall 14.8 x 0.7, rule 119.1, BAL:1438). Was: 7
 	{volume "gun" {thickness 10}}
 	("robz_repair_spot" part(turret) x(0.1) y(0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot of part turret, was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the gun crew looks from the gun sight place
+	{sensor
+		{visor "commander" {bone "visor"}}
+	}
 }

@@ -5,6 +5,10 @@
 	{volume "transmission" {Position 9.6 0 -9.5}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
 	(include "/properties/selection/vehicle.inc"  scale(1.0))
 	{Extension "sdkfz251_16.mdl"}
+	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": the two lines below
+	; stood only in the btr copy of this vehicle: here the rear gun still aimed forward
+	{bone "foresight6" {Matrix34 -1 0 0 0 -0.999995 0.00327491 0 0.00327491 0.999995 -8 2.10789 0.274943}}	; 2026-12-05 owner: "Build the checker and fix" (selffire): rear MG bore turned to the rear: foresight6 in sdkfz251_16.mdl pointed forward from the rear mount through the standing rear gunner (selffire: hit in every aim, 0.4 m from the muzzle) while the gun mesh and the gunner face rear; rear MG mount fired to the rear and up [H]; was the model matrix with X forward
+	{bone "mgun3_rot" {limits -15 10}}	; 2026-12-05 owner: "Build the checker and fix" (selffire): with the bore turned, mgun3_rot plus now lowers the rear barrel: -15 10 keeps the drawn rear arc of -10 down to +15 up [E]; was the model limits -10 15
 	{extension "crew_251_16.ext"}
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_medium" "opened" "flamer_tank"}	; 2026-12-04 halftrack fix X10 (owner: "Make sure all the half-tracks are setup correctly."): flame oil tanks aboard, tank.inc block flamer_tank (body pierce: robz_nx_flame, fire then burn-out, no blast); was no flamer_tank
 	; 2026-12-04 halftrack fix X05 (owner: "Make sure all the half-tracks are setup correctly."): half-track wheel block wheeled_8 (car.inc: tracks keep it moving, a flat tyre makes it slow) as the parent def; was "wheeled"
@@ -177,4 +181,20 @@
 	("robz_repair_spot" part(turret) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
 	("robz_repair_spot" part(gun) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
 	("robz_repair_spot" part(mantlet) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. from the front gun sight
+	{sensor
+		{visor "main" {bone "visor"}}
+	}
+	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": the two flame gunners
+	; and the rear machine gunner look along their own weapon with their own eyes. Was: no view, they saw nothing to the side
+	{sensor
+		{visor "gunner1" {bone "foresight9"}}
+		{visor "gunner2" {bone "foresight10"}}
+		{visor "gunner3" {bone "foresight6"}}
+	}
+	{placer
+		{place "gunner1" {useVision} {visor "gunner1"}}
+		{place "gunner2" {useVision} {visor "gunner2"}}
+		{place "gunner3" {useVision} {visor "gunner3"}}
+	}
 }

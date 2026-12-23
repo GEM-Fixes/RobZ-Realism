@@ -127,6 +127,15 @@
 				{speed 0.005}
 				{Position 9.45812	-0.0219421	9.79126}
 				{VolumeView "turret.ply"}
+				; 2026-12-23 owner: "Fix them": view point, was missing
+				{bone "visor3"
+					{Matrix34
+						-1	0.0028	-0.0004
+						-0.0028	-1	0
+						-0.0004	0	1
+						-17.4448	-12.4002	20.5204
+					}
+				}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
 					{limits -15 15}

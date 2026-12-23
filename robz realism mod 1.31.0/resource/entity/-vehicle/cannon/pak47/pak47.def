@@ -115,4 +115,7 @@
 	("robz_repair_spot_on" part(shield) n(3) bone(turret) x(5.482) y(0.054) z(-9.68) l(8) w(28) h(2))	; 2026-12-22 repair spot of part shield: the volume shield is blocked by the obstacle zones
 	("robz_repair_spot_on" part(wheelleft) n(1) bone(body) x(5.104) y(12.459) z(-7.477) l(28) w(8) h(2))	; 2026-12-22 repair spot of part wheelleft: the volume wheelleft has under 3 free places
 	("robz_repair_spot_on" part(turret) n(2) bone(turret) x(-3.7) y(0) z(-9.679) l(8) w(28) h(2))	; 2026-12-22 repair spot below the second real box of this part, which has 1 or 2 free places (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; telescope of the 47 mm Type 1, 4 x, nearest sight. Was cannon_main.
+	("rus_4x_sight_no_visor1")
 }

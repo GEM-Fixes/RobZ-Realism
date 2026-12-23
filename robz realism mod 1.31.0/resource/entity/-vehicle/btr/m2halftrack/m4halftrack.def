@@ -158,4 +158,13 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(-44.6) y(0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
 	("robz_repair_spot" part(mantlet) x(-44.6) y(0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the mortar man from the mortar, the MG man from his MG; both views had no range set
+	{sensor
+		{visor "gunner" {bone "visor"} {vision "vehicle_main"}}
+		{visor "gunner1" {bone "mgun"} {vision "vehicle_top_mgun"}}
+		{visor "commander" {bone "visor3"} {vision "vehicle_main"}}	; front passenger, he had no view
+	}
+	{placer
+		{place "commander" {visor "commander"}}
+	}
 }

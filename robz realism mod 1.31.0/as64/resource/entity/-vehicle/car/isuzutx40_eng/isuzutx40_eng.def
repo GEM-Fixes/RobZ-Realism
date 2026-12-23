@@ -177,4 +177,8 @@
 	("robz_repair_spot" part(shield) x(-29.8) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the load bed, was none
 	("robz_repair_spot" part(cargo) x(-29.8) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the load bed, was none
 	("robz_repair_spot" part(hood) x(40.4) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the hood, was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. 
+	{sensor
+		{visor "main" {bone "visor1"}}
+	}
 }

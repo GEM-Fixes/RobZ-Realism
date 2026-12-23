@@ -223,6 +223,10 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the bow MG man looks along his MG
+	{sensor
+		{visor "tur3" {bone "foresight4"} {vision "mg_hull"}}
+	}
 }
 
 

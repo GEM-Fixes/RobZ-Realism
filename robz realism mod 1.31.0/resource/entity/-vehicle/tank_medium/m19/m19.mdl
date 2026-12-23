@@ -26,6 +26,15 @@
 			}
 			{Position 7.07719	-0.421169	20.5078}
 			{VolumeView "body.ply"}
+			; 2026-12-23 owner: "Fix them": view point, was missing
+			{bone "visor2"
+				{Matrix34
+					1	0	0
+					0	1	0
+					0	0	1
+					20.5228	12.8212	11.9922
+				}
+			}
 			{bone "door_front"
 				{parameters "ID=body;"}
 				{Matrix34

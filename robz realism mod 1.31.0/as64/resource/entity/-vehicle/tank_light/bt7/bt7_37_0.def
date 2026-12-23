@@ -70,7 +70,7 @@
 	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0 so the rear hull (engine volume) shows its own slots; was ("armor_engine"  t(13))
 	("armor_engine"  t(0))
-	("rus_2-5x_sight")
+	;("rus_2-5x_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 	{extender "enumerator"}
 
@@ -184,4 +184,7 @@
 	{tag "fuel_petrol"}
 	{tag "sgf_20 sgr_13 sgs_16 sgtf_16 sgts_16 sgtr_13"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 13 mm, side 16 mm, turret front 16 mm, side 16 mm, rear 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	("robz_repair_spot" part(mantlet) x(22.8) y(-2.2) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TOP, 2.5 x 15 deg, the call was there, a later line replaced it. Was tank_main-l.
+	("rus_2-5x_sight")
 }

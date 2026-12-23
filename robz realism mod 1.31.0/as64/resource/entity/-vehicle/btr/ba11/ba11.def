@@ -135,7 +135,7 @@
 	;   180 s. Earlier comment on the armor line kept below.
 	{tag "robz_tyre_combat"}
 	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [I] same chassis or maker as a confirmed combat tyre vehicle (US half-track family, T17 sister of M8 and M20, Dingo run-flat tyres for Daimler and Humber; BA-11 not confirmed); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
-	("rus_2-5x_sight")
+	;("rus_2-5x_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 	("shield" args 8)
 	{extender "shield"
@@ -243,4 +243,7 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol [I] BA-11 ZIS-16 petrol (BA-11D was diesel).
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; TOP, 2.5 x 15 deg, the call was there, a later line replaced it. Was tank_main-l.
+	("rus_2-5x_sight")
 }

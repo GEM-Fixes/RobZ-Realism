@@ -174,4 +174,10 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(-2) y(-8.2) z(10) l(60) w(8) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well": 
+	; sight of the 20 mm Solothurn, figures not found, as on the Toldi and Csaba with the same gun. Was tank_main-l
+	("ger_2-5x_sight")
+	{sensor
+		{visor "main" {bone "foresight1"}}
+	}
 }

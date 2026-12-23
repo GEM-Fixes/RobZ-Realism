@@ -141,4 +141,14 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(mantlet) x(5.1) y(0.5) z(10) l(8) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the rear view the commander names did not exist: from the rear MG
+	{sensor
+		{visor "back" {bone "foresight5"} {vision "tank_back"}}
+	}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; Italian gun telescope, figures not found, low power and wide, nearest sight by width. Was vehicle_main.
+	("ger_2-5x_sight")
+	{sensor
+		{visor "lookout" {bone "visor1"} {vision "vehicle_main"}}	; the wide view stays for the rest of the crew
+	}
 }

@@ -175,4 +175,14 @@
 	("robz_repair_spot" part(turret) x(9.4) y(0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret_mgun), was none
 	("robz_repair_spot" part(gun) x(9.4) y(0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret_mgun), was none
 	("robz_repair_spot" part(mantlet) x(9.4) y(0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret_mgun), was none
+	; 2026-12-23 owner: "some units only have a gun as a secondary slot weapon": the two side machine
+	; gunners look along their own gun with their own eyes. Was: no view, they saw nothing to the side
+	{sensor
+		{visor "gunner1" {bone "mgun1"}}
+		{visor "gunner2" {bone "mgun2"}}
+	}
+	{placer
+		{place "gunner1" {useVision} {visor "gunner1"}}
+		{place "gunner2" {useVision} {visor "gunner2"}}
+	}
 }

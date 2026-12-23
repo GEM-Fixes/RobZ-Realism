@@ -11,6 +11,29 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Gun telescopes on every gunned vehicle; blind view points (2026-12-23, hidden game test: 55 vehicles seen before and after, 209 more loaded)
+
+Owner 2026-12-23: "Fix them" and "Make sure all the vehicles have the correct robz sight macros as well".
+Values: BALANCE.md 0zzzzzzzzzU. Open items N-920 (closed), N-921 (test), N-922 (what is left).
+- 151 vehicle and gun files got a working telescope: all Panzer I to IV, the early Tiger, Jagdpanther, KV-1, KV-85, IS-1, IS-2 of 1943, BT-7,
+  SU-100, Grant, Crusader, Churchill Mk IV and IX, Centurion, armoured cars, half-tracks with guns, 8.8 cm guns and nearly all Japanese,
+  Italian, Hungarian and Romanian tanks. On 31 of them the sight was called, but a later line in the file replaced it.
+- 16 files got another telescope after sources: Pak 40, Marders, Sd.Kfz. 234/4 and Sturmtiger 3 x (was 5 x); Jumbo and Chaffee 5 x (was 3 x);
+  M10 and M18 3 x (was 5 x); SU-85 4 x (was 2.5 x). The flame Hetzer lost the telescope of the gun it does not carry.
+- Open vehicles: the gunner looks through the sight, the commander or loader keeps the wide view.
+- View points the model does not have saw nothing: repaired on about 100 vehicle and gun files (assault guns, Hetzer, Elefant, Centurion, KV-1,
+  Crusader, 250 and 251 half-tracks, Pak 44, trucks). These crew members see now; before, those seats were blind.
+- Driver and gunner points were swapped on 10 files (Archer, Marder III M, Grille, Chi-Nu, Ho-I, Chi-He, TACAM T-60, Grant), put right.
+- Weapons in a second slot (owner: "some units only have a gun as a secondary slot weapon"; every slot of every vehicle was read):
+  the hull 37 mm of Chi-Ri and Ho-Ri has a sight; the side and rear gunners of the 251/16 and the side gunners of the M2 half-track look
+  along their guns; KV-1 (1940, 1941), KV-1S and KV-8 look back along the rear machine gun; SS-D and SS-Ki look to the side of the side gun.
+- Hull machine guns that never fired: early M3 Stuart (its gunner seat did not exist) and M4A2 76W (the
+  model lacked the bone to aim with). Gunner in the wrong place: Ostwind (commander in the turret), Staghound (swapped), Type 93
+  armoured car (each side gun has its own man now). Ostwind and Wirbelwind: another man replaces a dead driver.
+- T-34M (owner: "also add a gunner seat to the t34m"): second seat for the hull machine gun, which the driver fired until now. One man
+  alone can still drive. The Guards card brings 2 men now, was 1; same price.
+- On 19 casemate vehicles and guns the narrow sight sat on the hull; it turns with the gun now.
+
 ## Engine power, real weight, seats, views and sounds for the vehicles that missed them (2026-12-23, driven over open ground in a hidden test game)
 
 Owner 2026-12-23: "Are the skink and gaz up to date with all the tags based scripts?" and "Fix the other vehicles then too."

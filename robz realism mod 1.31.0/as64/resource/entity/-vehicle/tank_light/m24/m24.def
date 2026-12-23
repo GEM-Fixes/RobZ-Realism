@@ -96,7 +96,7 @@
 	{volume "plate_mantlet11" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	{volume "plate_mantlet12" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
 	{volume "plate_mantlet13" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
-	("us_3x_sight")
+	;("us_3x_sight")	; 2026-12-23: moved to the end of the file, a later line had replaced it
 
 	("crew_4_human")
 	("gunner3_visible")
@@ -218,4 +218,7 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; M71K, 5 x 13 deg (was 3 x). Was tank_main_us_3x.
+	("us_5x_sight")
 }

@@ -157,4 +157,11 @@
 	("robz_repair_spot" part(turret) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
 	("robz_repair_spot" part(gun) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
 	("robz_repair_spot" part(mantlet) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
+	; 2026-12-23 owner: "Fix them": view points the model lacks. the commander beside the driver looks through the front plate
+	{sensor
+		{visor "main" {bone "visor2"}}
+	}
+	{placer
+		{place "commander" {visor "main"}}
+	}
 }

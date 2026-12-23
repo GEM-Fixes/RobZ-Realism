@@ -107,4 +107,8 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
 	{tag "ff_diesel"}	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): the older diesel tag (safety_fire.inc engine fire roll) completed to match fuel_diesel. Was: no ff_diesel (safety_fire took petrol)
+	; 2026-12-23 owner: "Fix them": view points the model lacks. windscreen
+	{sensor
+		{visor "main" {bone "visor2"}}
+	}
 }
