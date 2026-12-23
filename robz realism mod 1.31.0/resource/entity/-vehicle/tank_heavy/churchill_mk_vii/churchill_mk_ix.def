@@ -122,5 +122,13 @@
 	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
 	; 6 pounder tank sight, as on the Crusader III. Was tank_main-h.
 	("eng_3x_sight")
+	; 2026-12-23 owner: "Fix those too": the roof machine gunner looks along the roof gun.
+	; Was: the telescope of the main gun (view main).
+	{sensor
+		{visor "top" {vision "vehicle_top_mgun"} {bone "mgun1_rot"}}
+	}
+	{placer
+		{place "gunner2" {visor "top"}}
+	}
 }
 

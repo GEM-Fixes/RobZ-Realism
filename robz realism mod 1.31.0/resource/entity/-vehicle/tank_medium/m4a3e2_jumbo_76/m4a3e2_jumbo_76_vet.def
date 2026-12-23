@@ -261,5 +261,13 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	; 2026-12-23 owner: "Fix those too": the gunner of the second roof gun looks along his own gun.
+	; Was: view top, the bone of the first roof gun.
+	{sensor
+		{visor "top3" {vision "vehicle_top_mgun"} {bone "mgun3"}}
+	}
+	{placer
+		{place "gunner3" {visor "top3"}}
+	}
 }
 

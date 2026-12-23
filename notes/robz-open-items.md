@@ -11258,9 +11258,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
-            N-922 OPEN 2026-12-23 left over from the sights and view points. (1) Roof machine gunner looks from the coaxial or hull
-                  machine gun: M4A1 76W (2), IS-2 family (6), M4 Sherman, M4A2, M4A2 76W. (2) Willys jeeps (5): the driver view point of
-                  the model faces to the rear; Ha-To: the driver looks from the mortar.
+            N-922 OPEN 2026-12-23 left over from the sights and view points. The wrong roof gunner and driver views are DONE
+                  2026-12-23, owner: "Fix those too" (CHANGES 2026-12-23). (1) M4A1 and M4A1 76W (4 files): the models have no bone
+                  gunner2, so the roof gunner seat is dead and the cards bring no roof gun; left alone (owner 2026-12-04 on
+                  dead seats: "Keep the rest"). The USA card of the M4A1 76W buys 5 men for 4 crew seats. (2) M3 Grant (2): the
+                  commander fires the cupola machine gun but looks through the 37 mm telescope; the loader has the cupola view.
                   (3) Dead points nobody or one man uses: sdkfz301wanze, 20mm_breda_1935, type2_20mm_stand. (4) Sights that are estimates
                   ([E] in BALANCE 0zzzzzzzzzU) and those where sources disagree. (5) Towed 7.5 cm Type 4 and Type 90 have no
                   telescope, the tanks with these guns have one.

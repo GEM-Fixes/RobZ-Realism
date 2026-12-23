@@ -119,4 +119,7 @@
 	("robz_repair_spot" part(cabin) x(-6.2) y(0.3) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the driver seat, was none
 	("robz_repair_spot_on" part(wheelright2) n(1) bone(body) x(-17.9) y(-11.9) z(-7.7) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
 	("robz_repair_spot_on" part(wheelleft2) n(1) bone(body) x(-17.9) y(11.2) z(-7.7) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+	; 2026-12-23 owner: "Fix those too": the driver looks ahead. The view point visor2 of the
+	; model faces to the rear; same place, turned round. Was: Matrix34 -1 0 0 0 0 1 0 1 0.
+	{bone "visor2" {Matrix34 1 0 0 0 0 1 0 -1 0 11.6959 0 17.8714}}
 }

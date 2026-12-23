@@ -148,4 +148,7 @@
 	{sensor
 		{visor "main" {bone "visor1"}}
 	}
+	; 2026-12-23 owner: "Fix those too": the driver looks ahead. The view point visor2 of the
+	; model faces to the rear; same place, turned round. Was: Matrix34 -1 0 0 0 0 1 0 1 0.
+	{bone "visor2" {Matrix34 1 0 0 0 0 1 0 -1 0 11.0786 0 16.5018}}
 }

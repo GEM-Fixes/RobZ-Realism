@@ -185,5 +185,13 @@
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(mantlet) x(13.7) y(-0.6) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Fix those too": the roof machine gunner looks along the roof gun.
+	; Was: the telescope of the main gun (view main).
+	{sensor
+		{visor "top" {vision "vehicle_top_mgun"} {bone "mgun1_rot"}}
+	}
+	{placer
+		{place "gunner2" {visor "top"}}
+	}
 }
 

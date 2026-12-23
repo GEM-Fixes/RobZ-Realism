@@ -141,4 +141,9 @@
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(gun) x(-7.9) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
 	("robz_repair_spot" part(mantlet) x(-7.9) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+	; 2026-12-23 owner: "Fix those too": the driver looks from the hull.
+	; Was: view main, the machine gun in the turret.
+	{placer
+		{place "driver" {visor "driver"}}
+	}
 }

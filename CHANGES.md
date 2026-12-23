@@ -11,6 +11,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Roof gunners look along the roof gun, drivers look ahead (2026-12-23, hidden game test: old files against new)
+
+Owner 2026-12-23: "Fix those too" (the view points left over in N-922). 23 vehicle files and the model of the Ha-To.
+- Roof machine gunner: IS-2 (6 files), M4 Sherman, M4A2, Panzer IV H and J (5) looked from the coaxial or hull machine gun; Churchill VII
+  and IX through the telescope of the main gun; on the Jumbo 76 veteran the second roof gunner looked from the first roof gun. Each one
+  looks along his own gun now and turns with it. The DShK of the IS-2 rests to the rear, so its gunner looks back until he aims.
+- Driver: the five Willys jeeps looked to the rear, the Ha-To from the mortar, the Sd.Kfz. 223 from the turret machine gun. They look
+  ahead from the hull now.
+- Not changed: the four M4A1 files. Their models have no roof gunner seat (N-922).
+
 ## Gun telescopes on every gunned vehicle; blind view points (2026-12-23, hidden game test: 55 vehicles seen before and after, 209 more loaded)
 
 Owner 2026-12-23: "Fix them" and "Make sure all the vehicles have the correct robz sight macros as well".

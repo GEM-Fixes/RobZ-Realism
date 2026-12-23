@@ -204,4 +204,9 @@
 	{tag "fuel_diesel"}
 	{tag "ff_diesel"}	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): the older diesel tag (safety_fire.inc engine fire roll) completed to match fuel_diesel. Was: no ff_diesel (safety_fire took petrol)
 	("robz_repair_spot" part(mantlet) x(-24.4) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+	; 2026-12-23 owner: "Fix those too": the driver and the man beside him look from the cab.
+	; Was: bone visor1, on the mortar.
+	{sensor
+		{visor "driver" {bone "visor3"}}
+	}
 }
