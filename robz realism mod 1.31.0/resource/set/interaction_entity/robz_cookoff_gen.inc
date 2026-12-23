@@ -15,7 +15,7 @@
 ;                         pb_over (over 1.5 x base), pb_none (no rounds left), pb_under (under the def mass: engine mass differs), pb_norow
 ;   robz_prop_base_band   base propellant band from robz_prk_<kg> and the class (light_tank 60, medium_tank 190, heavy_tank 275, super_heavy 275, armored_car 40, else 60 kg)
 ;   Propellant bands: over 0 / 0.15 / 0.5 / 1 / 1.5 x the class reference = pb_a / pb_b / pb_c / pb_d / pb_e.
-;   Item rows, by kind: c 11, g 8, t 4, r 1, b 5, s 95, a 2; defs: 492.
+;   Item rows, by kind: c 11, g 8, t 4, r 1, b 5, s 95, a 2; defs: 493.
 
 ; robz_ck_blast_c: one 20-25 mm rounds event, blast of the item (file: layers energy r0-r1)
 (define "robz_ck_blast_c"
@@ -298,6 +298,7 @@
 		else tagged "robz_pm_flammpz38"	{if explosive_amount 18.38 {tags add "ck_kit100"} else explosive_amount 13.13 {tags add "ck_kit75"} else explosive_amount 7.88 {tags add "ck_kit50"} else explosive_amount 3.68 {tags add "ck_kit25"} else explosive_amount 1.05 {tags add "ck_kit10"} else {tags add "ck_kit0"}} {tags add "ck_gun100"}
 		else tagged "robz_pm_gaz67"	{tags add "ck_kit100 ck_gun100"}
 		else tagged "robz_pm_gaz67b"	{tags add "ck_kit100 ck_gun100"}
+		else tagged "robz_pm_gaz_aaa_dshk"	{if explosive_amount 43.75 {tags add "ck_kit100"} else explosive_amount 31.25 {tags add "ck_kit75"} else explosive_amount 18.75 {tags add "ck_kit50"} else explosive_amount 8.75 {tags add "ck_kit25"} else explosive_amount 2.5 {tags add "ck_kit10"} else {tags add "ck_kit0"}} {tags add "ck_gun100"}
 		else tagged "robz_pm_gazaaa4m"	{tags add "ck_kit100 ck_gun100"}
 		else tagged "robz_pm_gmc"	{if explosive_amount 232.31 {tags add "ck_kit100"} else explosive_amount 165.94 {tags add "ck_kit75"} else explosive_amount 99.56 {tags add "ck_kit50"} else explosive_amount 46.46 {tags add "ck_kit25"} else explosive_amount 13.28 {tags add "ck_kit10"} else {tags add "ck_kit0"}} {tags add "ck_gun100"}
 		else tagged "robz_pm_gmc_art"	{if explosive_amount 220.5 {tags add "ck_kit100"} else explosive_amount 157.5 {tags add "ck_kit75"} else explosive_amount 94.5 {tags add "ck_kit50"} else explosive_amount 44.1 {tags add "ck_kit25"} else explosive_amount 12.6 {tags add "ck_kit10"} else {tags add "ck_kit0"}} {tags add "ck_gun100"}
@@ -800,6 +801,7 @@
 		else tagged "robz_pm_flammpz38"	{if explosive_amount 18.38 {tags add "ck_now100"} else explosive_amount 13.13 {tags add "ck_now75"} else explosive_amount 7.88 {tags add "ck_now50"} else explosive_amount 3.68 {tags add "ck_now25"} else explosive_amount 1.05 {tags add "ck_now10"} else {tags add "ck_now0"}}
 		else tagged "robz_pm_gaz67"	{tags add "ck_now100"}
 		else tagged "robz_pm_gaz67b"	{tags add "ck_now100"}
+		else tagged "robz_pm_gaz_aaa_dshk"	{if explosive_amount 43.75 {tags add "ck_now100"} else explosive_amount 31.25 {tags add "ck_now75"} else explosive_amount 18.75 {tags add "ck_now50"} else explosive_amount 8.75 {tags add "ck_now25"} else explosive_amount 2.5 {tags add "ck_now10"} else {tags add "ck_now0"}}
 		else tagged "robz_pm_gazaaa4m"	{tags add "ck_now100"}
 		else tagged "robz_pm_gmc"	{if explosive_amount 232.31 {tags add "ck_now100"} else explosive_amount 165.94 {tags add "ck_now75"} else explosive_amount 99.56 {tags add "ck_now50"} else explosive_amount 46.46 {tags add "ck_now25"} else explosive_amount 13.28 {tags add "ck_now10"} else {tags add "ck_now0"}}
 		else tagged "robz_pm_gmc_art"	{if explosive_amount 220.5 {tags add "ck_now100"} else explosive_amount 157.5 {tags add "ck_now75"} else explosive_amount 94.5 {tags add "ck_now50"} else explosive_amount 44.1 {tags add "ck_now25"} else explosive_amount 12.6 {tags add "ck_now10"} else {tags add "ck_now0"}}

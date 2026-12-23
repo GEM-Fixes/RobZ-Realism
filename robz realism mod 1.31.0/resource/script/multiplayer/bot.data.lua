@@ -476,6 +476,7 @@ Purchases = {
 				{priority=1.0, class=UnitClass.Tank,       unit="bt7_37_1", min_income=1.0, unlock=440,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.0, class=UnitClass.Tank,       unit="mk3_43(rus)", min_income=1.0, unlock=480,},
 				{priority=1.5, class=UnitClass.AATank,     unit="m16(rus)", min_income=1.5, unlock=360,},
+				{priority=1.0, class=UnitClass.AATank,     unit="gaz_aaa_dshk", min_income=1.0, unlock=90,}, -- 2026-12-23 owner: "put the gaz dshk in and make sure it has everything linked indirectly or directly"
 				{priority=2.0, class=UnitClass.Tank,          unit="t34_2_seq(rus)",            min_income=1.5, unlock=750, retire=1170, weight="medium", also={"t34_2", "t34_42", "t34_41"},}, -- 2026-12-04 was "t34_2_seq": the 1.31.0 buy card is "t34_2_seq(rus)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.0, class=UnitClass.Tank,       unit="m4a2(rus)", min_income=1.5, unlock=750, retire=1170, weight="medium",}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=2.0, class=UnitClass.Tank,          unit="t34_3_seq(rus)",            min_income=1.5, unlock=1170, weight="medium",}, -- 2026-12-04 was "t34_3_seq": the 1.31.0 buy card is "t34_3_seq(rus)"; owner "batch integrate just the non test lua scripts from here with credit"
@@ -612,6 +613,7 @@ Purchases = {
 				{priority=2.5, class=UnitClass.Vehicle,    unit="m3_guard(rus_guard)", unlock=240, support=true,}, -- 2026-12-04 was "m3_guard": the 1.31.0 buy card is "m3_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.5, class=UnitClass.Tank,       unit="t60_guard(rus_guard)",     min_income=1.0, unlock=420,}, -- 2026-12-04 was "t60_guard": the 1.31.0 buy card is "t60_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=1.5, class=UnitClass.Tank,       unit="t70_guard",     min_income=1.0, unlock=440,},
+				{priority=1.0, class=UnitClass.AATank,     unit="gaz_aaa_dshk_guard(rus_guard)", min_income=1.0, unlock=90,}, -- 2026-12-23 owner: "put the gaz dshk in and make sure it has everything linked indirectly or directly"
 				{priority=1.0, class=UnitClass.ATTank,     unit="su76_guard",    min_income=1.5, retire=1170,},
 				{priority=1.0, class=UnitClass.ATTank,     unit="np_t48(rus_guard)", min_income=1.5, unlock=410, retire=1170,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=2.0, class=UnitClass.Tank,          unit="m4a2",           min_income=1.5, unlock=750, retire=1170, weight="medium",},

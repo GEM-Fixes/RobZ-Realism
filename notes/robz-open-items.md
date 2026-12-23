@@ -10823,6 +10823,16 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   roads more). Undo: backups/drive-model-brief6-2026-12-16.
                   Fixed 2026-12-16 (edge case review): DriveTerrain takes the share (AS64+ turns it into the cost
                   1/share - 1 as for Terrain), so the rows are now 0.65 / 0.6 / 0.55; 0.54 / 0.67 / 0.82 were the costs.
+            N-909 TEST 2026-12-23 owner: "update the skink model and textures": the v23 pack's meshes, textures, materials and
+                  pictures over entity skink, skink_x, skink_xx (133 files); def and mdl kept. Largest change of a mesh edge
+                  1.2 units (6 cm, turret), so the turret hit volume (turret1.vol, live and wreck) is 8 % wider: half width
+                  20.2 to 21.8 units; the other hit volumes kept. Seen in a test mission 2026-12-23: model, crew, name, damage
+                  picture, wrecks. Check [T]: winter and desert paint, hits on tracks and wheels, the card in the buy menu.
+            N-908 TEST 2026-12-23 owner: "put the gaz dshk in and make sure it has everything linked indirectly or directly":
+                  entity gaz_aaa_dshk (+ _x, _xx), cards in rus/vehicles_41, _42, _43, _44-45 (owner: "All years, 1941-45") and rus_guard/vehicles_43-45, BALANCE.md
+                  0zzzzzzzzzL. Seen in a test mission 2026-12-23: three men aboard, the gunner stands at the gun and fires, name,
+                  picture, damage picture, 1024 rounds, both wrecks. Check [T]: the cards in the buy menu in every year (text, picture);
+                  fire at aircraft (68 deg up); a bot buys it. Estimates: 1000 rounds, 2800 kg. The pack's history text is not used.
             N-848 TEST 2026-12-23 owner: "Fix all of them" (AT rifle and launcher skill at the own level, assistants too;
                   BALANCE.md 0zzzzzzzzzE). 47 breeds. Check [T]: 1944-45: the SAS Section costs 261 MP and has 10 men, one of them the AT
                   Rifle Asst.; the paradropped one costs 313 MP and drops 10 men; the assistant of a

@@ -266,6 +266,9 @@ The 1944-45 preset has 33 more units that fought in those years, among them the 
 the Commonwealth, Lend-Lease Shermans, the M17 and the SU-57 for the Soviets, the Panther A and StuG IV for Germany, and
 Finnish and Hungarian vehicles and guns for the axis minors. Most of them are also in the 1944 preset and some in 1945.
 
+The Red Army and the Soviet Guards can buy the GAZ-AAA DShK, a fast six-wheel truck with a 12.7 mm heavy machine gun on an
+anti-aircraft tripod in the bed. The British Skink anti-aircraft tank has a rebuilt model with new textures.
+
 Infantry on foot has no cooldown any more: you can buy the same squad again as soon as you have the points. Squads
 that come with a half-track open and recharge like the half-track itself, and motorized squads open at 2:00 with 10
 seconds between buys. Hero cards, paradrops, officers and the Soviet bazooka and PIAT teams keep their waiting times.

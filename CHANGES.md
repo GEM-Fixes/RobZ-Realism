@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## GAZ-AAA DShK added; new Skink model and textures (2026-12-23, seen in a test mission, cards not bought)
+
+Owner 2026-12-23: "update the skink model and textures and put the gaz dshk in and make sure it has everything linked
+indirectly or directly".
+- New unit GAZ-AAA DShK, a six-wheel truck with a 12.7 mm DShK on its AA tripod (entity gaz_aaa_dshk with wreck _x and _xx).
+  Red Army 190 MP in every year (owner: "All years, 1941-45"), Soviet Guards 220 MP from 1943. BALANCE.md 0zzzzzzzzzL, N-908.
+  Linked: both cards, year set-up, names, card text, card pictures, damage picture, capture weight, cook-off rows, bots.
+  The model, textures and pictures are the pack's; the def is written new in the 1.31 form.
+- Skink AA: the v23 pack's rebuilt hull, turret, hatches and track links, three texture sheets (hull, turret, running gear)
+  in base, winter and desert paint, new wreck textures, new card picture, unit icon and damage picture. The def, model
+  file, price and texts are unchanged; the turret hit volume is 8 % wider, like the new turret. N-909.
+
 ## AT rifle and launcher infantry: skill at their own level, assistants too (2026-12-23, not run in the game)
 
 Owner 2026-12-23: "Fix all of them" (asked: the 6 gunners with a low launcher skill, and the assistants); "Adjust prices

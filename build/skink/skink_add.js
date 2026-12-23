@@ -1,4 +1,6 @@
 // build/skink/skink_add.js
+// DO NOT RUN AGAIN: the meshes, textures and pictures are those of the v23 pack since 2026-12-23 (N-909); this script copies
+// the first pack over them.
 // Adds the Skink AA (4 x 20 mm Polsten on the Grizzly / M4A1 hull) to the loose 1.31 tree.
 // Source: the two downloaded packs (made for 1.30.10), used as reference: binary files are copied,
 // text files are written in the 1.31 form. Owner 2026-12-11: "Integrate the skink from the two downloaded files."

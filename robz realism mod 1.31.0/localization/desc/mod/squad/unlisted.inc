@@ -323,6 +323,8 @@
 {"dshk_stank_guard(rus_guard)" "DShK Wheeled Mount"}
 ; [new] no buy-list card names this key
 {"dshk_zenit_guard(rus_guard)" "DShK Tripod"}
+; 2026-12-23 card "gaz_aaa_dshk_guard(rus_guard)"
+{"gaz_aaa_dshk_guard(rus_guard)" "GAZ-AAA DShK"}
 ; [new] no buy-list card names this key
 {"m43_guard(rus_guard)" "M-43"}
 ; [new] no buy-list card names this key

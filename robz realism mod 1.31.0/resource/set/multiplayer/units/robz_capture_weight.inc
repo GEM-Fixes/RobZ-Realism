@@ -194,6 +194,7 @@
 {"gaz67"                               ("robz_cw_car")}
 {"gaz67b"                              ("robz_cw_car")}
 {"gazaaa4m"                            ("robz_cw_car")}
+{"gaz_aaa_dshk"                        ("robz_cw_car")}
 {"gmc"                                 ("robz_cw_car")}
 {"gmc_art"                             ("robz_cw_car")}
 {"gmc_eng"                             ("robz_cw_car")}

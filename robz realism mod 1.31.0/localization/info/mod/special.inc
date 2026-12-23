@@ -85,6 +85,7 @@
 {"browning_m2hb" "<c(c3baae)>machine gun</c>"}
 {"dshk_stank" "<c(c3baae)>machine gun</c>"}
 {"dshk_zenit" "<c(c3baae)>machine gun</c>"}
+{"gaz_aaa_dshk" "<c(c3baae)>AA truck</c>"}
 {"ds39_degtyaryov" "<c(c3baae)>machine gun</c>"}
 {"maxim_1910_30" "<c(c3baae)>machine gun</c>"}
 {"sg43_goryunov" "<c(c3baae)>machine gun</c>"}

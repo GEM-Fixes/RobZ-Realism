@@ -699,6 +699,8 @@
 {"m3a1scout" "Brings: M3A1 Scout Car\n Armoured vehicle, light armour | Crew 2 | Riders 4\n MGs: main .50 cal M2HB\n Does: tows guns\n Notes: open top, side skirts"}
 ; carddesc v1 236cad56 2026-12-10
 {"m3_rus_single" "Brings: M5A1\n Armoured vehicle, light armour | Crew 2\n MGs: main .50 cal M2HB\n Does: tows guns, resupplies ammunition nearby\n Notes: open top"}
+; carddesc v1 ee84226f 2026-12-23
+{"gaz_aaa_dshk" "Brings: GAZ-AAA DShK\n Car, unarmoured | Crew 3\n MGs: DShK AA\n Does: tows guns"}
 ; carddesc v1 572bc85c 2026-12-10
 {"zis5" "Brings: ZiS-5\n Truck, unarmoured | Crew 2 | Riders 10\n Does: tows guns, resupplies ammunition nearby"}
 ; carddesc v1 89ddc9b1 2026-12-10

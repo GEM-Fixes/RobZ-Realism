@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzL. GAZ-AAA DShK: a new AA truck of the Red Army and the Soviet Guards (2026-12-23)
 0zzzzzzzzzE. AT rifle, launcher and Panzerfaust men and their assistants: skill = their own level (2026-12-23)
 0zzzzzzzzzD. Cards off the price formula put on it; Tunnel Digger 150 (2026-12-23)
 0zzzzzzzzzC. Mortars of 107 to 150 mm and rocket launchers over 10 rockets +25 %, their ammo +50 %; .50 cal half-tracks (2026-12-23)
@@ -241,6 +242,32 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzL. GAZ-AAA DShK: a new AA truck of the Red Army and the Soviet Guards
+
+Owner 2026-12-23: "update the skink model and textures and put the gaz dshk in and make sure it has everything linked
+indirectly or directly". On the years: "All years, 1941-45" (the pack had the Red Army card in 1944-45 only).
+N-908. Every figure follows a unit that is already in the mod: the like truck GAZ AA-4M (gazaaa4m) or the DShK on its AA
+tripod (dshk_zenit). [E] = estimate. Seen in a test mission on AS64 2026-12-23: loads, three men aboard, the gunner stands at the gun
+and fires, name, picture, damage picture and 1024 rounds show, both wrecks. The cards were not bought [T].
+
+| card | army | lists | MP | CP | crew | cooldown | first at | timer group |
+|---|---|---|---|---|---|---|---|---|
+| gaz_aaa_dshk | rus | 41, 42, 43, 44-45, 45 | 190 | 5 | 3 | 30 s | 90 s | d1, with the GAZ AA-4M |
+| gaz_aaa_dshk_guard | rus_guard | 43, 44-45, 45 | 220 | 5 | 3 | 30 s | 90 s | d1 |
+
+| figure | value | from |
+|---|---|---|
+| gun | DShK 12.7 mm, barrel 11 mm, traverse head 5 mm, turn 0.003 | dshk_zenit |
+| ammunition | 1000 rounds [E]: 900 AP, 100 mixed; the gun starts with an AP belt | one load in every year, as dshk_stan and dshk_stank |
+| tripod | three legs of 5 mm, each its own hit volume on its mesh; a hit on a leg does nothing to gun or truck | MG tripod leg rule, dshk_zenit |
+| broken gun | stops firing (prop with_gun) | rule of 2026-12-22 |
+| ram volume | 6.46 x 3.08 x 2.00 m (the folded-out bed sides count) | tools/ramvol rule |
+| sheet steel | body, bed, cab 2 mm; engine 1.5; fuel tank 2; tyres 0.5 | gazaaa4m |
+| weight | 2800 kg [E] | truck 2480 + gun and mount 157 + ammunition and boxes 160 |
+| top speed, reverse | 43.33 km/h (2/3 of 65), 8.3 km/h | gazaaa4m |
+| time to top speed | StartTime 27.3 (GAZ AA-4M 22.1) | 50 hp for 2.8 t, same formula |
+| wreck | tripod 5 mm | the living truck |
 
 ## 0zzzzzzzzzE. AT rifle, launcher and Panzerfaust men and their assistants: skill = their own level
 

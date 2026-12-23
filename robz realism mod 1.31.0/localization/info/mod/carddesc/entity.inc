@@ -208,6 +208,8 @@
 {"np_bm31" "Rocket artillery, unarmoured | Crew 2\n Gun: 300mm BM-31 rockets | range 280 m\n Rounds: HE 24\n Does: tows guns"}
 ; carddesc v1 89c23273 2026-12-10
 {"gazaaa4m" "Car, unarmoured | Crew 3\n MGs: Maxim 1910/30 AA\n Does: tows guns"}
+; carddesc v1 073630bc 2026-12-23
+{"gaz_aaa_dshk" "Car, unarmoured | Crew 3\n MGs: DShK AA\n Does: tows guns"}
 ; carddesc v1 4b6a53c0 2026-12-10
 {"bt5" "Tank, light armour | Crew 3 | Riders 4\n Gun: 45-mm 20K | range 170 m | pen 35 mm at 170 m (AP)\n Rounds: AP 50, HE 65\n MGs: coaxial DT-29 (optic)\n Notes: side skirts"}
 ; carddesc v1 6176973a 2026-12-10

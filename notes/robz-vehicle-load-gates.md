@@ -58,8 +58,8 @@ Owner 2026-12-04: "set blast loads thresholds and sizes based on individual vehi
 
 ## Counts
 
-- Vehicle and gun defs of the mod (fielded or not): 705. Tagged with a threshold: 402; robz_nxt_never: 92; tag pass (unchanged):
-  26; no tag (no class gate, B not over 2 kg): 185.
+- Vehicle and gun defs of the mod (fielded or not): 706. Tagged with a threshold: 402; robz_nxt_never: 92; tag pass (unchanged):
+  26; no tag (no class gate, B not over 2 kg): 186.
 - Answer at full load changed: 65 (to explode: 13, to burn out or quiet wreck: 52).
 
 ## Table (every def of the mod, path under resource/entity/-vehicle/)
@@ -368,6 +368,7 @@ Owner 2026-12-04: "set blast loads thresholds and sizes based on individual vehi
 | car/fiataa35/fiataa35.def                    | car          | 0       | 300        | 300    | 2      | -         | -               | -     | -    | -     | burns out   | burns out   | 19.2    | -                        | no mass          | -     | -      |
 | car/gaz67/gaz67.def                          | car          | 0       | 0          | 0      | 2      | -         | -               | -     | -    | -     | burns out   | burns out   | 0       | -                        | nothing          | -     | -      |
 | car/gaz67b/gaz67b.def                        | car          | 0       | 0          | 0      | 2      | -         | -               | -     | -    | -     | burns out   | burns out   | 0       | -                        | no mass          | -     | -      |
+| car/gaz_aaa_dshk/gaz_aaa_dshk.def            | car          | 0       | 50         | 50     | 2      | -         | -               | -     | -    | -     | burns out   | burns out   | 0       | -                        | no mass          | -     | -      |
 | car/gazaaa4m/gazaaa4m.def                    | car          | 0       | 0          | 0      | 2      | -         | -               | -     | -    | -     | burns out   | burns out   | 0       | -                        | no mass          | -     | -      |
 | car/gmc/gmc.def                              | car          | 0       | 265.5      | 265.5  | -      | -         | robz_he_stock   | -     | -    | -     | explodes    | explodes    | 0       | -                        | pass (prop only) | 1     | 1      |
 | car/gmc/gmc_art.def                          | car          | 0       | 252        | 252    | -      | -         | robz_he_stock   | -     | -    | -     | explodes    | explodes    | 0       | -                        | pass (prop only) | 1     | 1      |
