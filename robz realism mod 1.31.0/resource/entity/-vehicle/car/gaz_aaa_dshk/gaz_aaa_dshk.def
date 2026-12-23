@@ -77,9 +77,10 @@
 	("crew_human" place(gunner)	bone(gunner)	door(emit3) animation(gunner))
 	("crew_human" place(charger)	bone(charger)	door(emit5) animation(gunner))
 	{placer
-		{place "driver"		{group "gunner"} {visor "driver"}}
-		{place "commander"	{group "gunner"} {visor "driver"}}
-		{place "gunner"		{group "gunner"} {visor "main"} {turnoff {targetable 0}}}
+		{place "driver"		{group "crew"} {visor "driver"}}	; 2026-12-23 (owner: "Fix the other vehicles then too."): group crew as on isuzutx40_aa, so a broken cab shuts these seats (car.inc) and the crew can replace each other; was {group "gunner"}
+		{place "commander"	{group "crew"} {visor "driver"}}	; 2026-12-23 (owner: "Fix the other vehicles then too."): group crew as on isuzutx40_aa, so a broken cab shuts these seats (car.inc) and the crew can replace each other; was {group "gunner"}
+		{place "gunner"		{group "crew"} {visor "main"} {turnoff {targetable 0}}}	; 2026-12-23 (owner: "Fix the other vehicles then too."): group crew as on isuzutx40_aa, so a broken cab shuts these seats (car.inc) and the crew can replace each other; was {group "gunner"}
+		{place "charger"	{group "crew"}}	; 2026-12-23 (owner: "Fix the other vehicles then too."): group crew as on isuzutx40_aa, so the loader can take the place of the gunner or driver; was no line (group "charger")
 	}
 	{sensor
 		{visor "driver"

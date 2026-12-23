@@ -109,6 +109,7 @@
 					{Gears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of dual-drive armoured car box, reverse = forward AB 41, Csaba, Panhard 1 (dualdrive_ac_generic), 5 forward [E]: real 10.3 17.8 34.6 62.3 78 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/armoredcar.ext:150 (via resource/entity/-vehicle/btr/ab41/ab41.def:99)
 				{RearGears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of dualdrive_ac_generic, 5 gears [E]: real 10.3 17.8 34.6 62.3 78 km/h as share of the top forward speed; was 0.35 from resource/properties/armoredcar.ext:151 (via resource/entity/-vehicle/btr/ab41/ab41.def:99) ; 2026-12-12 owner: "amend all entity reverse speeds to their full realistic value": kept as the mirror of the forward gears (same box both ways, rear driver): reverse top = forward top at the game scale; the x 1.5 list with a cap written earlier today was taken back
 			{MaxSlope 23}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 23 deg [H1] (42.4 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			; as64-keys 1: 2026-12-23 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 88} {DriveMass 7520} {DriveBrakeTime 2.94})
 		}
 		{FuelBag
 			{volume 110}

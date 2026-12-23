@@ -11,6 +11,24 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Engine power, real weight, seats, views and sounds for the vehicles that missed them (2026-12-23, driven over open ground in a hidden test game)
+
+Owner 2026-12-23: "Are the skink and gaz up to date with all the tags based scripts?" and "Fix the other vehicles then too."
+Values: BALANCE.md 0zzzzzzzzzT. Open items N-919 (test), N-920 (view points of other vehicles), N-819 closed.
+- Engine power for the AS64+ drive model on 21 vehicle files that had none and drove by the old pull formula, so they crawled or stuck
+  off the road: Skink, AB 41, Sd.Kfz. 231 (6-Rad), Universal Carrier (Bren and PTRS), Wasp, 3-inch mortar carrier, Fiat 626 (3), Horch,
+  Isuzu (6), Maultier rocket launcher (sdkfz4), Sd.Kfz. 232, Guzzi, Universal tractor. 17 of them got their as64 copy.
+- Real weight in every game version: the four carriers 24,000 kg to 3,860 (Wasp 4,500), Isuzu 4,600 to 3,000, Horch 1,500 to 2,650,
+  Sd.Kfz. 232 11,740 to 8,300. The Horch keeps the crash table of an open car (tag robz_crash_as_open).
+- Two vehicles had the figures of another one since 2026-12-04. car/universal is the Soviet Universal farm tractor, not the Universal
+  Carrier: top speed 32 to 5.33 km/h, 22 hp. horch is a big open car of the 850 class, not the Horch 901: 60 to 83.33 km/h, 100 hp.
+- GAZ-AAA DShK, GAZ AA-4M and Isuzu mortar truck: driver, commander, gunner and loader sit in the seat group "crew", as on the other
+  gun trucks, so the crew can replace each other. A broken cab shuts these seats for new men until the repair.
+- GAZ-AAA DShK, GAZ AA-4M, GAZ-67B and the K50 tractor: the driver sees again. The file named a view point the model does not have.
+- Own engine and track sounds for the Skink, the Kugelblitz and both T-34M; they had the general tank sound.
+- M4A1 and M4A1 engineer tank: side tag for HE wear 30 mm (was 40), the 32.3 mm side after the cast factor.
+- build/as64twin: the date in the marks can be given (TWIN_DAY).
+
 ## GAZ-AAA DShK added; new Skink model and textures (2026-12-23, seen in a test mission, cards not bought)
 
 Owner 2026-12-23: "update the skink model and textures and put the gaz dshk in and make sure it has everything linked

@@ -1,0 +1,82 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/car/horch/horch.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/car.ext")
+	(include "/properties/selection/vehicle.inc"  scale(1.1))
+	{props "vehicle" "car" "wheeled" "vision_vehicle_low" "-tractor"}
+	{able "emit_on_attack"}
+	{PatherId "vehicle.small"}
+	("armor_light" args 1.0)
+
+	("crew_2_human")
+
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_gaz-m_driver"} {end "seat_driver_car"} {base "doorleft"}}
+			{reverse 	{end	"board_gaz-m_driver" -1} {base "doorleft" -1}}
+		}
+	}
+
+	{boarder
+		{anm "commander"
+			{forward	{begin	"board_gaz-m"} {end "seat_passenger"} {base "doorright"}}
+			{reverse 	{end	"board_gaz-m" -1} {base "doorright" -1}}
+		}
+	}
+
+ 	("crew_human" place(seat1)	bone(seat01)	door(emit1)	animation(passenger1))
+	("crew_human" place(seat2)	bone(seat02)	door(emit2)	animation(passenger2))
+
+	{boarder
+		{anm "passenger1"
+			{forward	{begin	"board_Horch_passanger_left"} {end "seat_willis_passenger"} {base "doorleft_passenger"}}
+			{reverse 	{end	"board_Horch_passanger_left" -1} {base "doorleft_close" -1}}
+		}
+	}
+
+	{boarder
+		{anm "passenger2"
+			{forward	{begin	"board_gaz-m"} {end "seat_willis_passenger"} {base "doorright"}}
+			{reverse 	{end	"board_gaz-m" -1} {base "doorright" -1}}
+		}
+	}
+
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+
+	{mass 2650}	; 2026-12-23 (owner: "Fix the other vehicles then too."): the model is a big open four-door Horch car of the 850 class, not the Horch 901 field car; real weight 2650 kg [H] (de.wikipedia, Horch 850); was {mass 1500}
+	{volume "engine"
+		{thickness 0.3}
+	}
+	{Chassis
+		{Locomotion ("locomotion") {MaxSpeed 83.33}	; 2026-12-23 (owner: "Fix the other vehicles then too."): the model is a big open four-door Horch car of the 850 class, not the Horch 901 field car; top speed 83.33 km/h = 2/3 x real 125 km/h [H]; was {MaxSpeed 60} | 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 60 km/h = 2/3 x real 90 km/h [E]; was {MaxSpeed 90} (set 2026-12-04 from MaxSpeed 25 of the macro) | 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): block opened to take the keys below; was one line
+			{Gears 0.27 0.46 0.71 1}	; 2026-12-23 (owner: "Fix the other vehicles then too."): the model is a big open four-door Horch car of the 850 class, not the Horch 901 field car; 4 forward [H], real 34 58 89 125 km/h [E], share of top; was {Gears 0.132 0.228 0.444 0.799 1}, the Horch 901 | 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Horch 4F + Gelaendegang 1R Kfz 15, Horch 901 (horch_901), 5 forward [E]: real 11.9 20.5 40 71.9 90 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was the macro gears
+			{RearGears 0.36}	; 2026-12-23 (owner: "Fix the other vehicles then too."): the model is a big open four-door Horch car of the 850 class, not the Horch 901 field car; 1 reverse gear, real 30 km/h [E] at the full real speed, share = real / MaxSpeed 83.33; was {RearGears 0.2}, the Horch 901 | 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), horch_901, 1 gear [E]: real 12 km/h (old share x real top 90 km/h) = game 12 km/h, share = real / MaxSpeed 60; was {RearGears 0.133} ; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of horch_901, 1 gear [E]: real 12 km/h as share of the top forward speed; was the macro reverse gears
+			{MaxSlope 17}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 17 deg [E], rear-drive class figure (about 30 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default 30 deg
+			{Power 100} {DriveBrakeTime 4.72}	; as64-keys 1: 2026-12-23 AS64+ only, not in the root file | 2026-12-23 (owner: "Fix the other vehicles then too."): the model is a big open four-door Horch car of the 850 class, not the Horch 901 field car; Power = 100 hp [H] (straight eight, 5 l); the entity {mass} is the real weight; DriveBrakeTime = MaxSpeed 83.33 km/h / 3.6 / (0.5 x g), the rule of brief 4; was: no drive model keys
+		}
+		{speed {Normal 83.33} {Fast 83.33}}	; 2026-12-23 (owner: "Fix the other vehicles then too."): the model is a big open four-door Horch car of the 850 class, not the Horch 901 field car; one top speed (2/3 x real 125 km/h); was {speed {Normal 60} {Fast 60}} | 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 90 km/h), Slow left to the engine (0.45 x top); was {speed {Normal 90} {Fast 90}}
+		("car_trace" fx("tracewheel03") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel03") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	{volume "wheellright2" {tags "wheel"} {component "wheelright2"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelright2 now takes its hits too
+	; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 6.57 x 2.06 x 1.25 m
+	{volume "ram"
+		{box 131.43 41.25 24.91}
+		{bone "body"}
+		{position 0 0 5.258}
+		{density 0}
+	}
+	{Extension "Horch.mdl"}
+	{tag "robz_ckv robz_pm_horch robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	{tag "robz_crash_as_open"}	; 2026-12-23 (owner: "Fix the other vehicles then too."): crash table by body, an open car: the real weight 2650 kg passes the 2500 kg truck line of robz_crash_car; open car table at any load. Was: no tag, 1500 kg (open table empty, closed table with a load aboard)
+	("robz_repair_spot" part(bodyback) x(-32.9) y(-0.6) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
+	("robz_repair_spot" part(cabin) x(5.3) y(-0.6) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the driver seat, was none
+	("robz_repair_spot_on" part(wheelright2) n(1) bone(body) x(-31.6) y(-16.5) z(-3.5) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+	("robz_repair_spot_on" part(wheelleft2) n(1) bone(body) x(-31.6) y(17) z(-3.5) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+}

@@ -199,7 +199,7 @@
 	{bone "gun_rot"
 		{speed 0.0015}
 	}
-	{tag "sgf_45 sgr_40 sgs_40 sgtf_70 sgts_45 sgtr_45"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 40 mm, side 40 mm, turret front 70 mm, side 45 mm, rear 45 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "sgf_45 sgr_40 sgs_30 sgtf_70 sgts_45 sgtr_45"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 40 mm, side 30 mm, turret front 70 mm, side 45 mm, rear 45 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-23 owner: Fix the other vehicles then too: side 32.3 mm since the cast factor, was sgs_40
 	{tag "robz_nxt_68 robz_nxr_10 robz_ckv robz_pm_m4a1 robz_prk_220 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_us_fg_art robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 31.55 kg (count 306.29, other 19), explodes over 4.73 kg = count 64.94 (bucket 68), 9.71 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 205.32 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)

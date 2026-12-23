@@ -256,6 +256,31 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzzzT. Engine power and real weight of the vehicles that had none (2026-12-23)
+
+Owner 2026-12-23: "Fix the other vehicles then too." (N-819). hp = {Power}, only read by AS64+. Weight = entity {mass}, every game version;
+where it is within 15 % of the real weight it stays and AS64+ gets the real weight as {DriveMass}. Marks: [H] source, [E] estimate.
+Brake time = top speed / (0.35 g tracked, 0.5 g wheels), the rule of 0zzzzzzzzU. Gears stay where the def holds the whole gearbox.
+
+| vehicle | hp | weight kg, old | weight kg, new | DriveMass | source |
+|---|---|---|---|---|---|
+| skink | 400 [H] | 29,500 | same | - | R-975, M4A1 hull; gears and rolling 0.05 as m4a1 |
+| ab41 | 88 [H] | 8,130 | same | 7,520 | Tanks Encyclopedia (AS-42 page) |
+| np_sdkfz231 (6-Rad) | 70 [H] | 5,500 | same | 5,350 | historyofwar.org; Magirus 70, Daimler 68, Buessing 65 |
+| universal_carrier, universal_carrier_ptrs | 85 [H] | 24,000 | 3,860 [H] | - | Wikipedia, tank-afv.com: laden 3 t 16 cwt |
+| gun_carrier_3_inch | 85 [H] | 24,000 | 3,860 [E] | - | the same carrier with the 3-inch mortar |
+| wasp | 85 [H] | 24,000 | 4,500 [E] | - | Canadian War Museum, a Mk II* that had a flame-thrower |
+| fiat626, _art, _inf | 65 [H] | 4,500 | same | 3,960 | it.wikipedia, truck-encyclopedia.com, empty |
+| horch | 100 [H] | 1,500 | 2,650 [H] | - | Horch 850, de.wikipedia; real 125 km/h (was 90), gears and reverse [E]; crash table open car |
+| isuzutx40, art, _inf, _eng, _aa, _mort | 72 [H] | 4,600 | 3,000 [H] | - | Isuzu TX40 of 1937, two axles, ja.wikipedia; weight of the army Type 97 truck, javehicles.weebly.com |
+| sdkfz4 | 68 [H] | 7,100 | same | - | Opel 3.6 l |
+| sdkfz232 (8-Rad, no card) | 155 [H] | 11,740 | 8,300 [H] | - | Wikipedia; 11.74 t is the 234 series |
+| guzzi-sa500 | 13.2 [H] | 200 | same | 180 | bikez.com, Moto Guzzi Alce; rolling 0.02 as the other bikes |
+| car/universal (tractor, no card) | 22 [H] | 2,000 | same | 2,100 | Universal farm tractor, kolesa.ru, ru.wikipedia; real 8 km/h, reverse 4 [E] |
+
+The cook-off rows of gun_carrier_3_inch, isuzutx40_aa, isuzutx40_mort and sdkfz232 follow the new weights (loadgate_gen --apply).
+HE wear: m4a1 and m4a1_eng side rung 40 to 30 (side 32.3 mm; rule of tools/safetygen).
+
 ## 0zzzzzzzzzL. GAZ-AAA DShK: a new AA truck of the Red Army and the Soviet Guards
 
 Owner 2026-12-23: "update the skink model and textures and put the gaz dshk in and make sure it has everything linked

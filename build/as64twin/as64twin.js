@@ -18,7 +18,7 @@
 // =================================================================================================================
 'use strict';
 const fs = require('fs'), path = require('path');
-const DAY = '2026-12-22', MARK = 'as64-keys', GATE = 'as64_enhanced';
+const DAY = process.env.TWIN_DAY || '2026-12-22', MARK = 'as64-keys', GATE = 'as64_enhanced';
 const ARGS = ['dpower', 'dmass', 'drolling', 'dgears', 'dbrake'];           // include parameters that only feed AS64+ keys
 const ONLY_ENH = ['Power', 'DriveClass', 'DriveMass', 'DriveGears', 'DriveRearGears', 'DriveBrakeTime', 'RollingResistance', 'DriveTerrain', 'Drive',
   'DriveEfficiency', 'TorquePeak', 'TorqueDrop', 'Grip', 'EngineBrake', 'GearInertia', 'ShiftTime', 'ShiftPull',

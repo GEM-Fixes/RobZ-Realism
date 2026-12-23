@@ -302,7 +302,8 @@ its governed figure is used, unless that variant is known to have had none at it
 38 km/h instead of 27, the Tiger I at 38, the early Tiger at 45, the M18 Hellcat at 89 and the Jeep at 105, while BT
 tanks use their speed on tracks. A few vehicles became slower, such as the SU-76M at 30 km/h, the Sturmtiger at 37.5 and
 the sIG 33 B at 20. Off-road driving is still slower than on the road, and a vehicle with a flat tyre drops to its slow
-speed.
+speed. On AS64+ the Skink, the British carriers, the Isuzu and Fiat trucks, the AB 41 and a few more now have their real
+engine power and no longer crawl or stick off the road.
 
 ## Collisions between vehicles
 

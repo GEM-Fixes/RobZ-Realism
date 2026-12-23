@@ -1,0 +1,144 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/ab41/ab41.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -9.2 0 -10.5}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": just ahead of the rear engine (box and part in armoredcar.ext). Was: none
+	{volume "fuel" {thickness 2}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; fuel tank 2 [G] GoH vehicle.ext fuel macro (internals 2); was no line (read 0)
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2421) sy(0.4675) ox(-2.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.71 x 2.08 m [I] from the model, box 5.89 x 3.05 m, class l3w2, centre -0.12 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": prop with_gun, a broken gun stops firing. Was: without it
+	{props "vehicle" "armored_car" "zenite" "tank" "turret" "turret_rotator" "wheeled" "vision_vehicle_medium" "muzzle_zenite" "with_gun"}
+	;{targetClass "armoredcar" "ap fg bullet"}
+	;{targetSelector "tank_aa"}
+	{PatherId "vehicle.small"}
+
+	{extension "crew.ext"}
+
+	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): hull front 15 confirmed [H1] Wikipedia Autoblindo Fiat-Ansaldo (Pignato 2004: 15 on the front plates); turret front 18 = Wikipedia maximum 18; hull sides, rear, engine and turret sides 8 have no historical figure (wiki only or kept)
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): was ("vol_body_plate_lower" name(body1) mm(15))
+		{tags "body"}
+		{component "body"}
+		{thickness 15	; 2026-11-30 (owner: "yes begin doing it", armour split): base; unsourced (sources differ), kept as read before
+			{front	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 15
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (rear face inside body2); was read 15
+			{left	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 15
+			{right	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 15
+			{top	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 15
+			{bottom	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 15
+		}
+	}
+	("vol_body_plate_lower" name(body2) mm(15))
+	{volume "turret"
+		{component "turret"}
+		{tags "turret" "body"}
+		{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [W] turret side and rear 8 (War Thunder wiki AB 41)
+			{front	18}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] turret front 18 (War Thunder wiki AB 41), kept; was read 18
+			{rear	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] turret side and rear 8 (War Thunder wiki AB 41); was read 9
+			{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] turret side and rear 8 (War Thunder wiki AB 41); was read 9
+			{right	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] turret side and rear 8 (War Thunder wiki AB 41); was read 9
+			{top	9}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret roof, unsourced, kept as read before; was read 9
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (turret floor on the hull roof); was read 9
+		}
+	}
+	{volume "crew"
+		{able {contact_ground 0}}
+	}
+	{component "turret"
+		{RepairTime 10}
+	}
+	{volume "engine"
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; unsourced (sources differ), kept as read before
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (front face inside body2); was read 10
+			{rear	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 15
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 10
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 10
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 10
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): unsourced (sources differ), kept as read before; was read 10
+		}
+	}
+	("armor_medium" args 1.0)
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 456, MG 1992 (box + loaded in the weapons); [H] Wikipedia, Comando Supremo AB 41: 456 rounds of 20 mm, 1992 of 8 mm; AP belt kept at 72
+	{extender "inventory"
+		{box
+			{item "bullet20_ita zenite" 220}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 228; earlier: 2026-11-29 (rounds-axis N6): HE added, AP 456 -> 228 + HE 228 (GoH Breda units about 1:1), total kept
+			{item "bullet20_ita zenite fg" 228}
+			{item "mab_38a" filled}
+			{item  "ammo bredam38_belt" 1872}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 1488; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [E] estimate, 5 %: 72 AP below, was 1560
+			{item  "ammo bredam38_belt ap" 72}
+			{item "oto_mod35 grenade" 5}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "20mm_m35" filling "bullet20_ita zenite" 8}
+			{charger "gunner"}
+			{gunner "gunner"}
+			("abm_zenite")
+		}
+		{place "mgun"
+			{type "mgun_coaxial"}
+			{weapon "breda_38_optic" filled}
+			{charger "gunner"}
+			{gunner "gunner"}
+			("abm_mgun")
+			{basic}
+		}
+		{place "mgun2"
+			{type "mgun_rear"}
+			{weapon "breda_38" filled}
+			{foresight "foresight5"}
+			{gunner "commander"}
+			{charger "commander"}
+			("abm_mgun")
+		}
+	}
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+
+	{mass 8130}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 52}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 52 km/h = 2/3 x real 78 km/h [H]; was {MaxSpeed 78} (set 2026-12-04 from {MaxSpeed	41})
+			{maxSpeedAtMaxTurn 15}
+			{StartTime 22}
+			{BrakeTime	1.5}
+			{StopTime	3}
+			{TurnRadius	5}
+					{Gears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of dual-drive armoured car box, reverse = forward AB 41, Csaba, Panhard 1 (dualdrive_ac_generic), 5 forward [E]: real 10.3 17.8 34.6 62.3 78 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/armoredcar.ext:150 (via resource/entity/-vehicle/btr/ab41/ab41.def:99)
+				{RearGears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of dualdrive_ac_generic, 5 gears [E]: real 10.3 17.8 34.6 62.3 78 km/h as share of the top forward speed; was 0.35 from resource/properties/armoredcar.ext:151 (via resource/entity/-vehicle/btr/ab41/ab41.def:99) ; 2026-12-12 owner: "amend all entity reverse speeds to their full realistic value": kept as the mirror of the forward gears (same box both ways, rear driver): reverse top = forward top at the game scale; the x 1.5 list with a cap written earlier today was taken back
+			{MaxSlope 23}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 23 deg [H1] (42.4 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 88} {DriveMass 7520} {DriveBrakeTime 2.94}	; as64-keys 1: 2026-12-23 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-23 drive model (owner: "Fix the other vehicles then too."): this vehicle had no engine power on the figures sheet and drove by the old pull formula. Power = 88 hp [H] (Tanks Encyclopedia, AS-42 page: ABM 2 gives 88 hp, the same as in the AB 41); DriveMass = the real weight, 7.52 t [H]; DriveBrakeTime = MaxSpeed 52 km/h / 3.6 / (0.5 x g), the rule of brief 4; was: no drive model keys
+		}
+		{FuelBag
+			{volume 110}
+			{rate	25}
+			{remain 110 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 52} {Fast 52}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 78 km/h); was {speed {Normal 78} {Fast 78}} (set 2026-12-04 from {speed {Normal 12}})
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	{Extension "ab41.mdl"}
+	; earlier: 2026-12-03 (owner 110.5: "110.5 yes"): 20 mm Breda 35 barrel 20 [G] as the like 20 mm barrels (GoH sdkfz250a_9.ext gun 20, staghound_mk1.ext gun 20); was 0 (no line)
+	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_m35 mean wall 14.8 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{volume "mgun2" {thickness 6}}	; 2026-12-11 owner: "6 add them": new rear MG barrel volume (ab41.mdl), MG barrel 6 (ANSWERS.md A6; DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "detail1" {thickness 0.5}}	; 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): detail1 is the spare wheel on the hull side (ab41.mdl cylinder like the road wheels): a tyre, 0.5 [E] = owner 86.1 tyre figure (road wheels read the armoredcar.ext class 5, listed for 110.2); was 0 (no line)
+	{volume "detail2" {thickness 0.5}}	; 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): detail2 is the spare wheel on the other hull side: a tyre, 0.5 [E] = owner 86.1 tyre figure; was 0 (no line)
+	{bone "turret"
+		{speed 0.007}
+	}
+	{bone "gun_rot"
+		{speed 0.003}
+	}
+;("turret_speed_zenite")
+	{tag "sgf_16 sgr_16 sgs_16 sgtf_20 sgts_8 sgtr_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 16 mm, side 16 mm, turret front 20 mm, side 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_ckv robz_pm_ab41 robz_prk_18 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ita_zenite_fg robz_ckg_4 robz_cki_g_oto_mod35"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 17.92 kg, events c4 g4 + small arms, box 0.18 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(5.1) y(0.5) z(10) l(8) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+}

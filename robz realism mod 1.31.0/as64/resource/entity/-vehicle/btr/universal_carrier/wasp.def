@@ -1,0 +1,151 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/universal_carrier/wasp.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2579) sy(0.4103))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.05 x 2.27 m [I] from the model, box 5.17 x 3.25 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "vehicle" "armored_car" "tractor" "tank" "-turret" "opened" "vision_vehicle_low" "muzzle_small"}
+
+	{extender "enumerator"}
+
+	("vol_sticky_grenade_target" name(sticky))
+
+	("vol_body_plate_component_first" name(body1) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body1) mm(8))
+	("vol_body_plate_component_first" name(body2) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body2) mm(8))
+	("vol_body_plate_component_first" name(body3) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body3) mm(8))
+	("vol_body_plate_component_first" name(body4) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body4) mm(8))
+	("vol_body_plate_component_first" name(body5) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body5) mm(8))
+	("vol_body_plate_component_first" name(body6) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body6) mm(8))
+	("vol_body_plate_component_first" name(body7) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body7) mm(8))
+	;("vol_body_plate_component_first" name(body8) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body8) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, wasp.mdl (body1-7, body9-12) has no volume body8; kept as a comment, was live
+	("vol_body_plate_component_first" name(body9) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body9) mm(8))
+	("vol_body_plate_component_first" name(body10) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body10) mm(8))
+	("vol_body_plate_component_first" name(body11) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body11) mm(8))
+	("vol_body_plate_component_first" name(body12) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] wasp_mk2c.ext body1-5 base 10; was ("vol_body_plate_component_first" name(body12) mm(8))
+	{volume "body"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (one block per plate, merged with the macro volume above)
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] wasp_mk2c.ext body1-5 base 10; base
+			{front	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upward tub face 7 [G] wasp_mk2c.ext body1 top 7 (engine cover and open bays in one slot); was read 12 (area body)
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] wasp_mk2c.ext body1-5 base 10; was read 8 (area body)
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] wasp_mk2c.ext body1-5 base 10; was read 8 (area body)
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] wasp_mk2c.ext body1-5 base 10; was read 8 (area body)
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] wasp_mk2c.ext body1-5 base 10; was read 8 (area body)
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] wasp_mk2c.ext body1-5 base 10; was read 8 (area body)
+		}
+	}
+
+	{volume "inventory"
+		{thickness 2}
+	}
+
+	; 2026-12-22 owner: "Make sure all armored cars have a transmission": size of the gearbox box, read by new_components (tank_unarmed.ext),
+	;   so it stands before the class macro; its place is in the volume line below. Was: {Box 7 8 8} as a second shape in that line
+	(define "robz_transmission_box" {Box 7 8 8})
+	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(12 8 8 8))
+	; 2026-12-11 owner: "1 move": no main gun (flame gun only), so no breech box to hit: ("robz_breech_none") per BREECH.md step 6 makes
+	;   gun_breech no target with no ables (no hit, no blast) [I]. Was: gun_breech 0.5 m box at the model origin, read 25
+	;   (area gun, tank_unarmed.ext), seen solid outside on the sheet (W0149)
+	("robz_breech_none")
+	; 2026-12-22 owner: "Make sure all armored cars have a transmission": gearbox box moved behind the engine
+	;   (the carrier has it at the rear axle) and made smaller to fit. Was: 10 10 10 at the model origin, in the engine or ammunition box
+	{volume "transmission" {Position -29 0 12.5}}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number":
+	;   the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: engine area 25 (tank_unarmed.ext armor_tank, W0146)
+	("armor_engine"  t(5 5 5 5))
+
+
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_tank_left"} {end "seat_driver_car"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "commander"
+			{forward	{begin	"board_tank_left"} {end "seat_passenger"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+	}
+	("crew_human_visible_anm" place(driver)		door1(emit1) door2(emit2) anm_left(driver) anm_right(driver) visor(driver))
+	("crew_human_visible_anm" place(commander)	door1(emit1) door2(emit2) anm_left(commander) anm_right(commander) visor(main))
+	{placer
+		{place "driver" {group "crew"} {visor "driver"}{openForCrush 0}}
+	}
+
+	{sensor
+		{visor "main"
+			{vision "tank_main-l"}
+			{bone "foresight4"}
+		}
+	}
+	{Placer
+		{place "attach01"
+			{entity "balloon_tank"}
+			{Linkbone "attach01"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+		{place "attach02"
+			{entity "balloon_tank"}
+			{Linkbone "attach02"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+	}
+	{extender "inventory"
+		{box
+			{item "tank_balloon" filled}
+		}
+	}
+	{Weaponry
+		{place "flamer1"
+			{type "mgun_hull"}
+			{weapon "flamer_t_uk" filled}
+			{LinkBone "mgun"}
+			{LinkAnimation "off"}
+			{foresight "foresight4"}
+			{gunner "commander"}
+			{charger "commander"}
+			("abm_mgun")
+		}
+	}
+
+	{mass 4500}	; 2026-12-23 real weight (owner: "Fix the other vehicles then too."): Mk II* carrier that had carried a flame-thrower 4.5 t [E] (Canadian War Museum); was {mass 24000}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.56) len(0.4))
+		{Locomotion ("locomotion")
+			{MaxSpeed 32}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 32 km/h = 2/3 x real 48 km/h [E]; was {MaxSpeed 48} (set 2026-12-04 from {maxspeed   28})
+			{maxSpeedAtMaxTurn 5}
+			{StartTime  15}
+			{TurnTime   10}
+			{TurnStart  0.6}
+			{TurnRadius 6}
+			{TurnStop   0.5}
+			{BrakeTime  1}
+			{StopTime   1.5}
+			{Gears 0.156 0.325 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Ford Canada/UK truck 4F1R (ford_4sp), 4 forward [E]: real 7.5 15.6 28.4 48 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.15 0.25 0.35 1}
+			{RearGears 0.191}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), ford_4sp, 1 gear [E]: real 6.1 km/h (old share x real top 48 km/h) = game 6.1 km/h, share = real / MaxSpeed 32; was {RearGears 0.127} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ford_4sp, 1 gear [E]: real 6.1 km/h as share of the top forward speed; was {RearGears  0.30}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 85} {DriveBrakeTime 2.59}	; as64-keys 1: 2026-12-23 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-23 drive model (owner: "Fix the other vehicles then too."): this vehicle had no engine power on the figures sheet and drove by the old pull formula. Power = 85 hp [H] (Ford V8, Universal Carrier); the entity {mass} is the real weight; DriveBrakeTime = MaxSpeed 32 km/h / 3.6 / (0.35 x g), the rule of brief 4; was: no drive model keys
+		}
+		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 48 km/h); was {speed {Normal 48} {Fast 48}} (set 2026-12-04 from {speed {Normal 28} {Slow 28}})
+	}
+
+	{Extension "wasp.mdl"}
+	{tag "sgf_10 sgr_10 sgs_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm, side 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+	{volume "body" {tags "op_bay"} {able {holed}}}
+	("vol_body_hole_only" name(hole_bodf))
+	("vol_body_hole_only" name(hole_bodr))
+	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor, ot_floor2 = floor box of the open compartment (model volume), op_in so a falling
+	;   round bursts inside
+	; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses": inside floor box
+	;   thickness back from 27 (otfinal) to its value before (new otfinal boxes: 1). A round piercing an op_in volume
+	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
+	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
+	;   ot_floor2 1 (new box of otfinal, written then with 27)
+	{volume "ot_floor2" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
+	{tag "robz_ckv robz_pm_wasp robz_prk_0 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(26.9) y(-5.3) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_rot), was none
+	("robz_repair_spot" part(mantlet) x(26.9) y(-5.3) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_rot), was none
+}

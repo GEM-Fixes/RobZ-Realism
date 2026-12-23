@@ -532,6 +532,28 @@
 	}
 	("burn_by_engine" args 0.3)
 }
+; 2026-12-23 (owner: "Fix the other vehicles then too."): these had no block and drove with the general tank sound. Skink: M4A1 hull and engine.
+;   kblitz: Panzer IV hull. t34m: T-34 hull.
+;   A flak vehicle keeps the light turret sound of cannon.inc (read after this file).
+{"skink tank"
+	{on "add_movement_sound" overload
+		{link_sound "move"				"vehicle/tracks/m4a2"  }
+		{link_sound "engine"			"vehicle/engine/radial_high"		}
+		{link_sound "engine_end"		"vehicle/engine/radial_stop"	}
+		{link_sound "exhaust"			"vehicle/engine/radial_start"	}
+		{link_sound "rotate_turret" 	"vehicle/turret/heavy"	}
+		{link_sound "idle"			"vehicle/engine/radial_idle"}
+	}
+}
+{"kblitz tank"
+	("pz4_sound")
+}
+{"t34m tank"
+	("t34_sound")
+}
+{"t34m_single tank"
+	("t34_sound")
+}
 {"m4a1_76w tank"
 	{on "add_movement_sound" overload
 		{link_sound "move"				"vehicle/tracks/m4a2"  }

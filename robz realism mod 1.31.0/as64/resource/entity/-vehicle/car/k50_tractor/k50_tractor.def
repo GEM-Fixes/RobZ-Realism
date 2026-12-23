@@ -40,7 +40,7 @@
 	{sensor
 		{Visor "driver"
 			{vision "moto_around"}
-			{bone "visor1"}
+			{bone "visor"}	; 2026-12-23 (owner: "Fix the other vehicles then too."): the model has one viewport bone, "visor"; was {bone "visor1"}, which is not in the model (no view for the driver)
 		}
 	}
 	{extender "inventory"

@@ -167,7 +167,7 @@
 		}
 	}
 
-	{mass 4600}
+	{mass 3000}	; 2026-12-23 real weight (owner: "Fix the other vehicles then too."): Isuzu TX40, two axles, army Type 97 truck, 3.0 t [H]; was {mass 4600}
 	{Chassis
 		{Locomotion ("locomotion")
 			{TurnRadius 6}
@@ -176,6 +176,7 @@
 			{RearGears 0.192}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), truck_4sp_generic, 1 gear [E]: real 7.7 km/h (old share x real top 60 km/h) = game 7.7 km/h, share = real / MaxSpeed 40; was {RearGears 0.128} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of truck_4sp_generic, 1 gear [E]: real 7.7 km/h as share of the top forward speed; was {RearGears	0.4}
 				{Gears 0.157 0.323 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 4F1R truck box Isuzu TX40, Lancia 1ZM, Type 93 AC, Fiat 626 base (truck_4sp_generic), 4 forward [E]: real 9.4 19.4 35.5 60 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/isuzutx40_aa/isuzutx40_aa.def:171)
 			{MaxSlope 17}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 17 deg [E], rear-drive class figure (about 30 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			; as64-keys 1: 2026-12-23 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 72} {DriveBrakeTime 2.27})
 		}
 		{FuelBag
 			{volume 120 }

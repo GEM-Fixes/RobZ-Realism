@@ -10805,7 +10805,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (mod "as64_enhanced" ...) as it skips (mod "mp" ...); a Classic copy of RobZ (without as64/) the
                   same. Check a vanilla start and an AS64 Classic start [T]. Brief 4: still TEST; note Classic now
                   changes on purpose in one way, the entity {mass} of 90 defs (N-820).
-            N-819 OPEN 2026-12-16 16 defs have no hp or mass in loco.report (ab41, gun_carrier_3_inch, np_sdkfz231,
+            N-819 DONE 2026-12-23 (owner: "Fix the other vehicles then too.", figures in BALANCE 0zzzzzzzzzT, test N-919).
+                  Was: OPEN 2026-12-16 16 defs have no hp or mass in loco.report (ab41, gun_carrier_3_inch, np_sdkfz231,
                   universal_carrier x2, wasp, fiat626 x3, horch, isuzutx40 x6): they take the model through the
                   macro but drive by the old pull formula (level 1). Need hp and t to get Power. Brief 4: still OPEN;
                   they have no Enhanced list, so no new BrakeTime either.
@@ -11257,6 +11258,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-920 OPEN 2026-12-23 a second view point named in the def is not in the model, so it sees nothing (found while
+                  the four trucks were fixed, code read only): flammpz38, hetzer_ger2, stug3g (3 defs), stug4g (2 defs)
+                  "top" on foresight3; elefant (2) "back" on foresight4; centurion "side" on foresight6; m3grant "main-l"
+                  and "mgun" on visor3 and visor4; type93scout "top" on mgun_rot; np_sdkfz250_7 "gunner1" on
+                  foresight3; m3a1scout "commander"; 3ro "main"; np_t15, np_t48 (3), m2halftrack_2 "main" on mgun;
+                  np_willysat "main". Some models name the bone inside an include, so look at each first. A fix gives
+                  these vehicles more view than today, so it is a choice for the owner.
+            N-919 TEST 2026-12-23 owner: "Fix the other vehicles then too." (BALANCE 0zzzzzzzzzT). State: driven over open ground in a hidden test game. Still to
+                  see in a match: (1) carriers of 3.9 t in crashes and pushed by tanks; (2) GAZ-AAA DShK, GAZ AA-4M and
+                  Isuzu mortar truck with a broken cab: the seats take no new men until the repair (in the
+                  test the men aboard stayed at the gun; whether they still fire was not tried); (3) the sounds of Skink,
+                  Kugelblitz and both T-34M. Known: karlthor (17.7 t, own script) keeps no engine power; the Skink barrels
+                  do not move when firing and the GAZ wreck throws no loose pieces (N-802, needs new model files).
             N-912 TEST 2026-12-22 owner: "Rifle grenades / 1 fix". Built (CHANGES 2026-12-22): 15 breeds in_hands, 16 lines in
                   target/ammo.set for the Japanese Type 99 and British EM-3 rifle grenades. In game: (1) buy each American
                   grenadier squad: launcher in hand, no sandbags; the ranger sniper holds the M1903A4; (2) British and

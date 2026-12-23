@@ -76,7 +76,7 @@
 		{SteerOff	40}         ; ᪮                       .    ﭨ ,  ࠤ ᮢ   ᥪ㭤
 		{SplineRadius 2}		;   ࠭ 祭   ࠤ              ᯫ     ,    ஢
 		{MaxSlope 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [E], wheeled class figure, drive not known, no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-		; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {DriveClass "moto"} {DriveBrakeTime 3.4})
+		; as64-keys 1: 2026-12-23 {Power 13.2} {DriveMass 180} {RollingResistance 0.02} added in the as64 copy | 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {DriveClass "moto"} {DriveBrakeTime 3.4})
 	}
 	{FuelBag
 		{volume 50 }	; liters
