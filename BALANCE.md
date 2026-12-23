@@ -275,8 +275,12 @@ Prices (price formula, pricecalc calc before and after; all other cards and rows
 |---|---|---|---|---|
 | stormtroopers(eng), SAS Section | 41 | 259 | 261 | +0.51 |
 | stormtroopers_drop(eng), paradropped | 41 | 310 | 313 | +0.51 |
-| stormtroopers(eng), SAS Section | 43, 44-45, 45 | 245 | 248 | +0.51 |
-| stormtroopers_drop(eng), paradropped | 43, 44-45, 45 | 294 | 297 | +0.51 |
+| stormtroopers(eng), SAS Section | 43, 44-45, 45 | 245 | 261 (248 by the skill, 13 for the tenth man) | +3.06 |
+| stormtroopers_drop(eng), paradropped | 43, 44-45, 45 | 294 | 313 (297 by the skill, 16 for the tenth man) | +3.06 |
+
+The tenth man (owner, later the same day: "Do all fixes"): the AT rifle assistant eng_sas_at_rifle_assist stood on both cards
+as member8 since 2026-12-04, but squad_7 and squad_7_vehicle read member1 to 7 only, so he never appeared. The cards now use
+squad_8 and squad_8_vehicle: 10 men, as before 2026-12-04. No other card names a member its macro does not read.
 
 | soldier | kill score | CP and CW | level |
 |---|---|---|---|

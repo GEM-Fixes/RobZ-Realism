@@ -601,8 +601,8 @@
 {"mech_rifles(eng)" "Brings: M5A1, 10 men\n Half-track, light armour\n MGs: main .50 cal M2HB\n Does: tows guns, resupplies ammunition nearby\n Notes: open top\n Men 10 | Skill 4 (leader 5, 2 men 3)\n Weapons: Lee-Enfield No.1 Mk.III* x8, Sten Mk.V, Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger\n AT: P.I.A.T. Mk.I 35%, AT grenade N73 ~6"}
 ; carddesc v1 0b7c7684 2026-12-10
 {"paratroopers_drop(eng)" "Brings: Dropzone, 10 men\n Drop-zone\n Men 10 | Skill 6 (2 leaders 7)\n Weapons: Sten Mk.V x5, Bren x3, Lee-Enfield No.1 Mk.III* [Veteran] x2\n AT: AT grenade N73 x10"}
-; carddesc v1 38fd7e36 2026-12-10
-{"stormtroopers_drop(eng)" "Brings: Dropzone, 9 men\n Drop-zone\n Men 9 | Skill 7 (3 men 6)\n Weapons: Sten Mk.V x4, Lee-Enfield No.1 Mk.III* [Veteran] x3, Bren x2\n AT: P.I.A.T. Mk.I, Boys .55 Mk.I, AT grenade N73 x5"}
+; carddesc v1 37ab7434 2026-12-23
+{"stormtroopers_drop(eng)" "Brings: Dropzone, 10 men\n Drop-zone\n Men 10 | Skill 7\n Weapons: Sten Mk.V x4, Lee-Enfield No.1 Mk.III* [Veteran] x4, Bren x2\n AT: P.I.A.T. Mk.I, Boys .55 Mk.I, AT grenade N73 x6"}
 ; carddesc v1 dc4e7434 2026-12-10
 {"universal_carrier_seq(eng)" "Brings: Universal Carrier\n Troop carrier, light armour | Crew 2 | Riders 2\n MGs: hull Bren\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 270a52af 2026-12-10
@@ -825,8 +825,8 @@
 {"bl72" "Brings: BL 7.2-inch Howitzer\n Super-heavy field howitzer | Crew 2\n Gun: 183mm BL 7.2 inch | range 600 m | pen 400 mm at 600 m (AP)\n Rounds: AP 2\n Notes: needs a tow"}
 ; carddesc v1 9c50e82c 2026-12-10
 {"land_mattress" "Brings: Land Mattress\n Rocket artillery | Crew 2\n Gun: 76mm RP-3 rockets | range 315 m\n Rounds: HE 32\n Notes: needs a tow"}
-; carddesc v1 8aa1c6f5 2026-12-10
-{"elites_43_drop(ger)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 7 (3 men 6)\n Weapons: Karabiner 98k [Veteran] x4, FG-42 x2, Karabiner 98k Gewehrgranatgerat x2\n AT: Panzerwurfmine x3, Gew.Pz.Gr.40 Gross ~2"}
+; carddesc v1 af15fef9 2026-12-23
+{"elites_43_drop(ger)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 7\n Weapons: Karabiner 98k [Veteran] x4, FG-42 x2, Karabiner 98k Gewehrgranatgerat x2\n AT: Panzerwurfmine x3, Gew.Pz.Gr.40 Gross ~2"}
 ; carddesc v1 d621aaee 2026-12-10
 {"np_sdkfz8_flak" "Brings: 88mm FlaK 36 Auf Zgkw 12t\n Armoured vehicle, light armour | Crew 3\n Gun: 88mm FlaK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 15, APCR 4, HEAT 5, HE 15\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 498247a0 2026-12-10
@@ -865,8 +865,8 @@
 {"m114" "Brings: M114\n Heavy field howitzer | Crew 2\n Gun: 155mm M114 | range 500 m\n Rounds: HE 9, Smoke 6\n Notes: needs a tow"}
 ; carddesc v1 e704b834 2026-12-10
 {"m115" "Brings: M115 203mm Howitzer\n Super-heavy field howitzer | Crew 2\n Gun: M115 203mm | range 560 m | pen 400 mm at 560 m (AP)\n Rounds: AP 2\n Notes: needs a tow"}
-; carddesc v1 e531c30e 2026-12-10
-{"elites_42_drop(ger)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 7 (3 men 6)\n Weapons: Karabiner 98k [Veteran] x5, Karabiner 98k Gewehrgranatgerat x2, MG 42 w/ 250-round Belt x2\n AT: Gew.Pz.Gr.40 Gross ~2, Panzerwurfmine"}
+; carddesc v1 1759b0be 2026-12-23
+{"elites_42_drop(ger)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 7\n Weapons: Karabiner 98k [Veteran] x5, Karabiner 98k Gewehrgranatgerat x2, MG 42 w/ 250-round Belt x2\n AT: Gew.Pz.Gr.40 Gross ~2, Panzerwurfmine"}
 ; carddesc v1 a6c7248f 2026-12-10
 {"pak36" "Brings: 37mm PaK 36\n Light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 6, APCR 5, HEAT 5, HE 5\n Notes: needs a tow"}
 ; carddesc v1 2799e0b9 2026-12-10
@@ -879,8 +879,8 @@
 {"pz4g_42" "Brings: PzKpfw IV Ausf. G\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; carddesc v1 ffd21293 2026-12-10
 {"stug3e" "Brings: StuG III Ausf. E\n Self-propelled gun, medium armour | Crew 4\n Gun: 75mm StuK 37 L/24 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: AP 16, HEAT 6, HE 23, Smoke 4\n Notes: no turret"}
-; carddesc v1 a74ba461 2026-12-10
-{"elites_41_drop(ger)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 7 (2 men 6)\n Weapons: Karabiner 98k [Veteran] x5, MP 40 x2, MG 34 x2\n AT: Panzerwurfmine"}
+; carddesc v1 e0f66abd 2026-12-23
+{"elites_41_drop(ger)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 7\n Weapons: Karabiner 98k [Veteran] x5, MP 40 x2, MG 34 x2\n AT: Panzerwurfmine"}
 ; carddesc v1 f94fd153 2026-12-10
 {"pz3e" "Brings: PzKpfw III Ausf. E\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 37mm KwK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 58, APCR 8, HE 58\n MGs: coaxial 2x MG 34, hull MG 34 (optic)"}
 ; carddesc v1 f93b6632 2026-12-10

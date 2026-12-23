@@ -9,8 +9,8 @@
 ; carddesc v1 e7fdc0be 2026-12-10
 {"elites_drop(usa)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 5 (leader 6, 2 men 3)\n Weapons: M1 Garand x5, M1A1 Carbine x4, Thompson M1A1\n AT: M9A1 Anti-tank grenade (HEAT) ~1"}
 ; [new] card "elites_101st_drop(usa)" cost 402 lvl 5 | soldiers usa_elite_101st_para_sgt, usa_elite_101st_para, usa_elite_101st_parab x2, usa_elite_101st_para_grenadier, usa_elite_101st_para3 x2, usa_elite_101st_para3_asst x2, usa_elite_101st_para3b, usa_elite_101st_para3b_asst, usa_elite_101st_para4 | vehicles airborne_spawner | tags infantry all inf_only 44 45 only-one | units/usa/squads_43-4...
-; carddesc v1 74a11e76 2026-12-10
-{"elites_101st_drop(usa)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 7 (3 men 6)\n Weapons: M1 Garand x6, M1A1 Carbine x3, M1918 B.A.R. x2\n AT: M18 Recoilless Rifle, M9A1 Anti-tank grenade (HEAT) ~1"}
+; carddesc v1 fc9b306b 2026-12-23
+{"elites_101st_drop(usa)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 7\n Weapons: M1 Garand x6, M1A1 Carbine x3, M1918 B.A.R. x2\n AT: M18 Recoilless Rifle, M9A1 Anti-tank grenade (HEAT) ~1"}
 ; [new] card "paramarines_drop(usa)" cost 328 lvl 1 | soldiers usa_paramarine_sgt, usa_paramarine2, usa_paramarine, usa_paramarineb x3, usa_paramarine_grenadier, usa_paramarine3 x2, usa_paramarine3_asst x2 | vehicles airborne_spawner | tags infantry all inf_only 42 43 44 only-one | units/usa/squads_43-45.set:35
 ; carddesc v1 9da651f8 2026-12-10
 {"paramarines_drop(usa)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 6\n Weapons: M1941 Johnson Rifle x3, M1 Garand x3, M50 Reising x2\n AT: Boys .55 Mk.I, Dynamite x3, M9A1 Anti-tank grenade (HEAT) ~1"}

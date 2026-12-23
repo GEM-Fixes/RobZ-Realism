@@ -10,8 +10,8 @@
 {"pzgren_mech(ger)" "Brings: SdKfz 251/1, 9 men\n Armoured vehicle, light armour | Crew 1\n MGs: main MG 34 x2\n Does: tows guns, resupplies ammunition nearby\n Notes: open top\n Men 9 | Skill 5 (leader 6, 2 men 3)\n Weapons: Karabiner 98k x3, StG 44 x2, MG 42 x2\n AT: Panzerfaust 60 x2"}
 ; -- button squad1, group squad_5 --
 ; [new] card "elites_44_drop(ger)" cost 423 lvl 1 | soldiers ger_fallschirm_sl, ger_fallschirm_sl_asst_fg_44, ger_fallschirm_sniper, ger_fallschirm_grenadier x2, ger_fallschirm_pzfst_stg, ger_fallschirm_mg x2, ger_fallschirm_mg_asst x2 | vehicles airborne_spawner | tags infantry all inf_only 44 45 only-one | units/ger/squads_44.set:81
-; carddesc v1 86cd501d 2026-12-10
-{"elites_44_drop(ger)" "Brings: Dropzone, 10 men\n Drop-zone\n Men 10 | Skill 7 (3 men 6)\n Weapons: Karabiner 98k [Veteran] x4, Karabiner 98k Gewehrgranatgerat x2, MG 42 w/ 250-round Belt x2\n AT: Panzerfaust 30 x2, Panzerwurfmine x2, Gew.Pz.Gr.40 Gross ~2"}
+; carddesc v1 5a8ea7f8 2026-12-23
+{"elites_44_drop(ger)" "Brings: Dropzone, 10 men\n Drop-zone\n Men 10 | Skill 7\n Weapons: Karabiner 98k [Veteran] x4, Karabiner 98k Gewehrgranatgerat x2, MG 42 w/ 250-round Belt x2\n AT: Panzerfaust 30 x2, Panzerwurfmine x2, Gew.Pz.Gr.40 Gross ~2"}
 ; -- button v22, group c6 --
 ; [new] card "sgrw_34_ger" cost 320 lvl 1 | soldiers vehicle_supporter x2 | vehicles sgrw_34 | tags all 39 40 41 42 43 44 45 mortar | units/ger/vehicles_44.set:64 | {info sgrw_34}; also under ger_ss/v22, ger_ss/v2, axis_minor/v2, ger/v2; cards sgrw_34_ger, sgrw_34_ss(ger_ss), sgrw_34; copy of sgrw_34 (with crew)
 ; carddesc v1 0e0ba2cd 2026-12-10

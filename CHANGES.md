@@ -19,8 +19,12 @@ and scores and such as usual". BALANCE.md 0zzzzzzzzzE (every soldier), N-848.
   was 1. The two SAS AT riflemen get AT rifle skill 7, was 6.
 - Assistants: 21 launcher assistants and 18 AT rifle assistants now have the skill of the weapon they assist at their own
   level, for when they pick it up. The AT rifle skill stands above the rifle skill.
-- Price formula: SAS Section 259 -> 261 (1941) and 245 -> 248 (1943 on), paradropped 310 -> 313 and 294 -> 297, 0.51 CP
-  more each. No other card changes: the formula does not count a skill for a weapon a man does not carry.
+- The SAS Section and its paradrop have 10 men again from 1943 on, were 9: the AT rifle assistant was on the cards but
+  never appeared, because their card macro read seven members and he is the eighth. Owner, later: "Do all fixes".
+- Price formula: SAS Section 259 -> 261 (1941) and 245 -> 261 (1943 on), paradropped 310 -> 313 and 294 -> 313; CP + 0.51
+  and + 3.06. No other card changes: the formula does not count a skill for a weapon a man does not carry.
+- Card texts: the two SAS texts say 10 men; "3 men 6" or "2 men 6" is gone from seven paradrop
+  texts (all their men are at skill 7).
 - Kill score: SAS AT riflemen 28.15 -> 30.65, Soviet tank rider 13.21 -> 14.46.
 - breed_soldier.inc: the header says so for assistants; no macro changed.
 

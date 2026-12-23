@@ -230,8 +230,8 @@
 ; carddesc v1 753cd4a4 2026-12-11
 {"smgs(eng)" "Men 10 | Skill 4 (2 leaders 5)\n Rifles: Lee-Enfield No.1 Mk.III* x5\n SMGs: Sten Mk.V, Sten Mk.II x3 | MGs: Bren\n AT: AT grenade N73 ~1 | Grenades: Mills bomb No.36 x14\n Smoke: 8 | Tools: Small shovel x10, Shovel and bags x5\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [vanilla] card "stormtroopers(eng)" cost 302 lvl 1 | soldiers eng_sas_cpl, eng_sas_2ic, eng_sas_bran_assist, eng_sas_at_rifle, eng_sas_bren2 x2, eng_sas_bren2_assist x2, eng_sas_rifle1 x2 | tags infantry all inf_only 43 44 45 41 42 | units/eng/squads_42-45.set:27
-; carddesc v1 456754f2 2026-12-11
-{"stormtroopers(eng)" "Men 9 | Skill 7\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x3\n SMGs: Sten Mk.V x4 | MGs: Bren x2\n AT: P.I.A.T. Mk.I (5 rockets), Boys .55 Mk.I, AT grenade N73 x5, Dynamite\n Grenades: Mills bomb No.36 x18 | Smoke: ~18\n Tools: Small shovel x9, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 19db92e7 2026-12-23
+{"stormtroopers(eng)" "Men 10 | Skill 7\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x4\n SMGs: Sten Mk.V x4 | MGs: Bren x2\n AT: P.I.A.T. Mk.I (5 rockets), Boys .55 Mk.I, AT grenade N73 x6, Dynamite x2\n Grenades: Mills bomb No.36 x20 | Smoke: ~18\n Tools: Small shovel x10, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [vanilla] no buy-list card names this key
 {"storm_mech_eng" "This mechanized squad of our best infantry provides the perfect combination of firepower and mobility, capable of breaking through enemy lines and deliver a devastating blow to our enemies. Use the halftrack to support your infantry after they have been deployed and to rapidly bring any needed reinforcements to the front lines. Don't give the enemy a chance to recover -- pursue them relentlessly and seal your victory!"}
 ; [vanilla] card "tankmans(usa)" cost 70 lvl 1 | soldiers usa_tankman2_single, usa_tankman_single x4 | tags infantry all inf_only tankmans 39 40 41 42 43 44 45 | units/usa/squads_43-45.set:65
