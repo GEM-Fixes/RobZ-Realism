@@ -6,8 +6,10 @@
 --   mod.info: "Based on cbyyy2013 Better AI and frontlines AI concepts."
 -- File taken: resource/script/multiplayer/bot.lua of that mod. Local changes include a per-decision flag
 --   snapshot for bot performance and two removals marked "RobZ Realism 2026-12-04" (owner: "149.3 a"): the printing of
---   environment values (user name, profile path) to game.log and the write of aispawn_probe.txt.
---   2026-12-22: TryOtherName and the CapperUnits lookup added (units under their card names of every year preset).
+--   environment values (user name, profile path) to game.log and the write of aispawn_probe.txt. The parts marked
+--   "RobZ Realism 2026-12-22" are ours too: the cards of a unit, the seat of a bot in its team, maps without flag data.
+--   2026-12-22: units under their card names of every year preset (owner: "Add them for bots, make sure bots have all the
+--   updated names for eveything"). First done by a function TryOtherName; since 2026-12-23 "CARDS OF A UNIT" below does it.
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
 -- Licence of the source, kept as its terms ask:
@@ -96,6 +98,19 @@ Context = {
 	FlagLabel = {},    -- flag name -> {sector, rank, axis, x, y}; set by LabelFlags at start
 	FlagBases = nil,   -- the matched map's base coords, or nil on an unrecognized map
 	FlagOwner = {},    -- flag name -> {band, shared, mine, lat}; set by PartitionFlags at start
+	-- RobZ Realism 2026-12-22 (see "CARDS OF A UNIT" and "SEAT OF THE BOT" below)
+	Cards = {},        -- unit name or its CardPlaces line -> which buy card stands for the unit now
+	AskedCard = nil,   -- card name of the last Spawn() call
+	CardsOut = 0,      -- units found without a card in this preset
+	AnyArrived = false, -- true once any squad was bought
+	LastLost = nil,    -- the last spawn that never arrived, kept until the next one is claimed or confirmed
+	Seat = nil,        -- place of this bot among the bots of its team: 1, 2, ...; nil while unknown
+	SeatCount = nil,   -- number of bots in this team
+	SeatMark = nil,    -- the line this bot prints to game.log to see when the log is on disk
+	SeatTry = 1,       -- next entry of SeatTimes
+	MapSure = false,   -- true once the map name comes from the log of this very match (CheckMap)
+	MapRefused = false, -- true while the entry of a map name that is not sure is left out (LabelFlags)
+	FlagTurn = {},     -- flag name -> order for flags without coordinates, different for each bot
 }
 
 -- Wave spawning. The engine accepts at most ~1 Spawn per quant tick, so a wave
@@ -256,10 +271,13 @@ local AssaultGunCap    = 1       -- max live assault guns kept PER DESIGNATED IN
 -- exposes no cross-player squad visibility -- see the Context.AssaultGunDesignated comment
 -- in OnGameStart), so with teamSize>1 every teammate would otherwise independently field its
 -- own capped assault gun, letting the team field up to teamSize instead of 1. Solo teams
--- (teamSize<=1) always run it. Multi-player teams designate only the odd-playerId half of
--- the observed {N, N+1} sequential pairing, halving a 2-player team's total to 1. Pure.
-function AssaultGunDesignatedFor(teamSize, playerId)
-	return (teamSize or 1) <= 1 or (playerId % 2 == 1)
+-- (teamSize<=1) always run it.
+-- RobZ Realism 2026-12-22, owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic":
+-- every second bot OF THE TEAM runs it (seat 1, 3, ...). Was: every odd playerId. The game numbers the players in the
+-- order of the lobby, both teams mixed, so one team got all the assault guns and the other none. Pure.
+function AssaultGunDesignatedFor(teamSize, seat)
+	if (teamSize or 1) <= 1 then return true end
+	return seat ~= nil and seat % 2 == 1
 end
 
 -- Support-vehicle keep-alive: units tagged support=true (e.g. the 75mm gun halftracks) get
@@ -570,13 +588,118 @@ function AnyCapperTarget(flags)
 	return false
 end
 
+-- ==========================================================================================
+-- CARDS OF A UNIT
+-- RobZ Realism 2026-12-22, owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic".
+-- The game answers "bought" for a card that is hidden or not sold in the chosen year, and nothing arrives
+-- (eBotExports.cpp, eCommandsExport::Spawn). So the bot keeps, for each unit, the card to ask for now:
+--   the squad arrived      -> the game hides this card and shows the next one of its place: step on
+--   nothing arrived        -> this card is not on sale: step on; after the last card of the step take the older cards;
+--                             after the last step the unit is out for this match
+-- The names come from CardPlaces in bot.data.lua.
+-- Lines in game.log:   CARD_NOT_SOLD          no card of the unit is sold in this preset, the bot leaves it out. Normal in
+--                                             the early years
+--                      ALERT ARMY_NOT_SOLD    20 units tried, none is sold: this army has no cards in this preset
+--                      ALERT CARD_OUT_OF_STEP  cards that were bought before did not arrive; tried again after a minute
+--                      ALERT CARD_LATE       a squad arrived after the bot had given it up; it is taken in as usual
+-- ==========================================================================================
+local ArmyOutAlert = 20 -- units found without a card, and not one squad bought, before ALERT ARMY_NOT_SOLD
+local CardRetrySec = 60 -- seconds before a unit whose cards all went missing after earlier purchases is tried again
+
+local function CardState(name)
+	local place = CardPlaces and CardPlaces[name]
+	local state = Context.Cards[place or name]
+	if state then return state end
+	local steps = {}
+	for _, step in ipairs(place or { name }) do
+		steps[#steps + 1] = type(step) == "table" and step or { step }
+	end
+	-- The game stores card names in small letters and compares exactly; "Bulgarian_Infantry(axis_minor)" was never found.
+	-- The name as written stays as the second step, in case a game version does it the other way.
+	if not place and name ~= string.lower(name) then table.insert(steps, 1, { string.lower(name) }) end
+	state = { steps = steps, step = 1, at = 1, gone = {}, known = {}, out = false, waitUntil = 0 }
+	Context.Cards[place or name] = state
+	return state
+end
+
+-- Move to the next card of the step that may be on sale; the current card comes last. False when none is left.
+local function NextCard(state)
+	local ring = state.steps[state.step]
+	for i = 1, #ring do
+		local at = (state.at + i - 1) % #ring + 1
+		if not state.gone[ring[at]] then
+			state.at = at
+			return true
+		end
+	end
+	return false
+end
+
+-- True when the unit has no card at all in this preset.
+function CardOut(unit)
+	return CardState(unit.unit).out
+end
+
+-- True when the unit may be asked for now: it has a card, and it was not refused a moment ago (FailCooldownSec).
+function UnitReady(unit)
+	local state = CardState(unit.unit)
+	if state.out or Elapsed() < state.waitUntil then return false end
+	local failed = Context.FailCooldown[unit.unit]
+	return failed == nil or Elapsed() - failed >= FailCooldownSec
+end
+
+-- Every purchase goes through here: asks for the card that stands for the unit now.
+function SpawnUnit(unit, size)
+	local state = CardState(unit.unit)
+	if state.out then return false end
+	Context.AskedCard = state.steps[state.step][state.at]
+	return BotApi.Commands:Spawn(Context.AskedCard, size)
+end
+
+-- The squad of this purchase arrived.
+function CardArrived(unit, card)
+	local state = CardState(unit.unit)
+	for s, ring in ipairs(state.steps) do
+		for at, name in ipairs(ring) do
+			if name == card then state.step, state.at = s, at end
+		end
+	end
+	Context.AnyArrived = true
+	state.out = false
+	state.known[card] = true
+	for name in pairs(state.known) do state.gone[name] = nil end
+	NextCard(state)
+end
+
+-- Nothing arrived for this purchase.
+function CardLost(unit, card)
+	local state = CardState(unit.unit)
+	state.gone[card] = true
+	if NextCard(state) then return end
+	if next(state.known) then
+		for name in pairs(state.known) do state.gone[name] = nil end
+		NextCard(state)
+		state.waitUntil = Elapsed() + CardRetrySec
+		print("[AISPAWN] ALERT CARD_OUT_OF_STEP unit=" .. tostring(unit.unit) .. PidTag())
+	elseif state.step < #state.steps then
+		state.step, state.at = state.step + 1, 1
+	else
+		state.out = true
+		print("[AISPAWN] CARD_NOT_SOLD unit=" .. tostring(unit.unit) .. PidTag())
+		Context.CardsOut = Context.CardsOut + 1
+		if Context.CardsOut == ArmyOutAlert and not Context.AnyArrived then
+			print("[AISPAWN] ALERT ARMY_NOT_SOLD army=" .. tostring(BotApi.Instance.army) .. PidTag())
+		end
+	end
+end
+
 -- Pick a cheap line-infantry unit from the current faction roster, or nil.
 function GetLineUnit()
 	local roster = Purchases[1] and Purchases[1].Units[BotApi.Instance.army]
 	if not roster then return nil end
 	local lines = {}
 	for i, t in pairs(roster) do
-		if t.line and t.class == UnitClass.Infantry then table.insert(lines, t) end
+		if t.line and t.class == UnitClass.Infantry and UnitReady(t) then table.insert(lines, t) end
 	end
 	if #lines == 0 then return nil end
 	return GetRandomItem(lines, function(t) return t.priority end)
@@ -590,22 +713,26 @@ function GetCapperUnit()
 	local army = BotApi.Instance.army
 	local roster = Purchases[1] and Purchases[1].Units[army]
 	if not roster then return GetLineUnit() end
-	-- RobZ Realism 2026-12-22: armies whose single rifleman has another card name (bot.data.lua, CapperUnits)
-	local own = CapperUnits and CapperUnits[army]
-	if own then return own.gone and GetLineUnit() or own end
-	return { class = UnitClass.Infantry, unit = "riflemans2(" .. army .. ")", line = true, inf = "rifle" }
+	-- RobZ Realism 2026-12-22, owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic":
+	-- CapperUnits (bot.data.lua) names the single soldier of an army that has no "riflemans2" card (axis_minor).
+	local name = (CapperUnits and CapperUnits[army]) or ("riflemans2(" .. army .. ")")
+	local capper = { class = UnitClass.Infantry, unit = name, line = true, inf = "rifle" }
+	if not UnitReady(capper) then return nil end
+	return capper
 end
 
 -- The defender MG: use the cheapest MG only (the basic mgs2 team). Falls back to any
--- MG if a faction has no mgs2.
+-- MG if a faction has no mgs2, or none in the chosen year (CardOut). An mgs2 that is only charging is waited for.
 function GetMGUnit()
 	local roster = Purchases[1] and Purchases[1].Units[BotApi.Instance.army]
 	if not roster then return nil end
 	for i, t in pairs(roster) do
-		if t.class == UnitClass.MG and string.find(t.unit, "mgs2", 1, true) then return t end
+		if t.class == UnitClass.MG and string.find(t.unit, "mgs2", 1, true) and not CardOut(t) then
+			return UnitReady(t) and t or nil
+		end
 	end
 	for i, t in pairs(roster) do
-		if t.class == UnitClass.MG then return t end
+		if t.class == UnitClass.MG and UnitReady(t) then return t end
 	end
 	return nil
 end
@@ -642,6 +769,7 @@ function GetArtyUnit()
 		if t.class == UnitClass.ArtilleryTank and not t.assault -- assault guns escort the
 		-- main group instead (see GetAssaultGunUnit); they are not backline artillery.
 		and (t.unlock == nil or elapsed >= t.unlock)
+		and UnitReady(t)
 		and not live[t.unit] then
 			table.insert(arty, t)
 		end
@@ -685,6 +813,7 @@ function GetMortarUnit()
 	for i, t in pairs(roster) do
 		if t.class == UnitClass.Mortar
 		and (t.unlock == nil or elapsed >= t.unlock)
+		and UnitReady(t)
 		and not live[t.unit] then
 			table.insert(mortars, t)
 		end
@@ -719,6 +848,7 @@ function GetAtTankUnit()
 		if t.class == UnitClass.ATTank
 		and (t.unlock == nil or elapsed >= t.unlock)
 		and (t.retire == nil or elapsed <  t.retire)   -- obsolete-chassis fade-out (see bot.data.lua)
+		and UnitReady(t)
 		and not live[t.unit] then
 			table.insert(attanks, t)
 		end
@@ -752,6 +882,7 @@ function GetSniperUnit()
 	for i, t in pairs(roster) do
 		if t.class == UnitClass.Sniper
 		and (t.unlock == nil or elapsed >= t.unlock)
+		and UnitReady(t)
 		and not live[t.unit] then
 			table.insert(snipers, t)
 		end
@@ -792,7 +923,7 @@ function GetAirborneUnit()
 	if not roster then return nil end
 	local drops = {}
 	for i, t in pairs(roster) do
-		if t.class == UnitClass.Airborne then table.insert(drops, t) end
+		if t.class == UnitClass.Airborne and UnitReady(t) then table.insert(drops, t) end
 	end
 	if #drops == 0 then return nil end
 	return GetRandomItem(drops, function(t) return t.priority end)
@@ -810,7 +941,7 @@ function GetOfficerUnit()
 	local roster = Purchases[1] and Purchases[1].Units[BotApi.Instance.army]
 	if not roster then return nil end
 	for i, t in pairs(roster) do
-		if t.class == UnitClass.Officer then return t end
+		if t.class == UnitClass.Officer and UnitReady(t) then return t end
 	end
 	return nil
 end
@@ -829,7 +960,7 @@ function GetAtRifleUnit()
 	local roster = Purchases[1] and Purchases[1].Units[BotApi.Instance.army]
 	if not roster then return nil end
 	for i, t in pairs(roster) do
-		if t.class == UnitClass.ATInfantry and string.find(t.unit, "at_rifle", 1, true) then
+		if t.class == UnitClass.ATInfantry and string.find(string.lower(t.unit), "at_rifle", 1, true) and UnitReady(t) then
 			return t
 		end
 	end
@@ -840,7 +971,7 @@ end
 function AtRifleOnField()
 	local n = 0
 	for squadId, entry in pairs(Context.FieldUnits) do
-		if entry.class == UnitClass.ATInfantry and string.find(entry.unit, "at_rifle", 1, true) then
+		if entry.class == UnitClass.ATInfantry and string.find(string.lower(entry.unit), "at_rifle", 1, true) then
 			n = n + 1
 		end
 	end
@@ -856,7 +987,7 @@ function GetAssaultGunUnit()
 	local elapsed = Elapsed()
 	local cands = {}
 	for i, t in pairs(roster) do
-		if t.class == UnitClass.ArtilleryTank and t.assault
+		if t.class == UnitClass.ArtilleryTank and t.assault and UnitReady(t)
 		and (t.unlock == nil or elapsed >= t.unlock) then
 			table.insert(cands, t)
 		end
@@ -884,7 +1015,7 @@ function GetSupportVehicleUnit()
 	local elapsed = Elapsed()
 	local cands = {}
 	for i, t in pairs(roster) do
-		if t.class == UnitClass.Vehicle and t.support
+		if t.class == UnitClass.Vehicle and t.support and UnitReady(t)
 		and (t.unlock == nil or elapsed >= t.unlock) then
 			table.insert(cands, t)
 		end
@@ -900,45 +1031,6 @@ function LiveSupportVehicleCount()
 		if entry.class == UnitClass.Vehicle and entry.support then n = n + 1 end
 	end
 	return n
-end
-
--- RobZ Realism 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything".
--- Commands:Spawn answers true for a card that is not on sale in this year preset, and then no squad arrives. So when a
--- unit that never arrived in this match is lost, try its names in the other year presets (`also` in bot.data.lua) at
--- once, in the same slot. True = a name is on its way, keep waiting. After NameTries rounds without any arrival the unit
--- is not in this preset and leaves the list, so it stops using up buys.
-local NameTries = 3
-function TryOtherName(lost)
-	local t = lost.info
-	if not t or t.arrived then return false end
-	if not t.names then
-		t.names, t.at = { t.unit }, 1
-		for _, name in ipairs(t.also or {}) do table.insert(t.names, name) end
-	end
-	lost.tried = (lost.tried or 1) + 1
-	t.at = t.at % #t.names + 1
-	t.unit = t.names[t.at]
-	if lost.tried <= #t.names then
-		local ok = BotApi.Commands:Spawn(t.unit, lost.kind == "capper" and 1 or MaxSquadSize)
-		print("[AISPAWN] OTHERNAME try=" .. tostring(t.unit) .. " ok=" .. tostring(ok))
-		if ok then
-			Context.PendingSpawnQuant = Context.MatchQuants
-		else
-			Context.FailCooldown[t.unit] = Elapsed() -- on sale, but not to be had yet: keep this name
-		end
-		return ok
-	end
-	t.rounds = (t.rounds or 0) + 1
-	if t.rounds >= NameTries then
-		print("[AISPAWN] NOTONSALE unit=" .. tostring(t.unit))
-		t.gone = true
-		local roster = Purchases[1] and Purchases[1].Units[BotApi.Instance.army]
-		for i = #(roster or {}), 1, -1 do
-			if roster[i] == t then table.remove(roster, i) end
-		end
-		if Context.SpawnInfo == t then Context.SpawnInfo = nil end
-	end
-	return false
 end
 
 -- The engine confirms a Spawn() call asynchronously via OnGameSpawn, typically a quant or
@@ -959,7 +1051,6 @@ function SpawnSlotFree()
 	if Context.PendingSpawn ~= nil then
 		if Context.MatchQuants - Context.PendingSpawnQuant > PendingSpawnTimeoutQuants then
 			local lost = Context.PendingSpawn
-			if TryOtherName(lost) then return false end -- RobZ Realism 2026-12-22, see TryOtherName
 			print("[AISPAWN] SPAWN_LOST try=" .. tostring(lost.info and lost.info.unit))
 			-- A non-aux group fill's g.pending was incremented when this was claimed (see
 			-- AttemptSpawn), expecting OnGameSpawn to decrement it back on confirm. Since that
@@ -972,6 +1063,17 @@ function SpawnSlotFree()
 				if g then g.pending = math.max(0, (g.pending or 0) - 1) end
 			end
 			Context.PendingSpawn = nil
+			-- RobZ Realism 2026-12-22, owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic":
+			-- the unit steps to its next card, and what this purchase had used up of the wave and of the unit mix is given
+			-- back (before, an empty purchase counted as a delivered unit).
+			if lost.info and lost.card then CardLost(lost.info, lost.card) end
+			local before = lost.before
+			if before then
+				Context.RatioCount, Context.AuxOwed = before.ratio, before.aux
+				if before.lead and before.group then before.group.armorLead = before.lead end
+			end
+			if lost.wave and lost.wave == Context.LastWaveTime then Context.WaveRemaining = Context.WaveRemaining + 1 end
+			Context.LastLost = lost
 		else
 			return false
 		end
@@ -985,6 +1087,8 @@ function ClaimSpawnSlot(descriptor)
 		.. " unit=" .. tostring(descriptor.info and descriptor.info.unit)
 		.. " slot=" .. tostring(descriptor.slot)
 		.. " aux=" .. tostring(descriptor.aux) .. PidTag())
+	descriptor.card = Context.AskedCard
+	Context.LastLost = nil
 	Context.PendingSpawn = descriptor
 	Context.PendingSpawnQuant = Context.MatchQuants
 end
@@ -1156,7 +1260,7 @@ function PickSubTarget(flags, mainTarget)
 				local dx, dy = label.x - mainLabel.x, label.y - mainLabel.y
 				key = dx * dx + dy * dy
 			end
-			if not best or key < bestKey or (key == bestKey and name < best) then
+			if not best or key < bestKey or (key == bestKey and FlagBefore(name, best)) then
 				best, bestKey = name, key
 			end
 		end
@@ -1504,9 +1608,7 @@ function GetUnitToSpawn(flags, units)
 			and income >= (unit.min_income or -1)
 		local unlockOk = (unit.unlock == nil) or (elapsed >= unit.unlock)
 		local retireOk = (unit.retire == nil) or (elapsed < unit.retire)
-		local failed = Context.FailCooldown[unit.unit]
-		local notRecentlyFailed = (failed == nil)
-			or (Elapsed() - failed >= FailCooldownSec)
+		local ready = UnitReady(unit) -- has a card in this preset and was not refused in the last seconds
 		local tier = TierOf(unit)
 		local phaseOk = (unit.phase == nil) or (unit.phase == phase.name) -- per-unit phase lock
 		-- Elite infantry only spawns in early. From mid on, tanks dominate the field and
@@ -1514,7 +1616,7 @@ function GetUnitToSpawn(flags, units)
 		local elitePhaseOk = (not unit.elite) or (phase.name == "early")
 		local eliteCapOk = not (g and unit.elite and GroupEliteCount(g) >= 1)
 		local eliteOk = elitePhaseOk and eliteCapOk
-		if affordable and unlockOk and retireOk and notRecentlyFailed and phaseOk and eliteOk then
+		if affordable and unlockOk and retireOk and ready and phaseOk and eliteOk then
 			table.insert(pool, unit)
 		end
 	end
@@ -1668,10 +1770,133 @@ function TailRead(path)
 	return ok and res or nil
 end
 
+-- ==========================================================================================
+-- SEAT OF THE BOT
+-- RobZ Realism 2026-12-22, owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic".
+-- The game tells a script its own player number and nothing about the other players. The numbers follow the lobby list,
+-- in which the teams may be mixed (a, b, a, b) or in blocks (a, a, b, b), so the number alone does not say which place a
+-- bot has in its team. But every bot prints a START_PROBE line with team and number to game.log. Each bot reads these
+-- lines back and counts: seat 1, 2, ... of the bots of its team. It uses the seat for the assault guns (every second bot
+-- has one) and for the lanes (PartitionFlags).
+-- The log reaches the disk with a delay, so the bot prints a mark of its own first and reads until the mark is there.
+-- Alert in game.log:  ALERT SEAT_UNKNOWN  the log could not be read in time. Then a draw decides about the assault gun
+--                     (one in two) and the lanes follow the player number as before.
+--
+-- The same mark proves the map name. At the start of the match the name can come from another log: a second copy of the
+-- game writes to its own folder, or the "Starting" line of this match is not on disk yet. So the name read at the start
+-- is used for the time being, and CheckMap reads it again from the text that holds the mark.
+-- Lines in game.log:  MAP_FIXED           the name of the start was wrong or left out; flags and lanes are set anew
+--                     ALERT MAP_UNSURE    the mark did not show up in time. The flag data are dropped and the bot plays as on a
+--                                         map without data: better none than the coordinates of another map.
+-- ==========================================================================================
+local SeatTimes = { 5, 15, 30, 60, 120, 200, 280, 340 } -- match seconds at which the log is read, until the seat is known
+
+-- Seat and number of bots of `team`, from the text of game.log; nil when `mark` is not in it yet. Pure.
+function SeatFromLog(text, team, playerId, mark)
+	if not text or not text:find(mark, 1, true) then return nil end
+	-- Only the lines of the running match count: start behind the last "Starting" line.
+	local from, at = 1, 1
+	while at do
+		at = text:find('Starting "multi/', at, true)
+		if at then
+			from = at
+			at = at + 1
+		end
+	end
+	local seen, seat, count = {}, 1, 0
+	for side, id in text:sub(from):gmatch("START_PROBE team=(%w+) enemyTeam=[^\r\n]- playerId=(%d+)") do
+		id = tonumber(id)
+		if side == team and not seen[id] then
+			seen[id] = true
+			count = count + 1
+			if id < playerId then seat = seat + 1 end
+		end
+	end
+	if not seen[playerId] then return nil end
+	return seat, count
+end
+
+-- Sets flags, lanes and turns for map `name` (nil: a map without data).
+function UseMap(name)
+	Context.MapName = name
+	LabelFlags()
+	PartitionFlags()
+	SetFlagTurns()
+end
+
+-- Only the entry of this map stays in memory (each bot holds its own copy of the table). Called when the name is settled.
+function KeepMapEntry()
+	if not Sectors then return end
+	local name = Context.MapName
+	if name and not Sectors[name] then name = string.lower(name) end
+	Sectors = name and { [name] = Sectors[name] } or {}
+end
+
+-- Settles the map name from `text`, when the text holds the mark of this bot.
+function CheckMap(text)
+	if Context.MapSure or not text or not text:find(Context.SeatMark, 1, true) then return end
+	Context.MapSure = true
+	local name = ParseMapName(text)
+	if name ~= Context.MapName or Context.MapRefused then
+		print("[AISPAWN] MAP_FIXED from=" .. tostring(Context.MapName) .. " to=" .. tostring(name) .. PidTag())
+		UseMap(name)
+	end
+	KeepMapEntry()
+end
+
+function FindSeat()
+	local inst = BotApi.Instance
+	if (Context.Seat and Context.MapSure) or Context.SeatTry > #SeatTimes then return end
+	-- A bot alone in its team has seat 1; it reads the log for the map name only.
+	if (inst.teamSize or 1) <= 1 then Context.Seat, Context.SeatCount = 1, 1 end
+	if not Context.SeatMark then
+		Context.SeatMark = "SEAT_MARK pid=" .. tostring(inst.playerId) .. " time=" .. tostring(os.time()) .. ";"
+		print("[AISPAWN] " .. Context.SeatMark)
+	end
+	if Elapsed() < SeatTimes[Context.SeatTry] then return end
+	Context.SeatTry = Context.SeatTry + 1
+	local seatWasKnown = Context.Seat ~= nil
+	for _, path in ipairs(LogPaths()) do
+		local text = TailRead(path)
+		if not Context.Seat then
+			local seat, count = SeatFromLog(text, inst.team, inst.playerId, Context.SeatMark)
+			if seat then Context.Seat, Context.SeatCount = seat, count end
+		end
+		CheckMap(text)
+		if Context.Seat and Context.MapSure then break end
+	end
+	if not Context.MapSure and Context.SeatTry > #SeatTimes then
+		if Context.MapName then
+			print("[AISPAWN] ALERT MAP_UNSURE dropped=" .. tostring(Context.MapName) .. PidTag())
+			UseMap(nil)
+		end
+		KeepMapEntry()
+	end
+	if seatWasKnown then return end
+	if Context.Seat then
+		print("[AISPAWN] SEAT seat=" .. tostring(Context.Seat) .. " of=" .. tostring(Context.SeatCount) .. PidTag())
+		Context.AssaultGunDesignated = AssaultGunDesignatedFor(inst.teamSize, Context.Seat)
+		PartitionFlags()
+		SetFlagTurns()
+	elseif Context.SeatTry > #SeatTimes then
+		Context.AssaultGunDesignated = math.random() < 0.5
+		print("[AISPAWN] ALERT SEAT_UNKNOWN assaultgun=" .. tostring(Context.AssaultGunDesignated) .. PidTag())
+	end
+end
+
 -- Resolve the loaded map name by reading game.log from env-derived candidate paths.
 -- No hardcoded username; Proton is covered by USERPROFILE. First parse hit wins. nil if none.
 function ReadMapName()
-	if not (io and io.open and os and os.getenv) then return nil end
+	for _, path in ipairs(LogPaths()) do
+		local name = ParseMapName(TailRead(path))
+		if name then return name end
+	end
+	return nil
+end
+
+-- The places where game.log may lie.
+function LogPaths()
+	if not (io and io.open and os and os.getenv) then return {} end
 	local up = os.getenv("USERPROFILE")
 	local home = os.getenv("HOME")
 	local candidates = {}
@@ -1680,11 +1905,7 @@ function ReadMapName()
 		candidates[#candidates + 1] = up .. [[\OneDrive]] .. MAP_TAIL_WIN
 	end
 	if home then candidates[#candidates + 1] = home .. MAP_TAIL_NIX end
-	for _, path in ipairs(candidates) do
-		local name = ParseMapName(TailRead(path))
-		if name then return name end
-	end
-	return nil
+	return candidates
 end
 
 -- Label every live flag OWN / CONTESTED / ENEMY plus a rank toward the enemy home,
@@ -1694,9 +1915,19 @@ function LabelFlags()
 	Context.FlagLabel = {}
 	Context.FlagBases = nil
 	local fp = FlagFingerprint()
-	local entry = Sectors and Context.MapName and Sectors[Context.MapName]
+	-- RobZ Realism 2026-12-22: map folders with capital letters are listed in small letters.
+	local entry = Sectors and Context.MapName and (Sectors[Context.MapName] or Sectors[string.lower(Context.MapName)])
 	local team = BotApi.Instance.team
 	local pid = BotApi.Instance.playerId
+	-- RobZ Realism 2026-12-22: while the map name is not sure (CheckMap), an entry that lacks a flag of this match is taken
+	-- for the entry of another map and left out.
+	Context.MapRefused = false
+	if entry and not Context.MapSure then
+		for _, flag in pairs(BotApi.Scene.Flags) do
+			if not entry.flags[flag.name] then Context.MapRefused = true end
+		end
+		if Context.MapRefused then entry = nil end
+	end
 	if not entry then
 		for _, flag in pairs(BotApi.Scene.Flags) do
 			Context.FlagLabel[flag.name] = { sector = "CONTESTED" }
@@ -1759,6 +1990,9 @@ end
 -- teammates compute an identical partition (same data, same teamSize); only `mine` differs.
 -- Collision-safe: if this bot's idx is outside 1..teamSize (the playerId assumption failed),
 -- every flag is marked mine (own-all = no partition). nil FlagBases => skip + PART_FALLBACK.
+-- RobZ Realism 2026-12-22, owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic":
+-- once the seat of the bot is known (FindSeat) the lanes go by the seat and the number of BOTS in the team, and a lane
+-- overlaps with its neighbours only. Every bot has at least two contested flags in its lane.
 function PartitionFlags()
 	Context.FlagOwner = {}
 	local bases = Context.FlagBases
@@ -1805,21 +2039,67 @@ function PartitionFlags()
 	-- This bot's team index, and whether it is in range (the gate-verified assumption).
 	local idx = (team == "b") and (pid - teamSize) or pid
 	local idxTrusted = (idx >= 1 and idx <= teamSize)
+	local lanes = teamSize
+	local seat = Context.Seat
+	if seat then idx, idxTrusted, lanes = seat, true, Context.SeatCount end
+	-- With two lanes the overlap is PartSharedHalfWidth on each side; more lanes are narrower, and so is their overlap.
+	local overlap = PartSharedHalfWidth * 2 / math.max(2, lanes)
+	local laneMine = {}
+	if seat then
+		local contested, byMiddle = 0, {}
+		for _, f in ipairs(flags) do
+			f.u = (span > 0) and ((f.lat - lo) / span) or 0.5
+			if f.u >= (seat - 1) / lanes - overlap and f.u <= seat / lanes + overlap then laneMine[f.name] = true end
+			if Context.FlagLabel[f.name].sector == "CONTESTED" then
+				if laneMine[f.name] then contested = contested + 1 else byMiddle[#byMiddle + 1] = f end
+			end
+		end
+		local middle = (seat - 0.5) / lanes
+		table.sort(byMiddle, function(p, q)
+			local dp, dq = math.abs(p.u - middle), math.abs(q.u - middle)
+			if dp ~= dq then return dp < dq end
+			return p.name < q.name
+		end)
+		for i = 1, math.min(#byMiddle, 2 - contested) do laneMine[byMiddle[i].name] = true end
+	end
 	for _, f in ipairs(flags) do
 		local u = (span > 0) and ((f.lat - lo) / span) or 0.5
-		local band = math.floor(u * teamSize) + 1
-		if band > teamSize then band = teamSize end
+		local band = math.floor(u * lanes) + 1
+		if band > lanes then band = lanes end
 		local shared = false
-		for k = 1, teamSize - 1 do
-			if math.abs(u - k / teamSize) <= PartSharedHalfWidth then shared = true; break end
+		for k = 1, lanes - 1 do
+			if math.abs(u - k / lanes) <= overlap then shared = true; break end
 		end
 		local mine = (not idxTrusted) or shared or (band == idx)
+		if seat then mine = laneMine[f.name] == true end
 		Context.FlagOwner[f.name] = { band = band, shared = shared, mine = mine, lat = f.lat }
 		print("[AISPAWN] PART pid=" .. tostring(pid) .. " team=" .. tostring(team)
 			.. " idx=" .. tostring(idx) .. " trusted=" .. tostring(idxTrusted)
 			.. " " .. f.name .. " band=" .. band
 			.. " shared=" .. tostring(shared) .. " mine=" .. tostring(mine))
 	end
+end
+
+-- RobZ Realism 2026-12-22, owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic".
+-- Maps that flag_sectors.lua does not know: all flags look the same to the script and every bot took the first name, so
+-- all groups of a team marched to one flag. Here each bot starts the count of the flag names at another place. Flags with
+-- coordinates get no turn (0), nothing changes for them.
+function SetFlagTurns()
+	Context.FlagTurn = {}
+	local names = {}
+	for name, label in pairs(Context.FlagLabel) do
+		if not label.x then names[#names + 1] = name end
+	end
+	table.sort(names)
+	local first = Context.Seat or BotApi.Instance.playerId or 1
+	for i, name in ipairs(names) do Context.FlagTurn[name] = (i - first) % #names end
+end
+
+-- True when flag `name` comes before flag `other`, both being equally good.
+function FlagBefore(name, other)
+	local p, q = Context.FlagTurn[name] or 0, Context.FlagTurn[other] or 0
+	if p ~= q then return p < q end
+	return name < other
 end
 
 -- One-shot diagnostic: dump the runtime environment so a captured log can reveal whether
@@ -1924,9 +2204,14 @@ function OnGameStart()
 		.. " flags=" .. tostring(nflags)
 		.. " squads=" .. tostring(nsquads))
 	MapProbe()
-	Context.MapName = ReadMapName()
+	Context.MapName = ReadMapName() -- for the time being, until CheckMap has settled it
+	Context.MapSure, Context.MapRefused = false, false
+	Context.Seat, Context.SeatCount, Context.SeatMark, Context.SeatTry = nil, nil, nil, 1
+	Context.Cards, Context.AskedCard, Context.LastLost = {}, nil, nil
+	Context.CardsOut, Context.AnyArrived = 0, false
 	LabelFlags()
 	PartitionFlags()
+	SetFlagTurns()
 	math.randomseed(os.time() * BotApi.Instance.hostId)
 	math.random() math.random() math.random()
 	Context.Purchase = PIter:new(Purchases)
@@ -1961,7 +2246,8 @@ function OnGameStart()
 	-- playerCount/teamPlayers/allies all read nil). With teamSize>1 (multiple AI players
 	-- sharing a team/faction), each teammate's instance independently caps at 1, so the team
 	-- fields up to teamSize assault guns instead of 1. See AssaultGunDesignatedFor.
-	Context.AssaultGunDesignated = AssaultGunDesignatedFor(BotApi.Instance.teamSize, BotApi.Instance.playerId)
+	-- With more than one player in the team this is false until the seat of the bot is known (FindSeat).
+	Context.AssaultGunDesignated = AssaultGunDesignatedFor(BotApi.Instance.teamSize, nil)
 	Context.RatioCount = 0
 	Context.AuxOwed = 0
 	Context.Cappers = {}
@@ -1989,10 +2275,16 @@ end
 -- cheaper tier next time. Returns "ok", "fail", or "empty" (nothing spawnable).
 -- Shared by the wave driver and the between-wave backfill (tag distinguishes them).
 function AttemptSpawn(flags, tag)
-	if not Context.SpawnInfo then UpdateUnitToSpawn(flags, Context.Purchase) end
+	-- RobZ Realism 2026-12-22 (B-28): the unit was picked right after the last purchase. When that purchase has since shown
+	-- that the unit has no card, pick again; a refused tank without a card was taken for "money is short" and opened the
+	-- saving window for armour. Was: a new pick only when there was none.
+	if not Context.SpawnInfo or not UnitReady(Context.SpawnInfo) then UpdateUnitToSpawn(flags, Context.Purchase) end
 	if not Context.SpawnInfo then return "empty" end
 	local unit = Context.SpawnInfo
-	local ok = BotApi.Commands:Spawn(unit.unit, MaxSquadSize)
+	local ok = SpawnUnit(unit, MaxSquadSize)
+	-- RobZ Realism 2026-12-22: the state of the unit mix before this purchase, given back when nothing arrives.
+	local group = Context.FillGroup and Context.Groups[Context.FillGroup]
+	local before = { ratio = Context.RatioCount, aux = Context.AuxOwed, group = group, lead = group and group.armorLead }
 	local field = GetFieldCounts()
 	print("[AISPAWN] " .. tag .. " mq=" .. tostring(Context.MatchQuants)
 		.. " phase=" .. CurrentPhase(Elapsed()).name
@@ -2035,6 +2327,7 @@ function AttemptSpawn(flags, tag)
 		-- would let a later spawn confirm out of order and inherit this one's identity).
 		ClaimSpawnSlot({ kind = "trickle", info = unit })
 	end
+	if ok and Context.PendingSpawn then Context.PendingSpawn.before = before end
 	if CurrentPhase(Elapsed()).name == "late" and TierOf(unit) == "heavy" then
 		if ok then
 			Context.HeavyFailStreak = {}
@@ -2125,8 +2418,9 @@ function DeepStrikeTrickle(flags)
 	if not u then return end
 	if not SpawnSlotFree() then return end
 	Context.LastDeepStrikeTime = Elapsed()
-	Context.SpawnInfo = u
-	local ok = BotApi.Commands:Spawn(u.unit, MaxSquadSize)
+	-- RobZ Realism 2026-12-22: Context.SpawnInfo stays as it is. Was: set to the airborne squad, and the next wave or refill
+	-- bought the same squad once more as a normal group member, past DeepStrikeCap.
+	local ok = SpawnUnit(u, MaxSquadSize)
 	print("[AISPAWN] DEEPSTRIKE try=" .. tostring(u.unit) .. " ok=" .. tostring(ok)
 		.. " pct=" .. string.format("%.2f", EnemyFlagPct(flags)))
 	if ok then
@@ -2144,6 +2438,10 @@ end
 -- the attempt itself succeeded), so a caller's if/elseif chain treats this the same as any
 -- other trickle branch (at most one attempt per tick). Used by the ARTY, MORTAR, ATTANK, and
 -- SNIPER trickles.
+-- RobZ Realism 2026-12-22, owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic":
+-- returns true only when the purchase went through. Was: true after every attempt, so a sniper or gun that was still
+-- charging was asked for in every tick and the refill between waves never got its turn. The pickers now leave out a
+-- unit that was refused in the last FailCooldownSec seconds (UnitReady).
 function TryCappedTrickle(flags, cfg)
 	local live = cfg.liveCountFn()
 	local floorUnmet = live < (cfg.floorValue or 0)
@@ -2161,7 +2459,7 @@ function TryCappedTrickle(flags, cfg)
 	local unit = cfg.unitPickerFn()
 	if not unit then return false end
 	Context.SpawnInfo = unit
-	local ok = BotApi.Commands:Spawn(unit.unit, MaxSquadSize)
+	local ok = SpawnUnit(unit, MaxSquadSize)
 	print("[AISPAWN] " .. cfg.label .. " try=" .. tostring(unit.unit) .. " ok=" .. tostring(ok))
 	if ok then
 		if cfg.groupSlot then
@@ -2173,12 +2471,13 @@ function TryCappedTrickle(flags, cfg)
 		Context.FailCooldown[unit.unit] = Elapsed()
 	end
 	UpdateUnitToSpawn(flags, Context.Purchase)
-	return true
+	return ok
 end
 
 function OnGameQuant()
 	Context.MatchQuants = Context.MatchQuants + 1
 	AdvanceClock()
+	FindSeat()
 	local flags = ReadFlags()
 
 	-- Stamp flags we just lost so FlagTier can prioritise recapture (see TrackLostFlags).
@@ -2228,6 +2527,7 @@ function OnGameQuant()
 					if r == "ok" then
 						Context.WaveRemaining = Context.WaveRemaining - 1
 						Context.WaveFails = 0
+						if Context.PendingSpawn then Context.PendingSpawn.wave = Context.LastWaveTime end
 					else
 						-- "fail" (benched a unit) or "empty" (pool exhausted): a persistently
 						-- unspendable wave still ends after MaxWaveFails, but a single failure
@@ -2259,21 +2559,24 @@ function OnGameQuant()
 		-- priority, then the combat backfill toward the deficit tier. FactionBias mg floor
 		-- bypasses the interval cooldown when unmet, same shape as ARTY/MORTAR/ATTANK.
 		local mgFloorUnmet = LiveMGCount() < BiasFloor(FactionBias[BotApi.Instance.army], "mg", CurrentPhase(Elapsed()).name)
+		-- RobZ Realism 2026-12-22: the MG is picked first, and without one that can be bought now the branches below get
+		-- their turn (was: the MG branch took the tick also when its unit had just been refused).
+		local mg = nil
 		if (mgFloorUnmet or Elapsed() - Context.LastDefenderTime >= DefenderIntervalSec * IntervalMult())
 		and HeldFlagCount(flags) > 0 and LiveMGCount() < DefenderCap and SpawnSlotFree() then
+			mg = GetMGUnit()
+		end
+		if mg then
 			Context.LastDefenderTime = Elapsed()
-			local mg = GetMGUnit()
-			if mg then
-				Context.SpawnInfo = mg -- routed as a defender (DefenderClasses[MG]=true)
-				local ok = BotApi.Commands:Spawn(mg.unit, MaxSquadSize)
-				print("[AISPAWN] DEFENDER try=" .. tostring(mg.unit) .. " ok=" .. tostring(ok))
-				if ok then
-					ClaimSpawnSlot({ kind = "trickle", info = mg })
-				else
-					Context.FailCooldown[mg.unit] = Elapsed()
-				end
-				UpdateUnitToSpawn(flags, Context.Purchase)
+			Context.SpawnInfo = mg -- routed as a defender (DefenderClasses[MG]=true)
+			local ok = SpawnUnit(mg, MaxSquadSize)
+			print("[AISPAWN] DEFENDER try=" .. tostring(mg.unit) .. " ok=" .. tostring(ok))
+			if ok then
+				ClaimSpawnSlot({ kind = "trickle", info = mg })
+			else
+				Context.FailCooldown[mg.unit] = Elapsed()
 			end
+			UpdateUnitToSpawn(flags, Context.Purchase)
 		elseif TryCappedTrickle(flags, {
 			lastTimeField = "LastArtyTime", interval = ArtyIntervalSec, cap = ArtyCapNow(flags),
 			liveCountFn = LiveArtyCount, unitPickerFn = GetArtyUnit, label = "ARTY",
@@ -2313,7 +2616,7 @@ function OnGameQuant()
 		if AnyCapperTarget(flags) and LiveCapperCount() < CapperCap then
 			local line = GetCapperUnit()
 			if line then
-				local ok = BotApi.Commands:Spawn(line.unit, 1) -- single-soldier capper entity (riflemans2)
+				local ok = SpawnUnit(line, 1) -- single-soldier capper entity (riflemans2)
 				print("[AISPAWN] CAPPER try=" .. tostring(line.unit)
 					.. " ok=" .. tostring(ok))
 				if ok then
@@ -2333,7 +2636,7 @@ function OnGameQuant()
 			local off = GetOfficerUnit()
 			if off then
 				Context.SpawnInfo = off
-				local ok = BotApi.Commands:Spawn(off.unit, MaxSquadSize)
+				local ok = SpawnUnit(off, MaxSquadSize)
 				print("[AISPAWN] OFFICER try=" .. tostring(off.unit) .. " ok=" .. tostring(ok))
 				if ok then
 					ClaimSpawnSlot({ kind = "trickle", info = off })
@@ -2365,7 +2668,7 @@ function OnGameQuant()
 				local atr = GetAtRifleUnit()
 				if atr then
 					Context.SpawnInfo = atr
-					local ok = BotApi.Commands:Spawn(atr.unit, MaxSquadSize)
+					local ok = SpawnUnit(atr, MaxSquadSize)
 					print("[AISPAWN] ATRIFLE try=" .. tostring(atr.unit)
 						.. " ok=" .. tostring(ok) .. " group=" .. tostring(slot))
 					if ok then
@@ -2404,7 +2707,7 @@ function OnGameQuant()
 			local ag = GetAssaultGunUnit()
 			if ag then
 				Context.SpawnInfo = ag
-				local ok = BotApi.Commands:Spawn(ag.unit, MaxSquadSize)
+				local ok = SpawnUnit(ag, MaxSquadSize)
 				print("[AISPAWN] ASSAULTGUN try=" .. tostring(ag.unit) .. " ok=" .. tostring(ok)
 					.. " pid=" .. tostring(BotApi.Instance.playerId)
 					.. " liveBefore=" .. table.concat(liveIds, ","))
@@ -2439,7 +2742,7 @@ function OnGameQuant()
 				local sv = GetSupportVehicleUnit()
 				if sv then
 					Context.SpawnInfo = sv
-					local ok = BotApi.Commands:Spawn(sv.unit, MaxSquadSize)
+					local ok = SpawnUnit(sv, MaxSquadSize)
 					print("[AISPAWN] SUPPORTVEH try=" .. tostring(sv.unit)
 						.. " ok=" .. tostring(ok) .. " group=" .. tostring(slot))
 					if ok then
@@ -2612,7 +2915,7 @@ function PickGroupTarget(flags, excludeName, excludeName2)
 				end
 				if not best or tier < best.tier
 				   or (tier == best.tier and key < best.key)
-				   or (tier == best.tier and key == best.key and name < best.name) then
+				   or (tier == best.tier and key == best.key and FlagBefore(name, best.name)) then
 					best = { name = name, tier = tier, key = key }
 				end
 			end
@@ -2672,7 +2975,14 @@ function CaptureFlag(squad, flags)
 			-- at base (no order) when no held flag is both in range and far enough from
 			-- enemy fire -- never advances into a position where it gets killed.
 			local name = ArtilleryTargetFlag(flags, entry)
-			if name then BotApi.Commands:CaptureFlag(squad, name) end
+			if name then
+				BotApi.Commands:CaptureFlag(squad, name)
+			elseif not Context.FlagBases then
+				-- RobZ Realism 2026-12-22: a map without flag data (flag_sectors.lua). The piece holds one of our own flags
+				-- like the other defenders; before, it stood at the spawn for the whole match.
+				local own = GetFlagToCapture(flags, DefenderFlagPriority)
+				if own and IsCapturedFlag(flags, flags.byName[own.name]) then BotApi.Commands:CaptureFlag(squad, own.name) end
+			end
 			return
 		end
 		local flag = GetFlagToCapture(flags, DefenderFlagPriority)
@@ -2711,6 +3021,14 @@ function OnGameSpawn(args)
 	-- garrison squads already use.
 	local d = Context.PendingSpawn
 	Context.PendingSpawn = nil
+	-- RobZ Realism 2026-12-22: the game takes no new purchase while one is on its way, so a squad that comes while none is
+	-- awaited, and after one was given up, is that one.
+	if not d and Context.LastLost then
+		d = Context.LastLost
+		print("[AISPAWN] ALERT CARD_LATE unit=" .. tostring(d.info and d.info.unit) .. PidTag())
+	end
+	Context.LastLost = nil
+	if d and d.info and d.card then CardArrived(d.info, d.card) end
 	local info = d and d.info
 	print("[AISPAWN] CONFIRM squad=" .. tostring(args.squadId)
 		.. " matched=" .. tostring(d ~= nil)
@@ -2721,7 +3039,6 @@ function OnGameSpawn(args)
 	Context.SpawnFlags.isAirborne = false
 	Context.SpawnFlags.isRare = false
 	if info then
-		info.arrived = true -- RobZ Realism 2026-12-22: this name is on sale (TryOtherName)
 		Context.FieldUnits[args.squadId] = info
 		if info.class == UnitClass.ArtilleryTank and info.assault then
 			print("[AISPAWN] ASSAULTGUN_SPAWNED squad=" .. tostring(args.squadId)

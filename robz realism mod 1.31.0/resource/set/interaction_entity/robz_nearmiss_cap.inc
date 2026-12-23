@@ -43,6 +43,93 @@
 ;   rz_nm_q) on later ones; mp_destroy, destroy_energy_overload, robz_nx_burnout, robz_pool_ko held on the first
 ;   near miss (no rz_nm_1), let through later (rz_nm_q). A held call adds rz_nm_kb (robz_nm_end, robz_nearmiss.inc).
 ;
+; ---- 2026-12-22: tanks and light armour (groups lt, md, hv) go by what the blast reached --------------------------------
+; 2026-12-22 owner: "Engine, turret, and transmission are probably a too common. Especially without direct line
+;   of sight from the blast to those parts", "Question it realistically"; the owner then said to build it (N-865).
+;   The table below replaces the lt, md, hv lines of the tuning block further down.
+;   Cars, trucks and towed guns (soft, gun) are unchanged. Reasons, sources, doubts: notes/robz-near-miss-realism.md.
+;   A part breaks often only when the blast reached it (marks set by robz_nm_reach and robz_nm_through, robz_nearmiss.inc):
+;     engine        over 4 energy at the engine box, and the blast broke the plate of that box
+;     transmission  over 4 inside the hull, or the engine reached
+;     turret        over 5 at the turret;  gun  over 1.5 at the gun
+;     drives        over 4 inside the turret or casemate, or the turret reached and its plate broken
+;     crew          over 4 inside the hull or turret, or the turret plate broken; open tops always
+;     side plate of 60 mm and more (tags sgs_60 and up): engine, transmission, drives, crew count as not reached
+;   Tracks: the side the blast reached first is the burst side; bow and stern bursts are "side unknown".
+;   Percent, one roll per part and near miss. Written by nm-edits.js; a rerun of gen_cap.js must not replace these rolls.
+;   All figures are estimates [I]; the order of the parts follows the firing trials named in the note.
+;   distance to (m)                 0.9 1.4 2.3 7.6  12   | 0.7 1.3 1.8 5.7
+;                                   203 class             | 150 class
+;
+; light tanks, armoured cars, half-tracks (lt)
+;   engine          reached         55  48  40  20  10   |  40  34  28  12
+;                   not reached     20  14   8   2   0   |  13   9   5   1
+;   transmission    reached         35  28  20   7   3   |  24  19  14   4
+;                   not reached     10   6   3   0   0   |   6   4   2   0
+;   turret          reached         18  13   8   2   0   |  12   9   5   1
+;                   not reached      4   2   1   0   0   |   2   1   0   0
+;   gun             reached         45  40  33  20  12   |  32  28  23  10
+;                   not reached     15  13  11   6   4   |  10   9   7   3
+;   mantlet         always          20  16  12   6   3   |  14  11   8   3
+;   hull strain     always          45  38  30  15   7   |  32  26  20   7
+;   crew, each man  reached         25  22  18  10   5   |  17  15  12   5
+;                   not reached     10   7   4   1   0   |   6   4   2   0
+;   track           burst side      82  80  76  72  63   |  62  57  52  42
+;                   far side        25  18  12   6   3   |  16  11   7   2
+;                   side unknown    56  55  52  48  40   |  38  35  32  24
+;   tyres           as before       70  70  66  60  49   |  60  60  57  42
+;   Was, every direction: engine 80/74/69/55/39, transmission 70/65/59/47/33, turret 70/65/59/47/33,
+;     gun 70/65/59/47/33, each track 55/55/52/47/39,
+;     (as written; in fact these units took the medium rolls until 2026-12-22, N-859)
+;     hull 62/57/52/40/28, crew 28/25/23/17/12 (203 class)
+;
+; medium tanks (md)
+;   engine          reached         30  25  18   7   3   |  21  17  12   4
+;                   not reached      6   4   2   0   0   |   4   2   1   0
+;   transmission    reached         12   8   4   1   0   |   8   5   3   0
+;                   not reached      4   2   1   0   0   |   2   1   0   0
+;   turret          reached         10   6   3   0   0   |   7   4   2   0
+;                   not reached      2   1   0   0   0   |   1   0   0   0
+;   turret drive    reached          8   5   3   0   0   |   5   3   2   0
+;                   not reached      3   2   1   0   0   |   2   1   0   0
+;   elevation drive reached          6   4   2   0   0   |   4   2   1   0
+;                   not reached      2   1   0   0   0   |   1   0   0   0
+;   gun             reached         30  26  22  14   9   |  20  17  14   7
+;                   not reached     10   8   6   3   2   |   6   5   4   2
+;   hull strain     always          20  16  12   5   2   |  14  11   8   2
+;   crew, each man  reached         12  10   8   4   2   |   8   6   5   2
+;                   not reached      4   3   2   0   0   |   2   1   1   0
+;   track           burst side      75  72  68  62  52   |  55  50  45  34
+;                   far side        20  15  10   5   3   |  12   8   5   2
+;                   side unknown    45  43  41  36  30   |  31  28  25  18
+;   Was, every direction: engine 75/70/64/51/36, transmission 64/59/54/42/29, turret 64/59/54/42/29,
+;     turret_drive 51/47/42/33/23, vertical_drive 44/40/36/28/19, gun 58/53/48/38/26, each track 40/40/38/34/28,
+;     hull 39/36/32/25/17, crew 15/14/12/9/6 (203 class)
+;
+; heavy tanks (hv)
+;   engine          reached         18  15  10   4   1   |  12   9   6   2
+;                   not reached      4   3   1   0   0   |   2   1   0   0
+;   transmission    reached          8   5   2   0   0   |   5   3   1   0
+;                   not reached      2   1   0   0   0   |   1   0   0   0
+;   turret          reached          7   4   2   0   0   |   4   2   1   0
+;                   not reached      1   0   0   0   0   |   0   0   0   0
+;   turret drive    reached          5   3   2   0   0   |   3   2   1   0
+;                   not reached      2   1   0   0   0   |   1   0   0   0
+;   elevation drive reached          4   3   1   0   0   |   2   1   0   0
+;                   not reached      1   1   0   0   0   |   0   0   0   0
+;   gun             reached         24  20  17  10   6   |  16  13  11   5
+;                   not reached      8   7   5   3   2   |   5   4   3   1
+;   hull strain     always          10   8   6   2   1   |   6   5   3   1
+;   crew, each man  reached          8   6   4   2   1   |   5   4   3   1
+;                   not reached      3   2   1   0   0   |   1   1   0   0
+;   track           burst side      65  62  58  52  42   |  45  41  37  25
+;                   far side        15  11   8   4   2   |   9   6   4   1
+;                   side unknown    38  36  33  28  22   |  25  23  20  13
+;   Was, every direction: engine 58/53/48/38/26, transmission 51/47/42/33/23, turret 44/40/36/28/19,
+;     turret_drive 36/33/29/23/15, vertical_drive 28/25/23/17/12, gun 36/33/29/23/15, each track 30/30/28/26/21,
+;     (as written; in fact these units took the medium rolls until 2026-12-22, N-859)
+;     hull 17/16/14/11/7, crew 8/7/6/5/3 (203 class)
+;
 ; ---- TUNING BLOCK [I]: chance of degradation per component, one roll each per near miss ----------------------------
 ;   chance = table value (c3 = 203 class, band k1) x band factor x class factor
 ;   band factor: k1 1, k2 0.9, k3 0.8, cle 0.6, cl 0.4   (cle = close band with a layer over 10)
@@ -54,9 +141,9 @@
 ;   group  hull  crew   part chances at c3 k1 (crew = each seat)
 ;   soft  0.7   0.3    engine 0.75, wheel 0.85, cabin 0.7, bodyback 0.7, fuel 0.5, gun 0.5
 ;   gun   0.6   0      gun 0.85, wheel 0.9, shield 0.9
-;   lt    0.38  0.15   engine 0.55, transmission 0.45, trackleft 0.55, trackright 0.55, wheel 0.7, turret 0.45, gun 0.45, mantlet 0.3
-;   md    0.22  0.08   engine 0.5, transmission 0.4, trackleft 0.4, trackright 0.4, turret 0.4, gun 0.35, turret_drive 0.3, vertical_drive 0.25
-;   hv    0.09  0.04   engine 0.35, transmission 0.3, trackleft 0.3, trackright 0.3, turret 0.25, gun 0.2, turret_drive 0.2, vertical_drive 0.15
+;   (old) lt    0.38  0.15   engine 0.55, transmission 0.45, trackleft 0.55, trackright 0.55, wheel 0.7, turret 0.45, gun 0.45, mantlet 0.3
+;   (old) md    0.22  0.08   engine 0.5, transmission 0.4, trackleft 0.4, trackright 0.4, turret 0.4, gun 0.35, turret_drive 0.3, vertical_drive 0.25
+;   (old) hv    0.09  0.04   engine 0.35, transmission 0.3, trackleft 0.3, trackright 0.3, turret 0.25, gun 0.2, turret_drive 0.2, vertical_drive 0.15
 ;   groups: soft = block car (cars, trucks); gun = block cannon (towed guns); in block tank: lt = armored_car
 ;   (armoured cars, half-tracks) or light; hv = heavy; md = the rest. A part the vehicle lacks is skipped.
 ;   hull: the 1st success strains it (tag nm_hull, a report); a later success on a later near miss (rz_nm_1) is the
@@ -297,330 +384,986 @@
 		}
 	}
 )
-; robz_nm_roll_lt: the rolls of group lt by class and band (generated, wave27/H/r4/gen_cap.js).
+; robz_nm_roll_lt: light tanks, armoured cars, half-tracks. Written by nm-edits.js (2026-12-22) from the table in the head of this file.
 (define "robz_nm_roll_lt"
 	{if tagged "nm_c3"
-		{if tagged "nm_k1"
-			{if rand 0.80 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.70 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.55 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.55 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+		{if tagged "nm_k1"	; to 0.94 m
+			{if tagged "nm_ren"
+				{if rand 0.55 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.20 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.35 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.10 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.18 ("robz_nm_deg_h" p(turret) n(Turret))}
+				else
+				{if rand 0.04 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.45 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.15 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if rand 0.20 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
+			{if tagged "nm_sl"
+				{if rand 0.82 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.25 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.25 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.82 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.56 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.56 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
 			{if rand 0.70 ("robz_nm_deg_h" p(wheel) n(Wheels))}
-			{if rand 0.70 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.70 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.51 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
-			{if rand 0.62 ("robz_nm_hull_lt")}
-			("robz_nm_crew" k(0.28))
-		else tagged "nm_k2"
-			{if rand 0.74 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.65 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.55 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.55 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.70 ("robz_nm_deg_h" p(wheel) n(Wheels))}
-			{if rand 0.65 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.65 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.47 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
-			{if rand 0.57 ("robz_nm_hull_lt")}
-			("robz_nm_crew" k(0.25))
-		else tagged "nm_k3"
-			{if rand 0.69 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.59 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.52 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.52 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.66 ("robz_nm_deg_h" p(wheel) n(Wheels))}
-			{if rand 0.59 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.59 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.42 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
-			{if rand 0.52 ("robz_nm_hull_lt")}
-			("robz_nm_crew" k(0.23))
-		else tagged "nm_cl"
-		{if tagged "nm_e10"	; close band, a layer over 10
-			{if rand 0.55 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.47 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.47 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.47 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.60 ("robz_nm_deg_h" p(wheel) n(Wheels))}
-			{if rand 0.47 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.47 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.33 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
-			{if rand 0.40 ("robz_nm_hull_lt")}
-			("robz_nm_crew" k(0.17))
-			else
-			{if rand 0.39 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.33 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.39 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.39 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.49 ("robz_nm_deg_h" p(wheel) n(Wheels))}
-			{if rand 0.33 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.33 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.23 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
-			{if rand 0.28 ("robz_nm_hull_lt")}
-			("robz_nm_crew" k(0.12))
-		}
-		}
-	else tagged "nm_c2"
-		{if tagged "nm_k1"
-			{if rand 0.65 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.56 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.22 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.22 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.60 ("robz_nm_deg_h" p(wheel) n(Wheels))}
-			{if rand 0.56 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.56 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.40 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
-			{if rand 0.49 ("robz_nm_hull_lt")}
-			("robz_nm_crew" k(0.21))
-		else tagged "nm_k2"
-			{if rand 0.60 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.52 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.22 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.22 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.60 ("robz_nm_deg_h" p(wheel) n(Wheels))}
-			{if rand 0.52 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.52 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.36 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
 			{if rand 0.45 ("robz_nm_hull_lt")}
-			("robz_nm_crew" k(0.19))
-		else tagged "nm_k3"
-			{if rand 0.55 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.47 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.21 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.21 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.25))
+				else
+				("robz_nm_crew" k(0.10))
+			}
+			else tagged "nm_k2"	; to 1.36 m
+			{if tagged "nm_ren"
+				{if rand 0.48 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.14 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.28 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.06 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.13 ("robz_nm_deg_h" p(turret) n(Turret))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.40 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.13 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if rand 0.16 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
+			{if tagged "nm_sl"
+				{if rand 0.80 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.18 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.18 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.80 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.55 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.55 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.70 ("robz_nm_deg_h" p(wheel) n(Wheels))}
+			{if rand 0.38 ("robz_nm_hull_lt")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.22))
+				else
+				("robz_nm_crew" k(0.07))
+			}
+			else tagged "nm_k3"	; to 2.34 m
+			{if tagged "nm_ren"
+				{if rand 0.40 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.08 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.20 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.03 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.08 ("robz_nm_deg_h" p(turret) n(Turret))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.33 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.11 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if rand 0.12 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
+			{if tagged "nm_sl"
+				{if rand 0.76 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.12 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.12 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.76 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.52 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.52 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.66 ("robz_nm_deg_h" p(wheel) n(Wheels))}
+			{if rand 0.30 ("robz_nm_hull_lt")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.18))
+				else
+				("robz_nm_crew" k(0.04))
+			}
+			else tagged "nm_cl"	; to 11.5 m
+			{if tagged "nm_e10"	; to 7.6 m
+				{if tagged "nm_ren"
+					{if rand 0.20 ("robz_nm_deg_h" p(engine) n(Engine))}
+					else
+					{if rand 0.02 ("robz_nm_deg_h" p(engine) n(Engine))}
+				}
+				{if tagged "nm_rtr"
+					{if rand 0.07 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				}
+				{if tagged "nm_rtu"
+					{if rand 0.02 ("robz_nm_deg_h" p(turret) n(Turret))}
+				}
+				{if tagged "nm_rgu"
+					{if rand 0.20 ("robz_nm_deg_h" p(gun) n(Gun))}
+					else
+					{if rand 0.06 ("robz_nm_deg_h" p(gun) n(Gun))}
+				}
+				{if rand 0.06 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
+				{if tagged "nm_sl"
+					{if rand 0.72 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.06 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else tagged "nm_sr"
+					{if rand 0.06 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.72 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else
+					{if rand 0.48 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.48 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				}
+				{if rand 0.60 ("robz_nm_deg_h" p(wheel) n(Wheels))}
+				{if rand 0.15 ("robz_nm_hull_lt")}
+				{if tagged "nm_rcr"
+					("robz_nm_crew" k(0.10))
+					else
+					("robz_nm_crew" k(0.01))
+				}
+				else
+				{if tagged "nm_ren"
+					{if rand 0.10 ("robz_nm_deg_h" p(engine) n(Engine))}
+				}
+				{if tagged "nm_rtr"
+					{if rand 0.03 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				}
+				{if tagged "nm_rgu"
+					{if rand 0.12 ("robz_nm_deg_h" p(gun) n(Gun))}
+					else
+					{if rand 0.04 ("robz_nm_deg_h" p(gun) n(Gun))}
+				}
+				{if rand 0.03 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
+				{if tagged "nm_sl"
+					{if rand 0.63 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.03 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else tagged "nm_sr"
+					{if rand 0.03 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.63 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else
+					{if rand 0.40 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.40 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				}
+				{if rand 0.49 ("robz_nm_deg_h" p(wheel) n(Wheels))}
+				{if rand 0.07 ("robz_nm_hull_lt")}
+				{if tagged "nm_rcr"
+					("robz_nm_crew" k(0.05))
+				}
+			}
+		}
+		else tagged "nm_c2"
+		{if tagged "nm_k1"	; to 0.71 m
+			{if tagged "nm_ren"
+				{if rand 0.40 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.13 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.24 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.06 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.12 ("robz_nm_deg_h" p(turret) n(Turret))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.32 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.10 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if rand 0.14 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
+			{if tagged "nm_sl"
+				{if rand 0.62 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.16 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.16 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.62 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.38 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.38 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.60 ("robz_nm_deg_h" p(wheel) n(Wheels))}
+			{if rand 0.32 ("robz_nm_hull_lt")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.17))
+				else
+				("robz_nm_crew" k(0.06))
+			}
+			else tagged "nm_k2"	; to 1.29 m
+			{if tagged "nm_ren"
+				{if rand 0.34 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.09 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.19 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.04 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.09 ("robz_nm_deg_h" p(turret) n(Turret))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.28 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.09 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if rand 0.11 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
+			{if tagged "nm_sl"
+				{if rand 0.57 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.11 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.11 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.57 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.35 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.35 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.60 ("robz_nm_deg_h" p(wheel) n(Wheels))}
+			{if rand 0.26 ("robz_nm_hull_lt")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.15))
+				else
+				("robz_nm_crew" k(0.04))
+			}
+			else tagged "nm_k3"	; to 1.79 m
+			{if tagged "nm_ren"
+				{if rand 0.28 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.05 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.14 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.05 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.23 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.07 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if rand 0.08 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
+			{if tagged "nm_sl"
+				{if rand 0.52 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.07 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.07 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.52 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.32 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.32 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
 			{if rand 0.57 ("robz_nm_deg_h" p(wheel) n(Wheels))}
-			{if rand 0.47 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.47 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.33 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
-			{if rand 0.40 ("robz_nm_hull_lt")}
-			("robz_nm_crew" k(0.17))
-		else tagged "nm_cl"
-			{if rand 0.30 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.25 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.15 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.15 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			{if rand 0.20 ("robz_nm_hull_lt")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.12))
+				else
+				("robz_nm_crew" k(0.02))
+			}
+			else tagged "nm_cl"	; to 5.7 m
+			{if tagged "nm_ren"
+				{if rand 0.12 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.04 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.01 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.10 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.03 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if rand 0.03 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
+			{if tagged "nm_sl"
+				{if rand 0.42 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.02 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.02 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.42 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.24 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.24 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
 			{if rand 0.42 ("robz_nm_deg_h" p(wheel) n(Wheels))}
-			{if rand 0.25 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.25 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.17 ("robz_nm_deg_h" p(mantlet) n(Mantlet))}
-			{if rand 0.22 ("robz_nm_hull_lt")}
-			("robz_nm_crew" k(0.09))
+			{if rand 0.07 ("robz_nm_hull_lt")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.05))
+			}
 		}
 	}
 )
-; robz_nm_roll_md: the rolls of group md by class and band (generated, wave27/H/r4/gen_cap.js).
+; robz_nm_roll_md: medium tanks. Written by nm-edits.js (2026-12-22) from the table in the head of this file.
 (define "robz_nm_roll_md"
 	{if tagged "nm_c3"
-		{if tagged "nm_k1"
-			{if rand 0.75 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.64 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.40 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.40 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.64 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.58 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.51 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.44 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.39 ("robz_nm_hull_md")}
-			("robz_nm_crew" k(0.15))
-		else tagged "nm_k2"
-			{if rand 0.70 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.59 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.40 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.40 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.59 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.53 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.47 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.40 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.36 ("robz_nm_hull_md")}
-			("robz_nm_crew" k(0.14))
-		else tagged "nm_k3"
-			{if rand 0.64 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.54 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.38 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.38 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.54 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.48 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.42 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.36 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.32 ("robz_nm_hull_md")}
-			("robz_nm_crew" k(0.12))
-		else tagged "nm_cl"
-		{if tagged "nm_e10"	; close band, a layer over 10
-			{if rand 0.51 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.42 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.34 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.34 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.42 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.38 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.33 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.28 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.25 ("robz_nm_hull_md")}
-			("robz_nm_crew" k(0.09))
-			else
-			{if rand 0.36 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.29 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.28 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.28 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.29 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.26 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.23 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.19 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.17 ("robz_nm_hull_md")}
-			("robz_nm_crew" k(0.06))
+		{if tagged "nm_k1"	; to 0.94 m
+			{if tagged "nm_ren"
+				{if rand 0.30 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.06 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.12 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.04 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.10 ("robz_nm_deg_h" p(turret) n(Turret))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.08 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.06 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+				else
+				{if rand 0.03 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.02 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.30 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.10 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.75 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.20 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.20 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.75 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.45 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.45 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.20 ("robz_nm_hull_md")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.12))
+				else
+				("robz_nm_crew" k(0.04))
+			}
+			else tagged "nm_k2"	; to 1.36 m
+			{if tagged "nm_ren"
+				{if rand 0.25 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.04 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.08 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.06 ("robz_nm_deg_h" p(turret) n(Turret))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.05 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.04 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.01 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.26 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.08 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.72 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.15 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.15 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.72 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.43 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.43 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.16 ("robz_nm_hull_md")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.10))
+				else
+				("robz_nm_crew" k(0.03))
+			}
+			else tagged "nm_k3"	; to 2.34 m
+			{if tagged "nm_ren"
+				{if rand 0.18 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.04 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.03 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.03 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.02 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.22 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.06 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.68 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.10 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.10 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.68 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.41 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.41 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.12 ("robz_nm_hull_md")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.08))
+				else
+				("robz_nm_crew" k(0.02))
+			}
+			else tagged "nm_cl"	; to 11.5 m
+			{if tagged "nm_e10"	; to 7.6 m
+				{if tagged "nm_ren"
+					{if rand 0.07 ("robz_nm_deg_h" p(engine) n(Engine))}
+				}
+				{if tagged "nm_rtr"
+					{if rand 0.01 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				}
+				{if tagged "nm_rgu"
+					{if rand 0.14 ("robz_nm_deg_h" p(gun) n(Gun))}
+					else
+					{if rand 0.03 ("robz_nm_deg_h" p(gun) n(Gun))}
+				}
+				{if tagged "nm_sl"
+					{if rand 0.62 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.05 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else tagged "nm_sr"
+					{if rand 0.05 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.62 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else
+					{if rand 0.36 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.36 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				}
+				{if rand 0.05 ("robz_nm_hull_md")}
+				{if tagged "nm_rcr"
+					("robz_nm_crew" k(0.04))
+				}
+				else
+				{if tagged "nm_ren"
+					{if rand 0.03 ("robz_nm_deg_h" p(engine) n(Engine))}
+				}
+				{if tagged "nm_rgu"
+					{if rand 0.09 ("robz_nm_deg_h" p(gun) n(Gun))}
+					else
+					{if rand 0.02 ("robz_nm_deg_h" p(gun) n(Gun))}
+				}
+				{if tagged "nm_sl"
+					{if rand 0.52 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.03 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else tagged "nm_sr"
+					{if rand 0.03 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.52 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else
+					{if rand 0.30 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.30 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				}
+				{if rand 0.02 ("robz_nm_hull_md")}
+				{if tagged "nm_rcr"
+					("robz_nm_crew" k(0.02))
+				}
+			}
 		}
-		}
-	else tagged "nm_c2"
-		{if tagged "nm_k1"
-			{if rand 0.61 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.51 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.16 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.16 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.51 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.46 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.40 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.34 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.30 ("robz_nm_hull_md")}
-			("robz_nm_crew" k(0.12))
-		else tagged "nm_k2"
-			{if rand 0.56 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.47 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.16 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.16 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.47 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.42 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.36 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.31 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.27 ("robz_nm_hull_md")}
-			("robz_nm_crew" k(0.11))
-		else tagged "nm_k3"
-			{if rand 0.51 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.42 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.15 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.15 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.42 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.38 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.33 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.28 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.25 ("robz_nm_hull_md")}
-			("robz_nm_crew" k(0.09))
-		else tagged "nm_cl"
-			{if rand 0.28 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.23 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.11 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.11 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.23 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.20 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.17 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.14 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.13 ("robz_nm_hull_md")}
-			("robz_nm_crew" k(0.05))
+		else tagged "nm_c2"
+		{if tagged "nm_k1"	; to 0.71 m
+			{if tagged "nm_ren"
+				{if rand 0.21 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.04 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.08 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.07 ("robz_nm_deg_h" p(turret) n(Turret))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.05 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.04 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.01 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.20 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.06 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.55 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.12 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.12 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.55 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.31 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.31 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.14 ("robz_nm_hull_md")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.08))
+				else
+				("robz_nm_crew" k(0.02))
+			}
+			else tagged "nm_k2"	; to 1.29 m
+			{if tagged "nm_ren"
+				{if rand 0.17 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.05 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.04 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.03 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.02 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.17 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.05 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.50 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.08 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.08 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.50 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.28 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.28 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.11 ("robz_nm_hull_md")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.06))
+				else
+				("robz_nm_crew" k(0.01))
+			}
+			else tagged "nm_k3"	; to 1.79 m
+			{if tagged "nm_ren"
+				{if rand 0.12 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.03 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.02 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.02 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.01 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.14 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.04 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.45 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.05 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.05 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.45 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.25 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.25 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.08 ("robz_nm_hull_md")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.05))
+				else
+				("robz_nm_crew" k(0.01))
+			}
+			else tagged "nm_cl"	; to 5.7 m
+			{if tagged "nm_ren"
+				{if rand 0.04 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.07 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.34 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.02 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.02 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.34 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.18 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.18 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.02 ("robz_nm_hull_md")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.02))
+			}
 		}
 	}
 )
-; robz_nm_roll_hv: the rolls of group hv by class and band (generated, wave27/H/r4/gen_cap.js).
+; robz_nm_roll_hv: heavy tanks. Written by nm-edits.js (2026-12-22) from the table in the head of this file.
 (define "robz_nm_roll_hv"
 	{if tagged "nm_c3"
-		{if tagged "nm_k1"
-			{if rand 0.58 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.51 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.30 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.30 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.44 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.36 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.36 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.28 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.17 ("robz_nm_hull_hv")}
-			("robz_nm_crew" k(0.08))
-		else tagged "nm_k2"
-			{if rand 0.53 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.47 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.30 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.30 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.40 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.33 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.33 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.25 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.16 ("robz_nm_hull_hv")}
-			("robz_nm_crew" k(0.07))
-		else tagged "nm_k3"
-			{if rand 0.48 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.42 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.28 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.28 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.36 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.29 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.29 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.23 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.14 ("robz_nm_hull_hv")}
-			("robz_nm_crew" k(0.06))
-		else tagged "nm_cl"
-		{if tagged "nm_e10"	; close band, a layer over 10
-			{if rand 0.38 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.33 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.26 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.26 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.28 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.23 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.23 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.17 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.11 ("robz_nm_hull_hv")}
-			("robz_nm_crew" k(0.05))
-			else
-			{if rand 0.26 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.23 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.21 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.21 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.19 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.15 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.15 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.12 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.07 ("robz_nm_hull_hv")}
-			("robz_nm_crew" k(0.03))
+		{if tagged "nm_k1"	; to 0.94 m
+			{if tagged "nm_ren"
+				{if rand 0.18 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.04 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.08 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.07 ("robz_nm_deg_h" p(turret) n(Turret))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.05 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.04 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.01 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.24 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.08 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.65 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.15 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.15 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.65 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.38 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.38 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.10 ("robz_nm_hull_hv")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.08))
+				else
+				("robz_nm_crew" k(0.03))
+			}
+			else tagged "nm_k2"	; to 1.36 m
+			{if tagged "nm_ren"
+				{if rand 0.15 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.03 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.05 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.04 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.03 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.03 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.01 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.20 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.07 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.62 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.11 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.11 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.62 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.36 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.36 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.08 ("robz_nm_hull_hv")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.06))
+				else
+				("robz_nm_crew" k(0.02))
+			}
+			else tagged "nm_k3"	; to 2.34 m
+			{if tagged "nm_ren"
+				{if rand 0.10 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.02 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.02 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.02 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.01 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.17 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.05 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.58 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.08 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.08 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.58 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.33 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.33 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.06 ("robz_nm_hull_hv")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.04))
+				else
+				("robz_nm_crew" k(0.01))
+			}
+			else tagged "nm_cl"	; to 11.5 m
+			{if tagged "nm_e10"	; to 7.6 m
+				{if tagged "nm_ren"
+					{if rand 0.04 ("robz_nm_deg_h" p(engine) n(Engine))}
+				}
+				{if tagged "nm_rgu"
+					{if rand 0.10 ("robz_nm_deg_h" p(gun) n(Gun))}
+					else
+					{if rand 0.03 ("robz_nm_deg_h" p(gun) n(Gun))}
+				}
+				{if tagged "nm_sl"
+					{if rand 0.52 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.04 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else tagged "nm_sr"
+					{if rand 0.04 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.52 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else
+					{if rand 0.28 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.28 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				}
+				{if rand 0.02 ("robz_nm_hull_hv")}
+				{if tagged "nm_rcr"
+					("robz_nm_crew" k(0.02))
+				}
+				else
+				{if tagged "nm_ren"
+					{if rand 0.01 ("robz_nm_deg_h" p(engine) n(Engine))}
+				}
+				{if tagged "nm_rgu"
+					{if rand 0.06 ("robz_nm_deg_h" p(gun) n(Gun))}
+					else
+					{if rand 0.02 ("robz_nm_deg_h" p(gun) n(Gun))}
+				}
+				{if tagged "nm_sl"
+					{if rand 0.42 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.02 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else tagged "nm_sr"
+					{if rand 0.02 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.42 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+					else
+					{if rand 0.22 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+					{if rand 0.22 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				}
+				{if rand 0.01 ("robz_nm_hull_hv")}
+				{if tagged "nm_rcr"
+					("robz_nm_crew" k(0.01))
+				}
+			}
 		}
-		}
-	else tagged "nm_c2"
-		{if tagged "nm_k1"
-			{if rand 0.46 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.40 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.12 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.12 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.34 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.28 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.28 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.21 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.13 ("robz_nm_hull_hv")}
-			("robz_nm_crew" k(0.06))
-		else tagged "nm_k2"
-			{if rand 0.42 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.36 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.12 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.12 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.31 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.25 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.25 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.19 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.12 ("robz_nm_hull_hv")}
-			("robz_nm_crew" k(0.05))
-		else tagged "nm_k3"
-			{if rand 0.38 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.33 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.11 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.11 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.28 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.23 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.23 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.17 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
-			{if rand 0.11 ("robz_nm_hull_hv")}
-			("robz_nm_crew" k(0.05))
-		else tagged "nm_cl"
-			{if rand 0.20 ("robz_nm_deg_h" p(engine) n(Engine))}
-			{if rand 0.17 ("robz_nm_deg_h" p(transmission) n(Transmission))}
-			{if rand 0.08 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
-			{if rand 0.08 ("robz_nm_deg_h" p(trackright) n(Right Track))}
-			{if rand 0.14 ("robz_nm_deg_h" p(turret) n(Turret))}
-			{if rand 0.12 ("robz_nm_deg_h" p(gun) n(Gun))}
-			{if rand 0.12 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
-			{if rand 0.09 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+		else tagged "nm_c2"
+		{if tagged "nm_k1"	; to 0.71 m
+			{if tagged "nm_ren"
+				{if rand 0.12 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.02 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.05 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.04 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.03 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.02 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.16 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.05 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.45 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.09 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.09 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.45 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.25 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.25 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.06 ("robz_nm_hull_hv")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.05))
+				else
+				("robz_nm_crew" k(0.01))
+			}
+			else tagged "nm_k2"	; to 1.29 m
+			{if tagged "nm_ren"
+				{if rand 0.09 ("robz_nm_deg_h" p(engine) n(Engine))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.03 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.02 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.02 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+				{if rand 0.01 ("robz_nm_deg_h" p(vertical_drive) n(Elevation Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.13 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.04 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.41 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.06 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.06 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.41 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.23 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.23 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
 			{if rand 0.05 ("robz_nm_hull_hv")}
-			("robz_nm_crew" k(0.02))
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.04))
+				else
+				("robz_nm_crew" k(0.01))
+			}
+			else tagged "nm_k3"	; to 1.79 m
+			{if tagged "nm_ren"
+				{if rand 0.06 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rtr"
+				{if rand 0.01 ("robz_nm_deg_h" p(transmission) n(Transmission))}
+			}
+			{if tagged "nm_rtu"
+				{if rand 0.01 ("robz_nm_deg_h" p(turret) n(Turret))}
+			}
+			{if tagged "nm_rdr"
+				{if rand 0.01 ("robz_nm_deg_h" p(turret_drive) n(Turret Drive))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.11 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.03 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.37 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.04 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.04 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.37 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.20 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.20 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.03 ("robz_nm_hull_hv")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.03))
+			}
+			else tagged "nm_cl"	; to 5.7 m
+			{if tagged "nm_ren"
+				{if rand 0.02 ("robz_nm_deg_h" p(engine) n(Engine))}
+			}
+			{if tagged "nm_rgu"
+				{if rand 0.05 ("robz_nm_deg_h" p(gun) n(Gun))}
+				else
+				{if rand 0.01 ("robz_nm_deg_h" p(gun) n(Gun))}
+			}
+			{if tagged "nm_sl"
+				{if rand 0.25 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.01 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else tagged "nm_sr"
+				{if rand 0.01 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.25 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+				else
+				{if rand 0.13 ("robz_nm_deg_h" p(trackleft) n(Left Track))}
+				{if rand 0.13 ("robz_nm_deg_h" p(trackright) n(Right Track))}
+			}
+			{if rand 0.01 ("robz_nm_hull_hv")}
+			{if tagged "nm_rcr"
+				("robz_nm_crew" k(0.01))
+			}
 		}
 	}
 )
@@ -628,6 +1371,14 @@
 ;=====================================================================================================================
 ; GATE AND GUARDS (above every vehicle block)
 ;=====================================================================================================================
+; robz_nm_gate_break: a gated near-miss blast broke a plate (one define for both break_armor gates, 2026-12-22, was written out twice)
+(define "robz_nm_gate_break"
+	{tags add "nm_mend"}	; the engine break that follows is mended (break overload below)
+	("robz_nm_through")	; 2026-12-22: this blast broke the plate (robz_nearmiss.inc). Was: nothing
+	{delay 0.1 {tags remove "nm_mend"}}
+)
+; 2026-12-22 (job sumfix): in the four gates the class tags gc_he203 and gc_he150 come before the tag bullet, which gun.pattern gives
+;   to direct-fire guns too. Was: the bullet row alone, those guns went round the near-miss rule.
 {"vehicle"
 	{on blast_hit overload
 		("robz_nm_layer")	; the burst mark (robz_nearmiss.inc), before the gate
@@ -640,6 +1391,10 @@
 				else stuff "mine" {inherited}
 				else stuff "mine_heavy" {inherited}
 				else stuff "mine_light" {inherited}
+				else stuff "gc_he203"
+				else stuff "gc_he150"
+				else stuff "gc_he105"	; 2026-12-22 (job sumfix): and all guns (build_in). Was: let through
+				else stuff "build_in"
 				else stuff "bullet" {inherited}
 			}
 			else
@@ -647,6 +1402,9 @@
 		}
 	}
 	{on blast overload
+		("robz_nm_part")	; 2026-12-22 (job sumfix): opens or ends the window from any part (robz_nearmiss.inc). Was: none
+		("robz_sc_mark")	; 2026-12-22 (job sumfix): hand charge on the hull (robz_nearmiss.inc). Was: none
+		("robz_sc_track")	; 2026-12-22 owner: "One satchel": breaks the track beside it at once, N-902 (robz_nearmiss.inc). Was: none
 		{if tagged "rz_nm"
 			{if tagged "nm_dh" {inherited}
 				else tagged "rz_dh" {inherited}
@@ -656,7 +1414,12 @@
 				else stuff "mine" {inherited}
 				else stuff "mine_heavy" {inherited}
 				else stuff "mine_light" {inherited}
+				else stuff "gc_he203" ("robz_nm_reach")
+				else stuff "gc_he150" ("robz_nm_reach")
+				else stuff "gc_he105" ("robz_nm_reach")
+				else stuff "build_in" ("robz_nm_reach")
 				else stuff "bullet" {inherited}
+				else ("robz_nm_reach")	; 2026-12-22: marks what the blast reached (robz_nearmiss.inc). Was: nothing
 			}
 			else
 			{inherited}
@@ -672,10 +1435,12 @@
 				else stuff "mine" {inherited}
 				else stuff "mine_heavy" {inherited}
 				else stuff "mine_light" {inherited}
+				else stuff "gc_he203" ("robz_nm_gate_break")
+				else stuff "gc_he150" ("robz_nm_gate_break")
+				else stuff "gc_he105" ("robz_nm_gate_break")
+				else stuff "build_in" ("robz_nm_gate_break")
 				else stuff "bullet" {inherited}
-				else
-				{tags add "nm_mend"}	; the engine break that follows is mended (break overload below)
-				{delay 0.1 {tags remove "nm_mend"}}
+				else ("robz_nm_gate_break")
 			}
 			else
 			{inherited}
@@ -691,10 +1456,12 @@
 				else stuff "mine" {inherited}
 				else stuff "mine_heavy" {inherited}
 				else stuff "mine_light" {inherited}
+				else stuff "gc_he203" ("robz_nm_gate_break")
+				else stuff "gc_he150" ("robz_nm_gate_break")
+				else stuff "gc_he105" ("robz_nm_gate_break")
+				else stuff "build_in" ("robz_nm_gate_break")
 				else stuff "bullet" {inherited}
-				else
-				{tags add "nm_mend"}	; the engine break that follows is mended (break overload below)
-				{delay 0.1 {tags remove "nm_mend"}}
+				else ("robz_nm_gate_break")
 			}
 			else
 			{inherited}
@@ -708,6 +1475,7 @@
 			{if tagged "rz_nm_1"	; worn by an earlier near miss: a quiet wreck instead of the explosion
 				{tags add "rz_nm_q"}
 				{call "robz_nx_burnout"}
+				else burned {inherited}	; on fire: cook-off is not held
 				else
 				("robz_nm_held" w(an explosion))
 			}
@@ -719,7 +1487,7 @@
 	}
 	{on "mp_destroy" overload
 		{if tagged "rz_nm"
-			{if tagged "rz_nm_1" {tags add "rz_nm_q"} {inherited} else ("robz_nm_held" w(mp_destroy))}
+			{if tagged "rz_nm_1" {tags add "rz_nm_q"} {inherited} else burned {inherited} else ("robz_nm_held" w(mp_destroy))}
 			else
 			{inherited}
 		}
@@ -733,7 +1501,7 @@
 	}
 	{on "robz_nx_burnout" overload
 		{if tagged "rz_nm"
-			{if tagged "rz_nm_1" {tags add "rz_nm_q"} {inherited} else ("robz_nm_held" w(a burn-out wreck))}
+			{if tagged "rz_nm_1" {tags add "rz_nm_q"} {inherited} else burned {inherited} else ("robz_nm_held" w(a burn-out wreck))}
 			else
 			{inherited}
 		}
@@ -750,25 +1518,91 @@
 ;=====================================================================================================================
 ; ROLLS: robz_nm_apply (called by robz_nm_end of robz_nearmiss.inc, no hit context; class and band tags set)
 ;=====================================================================================================================
+; robz_nm_family: called by robz_nm_goliath, robz_nm_shell, robz_nm_small; marks cars (nm_vc) and light units (nm_vl: light tanks, armoured cars, half-tracks,
+;   towed guns). 2026-12-22 (N-859). Was: tagged "car" / "light" / "cannon", which are props and never tags: never true.
+; robz_nm_far: a near burst in the outer ring (over 1 energy, no band): running gear and open crews only, red never black.
+; 2026-12-11 owner: "Tires and tracks should have a much higher chance in the far damage"; 2026-12-22 (job sumfix): ring table. Was: nothing.
+;   ring to about            203 class 22 m   150 class 13 m   105 class 9 m   75 to 100 mm 4.8 to 6 m
+;   light    burst side           15               10               6               5      percent a burst
+;            far side              5                4               2               2
+;            side unknown         10                7               4               4
+;            tyres                28               18              10               8
+;   medium   burst side            8                5               2               0
+;            far side              2                1               1               0
+;   heavy    burst side            5                3               1               0
+;            far side              1                1               0               0
+;   open vehicle, each man         3                2               1               1
+;   trucks   tyres                30               20              12     30 of 100 bursts roll the 150 class close band
+;   towed guns: nothing here (cannon.inc cf_sn). All figures [I].
+(define "robz_nm_far_part"
+	{if rand %k {if work "%p" 1 {components "%p" break} {damage_report "%p" "<c(FFFF00)>Near Miss: %n Damaged<c(FFFFFF)>"}}}
+)
+(define "robz_nm_far_tracks"	; a burst side, b far side, m side unknown
+	{if tagged "nm_sl" ("robz_nm_far_part" p(trackleft) n(Left Track) k(%a)) ("robz_nm_far_part" p(trackright) n(Right Track) k(%b))
+		else tagged "nm_sr" ("robz_nm_far_part" p(trackright) n(Right Track) k(%a)) ("robz_nm_far_part" p(trackleft) n(Left Track) k(%b))
+		else ("robz_nm_far_part" p(trackleft) n(Left Track) k(%m)) ("robz_nm_far_part" p(trackright) n(Right Track) k(%m))
+	}
+)
 {"car"
+	{on "robz_nm_family" {tags add "nm_vc"}}
+	{on "robz_nm_far"
+		{if tagged "nm_c3" ("robz_nm_far_part" p(wheel) n(Wheels) k(0.30))
+			else tagged "nm_c2" ("robz_nm_far_part" p(wheel) n(Wheels) k(0.20))
+			else tagged "nm_d1" ("robz_nm_far_part" p(wheel) n(Wheels) k(0.12))
+			else rand 0.3 {tags add "nm_c2 nm_cl"} ("robz_nm_roll_soft")
+		}
+	}
 	{on "robz_nm_apply"
 		{tags add "nm_ok"}
 		("robz_nm_roll_soft")
 	}
 }
 {"cannon"
+	{on "robz_nm_family" {tags add "nm_vl nm_vg"}}	; nm_vg = towed gun
 	{on "robz_nm_apply"
 		{tags add "nm_ok"}
 		("robz_nm_roll_gun")
 	}
 }
 {"tank"
+	; 2026-12-22 (job sumfix): Goliath within 20 energy (robz_nm_goliath). Was: none
+	{on "robz_nm_goliath_ko" {if not tagged "destroyed" {call "mp_destroy"}}}
+	{on "robz_nm_far"
+		{if tagged "op_top"	; open vehicle (safety_open_inside.inc)
+			{if tagged "nm_c3" ("robz_nm_crew" k(0.03)) else tagged "nm_c2" ("robz_nm_crew" k(0.02)) else ("robz_nm_crew" k(0.01))}
+		}
+		{if tagged "armored_car" {tags add "nm_vl"} else "light_tank" {tags add "nm_vl"}}
+		{if tagged "nm_vl"
+			{tags remove "nm_vl"}
+			{if tagged "nm_c3" ("robz_nm_far_tracks" a(0.15) b(0.05) m(0.10)) ("robz_nm_far_part" p(wheel) n(Wheels) k(0.28))
+				else tagged "nm_c2" ("robz_nm_far_tracks" a(0.10) b(0.04) m(0.07)) ("robz_nm_far_part" p(wheel) n(Wheels) k(0.18))
+				else tagged "nm_d1" ("robz_nm_far_tracks" a(0.06) b(0.02) m(0.04)) ("robz_nm_far_part" p(wheel) n(Wheels) k(0.10))
+				else ("robz_nm_far_tracks" a(0.05) b(0.02) m(0.04)) ("robz_nm_far_part" p(wheel) n(Wheels) k(0.08))
+			}
+			else "medium_tank"
+			{if tagged "nm_c3" ("robz_nm_far_tracks" a(0.08) b(0.02) m(0.05))
+				else tagged "nm_c2" ("robz_nm_far_tracks" a(0.05) b(0.01) m(0.03))
+				else tagged "nm_d1" ("robz_nm_far_tracks" a(0.02) b(0.01) m(0.02))
+			}
+			else tagged "nm_c3" ("robz_nm_far_tracks" a(0.05) b(0.01) m(0.03))
+			else tagged "nm_c2" ("robz_nm_far_tracks" a(0.03) b(0.01) m(0.02))
+			else tagged "nm_d1" ("robz_nm_far_tracks" a(0.01) b(0) m(0.01))
+		}
+	}
+	{on "robz_nm_family"
+		{if tagged "armored_car" {tags add "nm_vl"} else "light_tank" {tags add "nm_vl"}}
+	}
+	; 2026-12-22 (N-859): the class comes from the flags set on spawn in tank.inc, as in safety_pool.inc. Was: tagged "light" and
+	;   tagged "heavy", which are props and never tags, so light and heavy tanks took the medium rolls.
 	{on "robz_nm_apply"
 		{tags add "nm_ok"}
 		{if tagged "armored_car" ("robz_nm_roll_lt")
-			else tagged "light" ("robz_nm_roll_lt")
-			else tagged "heavy" ("robz_nm_roll_hv")
+			else "super_heavy_tank" ("robz_nm_roll_hv")
+			else "heavy_tank" ("robz_nm_roll_hv")
+			else "light_tank" ("robz_nm_roll_lt")
+			else "medium_tank" ("robz_nm_roll_md")
 			else ("robz_nm_roll_md")
+			{con "ROBZ-ALERT robz_nm_class_unknown: a near miss on a tank without a class flag (light, medium, heavy), medium rolls used, in robz_nearmiss_cap.inc robz_nm_apply"}
 		}
 	}
 }

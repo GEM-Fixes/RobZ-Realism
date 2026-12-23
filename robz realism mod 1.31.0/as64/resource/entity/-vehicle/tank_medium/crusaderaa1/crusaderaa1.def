@@ -1,0 +1,246 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/crusaderaa1/crusaderaa1.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2881) sy(0.5738) ox(-8.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.95 x 2.62 m [I] from the model, box 7.23 x 3.63 m, class l3w3, centre -0.41 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.light"}
+	; 2026-11-30 owner: "60.4 a": props "opened" added: the open-top state E4 (tank.inc block "opened tank": tag op_top on
+	;   spawn, explosive_broken calls the explosion at once). Was: the same props without "opened"
+	{props "medium" "turret_rotator" "flak" "turret" "vision_vehicle_medium" "muzzle_zenite" "opened"}
+
+	{extender "enumerator"}
+	{tag "full_auto_mode"}
+	("vol_body_part_lower" name(body1))
+	("vol_body_part_lower" name(body2))
+	("vol_body_part_lower" name(body3))
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 14 (Gates of Hell crusader_mk2.ext hull); base
+			{front	34.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper front 34.3 (Gates of Hell crusader_mk2.ext hull); was read 46 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 27 (area body)
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 14 (Gates of Hell crusader_mk2.ext hull); was read 27 (area body)
+			{right	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 14 (Gates of Hell crusader_mk2.ext hull); was read 27 (area body)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 7 (Gates of Hell crusader_mk2.ext hull); was read 9 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 9 (area body)
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 14.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 14.3 (Gates of Hell crusader_mk2.ext hull); base
+			{front	9}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 9 (Gates of Hell crusader_mk2.ext hull); was read 46 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 27 (area body)
+			{left	14.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 14.3 (Gates of Hell crusader_mk2.ext hull); was read 27 (area body)
+			{right	14.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 14.3 (Gates of Hell crusader_mk2.ext hull); was read 27 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 9 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 9 (area body)
+		}
+	}
+	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 14.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower side 14.3 (Gates of Hell crusader_mk2.ext hull); base
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 20 (Gates of Hell crusader_mk2.ext hull); was read 46 (area body)
+			{rear	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear lower 14 (Gates of Hell crusader_mk2.ext hull); was read 27 (area body)
+			{left	14.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower side 14.3 (Gates of Hell crusader_mk2.ext hull); was read 27 (area body)
+			{right	14.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower side 14.3 (Gates of Hell crusader_mk2.ext hull); was read 27 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 9 (area body)
+			{bottom	10.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 10.35 (Gates of Hell crusader_mk2.ext hull); was read 9 (area body)
+		}
+	}
+	{volume "turret1"
+		{tags "turret"}
+		{component "turret"}
+		{thickness 6	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); base; was no own value
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{rear	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{left	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{right	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 12 (area turret)
+			{bottom	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 12 (area turret)
+		}
+	}
+	{volume "turret2"
+		{tags "turret"}
+		{component "turret"}
+		{thickness 6	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); base; was no own value
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{rear	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{left	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{right	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 12 (area turret)
+			{bottom	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 12 (area turret)
+		}
+	}
+	{volume "turret3"
+		{tags "turret"}
+		{component "turret"}
+		{thickness 6	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); base; was no own value
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{rear	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{left	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{right	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 12 (area turret)
+			{bottom	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 12 (area turret)
+		}
+	}
+	{volume "turret4"
+		{tags "turret"}
+		{component "turret"}
+		{thickness 6	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); base; was no own value
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{rear	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{left	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{right	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 25 (area turret)
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 12 (area turret)
+			{bottom	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gun shield 6 (Gates of Hell crusader_aa_mk1.ext); was read 12 (area turret)
+		}
+	}
+	{volume "box2"
+		{thickness 5}
+	}
+	{volume "box3"
+		{thickness 5}
+	}
+	{volume "engine"
+		{component "engine"}
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 14 (Gates of Hell crusader_mk2.ext hull); base; was one-line {thickness 15}
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bulkhead, kept at the value read before (no source); was own 15, read 30 (area engine)
+			{rear	28.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 28.2 (Gates of Hell crusader_mk2.ext hull); was own 15, read 27 (area engine)
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 14 (Gates of Hell crusader_mk2.ext hull); was own 15, read 27 (area engine)
+			{right	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 14 (Gates of Hell crusader_mk2.ext hull); was own 15, read 27 (area engine)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 7 (Gates of Hell crusader_mk2.ext hull); was own 15, read 7 (area engine)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 15, read 7 (area engine)
+		}
+	}
+
+	("shield" args 10)
+
+	{extender "shield"
+		{on}
+	}
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldl3" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+	{component "shieldr3" {tags "shield"}}
+
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(25 25 25 12) body(46 27 27 9))
+	; 2026-12-11 owner: "1 move": breech box 0.30 x 0.25 x 0.25 m by the calibre norm of BREECH.md (40 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.96 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre -0.54 m from the trunnion (box front face at the trunnion or the rear of the breech mesh), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -10.74 0.03 0.02}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 21}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 21 = 40mm_bofors mean wall 29.6 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_engine"  t(30 27 27 7))
+	("armor_engine"  t(0 0 0 0))
+
+	("crew_4_human")
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} {end "seat_armor"}}
+			{reverse 	{end	"emit_body"}}
+		}
+		{door "emit0"}
+		{link "emit0" "driver" {anm "driver"} {forward putoff} {reverse puton}}
+	}
+
+
+	("crew_human" 		place(driver)		door1(emit1) door2(emit2) visor(driver))
+	("crew_human_visible"	place(gunner)		door1(emit1) door2(emit2) visor(main))
+	("crew_human_visible"	place(charger)		door1(emit1) door2(emit2) visor(main))
+	{placer
+		{place "gunner" {openForCrush 0}}
+		{place "charger" {openForCrush 0}}
+	}
+
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor))
+
+	{extender "inventory"
+		{box
+			{item "bullet40 us zenite ap" 436}
+			{item "bullet40 us zenite fg" 300}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "40mm_bofors" filling "bullet40 us zenite ap" 4}
+
+			; 2026-11-30 owner: "44.1 block of class" gun no block to abm_zenite
+			("abm_zenite")
+		}
+
+	}
+
+	{mass 20100}
+	{Chassis
+		("tank_trace" fx("tracks_sm2") step(0.15) len(0.6))
+		{Locomotion ("locomotion")
+			{MaxSpeed 28.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28.67 km/h = 2/3 x real 43 km/h [H]; was {MaxSpeed 43} (set 2026-12-04 from {MaxSpeed   34})
+			{StartTime 15.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 16.9 hp/t (340 hp [H], 20.1 t [E]): pull in top gear = 0.75 x P / (m x 0.79 x V real 43 km/h, middle of the top gear) = 1 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  30}
+			{TurnStart  1.5}
+			{TurnTime   15}
+			{TurnRadius 9}
+			{TurnStop   0.7}
+			{BrakeTime  1.5}
+			{StopTime   2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 16.2 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{Gears 0.17 0.33 0.579 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Nuffield 4F 1R constant mesh (nuffield_crusader), 4 forward [E]: real 7.3 14.2 24.9 43 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.226}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), nuffield_crusader, 1 gear [E]: real 6.5 km/h (old share x real top 43 km/h) = game 6.5 km/h, share = real / MaxSpeed 28.67; was {RearGears 0.151} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of nuffield_crusader, 1 gear [E]: real 6.5 km/h as share of the top forward speed; was {RearGears  0.23}
+			{MaxSlope 32}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 32 deg [E] (62.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 340} {RollingResistance 0.05} {DriveBrakeTime 2.32}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 340 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 340 hp x 2/3 = 226.667, the speed scale); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 16.2 s as rolling drag ((MaxSpeed 28.67 / 3.6) / 16.2 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.32 s = MaxSpeed 28.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 20100} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 20100}
+		}
+		{FuelBag
+			{volume 500 }
+			{rate	28 }
+			{remain 500 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 28.67} {Fast 28.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 43 km/h); was {speed {Normal 43} {Fast 43}} (set 2026-12-04 from {speed {Normal 34} {Slow 34}})
+	}
+
+
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open Bofors mount: the shields are separate plates, so ot_holed is a contact-only holed catch box inside them
+	;   and hole_ot_tur the hole over it, down through the hull top (body1, holed) to the crew box. Tags op_in.
+	{volume "ot_holed" {able clear {contact} {holed}}}
+	{volume "body1" {able {holed}}}
+	("vol_turret_hole_only" name(hole_ot_tur))
+	{volume "crew" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
+	{Extension "crusader_40mm.mdl"}
+	{bone "turret"
+		{speed 0.004}
+	}
+	{bone "gun_rot"
+		{speed 0.001}
+	}
+	; 2026-12-04 owner: "Add bones for the models missing them": commander on the new turret bone commander; pose from his links left, right (seat_gunner_stand)
+	{placer
+		{place "commander" {LinkBone "commander"}}
+	}
+	{tag "sgf_20 sgr_13 sgs_13 sgtf_5 sgts_5 sgtr_5"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 13 mm, side 13 mm, turret front 5 mm, side 5 mm, rear 5 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_82 robz_nxr_22 robz_ckv robz_pm_crusaderaa1 robz_prk_270 robz_cktail robz_cks_8 robz_cki_s_bullet40_us_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 20.4 kg (count 420, other 19), explodes over 3.06 kg = count 82 (bucket 82), 20.59 counts per kg (bucket 22); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 264.96 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(-0.4) y(0.8) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+}
+
+

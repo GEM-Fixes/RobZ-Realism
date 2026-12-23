@@ -1,0 +1,143 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/zgkw303f/zgkw303f.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/car.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2341) sy(0.4254) ox(-12.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.22 x 1.99 m [I] from the model, box 5.36 x 2.95 m, class l3w2, centre -0.63 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
+	{Extension "zgkw303f.mdl"}
+	{props "vehicle" "car" "truck" "wheeled" "vision_vehicle_high"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_300 robz_rln_24 robz_rlck"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 300 s (8cm_wurfgranate_48.weapon, heavy_artillery), 48 rockets (events capped at 24), cook-off armed (robz_cki_s_8cm_wurfgranate_fg). Was: none
+	{targetSelector "cannon_rocket"}
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_big-midcar_driver"} {base "doorleft"}}
+			{reverse 	{end	"board_big-midcar_driver" -1} {base "doorleft" -1}}
+		}
+
+		{anm "commander"
+			{forward	{begin	"board_big-midcar"} {base "doorright"}}
+			{reverse 	{end	"board_big-midcar" -1} {base "doorright" -1}}
+		}
+	}
+
+	; crew_human_no_group: {placer {place}} {boarder {door} {link}}
+	;   place - name of {place}, text in {link}
+	;   visor - name of {visor}
+	;   door - name of {door}, name of {link}
+	;   animation - name of {anm}
+	;   e.g. ("crew_human_no_group" place(driver) door(emit1) animation(driver) visor(driver))
+	(define "crew_human_no_group"
+		{placer
+			{place "%place" {visor "%visor"}}
+		}
+		{boarder
+			{door "%door"}
+			{link "%door" "%place" {anm "%animation"} {forward putoff} {reverse puton}}
+		}
+	)
+
+	("crew_human_no_group" place(driver) door(emit1) animation(driver) visor(driver))
+	("crew_human_no_group" place(commander) door(emit2) animation(commander)	visor(main))
+	("armor_medium" args 1.0)
+	; 2026-11-30 owner: "59.1 b": held for the owner: body 20 and engine 20 mm stay (per-volume values), not the new car.ext
+	; body 4 / engine 6 mm and no calibre gate: this half-track may be the armoured version. Area value 0 = the volume value counts
+	{armor {setting "body" {thickness 0} {threshold {pierce {calibre 0}}}} {setting "engine" {thickness 0}}}
+
+	{volume "body"
+		{tags "body"}
+		{component "body"}
+		{thickness 20
+			{front 20}
+		}
+	}
+	("vol_body_plate_lower" name(body2) mm(20))
+	("vol_body_plate_lower" name(body3) mm(20))
+	("vol_body_plate_lower" name(body4) mm(20))
+	("vol_body_plate_lower" name(body5) mm(20))
+	{volume "gun"
+		{thickness 5}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 5 = 8cm_wurfgranate_48 mean wall 6.9 (mor scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	}
+	{volume "turret"
+		{thickness 15}
+	}
+	{volume "engine"
+		{thickness 15
+			{front 20}
+		}
+	}
+
+	{component "turret"
+		{RepairTime 20}
+	}
+	{component "gun"
+		{RepairTime 15}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "weapon 8cm_wurfgranate_48" filling "ammo 8cm_wurfgranate" 48}
+			{Barrels 48}
+			{charger "driver"}
+			{gunner "driver"}
+			{StationaryFiring}
+		}
+	}
+
+
+	{extender "inventory"
+		{box
+			{item "ammo 8cm_wurfgranate" 48}
+			{item "ammo 8cm_wurfgranate sm" 48}
+
+		}
+	}
+
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+	("tracks")
+
+	{mass 6800}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 6800 kg = 6.8 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 8500}
+
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 20.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 20.67 km/h = 2/3 x real 31 km/h [H]; was {MaxSpeed 31} (set 2026-12-04 from {MaxSpeed 26})
+			{maxSpeedAtMaxTurn 12}
+							{Gears 0.078 0.157 0.323 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 4F1R x 2 ranges 8F2R off-road truck SPA Dovunque 35, Lancia 3Ro, SOMUA (truck_4x2range_generic), 5 forward [E]: real 4.7 9.4 19.4 35.5 60 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/btr/zgkw303f/zgkw303f.def:98)
+						{RearGears 0.192}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), truck_4x2range_generic, 1 gear [E]: real 4 km/h (old share x real top 31 km/h) = game 4 km/h, share = real / MaxSpeed 20.67; was {RearGears 0.128} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of truck_4x2range_generic, 1 gear [E]: real 7.7 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/btr/zgkw303f/zgkw303f.def:98)
+					{StartTime 12.1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 8.8 hp/t (60 hp [H1], 6.8 t [H]): pull in top gear = 0.85 x P / (m x 0.8 x V real 31 km/h, middle of the top gear) = 0.82 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was 15 from resource/properties/car.ext:107 (via resource/entity/-vehicle/btr/zgkw303f/zgkw303f.def:98)
+				{StopTime 4}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 16.7 (speedset rolling resistance rule, 2026-12-04); 1.30.10 had no line here, the value was inherited from properties/car.ext ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/btr/zgkw303f/zgkw303f.def:98)
+			{MaxSlope 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [E], wheeled class figure, drive not known, no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 60} {DriveClass "halftrack"} {DriveGears 0.078 0.157 0.323 0.592 1} {DriveBrakeTime 1.39}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 edge case review (owner: "Fix all of these"; check against real ratios): DriveGears = the same box with top gear at the top speed (SOMUA MCG half-track: the truck box drives Kegresse tracks, top 31 km/h); the box came from a truck or a generic one, and its truck top speed put every gear 1.94 x too high, so the vehicle pulled like a truck geared for 1.94 x its top; was {DriveGears 0.151 0.303 0.626 1.145 1.935} | 2026-12-16 edge case review (owner: "Fix all of these"): DriveClass halftrack, the SOMUA MCG (Zugkraftwagen S 303(f)) is a half-track, was wheeled from the ("locomotion") macro of properties/car.ext (wheeled brakes, grip and pather Drive rows); DriveBrakeTime 1.39 s = MaxSpeed 20.67 km/h / 3.6 / (0.42 x g), the half-track fallback rule, was 1.17 (0.5 g wheeled); gearbox kept (the half-track had a truck gearbox) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 60 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 60 hp x 2/3 = 40, the speed scale); Gears = the whole truck_4x2range_generic box, 5 gears, real km/h / real top 31 (governed: last gear 60 km/h above the top), 1 added low gear(s) kept (Classic keeps {Gears 0.078 0.157 0.323 0.592 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.17 s = MaxSpeed 20.67 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/car.ext (Classic keeps it); {DriveMass 6800} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 6800}
+		}
+		{FuelBag
+			{volume 120}
+			{rate	40}
+			{remain 120}
+			{fuel "fuel"}
+		}
+		{speed {Normal 20.67} {Fast 20.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 31 km/h); was {speed {Normal 31} {Fast 31}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
+		; left track must be first
+		("tank_trace" fx("tracks_mid") step(0.52) len(-2.0) boneleft("FXtraceL2") boneright("FXtraceR2"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		{DisableMoveWhileFiring}
+	}
+	{bone "gun"
+		{limits -2 60}
+	}
+	{bone "turret"
+		{limits -50 50}
+		{speed 0.008}
+	}
+	{brain
+		{properties
+			{fire_mode hold}
+		}
+	}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:8cm_wurfgranate)
+	{tag "robz_nxt_33 robz_nxr_8 robz_ckv robz_pm_zgkw303f robz_prk_10 robz_cktail robz_cks_8 robz_cki_s_8cm_wurfgranate_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 30.72 kg (count 239.04, other 0), explodes over 4.61 kg = count 35.86 (bucket 33), 7.78 counts per kg (bucket 8); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 10.08 kg, events s8, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(bodyback) x(-41) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the load bed, was none
+	("robz_repair_spot" part(cabin) x(-2.8) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the cab doors, was none
+}
+

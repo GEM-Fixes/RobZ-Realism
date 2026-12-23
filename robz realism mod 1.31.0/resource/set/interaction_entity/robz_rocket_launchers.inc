@@ -59,8 +59,8 @@
 ;     anything else (alert robz_rl_round_unknown)                                                 2
 ;   blast layer on a tube ({on blast}: one event per layer and part [V edamageblastwave.cpp:303-313]); bands are the
 ;   g1 lines of robz_gun_wear.inc (min_energy is strictly above)
-;     E 0.0002 or less (the ring guard of robz_gun_wear.inc)                                      0
-;     E over 0.0002 up to 0.1162 (g1 f1: the far fragment ring)                                   1
+;     E 0.02 or less (canister rings, muzzle blast; 2026-12-22, was: 0.0002 or less)              0
+;     E over 0.02 up to 0.1162 (g1 f1: the far fragment ring; 2026-12-22, was: over 0.0002)       1
 ;     E over 0.1162 up to 0.4141 (g1 f3)                                                          3
 ;     E over 0.4141 up to 0.9295 (g1 l2)                                                          6
 ;     E over 0.9295 up to 2 (g1 d, the one-blast line of armor_light)                             12
@@ -70,10 +70,12 @@
 ;   no blast (no muzzle blastwave on these defs [V]); while the launcher fires (rl_shot, until 3 s after its last
 ;   shot) a blast with no source (a script blastwave) is not counted either. A rocket of the launcher's own that
 ;   bursts right next to it counts like any shell.
-;   2026-12-17 review (N-838), not changed: a muzzle_maximum gun of another unit firing within 4 m of a tube (muzzle.inc
-;   {blastwave c4 0.5 r0 2 r1 4}) adds blast points like any sourceless blast. No clean test: the script blastwave
+;   2026-12-17 review (N-838), as it was until 2026-12-22: a muzzle_maximum gun of another unit firing within 4 m of a tube (muzzle.inc
+;   then {blastwave c4 0.5 r0 2 r1 4}) added blast points like any sourceless blast. No clean test: the script blastwave
 ;   carries no stuff and its blast command no instigator, so the script cannot tell it from another sourceless
 ;   blast [V eIA_GameEntity.cpp:335-346, edamageblastwave.cpp:318-325]. Rare (a heavy gun parked next to a launcher).
+;   2026-12-22: closed. The muzzle blast of muzzle.inc is now five layers of c4 0.01 with a radius of 1.5 m around a point 1 m ahead of
+;   the muzzle, and robz_rl_blast counts only blasts over 0.02: it adds no point.
 ;   The tally is cleared when the launcher breaks, when its part is repaired, and when it is wrecked. A broken or
 ;   destroyed launcher counts nothing. No chance anywhere in the break: the tally is deterministic.
 ;
@@ -333,7 +335,9 @@
 ;   While the launcher fires (rl_shot) only a blast with a source counts (the source words of robz_gun_wear.inc).
 (define "robz_rl_blast"
 	{tags remove "rl_go"}
-	{if min_energy 0.0002
+	; 2026-12-22: floor 0.02 (as robz_frag.inc and robz_nearmiss.inc): the weak muzzle blast of a heavy gun next to the launcher
+	;   (muzzle.inc, layers of 0.01) adds no point. Was: {if min_energy 0.0002
+	{if min_energy 0.02
 		{if tagged "rl_shot"
 			{if stuff "weapon" {tags add "rl_go"}
 				else stuff "gun" {tags add "rl_go"}
@@ -412,6 +416,69 @@
 )
 
 ; ---- loaded state: first shot counts the launcher empty, the reload clock gives it back ---------------------------
+; 2026-12-22: short-salvo alert. New defines, was: none.
+;   rl_c1 rl_c2 rl_c4 rl_c8 rl_c16 = shot count. It starts at 32 minus the salvo, so a full salvo ends with no tag.
+;   salvo sizes = {burst {min N}} of the weapon: Calliope 20, Land Mattress 16, BM-13 16, 8 cm 48-rail 16, BM-8 24, BM-31 12,
+;   Panzerwerfer 10, Nebelwerfer 41 6. One and two rocket launchers are not counted.
+; ALERT robz_rl_salvo_short: a salvo ended before its last rocket. Normal causes: part load, launcher broken, crew lost.
+;   None of these and the launcher takes no more orders = the frozen salvo of the engine (eWeaponShooterBullet.cpp:72-81).
+(define "robz_rl_salvo_start"
+	{if tagged "robz_rlt_400" {tags add "rl_c8 rl_c4"}
+		else tagged "robz_rlt_330" {tags add "rl_c16"}
+		else tagged "robz_rlt_190" {tags add "rl_c8"}
+		else tagged "robz_rlt_290" {tags add "rl_c8"}
+		else tagged "robz_rln_24" {tags add "rl_c16"}
+		else tagged "robz_rln_16" {tags add "rl_c16"}
+		else tagged "robz_rln_12" {tags add "rl_c16 rl_c4"}
+		else tagged "robz_rln_10" {tags add "rl_c16 rl_c4 rl_c2"}
+		else tagged "robz_rln_6" {tags add "rl_c16 rl_c8 rl_c2"}
+		else
+		{con "ROBZ-ALERT robz_rl_salvo_unknown: a launcher fired but no salvo size is known for its tags, in robz_rocket_launchers.inc robz_rl_salvo_start"}
+	}
+)
+(define "robz_rl_salvo_add"
+	{if tagged "rl_c1" {tags remove "rl_c1"}
+		{if tagged "rl_c2" {tags remove "rl_c2"}
+			{if tagged "rl_c4" {tags remove "rl_c4"}
+				{if tagged "rl_c8" {tags remove "rl_c8"}
+					{if tagged "rl_c16" {tags remove "rl_c16"}
+						else {tags add "rl_c16"}
+					}
+					else {tags add "rl_c8"}
+				}
+				else {tags add "rl_c4"}
+			}
+			else {tags add "rl_c2"}
+		}
+		else {tags add "rl_c1"}
+	}
+)
+(define "robz_rl_salvo_shot"
+	{if tagged "robz_rln_1"
+		else tagged "robz_rln_2"
+		else
+		{if tagged "rl_c1"
+			else tagged "rl_c2"
+			else tagged "rl_c4"
+			else tagged "rl_c8"
+			else tagged "rl_c16"
+			else ("robz_rl_salvo_start")
+		}
+		("robz_rl_salvo_add")
+	}
+)
+(define "robz_rl_salvo_alert"
+	{tags remove "rl_c1 rl_c2 rl_c4 rl_c8 rl_c16"}
+	{con "ROBZ-ALERT robz_rl_salvo_short: a rocket salvo stopped before its last rocket (part load, broken launcher, lost crew, or a frozen salvo), in robz_rocket_launchers.inc robz_rl_salvo_check"}
+)
+(define "robz_rl_salvo_check"
+	{if tagged "rl_c1" ("robz_rl_salvo_alert")
+		else tagged "rl_c2" ("robz_rl_salvo_alert")
+		else tagged "rl_c4" ("robz_rl_salvo_alert")
+		else tagged "rl_c8" ("robz_rl_salvo_alert")
+		else tagged "rl_c16" ("robz_rl_salvo_alert")
+	}
+)
 (define "robz_rl_fired"
 	{if tagged "robz_rl_on"
 		{tags add "rl_fired"}
@@ -419,7 +486,10 @@
 		;   of the tally (robz_rl_blast): until 3 s after the last shot a blast with no source is not counted. The delay
 		;   restarts with every shot (one timer per action, eInteractionEntity.cpp:73-91 [V]). New lines, was: none
 		{tags add "rl_shot"}
-		{delay 3 {tags remove "rl_shot"}}
+		; 2026-12-22 (owner: launchers "randomly break and not reload/stop firing"): shot count and short-salvo alert.
+		;   was: {delay 3 {tags remove "rl_shot"}}
+		("robz_rl_salvo_shot")
+		{delay 3 {tags remove "rl_shot"} ("robz_rl_salvo_check")}
 		{if tagged "robz_rlt_400" {delay 405 ("robz_rl_reloaded")}
 			else tagged "robz_rlt_330" {delay 335 ("robz_rl_reloaded")}
 			else tagged "robz_rlt_300" {delay 305 ("robz_rl_reloaded")}
@@ -602,7 +672,7 @@
 				;   Was: {if tagged "rl_mend" else <remove the tally>} (rl_mend now tested above)
 				{if tagged "nm_mend" else {tags remove "rl_brk rl_d1 rl_d2 rl_d3 rl_d4 rl_d5 rl_d6 rl_d7 rl_d8 rl_d9 rl_d10 rl_d11 rl_d12 rl_d13 rl_d14 rl_d15 rl_d16 rl_d17 rl_d18 rl_d19 rl_d20 rl_d21 rl_d22 rl_d23"}}
 				{if work "gun"
-					{weapon_work "gun" 1}
+					{tags remove "gun_brake"}{weapon_work "gun" 1}	; 2026-12-22: the tag set in {on break} goes with the repair. Was: no tag
 					{weapon_work "gun2" 1}
 					{weapon_work "gun3" 1}
 				}
@@ -624,6 +694,18 @@
 	;   runs no lower handler; every other break runs them ({inherited}).
 	{on break overload
 		("robz_rl_eng_break" c(gun))
+		; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": a launcher broken by any rule stops
+		;   firing; the tag gun_brake keeps a stun end from giving it back. A break mended just above still works: nothing.
+		;   np_sdkfz251_1w (car folder) has launchers on gun2 and gun3 too. Was: no row
+		{if component "gun"
+			{if work "gun" 1
+				else
+				{weapon_work "gun" 0}
+				{weapon_work "gun2" 0}
+				{weapon_work "gun3" 0}
+				{tags add "gun_brake"}
+			}
+		}
 	}
 	; 2026-12-17 review fix (N-838): marks the engine's part break that follows (robz_rl_eng_mark). Inherit: every lower
 	;   handler runs first, so a lower rule that breaks the part here is not mended (the part no longer works). New

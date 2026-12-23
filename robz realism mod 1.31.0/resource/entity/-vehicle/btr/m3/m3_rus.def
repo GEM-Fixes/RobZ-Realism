@@ -1,14 +1,18 @@
 ; same as the other 3 defs here; body in m3_body.inc
 {game_entity
 	(include "m3_body.inc")
+	{volume "transmission" {Position 19.6 0 3.3}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
 	; 2026-12-03 (owner 122.2 "maybe keep a script to cause shot tires by classes to go damaged"): combat tyre durability pierce 240 [E] (about 120 rifle hits wear it through,
 	;   was 96, about 48) and tag robz_tyre_combat: the car.inc tyre script lets it down only after 3 holes, in 60 to
 	;   180 s. Earlier comment on the armor line kept below.
 	{tag "robz_tyre_combat"}
 	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [H] US TM 9-2800 Tires-Combat (half-tracks, M3A1 scout car); Sd.Kfz. 234 bullet-proof cross-country tyres (axisafvs); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
-	{tag "sgf_8 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_13 sgr_8 sgs_8"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 8 mm, side 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	{tag "robz_ckv robz_pm_m3_rus robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_f1 robz_ckt_6 robz_cki_t_rpg40 robz_ckd_1 robz_ckk_12 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events g6 t6 d1 + small arms, box 11.1 kg, mass small. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(2.8) y(8) z(10) l(8) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_rot), was none
+	("robz_repair_spot" part(gun) x(2.8) y(8) z(10) l(8) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_rot), was none
+	("robz_repair_spot" part(mantlet) x(2.8) y(8) z(10) l(8) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_rot), was none
 }

@@ -95,4 +95,5 @@
 	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
 	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0177, volume turret is the shield plate (1.3 m wide, to 1.3 m high): part shield (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
 	{volume "turret" {component "shield"}}
+	("robz_repair_spot" part(turret) x(9.9) y(0.2) z(10) l(8) w(28) h(2))	; 2026-12-22 repair spot of part turret, was none
 }

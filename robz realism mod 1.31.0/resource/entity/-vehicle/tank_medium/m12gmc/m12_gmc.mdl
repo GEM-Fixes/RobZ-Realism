@@ -615,13 +615,21 @@
 	{Bone "body"}
 	{Position -30.0	0.0	-2.0}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackl.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Polyhedron "trackleft.vol"}
+;   Review 2026-12-22: the top edge is a little higher than the drawn track, over the 0.1 mm side of body4, to keep most shots off that plate.
+;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackleft"
-	{Polyhedron "trackleft.vol"}
+	{Polyhedron "m12_gmc__trackl.vol"}
 	{Bone "wheelsl"}
 	{Position 45.6384	20.8022	-8.66773}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackr.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Polyhedron "trackright.vol"}
+;   Review 2026-12-22: the top edge is a little higher than the drawn track, over the 0.1 mm side of body4, to keep most shots off that plate.
+;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackright"
-	{Polyhedron "trackright.vol"}
+	{Polyhedron "m12_gmc__trackr.vol"}
 	{Bone "wheelsr"}
 	{Position 45.6384	-20.9526	-8.66773}
 }

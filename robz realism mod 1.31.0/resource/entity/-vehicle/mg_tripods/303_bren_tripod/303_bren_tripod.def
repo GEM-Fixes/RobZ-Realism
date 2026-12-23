@@ -82,4 +82,6 @@
 	{volume "body1" {component "trail"}}
 	{volume "body2" {component "trail"}}
 	{volume "body3" {component "trail"}}
+	("robz_repair_spot" part(shield) x(-1.4) y(-0.2) z(5.9) l(8) w(14) h(2))	; 2026-12-22 repair spot of part shield, was none
+	("robz_repair_spot_on" part(body) n(1) bone(body) x(0) y(0) z(-8.497) l(8) w(14) h(2))	; 2026-12-22 repair spot of part body: the volume body has under 3 free places
 }

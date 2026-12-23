@@ -1,14 +1,6 @@
 ;Exported by: trax
 ;Date:        Fri Aug 17 11:54:12 2012
 ;File:        C:\Users\trax\Documents\3dsmax\scenes\Hungarian Tanks\Turan_II\turan2_x.max
-; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
-;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
-;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
-; Was: bone frames that no longer match the live model /entity/-vehicle/tank_medium/turan2/turan2.mdl, so the game drew these
-;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
-; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
-;   other bones and the volumes keep their place. Each changed matrix says what it was.
-;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{parameters "Wheelradius=0.4;"}
@@ -35,20 +27,20 @@
 				{VolumeView "turret.ply"}
 				{bone "cover1"
 					{parameters "ID=Cover1;"}
-					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 -0.642788 0.766044 0 -0.766044 -0.642788 -10.1524 -5.01563 22.3407
+					{Matrix34
 						1	0	0
-						0	1	0
-						0	0	1
+						0	-0.642788	0.766044
+						0	-0.766044	-0.642788
 						-10.1524	-5.01563	22.3407
 					}
 					{VolumeView "cover1.ply"}
 				}
 				{bone "cover2"
 					{parameters "ID=Cover2;"}
-					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 -0.642788 -0.766044 0 0.766044 -0.642788 -10.1524 4.99809 22.3412
+					{Matrix34
 						1	0	0
-						0	1	0
-						0	0	1
+						0	-0.642788	-0.766044
+						0	0.766044	-0.642788
 						-10.1524	4.99809	22.3412
 					}
 					{VolumeView "cover2.ply"}
@@ -147,12 +139,7 @@
 				{VolumeView "detail1.ply"}
 			}
 			{bone "detail3"
-				{Matrix34	; xrefit 2026-12-10: was Position -49.7214 0.120281 9.10067
-					1	0	0
-					0	1	0
-					0	0	1
-					-15.7153	20.8967	16.9433
-				}
+				{Position -49.7214	0.120281	9.10067}
 				{VolumeView "detail3.ply"}
 			}
 			{bone revolute "wheell16"
@@ -316,13 +303,13 @@
 			}
 			{bone revolute "wheelr12"
 				{parameters "ID=trackright;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 13.747 -18.7744 9.06402
+				{Matrix34
 					-1	0	0
 					0	0	1
 					0	1	0
-					13.773	-18.7744	9.04725
+					13.747	-18.7744	9.06402
 				}
-				{VolumeView "wheelr11_fit_turan2_vet_wheelr12.ply"}
+				{VolumeView "wheelr11.ply"}
 			}
 			{bone revolute "wheelr13"
 				{parameters "ID=trackright;"}
@@ -346,23 +333,23 @@
 			}
 			{bone revolute "wheelr15"
 				{parameters "ID=trackright;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 -33.3593 -18.7744 6.93654
+				{Matrix34
 					-1	0	0
 					0	0	1
 					0	1	0
-					-33.4094	-18.7744	6.93484
+					-33.3593	-18.7744	6.93654
 				}
-				{VolumeView "wheelr11_fit_turan2_vet_wheelr15.ply"}
+				{VolumeView "wheelr11.ply"}
 			}
 			{bone revolute "wheell12"
 				{parameters "ID=trackleft;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 13.7705 18.7738 9.07778
+				{Matrix34
 					1	0	0
 					0	0	-1
 					0	1	0
-					13.8076	18.7738	9.05737
+					13.7705	18.7738	9.07778
 				}
-				{VolumeView "wheell11_fit_turan2_vet_wheell12.ply"}
+				{VolumeView "wheell11.ply"}
 			}
 			{bone revolute "wheell13"
 				{parameters "ID=trackleft;"}
@@ -376,23 +363,23 @@
 			}
 			{bone revolute "wheell14"
 				{parameters "ID=trackleft;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 -15.4244 18.7738 7.59538
+				{Matrix34
 					1	0	0
 					0	0	-1
 					0	1	0
-					-15.4439	18.7738	7.56412
+					-15.4244	18.7738	7.59538
 				}
-				{VolumeView "wheell11_fit_turan2_vet_wheell14.ply"}
+				{VolumeView "wheell11.ply"}
 			}
 			{bone revolute "wheell15"
 				{parameters "ID=trackleft;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 -33.3423 18.7738 6.93455
+				{Matrix34
 					1	0	0
 					0	0	-1
 					0	1	0
-					-33.4263	18.7738	6.91856
+					-33.3423	18.7738	6.93455
 				}
-				{VolumeView "wheell11_fit_turan2_vet_wheell15.ply"}
+				{VolumeView "wheell11.ply"}
 			}
 		}
 		{bone "wheelsl"
@@ -424,13 +411,13 @@
 			}
 			{bone revolute "wheell04"
 				{parameters "ID=trackleft;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 23.5534 18.7798 -3.07088
+				{Matrix34
 					1	0	0
 					0	0	-1
 					0	1	0
-					23.5921	18.7798	-3.07088
+					23.5534	18.7798	-3.07088
 				}
-				{VolumeView "wheell3_fit_turan2_vet_wheell04.ply"}
+				{VolumeView "wheell3.ply"}
 			}
 			{bone revolute "wheell05"
 				{parameters "ID=trackleft;"}
@@ -444,23 +431,23 @@
 			}
 			{bone revolute "wheell06"
 				{parameters "ID=trackleft;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 4.61251 18.7798 -3.07088
+				{Matrix34
 					1	0	0
 					0	0	-1
 					0	1	0
-					4.58949	18.7798	-3.07088
+					4.61251	18.7798	-3.07088
 				}
-				{VolumeView "wheell3_fit_turan2_vet_wheell06.ply"}
+				{VolumeView "wheell3.ply"}
 			}
 			{bone revolute "wheell07"
 				{parameters "ID=trackleft;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 -4.66071 18.7798 -3.07088
+				{Matrix34
 					1	0	0
 					0	0	-1
 					0	1	0
-					-4.68926	18.7798	-3.07088
+					-4.66071	18.7798	-3.07088
 				}
-				{VolumeView "wheell3_fit_turan2_vet_wheell06.ply"}
+				{VolumeView "wheell3.ply"}
 			}
 			{bone revolute "wheell08"
 				{parameters "ID=trackleft;"}
@@ -532,23 +519,23 @@
 			}
 			{bone revolute "wheelr05"
 				{parameters "ID=trackright;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 14.0444 -18.8005 -3.07088
+				{Matrix34
 					-1	0	0
 					0	0	1
 					0	1	0
-					14.0698	-18.8005	-3.07088
+					14.0444	-18.8005	-3.07088
 				}
-				{VolumeView "wheelr3_fit_turan2_vet_wheelr05.ply"}
+				{VolumeView "wheelr3.ply"}
 			}
 			{bone revolute "wheelr06"
 				{parameters "ID=trackright;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 4.61252 -18.8005 -3.07088
+				{Matrix34
 					-1	0	0
 					0	0	1
 					0	1	0
-					4.5807	-18.8005	-3.07088
+					4.61252	-18.8005	-3.07088
 				}
-				{VolumeView "wheelr3_fit_turan2_vet_wheelr06.ply"}
+				{VolumeView "wheelr3.ply"}
 			}
 			{bone revolute "wheelr07"
 				{parameters "ID=trackright;"}

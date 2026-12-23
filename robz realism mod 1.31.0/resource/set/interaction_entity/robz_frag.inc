@@ -38,7 +38,7 @@
 ;   The open crew far roll runs in safety_open.inc (bands op_b5, op_b6) with the crew table below.
 ;
 ; ---- tags (entity tags only, no flag name) --------------------------------------------------------------------------
-;   rf_on rf_tl rf_tr rf_t0..rf_t3 rf_g0..rf_g3 rf_c1..rf_c3   scratch of one burst (parts), removed by the roll
+;   rf_on rf_tl rf_tr rf_w0..rf_w3 rf_t0..rf_t3 rf_g0..rf_g3 rf_c1..rf_c3   scratch of one burst (parts), removed by the roll
 ;   op_c1..op_c3                                               scratch of one burst (crew), removed by safety_open.inc
 ;   Read only: destroyed, rz_dh (direct-hit mark of point 1, set elsewhere).
 ;
@@ -66,6 +66,7 @@
 ;   c2     b6      0.01         0.01             0.06
 ;   c1     b5, b6  0.01         0.01             0.06
 ;   c0     b5, b6  0            0                0.03
+;   Tyres (2026-12-22 (job sumfix)): b5 c3 0.10, c2 0.06, c1 0.03; b6 0.03, 0.02, 0.01; c0 0. Was: none
 ;   Crew wound split (one roll per open position, the seat is picked by robz_open_pick): killed 0.15, badly hurt
 ;   0.30, lightly hurt 0.55 of the chance [I]. The chain numbers below are those shares made conditional.
 
@@ -105,6 +106,23 @@
 		{if tagged "rf_c3" {if rand 0.02 ("robz_frag_break" p(gun) n(Gun))}
 			else tagged "rf_c2" {if rand 0.01 ("robz_frag_break" p(gun) n(Gun))}
 			else tagged "rf_c1" {if rand 0.01 ("robz_frag_break" p(gun) n(Gun))}
+		}
+	}
+)
+
+; robz_frag_wheel_table: ONE tyre roll per burst, highest band of the wheels. 2026-12-22 (job sumfix), owner: "Tires and tracks should have a much higher chance in the far damage". Was: none
+(define "robz_frag_wheel_table"
+	{if tagged "rf_w0"	; core or direct hit: no fragment roll
+		else tagged "rf_w1"	; close
+		else tagged "rf_w2"	; b5
+		{if tagged "rf_c3" {if rand 0.10 ("robz_frag_break" p(wheel) n(Wheels))}
+			else tagged "rf_c2" {if rand 0.06 ("robz_frag_break" p(wheel) n(Wheels))}
+			else tagged "rf_c1" {if rand 0.03 ("robz_frag_break" p(wheel) n(Wheels))}
+		}
+		else tagged "rf_w3"	; b6
+		{if tagged "rf_c3" {if rand 0.03 ("robz_frag_break" p(wheel) n(Wheels))}
+			else tagged "rf_c2" {if rand 0.02 ("robz_frag_break" p(wheel) n(Wheels))}
+			else tagged "rf_c1" {if rand 0.01 ("robz_frag_break" p(wheel) n(Wheels))}
 		}
 	}
 )
@@ -189,6 +207,9 @@
 		}
 		else stuff "mine_heavy"	; mines: robz_mine.inc, class c0 here
 		else stuff "mine_light"
+		else stuff "throwable"	; 2026-12-22 owner: "Satchel charge can be changed, was mostly an issue about not damaging vehicles properly": a charge is no 150 or 203 mm shell, no class and no alert. Was: class by energy over 10.6
+		else stuff "goliath"	; 2026-12-22 owner: "goliath not killing tank from behind/under t70 engine": the 100 kg charge is known by name, the 203 class from 9.5 energy, no alert. Was: class by energy over 10.6
+		{if min_energy 9.5 {tags add "%c3"}}
 		else min_energy 17.5
 		{if not tagged "%c3"
 			{con "ROBZ-ALERT robz_he_class_by_energy: a burst without a class tag gave over 17.5 at the vehicle, taken as gc_he203, in robz_frag.inc robz_frag_class (%w)"}
@@ -238,6 +259,8 @@
 			else component "trackright"
 			{tags add "rf_tr"}
 			("robz_frag_band" core(rf_t0) close(rf_t1) b5(rf_t2) b6(rf_t3))
+			else component "wheel"	; 2026-12-22 (job sumfix). Was: none
+			("robz_frag_band" core(rf_w0) close(rf_w1) b5(rf_w2) b6(rf_w3))
 			else component "gun"
 			("robz_frag_band" core(rf_g0) close(rf_g1) b5(rf_g2) b6(rf_g3))
 			else volume "mantlet"
@@ -268,9 +291,10 @@
 		else tagged "destroyed"
 		else
 		("robz_frag_track_table")
+		("robz_frag_wheel_table")
 		("robz_frag_fit_table")
 	}
-	{tags remove "rf_on rf_tl rf_tr rf_t0 rf_t1 rf_t2 rf_t3 rf_g0 rf_g1 rf_g2 rf_g3 rf_c1 rf_c2 rf_c3"}
+	{tags remove "rf_on rf_tl rf_tr rf_w0 rf_w1 rf_w2 rf_w3 rf_t0 rf_t1 rf_t2 rf_t3 rf_g0 rf_g1 rf_g2 rf_g3 rf_c1 rf_c2 rf_c3"}
 )
 
 ; robz_frag_track_hit: the track that was reached; both reached = either at 0.5.

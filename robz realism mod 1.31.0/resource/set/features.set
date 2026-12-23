@@ -1,9 +1,0 @@
-; RobZ Realism: the AS64+ features this mod turns on. AS64+ (Enhanced) reads every mod's set/features.set in
-; mod order; a mod changes only the features it lists, the rest keep AS64+'s own values
-; (as64/plus/resource/set/features.set). The console's "features" lists every feature with what it does.
-{features
-	; The vehicle drive model: vehicles drive by engine power, mass, gears, grip, rolling resistance and the grade
-	; (RobZ's vehicles carry the Power, DriveClass and Drive... keys for it). AS64+ leaves it off unless a mod turns
-	; it on (2026-12-18). In multiplayer the host can still switch it off in the lobby (Realistic vehicle driving).
-	{vehicleDriveModel 1}
-}

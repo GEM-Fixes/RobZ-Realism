@@ -403,7 +403,9 @@
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
 				{animation
-					{sequence "break" {file "turret_b.anm"} {speed 0.3}}
+					; 2026-12-22 wreck check: the gun shield jumped 78 cm back and 57 cm down when it broke.
+					;   Own copy of the animation, its keys start at the living place of turret. Was "turret_b.anm".
+					{sequence "break" {file "turret_b_fit_x.anm"} {speed 0.3}}
 				}
 				{limits -20 20}
 				{speed 0.01}

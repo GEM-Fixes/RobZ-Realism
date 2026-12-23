@@ -60,7 +60,9 @@
 			{bone "turret"
 				{parameters "id=turret;"}
 				{animation
-					{sequence "break" {file "turret_b.anm"} {speed 0.6}}
+					; 2026-12-22 wreck check: both front wheels jumped to the middle of the axle when the mount broke.
+					;   Own copy of the animation without the keys of wheell and wheelr, so the wheels stay where they are. Was "turret_b.anm".
+					{sequence "break" {file "turret_b_fit_x.anm"} {speed 0.6}}
 				}
 				{Position -0.587221	0.853107	1.03998}
 				{VolumeView "turret.ply"}

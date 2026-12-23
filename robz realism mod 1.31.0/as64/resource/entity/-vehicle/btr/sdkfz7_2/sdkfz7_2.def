@@ -1,0 +1,172 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/sdkfz7_2/sdkfz7_2.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position 33.2 0 4.4}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.2897) sy(0.6571) ox(2.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.93 x 2.64 m [I] from the model, box 8.28 x 3.65 m, class l4w3, centre 0.11 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": prop with_gun, a broken gun stops firing. Was: without it
+	{props "vehicle" "armored_car" "tank" "zenite" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_medium" "switch_mgun" "opened" "with_gun"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
+	;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
+	;   interior boxes listed get op_in (inside burst, contract.md); body1 opened by the hole; open flak platform and the
+	;   open-topped armoured cab (body1 roof opened) (otbtr_b)
+	{volume "bay" {able clear {holed} {contact} {nolook}}}
+	("vol_body_hole_only" name(hole_bay))
+	{volume "body1" {able {holed}}}
+	; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses": inside floor box
+	;   thickness back from 27 (otfinal) to its value before (new otfinal boxes: 1). A round piercing an op_in volume
+	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
+	;   needed to stop bullets. bay_floor 1 (as before otfinal)
+	{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
+	{volume "inbody" {tags "op_in"}}
+	{volume "inbody1" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
+	{volume "inturret" {tags "op_in"}}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+
+	{Extension "crew.ext"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: sdkfz7_2.def) ---
+	("vol_sticky_grenade_target" name(sticky))
+	{volume "body"	;рама и дно
+		{tags "body"}
+		{component "body"}
+		{thickness 8
+			;	{front	8}
+			;	{rear	8}
+			{top	6}
+			{bottom	6}
+		}
+	}
+	{volume "body1"	;кабина
+		{tags "body"}
+		{component "body"}
+		{thickness 14.5	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): armoured cab 14.5 [G] GoH sdkfz7_2.ext body2, body3 14.5; was 8
+			;	{front	8}
+			;	{rear	8}
+			{top	8}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): cab roof 8 [G] GoH sdkfz7_2.ext body3 top 8; was 6
+			{bottom	6}
+		}
+	}
+	{volume "body2"	;моторное не бронировано
+		{tags "body"}
+		{component "body"}
+		{thickness 4}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): bonnet 4 [G] GoH sdkfz7_2.ext body1, body4-9 4; was 3
+	}
+	{volume "body3"	;пол кузова
+		{tags "body"}
+		{component "body"}
+		{thickness 4}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): cargo bed floor 4 [G] GoH sdkfz7_2.ext body4-9 4; was 3
+	}
+	{volume "mantlet"
+		{component "turret"}
+		{tags "turret"}
+		{thickness 4.5}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): Flak 36 gun shield 4.5 [G] GoH sdkfz7_2.ext shield, shield_gun 4.5; was 7
+	}
+	{Volume "gun"
+		{thickness 19}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_flak_36 mean wall 27.3 (small scale, measured) x 0.7 [E], was 10/10/10/10/10/10
+		{tags "no_target"}
+		{able {Visible 0} {Obstacle 0} {Contact 0}}
+	}
+	{volume "turret"
+		{thickness 8}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): gun mount 8 [G] GoH sdkfz7_2.ext turret1-4 8; was 10
+	}
+	{volume "engine"
+		{thickness 4}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): engine 4 [G] GoH sdkfz7_2.ext engine1, engine2 4; was 2
+	}
+	; --- end Godny hitbox armor ---
+	{component "sticky_body"}
+
+	{volume "inventory"
+		{thickness 2}
+	}
+	{component "gun"
+		{RepairTime 20}
+	}
+
+	{extender "shield"
+		{on}
+	}
+	("shield" args 4.5)	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): side shields shieldl1, shieldr1 4.5 [G] GoH sdkfz7_2.ext shield, shield_gun 4.5; was args 10
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+
+	("armor_medium" args 1.0)
+
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 300 (box + loaded in the weapons); [G] GoH Sd.Kfz. 7/2: 300 rounds of 3.7 cm; one fan page gives 120 on the vehicle + 432 in the trailer
+	{extender "inventory"
+		{box
+			{item "bullet37 ger zenite aphe" 142}	; 2026-12-05 vehloads2: was 500
+			{item "bullet37 ger zenite fg" 150}	; 2026-12-05 vehloads2: was 500
+		}
+	}
+
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon			"37mm_flak_36" filled}
+			{charger		"gunner"}
+			("abm_zenite")
+		}
+	}
+
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright1")
+	("tracks")
+
+	{mass 11250}			;9700 sdkfz7 + 1550 flak36
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 33.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 33.33 km/h = 2/3 x real 50 km/h [E]; was {MaxSpeed 50} (set 2026-12-04 from {MaxSpeed			31})
+			{maxSpeedAtMaxTurn		7}
+			{StartTime 21.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 13.5 hp/t (135 hp [E], 10.02 t [H1]): pull in top gear = 0.85 x P / (m x 0.79 x V real 50 km/h, middle of the top gear) = 0.78 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime			17}
+			{BrakeTime			1.5}
+			{StopTime			2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 27 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime			2.5}
+			{TurnRadius			8}
+			{Gears 0.1 0.2 0.378 0.578 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF G 55 4F1R x 2 ranges 8F2R, Sd.Kfz. 7 (zf_g55_8t), 5 forward [E]: real 5 10 18.9 28.9 50 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.2 0.3 0.4 1}
+			{RearGears 0.267}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), zf_g55_8t, 1 gear [E]: real 8.9 km/h (old share x real top 50 km/h) = game 8.9 km/h, share = real / MaxSpeed 33.33; was {RearGears 0.178} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of zf_g55_8t, 1 gear [E]: real 8.9 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 135} {DriveClass "halftrack"} {DriveMass 10020} {RollingResistance 0.035} {DriveBrakeTime 2.25}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 135 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 135 hp x 2/3 = 90, the speed scale); DriveClass halftrack; DriveMass 10020 kg = 10.02 t (loco.report; the entity {mass} 11250 stays for the physics); RollingResistance 0.035 x g = the 2026-12-04 physical StopTime 27 s as rolling drag ((MaxSpeed 33.33 / 3.6) / 27 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.25 s = MaxSpeed 33.33 km/h / 3.6 / (0.42 x g), fallback rule 0.42 g halftrack (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 215}
+			{rate	14}
+			{remain 215}
+			{fuel "fuel"}
+		}
+		{speed {Normal 33.33} {Fast 33.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 50 km/h); was {speed {Normal 50} {Fast 50}} (set 2026-12-04 from {speed {Normal 31} {Slow 31}})
+		; left track must be first
+		("tank_trace" fx("tracks_mid") step(0.5) len(0.86) boneleft("FXtraceL2") boneright("FXtraceR2"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+	}
+
+	{Extension "sdkfz7_2.mdl"}
+
+	{bone "gun_rot1"		;horizontal gun
+		{speed 0.0045}
+		{limits -145 145}
+	}
+	{bone "gun_rot"			;vertical gun
+		{speed 0.003}
+		{limits -10 45}		;gun min down to max up
+	}
+
+	(mod "mp"
+		{brain
+			{properties
+				{fire_mode hold}
+			}
+		}
+	)
+	{tag "sgf_16 sgr_16 sgs_5 sgtf_5 sgts_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 16 mm, side 5 mm, turret front 5 mm, side 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
+	{tag "robz_nxt_68 robz_nxr_33 robz_ckv robz_pm_sdkfz7_2 robz_prk_82 robz_cktail robz_cks_8 robz_cki_s_bullet37_ger_zenite_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 6 kg (count 210, other 0), explodes over 2 kg = count 70 (bucket 68), 35 counts per kg (bucket 33); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 81.76 kg, events s8, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(-25.9) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone gun_rot1), was none
+}

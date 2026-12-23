@@ -1,5 +1,6 @@
 {game_entity
 	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -6.1 0 5.7}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w2.ebm") sx(0.2468) sy(0.5532))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.71 x 2.14 m [I] from the model, box 6.97 x 3.11 m, class l3w2; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled_6" "with_gun"  "zenite" "explosion_throw_crew" "vision_vehicle_medium" "muzzle_zenite" "switch_mgun"}
 	{targetSelector "tank"}
@@ -19,29 +20,29 @@
 	{volume "body2"	; 2026-11-30 armour split ("yes begin doing it"): lower hull, had no def block (read 0)
 		{tags "body"}
 		{component "body"}
-		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): lower hull sides (rear and bottom slots), [G] Gates of Hell sdkfz231.ext:34; was 0 (none)
-			{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner faces under body3; was 0 (none)
-			{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner faces under the engine bonnet; was 0 (none)
-			{top	5.5}	; 2026-11-30 armour split ("yes begin doing it"): hull floor (top slot of this vol), [G] Gates of Hell sdkfz231.ext:37; was 0 (none)
+		{thickness 8	; 2026-12-22 owner: "Yes, all three": side names corrected in the .vol, the slots are now left and right. Before that: 2026-11-30 armour split ("yes begin doing it"): lower hull sides (rear and bottom slots), [G] Gates of Hell sdkfz231.ext:34; was 0 (none)
+			{top	0.1}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in body2.vol. Was: {front 0.1} ; 2026-11-30 armour split ("yes begin doing it"): inner faces under body3; was 0 (none)
+			; 2026-12-22 owner: "Yes, all three": the inner faces under the engine bonnet are named top now (body2.vol), see the line above. Was: {right 0.1} ; 2026-11-30 armour split ("yes begin doing it"): inner faces under the engine bonnet; was 0 (none)
+			{bottom	5.5}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in body2.vol. Was: {top 5.5} ; 2026-11-30 armour split ("yes begin doing it"): hull floor (top slot of this vol), [G] Gates of Hell sdkfz231.ext:37; was 0 (none)
 		}
 	}
 	{volume "body3"	; 2026-11-30 armour split ("yes begin doing it"): upper hull, had no def block (read 0)
 		{tags "body"}
 		{component "body"}
-		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): superstructure walls (rear slot after form b), [G] Gates of Hell sdkfz231.ext:43; was 0 (none)
-			{front	5.5}	; 2026-11-30 armour split ("yes begin doing it"): roof (front slot of this vol), [G] Gates of Hell sdkfz231.ext:45; was 0 (none)
-			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): superstructure front plate (right slot), [G] Gates of Hell sdkfz231.ext:44; was 0 (none)
-			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner faces on body2 and the engine bonnet; was 0 (none)
-			{bottom	5.5}	; 2026-11-30 armour split ("yes begin doing it"): rear plates (bottom slot after form b), [G] Gates of Hell sdkfz231.ext:47; was 0 (none)
+		{thickness 8	; 2026-12-22 owner: "Yes, all three": side names corrected in the .vol, the slots are now left and right. Before that: 2026-11-30 armour split ("yes begin doing it"): superstructure walls (rear slot after form b), [G] Gates of Hell sdkfz231.ext:43; was 0 (none)
+			{top	5.5}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in body3.vol. Was: {front 5.5} ; 2026-11-30 armour split ("yes begin doing it"): roof (front slot of this vol), [G] Gates of Hell sdkfz231.ext:45; was 0 (none)
+			{front	14.5}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in body3.vol. Was: {right 14.5} ; 2026-11-30 armour split ("yes begin doing it"): superstructure front plate (right slot), [G] Gates of Hell sdkfz231.ext:44; was 0 (none)
+			{bottom	0.1}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in body3.vol. Was: {top 0.1} ; 2026-11-30 armour split ("yes begin doing it"): inner faces on body2 and the engine bonnet; was 0 (none)
+			{rear	5.5}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in body3.vol. Was: {bottom 5.5} ; 2026-11-30 armour split ("yes begin doing it"): rear plates (bottom slot after form b), [G] Gates of Hell sdkfz231.ext:47; was 0 (none)
 		}
 	}
 	{volume "turret"
 		{component "turret"}
 		{tags "turret" "body"}
 		{thickness 8
-			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): turret floor (top slot of this vol), inner face; was 8
-			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): turret front plate (right slot after form b), [G] Gates of Hell sdkfz231.ext:63; was 8
-			{front	5.5}	; 2026-11-30 armour split ("yes begin doing it"): turret roof (front slot of this vol), [G] Gates of Hell sdkfz231.ext:64; was 15
+			{bottom	0.1}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in turret.vol. Was: {top 0.1} ; 2026-11-30 armour split ("yes begin doing it"): turret floor (top slot of this vol), inner face; was 8
+			{front	14.5}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in turret.vol. Was: {right 14.5} ; 2026-11-30 armour split ("yes begin doing it"): turret front plate (right slot after form b), [G] Gates of Hell sdkfz231.ext:63; was 8
+			{top	5.5}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in turret.vol. Was: {front 5.5} ; 2026-11-30 armour split ("yes begin doing it"): turret roof (front slot of this vol), [G] Gates of Hell sdkfz231.ext:64; was 15
 		}
 	}
 	;{volume "crew"
@@ -51,11 +52,11 @@
 
 	{volume "engine"
 		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): bonnet sides, [G] Gates of Hell sdkfz231.ext:34 (this vol is the bonnet armour itself); was base 10
-			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body2 (top slot of this vol is its floor); was 10
-			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): nose plate (right slot of this vol), [G] Gates of Hell sdkfz231.ext:35; was 10
-			{left	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body3; was 10
-			{front	5.5}	; 2026-11-30 armour split ("yes begin doing it"): bonnet top (front slot of this vol), [G] Gates of Hell sdkfz231.ext:36; was 10
-			{rear	8}	; 2026-11-30 armour split ("yes begin doing it"): bonnet side (rear slot of this vol), [G] Gates of Hell sdkfz231.ext:34; was 15
+			{bottom	0.1}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in engine.vol. Was: {top 0.1} ; 2026-11-30 armour split ("yes begin doing it"): inner face on body2 (top slot of this vol is its floor); was 10
+			{front	14.5}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in engine.vol. Was: {right 14.5} ; 2026-11-30 armour split ("yes begin doing it"): nose plate (right slot of this vol), [G] Gates of Hell sdkfz231.ext:35; was 10
+			{rear	0.1}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in engine.vol. Was: {left 0.1} ; 2026-11-30 armour split ("yes begin doing it"): inner face on body3; was 10
+			{top	5.5}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in engine.vol. Was: {front 5.5} ; 2026-11-30 armour split ("yes begin doing it"): bonnet top (front slot of this vol), [G] Gates of Hell sdkfz231.ext:36; was 10
+			{left	8}	; 2026-12-22 owner: "Yes, all three": same plate, side name corrected in engine.vol. Was: {rear 8} ; 2026-11-30 armour split ("yes begin doing it"): bonnet side (rear slot of this vol), [G] Gates of Hell sdkfz231.ext:34; was 15
 		}
 	}
 	; 2026-12-11 owner: "9 rename": def block name Gun to the standard lower-case gun (the model volume is gun; names match without case, so no value change). Was: {Volume "Gun"
@@ -142,9 +143,10 @@
 ;{bone "mgun_rot1"
 ;	{limits -8 8}
 ;}
-	{tag "sgf_16 sgr_5"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 5 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_16 sgr_8 sgs_8 sgtf_16 sgts_8 sgtr_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 8 mm, side 8 mm, turret front 16 mm, side 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Yes, all three - HE wear counts the front as 16 mm. Was: sgf_16 sgr_8 sgs_8 sgtf_5 sgts_8 sgtr_8
 	{tag "robz_ckv robz_pm_np_sdkfz231 robz_prk_7 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckg_3 robz_cki_g_m39"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 7.2 kg, events c4 g3 + small arms, box 0.34 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(-15.4) y(0) z(10) l(8) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
 }

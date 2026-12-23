@@ -30,7 +30,7 @@
 ;     strike; engine volume or a body plate whose point is behind the model origin (hit_side back by position,
 ;     INT-07) = rear belly; a body plate in front of it = belly. [I]
 ;   - Cannot be told: which link of the track or how far off the track centre the fuse was; a mine that breaks
-;     nothing does nothing here (the armour held); the real floor from the side or rear hull plate (a blast has only
+;     nothing and finds no hull part within 0.8 m (robz_mine_under, 2026-12-22) does nothing here (the armour held); the real floor from the side or rear hull plate (a blast has only
 ;     front or back); where the engine bay begins (the model origin is the line, not the engine volume, when the
 ;     body plate is met first); a second mine stacked under the first.
 ;
@@ -49,7 +49,8 @@
 ;     engine left it (red), no tear (src s1: the US M1 had trouble breaking Tiger tracks).
 ;   anti-personnel mine: no rule here beyond holding the hull (no knock-out, no crew roll); the engine's own track
 ;     break stays (red).
-;   trucks and cars (robz_mine_car): belly knock-out 0.5 (soft skin), driver kill 0.15 on every strike.
+;   trucks and cars (robz_mine_car): belly knock-out 0.5 (soft skin), driver kill 0.15 on every strike. A vehicle of the car block
+;     with a track part (half-track, zgkw303f) takes the half-track 0.30 (2026-12-22, was: 0.5).
 ;
 ; ---- tags (entity tags only, no flag name) --------------------------------------------------------------------------
 ;   rzm_b  burst mark, 0.3 s       rzm_x  the old body rule of general_scripts_defines stands aside (cleared there)
@@ -57,12 +58,33 @@
 ;   rzm_kl, rzm_km, rzm_kh, rzm_kc  crew kill chance class of this strike (cleared at the end)
 ;   rzm_nt  light mine on a heavy or super heavy track: no tear (cleared after the track rule)
 ;
+;   rzm_ub  this part is a hull part (robz_mine_under, cleared there)
+;   rzm_cb  a car or truck lived through a belly strike, 0.3 s (robz_mine_car, read by robz_mine_car_rockets)
+;   rzm_hf  the vehicle is in the list of high floors (robz_mine_high_floor, cleared in robz_mine_under)
+;   rzm_u  a hull part stood within 0.8 m of the mine (robz_mine_under, 0.1 s)   rzm_ur  the same, rear half of a tank
+;   rzm_lv  cannon.inc nebelwerfer: a rocket vehicle stood over the mine (cleared there)
+;   rzm_tk  track strike, 0.3 s (robz_mine_track)      rzm_ld  the load roll of this burst is done, 0.3 s
+;
+; ---- load rolls [I] (2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines)) ----
+;   rockets in outside frames (Sd.Kfz. 251 Stuka zu Fuss, Sd.Kfz. 4 Panzerwerfer) and on trucks (BM-13, BM-8-48, BM-31, zgkw303f): 0.10 when
+;   the core reaches the hull (robz_mine_rockets), on trucks when the hull stands within 0.8 m (robz_mine_car_rockets). The frames or the launcher sit about 1 m over the floor, cases thin, but TNT and propellant need
+;   a hit by fragments or a fire: a small extra. Only with a load that may explode (nx_ok), else no roll.
+;   flame fuel in tanks on the hull floor (Wasp, Sd.Kfz. 251/16, SS-Ki flame tank ss-d): 0.20 on a belly strike, 0.10 on a track or wheel strike
+;   (robz_mine_fuel): the floor plate tears the tank open; the fuel burns, no blast (robz_nx_flame).
+;   On top of the class roll: belly 1 - 0.70 x 0.90 = 0.37 with rockets, 1 - 0.70 x 0.80 = 0.44 with flame fuel.
+;   Was: a sure loss, the rocket and flame blocks called explosion for every burst on the hull.
+;
 ; ---- alerts ---------------------------------------------------------------------------------------------------------
 ; ALERT robz_mine_class_unknown: a mine blast without mine_heavy, mine_light or antipersonnel tag: taken as
 ;   mine_heavy. Also: a mine reached a vehicle with no class flag or tag: knock-out chance 0.10, crew class medium.
 ; ALERT robz_mine_volume_unknown: the first armour a mine broke is no track, wheel, engine or body part and has no
 ;   front or back: hull held, nothing else.
 ; ALERT robz_mine_ko: a belly strike knocked the vehicle out (report line for tests, not a fault).
+; ALERT robz_mine_load: the load roll set off the rockets or the flame fuel (report line for tests, not a fault).
+; ALERT robz_mine_no_hull_death: a belly knock-out was rolled but the vehicle has no hull death of its class (mp_destroy); the
+;   quiet wreck of robz_mine_wreck follows (np_sdkfz8 has no tank block, expected there only).
+; ALERT robz_mine_beside: a mine within 0.8 m of the hull broke no plate and the vehicle is not in the list robz_mine_high_floor: normal
+;   for a mine beside the vehicle; for a mine under it the vehicle needs a row in the list.
 ; ALERT robz_mine_part_not_black: the track or engine a mine destroyed is not destroyed after the call.
 ; =====================================================================================================================
 
@@ -123,6 +145,8 @@
 ;   is bent (robz_mod_susp_apply: permanent top speed cut, stands for the torn road wheels: tank models have no road
 ;   wheel part). Light mine on heavy or super heavy: nothing more (the engine break stays red).
 (define "robz_mine_track"
+	{tags add "rzm_tk"}	; 2026-12-22 (N-894): read by robz_mine_fuel. Was: none
+	{delay 0.3 {tags remove "rzm_tk"}}
 	{if tagged "rzm_l" {if "heavy_tank" {tags add "rzm_nt"} else "super_heavy_tank" {tags add "rzm_nt"}}}
 	{if tagged "rzm_nt" {tags remove "rzm_nt"}
 		else
@@ -163,6 +187,14 @@
 		{if rand 0.5 {kill_crew "driver"}}
 		{if rand 0.5 {kill_crew "gunner2"}}
 		{if not tagged "destroyed" {call "mp_destroy"}}
+			; 2026-12-22 (N-894): np_sdkfz8 has no tank block, so mp_destroy finds no handler there: the quiet wreck. Was: it drove on
+			;   0.5 s later, because the hull death of the others does not show in the same instant
+			{delay 0.5
+				{if not tagged "destroyed" {if not destroyed "body" 1
+					{con "ROBZ-ALERT robz_mine_no_hull_death: a mine under the belly knocked the vehicle out but its class has no hull death, quiet wreck, in robz_mine.inc robz_mine_belly"}
+					("robz_mine_wreck")
+				}}
+			}
 		else
 		("robz_mine_hold")
 		{if work "transmission" 1 {components "transmission" break}{damage_report "transmission" "component/empty"}}
@@ -179,6 +211,13 @@
 (define "robz_mine_break"
 	{if volume "body" {tags add "rzm_x"}}
 	{if tagged "destroyed"
+		; 2026-12-22 (owner: "yes" to the mine repair): the inner crew space is no armour, so it no longer decides the strike; the next
+		;   real plate of the burst does. Was: no rows here, a mine under the Sd.Kfz. 251 met inbody first, gave the alert
+		;   robz_mine_volume_unknown and the belly roll (0.30) never ran.
+		else volume "inbody"
+		else volume "inbody1"
+		else volume "inbody2"
+		else volume "op_in"	; 2026-12-22 (N-894): inner floor boxes of open vehicles (tag op_in, ot_floor of the Wasp), same reason. Was: alert volume unknown, no belly roll
 		else tagged "rzm_b"	; a later volume of the same burst: hull held only
 		("robz_mine_hold")
 		else
@@ -209,12 +248,176 @@
 	}
 )
 
+; robz_mine_under: 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines).
+;   Called per hull part from {on blast} of the four class files (tank/tank_*.inc). The marker layer of antitank.mine
+;   (energy 0.01 to 0.8 m) finds a hull floor the core (0.51 m) does not reach. 0.1 s later, when no armour was broken
+;   (rzm_b) and no wheel or track was struck (rzm_wd) by the same burst, the belly rule of the class runs, for a tank
+;   whose rear half was met the rear rule. Was: such a mine did nothing at all.
+;   2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines, review): only for the vehicles of robz_mine_high_floor. A blast tells
+;   no left or right side, so a mine beside a car with a low floor (Humber at 0.7 m, Staghound at 0.3 m) took the belly rule too: 0.33 lost.
+;   Under a low floor the core itself breaks the plate, so these need no marker. Was: every vehicle of the tank block.
+;   Cannot be told: a mine beside a vehicle of the list within 0.8 m of the hull (the high side of its hull, about 0.3 m beside).
+
+; robz_mine_high_floor: sets rzm_hf on a vehicle whose floor lies over 0.51 m above the ground, at the middle or at one end.
+;   Measured on the hull volumes of every btr, car and tank def, 2026-12-22. The word is the name tag of the def (LOADGATE line).
+;   A new vehicle with a high floor needs a row here (alert robz_mine_beside comes for a mine under it).
+(define "robz_mine_high_floor"
+	{tags remove "rzm_hf"}
+	{if tagged "robz_pm_lancia1zm" {tags add "rzm_hf"}
+		else tagged "robz_pm_m16" {tags add "rzm_hf"}
+		else tagged "robz_pm_m20" {tags add "rzm_hf"}
+		else tagged "robz_pm_m8grayhound" {tags add "rzm_hf"}
+		else tagged "robz_pm_m2halftrack" {tags add "rzm_hf"}
+		else tagged "robz_pm_m2halftrack_2" {tags add "rzm_hf"}
+		else tagged "robz_pm_m4halftrack" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_m15a1" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_m5" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_t15" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_t19" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_t48" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_t48_en" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_t48_us" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_sdkfz250_1" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_sdkfz250_10" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_sdkfz250_7" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_sdkfz250_9" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_sdkfz8_flak" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_sdkfz8" {tags add "rzm_hf"}
+		else tagged "robz_pm_np_sdkfz8_single" {tags add "rzm_hf"}
+		else tagged "robz_pm_k50_tractor" {tags add "rzm_hf"}
+		else tagged "robz_pm_sdkfz232" {tags add "rzm_hf"}
+		else tagged "robz_pm_sdkfz7" {tags add "rzm_hf"}
+		else tagged "robz_pm_sdkfz7_2" {tags add "rzm_hf"}
+		else tagged "robz_pm_sdkfz8" {tags add "rzm_hf"}
+		else tagged "robz_pm_steyr_rso" {tags add "rzm_hf"}
+		else tagged "robz_pm_bt42" {tags add "rzm_hf"}
+		else tagged "robz_pm_bt7_35" {tags add "rzm_hf"}
+		else tagged "robz_pm_bt7_35k" {tags add "rzm_hf"}
+		else tagged "robz_pm_bt7_37_0" {tags add "rzm_hf"}
+		else tagged "robz_pm_bt7_37_1" {tags add "rzm_hf"}
+		else tagged "robz_pm_grille" {tags add "rzm_hf"}
+		else tagged "robz_pm_marder_3m" {tags add "rzm_hf"}
+		else tagged "robz_pm_marder_3m_ss" {tags add "rzm_hf"}
+		else tagged "robz_pm_matildamk1" {tags add "rzm_hf"}
+		else tagged "robz_pm_m4a3m" {tags add "rzm_hf"}
+		else tagged "robz_pm_m4a3m_eng" {tags add "rzm_hf"}
+		else tagged "robz_pm_m4a3m_eng_single" {tags add "rzm_hf"}
+		else tagged "robz_pm_jagdtiger" {tags add "rzm_hf"}
+		else tagged "robz_pm_jagdtiger_ger2" {tags add "rzm_hf"}
+		else tagged "robz_pm_m26e4" {tags add "rzm_hf"}
+		else tagged "robz_pm_m26e4_ace" {tags add "rzm_hf"}
+	}
+)
+(define "robz_mine_under"
+	{if stuff "mine_heavy"
+		{if min_energy 0.011	; review 2026-12-22: the marker layer is the only one of 0.01. Was: {if min_energy 1.05
+			else min_energy 0.009
+			{tags remove "rzm_ub"}
+			{if volume "body" {tags add "rzm_ub"}
+				else volume "body3" {tags add "rzm_ub"}	; Sd.Kfz. 232: its lowest hull volume has no row in the def, so no tag body
+			}
+			{if tagged "rzm_ub"
+				{tags remove "rzm_ub"}
+				{if tagged "destroyed"
+					else tagged "rzm_u"
+					else
+					{tags add "rzm_u"}
+					{if tagged "armored_car" else hit_side back {tags add "rzm_ur"}}
+					{delay 0.1
+						{tags remove "rzm_u"}
+						{if tagged "destroyed"
+							else tagged "rzm_b"
+							else tagged "rzm_wd"
+							else
+							("robz_mine_high_floor")
+							{if tagged "rzm_hf"
+								{tags remove "rzm_hf"}
+								{tags add "rzm_b"}
+								{delay 0.3 {tags remove "rzm_b"}}
+								("robz_mine_crew_class")
+								{if tagged "rzm_ur" ("robz_mine_rear")
+									else
+									("robz_mine_belly")
+								}
+								{tags remove "rzm_kl rzm_km rzm_kh rzm_kc"}
+								else
+								{con "ROBZ-ALERT robz_mine_beside: a mine within 0.8 m of the hull broke no plate and the vehicle is not in the list of high floors, nothing done, in robz_mine.inc robz_mine_under"}
+							}
+						}
+						{tags remove "rzm_ur"}
+					}
+				}
+			}
+		}
+	}
+)
+
+; robz_mine_rockets, robz_mine_fuel: 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines).
+;   Load rolls of a mine, numbers and reasons in the header. Callers: cannon.inc nebelwerfer, car.inc katusha and
+;   np_sdkfz251_1w ({on blast}, hull part, energy over 3); robz_mine_car_rockets for every car or truck with a launcher (tag robz_rl_on,
+;   review 2026-12-22, was: the BM-13 alone); new/tank_sounds.inc wasp and np_sdkfz251_16, tank.inc ss-d ({on break_armor}).
+(define "robz_mine_rockets"
+	{if tagged "destroyed"
+		else tagged "rzm_ld"
+		else
+		{tags add "rzm_ld"}
+		{delay 0.3 {tags remove "rzm_ld"}}
+		{if rand 0.10
+			("robz_nx_check")
+			{if tagged "nx_ok"
+				{con "ROBZ-ALERT robz_mine_load: a mine set off the rockets aboard, in robz_mine.inc robz_mine_rockets"}
+				{call "explosion"}
+			}
+		}
+	}
+)
+(define "robz_mine_fuel_burn"
+	{con "ROBZ-ALERT robz_mine_load: a mine set the flame fuel alight, in robz_mine.inc robz_mine_fuel"}
+	{call "robz_nx_flame"}
+)
+(define "robz_mine_fuel"
+	{if tagged "destroyed"
+		else tagged "rzm_ld"
+		else
+		{tags add "rzm_ld"}
+		{delay 0.3 {tags remove "rzm_ld"}}
+		{if tagged "rzm_tk" {if rand 0.10 ("robz_mine_fuel_burn")}
+			else tagged "rzm_wd" {if rand 0.10 ("robz_mine_fuel_burn")}
+			else rand 0.20 ("robz_mine_fuel_burn")
+		}
+	}
+)
+
+; robz_mine_car_rockets: 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines, review). Called per part from
+;   {on blast} of the car block: BM-8-48, BM-31 and zgkw303f roll for their rockets like the BM-13 (once per burst, rzm_ld). Only on a
+;   belly strike that was survived (rzm_cb), and only by the core or by the marker layer (hull within 0.8 m: the floors of the BM-8-48 and
+;   the BM-31 are out of reach of the core), so a mine metres away rolls nothing here. Was: only the block katusha (BM-13) had a roll.
+(define "robz_mine_car_rockets"
+	{if tagged "rzm_cb"
+		{if tagged "robz_rl_on"
+			{if stuff "mine_heavy"
+				{if min_energy 3 ("robz_mine_rockets")
+					else min_energy 0.011
+					else min_energy 0.009 ("robz_mine_rockets")
+				}
+			}
+		}
+	}
+)
+
 ; robz_mine_car: ENTRY for cars and trucks ({"car"} on blast_hit, requested). Replaces blast_body for a mine:
 ;   wheel strike = the wheel tear of the wheeled blast rows + driver roll; engine volume first = engine destroyed;
 ;   any other first volume (body, cabin, bodyback, fuel, inventory) = knock-out 0.5 through blast_body, else driver
 ;   roll. Once per burst (rzm_b).
+; 2026-12-22 review finding, after the owner "yes" to the wheel row (robz_mine_wheel_ko): the track part is tested first here too, as in
+;   robz_mine_wheel_ko: a half-track of the car block 0.30, as armored_car in robz_mine_ko_roll. Was: 0.5 for every vehicle here,
+;   so the zgkw303f took the truck row.
+; 2026-12-22 (N-894): a vehicle that is car and light tank at once (Sd.Kfz. 301 Wanze) is left to robz_mine_break: two rules
+;   rolled for it (track strike 0.30 instead of none, second death, alert robz_pool_ko_twice). A track part first (zgkw303f)
+;   is torn, driver roll, no knock-out, as robz_mine_track. Was: both rows missing, the belly roll ran.
 (define "robz_mine_car"
 	{if tagged "destroyed"
+		else "light_tank"
 		else tagged "rzm_b"
 		else
 		{tags add "rzm_b"}
@@ -223,6 +426,8 @@
 		{tags add "rzm_kc"}
 		{if tagged "rzm_ap"
 			else volume "wheel" ("robz_mine_kill" s(driver))
+			else component "trackleft" ("robz_torn_cur"){damage_report "trackleft" "component/track_broken"}("robz_mine_kill" s(driver))
+			else component "trackright" ("robz_torn_cur"){damage_report "trackright" "component/track_broken"}("robz_mine_kill" s(driver))
 			else volume "engine"
 			{if not destroyed "engine" 1
 				{components "engine" destroy}
@@ -232,11 +437,29 @@
 				}
 			}
 			("robz_mine_kill" s(driver))
-			else rand 0.5
-			{con "ROBZ-ALERT robz_mine_ko: a mine under a car or truck knocked it out (roll 0.5), in robz_mine.inc robz_mine_car"}
-			{call "blast_body"}
 			else
-			("robz_mine_kill" s(driver))
+			{tags remove "rzm_ht rzm_ko"}
+			{if work "trackleft" 1 {tags add "rzm_ht"}
+				else broken "trackleft" 1 {tags add "rzm_ht"}
+				else destroyed "trackleft" 1 {tags add "rzm_ht"}
+				else work "trackright" 1 {tags add "rzm_ht"}
+				else broken "trackright" 1 {tags add "rzm_ht"}
+				else destroyed "trackright" 1 {tags add "rzm_ht"}
+			}
+			{if tagged "rzm_ht" {if rand 0.30 {tags add "rzm_ko"}}
+				else rand 0.5 {tags add "rzm_ko"}
+			}
+			{tags remove "rzm_ht"}
+			{if tagged "rzm_ko"
+				{tags remove "rzm_ko"}
+				{con "ROBZ-ALERT robz_mine_ko: a mine under a car, truck or half-track knocked it out (roll 0.5 or 0.30), in robz_mine.inc robz_mine_car"}
+				{call "blast_body"}
+				else
+				("robz_mine_kill" s(driver))
+				; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines, review): marks the belly strike for robz_mine_car_rockets. Was: none
+				{tags add "rzm_cb"}
+				{delay 0.3 {tags remove "rzm_cb"}}
+			}
 		}
 		{tags remove "rzm_h rzm_l rzm_ap rzm_kc"}
 	}
@@ -316,21 +539,44 @@
 ;     car, truck (car)      1                           1
 ;     armoured car          0.70                        0.35
 ;     half-track            0.40                        0.20 (coordinator gave none: half of 0.40) [I]
-;   armoured car = tag armored_car without a track part; half-track = armored_car with a track part.
+;   half-track = any vehicle with a track part (2026-12-22, was: only with the tag armored_car, so the zgkw303f counted as a truck);
+;   armoured car = tag armored_car without a track part; car, truck = the rest.
 ;   Crew by the existing rolls: robz_pool_ko (crew bails) for armour, blast_body of car.inc for cars and trucks,
 ;   plus the driver roll of robz_mine_car (F).
 ; ALERT robz_mine_ko: a wheel strike knocked the vehicle out (report line for tests, not a fault).
-; ALERT robz_mine_ko_family: a wheel strike on a vehicle with neither tag car nor armored_car: no knock-out.
+;   motorcycle                1                           1 (its own plate rule in moto.inc wrecks it anyway)
+; 2026-12-22 (owner: "yes" to the mine repair): every vehicle without the tag armored_car and without a track part takes the car row. Was: the row asked
+;   tagged "car", which is a word of the props line and never a tag, so no car or truck was ever knocked out by a wheel strike.
+; ALERT robz_mine_ko_family: the knock-out of a wheel strike was called, but the vehicle is still alive: a vehicle class with
+;   no knock-out of its own. Was: a vehicle with neither tag car nor armored_car (printed for every car and truck).
+
+; robz_mine_wreck: quiet wreck when the knock-out event of the class does not exist (np_sdkfz8 is an armoured car without the
+;   tank block, a motorcycle has no blast_body). Quiet for a vehicle that is dead, explodes or stands under a near miss.
+;   2026-12-22, was: none, the np_sdkfz8 printed its knock-out line and drove on.
+(define "robz_mine_wreck"
+	{if tagged "destroyed"
+		else able "exploded"
+		else tagged "nx_ok"
+		else tagged "rz_nm"
+		else
+		{tags add "energy_overload"}
+		{call "destroy_energy_overload"}
+		{if not tagged "destroyed"
+			{con "ROBZ-ALERT robz_mine_ko_family: a mine under a wheel called the knock-out but the vehicle is still alive, in robz_mine.inc robz_mine_wreck"}
+		}
+	}
+)
 (define "robz_mine_wheel_ko_a"
 	{con "ROBZ-ALERT robz_mine_ko: a mine under a wheel knocked out an armoured car or half-track, in robz_mine.inc robz_mine_wheel_ko"}
-	{call "robz_pool_ko"}
+	{if tagged "armored_car" {call "robz_pool_ko"} else {call "blast_body"}}	; 2026-12-22: a half-track of the car class (zgkw303f) has no robz_pool_ko
+	("robz_mine_wreck")
 )
 (define "robz_mine_wheel_ko"
 	{if tagged "rzm_wf"
 		{tags remove "rzm_wf rzm_ht"}
 		{if tagged "destroyed"
 			else stuff "antipersonnel"
-			else tagged "armored_car"
+			else
 			{if work "trackleft" 1 {tags add "rzm_ht"}
 				else broken "trackleft" 1 {tags add "rzm_ht"}
 				else destroyed "trackleft" 1 {tags add "rzm_ht"}
@@ -342,15 +588,16 @@
 				{if stuff "mine_light" {if rand 0.20 ("robz_mine_wheel_ko_a")}
 					else rand 0.40 ("robz_mine_wheel_ko_a")
 				}
-				else stuff "mine_light" {if rand 0.35 ("robz_mine_wheel_ko_a")}
-				else rand 0.70 ("robz_mine_wheel_ko_a")
+				else tagged "armored_car"
+				{if stuff "mine_light" {if rand 0.35 ("robz_mine_wheel_ko_a")}
+					else rand 0.70 ("robz_mine_wheel_ko_a")
+				}
+				else	; 2026-12-22 (owner: "yes" to the mine repair): cars, trucks, motorcycles. Was: tagged "car" (never true), then an alert and no knock-out
+				{con "ROBZ-ALERT robz_mine_ko: a mine under a wheel knocked out a car or truck, in robz_mine.inc robz_mine_wheel_ko"}
+				{call "blast_body"}
+				("robz_mine_wreck")
 			}
 			{tags remove "rzm_ht"}
-			else tagged "car"
-			{con "ROBZ-ALERT robz_mine_ko: a mine under a wheel knocked out a car or truck, in robz_mine.inc robz_mine_wheel_ko"}
-			{call "blast_body"}
-			else
-			{con "ROBZ-ALERT robz_mine_ko_family: a mine wheel strike on a vehicle with no car or armored_car tag, no knock-out, in robz_mine.inc robz_mine_wheel_ko"}
 		}
 	}
 )

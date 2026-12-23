@@ -117,4 +117,6 @@
 	{volume "gun_rot" {component "gun"} {tags "gun"}}
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume turret1 joins part turret and gets the tag turret; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag turret
 	{volume "turret1" {component "turret"} {tags "turret"}}
+	("robz_repair_spot_on" part(body) n(1) bone(body) x(-0.614) y(-0.329) z(-9.442) l(48) w(8) h(2))	; 2026-12-22 repair spot of part body: the volume body1 has under 3 free places
+	("robz_repair_spot_on" part(body) n(2) bone(body) x(4.1) y(0.2) z(-9.442) l(48) w(8) h(2))	; 2026-12-22 repair spot below the second real box of this part, which has 1 or 2 free places (owner: "Make sure all repair spots are easily reachable")
 }

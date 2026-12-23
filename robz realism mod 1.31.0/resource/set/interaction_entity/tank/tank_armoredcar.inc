@@ -23,8 +23,8 @@
 
 			pierce_crew_bail(0)
 			pierce_internal_damage(0)
-			pierce_body__ammo_fire(0.05)
-			pierce_turret__ammo_fire(0.05)
+			pierce_body__ammo_fire(0)	; 2026-12-22 owner: "yes" to "no ammunition fire from rifle calibre AP": the four rows below 12.7 mm, hull and turret. Was: 0.05
+			pierce_turret__ammo_fire(0)	; was 0.05
 			; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 			; 2026-11-30 owner: "60.2 c for now, note it"; set at review by Claude: the bullet row of the armoured car has an old
 			;   ammunition fire chance of 0.05, so it is a small round too and keeps the old line (5 in 100 by the load) like ptr,
@@ -92,8 +92,8 @@
 
 			pierce_crew_bail(0)
 			pierce_internal_damage(0)
-			pierce_body__ammo_fire(0.05)
-			pierce_turret__ammo_fire(0.05)
+			pierce_body__ammo_fire(0)	; was 0.05
+			pierce_turret__ammo_fire(0)	; was 0.05
 			fire_old_ammo(1)
 
 			pierce_transmission_break(0)
@@ -149,8 +149,8 @@
 
 			pierce_crew_bail(0)
 			pierce_internal_damage(0)
-			pierce_body__ammo_fire(0.05)
-			pierce_turret__ammo_fire(0.05)
+			pierce_body__ammo_fire(0)	; was 0.05
+			pierce_turret__ammo_fire(0)	; was 0.05
 			fire_old_ammo(1)
 
 			pierce_transmission_break(0)
@@ -206,8 +206,8 @@
 
 			pierce_crew_bail(0)
 			pierce_internal_damage(0)
-			pierce_body__ammo_fire(0.05)
-			pierce_turret__ammo_fire(0.05)
+			pierce_body__ammo_fire(0)	; was 0.05
+			pierce_turret__ammo_fire(0)	; was 0.05
 			fire_old_ammo(1)
 
 			pierce_transmission_break(0)
@@ -388,7 +388,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(1)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.10)	; 2026-12-22 owner: "yes" to "AP that goes through can hit the gearbox of cars with the light tank values": every shell row has the value of the same row in tank_light.inc. Was: 0 in every row
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -453,7 +453,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(1)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.08)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -518,7 +518,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.25)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -583,7 +583,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.35)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -648,7 +648,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(1)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.30)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -713,7 +713,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.45)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -778,7 +778,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.55)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -843,7 +843,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.45)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -908,7 +908,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.65)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -973,7 +973,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.35)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1041,7 +1041,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.76)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1106,7 +1106,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.60)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1171,7 +1171,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.90)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1236,7 +1236,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.40)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1301,7 +1301,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(1.00)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1366,7 +1366,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.70)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1431,7 +1431,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(1.00)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1498,7 +1498,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.20)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1563,7 +1563,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.10)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1628,7 +1628,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.15)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1693,7 +1693,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.20)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1758,7 +1758,7 @@
 		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
 		fire_old_ammo(0)
 
-		pierce_transmission_break(0)
+		pierce_transmission_break(0.25)	; was 0
 		pierce_turret_drive_break(0)
 		pierce_gun_drive_break(0)
 		pierce_gun_breech(0)
@@ -1926,6 +1926,7 @@
 	; 2026-12-10 (merge for worker G) owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges":
 	;   fragment roll on open parts, tracks and gun (robz_frag.inc). Was: none
 	("robz_frag_part")
+	("robz_mine_under")	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): a mine under a high floor (robz_mine.inc). Was: none
 	("blast_damage_contusion"
 		blast_rand_contusion(1.00)
 		blast_energy(8)

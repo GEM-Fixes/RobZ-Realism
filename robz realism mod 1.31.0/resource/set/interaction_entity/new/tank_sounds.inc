@@ -58,7 +58,8 @@
 	{on break_armor
 		{if name "blast"
 			{if volume "body"
-				{call "explosion"}
+				; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): a mine rolls for the flame fuel (robz_mine.inc). Was: explosion always, a sure loss
+				{if stuff "mine" ("robz_mine_fuel") else {call "explosion"}}
 			}
 		}
 	}
@@ -278,8 +279,13 @@
 			{delay 0.5 0.2
 				{weapon_work "gun" 0}
 				{delay 0.7 0.1
-					{weapon_work "gun" 1}
+					; 2026-12-22 owner: "Broken aa guns keep firing": the gun comes back only when it works and no crew stun holds it (robz_stun,
+					;   robz_wpn_off, contused); the end of the stun or the repair switches it on. Was: {weapon_work "gun" 1} with no test
 					{tags remove "burst_stop"}
+					{if tagged "robz_stun" else tagged "robz_wpn_off" else tagged "contused"
+						else work "gun"
+						{weapon_work "gun" 1}
+					}
 				}
 			}
 		}
@@ -1042,7 +1048,8 @@
 	{on break_armor
 		{if name "blast"
 			{if volume "body"
-				{call "explosion"}
+				; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): a mine rolls for the flame fuel (robz_mine.inc). Was: explosion always, a sure loss
+				{if stuff "mine" ("robz_mine_fuel") else {call "explosion"}}
 			}
 		}
 	}

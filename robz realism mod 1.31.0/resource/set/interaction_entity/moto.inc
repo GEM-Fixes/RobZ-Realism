@@ -136,7 +136,9 @@
 		{if component "body"
 			{spawn "tank_die_particle"}
 			{crew_enable group "crew" 0}
-			{view start "smoke3"}
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-17): a bike has
+			;   the view smoke4 (on spawn above); a repaired body ends it at once (vehicle.inc update_moveable). Was: smoke3, which showed nothing
+			{view start "smoke4"}
 			{reset_manual_control}
 			{able select 0}
 			{call "notify_break"}
@@ -146,7 +148,7 @@
 				{delay 4{crew_emit}}
 				{delay 6{crew_emit}}
 			}
-			{delay 10 {view stop "smoke3"}}
+			{delay 10 {view stop "smoke4"}}	; was: smoke3
 			else component "engine"
 			{spawn "tank_die_particle"}
 		}
@@ -169,9 +171,9 @@
 	{on blast
 		("robz_mine_wheel_blast_moto")
 	}
-	{on break_armor
-		{component break}
-		{if name "blast"
+	; robz_moto_blast_wreck: a blast that breaks a plate wrecks the bike from energy 3 up. Used for the first hit and, from 2026-12-22,
+	;   for a part that is damaged already (break_armor_again below). The rows are unchanged.
+	(define "robz_moto_blast_wreck"
 			;			{if volume "body"
 			; 2026-12-04 owner: "Make the bikes not explode when touching eachother, or way too easily in general"
 			; a blast explodes the bike only from energy 3 up (the car figure, car.inc); weaker blasts break the part only. was: any blast
@@ -194,25 +196,51 @@
 				}
 			}
 		;			}
+	)
+	{on break_armor
+		{component break}
+		{if name "blast"
+			("robz_moto_blast_wreck")
+		}
+	}
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-18): a part that is
+	;   red already takes further hits. The engine sends break_armor_again for it, never break_armor. A red engine or wheel can go black by
+	;   the shared rule (robz_redblack.inc, as cars and tanks); a blast from energy 3 up wrecks the bike as on the first hit, with
+	;   the same crew result. Bullets never wreck it here. A mine counts too: robz_mine.inc wrecks a bike by its wheel only, one under the
+	;   middle needs this row, as on the first hit (review of the same day, was left out). Was: no handler, so a red bike shrugged
+	;   off every further shell on the same part.
+	{on break_armor_again
+		("robz_rb_again")
+		{if name "blast"
+			("robz_moto_blast_wreck")
 		}
 	}
 	;	{on "_burn"
 	;		{add_view "smoke_dead_norm" "burn_fire" "basis"}
 	;		{view start "burn_fire"}
 	;	}
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-19): a bike catches
+	;   fire once, as every other vehicle (vehicle.inc _burn: tags burned, exploded). After 5 s it burns out (robz_nx_burnout: 12 s of flame,
+	;   crew off, wreck), once. Was: no test, so each new ignition moved the 5 s end, the burn-out lit it a second time and a
+	;   burnt wreck could flare up again.
 	{on "_burn" overload
-		{add_view "smoke_dead_norm" "burn_fire" "basis"}
-		;		{add_view	"smoke_black" "burn_fire" "FXfire1"}
-		{play_sound "flame" 1}
-		{view start "burn_fire"}
-		{explosive 1}
-		{delay 5 1
-			{explosive 0}
-			{view stop "burn_fire"}
-			{stop_sound "flame"}
-			{call "explosion"}
+		{if not tagged "burned"
+			{if not able "exploded"
+				{tags add "burned"}
+				{add_view "smoke_dead_norm" "burn_fire" "basis"}
+				;		{add_view	"smoke_black" "burn_fire" "FXfire1"}
+				{play_sound "flame" 1}
+				{view start "burn_fire"}
+				{explosive 1}
+				{delay 5 1
+					{explosive 0}
+					{view stop "burn_fire"}
+					{stop_sound "flame"}
+					{call "explosion"}
+				}
+				{burn time 7}
+			}
 		}
-		{burn time 7}
 	}
 	{on "burn"
 		{if not burned

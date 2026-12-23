@@ -562,8 +562,11 @@
 	{Bone "body"}
 	{Position 0.119819	-0.032187	-17.2173}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackl.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Box 89.3701 6.47722 20.9646}
+;   Review 2026-12-22: the top edge is a little higher than the drawn track, up to the 0.1 mm underside of body1, to keep most shots off that plate.
 {Volume "trackleft"
-	{Box 89.3701 6.47722 20.9646}
+	{Polyhedron "toldi1_rocket__trackl.vol"}
 	{Bone "wheelsl"}
 	{Matrix34
 		1	0	0
@@ -572,8 +575,11 @@
 		0.987441	-17.9332	2.00445
 	}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackr.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Box 89.3701 6.47722 20.9646}
+;   Review 2026-12-22: the top edge is a little higher than the drawn track, up to the 0.1 mm underside of body1, to keep most shots off that plate.
 {Volume "trackright"
-	{Box 89.3701 6.47722 20.9646}
+	{Polyhedron "toldi1_rocket__trackr.vol"}
 	{Bone "wheelsr"}
 	{Position 0.987441	-17.9685	2.00445}
 }

@@ -1,0 +1,131 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/sig33b/sig33b.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3159) sy(0.5302) ox(-1.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.44 x 2.94 m [I] from the model, box 6.68 x 3.98 m, class l3w3, centre -0.07 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "-turret" "vision_vehicle_high" "muzzle_maximum"}
+
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body area below
+	;   is 0 now (eGameEntityArmor.cpp:135). RobZ body1 = Gates of Hell body1 (hull), RobZ body2 = its body2 + body3 (casemate).
+	;   Was ("vol_body_part_lower" name(body1)) and (... name(body2)): every slot from the body area 80 30 30 22.
+	{volume "body1"	; lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; 2026-11-30 armour split ("yes begin doing it"): hull sides, [G] Gates of Hell sig33b.ext:17; was 30 (body area)
+			{front	80}	; 2026-11-30 armour split ("yes begin doing it"): upper and lower nose 50 + 30, [G] Gates of Hell sig33b.ext:18; was 80 (area body)
+			{rear	30}	; 2026-11-30 armour split ("yes begin doing it"): hull rear, [G] Gates of Hell sig33b.ext:20; was 30 (area body)
+			{top	25}	; 2026-11-30 armour split ("yes begin doing it"): front deck in front of the casemate, [G] Gates of Hell sig33b.ext:19 (the same slot runs under the casemate and the engine box: listed); was 22 (area body)
+			{bottom	15}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell sig33b.ext:21; was 22 (area body)
+		}
+	}
+	{volume "body2"	; casemate
+		{tags "body"}
+		{component "body"}
+		{thickness 50	; 2026-11-30 armour split ("yes begin doing it"): casemate sides, [G] Gates of Hell sig33b.ext:33; was 30 (body area)
+			{front	80}	; 2026-11-30 armour split ("yes begin doing it"): casemate front 50 + 30, [G] Gates of Hell sig33b.ext:34; was 80 (area body)
+			{rear	30}	; 2026-11-30 armour split ("yes begin doing it"): casemate rear, [G] Gates of Hell sig33b.ext:36; was 30 (area body)
+			{top	20}	; 2026-11-30 armour split ("yes begin doing it"): casemate roof, [G] Gates of Hell sig33b.ext:35; was 22 (area body)
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1 (not exposed); was 22 (area body)
+		}
+	}
+
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0, own plates above. Was armor(80 30 30 22).
+	; 2026-12-11 owner: "1 move": breech box 0.9 x 0.6 x 0.6 m by the calibre norm of BREECH.md (150 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 18 12 12})
+	("armor_spa_heavy" armor(0 0 0 0))	; was armor(80 30 30 22)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.03 m under the gun) to the breech: elevating bone Gun_rot, on the bore axis, box front face at the trunnion (tube rear 0.31 m behind it); bone name as in the mdl (capital G), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "Gun_rot"} {Position -9 4.66 0.22}}
+	; 2026-12-11 owner: "6 add them": new hull MG barrel volume mgun1 (place mgun1), box on the barrel mesh in the mdl; 6 = MG barrel figure of ANSWERS.md A6 (no figure in this def) [I]. Was: none
+	{volume "mgun1" {thickness 6}}
+	{armor {setting "gun" {thickness 48}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 48 (gun 48 = 150mm_sig33 mean wall 68.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
+	("armor_mantlet" t(30))
+	("armor_engine"  t(10 30 30 12))
+	("shield" args 10)
+
+	("crew_52_human")
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"} {end "seat_armor"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {end "pose_mgun_pz6"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+	}
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 600 (box + loaded in the weapons; MG AP belt 40 %); [E] sIG 33 B on the StuG III chassis: 600 as the StuG III
+	{extender "inventory"
+		{weapon "mgun"
+			{mask "weapon mgun"}
+		}
+		{box
+			{item "bullet150 gers fg" 20}
+			{item "bullet150 gers sm" 4}
+			{item "bullet150 gers heat" 6}
+			{item  "ammo mg_mauser belt" 200}	; 2026-12-05 vehloads2: was 400; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
+			{item  "ammo mg_mauser belt ap" 250}	; 2026-12-05 vehloads2: was 200
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "150mm_sig33" filling "bullet150 gers fg" 1}
+			("abm_direct_how")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "mg34_optic" filled}
+			{foresight "foresight4"}
+			{gunner "gunner3"}
+			{charger "gunner3"}
+			{basic}
+			; 2026-11-30 owner: "44.1 block of class" mgun1 no block to abm_mgun
+			("abm_mgun")
+		}
+	}
+
+	{mass 21000}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.21))
+		{Locomotion ("locomotion")
+			{MaxSpeed 13.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 13.33 km/h = 2/3 x real 20 km/h [H1]; was {MaxSpeed 20} (set 2026-12-04 from {MaxSpeed   30})
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 2.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 14.3 hp/t (300 hp [H], 21 t [H1]): pull in top gear = 0.75 x P / (m x 0.74 x V real 20 km/h, middle of the top gear) = 1.94 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 	 37}
+			{TurnTime  	 15}
+			{TurnStart 1.4}
+			{BrakeTime   1}
+			{StopTime    2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 7.6 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime    2}
+			{TurnRadius  8}
+			{TurnStop   0.7}
+			{Gears 0.108 0.2 0.325 0.485 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF SSG 77 6F 1R synchromesh (ssg77), 6 forward [E]: real 4.3 8 13 19.4 28 40 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.207}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), ssg77, 1 gear [H] IL-2 sheets (game studio) Pz III M and StuG III G: 5.9 at 42.8 top: real 2.8 km/h at real top 20 km/h = game 2.8 km/h (was 2.2), share = real / MaxSpeed 13.33; was {RearGears 0.165} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), ssg77, 1 gear [E]: real 2.2 km/h (old share x real top 20 km/h) = game 2.2 km/h, share = real / MaxSpeed 13.33; was {RearGears 0.11} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ssg77, 1 gear [E]: real 4.4 km/h as share of the top forward speed; was {RearGears 0.28}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 300} {RollingResistance 0.05} {DriveGears 0.215 0.4 0.65 0.97 1.4 2} {DriveBrakeTime 1.08}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 300 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 300 hp x 2/3 = 200, the speed scale); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 7.6 s as rolling drag ((MaxSpeed 13.33 / 3.6) / 7.6 / g); Gears = the whole ssg77 box, 6 gears, real km/h / real top 20 (governed: last gear 40 km/h above the top) (Classic keeps {Gears 0.108 0.2 0.325 0.485 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.08 s = MaxSpeed 13.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 21000} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 21000}
+		}
+		{FuelBag
+			{volume 310 }
+			{rate	24 }
+			{remain 310 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 13.33} {Fast 13.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 20 km/h); was {speed {Normal 20} {Fast 20}} (set 2026-12-04 from {speed {Normal 30} {Slow 30}})
+	}
+
+	{Extension "Sig33b.mdl"}
+	{bone "gun_rot1"
+		{speed 0.001}
+	}
+	{bone "gun_rot"
+		{speed 0.001}
+	}
+	{tag "sgf_80 sgr_30 sgs_50 sgtf_30"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 30 mm, side 50 mm, turret front 30 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_100 robz_nxr_3 robz_ckv robz_pm_sig33b robz_prk_560 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet150_gers_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 177.6 kg (count 579.2, other 19), explodes over 26.64 kg = count 105.88 (bucket 100), 3.26 counts per kg (bucket 3); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 567 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(29.6) y(2.7) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone Gun_rot1, was none (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot_on" part(mantlet) n(1) bone(body) x(27.4) y(-5.1) z(-17.9) l(8) w(14) h(2))	; 2026-12-22 repair spot below volume mantlet, which has too few free places (owner: "Make sure all repair spots are easily reachable")
+}
+

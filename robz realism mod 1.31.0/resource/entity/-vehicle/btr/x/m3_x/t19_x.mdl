@@ -287,7 +287,9 @@
 							{bone "gun"
 								{parameters "ID=gun;"}
 								{animation
-									{sequence "break" {file "gun_b.anm"}}
+									; 2026-12-22 wreck check: the gun jumped 36 cm back and 6 cm up when it broke.
+									;   Own copy of the animation, its keys start at the living place of gun_rot. Was "gun_b.anm".
+									{sequence "break" {file "gun_b_fit_t19_x.anm"}}
 								}
 								{Matrix34
 									0.0191234	0.999803	0.00530805

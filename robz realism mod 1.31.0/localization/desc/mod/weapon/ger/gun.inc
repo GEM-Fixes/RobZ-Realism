@@ -18,9 +18,11 @@
 ; [changed] stuff gun/50mm_kwk38 | cal 50mm | takes bullet50.ger.apc, bullet50.ger.apcr, bullet50.ger.fg
 {"50mm_kwk38" "50mm KwK 38<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration APC - <c(ff0000)>74 - 26 mm<c(ffffff)>\n Muzzle velocity - 685 m/s\n Accuracy - <c(ffaf00)>Medium"}
 ; [changed] stuff gun/75mm_kwk40 | cal 75mm | takes bullet75.ger.apcbc, bullet75.ger.apcr, bullet75.ger.fg, bullet75.ger.heatb +1 more
-{"75mm_kwk40" "75mm KwK 40 L/43<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>133 - 84 mm<c(ffffff)>\n Muzzle velocity - 740 m/s\n Accuracy - <c(ffe100)>High"}
+; 2026-12-22 figures as in the gun file; was: {"75mm_kwk40" "75mm KwK 40 L/43<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>133 - 84 mm<c(ffffff)>\n Muzzle velocity - 740 m/s\n Accuracy - <c(ffe100)>High"}
+{"75mm_kwk40" "75mm KwK 40 L/43<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>133 - 85 mm<c(ffffff)>\n Muzzle velocity - 740 m/s\n Accuracy - <c(ffe100)>High"}
 ; [changed] stuff gun/75mm_pak39 | cal 75mm | takes bullet75.ger.apcbc, bullet75.ger.apcr, bullet75.ger.fg, bullet75.ger.heatb +1 more
-{"75mm_pak39" "75mm PaK 39<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
+; 2026-12-22 owner: "Fix the names then": barrel length added to the name. Was: 75mm PaK 39
+{"75mm_pak39" "75mm PaK 39 L/48<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
 ; [changed] stuff gun/88mm_flak37 | cal 88mm | takes bullet88.ger.apcbc, bullet88.ger.apcr, bullet88.ger.fg, bullet88.ger.heat
 {"88mm_flak37" "88mm FlaK 37<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>161 - 109 mm<c(ffffff)>\n Muzzle velocity - 810 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/88mm_kwk36 | cal 88mm | takes bullet88.ger.apcbc, bullet88.ger.apcr, bullet88.ger.fg, bullet88.ger.heat

@@ -38,6 +38,9 @@
 	; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m by the calibre norm of BREECH.md (3 inch mortar, 81 mm: 61-90 mm row; bore along bone z of gun); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
 	; 2026-12-11 owner: "do as you think for these": breech box size commented out: the mortar has no breech block, robz_breech_none below. Was: live
 	;(define "robz_breech_box" {Box 7 7 10})
+	; 2026-12-22 owner: "Make sure all armored cars have a transmission": size of the gearbox box, read by new_components (tank_unarmed.ext),
+	;   so it stands before the class macro; its place is in the volume line below. Was: {Box 7 8 8} as a second shape in that line
+	(define "robz_transmission_box" {Box 7 8 8})
 	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(12 8 8 8))
 
 
@@ -47,6 +50,9 @@
 	; 2026-12-11 owner: "do as you think for these": 3 inch mortar carrier: a muzzle-loaded mortar has no breech block, so no breech box to hit: ("robz_breech_none")
 	;   per BREECH.md step 6 (no target, able clear: no hit, no blast) [I]. Was: gun_breech box at the tube base, read 25 (area gun)
 	("robz_breech_none")
+	; 2026-12-22 owner: "Make sure all armored cars have a transmission": gearbox box moved behind the engine
+	;   (the carrier has it at the rear axle) and made smaller to fit. Was: 10 10 10 at the model origin, in the engine or ammunition box
+	{volume "transmission" {Position -29 0 12.5}}
 	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the tub volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not the class engine area 25 (tank_unarmed.ext armor_tank). Area set, it covers engine* = engine only. Was: area engine 25
 	{armor {setting "engine" {thickness 5}}}
 
@@ -142,7 +148,7 @@
 
 	{volume "mortar" {thickness 5}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0012 mortar tube 5 [E] = the mortar tube figure of this mod (Isuzu Type 97 tube 5, BALANCE). Was: none
 	{Extension "gun_carrier.mdl"}
-	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_10 sgr_10 sgs_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm, side 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
 	{volume "body" {tags "op_bay"} {able {holed}}}
 	("vol_body_hole_only" name(hole_bodf))
@@ -158,8 +164,10 @@
 	{volume "ot_floor2" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
 	{placer {place "gunner2" {linkbone "seat01"}}}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar81)
-	{tag "robz_nxt_56 robz_nxr_8 robz_ckv robz_pm_gun_carrier_3_inch robz_prk_4 robz_cksa robz_cktail robz_cks_8 robz_cki_s_mortar81_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 24.2 kg (count 213.84, other 21), explodes over 3.63 kg = count 53.08 (bucket 56), 8.84 counts per kg (bucket 8); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 4.4 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_47 robz_nxr_8 robz_ckv robz_pm_gun_carrier_3_inch robz_prk_4 robz_cksa robz_cktail robz_cks_8 robz_cki_s_mortar81_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 24.2 kg (count 213.84, other 19), explodes over 3.63 kg = count 51.08 (bucket 47), 8.84 counts per kg (bucket 8); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 4.4 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(-12.7) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret1), was none
+	("robz_repair_spot" part(mantlet) x(-12.7) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret1), was none
 }

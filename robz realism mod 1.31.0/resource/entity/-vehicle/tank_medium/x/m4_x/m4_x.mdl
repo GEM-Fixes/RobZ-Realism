@@ -327,20 +327,20 @@
 							}
 						}
 					}
-					{bone revolute "mgun1"
+					{bone revolute "mgun2"	; 2026-12-22 wreck look: MG beside the gun, the live model calls it "mgun2"; name was "mgun1"
 						{limits -15 15}
-						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 5.3149 -0.375217 -8.83968
+						{Matrix34	; 2026-12-22 wreck look: figures from before 2026-12-10 back (they were fitted to the wrong live bone). Was: 1 0 0 0 0.999991 0.0043634433 0 -0.004363385 0.999991 24.376897 -16.445497 9.54595
 							1	0	0
-							0	0.999991	0.0043634433
-							0	-0.004363385	0.999991
-							24.376897	-16.445497	9.54595
+							0	0	-1
+							0	1	0
+							5.3149	-0.375217	-8.83968
 						}
-						{bone "foresight4"
-							{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 1 0 0 0 1 13.3737 0.00204086 -0.00504684
+						{bone "foresight5"	; 2026-12-22 wreck look: sight of the MG beside the gun; name was "foresight4"
+							{Matrix34	; 2026-12-22 wreck look: figures from before 2026-12-10 back (they were fitted to the wrong live bone). Was: 1 0 0 0 0 -1 0 1 0 15.7483 -0.0116997 0.0183764
 								1	0	0
-								0	0	-1
 								0	1	0
-								15.7483	-0.0116997	0.0183764
+								0	0	1
+								13.3737	0.00204086	-0.00504684
 							}
 						}
 					}
@@ -492,22 +492,22 @@
 					0	0.000683308	1
 					43.7951	-9.7142	4.35486
 				}
-				{bone revolute "mgun2"
+				{bone revolute "mgun1"	; 2026-12-22 wreck look: hull MG, the live model calls it "mgun1", so its mesh was not found; name was "mgun2"
 					{limits -30 30}
 					{parameters "ID=body;"}
-					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 0.000137329 0.00929546 0.0127392
+					{Matrix34	; 2026-12-22 wreck look: figures from before 2026-12-10 back (they were fitted to the wrong live bone). Was: 1 0 0 0 0.99999 -0.004363381 0 0.004363439 0.99999 -19.06186 18.464863 16.002635
 						1	0	0
-						0	0.99999	-0.004363381
-						0	0.004363439	0.99999
-						-19.06186	18.464863	16.002635
+						0	0	1
+						0	-1	0
+						0.000137329	0.00929546	0.0127392
 					}
 					{VolumeView "mgun.ply"}
-					{bone "foresight5"
-						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 15.7483 -0.0116997 0.0183764
+					{bone "foresight4"	; 2026-12-22 wreck look: sight of the hull MG; name was "foresight5"
+						{Matrix34	; 2026-12-22 wreck look: figures from before 2026-12-10 back (they were fitted to the wrong live bone). Was: 1 0 0 0 1 0 0 0 1 13.3737 0.00204086 -0.00504684
 							1	0	0
+							0	0	-1
 							0	1	0
-							0	0	1
-							13.3737	0.00204086	-0.00504684
+							15.7483	-0.0116997	0.0183764
 						}
 					}
 				}

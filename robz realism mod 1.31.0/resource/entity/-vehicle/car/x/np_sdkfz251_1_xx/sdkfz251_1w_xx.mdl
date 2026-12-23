@@ -289,7 +289,9 @@
 				}
 				{VolumeView "engine_body.ply"}
 			}
-			{bone "shield"
+			; 2026-12-22 owner: "Manually check and fix so that none of the x or xx models break things then":
+			;   was bone "shield". A wreck bone with a living name takes the living pose, and the gun shield mesh is drawn for the turned matrix below, so it lay on its side.
+			{bone "shield_xx"
 				{parameters "ID=shield;"}
 				{Matrix34
 					0.00507951	0.999987	0
@@ -517,7 +519,7 @@
 }
 {Volume "shield"
 	{Polyhedron "shield.vol"}
-	{Bone "shield"}
+	{Bone "shield_xx"}	; 2026-12-22: follows the new bone name, was "shield"
 	{Matrix34
 		0.00436342	-0.512759	-0.858521
 		0.999987	0	0.00508246

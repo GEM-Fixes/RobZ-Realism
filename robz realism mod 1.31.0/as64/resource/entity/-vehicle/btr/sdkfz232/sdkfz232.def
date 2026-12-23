@@ -1,0 +1,141 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/sdkfz232/sdkfz232.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -11.4 0 1.8}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": mid hull, just ahead of the rear engine (box and part in armoredcar.ext). Was: none
+	(include "/properties/selection/vehicle.inc"  scale(1.0))
+	{props "vehicle" "armored_car" "tank" "zenite" "turret" "wheeled_8" "with_gun" "vision_vehicle_low" "muzzle_zenite"}	; 2026-12-22 owner: "yes" (N-876): eight wheels, three flat = slow, five = stop. Was: "wheeled"
+	{targetClass "armoredcar" "ap bullet"}
+	{targetSelector "tank"}
+	{PatherId "vehicle.small"}
+	
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+	{extension "crew.ext"}	
+	
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0097 body1.vol side bytes do not match the faces (measured: right slot = nose plates, top slot = belly, front slot = roof + lower side slants + rear wall, rear and bottom slots = upper side slopes); values per GoH sdkfz231.ext body1 (front 14.5, sides 8, belly 5.5), front slot 8 is a compromise for the mixed faces [I]. Was: thickness 10, front 15 (front read on roof and side slants, nose read 10)
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 8
+			{right	14.5}	; nose plates
+			{top	5.5}	; belly
+		}
+	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0098 body2.vol side bytes do not match the faces (measured: right slot = front upper plate, front slot = roof, top slot = inner bottom, left slot = rear slope, rear and bottom slots = sides); values per GoH sdkfz231.ext body2 (front 14.5, sides 8, roof and rear slope 5.5) [I]. Was: thickness 10, front 15 (read on the roof)
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 8
+			{right	14.5}	; front upper plate
+			{front	5.5}	; roof
+			{top	5.5}	; inner bottom
+			{left	5.5}	; rear slope
+		}
+	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0098 turret.vol bytes match the faces (measured: top slot = roof, bottom slot = floor, front slot = front plates; the old roof 15 was the sloped front plate seen from above); values per GoH sdkfz231.ext turret (front 14.5, sides 8, roof 5.5) [I]. Was: thickness 10, front 15
+	{volume "turret"
+		{component "turret"}
+		{tags "turret"}
+		{thickness 8
+			{front	14.5}
+			{top	5.5}	; roof
+		}
+	}
+	{volume "crew"
+		{able {contact_ground 0}}
+	}
+	{component "turret"
+		{RepairTime 20}
+	}
+
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0097 engine.vol bytes: top slot = belly, front slot = deck + rear plates, rear and bottom slots = sides; GoH sdkfz231.ext engine 10, top and bottom 5.5; the old rear 15 sat on the side plates; front slot kept 10 for the rear plates [I]. Was: thickness 10, rear 15
+	{volume "engine"
+		{thickness 10
+			{top	5.5}	; belly
+		}
+	}
+	{Volume "gun"	; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
+		{thickness 10}
+	}
+	; 2026-12-11 owner: "6 add them": coaxial MG 34: new MG barrel volume, box fitted to the barrel part of coaxial_mgun.ply (whole mesh, 0.21 m) on bone coaxial_mgun (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun1" {Box 0.79 0.83 4.24} {Bone "coaxial_mgun"} {Position 0.045 0.245 2.13} {thickness 6}}
+	{component "Gun"
+		{RepairTime 20}
+	}
+	
+	("armor_medium" args 1.1)
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet20 ger zenite ap" 80}	; 2026-12-05 owner: "If there is a direct swap do it", load of sdkfz222.def [I] - was ammo bullet20 zenite 1350, no gun took it
+			{item "ammo bullet20 ger zenite apcr" 40}
+			{item "ammo bullet20 ger zenite fg" 80}
+			{item "ammo mg_mauser belt" 400}	; 2026-12-05 owner: "If there is a direct swap do it", load of sdkfz222.def [I] - was ammo mgun 700, mg34 takes mg_mauser
+			{item "ammo mg_mauser belt ap" 300}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "20mm_kwk30" filling "ammo bullet20 ger zenite" 10}	; 2026-12-05 owner: "If there is a direct swap do it", load of sdkfz222.def [I] - was filling ammo bullet20 zenite
+			{charger "gunner"}
+			("abm_zenite")
+		}
+		{place "mgun"
+			{type "mgun_coaxial"}
+			{weapon "mg34" filled}
+			{charger "gunner"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	{sensor
+		{visor "main"
+			{vision "tank_main-l"}
+		}
+	}
+	
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	("wheel" args "wheelright3")
+	("wheel" args "wheelleft3")
+	("wheel" args "wheelright4")
+	("wheel" args "wheelleft4")
+
+	{mass 11740}
+	{Chassis
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL3") boner("FXtraceR3"))
+		{Locomotion ("locomotion")
+			{MaxSpeed 56.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 56.67 km/h = 2/3 x real 85 km/h [H1]; was {MaxSpeed 85} (set 2026-12-04 from {MaxSpeed	30})
+	  		{maxSpeedAtMaxTurn 10}	
+			{StartTime	11}
+			{BrakeTime	1.5}	
+			{StopTime	3}
+			{TurnRadius	5}
+					{Gears 0.099 0.18 0.28 0.66 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 3-speed x 2-range constant mesh, 6F6R, dual drive Sd.Kfz. 231/232 8-Ra (eight_rad), 6 forward [H1]: real 8 14.5 22.5 30.6 53.1 80.5 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/armoredcar.ext:150 (via resource/entity/-vehicle/btr/sdkfz232/sdkfz232.def:97)
+				{RearGears 0.099 0.18 0.28 0.66 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of eight_rad, 6 gears [H1]: real 8 14.5 22.5 30.6 53.1 80.5 km/h as share of the top forward speed; engine takes 5; was 0.35 from resource/properties/armoredcar.ext:151 (via resource/entity/-vehicle/btr/sdkfz232/sdkfz232.def:97) ; 2026-12-12 owner: "amend all entity reverse speeds to their full realistic value": kept as the mirror of the forward gears (same box both ways, rear driver): reverse top = forward top at the game scale; the x 1.5 list with a cap written earlier today was taken back
+			{MaxSlope 26}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 26 deg [H1] (48.8 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{DriveGears 0.099 0.18 0.28 0.38 0.66 1} {DriveBrakeTime 3.21}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): no hp in loco.report: level 1 (StartTime pull); Gears = the whole eight_rad box, 6 gears, real km/h / real top 85 (Classic keeps {Gears 0.099 0.18 0.28 0.66 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.21 s = MaxSpeed 56.67 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 110}
+			{rate	30} 
+			{remain 110 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 56.67} {Fast 56.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 85 km/h); was {speed {Normal 85} {Fast 85}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
+	}
+	{Extension "sdkfz232.mdl"}
+	{tag "robz_ckv robz_pm_sdkfz232 robz_prk_8 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 8 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	{tag "sgf_8 sgr_8 sgs_16 sgtf_16 sgts_8 sgtr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm, side 16 mm, turret front 16 mm, side 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	("robz_repair_spot" part(mantlet) x(14.5) y(0.1) z(10) l(8) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+}

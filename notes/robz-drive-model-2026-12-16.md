@@ -8,6 +8,10 @@ Nothing here has run in the game [T]. Engine: AS64 branch `vehicle-drive-model` 
 merged, not pushed). Design and owner answers: E:\arsenal-tmp\oc-accel\rework.md; build report and all numbers:
 E:\arsenal-tmp\oc-accel\build-report.md.
 
+2026-12-22: the drive keys are now in the copies under as64/resource/, no longer in (mod "as64_enhanced" ...) lists in the
+root files; features.set is there too. Where this note says "inside (mod ...)", read the as64 copy. The old generators in
+E:/arsenal-tmp/oc-accel must not be rerun as they are.
+
 ## What changes in Enhanced
 
 - A vehicle drives by its engine power, its mass, its gears, the grip of the ground, the rolling resistance of the

@@ -189,5 +189,6 @@
 	; fuel type of the real vehicle: petrol (Continental R-975). Read by robz_fuelfire.inc.
 	{tag "fuel_petrol"}
 	{tag "robz_nxt_never robz_ckv robz_pm_skink robz_prk_82 robz_cksa robz_ckc_4 robz_cki_c_bullet20_eng_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 76.8 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
-	{tag "sgf_45 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-11 Skink added
+	{tag "sgf_45 sgr_40 sgs_30 sgtf_50 sgts_45 sgtr_20"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 40 mm, side 30 mm, turret front 50 mm, side 45 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	("robz_repair_spot" part(mantlet) x(5.5) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
 }

@@ -301,6 +301,40 @@
 	}
 )
 
+; robz_tear_ghost_wheel: a wheel torn off before death comes back on the wreck model as a hidden bone whose volume still holds the
+;   wreck up (floating wreck). Cuts that hidden bone and with it the volume. A wheel that is still there is visible and stays.
+;   2026-12-22 owner: "floating when losing all wheels on us jeep". Was: nothing, the hidden wheel volumes stayed.
+;   No alert: a missing bone is the normal case here. %0 wheel bone, bare word.
+(define "robz_tear_ghost_wheel"
+	{if bone "%0"
+		{if not bone "%0" visible
+			{bone cut "%0"}
+		}
+	}
+)
+
+; robz_tear_ghost_wheels: every wheel bone name of cars, trucks and armoured cars. Call after set_skeleton "_xx" and after cut_parts.
+(define "robz_tear_ghost_wheels"
+	("robz_tear_ghost_wheel" args wheell)
+	("robz_tear_ghost_wheel" args wheelr)
+	("robz_tear_ghost_wheel" args wheell1)
+	("robz_tear_ghost_wheel" args wheell2)
+	("robz_tear_ghost_wheel" args wheell3)
+	("robz_tear_ghost_wheel" args wheell4)
+	("robz_tear_ghost_wheel" args wheelr1)
+	("robz_tear_ghost_wheel" args wheelr2)
+	("robz_tear_ghost_wheel" args wheelr3)
+	("robz_tear_ghost_wheel" args wheelr4)
+	("robz_tear_ghost_wheel" args wheelleft1)
+	("robz_tear_ghost_wheel" args wheelleft2)
+	("robz_tear_ghost_wheel" args wheelleft3)
+	("robz_tear_ghost_wheel" args wheelleft4)
+	("robz_tear_ghost_wheel" args wheelright1)
+	("robz_tear_ghost_wheel" args wheelright2)
+	("robz_tear_ghost_wheel" args wheelright3)
+	("robz_tear_ghost_wheel" args wheelright4)
+)
+
 ; robz_tear_gun_part: one wreck part of a gun at 0.5 (the old cannon.inc cut_part_call rows, now 0.5, was 1.0).
 ;   %0 part bone, quoted by the caller.
 (define "robz_tear_gun_part"
@@ -339,7 +373,7 @@
 ;   back). %0 bone name.
 (define "robz_tear_recut"
 	{if tagged "robz_torn_%0"
-		{if bone "%0" visible
+		{if bone "%0"	; 2026-12-22: was visible; the swapped model hides the torn bone, so the cut never ran
 			{bone cut "%0"}
 		}
 	}

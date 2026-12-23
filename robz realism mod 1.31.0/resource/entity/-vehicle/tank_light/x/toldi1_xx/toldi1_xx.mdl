@@ -25,6 +25,17 @@
 					{parameters "ID=part6;"}
 					{VolumeView "part6.ply"}
 				}
+				; 2026-12-22 wreck look 4: mantlet added as in toldi1_rocket_xx.mdl, the bent gun hung in front of the turret
+				{bone "mantlet"
+					{parameters "ID=mantlet;"}
+					{Matrix34
+						1	0	0
+						0	0	-1
+						0	1	0
+						15.8548	1.59208	4.17646
+					}
+					{VolumeView "mantlet.ply"}
+				}
 			}
 			{bone "part1"
 				{parameters "ID=part1;"}

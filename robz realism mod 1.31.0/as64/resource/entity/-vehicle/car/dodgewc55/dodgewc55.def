@@ -1,0 +1,182 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/car/dodgewc55/dodgewc55.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/car.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2476) sy(0.431) ox(2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.29 x 2.15 m [I] from the model, box 5.43 x 3.12 m, class l3w2, centre 0.10 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
+	{mass 3200}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 3200 kg = 3.2 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 2300}
+	{extension "crew.ext"}
+	{props "vehicle" "car" "wheeled" "turn_over" "turret" "with_gun" "vision_vehicle_low" "muzzle_minimum"}
+	{PatherId "vehicle.small"}
+	("armor_light" args 1.0)
+	{armor ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") soft parts per def from Gates of Hell; merges with the car.ext settings of the same name, car.ext untouched
+		{setting "body" {thickness 2}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 2 [G] m6_gmc.def car.ext car_thickness default body 2, was 4 (car.ext area body*)
+		{setting "engine" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") bonnet and engine 1.5 [G] m6_gmc.def car.ext car_thickness default engine 1.5, was 6 (car.ext area engine*)
+		{setting "wheel" {thickness 0.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) pneumatic tyre 0.5 [G] m6_gmc.def wheel macro (vehicle.ext 0.5), was 2 (car.ext area wheel*)
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	; 2026-11-30 owner: "56.1 sure"
+	; damage audit: the model names its wheel volumes wheell1 / wheelr1 / wheell2 / wheelr2 (base game fault)
+	{volume "wheell1" {thickness 0.5} {tags "wheel"} {component "wheelleft1"} {able {NoWoundDecal}}}
+	{volume "wheelr1" {thickness 0.5} {tags "wheel"} {component "wheelright1"} {able {NoWoundDecal}}}
+	{volume "wheell2" {thickness 0.5} {tags "wheel"} {component "wheelleft2"} {able {NoWoundDecal}}}
+	{volume "wheelr2" {thickness 0.5} {tags "wheel"} {component "wheelright2"} {able {NoWoundDecal}}}
+
+	{armor
+		{setting "turret"
+			{thickness 6.35} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") gun shield 1/4 inch [G] m6_gmc.def shield 6.4, was 5
+			{threshold
+				{blast
+					{value 8}
+				}
+				{pierce
+					{value 7}
+				}
+			}
+			{durability
+				{blast
+					{value 17}
+				}
+				{pierce
+					{value 22}
+				}
+			}
+			{volumes "turret"}
+		}
+		{setting "gun"
+			{durability
+				{blast
+					{koef 2}
+				}
+			}
+			{threshold
+				{blast
+					{value 15}
+				}
+				{pierce
+					{value 16}
+				}
+			}
+			{volumes "gun"}
+		}
+	}
+	{sensor
+		{visor "gunner1" {bone "mgun"}}
+	}
+	{placer
+		{place "gunner1" {useVision} {visor "gunner1"}}
+	}
+	{sensor
+		{visor "view-around"
+			{vision "moto_around"}
+			{bone "basis"}
+		}
+		{visor "main"
+			{vision "tank_main-l"}
+			{bone "turret"}
+		}
+		{visor "driver"
+			{vision "vehicle_main"}
+			{bone "visor2"}
+		}
+		{visor "mgun2"
+			{vision "mp_soldier"}
+			{bone "mgun2"}
+		}
+	}
+	("us_3x_sight")
+	{extender "inventory"
+		{box
+			{item "bullet37 us ap" 25}
+			{item "bullet37 us fg" 60}	; 2026-12-04 owner: "batch you can split the shrapnel and canister files into their own mod": was 52; 8 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 8), total kept | before: was 60; 8 moved to canister, total kept (canister build 2026-11-29)
+			{item  "ammo vickersk_mag" 1440}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "37mm_m6" filled}
+			{gunner "gunner"}
+			{charger "gunner1"}
+			;("abm_low")
+			("abm_low_v4")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix B4: car gun on the tank ladder rung low_v4 (owner 44.2); was ("abm_low")
+		}
+		{place "mgun2"
+			{type "mgun_main"}
+			{weapon "vickers_k" filled}
+			{LinkBone "mgun2"}
+			{gunner "commander"}
+			{charger "commander"}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	{Chassis
+		{Locomotion ("locomotion")
+			{TurnRadius	5}
+			{MaxSpeed 59.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 59.33 km/h = 2/3 x real 89 km/h [H]; was {MaxSpeed 89} (set 2026-12-04 from {Maxspeed 36})
+			{StartTime 27.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 29.4 hp/t (94 hp [H], 3.2 t [H]): pull in top gear = 0.85 x P / (m x 0.8 x V real 89 km/h, middle of the top gear) = 0.95 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 18}
+			{maxSpeedAtMaxTurn 8}
+						{Gears 0.156 0.324 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of New Process 4F1R, single-speed transfer WC-51..55 (dodge_wc_4sp), 4 forward [H1]: real 13.6 28.2 51.5 87 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/dodgewc55/dodgewc55.def:116)
+					{RearGears 0.192}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), dodge_wc_4sp, 1 gear [H1]: real 11.4 km/h (old share x real top 89 km/h) = game 11.4 km/h, share = real / MaxSpeed 59.33; was {RearGears 0.128} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of dodge_wc_4sp, 1 gear [H1]: real 11.1 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/dodgewc55/dodgewc55.def:116)
+				{StopTime 4}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04); 1.30.10 had no line here, the value was inherited from properties/car.ext ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/car/dodgewc55/dodgewc55.def:116)
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 94} {DriveBrakeTime 3.36}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 94 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 94 hp x 2/3 = 62.667, the speed scale); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.36 s = MaxSpeed 59.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/car.ext (Classic keeps it); {DriveMass 3200} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 3200}
+		}
+		{FuelBag
+			{volume 80 }
+			{rate	10 }
+			{remain 80 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 59.33} {Fast 59.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 89 km/h); was {speed {Normal 89} {Fast 89}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
+		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	; --- Godny hitbox armor (ported from GodnyMod: dodgewc55.def) ---
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(6) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(6)
+	("vol_body_part" name(body1))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(6) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(6)
+	("vol_body_part" name(body2))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(6) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(6)
+	("vol_body_part" name(body3))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(6) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(6)
+	{volume "turret"
+		{thickness 6.35} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") gun shield 1/4 inch [G] m6_gmc.def shield 6.4, was 5
+	}
+	{volume "gun"
+	; earlier: 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") 37 mm barrel [G] m6_gmc.def gun thickness(20), was 5
+		{thickness 19}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	}
+	; --- end Godny hitbox armor ---
+	{component "gun"
+		{RepairTime 20}
+	}
+	{component "turret"
+		{RepairTime 20}
+	}
+	{Extension "dodgewc55.mdl"}
+	{bone "gun_rot" {limits -1 15}}	; 2026-12-05 owner: "I think the dodge was hitting the attached machine gun" (selffire): 37 mm depression -10 -> -1: with the gun turned 5 to 35 deg toward the Vickers K side and lowered 2 deg or more, the muzzle sits inside the Vickers K item (a separate entity on mgun2, eWeaponPlace.cpp:319-334, not the bullet owner) and the shot hits it at 0 m; M6 GMC: full depression could not be had toward the front, firing was normally to the rear [H] (ww2db G415, wikipedia M6 Gun Motor Carriage); -1 from the selffire sweep [E]; was the model limits -10 15
+
+	{bone "mgun2_rot"
+		{speed 0.03}
+	}
+	{bone "mgun2_rot"
+		{limits -40 40}
+	}
+	{bone "turret"
+		{limits -40 40}
+	}
+	{bone "turret"
+		{speed 0.002}
+	}
+
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
+	{tag "robz_nxt_150 robz_nxr_82 robz_ckv robz_pm_dodgewc55 robz_prk_22 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet37_us_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 2.34 kg (count 182.4, other 0), explodes over 2 kg = count 155.9 (bucket 150), 77.95 counts per kg (bucket 82); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 23.8 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "robz_crash_as_closed"}	; 2026-12-17 (owner: "Fix all of these", data findings review): crash table by body, read before the mass (robz_crash.inc robz_crash_car): Dodge WC-55: its real weight 3200 kg (N-820) passed the 2500 kg truck line of robz_crash_car; it keeps the closed car table it had at 2300 kg, as the WC series dodge.def (2300)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(bodyback) x(-24.7) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
+	("robz_repair_spot" part(cabin) x(12.3) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the driver seat, was none
+}

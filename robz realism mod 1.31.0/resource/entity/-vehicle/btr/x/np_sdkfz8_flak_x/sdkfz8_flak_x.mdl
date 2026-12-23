@@ -352,7 +352,9 @@
 				{bone revolute "turret"
 					{parameters "ID=turret;"}
 					{animation
-						{sequence "break" {file "turret_b.anm"} {speed 0.6}}
+						; 2026-12-22 wreck check: the gun mount jumped 30 cm down when it broke.
+						;   Own copy of the animation, its keys start at the living place of turret. Was "turret_b.anm".
+						{sequence "break" {file "turret_b_fit_x.anm"} {speed 0.6}}
 					}
 					{speed 0.003}
 					{Position 0	0	11.6}

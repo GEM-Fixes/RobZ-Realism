@@ -182,6 +182,10 @@
 		{bone "support2"
 			{Position -111.547	-53.7332	0.0994248}
 		}
+		; 2026-12-22 owner: "All cannons should be towable": tow eye at the tip of the closed trails (closed rear about -121). Was: no bone link1, the gun could not be hooked
+		{bone "link1"
+			{Position -120	0	12}
+		}
 	}
 }
 {Obstacle "close"

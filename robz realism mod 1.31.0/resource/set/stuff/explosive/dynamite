@@ -16,11 +16,16 @@
 	}
 	{mass 2}
 	{damage blastwave
-		{energy 20}
-		{area 3 5}
+		{energy 12.5}	; 2026-12-22 owner: "Satchel charge can be changed, was mostly an issue about not damaging vehicles properly": full strength only against the plate or track it lies on. Was: 20
+		{area 0.3 0.6}	; 2026-12-22 owner: "Satchel charge can be changed, was mostly an issue about not damaging vehicles properly": full strength only against the plate or track it lies on. Was: 3 5
+	}
+	; 2026-12-22 owner: "Satchel charge can be changed, was mostly an issue about not damaging vehicles properly": near layer, wrecks trucks and light armour beside it. Was: none
+	{damage add blastwave
+		{energy 5.5}
+		{area 1.5 3.5}
 	}
 	{damage add blastwave
 		{energy 1}
-		{area 10 15}
+		{area 3 4.2}	; 2026-12-22 owner: "yes" to "Satchel kills soldiers out to 12 m. Shorten to the 3.5 m you once accepted?" (table of 31.6, "take these"): soldiers standing die to 3.5 m. Was: 10 15
 	}
 }

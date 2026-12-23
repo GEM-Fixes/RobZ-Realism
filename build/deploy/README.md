@@ -40,6 +40,10 @@ which files changed). A whole run takes about 20 to 45 minutes; the staging pack
 | checks   | source has mod.info; target found; paths do not overlap; no half-done run in the target;       |
 |          | game not running (harmless test: preview opens each pak for writing and closes it, --write     |
 |          | renames each pak and back; nothing is ever stopped); enough disk space                         |
+| as64twin | runs build/as64twin/as64twin.js --check --full on the source. Alert AS64TWIN (exit 1, target   |
+|          | untouched): a root file was changed without its as64/ copy, or an AS64+ key is in a root file. |
+|          | Repair, from E:\RobZ Realism: node build/as64twin/as64twin.js --sync --write; move a key left  |
+|          | in a root file to the as64 copy by hand. (Added 2026-12-22; not yet seen in a real run.)       |
 | strip    | deploy-stripped.js only: stripped COPY in the staging folder (see "Stripping" below)           |
 | pack     | `packer.js <mod> --package --out <staging>\pkg` (C:\dev\as64\src\tools\packer, as a child)     |
 | clean    | the tool backup folders the packer copies along (.arsenal-undo, .mapviz-backup) are removed    |
@@ -53,6 +57,8 @@ which files changed). A whole run takes about 20 to 45 minutes; the staging pack
 |          | 2. old files renamed <name>.deploy-old, new files renamed into place (fast renames)            |
 |          | 3. old files moved to backup\<date>\ (outside the game), empty folders removed                 |
 |          | A failure in 1 or 2 puts everything back as it was (exit 6).                                   |
+
+pakpatch.js patches only paks: after it, copy the changed as64/ file into the game's mod folder by hand.
 
 Left out by design (the packer, plus this script): .arsenal-undo and .mapviz-backup (tool backups), .svn and
 other version-control folders, .bak and other editor junk files, author notes / logs named as in the packer's
@@ -75,7 +81,7 @@ localization\ go in as loose files (as in the copy in the game today).
 | --trailing      | also cut ";" comments after data          | off (deploy-stripped.js only)                 |
 | --copy          | real copies, not hard links, for staging  | off (deploy-stripped.js only)                 |
 
-Exit codes: 0 done, 1 pack or verify failed (target untouched), 2 bad arguments, 3 target locked (game
+Exit codes: 0 done, 1 AS64TWIN, pack or verify failed (target untouched), 2 bad arguments, 3 target locked (game
 running?), 4 target not ready (not found, half-done run, unsafe paths), 5 not enough disk space, 6 swap failed and
 the old copy was put back, 7 swap failed and could not be put back (the message says what to do), 8 deployed but
 some old files could not be moved to the backup (still in the target as *.deploy-old). The last line of every run

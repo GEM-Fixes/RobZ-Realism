@@ -4,6 +4,7 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -11 0 4.8}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": just ahead of the rear engine (box and part in armoredcar.ext). Was: none
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.277) sy(0.3937) ox(-1.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.85 x 2.49 m [I] from the model, box 4.96 x 3.49 m, class l3w3, centre -0.06 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	{props "vehicle" "armored_car" "tank" "turret" "turret_rotator" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_small" "switch_mgun_coax"}
 	{targetClass "armoredcar" "ap bullet"}
@@ -166,7 +167,7 @@
 			{Gears 0.131 0.229 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Wilson 5-speed preselector + fluid flywheel, fwd/rev transfer 5F5R (daimler_preselector), 5 forward [E]: real 10.5 18.3 35.5 63.9 80 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
 			{RearGears 0.131 0.229 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of daimler_preselector, 5 gears [E]: real 10.5 18.3 35.5 63.9 80 km/h as share of the top forward speed; was {RearGears 0.25} ; 2026-12-12 owner: "amend all entity reverse speeds to their full realistic value": kept as the mirror of the forward gears (same box both ways, rear driver): reverse top = forward top at the game scale; the x 1.5 list with a cap written earlier today was taken back
 			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 95} {DriveMass 7600} {DriveBrakeTime 3.02})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 95 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 95 hp x 2/3 = 63.333, the speed scale); DriveMass 7600 kg = 7.6 t (loco.report; the entity {mass} 8130 stays for the physics); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.02 s = MaxSpeed 53.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 95} {DriveMass 7600} {DriveBrakeTime 3.02})
 		}
 		{FuelBag
 			{volume 45 }
@@ -189,7 +190,7 @@
 	{bone "coaxial_mgun"
 		{limits 6}
 	}
-	{tag "sgf_13 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_13 sgr_13 sgs_13 sgtf_16 sgts_13 sgtr_10"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 13 mm, side 13 mm, turret front 16 mm, side 13 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 40 mm)
 	{tag "robz_nxt_never robz_ckv robz_pm_mk2daimler_lj robz_prk_18 robz_cksa"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 18.72 kg, events none + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.

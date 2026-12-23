@@ -1,0 +1,120 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_heavy/churchill_mk_vii/churchill_mk_v_cs.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "churchill_mk_vii.inc" maxspeed(16.6) starttime(11.1) stoptime(3) dpower(350) dmass(39600) drolling(0.05) dgears(0.141 0.321 0.578 1) dbrake(1.34))	; as64-keys 1 args: 2026-12-22 dpower, dmass, drolling, dgears, dbrake are not in the root file | 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 9.4 (speed23 hand edit, 2026-12-04); 1.30.10 value from churchill_mk_vii.inc (no stoptime argument then) ; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 16.6 km/h = 2/3 x real 24.9 km/h [H] passed to churchill_mk_vii.inc; was maxspeed(24.9) (set 2026-12-04, real figure) | 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): StartTime 11.1 s: power to weight 8.8 hp/t (350 hp [H], 39.6 t [H1]): pull in top gear = 0.75 x P / (m x 0.79 x V real 24.9 km/h, middle of the top gear) = 0.91 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling). StopTime 9.4 s: rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it ; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 350 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 350 hp x 2/3 = 233.333, the speed scale); DriveMass 39600 kg = 39.6 t (loco.report; the entity {mass} 40500 stays for the physics); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 9.4 s as rolling drag ((MaxSpeed 16.6 / 3.6) / 9.4 / g); was: no drive parameters | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): dbrake 1.34 s = MaxSpeed 16.6 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure); was: BrakeTime 2 (outside this list; Classic keeps it)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet has a plate behind it (the mantlet sits on the turret front plate), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag of
+	;   armor_mantlet, "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box"; "Just piercing the mantlet should only damage the gun"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): plate_mantlet is the turret hit box behind mantlet (box in the model, bone basis/body/turret): tag turret, so a shell that goes through the mantlet and on into the turret runs the turret rows; 0.1 mm on every side (the mantlet figure is the armour there); tag mantlet_plate keeps it out of the shatter roll (tank.inc); no armour area covers the name plate_*; was: no volume
+	; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing); the turret .vol is now cut behind the mantlet down to this plate (churchill_mk_v_cs__turret.vol); full-sphere ray check: 0 of 396900 rays reach it without passing the mantlet or the turret first. Was: the same line without {able {blast 0}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": review 2026-12-11: at gun elevation the mantlet swung off part of the old cut and bared the plate, so the cut is now only the part the mantlet covers at every elevation (window trimmed 2.25 units = 112.5 mm top and bottom, plate box 0.6 x 11.2097 x 8.0855, turret bone); ray check (review.js, 10313 directions x 160 targets per pose) at 0, -10, 15 and -3.75, 2.5, 8.75: 0 rays reach the plate first, 0 pit-gap rays worse than the old turret. The earlier ray check note above was for elevation 0 only
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-11 owner: "mantlets should just have a 0.1mm plate behind it to simulate the turret armor since the mantlet was the actual turret armor"; owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet area 82.7: the real armour is the 88.9 (3.5 in) turret front with a gun slot (IL-2 museum Churchill IV, Wikipedia Churchill tank), cast: nominal 89 mm x 0.9290 = 82.7, the cast figure the turret front of this def already carries; a same-name setting merges over the shared churchill_mk_vii.inc armor_mantlet (RULES 9, eGameEntityArmor.cpp:316-330), so the shared file stays as it is. Was: 110 (churchill_mk_vii.inc:27)
+	{armor {setting "mantlet" {thickness 82.7}}}
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 50.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 50.8 (Gates of Hell churchill_mk5.ext); base
+			{front	89}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 89 (Gates of Hell churchill_mk5.ext); was read 152 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 51 (area body)
+			{left	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 50.8 (Gates of Hell churchill_mk5.ext); was read 95 (area body)
+			{right	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 50.8 (Gates of Hell churchill_mk5.ext); was read 95 (area body)
+			{top	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 19.05 (Gates of Hell churchill_mk5.ext 19); was read 20 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Gates of Hell churchill_mk5.ext); base
+			{front	38}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 38 (Gates of Hell churchill_mk5.ext); was read 152 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 51 (area body)
+			{left	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Gates of Hell churchill_mk5.ext); was read 95 (area body)
+			{right	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Gates of Hell churchill_mk5.ext); was read 95 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+		}
+	}
+	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side 38.1 behind the pannier wall (Gates of Hell churchill_mk5.ext); 63.5 pannier wall is now its own volume body4 / body5 (owner 2026-11-30: "75.1 yes"); base
+			{front	76.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 76.2 (Gates of Hell churchill_mk5.ext); was read 152 (area body)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk5.ext); was read 51 (area body)
+			{left	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side 38.1 behind the pannier wall (Gates of Hell churchill_mk5.ext); 63.5 pannier wall is now its own volume body4 / body5 (owner 2026-11-30: "75.1 yes"); was read 95 (area body)
+			{right	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side 38.1 behind the pannier wall (Gates of Hell churchill_mk5.ext); 63.5 pannier wall is now its own volume body4 / body5 (owner 2026-11-30: "75.1 yes"); was read 95 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+			{bottom	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 19.05 (Gates of Hell churchill_mk5.ext); was read 20 (area body)
+		}
+	}
+	; 2026-11-30 (owner 2026-11-30: "75.1 yes", pannier wall as a thin box; "Spaced plates are their own thing"): new volume body4, the 63.5 mm pannier outer wall, left side, as its own layer
+	;   outside the 38.1 lower hull side (form c; box in the .mdl); the 38.1 plate behind stays its own plate (each layer its own volume, never the sum); pannier wall 63.5 = Gates of Hell churchill_mk5.ext:67-68, :77-78 (body3 / body4 hull side 63.5);
+	;   tag and component body; the body area is 0, so these own slots are read; outer face and edges 63.5, back face 0.1; was: no volume (the wall sat inside the track volume, the side read 38.1)
+	{volume "body4" {tags "body"} {component "body"} {thickness 63.5 {rear 0.1}}}
+	; 2026-11-30 (owner 2026-11-30: "75.1 yes", pannier wall as a thin box; "Spaced plates are their own thing"): new volume body5, the 63.5 mm pannier outer wall, right side, as its own layer
+	;   outside the 38.1 lower hull side (form c; box in the .mdl); the 38.1 plate behind stays its own plate (each layer its own volume, never the sum); pannier wall 63.5 = Gates of Hell churchill_mk5.ext:67-68, :77-78 (body3 / body4 hull side 63.5);
+	;   tag and component body; the body area is 0, so these own slots are read; outer face and edges 63.5, back face 0.1; was: no volume (the wall sat inside the track volume, the side read 38.1)
+	{volume "body5" {tags "body"} {component "body"} {thickness 63.5 {rear 0.1}}}
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 69.2	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk5.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; base
+			{front	82.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, cast (Gates of Hell churchill_mk5.ext); cast: nominal 89 mm x 0.9290 = 82.7; was read 152 (area turret)
+			{rear	69.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk5.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; was read 95 (area turret)
+			{left	69.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk5.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; was read 95 (area turret)
+			{right	69.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk5.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; was read 95 (area turret)
+			{top	29.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof, cast (Gates of Hell churchill_mk5.ext); cast: nominal 35 mm x 0.8426 = 29.5; was read 20 (area turret)
+			{bottom	26.6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor ring, cast (Gates of Hell churchill_mk5.ext); cast: nominal 31.75 mm x 0.8374 = 26.6; was read 20 (area turret)
+		}
+	}
+	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 50.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 50.8 (Gates of Hell churchill_mk5.ext); base
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bulkhead 20 (Gates of Hell churchill_mk5.ext); was read 10 (area engine)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk5.ext); was read 51 (area engine)
+			{left	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 50.8 (Gates of Hell churchill_mk5.ext); was read 95 (area engine)
+			{right	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 50.8 (Gates of Hell churchill_mk5.ext); was read 95 (area engine)
+			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 15.88 (Gates of Hell churchill_mk5.ext 16); was read 20 (area engine)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area engine)
+		}
+	}
+	{extender "inventory"
+		{box
+			{item "ammo bullet95 eng fg" 21}	; was 41; half goes to smoke (rounds audit N4, GoH churchill_mk5 23 he : 23 sm) 2026-11-29
+			{item "ammo bullet95 eng sm" 20}	; 95 mm smoke added (CS tanks fired mostly smoke) 2026-11-29
+			{item "ammo bullet95 eng heat" 6}
+			{item "ammo mg_mauser belt red" 3475}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D8 Ammunition Bulletin 7 1940, [G] GoH, 0 % AP, safix AP line removed, was 3475
+			{item "besa" filled {user "mgun"}}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "95mm_oqf" filling "ammo bullet95 eng fg" 1}
+			; 2026-11-30 owner: "44.1 block of class" gun abm_high to abm_direct_how
+			("abm_direct_how")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "besa" filling "mg_mauser belt red" 225}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+		}
+		{place "mgun"
+			{type "mgun_coaxial"}
+			{weapon "besa_optic" filling "mg_mauser belt red" 225}
+			{foresight "foresight3"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{Extension "churchill_mk_v_cs.mdl"}
+	{bone "turret"
+		{speed 0.0025}
+	}
+	{bone "gun_rot"
+		{speed 0.0008}
+	}
+	{tag "sgf_80 sgr_50 sgs_50 sgtf_80 sgts_70 sgtr_70"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 50 mm, side 50 mm, turret front 80 mm, side 70 mm, rear 70 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_82 robz_nxr_8 robz_ckv robz_pm_churchill_mk_v_cs robz_prk_220 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet95_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 47.7 kg (count 391.98, other 19), explodes over 7.15 kg = count 77.8 (bucket 82), 8.22 counts per kg (bucket 8); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 225.6 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+}
+

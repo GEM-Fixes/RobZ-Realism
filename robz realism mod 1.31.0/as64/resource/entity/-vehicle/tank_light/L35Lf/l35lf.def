@@ -1,0 +1,194 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_light/L35Lf/l35lf.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l2w1.ebm") sx(0.1825) sy(0.3357) ox(-8.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.18 x 1.39 m [I] from the model, box 4.23 x 2.30 m, class l2w1, centre -0.43 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+
+	{patherId "tank.light"}
+	{collider "tank.light"}
+	{targetClass "light_tank"}
+	{props "light" "turret_rotator" "vision_vehicle_minimum" "flamer_tank"}
+
+
+
+	("vol_body_part_component_first" name(body1))
+	("vol_body_part_component_first" name(body2))
+	("vol_body_part_component_first" name(body3))
+	{volume "engine"
+		{tags "engine"}
+		{component "engine"}
+	}
+	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): body area 0 so the own plates are read (eGameEntityArmor.cpp:135); was armor(14 10 10 6)
+	; 2026-12-11 owner: "1 move": L3 Lf: flamethrower projector and one 8 mm machine gun, no gun with a breech (W0548 listed gun_breech 0 under A3; the skip form replaces it), so no breech box to hit: skip form robz_breech_none (BREECH.md step 6) [I]. Was: 0.5 m gun_breech box at the model origin (hit and blast)
+	("robz_breech_none")
+	; 2026-12-11 owner: "6 add them": new machine gun (bone shooter01, breda_38) barrel volume mgun1 (model), 6 = MG barrel figure (A6 "MG barrel 6 mm", Maxim 6 BAL:4524); no MG component exists in this def, so no component line (as t60, mk2daimler wave 1) [I]. Was: none
+	{volume "mgun1" {thickness 6}}
+	; 2026-12-11 owner: "1 move": BREECH.md step 7 place form: the new_components boxes internal_components, turret_drive, vertical_drive (and transmission) sat at the model origin, 1 m up (z 0.75-1.25 m), above the L3 superstructure front roof 0.98 m (W0545 / W0549); moved inside the hull: the three to x -0.5 m, z 0.6 m (crew compartment, under body2), transmission to x 0, z 0.55 m (front drive), centres in model units on their own bones (frame = model frame) [I]. Was: Position 0 0 20
+	{volume "internal_components" {Position -10 0 12}}
+	{volume "turret_drive" {Position -10 0 12}}
+	{volume "vertical_drive" {Position -10 0 12}}
+	{volume "transmission" {Position 0 0 11}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 25/25/25/25/25/25 (reading unchanged)
+	{volume "gun_rot1" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot1 7 cradle/mount (119.2: cradles at 7), was 25/25/25/25/25/25
+	("armor_engine"  t(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): engine area 0, own plates below; was t(5 10 10 6)
+	{volume "mantlet"	{thickness 14}}	; 2026-12-03 (owner: "get all the entities done"): mantlet = flame gun mount in the superstructure front (bone gun_rot), 14 = [W] War Thunder wiki L3/33 CC superstructure front, the plate it sits in (L3 Lf has no page; same source as the hull figures above); was 0, no figure
+	{volume "mantlet1"	{thickness 14}}	; 2026-12-03 (owner: "get all the entities done"): mantlet1 = flame gun mount in the superstructure front (bone gun_rot), 14 = [W] War Thunder wiki L3/33 CC superstructure front, the plate it sits in (L3 Lf has no page; same source as the hull figures above); was 0, no figure
+	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family), L3 Lf has no page: fronts 14 confirmed, rear plates 10 -> 8; sides kept 10 ([W] 14 is 40 percent above, listed); roofs and belly 6 no [W] figure; MG mantlets read 0, no [W] figure
+	{volume "body4"
+		{component "body"}
+		{tags "body"}
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split): base; superstructure front 14 [class front]; was base 14 (hidden by the area)
+			{front	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): superstructure front 14 [class front]; was read 14
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (faces body5); was own 14 hidden, read 10
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): side 10 [class side]; was own 14 hidden, read 10
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): side 10 [class side]; was own 14 hidden, read 10
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): roof 6 [class top]; was own 6, read 6
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (inside body2); was own 6 hidden, read 6
+		}
+	}
+	("vol_body_plate_component_first" name(body5) mm(14))
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): lower hull; own plates (class body area 0)
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] lower nose 14 (class front); was read 14
+			{rear	8}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): rear plate 8 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family), L3 Lf has no page; was read 10; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear plate 10 (class rear); was read 10
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 6
+			{bottom	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] belly 6 (class top); was read 6
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split): hull top band; own plates
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] front deck 14 (class front); the face lies 8 degrees from flat, kept as read; was read 14
+			{rear	8}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): rear plate 8 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family), L3 Lf has no page; was read 10; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear plate 10 (class rear); was read 10
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] roof 6 (class top); was read 6
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 6
+		}
+	}
+	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split): glacis plate; own plates
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] glacis 14 (class front); was read 14
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (faces body4 front); was read 10
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): small forward face of the glacis edge (slot top faces forward), kept as read; was read 6
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 6
+		}
+	}
+	{volume "body5"	; 2026-11-30 (owner: "yes begin doing it", armour split): rear bit; own plates; the macro own 14 would read 14 on every face with the area 0, set to what was read
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (faces body4 rear); was read 14
+			{rear	8}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): rear plate 8 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family), L3 Lf has no page; was read 10; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear plate 10 (class rear); was read 10
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] roof 6 (class top); was read 6
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 6
+		}
+	}
+	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split): engine (same engine.vol as l335, rotated slots); own plates (armor_engine area 0)
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] engine deck and floor 6 (class body top); slot front holds both; was read 5
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class engine side); was read 10
+			{left	8}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): engine rear plate 8 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family), L3 Lf has no page; was read 10; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear plate 10 (class engine rear); was read 10
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): firewall inside the hull, engine convention kept (armor_engine side 10); was read 10
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): no face; was read 6
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class engine side); was 6 from the top figure; was read 6
+		}
+	}
+	("crew_2_human_inside_left")
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_LowTank_left"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_LowTank_left"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo bredam38_belt" 2120}	; 2026-12-04 owner: "use actual sources for where AP was given out" [E] estimate, 5 %: 120 AP below, was 2240
+			{item "ammo bredam38_belt ap" 120}
+			{item "tank_balloon" filled}
+		}
+	}
+	{Weaponry
+		{place "flamer1"
+			{type "mgun_hull"}
+			{weapon "l335f_flame" filled}
+			{LinkBone "mgun"}
+			{LinkAnimation "off"}
+			{foresight "foresight4"}
+			{gunner "gunner"}
+			{charger "commander"}
+			("abm_mgun")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "breda_38" filled}
+			{foresight "foresight4"}
+			{gunner "gunner"}
+			{charger "gunner"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{mass 3200}
+	{Chassis
+		("tank_trace" fx("tracks_sm2") step(0.15) len(0.6))
+		{Locomotion ("locomotion")
+			{MaxSpeed 28}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28 km/h = 2/3 x real 42 km/h [H]; was {MaxSpeed 42} (set 2026-12-04 from {maxspeed   40})
+			(mod "mp"
+				{MaxSpeed 28}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28 km/h = 2/3 x real 42 km/h [H]; was {maxspeed 42} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 42 km/h [H]; was {maxspeed   31}
+			)
+			{maxSpeedAtMaxTurn 18}
+			{StartTime 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 13.4 hp/t (43 hp [H], 3.2 t [H]): pull in top gear = 0.75 x P / (m x 0.8 x V real 42 km/h, middle of the top gear) = 0.81 m/s2, less rolling 0.049 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 24}
+			{TurnTime 14}
+			{TurnStart  1.1}
+			{TurnRadius 7}
+			{TurnStop   0.7}
+			{BrakeTime  1}
+			{StopTime   2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 16.2 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.049 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.48 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.075 0.15 0.331 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of L3 4F1R + reduction 8F2R (l3_4x2), 5 forward [E]: real 3.2 6.3 13.9 25.2 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.2 0.4 1}
+			{RearGears 0.225}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), l3_4x2, 1 gear [E]: real 6.3 km/h (old share x real top 42 km/h) = game 6.3 km/h, share = real / MaxSpeed 28; was {RearGears 0.15} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of l3_4x2, 1 gear [E]: real 6.3 km/h as share of the top forward speed; was {RearGears  0.34}
+			{MaxSlope 40}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 40 deg [H1] (83.9 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 43} {RollingResistance 0.049} {DriveBrakeTime 2.27}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 43 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 43 hp x 2/3 = 28.667, the speed scale); RollingResistance 0.049 x g = the 2026-12-04 physical StopTime 16.2 s as rolling drag ((MaxSpeed 28 / 3.6) / 16.2 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.27 s = MaxSpeed 28 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 3200} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 3200}
+		}
+		{FuelBag
+			{volume 70 }
+			{rate	20 }
+			{remain 68 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 28} {Fast 28}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 42 km/h); was {speed {Normal 42} {Fast 42}} (set 2026-12-04 from {speed {Normal 10}})
+	}
+
+	{Extension "l35lf.mdl"}
+
+	{bone "gun_rot"
+		{speed 0.015}
+		{limits -10 15}
+	}
+	{bone "gun_rot1"
+		{speed 0.015}
+		{limits -12 12}
+	}
+	{tag "sgf_13 sgr_8 sgs_10 sgtf_13"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 8 mm, side 10 mm, turret front 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_never robz_ckv robz_pm_l35lf robz_prk_0 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot1 joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun_rot1" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "mantlet should be its own component"): volume mantlet1 joins the new part mantlet like the main mantlet volume.
+	;   Was: no {component} line, its first tag mantlet1 named no part, so hits on it fed no part
+	{volume "mantlet1" {component "mantlet"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(-2) y(-8.2) z(10) l(60) w(8) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+}

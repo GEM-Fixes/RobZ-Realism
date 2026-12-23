@@ -24,7 +24,7 @@
 ;   gun_breech      0.3                                         0.3
 ;   (2026-12-11 owner: "breach box should be a gun component": gun_breech is part gun now, the gun row applies; row kept for the record)
 ;   cabin, bodyback -                                           0.5 (cars)
-;   wheel           blast flat band 0.5 tear                    0.5 tear (the wheel flies off, part destroyed)
+;   wheel           blast flat band 0.5 tear                    0.5 tear (the wheel flies off); rifle-calibre rounds: none (2026-12-22)
 ;   body            not here: a black hull is the knock-out (mp_destroy, explosion, burn-out), by design
 ;
 ; ---- alerts --------------------------------------------------------------------------------------------------------
@@ -39,8 +39,12 @@
 ; robz_rb: named part. %p part tag, %k chance, %r text key after component/ (gun_destroyed, engine_destroyed, empty).
 ;   Called in the else-broken branch of a hit row. Nothing while any part with the tag still works (a unit with two
 ;   parts of one tag never loses its working one here).
+; 2026-12-22 owner: "Destroying already damaged should be the case no?": a red part may be destroyed, but the direct hit of
+;   20 to 57 mm HE that made an engine or gearbox red does not destroy it as well (mark sg_nw_engine, sg_nw_transmission, 0.2 s, set by
+;   tank/safeties/safety_pool.inc robz_pool_newred; no other part has the mark). Same line in robz_rb_cur. Chances unchanged. Was: none.
 (define "robz_rb"
 	{if work "%p" 1
+		else tagged "sg_nw_%p"
 		else rand %k
 		{components "%p" destroy}
 		{damage_report "%p" "component/%r"}
@@ -53,7 +57,8 @@
 ; robz_rb_cur: the part of the hit (no tag). %k chance, %p tag for the report, %r text key.
 (define "robz_rb_cur"
 	{if broken
-		{if rand %k
+		{if tagged "sg_nw_%p"	; 2026-12-22: red by this same hit, see robz_rb. Was: none
+			else rand %k
 			{component destroy}
 			{damage_report "%p" "component/%r"}
 			{if not destroyed
@@ -89,9 +94,20 @@
 		}
 		else component "cabin" ("robz_rb_cur" k(0.5) p(cabin) r(empty))
 		else component "bodyback" ("robz_rb_cur" k(0.5) p(bodyback) r(empty))
+		; 2026-12-22 owner: "Vehicle wheels should not go black from rounds less than 50 cal or at rifles": a rifle, rifle-calibre MG,
+		;   pistol or SMG round (stuff bullet without hmgun or bullet15) leaves a flat wheel flat. Blasts, shells, AT rifles,
+		;   .50 cal, 13.2 and 15 mm roll as before. Was: {if broken {if rand 0.5 {call "tear_wheel"}}} for every round
 		else component "wheel"
 		{if broken
-			{if rand 0.5 {call "tear_wheel"}}
+			{if name "blast"
+				{if rand 0.5 {call "tear_wheel"}}
+				else not stuff "bullet"
+				{if rand 0.5 {call "tear_wheel"}}
+				else stuff "hmgun"
+				{if rand 0.5 {call "tear_wheel"}}
+				else stuff "bullet15"
+				{if rand 0.5 {call "tear_wheel"}}
+			}
 		}
 	}
 )

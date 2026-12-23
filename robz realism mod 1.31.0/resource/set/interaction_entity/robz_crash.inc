@@ -55,13 +55,16 @@
 ;              break the engine (chance 0.3: there is no radiator part, the engine stands in for it).
 ;   - closing 20 to 40: any touched part. Above 40: a bike, car or truck is wrecked, armoured cars lose parts.
 ;   - tanks:   never crushed. Tank against tank from 20 closing: the touched track breaks; above 40 both
-;              engines stall for 3 s. Struck by a tank two classes heavier: any touched part from 20.
+;              engines stall for 6 s. Struck by a tank two classes heavier: any touched part from 20.
 ;              A tank over a truck or a gun of class g2 or heavier above 20: the touched track breaks, 0.15.
 ;   - crews:   thrown off from 40 closing and before any wreck, death chance 0.05 in a closed cab or truck,
 ;              0.15 on a bike or in an open car (below 1500 kg). Gun crews are thrown with no death chance.
 ;   - guns:    see the gun tables. A linked (limbered) gun takes nothing below 20 closing. Guns, bikes and
 ;              cars never harm a fixed or g4 gun. A gun striker never crushes (it does not move by itself).
-;   - walls:   a construction of concrete or steel (not small debris) counts as heavier than any vehicle.
+;   - walls:   rock, house, pillbox and heavy steel (row wall) count as heavier than any vehicle. A garden wall, timber house or
+;              sheet steel (row brick) and low masonry, an iron fence or a fuel barrel (row soft) hurt cars and trucks less.
+;              Posts, wire, plank fences, small pipes, crates: nothing. 2026-12-22 owner: "Things should cause crash damage as they realistically would".
+;              Was: a construction of concrete or steel (not small debris) counts as heavier than any vehicle.
 ;   - never:   an explosion or fire from a contact. Bike against bike breaks nothing.
 ;
 ; ALERTS (ROBZ-ALERT, console)
@@ -102,24 +105,31 @@
 	}
 )
 
-; robz_crash_stall: both tanks stall for 3 s after a hard tank against tank hit. Restart as tank.inc crew
-;   shock (same checks: mover works, no engine brake, engine on, no wheel torn); not while that shock holds.
-(define "robz_crash_stall"
-	{if not tagged "robz_crash_stall"
+; robz_engine_stall: the engine stalls for a number of seconds, then the vehicle drives on by itself.
+;   args 0 seconds. A second stall while one runs does nothing (tag robz_stall), so stalls never add up.
+;   The end frees the vehicle only if its engine and running gear work and no crew stun holds it (tags stopped, stopped1).
+;   A stun that ends first does not cut the stall short: check_work_mover (vehicle.inc, car.inc) keeps the vehicle
+;   halted while the tag robz_stall is set.
+;   2026-12-22 owner: "I guess we can have an increased engine stall time and turret sticks." One rule for ramming and for hits. Was: the
+;   define robz_crash_stall only, 3 s, tag robz_crash_stall, ended early by any stun that ran out.
+(define "robz_engine_stall"
+	{if not tagged "robz_stall"
 		{if work "mover"
-			{tags add "robz_crash_stall"}
+			{tags add "robz_stall"}
 			{chassis_work 0}
-			{delay 3
-				{tags remove "robz_crash_stall"}
+			{delay %0
+				{tags remove "robz_stall"}
 				{if not tagged "stopped"
-					{if work "mover"
-						{if not tagged "engine_brake"
-							{if "engine_on"
-								{if not "wheel_teared"
-									; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A9): the engine must work too; flag engine_on is not cleared when the
-									;   engine dies, so a dead engine was restarted. Was: {chassis_work 1} without the engine test.
-									{if work "engine"
-										{chassis_work 1}
+					{if not tagged "stopped1"
+						{if work "mover"
+							{if not tagged "engine_brake"
+								{if "engine_on"
+									{if not "wheel_teared"
+										; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A9): the engine must work too; flag engine_on is not cleared when the
+										;   engine dies, so a dead engine was restarted. Was: {chassis_work 1} without the engine test.
+										{if work "engine"
+											{call "update_moveable"}	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": all drive parts and wheels are tested. Was: {chassis_work 1}
+										}
 									}
 								}
 							}
@@ -130,6 +140,10 @@
 		}
 	}
 )
+
+; robz_crash_stall: both tanks stall for 6 s after a hard tank against tank hit.
+;   2026-12-22 owner: "I guess we can have an increased engine stall time and turret sticks." Was: 3 s.
+(define "robz_crash_stall" ("robz_engine_stall" args 6))
 
 ; robz_crash_push: a tank shoves an armoured car aside, once a second while touching. impulse uses the synced
 ;   shared random, safe in multiplayer; the push follows the contact direction [I]. Precedent: tank.inc
@@ -196,7 +210,7 @@
 ;                   eIA_If.cpp:922-940, limits INT-07)
 ;        7 crew   - closing above this km/h: the crew is thrown off
 ;        8 die    - chance for each thrown man to die, 0 to 1
-;        9 stall  - closing above this km/h: the engine stalls for 3 s (robz_crash_stall)
+;        9 stall  - closing above this km/h: the engine stalls for 6 s (robz_crash_stall)
 ;       10 push   - striker above this km/h toward this vehicle: pushed aside (robz_crash_push)
 ;   999 = never. e.g. ("robz_crash_hit" args 5 40 999 20 999 1 999 40 0.15 999 999)
 (define "robz_crash_hit"
@@ -260,7 +274,7 @@
 )
 
 ; robz_crash_chain: picks the vehicle row by the striker class, first match wins.
-;   rows: rail armored heavy medium light g0 g1 g2 g3 g4 fixed truck car moto other wall, eleven figures each
+;   rows: rail armored heavy medium light g0 g1 g2 g3 g4 fixed truck car moto other wall brick soft, eleven figures each
 ;   as robz_crash_hit. Tank rows come before the gun rows: the tracked guns 203b4, 280br5 and karlthor carry
 ;   tank props and strike as tanks. An ammunition box striker does nothing.
 (define "robz_crash_chain"
@@ -317,14 +331,67 @@
 						{con "ROBZ-ALERT robz_crash_vehicle_unclassed: striker is a vehicle of no crash class, row other used, robz_crash.inc robz_crash_chain"}
 					}
 					("robz_crash_hit" args %other)
+					; 2026-12-22 owner: "Things should cause crash damage as they realistically would": obstacles by what they are.
+					;   wall = does not move (rock, house, pillbox, heavy steel); brick = breaks but is heavy (garden wall, timber house, sheet steel);
+					;   soft = low masonry, iron or pipe fence, wire gate, fuel barrel or tank. Posts, wire, light wood: nothing.
+					;   Was: every concrete or steel construction without the word small took row wall, wire fences and lamp posts too; rocks nothing.
+					else effector "post"
+					; lamp post, telegraph post: nothing
+					else effector "stone"
+					("robz_crash_hit" args %wall)
 					else effector "construction"
-					{if not effector "small"
-						{if effector "concrete"
+					{if effector "concrete"
+						{if effector "small"
+							("robz_crash_hit" args %soft)
+							else effector "slow_on_crush"
 							("robz_crash_hit" args %wall)
-							else effector "steel"
+							else effector "wall"
+							("robz_crash_hit" args %brick)
+							else effector "staged"
+							("robz_crash_hit" args %brick)
+							else effector "bridge"
+							("robz_crash_hit" args %wall)
+							else effector "fence"
+							("robz_crash_hit" args %soft)
+							else effector "shed"
+							("robz_crash_hit" args %soft)
+							else
 							("robz_crash_hit" args %wall)
 						}
+						else effector "small"
+						; small steel or wood (pipe, rail, plank fence, crate): nothing
+						else effector "steel"
+						{if effector "slow_on_crush"
+							{if effector "wall"
+								("robz_crash_hit" args %wall)
+								else effector "burning"
+								; trench wire (trench_wire_01, trench_wire_02): nothing
+								else
+								("robz_crash_hit" args %wall)
+							}
+							else effector "wall"
+							("robz_crash_hit" args %brick)
+							else effector "lock"
+							("robz_crash_hit" args %soft)
+							else effector "staged disable_area"
+							; barbed or mesh wire: nothing
+							else effector "staged"
+							("robz_crash_hit" args %soft)
+							else
+							("robz_crash_hit" args %wall)
+						}
+						else effector "shed"
+						; sign, poster, cart wheel: nothing
+						else effector "flag"
+						; clothes line, flag: nothing
+						else effector "tree"
+						; crushed tree trunk or branch: nothing
+						else effector "wood slow_on_crush"
+						("robz_crash_hit" args %brick)
 					}
+					; pillbox, trench concrete. Keep slow_on_crush here: broken pieces of houses are concrete too, without that word
+					else effector "concrete slow_on_crush"
+					("robz_crash_hit" args %wall)
 				}
 			}
 		}
@@ -335,6 +402,9 @@
 ; 2026-12-04 speed23 (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): the speed figures in these tables are game km/h = real x 2/3 (see the note at the top).
 ; VEHICLE TABLES: one per struck class. 999 = never. Columns as robz_crash_hit:
 ;   crush wreck dis all light chance front crew die stall push
+; 2026-12-22 owner: "Things should cause crash damage as they realistically would": rows brick and soft added to every table; row wall of cars and trucks:
+;   20 km/h touched wheel or engine at 0.3, 30 any touched part (a hull touch puts the car out of action).
+;   Was: 999 26.67 999 13.33 999 1 999 26.67 0.15 999 999 (open car), the same with 0.05 (closed car, truck).
 ; Gun rows: g0 nothing; g1 as the car row, g2 as the truck row, g3 as the light tank row, g4 and fixed as the
 ; wall row (2026-12-04 owner: "145.1 all 4"), with closing speeds only (a gun does not drive into anything);
 ; a tank over a truck or a g2 or heavier gun: touched track at 0.15 from 20.
@@ -359,6 +429,8 @@
 		moto(    999    999    999    999    999    1      999    26.67  0.15   999    999)
 		other(   999    999    999    26.67  999    1      999    26.67  0.15   999    999)
 		wall(    999    999    999    13.33  999    1      999    26.67  0.15   999    999)
+		brick(   999    999    999    13.33  999    1      999    26.67  0.15   999    999)
+		soft(    999    999    999    13.33  999    1      999    26.67  0.15   999    999)
 	)
 )
 
@@ -380,7 +452,9 @@
 		car(     999    26.67  999    13.33  999    1      6.67   26.67  0.15   999    999)
 		moto(    999    999    999    999    26.67  1      999    999    0      999    999)
 		other(   999    999    999    999    26.67  1      999    999    0      999    999)
-		wall(    999    26.67  999    13.33  999    1      999    26.67  0.15   999    999)
+		wall(    999    26.67  999    20     999    1      13.33  26.67  0.15   999    999)
+		brick(   999    46.67  999    33.33  999    1      16.67  40     0.15   999    999)
+		soft(    999    999    999    40     999    1      23.33  999    0      999    999)
 	)
 )
 
@@ -402,7 +476,9 @@
 		car(     999    26.67  999    13.33  999    1      6.67   26.67  0.05   999    999)
 		moto(    999    999    999    999    26.67  1      999    999    0      999    999)
 		other(   999    999    999    999    26.67  1      999    999    0      999    999)
-		wall(    999    26.67  999    13.33  999    1      999    26.67  0.05   999    999)
+		wall(    999    26.67  999    20     999    1      13.33  26.67  0.05   999    999)
+		brick(   999    46.67  999    33.33  999    1      16.67  40     0.05   999    999)
+		soft(    999    999    999    40     999    1      23.33  999    0      999    999)
 	)
 )
 
@@ -424,7 +500,9 @@
 		car(     999    999    999    999    26.67  1      999    999    0      999    999)
 		moto(    999    999    999    999    999    1      999    999    0      999    999)
 		other(   999    999    999    999    999    1      999    999    0      999    999)
-		wall(    999    26.67  999    13.33  999    1      999    26.67  0.05   999    999)
+		wall(    999    26.67  999    20     999    1      13.33  26.67  0.05   999    999)
+		brick(   999    999    999    40     999    1      30     999    0      999    999)
+		soft(    999    999    999    999    999    1      999    999    0      999    999)
 	)
 )
 
@@ -472,6 +550,8 @@
 		moto(    999    999    999    999    999    1      999    999    0      999    999)
 		other(   999    999    999    999    999    1      999    999    0      999    999)
 		wall(    999    999    999    999    26.67  1      999    999    0      999    999)
+		brick(   999    999    999    999    999    1      999    999    0      999    999)
+		soft(    999    999    999    999    999    1      999    999    0      999    999)
 	)
 )
 
@@ -494,6 +574,8 @@
 		moto(    999    999    999    999    999    1      999    999    0      999    999)
 		other(   999    999    999    999    999    1      999    999    0      999    999)
 		wall(    999    999    999    999    26.67  1      999    999    0      999    999)
+		brick(   999    999    999    999    999    1      999    999    0      999    999)
+		soft(    999    999    999    999    999    1      999    999    0      999    999)
 	)
 )
 
@@ -516,6 +598,8 @@
 		moto(    999    999    999    999    999    1      999    999    0      999    999)
 		other(   999    999    999    999    999    1      999    999    0      999    999)
 		wall(    999    999    999    999    26.67  1      999    999    0      999    999)
+		brick(   999    999    999    999    999    1      999    999    0      999    999)
+		soft(    999    999    999    999    999    1      999    999    0      999    999)
 	)
 )
 
@@ -538,6 +622,8 @@
 		moto(    999    999    999    999    999    1      999    999    0      999    999)
 		other(   999    999    999    999    999    1      999    999    0      999    999)
 		wall(    999    999    999    999    26.67  1      999    999    0      999    999)
+		brick(   999    999    999    999    999    1      999    999    0      999    999)
+		soft(    999    999    999    999    999    1      999    999    0      999    999)
 	)
 )
 
@@ -560,6 +646,8 @@
 		moto(    999    999    999    999    999    1      999    999    0      999    999)
 		other(   999    999    999    999    999    1      999    999    0      999    999)
 		wall(    999    999    999    999    999    1      999    999    0      999    999)
+		brick(   999    999    999    999    999    1      999    999    0      999    999)
+		soft(    999    999    999    999    999    1      999    999    0      999    999)
 	)
 )
 

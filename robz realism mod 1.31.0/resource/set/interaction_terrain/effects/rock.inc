@@ -16,6 +16,45 @@
 			{spawn "ex_molot"}
 			{spawn "fire_molot_ground"}
 			{spawn "fire_shellhole"}
+			;------------------ smoke and white phosphorus
+			; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-23,
+			;   smoke and WP stand before grenade and mortar, as on the other grounds. Was: behind them, so a WP or smoke round
+			;   that also carries the tag grenade or mortar gave the burst of an HE round (2 inch smoke, WP of 50 to 82 mm mortars
+			;   and of the rifle grenade). The branch big smoke is new: the D-832 round (mortar81.d832) made nothing, the other
+			;   76 and 81 mm smoke rounds already made smoke by the branch big sm below.
+			else stuff "big smoke"
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell"}
+			else stuff "mortar smoke"
+			{spawn "smoke_shell"}
+;			else stuff "big mortar_smoke"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_smoke, the branch never ran; kept as comment, was a live branch
+;			{spawn "mortar_smoke"}
+;			{spawn "ex_bul_sm2"}
+			else stuff "medium_smoke"
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell_medium"}
+			else stuff "big_smoke"
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell_big"}
+			;------------------ Normand Pack
+			else stuff "big sm"		;for smoke shell
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell"}
+			else stuff "sm"		;for smoke shell
+			{spawn "smoke_shell"}
+			else stuff "nbk"
+			{spawn "smoke_shell"}
+			else stuff "wp grenade"
+			{spawn "ex_wp"}
+			else stuff "wp_small"
+			{spawn "ex_wp_small"}
+			else stuff "wp_medium"
+			{spawn "ex_wp_medium"}
+			else stuff "wp ammo big"
+			{spawn "ex_wp_big"}
+			else stuff "wp ammo"
+			{spawn "ex_wp"}
+			;------------------ smoke and white phosphorus
 			else stuff "dynamite"
 			{spawn "ex_bomb_big"}
 			{spawn "shellhole_medium"}
@@ -53,23 +92,6 @@
 			else stuff "mortar"
 			{spawn "ex_mort_big"}
 			{spawn "shellhole_big"}
-;			else stuff "big mortar_smoke"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_smoke, the branch never ran; kept as comment, was a live branch
-;			{spawn "mortar_smoke"}
-;			{spawn "ex_bul_sm2"}
-			else stuff "medium_smoke"
-			{spawn "ex_arm_big"}
-			{spawn "smoke_shell_medium"}
-			else stuff "big_smoke"
-			{spawn "ex_arm_big"}
-			{spawn "smoke_shell_big"}
-			;------------------ Normand Pack
-			else stuff "big sm"		;for smoke shell
-			{spawn "ex_arm_big"}
-			{spawn "smoke_shell"}
-			else stuff "sm"		;for smoke shell
-			{spawn "smoke_shell"}
-			else stuff "nbk"
-			{spawn "smoke_shell"}
 ;			else stuff "mortar_ab_light"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_ab_light, the branch never ran; kept as comment, was a live branch
 ;			{spawn "mortar_ab_light_ground"}
 			;------------------ Normand Pack
@@ -111,8 +133,6 @@
 			{spawn "ex_fg_minimum"}
 			else stuff "ap3 shell"
 			{spawn "ex_fg_minimum"}
-			else stuff "wp grenade"
-			{spawn "ex_wp"}
 			else stuff "bullet15"
 			{spawn "ex_bul_heavy"}
 			else stuff "incendiary_med"
@@ -134,14 +154,6 @@
 			else stuff "bullet600 ammo"
 			{spawn "ex_fg_mega"}
 			{spawn "crater_norm_land_big" terrain_texmod}
-			else stuff "wp_small"
-			{spawn "ex_wp_small"}
-			else stuff "wp_medium"
-			{spawn "ex_wp_medium"}
-			else stuff "wp ammo big"
-			{spawn "ex_wp_big"}
-			else stuff "wp ammo"
-			{spawn "ex_wp"}
 			else stuff "mortar"
 			{spawn "ex_bomb_big"}
 			else stuff "shell size_minimum fg"

@@ -1,0 +1,210 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/type93scout/type93scout.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position 10.2 0 -8}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2246) sy(0.4524) ox(4.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.54 x 1.88 m [I] from the model, box 5.70 x 2.83 m, class l3w2, centre 0.21 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
+	{Extension "type93scout.mdl"}
+	{volume "mgun_shield1" {thickness 6}}	; 2026-12-03 (owner 110.5: "110.5 yes"): MG shield 6 [G] ussr/cannon/maxim/maxim.def:8 (the Maxim shield figure, as the like vehicles got); was 0 (no line)
+	{volume "mgun_shield2" {thickness 6}}	; 2026-12-03 (owner 110.5: "110.5 yes"): MG shield 6 [G] ussr/cannon/maxim/maxim.def:8 (the Maxim shield figure, as the like vehicles got); was 0 (no line)
+	{props "vehicle" "armored_car" "tank" "turret" "turret_rotator" "wheeled_6" "explosion_throw_crew" "vision_vehicle_low" "switch_mgun"}
+	{PatherId "vehicle.small"}
+
+	{extender "enumerator"}
+	{extension "crew.ext"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: type93scout.def) ---
+	{volume "body1"	;основна€ часть корпуса, бо
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] hull side 8 (base :23) (MACE type_93_kokusan.ext)
+			{front	11}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] upper front 11 (:27) (MACE type_93_kokusan.ext); was read 11
+			{rear	4}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] hull rear 4 (:26, :41) (MACE type_93_kokusan.ext); was read 8
+			{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] hull sides 8 (:23); slot also holds small ledges facing up (MACE type_93_kokusan.ext); was read 8
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint with body2, Godny); was read 0.1
+			{top	4}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] roof 4 (:24, :46) (MACE type_93_kokusan.ext); was read 6
+			{bottom	4}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] belly 4 (:25) (MACE type_93_kokusan.ext); was read 5
+		}
+		; Godny note of the old line kept: плоскость на стыке body1 и body2
+	}
+	{volume "body2"	;передн€€ часть бо (мехвод)
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] driver section side 8 (:31) (MACE type_93_kokusan.ext)
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint with body3 at x 1.17); was read 8
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint with body1); was read 0.1
+			{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] driver section side 8 (:31) (MACE type_93_kokusan.ext); was read 8
+			{right	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] driver section side 8 (:31) (MACE type_93_kokusan.ext); was read 8
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): driver section roof, Godny, kept (MACE body2 roof reads its base 8, not used); was read 6
+			{bottom	4}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] belly 4 (:32) (MACE type_93_kokusan.ext); was read 5
+		}
+		; Godny note of the old line kept: плоскость на стыке body1 и body2
+	}
+	{volume "body3"	;моторное
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] engine side 8 (engine :51) (MACE type_93_kokusan.ext)
+			{front	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine front plate 8 (:52); the Godny 0.1 sat on the outer nose (MACE type_93_kokusan.ext); was read 0.1
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint with body2 at x 1.17); was read 8
+			{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine side 8 (engine :51) (MACE type_93_kokusan.ext); was read 8
+			{right	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine side 8 (engine :51) (MACE type_93_kokusan.ext); was read 8
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): engine deck, Godny, kept (MACE gives no deck figure); was read 6
+			{bottom	4}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] belly 4 (:54) (MACE type_93_kokusan.ext); was read 5
+		}
+	}
+	{volume "engine"
+		{thickness 10}
+	}
+	{volume "engine2"	;дверца мто
+		{thickness 11}
+	}
+	{volume "engine3"	;дверца мто
+		{thickness 11}
+	}
+	{volume "turret"
+		{component "turret"}
+		{tags "turret"}
+		{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] turret side and rear 8 (:65) (MACE type_93_kokusan.ext)
+			{front	11}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] turret front 11 (:67) (MACE type_93_kokusan.ext); was read 11
+			{rear	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] turret side and rear 8 (:65) (MACE type_93_kokusan.ext); was read 8
+			{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] turret side and rear 8 (:65) (MACE type_93_kokusan.ext); was read 8
+			{right	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] turret side and rear 8 (:65) (MACE type_93_kokusan.ext); was read 8
+			{top	4}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] turret roof 4 (:66) (MACE type_93_kokusan.ext); was read 6
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (turret floor on the hull roof); was read 5
+		}
+	}
+	{Volume "gun"
+		{thickness 6}	; 2026-12-03 (owner 122.1 "whatever is more ccurate", reader fix: the earlier proof skipped this def): MG barrel 6, type99_mg rmg class fixed mean 8.3 x 0.7; was 10
+	}
+	; --- end Godny hitbox armor ---
+	;("vol_body_plate_lower" name(body) mm(15))	; 2026-12-03 (owner: "get all the entities done"): dead line, type93scout.mdl (body1-3) has no volume body; kept as a comment, was live
+	;{volume "aa_shield"	; 2026-12-03 (owner: "get all the entities done"): dead line, type93scout.mdl (turret, mgun_shield1-2) has no volume aa_shield; kept as a comment, was live
+		;{tags "aa_shield"}
+		;{component "aa_shield"}
+		;{thickness 3}
+	;}
+	;{volume "hatch2"	; 2026-12-03 (owner: "get all the entities done"): dead line, type93scout.mdl (turret, mgun_shield1-2) has no volume hatch2; kept as a comment, was live
+		;{tags "hatch2"}
+		;{component "hatch2"}
+		;{thickness 3}
+	;}
+	;{volume "turret1"	; 2026-12-03 (owner: "get all the entities done"): dead line, type93scout.mdl (turret, mgun_shield1-2) has no volume turret1; kept as a comment, was live
+		;{component "turret"}
+		;{tags "turret"}
+		;{thickness 20}
+	;}
+	{sensor
+		{visor "top"
+			{vision "vehicle_top_mgun"}
+			{bone "mgun_rot"}
+		}
+	}
+
+
+	("armor_medium" args 1)
+
+
+
+
+	{component "turret"
+		{RepairTime 20}
+	}
+	{component "body"
+		{RepairTime 20}
+	}
+	{component "engine"
+		{RepairTime 60}	; 2026-12-22 owner: "yes" to "engine repair time 15 s -> 60 s": as armoredcar.ext. Was: 20
+	}
+
+	{extender "inventory"
+		{Box
+			{item "ammo type99_mag" 4800}
+			{item "dynamite"}
+		}
+	}
+	{Weaponry
+		{place "mgun"
+			{type "mgun_main"}
+			{weapon "type99_mg" filled}
+			{gunner "gunner"}
+			{charger "gunner"}
+			{foresight "foresight3"}
+			("abm_mgun")
+			{basic}
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "type99_mg" filled}
+			{gunner "commander"}
+			{charger "commander"}
+			{foresight "foresight4"}
+			("abm_mgun")
+			{basic}
+		}
+		{place "mgun2"
+			{type "mgun_left"}
+			{weapon "type99_mg" filled}
+			{gunner "commander"}
+			{charger "commander"}
+			{foresight "foresight5"}
+			("abm_mgun")
+		}
+		{place "mgun3"
+			{type "mgun_right"}
+			{weapon "type99_mg" filled}
+			{gunner "commander"}
+			{charger "commander"}
+			{foresight "foresight6"}
+			("abm_mgun")
+		}
+
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	; 2026-11-30 owner: "56.3 a"
+	; damage audit: engine2 / engine3 (engine doors, engine area) named parts that do not exist (base game fault)
+	{volume "engine2" {component "engine"}}
+	{volume "engine3" {component "engine"}}
+	("wheel" args "wheelright3")
+	("wheel" args "wheelleft3")
+	{mass 4500}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 4500 kg = 4.5 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 3500}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H1]; was {MaxSpeed 40} (set 2026-12-04 from {maxspeed   38})
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 7.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 18.9 hp/t (85 hp [H1], 4.5 t [H1]): pull in top gear = 0.85 x P / (m x 0.8 x V real 40 km/h, middle of the top gear) = 1.35 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	25}
+			{BrakeTime	1.5}
+			{StopTime	3}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 21.6 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	3}
+			{TurnRadius	5}
+			{Gears 0.157 0.323 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 4F1R truck box Isuzu TX40, Lancia 1ZM, Type 93 AC, Fiat 626 base (truck_4sp_generic), 4 forward [E]: real 9.4 19.4 35.5 60 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.192}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), truck_4sp_generic, 1 gear [E]: real 5.1 km/h (old share x real top 40 km/h) = game 5.1 km/h, share = real / MaxSpeed 26.67; was {RearGears 0.128} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of truck_4sp_generic, 1 gear [E]: real 7.7 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [E], wheeled class figure, drive not known, no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 85} {DriveGears 0.235 0.485 0.887 1.5} {DriveBrakeTime 1.51}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 85 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 85 hp x 2/3 = 56.667, the speed scale); Gears = the whole truck_4sp_generic box, 4 gears, real km/h / real top 40 (governed: last gear 60 km/h above the top) (Classic keeps {Gears 0.157 0.323 0.592 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.51 s = MaxSpeed 26.67 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 4500} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 4500}
+		}
+		{FuelBag
+			{volume 180 }
+			{rate	10 }
+			{remain 180 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}} (set 2026-12-04 from {speed {Normal 38} {Slow 38}})
+		("car_trace" fx("tracewheel04") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel04") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	{bone "turret"
+		{speed 0.01}
+	}
+	{tag "sgf_10 sgr_5 sgs_8 sgtf_10 sgts_8 sgtr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 5 mm, side 8 mm, turret front 10 mm, side 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_ckv robz_pm_type93scout robz_prk_0 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume engine2 gets the tag engine; it was in part engine without the tag "engine" the scripts test. Was: no tag engine
+	{volume "engine2" {tags "engine"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume engine3 gets the tag engine; it was in part engine without the tag "engine" the scripts test. Was: no tag engine
+	{volume "engine3" {tags "engine"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol [I] Type 93 armoured car, petrol assumed.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(-12.3) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+}

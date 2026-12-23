@@ -76,7 +76,7 @@
 		{SteerOff	40}         ; ᪮                       .    ﭨ ,  ࠤ ᮢ   ᥪ㭤
 		{SplineRadius 2}		;   ࠭ 祭   ࠤ              ᯫ     ,    ஢
 		{MaxSlope 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [E], wheeled class figure, drive not known, no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-		(mod "as64_enhanced" {DriveClass "moto"} {DriveBrakeTime 3.4})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): no hp in loco.report: level 1 (StartTime pull); DriveClass moto; was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.4 s = MaxSpeed 60 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g moto (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 (outside this list; Classic keeps it)
+		; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {DriveClass "moto"} {DriveBrakeTime 3.4})
 	}
 	{FuelBag
 		{volume 50 }	; liters

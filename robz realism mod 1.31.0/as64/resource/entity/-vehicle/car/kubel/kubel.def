@@ -1,0 +1,92 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/car/kubel/kubel.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/car.ext")
+	(include "/properties/selection/vehicle.inc"  scale(1.1))
+	{mass 730}	; 2026-12-17 (owner: "Fix all of these", data findings review): 730 kg = 0.73 t, the real weight (loco.report.tsv; the drive model's DriveMass), the same as kubel_mgun and kubel_mgun_34 (the same Kuebelwagen, 730 since brief 4); 630 was 16 % under it, so the N-820 rule (more than 15 % off) applies when measured on the entity mass; both modes; was {mass 630}
+	{props "vehicle" "car" "wheeled" "vision_vehicle_high" "-tractor"}
+	{able "emit_on_attack"}
+	{PatherId "vehicle.small"}
+	("armor_light" args 1.0)
+
+	{volume "shield"
+		{thickness 0.3}
+	}
+	; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 4.53 x 1.75 x 1.00 m
+	{volume "ram"
+		{box 90.56 20 34.99}
+		{bone "body"}
+		{position 0.398 24.271 0}
+		{density 0}
+	}
+	{component "shield"	
+		{RepairTime 20}
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	
+	{extender "shield"
+			{on}
+	}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+
+	("crew_2_human")
+ 	("crew_human" place(seat1) bone(seat01) door(emit3) animation(passenger1))
+	("crew_human" place(seat2) bone(seat02) door(emit4) animation(passenger2))
+
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_Kubel_driver"} {end "seat_driver_car"} {base "doorleft"}}
+			{reverse 	{end	"board_Kubel_driver" -1} {base "doorleft" -1}}
+		}
+		{anm "commander"
+			{forward	{begin	"board_Kubel_commander"} {end "seat_passenger"} {base "doorright"}}
+			{reverse 	{end	"board_Kubel_commander" -1} {base "doorright" -1}}
+		}
+		{anm "passenger1"
+			{forward	{begin	"board_Kubel_leftpassenger"} {end "seat_passenger"} {base "doorleft1"}}
+			{reverse 	{end	"board_Kubel_leftpassenger" -1} {base "doorleft1" -1}}
+		}
+		{anm "passenger2"
+			{forward	{begin	"board_Kubel_rightpassenger"} {end "seat_passenger"} {base "doorright1"}}
+			{reverse 	{end	"board_Kubel_rightpassenger" -1} {base "doorright1" -1}}
+		}
+	}
+
+	{extender "inventory"
+		{Box
+			{size 5 6}
+		}
+	}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 53.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 53.33 km/h = 2/3 x real 80 km/h [H]; was {MaxSpeed 80} (set 2026-12-04 from {Maxspeed 36})
+	  		{maxSpeedAtMaxTurn 15}
+							{Gears 0.223 0.386 0.64 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of VW unsynchronised 4F1R + portal hubs (vw_typ82), 4 forward [E]: real 17.8 30.9 51.2 80 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/kubel/kubel.def:59)
+						{RearGears 0.169}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), vw_typ82, 1 gear [H] TM E9-803: 9 km/h at 80 top: real 9 km/h at real top 80 km/h = game 9 km/h (was 15.1), share = real / MaxSpeed 53.33; was {RearGears 0.284} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), vw_typ82, 1 gear [E]: real 15.1 km/h (old share x real top 80 km/h) = game 15.1 km/h, share = real / MaxSpeed 53.33; was {RearGears 0.189} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of vw_typ82, 1 gear [E]: real 15.1 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/kubel/kubel.def:59)
+					{StartTime 17.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 34.2 hp/t (25 hp [H1], 0.73 t [H1]): pull in top gear = 0.85 x P / (m x 0.82 x V real 80 km/h, middle of the top gear) = 1.19 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was 15 from resource/properties/car.ext:107 (via resource/entity/-vehicle/car/kubel/kubel.def:59)
+				{StopTime 4}	; 2026-12-11 owner: "All higher stop times need to be reduced even if they were not in 1.30 approximate based on other changes". Was: 30 (speedset rolling resistance rule, 2026-12-04); approximated [I] from kubel_mgun.def (inherited from properties/car.ext) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/car/kubel/kubel.def:59)
+			{MaxSlope 40}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 40 deg [H1] (83.9 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 25} {DriveBrakeTime 3.02}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 25 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 25 hp x 2/3 = 16.667, the speed scale); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.02 s = MaxSpeed 53.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/car.ext (Classic keeps it); 2026-12-17 (owner: "Fix all of these", data findings review): {DriveMass 730} dropped: the entity {mass} is now that weight, was: {DriveMass 730} (the entity {mass} 630 stayed for the physics)
+		}
+		{speed {Normal 53.33} {Fast 53.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 80 km/h); was {speed {Normal 80} {Fast 80}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
+		("car_trace" fx("tracewheel02a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel02a") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	{Extension "kubel.mdl"}
+	{tag "robz_ckv robz_pm_kubel robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(bodyback) x(-24.3) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
+	("robz_repair_spot" part(cabin) x(8.6) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the driver seat, was none
+	("robz_repair_spot_on" part(wheelright1) n(1) bone(body) x(-24.3) y(2.5) z(-13) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+	("robz_repair_spot_on" part(wheelleft1) n(1) bone(body) x(-24.3) y(2.5) z(12.9) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+	("robz_repair_spot_on" part(wheelright2) n(1) bone(body) x(21.4) y(2.5) z(-13) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+	("robz_repair_spot_on" part(wheelleft2) n(1) bone(body) x(21.4) y(2.5) z(12.9) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+}

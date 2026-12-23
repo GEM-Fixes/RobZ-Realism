@@ -119,4 +119,10 @@
 	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
 	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0173, volume turret is the shield plate (1.3 m wide, to 1.0 m high): part shield (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
 	{volume "turret" {component "shield"}}
+	("robz_repair_spot_on" part(body) n(1) bone(body) x(-0.879) y(-0.12) z(-4.679) l(28) w(8) h(2))	; 2026-12-22 repair spot of part body: the volume body has under 3 free places
+	("robz_repair_spot" part(turret) x(-1) y(-0.2) z(10) l(28) w(8) h(2))	; 2026-12-22 repair spot of part turret, was none
+	("robz_repair_spot_on" part(body) n(2) bone(body) x(3.1) y(5.9) z(-4.679) l(28) w(8) h(2))	; 2026-12-22 repair spot, one of 4 around the real box: its centre is drawn new at each load, so one box below it was not always the nearest (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot_on" part(body) n(3) bone(body) x(3.1) y(-6.1) z(-4.679) l(28) w(8) h(2))	; 2026-12-22 repair spot, one of 4 around the real box: its centre is drawn new at each load, so one box below it was not always the nearest (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot_on" part(body) n(4) bone(body) x(-4.9) y(5.9) z(-4.679) l(28) w(8) h(2))	; 2026-12-22 repair spot, one of 4 around the real box: its centre is drawn new at each load, so one box below it was not always the nearest (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot_on" part(body) n(5) bone(body) x(-4.9) y(-6.1) z(-4.679) l(28) w(8) h(2))	; 2026-12-22 repair spot, one of 4 around the real box: its centre is drawn new at each load, so one box below it was not always the nearest (owner: "Make sure all repair spots are easily reachable")
 }

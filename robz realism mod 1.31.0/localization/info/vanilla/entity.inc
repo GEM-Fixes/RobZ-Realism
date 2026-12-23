@@ -35,8 +35,8 @@
 ; carddesc v1 da5d0d99 2026-12-10
 {"pz6e" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 43, APCR 2, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; [vanilla] card "hetzer" cost 600 lvl 1 | soldiers tankman2, tankman x3 | tags medium 44 45 | units/ger/vehicles_44.set:131
-; carddesc v1 f7087f04 2026-12-10
-{"hetzer" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 18, APCR 4, HEAT 5, HE 13\n MGs: roof MG 42\n Notes: no turret"}
+; carddesc v1 b856f07a 2026-12-10
+{"hetzer" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 18, APCR 4, HEAT 5, HE 13\n MGs: roof MG 42\n Notes: no turret"}
 ; [vanilla] card "nashorn" cost 1300 lvl 1 | soldiers tankman x3, tankman2 | tags heavy 44 45 43 | units/ger/vehicles_44.set:139
 ; carddesc v1 64594bd2 2026-12-10
 {"nashorn" "Medium tank destroyer, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 20, APCR 4, HE 15\n Notes: open top, no turret"}

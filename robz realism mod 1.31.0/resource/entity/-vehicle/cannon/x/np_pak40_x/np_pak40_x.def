@@ -1,3 +1,6 @@
+; 2026-12-22 wreck check: the living np_pak40 is the same model as pak40, but its own damaged parts were drawn for
+;   another PaK 40 (axle 33 cm behind the wheels, cradle 18 cm off). It now uses the pak40 parts, which fit.
+;   Was {Extension "pak40_x.mdl"} (still used by np_pak40_hun_x.def).
 {game_entity
-	{Extension "pak40_x.mdl"}
+	{Extension "/entity/-vehicle/cannon/x/pak40_x/pak40_x.mdl"}
 }

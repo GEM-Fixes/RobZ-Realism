@@ -1,0 +1,157 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_heavy/black_prince/black_prince.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/vehicle.inc"  scale(1.2))
+	{collider "tank.heavy"}
+	{props "heavy" "turret_rotator" "vision_vehicle_maximum" "muzzle_large"}
+
+	{extender "enumerator"}
+	
+	{Volume "body1"
+		{tags "body"}
+		{component "body"}
+	}
+	{Volume "body2"
+		{tags "body"}
+		{component "body"}
+	}
+	{Volume "body3"
+		{tags "body"}
+		{component "body"}
+	}
+	{Volume "mantlet"
+		{tags "gun"}
+		{component "gun"}
+	}
+	; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 8.41 x 3.00 x 1.60 m
+	{Volume "ram"
+		{box 168.3 60.07 32.04}
+		{bone "body"}
+		{position 0.195 0 -2.849}
+		{density 0}
+	}
+
+	
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": turret top 50 -> 25 [I]. No Gates of Hell or MACE Black Prince; Gates of Hell churchill_mk7.ext
+	;   turret1 top 20 (the Churchill VII turret it grew from); A43 specification minimum armour 25 mm [H1] (warhistory.org A43 article);
+	;   War Thunder wiki (last backup) roof table unclear (38 at 73 deg front, 18). Nominal, as the other turret figures here. Was: turret(152 95 95 50)
+	("armor_heavy" turret(152 95 95 25) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
+	("armor_engine"  t(10 95 51 20))
+	("armor_mantlet" t(152))
+
+	("shield" args 8)
+	{extender "shield"
+		{on}
+	}
+
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+
+	
+	("crew_4_human")
+
+		{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_lowArmor"} 	{end "pose_seat_armor_2"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_lowArmor"} {end "pose_seat_armor_2"}}
+			{reverse 	{end	"emit_body"}}
+		}
+		{anm "armor2"
+			{forward	{begin	"board_lowArmor"} {end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	("crew_human_visible" 	place(gunner2)	door1(emit1) door2(emit2) visor(main))
+	
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+
+
+
+	{extender "inventory"
+		{box
+			; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B18): the 17-pdr rounds (gun 76mm_mk4, filling bullet76 eng): files bullet76.eng.ap / fg / apds; the 17-pdr sub-calibre round was APDS. Was a request that matched no file exactly
+			{item "ammo bullet76 eng ap" 43}	; was {item ammo bullet76 ap 43}
+			{item "ammo bullet76 eng fg" 27}	; was {item ammo bullet76 fg 27}
+			{item "ammo bullet76 eng apds" 10}	; was {item ammo bullet76 apcr 10}
+			{item "ammo mgun" 3150}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "76mm_mk4" filling "ammo bullet76 eng ap" 1}	; was {weapon 76mm_mk4 filling ammo bullet76 ap 1}
+			;("abm_medium")
+			("abm_high")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix B1: 76mm_mk4 on abm_high like Centurion and Challenger with the same gun; was ("abm_medium")
+		}
+
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "besa" filled}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "besa" filled}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+{Extension "black_prince.mdl"}
+
+	{mass 50800}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 50800 kg = 50.8 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 40500}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.2))
+		{Locomotion ("locomotion")
+			{MaxSpeed 11.8}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 11.8 km/h = 2/3 x real 17.7 km/h [H]; was {MaxSpeed 17.7} (set 2026-12-04 from {MaxSpeed   13})
+			{maxSpeedAtMaxTurn 9.5}
+			{StartTime 6.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 6.9 hp/t (350 hp [H], 50.8 t [H]): pull in top gear = 0.75 x P / (m x 0.79 x V real 17.7 km/h, middle of the top gear) = 0.99 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  13}
+			{TurnStart  1.8}			
+			{TurnTime   11}
+			{TurnRadius 9} 
+    		{TurnStop   0.8}
+			{BrakeTime  1}
+			{StopTime 3}	; 2026-12-11 owner: "All higher stop times need to be reduced even if they were not in 1.30 approximate based on other changes". Was: 6.7 (speedset rolling resistance rule, 2026-12-04); approximated [I] from churchill_mk_vii.inc (same Churchill hull family) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.141 0.321 0.578 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Merritt-Brown H4 4F 1R, regenerative steer (mb_h4_churchill), 4 forward [E]: real 3.5 8 14.4 24.9 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.2 0.4 1}
+			{RearGears 0.087}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), mb_h4_churchill, 1 gear [H] IL-2 sheet (game studio) Churchill IV: 1.7 at 29.3 top: real 1 km/h at real top 17.7 km/h = game 1 km/h (was 2.1), share = real / MaxSpeed 11.8; was {RearGears 0.18} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), mb_h4_churchill, 1 gear [E]: real 2.1 km/h (old share x real top 17.7 km/h) = game 2.1 km/h, share = real / MaxSpeed 11.8; was {RearGears 0.12} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of mb_h4_churchill, 1 gear [E]: real 3 km/h as share of the top forward speed; was {RearGears  0.45}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E], fully tracked class figure (60 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 350} {RollingResistance 0.05} {DriveGears 0.198 0.452 0.814 1.407} {DriveBrakeTime 0.95}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 350 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 350 hp x 2/3 = 233.333, the speed scale); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 6.7 s as rolling drag ((MaxSpeed 11.8 / 3.6) / 6.7 / g); Gears = the whole mb_h4_churchill box, 4 gears, real km/h / real top 17.7 (governed: last gear 24.9 km/h above the top) (Classic keeps {Gears 0.141 0.321 0.578 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 0.95 s = MaxSpeed 11.8 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 50800} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 50800}
+		}
+		{FuelBag
+			{volume 680 }	
+			{rate	150 }   
+			{remain 680 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 11.8} {Fast 11.8}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 17.7 km/h); was {speed {Normal 17.7} {Fast 17.7}} (set 2026-12-04 from {speed {Normal 10} {Slow 16}})
+	}
+
+	{tag "robz_nxt_47 robz_nxr_15 robz_ckv robz_pm_black_prince robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 12.96 kg (count 189.85, other 19), explodes over 2 kg = count 48.3 (bucket 47), 14.65 counts per kg (bucket 15); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 196.8 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	{tag "sgf_150 sgr_50 sgs_100 sgtf_150 sgts_100 sgtr_100"}	; SAFETYGEN: hidden wear pool rungs, front 150 mm, rear 50 mm, side 100 mm, turret front 150 mm, side 100 mm, rear 100 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+}
+

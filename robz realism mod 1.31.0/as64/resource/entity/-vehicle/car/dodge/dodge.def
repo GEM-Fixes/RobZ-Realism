@@ -1,0 +1,98 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/car/dodge/dodge.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/car.ext")
+	(include "/properties/selection/vehicle.inc"  scale(1.1))
+	{mass 2300}
+	{props "vehicle" "car" "wheeled" "vision_vehicle_low"}
+	{able "emit_on_attack"}
+	{PatherId "vehicle.small"}
+	("armor_light" args 1.0)
+
+	("wheel" args "wheelright1")	
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")	
+	("wheel" args "wheelleft2")	
+	
+	("crew_2_human")
+
+	("board_animation"
+		place(driver)
+		board_begin(board_willis_driver)
+		board_end(seat_driver_car)
+		base()
+	)
+	("board_animation"
+		place(commander)
+	    board_begin(board_dodge)
+    	board_end(seat_passenger)
+		base()
+	)
+	
+ 	("crew_human" place(seat1)	bone(seat01)	door(emit4)	animation(passenger_side))
+ 	("crew_human" place(seat2)	bone(seat02)	door(emit5)	animation(passenger_side))
+ 	("crew_human" place(seat3)	bone(seat03)	door(emit3)	animation(passenger_back))
+	("crew_human" place(seat4)	bone(seat04)	door(emit3)	animation(passenger_back))
+
+	{boarder
+		{anm "passenger_side"
+			{forward	{begin	"board_dodge_body"} {end "seat_passenger"}}
+			{reverse 	{end	"board_dodge_body" -1}}
+		}
+	}
+	{boarder
+		{anm "passenger_back"
+			{forward	{begin	"board_dodge_bodyback"} {end "seat_passenger"}}
+			{reverse 	{end	"board_dodge_bodyback" -1}}
+		}
+	}
+
+	{extender "shield"
+			{off}
+	}
+
+	{extender "inventory"
+		{Box
+			{size 5 6}
+		}
+	}
+	{Chassis
+		{Locomotion ("locomotion")
+			{TurnRadius	4}
+			{MaxSpeed 59.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 59.33 km/h = 2/3 x real 89 km/h [H]; was {MaxSpeed 89} (set 2026-12-04 from {Maxspeed 36})
+			{StartTime 18.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 38.7 hp/t (92 hp [H], 2.38 t [H]): pull in top gear = 0.85 x P / (m x 0.8 x V real 89 km/h, middle of the top gear) = 1.25 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 8}
+	  		{maxSpeedAtMaxTurn 12}
+						{Gears 0.156 0.324 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of New Process 4F1R, single-speed transfer WC-51..55 (dodge_wc_4sp), 4 forward [H1]: real 13.6 28.2 51.5 87 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/dodge/dodge.def:58)
+					{RearGears 0.192}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), dodge_wc_4sp, 1 gear [H1]: real 11.4 km/h (old share x real top 89 km/h) = game 11.4 km/h, share = real / MaxSpeed 59.33; was {RearGears 0.128} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of dodge_wc_4sp, 1 gear [H1]: real 11.1 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/dodge/dodge.def:58)
+				{StopTime 4}	; 2026-12-11 owner: "All higher stop times need to be reduced even if they were not in 1.30 approximate based on other changes". Was: 30 (speedset rolling resistance rule, 2026-12-04); approximated [I] from dodgewc55.def (inherited from properties/car.ext) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/car/dodge/dodge.def:58)
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 92} {DriveMass 2380} {DriveBrakeTime 3.36}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 92 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 92 hp x 2/3 = 61.333, the speed scale); DriveMass 2380 kg = 2.38 t (loco.report; the entity {mass} 2300 stays for the physics); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.36 s = MaxSpeed 59.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/car.ext (Classic keeps it)
+		}
+		{speed {Normal 59.33} {Fast 59.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 89 km/h); was {speed {Normal 89} {Fast 89}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
+		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	{volume "shield"
+		{able {nowounddecal}}
+		{thickness 0.3}
+	}
+	{component "shield"	
+		{RepairTime 20}
+	}
+	; 2026-12-11 owner: "9 rename": volume name Body -> body, the lower-case name of the model volume, so this def block names it the standard way [I: reading unchanged where names match without case; where the engine matches case-sensitively the block was dead and now gives the body volume its tag body / component body]. Was: Body
+	{Volume "body"
+		{tags "body"}
+		{component "body"}
+		{thickness 4}
+	}
+	{volume "wheell1" {tags "wheel"} {component "wheelleft1"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelleft1 now takes its hits too
+	{volume "wheell2" {tags "wheel"} {component "wheelleft2"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelleft2 now takes its hits too
+	{volume "wheelr1" {tags "wheel"} {component "wheelright1"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelright1 now takes its hits too
+	{volume "wheelr2" {tags "wheel"} {component "wheelright2"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelright2 now takes its hits too
+	{Extension "dodge.mdl"}
+	{tag "robz_ckv robz_pm_dodge robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(bodyback) x(-26.1) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
+	("robz_repair_spot" part(cabin) x(8.5) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the driver seat, was none
+}

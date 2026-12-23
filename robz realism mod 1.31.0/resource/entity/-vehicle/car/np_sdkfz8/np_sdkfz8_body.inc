@@ -1,5 +1,6 @@
 (include "/properties/robz/volumes.inc")
 (include "/properties/armoredcar.ext")
+{volume "transmission" {Position 25.4 0 -1}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": gearbox box behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none (box at the bone body, mid hull)
 (include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.273) sy(0.6937) ox(-2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by np_sdkfz8_single np_sdkfz8, hull 7.35 x 2.44 m [I] from the model, box 8.74 x 3.44 m, class l4w3, centre -0.10 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
 {props "vehicle" "armored_car" "wheeled_8" "vision_vehicle_medium" "opened"}
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
@@ -69,7 +70,7 @@
 		{Gears 0.1 0.2 0.378 0.578 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF 4F1R x 2 ranges 8F2R, Sd.Kfz. 8 DB 10 (zf_12t), 5 forward [E]: real 5.1 10.2 19.3 29.5 51 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.2 0.3 0.4 1}
 		{RearGears 0.267}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), zf_12t, 1 gear [E]: real 9.1 km/h (old share x real top 51 km/h) = game 9.1 km/h, share = real / MaxSpeed 34; was {RearGears 0.178} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of zf_12t, 1 gear [E]: real 9.1 km/h as share of the top forward speed; was {RearGears  0.25}
 		{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [H1] (44.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-		(mod "as64_enhanced" {Power 185} {DriveClass "halftrack"} {DriveMass 14700} {RollingResistance 0.035} {DriveBrakeTime 2.29})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 185 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 185 hp x 2/3 = 123.333, the speed scale); DriveClass halftrack; DriveMass 14700 kg = 14.7 t (loco.report; the entity {mass} 15000 stays for the physics); RollingResistance 0.035 x g = the 2026-12-04 physical StopTime 27.5 s as rolling drag ((MaxSpeed 34 / 3.6) / 27.5 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.29 s = MaxSpeed 34 km/h / 3.6 / (0.42 x g), fallback rule 0.42 g halftrack (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 185} {DriveClass "halftrack"} {DriveMass 14700} {RollingResistance 0.035} {DriveBrakeTime 2.29})
 	}
 	{FuelBag
 		{volume 250}
@@ -170,7 +171,7 @@
 ("vol_body_plate" name(body2) mm(2))	; 2026-12-03 armour split ("blitz numbers"): unarmoured tractor body and cab sheet, [G family Opel Blitz] Gates of Hell car.ext:198 body(2.0); was 8
 ("vol_body_plate" name(body3) mm(2))	; 2026-12-03 armour split ("blitz numbers"): unarmoured tractor body and cab sheet, [G family Opel Blitz] Gates of Hell car.ext:198 body(2.0); was 8
 {component "engine"
-	{RepairTime 10}
+	{RepairTime 60}	; 2026-12-22 owner: "yes" to "engine repair time 15 s -> 60 s": as armoredcar.ext. Was: 10
 }
 {volume "engine"
 	{thickness 1.5}	; 2026-12-03 armour split ("blitz numbers"): engine, [G family Opel Blitz] Gates of Hell car.ext:198 engine(1.5); was 10

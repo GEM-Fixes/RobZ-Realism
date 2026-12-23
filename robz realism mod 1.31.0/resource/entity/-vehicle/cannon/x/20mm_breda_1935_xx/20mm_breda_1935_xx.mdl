@@ -1,14 +1,6 @@
 ;Exported by: Loskutov_K
 ;Date:        Mon Feb 09 10:04:46 2009
 ;File:        D:\_Bushlaty\gun\20mm_Breda_1935\20mm_Breda_1935_xx\20mm_Breda_xx.max
-; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
-;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
-;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
-; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/20mm_breda_1935/20_mm_breda_1935.mdl, so the game drew these
-;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
-; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
-;   other bones and the volumes keep their place. Each changed matrix says what it was.
-;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -16,18 +8,15 @@
 			0	-1	0
 			0	0	1
 		}
+		; 2026-12-22 wreck check: the wreck hung 46 cm above the ground, its legs are gone. Mesh moved inside its own file to the place this file gives.
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34	; xrefit 2026-12-10: was Position 0.57712 0.191671 0.666134
-				1	0	0
-				0	1	0
-				0	0	1
-				0.57712	0.191671	9.815854
-			}
+			{Position 0.57712	0.191671	0.666134}
 			{VolumeView "body.ply"}
+			; 2026-12-22 wreck check: moved with the hull. Was at 1.2685 -0.1668 10.4479
 			{bone "part1"
 				{parameters "ID=Gun;"}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.703586 0 -0.710611 -0.710611 0 -0.703586 0 1 0 1.26854 -0.166827 10.4479
+				{Matrix34
 					0.703586	0	-0.710611
 					-0.710611	0	-0.703586
 					0	1	0
@@ -35,11 +24,12 @@
 				}
 				{VolumeView "part1.ply"}
 			}
+			; 2026-12-22 wreck check: moved with the hull. Was at 1.2685 -0.1668 10.4479
 			{bone revolute "part2"
 				{parameters "ID=Gun;"}
 				{limits -45 20}
 				{speed 0.08}
-				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.703586 0 -0.710611 -0.710611 0 -0.703586 0 1 0 1.26854 -0.166826 10.4479
+				{Matrix34
 					0.703586	0	-0.710611
 					-0.710611	0	-0.703586
 					0	1	0
@@ -47,46 +37,31 @@
 				}
 				{VolumeView "part2.ply"}
 			}
+			; 2026-12-22 wreck check: moved with the hull. Was at -0.0124 -0.0715 1.2611
 			{bone "part3"
 				{parameters "ID=Turret;"}
-				{Matrix34	; xrefit 2026-12-10: was Position -0.0124155 -0.0715079 1.26109
-					1	0	0
-					0	1	0
-					0	0	1
-					-0.0124155	-0.0715079	-7.88863
-				}
+				{Position -0.0124155	-0.0715079	-7.88863}
 				{VolumeView "part3.ply"}
 			}
+			; 2026-12-22 wreck check: moved with the hull. Was at -0.0124 -0.0715 1.2611
 			{bone "part4"
 				{parameters "ID=Turret;"}
-				{Matrix34	; xrefit 2026-12-10: was Position -0.0124155 -0.0715079 1.26109
-					1	0	0
-					0	1	0
-					0	0	1
-					-0.0124155	-0.0715079	-7.88863
-				}
+				{Position -0.0124155	-0.0715079	-7.88863}
 				{VolumeView "part4.ply"}
 			}
+			; 2026-12-22 wreck check: moved with the hull. Was at -0.0124 -0.0715 1.2611
 			{bone "part5"
 				{parameters "ID=Turret;"}
-				{Matrix34	; xrefit 2026-12-10: was Position -0.0124155 -0.0715079 1.26109
-					1	0	0
-					0	1	0
-					0	0	1
-					-0.0124155	-0.0715079	-7.88863
-				}
+				{Position -0.0124155	-0.0715079	-7.88863}
 				{VolumeView "part5.ply"}
 			}
+			; 2026-12-22 wreck check: moved with the hull. Was at -0.0124 -0.0715 1.2611
 			{bone "part6"
 				{parameters "ID=Turret;"}
-				{Matrix34	; xrefit 2026-12-10: was Position -0.0124155 -0.0715079 1.26109
-					1	0	0
-					0	1	0
-					0	0	1
-					-0.0124155	-0.0715079	-7.88863
-				}
+				{Position -0.0124155	-0.0715079	-7.88863}
 				{VolumeView "part6.ply"}
 			}
+			; 2026-12-22 wreck check: the wreck hung 46 cm above the ground, its legs are gone. Mesh moved inside its own file to the place this file gives.
 			{bone revolute "turret"
 				{parameters "ID=Turret;"}
 				{Position -0.0124155	-0.0715079	1.26109}
@@ -112,10 +87,11 @@
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 20_mm_breda_1935.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
+; 2026-12-22 wreck check: moved with the hull. Was at 0.1013 -0.0516 -7.9067
 {Volume "body"
 	{Polyhedron "body_live.vol"}
 	{Bone "body"}
-	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 -1 0 0 0 0 1 0.101326 -0.0516267 -7.90675
+	{Matrix34
 		0	1	0
 		-1	0	0
 		0	0	1
@@ -193,10 +169,11 @@
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 20_mm_breda_1935.mdl volume "turret1_1" added; .vol turret1_1.vol copied as turret1_1_live.vol
+; 2026-12-22 wreck check: moved with the hull. Was at -15.9777 -0.2852 0.8353
 {Volume "turret1_1"
 	{Polyhedron "turret1_1_live.vol"}
 	{Bone "turret"}
-	{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.625192 0 0.780471 0.780471 0 0.625192 0 1 0 -15.9777 -0.285227 0.835281
+	{Matrix34
 		-0.625192	0	0.780471
 		0.780471	0	0.625192
 		0	1	0
@@ -204,10 +181,11 @@
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 20_mm_breda_1935.mdl volume "turret1_2" added; .vol turret1_2.vol copied as turret1_2_live.vol
+; 2026-12-22 wreck check: moved with the hull. Was at -0.0535 3.2357 0.1713
 {Volume "turret1_2"
 	{Polyhedron "turret1_2_live.vol"}
 	{Bone "turret"}
-	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.880731 0 0.473617 0 1 0 -0.473617 0 0.880731 -0.0535159 3.23565 0.17134
+	{Matrix34
 		0.880731	0	0.473617
 		0	1	0
 		-0.473617	0	0.880731
@@ -215,10 +193,11 @@
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 20_mm_breda_1935.mdl volume "turret1_3" added; .vol turret1_3.vol copied as turret1_3_live.vol
+; 2026-12-22 wreck check: moved with the hull. Was at 0.4497 2.0698 12.3075
 {Volume "turret1_3"
 	{Polyhedron "turret1_3_live.vol"}
 	{Bone "turret"}
-	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.813781 0 0.581171 0 1 0 -0.581171 0 0.813781 0.449702 2.06981 12.3075
+	{Matrix34
 		0.813781	0	0.581171
 		0	1	0
 		-0.581171	0	0.813781

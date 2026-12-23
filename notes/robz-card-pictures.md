@@ -283,3 +283,4 @@ These showed the stub picture in the older copy too and no picture made for them
 - In the game: open each army's buy menus, the hero menu first; no card should show the picture with the word STUB except the 13 of section 5.
 - By file: a card `X` needs `unit_icon/X_00.tga` (or `X.ebm`) in the mod or in the stock game.
 - `tools/cardrename` copies the picture when it renames a card itself; cards renamed another way need the copy made by hand or by the same pairing as here.
+- 2026-12-22: pak43_ss(ger_ss) and flak18a_ss(ger_ss) of section 5 now have a picture (.ebm onto pak43 and flak18a), as do botond and the Japanese _42_2 to _42_5 squads.

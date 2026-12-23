@@ -1,0 +1,147 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/sdkfz4/sdkfz4.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position 29.6 0 -6.3}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2595) sy(0.5714) ox(8.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.93 x 2.29 m [I] from the model, box 7.20 x 3.27 m, class l3w3, centre 0.42 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	{Extension "sdkfz4.mdl"}
+	{props "vehicle" "armored_car" "tank" "turret" "turret_rotator" "wheeled_6" "nebelwerfer" "vision_vehicle_high"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_240 robz_rln_10 robz_rlck"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 240 s (panzerwerfer42.weapon), 10 Wgr 41, cook-off armed (robz_cki_s_nebel41_fg). Was: none
+	{targetClass "armoredcar" "ap fg"}
+	{targetSelector "cannon_rocket"}
+	{extension "crew.ext"}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+
+	; --- Godny hitbox armor (ported from GodnyMod: sdkfz4.def) ---
+	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): source check, values kept: body1-3 base 8 and tops 6 = [G] GoH panzerwerfer42.ext (Sd.Kfz. 4/1) body1, body2 8, top 6; turret base 10 = turret1 10
+	{volume "body1"	;основна€ (задн€€) часть корпуса
+		{tags "body"}
+		{component "body"}
+		{thickness 8
+			{front	0.1}	;внутренн€€ стенка
+			;	{rear	8}
+			{top	6}
+			{bottom	6}
+		}
+	}
+	{volume "body2"	;моторное
+		{tags "body"}
+		{component "body"}
+		{thickness 8
+			;	{front	8}
+			{rear	3}	;внутренн€€ стенка
+			{top	6}
+			{bottom	6}
+		}
+	}
+	{volume "body3"	;кабина, крыша
+		{tags "body"}
+		{component "body"}
+		{thickness 8
+			;	{front	8}
+			;	{rear	8}
+			{top	6}
+			{bottom	0.1}	;внутренн€€ стенка
+		}
+	}
+	{volume "turret"
+		{thickness 10
+			{top	10}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): launcher box 10 [G] GoH panzerwerfer42.ext (Sd.Kfz. 4/1) turret1 10 on every face; was 6
+			{bottom	10}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): launcher box 10 [G] GoH panzerwerfer42.ext (Sd.Kfz. 4/1) turret1 10 on every face; was 6
+		}
+	}
+	{Volume "gun"	; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
+		{tags "no_target"}
+		{able {Visible 0} {Obstacle 0} {Contact 0}}
+		; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): Panzerwerfer 42 launcher box: ten thin sheet steel tubes, about 3 mm [E] (no measured wall found), easy to break; was 8
+		{thickness 3}
+	}
+	{volume "engine"
+		{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: {thickness 8} ([G] GoH panzerwerfer42.ext engine1 8, the engine compartment plates, which the body volumes carry here)
+	}
+	{volume "zipl1"
+		{component "zipl1"}
+		{thickness 6}
+	}
+	{volume "zipr1"
+		{component "zipr1"}
+		{thickness 6}
+	}
+	; --- end Godny hitbox armor ---
+	("armor_medium" args 1.0)
+
+	{component "turret"
+		{RepairTime 20}
+	}
+	{component "gun"
+		{RepairTime 15}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo nebel41 fg" 10}
+			{item "ammo nebel41 sm" 10}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "weapon panzerwerfer42" filling "ammo nebel41 fg" 10}
+			{charger "driver"}
+			{gunner "driver"}
+			{Barrels 10}
+			{StationaryFiring}
+		}
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("tracks")
+
+	{mass 7100}	; 2026-12-04 halftrack fix X14 (owner: "Make sure all the half-tracks are setup correctly."): Panzerwerfer 42 auf Maultier 7.1 t [H Wikipedia Panzerwerfer]; was {mass 8500}
+
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40} (set 2026-12-04 from {MaxSpeed 26})
+			{maxSpeedAtMaxTurn 12}
+					{Gears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Opel Blitz 3.6 5F1R (opel_blitz), 5 forward [E]: real 11.2 19.4 37.7 67.9 85 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/armoredcar.ext:150 (via resource/entity/-vehicle/btr/sdkfz4/sdkfz4.def:103)
+				{RearGears 0.203}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), opel_blitz, 1 gear [H1] Opel Getriebe-Hauptdaten table 1934-37 (OCR read): R 7.39, 5th 1:1, top / 7.39: real 5.4 km/h at real top 40 km/h = game 5.4 km/h (was 5.3), share = real / MaxSpeed 26.67; was {RearGears 0.2} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), opel_blitz, 1 gear [E]: real 5.3 km/h (old share x real top 40 km/h) = game 5.3 km/h, share = real / MaxSpeed 26.67; was {RearGears 0.133} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of opel_blitz, 1 gear [E]: real 11.3 km/h as share of the top forward speed; was 0.35 from resource/properties/armoredcar.ext:151 (via resource/entity/-vehicle/btr/sdkfz4/sdkfz4.def:103)
+			{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [E] (44.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{DriveClass "halftrack"} {DriveGears 0.132 0.228 0.444 0.799 1} {DriveBrakeTime 1.8}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 edge case review (owner: "Fix all of these"; check against real ratios): DriveGears = the same box with top gear at the top speed (Panzerwerfer on the Maultier: the Opel Blitz box drives Panzer I track assemblies, top 36-38 km/h (Wikipedia, Maultier)); the box came from a truck or a generic one, and its truck top speed put every gear 2.12 x too high, so the vehicle pulled like a truck geared for 2.12 x its top; was {DriveGears 0.28 0.485 0.943 1.698 2.125} | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): no hp in loco.report: level 1 (StartTime pull); DriveClass halftrack; Gears = the whole opel_blitz box, 5 gears, real km/h / real top 40 (governed: last gear 85 km/h above the top) (Classic keeps {Gears 0.132 0.228 0.444 0.799 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.8 s = MaxSpeed 26.67 km/h / 3.6 / (0.42 x g), fallback rule 0.42 g halftrack (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/armoredcar.ext (Classic keeps it)
+		}
+		{FuelBag
+			{volume 120}
+			{rate	10}
+			{remain 120}
+			{fuel "fuel"}
+		}
+		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}} (set 2026-12-04 from {speed {Normal 26} {Slow 26}})
+		; left track must be first
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.7) boneleft("FXtraceL2") boneright("FXtraceR2"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		{DisableMoveWhileFiring}
+	}
+	{bone "gun"
+		{limits 2.0000 42.0000}
+		{speed 0.001}
+	}
+	{bone "turret"
+		{speed 0.002}
+	}
+	{brain
+		{properties
+			{fire_mode hold}
+		}
+	}
+	{tag "sgf_8 sgr_8 sgs_8 sgtf_10 sgts_10 sgtr_10"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm, side 8 mm, turret front 10 mm, side 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:nebel41)
+	{tag "robz_nxt_15 robz_nxr_4 robz_ckv robz_pm_sdkfz4 robz_prk_56 robz_cktail robz_cks_8 robz_cki_s_nebel41_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 25 kg (count 106, other 0), explodes over 3.75 kg = count 15.9 (bucket 15), 4.24 counts per kg (bucket 4); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 54 kg, events s8, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(-21.7) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+}

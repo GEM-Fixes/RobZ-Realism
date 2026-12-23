@@ -1,0 +1,152 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/m7518/m7518.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2571) sy(0.4952))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.04 x 2.26 m [I] from the model, box 6.24 x 3.24 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "-turret" "vision_vehicle_medium" "muzzle_medium"}
+	;{targetSelector "tank_sup"}
+
+	{PatherId "tank"}
+
+	("vol_body_part" name(Body1))
+	("vol_body_part" name(Body2))
+
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm 75/18); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_spa_light" armor(0 25 0 0))	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): area rear 0 so the own hull rear 27 and casemate rear 25 [W] are read; was armor(0 25 25 0); first pass: 2026-11-30 (owner: "yes begin doing it", armour split): body front and top 0 so the own nose, belly and casemate floor below are read; was armor(50 25 25 15)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.42 m under the gun) to the breech: elevating bone Gun_rot, on the bore axis, box front face at the trunnion (the model shows no breech mesh behind the pivot), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "Gun_rot"} {Position -5 -0.14 0.03}}
+	{armor {setting "gun" {thickness 24}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 24 (gun 24 = 75mm_m75_18 mean wall 34.3 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
+	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki 75/18 M41 (hull 30/25/27, casemate 50/25/25): hull nose 30, sides 25, casemate front 50 and sides 25 confirmed; hull rear 25 -> 27; belly 6, deck 15, roof 15 have no [W] figure
+	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): confirmed [H] (Wikipedia Semovente da 75/18, OnWar data): nose 30, hull and casemate sides 25, casemate rear 25; casemate front 50 = 25 + 25 two plates (OnWar only, one plate kept, listed)
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): lower hull; own front, top, bottom (body area front and top 0)
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side and rear 25
+			{front	30}	; 2026-11-30 (owner: "yes begin doing it", armour split): [I] hull nose 30, M13/40 type hull (real figure, no Gates of Hell file); was read 50
+			{rear	25}	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): hull rear 25 [H] Wikipedia Semovente da 75/18 (sides and rear 25) and OnWar data (hull rear 25); was read 27; sourced pass: hull rear 27 [W] War Thunder wiki 75/18 M41 (hull 30/25/27, casemate 50/25/25); was read 25; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side and rear 25; was read 25
+			{left	25}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side and rear 25; was read 25
+			{right	25}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side and rear 25; was read 25
+			{top	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] deck 15 (class top); was read 15
+			{bottom	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [I] belly 6, M13/40 type hull (real figure, no Gates of Hell file); was read 15
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split): casemate; own front, top, bottom
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] casemate side and rear 25
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] casemate front 50 (class front); was read 50
+			{rear	25}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): casemate rear 25 [W] War Thunder wiki 75/18 M41 (hull 30/25/27, casemate 50/25/25), now read from here (area rear 0); was read 25; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] casemate side and rear 25; was read 25
+			{left	25}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] casemate side and rear 25; was read 25
+			{right	25}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] casemate side and rear 25; was read 25
+			{top	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] casemate roof 15 (class top); was read 15
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 15
+		}
+	}
+
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_tank_left"} {end "seat_gunner_moto"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "gunner"
+			{forward	{begin	"board_tank_right"} {end "pose_pak40_gunlayer"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "gunner2"
+			{forward	{begin	"board_tank_left"} {end "pose_mgun_pz6"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+	}
+
+	(include "/properties/robz/crew.inc")
+
+	("crew_human_two_doors" place(driver)		door1(emit1))
+	("crew_human_two_doors" place(gunner)	    	door1(emit2))
+	("crew_human_two_doors" place(gunner2)		door1(emit1))
+
+	;("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
+	;("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	;("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	;("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor))
+
+	{placer
+		{place "driver" {visor "driver"}}
+		{place "gunner" {visor "main"}}
+		{place "gunner2" {visor "human"} {openForCrush}}
+	}
+
+	{sensor
+		{visor "main"
+			{bone "gun_rot1"}
+		}
+		{visor "human"
+			{bone "mgun_rot"}
+			{vision "human"}
+		}
+	}
+
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Wikipedia Semovente 75/18: 44 rounds; split [E] StuG III E 14/20/4 sm/6 HEAT (smoke to HE, EP kept 5)
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 44, MG 1108 (box + loaded in the weapons); [H] Wikipedia Semovente 75/18: 44 rounds, 1108 of 8 mm
+	{extender "inventory"
+		{box
+			{item "ammo bredam38_belt" 1036}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 1056; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [E] estimate, 5 %: 48 AP below, was 1104
+			{item "ammo bredam38_belt ap" 48}
+			{item "oto_mod35 grenade" 5}
+			{item "bullet75_ita ap" 13}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 14; earlier: 2026-12-05 axisminorammo: was 11; earlier: 2026-11-29 (rounds-axis N8): 16 -> 11 + EP 5 (stug3e HEAT share 14 %), total kept
+			{item "bullet75_ita cu" 5}
+			{item "bullet75_ita fg" 25}	; 2026-12-05 axisminorammo: was 20
+			{item "mab_38a" filled}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{weapon "75mm_m75_18" filling "bullet75_ita ap" 1}
+			{gunner "gunner"}
+			{charger "gunner"}
+			("abm_low_v4")
+		}
+		{place "mgun"
+			{type "mgun_main"}
+			{weapon "breda_38" filled}
+			{gunner "gunner2"}
+			{charger "gunner2"}
+			{LinkBone "mgun"}
+			{LinkAnimation "off"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	{mass 13100}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.1))
+		{Locomotion ("locomotion")
+			{MaxSpeed 22.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 22.67 km/h = 2/3 x real 34 km/h [H]; was {MaxSpeed 34} (set 2026-12-04 from {MaxSpeed   24.8})
+			{maxSpeedAtMaxTurn 12}
+			{StartTime 14.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 11.1 hp/t (145 hp [H1], 13.1 t [H1]): pull in top gear = 0.8 x P / (m x 0.8 x V real 34 km/h, middle of the top gear) = 0.87 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 26}
+			{TurnTime 14}
+			{TurnStart 1.4}
+			{BrakeTime   1}
+			{StopTime    2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 14.3 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime    2}
+			{TurnRadius  8}
+			{TurnStop   0.7}
+			{Gears 0.113 0.2 0.334 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Fiat-Ansaldo 4F 1R x 2-range 8F 2R M11/39 to M14/41 (ital_4x2), 8 forward [E]: real 3.6 6.4 6.6 10.7 11.8 17.8 19.2 32 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.25 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 34 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.1 0.25 0.7}
+			{RearGears 0.17 0.3}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), ital_4x2, 2 gears [E]: real 3.8 6.8 km/h (old share x real top 34 km/h) = game 3.9 6.8 km/h, share = real / MaxSpeed 22.67; was {RearGears 0.113 0.2} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ital_4x2, 2 gears [E]: real 3.6 6.4 km/h as share of the top forward speed; was {RearGears 0.17}
+			{MaxSlope 45}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 45 deg [H1] (100 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 145} {RollingResistance 0.045} {DriveGears 0.113 0.2 0.206 0.334 0.369 0.556 0.6 1} {DriveBrakeTime 1.83}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 145 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 145 hp x 2/3 = 96.667, the speed scale); RollingResistance 0.045 x g = the 2026-12-04 physical StopTime 14.3 s as rolling drag ((MaxSpeed 22.67 / 3.6) / 14.3 / g); Gears = the whole ital_4x2 box, 8 gears, real km/h / real top 34 (Classic keeps {Gears 0.113 0.2 0.334 0.6 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.83 s = MaxSpeed 22.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 13100} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 13100}
+		}
+		{FuelBag
+			{Volume	310}
+			{Rate	31}
+			{Remain	310}
+			{Fuel "fuel"}
+		}
+		{speed {Normal 22.67} {Fast 22.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 34 km/h); was {speed {Normal 34} {Fast 34}} (set 2026-12-04 from {speed {Normal 10}})
+	}
+	{Extension "m7518.mdl"}
+	{tag "sgf_50 sgr_25 sgs_25"}	; SAFETYGEN: hidden wear pool rungs, front 50 mm, rear 25 mm, side 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Semovente 75/18 on the M40 / M41 chassis, SPA 8T / 15T diesel (the late M42 chassis had a petrol engine) [I] (Cappellano and Battistelli, Italian Medium Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
+	{tag "robz_nxt_56 robz_nxr_10 robz_ckv robz_pm_m7518 robz_prk_100 robz_cksa robz_cktail robz_ckg_4 robz_cki_g_oto_mod35 robz_cks_8 robz_cki_s_bullet75_ita_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 19.68 kg (count 179.5, other 27), explodes over 2.95 kg = count 53.93 (bucket 56), 9.12 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 101.48 kg, events g4 s8 d1 + small arms, box 2.18 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	("robz_repair_spot" part(turret) x(18.2) y(2.7) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone Gun_rot1, was none (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot" part(mantlet) x(18.2) y(2.7) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone Gun_rot1, was none (owner: "Make sure all repair spots are easily reachable")
+}

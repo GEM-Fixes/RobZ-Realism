@@ -130,4 +130,6 @@
 	{volume "body2" {component "trail"}}
 	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0317, volume turret is the shield plate: part shield (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
 	{volume "turret" {component "shield"}}
+	("robz_repair_spot" part(body) x(-18.7) y(6.8) z(10) l(28) w(2) h(2))	; 2026-12-22 repair spot of part body, was none
+	("robz_repair_spot" part(turret) x(0.5) y(3.5) z(10) l(14) w(8) h(2))	; 2026-12-22 repair spot of part turret, was none
 }

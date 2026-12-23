@@ -105,4 +105,5 @@
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body1 joins part body; it was no part (hits on it fed no part). Was: no {component} line, part none
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: a trail leg is no carriage: own part trail, so a shell through it does nothing to the gun (rule C). Was: {component "body"}
 	{volume "body1" {component "trail"}}
+	("robz_repair_spot" part(turret) x(-3) y(0) z(7.7) l(14) w(20) h(2))	; 2026-12-22 repair spot of part turret, was none
 }

@@ -3,7 +3,8 @@
 	(include "/properties/car.ext")
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l4w2.ebm") sx(0.2397) sy(0.5897))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.14 x 2.06 m [I] from the model, box 7.43 x 3.02 m, class l4w2; was (include "/properties/selection/vehicle.inc" scale(1.1))
 	{collider "truck"}
-	{props "vehicle" "car" "wheeled" "truck" "truck_mortar" "vision_vehicle_medium"}
+	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": prop with_gun, a broken gun stops firing. Was: without it
+	{props "vehicle" "car" "-wheeled" "wheeled_6" "truck" "truck_mortar" "vision_vehicle_medium" "with_gun"}	; 2026-12-22 owner: "yes" (N-876): six wheels, two flat = slow, three = stop; "-wheeled" takes out the word of car.ext. The def has six wheel parts, the model shows four. Was: "wheeled" (stop at two)
 	; --- Godny hitbox armor (ported from GodnyMod: isuzutx40_mort.def) ---
 	("vol_sticky_grenade_target" name(sticky))
 	{Volume "cabin1"
@@ -124,4 +125,6 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol [I] as isuzutx40.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(wheelright3) x(-39.8) y(16) z(10) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear wheel of that side, was none
+	("robz_repair_spot" part(wheelleft3) x(-39.8) y(-15.5) z(10) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear wheel of that side, was none
 }

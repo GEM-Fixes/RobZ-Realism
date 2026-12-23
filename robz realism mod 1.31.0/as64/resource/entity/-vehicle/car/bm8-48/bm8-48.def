@@ -1,0 +1,133 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/car/bm8-48/bm8-48.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/car.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2278) sy(0.5397) ox(1.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.56 x 1.92 m [I] from the model, box 6.80 x 2.87 m, class l3w2, centre 0.09 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
+	{collider "truck"}
+	{props "vehicle" "car" "truck" "wheeled" "vision_vehicle_high"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_290 robz_rln_24 robz_rlck"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 290 s (bm8_48.weapon), 48 M-8 (cook-off events capped at 24), cook-off armed (robz_cki_s_bm8). Was: none
+	{targetSelector "cannon_rocket"}
+
+	("armor_medium" args 1.0)
+	{armor ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") soft parts per def from Gates of Hell; merges with the car.ext settings of the same name, car.ext untouched
+		{setting "body" {thickness 2.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 2.5 [G] zis6_bm8_48.def car_thickness body 2.5, was 4 (car.ext area body*)
+		{setting "cabin" {thickness 2.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") cab sheet 2.5 [G] zis6_bm8_48.def car_thickness (GoH cab is part of body), was 1.5 (car.ext area cabin*)
+		{setting "engine" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") bonnet and engine 1.5 [G] zis6_bm8_48.def car_thickness engine 1.5, was 6 (car.ext area engine*)
+		{setting "wheel" {thickness 0.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) pneumatic tyre 0.5 [G] zis6_bm8_48.def wheel macro (vehicle.ext 0.5), was 2 (car.ext area wheel*)
+	}
+
+	("crew_2_human")
+	("board_animation" place(driver) board_begin(board_big-midcar_driver) board_end(seat_driver_car) base(doorleft))
+	("board_animation" place(commander) board_begin(board_big-midcar) board_end(seat_passenger) base(doorright))
+
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+
+	{mass 4600}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 48}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 48 km/h = 2/3 x real 72 km/h [E]; was {MaxSpeed 72} (set 2026-12-04 from {MaxSpeed   20})
+			{maxSpeedAtMaxTurn 12}
+			{TurnRadius 6}
+			{RearGears 0.2}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), warner_t93, 1 gear [E]: real 9.6 km/h (old share x real top 72 km/h) = game 9.6 km/h, share = real / MaxSpeed 48; was {RearGears 0.133} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of warner_t93, 1 gear [E]: real 9.6 km/h as share of the top forward speed; was {RearGears	0.41}
+						{Gears 0.051 0.132 0.228 0.444 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Warner T93 5F1R overdrive 5th + two-speed transfer (warner_t93), 6 forward [E]: real 3.7 9.5 16.4 32 57.5 72 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/bm8-48/bm8-48.def:29)
+					{StartTime 16.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 26 hp/t (104 hp [E], 4 t [E]): pull in top gear = 0.85 x P / (m x 0.72 x V real 72 km/h, middle of the top gear) = 1.14 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was 15 from resource/properties/car.ext:107 (via resource/entity/-vehicle/car/bm8-48/bm8-48.def:29)
+				{StopTime 4}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04); 1.30.10 had no line here, the value was inherited from properties/car.ext ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/car/bm8-48/bm8-48.def:29)
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 104} {DriveMass 4000} {DriveGears 0.051 0.132 0.228 0.444 0.799 1} {DriveBrakeTime 2.72}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 104 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 104 hp x 2/3 = 69.333, the speed scale); DriveMass 4000 kg = 4 t (loco.report; the entity {mass} 4600 stays for the physics); Gears = the whole warner_t93 box, 6 gears, real km/h / real top 72, 1 added low gear(s) kept (Classic keeps {Gears 0.051 0.132 0.228 0.444 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.72 s = MaxSpeed 48 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/car.ext (Classic keeps it)
+		}
+		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 72 km/h); was {speed {Normal 72} {Fast 72}} (set 2026-12-04 from {speed {Normal 20} {Slow 20}})
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "weapon bm8_48" filling "ammo bm8" 48}
+			{Barrels 48}
+			{charger "driver"}
+			{gunner "driver"}
+			{StationaryFiring}
+		}
+	}
+	{extender "inventory"
+		{box
+			{item "ammo bm8" 96}
+		}
+	}
+	{component "cabin"
+		{RepairTime 12}
+	}
+	{volume "cabin"
+		;{thickness 6}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 6 hidden by the area cabin figure 2.5 of this def, which is what the volume reads (said once there); was 6
+	}
+	{component "engine"
+		{RepairTime 12}
+	}
+	{volume "engine"
+		;{thickness 6}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 6 hidden by the area engine figure 1.5 of this def, which is what the volume reads (said once there); was 6
+	}
+	; 2026-12-03 armour check ("get all the entities done, dont stop"): dead lines below, the model has no volume "fuel"; was thickness 1
+;	{Volume "fuel"
+;		{thickness 1}
+;	}
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 2.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
+	("vol_body_part" name(body2))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(10) hidden by the area body figure 2.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(10)
+	{Volume "gun2"
+		{tags "gun"}
+		{component "gun"}
+		{able {obstacle 0}} ; 2026-12-22 repair access: the launcher no longer widens the footprint that blocks soldiers and routes (still hit by bullets, blast and vehicles); was no able line
+		{thickness 2} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") launch rails 2 [G] zis6_bm8_48.def gun thickness(2), was 10
+	}
+	{Volume "gun_rot"
+		{tags "gun"}
+		{component "gun"}
+		{able {obstacle 0}} ; 2026-12-22 repair access: the launcher no longer widens the footprint that blocks soldiers and routes (still hit by bullets, blast and vehicles); was no able line
+		{thickness 10}
+	}
+	{Volume "gun"
+		{tags "gun"}
+		{component "gun"}
+		{able {obstacle 0}} ; 2026-12-22 repair access: the launcher no longer widens the footprint that blocks soldiers and routes (still hit by bullets, blast and vehicles); was no able line
+		{thickness 2} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") launch rails 2 [G] zis6_bm8_48.def gun thickness(2), was 10
+	}
+	{Volume "turret"
+		{tags "turret"}
+		{component "turret"}
+		{able {obstacle 0}} ; 2026-12-22 repair access: the launcher no longer widens the footprint that blocks soldiers and routes (still hit by bullets, blast and vehicles); was no able line
+		{thickness 2} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") launcher frame 2 [G] family bm13_studebaker.def / bm31_12.def turret 2, was 10
+	}
+	{Extension "bm8-48.mdl"}
+	{bone "turret"
+		{limits -50 50}
+		{speed 0.002}
+	}
+	{bone "gun_rot"
+		{speed 0.002}
+	}
+	(mod "mp"
+		{brain
+			{properties
+				{fire_mode hold}
+			}
+		}
+	)
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:bm8)
+	{tag "robz_nxt_82 robz_nxr_8 robz_ckv robz_pm_bm8_48 robz_prk_120 robz_cktail robz_cks_8 robz_cki_s_bm8"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 61.44 kg (count 510.72, other 0), explodes over 9.22 kg = count 76.61 (bucket 82), 8.31 counts per kg (bucket 8); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 111.36 kg, events s8, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): gun and turret parts (repair times as bm13 and cannon.ext); the rail volumes gun, gun2, gun_rot
+	;   name part gun and the volume turret names part turret, which did not exist (robz_rocket_launchers.inc alert
+	;   robz_rl_no_component: "Add {component gun} to the def"). Was: no gun or turret part, the launcher could not break
+	{component "gun"
+		{RepairTime 20}
+	}
+	{component "turret"
+		{RepairTime 30}
+	}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(bodyback) x(-28) y(0.5) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
+}

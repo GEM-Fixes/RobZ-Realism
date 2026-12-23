@@ -11,7 +11,10 @@
 		{if not tagged "%a_uwu" ;prevent infloop crash.
 			{tags add "%a_uwu"}
 			{tags add "%a"} ;the tag for the function
-			{call "delay_tag"}
+			; ALERT robz_blast_counter_retired_call (2026-11-29): the text stood in {on "delay_tag"}, which only this define called.
+			;   2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (event budget: at most 255 events per unit).
+			;   Was: {call "delay_tag"}
+			{con "ROBZ-ALERT robz_blast_counter_retired_call: delay_tag was used but the old blast counter is retired, in tank.inc delay_tag"}
 			{tags remove "%a"}
 			{tags remove "%a_uwu"}
 		}
@@ -21,11 +24,8 @@
 	;   the old chain is out: 10 damage_counter_blast_add includes, combat_capable_check_blast and the
 	;   Knocked Out From Armor Fatigue branch. Only the retired files called this handler (by the define
 	;   delay_tag above). The new pool: tank/safeties/safety_pool.inc. Old chain: E:/arsenal-tmp/wave9/w12/orig.
-	; ALERT robz_blast_counter_retired_call (2026-11-29): something still calls delay_tag, which only the retired
-	;   blast counter did: a retired file is back in use or a new caller came in. Costs nothing unless called.
-	{on "delay_tag"
-		{con "ROBZ-ALERT robz_blast_counter_retired_call: delay_tag was called but the old blast counter is retired, in tank.inc delay_tag"}
-	}
+	; ALERT robz_blast_counter_retired_call (2026-11-29): something still uses the define delay_tag, which only the retired
+	;   blast counter did: a retired file is back in use or a new caller came in. The alert stands in the define above.
 
 	; 2026-11-29 W5 robz_spall_watch (owner: "31.4 drop"; plan W5): called by every spall capture of
 	;   damage_process_bullet_hit. One delay for all calls, so it runs 1 s after the last capture: it clears the sp_*
@@ -34,9 +34,9 @@
 	;   Costs one tag test per second of hits.
 	{on "robz_spall_watch"
 		{delay 1
-			{tags remove "sp_lodged sg_hd"}	; 2026-11-29 W4
+			{tags remove "sp_lodged sg_hd sp_tbrk"}	; 2026-11-29 W4; sp_tbrk 2026-12-22
 			{if tagged "sp_due" {con "ROBZ-ALERT robz_spall_pend_stuck: sp_due still set 1 s after the last spall capture, the delay 0 roll did not run, in tank.inc robz_spall_watch"}}
-			{tags remove "sp_pend sp_due sp_v_body sp_v_turret sp_v_engine sp_v_ok sp_c_maximum sp_c_verybig sp_c_big sp_c_hv_verybig sp_c_hv_big sp_c_hv_medium sp_c_hv_small sp_c_fg sp_c_ok sp_f_front sp_f_back sp_f_left sp_f_right sp_f_top sp_f_bottom sp_f_ok"}
+			{call "robz_spall_off"}	; 2026-12-22 owner: "do the spall plan, just dont break the other systems.": all spall tags, listed once in safety_spall.inc robz_spall_clear. Was: the old list here
 		}
 	}
 
@@ -56,6 +56,9 @@
 	(include "tank/safeties/safety_open.inc")
 	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 include, was none
 	(include "tank/safeties/safety_fire.inc")
+	; 2026-12-22 owner: "do the spall plan, just dont break the other systems.": what a spall does by plate,
+	;   place and shell (safety_spall.inc); it uses defines of safety_fire.inc, so after it. Was: none
+	(include "tank/safeties/safety_spall.inc")
 	; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
 	;   direct hits of 149 mm class HE (safety_bighe.inc, called in each class file {on bullet_hit}). Was: none
 	(include "tank/safeties/safety_bighe.inc")
@@ -485,24 +488,37 @@
 					}
 					{if hit_side front
 						{if rand (* %pierce_transmission_break 0.3)
-							{if not "transmission_destroyed"
-								{set "transmission_destroyed" 1}
-								{call "transmission_break"}
+							; 2026-12-22 owner: "Make sure all armored cars have a transmission": the flag transmission_destroyed is set only on a unit that
+							;   has the part, working or broken (as robz_mod_transmission); on a unit without it the flag blocked the engine
+							;   toggle with a wrong report. A broken part is still destroyed here. The number 1 in the work tests below needs
+							;   a real part. Chances unchanged. Was: {if not "transmission_destroyed" {set "transmission_destroyed" 1}
+							;   {call "transmission_break"}} with no part test, and {if work "transmission" three times
+							{if work "transmission" 1
+								{if not "transmission_destroyed"
+									{set "transmission_destroyed" 1}
+									{call "transmission_break"}
+								}
+								else broken "transmission" 1
+								{if not "transmission_destroyed"
+									{set "transmission_destroyed" 1}
+									{components "transmission" destroy}
+									{damage_report "transmission" "<c(FF1F00)>Transmission destroyed<c(FFFFFF)>"}
+								}
 							}
 							else rand (* %pierce_transmission_break 0.85)
-							{if work "transmission"
+							{if work "transmission" 1
 								{call "transmission_break"}
 							}
 						}
 						else hit_side back
 						{if rand (* %pierce_transmission_break 0.2)
-							{if work "transmission"
+							{if work "transmission" 1
 								{call "transmission_break"}
 							}
 						}
 						else
 						{if rand (* %pierce_transmission_break 0.4)
-							{if work "transmission"
+							{if work "transmission" 1
 								{call "transmission_break"}
 							}
 						}
@@ -560,64 +576,22 @@
 								{set "crew_emit_time" 0}
 							}
 						}
-						{if work "mover"
-							{chassis_work 0}
-							{tags add "stopped"}
-						}
-						{if work "turret"
-							{ik_enable "turret" 0}
-							{tags add "turr_jummed"}
-						}
-						{weapon_work "gun" 0}{weapon_work "gun1_2" 0}{weapon_work "gun2" 0}{weapon_work "mgun" 0}{weapon_work "mgun1" 0}{weapon_work "mgun2" 0}{weapon_work "mgun3" 0}
-						{delay (* %crew_shock_time 0.5)
-							{if tagged "stopped"
-								{tags remove "stopped"}
-								{if work "mover"
-									{if not tagged "engine_brake"
-										{if "engine_on"
-											{if not "wheel_teared"
-												{chassis_work 1}
-											}
-										}
-									}
-								}
+						; 2026-12-22 owner: "yes" to "Stop a short stun from ending a longer one early": the stun holds the tags pw_ and ph_ with the
+						;   name of this row and ends in robz_stun_over (general_scripts_defines.inc). A row with stun 0 (every bullet row)
+						;   does not touch weapons, turret and driving any more. Was: the end gave everything back here, whatever else ran.
+						{if rand (* %crew_shock_time 1000000)
+							{tags add "robz_wpn_off pw_%staff"}	; robz_wpn_off: the weapons are off for a stun, read by the burst pauses
+							{if work "mover"
+								{chassis_work 0}
+								{tags add "stopped ph_%staff"}
 							}
-						}
-						{delay %crew_shock_time
-							{if not tagged "gun_brake"
-								{if tagged "gun_mode_unit"
-									{if not tagged "gun_changing"
-										{if "gun_mode"
-											{weapon_work "gun1_2" 1}
-											else
-											{weapon_work "gun" 1}
-										}
-									}
-									else tagged "gun_mode_unit_art"
-									{if not tagged "gun_changing"
-										{if "gun_mode"
-											{weapon_work "gun1_2" 1}
-											else
-											{weapon_work "gun" 1}
-										}
-									}
-									else
-									{weapon_work "gun" 1}
-								}
+							{if work "turret"
+								{ik_enable "turret" 0}
+								{tags add "turr_jummed"}
 							}
-							{weapon_work "gun2" 1}{if not tagged "commander_down"{weapon_work "mgun" 1}}{weapon_work "mgun1" 1}{weapon_work "mgun2" 1}{weapon_work "mgun3" 1}
-							{if tagged "turr_jummed"
-								{if tagged "turret_brake"
-									{tags remove "turr_jummed"}
-									else tagged "turret_stopped_by_body"
-									{tags remove "turr_jummed"}
-									else
-									{tags remove "turr_jummed"}
-									{if work "turret_drive"
-										{ik_enable "turret" 1}
-									}
-								}
-							}
+							{weapon_work "gun" 0}{weapon_work "gun1_2" 0}{weapon_work "gun2" 0}{weapon_work "mgun" 0}{weapon_work "mgun1" 0}{weapon_work "mgun2" 0}{weapon_work "mgun3" 0}
+							{delay (* %crew_shock_time 0.5) {tags remove "ph_%staff"}{call "robz_stun_over"}}
+							{delay %crew_shock_time {tags remove "pw_%staff"}{call "robz_stun_over"}}
 						}
 					}
 					else volume "turret"
@@ -822,44 +796,13 @@
 								}
 							}
 						}
-						{ik_enable "turret" 0}
-						{weapon_work "gun" 0}{weapon_work "gun1_2" 0}{weapon_work "gun2" 0}{weapon_work "mgun" 0}{weapon_work "mgun1" 0}{weapon_work "mgun2" 0}{weapon_work "mgun3" 0}
-						{tags add "turr_jummed"}
-						{delay %crew_shock_time
-							{if not tagged "gun_brake"
-								{if tagged "gun_mode_unit"
-									{if not tagged "gun_changing"
-										{if "gun_mode"
-											{weapon_work "gun1_2" 1}
-											else
-											{weapon_work "gun" 1}
-										}
-									}
-									else tagged "gun_mode_unit_art"
-									{if not tagged "gun_changing"
-										{if "gun_mode"
-											{weapon_work "gun1_2" 1}
-											else
-											{weapon_work "gun" 1}
-										}
-									}
-									else
-									{weapon_work "gun" 1}
-								}
-							}
-							{weapon_work "gun2" 1}{if not tagged "commander_down"{weapon_work "mgun" 1}}{weapon_work "mgun1" 1}{weapon_work "mgun2" 1}{weapon_work "mgun3" 1}
-							{if tagged "turr_jummed"
-								{if tagged "turret_brake"
-									{tags remove "turr_jummed"}
-									else tagged "turret_stopped_by_body"
-									{tags remove "turr_jummed"}
-									else
-									{tags remove "turr_jummed"}
-									{if work "turret_drive"
-										{ik_enable "turret" 1}
-									}
-								}
-							}
+						; 2026-12-22 owner: "yes" to "Stop a short stun from ending a longer one early": as in the hull branch above, tag pt_ and the
+						;   name of this row. Was: the end gave weapons and turret back here, whatever else ran.
+						{if rand (* %crew_shock_time 1000000)
+							{tags add "robz_wpn_off pt_%staff turr_jummed"}
+							{ik_enable "turret" 0}
+							{weapon_work "gun" 0}{weapon_work "gun1_2" 0}{weapon_work "gun2" 0}{weapon_work "mgun" 0}{weapon_work "mgun1" 0}{weapon_work "mgun2" 0}{weapon_work "mgun3" 0}
+							{delay %crew_shock_time {tags remove "pt_%staff"}{call "robz_stun_over"}}
 						}
 					}
 					else volume "mantlet"
@@ -867,10 +810,12 @@
 					; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): the destroy roll now needs the unit tag robz_gun_bighit (robz_gun_bighit.inc, same chance);
 					;   was: the destroy roll of the row value x 0.1 on every mantlet pierce, tagged or not
 					; 2026-12-06 (owner 2026-12-06: "do the mantlet fix and wreck fix as you suggest", open item N-532): one gun roll per pierce. A mantlet the def also tags gun (26 defs: su76, grant_m3, hetzer, flammpz38, jagdpanzer_iv_l48, cometa34, black_prince, 13 M4, su122 mantlet2) already rolled gun_hit above (pierce_gun_main, destroy and break), so it skips the mantlet gun rows; as the mantlet1 branch below does. Was: both rolls ran
-					{if not volume "gun"
 					; 2026-12-10 owner: "mantlet penetration and wear should be able to break gun elevation and the gun itself":
 					;   elevation jam roll by shell class (safety_pool.inc). Was: none
+					; 2026-12-22 owner: "mantlet damage having no practical effect": the jam roll is outside the not-gun gate, a mantlet also
+					;   tagged gun (Sherman, Hetzer, SU-122 ...) jams too; the gun rolls stay gated (N-532). Was: inside the gate
 					("robz_mantlet_pierce")
+					{if not volume "gun"
 					("robz_rgb_pre_mantlet" p(%pierce_mantlet__gun_destroy))
 					{if tagged "rgb_d"
 						{if not "gun_destroyed"
@@ -896,6 +841,7 @@
 					; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet (l335, l335c, l35lf name it without a tag); a mantlet1 the def tags gun (ho-ri_1) keeps
 					;   the gun result (nothing). Same rows as the mantlet branch above. Was: mantlet1 matched no branch here.
 					else volume "mantlet1"
+					("robz_mantlet_pierce")	; 2026-12-22 owner: "mantlet damage having no practical effect": jam roll as volume mantlet. Was: none
 					{if not volume "gun"
 						{burn fx "smoke_dead_tank3" fake}
 						; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): the destroy roll now needs the unit tag robz_gun_bighit (robz_gun_bighit.inc, same chance);
@@ -978,6 +924,8 @@
 						("cut_shield_part" args "armor_turret")
 					}
 				}
+				; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"
+				;   (fault B-9): shieldr10, shieldl7, shieldl9 and shieldl10 are new in the three lists below. Was: these four skirt plates stayed on.
 				{if component "shield"
 					{if stuff "shell_big"
 						("cut_shield_part" args "shieldr1")
@@ -989,13 +937,17 @@
 						("cut_shield_part" args "shieldr7")
 						("cut_shield_part" args "shieldr8")
 						("cut_shield_part" args "shieldr9")
+						("cut_shield_part" args "shieldr10")
 						("cut_shield_part" args "shieldl1")
 						("cut_shield_part" args "shieldl2")
 						("cut_shield_part" args "shieldl3")
 						("cut_shield_part" args "shieldl4")
 						("cut_shield_part" args "shieldl5")
 						("cut_shield_part" args "shieldl6")
+						("cut_shield_part" args "shieldl7")
 						("cut_shield_part" args "shieldl8")
+						("cut_shield_part" args "shieldl9")
+						("cut_shield_part" args "shieldl10")
 						else stuff "shell_big_no_filler"	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
 						("cut_shield_part" args "shieldr1")
 						("cut_shield_part" args "shieldr2")
@@ -1006,13 +958,17 @@
 						("cut_shield_part" args "shieldr7")
 						("cut_shield_part" args "shieldr8")
 						("cut_shield_part" args "shieldr9")
+						("cut_shield_part" args "shieldr10")
 						("cut_shield_part" args "shieldl1")
 						("cut_shield_part" args "shieldl2")
 						("cut_shield_part" args "shieldl3")
 						("cut_shield_part" args "shieldl4")
 						("cut_shield_part" args "shieldl5")
 						("cut_shield_part" args "shieldl6")
+						("cut_shield_part" args "shieldl7")
 						("cut_shield_part" args "shieldl8")
+						("cut_shield_part" args "shieldl9")
+						("cut_shield_part" args "shieldl10")
 						else stuff "size_big"
 						("cut_shield_part" args "shieldr1")
 						("cut_shield_part" args "shieldr2")
@@ -1023,13 +979,17 @@
 						("cut_shield_part" args "shieldr7")
 						("cut_shield_part" args "shieldr8")
 						("cut_shield_part" args "shieldr9")
+						("cut_shield_part" args "shieldr10")
 						("cut_shield_part" args "shieldl1")
 						("cut_shield_part" args "shieldl2")
 						("cut_shield_part" args "shieldl3")
 						("cut_shield_part" args "shieldl4")
 						("cut_shield_part" args "shieldl5")
 						("cut_shield_part" args "shieldl6")
+						("cut_shield_part" args "shieldl7")
 						("cut_shield_part" args "shieldl8")
+						("cut_shield_part" args "shieldl9")
+						("cut_shield_part" args "shieldl10")
 					}
 				}
 				{if "transmission_destroyed"
@@ -1098,6 +1058,7 @@
 		;   the class files before the first and after the last row. Was: no guard. Rolls inside %staff are not touched.
 		{if not tagged "rhl_once"
 		{tags add "rhl_once"}
+		{tags remove "sp_cap"}	; 2026-12-22: one spall capture per shell (below). Was: none
 		{if stuff "shell"
 			{if volume "engine"
 				{damage_report "hit_engine" "Hit: Engine"}
@@ -1313,351 +1274,47 @@
 			;   so the class, face and volume of the hit travel as tags. Was: every row below rolled at once, pierced or not.
 			;   Tags, not flags: the flag table does not grow. Chances, seats and the Knocked out row unchanged.
 			;   A shattered shell went through the plate, so its pierce removed sp_pend: no spall (A6 skip row, plan :1292).
-			;   Several class lines of one vehicle can match one shell; each keeps its own roll as before, so the rolls
-			;   do not clear the tags: the next capture and robz_spall_watch, 1 s after the last capture, clear them.
-			{tags remove "sp_pend sp_due sp_v_body sp_v_turret sp_v_engine sp_v_ok sp_c_maximum sp_c_verybig sp_c_big sp_c_hv_verybig sp_c_hv_big sp_c_hv_medium sp_c_hv_small sp_c_fg sp_c_ok sp_f_front sp_f_back sp_f_left sp_f_right sp_f_top sp_f_bottom sp_f_ok"}
-			{tags remove "sp_lodged"}	; 2026-11-29 W4
-			{tags add "sp_pend sp_due"}
-			{if volume "mantlet" {tags add "sp_v_turret sp_v_ok"}
-				else volume "mantlet2" {tags add "sp_v_turret sp_v_ok"}
-				else volume "mantlet1" {if not volume "gun" {tags add "sp_v_turret sp_v_ok"}}	; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet; was no capture
-				else volume "mantled" {tags add "sp_v_turret sp_v_ok"}
-				else volume "hole_man" {tags add "sp_v_turret sp_v_ok"}
-				else volume "body" {tags add "sp_v_body sp_v_ok"}
-				else volume "turret" {tags add "sp_v_turret sp_v_ok"}
-				else volume "engine" {tags add "sp_v_engine sp_v_ok"}
-				else component "body" {tags add "sp_v_body sp_v_ok"}
-				else component "turret" {tags add "sp_v_turret sp_v_ok"}
-				else component "engine" {tags add "sp_v_engine sp_v_ok"}
-			}
-			{if stuff "shell_maximum" {tags add "sp_c_maximum sp_c_ok"}
-				else stuff "shell_verybig" {tags add "sp_c_verybig sp_c_ok"}
-				else stuff "shell_big" {tags add "sp_c_big sp_c_ok"}
-				else stuff "highvel_verybig" {tags add "sp_c_hv_verybig sp_c_ok"}
-				else stuff "highvel_big" {tags add "sp_c_hv_big sp_c_ok"}
-				else stuff "highvel_medium" {tags add "sp_c_hv_medium sp_c_ok"}
-				else stuff "highvel_small" {tags add "sp_c_hv_small sp_c_ok"}
-			}
-			{if stuff "fg" {tags add "sp_c_fg"}}
-			{if hit_side front {tags add "sp_f_front sp_f_ok"}
-				else hit_side back {tags add "sp_f_back sp_f_ok"}
-				else hit_side left {tags add "sp_f_left sp_f_ok"}
-				else hit_side right {tags add "sp_f_right sp_f_ok"}
-				else hit_side top {tags add "sp_f_top sp_f_ok"}
-				else hit_side bottom {tags add "sp_f_bottom sp_f_ok"}
-			}
-			{call "robz_spall_watch"}
-			; 2026-11-29 W5: the roll. Rows as before, only the command tests read the tags now: stuff "fg" -> tagged sp_c_fg,
-			;   hit_side front / back -> tagged sp_f_front / sp_f_back, stuff "shell_verybig" / "shell_maximum" -> tagged
-			;   sp_c_verybig / sp_c_maximum. Was: the same rows at the hit, before the armour test.
-			{delay 0
-				{tags remove "sp_due"}
-				{if tagged "sp_pend"
-					; ALERT robz_spall_after_pierce (2026-11-29): a pierce removed sp_pend in this tick, yet sp_pend is set again:
-					;   two shells in one tick, one through and one not, or the pierce removal failed. Costs one tag test per roll.
-					{if tagged "pc_once" {con "ROBZ-ALERT robz_spall_after_pierce: a spall roll runs although a pierce removed sp_pend in the same tick, in tank.inc damage_process_bullet_hit"}}
-					; ALERT robz_spall_no_class (2026-11-29): the hit left no class tag sp_c_ok or no face tag sp_f_ok: a class line
-					;   was added to a tank class file without a capture row here, or the hit had no side. Costs two tag tests per roll.
-					{if not tagged "sp_c_ok" {con "ROBZ-ALERT robz_spall_no_class: a spall roll has no class tag sp_c_*, add the class to the capture chain in tank.inc damage_process_bullet_hit"}
-						else not tagged "sp_f_ok" {con "ROBZ-ALERT robz_spall_no_class: a spall roll has no face tag sp_f_*, the hit gave no side, in tank.inc damage_process_bullet_hit"}
-					}
-					; ALERT robz_spall_wrong_volume (2026-11-29): the spall gate let in a volume that is not body, turret, mantlet or
-					;   engine by name or part: the gate chain above and the sp_v capture chain disagree. Costs one tag test per roll.
-					{if not tagged "sp_v_ok" {con "ROBZ-ALERT robz_spall_wrong_volume: a spall roll runs for a volume outside body, turret, mantlet, engine, in tank.inc damage_process_bullet_hit"}}
-					; 2026-11-29 W4 (owner 14.2; plan P3.2 item 7 and A6 step 4): a burst inside the plate. An HE hit in band h or d
-					;   (sg_hd, set by safety_pool.inc robz_pool_mark_hd) that no pierce followed got into the plate and burst
-					;   there [V eBullet.cpp:879-886: stopped, no pierce call]. It already had its one heavy roll in the pool: no
-					;   spall rows on top. Tag sp_lodged, cleared with the sp_* tags. Rows below unchanged, one level deeper only
-					;   in meaning (indent kept).
-					; ALERT robz_hew_lodged_no_half (2026-11-29): a lodged burst has no face tag sp_f_*, so its half is unknown.
-					;   Costs nothing on the normal path (final else, lodged hits only).
-					{if tagged "sp_c_fg" {if tagged "sg_hd" {tags add "sp_lodged"}}}
-					{if tagged "sp_lodged"
-						{if tagged "sp_f_ok"
-							else {con "ROBZ-ALERT robz_hew_lodged_no_half: a burst inside the plate has no face tag, in tank.inc damage_process_bullet_hit"}
-						}
-					else
-					; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
-					;   149 mm class HE: one crew roll in safety_bighe.inc instead of these. Was: the sp_c_fg rows for every fg hit
-					{if tagged "sp_c_maximum"
-						else tagged "sp_c_fg"
-						{if rand (* %hit_tank__kill_charger 0.7){kill_crew "charger"}}
-						{if rand (* %hit_tank__kill_gunner 0.7) {kill_crew "gunner"}}
-						{if rand (* %hit_tank__kill_driver 0.7) {kill_crew "driver"}}
-						{if rand (* %hit_tank__kill_commander 0.7) {kill_crew "commander"}}
-						{if rand (* %hit_tank__kill_gunner2 0.7) {kill_crew "gunner2"}}
-					}
-					{if tagged "sp_f_front"
-						{if rand (* %hit_tank__inter_spall 0.7)
-							{damage_report "spall" "Internal spalling"}
-							{if rand %hit_tank__kill_charger {kill_crew "charger"}}
-							{if rand %hit_tank__kill_gunner {kill_crew "gunner"}}
-							{if rand %hit_tank__kill_driver {kill_crew "driver"}}
-							{if rand %hit_tank__kill_commander {kill_crew "commander"}}
-							{if rand %hit_tank__kill_gunner2 {kill_crew "gunner2"}}
-							{if "light_tank"
-								{if "ammo_cooked"
-									{if rand %hit_body__ammo_fire
-										{tags remove "ammo_overload"}
-										{tags remove "ammo_normal_load"}
-										{call "explosion"}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-								else "medium_tank"
-								{if "ammo_cooked"
-									{if tagged "sp_c_verybig"
-										{if rand %hit_body__ammo_fire
-											{tags remove "ammo_overload"}
-											{tags remove "ammo_normal_load"}
-											{call "explosion"}
-										}
-										else tagged "sp_c_maximum"
-										{if rand %hit_body__ammo_fire
-											{tags remove "ammo_overload"}
-											{tags remove "ammo_normal_load"}
-											{call "explosion"}
-										}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(300))
-								else "heavy_tank"
-								{if "ammo_cooked"
-									{if tagged "sp_c_maximum"
-										{if rand %hit_body__ammo_fire
-											{tags remove "ammo_overload"}
-											{tags remove "ammo_normal_load"}
-											{call "explosion"}
-										}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(360))
-								else "super_heavy_tank"
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								{if rand 0.5 ("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(450))}
-								else
-								{if "ammo_cooked"
-									{if rand %hit_body__ammo_fire
-										{tags remove "ammo_overload"}
-										{tags remove "ammo_normal_load"}
-										{call "explosion"}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
+			;   The tags are cleared by the next capture and by robz_spall_watch, 1 s after the last capture. (Until 2026-12-22
+			;   each class line that fitted the shell kept a roll of its own, see below.)
+			; 2026-12-22 owner: "do the spall plan, just dont break the other systems."
+			;   One capture per shell (tag sp_cap): the first class row that fits takes the hit, so bullet100.rus.fg (tags shell_big
+			;   and highvel_big) spalls once, by its HE row. Was: every matching row captured and rolled.
+			;   One roll per tick: the roll takes sp_pend away. The chance is as before (hit_tank__inter_spall x face .7 / 1 / 1.2);
+			;   what a spall does is in safety_spall.inc robz_spall_effect. Was: three copies by face with one flat seat chance, a
+			;   second HE seat roll (x 0.7, also without a spall), a knock-out roll for HE and the old ammunition ladder.
+			;   Armoured cars keep those old rows (robz_spall_car); only they still read hit_tank__kill_* and hit_body__ammo_fire here.
+			;   Two shells in one tick (review fix, same day): the first one keeps the roll (sp_pend still waits), so chance, stun
+			;   time, calibre and place all come from one shell. Was: the second shell wrote its tags over the first one.
+			{if tagged "sp_cap"
+				else tagged "sp_pend"
+				else
+				{tags add "sp_cap"}
+				{call "robz_spall_capture"}
+				{delay 0
+					{tags remove "sp_due sp_cap"}
+					{if tagged "sp_pend"
+						{tags remove "sp_pend"}
+						{call "robz_spall_sort"}
+						{if tagged "sp_lodged"	; burst inside the plate: crew only, always; 149 mm: safety_bighe.inc has its own rule
+							{if tagged "armored_car"
+								else tagged "sp_c_maximum"
+								else {tags add "sp_t_%crew_shock_time"}{call "robz_spall_effect"}
 							}
-							{if tagged "sp_c_fg"
-								; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
-								;   no knock-out lottery for 149 mm class HE: safety_bighe.inc gives the minimum band. Was: the roll for every fg hit
-								{if tagged "sp_c_maximum"
-									else rand (* %hit_tank__inter_spall 0.3)
-									{if not "internal_damage"
-										{set "internal_damage" 1}
-										;{components "internal_components" break}
-										{reset_manual_control}
-										{able select 0}
-										{able repaired 0}
-										{call "notify_break"}
-										{tags add "destroyed"}
-										; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the one knock-out line of robz_endstate.inc, part tag end, red Knocked Out: Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": no line when the vehicle already has its end line. Was: {damage_report "internal" "<c(FF1F00)>Knocked out<c(FFFFFF)>"}
-										("robz_end_ko")
-										{delay 3 1
-											{call "engine stop view"}
-											{crew_emit}
-											{delay 2{crew_emit}}
-											{delay 4{crew_emit}}
-											{delay 6{crew_emit}}
-											{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
-										}
-									}
-								}
+							else
+							{if tagged "sp_f_front" {if rand (* %hit_tank__inter_spall 0.7) {tags add "sp_hit"}}
+								else tagged "sp_f_back" {if rand (* %hit_tank__inter_spall 1.2) {tags add "sp_hit"}}
+								else rand (* %hit_tank__inter_spall 1.0) {tags add "sp_hit"}
 							}
-						}
-						else tagged "sp_f_back"
-						{if rand (* %hit_tank__inter_spall 1.2)
-							{damage_report "spall" "Internal spalling"}
-							{if rand %hit_tank__kill_charger {kill_crew "charger"}}
-							{if rand %hit_tank__kill_gunner {kill_crew "gunner"}}
-							{if rand %hit_tank__kill_driver {kill_crew "driver"}}
-							{if rand %hit_tank__kill_commander {kill_crew "commander"}}
-							{if rand %hit_tank__kill_gunner2 {kill_crew "gunner2"}}
-							{if "light_tank"
-								{if "ammo_cooked"
-									{if rand %hit_body__ammo_fire
-										{tags remove "ammo_overload"}
-										{tags remove "ammo_normal_load"}
-										{call "explosion"}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-								else "medium_tank"
-								{if "ammo_cooked"
-									{if tagged "sp_c_verybig"
-										{if rand %hit_body__ammo_fire
-											{tags remove "ammo_overload"}
-											{tags remove "ammo_normal_load"}
-											{call "explosion"}
-										}
-										else tagged "sp_c_maximum"
-										{if rand %hit_body__ammo_fire
-											{tags remove "ammo_overload"}
-											{tags remove "ammo_normal_load"}
-											{call "explosion"}
-										}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(300))
-								else "heavy_tank"
-								{if "ammo_cooked"
-									{if tagged "sp_c_maximum"
-										{if rand %hit_body__ammo_fire
-											{tags remove "ammo_overload"}
-											{tags remove "ammo_normal_load"}
-											{call "explosion"}
-										}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(360))
-								else "super_heavy_tank"
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								{if rand 0.5 ("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(450))}
-								else
-								{if "ammo_cooked"
-									{if rand %hit_body__ammo_fire
-										{tags remove "ammo_overload"}
-										{tags remove "ammo_normal_load"}
-										{call "explosion"}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-							}
-							{if tagged "sp_c_fg"
-								; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
-								;   no knock-out lottery for 149 mm class HE: safety_bighe.inc gives the minimum band. Was: the roll for every fg hit
-								{if tagged "sp_c_maximum"
-									else rand (* %hit_tank__inter_spall 0.3)
-									{if not "internal_damage"
-										{set "internal_damage" 1}
-										;{components "internal_components" break}
-										{reset_manual_control}
-										{able select 0}
-										{able repaired 0}
-										{call "notify_break"}
-										{tags add "destroyed"}
-										; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the one knock-out line of robz_endstate.inc, part tag end, red Knocked Out: Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": no line when the vehicle already has its end line. Was: {damage_report "internal" "<c(FF1F00)>Knocked out<c(FFFFFF)>"}
-										("robz_end_ko")
-										{delay 3 1
-											{call "engine stop view"}
-											{crew_emit}
-											{delay 2{crew_emit}}
-											{delay 4{crew_emit}}
-											{delay 6{crew_emit}}
-											{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
-										}
-									}
-								}
-							}
-						}
-						else
-						{if rand (* %hit_tank__inter_spall 1.0)
-							{damage_report "spall" "Internal spalling"}
-							{if rand %hit_tank__kill_charger {kill_crew "charger"}}
-							{if rand %hit_tank__kill_gunner {kill_crew "gunner"}}
-							{if rand %hit_tank__kill_driver {kill_crew "driver"}}
-							{if rand %hit_tank__kill_commander {kill_crew "commander"}}
-							{if rand %hit_tank__kill_gunner2 {kill_crew "gunner2"}}
-							{if "light_tank"
-								{if "ammo_cooked"
-									{if rand %hit_body__ammo_fire
-										{tags remove "ammo_overload"}
-										{tags remove "ammo_normal_load"}
-										{call "explosion"}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-								else "medium_tank"
-								{if "ammo_cooked"
-									{if tagged "sp_c_verybig"
-										{if rand %hit_body__ammo_fire
-											{tags remove "ammo_overload"}
-											{tags remove "ammo_normal_load"}
-											{call "explosion"}
-										}
-										else tagged "sp_c_maximum"
-										{if rand %hit_body__ammo_fire
-											{tags remove "ammo_overload"}
-											{tags remove "ammo_normal_load"}
-											{call "explosion"}
-										}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(300))
-								else "heavy_tank"
-								{if "ammo_cooked"
-									{if tagged "sp_c_maximum"
-										{if rand %hit_body__ammo_fire
-											{tags remove "ammo_overload"}
-											{tags remove "ammo_normal_load"}
-											{call "explosion"}
-										}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(360))
-								else "super_heavy_tank"
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								{if rand 0.5 ("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(450))}
-								else
-								{if "ammo_cooked"
-									{if rand %hit_body__ammo_fire
-										{tags remove "ammo_overload"}
-										{tags remove "ammo_normal_load"}
-										{call "explosion"}
-									}
-								}
-								("crew_shock" crew_shock_time(%crew_shock_time))
-								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-							}
-							{if tagged "sp_c_fg"
-								; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
-								;   no knock-out lottery for 149 mm class HE: safety_bighe.inc gives the minimum band. Was: the roll for every fg hit
-								{if tagged "sp_c_maximum"
-									else rand (* %hit_tank__inter_spall 0.3)
-									{if not "internal_damage"
-										{set "internal_damage" 1}
-										;{components "internal_components" break}
-										{reset_manual_control}
-										{able select 0}
-										{able repaired 0}
-										{call "notify_break"}
-										{tags add "destroyed"}
-										; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the one knock-out line of robz_endstate.inc, part tag end, red Knocked Out: Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": no line when the vehicle already has its end line. Was: {damage_report "internal" "<c(FF1F00)>Knocked out<c(FFFFFF)>"}
-										("robz_end_ko")
-										{delay 3 1
-											{call "engine stop view"}
-											{crew_emit}
-											{delay 2{crew_emit}}
-											{delay 4{crew_emit}}
-											{delay 6{crew_emit}}
-											{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
-										}
-									}
-								}
+							{if tagged "armored_car"
+								("robz_spall_car" spall(%hit_tank__inter_spall) shock(%crew_shock_time) ammo_fire(%hit_body__ammo_fire) kill_charger(%hit_tank__kill_charger) kill_gunner(%hit_tank__kill_gunner) kill_driver(%hit_tank__kill_driver) kill_commander(%hit_tank__kill_commander) kill_gunner2(%hit_tank__kill_gunner2))
+								else tagged "sp_hit"
+								{tags add "sp_t_%crew_shock_time"}
+								{call "robz_spall_effect"}
 							}
 						}
 					}
-					}	; 2026-11-29 W4: end of the not-lodged rows
-				}	; 2026-11-29 W5: end of the sp_pend roll
-			}	; 2026-11-29 W5: end of the delay 0
+				}
+			}
 			}	; 2026-11-29 spallgate: end of the body / turret / engine gate
 			{if volume "body"
 				{if rand %hit_body__explosive
@@ -1800,52 +1457,36 @@
 								{tags add "turr_jummed1"}
 							}
 							{weapon_work "gun" 0}{weapon_work "gun1_2" 0}{weapon_work "gun2" 0}{weapon_work "mgun" 0}{weapon_work "mgun1" 0}{weapon_work "mgun2" 0}{weapon_work "mgun3" 0}
+							; 2026-12-22 owner: "yes" to "Stop a short stun from ending a longer one early": the near burst holds the tag bw_ with its energy
+							;   and ends in robz_stun_over (general_scripts_defines.inc). Its own halt (stopped1, turr_jummed1) ends with the last near
+							;   burst; a halt of another stun (stopped, turr_jummed) stays. Was: the end gave everything back here, whatever else ran.
+							{tags add "robz_wpn_off bw_%blast_energy"}	; robz_wpn_off: the weapons are off for a stun, read by the burst pauses
 							{delay %blast_crew_shock_time
-								{if not tagged "gun_brake"
-									{if tagged "gun_mode_unit"
-										{if not tagged "gun_changing"
-											{if "gun_mode"
-												{weapon_work "gun1_2" 1}
-												else
-												{weapon_work "gun" 1}
-											}
-										}
-										else tagged "gun_mode_unit_art"
-										{if not tagged "gun_changing"
-											{if "gun_mode"
-												{weapon_work "gun1_2" 1}
-												else
-												{weapon_work "gun" 1}
-											}
-										}
-										else
-										{weapon_work "gun" 1}
-									}
-								}
-								{weapon_work "gun2" 1}{if not tagged "commander_down"{weapon_work "mgun" 1}}{weapon_work "mgun1" 1}{weapon_work "mgun2" 1}{weapon_work "mgun3" 1}
-								{if tagged "stopped1"
-									{tags remove "stopped1"}
-									{if work "mover"
-										{if not tagged "engine_brake"
-											{if "engine_on"
-												{chassis_work 1}
+								{tags remove "bw_%blast_energy"}
+								{if tagged "bw_8"
+									else tagged "bw_6"
+									else tagged "bw_4"
+									else tagged "bw_3"
+									else tagged "bw_2"
+									else
+									{if tagged "stopped1"
+										{tags remove "stopped1"}
+										{if not tagged "stopped"
+											{if work "mover"
+												{if not tagged "engine_brake"
+													{if "engine_on"
+														{call "update_moveable"}	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": all drive parts and wheels are tested. Was: {chassis_work 1}
+													}
+												}
 											}
 										}
 									}
-								}
-								{if tagged "turr_jummed1"
-									{if tagged "turret_brake"
+									{if tagged "turr_jummed1"
 										{tags remove "turr_jummed1"}
-
-										else tagged "turret_stopped_by_body"
-										{tags remove "turr_jummed1"}
-										else
-										{tags remove "turr_jummed1"}
-										{if work "turret_drive"
-											{ik_enable "turret" 1}
-										}
+										{call "update_turret"}
 									}
 								}
+								{call "robz_stun_over"}
 							}
 							else
 							{delay 0.5
@@ -1880,34 +1521,55 @@
 			{if work "mover"
 				{if not tagged "engine_brake"
 					{if "engine_on"
-						{if work "trackleft" {if work "trackright" {chassis_work 1}}}
+						{call "update_moveable"}	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": all drive parts and wheels are tested. Was: {if work "trackleft" {if work "trackright" {chassis_work 1}}}
 					}
 				}
 			}
 			else component "turret_drive"
+			{kill_delay "robz_turr_free"}	; 2026-12-22 (fault B-8): the timer of that stick ends too, it cannot free a later one. Was: it ran on
+			{tags remove "robz_turr_stick"}	; 2026-12-22: a repaired drive also frees a stuck turret. Was: none
 			{call "update_turret"}
 			;2026-12-10 owner: "mantlet penetration and wear should be able to break gun elevation and the gun itself":
 			;   a gun repair frees the elevation jam. Was: none
+			; 2026-12-22: the elevation comes back only if drive and jam allow it (robz_elev_update); rows gun2 and mantlet are new.
+			;   Was: gun {ik_enable "gun_rot" 1}, vertical_drive {ik_enable "gun_rot"} (no number = 1)
 			else component "gun"
-			{if tagged "robz_elev_jam" {tags remove "robz_elev_jam"}{ik_enable "gun_rot" 1}}
+			{if tagged "robz_elev_jam" {kill_delay "robz_elev_free"}{tags remove "robz_elev_jam"}("robz_elev_update")}	; 2026-12-22 (fault B-8): the timer ends too. Was: it ran on and freed a later jam early
 			else component "vertical_drive"
-			{ik_enable "gun_rot"}
+			("robz_elev_update")
+			else component "gun2"
+			{weapon_work "gun2" 1}
+			else component "mantlet"
+			{if tagged "robz_elev_jam" {kill_delay "robz_elev_free"}{tags remove "robz_elev_jam"}("robz_elev_update")}	; 2026-12-22 (fault B-8): the timer ends too. Was: it ran on and freed a later jam early
 			else component "body"
 			{view stop "smoke4"}
 			{call "update_turret"}
 			{tags remove "turret_stopped_by_body"}
 			{tags remove "body_brake"}
-			{able "select" 1}
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"
+			;   (fault B-6): a knocked-out vehicle stays unselectable. Was: {able "select" 1} always
+			{if not tagged "destroyed" {able "select" 1}}
 			{call "robz_hull_bail"}	; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): the hull is whole, the bail ends and the guns come back. Was: none
 			else component "engine"
 			{tags remove "engine_brake"}
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): the steam of a
+			;   broken engine ends with its repair, its 30 s timer too, so it cannot cut a later steam. Was: it ran the 30 s out
+			{kill_delay "robz_steam"}
+			{view stop "smoke1"}
+			{set "smoke1" 0}
 		}
 	}
 	{on "update_turret"
 		{if work "turret"
 			{if work "body"
 				{if work "turret_drive"
-					{ik_enable "turret" 1}
+					; 2026-12-22: not while the turret sticks (robz_mod_turret_stick) or a crew stun holds it (turr_jummed, turr_jummed1).
+					;   Was: {ik_enable "turret" 1}
+					{if tagged "robz_turr_stick" {ik_enable "turret" 0}
+						else tagged "turr_jummed" {ik_enable "turret" 0}
+						else tagged "turr_jummed1" {ik_enable "turret" 0}
+						else {ik_enable "turret" 1}
+					}
 					else
 					{ik_enable "turret" 0}
 				}
@@ -2049,6 +1711,10 @@
 	{on break
 		{if component "turret"
 			{if not user_control
+				; 2026-12-22 owner: "do the spall plan, just dont break the other systems.": this break rolls the crew, so a
+				;   spall (and the 149 mm crew roll) of the same hit does not (safety_spall.inc, safety_bighe.inc). Was: no mark
+				{tags add "sp_tbrk"}
+				{delay 0.3 {tags remove "sp_tbrk"}}
 				{if rand 0.5 {kill_crew "gunner"}}
 				{if rand 0.5 {kill_crew "charger"}}
 				{if rand 0.5 {kill_crew "commander"}}
@@ -2255,6 +1921,11 @@
 	{on spawn
 		{tags add "armored_car"}
 	}
+	; 2026-12-22 owner: "yes" to "Stop a short stun from ending a longer one early": the Sd.Kfz. 8 tractor has these rows but not the block
+	;   tank, so it needs the end of a stun here; every other car has the same text twice. Was: none
+	{on "robz_stun_over" overload
+		("robz_stun_release")
+	}
 	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 crew in / out and operatable on / off hooks (safety_open.inc), was none in this block
 	("robz_open_hooks")
 	{on blast_hit
@@ -2262,7 +1933,12 @@
 		("robz_open_burst")
 		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 HE on the engine deck and the step-8 electrical roll (safety_fire.inc), was none
 		("robz_fire_burst")
-		{if min_energy 8
+		; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (fault MINE):
+		;   robz_mine.inc (robz_mine_break, robz_mine_wheel_ko) alone decides what a mine does, as in car.inc; here it
+		;   only rocks the vehicle. Was: a mine under a wheel or the belly (energy 40) ran the first row, sure knock-out.
+		{if stuff "mine"
+			{if min_energy 1 {impulse up 0.1 0.1 dir 0.4 0.2}}
+			else min_energy 8
 			("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
 			{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 				{call "explosion"}
@@ -2365,8 +2041,10 @@
 						{if not tagged "commander_down"
 							{tags add "commander_down"}
 							{with_linked_entity "gunner2" {ani_play "into_hatch_common"}}
-							{weapon_work "%mgun" 0}
-							{delay 1{weapon_work "%mgun" 0}}
+							; 2026-12-22 owner: "the roof machine gun bug": the place name is written out; %mgun is only filled in inside a define, so here it
+							;   named no weapon. Was: "%mgun" in these two rows and in the row below that switches it on
+							{weapon_work "mgun" 0}
+							{delay 1{weapon_work "mgun" 0}}
 							{delay 10
 								{if not tagged "hatch_mode_down"
 									{if tagged "commander_down"
@@ -2374,7 +2052,7 @@
 										{with_linked_entity "gunner2" {ani_play "into_hatch_common" -1}}
 										{delay 1.2
 											{if not tagged "commander_down"
-												{weapon_work "%mgun" 1}
+												{if tagged "robz_stun" else tagged "robz_wpn_off" else {weapon_work "mgun" 1}}	; 2026-12-22 owner: "the roof machine gun bug": not during a crew stun, the stun end switches it on. Was: no stun test
 												{with_linked_entity "gunner2" {ani_wind "pose_mgun_pz6" end}}
 											}
 										}
@@ -2386,7 +2064,12 @@
 				}
 			}
 		}
-		{if min_energy 30
+		; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (fault MINE):
+		;   robz_mine.inc (robz_mine_break, robz_mine_wheel_ko) alone decides what a mine does, as in car.inc; here it
+		;   only rocks the vehicle. Was: a mine under the belly (energy 40) ran the first row, sure knock-out.
+		{if stuff "mine"
+			{if min_energy 1 {impulse dir 0.7 0.2}}
+			else min_energy 30
 			("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
 			{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 				{call "explosion"}
@@ -2499,8 +2182,10 @@
 						{if not tagged "commander_down"
 							{tags add "commander_down"}
 							{with_linked_entity "gunner2" {ani_play "into_hatch_common"}}
-							{weapon_work "%mgun" 0}
-							{delay 1{weapon_work "%mgun" 0}}
+							; 2026-12-22 owner: "the roof machine gun bug": the place name is written out; %mgun is only filled in inside a define, so here it
+							;   named no weapon. Was: "%mgun" in these two rows and in the row below that switches it on
+							{weapon_work "mgun" 0}
+							{delay 1{weapon_work "mgun" 0}}
 							{delay 10
 								{if not tagged "hatch_mode_down"
 									{if tagged "commander_down"
@@ -2508,7 +2193,7 @@
 										{with_linked_entity "gunner2" {ani_play "into_hatch_common" -1}}
 										{delay 1.2
 											{if not tagged "commander_down"
-												{weapon_work "%mgun" 1}
+												{if tagged "robz_stun" else tagged "robz_wpn_off" else {weapon_work "mgun" 1}}	; 2026-12-22 owner: "the roof machine gun bug": not during a crew stun, the stun end switches it on. Was: no stun test
 												{with_linked_entity "gunner2" {ani_wind "pose_mgun_pz6" end}}
 											}
 										}
@@ -2660,8 +2345,10 @@
 						{if not tagged "commander_down"
 							{tags add "commander_down"}
 							{with_linked_entity "gunner2" {ani_play "into_hatch_common"}}
-							{weapon_work "%mgun" 0}
-							{delay 1{weapon_work "%mgun" 0}}
+							; 2026-12-22 owner: "the roof machine gun bug": the place name is written out; %mgun is only filled in inside a define, so here it
+							;   named no weapon. Was: "%mgun" in these two rows and in the row below that switches it on
+							{weapon_work "mgun" 0}
+							{delay 1{weapon_work "mgun" 0}}
 							{delay 10
 								{if not tagged "hatch_mode_down"
 									{if tagged "commander_down"
@@ -2669,7 +2356,7 @@
 										{with_linked_entity "gunner2" {ani_play "into_hatch_common" -1}}
 										{delay 1.2
 											{if not tagged "commander_down"
-												{weapon_work "%mgun" 1}
+												{if tagged "robz_stun" else tagged "robz_wpn_off" else {weapon_work "mgun" 1}}	; 2026-12-22 owner: "the roof machine gun bug": not during a crew stun, the stun end switches it on. Was: no stun test
 												{with_linked_entity "gunner2" {ani_wind "pose_mgun_pz6" end}}
 											}
 										}
@@ -2943,7 +2630,7 @@
 	;   operatable), and a Goliath with a broken hull can still be selected and set off. Overload with nothing.
 	{on "robz_hull_bail" overload}
 	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A6):
-	;   overload: the Goliath blasts once, with its own charge (the three blastwaves below), then is deleted. Was
+	;   overload: the Goliath blasts once, with its own charge (since 2026-12-22 the charge spawned below), then is deleted. Was
 	;   inherit: the vehicle explosion of vehicle.inc ran first (robz_he_stock: c4 20 r0 10 r1 25, train_die, c4 3) and
 	;   the light tank class blast c4 5, then this one: three blasts. Tag robz_nx_free alone would not stop that.
 	; ALERT robz_goliath_twice: explosion asked again before the delete took effect; nothing more happens.
@@ -2959,9 +2646,20 @@
 				else
 				{spawn "ex_fg_maximum"}
 			}
-			{blastwave c4 30 r0 5 r1 10 offset 0 0 20}
-			{blastwave c4 15 r0 15 r1 20 offset 0 0 20}
-			{blastwave c4 1.5 r0 25 r1 35 offset 0 0 20}
+			; 2026-12-22 owner: "goliath not killing tank from behind/under t70 engine" and "Use the 100 kg Goliath load": the real item
+			;   goes off, so the damage scripts know the charge (stuff "goliath"). Was: {blastwave c4 30 r0 5 r1 10},
+			;   {c4 15 r0 15 r1 20}, {c4 1.5 r0 25 r1 35}, all offset 0 0 20.
+			;   The weak blast does no damage: it only names the owner, because the spawned charge has none (kill score) [T].
+			;   It must stay under 0.0001: from there on human.inc reads a canister ring.
+			; ALERT robz_goliath_charge_dud: the charge still exists 2 s after its spawn: it did not go off.
+			{blastwave c4 0.00005 r0 35 r1 35 offset 0 0 20}
+			{spawn "robz_goliath_charge" no_position offset 0 0 8	; 0.4 m above the ground
+				{delay 0.1 {stuff_detonate}}	; 0.1 s: the vehicle is deleted first and shields nothing
+				{delay 2
+					{con "ROBZ-ALERT robz_goliath_charge_dud: the Goliath charge still exists 2 s after its spawn, deleted now, in tank.inc sdkfz303 tank explosion"}
+					{delete}
+				}
+			}
 			{delete}
 			else
 			{con "ROBZ-ALERT robz_goliath_twice: Goliath explosion asked again before the delete, nothing more happens, in tank.inc sdkfz303 tank explosion"}
@@ -4208,29 +3906,39 @@
 	("m4_sound")
 	("burn_by_engine" args 0.3)
 }
+; robz_big_crater: the crater of a heavy rocket load that went off (Ha-To, Sturmtiger). 2026-12-22 (fault B-11), was written out twice.
+;   c = the crater: crater_big (4 m across the rim) for blast step 5 and 6, crater_extra_big (12 m) for step 7 only (review of the
+;   same day: 12 m is far too large for 40 to 80 kg). Was: crater_extra_big for all three.
+(define "robz_big_crater"
+	{spawn "%c" "basis" terrain_texmod}
+	{spawn "shellhole_big_dead" "basis"}
+)
 {"ha-to tank"
 	("ho-ri_sound")
 	("burn_by_engine" args 0.3)
-	; FX 2026-11-29: the death blast of prop "nebelwerfer" (cannon.inc), which the Ha-To had until then; its "startsmoke" on firing is left out
-	; (the def now has "muzzle_maximum_nodust"): a big blast and crater when explosive_amount 50 or more is aboard
-	{on "__explosion"
-		{set "big_explosion" 0}
-		{if explosive_amount 50
-			{blastwave c4 10 r0 10 r1 25}
-			{blastwave c4 10 r0 10 r1 25}
-			{spawn "train_die" "basis"}
-			{set "big_explosion" 1}
-		}
-	}
+	; FX 2026-11-29: the crater of prop "nebelwerfer" (cannon.inc), which the Ha-To had until then; its "startsmoke" on firing is left out
+	; (the def now has "muzzle_maximum_nodust"). The death blast itself is the load blast (robz_loadgate.inc).
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (fault B-11): the big
+	;   crater is made when the vehicle blows up with its rockets still aboard: explosion gate open (nx_ok), blast step 5 to 7
+	;   (40 kg or more, over 61.5 explosives, robz_loadgate.inc). Not on a crush or a quiet wreck.
+	;   Was: {if "big_explosion" ...}, a flag set in {on "__explosion"} at explosive_amount 50, which nothing called. The load
+	;   itself cannot be tested here: vehicle.inc _explosion empties the box (break_all) before it calls this.
 	{on "spawn_shellhole"
-		{if "big_explosion"
-			{spawn "crater_extra_big" "basis" terrain_texmod}
-			{spawn "shellhole_big_dead" "basis"}
+		{if tagged "nx_ok"
+			{if not "crush"
+				{if not tagged "energy_overload"
+					{if tagged "nx_step7" ("robz_big_crater" c(crater_extra_big))
+						else tagged "nx_step6" ("robz_big_crater" c(crater_big))
+						else tagged "nx_step5" ("robz_big_crater" c(crater_big))
+					}
+				}
+			}
 		}
 	}
 	{on blast
 		{if volume "body"
-			{if min_energy 4
+			{if stuff "mine"	; 2026-12-22 (fault MINE): robz_mine.inc decides. Was: no such row, a mine always set the rockets off
+				else min_energy 4
 				{delay 0.1
 					{call "explosion"}
 				}
@@ -4403,18 +4111,21 @@
 			{tags remove "gun_reloading"}
 		}
 	}
-	{on "__explosion"
-		{set "big_explosion" 0}
-		{if explosive_amount 50
-			{blastwave c4 30 r0 8 r1 16}
-			{blastwave c4 3 r0 20 r1 30}
-			{set "big_explosion" 1}
-		}
-	}
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (fault B-11): the big
+	;   crater is made when the vehicle blows up with its rockets still aboard: explosion gate open (nx_ok), blast step 5 to 7
+	;   (40 kg or more, over 61.5 explosives, robz_loadgate.inc). Not on a crush or a quiet wreck.
+	;   Was: {if "big_explosion" ...}, a flag set in {on "__explosion"} at explosive_amount 50, which nothing called. The load
+	;   itself cannot be tested here: vehicle.inc _explosion empties the box (break_all) before it calls this.
 	{on "spawn_shellhole"
-		{if "big_explosion"
-			{spawn "crater_extra_big" "basis" terrain_texmod}
-			{spawn "shellhole_big_dead" "basis"}
+		{if tagged "nx_ok"
+			{if not "crush"
+				{if not tagged "energy_overload"
+					{if tagged "nx_step7" ("robz_big_crater" c(crater_extra_big))
+						else tagged "nx_step6" ("robz_big_crater" c(crater_big))
+						else tagged "nx_step5" ("robz_big_crater" c(crater_big))
+					}
+				}
+			}
 		}
 	}
 	{on pierce
@@ -4694,7 +4405,8 @@
 			}
 			else name "blast"
 			{if volume "body"
-				{call "explosion"}
+				; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines, review): a mine rolls for the flame fuel (robz_mine.inc). Was: explosion always, a sure loss, also under a track
+				{if stuff "mine" ("robz_mine_fuel") else {call "explosion"}}
 			}
 		}
 	}

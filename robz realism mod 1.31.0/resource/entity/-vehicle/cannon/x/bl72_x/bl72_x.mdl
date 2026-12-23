@@ -11,7 +11,9 @@
 		{bone "body"
 			{parameters "ID=body;"}
 			{animation
-				{sequence "break" {file "body_b.anm"} {speed 0.8}}
+				; 2026-12-22 wreck check: the gun jumped 7 cm down when it broke.
+				;   Own copy of the animation, its keys start at the living place of body. Was "body_b.anm".
+				{sequence "break" {file "body_b_fit_x.anm"} {speed 0.8}}
 			}
 			{Position -0.178723	-0.0163325	10.0746}
 			{VolumeView "body.ply"}

@@ -207,12 +207,12 @@
 			{Gears 0.078 0.156 0.324 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of GAZ-AA 4F1R + GAZ-AAA range unit 8F2R (gaz_aa_demult), 5 forward [E]: real 3.9 7.8 16.2 29.6 50 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.35 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 50 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.1 0.35 0.7}
 			{RearGears 0.192}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), gaz_aa_demult, 1 gear [E]: real 6.4 km/h (old share x real top 50 km/h) = game 6.4 km/h, share = real / MaxSpeed 33.33; was {RearGears 0.128} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of gaz_aa_demult, 1 gear [E]: real 6.4 km/h as share of the top forward speed; was {RearGears  0.43}
 			{MaxSlope 32}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 32 deg [H] (62.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 50} {RollingResistance 0.044} {DriveBrakeTime 2.7})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 50 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 50 hp x 2/3 = 33.333, the speed scale); RollingResistance 0.044 x g = the 2026-12-04 physical StopTime 21.5 s as rolling drag ((MaxSpeed 33.33 / 3.6) / 21.5 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.7 s = MaxSpeed 33.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 3500} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 3500}
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 50} {RollingResistance 0.044} {DriveBrakeTime 2.7})
 		}
 		{speed {Normal 33.33} {Fast 33.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 50 km/h); was {speed {Normal 50} {Fast 50}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
 	}
 	{Extension "t20.mdl"}
-	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_10 sgr_10 sgs_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm, side 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
 	{volume "body7" {tags "op_bay"} {able {holed}}}
 	{volume "inventory" {tags "op_in"}}
@@ -228,4 +228,6 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(19.7) y(7.5) z(10) l(8) w(20) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun), was none
+	("robz_repair_spot" part(mantlet) x(19.7) y(7.5) z(10) l(8) w(20) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun), was none
 }

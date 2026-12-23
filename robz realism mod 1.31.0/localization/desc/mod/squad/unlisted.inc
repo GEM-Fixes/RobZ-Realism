@@ -39,6 +39,8 @@
 {"sgrw_34_ger" "81mm GrW 34"}
 ; [new] no buy-list card names this key
 {"sgrw_42_ger" "120mm SGrW 42"}
+; 2026-12-22 British M4A3M card, own name
+{"m4a3m_eng_single(eng)" "M4A3M"}
 ; -- case standardized: moved here from the vanilla part (a lngsplit re-split puts these in buy-list order) --
 ; [changed] no buy-list card names this key
 {"riflemans(ger)" "Regular Infantry"}

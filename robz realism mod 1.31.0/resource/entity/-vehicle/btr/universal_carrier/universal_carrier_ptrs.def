@@ -90,11 +90,17 @@
 	;("vol_body_plate_component_first" name(body11) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body11; kept as a comment, was live
 	;("vol_body_plate_component_first" name(body12) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body12; kept as a comment, was live
 
+	; 2026-12-22 owner: "Make sure all armored cars have a transmission": size of the gearbox box, read by new_components (tank_unarmed.ext),
+	;   so it stands before the class macro; its place is in the volume line below. Was: {Box 6 8 6} as a second shape in that line
+	(define "robz_transmission_box" {Box 6 8 6})
 	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(12 8 8 8))
 	; 2026-12-11 owner: "1 move": no main gun (Bren MG and PTRS rifle only), so no breech box to hit: ("robz_breech_none") per BREECH.md step 6 makes
 	;   gun_breech no target with no ables (no hit, no blast) [I]. Was: gun_breech 0.5 m box at the model origin, read 25
 	;   (area gun, tank_unarmed.ext)
 	("robz_breech_none")
+	; 2026-12-22 owner: "Make sure all armored cars have a transmission": gearbox box moved behind the engine
+	;   (the carrier has it at the rear axle) and made smaller to fit. Was: 10 10 10 at the model origin, in the engine or ammunition box
+	{volume "transmission" {Position -28.2 0 13.5}}
 	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number":
 	;   the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: engine area 25 (tank_unarmed.ext armor_tank, W0146)
 	("armor_engine"  t(5 5 5 5))
@@ -187,7 +193,7 @@
 	}
 
 	{Extension "universal_carrier.mdl"}
-	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_10 sgr_10 sgs_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm, side 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
 	{volume "body1" {tags "op_bay"}}
 	{volume "body2" {tags "op_bay"}}
@@ -200,4 +206,6 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(27.9) y(-5.3) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone gun_rot), was none
+	("robz_repair_spot" part(mantlet) x(27.9) y(-5.3) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone gun_rot), was none
 }

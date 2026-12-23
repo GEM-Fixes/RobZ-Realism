@@ -1,0 +1,261 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_light/wespe/wespe.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2556) sy(0.4794))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.85 x 2.24 m [I] from the model, box 6.04 x 3.22 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "-turret" "opened" "vision_vehicle_medium" "muzzle_large_nodust" "gun_mode_change_art"}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+
+	; --- Godny hitbox armor (ported from GodnyMod: wespe.def) ---
+	("vol_sticky_grenade_target" name(sticky))
+	{Volume "body1"	;нижн€€ часть корпуса
+		{component "body"}
+		{tags "body"}
+		{able {holed}}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): hull sides and lower rear, [G] Gates of Hell wespe.ext:28, :36; was base 14.5
+			{front	30}
+			;	{rear	14.5}
+			{top	0.1}	;внутренн€€ стенка
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell wespe.ext:32; was 15 (area body)
+		}
+	}
+	{Volume "body2"	;гласис
+		{component "body"}
+		{tags "body"}
+		{able {holed}}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): edges, [G] Gates of Hell wespe.ext:28; was base 14.5
+			{front	20}	; 2026-11-30 armour split ("yes begin doing it"): glacis, [G] Gates of Hell wespe.ext:30; was 30 (area body) (line was commented out: {front	14.5})
+			{rear	0.1}	;внутренн€€ стенка
+			{bottom	0.1}	;внутренн€€ стенка
+		}
+	}
+	{Volume "body3"	;мехвод
+		{component "body"}
+		{tags "body"}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): driver cab sides, [G] Gates of Hell wespe.ext:53; was base 14.5
+			{front	20}	; 2026-11-30 armour split ("yes begin doing it"): driver front plate, [G] Gates of Hell wespe.ext:55; was 30 (area body)
+			{rear	0.1}	;внутренн€€ стенка
+			{top	8}	; 2026-11-30 armour split ("yes begin doing it"): cab roof, [G] Gates of Hell wespe.ext:54; was 15 (area body)
+			{bottom	0.1}	;внутренн€€ стенка
+		}
+	}
+	{Volume "body4"	;моторное верхнее
+		{component "body"}
+		{tags "body"}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): engine deck box sides, [G] Gates of Hell wespe.ext:67; was base 14.5
+			{front	6}	;стенка моторного	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell wespe.ext:68; was 30 (area body)
+			{rear	6}	;стенка моторного	; 2026-11-30 armour split ("yes begin doing it"): engine bulkhead, [G] Gates of Hell wespe.ext:70; was 20 (area body)
+			{top	8}	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] Gates of Hell wespe.ext:69; was 15 (area body)
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell wespe.ext:71; was 15 (area body)
+		}
+	}
+	{Volume "body5"	;нижн€€ часть рубки
+		{component "body"}
+		{tags "body"}
+		{able {holed}}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): lower superstructure sides, [G] Gates of Hell wespe.ext:44; was base 10
+			{front	0.1}	;внутренн€€ стенка
+			{rear	10}	; 2026-11-30 armour split ("yes begin doing it"): rear plate, [G] Gates of Hell wespe.ext:47; was 20 (area body) (line was commented out: {rear	10})
+			{top	0.1}	;внутренн€€ стенка
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell wespe.ext:48; was 15 (area body)
+		}
+	}
+	{Volume "body6"	;верхн€€ часть рубки
+		{component "body"}
+		{tags "body"}
+		{able {holed}}
+		{thickness 10
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped fighting compartment, no roof plate (as Nashorn / Hummel); was 15 (area body)
+			{bottom	0.1}	;внутренн€€ стенка
+		}
+	}
+	{Volume "hole_bod1"	;внутр€нка рубки
+		{able clear {hole}}
+		{component "body"}
+	}
+	{Volume "hole_bod2"	;уровень инвентар€
+		{able clear {hole}}
+		{component "body"}
+	}
+	{Volume "hole_bod3"	;нижн€€  полость
+		{able clear {hole}}
+		{component "body"}
+	}
+	{Volume "hole_bod4"	;мехвод
+		{able clear {hole}}
+		{component "body"}
+	}
+	{volume "mantlet"
+		{thickness 10
+			;	{front	10}
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0623 mantlet rear slot 15 -> 10, the gun shield of the Wespe is 10 on every face [G] Gates of Hell wespe.ext gun_shield 10; the mantlet.vol is in the game pak, so the value is fixed instead of the face. Was: {rear 15}
+			{rear	10}	;орудие дает небольшую броню
+		}
+	}
+	{volume "inventory"
+		{thickness 5}
+	}
+	{volume "inventory1"
+		{thickness 5}
+	}
+	{volume "detail3"
+		{component "detail1"}
+		{thickness 7.5}
+	}
+	; --- end Godny hitbox armor ---
+	;{Volume "body7"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (wespe.mdl) has no volume "body7"; commented out, was active (lines 107-110)
+		;{component "body"}
+		;{tags "body"}
+	;}
+	;{Volume "body8"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (wespe.mdl) has no volume "body8"; commented out, was active (lines 111-114)
+		;{component "body"}
+		;{tags "body"}
+	;}
+	;{Volume "body9"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (wespe.mdl) has no volume "body9"; commented out, was active (lines 115-118)
+		;{component "body"}
+		;{tags "body"}
+	;}
+
+
+
+
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0 so the own slots of body1-6 above are
+	;   read (eGameEntityArmor.cpp:135). Was armor(30 20 20 15): every hull slot read 30 / 20 / 20 / 15, the inner faces too.
+	; 2026-12-11 owner: "1 move": breech box 0.70 x 0.50 x 0.50 m by the calibre norm of BREECH.md (105 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 14 10 10})
+	("armor_spa_light" armor(0 0 0 0))	; was armor(30 20 20 15)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.93 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre -0.88 m from the trunnion (box front face at the trunnion or the rear of the breech mesh), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -17.59 0.02 0.03}}
+	{armor {setting "gun" {thickness 34}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 34 (gun 34 = 105mm_l31 mean wall 48.0 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull (interior on the armour sheet: enclosed by the hull plates on every side), so the shell meets the hull plate first; the engine reads a realistic engine figure, not the hull figure again, 5 on light armour (Panzer II chassis) per ANSWERS.md A8 [I]. Was: area engine 20 on every slot from the class macro armor_spa_light (tank_unarmed.ext)
+	("armor_engine"  t(5 5 5 5))
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] wespe.ext:19; was 20
+	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 15}}}
+	("shield" args 15)
+	("crew_4_human")
+
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_t34_driver"} {end "seat_gunner_stand"} {base "open_driver"}}
+			{reverse 	{end	"emit_t34_hold"} {base "close_driver"}}
+		}
+		{anm "charger"
+			{forward	{begin	"board_hummel"} {end "pose_pak40_charger"} {base "open_back_door"}}
+			{reverse 	{end	"emit_body" 1} {base "open_back_door" -1}}
+		}
+		{anm "gunner"
+			{forward	{begin	"board_hummel"} {end "pose_pak40_gunlayer"} {base "open_back_door"}}
+			{reverse 	{end	"emit_body" 1} {base "open_back_door" -1}}
+		}
+		{anm "commander"
+			{forward	{begin	"board_hummel"} {end "pose_seat_armor_2"} {base "open_back_door"}}
+			{reverse 	{end	"emit_body" 1} {base "open_back_door" -1}}
+		}
+	}
+
+	(include "/properties/robz/crew.inc")
+
+	{placer
+		{place "driver" {group "crew"} {visor "driver"}}
+	}
+	{placer
+		{place "gunner" {visor "main"}}
+	}
+	{boarder
+		{door "emit0"}
+		{door "emit1"}
+		{link "emit0" "driver" {anm "driver"} {forward putoff} {reverse puton}}
+	}
+	("crew_human_two_doors" place(commander)	door1(emit1))
+	("crew_human_two_doors" place(gunner)	    door1(emit1))
+	("crew_human_two_doors" place(charger)	door1(emit1))
+
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 40 (box + loaded in the weapons); [H] Wespe: 40 rounds (Wikipedia)
+	{extender "inventory"
+		{box
+			{item "ammo bullet105 ger fg" 25}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 28
+			{item "ammo bullet105 ger sm" 7}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 8
+			{item "ammo bullet105 ger heat" 4}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "105mm_l31" filling "ammo bullet105 ger fg" 4}
+			{StationaryFiring}
+			("abm_howitzer")
+		}
+		{place "gun1_2"
+			{RestoreIKAfterAim}
+			{type "gun_change_direct"}
+			{weapon "105mm_l31_2"}
+			{basic}
+			("abm_direct_how")
+		}
+	}
+
+	{mass 11000}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 11000 kg = 11 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 24000}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.56) len(0.167))
+		{Locomotion ("locomotion")
+			{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40} (set 2026-12-04 from {maxspeed   24})
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 26.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.7 hp/t (140 hp [H], 11 t [H]): pull in top gear = 0.75 x P / (m x 0.84 x V real 40 km/h, middle of the top gear) = 0.76 m/s2, less rolling 0.049 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  25}
+			{TurnStart  1.7}
+			{TurnTime   15}
+			{TurnRadius 10}
+			{TurnStop   0.9}
+			{BrakeTime  1}
+			{StopTime   2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.4 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.049 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.48 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.1 0.17 0.28 0.68 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF SSG 46 6F1R Pz II F (zf_ssg46), 6 forward [E]: real 4 6.8 11.2 18 27.2 40 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.2 0.3 1}
+			{RearGears 0.15}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), zf_ssg46, 1 gear [E]: real 4 km/h (old share x real top 40 km/h) = game 4 km/h, share = real / MaxSpeed 26.67; was {RearGears 0.1} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of zf_ssg46, 1 gear [E]: real 4 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 140} {RollingResistance 0.049} {DriveGears 0.1 0.17 0.28 0.45 0.68 1} {DriveBrakeTime 2.16}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 140 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 140 hp x 2/3 = 93.333, the speed scale); RollingResistance 0.049 x g = the 2026-12-04 physical StopTime 15.4 s as rolling drag ((MaxSpeed 26.67 / 3.6) / 15.4 / g); Gears = the whole zf_ssg46 box, 6 gears, real km/h / real top 40 (Classic keeps {Gears 0.1 0.17 0.28 0.68 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.16 s = MaxSpeed 26.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 11000} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 11000}
+		}
+		{FuelBag
+			{volume 320 }
+			{rate	14 }
+			{remain 320 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}} (set 2026-12-04 from {speed {Normal 24} {Slow 24}})
+		{DisableMoveWhileFiring}
+	}
+
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+	;   tags per opentop2/contract.md: op_bay = holed body volume whose top is the open roof over the crew, op_in = interior box inside the open compartment
+	{volume "body6" {tags "op_bay"}}
+	{volume "body5" {tags "op_bay"}}
+	{volume "body1" {tags "op_bay"}}
+	{volume "inventory" {tags "op_in"}}
+	{volume "inventory1" {tags "op_in"}}
+	{Extension "wespe.mdl"}
+
+	{bone "mantlet"
+		{limits -15 15}
+		{speed 0.0005}
+	}
+	{bone "gun_rot"
+		{limits -5 50}
+		{speed 0.0005}
+	}
+
+	(mod "mp"
+		{brain
+			{properties
+				{fire_mode hold}
+			}
+		}
+	)
+	{tag "sgf_10 sgr_10 sgs_16 sgtf_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm, side 16 mm, turret front 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_82 robz_nxr_10 robz_ckv robz_pm_wespe robz_prk_220 robz_cktail robz_cks_8 robz_cki_s_bullet105_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 43.94 kg (count 438.37, other 19), explodes over 6.59 kg = count 84.76 (bucket 82), 9.98 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 233.28 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(-14.3) y(0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+}

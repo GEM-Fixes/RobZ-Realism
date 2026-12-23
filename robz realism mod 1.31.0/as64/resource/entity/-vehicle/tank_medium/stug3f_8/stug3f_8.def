@@ -1,0 +1,187 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/stug3f_8/stug3f_8.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.3119) sy(0.5119))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.23 x 2.90 m [I] from the model, box 6.45 x 3.93 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "-turret" "vision_vehicle_medium" "muzzle_medium_sides"}
+
+	{extender "enumerator"
+	;{digit_folder "ger"}
+	}
+
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body area of
+	;   armor_spa_light below is now all 0 (eGameEntityArmor.cpp:135; as the built hetzer). stug3f8.mdl names its hull "body" (no
+	;   body1: armorview notInModel); body2 = casemate, body3 = engine deck box. Form b (E:/arsenal-tmp/wave18/splits/germedium/
+	;   apply_vol.js): body.vol right wall -> left, glacis deck -> right; body2.vol left wall -> right, the sloped front roof keeps
+	;   the left slot alone. Real mm, not cast. Was ("vol_body_part_lower" name(body1..3)): every slot from the body area 80 30 30 17.
+	{volume "body"	; lower hull (was not declared here: name(body1) is not in the model)
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; hull side walls (left slot, both sides), [G] Gates of Hell stug3f.ext:18 base 30; was 30 (body area)
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): base plate 50, the bolted-on 30 is its own box now (body4 upright nose, body5 lower nose); nose and lower nose, 50 + 30 bolted-on plate, one figure as Gates of Hell enters it, [G] Gates of Hell stug3g.ext:33 ("50mm base + 30mm plate"; Gates of Hell has no F/8, its G figure is brought over) [I]; was 80 (body area); was 80
+			{top	0.1}	; inner face under body2 / body3 (not exposed); was 17 (body area)
+			{right	25}	; glacis deck (form b, own slot), [G] Gates of Hell stug3f.ext:20 (top 25 "Glacis"); was 30 (body area, left slot)
+			{rear	30}	; rear plate and lower rear slope, [G] Gates of Hell stug3f.ext:46 (engine rear 30); was 30 (body area)
+			{bottom	15}	; belly, [G] Gates of Hell stug3f.ext:22; was 17 (body area)
+		}
+	}
+	{volume "body2"	; casemate
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; casemate side walls (right slot, both sides), [G] Gates of Hell stug3f.ext:26 base 30; was 30 (body area)
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): base plate 50, the bolted-on 30 is its own box now (body6); casemate front, 50 + 30 bolted-on plate, one figure, [G] Gates of Hell stug3g.ext:54 ("50mm base + 30mm plate"; G figure brought over) [I]; was 80 (body area); was 80
+			{top	10}	; casemate roof, [G] Gates of Hell stug3f.ext:28; was 17 (body area)
+			{left	30}	; sloped front roof over the casemate front (own slot after form b), [G] Gates of Hell stug3f.ext:33, :38 (body3 / body4 base 30), as the built stug3g (30); was 30 (body area)
+			{rear	30}	; casemate rear, [G] Gates of Hell stug3f.ext:29; was 30 (body area)
+			{bottom	0.1}	; inner face over body (not exposed); was 17 (body area)
+		}
+	}
+	{volume "body3"	; engine deck box
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; engine deck box sides, [G] Gates of Hell stug3f.ext:43 base 30; was 30 (body area)
+			{front	0.1}	; inner face against the casemate rear (not exposed); was 80 (body area)
+			{top	16}	; engine deck and its rear slope, [G] Gates of Hell stug3f.ext:45; was 17 (body area)
+			{rear	30}	; rear edge, [G] Gates of Hell stug3f.ext:46; was 30 (body area)
+			{bottom	0.1}	; inner face over body (not exposed); was 17 (body area)
+		}
+	}
+
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own plates above are read
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_spa_light" armor(0 0 0 0))	; was armor(80 30 30 17)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.53 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, rear 0.5 m of the gun_rot mesh (breech and cradle, x 16.07 to 43.43), same bones as stug3f (breech.js misread the gun.ply of this model); the bone origin sits at the rear end of that mesh, so the recipe place would float 0.5 m behind the breech; moved 0.5 m forward, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position 5 0.02 0}}
+	; 2026-12-11 owner: "3 give value": gun_breech takes the gun figure of this def (own gun line 33, barrel wall rule), BREECH.md step 5 [I]. Was: 0
+	{volume "gun_breech" {thickness 33}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 33}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 33 = 75mm_stuk40 mean wall 47.3 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	; 2026-12-03 (owner 122.1 "whatever is more ccurate"): gunrot is the barrel root and recoil sleeve on the barrel line just in front of the mantlet (about 146 mm across) [I]: the barrel root figure 47, 75mm_stuk40 measured mean wall 47.3; was 7 (cradle figure)
+	{volume "gunrot" {thickness 47}}	; earlier: 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gunrot 7 cradle/mount (119.2: cradles at 7), was 25/25/25/25/25/25
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body4, the 30 mm bolted-on plate over the upright nose plate, its own layer in front of the
+	;   base plate (form c; box in stug3f8.mdl); nose 50 + bolted-on 30 [G] Gates of Hell stug3g.ext:33, :54 ("50mm base + 30mm plate"; no F/8 in Gates of Hell, the G figure brought over) [I]; rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body4" {tags "body"} {component "body"} {thickness 30 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body5, the 30 mm bolted-on plate over the lower nose plate (faces forward and down), its own layer in front of the
+	;   base plate (form c; box in stug3f8.mdl); in the front slot with the nose at 80 before, kept 50 + 30 so its total is unchanged [I] [G] Gates of Hell stug3g.ext:33, :54 ("50mm base + 30mm plate"; no F/8 in Gates of Hell, the G figure brought over) [I]; rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body5" {tags "body"} {component "body"} {thickness 30 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body6, the 30 mm bolted-on plate over the casemate front, its own layer in front of the
+	;   base plate (form c; box in stug3f8.mdl); casemate front 50 + bolted-on 30 [G] Gates of Hell stug3g.ext:33, :54 ("50mm base + 30mm plate"; no F/8 in Gates of Hell, the G figure brought over) [I]; rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body6" {tags "body"} {component "body"} {thickness 30 {rear 0.1}}}
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): mantlet 50, [G] Gates of Hell stug3g.ext:66-67 mantlet 50 (mantlet1 50 / front 80 is the gun mount); layered: mantlet 50 in front of body2 / body3 (owner 2026-11-29: "use layered plates"); was 80
+	("armor_mantlet" t(50))	; was t(80)
+	; 2026-11-30 (owner: "yes begin doing it"; "move the mantlet to gun group , remove it from the spalling"): the mantlet has a
+	;   plate behind it (body2 sloped front roof 24 rays, body3 11 rays, 35 of 35; model ray check
+	;   E:/arsenal-tmp/wave18/splits/germedium/behind.before.txt), so it is part of the gun: "mantlet_gun" takes it out of the
+	;   spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); "-turret" drops the turret tag of armor_mantlet; was: counted as turret
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new plate_mantlet (stug3f8.mdl, stug3f8__port_plate.vol, on the elevating bone gun_rot so it moves with the mantlet; component body):
+	;   the body2 volume is cut open behind the mantlet (port, opening 4.5 % of the mantlet face, inset 10 % or more), so the mantlet alone is the armour over the gun port; 0.1 on every side;
+	;   blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285); ray checks at traverse min / 0 / max x elevation min / 0 / max (9 poses; own full-sphere checker 3 deg and the group H reviewer checker): full sphere, 10313 directions, mdl boxes by the engine box rule, BUILD.md ADDED (8) reading: 0 rays reach it first and 0 rays reach it without the mantlet, plate_ring or a real plate first, with the sill boxes body2_sill_l / _r inside body2 (they close the old path from the side below past the 0.1 bottom face of body2); stug3f8__port_body2.vol has its T-junctions split (same solid, 52 faces, every edge shared by 2 faces); owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons". Was: no volume
+	{volume "plate_mantlet" {tags "body" "mantlet_plate"} {component "body"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new plate_ring (gap filler round plate_mantlet on gun_rot), the body2 front figure 50 on every face (no 0.1 face), component body. Was: no volume
+	{volume "plate_ring" {tags "body"} {component "body"} {thickness 50}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new sill boxes body2_sill_l / body2_sill_r (stug3f8.mdl) inside the casemate along its lower side edges, the casemate side figure 30 on every face, so no ray from the side below reaches plate_mantlet or the gun pit past only the 0.1 bottom face of body2; off the gun axis. Was: no volume
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": sill figure 10, the lowest figure that is real armour; the sill only has to stop the path past the 0.1 bottom face of body2, and a 30 would add a second 30 under the side wall the vehicle did not have (round 3 review H) [I] (no source for the figure). Was: 30
+	{volume "body2_sill_l" {tags "body"} {component "body"} {thickness 10}}
+	{volume "body2_sill_r" {tags "body"} {component "body"} {thickness 10}}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box is interior (no face seen in any of the six sheet views; the hull plates around it carry the plate figures), so it reads a realistic engine figure, not the hull plates: 10 all round, the [I] figure for tanks in ANSWERS.md A8. Was: t(50 30 30 17)
+	("armor_engine"  t(10 10 10 10))
+	("ger_5x8_sight")
+
+	("crew_4_human")
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_right"} {end "pose_mgun_pz6"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_left"} {end "pose_mgun_pz6"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_lowArmor"} 	{end "pose_seat_armor_2"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_lowArmor"} {end "pose_seat_armor_2"}}
+			{reverse 	{end	"emit_body"}}
+		}
+		{anm "armor2"
+			{forward	{begin	"board_lowArmor"} {end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor1))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor2))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 44 (box + loaded in the weapons); as stug3f
+	{extender "inventory"
+		{box
+
+			{item "ammo bullet75 ger apcbc" 19}	; 2026-12-05 vehloads2: was 24
+			{item "ammo bullet75 ger fg" 17}	; 2026-12-05 vehloads2: was 22
+			{item "ammo bullet75 ger apcr" 2}
+			{item "ammo bullet75 ger heatb" 5}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "75mm_stuk40" filling "ammo bullet75 ger apcbc" 1}
+			("abm_medium")
+		}
+	}
+
+	{mass 21000}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.1))
+		{Locomotion ("locomotion")
+			{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40} (set 2026-12-04 from {MaxSpeed   30})
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 19.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.9 hp/t (300 hp [H], 23.2 t [H]): pull in top gear = 0.75 x P / (m x 0.74 x V real 40 km/h, middle of the top gear) = 0.88 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 	 35}
+			{TurnTime  	 15}
+			{TurnStart 1.4}
+			{BrakeTime   1}
+			{StopTime    2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.1 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime    2}
+			{TurnRadius  8}
+			{TurnStop   0.7}
+			{Gears 0.108 0.2 0.325 0.485 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF SSG 77 6F 1R synchromesh (ssg77), 6 forward [E]: real 4.3 8 13 19.4 28 40 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.207}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), ssg77, 1 gear [H] IL-2 sheets (game studio) Pz III M and StuG III G: 5.9 at 42.8 top: real 5.5 km/h at real top 40 km/h = game 5.5 km/h (was 4.4), share = real / MaxSpeed 26.67; was {RearGears 0.165} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), ssg77, 1 gear [E]: real 4.4 km/h (old share x real top 40 km/h) = game 4.4 km/h, share = real / MaxSpeed 26.67; was {RearGears 0.11} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ssg77, 1 gear [E]: real 4.4 km/h as share of the top forward speed; was {RearGears 0.28}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 300} {DriveMass 23200} {RollingResistance 0.05} {DriveGears 0.107 0.2 0.325 0.485 0.7 1} {DriveBrakeTime 2.16}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 300 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 300 hp x 2/3 = 200, the speed scale); DriveMass 23200 kg = 23.2 t (loco.report; the entity {mass} 21000 stays for the physics); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 15.1 s as rolling drag ((MaxSpeed 26.67 / 3.6) / 15.1 / g); Gears = the whole ssg77 box, 6 gears, real km/h / real top 40 (Classic keeps {Gears 0.108 0.2 0.325 0.485 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.16 s = MaxSpeed 26.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 320 }
+			{rate	24 }
+			{remain 320 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}} (set 2026-12-04 from {speed {Normal 30} {Slow 30}})
+	}
+
+	{Extension "stug3f8.mdl"}
+
+	{bone "gun_rot1"
+		{speed 0.002}
+	}
+	{bone "gun_rot"
+		{speed 0.002}
+	}
+	{tag "sgf_80 sgr_30 sgs_30 sgtf_50"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 30 mm, side 30 mm, turret front 50 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_39 robz_nxr_10 robz_ckv robz_pm_stug3f_8 robz_prk_100 robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 15.34 kg (count 154.94, other 19), explodes over 2.3 kg = count 42.24 (bucket 39), 10.1 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 101.48 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(16) y(2.2) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot1, was none (owner: "Make sure all repair spots are easily reachable")
+}
+

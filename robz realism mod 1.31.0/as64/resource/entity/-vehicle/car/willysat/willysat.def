@@ -1,0 +1,109 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/car/willysat/willysat.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/car.ext")
+	(include "/properties/selection/vehicle.inc"  scale(1.1))
+	{props "vehicle" "car" "wheeled" "turn_over" "vision_vehicle_low" "-tractor"}
+	{PatherId "vehicle.small"}
+	{targetSelector "cannon_rocket"}
+	("armor_light" args 1.2)
+	
+	{extender "enumerator"}
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+
+	("board_animation"
+		place(driver)
+		board_begin(board_willysat_driver)
+		board_end(seat_willysat_driver)
+		base(doorleft)
+	)
+	{boarder
+		{anm "gunner"
+			{forward {begin	"board_LowTank_stand"} {end "seat_willysat_basooker"}}
+			{reverse {end "emit_tank_1_hold" 1}}
+		}
+	}
+
+	("crew_human" place(driver)	bone(driver) door(emit1) animation(driver))
+	("crew_human" place(gunner)	bone(gunner) door(emit2) animation(gunner))
+
+	{placer
+		{place "driver" {group "crew"} {visor "driver"}}
+		{place "gunner" {group "crew"} {visor "main"} {turnoff {targetable 0}}}
+	}
+	
+	{sensor
+		{visor "driver"
+			{bone "visor1"}
+			{vision "vehicle_main"}
+		}
+		{visor "main"
+			{bone "visor2"}
+			{vision "vehicle_top_mgun"}
+		}
+	}
+
+	{extender "inventory"
+		{Box
+			{size 5 6}
+			{item  "bazooka ammo" 20}
+		}
+	}
+	{Weaponry
+		{place "bazooka"
+			{weapon "doublebazooka weapon" filled}
+			{Barrels 2}
+			{charger "gunner"}
+			;("abm_low")
+			("abm_low_v4")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix B5: car gun on the tank ladder rung low_v4 (owner 44.2); was ("abm_low")
+		}
+	}
+	{mass 1250}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 70}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 70 km/h = 2/3 x real 105 km/h [E]; was {MaxSpeed 105} (set 2026-12-04 from {MaxSpeed	36})
+	  		{maxSpeedAtMaxTurn 12}	
+			{StartTime 17.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 54.1 hp/t (60 hp [H1], 1.11 t [H1]): pull in top gear = 0.85 x P / (m x 0.82 x V real 105 km/h, middle of the top gear) = 1.44 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	8}
+			{BrakeTime	1.5}	
+			{StopTime 4}	; 2026-12-11 owner: "All higher stop times need to be reduced even if they were not in 1.30 approximate based on other changes". Was: 30 (speedset rolling resistance rule, 2026-12-04); approximated [I] from np_willysat.def (inherited from properties/car.ext) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	3}
+					{Gears 0.185 0.369 0.631 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Warner T-84 3F1R + Spicer 18 two-speed transfer (willys_t84), 4 forward [H]: real 19.3 38.6 66 104.6 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/willysat/willysat.def:63)
+				{RearGears 0.416}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), willys_t84, 1 gear [H]: real 29.1 km/h (old share x real top 105 km/h) = game 29.1 km/h, share = real / MaxSpeed 70; was {RearGears 0.277} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of willys_t84, 1 gear [H]: real 29 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/willysat/willysat.def:63)
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 60} {DriveMass 1110} {DriveBrakeTime 3.96}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 60 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 60 hp x 2/3 = 40, the speed scale); DriveMass 1110 kg = 1.11 t (loco.report; the entity {mass} 1250 stays for the physics); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.96 s = MaxSpeed 70 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 60 }	
+			{rate	10 }   
+			{remain 60 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 70} {Fast 70}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 105 km/h); was {speed {Normal 105} {Fast 105}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
+		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": detail1 is the spare wheel and read 0; 0.5 tyre figure (owner 86.1; W0428) [I]. Was: no line, detail1 0
+	{volume "detail1" {thickness 0.5}}
+	{Extension "willysat.mdl"}
+	{bone "gun_rot"
+		{limits}
+	}
+	{tag "robz_ckv robz_pm_willysat robz_prk_0 robz_ckr_4 robz_cki_r_bazooka robz_ckk_5 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events r4, box 4.6 kg, mass small. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 4.12 x 1.69 x 1.06 m
+	{Volume "ram"
+		{Box 82.33 33.85 21.24}
+		{Bone "body"}
+		{Position 1.196 0 5.048}
+		{Density 0}
+	}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(bodyback) x(-27.5) y(-0.7) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
+	("robz_repair_spot" part(cabin) x(-6) y(-0.7) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the driver seat, was none
+	("robz_repair_spot_on" part(wheelright1) n(1) bone(body) x(22.3) y(-12.2) z(-3.2) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+	("robz_repair_spot_on" part(wheelleft1) n(1) bone(body) x(22.3) y(12.7) z(-3.2) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+	("robz_repair_spot_on" part(wheelright2) n(1) bone(body) x(-16.8) y(-12.3) z(-3.2) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+	("robz_repair_spot_on" part(wheelleft2) n(1) bone(body) x(-16.8) y(12.6) z(-3.2) l(28) w(2) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot, the real box has too few places
+}

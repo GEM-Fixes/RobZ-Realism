@@ -1,0 +1,218 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/sdkfz250_11/sdkfz250_11.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position 12 0 -0.9}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2357) sy(0.473) ox(-1.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.78 x 2.01 m [I] from the model, box 5.96 x 2.97 m, class l3w2, centre -0.06 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "with_gun" "explosion_throw_crew" "vision_vehicle_medium" "muzzle_minimum" "opened"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
+	;   open top; bay_floor and the interior boxes listed get op_in (inside burst, contract.md); hole_bod already holds
+	;   the bay (otbtr_b)
+	; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses": inside floor box
+	;   thickness back from 27 (otfinal) to its value before (new otfinal boxes: 1). A round piercing an op_in volume
+	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
+	;   needed to stop bullets. bay_floor 1 (as before otfinal)
+	{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
+	{volume "inbody" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
+	{volume "inventory1" {tags "op_in"}}
+	{targetClass "armoredcar" "ap fg"}
+	{targetSelector "tank"}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+
+	{extension "crew.ext"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: sdkfz250_11.def) ---
+	("vol_sticky_grenade_target" name(sticky))
+	{volume "body1"	;дно корпуса
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 8
+			{front	14.5}
+			;	{rear	8}
+			{top	0.1}	;внутренняя стенка
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] sdkfz250a_1.ext:17 (lower hull 8); was 6
+		}
+	}
+	{volume "body2"	;верх моторного
+		{tags "body"}
+		{component "body"}
+		{thickness 8
+			{front	14.5}
+			{rear	0.1}	;внутренняя стенка
+			{top	6}	;гласис	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] sdkfz250a_1.ext:41; was 8 (line was commented out)
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1; was 6
+		}
+	}
+	{volume "body3"	;верх отделения управления
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 8
+			{front	0.1}	;стенка мто	; 2026-11-30 armour split ("yes begin doing it"): inner face at the engine hood; was 8 (line was commented out)
+			{rear	0.1}	;внутренняя стенка
+			{top	6}
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1; was 6
+		}
+	}
+	{volume "body4"	;задняя часть десантного
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 8
+			{front	0.1}	;внутренняя стенка
+			;	{rear	8}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped compartment, no roof plate; was 6
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1; was 6
+		}
+	}
+	{volume "body5"	;верхняя передняя часть десантного
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 8
+			{front	10}
+			{rear	0.1}	;внутренняя стенка
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped compartment, no roof plate; was 6
+			{bottom	0.1}	;внутренняя стенка
+		}
+	}
+	;{Volume "mgun_shield"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_11.mdl (gun shield is mantlet) has no volume mgun_shield; kept as a comment, was live
+		;{component "mgun_shield"}
+		;{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): MG shield, [G] sdkfz250a_1.ext:46; was 6
+		;}
+	;}
+	("vol_body_hole_only" name(hole_bod))
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0109 sPzB 41 gun shield: GoH sdkfz250a_11.ext shield1 / shield2 8 (lines 18-19) [G][I]. Was: 25
+	{volume "mantlet"
+		{component "gun"}
+		{tags "gun"}
+		{thickness 8}
+	}
+	{Volume "gun"	; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
+		{tags "no_target"}
+		{able {Visible 0} {Obstacle 0} {Contact 0}}
+		{thickness 14}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 14 = 28mm_spzb41 mean wall 20.7 (small scale, measured) x 0.7 [E], was 8/8/8/8/8/8
+	}
+	{volume "engine"
+		{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: {thickness 10}
+	}
+	{volume "inventory"	;правая боеукладка
+		{thickness 3
+			{bottom	0.1}
+		}
+	}
+	{volume "inventory1"	;левая боеукладка
+		{thickness 3
+			{bottom	0.1}
+		}
+	}
+	{volume "zipl1"
+		{component "zipl1"}
+		{thickness 6}
+	}
+	{volume "zipr1"
+		{component "zipr1"}
+		{thickness 6}
+	}
+	; --- end Godny hitbox armor ---
+	{component "sticky_body"}
+
+	;("vol_body_plate_lower" name(body6) mm(15))	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_11.mdl (body1-5, engine) has no volume body6; kept as a comment, was live
+	;{volume "engine1"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_11.mdl has no volume engine1; kept as a comment, was live
+		;{tags "engine"}
+		;{component "engine"}
+		;{thickness 20}
+	;}
+	;{volume "engine2"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_11.mdl has no volume engine2; kept as a comment, was live
+		;{tags "engine"}
+		;{component "engine"}
+		;{thickness 20}
+	;}
+	;{Volume "fuel"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_11.mdl has no volume fuel; kept as a comment, was live
+		;{thickness 1}
+	;}
+	{component "Gun"
+		{RepairTime 20}
+	}
+
+	("armor_medium" args 1.0)
+
+	{placer
+		{place "driver"		{group "driver"} {visor "driver"}}
+		{place "gunner"		{group "driver"} {visor "main"} {turnoff {targetable 0}}}
+	}
+
+	{extender "inventory"
+		{box
+			{item "bullet28 apcr" 83}
+			{item "bullet28 fg" 84}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon			"28mm_spzb41" filling "bullet28 apcr" 1}
+			{charger		"gunner"}
+			; 2026-11-30 owner: "48.7 as suggested" - was abm_low_v2
+			("abm_low_v4")
+		}
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("tracks")
+
+	{mass 5800}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 50.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 50.67 km/h = 2/3 x real 76 km/h [H]; was {MaxSpeed 76} (set 2026-12-04 from {MaxSpeed	38})
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 35.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 17.5 hp/t (100 hp [H1], 5.7 t [H1]): pull in top gear = 0.85 x P / (m x 0.71 x V real 76 km/h, middle of the top gear) = 0.74 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	20}
+			{BrakeTime	1.5}
+			{StopTime	2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	2.5}
+			{TurnRadius	8}
+			{Gears 0.079 0.121 0.281 0.429 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Maybach Variorex SRG 102 128 H semi-automatic 7F3R Sd.Kfz. 10 / 250 (variorex_250), 7 forward [E]: real 6 9.2 14 21.4 32.6 49.8 76 km/h, share of top; 7 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.127 0.207 0.3}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), variorex_250, 3 gears [H1] IL-2 sheet (game studio) Sd.Kfz. 10/5, same box: 5.9 9.6 13.9 at 69.6 top: real 6.4 10.5 15.2 km/h at real top 76 km/h = game 6.4 10.5 15.2 km/h (was 6 9.2 14), share = real / MaxSpeed 50.67; was {RearGears 0.119 0.182 0.276} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), variorex_250, 3 gears [E]: real 6 9.2 14 km/h (old share x real top 76 km/h) = game 6 9.2 14 km/h, share = real / MaxSpeed 50.67; was {RearGears 0.079 0.121 0.184} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of variorex_250, 3 gears [E]: real 6 9.2 14 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [H1] (44.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 100} {DriveClass "halftrack"} {DriveMass 5700} {DriveBrakeTime 3.42}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 100 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 100 hp x 2/3 = 66.667, the speed scale); DriveClass halftrack; DriveMass 5700 kg = 5.7 t (loco.report; the entity {mass} 5800 stays for the physics); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.42 s = MaxSpeed 50.67 km/h / 3.6 / (0.42 x g), fallback rule 0.42 g halftrack (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 140}
+			{rate	20}
+			{remain 140}
+			{fuel "fuel"}
+		}
+		{speed {Normal 50.67} {Fast 50.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 76 km/h); was {speed {Normal 76} {Fast 76}} (set 2026-12-04 from {speed {Normal 38} {Slow 38}})
+		; left track must be first
+		("tank_trace" fx("tracks_mid") step(0.5) len(0.86) boneleft("FXtraceL2") boneright("FXtraceR2"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+	}
+
+	{Extension "sdkfz250_11.mdl"}
+
+	{bone "gun_rot1"		;horizontal gun
+		{speed 0.03}
+	}
+	{bone "gun_rot"			;vertical gun
+		{speed 0.03}
+		{limits -15 15}
+	}
+	{tag "sgf_16 sgr_8 sgs_8 sgtf_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 8 mm, side 8 mm, turret front 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_ckv robz_pm_sdkfz250_11 robz_prk_22 robz_ckc_4 robz_cki_c_bullet28_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 20.04 kg, events c4, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   no plate behind the mantlet (body 5 of 45 rays, open mount); it is the front armour, so not its own thing: 2026-11-29 rule "it stays turret", body here (no turret bone).
+	;   Was: part gun
+	{volume "mantlet" {component "body"}}
+
+	("robz_repair_spot" part(turret) x(4) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone gun_rot1), was none
+	("robz_repair_spot" part(mantlet) x(4) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone gun_rot1), was none
+}

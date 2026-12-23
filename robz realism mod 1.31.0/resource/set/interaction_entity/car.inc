@@ -24,6 +24,10 @@
 		{add_view	"drops_water_moto"		"on_puddle"			"FXtraceL1"}
 
 		{add_view	"smoke_black"			"smoke1"			"FXfire1"}
+		; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-17): smoke1 is
+		;   the smoke of a broken cabin. Six units have no bone FXfire1 (horch, kubel, universal, bm8-48, botond, botond2): theirs
+		;   comes from the engine. Was: no line
+		{if not bone "FXfire1" {add_view "smoke_black" "smoke1" "engine"}}
 		{add_view	"smoke_black"			"smoke2"			"engine"}
 		{add_view	"steam"					"steam"				"FXsteam"}
 		{add_view	"exhaust_dark_small"	"exhaust"			"FXsmoke1"}
@@ -238,6 +242,7 @@
 	;   longer ranges" (worker G hook, placed by worker H): the fragment part roll of robz_frag.inc. Was: no blast handler in block car.
 	{on blast
 		("robz_frag_part")
+		("robz_mine_car_rockets")	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines, review): rocket trucks roll for their rockets (robz_mine.inc). Was: none
 	}
 	{on break_armor_again
 		; 2026-12-10 owner: "batch make sure all components can transition from red damaged to black destroyed by all means" a part already damaged whose armour is worn again (pierce or blast) can be destroyed: robz_rb_again (robz_redblack.inc).
@@ -382,8 +387,10 @@
 			{volumes "cabin" disable bullet}
 			{volumes "glass" disable bullet contact}
 			{crew_enable group "crew" 0}
-			{view start "smoke3"}
-			{delay 10 {view stop "smoke3"}}
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-17): a car
+			;   has smoke1 and smoke2 only. Was: {view start "smoke3"} {delay 10 {view stop "smoke3"}}, which showed nothing
+			{view start "smoke1"}
+			{delay 10 {view stop "smoke1"}}
 			else component "body"
 			{spawn "car_die_particle"}
 			{reset_manual_control}
@@ -406,12 +413,15 @@
 	{on repair
 		{if component "cabin"
 			{crew_enable group "crew" 1}
-			{view stop "smoke2"}
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-17): each repair
+			;   ends the smoke of its own part: cabin smoke1, engine smoke2 (below). Was: {view stop "smoke2"} here, none at the engine
+			{view stop "smoke1"}
 			else component "body"
 			{able select 1}
 			; 2026-12-10 owner: "Blitz should definetly take engine damage from direct close range mg fire that can pen"
 			;   (plan point 6): a repaired engine starts its hit count again (robz_car_ec_clear). Was: no engine row here.
 			else component "engine"
+			{view stop "smoke2"}	; 2026-12-22 (B-17), see the cabin row above. Was: no line, up to 40 s of smoke from a repaired engine
 			("robz_car_ec_clear")
 		}
 	}
@@ -692,6 +702,15 @@
 				}
 			}
 		}
+		{if tagged "robz_stall" {chassis_work 0}}	; 2026-12-22: a stalled engine (robz_crash.inc robz_engine_stall) stays off for its full time. Was: none
+		; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-5): a part or
+		;   wheel that breaks or is repaired during a stun does not end the driving halt (stopped = crew stun, stopped1 = near burst). Was: none
+		{if tagged "stopped" {chassis_work 0}}
+		{if tagged "stopped1" {chassis_work 0}}
+		; 2026-12-22 owner: "The engine off bug": no driving while the engine is switched off (tag robz_engine_off, vehicle.inc enginetoggle)
+		;   or dead; torn wheels call this event directly, past the engine test of update_moveable. Was: none
+		{if tagged "robz_engine_off" {chassis_work 0}}
+		{if not work "engine" {chassis_work 0}}
 	}
 	{on "_explosion"
 		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the dead rand_tear_wheel is replaced by robz_tear_death_wheels (cut_parts
@@ -903,6 +922,15 @@
 				}
 			}
 		}
+		{if tagged "robz_stall" {chassis_work 0}}	; 2026-12-22: a stalled engine (robz_crash.inc robz_engine_stall) stays off for its full time. Was: none
+		; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-5): a part or
+		;   wheel that breaks or is repaired during a stun does not end the driving halt (stopped = crew stun, stopped1 = near burst). Was: none
+		{if tagged "stopped" {chassis_work 0}}
+		{if tagged "stopped1" {chassis_work 0}}
+		; 2026-12-22 owner: "The engine off bug": no driving while the engine is switched off (tag robz_engine_off, vehicle.inc enginetoggle)
+		;   or dead; torn wheels call this event directly, past the engine test of update_moveable. Was: none
+		{if tagged "robz_engine_off" {chassis_work 0}}
+		{if not work "engine" {chassis_work 0}}
 	}
 }
 {"wheeled_8 vehicle"
@@ -1106,6 +1134,15 @@
 				}
 			}
 		}
+		{if tagged "robz_stall" {chassis_work 0}}	; 2026-12-22: a stalled engine (robz_crash.inc robz_engine_stall) stays off for its full time. Was: none
+		; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-5): a part or
+		;   wheel that breaks or is repaired during a stun does not end the driving halt (stopped = crew stun, stopped1 = near burst). Was: none
+		{if tagged "stopped" {chassis_work 0}}
+		{if tagged "stopped1" {chassis_work 0}}
+		; 2026-12-22 owner: "The engine off bug": no driving while the engine is switched off (tag robz_engine_off, vehicle.inc enginetoggle)
+		;   or dead; torn wheels call this event directly, past the engine test of update_moveable. Was: none
+		{if tagged "robz_engine_off" {chassis_work 0}}
+		{if not work "engine" {chassis_work 0}}
 	}
 }
 {"truck"
@@ -1143,15 +1180,38 @@
 			{con "big explosive"}
 		}
 	}
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-11): the big crater
+	;   when the rockets go up with the vehicle. __explosion above is never called (its call in vehicle.inc _explosion is commented
+	;   out, in the original game too; the blast itself comes from robz_loadgate.inc), so big_explosion was never set. The load box
+	;   is empty by now (break_all), so the answer of the explosion gate is read: nx_ok = enough rockets aboard, nx_step5 to 7 =
+	;   a blast of 40 kg or more (same rule as the Ha-To and the Sturmtiger in tank.inc); a smaller load leaves the normal hole. No
+	;   big crater under a crushed or a quietly wrecked vehicle. Was: {if "big_explosion" ...}
+	;   Review of the same day: step 5 and 6 leave crater_big (4 m across the rim), only step 7 crater_extra_big (12 m), which is
+	;   far too large for 40 to 80 kg. Was: crater_extra_big for all three
 	{on "spawn_shellhole"
-		{if "big_explosion"
-			{spawn "crater_extra_big" "basis" terrain_texmod}
-			{spawn "shellhole_big_dead" "basis"}
+		{if tagged "nx_ok"
+			{if not "crush"
+				{if not tagged "energy_overload"
+					{if tagged "nx_step7"
+						{spawn "crater_extra_big" "basis" terrain_texmod}
+						{spawn "shellhole_big_dead" "basis"}
+						else tagged "nx_step6"
+						{spawn "crater_big" "basis" terrain_texmod}
+						{spawn "shellhole_big_dead" "basis"}
+						else tagged "nx_step5"
+						{spawn "crater_big" "basis" terrain_texmod}
+						{spawn "shellhole_big_dead" "basis"}
+					}
+				}
+			}
 		}
 	}
 	{on blast
 		{if volume "body"
-			{if min_energy 3
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): a mine: class
+			;   roll of robz_mine_car plus the roll for the rockets (robz_mine.inc). Was: the row below, a sure loss over energy 3
+			{if stuff "mine" {if min_energy 3 ("robz_mine_rockets")}
+			else min_energy 3
 				{call "blast_body"}
 			;else min_energy 1
 			;	{if rand 0.6
@@ -1392,15 +1452,38 @@
 			{con "big explosive"}
 		}
 	}
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-11): the big crater
+	;   when the rockets go up with the vehicle. __explosion above is never called (its call in vehicle.inc _explosion is commented
+	;   out, in the original game too; the blast itself comes from robz_loadgate.inc), so big_explosion was never set. The load box
+	;   is empty by now (break_all), so the answer of the explosion gate is read: nx_ok = enough rockets aboard, nx_step5 to 7 =
+	;   a blast of 40 kg or more (same rule as the Ha-To and the Sturmtiger in tank.inc); a smaller load leaves the normal hole. No
+	;   big crater under a crushed or a quietly wrecked vehicle. Was: {if "big_explosion" ...}
+	;   Review of the same day: step 5 and 6 leave crater_big (4 m across the rim), only step 7 crater_extra_big (12 m), which is
+	;   far too large for 40 to 80 kg. Was: crater_extra_big for all three
 	{on "spawn_shellhole"
-		{if "big_explosion"
-			{spawn "crater_extra_big" "basis" terrain_texmod}
-			{spawn "shellhole_big_dead" "basis"}
+		{if tagged "nx_ok"
+			{if not "crush"
+				{if not tagged "energy_overload"
+					{if tagged "nx_step7"
+						{spawn "crater_extra_big" "basis" terrain_texmod}
+						{spawn "shellhole_big_dead" "basis"}
+						else tagged "nx_step6"
+						{spawn "crater_big" "basis" terrain_texmod}
+						{spawn "shellhole_big_dead" "basis"}
+						else tagged "nx_step5"
+						{spawn "crater_big" "basis" terrain_texmod}
+						{spawn "shellhole_big_dead" "basis"}
+					}
+				}
+			}
 		}
 	}
 	{on blast
 		{if volume "body"
-			{if min_energy 3
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): a mine: class
+			;   roll of robz_mine.inc plus the roll for the rockets. Was: the rows below, a sure loss over energy 3
+			{if stuff "mine" {if min_energy 3 ("robz_mine_rockets")}
+				else min_energy 3
 				{call "blast_body"}
 				else min_energy 1
 				{if rand 0.6
@@ -1416,6 +1499,17 @@
 }
 {"np_sdkfz8"
 	("sdkfz250_sound")
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): this half-track has no
+	;   tank block, so a mine only left its track red. Now the track is torn off (black), driver roll, no knock-out. Was: none
+	{on blast
+		{if stuff "mine_heavy"
+			{if min_energy 1.5
+				{if component "trackleft" {if not destroyed ("robz_torn_cur"){damage_report "trackleft" "component/track_broken"}}
+					else component "trackright" {if not destroyed ("robz_torn_cur"){damage_report "trackright" "component/track_broken"}}
+				}
+			}
+		}
+	}
 	{on bullet_hit
 		{if volume "glass_front"
 			("break_glass2" args 1 _front)
@@ -1767,30 +1861,17 @@
 ;   A field repair removes them all.
 ; Alerts (notes/robz-script-alerts.md): robz_tyre_unknown_wheel, robz_tyre_two_classes, robz_tyre_tags_left.
 ; =====================================================================================================================
-{"vehicle"
-	; robz_tyre_hole_w: a bullet, fragment or 20 mm hole in the tyre of wheel %wh (called with the pierce command)
-	;   wh - wheel part name, e.g. ("robz_tyre_hole_w" wh(wheelleft1))
-	(define "robz_tyre_hole_w"
-		{if not tagged "robz_tyre_leak_%wh"
-			{if tagged "robz_tyre_combat"
-				{if tagged "robz_tyre_h2_%wh"
-					{tags add "robz_tyre_leak_%wh"}
-					{delay 120 60
-						{if tagged "robz_tyre_leak_%wh"
-							{if work "%wh" 1
-								{components "%wh" break}
-								{damage_report "%wh" "Tyre flat"}
-							}
-						}
-					}
-					else tagged "robz_tyre_h1_%wh"
-					{tags add "robz_tyre_h2_%wh"}
-					else
-					{tags add "robz_tyre_h1_%wh"}
-				}
-				else not tagged "robz_tyre_solid"
+; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (event budget: at most 255 events per unit).
+;   The tyre events now belong to the three wheeled blocks only (end of file), because only those blocks call them.
+;   Was: all of this stood in one block {"vehicle"}, so every tracked tank carried 18 tyre events that it never used.
+; robz_tyre_hole_w: a bullet, fragment or 20 mm hole in the tyre of wheel %wh (called with the pierce command)
+;   wh - wheel part name, e.g. ("robz_tyre_hole_w" wh(wheelleft1))
+(define "robz_tyre_hole_w"
+	{if not tagged "robz_tyre_leak_%wh"
+		{if tagged "robz_tyre_combat"
+			{if tagged "robz_tyre_h2_%wh"
 				{tags add "robz_tyre_leak_%wh"}
-				{delay 12 7
+				{delay 120 60
 					{if tagged "robz_tyre_leak_%wh"
 						{if work "%wh" 1
 							{components "%wh" break}
@@ -1798,60 +1879,77 @@
 						}
 					}
 				}
+				else tagged "robz_tyre_h1_%wh"
+				{tags add "robz_tyre_h2_%wh"}
+				else
+				{tags add "robz_tyre_h1_%wh"}
+			}
+			else not tagged "robz_tyre_solid"
+			{tags add "robz_tyre_leak_%wh"}
+			{delay 12 7
+				{if tagged "robz_tyre_leak_%wh"
+					{if work "%wh" 1
+						{components "%wh" break}
+						{damage_report "%wh" "Tyre flat"}
+					}
+				}
 			}
 		}
-	)
-	; robz_tyre_flat_w: wheel %wh just went flat (broken): start the run-flat checks
-	(define "robz_tyre_flat_w"
+	}
+)
+; robz_tyre_flat_w: wheel %wh just went flat (broken): start the run-flat checks
+(define "robz_tyre_flat_w"
+	{if broken "%wh" 1
+		{if not tagged "robz_tyre_solid"
+			{tags add "robz_tyre_leak_%wh"}
+			{if tagged "robz_tyre_combat"
+				{delay_effect 150 "robz_tyre_run_%wh"}
+				else
+				{delay_effect 15 "robz_tyre_run_%wh"}
+			}
+		}
+	}
+)
+; robz_tyre_fixed_w: wheel %wh repaired: drop its tags
+(define "robz_tyre_fixed_w"
+	{tags remove "robz_tyre_h1_%wh robz_tyre_h2_%wh robz_tyre_leak_%wh robz_tyre_r1_%wh robz_tyre_r2_%wh robz_tyre_r3_%wh robz_tyre_shred_%wh"}	; 2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): shred tag added to the list
+)
+; robz_tyre_run_w: one run-flat check of wheel %wh (timer, no hit context: the wheel is named)
+(define "robz_tyre_run_w"
+	{on "robz_tyre_run_%wh"
 		{if broken "%wh" 1
-			{if not tagged "robz_tyre_solid"
-				{tags add "robz_tyre_leak_%wh"}
+			{if velocity 5
+				{if tagged "robz_tyre_r3_%wh"
+					; 2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): was {components "%wh" destroy}
+					{tags add "robz_tyre_shred_%wh"}
+					{damage_report "%wh" "Flat tyre shredded"}
+					else tagged "robz_tyre_r2_%wh"
+					{tags add "robz_tyre_r3_%wh"}
+					else tagged "robz_tyre_r1_%wh"
+					{tags add "robz_tyre_r2_%wh"}
+					else
+					{tags add "robz_tyre_r1_%wh"}
+				}
+			}
+			; 2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): the checks stop once the tyre is shredded; was: if broken "%wh" 1
+			{if not tagged "robz_tyre_shred_%wh"
 				{if tagged "robz_tyre_combat"
 					{delay_effect 150 "robz_tyre_run_%wh"}
 					else
 					{delay_effect 15 "robz_tyre_run_%wh"}
 				}
 			}
-		}
-	)
-	; robz_tyre_fixed_w: wheel %wh repaired: drop its tags
-	(define "robz_tyre_fixed_w"
-		{tags remove "robz_tyre_h1_%wh robz_tyre_h2_%wh robz_tyre_leak_%wh robz_tyre_r1_%wh robz_tyre_r2_%wh robz_tyre_r3_%wh robz_tyre_shred_%wh"}	; 2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): shred tag added to the list
-	)
-	; robz_tyre_run_w: one run-flat check of wheel %wh (timer, no hit context: the wheel is named)
-	(define "robz_tyre_run_w"
-		{on "robz_tyre_run_%wh"
-			{if broken "%wh" 1
-				{if velocity 5
-					{if tagged "robz_tyre_r3_%wh"
-						; 2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): was {components "%wh" destroy}
-						{tags add "robz_tyre_shred_%wh"}
-						{damage_report "%wh" "Flat tyre shredded"}
-						else tagged "robz_tyre_r2_%wh"
-						{tags add "robz_tyre_r3_%wh"}
-						else tagged "robz_tyre_r1_%wh"
-						{tags add "robz_tyre_r2_%wh"}
-						else
-						{tags add "robz_tyre_r1_%wh"}
-					}
-				}
-				; 2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): the checks stop once the tyre is shredded; was: if broken "%wh" 1
-				{if not tagged "robz_tyre_shred_%wh"
-					{if tagged "robz_tyre_combat"
-						{delay_effect 150 "robz_tyre_run_%wh"}
-						else
-						{delay_effect 15 "robz_tyre_run_%wh"}
-					}
-				}
-				else work "%wh" 1
-				; ALERT robz_tyre_tags_left (notes/robz-script-alerts.md): one test per stale check
-				{if tagged "robz_tyre_r1_%wh"
-					{con "ROBZ-ALERT robz_tyre_tags_left: wheel %wh works again but still has run-flat tags (repair event missed), car.inc vehicle robz_tyre_run"}
-				}
+			else work "%wh" 1
+			; ALERT robz_tyre_tags_left (notes/robz-script-alerts.md): one test per stale check
+			{if tagged "robz_tyre_r1_%wh"
+				{con "ROBZ-ALERT robz_tyre_tags_left: wheel %wh works again but still has run-flat tags (repair event missed), car.inc vehicle robz_tyre_run"}
 			}
 		}
-	)
+	}
+)
 
+; robz_tyre_events: all tyre events of a wheeled vehicle
+(define "robz_tyre_events"
 	{on "robz_tyre_hole"
 		{if chassis "wheel"
 			; ALERT robz_tyre_two_classes (notes/robz-script-alerts.md): a def with both tyre class tags; combat wins
@@ -1987,4 +2085,9 @@
 	("robz_tyre_run_w" wh(wheel1))
 	("robz_tyre_run_w" wh(wheel2))
 	("robz_tyre_run_w" wh(wheel3))
-}
+)
+
+; one block per wheel count; a vehicle has exactly one of these words in its props
+{"wheeled vehicle" ("robz_tyre_events")}
+{"wheeled_6 vehicle" ("robz_tyre_events")}
+{"wheeled_8 vehicle" ("robz_tyre_events")}

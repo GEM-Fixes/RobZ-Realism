@@ -341,6 +341,7 @@
 
 ; rifle_garand: item "garand" filled + 80 "ammo garand_clip" (standard, 51 uses)
 ;   e.g. ("rifle_garand")
+; 2026-12-22 a new item line in this macro moves every {in_hands N} behind it: add new lines, then correct the breeds
 (define "rifle_garand"
 	{item "garand" filled}
 	{item "ammo garand_clip" 64}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 16 AP below, was 80

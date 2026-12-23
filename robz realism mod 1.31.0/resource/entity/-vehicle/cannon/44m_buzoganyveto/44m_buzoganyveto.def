@@ -90,8 +90,10 @@
 		;		("car_trace" fx("tracewheel05") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("loco_small")
 	}
-	{tag "robz_nxt_22 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 6 kg (count 60, other 0), explodes over 2 kg = count 20 (bucket 22), 10 counts per kg (bucket 10); was the gate never burns out. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_9 robz_nxr_4"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 16.8 kg (count 60, other 0), explodes over 2.52 kg = count 9 (bucket 9), 3.57 counts per kg (bucket 4); was the gate never burns out. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, low): launcher frame volume stanina had no part: part trail (rule C: no direct hit, nothing to the gun); last in the entity (last write wins). Was: no part
 	{component "trail" {RepairTime 20}}
 	{volume "stanina" {component "trail"}}
+	("robz_repair_spot" part(turret) x(-2.9) y(0) z(9.3) l(20) w(8) h(2))	; 2026-12-22 repair spot of part turret, was none
+	("robz_repair_spot_on" part(wheelleft) n(1) bone(body) x(2.917) y(4.935) z(-2.352) l(14) w(8) h(2))	; 2026-12-22 repair spot of part wheelleft: the volume wheelleft has under 3 free places
 }

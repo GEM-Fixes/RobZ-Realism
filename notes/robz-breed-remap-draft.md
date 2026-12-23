@@ -289,6 +289,8 @@ Check: 1,188 breeds match the plan, second run changes nothing, verify error cod
   the pioneer squad keeps `axm_fin_pio_flamer` at level 4. Same price rows added in `soldier.set` and `soldiers.set`; name "Liekinheitin Kaukopartio" added in
   `localization/desc/mod/human/axis_minor.inc` (wording is mine, [I]). Undo = restore the copies and delete the new breed file. No card is mixed now except by a leader or the SS Fallschirmjäger.
 - **Stamina regeneration** 100% for everyone but the 9 charge troops (125%). 36 breeds went from 125% to 100% (ger level 7: 16, ger2 level 7: 10, jap level 6: 10). No three-line breed is left.
+- CORRECTED 2026-12-22: the next point was a mistake. The sheet figures include the +3 of start rank 5; used as base skill they
+  counted the rank twice (10 / 9 / 10). Base levels are back at 4 / 4 / 3 / 3 (leader, assistant, MG, SMG). See CHANGES.md.
 - **SS Fallschirmjäger** levels from the owner's sheet `MP and CP changes.xlsx`, tab CP Values 1.30.8 (copy: game `mods/testing/_dev/pricing/`), read off the command points per weapon class and level:
   rifle 9 / 0.6 = rifle level 3; mg_asst 9 / 0.6 = 3; smg 17 / 1.93 = SMG level 6; sl_asst_smg 17 / 1.93 = 6; sl 19 / 2.44 = 7; mg 65 / 3.51 = MG level 7.
   Before: all 3, leader and his assistant 4. The MG assistant stays at 3 as the sheet has him, not at his gunner's 7. `ss_fallschirm_smg` veterancy standard to elite.

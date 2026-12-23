@@ -10,6 +10,11 @@
 			else stuff "big smoke"
 			{spawn "ex_arm_big"}
 			{spawn "smoke_shell"}
+			; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-23, the 2 inch
+			;   smoke round (tags mortar smoke) by its {tag} words. It made smoke here before too, by the branch sm below: the words
+			;   of the file name (mortar50.eng.sm.ammo) are tags as well.
+			else stuff "mortar smoke"
+			{spawn "smoke_shell"}
 			else stuff "medium_smoke"
 			{spawn "ex_arm_big"}
 			{spawn "smoke_shell_medium"}
@@ -190,12 +195,27 @@
 		{if stuff "molotov_coctail"
 			{spawn "ex_molot"}
 			{spawn "fire_molot_ground"}
+			; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-23, the small
+			;   smoke rounds as on the other grounds. Was: on wood 76 and 81 mm smoke, the 8 cm smoke rocket and the
+			;   smoke gun did nothing, 2 inch smoke made an HE burst.
+			else stuff "big smoke"
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell"}
+			else stuff "mortar smoke"
+			{spawn "smoke_shell"}
 			else stuff "medium_smoke"
 			{spawn "ex_arm_big"}
 			{spawn "smoke_shell_medium"}
 			else stuff "big_smoke"
 			{spawn "ex_arm_big"}
 			{spawn "smoke_shell_big"}
+			else stuff "big sm"		;for smoke shell
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell"}
+			else stuff "sm"		;for smoke shell
+			{spawn "smoke_shell"}
+			else stuff "nbk"
+			{spawn "smoke_shell"}
 			else stuff "artillery_105_flare"
 			{spawn "artillery_explosion_105"}
 			else stuff "artillery_155_flare"

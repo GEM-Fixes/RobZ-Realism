@@ -24,3 +24,5 @@
 ; -- button hero, group h14 --
 ; [new] card "hungarian_tiger_ace_hero(axis_minor)" cost 16 lvl 1 | soldiers axm_hun_elite_tankman x4, axm_hun_elite_tankcommander | vehicles pz6e_ace | tags all hero 44 45 | units/axis_minor/vehicles.set:152 | copy of pz6e_ace (with crew)
 {"hungarian_tiger_ace_hero(axis_minor)" "Hungarian Tiger Ace"}
+; 2026-12-22 card karlthor of axis_minor renamed to karlthor_hero(axis_minor)
+{"karlthor_hero(axis_minor)" "Karl Gerat 'Thor'"}

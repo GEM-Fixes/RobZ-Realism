@@ -623,14 +623,20 @@
 	}
 }
 ; 2026-11-29 (owner: "hetzer tracks look off"): trackleft = outline .vol of the track loop seen from the side (trackleft.vol, points in bone space), sized on the RobZ mesh trackl.ply: x -2.35..2.13, y -1.22..-0.85, z -0.01..1.10 m (15-point side outline: lower run z 0 from x -1.55 to 1.18, rear idler out to x -2.35 at z 0.54, upper run z 0.89 at x -2.00 rising to 1.10 at x 1.73, sprocket out to x 2.13 at z 0.74); road wheels r 0.38 at z 0.42, sprocket r 0.34 at x 1.74 z 0.70, idler r 0.26 at x -2.04 z 0.58; same form as Gates of Hell hetzer trackleft.vol and the IS-122 here; thickness and the "track" area rule unchanged; was: {Box 90 8 20} Matrix34 -1 0 0 / 0 1 0 / 0 0 1 / -1.10105 1.86843 0.724 = slab x -2.36..2.14, y -1.23..-0.83, z 0..1.00 m (square corners under the nose and the idler, flat top 0.10 m below the front upper run and 0.11 m above the rear one, 0.40 m wide, touching the hull side and the skirts)
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackl.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Polyhedron "trackleft.vol"}
+;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackleft"
-	{Polyhedron "trackleft.vol"}
+	{Polyhedron "hetzer__trackl.vol"}
 	{Bone "wheelsl"}
 	{Position 0	0	0}
 }
 ; 2026-11-29 (owner: "hetzer tracks look off"): trackright = outline .vol of the track loop seen from the side (trackright.vol, points in bone space), sized on the RobZ mesh trackr.ply: x -2.35..2.13, y 0.85..1.22, z -0.01..1.10 m (same outline as trackleft); same form as Gates of Hell hetzer trackleft.vol and the IS-122 here; thickness and the "track" area rule unchanged; was: {Box 90 8 20} Matrix34 -1 0 0 / 0 1 0 / 0 0 1 / -1.09647 -1.8803 0.724 = slab x -2.36..2.14, y 0.84..1.24, z 0..1.00 m (as trackleft; outer face 0.01 m into the skirts, inner face 0.01 m into the hull side)
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackr.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Polyhedron "trackright.vol"}
+;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackright"
-	{Polyhedron "trackright.vol"}
+	{Polyhedron "hetzer__trackr.vol"}
 	{Bone "wheelsr"}
 	{Position 0	0	0}
 }

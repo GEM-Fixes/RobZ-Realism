@@ -556,8 +556,10 @@
 		}
 	}
 }
+; 2026-12-22: own copy of the base game shape body1.vol; two faces of the right lower hull wall counted as "top" (0.1 mm in ha-to.def),
+;   now "right" (12 mm) like the left wall, because the open track shows that wall. Was: {Polyhedron "body1.vol"}
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "ha-to__body1.vol"}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
@@ -634,8 +636,11 @@
 	{Bone "body"}
 	{Position -48.0	11.0	0.0}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackl.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Box 153.108 7.61404 23.7249}
+;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackleft"
-	{Box 153.108 7.61404 23.7249}
+	{Polyhedron "ha-to__trackl.vol"}
 	{Bone "wheelsl"}
 	{Matrix34
 		1	0	0
@@ -644,8 +649,11 @@
 		11.4893	-42.7785	-21.6897
 	}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackr.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Box 153.108 7.61404 23.7249}
+;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackright"
-	{Box 153.108 7.61404 23.7249}
+	{Polyhedron "ha-to__trackr.vol"}
 	{Bone "wheelsr"}
 	{Matrix34
 		1	0	0

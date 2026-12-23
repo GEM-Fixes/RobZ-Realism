@@ -1,0 +1,149 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_light/toldi1/toldi1.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w2.ebm") sx(0.2484) sy(0.4635))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.67 x 2.16 m [I] from the model, box 5.84 x 3.13 m, class l3w2; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.light"}
+	{patherId "tank.light"}
+	{props "light" "turret_rotator" "vision_vehicle_low" "muzzle_small"}
+	{targetClass "light_tank"}
+	{targetSelector "tank_bullet"}	; 2026-12-11 owner: "toldi should be moved then": 20 mm gun tank; was "tank_aa", a type no file under set/target defines (no selector, N-806)
+	("vol_body_part_lower" name(body1))
+	("vol_body_part_lower" name(body2))
+	{volume "turret"
+		{tags "turret"}
+		{component "turret"}
+	}
+	{volume "mantlet"
+		{tags "mantlet"}
+		{component "mantlet"}
+	}
+	{volume "engine"
+		{tags "engine"}
+		{component "engine"}
+	}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+	; 2026-12-11 owner: "1 move": breech box 0.30 x 0.25 x 0.25 m by the calibre norm of BREECH.md (20 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
+	("armor_light" turret(13 13 13 8) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body sides 0, own plates read (eGameEntityArmor.cpp:135); turret front 13, [I] turret front; no Gates of Hell Toldi; Toldi I armour 7-13, so no plate is above 13 (Wikipedia 38M Toldi); was turret(20 13 13 8) body(20 13 13 8)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.65 m under the gun) to the breech: elevating bone mantlet, on the bore axis, box centre -0.15 m from the trunnion (box front face at the trunnion or the rear of the breech mesh), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "mantlet"} {Position -3 -0.24 -3.09}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_solothurn mean wall 14.8 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new coaxial MG barrel volume (in the .mdl), 6 = MG barrel 6 mm (ANSWERS.md A6) [E]. Was: none
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 13	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, kept: no sure source (value read before); base
+			{front	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower hull front plate; no Gates of Hell Toldi; Toldi I armour 7-13, so no plate is above 13 (Wikipedia 38M Toldi); was read 20 (area body)
+			{rear	9}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): hull rear 9, [W] War Thunder wiki page Toldi IIA (hull 20/13/9), no Toldi I page; the IIA up-armour is front and turret only, the hull rear is the same plate; was 13 [old, no source]
+			{left	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, kept: no sure source (value read before); was read 13 (area body)
+			{right	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, kept: no sure source (value read before); was read 13 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 8 (area body)
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, kept: no sure source (value read before); was read 8 (area body)
+		}
+	}
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 13	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, kept: no sure source (value read before); base
+			{front	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] superstructure roof and glacis (front slot faces up); upper bound, exact plate not sourced; no Gates of Hell Toldi; Toldi I armour 7-13, so no plate is above 13 (Wikipedia 38M Toldi); was read 20 (area body)
+			{rear	9}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): hull rear 9, [W] War Thunder wiki page Toldi IIA (hull 20/13/9), no Toldi I page; the IIA up-armour is front and turret only, the hull rear is the same plate; was 13 [old, no source]
+			{left	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, kept: no sure source (value read before); was read 13 (area body)
+			{right	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, kept: no sure source (value read before); was read 13 (area body)
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, kept: no sure source (value read before); was read 8 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 8 (area body)
+		}
+	}
+	("armor_mantlet" t(13))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 13, [I] gun mantlet; no Gates of Hell Toldi; Toldi I armour 7-13, so no plate is above 13 (Wikipedia 38M Toldi); was 20
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 13), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,
+	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm plate behind the mantlet (toldi1.mdl plate_mantlet.vol, turret bone, component turret): the turret is cut open behind the mantlet down to this plate, so the mantlet alone is the turret armour there; mantlet value unchanged (13); blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing; shells that pierce the mantlet still meet it); full-sphere ray check (10313 directions, about 2 deg steps, gun at 0 / -10 / 10 deg): 0 of 3341412 rays reach it without passing the mantlet or a real plate first, no new gap into the interior. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	("armor_engine"  t(13))
+	("crew_3_human_extended")
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_pz4_driver"} {end "seat_gunner_stand"} {base "open_driver"}}
+			{reverse 	{end	"board_pz4_driver" -1} {base "open_driver" -1}}
+		}
+		{anm "left"
+			{forward	{begin	"board_tank_left"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+	}
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Quartermaster Section, Tank Archives: 208 (OnWar 52, WT 200); split [E] Pz II F AP+APCR share 58 %
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 208, MG 2400 (box + loaded in the weapons); [H] Quartermaster Section, Tank Archives: 208 rounds of 20 mm, 2400 of 8 mm
+	{extender "inventory"
+		{box
+			{item "bullet20_hun zenite" 116}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 120; earlier: 2026-12-05 axisminorammo: was 160; earlier: 2026-11-29 (rounds-axis N6): HE added, AP 320 -> 160 + HE 160 (GoH Breda units about 1:1), total kept
+			{item "bullet20_hun zenite fg" 88}	; 2026-12-05 axisminorammo: was 160
+			{item "ammo gabauer_belt" 2300}
+			{size 8 12}	; 2026-12-22 owner: "Increase the inventory sizes uniformally by class then to fix these issues": tank box, 12 rows; was {size 8 8}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "20mm_solothurn" filling "ammo bullet20_hun zenite" 4}
+			{charger "gunner"}
+			("abm_zenite")
+		}
+		{place "mgun1"
+			{type "mgun_coaxial"}
+			{weapon "gebauer_optic" filled}
+			{foresight "foresight4"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{mass 8500}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 8500 kg = 8.5 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 10000}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.56) len(0.167))
+		{Locomotion ("locomotion")
+			{MaxSpeed 33.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 33.33 km/h = 2/3 x real 50 km/h [H1]; was {MaxSpeed 50} (set 2026-12-04 from {maxspeed   40})
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 22.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 18.2 hp/t (155 hp [H], 8.5 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 50 km/h, middle of the top gear) = 0.91 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  25}
+			{TurnStart  1.7}
+			{TurnTime   15}
+			{TurnRadius 10}
+			{TurnStop   0.9}
+			{BrakeTime  1}
+			{StopTime   2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 18.9 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Landsverk L-60 type 5-speed planetary Toldi (toldi_l60), 5 forward [E]: real 6 11 19 31 50 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.2 0.3 1}
+			{RearGears 0.18}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), toldi_l60, 1 gear [E]: real 6 km/h (old share x real top 50 km/h) = game 6 km/h, share = real / MaxSpeed 33.33; was {RearGears 0.12} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of toldi_l60, 1 gear [E]: real 6 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 36}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 36 deg [H1] (72.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 155} {RollingResistance 0.05} {DriveBrakeTime 2.7}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 155 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 155 hp x 2/3 = 103.333, the speed scale); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 18.9 s as rolling drag ((MaxSpeed 33.33 / 3.6) / 18.9 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.7 s = MaxSpeed 33.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 8500} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 8500}
+		}
+		{FuelBag
+			{volume 320 }
+			{rate	14 }
+			{remain 320 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 33.33} {Fast 33.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 50 km/h); was {speed {Normal 50} {Fast 50}} (set 2026-12-04 from {speed {Normal 40} {Slow 24}})
+
+	}
+
+
+	{Extension "toldi1.mdl"}
+
+	{bone "turret"
+		{speed 0.004}
+	}
+;("turret_speed_zenite")
+	{tag "sgf_13 sgr_10 sgs_13 sgtf_13 sgts_13 sgtr_13"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 10 mm, side 13 mm, turret front 13 mm, side 13 mm, rear 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_never robz_ckv robz_pm_toldi1 robz_prk_8 robz_cksa robz_ckc_4 robz_cki_c_bullet20_hun_zenite_ap robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 8.16 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+}

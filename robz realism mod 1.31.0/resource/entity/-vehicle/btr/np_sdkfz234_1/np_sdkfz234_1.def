@@ -1,7 +1,9 @@
 {game_entity
 	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -5.1 0 -4.8}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": mid hull, just ahead of the rear engine (box and part in armoredcar.ext). Was: none
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.273) sy(0.573) ox(-1.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.94 x 2.44 m [I] from the model, box 7.22 x 3.44 m, class l3w3, centre -0.09 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
-	{props "vehicle" "armored_car" "tank" "zenite" "turret" "wheeled_8" "explosion_throw_crew"  "vision_vehicle_medium" "muzzle_zenite" "switch_mgun" "opened"}
+	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": prop with_gun, a broken gun stops firing. Was: without it
+	{props "vehicle" "armored_car" "tank" "zenite" "turret" "wheeled_8" "explosion_throw_crew"  "vision_vehicle_medium" "muzzle_zenite" "switch_mgun" "opened" "with_gun"}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
 	;   open top; wire mesh grenade screen over the open turret: no hole, no op tags (contract.md section 1) (otbtr_b)
 	{targetSelector "tank"}
@@ -166,7 +168,7 @@
 			{Gears 0.109 0.196 0.288 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 6F6R dual drive Sd.Kfz. 234, Tatra 103 diesel (tatra_234), 6 forward [E]: real 9.8 17.6 25.9 34.2 61.1 90 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
 			{RearGears 0.109 0.196 0.288 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of tatra_234, 6 gears [E]: real 9.8 17.6 25.9 34.2 61.1 90 km/h as share of the top forward speed; engine takes 5; was {RearGears  0.25} ; 2026-12-12 owner: "amend all entity reverse speeds to their full realistic value": kept as the mirror of the forward gears (same box both ways, rear driver): reverse top = forward top at the game scale; the x 1.5 list with a cap written earlier today was taken back
 			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 220} {DriveMass 11500} {DriveGears 0.109 0.196 0.288 0.38 0.679 1} {DriveBrakeTime 3.4})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 220 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 220 hp x 2/3 = 146.667, the speed scale); DriveMass 11500 kg = 11.5 t (loco.report; the entity {mass} 11750 stays for the physics); Gears = the whole tatra_234 box, 6 gears, real km/h / real top 90 (Classic keeps {Gears 0.109 0.196 0.288 0.679 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.4 s = MaxSpeed 60 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 220} {DriveMass 11500} {DriveGears 0.109 0.196 0.288 0.38 0.679 1} {DriveBrakeTime 3.4})
 		}
 		{FuelBag
 			{volume 360 }
@@ -181,11 +183,12 @@
 	{bone "turret"
 		{speed 0.008}
 	}
-	{tag "sgf_30 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_30 sgr_10 sgs_8 sgtf_30 sgts_30 sgtr_8"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 10 mm, side 8 mm, turret front 30 mm, side 30 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Sd.Kfz. 234 series, Tatra 103 V-12 diesel [H] (Jentz and Doyle, Panzer Tracts 13); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
 	{tag "robz_ckv robz_pm_np_sdkfz234_1 robz_prk_10 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckg_3 robz_cki_g_m39"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 9.6 kg, events c4 g3 + small arms, box 0.34 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel (as its ff_diesel line).
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
+	("robz_repair_spot" part(mantlet) x(13.7) y(-0.2) z(10) l(8) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
 }
 

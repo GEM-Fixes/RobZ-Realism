@@ -1,4 +1,10 @@
-{on "1_dam_add"
+; Damage counter of shells that go through: one table per step size, 1 to 10 steps (robz_dam_row_1 to robz_dam_row_10).
+;   The event robz_dam_add at the end of the file runs the table named by the tag robz_dam_s<n>.
+;   Called by the define robz_dam_step (penetration_safety.inc).
+;   2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (event budget: at most 255 events per unit).
+;   Was: ten events, {on "1_dam_add"} to {on "10_dam_add"}. The tables inside are unchanged.
+
+(define "robz_dam_row_1"
 	{tags remove "0_dam"}
 	{if tagged	"1_2_dam"
 		{tags remove "1_dam 1_2_dam"}
@@ -106,10 +112,10 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 1_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
 
-{on "2_dam_add"
+(define "robz_dam_row_2"
 	{tags remove "0_dam"}
 	{if tagged	"1_dam"
 		{tags remove "1_dam 2_dam"}
@@ -217,9 +223,9 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 2_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
-{on "3_dam_add"
+(define "robz_dam_row_3"
 	{tags remove "0_dam"}
 	{if tagged "1_dam"
 		{tags remove "3_dam 1_dam"}
@@ -325,9 +331,9 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 3_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
-{on "4_dam_add"
+(define "robz_dam_row_4"
 	{tags remove "0_dam"}
 	{if tagged "1_dam"
 		{tags remove "4_dam 1_dam"}
@@ -432,9 +438,9 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 4_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
-{on "5_dam_add"
+(define "robz_dam_row_5"
 	{tags remove "0_dam"}
 	{if tagged "1_dam"
 		{tags remove "5_dam 1_dam"}
@@ -538,9 +544,9 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 5_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
-{on "6_dam_add"
+(define "robz_dam_row_6"
 	{tags remove "0_dam"}
 	{if tagged "1_dam"
 		{tags remove "6_dam 1_dam"}
@@ -643,9 +649,9 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 6_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
-{on "7_dam_add"
+(define "robz_dam_row_7"
 	{tags remove "0_dam"}
 	{if tagged "1_dam"
 		{tags remove "7_dam 1_dam"}
@@ -747,9 +753,9 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 7_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
-{on "8_dam_add"
+(define "robz_dam_row_8"
 	{tags remove "0_dam"}
 	{if tagged "1_dam"
 		{tags remove "8_dam 1_dam"}
@@ -850,9 +856,9 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 8_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
-{on "9_dam_add"
+(define "robz_dam_row_9"
 	{tags remove "0_dam"}
 	{if tagged "1_dam"
 		{tags remove "9_dam 1_dam"}
@@ -952,9 +958,9 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 9_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
-{on "10_dam_add"
+(define "robz_dam_row_10"
 	{tags remove "0_dam"}
 	{if tagged "1_dam"
 		{tags remove "10_dam 1_dam"}
@@ -1053,5 +1059,42 @@
 		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter.inc 10_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
-}
+)
 
+; robz_dam_add: runs the table of the step that robz_dam_step asked for. The step tag goes first, so a later call starts clean.
+; ALERT robz_dam_step_missing (2026-12-22): the event was called without a step tag, nothing is counted.
+{on "robz_dam_add"
+	{if tagged "robz_dam_s1"
+		{tags remove "robz_dam_s1"}
+		("robz_dam_row_1")
+		else tagged "robz_dam_s2"
+		{tags remove "robz_dam_s2"}
+		("robz_dam_row_2")
+		else tagged "robz_dam_s3"
+		{tags remove "robz_dam_s3"}
+		("robz_dam_row_3")
+		else tagged "robz_dam_s4"
+		{tags remove "robz_dam_s4"}
+		("robz_dam_row_4")
+		else tagged "robz_dam_s5"
+		{tags remove "robz_dam_s5"}
+		("robz_dam_row_5")
+		else tagged "robz_dam_s6"
+		{tags remove "robz_dam_s6"}
+		("robz_dam_row_6")
+		else tagged "robz_dam_s7"
+		{tags remove "robz_dam_s7"}
+		("robz_dam_row_7")
+		else tagged "robz_dam_s8"
+		{tags remove "robz_dam_s8"}
+		("robz_dam_row_8")
+		else tagged "robz_dam_s9"
+		{tags remove "robz_dam_s9"}
+		("robz_dam_row_9")
+		else tagged "robz_dam_s10"
+		{tags remove "robz_dam_s10"}
+		("robz_dam_row_10")
+		else
+		{con "ROBZ-ALERT robz_dam_step_missing: the damage counter was called without a step tag robz_dam_s1 to robz_dam_s10, nothing counted, in damage_counter.inc robz_dam_add"}
+	}
+}

@@ -1,4 +1,6 @@
-{game_entity
+{
+	(include "/properties/trench.inc")
 	{Extension "trench_ground_mgun_1_5_x.mdl"}
+	("boneLand" args "trench_ground_mgun")	; 2026-12-22 owner: floating trenches when break; before: no boneLand, mesh stayed level
 
 }

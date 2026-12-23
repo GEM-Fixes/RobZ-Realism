@@ -29,19 +29,19 @@
 {volume "body"	; lower hull tub
 	{tags "body"}
 	{component "body"}
-	{thickness 8	; 2026-11-30 armour split ("Then keep working on the armor updates"): hull sides (top and front slots), belly (rear slot) and lower rear (left slot), [G] sdkfz251d_1.ext:18; was 15
-		{right	14.5}	; 2026-11-30 armour split ("Then keep working on the armor updates"): lower nose, [G] sdkfz251d_1.ext:19; was 15
-		{bottom	0.1}	; 2026-11-30 armour split ("Then keep working on the armor updates"): inner face: top of the tub is the compartment floor (open top above); was 15
+	{thickness 8	; 2026-12-22 owner: "Do the other 251s the same": side names corrected in the .vol, the slots are now left and right (hull sides), bottom (belly) and rear (lower rear). Before that: 2026-11-30 armour split ("Then keep working on the armor updates"): hull sides (top and front slots), belly (rear slot) and lower rear (left slot), [G] sdkfz251d_1.ext:18; was 15
+		{front	14.5}	; 2026-12-22 owner: "Do the other 251s the same": same plate, side name corrected in body.vol. Was: {right 14.5} ; 2026-11-30 armour split ("Then keep working on the armor updates"): lower nose, [G] sdkfz251d_1.ext:19; was 15
+		{top	0.1}	; 2026-12-22 owner: "Do the other 251s the same": same plate, side name corrected in body.vol. Was: {bottom 0.1} ; 2026-11-30 armour split ("Then keep working on the armor updates"): inner face: top of the tub is the compartment floor (open top above); was 15
 	}
 }
 {volume "body2"	; engine hood
 	{tags "body"}
 	{component "body"}
-	{thickness 8	; 2026-11-30 armour split ("Then keep working on the armor updates"): hood sides (top and front slots), [G] sdkfz251d_1.ext:34; was 15
-		{rear	0.1}	; 2026-11-30 armour split ("Then keep working on the armor updates"): inner face under the hood; was 15
-		{left	0.1}	; 2026-11-30 armour split ("Then keep working on the armor updates"): inner face at the driver compartment; was 15
-		{right	14.5}	; 2026-11-30 armour split ("Then keep working on the armor updates"): upper nose plate, [G] sdkfz251d_1.ext:35; was 15
-		{bottom	10}	; 2026-11-30 armour split ("Then keep working on the armor updates"): engine deck (this slot faces up), [G] sdkfz251d_1.ext:36; was 15
+	{thickness 8	; 2026-12-22 owner: "Do the other 251s the same": side names corrected in the .vol, the slots are now left and right. Before that: 2026-11-30 armour split ("Then keep working on the armor updates"): hood sides (top and front slots), [G] sdkfz251d_1.ext:34; was 15
+		{bottom	0.1}	; 2026-12-22 owner: "Do the other 251s the same": same plate, side name corrected in body2.vol. Was: {rear 0.1} ; 2026-11-30 armour split ("Then keep working on the armor updates"): inner face under the hood; was 15
+		{rear	0.1}	; 2026-12-22 owner: "Do the other 251s the same": same plate, side name corrected in body2.vol. Was: {left 0.1} ; 2026-11-30 armour split ("Then keep working on the armor updates"): inner face at the driver compartment; was 15
+		{front	14.5}	; 2026-12-22 owner: "Do the other 251s the same": same plate, side name corrected in body2.vol. Was: {right 14.5} ; 2026-11-30 armour split ("Then keep working on the armor updates"): upper nose plate, [G] sdkfz251d_1.ext:35; was 15
+		{top	10}	; 2026-12-22 owner: "Do the other 251s the same": same plate, side name corrected in body2.vol. Was: {bottom 10} ; 2026-11-30 armour split ("Then keep working on the armor updates"): engine deck (this slot faces up), [G] sdkfz251d_1.ext:36; was 15
 	}
 }
 ("vol_body_plate_lower" name(body3) mm(8))	; 2026-11-30 armour split ("Then keep working on the armor updates"): side plate, [G] sdkfz251d_1.ext:18; was 15
@@ -67,12 +67,12 @@
 ("vol_body_plate" name(body_l) mm(8))	; 2026-11-30 armour split ("Then keep working on the armor updates"): side stowage box, [G] sdkfz251d_1.ext:54 (armor1, armor2); was 10
 ("vol_body_plate" name(body_r) mm(8))	; 2026-11-30 armour split ("Then keep working on the armor updates"): side stowage box, [G] sdkfz251d_1.ext:54 (armor1, armor2); was 10
 ("vol_body_plate" name(mgun_turret) mm(10))
-("vol_body_plate" name(shield) mm(8))	; 2026-11-30 armour split ("Then keep working on the armor updates"): MG shield, [G] sdkfz251d_1.ext:40; was 15
+("vol_body_plate" name(shield) mm(8))	; 2026-12-22 owner: "Do the other 251s the same": same 8 mm; its faces were named front in mgun_shield.vol, now top, so HE wear stays at 8 ; 2026-11-30 armour split ("Then keep working on the armor updates"): MG shield, [G] sdkfz251d_1.ext:40; was 15
 {component "body"
 	{RepairTime 15}
 }
 {component "engine"
-	{RepairTime 20}
+	{RepairTime 60}	; 2026-12-22 owner: "yes" to "engine repair time 15 s -> 60 s": as armoredcar.ext. Was: 20
 }
 ("armor_medium" args 1.0)
 
@@ -132,7 +132,7 @@
 				{Gears 0.1 0.2 0.377 0.577 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Hanomag U 50 4F1R x 2 ranges 8F2R, Sd.Kfz. 11 / 251 (hanomag_u50), 5 forward [E]: real 5.3 10.5 19.8 30.3 52.5 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/armoredcar.ext:150 (via resource/entity/-vehicle/car/np_sdkfz251_1/np_sdkfz251_1.def:3)
 			{RearGears 0.265}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), hanomag_u50, 1 gear [E]: real 9.3 km/h (old share x real top 52.5 km/h) = game 9.3 km/h, share = real / MaxSpeed 35; was {RearGears 0.177} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of hanomag_u50, 1 gear [E]: real 9.3 km/h as share of the top forward speed; was 0.35 from resource/properties/armoredcar.ext:151 (via resource/entity/-vehicle/car/np_sdkfz251_1/np_sdkfz251_1.def:3)
 		{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [H1] (44.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-		(mod "as64_enhanced" {Power 100} {DriveClass "halftrack"} {DriveMass 8610} {RollingResistance 0.035} {DriveBrakeTime 2.36})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 100 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 100 hp x 2/3 = 66.667, the speed scale); DriveClass halftrack; DriveMass 8610 kg = 8.61 t (loco.report; the entity {mass} 8500 stays for the physics); RollingResistance 0.035 x g = the 2026-12-04 physical StopTime 28.3 s as rolling drag ((MaxSpeed 35 / 3.6) / 28.3 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.36 s = MaxSpeed 35 km/h / 3.6 / (0.42 x g), fallback rule 0.42 g halftrack (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 100} {DriveClass "halftrack"} {DriveMass 8610} {RollingResistance 0.035} {DriveBrakeTime 2.36})
 	}
 	{FuelBag
 		{volume 160}

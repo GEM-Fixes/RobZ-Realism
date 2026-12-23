@@ -19,8 +19,8 @@
 {"dual_lefh_18_howitzers_w_sdkfz_8s_hero(ger_ss)" "Brings: 2 x 105mm leFH 18M towed by 2 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 105mm leFH 18M: Medium field howitzer, crew 2 | 105mm L31, range 350 m, direct fire to 190 m, pen 115 mm at 190 m (HEAT) | HEAT 3, HE 8, Smoke 4 | needs a tow"}
 ; -- button hero, group h10 --
 ; [new] card "dual_hetzers_hero(ger_ss)" cost 7 lvl 1 | soldiers tankman2 x2, tankman x6 | vehicles hetzer x2 | tags all hero 44 45 | units/ger_ss/vehicles_44.set:172
-; carddesc v1 dc40efc3 2026-12-10
-{"dual_hetzers_hero(ger_ss)" "Brings: 2 x Jagdpanzer 38(t) Hetzer\n Each: medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 18, APCR 4, HEAT 5, HE 13\n MGs: roof MG 42\n Notes: no turret"}
+; carddesc v1 dd99b351 2026-12-10
+{"dual_hetzers_hero(ger_ss)" "Brings: 2 x Jagdpanzer 38(t) Hetzer\n Each: medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 18, APCR 4, HEAT 5, HE 13\n MGs: roof MG 42\n Notes: no turret"}
 ; -- button hero, group h11 --
 ; [new] card "mechanized_75mm_pak_40_platoon_hero(ger_ss)" cost 8 lvl 1 | soldiers ss_support x12 | vehicles np_sdkfz8 x3, np_pak40 x3 | tags all hero 42 43 44 45 | units/ger_ss/vehicles_44.set:174
 ; carddesc v1 f5a3ce12 2026-12-10

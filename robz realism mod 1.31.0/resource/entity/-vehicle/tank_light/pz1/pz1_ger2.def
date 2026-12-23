@@ -4,7 +4,8 @@
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2238) sy(0.3619) ox(4.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.48 x 1.87 m [I] from the model, box 4.56 x 2.82 m, class l2w2, centre 0.24 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 
 	{collider "tank.light"}
-	{props "light" "turret" "zenite" "light_turret" "opened" "vision_lev03" "muzzle_zenite" "pz1"}
+	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": prop with_gun, a broken gun stops firing. Was: without it
+	{props "light" "turret" "zenite" "light_turret" "opened" "vision_lev03" "muzzle_zenite" "pz1" "with_gun"}
 	{targetClass "light_tank" "bullet"}
 	{targetSelector "tank_bullet"}
 	{extension "crew.ext"}
@@ -160,7 +161,7 @@
 					{Gears 0.119 0.219 0.381 0.619 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF FG 35 5F1R Pz I A (zf_fg35), 5 forward [E]: real 4.4 8.1 14.1 22.9 37 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.2 0.3 0.5 0.7 1 from resource/properties/tank_unarmed.ext:538 (via resource/entity/-vehicle/tank_light/pz1/pz1_ger2.def:141)
 				{RearGears 0.179}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), zf_fg35, 1 gear [E]: real 4.4 km/h (old share x real top 37 km/h) = game 4.4 km/h, share = real / MaxSpeed 24.67; was {RearGears 0.119} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of zf_fg35, 1 gear [E]: real 4.4 km/h as share of the top forward speed; was 0.2 0.5 from resource/properties/tank_unarmed.ext:539 (via resource/entity/-vehicle/tank_light/pz1/pz1_ger2.def:141)
 			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 60} {RollingResistance 0.045} {DriveBrakeTime 2})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 60 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 60 hp x 2/3 = 40, the speed scale); RollingResistance 0.045 x g = the 2026-12-04 physical StopTime 15.5 s as rolling drag ((MaxSpeed 24.67 / 3.6) / 15.5 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2 s = MaxSpeed 24.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 0.88 (outside this list; Classic keeps it); {DriveMass 5500} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 5500}
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 60} {RollingResistance 0.045} {DriveBrakeTime 2})
 		}
 		{speed {Normal 24.67} {Fast 24.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 37 km/h); was {speed {Normal 37} {Fast 37}}
 		{FuelBag
@@ -188,9 +189,10 @@
 	{bone "turret"
 		{speed 0.01}
 	}
-	{tag "sgf_8 sgr_5"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 5 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_13 sgr_13 sgs_13 sgtf_8 sgts_5 sgtr_5"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 13 mm, side 13 mm, turret front 8 mm, side 5 mm, rear 5 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	{tag "robz_nxt_never robz_ckv robz_pm_pz1_ger2 robz_prk_12 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 11.6 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(7) y(-1.4) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
 }

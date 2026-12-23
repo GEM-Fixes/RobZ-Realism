@@ -1832,6 +1832,10 @@
 	; ALERT robz_hl_once_stale (2026-12-06): rhl_once still set when a new hit starts: the clear after the last row did
 	;   not run. Costs one tag test per hit.
 	{if tagged "rhl_once" {tags remove "rhl_once"} {con "ROBZ-ALERT robz_hl_once_stale: tag rhl_once was still set at a new hit, the hit popup of this hit is shown anyway, in tank_light.inc bullet_hit"}}
+	; 2026-12-22 owner: "do the spall plan, just dont break the other systems."
+	;   In the rows below hit_tank__inter_spall is the chance of a spall (unchanged) and crew_shock_time its shock. What a spall
+	;   does to the crew and to parts is in safeties/safety_spall.inc: hit_tank__kill_* and hit_body__ammo_fire here are no
+	;   longer read on a tank (only armoured cars read theirs). Was: read for every spall.
 	("damage_process_bullet_hit"
 		staff(shell_maximum fg)
 
@@ -2074,6 +2078,7 @@
 	; 2026-12-10 (merge for worker G) owner: "Rng chance of damage into opens from long range shrapnel and rng chance of shrapnel damaging tracks and gun from longer ranges":
 	;   fragment roll on open parts, tracks and gun (robz_frag.inc). Was: none
 	("robz_frag_part")
+	("robz_mine_under")	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): a mine under a high floor (robz_mine.inc). Was: none
 	("blast_damage_contusion"
 		blast_rand_contusion(1.00)
 		blast_energy(8)

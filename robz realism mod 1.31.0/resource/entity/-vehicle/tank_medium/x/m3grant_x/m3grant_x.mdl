@@ -103,9 +103,8 @@
 					{VolumeView "gun_rot2.ply"}
 					{bone "gun"
 						{parameters "ID=gun2;"}
-						{animation
-							{sequence "break" {file "gun2_b.anm"}}
-						}
+						; 2026-12-22 wreck look: break animation of the 37 mm gun taken out. gun2_b.anm moves the bone "gun2", that is the 75 mm gun here,
+						;   so a broken 37 mm gun threw the 75 mm barrel 16 cm out of its mount. Was: {animation {sequence "break" {file "gun2_b.anm"}}}
 						{Matrix34
 							-0.00561701	-0.00226153	-0.999982
 							0.00339915	0.999992	-0.00228067

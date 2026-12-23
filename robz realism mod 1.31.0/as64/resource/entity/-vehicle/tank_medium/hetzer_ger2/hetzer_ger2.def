@@ -1,0 +1,226 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/hetzer_ger2/hetzer_ger2.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2921) sy(0.4722) ox(-1.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.77 x 2.67 m [I] from the model, box 5.95 x 3.68 m, class l3w3, centre -0.08 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "-turret" "vision_vehicle_medium" "muzzle_medium" "hetzer"}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+
+	; 2026-11-29 (owner: "split them", "Assume goh is right"): body area values all 0 so the own slot values (Godny block below, set from Gates of Hell
+	;   hetzer.ext, real mm 1:1) count (eGameEntityArmor.cpp:135); was armor(60 15 15 6)
+	; 2026-12-11 owner: "breach box should be a gun component": breech box 0.5 x 0.35 x 0.35 m by the calibre norm
+	;   of BREECH.md (75 mm PaK 39); the box is now part gun, so it must sit at the real breech, not at the model
+	;   origin; read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class
+	;   macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_spa_light"  armor(0 0 0 0))
+	; 2026-12-11 owner: "breach box should be a gun component": gun_breech moved from the model origin (0.34 m
+	;   under the gun) to the breech: elevating bone gun_rot1, on the bore axis, box front face at the trunnion
+	;   (tube mesh ends 0.23 m ahead of it), measured with breech.js, recipe BREECH.md [I]. Was: bone
+	;   additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot1"} {Position -4.96 0.97 0.01}}
+	{armor {setting "gun" {thickness 33}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 33 (gun 33 = 75mm_pak39 mean wall 47.3 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] hetzer.ext:24; was 20
+	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 15}}}
+
+	; --- Godny hitbox armor (ported from GodnyMod: hetzer_ger2.def) ---
+	{volume "body1"	;нижн€€ часть корпуса
+		{component "body"}
+		{tags "body"}
+		{thickness 16.4	; 2026-11-29 (owner: "split them",
+			;   "Assume goh is right"): lower hull sides cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 16.4,
+			;   GoH body2 :40,:47; was 20
+			{front	60}
+			{rear	20}
+			{top	6}	; hidden join under body2, kept at today's 6; was 0.1	;стык body1 и body2
+			{bottom	8.0}	; belly cast: nominal 10 mm x 0.8026 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 10, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 8.0,
+				;   GoH body2 :44,:47; was 10
+		}
+	}
+	{volume "body2"	;верхн€€ часть корпуса, рубка
+		{component "body"}
+		{tags "body"}
+		{able {holed}}
+		{thickness 16.4	; 2026-11-29 (owner: "split them",
+			;   "Assume goh is right"): superstructure sides cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 16.4,
+			;   GoH body4 :57,:64; was 20
+			{front	60}
+			{rear	8}	;моторное
+			{top	6.4}	; flat roof cast: nominal 8 mm x 0.7994 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 8, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 6.4,
+				;   GoH body4 :59,:64; was 8 (rear 8 = engine deck slope, GoH engine2 :81)
+			{bottom	6}	; hidden join over body1, kept at today's 6; was 10
+		}
+	}
+	{volume "body3"	;бронировка оруди€
+		{component "body"}
+		{tags "body"}
+		{able {holed}}
+		{thickness 53.0	; 2026-11-29 (owner: "split them",
+			;   "Assume goh is right"): gun mount cast: nominal 60 mm x 0.8826 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 60, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 53.0,
+			;   GoH body5 :66-68; was 60
+			;	{front	60}
+			{rear	15}	; hidden join, kept at today's 15; was 0.1	;стык body3 и body2
+		;	{top	20}
+		;	{bottom	20}
+		}
+	}
+	("vol_body_hole_only" name(hole_bod))
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (20); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
+	{volume "mantlet"
+		{thickness 53.0	; 2026-11-29 (owner: "split them",
+			;   "Assume goh is right"): mantlet cast: nominal 60 mm x 0.8826 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 60, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 53.0,
+			;   GoH mantlet1-4 :86-109; was 70
+			;	{front	70}
+			; 2026-11-29 (owner: "The mantlet should assume the full thickness over both sections"): mantlet takes the
+			;   full thickness over both sections (so HEAT does not over perform): Gates of Hell one figure 60, cast x 0.8063;
+			;   entered 48.4 on every slot, rear included; was 15
+			; 2026-11-29 (owner: "4.1 As recommended", formula pass missed it): mantlet rear slot, same as its base 53.0: cast: nominal 60 mm x 0.8826 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 60, capped at 1; owner 2026-11-29 "As recommended") = 53.0, [G] hetzer.ext:86-109 (mantlet1-4 60, CastSteel 0.8063); was 48.4
+			{rear	53.0}	;орудие дает небольшую броню
+		}
+	}
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (body3 gun mount front 53.0; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	{volume "shieldl1"
+		{component "shieldl1"}
+		{thickness 5}
+	}
+	{volume "shieldr1"
+		{component "shieldr1"}
+		{thickness 5}
+	}
+	; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new volumes detail2 (engine deck), detail3 (rear plate right)
+	;   and detail4 (rear plate left), the three spare tracks of the detail1 mesh, boxes on bone detail1 added to the .mdl;
+	;   Gates of Hell hetzer.ext:18-20 shield1-3 shield_track 15: spare track links at half their steel value = 7.5; names in
+	;   no area, own slots, on the tank.inc no-shatter list; no bone of these names (the mesh bone is detail1), so a cut finds
+	;   no bone and does nothing; was: no volume
+	{volume "detail2"	{thickness 7.5}}
+	{volume "detail3"	{thickness 7.5}}
+	{volume "detail4"	{thickness 7.5}}
+	; 2026-11-29 wave8 boxes last (owner: "keep the shields"; "if they can stop an he shell or affect pen keep them"): new volume detail5, the roof MG shield (front plate
+	;   and side wings of the remote MG), a box on the MG bone added to the .mdl; Gates of Hell hetzer.ext:21-22 shield4 /
+	;   shield5 "MG Shield" 10 (rolled, taken as it is; the two GoH plates in one box); name in no area, own slots, on the
+	;   tank.inc no-shatter list; no bone of this name, so a cut finds no bone and does nothing; was: no volume
+	{volume "detail5"	{thickness 10}}
+	; --- end Godny hitbox armor ---
+	; 2026-12-03 (owner: "get all the entities done"): the model Hetzer.mdl has no volume turret, so this block was dead (never read); turned into a comment, was a live block
+	;{Volume "turret"
+		;{tags "gun"}
+		;{component "gun"}
+		;{thickness 60}
+	;}
+
+	("crew_3_human")
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_hetzer"} {end "seat_armor"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_hetzer"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+	}
+
+	("crew_human" place(gunner3) door1(emit1) door2(emit2) visor(top))
+	{sensor
+		{visor "top"
+			{vision "vehicle_top_mgun"}
+			{bone "foresight3"}
+		}
+	}
+
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 41 (box + loaded in the weapons); as hetzer
+	{extender "inventory"
+		{weapon "mgun"
+			{mask "weapon mgun"}
+		}
+		{box
+			{item "bullet75 ger apcbc" 18}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 29
+			{item "bullet75 ger fg" 13}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 20
+			{item "bullet75 ger apcr" 4}
+			{item "bullet75 ger heatc" 5}
+			{item "mg42" filled {user "mgun"}}
+			{item "ammo mg_mauser belt" 700}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 500 AP below, was 1200
+			{item "ammo mg_mauser belt ap" 500}
+		}
+	}
+
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "75mm_pak39_vet" filling "ammo bullet75 ger apcbc" 1}
+			("abm_veteran")
+		}
+		{place "mgun"
+			{type "mgun_aa"}
+			{gunner "gunner3"}
+			{charger "gunner3"}
+			{LinkBone "mgun2"}
+			{LinkAnimation "off"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{mass 15750}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(1.80))
+		{Locomotion ("locomotion")
+			{MaxSpeed 28}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28 km/h = 2/3 x real 42 km/h [H1]; was {MaxSpeed 42} (set 2026-12-04 from {MaxSpeed   26})
+			{maxSpeedAtMaxTurn 4}
+			{StartTime 34.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 10 hp/t (160 hp [H1], 16 t [H]): pull in top gear = 0.75 x P / (m x 0.82 x V real 42 km/h, middle of the top gear) = 0.59 m/s2, less rolling 0.037 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  30}
+			{TurnStart  1.2}
+			{TurnTime   24}
+			{TurnRadius 10}
+			{TurnStop   0.6}
+			{BrakeTime  2}
+			{StopTime   3}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 21.4 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.037 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.36 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
+			{Gears 0.105 0.214 0.381 0.631 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Praga-Wilson Typ CV 5F 1R preselector (praga_wilson), 5 forward [E]: real 4.4 9 16 26.5 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.07 0.14 0.21 1}
+			{RearGears 0.143}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), praga_wilson, 1 gear [E]: real 4 km/h (old share x real top 42 km/h) = game 4 km/h, share = real / MaxSpeed 28; was {RearGears 0.095} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of praga_wilson, 1 gear [E]: real 4 km/h as share of the top forward speed; was {RearGears  0.15}
+			{MaxSlope 25}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 25 deg [H1] (46.6 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 160} {DriveMass 16000} {RollingResistance 0.037} {DriveBrakeTime 2.27}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 160 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 160 hp x 2/3 = 106.667, the speed scale); DriveMass 16000 kg = 16 t (loco.report; the entity {mass} 15750 stays for the physics); RollingResistance 0.037 x g = the 2026-12-04 physical StopTime 21.4 s as rolling drag ((MaxSpeed 28 / 3.6) / 21.4 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.27 s = MaxSpeed 28 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 320}
+			{rate	29}
+			{remain 320}
+			{fuel "fuel"}
+		}
+		{speed {Normal 28} {Fast 28}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 42 km/h); was {speed {Normal 42} {Fast 42}} (set 2026-12-04 from {speed {Normal 26} {Slow 26}})
+	}
+
+	{Extension "Hetzer.mdl"}
+
+	{bone "gun_rot2"
+		{limits -11 5}		;gun min right to max left
+		{speed 0.0022}
+	}
+	{bone "gun_rot1"
+		{limits -12 6}		;gun min up to max down
+		{speed 0.0022}
+	}
+	{bone "mgun2"
+		{speed 0.003}
+	}
+	{tag "sgf_60 sgr_20 sgs_16 sgtf_50"}	; SAFETYGEN: hidden wear pool rungs, front 60 mm, rear 20 mm, side 16 mm, turret front 50 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_39 robz_nxr_12 robz_ckv robz_pm_hetzer_ger2 robz_prk_100 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 11.05 kg (count 125.66, other 19), explodes over 2 kg = count 41.74 (bucket 39), 11.37 counts per kg (bucket 12); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 94.4 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(27.1) y(7.3) z(10) l(8) w(28) h(2))	; 2026-12-22 repair spot at bone gun_rot2, was none (owner: "Make sure all repair spots are easily reachable")
+}

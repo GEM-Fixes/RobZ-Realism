@@ -1,0 +1,113 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/csaba40m/csaba40m.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -26 0 -5.4}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": just ahead of the rear engine (box and part in armoredcar.ext). Was: none
+
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w2.ebm") sx(0.2413) sy(0.4452))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.45 x 2.07 m [I] from the model, box 5.61 x 3.04 m, class l3w2; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "explosion_throw_crew" "vision_vehicle_low" "open_door2"}
+	;{PatherId "vehicle.small"}
+	;{targetSelector "tank_aa"}
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+	{extension "crew.ext"}
+
+	{volume "body"
+		{tags "body"}
+		{component "body"}
+		{thickness 7	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [W] hull side 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate)
+			{front	13}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull front 13, kept (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 13
+			{rear	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull rear 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
+			{left	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull sides 7; slot also holds the belly (no source) (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
+			{right	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull side 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] roof and rear deck 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
+			{bottom	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull side 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
+		}
+	}
+	{volume "turret"
+		{component "turret"}
+		{tags "turret"}
+		{thickness 10
+			{front 13}
+		}
+	}
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1090/W1091 new MG barrel volume, 6 = MG barrel precedent (BALANCE barrel rule) [E]. Was: none
+	{volume "crew"
+		{able {contact_ground 0}}
+	}
+	{component "turret"
+		{RepairTime 20}
+	}
+
+	{volume "engine"
+		{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the hull volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not a hull figure. The engine.vol was moved 0.1 m off the rear plate in wave 1 (W0009), so its rear face is no longer the outer plate. Was: {thickness 9 {rear 13}}
+	}
+
+	{component "Gun"
+		{RepairTime 20}
+	}
+
+	("armor_medium" args 1.1)
+
+	{extender "inventory"
+		{box
+			{item "ammo gabauer_belt" 1400}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+
+		{place "mgun1"
+			{type "mgun_coaxial"}
+			{weapon "gebauer" filled}
+			{charger "charger"}
+			{foresight "foresight4"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	;	{sensor
+	;		{visor "main"
+	;			{vision "tank_main-l"}
+	;		}
+	;	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+
+	{mass 5950}
+	{Chassis
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+		{Locomotion ("locomotion")
+			{MaxSpeed 43.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 43.33 km/h = 2/3 x real 65 km/h [E]; was {MaxSpeed 65} (set 2026-12-04 from {MaxSpeed	39})
+			{maxSpeedAtMaxTurn 11}
+			{StartTime 48.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 15.1 hp/t (90 hp [E], 5.95 t [E]): pull in top gear = 0.85 x P / (m x 0.9 x V real 65 km/h, middle of the top gear) = 0.59 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 22}
+			{BrakeTime	1.5}
+			{StopTime	3}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	3}
+			{TurnRadius	4}
+					{Gears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of dual-drive armoured car box, reverse = forward AB 41, Csaba, Panhard 1 (dualdrive_ac_generic), 5 forward [E]: real 10.3 17.8 34.6 62.3 78 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/armoredcar.ext:150 (via resource/entity/-vehicle/btr/csaba40m/csaba40m.def:83)
+				{RearGears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of dualdrive_ac_generic, 5 gears [E]: real 10.3 17.8 34.6 62.3 78 km/h as share of the top forward speed; was 0.35 from resource/properties/armoredcar.ext:151 (via resource/entity/-vehicle/btr/csaba40m/csaba40m.def:83) ; 2026-12-12 owner: "amend all entity reverse speeds to their full realistic value": kept as the mirror of the forward gears (same box both ways, rear driver): reverse top = forward top at the game scale; the x 1.5 list with a cap written earlier today was taken back
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 90} {DriveGears 0.158 0.274 0.532 0.958 1.2} {DriveBrakeTime 2.45}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 90 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 90 hp x 2/3 = 60, the speed scale); Gears = the whole dualdrive_ac_generic box, 5 gears, real km/h / real top 65 (governed: last gear 78 km/h above the top) (Classic keeps {Gears 0.132 0.228 0.444 0.799 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.45 s = MaxSpeed 43.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 5950} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 5950}
+		}
+		{FuelBag
+			{volume 110}
+			{rate	30}
+			{remain 110 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 43.33} {Fast 43.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 65 km/h); was {speed {Normal 65} {Fast 65}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
+	}
+	{Extension "csaba40m.mdl"}
+;("turret_speed_zenite")
+	{tag "sgf_13 sgr_8 sgs_8 sgtf_13 sgts_10 sgtr_10"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 8 mm, side 8 mm, turret front 13 mm, side 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_ckv robz_pm_csaba40m robz_prk_0 robz_cksa"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(gun) x(3.8) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+	("robz_repair_spot" part(mantlet) x(3.8) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+}

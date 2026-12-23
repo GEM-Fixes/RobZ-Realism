@@ -1,0 +1,284 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/m3/np_t19.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position 18.6 0 -0.2}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2452) sy(0.5532) ox(-1.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.71 x 2.12 m [I] from the model, box 6.97 x 3.09 m, class l3w2, centre -0.08 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	{Extension "t19.mdl"}
+	{extension "crew_t19.ext"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
+	{props "opened" "vehicle" "armored_car" "tank" "turret" "with_gun" "wheeled_6" "explosion_throw_crew" "vision_cannon_high" "muzzle_large_nodust" "gun_mode_change_art" "switch_mgun"}
+
+	{extender "enumerator"}
+
+	("vol_sticky_grenade_target" name(sticky))
+	{component "sticky_body"}
+
+	("vol_body_plate_lower" name(body1) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): scuttle between engine and cab: 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was ("vol_body_plate_lower" name(body1) mm(10))
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (one block per plate, merged with the macro volume above)
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; base
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the engine volume; was read not drawn (armorview finds no model for this def)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the cab; was read not drawn (armorview finds no model for this def)
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was read not drawn (armorview finds no model for this def)
+		}
+	}
+	("vol_body_plate_lower" name(body2) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cab: 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was ("vol_body_plate_lower" name(body2) mm(10))
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (one block per plate, merged with the macro volume above)
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; base
+			{front	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): windscreen armour 12.7 [G] t19_hmc.ext armor1 (slot also holds the inner joint below it); was read not drawn (armorview finds no model for this def)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, cab opens into the rear compartment; was read not drawn (armorview finds no model for this def)
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open cab top (owner rule: open tops 0.1); was read not drawn (armorview finds no model for this def)
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was read not drawn (armorview finds no model for this def)
+		}
+	}
+	("vol_body_plate_lower" name(body3) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): left wall of the rear compartment: 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was ("vol_body_plate_lower" name(body3) mm(15))
+	("vol_body_plate_lower" name(body4) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear door wall: 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was ("vol_body_plate_lower" name(body4) mm(15))
+	("vol_body_plate_lower" name(body5) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): right wall of the rear compartment: 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was ("vol_body_plate_lower" name(body5) mm(15))
+	("vol_body_plate_lower" name(body6) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear compartment floor: 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was ("vol_body_plate_lower" name(body6) mm(15))
+	{volume "roll"
+		{thickness 15}
+	}
+	("vol_body_plate_lower" name(body7) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower rear body under the floor: 1/4 inch plate 6.35 [G] t19_hmc.ext body 6.4; was ("vol_body_plate_lower" name(body7) mm(15))
+	{volume "engine"
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] t19_hmc.ext engine 6.4; base; was one-line {thickness 10}
+			{front	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): radiator armour 12.7 [G] t19_hmc.ext armor1; was own 10, read not drawn (armorview finds no model for this def)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the scuttle; was own 10, read not drawn (armorview finds no model for this def)
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] t19_hmc.ext engine 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] t19_hmc.ext engine 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] t19_hmc.ext engine 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] t19_hmc.ext engine 6.4; was own 10, read not drawn (armorview finds no model for this def)
+		}
+	}
+	;{Volume "fuel"	; 2026-12-03 (owner: "get all the entities done"): dead line, its model has no volume fuel; kept as a comment, was live
+		;{thickness 1}
+	;}
+	{Volume "gun_rot"
+		{tags "gun"}
+		{component "gun"}
+		{thickness 7}	; 2026-12-03 (owner 122.1 "whatever is more ccurate", reader fix: the earlier proof skipped this def): cradle 7; was 10
+	}
+	{Volume "gun"
+		{tags "gun"}
+		{component "gun"}
+		{thickness 34}	; 2026-12-03 (owner 122.1 "whatever is more ccurate", reader fix: the earlier proof skipped this def): barrel 34, 105mm_m2a1 mean wall 48.0 x 0.7; was 10
+	}
+	{Volume "turret"
+		{tags "turret"}
+		{component "turret"}
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield 6.35 [G] t19_hmc.ext armor3-9 6.4; base; was one-line {thickness 10}
+			{front	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield 6.35 [G] t19_hmc.ext armor3-9 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{rear	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield 6.35 [G] t19_hmc.ext armor3-9 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield 6.35 [G] t19_hmc.ext armor3-9 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield 6.35 [G] t19_hmc.ext armor3-9 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield 6.35 [G] t19_hmc.ext armor3-9 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield 6.35 [G] t19_hmc.ext armor3-9 6.4; was own 10, read not drawn (armorview finds no model for this def)
+		}
+	}
+	{component "gun"
+		{RepairTime 10}
+	}
+	{component "turret"
+		{RepairTime 10}
+	}
+	("armor_light_btr" args 1.0)
+	; 2026-12-03 (owner 122.2 "maybe keep a script to cause shot tires by classes to go damaged"): combat tyre durability pierce 240 [E] (about 120 rifle hits wear it through,
+	;   was 96, about 48) and tag robz_tyre_combat: the car.inc tyre script lets it down only after 3 holes, in 60 to
+	;   180 s. Earlier comment on the armor line kept below.
+	{tag "robz_tyre_combat"}
+	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [I] same chassis or maker as a confirmed combat tyre vehicle (US half-track family, T17 sister of M8 and M20, Dingo run-flat tyres for Daimler and Humber; BA-11 not confirmed); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("tracks")
+
+	{Placer
+
+		{place "attach05"
+			{entity "shell_fg_105"}
+			{Linkbone "attach05"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+		{place "attach06"
+			{entity "shell_fg_105"}
+			{Linkbone "attach06"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+		{place "attach07"
+			{entity "shell_fg_105"}
+			{Linkbone "attach07"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+		{place "attach08"
+			{entity "shell_fg_105"}
+			{Linkbone "attach08"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+		{place "attach09"
+			{entity "shell_fg_105"}
+			{Linkbone "attach09"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+	}
+	; define_place_squat_lie: {placer {place}} {Volume "%place" {tags} {able}}
+	;   place - name of {place}, name of {linkbone}, name of {Volume}
+	;   e.g. none (not called)
+	(define "define_place_squat_lie"
+		{placer
+			{place "%place"
+				{linkbone "%place"}
+				{attach squat_lie}
+				{turnoff {shadow}}
+				{obstacle disable}
+			}
+		}
+		{Volume "%place"
+			{tags "attach" "attach_%place"}
+			{able clear {bullet 0} {touch 1}}
+		}
+	)
+	; abm_medium_v2: calls "accuracy_by_motion"
+	;   e.g. ("abm_medium_v2")
+	(define "abm_medium_v2"
+		("accuracy_by_motion"
+			max_linear(21) accuracy_by_linear(0.55)
+			max_angular(4) accuracy_by_angular(0.65)
+			disorder_time(1.5) order_time(1.5)
+		)
+	)
+	; abm_howitzer: calls "accuracy_by_motion"
+	;   e.g. ("abm_howitzer")
+	(define "abm_howitzer"
+		("accuracy_by_motion"
+			max_linear(10) accuracy_by_linear(0.9)
+			max_angular(4) accuracy_by_angular(0.9)
+			disorder_time(1.2) order_time(1.0)
+		)
+	)
+	; 2026-11-30 owner: "48.13 fix the t19 to gun equivalent" - abm_direct_how copied here from tank_unarmed.ext, same numbers (armoredcar.ext has none)
+	; abm_direct_how: calls "accuracy_by_motion"
+	;   e.g. ("abm_direct_how")
+	(define "abm_direct_how"
+		("accuracy_by_motion"
+			max_linear(3) accuracy_by_linear(0.3)
+			max_angular(2) accuracy_by_angular(0.4)
+			disorder_time(1.0) order_time(5.0)
+		)
+	)
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet105 us fg" 4}	; 2026-12-04 halftrack fix X16 (owner: "Make sure all the half-tracks are setup correctly."): T19 HMC 8 rounds 105 mm [H Wikipedia T19 HMC]; types and split per Gates of Hell t19_hmc (HE 7, WP 3, HEAT 3); was 10
+			{item "ammo bullet105 us wp" 2}	; 2026-12-04 halftrack fix X16 (owner: "Make sure all the half-tracks are setup correctly."): T19 HMC 8 rounds 105 mm [H Wikipedia T19 HMC]; types and split per Gates of Hell t19_hmc (HE 7, WP 3, HEAT 3); was 4
+			{item "ammo bullet105 us heat" 2}	; 2026-12-04 halftrack fix X16 (owner: "Make sure all the half-tracks are setup correctly."): T19 HMC 8 rounds 105 mm [H Wikipedia T19 HMC]; types and split per Gates of Hell t19_hmc (HE 7, WP 3, HEAT 3); was {item "ammo bullet105 us sm" 4}
+			{item "hmgun ammo" 500}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] S4 SAR .50 feeding, 80 %: 2000 hmgun ap below, was 2500
+			{item "ammo hmgun ap" 2000}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "105mm_m2a1" filling "ammo bullet105 us fg" 4}
+			{RestoreIKAfterAim}
+			{charger "gunner"}
+			{StationaryFiring}
+			; 2026-11-30 owner: "44.1 block of class" and "44.2 down to tank settings" gun no block to abm_howitzer, gun1_2 abm_medium_v2 to abm_low_v4, abm_howitzer defined here as tank_unarmed.ext
+			("abm_howitzer")
+		}
+		{place "gun1_2"
+			{RestoreIKAfterAim}
+			{type "gun_change_direct"}
+			{charger "gunner"}
+			{weapon "105mm_m2a1_2"}
+			; 2026-11-30 owner: "48.13 fix the t19 to gun equivalent" - was abm_low_v4
+			("abm_direct_how")
+			{basic}
+		}
+		{place "mgun"
+			{type "mgun_main"}
+			{weapon "browning" filled}
+			{LinkBone "mgun"}
+			{LinkAnimation "off"}
+			{charger "gunner1"}
+			{gunner "gunner1"}
+			{foresight "foresight3"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{sensor
+		{visor "main"
+			{bone "visor"}
+		}
+		{Visor "driver"
+			{vision "tank_driver"}
+			{bone "visor2"}
+		}
+		{visor "view-around"
+			{vision "tank_main-l"}
+			{bone "visor2"}
+		}
+		{Visor "gunner1"
+			{bone "foresight3"}
+		}
+	}
+
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 48}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 48 km/h = 2/3 x real 72 km/h [H1]; was {MaxSpeed 72} (set 2026-12-04 from {MaxSpeed 35})
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 36.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 17.7 hp/t (148 hp [E], 8.36 t [E]): pull in top gear = 0.85 x P / (m x 0.79 x V real 72 km/h, middle of the top gear) = 0.71 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	30}
+			{Gears 0.105 0.2 0.378 0.577 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Spicer 3461 constant mesh 4F1R + two-speed transfer White 160AX (m3ht_spicer3461), 5 forward [H]: real 7.6 14.5 27.4 41.8 72.4 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.267}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), m3ht_spicer3461, 1 gear [H]: real 12.8 km/h (old share x real top 72 km/h) = game 12.8 km/h, share = real / MaxSpeed 48; was {RearGears 0.178} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m3ht_spicer3461, 1 gear [H]: real 12.9 km/h as share of the top forward speed; was {RearGears 0.25}
+				{StopTime 4}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04); 1.30.10 had no line here, the value was inherited from properties/armoredcar.ext ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/armoredcar.ext:148 (via resource/entity/-vehicle/btr/m3/np_t19.def:234)
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [E] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 148} {DriveClass "halftrack"} {DriveMass 8360} {DriveGears 0.106 0.201 0.381 0.581 1.006} {DriveBrakeTime 3.24}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 148 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 148 hp x 2/3 = 98.667, the speed scale); DriveClass halftrack; DriveMass 8360 kg = 8.36 t (loco.report; the entity {mass} 8650 stays for the physics); Gears = the whole m3ht_spicer3461 box, 5 gears, real km/h / real top 72, 1 added low gear(s) kept (Classic keeps {Gears 0.105 0.2 0.378 0.577 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.24 s = MaxSpeed 48 km/h / 3.6 / (0.42 x g), fallback rule 0.42 g halftrack (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/armoredcar.ext (Classic keeps it)
+		}
+		{FuelBag
+			{volume 230 }
+			{rate	11 }
+			{remain 230 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 72 km/h); was {speed {Normal 72} {Fast 72}} (set 2026-12-04 from {speed {Normal 35} {Slow 35}})
+		{DisableMoveWhileFiring}
+		; left track must be first
+		("tank_trace" fx("tracks_sm") step(0.3) len(0.4) boneleft("wheell4") boneright("wheelr4"))
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+	}
+	{mass 8650}	; 2026-12-04 halftrack fix X13 (owner: "Make sure all the half-tracks are setup correctly."): T19 HMC 9.54 short tons = 8655 kg [H Wikipedia T19 HMC]; was {mass 7000}
+	{bone "turret"
+		{speed 0.001}
+	}
+	{bone "gun_rot"
+		{speed 0.0005}
+	}
+	{tag "sgf_13 sgr_8 sgs_8 sgtf_8 sgts_8 sgtr_8"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 8 mm, side 8 mm, turret front 8 mm, side 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+	{volume "body2" {tags "op_bay"} {able {holed}}}
+	{volume "sticky" {able {holed}}}
+	("vol_body_hole_only" name(hole_cab))
+	("vol_body_hole_only" name(hole_bod))
+	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor = floor box of the open compartment (model volume), op_in so a falling
+	;   round bursts inside
+	; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses": inside floor box
+	;   thickness back from 27 (otfinal) to its value before (new otfinal boxes: 1). A round piercing an op_in volume
+	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
+	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 105 mm)
+	{tag "robz_nxt_15 robz_nxr_7 robz_ckv robz_pm_np_t19 robz_prk_56 robz_cksa robz_cktail robz_cks_6 robz_cki_s_bullet105_us_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 11.9 kg (count 86.86, other 0), explodes over 2 kg = count 14.6 (bucket 15), 7.3 counts per kg (bucket 7); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 51.84 kg, events s6 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(-6.4) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+}

@@ -1011,8 +1011,11 @@
 		-1.795	0	0
 	}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackl.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Box 8.16929 21.8508 105.118}
+;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackleft"
-	{Box 8.16929 21.8508 105.118}
+	{Polyhedron "turan1_44__trackl.vol"}
 	{Bone "wheelsl"}
 	{Matrix34
 		0	1	0
@@ -1021,8 +1024,11 @@
 		1.95826	18.8088	3.10053
 	}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackr.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Box 8.16929 21.8508 105.118}
+;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackright"
-	{Box 8.16929 21.8508 105.118}
+	{Polyhedron "turan1_44__trackr.vol"}
 	{Bone "wheelsr"}
 	{Matrix34
 		0	1	0

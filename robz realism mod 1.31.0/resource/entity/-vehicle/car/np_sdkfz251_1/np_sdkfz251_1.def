@@ -1,9 +1,13 @@
 ; same as the other 1 def here; body in np_sdkfz251_1_body.inc
 {game_entity
 	(include "np_sdkfz251_1_body.inc")
-	{tag "sgf_10 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{volume "transmission" {Position 9.6 0 -9.5}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
+	{tag "sgf_16 sgr_8 sgs_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 8 mm, side 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the other 251s the same = front 16. Was: sgf_8 ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	{tag "robz_ckv robz_pm_car_np_sdkfz251_1_np_sdkfz251_1 robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_m24 robz_ckt_6 robz_cki_t_m24x5 robz_ckd_1 robz_ckk_18 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events g6 t6 d1 + small arms, box 17.68 kg, mass small. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
+	("robz_repair_spot" part(gun) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
+	("robz_repair_spot" part(mantlet) x(3.2) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun_turret), was none
 }

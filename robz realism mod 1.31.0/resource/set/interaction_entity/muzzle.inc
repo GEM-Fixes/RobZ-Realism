@@ -310,7 +310,11 @@
 		}
 		;{spawn "dust_shot_big" 						"basis"}
 		{spawn "tank_canon_fire_verylarge" 		"Foresight1" x}
-		{blastwave c4 0.5 r0 2 r1 4 offset 0 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"} ; 2026-12-22 owner: "Okay then we can adapt the muzzle blast energy to still hurt infantry without damaging the gun no?": five weak layers, each under every armour and script threshold, men take all five. Was: c4 0.5 r0 2 r1 4, one line (off earlier the same day). 2026-12-22 review: point 20 units (1 m) ahead of the muzzle; at offset 0 0 -05 the own barrel of type_89 and 120mm_l50 was inside the radius (cannon.inc robz_cf_sn_mark: false alert and a 0.5 s hold at every shot)
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
 	}
 
 	{on fire "gun1_2" ;this is for multirole vehicles
@@ -322,7 +326,11 @@
 		}
 		{spawn "dust_shot_big" 						"basis"}
 		{spawn "tank_canon_fire_verylarge_nodust" 		"Foresight1" x}
-		{blastwave c4 0.5 r0 2 r1 4 offset 0 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"} ; 2026-12-22 owner: "Okay then we can adapt the muzzle blast energy to still hurt infantry without damaging the gun no?": five weak layers, each under every armour and script threshold, men take all five. Was: c4 0.5 r0 2 r1 4, one line (off earlier the same day). 2026-12-22 review: point 20 units (1 m) ahead of the muzzle; at offset 0 0 -05 the own barrel of type_89 and 120mm_l50 was inside the radius (cannon.inc robz_cf_sn_mark: false alert and a 0.5 s hold at every shot)
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
 	}
 }
 {"muzzle_maximum_nodmg"
@@ -399,7 +407,11 @@
 		}
 		;{spawn "dust_shot_big" 						"basis"}
 		{spawn "tank_canon_fire_verylarge_sides" 		"Foresight1" x}
-		{blastwave c4 0.5 r0 2 r1 4 offset 0 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"} ; 2026-12-22 owner: "Okay then we can adapt the muzzle blast energy to still hurt infantry without damaging the gun no?": five weak layers, each under every armour and script threshold, men take all five. Was: c4 0.5 r0 2 r1 4, one line (off earlier the same day). 2026-12-22 review: point 20 units (1 m) ahead of the muzzle; at offset 0 0 -05 the own barrel of type_89 and 120mm_l50 was inside the radius (cannon.inc robz_cf_sn_mark: false alert and a 0.5 s hold at every shot)
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
 	}
 
 	{on fire "gun1_2" ;this is for multirole vehicles
@@ -411,6 +423,10 @@
 		}
 		{spawn "dust_shot_big" 						"basis"}
 		{spawn "tank_canon_fire_verylarge_nodust" 		"Foresight1" x}
-		{blastwave c4 0.5 r0 2 r1 4 offset 0 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"} ; 2026-12-22 owner: "Okay then we can adapt the muzzle blast energy to still hurt infantry without damaging the gun no?": five weak layers, each under every armour and script threshold, men take all five. Was: c4 0.5 r0 2 r1 4, one line (off earlier the same day). 2026-12-22 review: point 20 units (1 m) ahead of the muzzle; at offset 0 0 -05 the own barrel of type_89 and 120mm_l50 was inside the radius (cannon.inc robz_cf_sn_mark: false alert and a 0.5 s hold at every shot)
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
+		{blastwave c4 0.01 r0 1.49 r1 1.5 offset 20 0 -05 bone 	"Foresight1"}
 	}
 }

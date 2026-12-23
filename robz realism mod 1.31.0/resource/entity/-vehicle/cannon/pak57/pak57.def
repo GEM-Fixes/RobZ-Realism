@@ -108,4 +108,11 @@
 	{tag "robz_nxt_33 robz_nxr_15"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 2.92 kg (count 46, other 0), explodes over 2 kg = count 31.56 (bucket 33), 15.78 counts per kg (bucket 15); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
 	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	("robz_repair_spot_on" part(body) n(1) bone(body) x(4) y(0) z(-7.477) l(8) w(28) h(2))	; 2026-12-22 repair spot of part body: the volume body has under 3 free places
+	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(-2.201) y(0) z(-9.679) l(8) w(28) h(2))	; 2026-12-22 repair spot of part turret: the volume turret has under 3 free places
+	("robz_repair_spot_on" part(shield) n(1) bone(turret) x(-6.518) y(6.054) z(-9.679) l(8) w(28) h(2))	; 2026-12-22 repair spot of part shield: the volume shield is blocked by the obstacle zones
+	("robz_repair_spot_on" part(shield) n(2) bone(turret) x(-6.518) y(-5.946) z(-9.679) l(8) w(28) h(2))	; 2026-12-22 repair spot of part shield: the volume shield is blocked by the obstacle zones
+	("robz_repair_spot_on" part(shield) n(3) bone(turret) x(5.482) y(0.054) z(-9.68) l(8) w(28) h(2))	; 2026-12-22 repair spot of part shield: the volume shield is blocked by the obstacle zones
+	("robz_repair_spot_on" part(wheelleft) n(1) bone(body) x(5.104) y(12.459) z(-7.477) l(28) w(8) h(2))	; 2026-12-22 repair spot of part wheelleft: the volume wheelleft has under 3 free places
+	("robz_repair_spot_on" part(turret) n(2) bone(turret) x(-3.7) y(0) z(-9.679) l(8) w(28) h(2))	; 2026-12-22 repair spot below the second real box of this part, which has 1 or 2 free places (owner: "Make sure all repair spots are easily reachable")
 }

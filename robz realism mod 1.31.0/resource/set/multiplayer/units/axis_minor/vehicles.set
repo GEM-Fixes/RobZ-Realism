@@ -8,20 +8,20 @@
 
 ("unit_vehicle_supporters" side(axis_minor) name(as423) breed(axm_ita_vehicle_supporter) crew(4) charge(60) tags(all 42 43 44 45) group(b1) button(v1) score(120) weight(0) points(6) level(1) cost(120) fore(-2.0))
 
-("unit_vehicle_supporters" side(axis_minor) name(fiat626_inf) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44) group(b2) button(v1) score(100) weight(0) points(8) level(1) cost(100) fore(-0.0))
-("unit_vehicle_supporters" side(axis_minor) name(fiat626_art) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44) group(b3) button(v1) score(300) weight(0) points(8) level(1) cost(300) fore(-0.0))
-("unit_vehicle_supporters" side(axis_minor) name(botond) breed(axm_hun_vehicle_supporter) crew(2) charge(10) tags(44 medium) group(b4) button(v1) score(75) weight(0) points(5) level(1) cost(75) fore(-0.0))
+("unit_vehicle_supporters" side(axis_minor) name(fiat626_inf) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44 45) group(b2) button(v1) score(100) weight(0) points(8) level(1) cost(100) fore(-0.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_vehicle_supporters" side(axis_minor) name(fiat626_art) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44 45) group(b3) button(v1) score(300) weight(0) points(8) level(1) cost(300) fore(-0.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_vehicle_supporters" side(axis_minor) name(botond) breed(axm_hun_vehicle_supporter) crew(2) charge(10) tags(44 45 medium) group(b4) button(v1) score(75) weight(0) points(5) level(1) cost(75) fore(-0.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 
-("unit_vehicle_supporters" side(axis_minor) name(ammo_box_axm_inf) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44) group(b5) button(v1) score(50) weight(0) points(5) level(1) cost(50) fore(-0.0))
-("unit_vehicle_supporters" side(axis_minor) name(ammo_box_axm_art) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44) group(b6) button(v1) score(75) weight(0) points(5) level(1) cost(75) fore(-0.0))
-("unit_vehicle_supporters" side(axis_minor) name(ammo_box_axm_special) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44) group(b7) button(v1) score(100) weight(0) points(5) level(1) cost(100) fore(-0.0))
+("unit_vehicle_supporters" side(axis_minor) name(ammo_box_axm_inf) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44 45) group(b5) button(v1) score(50) weight(0) points(5) level(1) cost(50) fore(-0.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_vehicle_supporters" side(axis_minor) name(ammo_box_axm_art) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44 45) group(b6) button(v1) score(75) weight(0) points(5) level(1) cost(75) fore(-0.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_vehicle_supporters" side(axis_minor) name(ammo_box_axm_special) breed(axm_bul_vehicle_supporter) crew(2) charge(0) tags(44 45) group(b7) button(v1) score(100) weight(0) points(5) level(1) cost(100) fore(-0.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
 
 
 ;----------------------- b2 Support Weapons  ----------------------
-("unit_vehicle_supporters" side(axis_minor) name(bredasafat77_stan) breed(axm_ita_vehicle_supporter) crew(2) charge(10) tags(44) group(c1) button(v2) score(130) weight(0) points(5) level(1) cost(130) fore(-2.0))	; 2026-12-05 owner: "Increase breda safat price to mg34 stan/laffette price." job mgcap: MG 34 Lafette prices ger 150 (40-43, 45), ger 1944 130 (buy 1, x2 195), ger2 140, ger_ss 165; this is the 1944 list, so the ger 1944 MG 34 Lafette card 130; kill score = cost; was cost(75) score(75)
-("unit_vehicle_supporters" side(axis_minor) name(bredaM31) breed(axm_ita_vehicle_supporter) crew(2) charge(10) tags(44) group(c2) button(v2) score(100) weight(0) points(5) level(1) cost(100) fore(-2.0))
-("unit_vehicle_supporters" side(axis_minor) name(sgrw_34) breed(axm_rom_vehicle_supporter) crew(2) charge(10) tags(44 mortar) group(c3) button(v2) score(320) weight(0) points(8) level(1) cost(320) fore(-2.0))
-("unit_vehicle_supporters" side(axis_minor) name(sgrw_42) breed(axm_rom_vehicle_supporter) crew(2) charge(60) tags(44 mortar) group(c4) button(v2) score(813) weight(0) points(16) level(1) cost(813) fore(-9.0)) ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(650) score(650) points(13)
+("unit_vehicle_supporters" side(axis_minor) name(bredasafat77_stan) breed(axm_ita_vehicle_supporter) crew(2) charge(10) tags(44 45) group(c1) button(v2) score(130) weight(0) points(5) level(1) cost(130) fore(-2.0))	; 2026-12-05 owner: "Increase breda safat price to mg34 stan/laffette price." job mgcap: MG 34 Lafette prices ger 150 (40-43, 45), ger 1944 130 (buy 1, x2 195), ger2 140, ger_ss 165; this is the 1944 list, so the ger 1944 MG 34 Lafette card 130; kill score = cost; was cost(75) score(75)	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_vehicle_supporters" side(axis_minor) name(bredaM31) breed(axm_ita_vehicle_supporter) crew(2) charge(10) tags(44 45) group(c2) button(v2) score(100) weight(0) points(5) level(1) cost(100) fore(-2.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_vehicle_supporters" side(axis_minor) name(sgrw_34) breed(axm_rom_vehicle_supporter) crew(2) charge(10) tags(44 45 mortar) group(c3) button(v2) score(320) weight(0) points(8) level(1) cost(320) fore(-2.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 mortar)
+("unit_vehicle_supporters" side(axis_minor) name(sgrw_42) breed(axm_rom_vehicle_supporter) crew(2) charge(60) tags(44 45 mortar) group(c4) button(v2) score(813) weight(0) points(16) level(1) cost(813) fore(-9.0)) ; 2026-12-22 shown in the 1945 preset too: was tags(44 mortar) ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(650) score(650) points(13)
 ;{"solothurn_hun"   ("vs_hun" c(60) t(44 medium) s(axis_minor) n(2)  g(c5) sc(120) b(v2) cw(0) cp(8)) {level 1} {cost 120} {fore -1.0}};120
 
 ("unit_vehicle_supporters_sequence" side(axis_minor) name(Brixia45_seq) vehicle1(brixia45) breed(axm_ita_vehicle_supporter) crew1(2) charge(10) tags(all medium 44 45) group(c6) button(v2) icon(12) score(100) weight(0) points(5) level(1) cost(100) fore(-0.0))	;750sec
@@ -29,45 +29,45 @@
 ("unit_vehicle_supporters_sequence" side(axis_minor) name(Brixia45_seqx3) vehicle1(brixia45) breed(axm_ita_vehicle_supporter) crew1(2) charge(10) tags(all medium 44 45) group(c6) button(v2) icon(12) score(50) weight(0) points(5) level(1) cost(50) fore(-0.0))	;750sec
 
 
-("unit_vehicle_supporters" side(axis_minor) name(22) breed(axm_ita_vehicle_supporter) crew(2) charge(30) tags(all 44 mortar) group(c7_2077) button(v2) score(170) weight(0) points(8) level(1) cost(170) fore(-5.0)) ;180 ; 2026-12-22 was group(c7) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
+("unit_vehicle_supporters" side(axis_minor) name(22) breed(axm_ita_vehicle_supporter) crew(2) charge(30) tags(all 44 45 mortar) group(c7_2077) button(v2) score(170) weight(0) points(8) level(1) cost(170) fore(-5.0)) ;180 ; 2026-12-22 shown in the 1945 preset too: was tags(all 44 mortar) ; 2026-12-22 was group(c7) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 
-("unit_vehicle_supporters" side(axis_minor) name(37mm_bofors) breed(axm_fin_vehicle_supporter) crew(2) charge(10) tags(44) group(c8) button(v2) score(180) weight(0) points(9) level(1) cost(180) fore(-14.0))
+("unit_vehicle_supporters" side(axis_minor) name(37mm_bofors) breed(axm_fin_vehicle_supporter) crew(2) charge(10) tags(44 45) group(c8) button(v2) score(180) weight(0) points(9) level(1) cost(180) fore(-14.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
 
 ;{"44m_buzoganyveto"   ("vs_hun" c(90) t(44) s(axis_minor) n(1)  g(c9) sc(120) b(v2) cw(0) cp(9)) {level 1} {cost 120} {fore -5.67}};600
 
 ("unit_vehicle_supporters_sequence" side(axis_minor) name(resita_seq) vehicle1(resita) breed(axm_rom_vehicle_supporter) crew1(2) charge(10) tags(all medium 44 45) group(c10) button(v2) icon(345) score(300) weight(0) points(10) level(1) cost(300) fore(-38.0))	;390
 ("unit_vehicles_supporters_sequence" side(axis_minor) name(resita_seqx2) vehicle1(resita) vehicle2(resita) crew1(2) charge(10) tags(all medium 44 45) group(c10) button(v2) icon(345) score(500) weight(0) points(10) level(1) cost(500) fore(-38.0))	;390
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
-("unit_vehicle_members_info_sided" side(axis_minor) name(np_pak40) vehicle1(np_pak40) member1(axm_fin_vehicle_supporter:1) member2(axm_fin_vehicle_supporter:1) charge(20) tags(44 medium) group(c10) button(v2) level(1) cost(400) fore(-19.0))
+("unit_vehicle_members_info_sided" side(axis_minor) name(np_pak40) vehicle1(np_pak40) member1(axm_fin_vehicle_supporter:1) member2(axm_fin_vehicle_supporter:1) charge(20) tags(44 45 medium) group(c10) button(v2) level(1) cost(400) fore(-19.0)) ; 2026-12-23 owner: "Yes, show in 1945"; was tags(44 medium)
 
-("unit_howitzer_tractor_vehicles2" side(axis_minor) name(cannone9053) vehicle1(k50_tractor) vehicle2(cannone9053) breed1(axm_ita_vehicle_supporter) breed2(axm_ita_vehicle_supporter) charge(60) tags(44) group(c13) button(v2) level(1) cost(750) fore(-14.0));900
+("unit_howitzer_tractor_vehicles2" side(axis_minor) name(cannone9053) vehicle1(k50_tractor) vehicle2(cannone9053) breed1(axm_ita_vehicle_supporter) breed2(axm_ita_vehicle_supporter) charge(60) tags(44 45) group(c13) button(v2) level(1) cost(750) fore(-14.0));900	; 2026-12-22 shown in the 1945 preset too: was tags(44)
 
-("unit_vehicle_supporters" side(axis_minor) name(skoda_75mm_gebirgskanone) breed(axm_ita_vehicle_supporter) crew(2) charge(30) tags(all 44 mortar) group(c7) button(v2) score(320) weight(0) points(8) level(1) cost(320) fore(-5.0));180
+("unit_vehicle_supporters" side(axis_minor) name(skoda_75mm_gebirgskanone) breed(axm_ita_vehicle_supporter) crew(2) charge(30) tags(all 44 45 mortar) group(c7) button(v2) score(320) weight(0) points(8) level(1) cost(320) fore(-5.0));180	; 2026-12-22 shown in the 1945 preset too: was tags(all 44 mortar)
 
 
 
-("unit_howitzer_tractor" side(axis_minor) name(flak36a_fin) vehicle1(t20) vehicle2(flak36a_fin) breed1(axm_fin_vehicle_supporter) breed2(axm_fin_vehicle_supporter) charge(60) tags(44) group(c90) button(v2) level(1) cost(700) fore(-17.0));1080
-("unit_howitzer_tractor_vehicles2" side(axis_minor) name(pak43_towed_hun) vehicle1(k50_tractor) vehicle2(pak43) breed1(axm_hun_vehicle_supporter) breed2(axm_hun_vehicle_supporter) charge(60) tags(heavy 44) group(c11) button(v2) level(1) cost(850) fore(-19.0))		;1200sec
+("unit_howitzer_tractor" side(axis_minor) name(flak36a_fin) vehicle1(t20) vehicle2(flak36a_fin) breed1(axm_fin_vehicle_supporter) breed2(axm_fin_vehicle_supporter) charge(60) tags(44 45) group(c90) button(v2) level(1) cost(700) fore(-17.0));1080	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_howitzer_tractor_vehicles2" side(axis_minor) name(pak43_towed_hun) vehicle1(k50_tractor) vehicle2(pak43) breed1(axm_hun_vehicle_supporter) breed2(axm_hun_vehicle_supporter) charge(60) tags(heavy 44 45) group(c11) button(v2) level(1) cost(850) fore(-19.0))		;1200sec	; 2026-12-22 shown in the 1945 preset too: was tags(heavy 44)
 
-("unit_howitzer_tractor" side(axis_minor) name(155mm_mle1917) vehicle1(t20) vehicle2(155mm_mle1917) breed1(axm_fin_vehicle_supporter) breed2(axm_fin_vehicle_supporter) charge(60) tags(44) group(c12) button(v2) level(1) cost(650) fore(-10.0));1080
-("unit_howitzer_tractor_vehicles2" side(axis_minor) name(obice14940) vehicle1(k50_tractor) vehicle2(obice14940) breed1(axm_ita_vehicle_supporter) breed2(axm_ita_vehicle_supporter) charge(60) tags(44) group(c11) button(v2) level(1) cost(750) fore(-19.0))
-("unit_howitzer_tractor_vehicles2" side(axis_minor) name(obice210) vehicle1(k50_tractor) vehicle2(obice210) breed1(axm_ita_vehicle_supporter) breed2(axm_ita_vehicle_supporter) charge(60) tags(44) group(c14) button(v2) level(1) cost(900) fore(-19.0))
-("unit_tank" side(axis_minor) name(m149) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(60) tags(44 medium) group(c15) button(v2) score(1100) weight(0) points(17) level(1) cost(1100) fore(-20.0))
+("unit_howitzer_tractor" side(axis_minor) name(155mm_mle1917) vehicle1(t20) vehicle2(155mm_mle1917) breed1(axm_fin_vehicle_supporter) breed2(axm_fin_vehicle_supporter) charge(60) tags(44 45) group(c12) button(v2) level(1) cost(650) fore(-10.0));1080	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_howitzer_tractor_vehicles2" side(axis_minor) name(obice14940) vehicle1(k50_tractor) vehicle2(obice14940) breed1(axm_ita_vehicle_supporter) breed2(axm_ita_vehicle_supporter) charge(60) tags(44 45) group(c11) button(v2) level(1) cost(750) fore(-19.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_howitzer_tractor_vehicles2" side(axis_minor) name(obice210) vehicle1(k50_tractor) vehicle2(obice210) breed1(axm_ita_vehicle_supporter) breed2(axm_ita_vehicle_supporter) charge(60) tags(44 45) group(c14) button(v2) level(1) cost(900) fore(-19.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(m149) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(60) tags(44 45 medium) group(c15) button(v2) score(1100) weight(0) points(17) level(1) cost(1100) fore(-20.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 
 ;----------------------- b3 light support vehicles  ----------------------
 
-("unit_tank" side(axis_minor) name(fiataa35) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(10) tags(44) group(d15) button(v3) score(160) weight(0) points(12) level(1) cost(160) fore(-17.0));180
-("unit_tank" side(axis_minor) name(csaba40m) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44) group(d16) button(v3) score(220) weight(0) points(12) level(1) cost(220) fore(-31.0))
-("unit_tank" side(axis_minor) name(csaba39m) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44) group(d17) button(v3) score(280) weight(0) points(10) level(1) cost(280) fore(-37.0))
-("unit_tank" side(axis_minor) name(Lancia1ZM) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(10) tags(44) group(d19) button(v3) score(140) weight(0) points(10) level(1) cost(140) fore(-30.0))
-("unit_tank" side(axis_minor) name(panhard_rom) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(3) crew2(1) charge(10) tags(44) group(d18) button(v3) score(180) weight(0) points(10) level(1) cost(180) fore(-35.0))
-("unit_tank" side(axis_minor) name(ab41) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(10) tags(44) group(d20) button(v3) score(190) weight(0) points(10) level(1) cost(190) fore(-30.0))
+("unit_tank" side(axis_minor) name(fiataa35) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(10) tags(44 45) group(d15) button(v3) score(160) weight(0) points(12) level(1) cost(160) fore(-17.0));180	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(csaba40m) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44 45) group(d16) button(v3) score(220) weight(0) points(12) level(1) cost(220) fore(-31.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(csaba39m) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44 45) group(d17) button(v3) score(280) weight(0) points(10) level(1) cost(280) fore(-37.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(Lancia1ZM) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(10) tags(44 45) group(d19) button(v3) score(140) weight(0) points(10) level(1) cost(140) fore(-30.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(panhard_rom) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(3) crew2(1) charge(10) tags(44 45) group(d18) button(v3) score(180) weight(0) points(10) level(1) cost(180) fore(-35.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(ab41) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(10) tags(44 45) group(d20) button(v3) score(190) weight(0) points(10) level(1) cost(190) fore(-30.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
 
-("unit_tank" side(axis_minor) name(m15_contraereo) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(1) crew2(1) charge(30) tags(44 medium) group(d21) button(v3) score(290) weight(0) points(14) level(1) cost(290) fore(-13))
-("unit_tank" side(axis_minor) name(nimrod) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(30) tags(44 medium) group(d22) button(v3) score(320) weight(0) points(18) level(1) cost(320) fore(-13.0))
+("unit_tank" side(axis_minor) name(m15_contraereo) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(1) crew2(1) charge(30) tags(44 45 medium) group(d21) button(v3) score(290) weight(0) points(14) level(1) cost(290) fore(-13))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
+("unit_tank" side(axis_minor) name(nimrod) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(30) tags(44 45 medium) group(d22) button(v3) score(320) weight(0) points(18) level(1) cost(320) fore(-13.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 
 
-("unit_tank" side(axis_minor) name(L35LF) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(1) crew2(1) charge(900) tags(44) group(d23) button(v3) score(350) weight(0) points(15) level(1) cost(350) fore(-0.0))
+("unit_tank" side(axis_minor) name(L35LF) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(1) crew2(1) charge(900) tags(44 45) group(d23) button(v3) score(350) weight(0) points(15) level(1) cost(350) fore(-0.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
 ;{"l335"      ("v_ita" c(10) t(44) s(axis_minor) n1(1) n2(1) g(d24) sc(210) b(v3) cw(0) cp(10)) {level 1} {cost 210} {fore -31.0}}
 ;{"l335c"      ("v_ita" c(10) t(44) s(axis_minor) n1(1) n2(1) g(d25) sc(220) b(v3) cw(0) cp(10)) {level 1} {cost 220} {fore -37.0}}
 ;----------------------- b4 tank support  ----------------------
@@ -75,46 +75,46 @@
 
 
 ; 2026-11-29 audit F5: breed2(axm_ita_tankCommander) -> breed2(axm_ita_tankcommander) in the card below (card CP and score totals match members case-sensitively)
-("unit_tank_sequence" side(axis_minor) name(m1139_seq) vehicle1(m1139) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(2) crew2(1) charge(10) tags(44 medium) group(e1) button(v4) icon(4) score(260) weight(0) points(10) level(1) cost(260) fore(-48.0))
+("unit_tank_sequence" side(axis_minor) name(m1139_seq) vehicle1(m1139) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(2) crew2(1) charge(10) tags(44 45 medium) group(e1) button(v4) icon(4) score(260) weight(0) points(10) level(1) cost(260) fore(-48.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 ; 2026-11-29 audit F5: breed2(axm_ita_tankCommander) -> breed2(axm_ita_tankcommander) in the card below (card CP and score totals match members case-sensitively)
-("unit_tank_sequence" side(axis_minor) name(m1139_seqx2) vehicle1(m1139) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(2) crew2(1) charge(10) tags(44 medium) group(e1) button(v4) icon(4) score(200) weight(0) points(10) level(1) cost(200) fore(-48.0))
+("unit_tank_sequence" side(axis_minor) name(m1139_seqx2) vehicle1(m1139) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(2) crew2(1) charge(10) tags(44 45 medium) group(e1) button(v4) icon(4) score(200) weight(0) points(10) level(1) cost(200) fore(-48.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 
 ; 2026-11-29 audit F5: breed2(axm_ita_tankCommander) -> breed2(axm_ita_tankcommander) in the card below (card CP and score totals match members case-sensitively)
-("unit_tank_sequence" side(axis_minor) name(m7518_seq) vehicle1(m7518) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(2) crew2(1) charge(10) tags(44 medium) group(e2) button(v4) icon(5) score(280) weight(0) points(10) level(1) cost(280) fore(-48.0))
+("unit_tank_sequence" side(axis_minor) name(m7518_seq) vehicle1(m7518) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(2) crew2(1) charge(10) tags(44 45 medium) group(e2) button(v4) icon(5) score(280) weight(0) points(10) level(1) cost(280) fore(-48.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 ; 2026-11-29 audit F5: breed2(axm_ita_tankCommander) -> breed2(axm_ita_tankcommander) in the card below (card CP and score totals match members case-sensitively)
-("unit_tank_sequence" side(axis_minor) name(m7518_seqx2) vehicle1(m7518) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(2) crew2(1) charge(10) tags(44 medium) group(e2) button(v4) icon(5) score(215) weight(0) points(10) level(1) cost(215) fore(-48.0))
+("unit_tank_sequence" side(axis_minor) name(m7518_seqx2) vehicle1(m7518) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(2) crew2(1) charge(10) tags(44 45 medium) group(e2) button(v4) icon(5) score(215) weight(0) points(10) level(1) cost(215) fore(-48.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 
 
 
-("unit_tank" side(axis_minor) name(bt42) breed1(axm_fin_tankman) breed2(axm_fin_tank_commander) crew1(3) crew2(1) charge(60) tags(44) group(e3_bt42) button(v4) score(320) weight(0) points(14) level(1) cost(320) fore(-8.0)) ;270 ; 2026-12-22 was group(e3) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
+("unit_tank" side(axis_minor) name(bt42) breed1(axm_fin_tankman) breed2(axm_fin_tank_commander) crew1(3) crew2(1) charge(60) tags(44 45) group(e3_bt42) button(v4) score(320) weight(0) points(14) level(1) cost(320) fore(-8.0)) ;270 ; 2026-12-22 shown in the 1945 preset too: was tags(44) ; 2026-12-22 was group(e3) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
-("unit_tank" side(axis_minor) name(t34_3_fin) breed1(axm_fin_tankman) breed2(axm_fin_tank_commander) crew1(3) crew2(1) charge(60) tags(44 medium) group(e3) button(v4) score(675) weight(0) points(15) level(1) cost(675) fore(-18.5))
+("unit_tank" side(axis_minor) name(t34_3_fin) breed1(axm_fin_tankman) breed2(axm_fin_tank_commander) crew1(3) crew2(1) charge(60) tags(44 45 medium) group(e3) button(v4) score(675) weight(0) points(15) level(1) cost(675) fore(-18.5)) ; 2026-12-23 owner: "Yes, show in 1945"; was tags(44 medium)
 
 
-("unit_tank" side(axis_minor) name(toldi1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(e4) button(v4) score(250) weight(0) points(14) level(1) cost(250) fore(-36.0))
-("unit_tank" side(axis_minor) name(toldi2) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(e5) button(v4) score(260) weight(0) points(14) level(1) cost(260) fore(-52.0))
-("unit_tank" side(axis_minor) name(zrinyi2) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44 medium) group(e6) button(v4) score(550) weight(0) points(14) level(1) cost(550) fore(-94.0))
-("unit_tank" side(axis_minor) name(turan1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(10) tags(44 medium) group(e7) button(v4) score(375) weight(0) points(15) level(1) cost(375) fore(-64.0))
-("unit_tank" side(axis_minor) name(turan2) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(10) tags(44 medium) group(e8) button(v4) score(425) weight(0) points(16) level(1) cost(425) fore(-84.0))
-("unit_tank" side(axis_minor) name(turan3) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(10) tags(44 medium) group(e9) button(v4) score(500) weight(0) points(18) level(1) cost(500) fore(-94.0))
+("unit_tank" side(axis_minor) name(toldi1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(2) crew2(1) charge(10) tags(44 45) group(e4) button(v4) score(250) weight(0) points(14) level(1) cost(250) fore(-36.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(toldi2) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(2) crew2(1) charge(10) tags(44 45) group(e5) button(v4) score(260) weight(0) points(14) level(1) cost(260) fore(-52.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(zrinyi2) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44 45 medium) group(e6) button(v4) score(550) weight(0) points(14) level(1) cost(550) fore(-94.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
+("unit_tank" side(axis_minor) name(turan1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(10) tags(44 45 medium) group(e7) button(v4) score(375) weight(0) points(15) level(1) cost(375) fore(-64.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
+("unit_tank" side(axis_minor) name(turan2) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(10) tags(44 45 medium) group(e8) button(v4) score(425) weight(0) points(16) level(1) cost(425) fore(-84.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
+("unit_tank" side(axis_minor) name(turan3) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(10) tags(44 45 medium) group(e9) button(v4) score(500) weight(0) points(18) level(1) cost(500) fore(-94.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
 ("unit_vehicle_members_info_sided" side(axis_minor) name(pz4h) vehicle1(pz4h) member1(axm_hun_tankman:4) member2(axm_hun_tankcommander:1) charge(10) tags(44 45 medium) group(e10) button(v4) level(1) cost(550) fore(-94.0))
 ;{"t34_3_fin"      ("v_fin" c(60) t(44 medium) s(axis_minor) n1(4) n2(1) g(e10) sc(750) b(v4) cw(0) cp(20)) {level 1} {cost 750} {fore -18.5}}
 
-("unit_tank" side(axis_minor) name(pz6e_hungarian) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(600) tags(44 heavy) group(e11) button(v4) score(1500) weight(0) points(30) level(1) cost(1500) fore(-1.92))
-("unit_tank" side(axis_minor) name(panther5g_hungarian) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(60) tags(44 heavy) group(e12) button(v4) score(1500) weight(0) points(30) level(1) cost(1500) fore(-24.0))
+("unit_tank" side(axis_minor) name(pz6e_hungarian) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(600) tags(44 45 heavy) group(e11) button(v4) score(1500) weight(0) points(30) level(1) cost(1500) fore(-1.92))	; 2026-12-22 shown in the 1945 preset too: was tags(44 heavy)
+("unit_tank" side(axis_minor) name(panther5g_hungarian) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(4) crew2(1) charge(60) tags(44 45 heavy) group(e12) button(v4) score(1500) weight(0) points(30) level(1) cost(1500) fore(-24.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 heavy)
 ;----------------------- b5 tank destroyers  ----------------------
 
 
-("unit_tank" side(axis_minor) name(tacam_t60) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(f1) button(v5) score(290) weight(0) points(10) level(1) cost(290) fore(-51.0));520	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(320)
-("unit_tank" side(axis_minor) name(tacam_r2) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(f2) button(v5) score(300) weight(0) points(12) level(1) cost(300) fore(-53.0));540	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(340)
+("unit_tank" side(axis_minor) name(tacam_t60) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44 45) group(f1) button(v5) score(290) weight(0) points(10) level(1) cost(290) fore(-51.0));520	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(320)	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(tacam_r2) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44 45) group(f2) button(v5) score(300) weight(0) points(12) level(1) cost(300) fore(-53.0));540	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(340)	; 2026-12-22 shown in the 1945 preset too: was tags(44)
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
-("unit_vehicle_members_info_sided" side(axis_minor) name(stug3g) vehicle1(stug3g) member1(axm_fin_tank_commander:1) member2(axm_fin_tankman:3) charge(10) tags(44 medium) group(f6) button(v5) level(1) cost(600) fore(-94.0))
+("unit_vehicle_members_info_sided" side(axis_minor) name(stug3g) vehicle1(stug3g) member1(axm_fin_tank_commander:1) member2(axm_fin_tankman:3) charge(10) tags(44 45 medium) group(f6) button(v5) level(1) cost(600) fore(-94.0)) ; 2026-12-23 owner: "Yes, show in 1945"; was tags(44 medium)
 ("unit_vehicle_members_info_sided" side(axis_minor) name(hetzer) vehicle1(hetzer) member1(axm_hun_tankcommander:1) member2(axm_hun_tankman:3) charge(10) tags(44 45 medium) group(f7) button(v5) level(1) cost(650) fore(-87.0))
 
-("unit_vehicle_supporters" side(axis_minor) name(3ro) breed(axm_ita_vehicle_supporter) crew(4) charge(10) tags(44) group(f3) button(v5) score(700) weight(0) points(15) level(1) cost(700) fore(-94.0))	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(500)
-("unit_tank" side(axis_minor) name(zrinyi1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44 medium) group(f4) button(v5) score(500) weight(0) points(18) level(1) cost(500) fore(-94.0))
-("unit_tank" side(axis_minor) name(m9053) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(60) tags(44 medium) group(f5) button(v5) score(850) weight(0) points(18) level(1) cost(850) fore(-17.0));1080
+("unit_vehicle_supporters" side(axis_minor) name(3ro) breed(axm_ita_vehicle_supporter) crew(4) charge(10) tags(44 45) group(f3) button(v5) score(700) weight(0) points(15) level(1) cost(700) fore(-94.0))	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(500)	; 2026-12-22 shown in the 1945 preset too: was tags(44)
+("unit_tank" side(axis_minor) name(zrinyi1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44 45 medium) group(f4) button(v5) score(500) weight(0) points(18) level(1) cost(500) fore(-94.0))	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
+("unit_tank" side(axis_minor) name(m9053) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(60) tags(44 45 medium) group(f5) button(v5) score(850) weight(0) points(18) level(1) cost(850) fore(-17.0));1080	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 
 
 
@@ -122,7 +122,7 @@
 ;----------------------- b6 veteren units  ----------------------
 
 
-("unit_tank" side(axis_minor) name(turan3_vet) breed1(axm_hun_vet_tankman) breed2(axm_hun_vet_tankcommander) crew1(4) crew2(1) charge(1130) tags(44 medium) group(g1) button(v6) score(650) weight(0) points(24) level(1) cost(650) fore(0.0))	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(750)
+("unit_tank" side(axis_minor) name(turan3_vet) breed1(axm_hun_vet_tankman) breed2(axm_hun_vet_tankcommander) crew1(4) crew2(1) charge(1130) tags(44 45 medium) group(g1) button(v6) score(650) weight(0) points(24) level(1) cost(650) fore(0.0))	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(750)	; 2026-12-22 shown in the 1945 preset too: was tags(44 medium)
 ;{"zrinyi2"   ("v_hun" c(10) t(44 medium) s(axis_minor) n1(3) n2(1) g(e14) sc(27.5) b(v5) cw(0) cp(20)) {level 1} {cost 750} {fore -94.0}}
 ;{"m9053"     ("v_ita" c(10) t(44 medium) s(axis_minor) n1(3) n2(1) g(e14) sc(27.5) b(v5) cw(0) cp(10)) {level 1} {cost 1000} {fore -97.0}}
 
@@ -135,7 +135,7 @@
 ;---------------------------Hero------------------------------
 
 
-;{price {rule hero_squad} {paid "sp"} {cost 1} {members 168.05}}
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 168.9}}
 ("squad_5" side(axis_minor) name(veteran_sissi_hero) member1(axm_fin_sissi_squadleader_vision:1) member2(axm_fin_sissi_mgun_vision:1) member3(axm_fin_sissi_mgun_assist_vision:1) member4(axm_fin_sissi_smg_vision:2) member5(axm_fin_sissi_rifle_vision:4) charge(150) tags(all hero 44 45) group(h1_sp1) button(hero) level(1) cost(1) fore(0.25)) ;120	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("squad_5" side(axis_minor) name(veteran_sissi_hero) member1(axm_fin_sissi_squadleader_vision:1) member2(axm_fin_sissi_mgun_vision:1) member3(axm_fin_sissi_mgun_assist_vision:1) member4(axm_fin_sissi_smg_vision:2) member5(axm_fin_sissi_rifle_vision:4) charge(150) tags(all hero 43 44 45) group(h1) button(hero) level(1) cost(1) fore(0.25));120 ; 2026-12-22 was group(h1) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 62.5}}
@@ -150,7 +150,7 @@
 ("unit_vehicles2_members2_sided" side(axis_minor) name(hungarian_recon_hero) vehicle1(csaba39m) vehicle2(csaba40m) member1(axm_hun_tankman:3) member2(axm_hun_tankcommander:1) charge(320) tags(all hero 44 45) group(h15_sp1) button(hero) level(1) cost(3.0) fore(-0.125)) ;360 ; 2026-12-22 was group(h15) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 
-;{price {rule hero_squad} {paid "sp"} {cost 12} {members 380.1} {note "vehicle not in the sum: turan3 x2, botond x2"}}
+;{price {rule hero_squad} {paid "sp"} {cost 12} {add "truck+truck"} {add_price 32} {members 380.1} {note "vehicle not in the sum: turan3 x2"}}
 ("unit_vehicles2_members6_sided" side(axis_minor) name(hungarian_mobile_unit_hero) vehicle1(turan3) vehicle2(botond) member1(axm_hun_tankman:4) member2(axm_hun_tankcommander:1) member3(axm_hun_assualt_rifle:4) member4(axm_hun_assualt_pzf:3) member5(axm_hun_assualt_squadleader:1) member6(axm_hun_assualt_mgun:2) charge(180) tags(all hero 44 45) group(h15_sp2) button(hero) level(1) cost(12.0) fore(-3.65)) ;540 ; 2026-12-22 was group(h15) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 
@@ -175,7 +175,7 @@
 ("unit_vehicle_members_sided" side(axis_minor) name(hungarian_tiger_ace_hero) vehicle1(pz6e_ace) member1(axm_hun_elite_tankman:4) member2(axm_hun_elite_tankcommander:1) charge(950) tags(all hero 44 45) group(h14) button(hero) level(1) cost(16.0) fore(-0.99)) ;2000sec
 
 
-("unit_vehicle_members" side(axis_minor) name(karlthor) vehicle1(karlthor) member1(axm_ger_vehicle_supporter:5) member2(axm_ita_tankcommander:0) charge(540) tags(sheavy hero 44) group(h15) button(hero) level(1) cost(12.0) fore(-1.22)) ;1200
+("unit_vehicle_members_sided" side(axis_minor) name(karlthor_hero) vehicle1(karlthor) member1(axm_ger_vehicle_supporter:5) member2(axm_ita_tankcommander:0) charge(540) tags(sheavy hero 44 45) group(h15) button(hero) level(1) cost(12.0) fore(-1.22)) ;1200	; 2026-12-22 own name, it overwrote the German card karlthor in 1941-43 and 1945; was "unit_vehicle_members" name(karlthor) tags(sheavy hero 44)
 
 
 

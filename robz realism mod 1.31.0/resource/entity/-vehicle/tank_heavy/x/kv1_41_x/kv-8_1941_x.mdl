@@ -25,7 +25,8 @@
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
 					{animation
-						{sequence "break" {file "gun_b.anm"} {speed 0.6}}
+						; 2026-12-22 wreck look 4: own copy, starts on the KV-8 gun mount; was: {sequence "break" {file "gun_b.anm"} {speed 0.6}}
+						{sequence "break" {file "gun_8_b.anm"} {speed 0.6}}
 					}
 					{limits -10 15}
 					{speed 0.01}

@@ -94,11 +94,19 @@
 				}
 			}
 			else
+			; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"):
+			;   B-21: the lock "blasted" is set only by a step that counts. Was: set before the first step, so a 20 mm Flak
+			;     burst (energy 0.1 and up) shut out a heavy shell for 0.3 s. One shell still counts once: its layers arrive
+			;     in the same moment, the first layer that counts sets the lock.
+			;   B-22: 149 to 170 mm shells (tags size_big and shell_maximum) count 8, not 6 as 122 mm. Was: 8 only above
+			;     energy 14, which the 14 of a 152 or 155 mm shell never passes. A piece breaks above 10. The steps follow the
+			;     filler: 75 mm 0.65 kg 1, 105 mm 2.2 kg 3, 122 mm 3.7 kg 6, 150 to 155 mm 4.3 to 6.9 kg 8, 203 mm 15 kg breaks it.
 			{if not tagged "blasted"
-				{tags add "blasted"}
 				{if min_energy 24 ;203 direct hit
+					{tags add "blasted"}
 					{call "break"}
-					else min_energy 14 ;155 direct hit
+					else min_energy 14 ;above 155: 170 mm, 15 cm sIG 33, heavy rockets
+					{tags add "blasted"}
 					{if not tagged "8_dam"
 						{tags add "8_dam"}
 						{call "8_dam_add"}
@@ -106,15 +114,33 @@
 						{tags add "8_2_dam"}
 						{call "8_dam_add"}
 					}
-					else min_energy 8.5 ;122
-					{if not tagged "6_dam"
+					else min_energy 8.5 ;122, and 149 to 155 by their tags
+					{tags add "blasted"}
+					{if stuff "shell_super"	; the M31 rocket has the two tags below as well, but in this step it is only its near burst: 6 as before
+						{if not tagged "6_dam"
+							{tags add "6_dam"}
+							{call "6_dam_add"}
+							else
+							{tags add "6_2_dam"}
+							{call "6_dam_add"}
+						}
+						else stuff "size_big shell_maximum"	; the tags keep out the wide second layer of 183 mm and up (size_maximum), a near burst
+						{if not tagged "8_dam"
+							{tags add "8_dam"}
+							{call "8_dam_add"}
+							else
+							{tags add "8_2_dam"}
+							{call "8_dam_add"}
+						}
+						else not tagged "6_dam"
 						{tags add "6_dam"}
 						{call "6_dam_add"}
 						else
 						{tags add "6_2_dam"}
 						{call "6_dam_add"}
 					}
-					else min_energy 7.5 ;85
+					else min_energy 7.5 ;128
+					{tags add "blasted"}
 					{if not tagged "4_dam"
 						{tags add "4_dam"}
 						{call "4_dam_add"}
@@ -122,7 +148,8 @@
 						{tags add "4_2_dam"}
 						{call "4_dam_add"}
 					}
-					else min_energy 5 ;75
+					else min_energy 5 ;85 to 105
+					{tags add "blasted"}
 					{if not tagged "3_dam"
 						{tags add "3_dam"}
 						{call "3_dam_add"}
@@ -130,7 +157,8 @@
 						{tags add "3_2_dam"}
 						{call "3_dam_add"}
 					}
-					else min_energy 4 ;50mm
+					else min_energy 4 ;75
+					{tags add "blasted"}
 					{if not tagged "1_dam"
 						{tags add "1_dam"}
 						{call "1_dam_add"}
@@ -141,8 +169,10 @@
 				}
 			}
 		}
-		{delay 0.3
-			{tags remove "blasted"}
+		{if tagged "blasted"	; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-21, was without this test: every weak blast started the timer again
+			{delay 0.3
+				{tags remove "blasted"}
+			}
 		}
 			else stuff "canister"	; ALERT robz_ring_guard_sourced 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: rings have no source, so a canister-tagged blast of 0.0002 or less here is a ring that carries one. One test per weak blast; the guard's skip is unchanged
 			{con "ROBZ-ALERT robz_ring_guard_sourced: a canister-tagged blast of 0.0002 or less reached the ring-energy guard, in fortify.inc trench blast_hit"}

@@ -1,0 +1,128 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/bishop/bishop.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "-turret" "vision_vehicle_high" "muzzle_large"}
+	
+	{extender "enumerator"}	
+
+	{volume "body1"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 casemate own plates 40, roof 22 [G] Gates of Hell eng/tank_medium/bishop/bishop.ext body4 cabin main and body5 cabin front thickness 40, top 22; the body area is now 0 so the own slots are read (RULES area rule). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 40 {top 22} {bottom 22}}
+		{component "body"}
+		{tags "body"}
+	}
+	{volume "body2"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 casemate own plates 40, roof 22 [G] Gates of Hell eng/tank_medium/bishop/bishop.ext body4 cabin main and body5 cabin front thickness 40, top 22; the body area is now 0 so the own slots are read (RULES area rule). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 40 {top 22} {bottom 22}}
+		{component "body"}
+		{tags "body"}
+	}
+	{volume "body3"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 lower hull own plates 60, roof and belly 22: the same reading as before, now as own slots because the body area is 0 (Valentine hull 60, Gates of Hell bishop.ext). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 60 {top 22} {bottom 22}}
+		{component "body"}
+		{tags "body"}
+	}
+	{volume "body4"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 lower hull own plates 60, roof and belly 22: the same reading as before, now as own slots because the body area is 0 (Valentine hull 60, Gates of Hell bishop.ext). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 60 {top 22} {bottom 22}}
+		{component "body"}
+		{tags "body"}
+	}
+	{volume "body5"	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 lower hull own plates 60, roof and belly 22: the same reading as before, now as own slots because the body area is 0 (Valentine hull 60, Gates of Hell bishop.ext). Was: read 60 front, side, rear, 22 top (area body)
+		{thickness 60 {top 22} {bottom 22}}
+		{component "body"}
+		{tags "body"}
+	}
+	{volume "engine"
+		{component "engine"}
+		{tags "engine"}
+	}
+
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 body area 0 so the casemate (body1, body2) can read 40 while the lower hull keeps 60; each body volume has own slots now. Was: body(60 60 60 22)
+	; 2026-12-11 owner: "1 move": breech box 0.50 x 0.35 x 0.35 m by the calibre norm of BREECH.md (87.6 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_medium" turret(40 40 22 12) body(0 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.07 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre -0.86 m from the trunnion (box front face at the trunnion or the rear of the breech mesh), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -17.14 1.58 -1.27}}
+
+	("crew_4_human")
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"} {end "seat_armor"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+	}
+     
+
+	{extender "inventory"
+		{box
+			{item "bullet89 fg" 60}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}			
+			{weapon "88mm_oqfmk2" filling "ammo bullet89 fg" 6}
+			{StationaryFiring}
+			("abm_howitzer")
+		}
+	}
+
+	{mass 17500}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 17500 kg = 17.5 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 7900}
+	{Chassis
+		("tank_trace" fx("tracks_sm") step(0.3) len(0.13))
+		{Locomotion ("locomotion")
+			{MaxSpeed 16}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 16 km/h = 2/3 x real 24 km/h [H1]; was {MaxSpeed 24} (set 2026-12-04 from {Maxspeed   21})
+			{maxSpeedAtMaxTurn 8.5}
+			{StartTime 16}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 7.5 hp/t (131 hp [H1], 17.5 t [H1]): pull in top gear = 0.75 x P / (m x 0.84 x V real 24 km/h, middle of the top gear) = 0.75 m/s2, less rolling 0.048 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  15}
+			{TurnTime   12}
+			{TurnStart  2}			
+			{TurnRadius 10} 
+    		{TurnStop   0.8}
+			{BrakeTime  1}
+			{StopTime 2.5}	; 2026-12-11 owner: "All higher stop times need to be reduced even if they were not in 1.30 approximate based on other changes". Was: 9.4 (speedset rolling resistance rule, 2026-12-04); approximated [I] from mk3.def (Valentine chassis) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.048 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.47 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.15 0.271 0.45 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Meadows Type 22 5F 1R (meadows_valentine), 5 forward [E]: real 3.6 6.5 10.8 16.3 24 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.4 1}
+			{RearGears 0.225}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), meadows_valentine, 1 gear [E]: real 3.6 km/h (old share x real top 24 km/h) = game 3.6 km/h, share = real / MaxSpeed 16; was {RearGears 0.15} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of meadows_valentine, 1 gear [E]: real 3.6 km/h as share of the top forward speed; was {RearGears  0.45}
+			{MaxSlope 32}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 32 deg [H1] (62.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 131} {RollingResistance 0.048} {DriveBrakeTime 1.29}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 131 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 131 hp x 2/3 = 87.333, the speed scale); RollingResistance 0.048 x g = the 2026-12-04 physical StopTime 9.4 s as rolling drag ((MaxSpeed 16 / 3.6) / 9.4 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.29 s = MaxSpeed 16 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 17500} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 17500}
+		}
+		{FuelBag
+			{volume 400 }	
+			{rate	115 }   
+			{remain 400 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 16} {Fast 16}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 24 km/h); was {speed {Normal 24} {Fast 24}} (set 2026-12-04 from {speed {Normal 10} {Slow 16}})
+		{DisableMoveWhileFiring}
+	}
+	{Extension "bishop.mdl"}
+	{bone "turret"
+		{limits -15 15}
+		{speed 0.004}
+	}
+	{bone "gun_rot"
+		{limits -5 50}
+		{speed 0.004}
+	}
+	(mod "mp"
+		{brain
+			{properties
+				{fire_mode hold}
+			}
+		}
+	)
+	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Valentine II / III hull, AEC A190 diesel [H] (Fletcher, Valentine Infantry Tank 1938-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
+	{tag "robz_nxt_150 robz_nxr_18 robz_ckv robz_pm_bishop robz_prk_220 robz_cktail robz_cks_8 robz_cki_s_bullet89_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 49.5 kg (count 906, other 19), explodes over 7.43 kg = count 154.9 (bucket 150), 18.3 counts per kg (bucket 18); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 237 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body6 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0638 body6 own plates 60, roof and belly 22, the same reading as before (body area now 0). Was: read 60 front, side, rear, 22 top (area body)
+	{volume "body6" {component "body"} {tags "body"} {thickness 60 {top 22} {bottom 22}}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	{tag "sgf_40 sgr_40 sgs_40 sgtf_40 sgts_40 sgtr_20"}	; SAFETYGEN: hidden wear pool rungs, front 40 mm, rear 40 mm, side 40 mm, turret front 40 mm, side 40 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	("robz_repair_spot" part(mantlet) x(31.5) y(1.8) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+}

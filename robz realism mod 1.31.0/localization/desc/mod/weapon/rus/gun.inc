@@ -16,7 +16,8 @@
 ; [changed] stuff gun/76mm_l11 | cal 76mm | takes bullet76.rus.apcr, bullet76.rus.br350a, bullet76.rus.br350b, bullet76.rus.br350sp +3 more
 {"76mm_l11" "76-mm L-11<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration APHEBC - <c(ff0000)>73 - 44 mm<c(ffffff)>\n Muzzle velocity - 615 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [changed] stuff gun/76mm_zis3 | cal 76mm | takes bullet76.rus.apcr, bullet76.rus.br350a, bullet76.rus.br350b, bullet76.rus.br350sp +3 more
-{"76mm_zis3" "76-mm ZIS-3<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration APHEBC - <c(ffaf00)>92 - 49 mm<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ffaf00)>Medium"}
+; 2026-12-22 figures as in the gun file; was: {"76mm_zis3" "76-mm ZIS-3<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration APHEBC - <c(ffaf00)>92 - 49 mm<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ffaf00)>Medium"}
+{"76mm_zis3" "76-mm ZIS-3<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration APHEBC - <c(ffaf00)>91 - 48 mm<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ffaf00)>Medium"}
 ; [changed] stuff gun/85mm_zis53 | cal 85mm | takes bullet85.rus.apcr, bullet85.rus.aphe, bullet85.rus.aphebc, bullet85.rus.fg
 {"85mm_zis53" "85-mm ZIS-53<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APHEBC - <c(c3ff00)>142 - 81 mm<c(ffffff)>\n Muzzle velocity - 792 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/100mm_d10c | cal 100mm | takes bullet100.rus.aphe, bullet100.rus.aphebc, bullet100.rus.fg

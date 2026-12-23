@@ -2,7 +2,7 @@
 	(include "/properties/car.ext")
 	(include "/properties/selection/vehicle.inc"  scale(1.1))
 	{collider "truck"}
- 	{props "vehicle" "car" "truck" "wheeled" "fuel_tank" "vision_vehicle_medium"}
+ 	{props "vehicle" "car" "truck" "-wheeled" "wheeled_6" "fuel_tank" "vision_vehicle_medium"}	; 2026-12-22 owner: "yes" (N-876): six wheels, two flat = slow, three = stop; "-wheeled" takes out the word of car.ext. Was: "wheeled" (stop at two)
 	{able "emit_on_attack"}
 	("armor_light" args 1.0)
 
@@ -46,7 +46,7 @@
 			{StartTime 16.7}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 26 hp/t (104 hp [H1], 4 t [H1]): pull in top gear = 0.85 x P / (m x 0.72 x V real 72 km/h, middle of the top gear) = 1.14 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was the engine default (this one-line block resets the macro values)
 			{StopTime 4}	; 2026-12-11 owner: "All higher stop times need to be reduced even if they were not in 1.30 approximate based on other changes". Was: 30 (speed23 hand edit, 2026-12-04); approximated [I] from gmc.def (inherited from properties/car.ext) ; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was the engine default (this one-line block resets the macro values)
 			{MaxSlope 30}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default 30 deg
-			(mod "as64_enhanced" {Power 104} {DriveGears 0.051 0.132 0.228 0.444 0.799 1} {DriveBrakeTime 2.72})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 104 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 104 hp x 2/3 = 69.333, the speed scale); Gears = the whole warner_t93 box, 6 gears, real km/h / real top 72, 1 added low gear(s) kept (Classic keeps {Gears 0.051 0.132 0.228 0.444 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.72 s = MaxSpeed 48 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/car.ext (Classic keeps it); {DriveMass 4000} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 4000}
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 104} {DriveGears 0.051 0.132 0.228 0.444 0.799 1} {DriveBrakeTime 2.72})
 		}
 		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 72 km/h), Slow left to the engine (0.45 x top); was {speed {Normal 72} {Fast 72}}
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
@@ -68,7 +68,7 @@
 			{item "ammo calliope" 60}
 		}
 	}
-	{tag "robz_nxt_1200 robz_nxr_4 robz_ckv robz_pm_gmc_fuel robz_prk_180 robz_cktail robz_ckg_6 robz_cki_g_m61 robz_ckt_6 robz_cki_t_n73at robz_cks_8 robz_cki_s_calliope robz_cka_4 robz_cki_a_antipersonnel robz_ckm_6 robz_ckk_150 robz_ckq_big"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 138.6 kg (count 502.8, other 1265.5), explodes over 20.79 kg = count 1340.92 (bucket 1200), 3.63 counts per kg (bucket 4); was the gate never burns out; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 184.8 kg, events g6 t6 s8 a4 m6, box 147.85 kg, mass big, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_1200 robz_nxr_4 robz_ckv robz_pm_gmc_fuel robz_prk_180 robz_cktail robz_ckg_6 robz_cki_g_m61 robz_ckt_6 robz_cki_t_n73at robz_cks_8 robz_cki_s_calliope robz_cka_4 robz_cki_a_antipersonnel robz_ckm_6 robz_ckk_150 robz_ckq_big"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 138.6 kg (count 502.8, other 1265.7), explodes over 20.79 kg = count 1341.12 (bucket 1200), 3.63 counts per kg (bucket 4); was the gate never burns out; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 184.8 kg, events g6 t6 s8 a4 m6, box 147.85 kg, mass big, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 7.56 x 2.40 x 2.00 m
 	{Volume "ram"
 		{Box 151.16 47.97 40}

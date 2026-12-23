@@ -99,4 +99,5 @@
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, low): Sokolov mount trail volume stanina had no part: part trail (rule C: no direct hit, nothing to the gun); last in the entity (last write wins). Was: no part
 	{component "trail" {RepairTime 20}}
 	{volume "stanina" {component "trail"}}
+	("robz_repair_spot_on" part(shield) n(1) bone(turret) x(0.734) y(-0.023) z(-3.185) l(8) w(8) h(2))	; 2026-12-22 repair spot of part shield: the volume shield has under 3 free places
 }

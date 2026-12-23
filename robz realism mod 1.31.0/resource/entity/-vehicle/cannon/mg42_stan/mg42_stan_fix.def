@@ -51,4 +51,6 @@
 	{volume "body1" {component "trail"}}
 	{volume "body2" {component "trail"}}
 	{volume "body3" {component "trail"}}
+	("robz_repair_spot" part(shield) x(-0.4) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot of part shield, was none
+	("robz_repair_spot_on" part(gun) n(1) bone(turret) x(7.142) y(-0.141) z(-22.408) l(8) w(14) h(2))	; 2026-12-22 repair spot of part gun: the volume gun has under 3 free places
 }

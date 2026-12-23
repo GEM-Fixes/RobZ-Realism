@@ -159,6 +159,37 @@
 			{spawn "ex_molot"}
 			{spawn "fire_molot_ground"}
 			{spawn "fire_shellhole"}
+			;------------------ smoke and white phosphorus
+			; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-23, smoke and WP
+			;   rounds as on rock and the other grounds. Was: no branch here, so 2 inch smoke and WP of 50 to 82 mm mortars and the
+			;   rifle grenade made an HE burst with a crater, WP shells and 75 and 105 mm smoke an AP hit, the others nothing.
+			else stuff "big smoke"
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell"}
+			else stuff "mortar smoke"
+			{spawn "smoke_shell"}
+			else stuff "medium_smoke"
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell_medium"}
+			else stuff "big_smoke"
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell_big"}
+			else stuff "big sm"
+			{spawn "ex_arm_big"}
+			{spawn "smoke_shell"}
+			else stuff "sm"
+			{spawn "smoke_shell"}
+			else stuff "wp grenade"
+			{spawn "ex_wp"}
+			else stuff "wp_small"
+			{spawn "ex_wp_small"}
+			else stuff "wp_medium"
+			{spawn "ex_wp_medium"}
+			else stuff "wp ammo big"
+			{spawn "ex_wp_big"}
+			else stuff "wp ammo"
+			{spawn "ex_wp"}
+			;------------------ smoke and white phosphorus
 			else stuff "dynamite"
 			{spawn "ex_bomb_big"}
 			{spawn "shellhole_big"}

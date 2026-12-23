@@ -5,7 +5,7 @@
 ; Volume figures: each volume takes the six figures the living np_sdkfz251_1_late_single def reads now, so a hit on the wreck reads as on the living.
 ; Living volumes not on the wreck model (part gone): body3 body4 body5 body6 body7 body8 body9 body10 body11 body12 body13 ram. Wreck-only volumes: part2.
 {game_entity
-	{Extension "sdkfz251_1_xx.mdl"}
+	{Extension "sdkfz251_1_late_single_xx.mdl"}	; 2026-12-22 owner: "Manually check and fix so that none of the x or xx models break things then": own copy with the gun shield set right, was "sdkfz251_1_xx.mdl"
 	{volume "body"
 		{thickness 8	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_sdkfz251_1_late_single reads this; donor wreck def had 10/0.1/8/8/8/8
 			{right 14.5}

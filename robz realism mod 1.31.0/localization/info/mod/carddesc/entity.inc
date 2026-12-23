@@ -24,20 +24,20 @@
 {"pz6bh_ss" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 43 | range 250 m | pen 176 mm at 250 m (AP)\n Rounds: AP 40, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42"}
 ; carddesc v1 7616a091 2026-12-10
 {"marder_3m_ss" "Light tank destroyer, light armour | Crew 4\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 14, APCR 2, HEAT 3, HE 8\n Notes: open top, no turret"}
-; carddesc v1 f7087f04 2026-12-10
-{"hetzer_ss" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 18, APCR 4, HEAT 5, HE 13\n MGs: roof MG 42\n Notes: no turret"}
+; carddesc v1 b856f07a 2026-12-10
+{"hetzer_ss" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 18, APCR 4, HEAT 5, HE 13\n MGs: roof MG 42\n Notes: no turret"}
 ; carddesc v1 64594bd2 2026-12-10
 {"nashorn_ss" "Medium tank destroyer, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 20, APCR 4, HE 15\n Notes: open top, no turret"}
-; carddesc v1 e2945b04 2026-12-10
-{"jagdpanzer_iv_l48_ss" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 35, APCR 4, HEAT 5, HE 34\n MGs: hull MG 42\n Notes: no turret"}
+; carddesc v1 0414de5c 2026-12-10
+{"jagdpanzer_iv_l48_ss" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 35, APCR 4, HEAT 5, HE 34\n MGs: hull MG 42\n Notes: no turret"}
 ; carddesc v1 6ce6f131 2026-12-10
 {"jagdpanzer_iv_ss" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm StuK 42 | range 230 m | pen 159 mm at 230 m (APCR)\n Rounds: AP 27, APCR 5, HE 22\n MGs: hull MG 42\n Notes: no turret, side skirts"}
 ; carddesc v1 a07f2309 2026-12-10
 {"jagdpanther_ss" "Heavy tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 24, APCR 4, HEAT 5, HE 23\n MGs: hull MG 34 (optic)\n Notes: no turret"}
 ; carddesc v1 d59917a5 2026-12-10
 {"pz4h_vet" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/48 | range 210 m | pen 111 mm at 210 m (APCR)\n Rounds: AP 37, APCR 4, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
-; carddesc v1 d39ef1fd 2026-12-10
-{"stug3g_vet" "Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 | range 210 m | pen 111 mm at 210 m (APCR)\n Rounds: AP 22, APCR 4, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
+; carddesc v1 fcedf5d2 2026-12-10
+{"stug3g_vet" "Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 210 m | pen 111 mm at 210 m (APCR)\n Rounds: AP 22, APCR 4, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
 ; carddesc v1 f08dc3f5 2026-12-10
 {"jagdpanzer_iv_vet" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm StuK 42 | range 240 m | pen 152 mm at 240 m (APCR)\n Rounds: AP 27, APCR 5, HE 22\n MGs: hull MG 42\n Notes: no turret, side skirts"}
 ; carddesc v1 c1929237 2026-12-10

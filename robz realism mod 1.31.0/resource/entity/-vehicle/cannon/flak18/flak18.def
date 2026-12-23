@@ -151,4 +151,5 @@
 	{mass 7400}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 8.8 cm Flak 18: travelling weight 7400 kg [H1] (https://www.quartermastersection.com/german/artillery/542/8.8cmFlak18); was {mass 7800}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 88 mm)
 	{tag "robz_nxt_100 robz_nxr_15"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 51.35 kg (count 720, other 0), explodes over 7.7 kg = count 108 (bucket 100), 14.02 counts per kg (bucket 15); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(-2.442) y(-0.078) z(-5.994) l(20) w(28) h(2))	; 2026-12-22 repair spot of part turret: the volume turret is blocked by the obstacle zones
 }

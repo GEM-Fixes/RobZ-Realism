@@ -1,0 +1,208 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_heavy/sdkfz182b/sdkfz182b.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.373) sy(0.6214) ox(3.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.51 x 3.61 m [I] from the model, box 7.83 x 4.70 m, class l4w3, centre 0.19 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.heavy"}
+	{props "heavy" "turret_rotator" "vision_vehicle_maximum" "muzzle_large_sides"}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body1 own slots (upper hull): upper side 80 [G] tiger2p.ext:44-49 (body2 base), front = upper glacis 150 [G] :38 (body1 top "Glacis"), roof 40 [G] :47, rear and floor are inner faces 0.1; was vol_body_part_lower, read the area: 150 front, 80 side and rear, 40 roof and floor
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 80
+			{front	150}
+			{rear	0.1}
+			{top	40}
+			{bottom	0.1}
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 own slots (middle hull): lower side 80 [G] :36 (body1 base), front = upper glacis 150 [G] :38, rear = lower hull rear 80 [G] :56 (engine1 rear), top and bottom are inner faces 0.1; was vol_body_part_lower, read the area: 150 front, 80 side and rear, 40 top and bottom
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 80
+			{front	150}
+			{rear	80}
+			{top	0.1}
+			{bottom	0.1}
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body3 own slots (nose wedge and belly): front = lower nose 100 [G] :37, belly 25 [G] :40, side 80 [G] :36, top is an inner face 0.1; was vol_body_part_lower, read the area: 100 front, 80 side and rear, 40 top and belly
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 80
+			{front	100}
+			{top	0.1}
+			{bottom	25}
+		}
+	}
+	{volume "turret1"
+		{tags "turret"}
+		{component "turret"}
+	}
+	{volume "turret2"
+		{tags "turret"}
+		{component "turret"}
+	}
+	{volume "turret"
+		{tags "turret"}
+		{component "turret"}
+	}
+
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body areas 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135-137); turret front 100 [G] tiger2p.ext:71-72 (turret1 front), side and rear 80, roof 40 kept [G] :71-73; was turret(110 80 80 40) body_mm(150 80 80 40) body2(150 80 80 40) body3(100 80 80 40)
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (88 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_heavy_advanced" turret(100 80 80 40) body_mm(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.36 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion (tube rear 0.46 m ahead of it); moved back 0.15 m along the bore after the first draw (at the trunnion the box showed beside the mantlet in the side views), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -8 0.09 0}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 39}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 39 = 88mm_kwk43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): mantlet, cast: nominal 120 mm x 0.9786 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 120, capped at 1; owner 2026-11-29 "As recommended"; tiger2p.ext:93-96) = 117.4; layered: mantlet 117.4 in front of turret front 100 (owner 2026-11-29: "use layered plates"); was 110
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": turret ring band (coordinator Q1): new box ringband on the body bone closes the open slot under the turret (gap scan: slot z 1.89..1.99 m, x -2.08..1.40 under turret, turret1, turret2, y -1.26..1.26; box world x -2.09..1.41, y -1.27..1.27, z 1.885..1.995); Gates of Hell tiger2p.ext turret2 Turret Ring 80, front 100 (rolled, 1:1); top 40 as the hull roof, not the GoH 25, because the top shows behind the turret over the engine deck (40); bottom inner 0.1 [I]. Was: no volume
+	{Volume "ringband" {Box 70 50.8 2.2} {Bone "body"} {Position -4.26 -0.1 14.04}}
+	{volume "ringband" {tags "body"} {component "body"} {thickness 80 {front 100} {top 40} {bottom 0.1}}}
+	("armor_mantlet" t(117.4))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; owner 2026-11-29 "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret front volume "turret" x 1.22..1.54 m behind the mantlet x 1.38..2.51 m, model read [I]), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc); "-turret" drops a turret tag if one is set; was: counted as turret
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm plate_mantlet in the gun port behind the mantlet (sdkfz182b/sdkfz182b__plate_mantlet.vol, bone gun_rot, the bone of the mantlet, so it elevates with it, 30 % of the mantlet face, turret kept at its value round it): only the opening reads 0.1, the mantlet in front of it is the armour there; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast on its own); pit walls read the turret front figure, the back wall behind the plate its top slot (reached only through the mantlet); reviewer ray check (10313 directions, about 2 deg apart, 156 points on the plate, gun elevation 0, -7, 15, -1.5, 4, 9.5): 0 of 9652968 rays reach the plate first, 0 open pit rays of 691600. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	("armor_engine"  t(40 80 80 40))
+
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): Schuerzen and fenders, own shield* volumes ("Spaced plates are their own thing"), 5 [G] tiger2p.ext:6,10-21; was 10
+	("shield" args 5)
+	("ger_2-5x_sight")
+	("ger_5x_sight")
+	{extender "shield"
+		{on}
+	}
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldl3" {tags "shield"}}
+	{component "shieldl4" {tags "shield"}}
+	{component "shieldl5" {tags "shield"}}
+	{component "shieldl6" {tags "shield"}}
+	{component "shieldl7" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+	{component "shieldr3" {tags "shield"}}
+	{component "shieldr4" {tags "shield"}}
+	{component "shieldr5" {tags "shield"}}
+	{component "shieldr6" {tags "shield"}}
+	{component "shieldr7" {tags "shield"}}
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_sherman_left"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_sherman_right"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} {end "seat_armor"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+	("crew_4_human")
+	("crew_human_visible" 	place(gunner2)	door1(emit1) door2(emit2) visor(main))
+	("gunner_visible")
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 80 (box + loaded in the weapons); [H] Tiger II early (Porsche) turret: 80 rounds (Jentz and Doyle 1993 via Wikipedia); model pz6bp
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 5850 (box + loaded in the weapons; MG AP belt 40 %); [H] Tiger II: 5850 rounds of 7.92 mm (Jentz and Doyle 1997 via Wikipedia; Quartermaster Section); GoH 4800
+	{extender "inventory"
+		{box
+			{item "ammo bullet88 gerl apcbc" 38}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 37
+			{item "ammo bullet88 gerl fg" 36}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 35
+			{item "ammo bullet88 gerl heat" 5}
+			{item "mg42" filled {user "mgun"}}
+			{item "ammo mg_mauser belt" 3200}	; 2026-12-05 vehloads2: was 3550; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 2300 AP below, was 5850
+			{item "ammo mg_mauser belt ap" 2350}	; 2026-12-05 vehloads2: was 2300
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "88mm_kwk43" filling "ammo bullet88 gerl apcbc" 1}
+			("abm_medium")
+		}
+		{place "mgun"
+			{type "mgun_aa"}
+			{gunner "gunner2"}
+			{charger "gunner2"}
+			{LinkBone "mgun_rot"}
+			{LinkAnimation "off"}
+			("abm_mgun")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "mg34_optic" filled}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "mg34_optic" filled}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	{mass 69800}
+	{Chassis
+		("tank_trace" fx("tracks_big") step(0.47) len(0.8))
+		{Locomotion ("locomotion")
+			{MaxSpeed 27.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 27.67 km/h = 2/3 x real 41.5 km/h [H1]; was {MaxSpeed 41.5} (set 2026-12-04 from {MaxSpeed	24})
+			{maxSpeedAtMaxTurn 2.5}
+			{StartTime 24.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 10.3 hp/t (700 hp [H], 68 t [H1]): pull in top gear = 0.75 x P / (m x 0.73 x V real 41.5 km/h, middle of the top gear) = 0.68 m/s2, less rolling 0.038 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	75}
+			{TurnTime	35}
+			{TurnStart  2}
+			{BrakeTime  3.0}
+			{StopTime   4.0}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 20.6 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.038 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.37 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   4.0}
+			{TurnRadius 11}
+			{TurnStop   1}
+			{Gears 0.063 0.137 0.202 0.46 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Maybach Olvar OG 40 12 16 B (olvar_tiger2), 8 forward [E]: real 2.6 3.9 5.7 8.4 12.9 19.1 27.9 41.5 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.18 0.28 1.0}
+			{RearGears 0.123 0.183 0.27 0.4}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), olvar_tiger2, 4 gears [H1] IL-2 sheet (game studio) Tiger I shares: 3.7 5.5 8.1 12.0 at 45 top, Tiger II box assumed alike: real 3.4 5.1 7.5 11.1 km/h at real top 41.5 km/h = game 3.4 5.1 7.5 11.1 km/h (was 2.4 3.7 5.3 7.8), share = real / MaxSpeed 27.67; was {RearGears 0.087 0.134 0.192 0.282} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), olvar_tiger2, 4 gears [E]: real 2.4 3.7 5.3 7.8 km/h (old share x real top 41.5 km/h) = game 2.4 3.7 5.3 7.8 km/h, share = real / MaxSpeed 27.67; was {RearGears 0.058 0.089 0.128 0.188} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of olvar_tiger2, 4 gears [E]: real 2.4 3.7 5.3 7.8 km/h as share of the top forward speed; was {RearGears  0.1 0.2}
+			{MaxSlope 35}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 35 deg [H] (70 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 700} {DriveMass 68000} {RollingResistance 0.038} {DriveGears 0.063 0.094 0.137 0.202 0.311 0.46 0.672 1} {DriveBrakeTime 2.24}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 700 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 700 hp x 2/3 = 466.667, the speed scale); DriveMass 68000 kg = 68 t (loco.report; the entity {mass} 69800 stays for the physics); RollingResistance 0.038 x g = the 2026-12-04 physical StopTime 20.6 s as rolling drag ((MaxSpeed 27.67 / 3.6) / 20.6 / g); Gears = the whole olvar_tiger2 box, 8 gears, real km/h / real top 41.5 (Classic keeps {Gears 0.063 0.137 0.202 0.46 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.24 s = MaxSpeed 27.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 3 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 860 }
+			{rate	72 } ;liter per km
+			{remain 860 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 27.67} {Fast 27.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 41.5 km/h); was {speed {Normal 41.5} {Fast 41.5}} (set 2026-12-04 from {speed {Normal 24} {Slow 24}})
+	}
+	{Extension "pz6b.mdl"}
+	{bone "turret"
+		{speed 0.002}
+	}
+	{bone "gun_rot"
+		{speed 0.0005}
+	}
+	{tag "sgf_150 sgr_80 sgs_80 sgtf_100 sgts_80 sgtr_80"}	; SAFETYGEN: hidden wear pool rungs, front 150 mm, rear 80 mm, side 80 mm, turret front 100 mm, side 80 mm, rear 80 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_100 robz_nxr_12 robz_ckv robz_pm_sdkfz182b robz_prk_330 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet88_gerl_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 42.46 kg (count 539.86, other 19), explodes over 6.37 kg = count 99.98 (bucket 100), 12.72 counts per kg (bucket 12); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 301.78 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+}

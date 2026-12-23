@@ -209,6 +209,9 @@
 					{bone "gun35"
 						{parameters "ID=gun;"}
 						{animation
+							; 2026-12-22 owner: "Manually check and fix so that none of the x or xx models break things then":
+							;   gun35_b.anm held the gun mount (turret35) at 7.58 -0.01 14.33, 24 cm forward and 19 cm down, sunk in the hull;
+							;   all its frames moved to start at the living place 2.80 0.17 18.09, the droop of the gun is as before
 							{sequence "break" {file "gun35_b.anm"}}
 						}
 						{Matrix34

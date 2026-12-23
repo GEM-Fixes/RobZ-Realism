@@ -183,6 +183,26 @@
 		else {con "ROBZ-ALERT robz_fire_zone_none: a turret pierce has no face, no ammunition roll, in safety_fire.inc robz_fire_face_turret"}
 	}
 )
+; 2026-12-22 owner: "do the spall plan, just dont break the other systems.": the same two face maps for a spall, which
+;   rolls in a delay and reads the face from the tags sp_f_* (safety_spall.inc robz_spall_fire). Change both maps together. Was: none
+(define "robz_fire_spall_face_body"
+	{if tagged "sp_f_front" ("robz_fire_z_fr")("robz_fire_z_hf")
+		else tagged "sp_f_left" ("robz_fire_z_sl")("robz_fire_z_hf")
+		else tagged "sp_f_right" ("robz_fire_z_sr")("robz_fire_z_hf")
+		else tagged "sp_f_back" ("robz_fire_z_hf")
+		else tagged "sp_f_top" ("robz_fire_z_tf")("robz_fire_z_sl")("robz_fire_z_sr")("robz_fire_z_hf")
+		else tagged "sp_f_bottom" ("robz_fire_z_hf")
+	}
+)
+(define "robz_fire_spall_face_turret"
+	{if tagged "sp_f_back" ("robz_fire_z_tb")
+		else tagged "sp_f_left" ("robz_fire_z_tf")("robz_fire_z_tb")("robz_fire_z_sl")
+		else tagged "sp_f_right" ("robz_fire_z_tf")("robz_fire_z_tb")("robz_fire_z_sr")
+		else tagged "sp_f_front" ("robz_fire_z_tf")("robz_fire_z_hf")
+		else tagged "sp_f_top" ("robz_fire_z_tf")("robz_fire_z_tb")("robz_fire_z_hf")
+		else tagged "sp_f_bottom" ("robz_fire_z_tf")
+	}
+)
 
 ; ---- direct rack hit (job ammorework2, 2026-12-05) ----
 ; 2026-12-05 owner: "Yes double it" (asked: should a direct hit on the ammunition rack by a burster shell or H
@@ -421,7 +441,10 @@
 	{if tagged "destroyed"
 		else tagged "fr_ammo"
 		else
-		("robz_fire_step8")
+		; 2026-12-22: the step-8 check of a burst runs only over 0.02 (as robz_frag.inc and robz_nearmiss.inc): a badly worn tank does not
+		;   roll its electrical fire on a muzzle blast (muzzle.inc, layers of 0.01). Pierces call robz_fire_step8 as before.
+		;   Was: ("robz_fire_step8") on every blast
+		{if min_energy 0.02 ("robz_fire_step8")}
 		{if volume "engine"
 			{if min_energy 3.6
 				{if not tagged "fe_lock"

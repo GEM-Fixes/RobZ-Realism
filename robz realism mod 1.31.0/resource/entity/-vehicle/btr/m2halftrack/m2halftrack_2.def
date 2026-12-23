@@ -1,6 +1,7 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position 18.6 0 -0.2}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2452) sy(0.5532) ox(-1.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.71 x 2.12 m [I] from the model, box 6.97 x 3.09 m, class l3w2, centre -0.08 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	{Extension "m2_2.mdl"}
 	{extension "crew.ext"}
@@ -111,7 +112,7 @@
 			{RearGears 0.267}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), m3ht_spicer3461, 1 gear [H]: real 12.8 km/h (old share x real top 72 km/h) = game 12.8 km/h, share = real / MaxSpeed 48; was {RearGears 0.178} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m3ht_spicer3461, 1 gear [H]: real 12.9 km/h as share of the top forward speed; was {RearGears 0.25}
 				{StopTime 4}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04); 1.30.10 had no line here, the value was inherited from properties/armoredcar.ext ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/armoredcar.ext:148 (via resource/entity/-vehicle/btr/m2halftrack/m2halftrack_2.def:103)
 			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 148} {DriveClass "halftrack"} {DriveGears 0.106 0.201 0.381 0.581 1.006} {DriveBrakeTime 3.24})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 148 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 148 hp x 2/3 = 98.667, the speed scale); DriveClass halftrack; Gears = the whole m3ht_spicer3461 box, 5 gears, real km/h / real top 72, 1 added low gear(s) kept (Classic keeps {Gears 0.105 0.2 0.378 0.577 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.24 s = MaxSpeed 48 km/h / 3.6 / (0.42 x g), fallback rule 0.42 g halftrack (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/armoredcar.ext (Classic keeps it); {DriveMass 8070} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 8070}
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 148} {DriveClass "halftrack"} {DriveGears 0.106 0.201 0.381 0.581 1.006} {DriveBrakeTime 3.24})
 		}
 		{FuelBag
 			{volume 230 }
@@ -126,7 +127,7 @@
 	}
 	{mass 8070}	; 2026-12-04 halftrack fix X13 (owner: "Make sure all the half-tracks are setup correctly."): M2 gross 17,800 lb = 8074 kg [H TM 9-2800 (1943)] (M2A1 18,080 lb); was {mass 7000}
 
-	{tag "sgf_8 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_13 sgr_8 sgs_8"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 8 mm, side 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
 	{volume "body2" {tags "op_bay"} {able {holed}}}
 	{volume "sticky" {able {holed}}}
@@ -147,4 +148,7 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(-26.2) y(0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the shield, the model has no gun, was none
+	("robz_repair_spot" part(gun) x(-26.2) y(0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the shield, the model has no gun, was none
+	("robz_repair_spot" part(mantlet) x(-26.2) y(0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the shield, the model has no gun, was none
 }

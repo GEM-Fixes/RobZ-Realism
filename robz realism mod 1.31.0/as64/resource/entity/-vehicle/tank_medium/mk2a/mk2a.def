@@ -1,0 +1,313 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/mk2a/mk2a.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2802) sy(0.5222) ox(-5.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.35 x 2.53 m [I] from the model, box 6.58 x 3.53 m, class l3w3, centre -0.29 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "turret_rotator" "vision_vehicle_medium" "muzzle_minimum" "switch_mgun_coax"}
+
+	{extender "enumerator"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: mk2a.def) ---
+	{volume "body1"	;низ корпуса
+		{component "body"}
+		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull (brit armour split); lower side behind the skirts (base, left),
+		;   cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 40, capped at 1; owner 2026-11-29 "As recommended") = 34.0, [G] matilda2_mk3.ext:23,28;
+		;   nose cast: nominal 78 mm x 0.9114 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 78, capped at 1; owner 2026-11-29 "As recommended") = 71.1, [G] matilda2_mk3.ext:24;
+		;   glacis (right) cast: nominal 47 mm x 0.8618 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 47, capped at 1; owner 2026-11-29 "As recommended") = 40.5, [G] matilda2_mk3.ext:25;
+		;   rear slot = front part of the side (angled,
+		;   cast: nominal 70 mm x 0.8986 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 70, capped at 1; owner 2026-11-29 "As recommended") = 62.9,
+		;   [G] matilda2_mk3.ext:40,46 / :61,67) and the lower
+		;   rear plate (55, [G] matilda2_mk3.ext:57, not cast) in one slot: 62.9 entered (rear plate +7.9, no re-tag needed);
+		;   belly cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4,
+		;   [G] matilda2_mk3.ext:34,37 (body1 belly front 22 :26 not split); top 0.1 joint kept;
+		;   was base 40 / 78 / 47 / 55 / 20 own, read 70 / 78 / 70 / 55 / 22 (body area, macro now 0)
+		{thickness 34.0	;40мм борт + 25мм экран
+			{front	71.1}
+			{rear	62.9}
+			{top	0.1}	;стык body1 и body2
+			{bottom	16.4}
+			{right	40.5}	;гласис
+		}
+	}
+	{volume "body2"	;средн€€ часть корпуса
+		{component "body"}
+		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): middle hull; sides (base, left) cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 40, capped at 1; owner 2026-11-29 "As recommended") = 34.0, [G] matilda2_mk3.ext:31,37;
+		;   front cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0, [G] matilda2_mk3.ext:32;
+		;   rear 55 (hull rear, [G] matilda2_mk3.ext:57, not cast); rear deck slope (top) 20, [G] matilda2_mk3.ext:71 (engine3, not cast);
+		;   front cheek bevels (right) cast: nominal 70 mm x 0.8986 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 70, capped at 1; owner 2026-11-29 "As recommended") = 62.9 (front part of the side,
+		;   [G] matilda2_mk3.ext:40); bottom 0.1 joints kept;
+		;   was base 40 / 75 / 12 / 55 own, read 70 / 78 / 22 / 70 (body area)
+		{thickness 34.0	;40мм борт + 25мм экран
+			{front	68.0}
+			{rear	55}
+			{top	20}	;мто
+			{bottom	0.1}	;стык body1 и body2
+			{right	62.9}	;скосы-скулы
+		}
+	}
+	{volume "body3"	;верхн€€ часть корпуса
+		{component "body"}
+		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull; upper sides (base, left/right) cast: nominal 70 mm x 0.8986 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 70, capped at 1; owner 2026-11-29 "As recommended") = 62.9,
+		;   [G] matilda2_mk3.ext:40,46; front cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0,
+		;   [G] matilda2_mk3.ext:41; roof cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4, [G] matilda2_mk3.ext:42;
+		;   pannier underside / joint (bottom) cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4,
+		;   [G] matilda2_mk3.ext:44; rear deck 55 kept ([G] matilda2_mk3.ext:70, engine3 base 55, not cast);
+		;   was base 70 / 75 / 12 / 10 own, read 70 / 78 / 22 / 22 (body area)
+		{thickness 62.9
+			{front	68.0}
+			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": rear slot 20: only the sloped engine deck faces (normal up 0.96, 2.18 m2) carry the rear byte; rear deck 20 [G] matilda2_mk3.ext engine3 Rear Top 20, rolled 1:1; the 55 above cites the engine3 base, not this deck. Was: 55
+			{rear	20}
+			{top	16.4}	;мто
+			{bottom	16.4}
+		}
+	}
+	{Volume "turret"
+		{component "turret"}
+		{tags "turret"}
+		{able {holed}}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret; front, sides,
+		;   rear (base) cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0,
+		;   [G] matilda2_mk3.ext:75-79 (turret1);
+		;   roof cast: nominal 18 mm x 0.8154 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 18, capped at 1; owner 2026-11-29 "As recommended") = 14.7,
+		;   [G] matilda2_mk3.ext:77; bottom 10 kept (inner floor over the ring, see turret1);
+		;   was read 75 / 75 / 75 / 20 / 20 (turret area, macro now 0), top 20 own
+		{thickness 68.0
+			;	{front	75}
+			;	{rear	75}
+			{top	14.7}
+			{bottom	10}
+		}
+	}
+	{Volume "turret1"
+		{component "turret"}
+		{tags "turret"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret ring (cylinder);
+		;   cast: nominal 60 mm x 0.8826 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 60, capped at 1; owner 2026-11-29 "As recommended") = 53.0, [G] matilda2_mk3.ext:81-85 (turret2 bottom 60);
+		;   top 0.1 inner wall and
+		;   bottom 10 kept; was 65 own, read 75 / 75 / 75 / 20 (turret area)
+		{thickness 53.0
+			{top	0.1}	;внутренн€€ стенка
+			{bottom	10}
+		}
+	}
+	("vol_turret_hole_only" name(hole_man))
+	{volume "mantlet"
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet, [G] matilda2_mk3.ext:93-96 (turret4 "mantlet part", {CastSteel 0.8063});
+		;   cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0;
+		;   one mantlet figure (75, no larger face figure: the full-thickness rule changes nothing); the turret front
+		;   (75 cast, turret3 :87-91) behind it is not added; rear 10 (gun) kept; was 75 own
+		{thickness 68.0
+			;	{front	75}
+			{rear	10}	;орудие дает небольшую броню
+		}
+	}
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret front 68.0; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new 0.1 plate behind the mantlet (FULL, plate_mantlet.vol on bone turret, x 8.7..9.3, y -9.2..9.5, z 4.4..13.9 (bone frame)): the turret is cut open behind the mantlet down to this plate, so the mantlet alone is the armour there (mantlet 68 kept; turret 68 elsewhere, values unchanged); blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast and shields nothing); full-sphere ray check (2 deg, gun at rest): 0 of 332800 rays reach it without passing the mantlet or another real plate first; the review checker (fixed dump, 2026-12-11 re-review) found 0 at elevation 0, min -15 and max 20 too. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (30/22/70/55); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
+	{volume "shield1"	;права€ передн€€ часть корпуса - экран
+		{component "shield1"}
+		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): shield1 front hull side screen = Gates of Hell shield 25 (plain, not cast), [G] matilda2_mk3.ext:9; was 22
+		{thickness 25
+			;	{front	22}
+			{rear	0.1}	;стык body1 и body4
+			{top	0.1}	;стык body4 и body6
+		}
+	}
+	{volume "shield2"	;лева€ передн€€ часть корпуса - экран
+		{component "shield2"}
+		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): shield2 front hull side screen = Gates of Hell shield 25 (plain, not cast), [G] matilda2_mk3.ext:10; was 22
+		{thickness 25
+			;	{front	22}
+			{rear	0.1}	;стык body1 и body5
+			{top	0.1}	;стык body5 и body7
+		}
+	}
+	{volume "shield3"	;права€ средн€€ часть корпуса - экран
+		{component "shield3"}
+		{thickness 22
+			{front	75}
+			{rear	0.1}	;стык body1 и body6
+			{top	20}
+			{bottom	0.1}	;стык body4 и body6
+		}
+	}
+	{volume "shield4"	;лева€ средн€€ часть корпуса - экран
+		{component "shield4"}
+		{thickness 22
+			{front	75}
+			{rear	0.1}	;стык body1 и body7
+			{top	20}
+			{bottom	0.1}	;стык body5 и body7
+		}
+	}
+	{volume "shieldl1"
+		{component "shieldl1"}
+		{tags "shieldl1"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): left side skirt (spaced plate, own volume);
+		;   edges (base) cast: nominal 22 mm x 0.8218 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 22, capped at 1; owner 2026-11-29 "As recommended") = 18.1, outer face (left)
+		;   cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 40, capped at 1; owner 2026-11-29 "As recommended") = 34.0,
+		;   [G] matilda2_mk3.ext:111-116 (armor1); inner face 0.1 kept; was 25 own
+		{thickness 18.1
+			{left	34.0}
+			{right	0.1}	;внутренн€€ стенка
+		}
+	}
+	{volume "shieldr1"
+		{component "shieldr1"}
+		{tags "shieldr1"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): right side skirt (spaced plate, own volume);
+		;   edges (base) cast: nominal 22 mm x 0.8218 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 22, capped at 1; owner 2026-11-29 "As recommended") = 18.1, outer face (left)
+		;   cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 40, capped at 1; owner 2026-11-29 "As recommended") = 34.0,
+		;   [G] matilda2_mk3.ext:117-122 (armor2); inner face 0.1 kept; was 25 own
+		{thickness 18.1
+			{left	34.0}
+			{right	0.1}	;внутренн€€ стенка
+		}
+	}
+	; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"; cupola tag turret, owner: "yes"): new volume "cupola", a box on
+	;   the turret bone added to mk2a.mdl (side 0.886 x ring diameter); a cupola hit counts as a turret hit; no area, own slots.
+	;   Gates of Hell matilda2_mk3.ext:105-110 cupola 75, top 18, CastSteel: cast: nominal 75 mm x 0.9066 (Gates of Hell
+	;   cast-steel factor) = 68.0; top cast: nominal 18 mm x 0.8154 (Gates of Hell cast-steel factor) = 14.7; was: no volume
+	{volume "cupola" {tags "turret"} {thickness 68.0 {top 14.7}}}
+	; --- end Godny hitbox armor ---
+	; 2026-12-03 (owner: "get all the entities done"): the model mk2a.mdl has no volume engine1, so this block was dead (never read); turned into a comment, was a live block
+	;{Volume "engine1"
+		;{tags "engine"}
+		;{component "engine"}
+	;}
+	; 2026-12-03 (owner: "get all the entities done"): the model mk2a.mdl has no volume engine2, so this block was dead (never read); turned into a comment, was a live block
+	;{Volume "engine2"
+		;{tags "engine"}
+		;{component "engine"}
+	;}
+
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): macro sides set to 0 so the volumes' own slots show
+	;   (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137, proof E:\arsenal-tmp\wave5\armour\MACRO0.md);
+	;   own values above from Gates of Hell matilda2_mk3.ext:22-122; was turret(75 75 75 20) body(78 70 55 22)
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (40 mm 2 pdr); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 21}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 21 = 40mm_oqf2pdr mean wall 29.6 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.81 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box front face at the trunnion (the model shows no breech mesh behind the pivot), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -3 -0.08 0}}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal box of "new_components", falls
+	;   in the turret area ("turret*") and has no own thickness, so with the turret macro sides at 0 it would read 0;
+	;   it keeps today's values here; was the macro 75 / 75 / 75 / 20
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 75, top 20, bottom 20
+	; 2026-12-03 (owner: "get all the entities done"): the model mk2a.mdl has no volume turret_drive, so this block was dead (never read); turned into a comment, was a live block
+	;{volume "turret_drive"	{thickness 0}}	; was 75, top 20, bottom 20; internal part, owner 2026-11-29: "0 for now store otherwise"
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box has no face in any of the six views (armorview interior true, it lies inside the hull volumes), so a realistic engine figure, not hull figures: 10 = the A8 figure for tanks [I] (no interior engine figure in RULES / BALANCE). Was: t(30 70 55 22)
+	("armor_engine"  t(10))
+	("eng_1-9x_sight")
+
+	("crew_4_human")
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_sherman_left"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_sherman_right"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} 	{end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor1))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor))
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet40 eng ap" 93}
+			;{item "ammo bullet40 fg" 43}
+			;{item "ammo bullet40 apcr" 3}
+			{item "ammo mg_mauser belt red" 2950}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D8 Ammunition Bulletin 7 1940, [G] GoH, 0 % AP, safix AP line removed, was 2950
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "40mm_oqf2pdr" filling "ammo bullet40 eng ap" 1}
+			("abm_medium")
+		}
+		{place "mgun"
+			{type "mgun_coaxial"}
+			{weapon "besa_optic" filling "mg_mauser belt red" 225}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{mass 26500}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.7))
+		{Locomotion ("locomotion")
+			{MaxSpeed 16}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 16 km/h = 2/3 x real 24 km/h [H]; was {MaxSpeed 24} (set 2026-12-04 from {MaxSpeed   20})
+			{maxSpeedAtMaxTurn 4}
+			{StartTime 17.1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 7 hp/t (190 hp [H1], 27 t [H]): pull in top gear = 0.75 x P / (m x 0.84 x V real 24 km/h, middle of the top gear) = 0.7 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  30}
+			{TurnStart  1.7}
+			{TurnTime   18}
+			{TurnRadius 8}
+			{TurnStop   0.8}
+			{BrakeTime  1.5}
+			{StopTime   2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 10.1 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{Gears 0.15 0.221 0.467 0.683 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Leyland/Wilson 6F 1R preselector (leyland_matilda), 6 forward [E]: real 3.6 5.3 7.7 11.2 16.4 24 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.225}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), leyland_matilda, 1 gear [E]: real 3.6 km/h (old share x real top 24 km/h) = game 3.6 km/h, share = real / MaxSpeed 16; was {RearGears 0.15} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of leyland_matilda, 1 gear [E]: real 3.6 km/h as share of the top forward speed; was {RearGears  0.24}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 190} {DriveMass 27000} {RollingResistance 0.045} {DriveGears 0.15 0.221 0.321 0.467 0.683 1} {DriveBrakeTime 1.29}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 190 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 190 hp x 2/3 = 126.667, the speed scale); DriveMass 27000 kg = 27 t (loco.report; the entity {mass} 26500 stays for the physics); RollingResistance 0.045 x g = the 2026-12-04 physical StopTime 10.1 s as rolling drag ((MaxSpeed 16 / 3.6) / 10.1 / g); Gears = the whole leyland_matilda box, 6 gears, real km/h / real top 24 (Classic keeps {Gears 0.15 0.221 0.467 0.683 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.29 s = MaxSpeed 16 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 210 }
+			{rate	24 }
+			{remain 210 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 16} {Fast 16}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 24 km/h); was {speed {Normal 24} {Fast 24}} (set 2026-12-04 from {speed {Normal 20} {Slow 20}})
+	}
+	{Extension "mk2a.mdl"}
+
+	{bone "gun_rot"
+		{speed 0.001}
+		{limits -15 20}
+	}
+	{bone "turret"
+		{speed 0.003}
+	}
+	{bone "foresight3"
+		{limits 1}
+	}
+	{tag "sgf_70 sgr_60 sgs_35 sgtf_70 sgts_70 sgtr_70"}	; SAFETYGEN: hidden wear pool rungs, front 70 mm, rear 60 mm, side 35 mm, turret front 70 mm, side 70 mm, rear 70 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Matilda II, twin AEC or Leyland diesels [H] (Fletcher, Matilda Infantry Tank 1938-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
+	{tag "robz_nxt_never robz_ckv robz_pm_mk2a robz_prk_33 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 33.48 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume cupola joins part turret; it was no part (hits on it fed no part). Was: no {component} line, part none
+	{volume "cupola" {component "turret"}}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+}

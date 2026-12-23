@@ -200,6 +200,10 @@
 				0	12.0961	12.1765
 			}
 		}
+		; 2026-12-22 owner: "All cannons should be towable": tow eye at the trail end (mesh rear -35.7). Was: no bone link1
+		{bone "link1"
+			{Position -36	0	5}
+		}
 	}
 }
 ; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": volume barrel renamed gun (cannon.inc gun rows match the name gun). Was: {Volume "barrel"

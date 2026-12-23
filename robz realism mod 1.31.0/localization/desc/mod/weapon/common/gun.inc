@@ -30,7 +30,8 @@
 ; [changed] stuff gun/75mm_pak40 | cal 75mm | takes bullet75.gerp.apcbc, bullet75.gerp.apcr, bullet75.gerp.fg, bullet75.gerp.heatb +1 more
 {"75mm_pak40" "75mm PaK 40<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(c3ff00)>146 - 93 mm<c(ffffff)>\n Muzzle velocity - 792 m/s\n Accuracy - <c(ffe100)>High"}
 ; [changed] stuff gun/75mm_stuk40 | cal 75mm
-{"75mm_stuk40" "75mm StuK 40<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
+; 2026-12-22 owner: "Fix the names then": barrel length added to the name. Was: 75mm StuK 40
+{"75mm_stuk40" "75mm StuK 40 L/48<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
 ; [changed] stuff gun/75mm_stuk42 | cal 75mm
 {"75mm_stuk42" "75mm StuK 42<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(00ff04)>187 - 116 mm<c(ffffff)>\n Muzzle velocity - 935 m/s\n Accuracy - <c(78ff02)>Extremely high"}
 ; [changed] stuff gun/75mm_type5 | cal 75mm | takes bullet75.japl.aphe, bullet75.japl.aphe2, bullet75.japl.aphe3, bullet75.japl.fg
@@ -50,7 +51,8 @@
 ; [changed] stuff gun/88mm_flak18 | cal 88mm
 {"88mm_flak18" "88mm FlaK 18<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>161 - 109 mm<c(ffffff)>\n Muzzle velocity - 810 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/88mm_flak41 | cal 88mm
-{"88mm_flak41" "88mm FlaK 41<c(ffffff)>\n Range - <c(78ff02)>240 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>162 - 116 mm<c(ffffff)>\n Muzzle velocity - 810 m/s\n Accuracy - <c(c3ff00)>Very high"}
+; 2026-12-22 figures as in the gun file; was: {"88mm_flak41" "88mm FlaK 41<c(ffffff)>\n Range - <c(78ff02)>240 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>162 - 116 mm<c(ffffff)>\n Muzzle velocity - 810 m/s\n Accuracy - <c(c3ff00)>Very high"}
+{"88mm_flak41" "88mm FlaK 41<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APCBC - <c(00ff04)>212 - 146 mm<c(ffffff)>\n Muzzle velocity - 980 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/88mm_kwk36_veteran | cal 88mm
 {"88mm_kwk36_veteran" "88mm KwK 36<c(ffffff)>\n Range - <c(78ff02)>240 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>162 - 116 mm<c(ffffff)>\n Muzzle velocity - 773 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/88mm_kwk43 | cal 88mm | takes bullet88.gerl.apcbc, bullet88.gerl.apcr, bullet88.gerl.fg, bullet88.gerl.heat
@@ -107,7 +109,8 @@
 ; [new] stuff gun/75mm_kwk40(l48)_vet | cal 75mm
 {"75mm_kwk40(l48)_vet" "75mm KwK 40 L/48<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
 ; [new] stuff gun/75mm_kwk40_vet | cal 75mm
-{"75mm_kwk40_vet" "75mm KwK 40 L/43<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>133 - 84 mm<c(ffffff)>\n Muzzle velocity - 740 m/s\n Accuracy - <c(ffe100)>High"}
+; 2026-12-22 figures as in the gun file; was: {"75mm_kwk40_vet" "75mm KwK 40 L/43<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>133 - 84 mm<c(ffffff)>\n Muzzle velocity - 740 m/s\n Accuracy - <c(ffe100)>High"}
+{"75mm_kwk40_vet" "75mm KwK 40 L/43<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>133 - 85 mm<c(ffffff)>\n Muzzle velocity - 740 m/s\n Accuracy - <c(ffe100)>High"}
 ; [new] stuff gun/75mm_kwk42_veteran | cal 75mm
 {"75mm_kwk42_veteran" "75mm KwK 42<c(ffffff)>\n Range - <c(78ff02)>240 m<c(ffffff)>\n Penetration APCBC - <c(00ff04)>187 - 116 mm<c(ffffff)>\n Muzzle velocity - 935 m/s\n Accuracy - <c(78ff02)>Extremely high"}
 ; [new] stuff gun/75mm_kwk42_ace | cal 75mm
@@ -119,17 +122,21 @@
 ; [new] stuff gun/75mm_m2_2 | cal 75mm | takes bullet75.usm8.fg.art, bullet75.usm8.wp.art
 {"75mm_m2_2" "75mm M2<c(ffffff)>\n Range - <c(ff0000)>310 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 380 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/75mm_pak39_vet | cal 75mm
-{"75mm_pak39_vet" "75mm PaK 39<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
+; 2026-12-22 owner: "Fix the names then": barrel length added to the name. Was: 75mm PaK 39
+{"75mm_pak39_vet" "75mm PaK 39 L/48<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
 ; [new] stuff gun/75mm_pak40_vet | cal 75mm
 {"75mm_pak40_vet" "75mm PaK 40<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APCBC - <c(c3ff00)>146 - 93 mm<c(ffffff)>\n Muzzle velocity - 792 m/s\n Accuracy - <c(ffe100)>High"}
 ; [new] stuff gun/75mm_stuk37 | cal 75mm
 {"75mm_stuk37" "75mm StuK 37 L/24<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration APC - <c(ff0000)>52 - 37 mm<c(ffffff)>\n Muzzle velocity - 440 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/75mm_stuk40_vet | cal 75mm
-{"75mm_stuk40_vet" "75mm StuK 40<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
+; 2026-12-22 owner: "Fix the names then": barrel length added to the name. Was: 75mm StuK 40
+{"75mm_stuk40_vet" "75mm StuK 40 L/48<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
 ; [new] stuff gun/75mm_stuk40_l43 | cal 75mm
-{"75mm_stuk40_l43" "75mm StuK 40 L/43<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>133 - 84 mm<c(ffffff)>\n Muzzle velocity - 740 m/s\n Accuracy - <c(ffe100)>High"}
+; 2026-12-22 figures as in the gun file; was: {"75mm_stuk40_l43" "75mm StuK 40 L/43<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>133 - 84 mm<c(ffffff)>\n Muzzle velocity - 740 m/s\n Accuracy - <c(ffe100)>High"}
+{"75mm_stuk40_l43" "75mm StuK 40 L/43<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>133 - 85 mm<c(ffffff)>\n Muzzle velocity - 740 m/s\n Accuracy - <c(ffe100)>High"}
 ; [new] stuff gun/75mm_stuk40_ace | cal 75mm
-{"75mm_stuk40_ace" "75mm StuK 40<c(ffffff)>\n Range - <c(78ff02)>220 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
+; 2026-12-22 owner: "Fix the names then": barrel length added to the name. Was: 75mm StuK 40
+{"75mm_stuk40_ace" "75mm StuK 40 L/48<c(ffffff)>\n Range - <c(78ff02)>220 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>135 - 86 mm<c(ffffff)>\n Muzzle velocity - 750 m/s\n Accuracy - <c(ffe100)>High"}
 ; [new] stuff gun/75mm_stuk42_vet | cal 75mm
 {"75mm_stuk42_vet" "75mm StuK 42<c(ffffff)>\n Range - <c(78ff02)>240 m<c(ffffff)>\n Penetration APCBC - <c(00ff04)>187 - 116 mm<c(ffffff)>\n Muzzle velocity - 935 m/s\n Accuracy - <c(78ff02)>Extremely high"}
 ; [new] stuff gun/75mm_type41 | cal 75mm | takes bullet75.japs.aphe, bullet75.japs.fg, bullet75.japs.heat, bullet75.japs.wp
@@ -161,7 +168,8 @@
 ; [new] stuff gun/76mm_qf13 | cal 76mm | takes bullet76.engs.fg
 {"76mm_qf13" "76mm QF 13pdr<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Muzzle velocity - 210 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/76mm_zis3_vet | cal 76mm
-{"76mm_zis3_vet" "76-mm ZIS-3<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APHEBC - <c(ffaf00)>92 - 49 mm<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ffaf00)>Medium"}
+; 2026-12-22 figures as in the gun file; was: {"76mm_zis3_vet" "76-mm ZIS-3<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APHEBC - <c(ffaf00)>92 - 49 mm<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ffaf00)>Medium"}
+{"76mm_zis3_vet" "76-mm ZIS-3<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APHEBC - <c(ffaf00)>91 - 48 mm<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ffaf00)>Medium"}
 ; [new] stuff gun/76mm_zis3_2_vet | cal 76mm
 {"76mm_zis3_2_vet" "76-mm ZIS-3<c(ffffff)>\n Range - <c(ffe100)>440 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 680 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/76mm_zis5_vet | cal 76mm
@@ -183,7 +191,8 @@
 ; [new] stuff gun/88mm_flak36 | cal 88mm
 {"88mm_flak36" "88mm FlaK 36<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>161 - 109 mm<c(ffffff)>\n Muzzle velocity - 810 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [new] stuff gun/88mm_flak36_vet | cal 88mm
-{"88mm_flak36_vet" "88mm FlaK 36<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>161 - 109 mm<c(ffffff)>\n Muzzle velocity - 810 m/s\n Accuracy - <c(c3ff00)>Very high"}
+; 2026-12-22 figures as in the gun file; was: {"88mm_flak36_vet" "88mm FlaK 36<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>161 - 109 mm<c(ffffff)>\n Muzzle velocity - 810 m/s\n Accuracy - <c(c3ff00)>Very high"}
+{"88mm_flak36_vet" "88mm FlaK 36<c(ffffff)>\n Range - <c(78ff02)>240 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>161 - 109 mm<c(ffffff)>\n Muzzle velocity - 810 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [new] stuff gun/88mm_flak37_2 | cal 88mm
 {"88mm_flak37_2" "88mm FlaK 37<c(ffffff)>\n Range - <c(c3ff00)>490 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 820 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/88mm_kwk36_ace | cal 88mm

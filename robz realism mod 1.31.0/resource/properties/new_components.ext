@@ -1,54 +1,61 @@
-(mod not "mp"
-	{bone "additional_components"
-		{orientation
-			1	0	0
-			0	-1	0
-			0	0	1
-		}
-		{bone "internal_components"
-			;{parameters "ID=internal_components;"}
-			{Matrix34
-				1	0	0
-				0	-1	0
-				0	0	1
-				0	0	0
-			}
-		}
-		{bone "turret_drive"
-			;{parameters "ID=turret;"}
-			{Matrix34
-				1	0	0
-				0	-1	0
-				0	0	1
-				0	0	0
-			}
-		}
-		{bone "vertical_drive"
-			;{parameters "ID=gun;"}
-			{Matrix34
-				1	0	0
-				0	-1	0
-				0	0	1
-				0	0	0
-			}
-		}
-		{bone "gun_breech"
-			;{parameters "ID=gun;"}
-			{Matrix34
-				1	0	0
-				0	-1	0
-				0	0	1
-				0	0	0
-			}
-		}
-		{bone "transmission"
-			;{parameters "ID=transmission;"}
-			{Matrix34
-				1	0	0
-				0	-1	0
-				0	0	1
-				0	0	0
-			}
-		}
-	}
-)
+; new_components.ext: switched off, on purpose empty. The models that read this file (marder_2, su76m, brummbar, hetzer, jpz4l48, m3grant, sig33b,
+;   stug3, stug3f, stug3f8, stug4g, zgkw303f, stuh42_x, stuh42_xx) still name it, so keep the file.
+; 2026-12-22 owner: "Make sure all repair spots are easily reachable": the bones of the inside parts now come from the macro new_components
+;   (tank_unarmed.ext) in every game mode, not only in multiplayer. Read a second time here, the engine frees the first shape of each box
+;   while the volume still points at it (eGameEntityVolumeGeneric.cpp:74-80), and a def loses its own size and place of the box.
+;   zgkw303f reads car.ext and gets no such boxes from the macro; it now has none in co-op and missions either, as in multiplayer.
+;   Was: the block below, live outside multiplayer.
+;(mod not "mp"
+;	{bone "additional_components"
+;		{orientation
+;			1	0	0
+;			0	-1	0
+;			0	0	1
+;		}
+;		{bone "internal_components"
+;			;{parameters "ID=internal_components;"}
+;			{Matrix34
+;				1	0	0
+;				0	-1	0
+;				0	0	1
+;				0	0	0
+;			}
+;		}
+;		{bone "turret_drive"
+;			;{parameters "ID=turret;"}
+;			{Matrix34
+;				1	0	0
+;				0	-1	0
+;				0	0	1
+;				0	0	0
+;			}
+;		}
+;		{bone "vertical_drive"
+;			;{parameters "ID=gun;"}
+;			{Matrix34
+;				1	0	0
+;				0	-1	0
+;				0	0	1
+;				0	0	0
+;			}
+;		}
+;		{bone "gun_breech"
+;			;{parameters "ID=gun;"}
+;			{Matrix34
+;				1	0	0
+;				0	-1	0
+;				0	0	1
+;				0	0	0
+;			}
+;		}
+;		{bone "transmission"
+;			;{parameters "ID=transmission;"}
+;			{Matrix34
+;				1	0	0
+;				0	-1	0
+;				0	0	1
+;				0	0	0
+;			}
+;		}
+;	}
+;)

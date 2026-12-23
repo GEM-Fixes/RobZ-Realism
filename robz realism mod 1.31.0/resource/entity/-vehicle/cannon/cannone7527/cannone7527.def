@@ -127,4 +127,6 @@
 	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
 	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0198, volume body is the pole trail (x -2.94 to 0.42 m): part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
 	{volume "body" {component "trail"}}
+	("robz_repair_spot" part(body) x(-25.2) y(-0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot of part body, was none
+	("robz_repair_spot_on" part(gun) n(1) bone(turret) x(2.299) y(-0.09) z(-9.99) l(8) w(14) h(2))	; 2026-12-22 repair spot of part gun: the volume gun has under 3 free places
 }

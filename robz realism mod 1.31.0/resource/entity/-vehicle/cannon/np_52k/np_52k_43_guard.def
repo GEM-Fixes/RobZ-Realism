@@ -124,4 +124,6 @@
 	{volume "gun_rot" {component "gun"} {tags "gun"}}
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body1 joins part body and gets the tag body; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag body
 	{volume "body1" {component "body"} {tags "body"}}
+	("robz_repair_spot_on" part(stand_back) n(1) bone(body) x(-42.864) y(-0.017) z(-8.052) l(8) w(28) h(2))	; 2026-12-22 repair spot of part stand_back: the volume stand_back has under 3 free places
+	("robz_repair_spot_on" part(stand_front) n(1) bone(body) x(43.165) y(-0.445) z(-8.077) l(2) w(40) h(2))	; 2026-12-22 repair spot of part stand_front: the volume stand_front has under 3 free places
 }

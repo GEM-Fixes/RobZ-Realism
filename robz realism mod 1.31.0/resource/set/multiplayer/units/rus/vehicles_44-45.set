@@ -146,10 +146,10 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {add "truck"} {add_price 16} {members 105} {note "member count 0: tankman2"}}
 ("unit_vehicle_members_sided" side(rus) name(veteran_sniper_hero) vehicle1(gaz67) member1(rus_vetsniper:2) member2(tankman2:0) charge(240) tags(all hero 44 45 sniper_h_g) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 
-;{price {rule hero_squad} {paid "sp"} {cost 1} {members 44.25} {note "no breed file, not in the sum: rus/rus_at_rifle_ptrs"}}
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 164.25}}
 ("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle_vet3:2) member2(rus_at_rifleassist:3) member3(rus_at_rifle_ptrs:1) charge(120) tags(all hero 44 45) group(h9_sp1) button(hero) level(1) cost(1.0) fore(-1.5)) ; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) (no breed file) ; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": PTRD men use their own breed rus_at_rifle_vet3 (rus_at_rifle at vet start 3), PTRS man breed set to vet start 3; assistants unchanged. Was: member1(rus_at_rifle:2) ; 2026-12-22 was group(h9) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
-;{price {rule hero_squad} {paid "sp"} {cost 3} {members 395.37}}
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 398.37}}
 ("unit_infantry_sided_members6" side(rus) name(rifle_platoon_hero) member1(rus_squadleader_smg:3) member2(rus_rifle_sa:6) member3(rus_rifle:6) member4(rus_smg:9) member5(rus_mgun_asst:3) member6(rus_mgun:3) charge(120) tags(all hero 44 45) group(h2) button(hero) level(1) cost(3.0) fore(-0.5))
 
 ("unit_vehicle_pair_sided_vehicles2_members2" side(rus) name(stalins_gamble_hero) vehicle1(t60) vehicle2(t70) member1(tankman:1) member2(tankman2:1) charge(360) tags(all hero 44 45) group(h1416) button(hero) level(1) cost(4.0) fore(0.0)) ;360 sec

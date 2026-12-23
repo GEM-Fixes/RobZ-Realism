@@ -26,9 +26,9 @@
 
 ;------------------------------airborne squads ||| vet 5-----------------------------------------------------------
 
-;{price {rule squad} {members 268.8} {cost 269}}
+;{price {rule squad} {members 268.35} {cost 268}}
 ("squad_6" side(usa) name(elites) member1(elite_sgt:1) member2(elite:3) member3(elitec:1) member4(eliteb:5) member5(elite3:1) member6(elite3b:1) charge(0) tags(all inf_only 42 43 44 45) group(squad_5) button(squad1) level(1) cost(269) fore(1.0)) ; 2026-12-04 was cost(242) ; 2026-12-05 was cost(281) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(282) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(281) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.") ; 2026-12-05 was cost(271) (boltprice, owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads") ; 2026-12-22 was charge(300) (cooldown, owner: "All mp infantry on foot should have no cooldown")
-;{price {rule squad} {add "para"} {add_price 53.76} {members 268.8} {cost 323}}
+;{price {rule squad} {add "para"} {add_price 53.67} {members 268.35} {cost 322}}
 ("squad_6_vehicle" side(usa) name(elites_drop) vehicle1(airborne_spawner) member1(elite_sgt:1) member2(elite:3) member3(elitec:1) member4(eliteb:5) member5(elite3:1) member6(elite3b:1) charge(900) tags(all inf_only 42 43 44 45 only-one) group(squad_drop) button(squad1) level(1) cost(323) fore(1.0)) ; 2026-12-04 was cost(342) ; 2026-12-05 was cost(331) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(339) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(338) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.") ; 2026-12-05 was cost(326) (boltprice, owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads") ; 2026-12-22 was group(squad_5) (cooldown, owner: "Own timer for paradrops")
 
 ;------------------------------paramarines |||| vet 6-----------------------------------------------------------
@@ -47,7 +47,7 @@
 
 ;------------------------------devil's brigade |||| vet 6-------------------------------------------------------
 
-;{price {rule squad} {members 255.38} {cost 255}}
+;{price {rule squad} {members 254.93} {cost 255}}
 ("squad_6" side(usa) name(devils_brigade) member1(devil_brigade_sl:1) member2(devil_brigade_demo:3) member3(devil_brigade_radio:1) member4(devil_brigade_grenadier:2) member5(devil_brigade_mg:1) member6(devil_brigade_rifle:4) charge(0) tags(all inf_only 42 43 44) group(squad_5) button(squad1) level(10) cost(255) fore(1.0)) ; 2026-12-04 was cost(225); 2026-12-04 radio at the 60 mm price (owner: "the radioman for devils uses the 60mm price for the radio"): 11 men 235.38 + radio 20 (not 200) = 255.38, squad, no scale -> 255; calculator said 435 ; 2026-12-05 was cost(255) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(256) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(255) (boltprice, owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads") ; 2026-12-05 was cost(239) (rifleclass, owner: "okay implement the rifle pricings. grenadier is a grenader launcher"; "johnson light machine gun is an auto rifle") ; 2026-12-22 was charge(360) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 
 ;------------------------------stormtrooper halftrack |||| vet 3/4----------------------------------------------
@@ -94,10 +94,10 @@
 ;{price {rule squad} {members 24.3} {cost 24}}
 ("squad_1" side(usa) name(shotguns) member1(shotgun:2) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(24) fore(1.0)) ; 2026-12-04 was cost(60) ; 2026-12-22 was charge(15) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 
-;{price {rule squad} {members 33.15} {cost 33}}
+;{price {rule squad} {members 33.15} {single_buy "at_team_usa"} {mult 1.45} {cost 48}}
 ("squad_2" side(usa) name(bazookers) member1(bazooker:1) member2(bazooker2:1) charge(0) tags(all inf_only 42 43 44 45) group(soldier_5) button(squad2) level(1) cost(48) fore(1.0)) ; 2026-12-04 was cost(100)
 
-;{price {rule squad} {members 58.15} {cost 58}}
+;{price {rule squad} {members 58.15} {single_buy "at_team_usa"} {mult 1.45} {cost 84}}
 ("squad_2" side(usa) name(stormtrooper5) member1(sturmovik5:1) member2(sturmovik5b:1) charge(0) tags(all inf_only 42 43 44 45) group(soldier_5) button(squad2) level(1) cost(84) fore(1.0)) ; 2026-12-04 was cost(150)
 
 ;------------------------------MG infantry || vet 2-------------------------------------------------------------
@@ -112,9 +112,9 @@
 ;{price {rule squad} {members 37.3} {cost 37}}
 ("squad_2" side(usa) name(elite6) member1(elite6:1) member2(elite5:1) charge(1) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(37) fore(-19.0)) ; 2026-12-04 was cost(44) ; 2026-12-22 was charge(200) fore(0.9) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 
-;{price {rule squad} {members 44.53} {cost 45}}
+;{price {rule squad} {members 44.48} {cost 44}}
 ("squad_2" side(usa) name(elite3) member1(elite3:1) member2(elite:1) charge(1) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(45) fore(-22.0)) ; 2026-12-04 was cost(51) ; 2026-12-22 was charge(230) fore(0.9) (cooldown, owner: "All mp infantry on foot should have no cooldown")
-;{price {rule squad} {members 66.53} {cost 67}}
+;{price {rule squad} {members 66.48} {cost 66}}
 ("squad_2" side(usa) name(elite3b) member1(elite3b:1) member2(elite:1) charge(1) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(67) fore(-22.0)) ; 2026-12-04 was cost(71) ; 2026-12-22 was charge(230) fore(0.9) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 
 ;------------------------------paramarine |||||| vet 6---------------------------------------------

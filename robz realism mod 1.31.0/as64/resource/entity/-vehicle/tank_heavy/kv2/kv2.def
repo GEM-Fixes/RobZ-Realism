@@ -1,0 +1,250 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_heavy/kv2/kv2.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l4w3.ebm") sx(0.3437) sy(0.6421))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.75 x 3.27 m [I] from the model, box 8.09 x 4.33 m, class l4w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.heavy"}
+	{props "heavy" "turret_rotator" "vision_vehicle_maximum" "muzzle_maximum"}
+	{tag "diesel_exhaust"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: kv2.def) ---
+	{volume "body1"	;нижн€€ часть корпуса
+		{tags "body"}
+		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, lower hull; [G] kv2_40.ext:19-26, :34-41
+		; old commented line kept:{front 75} ;нлд
+		{thickness 75
+			; cast: nominal 100 mm x 0.9003 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.76 hull_armor1 kv2_40.ext:34, applique 25 + lower nose 75; owner 2026-11-29 "As recommended") = 90
+			{front	90}	; lower nose 75 + 25 applique, was 75
+			{rear	70}	; lower rear plates 70 [G] engine1 :42, was 70
+			{top	0.1}	; inner face under body2 / body3, was 30 | old note:внутренн€€ стенка
+			{bottom	20}	; belly 20 [G] body1 :19, was 30
+			{left	75}	; hull sides 75 (both sides), was 75
+			; cast: nominal 65 mm x 0.8443 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.76 hull_armor1 kv2_40.ext:34 top, applique 25 + glacis 40; owner 2026-11-29 "As recommended") = 54.9
+			{right	54.9}	; upper glacis 40 + 25 applique (the faces ahead of the driver plate), was 75 | old note:гласис
+		}
+	}
+	{volume "body2"	;верхн€€ часть корпуса
+		{tags "body"}
+		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, fighting compartment; [G] kv2_40.ext:27-33
+		; old commented line kept:{front 75} ;мехвод
+		{thickness 75
+			{front	75}	; driver plate 75 [G] body2 :27, was 75
+			{rear	0.1}	; inner wall against body3, was 70 | old note:внутренн€€ стенка мто
+			{top	30}	; hull roof 30 [G] body2 top, was 30
+			{bottom	0.1}	; inner face over body1, was 30 | old note:внутренн€€ стенка
+			{left	75}	; upper hull side 75, was 75
+			{right	75}	; upper hull side 75, was 75
+		}
+	}
+	{volume "body3"	;моторное верх
+		{tags "body"}
+		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body3, engine compartment top; [G] kv2_40.ext:50-57
+		{thickness 75
+			{front	0.1}	; inner faces (floor over body1, wall against body2), was 75 | old note:внутренн€€ стенка
+			{rear	70}	; upper rear plate 70 [G] engine2 :50, was 70
+			{top	30}	; engine deck 30 [G] engine2 top, was 30
+			{bottom	70}	; underside of the rear overhang, part of the rear plates 70, was 30
+			{left	75}	; hull side 75, was 75
+			{right	75}	; hull side 75, was 75
+		}
+	}
+	{volume "turret"	;верхн€€ часть башни
+		{tags "turret"}
+		{component "turret"}
+		{able {holed}}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret, upper box turret (welded); [G] kv2_40.ext:58-73 (turret1 75 top 30 bottom 40, ring and fixed sides 75)
+		; old commented line kept:{front 75}
+		; old commented line kept:{rear 75}
+		{thickness 75
+			{front	75}	; turret front 75, was 75
+			{rear	75}	; turret rear 75, was 75
+			{top	30}	; turret roof 30, was 35
+			{bottom	40}	; turret overhang underside 40, was 35
+			{left	75}	; turret side 75, was 75
+			{right	75}	; turret side 75, was 75
+		}
+	}
+	{volume "turret1"	;нижн€€ часть башни
+		{tags "turret"}
+		{component "turret"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret1, lower box turret; [G] kv2_40.ext:58-73
+		; old commented line kept:{front 75}
+		; old commented line kept:{rear 75}
+		{thickness 75
+			{front	75}	; turret front 75, was 75
+			{rear	75}	; turret rear 75, was 75
+			{top	0.1}	; inner face under the turret volume, was 35 | old note:внутренн€€ стенка
+			{bottom	40}	; turret floor 40 [G] turret1 bottom, was 35
+			{left	75}	; turret side 75, was 75
+			{right	75}	; turret side 75, was 75
+		}
+	}
+	("vol_turret_hole_only" name(hole_man))
+	{volume "mantlet"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet, own slots now shown (mantlet macro 0); [G] kv2_40.ext:74-83 (turret5 / barrel1 75, front 90, not cast); layered: in front of turret 75
+		; old commented line kept:{front 110}
+		{thickness 75
+			{front	90}	; mantlet face 90, was 110
+			{rear	0.1}	; inner face inside the turret, was 110 | old note:орудие дает небольшую броню
+			{top	75}	; mantlet 75, was 110
+			{bottom	75}	; mantlet 75, was 110
+			{left	75}	; mantlet 75, was 110
+			{right	75}	; mantlet 75, was 110
+		}
+	}
+	{volume "engine"
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 30, top 30, left 75, right 75, rear 30, bottom 30 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
+	}
+	; --- end Godny hitbox armor ---
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of body1-3, turret, turret1 show (area 0 = own slot,
+	;   eGameEntityArmor.cpp:135-137); was turret(75 75 75 35) body(75 75 70 30) body2(40 75 70 30) body3(75 75 70 30)
+	; 2026-12-11 owner: "1 move": breech box 0.9 x 0.6 x 0.6 m by the calibre norm of BREECH.md (152 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 18 12 12})
+	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.42 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, rear 0.9 m of the modelled gun mass (tube rear 1.47 m behind the trunnion), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -20.43 0.46 -0.36}}
+	; 2026-12-11 owner: "6 add them": rear turret MG barrel, new volume mgun (box in kv2.mdl), 6 = MG barrel figure (BALANCE barrel rule, as the wave 1 MG barrels) [I]. Was: none
+	{volume "mgun" {thickness 6}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 49}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 49 = 152mm_m10t mean wall 69.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] kv2_40.ext:9; was 30
+	;   (class macro armor_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 20}}}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box lies inside the hull (enclosed by the hull plates on every side, interior on the armour sheet), so the shell meets the hull plate first; the engine reads a realistic engine figure, not the hull figure again, 10 on tanks per ANSWERS.md A8 [I]. Was: ("armor_engine"  t(30 75 30 30))
+	("armor_engine"  t(10 10 10 10))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet area 0 so its own slots show (face 90, rest 75, inner rear 0.1); was t(110)
+	("armor_mantlet" t(0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 75), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag set by
+	;   armor_mantlet; was: counted as turret
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm plate_mantlet in the gun port behind the mantlet (kv2/kv2__plate_mantlet.vol, bone turret, the bone of the mantlet (the mantlet is fixed), 37.2 % of the mantlet face, turret kept at its value round it): only the opening reads 0.1, the mantlet in front of it is the armour there; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast on its own); pit walls read the turret front figure, the back wall behind the plate its top slot (reached only through the mantlet); reviewer ray check (10313 directions, about 2 deg apart, 160 points on the plate, gun elevation 0, -10, 15, -3.75, 2.5, 8.75): 0 of 9900480 rays reach the plate first, 0 open pit rays of 0. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	("rus_2-5x_sight")
+
+	{extender "enumerator"}
+
+	("crew_4_human")
+	{placer
+		{place "commander" {visor "back"}}
+	}
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_Kv-85"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_Kv-85"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} {end "seat_armor"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+	("seat_human" place(seat5) bone(seat05) door(emit7)  animation(armor))
+	("seat_human" place(seat6) bone(seat06) door(emit8)  animation(armor1))
+	("seat_human" place(seat7) bone(seat07) door(emit9)  animation(armor))
+	("seat_human" place(seat8) bone(seat08) door(emit10)  animation(armor1))
+	("seat_human" place(seat9) bone(seat09) door(emit11)  animation(armor))
+
+	{sensor
+		{visor "back"
+			{vision "tank_back"}
+			{bone "foresight4"}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet152 rus ap" 8}
+			{item "ammo bullet152 rus fg" 28}
+			{item  "ammo dt29_mag" 1740}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 360 AP below, was 2100
+			{item  "ammo dt29_mag ap" 360}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "152mm_m10t" filling "ammo bullet152 rus fg" 1}
+			("abm_direct_how")
+		}
+		{place "mgun3"
+			{type "mgun_hull"}
+			{weapon "dt" filled}
+			{foresight "foresight6"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+			{basic}
+		}
+		{place "mgun1"
+			{type "mgun_rear"}
+			{weapon "dt" filled}
+			{foresight "foresight4"}
+			{gunner "commander"}
+			{charger "commander"}
+			("abm_mgun")
+		}
+
+	}
+	{mass 52000}
+	{Chassis
+		("tank_trace" fx("tracks_big") step(0.47) len(0.3))
+		{Locomotion ("locomotion")
+			{MaxSpeed 16.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 16.67 km/h = 2/3 x real 25 km/h [H]; was {MaxSpeed	25}
+			{maxSpeedAtMaxTurn 3}
+			{StartTime 7.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 11.5 hp/t (600 hp [H], 52 t [H]): pull in top gear = 0.75 x P / (m x 0.85 x V real 25 km/h, middle of the top gear) = 1.1 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	60}
+			{TurnTime	28}
+			{TurnStart  2}
+			{BrakeTime  3}
+			{StopTime   4}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 9.4 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   4}
+			{TurnRadius 10}
+			{TurnStop   1}
+			{Gears 0.151 0.271 0.451 0.691 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of KV 5F 1R tractor-type (kv_5sp), 5 forward [E]: real 5.3 9.5 15.8 24.2 35 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.18 0.25 1.0}
+			{RearGears 0.18}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), kv_5sp, 1 gear [E]: real 3 km/h (old share x real top 25 km/h) = game 3 km/h, share = real / MaxSpeed 16.67; was {RearGears 0.12} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of kv_5sp, 1 gear [E]: real 4.2 km/h as share of the top forward speed; was {RearGears  0.1 0.2}
+			{MaxSlope 36}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 36 deg [H] (72.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 600} {RollingResistance 0.05} {DriveGears 0.212 0.38 0.632 0.968 1.4} {DriveBrakeTime 1.35}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 600 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 600 hp x 2/3 = 400, the speed scale); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 9.4 s as rolling drag ((MaxSpeed 16.67 / 3.6) / 9.4 / g); Gears = the whole kv_5sp box, 5 gears, real km/h / real top 25 (governed: last gear 35 km/h above the top) (Classic keeps {Gears 0.151 0.271 0.451 0.691 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.35 s = MaxSpeed 16.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 3 (outside this list; Classic keeps it); {DriveMass 52000} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 52000}
+		}
+		{FuelBag
+			{volume 600 }
+			{rate	35 }
+			{remain 600 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 16.67} {Fast 16.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 25 km/h); was {speed {Normal 25} {Fast 25}} (set 2026-12-04 from {speed {Normal 25} {Slow 25}})
+	}
+
+	{Extension "kv2.mdl"}
+
+	{bone "turret"
+		{speed 0.0019}
+	}
+	{bone "gun_rot"
+		{speed 0.0005}
+	}
+	{tag "sgf_90 sgr_70 sgs_80 sgtf_80 sgts_80 sgtr_80"}	; SAFETYGEN: hidden wear pool rungs, front 90 mm, rear 70 mm, side 80 mm, turret front 80 mm, side 80 mm, rear 80 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, V-2K V-12 diesel [H] (Zaloga, KV-1 and 2 Heavy Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
+	{tag "robz_nxt_100 robz_nxr_3 robz_ckv robz_pm_kv2 robz_prk_680 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet152_rus_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 198.44 kg (count 562.08, other 19), explodes over 29.77 kg = count 103.31 (bucket 100), 2.83 counts per kg (bucket 3); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 708.12 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+}

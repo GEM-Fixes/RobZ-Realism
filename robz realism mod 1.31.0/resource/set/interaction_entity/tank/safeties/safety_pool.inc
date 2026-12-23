@@ -16,17 +16,21 @@
 ;   face rung like the hull); mantlet_gun also = mantlet (every mantlet* volume); gun_breech = gun; cupolas = turret (their component); inner volumes, skirts,
 ;   spaced plates and fittings = body. The pool fed is that of the FIRST volume the shell or blast layer meets.
 ;   Band (how hard the hit was against the plate):
-;     body, turret, engine, transmission: the rung of the vehicle face (front hit = front rung sgf_, every other face =
-;       rear rung sgr_; a blast is front or back by position, a named side fitting = rear rung). This is the face weight:
-;       side, rear and roof plates sit on the lower rung, so they climb faster.
+;     body, turret, engine, transmission, mantlet: the plate of that part on the side that was hit, from the unit tags
+;       (hull sgf_ sgs_ sgr_, turret sgtf_ sgts_ sgtr_, mantlet = turret front). A blast is front or back by position, a
+;       named side fitting = side plate, roof and floor = rear plate.
+;       Was (until 2026-12-22): hull and turret shared the front and rear plate of the hull; the side counted as rear.
 ;     track, wheel, gun, turret_drive: the plate rung of that part by vehicle class (robz_wp_rung_part, sgx_<mm>).
 ;   Direct HE hit (bullet_hit, stuff fg): band by the shell class (sg_hit_front / _rear / _part); blast: band by the
 ;   energy at the volume (sg_blast_front / _rear / _part), only above E 3.6 or as the contact burst of a direct hit.
 ;   Class floor: size_minimum (20 to 50 mm HE) cannot lift the body or turret pool past step 6 unless the
-;   face rung is under 15 mm (sgf_ / sgr_ 5 8 10 13). shell_maximum, size_maximum and shell_super lift every cap to 10.
-;   2026-12-10 build E (owner: "side hits should still do wear"): size_small (75 to 88 mm HE) that reaches the plate
-;   (band d, h, l2): cap 10, light tank and armoured car the full table, medium and heavier the reduced table sg_capr;
-;   band l1 and thinner: cap 6 as size_minimum. Was: size_small capped at 6 like size_minimum.
+;   plate hit is under 15 mm (5 8 10 13). shell_maximum, size_maximum and shell_super lift every cap to 10.
+;   Gun shells of 75 to 128 mm, direct hit (2026-12-22 owner: "Armor should degrade more no? And not be invincible from
+;   mid sized hits no?"): no stop on any plate. Wear = k x (plate the shell breaks / plate hit) ^ 1.3 steps, x 1.75 when it can break the plate,
+;   from the tags sg_w_* of sg_hit_part (safety_rungs.inc). Plate the shell breaks: 29 mm (75 to 94 mm shell, k 3),
+;   38 mm (95 to 105 mm, k 5), 49 mm (114 to 128 mm, k 7). A hit on the engine or transmission wears that part and the body.
+;   Mortar bombs, rockets and blasts keep the band table.
+;   Was: step 8 at most on thick plate; 75 to 88 mm by vehicle class (light tank full table, others half).
 ;   Mixed sizes add up: every hit adds to the same pool; a cap stops only that hit, wear already there stays.
 ;   Full pool (step 10), robz_wp_full_<part>:
 ;     body           knocked out (robz_pool_ko)
@@ -50,7 +54,8 @@
 ;     sg_sv (side fitting), sg_h_front / sg_h_rear / sg_h_side / sg_hf (face), sg_b_* (band, from safety_rungs.inc),
 ;     sgx_<mm> (part plate rung), sg_c_small / sg_c_mid / sg_c_big (shell class, 0.1 s), sg_cap6 / sg_cap10 / sg_capr (cap mode), sg_wdir
 ;     (direct hit), sg_lr (last step rolled this hit), sg_wtear (a wheel pool came full), sg_dh / sg_dh_<part> (own-burst
-;     marks, 0.1 s), sg_own, sg_go, sg_lw / sg_ls (layer wore a pool / met a side fitting: floor rule), sg_bh, sg_hd,
+;     marks, 0.1 s), sg_c_gun (gun shell of 75 to 128 mm, 0.1 s), sg_lev (wear by plate), sg_w_* (that wear), sg_hs (side
+;     plate), sg_also_b / sg_also_t (body / turret worn too), sg_own, sg_go, sg_lw / sg_ls (layer wore a pool / met a side fitting: floor rule), sg_bh, sg_hd,
 ;     sg_gb, sg_gbt, sg_gbk, sg_gbr, sg_gc (floor rule), sg_okf / sg_okr / sg_fb (rung lookup), sg_wpu (plate alert given).
 ;
 ; Entry defines for other scripts (workers E 149+ direct, G fragments, H near misses; notes build CD section 1):
@@ -63,7 +68,8 @@
 ;
 ; Alerts (ROBZ-ALERT on the console): robz_wp_part_unknown, robz_wp_plate_unknown, robz_wp_old_tags, robz_wp_full_no_part,
 ;   robz_pool_volume_unknown, robz_pool_half_unknown, robz_pool_rung_tag_missing, robz_floor_no_side,
-;   robz_floor_break_missing, robz_pool_ko_twice. Each is described where it is raised.
+;   robz_floor_break_missing, robz_pool_ko_twice, robz_pool_side_tag_missing, robz_pool_turret_tag_missing,
+;   robz_wp_level_missing. Each is described where it is raised.
 
 ; ======================================================================================================================
 ; TUNING: every number of the part pools is in this block [I, picks of build CD, owner to check]
@@ -116,12 +122,30 @@
 ; ======================================================================================================================
 ; MANTLET AND GUN ELEVATION (2026-12-10, owner: "mantlet should be its own component", "mantlet penetration and wear should be able to break gun elevation and the gun itself")
 ; ======================================================================================================================
+; robz_elev_update: one answer to "may the gun elevate": the vertical drive works and no jam runs.
+;   2026-12-22 owner: "some damaged components sometimes dont trigger the function problems". New. A unit without the part
+;   vertical_drive counts as working (engine: work with no such part is true).
+(define "robz_elev_update"
+	{if work "vertical_drive"
+		{if tagged "robz_elev_jam"
+			{ik_enable "gun_rot" 0}
+			else
+			{ik_enable "gun_rot" 1}
+		}
+		else
+		{ik_enable "gun_rot" 0}
+	}
+)
 ; robz_wp_elev_jam_go: the jam itself, freed by the crew after ELEV_FREE (90 s) or by a gun repair (tank.inc).
 (define "robz_wp_elev_jam_go"
 	{tags add "robz_elev_jam"}
 	{ik_enable "gun_rot" 0}
 	{damage_report "gun" "<c(FFFF00)>Gun elevation jammed<c(FFFFFF)>"}
-	{delay 90 {if tagged "robz_elev_jam" {tags remove "robz_elev_jam"}{if not destroyed "gun" 1 {ik_enable "gun_rot" 1}}}}	; ELEV_FREE [I]
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"
+	;   (fault B-8): the timer has a name and an older one is ended first, here and on a gun repair (tank.inc). Was: {delay 90 ...}
+	;   without a name: after a repair the old timer ran on and freed the next jam too early
+	{kill_delay "robz_elev_free"}
+	{delay 90 "robz_elev_free" {if tagged "robz_elev_jam" {tags remove "robz_elev_jam"}{if not destroyed "gun" 1 ("robz_elev_update")}}}	; ELEV_FREE [I]; 2026-12-22: was {ik_enable "gun_rot" 1}, also with a broken vertical drive
 )
 ; Elevation jam with no engine change: {ik_enable "gun_rot" 0} freezes the elevation bone (modweb interaction/act-flow:
 ;   "ik_enable bone 0|1, 0 frozen"; tank.inc jams the turret and the vertical drive the same way). Mantlet wear stays
@@ -1060,8 +1084,116 @@
 ; ======================================================================================================================
 ; robz_wp_steps_<part>: the step table of each part, run by {call} so the table expands once per part (size of the
 ;   script). Reads the band tag sg_b_* and the mode tags sg_cap6 / sg_cap10 / sg_wdir.
+; ---- 2026-12-22 owner: "Armor should degrade more no? And not be invincible from mid sized hits no?", "Do the he system fixes." ----
+; robz_wp_plate: the plate tag %t_<mm> of this unit (safetygen) as the scratch rung sgx_<mm>; sg_px = found.
+(define "robz_wp_plate"
+		{if tagged "%t_5" {tags add "sgx_5 sg_px"}
+		else tagged "%t_8" {tags add "sgx_8 sg_px"}
+		else tagged "%t_10" {tags add "sgx_10 sg_px"}
+		else tagged "%t_13" {tags add "sgx_13 sg_px"}
+		else tagged "%t_16" {tags add "sgx_16 sg_px"}
+		else tagged "%t_20" {tags add "sgx_20 sg_px"}
+		else tagged "%t_25" {tags add "sgx_25 sg_px"}
+		else tagged "%t_30" {tags add "sgx_30 sg_px"}
+		else tagged "%t_35" {tags add "sgx_35 sg_px"}
+		else tagged "%t_40" {tags add "sgx_40 sg_px"}
+		else tagged "%t_45" {tags add "sgx_45 sg_px"}
+		else tagged "%t_50" {tags add "sgx_50 sg_px"}
+		else tagged "%t_60" {tags add "sgx_60 sg_px"}
+		else tagged "%t_70" {tags add "sgx_70 sg_px"}
+		else tagged "%t_80" {tags add "sgx_80 sg_px"}
+		else tagged "%t_90" {tags add "sgx_90 sg_px"}
+		else tagged "%t_100" {tags add "sgx_100 sg_px"}
+		else tagged "%t_120" {tags add "sgx_120 sg_px"}
+		else tagged "%t_150" {tags add "sgx_150 sg_px"}
+		else tagged "%t_180" {tags add "sgx_180 sg_px"}
+		else tagged "%t_220" {tags add "sgx_220 sg_px"}
+		else tagged "%t_260" {tags add "sgx_260 sg_px"}
+	}
+)
+; robz_wp_plate_pick: the plate of the hull part or mantlet of this event, from sg_p_* and the face tag sg_h_*:
+;   mantlet = turret front; turret = its own front, side or rear; everything else = the hull front, side or rear.
+;   sg_hs = a real side (left, right or a side fitting); roof and floor read the rear plate as before. Run by {call}, once per event.
+;   Was: front hits the front tag, every other face the rear tag, hull and turret alike.
+; ALERT robz_pool_turret_tag_missing (2026-12-22): a turret was hit and the unit has no turret plate tag (safetygen not run on it):
+;   its hull plate is used. Once per unit (sg_okt).
+; ALERT robz_pool_side_tag_missing (2026-12-22): a unit has a rear tag of its own but no side tag: its rear plate is used. Once per
+;   unit (sg_oks). A unit on the class plate (sg_fb) is not told again.
+{on "robz_wp_plate_pick"
+	{if tagged "sg_p_mantlet" ("robz_wp_plate" t(sgtf))
+		else tagged "sg_p_turret"
+		{if tagged "sg_h_front" ("robz_wp_plate" t(sgtf))
+			else tagged "sg_hs" ("robz_wp_plate" t(sgts))
+			else ("robz_wp_plate" t(sgtr))
+		}
+		{if not tagged "sg_px" {if not tagged "sg_okt" {if not tagged "sg_fb"
+			{tags add "sg_okt"}
+			{con "ROBZ-ALERT robz_pool_turret_tag_missing: a unit has no turret plate tag, its hull plate is used, in safety_pool.inc robz_wp_plate_pick"}
+		}}}
+	}
+	{if not tagged "sg_px"
+		{if tagged "sg_h_front" ("robz_wp_plate" t(sgf))
+			else tagged "sg_hs" ("robz_wp_plate" t(sgs))
+			else ("robz_wp_plate" t(sgr))
+		}
+	}
+	{if not tagged "sg_px"
+		{if tagged "sg_hs" {if not tagged "sg_oks" {if not tagged "sg_fb"
+			{tags add "sg_oks"}
+			{con "ROBZ-ALERT robz_pool_side_tag_missing: a unit has no side plate tag, its rear plate is used, in safety_pool.inc robz_wp_plate_pick"}
+		}}}
+		("robz_wp_plate" t(sgr))
+	}
+	{tags remove "sg_px"}
+}
+; robz_wp_plate_off: all scratch tags of the plate and of the wear of one event off.
+(define "robz_wp_plate_off"
+	{tags remove "sgx_5 sgx_8 sgx_10 sgx_13 sgx_16 sgx_20 sgx_25 sgx_30 sgx_35 sgx_40 sgx_45 sgx_50 sgx_60 sgx_70 sgx_80 sgx_90 sgx_100 sgx_120 sgx_150 sgx_180 sgx_220 sgx_260 sg_px sg_hs sg_lev sg_also_b sg_also_t sg_w_on sg_w_sure sg_w_s8 sg_w_s4 sg_w_s2 sg_w_s1 sg_w_q10 sg_w_q6 sg_w_q5 sg_w_q3 sg_w_q2 sg_w_q1"}
+)
+; robz_wp_levels: wear of a direct hit of a 75 to 128 mm gun shell on part p: whole steps sg_w_s<n> plus twentieths sg_w_q<n>,
+;   all added up, set by sg_hit_part of safety_rungs.inc from shell size and plate. sg_w_sure: far more than a full pool, the
+;   last step is then sure (hold wh_<part>). No stop below step 10: every hit counts, enough hits always finish the pool.
+;   Was: the band tables below, with sg_capr, sg_cap6 and the stops at step 8 and 9.
+(define "robz_wp_levels"
+	{if tagged "sg_w_sure" {tags add "wh_%p"}}
+	{if tagged "sg_w_s8" ("robz_wp_add" p(%p) steps(8) cap(10))}
+	{if tagged "sg_w_s4" ("robz_wp_add" p(%p) steps(4) cap(10))}
+	{if tagged "sg_w_s2" ("robz_wp_add" p(%p) steps(2) cap(10))}
+	{if tagged "sg_w_s1" ("robz_wp_add" p(%p) steps(1) cap(10))}
+	{if tagged "sg_w_q10" ("robz_wp_addq" p(%p) q(10) cap(10))}
+	{if tagged "sg_w_q6" ("robz_wp_addq" p(%p) q(6) cap(10))}
+	{if tagged "sg_w_q5" ("robz_wp_addq" p(%p) q(5) cap(10))}
+	{if tagged "sg_w_q3" ("robz_wp_addq" p(%p) q(3) cap(10))}
+	{if tagged "sg_w_q2" ("robz_wp_addq" p(%p) q(2) cap(10))}
+	{if tagged "sg_w_q1" ("robz_wp_addq" p(%p) q(1) cap(10))}
+)
+; robz_wp_big_plate: plate mark of a direct hit of 149 mm and up for safety_bighe.inc: bh_thin = up to 37 mm, bh_mid = 38 to 65 mm,
+;   bh_thick = 66 to 164 mm. So a 150 mm shell is never weaker than a 122 mm one on the same plate. Was: none
+(define "robz_wp_big_plate"
+	{if tagged "sgx_5" {tags add "bh_thin"}
+		else tagged "sgx_8" {tags add "bh_thin"}
+		else tagged "sgx_10" {tags add "bh_thin"}
+		else tagged "sgx_13" {tags add "bh_thin"}
+		else tagged "sgx_16" {tags add "bh_thin"}
+		else tagged "sgx_20" {tags add "bh_thin"}
+		else tagged "sgx_25" {tags add "bh_thin"}
+		else tagged "sgx_30" {tags add "bh_thin"}
+		else tagged "sgx_35" {tags add "bh_thin"}
+		else tagged "sgx_40" {tags add "bh_mid"}
+		else tagged "sgx_45" {tags add "bh_mid"}
+		else tagged "sgx_50" {tags add "bh_mid"}
+		else tagged "sgx_60" {tags add "bh_mid"}
+		else tagged "sgx_70" {tags add "bh_thick"}
+		else tagged "sgx_80" {tags add "bh_thick"}
+		else tagged "sgx_90" {tags add "bh_thick"}
+		else tagged "sgx_100" {tags add "bh_thick"}
+		else tagged "sgx_120" {tags add "bh_thick"}
+		else tagged "sgx_150" {tags add "bh_thick"}
+	}
+)
 {on "robz_wp_steps_body"
-	{if tagged "sg_cap6"
+	{if tagged "sg_lev" ("robz_wp_levels" p(body))
+		else tagged "sg_cap6"
 		{if tagged "sg_b_d" ("robz_wp_add" p(body) steps(3) cap(6))
 			else tagged "sg_b_h" ("robz_wp_add" p(body) steps(2) cap(6))
 			else tagged "sg_b_l2" ("robz_wp_add" p(body) steps(1) cap(6))
@@ -1100,7 +1232,8 @@
 	}
 }
 {on "robz_wp_steps_turret"
-	{if tagged "sg_cap6"
+	{if tagged "sg_lev" ("robz_wp_levels" p(turret))	; 2026-12-22: 75 to 128 mm gun shell, see robz_wp_levels. Was: none
+		else tagged "sg_cap6"
 		{if tagged "sg_b_d" ("robz_wp_add" p(turret) steps(3) cap(6))
 			else tagged "sg_b_h" ("robz_wp_add" p(turret) steps(2) cap(6))
 			else tagged "sg_b_l2" ("robz_wp_add" p(turret) steps(1) cap(6))
@@ -1138,8 +1271,9 @@
 		}
 	}
 }
-{on "robz_wp_steps_mantlet"	; face rung, hull step numbers, cap 10 for every band
-	{if tagged "sg_b_d" ("robz_wp_add" p(mantlet) steps(3) cap(10))
+{on "robz_wp_steps_mantlet"	; turret front plate, hull step numbers, cap 10 for every band
+	{if tagged "sg_lev" ("robz_wp_levels" p(mantlet))	; 2026-12-22: 75 to 128 mm gun shell, see robz_wp_levels. Was: none
+		else tagged "sg_b_d" ("robz_wp_add" p(mantlet) steps(3) cap(10))
 		else tagged "sg_b_h" ("robz_wp_add" p(mantlet) steps(2) cap(10))
 		else tagged "sg_b_l2" ("robz_wp_add" p(mantlet) steps(1) cap(10))
 		else tagged "sg_b_l1" ("robz_wp_addq" p(mantlet) q(10) cap(10))
@@ -1149,7 +1283,8 @@
 	}
 }
 {on "robz_wp_steps_engine"
-	{if tagged "sg_cap6"
+	{if tagged "sg_lev" ("robz_wp_levels" p(engine))	; 2026-12-22: 75 to 128 mm gun shell, see robz_wp_levels. Was: none
+		else tagged "sg_cap6"
 		{if tagged "sg_b_d" ("robz_wp_add" p(engine) steps(3) cap(6))
 			else tagged "sg_b_h" ("robz_wp_add" p(engine) steps(2) cap(6))
 			else tagged "sg_b_l2" ("robz_wp_add" p(engine) steps(1) cap(6))
@@ -1188,7 +1323,8 @@
 	}
 }
 {on "robz_wp_steps_transmission"
-	{if tagged "sg_cap6"
+	{if tagged "sg_lev" ("robz_wp_levels" p(transmission))	; 2026-12-22: 75 to 128 mm gun shell, see robz_wp_levels. Was: none
+		else tagged "sg_cap6"
 		{if tagged "sg_b_d" ("robz_wp_add" p(transmission) steps(3) cap(6))
 			else tagged "sg_b_h" ("robz_wp_add" p(transmission) steps(2) cap(6))
 			else tagged "sg_b_l2" ("robz_wp_add" p(transmission) steps(1) cap(6))
@@ -1369,13 +1505,24 @@
 	{if rand 0.5 {kill_crew "commander"}}
 	{call "robz_pool_ko"}
 }
+; engine and gearbox, every shell size: a full pool makes a working part red (it can be repaired) and starts again at 0; the next full
+;   pool destroys the red part for good.
+; 2026-12-22 owner: "Destroying already damaged should be the case no?": this holds for HE of 20 to 57 mm too.
+;   Kept from the same day, owner: "yes" to "Small HE only damages a cars gearbox and engine, and both can be repaired": such a shell never
+;   takes a WORKING engine or gearbox to destroyed in one hit (robz_pool_newred). Was (a few hours): such a shell left a red part red for
+;   good and the pool stayed at step 9.
 {on "robz_wp_full_engine"
 	{if work "engine" 1
 		{components "engine" break}
 		{damage_report "engine" "<c(FFFF00)>Engine damaged<c(FFFFFF)>"}
 		{call "engine fullstop"}
 		("robz_wp_reset" p(engine))
-		else broken "engine" 1 ("robz_mod_engine")
+		else broken "engine" 1
+		; 2026-12-22 owner: "Destroying already damaged should be the case no?": small HE too destroys a red engine, but not in the hit that made it red
+		;   (sg_nw_engine, robz_pool_newred): then the pool waits at step 9. Was (same day, a few hours): small HE never destroyed it
+		{if tagged "sg_nw_engine" {tags remove "wp_engine_10"}{tags add "wp_engine_9"}
+			else ("robz_mod_engine")
+		}
 		else destroyed "engine" 1
 		else {con "ROBZ-ALERT robz_wp_full_no_part: the engine pool came full but the unit has no engine part, in safety_pool.inc robz_wp_full_engine"}
 	}
@@ -1384,7 +1531,12 @@
 	{if work "transmission" 1
 		{call "transmission_break"}	; flag transmission_destroyed not set: break (red), chassis stops
 		("robz_wp_reset" p(transmission))
-		else broken "transmission" 1 ("robz_mod_transmission")
+		else broken "transmission" 1
+		; 2026-12-22 owner: "Destroying already damaged should be the case no?": small HE too destroys a red transmission, but not in the hit that made it red
+		;   (sg_nw_transmission, robz_pool_newred): then the pool waits at step 9. Was (same day, a few hours): small HE never destroyed it
+		{if tagged "sg_nw_transmission" {tags remove "wp_transmission_10"}{tags add "wp_transmission_9"}
+			else ("robz_mod_transmission")
+		}
 		else destroyed "transmission" 1
 		else {con "ROBZ-ALERT robz_wp_full_no_part: the transmission pool came full but the unit has no transmission part, in safety_pool.inc robz_wp_full_transmission"}
 	}
@@ -1556,8 +1708,23 @@
 ;   component cannot tell the side: no pool, silent; crew and explosive volumes: no pool, silent.
 ; ALERT robz_pool_volume_unknown (2026-12-10): the first volume reached has no plate and is in no list here: no wear for
 ;   that hit. Costs nothing on the normal path (free final else).
+; robz_pool_nose_plate: 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (review of
+;   fault B-4): on a unit with the tag sg_rf the plates shield1 to shield4 are welded on the hull front and shield5 stands in front of the
+;   mantlet (only the M26E4 has them). Their labels read left, back or top, so its nose wore as the side or the rear. Tag sg_ff = such a
+;   hull front plate, read by robz_pool_direct below and by safety_bighe.inc. Was: body by the hit label.
+(define "robz_pool_nose_plate"
+	{if volume "shield5" {tags add "sg_p_mantlet sg_p_face sg_wp_any"}
+		else
+		{tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+		{if volume "shield1" {tags add "sg_ff"}
+			else volume "shield2" {tags add "sg_ff"}
+			else volume "shield3" {tags add "sg_ff"}
+			else volume "shield4" {tags add "sg_ff"}
+		}
+	}
+)
 (define "robz_pool_part"
-	{tags remove "sg_p_body sg_p_turret sg_p_mantlet sg_p_engine sg_p_transmission sg_p_trackleft sg_p_trackright sg_p_gun sg_p_gun2 sg_p_turret_drive sg_p_wheel sg_p_any sg_p_face sg_wp_any sg_sv"}
+	{tags remove "sg_p_body sg_p_turret sg_p_mantlet sg_p_engine sg_p_transmission sg_p_trackleft sg_p_trackright sg_p_gun sg_p_gun2 sg_p_turret_drive sg_p_wheel sg_p_any sg_p_face sg_wp_any sg_sv sg_ff"}
 	{if volume "mantlet_gun" {tags add "sg_p_mantlet sg_p_face sg_wp_any"}	; worker T 2026-12-10: every mantlet* volume feeds the mantlet pool, also those in the gun or turret part
 	else volume "mantlet" {tags add "sg_p_mantlet sg_p_face sg_wp_any"}	; own pool (owner: "mantlet should be its own component")
 	else volume "mantlet2" {tags add "sg_p_mantlet sg_p_face sg_wp_any"}
@@ -1639,7 +1806,7 @@
 	else volume "wingright1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any sg_sv"}
 	else volume "wingright2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any sg_sv"}
 	else volume "wingrleft" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any sg_sv"}
-	else volume_armored {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}	; any other plate (detail7, shield, box, cover ...): body, by the hit face
+	else volume_armored {if tagged "sg_rf" ("robz_pool_nose_plate") else {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}}	; any other plate (detail7, shield, box, cover ...): body, by the hit face
 		else {con "ROBZ-ALERT robz_pool_volume_unknown: the first volume reached has no plate and no pool rule, no wear, in safety_pool.inc robz_pool_part"}
 	}
 	("robz_wp_spill")
@@ -1650,23 +1817,21 @@
 ; robz_wp_class: class of a direct HE hit from the ammo tags (bullet_hit only: in a blast stuff tests the gun tags).
 ;   sg_c_big: shell_super, size_maximum, shell_maximum (149 mm class and up); sg_c_mid: size_small; sg_c_small: size_minimum.
 (define "robz_wp_class"
-	{tags remove "sg_c_small sg_c_mid sg_c_big"}
+	{tags remove "sg_c_small sg_c_mid sg_c_big sg_c_gun"}
 	{if stuff "shell_super" {tags add "sg_c_big"}
 		else stuff "size_maximum" {tags add "sg_c_big"}
 		else stuff "shell_maximum" {tags add "sg_c_big"}
-		else stuff "shell_verybig"
-		else stuff "shell_big"
-		else stuff "size_small" {tags add "sg_c_mid"}	; 2026-12-10 build E (owner: "side hits should still do wear"): own class. Was: sg_c_small
+		; 2026-12-22: sg_c_gun = a gun shell of 75 to 128 mm (itemin2hands; mortar bombs and rockets lack it): wear by plate. Was: none
+		else stuff "shell_verybig" {if stuff "itemin2hands" {tags add "sg_c_gun"}}
+		else stuff "shell_big" {if stuff "itemin2hands" {tags add "sg_c_gun"}}
+		else stuff "size_small" {tags add "sg_c_mid"}{if stuff "itemin2hands" {tags add "sg_c_gun"}}	; 2026-12-10 build E (owner: "side hits should still do wear"): own class. Was: sg_c_small
 		else stuff "size_minimum" {tags add "sg_c_small"}
 	}
 )
 ; robz_wp_cap_small: class floor. Small HE on body or turret: cap 6 unless the face rung is under 15 mm (5 8 10 13).
 (define "robz_wp_cap_small"
-	{if tagged "sg_h_front"
-		{if tagged "sgf_5" else tagged "sgf_8" else tagged "sgf_10" else tagged "sgf_13" else {tags add "sg_cap6"}}
-		else
-		{if tagged "sgr_5" else tagged "sgr_8" else tagged "sgr_10" else tagged "sgr_13" else {tags add "sg_cap6"}}
-	}
+	; 2026-12-22: the plate of the part that was hit. Was: sgf_ on a front hit, else sgr_
+	{if tagged "sgx_5" else tagged "sgx_8" else tagged "sgx_10" else tagged "sgx_13" else {tags add "sg_cap6"}}
 )
 ; 2026-12-10 build E, owner: "side hits should still do wear" (every HE hit on a side plate wears the part it meets,
 ;   small shells little; 20 mm HE must not take a tank out by wear alone). Was: size_small and size_minimum both
@@ -1694,7 +1859,39 @@
 ;   Costs nothing on the normal path (final else).
 (define "robz_wp_feed"
 	{tags remove "sg_cap6 sg_cap10 sg_capr sg_lr sg_wtear"}
-	{if tagged "sg_c_big" {tags add "sg_cap10"}
+	; 2026-12-22 owner: "Armor should degrade more no? And not be invincible from mid sized hits no?", "Do the he system fixes.": a direct hit of a 75 to 128 mm gun shell on a hull part
+	;   or mantlet wears by shell size and plate (sg_lev). Was: 75 to 94 mm by vehicle class, halved on medium and heavy tanks.
+	;   Engine and transmission plates are hull plates: the hit wears that part and the body (sg_also_b). A mantlet hit wears the mantlet;
+	;   once the gun no longer works it wears the turret too (sg_also_t; the body when the unit has no turret). Was: never the vehicle.
+	; ALERT robz_wp_level_missing (2026-12-22): such a hit found no wear tag (no plate tag, or an old safety_rungs.inc): no wear.
+	{tags remove "sg_lev sg_also_b sg_also_t"}
+	{if tagged "sg_c_gun" {if tagged "sg_wdir" {if tagged "sg_p_face" {tags add "sg_lev"}}}}
+	{if tagged "sg_lev"
+		{if not tagged "sg_w_on"
+			{con "ROBZ-ALERT robz_wp_level_missing: a direct hit of a 75 to 128 mm shell found no wear tag, no wear, in safety_pool.inc robz_wp_feed"}
+		}
+		{if tagged "sg_p_mantlet"
+			{if not work "gun" 1
+				; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"
+				;   (fault B-7): only a unit with a real turret (flag turret, tank.inc block turret). Was: the part alone; casemates have a
+				;   part turret too (tank_unarmed.ext), so a StuG wore a turret it does not have
+				{if not "turret" {tags add "sg_also_b"}
+					else work "turret" 1 {tags add "sg_also_t"}
+					else broken "turret" 1 {tags add "sg_also_t"}
+					else {tags add "sg_also_b"}
+				}
+			}
+		}
+	}
+	{if tagged "sg_wdir"	; 149 mm and up as well, so a 150 mm hit there is never weaker than a 122 mm one
+		{if tagged "sg_lev" {tags add "sg_also_e"} else tagged "sg_c_big" {tags add "sg_also_e"}}
+		{if tagged "sg_also_e"
+			{tags remove "sg_also_e"}
+			{if tagged "sg_p_engine" {tags add "sg_also_b"} else tagged "sg_p_transmission" {tags add "sg_also_b"}}
+		}
+	}
+	{if tagged "sg_lev"
+		else tagged "sg_c_big" {tags add "sg_cap10"}
 		else tagged "sg_c_small" {if tagged "sg_p_body" ("robz_wp_cap_small") else tagged "sg_p_turret" ("robz_wp_cap_small")}
 		else tagged "sg_c_mid" {if tagged "sg_p_body" ("robz_wp_cap_mid") else tagged "sg_p_turret" ("robz_wp_cap_mid")}	; 2026-12-10 build E (owner: "side hits should still do wear"). Was: size_small = sg_c_small, cap 6
 	}
@@ -1711,6 +1908,10 @@
 		else tagged "sg_p_wheel" {call "robz_wp_steps_wheel"}
 		else {con "ROBZ-ALERT robz_wp_part_unknown: a wear event has no part tag, no wear, in safety_pool.inc robz_wp_feed"}
 	}
+	; 2026-12-22: the vehicle behind the engine, transmission or mantlet plate, see above. Was: none
+	{if tagged "sg_also_b" {call "robz_wp_steps_body"}
+		else tagged "sg_also_t" {call "robz_wp_steps_turret"}
+	}
 	; 2026-11-29 W3: the module rules of this wear event, while band and part tags are set (safety_modules.inc); hull parts only
 	{if tagged "sg_p_any"
 		{if tagged "sg_h_front" ("robz_modules_front")
@@ -1725,7 +1926,37 @@
 	{tags add "sg_lw"}
 )
 
+; robz_pool_newred: marks an engine and a gearbox that still work when a direct HE hit of 20 to 57 mm (ammo tag size_minimum) arrives.
+;   While the mark sg_nw_engine or sg_nw_transmission is on (0.2 s, the hit and its own burst) the part can turn red but not black. Every
+;   direct hit, AP too, clears the marks first (robz_pool_direct), so quick fire on a red part destroys it. Read by robz_wp_full_engine, robz_wp_full_transmission,
+;   safety_modules.inc (small HE rolls) and robz_redblack.inc (robz_rb, robz_rb_cur).
+;   2026-12-22 owner: "Destroying already damaged should be the case no?": a red part may be destroyed, a working one not in one hit.
+;   Was: none; the shell made the engine red and its own plate break then rolled 0.5 to destroy it (Sd.Kfz. 251: about 1 first hit in 8).
+(define "robz_pool_newred"
+	{if stuff "size_minimum"
+		{if work "engine" 1 {tags add "sg_nw_engine"}}
+		{if work "transmission" 1 {tags add "sg_nw_transmission"}}
+		{delay 0.2 {tags remove "sg_nw_engine sg_nw_transmission"}}
+	}
+)
+
 ; ---- feed 1: direct HE hit (the real face, the shell class) ----
+; robz_sm_mark: 2026-12-22 owner rule (job sumfix): HE of 20 to 57 mm only damages, it cannot finish a vehicle through 15 mm of plate or
+;   more. Such a hit marks sm_bh for 0.2 s unless the plate is under 15 mm (t = sgx the plate that was
+;   hit, sgr the rear plate rung of the unit for engine, turret drive and other parts without a face [I]). While it is on,
+;   the burst breaks no hull, rolls no crew and sets off no ammunition (robz_pool_floor_test, robz_pool_floor, {on break}
+;   and the explosive rows of general_scripts_defines.inc); wear and part damage stay.
+;   Was: none, the burst went through the deck into an inner 0.1 mm face and mp_destroy ran: one 20 mm shell on the
+;   engine deck of a Sherman knocked it out in 25 of 100 hits. AP, HEAT and HE of 75 mm and up are not touched.
+(define "robz_sm_mark"
+	{if stuff "size_minimum"
+		{if tagged "%t_5" else tagged "%t_8" else tagged "%t_10" else tagged "%t_13"
+			else
+			{tags add "sm_bh"}
+			{delay 0.2 {tags remove "sm_bh"}}
+		}
+	}
+)
 ; robz_pool_direct is a define, not a handler: the tank block already has {on bullet_hit} from the define com_mode
 ;   (vehicle.inc). It is called first in {on bullet_hit} of tank_light / tank_medium / tank_heavy / tank_armoredcar.inc.
 ; 2026-12-10 owner: "Every component should have its own wear pool": the pool of the first volume met, hull parts on the face rung (front = front rung, every other face =
@@ -1733,20 +1964,33 @@
 ;   by face (front, rear, side on the rear rung), only body, turret, mantlet, engine and fittings.
 ; ALERT robz_pool_half_unknown (2026-11-29): a direct hit with no side reached the pool: no wear. Should never run.
 (define "robz_pool_direct"
+	; 2026-12-22 owner: "Destroying already damaged should be the case no?": the marks of the last small HE hit end with any new hit.
+	;   Was (a few hours): only a new HE hit cleared them, so AP inside 0.2 s could not destroy the red part
+	{tags remove "sg_nw_engine sg_nw_transmission"}
 	{tags remove "sg_hd"}	; 2026-11-29 W4: the lodged-burst mark of the last HE hit
 	; 2026-12-10 (blast fix step 4, floor rule): a shell, rocket or bomb hitting this vehicle marks sg_bh for 0.2 s
 	{if not stuff "bullet" {tags add "sg_bh"}{delay 0.2 {tags remove "sg_bh"}}}
+	{tags remove "sm_bh"}	; 2026-12-22 (job sumfix): small HE mark, ends with any new hit. Was: none
 	{if stuff "fg"	; HE first: AP rounds carry the same size tags
+		("robz_pool_newred")	; 2026-12-22. Was: none
 		("robz_wp_migrate")
 		("robz_pool_part")
 		{if tagged "sg_wp_any"
 			{tags remove "sg_b_d sg_b_h sg_b_l2 sg_b_l1 sg_b_f3 sg_b_f2 sg_b_f1 sg_h_front sg_h_rear sg_h_side sg_hf"}
+			("robz_wp_plate_off")
+			{tags remove "bh_thin bh_mid bh_thick"}	; 2026-12-22: plate mark for safety_bighe.inc. Was: none
 			{tags add "sg_wdir"}
 			("robz_wp_class")
-			{if hit_side front {tags add "sg_h_front sg_hf"}
+			; 2026-12-22: sg_hs = a side plate; sg_rf = on this unit the label right is the nose. Was: left and right read the rear plate
+			{if tagged "sg_sv" {tags add "sg_h_side sg_hs sg_hf"}
+				else tagged "sg_ff" {tags add "sg_h_front sg_hf"}	; 2026-12-22: a plate on the nose, see robz_pool_nose_plate
+				else hit_side front {tags add "sg_h_front sg_hf"}
 				else hit_side back {tags add "sg_h_rear sg_hf"}
-				else hit_side left {tags add "sg_h_side sg_hf"}
-				else hit_side right {tags add "sg_h_side sg_hf"}
+				else hit_side left {tags add "sg_h_side sg_hs sg_hf"}
+				else hit_side right
+				{if tagged "sg_rf" {if tagged "sg_p_turret" {tags add "sg_h_side sg_hs sg_hf"} else {tags add "sg_h_front sg_hf"}}
+					else {tags add "sg_h_side sg_hs sg_hf"}
+				}
 				else hit_side top {tags add "sg_h_side sg_hf"}	; roof or a glacis labelled top: rear rung (thin plate) [I]
 				else hit_side bottom {tags add "sg_h_side sg_hf"}
 				else {con "ROBZ-ALERT robz_pool_half_unknown: a direct HE hit has no side, no wear, in safety_pool.inc robz_pool_direct"}
@@ -1755,15 +1999,21 @@
 				{if tagged "sg_p_face"
 					("robz_pool_rung_front")
 					("robz_pool_rung_rear")
-					{if tagged "sg_h_front" ("sg_hit_front") else ("sg_hit_rear")}
+					{call "robz_wp_plate_pick"}	; 2026-12-22: the plate of the part. Was: sg_hit_front or sg_hit_rear
+					("robz_sm_mark" t(sgx))	; 2026-12-22 (job sumfix): see robz_sm_mark. Was: none
+					{if tagged "sg_c_big" ("robz_wp_big_plate")}
 					else
+					("robz_sm_mark" t(sgr))	; 2026-12-22 (job sumfix): see robz_sm_mark. Was: none
 					("robz_wp_rung_part")
-					("sg_hit_part")
 				}
+				("sg_hit_part")
 				("robz_pool_mark_hd")
 				("robz_wp_feed")
 			}
-			{tags remove "sg_h_front sg_h_rear sg_h_side sg_hf sg_wdir sgx_16 sgx_20 sgx_25 sgx_30 sgx_35 sgx_40"}
+			; 2026-12-22: the vehicle was worn too: its own burst does not count again on that part. Was: none
+			{if tagged "sg_lev" {if tagged "sg_also_b" {tags add "sg_dh_body"} else tagged "sg_also_t" {tags add "sg_dh_turret"}}}
+			{tags remove "sg_h_front sg_h_rear sg_h_side sg_hf sg_wdir"}
+			("robz_wp_plate_off")
 			; owner 31.2 "no": this shell counts once on this part; its own burst is skipped on it for 0.1 s [T timing]
 			{if tagged "sg_p_body" {tags add "sg_dh_body"}
 				else tagged "sg_p_turret" {tags add "sg_dh_turret"}
@@ -1778,7 +2028,7 @@
 				else tagged "sg_p_wheel" {tags add "sg_dh_wheel"}
 			}
 			{tags add "sg_dh"}
-			{delay 0.1 {tags remove "sg_dh sg_dh_body sg_dh_turret sg_dh_mantlet sg_dh_engine sg_dh_transmission sg_dh_trackleft sg_dh_trackright sg_dh_gun sg_dh_gun2 sg_dh_turret_drive sg_dh_wheel sg_c_small sg_c_mid sg_c_big"}}	; the class stays for the contact burst
+			{delay 0.1 {tags remove "sg_dh sg_dh_body sg_dh_turret sg_dh_mantlet sg_dh_engine sg_dh_transmission sg_dh_trackleft sg_dh_trackright sg_dh_gun sg_dh_gun2 sg_dh_turret_drive sg_dh_wheel sg_c_small sg_c_mid sg_c_big sg_c_gun"}}	; the class stays for the contact burst
 		}
 		{tags remove "sg_p_body sg_p_turret sg_p_mantlet sg_p_engine sg_p_transmission sg_p_trackleft sg_p_trackright sg_p_gun sg_p_gun2 sg_p_turret_drive sg_p_wheel sg_p_any sg_p_face sg_wp_any sg_sv"}
 	}
@@ -1812,7 +2062,8 @@
 		}
 		{if tagged "sg_go"
 			{tags remove "sg_b_d sg_b_h sg_b_l2 sg_b_l1 sg_b_f3 sg_b_f2 sg_b_f1 sg_h_front sg_h_rear sg_h_side sg_hf"}
-			{if tagged "sg_sv" {tags add "sg_h_side sg_hf"}
+			("robz_wp_plate_off")
+			{if tagged "sg_sv" {tags add "sg_h_side sg_hs sg_hf"}	; 2026-12-22: the side plate. Was: the rear plate
 				else hit_side front {tags add "sg_h_front sg_hf"}
 				else hit_side back {tags add "sg_h_rear sg_hf"}
 				else {con "ROBZ-ALERT robz_pool_half_unknown: a blast has no position, no wear, in safety_pool.inc blast_hit"}
@@ -1821,14 +2072,15 @@
 				{if tagged "sg_p_face"
 					("robz_pool_rung_front")
 					("robz_pool_rung_rear")
-					{if tagged "sg_h_front" ("sg_blast_front") else ("sg_blast_rear")}
+					{call "robz_wp_plate_pick"}	; 2026-12-22: the plate of the part. Was: sg_blast_front or sg_blast_rear
 					else
 					("robz_wp_rung_part")
-					("sg_blast_part")
 				}
+				("sg_blast_part")
 				("robz_wp_feed")
 			}
-			{tags remove "sg_h_front sg_h_rear sg_h_side sg_hf sgx_16 sgx_20 sgx_25 sgx_30 sgx_35 sgx_40"}
+			{tags remove "sg_h_front sg_h_rear sg_h_side sg_hf"}
+			("robz_wp_plate_off")
 		}
 		{tags remove "sg_own sg_go"}
 	}
@@ -1844,14 +2096,38 @@
 ;   "dynamite_ladung", "lunge_mine"); a vehicle on fire (burned: cook-off); a unit with no pool class. The 10 mm floor
 ;   stays. The script cannot tell the floor from the rear or side plate: a blast has only a front or back side
 ;   (INT-07), so any body plate defeated by such a burst takes this rule [I]. Was: none.
+; 2026-12-22 (job sumfix): the burst of a small HE hit (sm_bh) takes the floor rule too. Was: old rule, lethal.
+;   Hand charges (satchel, dynamite, kasapanos of 2 and 4 kg) beside a medium or heavy tank take it as well, robz_sc_floor. Was: old rule, lethal.
+(define "robz_sc_floor"
+	; 2026-12-22 owner rule (job sumfix): a satchel charge beside a medium tank tears the track, death only with the charge on the engine
+	;   deck or under the belly; light vehicles die. sc_ct = the charge itself reached the hull with over 6 energy
+	;   (robz_sc_mark, robz_nearmiss.inc: closer than about 0.45 m). Was: lethal as soon as any inner plate broke, so a
+	;   T-34 died from a charge 1 m away through the gaps of the track and the 16 mm sponson floor.
+	{if tagged "sc_ct"
+		else tagged "sgr_5"	; a carriage with a rear plate under 15 mm counts as a light vehicle (Nimrod, Wespe, Hummel, M7, M19)
+		else tagged "sgr_8"
+		else tagged "sgr_10"
+		else tagged "sgr_13"
+		else "super_heavy_tank" {tags add "sg_gb"}
+		else "heavy_tank" {tags add "sg_gb"}
+		else "medium_tank" {tags add "sg_gb"}
+	}
+)
 (define "robz_pool_floor_test"
 	{tags remove "sg_gb"}
-	{if tagged "sg_bh"	; own burst of a direct hit: old rule
+	{if tagged "sm_bh" {tags add "sg_gb"}
+		else tagged "sg_bh"	; own burst of a direct hit: old rule
 		else stuff "mine"	; mine under the hull: old rule, lethal, path not touched [I stuff tag, T]
 		else stuff "lunge_mine"
+		else stuff "satchel" ("robz_sc_floor")
+		else stuff "dynamite_ladung" ("robz_sc_floor")
+		else stuff "dynamite" ("robz_sc_floor")
+		; 2026-12-22 (job sumfix): kasapanos (the hand grenade) falls to the row grenade, as the RPG-40 and the No. 82. Was: robz_sc_floor, the rule for charges,
+		;   whose inner ring over 6 energy a grenade of 5 never has, so it could not kill
+		else stuff "kasapanos_2kg" ("robz_sc_floor")
+		else stuff "kasapanos_4kg" ("robz_sc_floor")
 		else stuff "grenade"
-		else stuff "dynamite"
-		else stuff "dynamite_ladung"
+		else stuff "goliath" {if not tagged "nm_dh" {tags add "sg_gb"}}	; 2026-12-22 owner: "goliath not killing tank from behind/under t70 engine": inside its kill reach (nm_dh, robz_nearmiss.inc) the old rule, lethal; farther out the floor rule. Was: floor rule, wear only
 		else burned	; cook-off or fire: old rule
 		else tagged "armored_car" {tags add "sg_gb"}
 		; 2026-12-10 worker T audit (no Maus in the main mod, taught anyway): super heavy class. Was: none
@@ -1870,6 +2146,7 @@
 (define "robz_pool_floor"
 	("robz_pool_part")
 	{if tagged "sg_lw"	; this layer already wore a pool at blast_hit
+		else tagged "sm_bh"	; 2026-12-22 (job sumfix): a small HE hit wore its part at bullet_hit. Was: none
 		else tagged "sg_wp_any"
 		{tags remove "sg_b_d sg_b_h sg_b_l2 sg_b_l1 sg_b_f3 sg_b_f2 sg_b_f1 sg_h_front sg_h_rear sg_h_side sg_hf sg_c_small sg_c_mid sg_c_big"}
 		{if tagged "sg_ls" {tags add "sg_h_side sg_hf"}
@@ -1881,7 +2158,8 @@
 		{tags remove "sg_h_front sg_h_rear sg_h_side sg_hf"}
 	}
 	{tags remove "sg_p_body sg_p_turret sg_p_mantlet sg_p_engine sg_p_transmission sg_p_trackleft sg_p_trackright sg_p_gun sg_p_gun2 sg_p_turret_drive sg_p_wheel sg_p_any sg_p_face sg_wp_any sg_sv"}
-	{if not tagged "sg_gc"
+	{if tagged "sm_bh"	; 2026-12-22 (job sumfix): no crew roll for small HE that did not pass the plate. Was: none
+		else not tagged "sg_gc"
 		{tags add "sg_gc"}
 		{delay 0.5 {tags remove "sg_gc"}}
 		{if rand 0.25 {kill_crew "gunner"}}
@@ -1894,6 +2172,8 @@
 ; robz_pool_floor_hold: no hull break. The engine breaks the body part right after {on break_armor}; body_break is held
 ;   for 0.2 s so stat_break of vehicle.inc gives no kill credit and mp_destroy is not counted, and {on break} of
 ;   general_scripts_defines.inc mends the part at once (sg_gbt -> repair, sg_gbk). Only while the part works now.
+; ALERT robz_floor_hull_left (2026-12-22, job sumfix): the hold ended and the hull is broken all the same, without a real hit in
+;   that time: the next burst can set off the ammunition. Should never run.
 ; ALERT robz_floor_break_missing (2026-12-10): the hold was set but no body break came within 0.2 s: the hold is undone.
 ;   One timer per floor event.
 (define "robz_pool_floor_hold"
@@ -1902,6 +2182,11 @@
 			{tags add "body_break sg_gbt"}
 			{delay 0.2
 				{tags remove "body_break sg_gbt"}
+				{if not work "body"
+					{if tagged "sg_bh" else tagged "destroyed"
+						else {con "ROBZ-ALERT robz_floor_hull_left: the floor rule held the hull but it is broken all the same, in safety_pool.inc robz_pool_floor_hold"}
+					}
+				}
 				{if tagged "sg_gbk" {tags remove "sg_gbk"}
 					else {con "ROBZ-ALERT robz_floor_break_missing: the floor rule held the hull part but no hull break came, hold undone, in safety_pool.inc robz_pool_floor_hold"}
 				}

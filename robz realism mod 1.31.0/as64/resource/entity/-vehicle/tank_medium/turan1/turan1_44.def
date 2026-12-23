@@ -1,0 +1,184 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/turan1/turan1_44.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2659) sy(0.5325))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.47 x 2.36 m [I] from the model, box 6.71 x 3.35 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "turret_rotator" "vision_vehicle_medium" "muzzle_minimum"}
+
+	("vol_body_part_component_first" name(body1))
+	("vol_body_part_component_first" name(body2))
+	{volume "engine"
+		{component "engine"}
+	;		{thickness 15}
+	}
+	{Volume "gun"
+		{component "gun"}
+		{tags "gun"}
+	}
+	{Volume "mantlet"
+		{component "mantlet"}
+		{tags "mantlet"}
+	}
+	{Volume "turret"
+		{component "turret"}
+		{tags "turret"}
+	}
+
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (40 mm, 40 mm 41M); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
+	("armor_medium" turret(50 25 25 10) body(0 0 0 0))	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): turret sides and rear 30 -> 25, [W] War Thunder wiki page Turan I (hull 50/25/25, turret 50/25/25) (the War Thunder Turan I carries the 1944 side skirts); body sides 0 (own plates read), first pass was body(50 30 50 22)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 21}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 21 = 40mm_41m mean wall 29.6 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "mgun2" {thickness 6}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1160-W1165 new coaxial MG barrel volume mgun2 (model), 6 = MG barrel figure as the Maxim 6 (BALANCE.md:4524 barrel table) and the csaba40m mgun1 of this wave [E]; no area covers mgun*, own slots read. Was: none
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.72 m under the gun) to the breech: elevating bone mantlet, on the bore axis, box 0 to 0.3 m behind the trunnion (the tube mesh ends 0.04 m ahead of it), measured with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "mantlet"} {Position -3 0.22 0.01}}
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume "mgun1" (model, bone mgun1), 6 = MG barrel figure of ANSWERS.md A6 (no own figure in this def). Was: none
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower hull side; no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); base
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower nose and glacis (one slot); no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); was read 50 (area body)
+			{rear	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower rear plates; no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); was read 50 (area body)
+			{left	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower hull side; no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); was read 30 (area body)
+			{right	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] lower hull side; no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); was read 30 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 22 (area body)
+			{bottom	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, kept: no sure source (value read before); was read 22 (area body) | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): belly 14 [H1] Hungarian Wikipedia 40M Turan (bottom 14, Turan I, II and III); was 22
+		}
+	}
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] superstructure side; no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); base
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] superstructure front plate (slot also holds the sponson undersides); no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); was read 50 (area body)
+			{rear	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] upper rear plate; no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); was read 50 (area body)
+			{left	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] superstructure side; no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); was read 30 (area body)
+			{right	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] superstructure side; no Gates of Hell Turan; real Turan I/II 50 front, 25 side and rear (Wikipedia 40M Turan, War Thunder wiki); was read 30 (area body)
+			{top	22}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure roof and engine deck, kept: no sure source (value read before); was read 22 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 22 (area body)
+		}
+	}
+	("armor_engine"  t(25 25 25 20))	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): engine box front, sides 30 -> 25, rear 50 -> 25 as the Turan I, [W] War Thunder wiki page Turan I (hull 50/25/25, turret 50/25/25); was t(30 30 50 20)
+	; 2026-12-11 owner: "you can change the paper designs and those that disagree" / "Use sourced values"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet 10.0 = Turan I gun shield two 4-5 mm plates with a 25 mm gap, rolled: nominal 10 mm 1:1 = 10.0; the gun sits in a 175 mm opening between the two 50 mm turret front plates (warthunder.hu 40.M Turan, itthonrolhaza.hu Turani atok part 3, War Thunder forum Magyar harckocsik, all search extracts of pages now offline; Tanks Encyclopedia 40M Turan; Hungarian Wikipedia 41M Turan); one source for the shield, the mod 50 disagrees [I]. Was: t(50)
+	("armor_mantlet" t(10.0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 50), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,
+	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box"; "Just piercing the mantlet should only damage the gun"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): plate_mantlet is the turret hit box behind mantlet (box in the model, bone basis/body/turret): tag turret, so a shell that goes through the mantlet and on into the turret runs the turret rows; 0.1 mm on every side (the mantlet figure is the armour there); tag mantlet_plate keeps it out of the shatter roll (tank.inc); no armour area covers the name plate_*; was: no volume
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves"; owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": 0.1 mm turret plate in the gun opening behind the mantlet (box in the model, turret bone); the turret is cut open behind the mantlet down to this plate only in the opening, the turret front round it keeps its value; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast on its own; shells that pierce the mantlet still hit it); full-sphere ray check (10313 directions, about 2 deg, independent review checker) at gun -15 / -8.75 / -2.5 / 0 / 3.75 / 10 deg (limits and 3 between): 0 of 1650080 rays meet it first or before both the mantlet and the turret, and no ray reaches the cut pit from outside. Was: the same line without {able {blast 0}} (box below the opening)
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	("shield" args 10)
+
+	{extender "shield"
+		{on}
+	}
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldl3" {tags "shield"}}
+	{component "shieldl4" {tags "shield"}}
+	{component "shieldl5" {tags "shield"}}
+	{component "shieldl6" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+	{component "shieldr3" {tags "shield"}}
+	{component "shieldr4" {tags "shield"}}
+	{component "shieldr5" {tags "shield"}}
+	{component "shieldr6" {tags "shield"}}
+	{component "shieldr7" {tags "shield"}}
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+
+	{sensor
+		{visor "hullmg"
+			{bone "foresight4"}
+			{vision "tank_driver"}
+		}
+	}
+	("crew_5_human")
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_LowArmor"} 	{end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+	}
+	("seat_human" place(seat1) bone(seat01) door(emit5)  animation(armor))
+	("seat_human" place(seat2) bone(seat02) door(emit6)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit3)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit4)  animation(armor))
+	{extender "inventory"
+		{box
+			{item "bullet40_hun ap" 30}
+			{item "bullet40_hun fg" 27}
+;			{item "ammo bullet40_hun apcr" 5}	; 2026-12-05 owner: "Fix the Axis minor guns": was this load; no Hungarian 40 mm APCR in Gates of Hell or the sources found [G][W]
+			{item "ammo 8x56" 3150}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "40mm_41M" filling "bullet40_hun ap" 1}
+			("abm_medium")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "gebauer" filled}
+			{foresight "foresight4"}
+			{gunner "gunner3"}
+			{charger "gunner3"}
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "gebauer_optic" filled}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	{mass 19200}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(1))
+		{Locomotion ("locomotion")
+			{MaxSpeed 31.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 31.33 km/h = 2/3 x real 47 km/h [H]; was {MaxSpeed 47} (set 2026-12-04 from {MaxSpeed   35})
+			{maxSpeedAtMaxTurn 11}
+			{StartTime 32.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 14.3 hp/t (260 hp [H], 18.2 t [H]): pull in top gear = 0.75 x P / (m x 0.84 x V real 47 km/h, middle of the top gear) = 0.73 m/s2, less rolling 0.047 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 30}
+			{TurnStart  1.7}
+			{TurnTime 18}
+			{TurnRadius 8}
+			{TurnStop   0.7}
+			{BrakeTime  1.5}
+			{StopTime   2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 18.9 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.047 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.46 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{Gears 0.151 0.219 0.468 0.685 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Turan preselector box Skoda T-21 origin (turan_6sp), 6 forward [E]: real 7.1 10.3 15.1 22 32.2 47 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.1 0.25 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 47 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears 0.1 0.25 0.7}
+			{RearGears 0.226}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), turan_6sp, 1 gear [E]: real 7.1 km/h (old share x real top 47 km/h) = game 7.1 km/h, share = real / MaxSpeed 31.33; was {RearGears 0.151} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of turan_6sp, 1 gear [E]: real 7.1 km/h as share of the top forward speed; was {RearGears  0.15}
+			{MaxSlope 45}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 45 deg [H1] (100 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 260} {DriveMass 18200} {RollingResistance 0.047} {DriveGears 0.151 0.219 0.321 0.468 0.685 1} {DriveBrakeTime 2.53}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 260 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 260 hp x 2/3 = 173.333, the speed scale); DriveMass 18200 kg = 18.2 t (loco.report; the entity {mass} 19200 stays for the physics); RollingResistance 0.047 x g = the 2026-12-04 physical StopTime 18.9 s as rolling drag ((MaxSpeed 31.33 / 3.6) / 18.9 / g); Gears = the whole turan_6sp box, 6 gears, real km/h / real top 47 (Classic keeps {Gears 0.151 0.219 0.468 0.685 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.53 s = MaxSpeed 31.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 165 }
+			{rate	40 }
+			{remain 165 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 31.33} {Fast 31.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 47 km/h); was {speed {Normal 47} {Fast 47}} (set 2026-12-04 from {speed {Normal 10} {Slow 16}})
+	}
+	{Extension "turan1_44.mdl"}
+
+	{bone "turret"
+		{speed 0.009}
+	}
+;("turret_speed_medium")
+;("ger_1_sight")
+	{tag "sgf_50 sgr_25 sgs_25 sgtf_50 sgts_25 sgtr_25"}	; SAFETYGEN: hidden wear pool rungs, front 50 mm, rear 25 mm, side 25 mm, turret front 50 mm, side 25 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_never robz_ckv robz_pm_turan1_44 robz_prk_22 robz_cksa robz_cks_8 robz_cki_s_bullet40_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1.84 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 20.52 kg, events s8 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+}

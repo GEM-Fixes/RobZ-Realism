@@ -1,0 +1,257 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/m20/m20.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -8.5 0 -3.8}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": just ahead of the rear engine (box and part in armoredcar.ext). Was: none
+	(include "/properties/tank_crew.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.273) sy(0.4944) ox(-2.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.03 x 2.44 m [I] from the model, box 6.23 x 3.44 m, class l3w3, centre -0.13 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
+	{props "opened" "vehicle" "armored_car" "tank" "turret" "wheeled_6" "with_gun" "vision_vehicle_low" "switch_mgun"}
+
+	{targetclass "armoredcar" "ap bullet"}
+	(include "/properties/tank_crew.ext")
+	{extender "enumerator"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: m20.def) ---
+	("vol_sticky_grenade_target" name(sticky))
+	{volume "body"	;мехвод
+		{tags "body"}
+		{component "body"}
+		{thickness 9.5
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hood roof 1/4 inch [G] m20.ext body5 top 6.4; was own 9.5, read 9.5 own
+			{front	19.1}
+			;	{rear	9.5}
+			;	{top	9.5}
+			{bottom	0.1}
+		}
+	}
+	{volume "body1"	;корпус основная часть
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 9.5
+			{front	12.7}	;верхний гласис
+			{rear	9.5}
+			{top	6.35}
+			{bottom	6.35}
+			{right	0.1}	;внутренняя стенка
+		}
+	}
+	{volume "body2"	;нлд
+		{tags "body"}
+		{component "body"}
+		{thickness 8
+			{front	15.9}
+			{right	0.1}	;внутренняя стенка
+		}
+	}
+	{volume "body3"	;правая консоль
+		{tags "body"}
+		{component "body"}
+		{thickness 9.5
+			{front	9.5}	;нет данных	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson front 9.5 [G] m20.ext body3 (was 12.7, no source); was own 12.7, read 12.7 own
+			{rear	9.5}
+			{top	6.35}
+			{bottom	6.35}
+			{right	0.1}	;внутренняя стенка
+		}
+	}
+	{volume "body4"	;левая консоль
+		{tags "body"}
+		{component "body"}
+		{thickness 9.5
+			{front	9.5}	;нет данных	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson front 9.5 [G] m20.ext body3 (was 12.7, no source); was own 12.7, read 12.7 own
+			{rear	9.5}
+			{top	6.35}
+			{bottom	6.35}
+			{right	0.1}	;внутренняя стенка
+		}
+	}
+	{volume "body5"	;надстройка
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 9.5
+			;	{front	9.5}
+			;	{rear	9.5}
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open fighting compartment (owner rule: open tops 0.1); was own 6.35, read 6.35 own
+			{bottom	0.1}	;внутренняя стенка
+			{right	0.1}	;внутренняя стенка
+		}
+	}
+	("vol_body_hole_only" name(hole_bod))
+	{volume "engine"
+		{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the hull volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not a hull figure. Was: {thickness 10}
+	}
+	{volume "turret1"	;кольцо пулеметной турели
+		{component "turret1"}
+		{able {holed}}
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m20.ext armor_ring1-4 6.4; base; was one-line {thickness 10}
+			{front	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m20.ext armor_ring1-4 6.4; was own 10, read 10 own
+			{rear	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m20.ext armor_ring1-4 6.4; was own 10, read 10 own
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m20.ext armor_ring1-4 6.4; was own 10, read 10 own
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m20.ext armor_ring1-4 6.4; was own 10, read 10 own
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m20.ext armor_ring1-4 6.4; was own 10, read 10 own
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m20.ext armor_ring1-4 6.4; was own 10, read 10 own
+		}
+	}
+	("vol_body_hole_only" name(hole_tur))
+	{volume "wingl1"	;левый лобовой щиток
+		{component "wingl1"}
+		{thickness 6}
+	}
+	{volume "wingr1"	;правый лобовой щиток
+		{component "wingr1"}
+		{thickness 6}
+	}
+	{volume "zipl1"	;левый передний зип
+		{component "zipl1"}
+		{thickness 6}
+	}
+	{volume "zipl2"	;левый задний зип
+		{component "zipl2"}
+		{thickness 6}
+	}
+	{volume "zipr1"	;правый передний зип
+		{component "zipr1"}
+		{thickness 6}
+	}
+	{volume "zipr2"	;правый задний зип
+		{component "zipr2"}
+		{thickness 6}
+	}
+	; --- end Godny hitbox armor ---
+	;{volume "turret"	; 2026-12-03 (owner: "get all the entities done"): dead line, m20.mdl (ring mount is turret1, declared above) has no volume turret; kept as a comment, was live
+		;{component "turret"}
+		;{tags "turret"}
+		;{thickness 19}
+	;}
+	;{volume "mantlet"	; 2026-12-03 (owner: "get all the entities done"): dead line, m20.mdl (ring mount is turret1, declared above) has no volume mantlet; kept as a comment, was live
+		;{component "turret"}
+		;{tags "turret"}
+		;{thickness 25}
+	;}
+	{volume "crew"
+		{able {contact_ground 0}}
+	}
+	{component "turret"
+		{RepairTime 20}
+	}
+
+	;{Volume "Gun"	; 2026-12-03 (owner: "get all the entities done"): dead line, m20.mdl (ring mount is turret1, declared above) has no volume Gun; kept as a comment, was live
+		;{thickness 10}
+	;}
+	{component "Gun"
+		{RepairTime 20}
+	}
+
+	("armor_medium" args 1.2)
+	; 2026-12-03 (owner 122.2 "maybe keep a script to cause shot tires by classes to go damaged"): combat tyre durability pierce 240 [E] (about 120 rifle hits wear it through,
+	;   was 96, about 48) and tag robz_tyre_combat: the car.inc tyre script lets it down only after 3 holes, in 60 to
+	;   180 s. Earlier comment on the armor line kept below.
+	{tag "robz_tyre_combat"}
+	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [I] same chassis or maker as a confirmed combat tyre vehicle (US half-track family, T17 sister of M8 and M20, Dingo run-flat tyres for Daimler and Humber; BA-11 not confirmed); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
+
+	("shield" args 8)
+	{extender "shield"
+		{on}
+	}
+
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+	}
+
+	("crew_2_human_inside_left")
+	("crew_human_visible" place(gunner)	door1(emit1) door2(emit2) visor(main))
+
+	{extender "inventory"
+		{weapon "mgun"
+			{mask "weapon mgun"}
+		}
+		{box
+			{item "browning" filling "ammo hmgun ap" 100 {user "mgun"}}
+			{item "ammo hmgun" 300}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] S4 SAR .50 feeding, 80 %: 1200 hmgun ap below, was 1500 hmgun ap
+			{item "ammo hmgun ap" 1200}
+			{item "weapon bazooka" 1}
+			{item "ammo bazooka" 8}
+		}
+	}
+	{Weaponry
+		{place "mgun"
+			{type "mgun_main"}
+			{LinkBone "mgun2"}
+			{LinkAnimation "off"}
+			{charger "gunner"}
+			("abm_mgun_heavy_v2")
+		}
+	}
+	{sensor
+		{visor "main"
+			{bone "mgun2"}
+		}
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	("wheel" args "wheelright3")
+	("wheel" args "wheelleft3")
+
+	{mass 7000}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 59.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 59.33 km/h = 2/3 x real 89 km/h [H]; was {MaxSpeed 89} (set 2026-12-04 from {MaxSpeed	42})
+			{maxSpeedAtMaxTurn 8}
+			{StartTime 88.1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 13.9 hp/t (110 hp [E], 7.89 t [E]): pull in top gear = 0.85 x P / (m x 0.79 x V real 89 km/h, middle of the top gear) = 0.45 m/s2, less rolling 0.027 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	25}
+			{BrakeTime	1.5}
+			{StopTime	2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.027 x g [E] (class figure 0.035 lowered to 75 percent of the power at the real top speed) = 0.26 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	2}
+			{TurnRadius	6}
+			{Gears 0.1 0.2 0.317 0.582 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Warner Gear synchronized 4F1R + two-speed transfer Hercules JXD (m8_m20), 5 forward [E]: real 8.9 17.8 28.2 51.8 89 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.215}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), m8_m20, 1 gear [H1] TM 9-1743 ratios: R 6.987, top / 6.987: real 12.7 km/h at real top 89 km/h = game 12.8 km/h (was 15.2), share = real / MaxSpeed 59.33; was {RearGears 0.257} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), m8_m20, 1 gear [E]: real 15.2 km/h (old share x real top 89 km/h) = game 15.2 km/h, share = real / MaxSpeed 59.33; was {RearGears 0.171} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m8_m20, 1 gear [E]: real 15.2 km/h as share of the top forward speed; was {RearGears 0.25}
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [E] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 110} {DriveMass 7890} {DriveBrakeTime 3.36}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 110 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 110 hp x 2/3 = 73.333, the speed scale); DriveMass 7890 kg = 7.89 t (loco.report; the entity {mass} 7000 stays for the physics); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.36 s = MaxSpeed 59.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 215 }
+			{rate	11 }
+			{remain 215 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 59.33} {Fast 59.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 89 km/h); was {speed {Normal 89} {Fast 89}} (set 2026-12-04 from {speed {Normal 42} {Slow 42}})
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL3") boner("FXtraceR3"))
+	}
+
+	{Extension "m20.mdl"}
+	{bone "turret_mgun"
+		{speed 0.005}
+	}
+	{tag "sgf_16 sgr_10 sgs_10 sgtf_8 sgts_8 sgtr_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 10 mm, side 10 mm, turret front 8 mm, side 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+	{volume "body1" {tags "op_bay"}}
+	{volume "body5" {tags "op_bay"}}
+	{volume "turret1" {tags "op_bay"}}
+	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): interior box inbody (no body tag) gets op_in: falling rounds struck its top inside the open
+	;   compartment without the inside burst
+	{volume "inbody" {tags "op_in"}}
+	{tag "robz_ckv robz_pm_m20 robz_prk_0 robz_cksa robz_ckr_4 robz_cki_r_bazooka"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events r4 + small arms, box 1.84 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(-4.9) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret_mgun), was none
+	("robz_repair_spot" part(gun) x(-4.9) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret_mgun), was none
+	("robz_repair_spot" part(mantlet) x(-4.9) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret_mgun), was none
+}

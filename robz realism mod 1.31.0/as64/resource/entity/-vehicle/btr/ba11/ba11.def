@@ -1,0 +1,246 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/ba11/ba11.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position 16 0 -7.6}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.5135))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.25 x 2.42 m [I] from the model, box 6.47 x 3.41 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	{props "vehicle" "armored_car" "tank" "turret" "turret_rotator" "wheeled_6" "with_gun" "vision_vehicle_low" "muzzle_minimum"}
+	{targetClass "armoredcar" "ap fg bullet"}
+	{targetSelector "tank"}
+
+	{extender "enumerator"}
+	{extension "crew.ext"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: ba11.def) ---
+	{volume "body1"	;бо
+		{tags "body"}
+		{component "body"}
+		{thickness 13
+			{front	0.1}	;внутренн€€ стенка
+			;	{rear	13}
+			{top	8}
+			{bottom	6}
+		}
+	}
+	{volume "body2"	;низ бо, ходова€
+		{tags "body"}
+		{component "body"}
+		{thickness 13
+			{front	0.1}	;внутренн€€ стенка
+			;	{rear	13}
+			{top	0.1}	;внутренн€€ стенка
+			{bottom	6}
+		}
+	}
+	{volume "body3"	;оу верх
+		{tags "body"}
+		{component "body"}
+		{thickness 13
+			;	{front	13}
+			{rear	0.1}	;внутренн€€ стенка
+			{top	8}
+			{bottom	0.1}	;внутренн€€ стенка
+		}
+	}
+	{volume "body4"	;оу середина
+		{tags "body"}
+		{component "body"}
+		{thickness 13
+			;	{front	13}
+			{top	0.1}	;внутренн€€ стенка
+			{bottom	0.1}	;внутренн€€ стенка
+		}
+	}
+	{volume "body5"	;оу низ
+		{tags "body"}
+		{component "body"}
+		{thickness 13
+			{front	0.1}	;внутренн€€ стенка
+			{rear	8}
+			;	{top	13}	;продолжение гласиса
+			{bottom	0.1}	;внутренн€€ стенка
+		}
+	}
+	{volume "body6"	;оу дно
+		{tags "body"}
+		{component "body"}
+		{thickness 13
+			{front	0.1}	;внутренн€€ стенка
+			{rear	8}
+			{top	0.1}	;внутренн€€ стенка
+			{bottom	6}
+		}
+	}
+	{volume "body7"	;моторное
+		{tags "body"}
+		{component "body"}
+		{thickness 10	;стенки мто 10мм
+			{front	13}
+			;	{rear	10}	;стенка мто
+			{top	13}	;гласис
+			{bottom	6}
+		}
+	}
+	{volume "turret"
+		{tags "turret"}
+		{component "turret"}
+		{thickness 13
+			;	{front	13}
+			;	{rear	13}
+			{top	6}
+			{bottom	6}
+			; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": the right slot is used only by the turret faces behind the mantlet; no shell reaches them first (0 of 987543 rays per elevation, gun 0 / -15 / 12 / -8.25 / -1.5 / 5.25), but a blast reads the nearest face of the volume (edamageblastwave.cpp:289) and that is one of these faces for 2174 of 23277 blast centres round the turret; a face cannot have blast off on its own, so it now reads the real turret front 13. Was: 0.1
+			{right	13}	;внутренн€€ стенка
+		}
+	}
+	{volume "mantlet"
+		{thickness 13
+			;	{front	13}
+			{rear	10}	;орудие дает небольшую броню
+		}
+	}
+	; 2026-12-11 owner: "9 rename": def block name Gun -> gun (the model volume is gun; component "Gun" below is a part name, not changed). Was: block name Gun
+	{Volume "gun"
+		{tags "no_target"}
+		{able {Visible 0} {Obstacle 0} {Contact 0}}
+		{thickness 23}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 23 = 45mm_20k mean wall 33.3 (small scale, measured) x 0.7 [E], was 10/10/10/10/10/10
+	}
+	{volume "engine"
+		{thickness 5}	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (enclosed by the hull volumes, armorview interior true), so it takes a realistic engine figure, light armour 5 (coordinator figure ANSWERS.md A8) [I], not a hull figure. Was: {thickness 10}
+	}
+	{volume "detail2"
+		{component "detail2"}
+		{thickness 6}
+	}
+	{volume "detail3"
+		{component "detail3"}
+		{thickness 6}
+	}
+	; --- end Godny hitbox armor ---
+	{volume "mgun" {thickness 6}}	; 2026-12-11 owner: "6 add them": new hull MG barrel volume (ba11.mdl, bone mgun), MG barrel 6 (ANSWERS.md A6) [E]. Was: none
+	{volume "mgun1" {thickness 6}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W1198 new MG barrel volume, 6 = MG barrel precedent (DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "crew"
+		{able {contact_ground 0}}
+	}
+	{component "turret"
+		{RepairTime 10}
+	}
+
+	{component "Gun"
+		{RepairTime 20}
+	}
+
+	("armor_medium" args 1.0)
+	; 2026-12-03 (owner 122.2 "maybe keep a script to cause shot tires by classes to go damaged"): combat tyre durability pierce 240 [E] (about 120 rifle hits wear it through,
+	;   was 96, about 48) and tag robz_tyre_combat: the car.inc tyre script lets it down only after 3 holes, in 60 to
+	;   180 s. Earlier comment on the armor line kept below.
+	{tag "robz_tyre_combat"}
+	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [I] same chassis or maker as a confirmed combat tyre vehicle (US half-track family, T17 sister of M8 and M20, Dingo run-flat tyres for Daimler and Humber; BA-11 not confirmed); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
+	("rus_2-5x_sight")
+
+	("shield" args 8)
+	{extender "shield"
+		{on}
+	}
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet45 rus aphebc" 27}
+			{item "ammo bullet45 rus fg" 50}	; 2026-12-04 owner: "batch you can split the shrapnel and canister files into their own mod": was 47; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 50; 3 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo dt29_mag" 1260}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 240 AP below, was 1500
+			{item "ammo dt29_mag ap" 240}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "45mm_20k" filling "ammo bullet45 rus aphebc" 1}
+			; 2026-11-30 owner: "44.2 down to tank settings" gun abm_low_v2 to abm_low_v4
+			("abm_low_v4")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "dt" filled}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "gunner"}
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "dt_optic" filled}
+			{foresight "foresight5"}
+			{gunner "commander"}
+			{charger "commander"}
+			{basic}
+			("abm_mgun")
+		}
+	}
+	{Sensor
+		{Visor "main"
+			{vision "tank_main-l"}
+		}
+
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	("wheel" args "wheelright3")
+	("wheel" args "wheelleft3")
+	; 2026-11-30 owner: "56.1 sure"
+	; damage audit: the model names two wheel volumes wheellleft3 (typo) and wheelr1 (base game fault)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0005 the model now names wheelleft3 and wheelright1, so the two workaround lines below are dead; kept as comments. Was live
+	;{volume "wheellleft3" {thickness 0.5} {tags "wheel"} {component "wheelleft3"} {able {NoWoundDecal}}}
+	;{volume "wheelr1" {thickness 0.5} {tags "wheel"} {component "wheelright1"} {able {NoWoundDecal}}}
+
+	{mass 8130}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 8130 kg = 8.13 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 5000}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 41.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 41.33 km/h = 2/3 x real 62 km/h [H]; was {MaxSpeed 62} (set 2026-12-04 from {MaxSpeed	38})
+			{maxSpeedAtMaxTurn 7}
+			{StartTime 59.1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 9.8 hp/t (80 hp [H1], 8.13 t [H1]): pull in top gear = 0.85 x P / (m x 0.77 x V real 62 km/h, middle of the top gear) = 0.47 m/s2, less rolling 0.028 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	30}
+			{BrakeTime	1.5}
+			{StopTime	3}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.028 x g [E] (class figure 0.035 lowered to 75 percent of the power at the real top speed) = 0.27 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	3}
+			{TurnRadius	5}
+			{Gears 0.075 0.151 0.267 0.544 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZIS-5 4F1R + 2-speed demultiplier ZIS-6, 8F2R (zis6_demult), 5 forward [E]: real 4.2 8.3 14.7 29.9 55 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.197}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), zis6_demult, 1 gear [E]: real 8.1 km/h (old share x real top 62 km/h) = game 8.1 km/h, share = real / MaxSpeed 41.33; was {RearGears 0.131} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of zis6_demult, 1 gear [E]: real 7.2 km/h as share of the top forward speed; was {RearGears 0.25}
+			{MaxSlope 22}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 22 deg [H1] (40.4 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 80} {DriveBrakeTime 2.34}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 80 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 80 hp x 2/3 = 53.333, the speed scale); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.34 s = MaxSpeed 41.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 8130} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 8130}
+		}
+		{FuelBag
+			{volume 180 }
+			{rate	11 }
+			{remain 180 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 41.33} {Fast 41.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 62 km/h); was {speed {Normal 62} {Fast 62}} (set 2026-12-04 from {speed {Normal 38} {Slow 38}})
+		("car_trace" fx("tracewheel06") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel06") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+		("car_trace" fx("tracewheel06") step(0.08) wheell("wlr1") wheelr("wrr1") bonel("FXtraceL3") boner("FXtraceR3"))
+	}
+	{Extension "ba11.mdl"}
+
+	{bone "turret"
+		{speed 0.004}
+	}
+	;    {bone "foresight5"
+	;		{limits 0 0}
+	;    }
+	{bone "gun_rot"
+		;{limits -15 12}
+		{speed 0.001}
+	}
+;    {bone "mgun"
+;		{limits 15}
+;    }
+	{tag "sgf_13 sgr_13 sgs_13 sgtf_13 sgts_13 sgtr_13"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 13 mm, side 13 mm, turret front 13 mm, side 13 mm, rear 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 45 mm)
+	{tag "robz_nxt_56 robz_nxr_33 robz_ckv robz_pm_ba11 robz_prk_39 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet45_rus_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 5.51 kg (count 167.4, other 0), explodes over 2 kg = count 60.73 (bucket 56), 30.36 counts per kg (bucket 33); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 39.27 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol [I] BA-11 ZIS-16 petrol (BA-11D was diesel).
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+}

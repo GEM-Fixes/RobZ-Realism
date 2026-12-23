@@ -343,35 +343,185 @@
 	;   {call "robz_asv_stun"} at the start stops a running auto smoke countdown (vehicle.inc define robz_asv).
 	;   crew_shock_time - {delay}, s
 	;   e.g. ("crew_shock" crew_shock_time(10))
-	(define "crew_shock"
-        {if operatable
-            {tags add "robz_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): marks the stun for the vehicle auto smoke (vehicle.inc define robz_asv). Was: no stun mark
-            {call "robz_asv_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): a pending auto smoke countdown starts again from the stun end (no handler on vehicles without launchers: nothing). Was: none
-            {if work "mover"
-                {chassis_work 0}
-                {tags add "stopped"}
+	; 2026-12-22 owner: "do the spall plan, just dont break the other systems.": stuns no longer end each other early.
+	;   Each running stun holds a tag with its seconds: st_<s> (define crew_shock), su_<s> (spall on the hull or engine),
+	;   sv_<s> (spall on the turret, own delay, so own tag; review fix, same day, was su_ too); the halt of the vehicle
+	;   holds sh_<s> or si_<s>. The end of a stun gives weapons, turret and driving back only when no other tag is left
+	;   (robz_stun_over, define robz_stun_release below). A stun of a pierce or a near burst (tank.inc) counts as well.
+	;   A NEW crew_shock_time needs its tag in both lists below, else that stun is not waited for (it still ends by itself).
+	;   Was: the first stun that ran out gave everything back.
+	(define "crew_shock_off"
+		{if work "turret"
+			{ik_enable "turret" 0}
+			{tags add "turr_jummed"}
+		}
+		{weapon_work "gun" 0}{weapon_work "gun1_2" 0}{weapon_work "gun2" 0}{weapon_work "mgun" 0}{weapon_work "mgun1" 0}{weapon_work "mgun2" 0}{weapon_work "mgun3" 0}
+	)
+	(define "crew_shock"	; the whole crew: driving stops for half the time
+		{if operatable
+			{tags add "robz_stun st_%crew_shock_time"}
+			{call "robz_asv_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke)
+			{if work "mover"
+				{chassis_work 0}
+				{tags add "stopped sh_%crew_shock_time"}
 			}
-            {if work "turret"
-				{ik_enable "turret" 0}
-				{tags add "turr_jummed"}
-            }
-            {weapon_work "gun" 0}{weapon_work "gun1_2" 0}{weapon_work "gun2" 0}{weapon_work "mgun" 0}{weapon_work "mgun1" 0}{weapon_work "mgun2" 0}{weapon_work "mgun3" 0}
-            {delay (* %crew_shock_time 0.5)
-                {if tagged "stopped"
-                    {tags remove "stopped"}
-                    {if work "mover"
-                        {if not tagged "engine_brake"
-							{if "engine_on"
-								{if not "wheel_teared"
-									{chassis_work 1}
-								}
+			{delay (* %crew_shock_time 0.5) {tags remove "sh_%crew_shock_time"}{call "robz_stun_over"}}
+			("crew_shock_off")
+			{delay %crew_shock_time {tags remove "st_%crew_shock_time"}{call "robz_stun_over"}}
+		}
+	)
+	(define "crew_shock_spall"	; the same for a spall on the hull or engine (own tags)
+		{if operatable
+			{tags add "robz_stun su_%crew_shock_time"}
+			{call "robz_asv_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke)
+			{if work "mover"
+				{chassis_work 0}
+				{tags add "stopped si_%crew_shock_time"}
+			}
+			{delay (* %crew_shock_time 0.5) {tags remove "si_%crew_shock_time"}{call "robz_stun_over"}}
+			("crew_shock_off")
+			{delay %crew_shock_time {tags remove "su_%crew_shock_time"}{call "robz_stun_over"}}
+		}
+	)
+	(define "crew_shock_turret"	; a spall on the turret: turret and guns stop, the driver drives on
+		{if operatable
+			{tags add "robz_stun sv_%crew_shock_time"}
+			{call "robz_asv_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke)
+			("crew_shock_off")
+			{delay %crew_shock_time {tags remove "sv_%crew_shock_time"}{call "robz_stun_over"}}
+		}
+	)
+	; robz_stun_release: the end of a stun. Every stun calls it when its driving halt ends and again when it is over.
+	;   2026-12-22 owner: "yes" to "Stop a short stun from ending a longer one early": a pierce (tank.inc damage_process_pierce, tags pw_, pt_, ph_ and
+	;   the name of the row) and a near burst (blast_damage_contusion, tag bw_ and its energy) hold a tag of their own now and
+	;   end here too, so the last stun gives everything back, whatever its cause. Was: they gave weapons, turret and driving
+	;   back at their own end, also while a longer stun ran; a rifle bullet through thin plate (stun 0 s) did so at once (B-2).
+	;   One event for both parts, because a unit can hold only 255 events (N-793). Was: events robz_stun_half and robz_stun_over.
+	;   Tag stopped1 = the halt of a near burst (full time); it ends in blast_damage_contusion.
+	;   A new penetration row with a stun, a new crew_shock_time or a new blast_energy needs its tag in these lists.
+	(define "robz_stun_release"
+		; driving
+		{if tagged "sh_2"
+			else tagged "sh_3"
+			else tagged "sh_5"
+			else tagged "sh_6"
+			else tagged "sh_8"
+			else tagged "sh_9"
+			else tagged "sh_10"
+			else tagged "sh_12"
+			else tagged "sh_15"
+			else tagged "si_5"
+			else tagged "si_6"
+			else tagged "si_8"
+			else tagged "si_9"
+			else tagged "si_10"
+			else tagged "ph_ptr"
+			else tagged "ph_20mm"
+			else tagged "ph_shell_minimum"
+			else tagged "ph_shell_small_no_filler"
+			else tagged "ph_shell_small_apcr"
+			else tagged "ph_shell_small"
+			else tagged "ph_shell_medium_no_filler"
+			else tagged "ph_shell_medium_apcr"
+			else tagged "ph_shell_medium"
+			else tagged "ph_heat_small"
+			else tagged "ph_shell_big_no_filler"
+			else tagged "ph_shell_big_apcr"
+			else tagged "ph_shell_big"
+			else tagged "ph_heat_medium"
+			else tagged "ph_shell_verybig"
+			else tagged "ph_heat_big"
+			else tagged "ph_shell_maximum"
+			else tagged "ph_cumulative_charge"
+			else tagged "ph_cumulative_tiny"
+			else tagged "ph_cumulative_small"
+			else tagged "ph_cumulative"
+			else tagged "ph_cumulative_big"
+			else tagged "stopped"
+			{tags remove "stopped"}
+			{if not tagged "stopped1"
+				{if work "mover"
+					{if not tagged "engine_brake"
+						{if "engine_on"
+							{if not "wheel_teared"
+								{call "update_moveable"}	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": all drive parts and wheels are tested. Was: {chassis_work 1}
 							}
 						}
-                    }
-                }
+					}
+				}
 			}
-            {delay %crew_shock_time
-                {tags remove "robz_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): stun over (the weapons come back here). Was: none
+		}
+		; weapons and turret
+		{if tagged "st_2"
+			else tagged "st_3"
+			else tagged "st_5"
+			else tagged "st_6"
+			else tagged "st_8"
+			else tagged "st_9"
+			else tagged "st_10"
+			else tagged "st_12"
+			else tagged "st_15"
+			else tagged "su_5"
+			else tagged "su_6"
+			else tagged "su_8"
+			else tagged "su_9"
+			else tagged "su_10"
+			else tagged "sv_5"
+			else tagged "sv_6"
+			else tagged "sv_8"
+			else tagged "sv_9"
+			else tagged "sv_10"
+			else tagged "pw_ptr"
+			else tagged "pw_20mm"
+			else tagged "pw_shell_minimum"
+			else tagged "pw_shell_small_no_filler"
+			else tagged "pw_shell_small_apcr"
+			else tagged "pw_shell_small"
+			else tagged "pw_shell_medium_no_filler"
+			else tagged "pw_shell_medium_apcr"
+			else tagged "pw_shell_medium"
+			else tagged "pw_heat_small"
+			else tagged "pw_shell_big_no_filler"
+			else tagged "pw_shell_big_apcr"
+			else tagged "pw_shell_big"
+			else tagged "pw_heat_medium"
+			else tagged "pw_shell_verybig"
+			else tagged "pw_heat_big"
+			else tagged "pw_shell_maximum"
+			else tagged "pw_cumulative_charge"
+			else tagged "pw_cumulative_tiny"
+			else tagged "pw_cumulative_small"
+			else tagged "pw_cumulative"
+			else tagged "pw_cumulative_big"
+			else tagged "pt_ptr"
+			else tagged "pt_20mm"
+			else tagged "pt_shell_minimum"
+			else tagged "pt_shell_small_no_filler"
+			else tagged "pt_shell_small_apcr"
+			else tagged "pt_shell_small"
+			else tagged "pt_shell_medium_no_filler"
+			else tagged "pt_shell_medium_apcr"
+			else tagged "pt_shell_medium"
+			else tagged "pt_heat_small"
+			else tagged "pt_shell_big_no_filler"
+			else tagged "pt_shell_big_apcr"
+			else tagged "pt_shell_big"
+			else tagged "pt_heat_medium"
+			else tagged "pt_shell_verybig"
+			else tagged "pt_heat_big"
+			else tagged "pt_shell_maximum"
+			else tagged "pt_cumulative_charge"
+			else tagged "pt_cumulative_tiny"
+			else tagged "pt_cumulative_small"
+			else tagged "pt_cumulative"
+			else tagged "pt_cumulative_big"
+			else tagged "bw_8"
+			else tagged "bw_6"
+			else tagged "bw_4"
+			else tagged "bw_3"
+			else tagged "bw_2"
+			else
+			{tags remove "robz_stun robz_wpn_off"}	; 2026-12-06 (job autosmoke): stun over (the weapons come back here)
                 {if not tagged "gun_brake"
 					; gunmodefix-20261128: was {if "gun_mode_unit"}, a variable test that is never true (it is a tag),
 					; so after crew shock the gun always came back on "gun". Now a tag test, plus the
@@ -396,24 +546,22 @@
 						{weapon_work "gun" 1}
 					}
                 }
-                {weapon_work "gun2" 1}{if not tagged "commander_down"{weapon_work "mgun" 1}}{weapon_work "mgun1" 1}{weapon_work "mgun2" 1}{weapon_work "mgun3" 1}
+                {if work "gun2" {if work "guns" {weapon_work "gun2" 1}}}{if not tagged "commander_down"{weapon_work "mgun" 1}}{weapon_work "mgun1" 1}{weapon_work "mgun2" 1}{weapon_work "mgun3" 1}	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": no gun2 or rack after a stun if the part is broken. Was: {weapon_work "gun2" 1}
+                ; 2026-12-22: the shared check decides (update_turret), so a stuck turret stays stuck after a stun. Was: freed here when the turret
+                ;   drive works, unless the tag turret_brake or turret_stopped_by_body was set (update_turret tests those parts).
                 {if tagged "turr_jummed"
-                    {if tagged "turret_brake"
-                        {tags remove "turr_jummed"}
-                    else tagged "turret_stopped_by_body"
-						{tags remove "turr_jummed"}
-                    else
-                        {tags remove "turr_jummed"}
-						{if work "turret_drive"
-							{ik_enable "turret" 1}
-						}
-					}
+                	{tags remove "turr_jummed"}
+                	{call "update_turret"}
                 }
-            }
-        }
+		}
 	)
+	{on "robz_stun_over"
+		("robz_stun_release")
+	}
 	{on "transmission_break"
-		{if work "transmission"
+		; 2026-12-22 owner: "Make sure all armored cars have a transmission": the number 1 needs a real, working part, so
+		;   a unit without a gearbox reports nothing and keeps moving (bug B-12). Was: {if work "transmission"
+		{if work "transmission" 1
 			{link_sound "transmission_break""vehicle/engine/transmission_break"}
 			{if "transmission_destroyed"
 				{components "transmission" destroy}
@@ -476,7 +624,7 @@
 		}
 		}
 	}
-	; robz_guns_off, robz_guns_back: the weapon places of a vehicle with a broken hull. robz_guns_back is the end of crew_shock with
+	; robz_guns_off, robz_guns_back: the weapon places of a vehicle with a broken hull. robz_guns_back is the end of a stun (robz_stun_release) with
 	;   a test of the gun part and of the rack ("guns": Calliope, Tulip), so a weapon broken by itself stays off.
 	;   e.g. ("robz_guns_off")
 	(define "robz_guns_off"
@@ -508,7 +656,7 @@
 				}
 			}
 		}
-		{if work "guns" {weapon_work "gun2" 1}}
+		{if work "gun2" {if work "guns" {weapon_work "gun2" 1}}}	; merge 2026-12-23: part gun2 tested too, as at the end of a stun (robz_stun_release). Was: only the rack
 		{if not tagged "commander_down" {weapon_work "mgun" 1}}
 		{weapon_work "mgun1" 1}{weapon_work "mgun2" 1}{weapon_work "mgun3" 1}
 	)
@@ -528,11 +676,11 @@
 		{if work "body"
 			{if tagged "robz_hull_bail"
 				{tags remove "robz_hull_bail robz_hull_bail_out"}
-				{able select 1}
+				{if not tagged "destroyed" {able select 1}}	; merge 2026-12-23: a knocked-out vehicle stays unselectable (fault B-6, as in {on repair} of tank.inc). Was: {able select 1} always
 				{if work "gun" {weapon_work "gun3" 1}}	; the places that the end of a stun does not know
 				{weapon_work "mgun17" 1}{weapon_work "mgun18" 1}
 				{weapon_work "flamer1" 1}{weapon_work "flamer2" 1}{weapon_work "flamer3" 1}{weapon_work "flamer4" 1}{weapon_work "flamer5" 1}
-				{if not tagged "robz_stun" ("robz_guns_back")}	; in a stun its own end gives the guns back
+				{if tagged "robz_stun" else tagged "robz_wpn_off" else ("robz_guns_back")}	; in a stun its own end gives the guns back; merge 2026-12-23: robz_wpn_off = the stun of a pierce or a near burst. Was: only robz_stun tested
 			}
 			else not tagged "robz_hull_bail"
 			{tags add "robz_hull_bail"}
@@ -1281,8 +1429,9 @@
 		else explosive_amount %ammo		;>100%
 			{tags add "ammo_overload"}{call "pre_cookoff_call"}
 		else explosive_amount (* %ammo 0.9)	;>90%
-			{if rand 0.5{tags add "ammo_overload"}else
-			{tags add "ammo_normal_load"}{call "pre_cookoff_call"}}
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"
+			;   (fault B-3): the fire is asked for in both halves. Was: the call stood inside the else, half of the fires did nothing
+			{if rand 0.5 {tags add "ammo_overload"} else {tags add "ammo_normal_load"}}{call "pre_cookoff_call"}
 		else explosive_amount (* %ammo 0.5)	;>50%
 			{tags add "ammo_normal_load"}{call "pre_cookoff_call"}
 		else explosive_amount (* %ammo 0.15)	;>15%
@@ -1327,8 +1476,10 @@
 		else explosive_amount %ammo		;>100%
 			{if rand (* %rand 2.0){tags add "ammo_overload"}{call "pre_cookoff_call"}}
 		else explosive_amount (* %ammo 0.90)	;>90%
-			{if rand (* %rand 1.80){if rand 0.5{tags add "ammo_overload"}else
-			{tags add "ammo_normal_load"}{call "pre_cookoff_call"}}}
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"
+			;   (fault B-3): the fire is asked for in both halves, so the chance rises evenly: x 1.64, 1.80, 2.00.
+			;   Was: the call stood inside the else, half of the fires did nothing (x 0.90, less than a box at 30 percent)
+			{if rand (* %rand 1.80){if rand 0.5 {tags add "ammo_overload"} else {tags add "ammo_normal_load"}}{call "pre_cookoff_call"}}
 		else explosive_amount (* %ammo 0.80)	;>80%
 			{if rand (* %rand 1.64){tags add "ammo_normal_load"}{call "pre_cookoff_call"}}
 		else explosive_amount (* %ammo 0.70)	;>70%
@@ -1652,8 +1803,10 @@
 			{damage_report "vertical_drive" "<c(FFFF00)>Vertical gun drive damaged<c(FFFFFF)>"}
 		}
 		{if rand 0.35
-			{components "turret_drive" break}
-			{damage_report "turret_drive" "<c(FFFF00)>Horizontal turret drive damaged<c(FFFFFF)>"}
+			{if work "turret_drive" 1	; 2026-12-22 (fault B-13): only with a working drive part. Was: the line also came on armoured cars, which have none
+				{components "turret_drive" break}
+				{damage_report "turret_drive" "<c(FFFF00)>Horizontal turret drive damaged<c(FFFFFF)>"}
+			}
 		}
 		{if rand 0.75
 			{components "gun" break}
@@ -1796,7 +1949,8 @@
             ;   knock-out of a mine. Was: rand 0.5 for every blast (Sd.Kfz. 251 with the burst just under the hull: both
             ;   racks broken, explosion, burn-out, out 0.77 to 0.86 in the simulator).
             {if volume "explosive"
-				{if stuff "mine" else rand 0.5 {call "explosive_broken"}}
+				; 2026-12-22 (job sumfix): the burst of a small HE hit (sm_bh) sets off no ammunition. Was: only a mine was left out
+				{if stuff "mine" else tagged "sm_bh" else rand 0.5 {call "explosive_broken"}}
             }
         }
         ; 2026-11-30 owner: "59.1 b" (small arms vs armour, note section 7, pilot edit tank_break): a worn-through
@@ -1864,7 +2018,8 @@
 			;   knock-out of a mine. Was: rand 0.8 on armour broken before for every blast (Sd.Kfz. 251 with the burst just under the hull: both
 			;   racks broken, explosion, burn-out, out 0.77 to 0.86 in the simulator).
 			{if volume "explosive"
-				{if stuff "mine" else rand 0.8 {call "explosive_broken"}}
+				; 2026-12-22 (job sumfix): the burst of a small HE hit (sm_bh) sets off no ammunition. Was: only a mine was left out
+				{if stuff "mine" else tagged "sm_bh" else rand 0.8 {call "explosive_broken"}}
 			}
         }
     }
@@ -1872,7 +2027,18 @@
 		; 2026-12-10 owner: "Do all steps and test at end" (step 4, option A): the hull part broken by a ground burst under the floor rule
 		;   (sg_gbt, safety_pool.inc robz_pool_floor_hold) is mended at once and shows no hull-break effects or line [T].
 		;   Was: the body branch for every body break.
-		{if tagged "sg_gbt" {if component "body" {if not tagged "sg_gbk" {tags add "sg_gbk sg_gbr"}{components "body" repair}{damage_report "body" "component/empty"}}}}
+		; 2026-12-22 (job sumfix): mended at every layer of the burst. Was: only at the first one (if not tagged sg_gbk): the
+		;   next layer of the same shell broke the hull again, it stayed broken, and the ammunition behind it blew the tank up.
+		;   A real hit in the same 0.2 s (sg_bh, not a small HE one, sm_bh) still breaks the hull. Was: mended too
+		{if tagged "sg_gbt"
+			{if component "body"
+				{if tagged "sm_bh" {tags add "sg_gbk sg_gbr"}
+					else tagged "sg_bh" {tags add "sg_gbk"}
+					else {tags add "sg_gbk sg_gbr"}
+				}
+				{if tagged "sg_gbr" {components "body" repair}{damage_report "body" "component/empty"}}
+			}
+		}
 		{if tagged "sg_gbr" {tags remove "sg_gbr"}
 		else component "body"
             {tags add "body_brake"}
@@ -1881,6 +2047,8 @@
 			; 2026-12-22 owner: "Do both, but we need better handling for no valid door" (job hullbail): the crew leaves a broken hull and its
 			;   guns are off until it is mended ({on "robz_hull_bail"} below crew_bail_timer). Was: {call "emit_crew"}, a name no handler has, so
 			;   after a crash, a ram or a small blast the crew stayed in a red tank that could still fire.
+			;   Earlier the same day (fault B-10, owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic") the dead call was
+			;   only taken out and the crew stayed in to repair the hull; the bail-out replaces that.
 			{call "robz_hull_bail"}
 			{view start "smoke_hullcrush"}
 			{view start "smoke_hullcrush_engine"}
@@ -1900,7 +2068,8 @@
 			{spawn "tank_die_particle" "engine"}
 			{view start "smoke1"}
 			{set "smoke1" 1}
-			{delay 30
+			{kill_delay "robz_steam"}	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): named, the repair in tank.inc ends it. Was: {delay 30 without a name
+			{delay 30 "robz_steam"
 				{view stop "smoke1"}
 				{set "smoke1" 0}
 			}
@@ -1937,6 +2106,16 @@
 			("cut_shield_part" args "armor_turret")
         else component "turret"
             {tags add "turret_brake"}
+		; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems", "mantlet damage having no
+		;   practical effect": these parts went red with no loss. Was: no rows
+		else component "turret_drive"
+			{call "update_turret"}
+		else component "vertical_drive"
+			("robz_elev_update")
+		else component "gun2"
+			{weapon_work "gun2" 0}
+		else component "mantlet"
+			{delay 0.1 {if not tagged "destroyed" ("robz_wp_elev_jam")}}	; 2026-12-22: 0.1 s later, because on a death all parts break at once before the tag destroyed is set: no jam text on a dying tank
         }
     }
 	{on "flamer_tank_chance"

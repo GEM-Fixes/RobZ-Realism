@@ -1,0 +1,216 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_heavy/ho-ri_1/ho-ri_1.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.3246) sy(0.6786) ox(-4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 7.18 x 3.05 m [I] from the model, box 8.55 x 4.09 m, class l4w3, centre -0.20 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.heavy"}
+	{props "heavy" "-turret" "vision_vehicle_maximum" "muzzle_maximum"}
+
+	{extender "enumerator"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: ho-ri_1.def) ---
+	{Volume "body1"	;нижн€€ часть корпуса и гласис
+		{tags "body"}
+		{component "body"}
+		{thickness 75	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; base; was 50 | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] lower hull side 75, body1 base (MACE has one Ho-Ri hull: prototype and production files are the same; the Ho-Ri I version difference is not in it) (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:37); base (sides and every slot without its own line); was 55
+			{rear	35}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 50, read 35 (area body)
+			{front	120}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 100, read 125 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] hull front 120, body1 front (MACE has one Ho-Ri hull: prototype and production files are the same; the Ho-Ri I version difference is not in it) (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:37); was 125
+			;	{rear	50}
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 20 (area body)
+			{bottom	20}
+			{right	50}	;гласис	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 30, read 55 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] glacis 50, body1 top (marked "front lower" there) (MACE has one Ho-Ri hull: prototype and production files are the same; the Ho-Ri I version difference is not in it) (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:37); was 55
+		}
+	}
+	{Volume "body2"	;верхн€€ передн€€ часть корпуса
+		{tags "body"}
+		{component "body"}
+		{thickness 55	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; base; was 50
+			{front	120}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 100, read 125 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] superstructure front 120, body2 front (MACE has one Ho-Ri hull: prototype and production files are the same; the Ho-Ri I version difference is not in it) (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:44); was 125
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 35 (area body)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 30, read 20 (area body)
+			{bottom	20}
+			{right	55}	;щеки	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 75, read 55 (area body)
+		}
+	}
+	{Volume "body3"	;моторное верх (середина корпуса)
+		{tags "body"}
+		{component "body"}
+		{thickness 55	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; base; was 50
+			{front	10}	;стенка моторного	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] engine wall, Godny figure (ho-ri_1.def), lower than read before; own value now read; was own 10, read 125 (area body)
+			{rear	10}	;стенка моторного	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] engine wall, Godny figure (ho-ri_1.def), lower than read before; own value now read; was own 10, read 35 (area body)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 30, read 20 (area body)
+			{bottom	20}
+		}
+	}
+	{Volume "body4"	;верхн€€ задн€€ часть корпуса - нижн€€ часть рубки
+		{tags "body"}
+		{component "body"}
+		{thickness 55	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; base; was 50
+			{rear	35}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 50, read 35 (area body)
+			{front	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 125 (area body)
+			;	{rear	50}
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 20 (area body)
+			{bottom	20}
+		}
+	}
+	{volume "body5"	;рубка (верхн€€ часть)
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 55	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; base; was 100
+			{front	125}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 150, read 125 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] casemate front 200, body3 front (body3 = casemate: sides lower 55 / upper 50, rear 35) (MACE has one Ho-Ri hull: prototype and production files are the same; the Ho-Ri I version difference is not in it) (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:51); was 125 | 2026-11-30 (owner: "do whatever you think is best wit the hori"): [H1] Takizawa, Ho-Ri page, "maximum armour 125" (takihomepage.web.fc2.com/ho-ri.htm); was 200 [M]
+			{rear	35}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 75, read 35 (area body)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 30, read 20 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 20 (area body)
+		}
+	}
+	("vol_turret_hole_only" name(hole_man))
+	{Volume "mantlet1"
+		{tags "gun"}
+		{component "gun"}
+		; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 250, top 250, left 250, right 250, rear 250, bottom 250 on every side of mantlet1 (area wins over the own slot, eGameEntityArmor.cpp:135), so this own block was read by nothing; was thickness 70, rear 0.1, read values unchanged
+		;{thickness 70
+		;	;	{front	70}
+		;	{rear	0.1}	;внутренн€€ стенка
+		;}
+	}
+	{Volume "mantlet2"
+		{tags "gun"}
+		{component "gun"}
+		; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 250, top 250, left 250, right 250, rear 250, bottom 250 on every side of mantlet2 (area wins over the own slot, eGameEntityArmor.cpp:135), so this own block was read by nothing; was thickness 120, rear 15, read values unchanged
+		;{thickness 120
+		;	;	{front	120}
+		;	{rear	15}	;орудие дает небольшую броню
+		;}
+	}
+	{volume "engine"
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 40, top 20, left 55, right 55, rear 35, bottom 20 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
+	}
+	; --- end Godny hitbox armor ---
+	; 2026-12-11 owner: "1 move": breech box 0.7 x 0.5 x 0.5 m by the calibre norm of BREECH.md (105 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 14 10 10})
+	("armor_spa_heavy" armor(0 0 0 0) armor2(125 55 35 20) armor3(125 55 35 20) armor4(125 55 35 20))	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): armor 0, own plates read (eGameEntityArmor.cpp:135); armor2-4 are not used by the macro; was armor(125 55 35 20)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin to the breech: elevating bone gun_rot, on the bore axis, front face at the trunnion, measured with breech.js (FIX\coord), recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -7 1.82 0}}
+	; 2026-12-11 owner: "6 add them": new barrel volume mgun (model) on the hull MG (place mgun, type97_mg): visible barrel mesh with no volume; 6 = MG barrel figure of ANSWERS A6 (as the wave 1 MG barrels, Maxim 6 BALANCE.md:4524); no MG component in the def, so a hit stops on it and damages no part [I]. Was: no volume
+	{volume "mgun" {thickness 6}}
+	; 2026-12-11 owner: "6 add them": new barrel volume hull_gun (model) on the hull 37 mm gun on bone gun2 (place gun2, 37mm_hori); named hull_gun, not gun2, so the gun* area 46 does not cover it: visible barrel mesh with no volume; 19 = the 37 mm barrel figure the mod gives every 37 mm gun (37mm_kwk36 / pak35 / type38 mean wall 27.3 x 0.7, owner 119.1) [I]; no MG component in the def, so a hit stops on it and damages no part [I]. Was: no volume
+	{volume "hull_gun" {thickness 19}}
+	{armor {setting "gun" {thickness 46}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 46 (gun 46 = 105mm_type6 mean wall 66.3 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed by the hull volumes (interior on every view of the before sheet), so it gets an engine figure, 10 = the tank figure of ANSWERS A8 (no interior engine figure in RULES / BALANCE) [I]. Was: ("armor_engine" t(40 55 35 20))
+	("armor_engine"  t(10 10 10 10))
+	; 2026-12-11 owner: "you can change the paper designs and those that disagree" / "Use sourced values": mantlet1 and mantlet2 125.0, rolled: nominal 125 mm 1:1 = 125.0 [I] (Ho-Ri paper design, never completed: the design front 125 is the best figure, wave 28 Japanese lookup; 250 had no source); front 125 untouched, no geometry change. Was: t(250)
+	("armor_mantlet" t(125.0))
+
+	("crew_4_human")
+
+	("crew_4_human")
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_Kv"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {end "pose_mgun_pz6"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} {end "seat_armor"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet105 japl aphe" 25}
+			{item "ammo bullet105 japl fg" 27}
+			{item "ammo bullet37 jap aphe" 30}
+			{item "ammo bullet37 jap fg" 30}
+			{item "ammo type97_mag" 3500}	; 2026-12-04 owner: "use actual sources for where AP was given out" [M] MACE, 0 % AP, safix AP line removed, was 3500
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "105mm_type6" filling "ammo bullet105 japl aphe" 1}
+			("abm_medium")
+		}
+		{place "gun2"
+			{type "secondary_main"}
+			{weapon "37mm_hori" filling "bullet37 jap aphe" 1}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_medium")
+			{basic}
+		}
+		{place "mgun"
+			{type "mgun_hull"}
+			{weapon "type97_mg" filled}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{mass 40000}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 40000 kg = 40 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 71700}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.15))
+		{Locomotion ("locomotion")
+			{MaxSpeed 28}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28 km/h = 2/3 x real 42 km/h [E]; was {MaxSpeed 42} (set 2026-12-04 from {maxspeed   26})
+			{maxSpeedAtMaxTurn 2.5}
+			{StartTime 23.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 13.8 hp/t (550 hp [E], 40 t [E]): pull in top gear = 0.75 x P / (m x 0.8 x V real 42 km/h, middle of the top gear) = 0.82 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime   50}
+			{BrakeTime  2.5}
+			{StopTime   3.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.9 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3.5}
+			{TurnStart  2.5}
+			{TurnTime    30}
+			{TurnStop     1}
+			{TurnRadius   14}
+			{Gears 0.111 0.2 0.334 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Japanese 4F 1R x high/low range 8F 2R (chi_4x2), 8 forward [E]: real 4.9 8.8 9 14.7 16.3 24.4 26.4 44 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears     0.1 0.2 0.3 1.0}
+			{RearGears 0.167 0.3}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), chi_4x2, 2 gears [E]: real 4.7 8.4 km/h (old share x real top 42 km/h) = game 4.7 8.4 km/h, share = real / MaxSpeed 28; was {RearGears 0.111 0.2} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of chi_4x2, 2 gears [E]: real 4.9 8.8 km/h as share of the top forward speed; was {RearGears 0.1 0.2}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 550} {RollingResistance 0.05} {DriveGears 0.117 0.21 0.214 0.35 0.388 0.581 0.629 1.048} {DriveBrakeTime 2.27}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 550 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 550 hp x 2/3 = 366.667, the speed scale); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 15.9 s as rolling drag ((MaxSpeed 28 / 3.6) / 15.9 / g); Gears = the whole chi_4x2 box, 8 gears, real km/h / real top 42 (governed: last gear 44 km/h above the top) (Classic keeps {Gears 0.111 0.2 0.334 0.6 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.27 s = MaxSpeed 28 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2.5 (outside this list; Classic keeps it); {DriveMass 40000} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 40000}
+		}
+		{FuelBag
+			{volume 950 }
+			{rate	105 }
+			{remain 950 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 28} {Fast 28}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 42 km/h); was {speed {Normal 42} {Fast 42}} (set 2026-12-04 from {speed {Normal 26} {Slow 26}})
+	}
+	{Extension "ho-ri_1.mdl"}
+	{bone "gun_rot2"
+		{speed 0.001}
+	}
+	{bone "gun_rot"
+		{speed 0.001}
+	}
+	{tag "sgf_120 sgr_35 sgs_60 sgtf_120"}	; SAFETYGEN: hidden wear pool rungs, front 120 mm, rear 35 mm, side 60 mm, turret front 120 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_120 robz_nxr_8 robz_ckv robz_pm_ho_ri_1 robz_prk_330 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet37_jap_aphe robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 74.65 kg (count 646.18, other 19), explodes over 11.2 kg = count 115.93 (bucket 120), 8.66 counts per kg (bucket 8); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 353.76 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol [I] as ho-ri.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   plate behind the mantlet1 (casemate front 45 of 45 rays, mantletplate survey), so it is its own part mantlet.
+	;   Was: part gun ({component "gun"})
+	{volume "mantlet1" {component "mantlet"}}
+
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   plate behind the mantlet2 (casemate front 49 of 49 rays, mantletplate survey), so it is its own part mantlet.
+	;   Was: part gun ({component "gun"})
+	{volume "mantlet2" {component "mantlet"}}
+
+}
+

@@ -1,0 +1,166 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_light/p40/P40.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	;© 2010 Zeke Wolff & Ngvede.
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l3w3.ebm") sx(0.3056) sy(0.5683) ox(0) oy(1.4))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 5.89 x 2.82 m [I] from the model, box 7.16 x 3.85 m, class l3w3, centre 0.07 m along model Y; was (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.3056) sy(0.5683)) earlier: 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.89 x 2.82 m [I] from the model, box 7.16 x 3.85 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "turret_rotator" "vision_vehicle_medium" "muzzle_small"}
+	{PatherId "tank"}
+
+	("vol_body_part_component_first" name(body1))
+	("vol_body_part_component_first" name(body2))
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons"; owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm turret plate (p40.mdl plate_mantlet.vol, bone turret) = the turret part behind the mantlet; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285); targeted ray check (FASTER.md: 210 points on every plate face, 734 directions: front hemisphere 5 deg steps, above, below, sides; gun at 0 / -5 / 17 / 5 / -17 deg): 0 of 770700 rays reach it first. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-11 owner: "There is a way to make a plate behind those mantlets you skiped. You can use multiple polygons": filler volumes round the plate opening, they close the slot between the turret face and the mantlet so the 0.1 plate is reached only through the mantlet or a filler; every face reads the real front figure, turret front 60 of this def (P40.def turret block, rotated slot right 60) [H]. Was: no volume
+	{volume "fill_mantlet1" {tags "turret"} {component "turret"} {thickness 60}}
+	{volume "fill_mantlet2" {tags "turret"} {component "turret"} {thickness 60}}
+	{volume "fill_mantlet3" {tags "turret"} {component "turret"} {thickness 60}}
+	{volume "fill_mantlet4" {tags "turret"} {component "turret"} {thickness 60}}
+	; 2026-12-11 owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": fill_mantlet5 = upper slice of the old plate (z above 20.95 in the turret frame), first written 60 like the other fillers (now 15, next line); the 0.1 plate is no longer reached through the mantlet inner face {left 0.1} at gun +17. Was: plate_mantlet 0.1 up to the opening top
+	; 2026-12-11 owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": fill_mantlet5 sits between the mantlet and the turret face that reads 45 since the cut; 15 keeps that path at the HEAD total 120 (mantlet 60 + fill 15 + turret 45), 60 made it 165 (review-mant-D.md re-review). Was: 60
+	{volume "fill_mantlet5" {tags "turret"} {component "turret"} {thickness 15}}
+	{volume "turret"
+		{thickness 45	; 2026-11-30 (owner: "yes begin doing it", armour split): base; turret side 45 [class side]
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret roof 20 [class top], slot front faces up; was read 60
+			{rear	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret side 45 [class side], slot rear faces the right side; was read 40
+			{left	45}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): turret rear 45 [W] War Thunder wiki P40 (hull 50/45/40, turret 50/45/45), slot left faces back; was read 40; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): turret rear 40 [class rear], slot left faces back; was read 45
+			{right	60}	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): turret front 60 [H] Wikipedia P26/40 tank and OnWar P40 data (turret front 60, mantlet 60); was read 50; sourced pass: turret front 50 [W] War Thunder wiki P40 (hull 50/45/40, turret 50/45/45), slot right faces forward; was read 60; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): turret front 60 [class front], slot right faces forward; was read 45
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret floor (slot top faces down), kept as read; was read 20
+			{bottom	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret side 45 [class side], slot bottom faces the left side; was read 20
+		}
+		{component "turret"}
+	}
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_medium" turret(0 0 0 0) body(50 45 40 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): turret area 0 (rotated .vol slots, own plates in the turret block), body top 0 (own roof and inner floors); was turret(60 45 40 20) body(50 45 40 14)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.01 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box centre 0.4 m behind the trunnion (breech.js gave x -5; moved back in 2-3 unit steps until no face showed in the six armorview views), measured with breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -8 -0.16 -0.12}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_m75_34 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): confirmed [H] (Wikipedia P26/40 tank, OnWar P40 data): mantlet 60, turret sides 45, turret roof 20, hull front 50, hull rear 40; turret rear 45 (Wikipedia) or 40 (OnWar) and belly 14 or 15 differ, kept
+	("armor_mantlet" t(0))	; 2026-11-30 (owner: "yes begin doing it", armour split): mantlet area 0, own plates below; was t(60)
+	("armor_engine"  t(10 32 32 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): engine top 0, own deck and inner floor below; was t(10 32 32 20)
+	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki P40 (hull 50/45/40, turret 50/45/45): hull 50 / 45 / 40 and turret sides 45 confirmed; turret front 60 -> 50, rear 40 -> 45; mantlet 60, roofs 14 / 20, belly 14 have no [W] figure
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): upper hull; own plates (body area top 0)
+		{thickness 45	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side 45 (class side)
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] upper front 50 (class front); was read 50
+			{rear	40}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear 40 (class rear); was read 40
+			{left	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 45 (class side); was read 45
+			{right	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 45 (class side); was read 45
+			{top	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] roof 14 (class top); was read 14
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 14
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split): lower hull; own plates (body area top 0)
+		{thickness 45	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side 45 (class side)
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] lower front 50 (class front); was read 50
+			{rear	40}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear 40 (class rear); was read 40
+			{left	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 45 (class side); was read 45
+			{right	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 45 (class side); was read 45
+			{top	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] deck 14 (class top), kept; mostly under body1 and engine; was read 14
+			{bottom	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] belly 14 (class top); was read 14
+		}
+	}
+	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split): engine; own top and bottom (armor_engine top 0)
+		{thickness 32	; 2026-11-30 (owner: "yes begin doing it", armour split): base; engine side 32 (armor_engine), convention kept
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): firewall 10 (armor_engine front), convention kept; was read 10
+			{rear	32}	; 2026-11-30 (owner: "yes begin doing it", armour split): engine side 32 (armor_engine), convention kept; was read 32
+			{left	32}	; 2026-11-30 (owner: "yes begin doing it", armour split): engine side 32 (armor_engine), convention kept; was read 32
+			{right	32}	; 2026-11-30 (owner: "yes begin doing it", armour split): engine side 32 (armor_engine), convention kept; was read 32
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): engine deck 20 (armor_engine top), kept; was read 20
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 20
+		}
+	}
+	{volume "mantlet"	; 2026-11-30 (owner: "yes begin doing it", armour split): the mantlet has a plate behind it (turret front 60), so it is part of the gun; own plates (mantlet area 0)
+		; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+		{tags "-turret" "mantlet_gun"}
+		{thickness 60	; 2026-11-30 (owner: "yes begin doing it", armour split): base; mantlet 60 [class armor_mantlet]; was read 60
+			{left	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): back face of the mantlet (slot left faces back), inner; was read 60
+		}
+	}
+	("crew_4_human")
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_cromwell"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_cromwell"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+	}
+	{extender "inventory"
+		{box
+			{item  "ammo 8x59" 546}	; 2026-12-04 owner: "use actual sources for where AP was given out" [E] estimate, 5 %: 30 AP below, was 576
+			{item  "ammo 8x59 ap" 30}
+			{item "bullet75_ita ap" 35}
+			{item "bullet75_ita fg" 22}
+			{item "bullet75_ita cu" 6}
+			{item "mab_38a" filled}
+			{item "oto_mod35 grenade" 5}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "75mm_m75_34" filling "bullet75_ita ap" 1}
+			{gunner "gunner"}
+			{charger "charger"}
+			("abm_medium")
+		}
+		{place "mgun"
+			{type "mgun_coaxial"}
+			{weapon "breda_38_optic" filled}
+			{gunner "gunner"}
+			{charger "charger"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{mass 26000}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 26000 kg = 26 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 31000}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.7))
+		{Locomotion ("locomotion")
+			{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40} (set 2026-12-04 from {MaxSpeed	 28})
+			{maxSpeedAtMaxTurn 12}
+			{StartTime 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.7 hp/t (330 hp [H1], 26 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 40 km/h, middle of the top gear) = 0.79 m/s2, less rolling 0.049 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 28}
+			{TurnTime 16}
+			{TurnStart   1.7}
+			{BrakeTime    1}
+			{StopTime     2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.4 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.049 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.48 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
+			{TurnRadius   9}
+			{TurnStop   0.9}
+			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of P26/40 5F1R (p26_5sp), 5 forward [E]: real 4.8 8.8 15.2 24.8 40 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.05 0.1 0.25 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 40 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.05 0.1 0.25 0.7}
+			{RearGears 0.18}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), p26_5sp, 1 gear [E]: real 4.8 km/h (old share x real top 40 km/h) = game 4.8 km/h, share = real / MaxSpeed 26.67; was {RearGears 0.12} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of p26_5sp, 1 gear [E]: real 4.8 km/h as share of the top forward speed; was {RearGears 0.05 0.17}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E], fully tracked class figure (60 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 330} {RollingResistance 0.049} {DriveBrakeTime 2.16}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 330 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 330 hp x 2/3 = 220, the speed scale); RollingResistance 0.049 x g = the 2026-12-04 physical StopTime 15.4 s as rolling drag ((MaxSpeed 26.67 / 3.6) / 15.4 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.16 s = MaxSpeed 26.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 26000} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 26000}
+		}
+		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}}
+		(mod "mp"
+			{FuelBag
+				{volume 470 }
+				{rate	120 }
+				{remain 450 }
+				{fuel "fuel"}
+			}
+			{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}}
+		)
+	}
+	{Extension "p40.mdl"}
+	{bone "gun_rot"
+		{speed 0.002}
+	}
+	{bone "turret"
+		{speed 0.0055}
+	}
+	("turret_speed_medium")
+	{tag "sgf_50 sgr_40 sgs_45 sgtf_60 sgts_45 sgtr_45"}	; SAFETYGEN: hidden wear pool rungs, front 50 mm, rear 40 mm, side 45 mm, turret front 60 mm, side 45 mm, rear 45 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_56 robz_nxr_10 robz_ckv robz_pm_p40 robz_prk_150 robz_cksa robz_cktail robz_ckg_4 robz_cki_g_oto_mod35 robz_cks_8 robz_cki_s_bullet75_ita_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 18.18 kg (count 196.12, other 27), explodes over 2.73 kg = count 56.42 (bucket 56), 10.79 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 148.68 kg, events g4 s8 d1 + small arms, box 2.18 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	{tag "ff_diesel"}	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): the older diesel tag (safety_fire.inc engine fire roll) completed to match fuel_diesel. Was: no ff_diesel (safety_fire took petrol)
+}

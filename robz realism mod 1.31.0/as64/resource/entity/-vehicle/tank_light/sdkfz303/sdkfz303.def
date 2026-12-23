@@ -1,0 +1,109 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_light/sdkfz303/sdkfz303.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.2095))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 1.70 x 0.88 m [I] from the model, box 2.64 x 1.80 m (minimum size), class l1w1; was (include "/properties/selection/vehicle.inc" scale(0.5))
+	{props "light" "-turret" "vision_lev00" "sdkfz303"}
+
+	{collider "goliath"}
+	{patherId "tank.light"}
+
+	{extender "enumerator"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: sdkfz303.def) ---
+	{volume "body"
+		{tags "inbody"}	;обработка повреждений
+		{component "body"}
+		{thickness 5
+			{front	10}
+		;	{rear	5}
+		;	{top	5}
+		;	{bottom	5}
+		}
+	}
+	; --- end Godny hitbox armor ---
+	("armor_light" turret(10 5 5 5) body(10 5 5 5))
+	; 2026-12-11 owner: "1 move": new_components box at the hull centre (body bone, z 0.32 m; hull 1.46 x 0.65 x 0.43 m) instead of 0.2 m above the hull top (z 0.75..1.25 m); the 0.5 m cube is taller than the hull, so it shows about 4 cm at top and bottom (place form, BREECH.md step 7) [I]. Was: bone additional_components/internal_components
+	{volume "internal_components" {Bone "body"} {Position 0 0 6}}
+	; 2026-12-11 owner: "1 move": new_components box at the hull centre (body bone, z 0.32 m; hull 1.46 x 0.65 x 0.43 m) instead of 0.2 m above the hull top (z 0.75..1.25 m); the 0.5 m cube is taller than the hull, so it shows about 4 cm at top and bottom (place form, BREECH.md step 7) [I]. Was: bone additional_components/turret_drive
+	{volume "turret_drive" {Bone "body"} {Position 0 0 6}}
+	; 2026-12-11 owner: "1 move": new_components box at the hull centre (body bone, z 0.32 m; hull 1.46 x 0.65 x 0.43 m) instead of 0.2 m above the hull top (z 0.75..1.25 m); the 0.5 m cube is taller than the hull, so it shows about 4 cm at top and bottom (place form, BREECH.md step 7) [I]. Was: bone additional_components/vertical_drive
+	{volume "vertical_drive" {Bone "body"} {Position 0 0 6}}
+	; 2026-12-11 owner: "1 move": new_components box at the hull centre (body bone, z 0.32 m; hull 1.46 x 0.65 x 0.43 m) instead of 0.2 m above the hull top (z 0.75..1.25 m); the 0.5 m cube is taller than the hull, so it shows about 4 cm at top and bottom (place form, BREECH.md step 7) [I]. Was: bone additional_components/transmission
+	{volume "transmission" {Bone "body"} {Position 0 0 6}}
+	; 2026-12-11 owner: "do as you think for these": the four new_components boxes get a 0.3 m cube so they fit inside the 0.43 m hull (the 0.5 m
+	;   cube showed about 4 cm at top and bottom). Shape line at def level: it replaces the macro {Box 10 10 10}
+	;   (eGameEntityVolumeGeneric.cpp:76-80); the game writes one "box already configured" warning per box to
+	;   game.log at load, no other effect [I]. Was: {Box 10 10 10} from new_components (tank_unarmed.ext)
+	; 2026-12-11 owner: "no still getting crash": the four {Box 6 6 6} lines are taken out. The game stopped with an access violation as this
+	;   unit finished loading (22:18); a second shape line on a volume is the one thing only this unit had [I]. The boxes are the
+	;   0.5 m cubes of new_components again (about 4 cm show at top and bottom of the hull). Was:
+	;   {volume "internal_components" {Box 6 6 6}} {volume "turret_drive" {Box 6 6 6}} {volume "vertical_drive" {Box 6 6 6}} {volume "transmission" {Box 6 6 6}}
+	; 2026-12-11 owner: "1 move": no main gun (Goliath demolition carrier, unarmed), so no breech box to hit: gun_breech is no target and clear (robz_breech_none, BREECH.md step 6) [I]. Was: 0.5 m box at the model origin, read 15 / 25
+	("robz_breech_none")
+
+	{sensor
+		{visor "main"
+			{vision "none"}
+		}
+		{visor "driver"
+
+			{vision "none"}
+		}
+	}
+
+	{placer
+		{crew 0}
+		{place "driver" remove}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo goliath" 1}
+			{item "plant" 3}
+		}
+	}
+
+	{Weaponry
+		{place "charge"
+			{weapon "weapon goliath" filling "ammo goliath" 1}
+			{gunner "driver"}
+			{charger "driver"}
+		}
+	}
+
+	{mass 430}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 430 kg = 0.43 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 150}
+	{Chassis
+		("tank_trace" fx("tracks_sm") step(0.3) len(1))
+		{Locomotion ("locomotion")
+			{MaxSpeed 11.5}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 11.5 km/h [H]; was {maxspeed 18}
+			{StartTime 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 29.1 hp/t (12.5 hp [H1], 0.43 t [H1]): pull in top gear = 0.75 x P / (m x 0.85 x V real 11.5 km/h, middle of the top gear) = 5.99 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling) (held at 1 s [E]); was {StartTime 3}
+			{TurnStart 0.8}
+			{TurnTime 3}
+						{Gears 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Goliath Sd.Kfz. 303 Zuendapp SZ 7 unknown (goliath303), 1 forward [E]: real 11.5 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real, Goliath 1:1); was 0.2 0.3 0.5 0.7 1 from resource/properties/tank_unarmed.ext:538 (via resource/entity/-vehicle/tank_light/sdkfz303/sdkfz303.def:58)
+					{RearGears 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of goliath303, 1 gear [E]: real 11.5 km/h as share of the top forward speed; was 0.2 0.5 from resource/properties/tank_unarmed.ext:539 (via resource/entity/-vehicle/tank_light/sdkfz303/sdkfz303.def:58)
+				{StopTime 1}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 6.5 (speedset rolling resistance rule, 2026-12-04); 1.30.10 had no line here, the value was inherited from properties/tank_unarmed.ext ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was 1 from resource/properties/tank_unarmed.ext:535 (via resource/entity/-vehicle/tank_light/sdkfz303/sdkfz303.def:58)
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E], fully tracked class figure (60 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 12.5} {RollingResistance 0.05} {DriveBrakeTime 0.93}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 12.5 hp [E] x 1 (1:1 speed); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 6.5 s as rolling drag ((MaxSpeed 11.5 / 3.6) / 6.5 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 0.93 s = MaxSpeed 11.5 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 0.6 from the ("locomotion") macro, by inference: properties/tank.ext (the game's pak) takes it from tank_unarmed.ext (Classic keeps it); {DriveMass 430} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 430}
+		}
+		{FuelBag
+			{volume 12}	; liters
+			{rate	3}   	; liters per kilometer
+			{remain 12}
+			{fuel "fuel"}
+		}
+		{speed {Normal 11.5} {Fast 11.5}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed; was {speed {Normal 11.5} {Fast 11.5}} (set 2026-12-04 from {speed {Normal 18} {Slow 18}})
+	}
+	{Extension "sdkfz303.mdl"}
+	{tag "sdkfz303"}
+	{tag "sgf_10 sgr_5 sgs_5"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 5 mm, side 5 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: Goliath demolition charge)
+	{tag "robz_ckv robz_pm_sdkfz303 robz_prk_3"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (tag pass robz_he_stock, unchanged); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 3 kg only (tag pass). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(trackleft) x(1) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the hull, was none
+	("robz_repair_spot" part(trackright) x(1) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the hull, was none
+	("robz_repair_spot" part(engine) x(1) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the hull, was none
+	("robz_repair_spot" part(turret) x(1) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the hull, was none
+	("robz_repair_spot" part(mantlet) x(1) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the hull, was none
+}

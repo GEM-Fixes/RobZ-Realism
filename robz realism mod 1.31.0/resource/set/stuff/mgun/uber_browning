@@ -3,6 +3,7 @@
 ;   the same path, only the three .50 tables below are added. It fell back to the rifle ball table of mgun.pattern.
 
 {from "pattern mgun"
+	{tag "mount_only"}	; 2026-12-22 owner: "50 cal should be blocked from firing in a single soldiers hands": human.inc link_weapon; was none
 	{entity "browningm2"}
 	{filling "ammo hmgun" 50}
 	{fireSound	"mgun/browning_burst/"}

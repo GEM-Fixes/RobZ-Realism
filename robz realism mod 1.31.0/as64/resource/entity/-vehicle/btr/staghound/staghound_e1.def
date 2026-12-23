@@ -1,0 +1,201 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/staghound/staghound_e1.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -18.7 0.1 -3.3}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": ahead of the rear engine bay (box and part in armoredcar.ext). Was: none
+	; earlier: 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; gun barrel 20 [G] GoH staghound_mk1.ext gun thickness(20), same gun mount; was no line (read 0)
+	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	; 2026-12-11 owner: "6 add them": coaxial .30 MG: new MG barrel volume, box fitted to the barrel part of mgun1.ply (barrel x -1.85..7.85, 0.49 m) on bone mgun1 (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun1" {Box 9.7 0.8 0.88} {Bone "mgun1"} {Position 3.0 0.03 0.03} {thickness 6}}
+	; 2026-12-11 owner: "6 add them": hull ball MG: new MG barrel volume, box fitted to the barrel part of mgun2.ply (barrel ahead of the ball, x 0.98..6.14, 0.26 m) on bone mgun2 (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun2" {Box 5.16 0.94 0.93} {Bone "mgun2"} {Position 3.56 -0.02 0.045} {thickness 6}}
+	; earlier: 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): gun2 is the rocket launcher rails on the turret side: thin steel rails, 2 [E] = the launch rail figure in this mod, car/bm13/bm13.def gun 2 [G] bm13_studebaker.def; was 0 (no line)
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0135 gun2 is the rocket launcher rails, not a barrel: 2 (BALANCE Staghound rocket rails 2, owner 108.1 / 110.5); the 19 came from the barrel wall pass. Box size left (one slab over both rail pairs). Was: 19
+	{volume "gun2" {thickness 2}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 2/2/2/2/2/2
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.45) ox(-3.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.51 x 2.42 m [I] from the model, box 5.67 x 3.41 m, class l3w3, centre -0.18 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	(include "/properties/tank_crew.ext")
+	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_minimum" "switch_mgun"}
+	{targetClass "armoredcar" "ap"}
+	{targetSelector "tank"}
+	{PatherId "vehicle.small"}
+	{extender "enumerator"}
+	{tag "full_auto_mode"}
+	{volume "body"
+		{tags "body"}
+		{component "body"}
+		{thickness 19
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear 10 [G] staghound_mk1.ext body1; was own 19, read 19 own
+			{top	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 13 [G] staghound_mk1.ext body1; was own 19, read 19 own
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 8 [G] staghound_mk1.ext body1; was own 19, read 19 own
+			{front	22}
+		}
+	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0128 / W0134 turret ring band (Q1 rule [I]): GoH staghound_mk1.ext turret3 "Turret Ring" 32 cast; cast: nominal 32 mm x 0.8378 = 26.8 (= turret side, not thicker); body component. Was: no volume
+	{volume "ring"
+		{tags "body"}
+		{component "body"}
+		{thickness 26.8}
+	}
+	{volume "turret"
+		{thickness 26.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side, cast [G] staghound_mk1.ext turret2 left 32; cast: nominal 32 mm x 0.8378 = 26.8; base; was 32
+			{top	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof 13 [G] staghound_mk1.ext turret2 top 13; was own 32, read 32 own
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, turret floor inside the hull; was own 32, read 32 own
+			{front	38.6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, cast [G] staghound_mk1.ext turret2 front 45; cast: nominal 45 mm x 0.8586 = 38.6; was own 45, read 45 own
+		}
+	}
+	("armor_medium" args 1.2)
+	; 2026-12-03 (owner 122.2 "maybe keep a script to cause shot tires by classes to go damaged"): combat tyre durability pierce 240 [E] (about 120 rifle hits wear it through,
+	;   was 96, about 48) and tag robz_tyre_combat: the car.inc tyre script lets it down only after 3 holes, in 60 to
+	;   180 s. Earlier comment on the armor line kept below.
+	{tag "robz_tyre_combat"}
+	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [I] same chassis or maker as a confirmed combat tyre vehicle (US half-track family, T17 sister of M8 and M20, Dingo run-flat tyres for Daimler and Humber; BA-11 not confirmed); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
+	{volume "mantlet"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (one block per plate, merged with the macro volume above)
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk1.ext mantlet 25 (read 0 before: no block); base
+			{front	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk1.ext mantlet 25 (read 0 before: no block); was read 0 (none)
+			{rear	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk1.ext mantlet 25 (read 0 before: no block); was read 0 (none)
+			{left	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk1.ext mantlet 25 (read 0 before: no block); was read 0 (none)
+			{right	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk1.ext mantlet 25 (read 0 before: no block); was read 0 (none)
+			{top	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk1.ext mantlet 25 (read 0 before: no block); was read 0 (none)
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk1.ext mantlet 25 (read 0 before: no block); was read 0 (none)
+		}
+	}
+	; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box"; "Just piercing the mantlet should only damage the gun"; plate armour, owner: "No the plate should be 0.1mm as you should have already added correct thickneses in that location before"): plate_mantlet is the turret hit box behind mantlet (box in the model, bone basis/body/turret): tag turret, so a shell that goes through the mantlet and on into the turret runs the turret rows; 0.1 mm on every side (the mantlet figure is the armour there); tag mantlet_plate keeps it out of the shatter roll (tank.inc); no armour area covers the name plate_*; was: no volume. The mantlet itself joins the gun group (tag mantlet_gun: gun rows only, no spall); was: tags mantlet
+	{volume "mantlet" {tags "mantlet_gun"}}
+	; 2026-12-11 owner: "Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": the 2026-12-06 0.1 plate_mantlet box on the turret bone was reached first by rays from every side (plate first 142563 to 276836 of 1608828 per gun pose, rv3.js); replaced by 18 0.1 mm Box pieces on the elevating bone (gun_rot) lying wholly inside the mantlet at every gun pose (rear face 0.05 in front of the deepest mantlet rear point), on the gun line, blast off; no turret cut; review numbers: see changes-mant-A.md, Old plates fix. Was: one 0.1 plate box 0.6 x 0.8094 x 9.2608 on the turret bone at (8.7871, 0.5065, 6.1054)
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet2" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet3" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet4" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet5" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet6" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet7" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet8" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet9" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet10" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet11" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet12" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet13" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet14" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet15" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet16" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet17" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_mantlet18" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (one block per plate, merged with the macro volume above)
+		{thickness 19	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 19 [G] staghound_mk1.ext engine1 left 19; base
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper rear slope 10 [G] staghound_mk1.ext engine1 rear 10; was read 15 own
+			{rear	19}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 19 [G] staghound_mk1.ext engine1 left 19; was read 15 own
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] staghound_mk1.ext engine1 rear 10 (outer, sticks out behind the hull rear); was read 15 own
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the hull; was read 15 own
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): downward face, floor 8 [G] staghound_mk1.ext engine1 bottom 8; was read 15 own
+			{bottom	19}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 19 [G] staghound_mk1.ext engine1 left 19; was read 15 own
+		}
+	}
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_sd222_driver"}  {base "doorl"}}
+			{reverse 	{end	"emit_tank_1_hold"} {base "doorl" -1}}
+		}
+		{anm "right"
+			{forward	{begin	"board_sd222_driver"} {base "doorr"}}
+			{reverse 	{end	"emit_tank_1_hold"} {base "doorr" -1}}
+		}
+	}
+	("crew_human" place(driver)	door1(emit1) door2(emit2) visor(driver))
+	("crew_human" place(gunner) door1(emit1) door2(emit2) visor(main))
+	("crew_human" place(charger) door1(emit1) door2(emit2) visor(main))
+	("crew_human" place(commander) door1(emit1) door2(emit2) visor(main))
+	{placer {place "gunner" {openForCrush 0}}}
+	{component "turret"
+		{RepairTime 20}
+	}
+	{extender "inventory"
+		{box
+			{item "ammo springfield_belt" 1500}	; 2026-12-04 owner: "use actual sources for where AP was given out" [G] GoH, 0 % AP, safix AP line removed, was 1500
+			{item "ammo bullet37 us ap" 40}
+			{item "ammo bullet37 us fg" 40}
+			{item "ammo tulip" 8}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "37mm_m6" filling "bullet37 us ap" 1}
+			{charger "gunner"}
+			; 2026-11-30 owner: "44.2 down to tank settings" gun abm_low_v2 to abm_medium
+			("abm_medium")
+		}
+		{place "mgun"
+			{type "mgun_main"}
+			{RestoreIKAfterAim}
+			{weapon "weapon tulip1" filling "ammo tulip" 4}
+			{Barrels 4}
+			{foresight "foresight2"}
+			{gunner "commander"}
+			{charger "commander"}
+			{basic}
+			("abm_tulip")
+		}
+		{place "mgun1"
+			{type "mgun_coaxial"}
+			{foresight "foresight4"}
+			{weapon "browning_m19_optic" filled}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+			{basic}
+		}
+		{place "mgun2"
+			{type "mgun_hull"}
+			{weapon "browning_m19" filled}
+			{foresight "foresight5"}
+			{gunner "gunner"}
+			{charger "gunner"}
+			("abm_mgun")
+		}
+	}
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	{mass 13930}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 13930 kg = 13.93 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 4800}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 59.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 59.33 km/h = 2/3 x real 89 km/h [H]; was {MaxSpeed 89} (set 2026-12-04 from {MaxSpeed	48})
+			{maxSpeedAtMaxTurn 12}
+			{StartTime 104.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 13.9 hp/t (194 hp [H1], 13.93 t [H]): pull in top gear = 0.85 x P / (m x 0.85 x V real 89 km/h, middle of the top gear) = 0.42 m/s2, less rolling 0.027 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 25}
+			{BrakeTime	1.5}
+			{StopTime	3}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.027 x g [E] (class figure 0.035 lowered to 75 percent of the power at the real top speed) = 0.26 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	3}
+			{TurnRadius	5}
+			{Gears 0.131 0.262 0.38 0.69 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 2x GM Hydramatic 4F1R + two-speed transfer 8F2R (staghound_hydramatic), 5 forward [E]: real 11.7 23.3 33.8 61.4 89 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.15 0.25 0.35 1}
+			{RearGears 0.35}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), staghound_hydramatic, 1 gear [E]: real 20.7 km/h (old share x real top 89 km/h) = game 20.8 km/h, share = real / MaxSpeed 59.33; was {RearGears 0.233} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of staghound_hydramatic, 1 gear [E]: real 20.7 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 29.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 29.7 deg [H] (57 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 194} {DriveBrakeTime 3.36}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 194 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 194 hp x 2/3 = 129.333, the speed scale); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.36 s = MaxSpeed 59.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 13930} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 13930}
+		}
+		{FuelBag
+			{volume 300 }
+			{rate	  5 }
+			{remain 300 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 59.33} {Fast 59.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 89 km/h); was {speed {Normal 89} {Fast 89}} (set 2026-12-04 from {speed {Normal 38}})
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	{Extension "staghound_e1.mdl"}
+	{bone "turret"
+		{speed 0.004}
+	}
+	{bone "gun_rot"
+		{speed 0.001}
+		{limits -6 15}
+	}
+	{tag "sgf_20 sgr_10 sgs_20 sgtf_40 sgts_25 sgtr_25"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 10 mm, side 20 mm, turret front 40 mm, side 25 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm rockets r:tulip)
+	{tag "robz_nxt_39 robz_nxr_6 robz_ckv robz_pm_staghound_e1 robz_prk_82 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet37_us_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 45.16 kg (count 266.4, other 0), explodes over 6.77 kg = count 39.96 (bucket 39), 5.9 counts per kg (bucket 6); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 83.04 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+}

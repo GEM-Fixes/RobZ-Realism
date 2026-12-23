@@ -1,0 +1,148 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/m1139/m1139.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2571) sy(0.4952))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.04 x 2.26 m [I] from the model, box 6.24 x 3.24 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.light"}
+	{props "medium" "turret_rotator" "vision_vehicle_medium" "muzzle_minimum"}
+	{PatherId "tank"}
+
+	("vol_body_part" name(Body1))
+	("vol_body_part" name(Body2))
+
+	; 2026-12-11 owner: "1 move": breech box 0.3 x 0.25 x 0.25 m by the calibre norm of BREECH.md (37 mm L40 hull gun); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
+	("armor_medium" turret(0 0 14 7) body(30 14 8 0))	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): body rear 14 -> 8 [H1] Wikipedia Fiat M11/39 (rear armour 8); hull front 30 confirmed [H] (Wikipedia, Lone Sentry); turret front kept (Wikipedia turret 30 not split by face); first passes: 2026-11-30 (owner: "yes begin doing it", armour split): turret front 0 (the turret.vol front slot is the roof, read 30), body top 0 (superstructure floor inner); was turret(30 14 14 7) body(30 14 14 10) | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): turret area side 14 -> 0 so the own turret slots are read; turret.vol re-tagged (form b, SIDE bytes only): front wall on the right slot (30), rear walls on the rear slot (area rear 14 [I] kept), side walls and cheeks stay on the left slot (14 [I]); was turret(0 14 14 7)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.4 m under the gun) to the breech: elevating bone Gun_rot2, on the bore axis, box 0.2 to 0.5 m behind the trunnion (at the trunnion it showed through the front plate on the sheet), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "Gun_rot2"} {Position -7 -0.61 1.29}}
+	; 2026-12-11 owner: "6 add them": turret twin Breda 38 barrel volume mgun (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "mgun" {thickness 6}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_l40 mean wall 27.3 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki M11/39 (hull 30/14/14, turret 30/14/14): hull 30 / 14 / 14 confirmed; turret walls 14 confirmed, turret front wall reads 14 against [W] 30 (owner decision, needs a turret.vol re-tag); roofs 10 / 7, belly 10 no [W] figure
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split): own roof (turret area front 0); walls keep the area 14, floor 7
+		{thickness 7	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] turret roof 7 (class top)
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); slot front is the upper roof (faces up); was read 30 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): turret roof 6 [H1] Wikipedia Fiat M11/39 (turret roof 6); was 7
+			; 2026-12-03 (owner: "get all the entities done"): old own turret rear 7 never read: the class area line of this def gives this slot 14 (the area figure is the one with the source); turned into a comment, was a live line
+			;{rear	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 14
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 14 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): turret side walls and cheeks 14 [I] as the hull sides (Wikipedia gives turret armour 30 only; front 30, sides and rear 14 is the coordinator reading); was own 7, read 14 (area turret side)
+			{right	30}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 14 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): turret front wall 30 [H1] Wikipedia Fiat M11/39 (turret armour 30, read as the front by the coordinator); turret.vol triangles 8 and 9 moved here from the left slot (form b); was own 7, read 14 (area turret side)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 7
+			{bottom	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 7
+		}
+	}
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): lower hull; own plates (body area top 0)
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side 14
+			{front	30}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull front 30; was read 30
+			{rear	8}	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): hull rear 8 [H1] Wikipedia Fiat M11/39; was read 14; first pass: [class] hull side 14
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 14; was read 14
+			{right	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 14; was read 14
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] belly 10 (class top); box is mirrored, slot top faces down; was read 10 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): belly 6 [H1] Wikipedia Fiat M11/39 (roof and floor 6; Lone Sentry repeats it); was 10
+			{bottom	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] deck 10 (class top); slot bottom faces up; was read 10 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): deck 6 [H1] Wikipedia Fiat M11/39 (roof and floor 6; Lone Sentry repeats it); was 10
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split): superstructure; own plates (body area top 0)
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] superstructure side 14
+			{front	30}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] superstructure front 30; was read 30
+			{rear	8}	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): superstructure rear 8 [H1] Wikipedia Fiat M11/39; was read 14; first pass: [class] superstructure side 14
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] superstructure side 14; was read 14
+			{right	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] superstructure side 14; was read 14
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] roof 10 (class top); was read 10 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): roof 6 [H1] Wikipedia Fiat M11/39 (roof and floor 6; Lone Sentry repeats it); was 10
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 10
+		}
+	}
+
+	("crew_3_human")
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_tank_left"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "gunner"
+			{forward	{begin	"board_tank_right"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "commander"
+			{forward	{begin	"board_tank_left"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+	}
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 84, MG 2808 (box + loaded in the weapons); [H] Wikipedia M11/39: 84 rounds of 37 mm, 2808 of 8 mm
+	{extender "inventory"
+		{box
+			{item "bullet37_ita ap" 41}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 42
+			{item "bullet37_ita fg" 42}
+			{item "mab_38a" filled}
+			{item "ammo bredam38_belt" 2616}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 2664; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [E] estimate, 5 %: 144 AP below, was 2808
+			{item "ammo bredam38_belt ap" 144}
+			{item "oto_mod35 grenade" 5}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "37mm_l40" filling "bullet37_ita ap" 1}
+			{RestoreIKAfterAim}
+			{gunner "gunner"}
+			{charger "gunner"}
+			("abm_low_v4")
+		}
+		{place "mgun"
+			{type "mgun_main"}
+			{weapon "breda_38_x2" filled}
+			{Barrels 2}
+			{gunner "gunner"}
+			{charger "gunner"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	{mass 11200}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 11200 kg = 11.2 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 13100}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.1))
+		{Locomotion ("locomotion")
+			{MaxSpeed 21.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 21.33 km/h = 2/3 x real 32 km/h [H]; was {MaxSpeed 32} (set 2026-12-04 from {MaxSpeed   31})
+			(mod "mp"
+				{MaxSpeed 21.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 21.33 km/h = 2/3 x real 32 km/h [H]; was {maxspeed 32} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 32 km/h [H]; was {maxspeed   27}
+			)
+			{maxSpeedAtMaxTurn 12}
+			{StartTime 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 9.4 hp/t (105 hp [H1], 11.2 t [H]): pull in top gear = 0.75 x P / (m x 0.8 x V real 32 km/h, middle of the top gear) = 0.74 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 26}
+			{TurnTime 14}
+			{TurnStart 1.4}
+			{BrakeTime   1}
+			{StopTime    2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 13.4 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime    2}
+			{TurnRadius  8}
+			{TurnStop   0.7}
+			{Gears 0.113 0.2 0.334 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Fiat-Ansaldo 4F 1R x 2-range 8F 2R M11/39 to M14/41 (ital_4x2), 8 forward [E]: real 3.6 6.4 6.6 10.7 11.8 17.8 19.2 32 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.25 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 32 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.1 0.25 0.7}
+			{RearGears 0.17 0.3}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), ital_4x2, 2 gears [E]: real 3.6 6.4 km/h (old share x real top 32 km/h) = game 3.6 6.4 km/h, share = real / MaxSpeed 21.33; was {RearGears 0.113 0.2} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ital_4x2, 2 gears [E]: real 3.6 6.4 km/h as share of the top forward speed; was {RearGears 0.34}
+			{MaxSlope 40}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 40 deg [H1] (83.9 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 105} {RollingResistance 0.045} {DriveGears 0.113 0.2 0.206 0.334 0.369 0.556 0.6 1} {DriveBrakeTime 1.73}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 105 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 105 hp x 2/3 = 70, the speed scale); RollingResistance 0.045 x g = the 2026-12-04 physical StopTime 13.4 s as rolling drag ((MaxSpeed 21.33 / 3.6) / 13.4 / g); Gears = the whole ital_4x2 box, 8 gears, real km/h / real top 32 (Classic keeps {Gears 0.113 0.2 0.334 0.6 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.73 s = MaxSpeed 21.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 11200} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 11200}
+		}
+		{speed {Normal 21.33} {Fast 21.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 32 km/h); was {speed {Normal 32} {Fast 32}}
+		(mod "mp"
+			{FuelBag
+				{volume 320 }
+				{rate	145 }
+				{remain 320 }
+				{fuel "fuel"}
+			}
+			{speed {Normal 21.33} {Fast 21.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 32 km/h); was {speed {Normal 32} {Fast 32}}
+		)
+	}
+	{Extension "m1139.mdl"}
+
+	{bone "turret"
+		{limits -10 10}
+		{speed 0.0012}
+	}
+;("turret_speed_medium")
+	{tag "sgf_30 sgr_8 sgs_13 sgtf_30 sgts_13 sgtr_13"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 8 mm, side 13 mm, turret front 30 mm, side 13 mm, rear 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, M11/39, SPA 8T diesel [H] (Cappellano and Battistelli, Italian Medium Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
+	{tag "robz_nxt_120 robz_nxr_47 robz_ckv robz_pm_m1139 robz_prk_22 robz_cksa robz_cktail robz_ckg_4 robz_cki_g_oto_mod35 robz_cks_8 robz_cki_s_bullet37_ita_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 3.15 kg (count 155.88, other 27), explodes over 2 kg = count 125.97 (bucket 120), 49.49 counts per kg (bucket 47); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 23.24 kg, events g4 s8 d1 + small arms, box 2.18 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	("robz_repair_spot" part(mantlet) x(13) y(8.5) z(10) l(8) w(28) h(2))	; 2026-12-22 repair spot at bone Gun_rot1, was none (owner: "Make sure all repair spots are easily reachable")
+}

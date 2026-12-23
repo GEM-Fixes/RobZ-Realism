@@ -1,0 +1,231 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/t20/t20.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank_unarmed.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2167) sy(0.3468))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.31 x 1.79 m [I] from the model, box 4.37 x 2.73 m, class l2w2; was (include "/properties/selection/vehicle.inc" scale(1.2))
+
+	{collider "tank.light"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
+	{props "opened" "vehicle" "armored_car" "tractor" "tank" "explosion_throw_crew" "vision_vehicle_low" "switch_mgun"}
+	{targetClass "tank" "bullet"}
+	;{targetSelector "tank_bullet"}
+	{patherId "tank.light"}
+	{tag "heavy_tow"}
+
+
+	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(10 10 10 7))
+	; 2026-12-11 owner: "1 move": no main gun (DT hull MG only), so no breech box to hit: ("robz_breech_none") per BREECH.md step 6 makes
+	;   gun_breech no target with no ables (no hit, no blast) [I]. Was: gun_breech 0.5 m box at the model origin, read 25
+	;   (area gun, tank_unarmed.ext), seen solid at the rear bench on the sheet (W0141)
+	("robz_breech_none")
+	; 2026-12-11 owner: "do as you think for these": W0422: internal_components (new_components 0.5 m box, no armour value) sat at the
+	;   model origin 1 m up and showed through the open top once gun_breech was cleared (changes-03-w2.md); moved into
+	;   the front lower hull (body2, driver and transmission bay): centre x 0.9, y 0, z 0.55 m, the place form of BREECH.md
+	;   step 7 as on L3 [I]. Was: at the model origin (x 0, z 1.0 m)
+	{volume "internal_components" {Position 18 0 11}}
+	; 2026-12-11 owner: "do as you think for these": the other new_components boxes turret_drive, vertical_drive and
+	;   transmission (0 mm, the T-20 has no turret) stood at the same origin spot and showed once internal_components moved;
+	;   moved to the same hull place (as the three on L3) [I]. Was: at the model origin (x 0, z 1.0 m)
+	{volume "turret_drive" {Position 18 0 11}}
+	{volume "vertical_drive" {Position 18 0 11}}
+	{volume "transmission" {Position 18 0 11}}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number":
+	;   the engine box is fully enclosed (interior in all six sheet views, armorview 2026-12-11), the plates around it carry the hull figures; light armour engine figure 5 (ANSWERS.md A8 default) [I]. Was: ("armor_engine"  t(10 10 10 7))
+	("armor_engine"  t(5 5 5 5))
+	; 2026-12-11 owner: "6 add them": DT hull MG (W1100 / W1101): new MG barrel volume, box fitted to the barrel part of mgun.ply (barrel ahead of the ball mount, z 3.93..7.86, 0.20 m) on bone mgun (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun1" {Box 0.45 0.71 3.93} {Bone "mgun"} {Position -0.025 -0.225 5.895} {thickness 6}}
+
+	; --- Godny hitbox armor (ported from GodnyMod: t20.def) ---
+	{volume "body1"	;каморка мехвода )
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; base; was 7
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 7, kept the old read [I] (GoH states only a base 10); was own 7, read 7 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 7, read 7 (area body)
+			{front	10}
+		;	{rear	7}
+		;	{top	7}
+		;	{bottom	7}
+		}
+	}
+	{volume "body2"	;корпус под кабиной, гласис
+		{tags "body"}
+		{component "body"}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; base; was 7
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 7, read 10 (area body)
+			{front	10}
+			;	{rear	7}	;стенка моторного
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 7 (area body)
+			{bottom	7}	;днище усилено 7+10мм?	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 7 [G] t20.ext body1-2 bottom 7 (own 17 had no source); was own 17, read 7 (area body)
+		;	{right	7}
+		}
+	}
+	{volume "body3"	;нижн€€ задн€€ часть корпуса
+		{tags "body"}
+		{component "body"}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; base; was 7
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 10 (area body)
+			;	{rear	7}
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, under the deck plate body7 and the seats; own value now read; was own 0.1, read 7 (area body)
+			{bottom	7}	;днище усилено 7+10мм?	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 7 [G] t20.ext body1-2 bottom 7 (own 17 had no source); was own 17, read 7 (area body)
+		;	{right	7}
+		}
+	}
+	{volume "body4"	;амбразура пулемета
+		{tags "body"}
+		{component "body"}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; base; was 7
+			{front	10}
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; was own 0.1, read 10 (area body)
+		;	{top	7}
+		;	{bottom	7}
+		;	{right	7}
+		}
+	}
+	{volume "body5"	;задн€€ стенка
+		{tags "body"}
+		{component "body"}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; base; was one-line {thickness 7}
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 10 (area body)
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 10 (area body)
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 10 (area body)
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 10 (area body)
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 7 (area body)
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 7 (area body)
+		}
+	}
+	{volume "body6"	;крышка моторного
+		{component "body"}
+		{tags "body"}
+		{thickness 7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): seat box 7, Godny own value kept [I]; base, own value now read on left, right; was read left 10 (area body), right 10 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open seats (owner rule: open tops 0.1); was own 7, read 7 (area body)
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 10 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 10 (area body)
+			;	{top	7}
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 7 (area body)
+		}
+	}
+	{volume "body7"	;пол десантного
+		{tags "body"}
+		{component "body"}
+		{thickness 7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); base; was one-line {thickness 7}
+			{front	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 10 (area body)
+			{rear	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 10 (area body)
+			{left	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 10 (area body)
+			{right	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 10 (area body)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 7 (area body)
+			{bottom	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 7 (area body)
+		}
+	}
+	("vol_body_hole_only" name(hole_bod))
+	{volume "engine"
+		{thickness 10}
+	}
+	{volume "zip1"
+		{component "zip1"}
+		{thickness 6}
+	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0142 inventory is inside the hull now: 0.2 by rule 4 (interior box). Was: thickness 12, front rear top bottom 1
+	{volume "inventory"
+		{thickness 0.2	;закрыт сидени€ми десанта
+		;	{front	1}
+		;	{rear	1}
+		;	{top	1}
+		;	{bottom	1}
+		}
+	}
+	; --- end Godny hitbox armor ---
+	("crew_2_human_inside_left")
+	("crew_human" place(gunner) door1(emit1) door2(emit2) visor(main))
+	("seat_6_human")
+
+	{sensor
+		{visor "main"
+			{vision "tank_main-l"}
+			{bone "mgun1"}
+		}
+	}
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_LowTank_left"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_LowTank_left"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} {end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	;	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	;	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	;	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	;	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+
+	{extender "inventory"
+		{Box
+			{item "ammo dt29_mag" 420}	; 2026-12-04 owner: "use actual sources for where AP was given out" [E] Soviet rule by cartridge, D3, 17 %: 60 AP below, was 480
+			{item "ammo dt29_mag ap" 60}
+		}
+	}
+	{Weaponry
+		{place "mgun2"
+			{type "mgun_hull"}
+			{weapon "dt" filled}
+			{foresight "foresight5"}
+			{gunner "gunner"}
+			{charger "gunner"}
+			("abm_mgun")
+		}
+	}
+
+	{mass 3500}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 3500 kg = 3.5 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 2500}
+	{Chassis
+		("tank_trace" fx("tracks_sm2") step(0.15) len(0.45))
+		{Locomotion ("locomotion")
+			{MaxSpeed 33.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 33.33 km/h = 2/3 x real 50 km/h [H]; was {MaxSpeed 50} (set 2026-12-04 from {maxspeed   18})
+			{maxSpeedAtMaxTurn 10}
+			{StartTime 31.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 14.3 hp/t (50 hp [H1], 3.5 t [H]): pull in top gear = 0.75 x P / (m x 0.8 x V real 50 km/h, middle of the top gear) = 0.72 m/s2, less rolling 0.044 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  10}
+			{TurnTime   6}
+			{TurnStart  0.6}
+			{TurnRadius 6}
+			{TurnStop   0.5}
+			{BrakeTime  1}
+			{StopTime   1.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 21.5 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.044 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.43 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   1.5}
+			{Gears 0.078 0.156 0.324 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of GAZ-AA 4F1R + GAZ-AAA range unit 8F2R (gaz_aa_demult), 5 forward [E]: real 3.9 7.8 16.2 29.6 50 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.2 0.5 1}
+			{RearGears 0.192}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), gaz_aa_demult, 1 gear [E]: real 6.4 km/h (old share x real top 50 km/h) = game 6.4 km/h, share = real / MaxSpeed 33.33; was {RearGears 0.128} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of gaz_aa_demult, 1 gear [E]: real 6.4 km/h as share of the top forward speed; was {RearGears  0.43}
+			{MaxSlope 32}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 32 deg [H] (62.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 50} {RollingResistance 0.044} {DriveBrakeTime 2.7}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 50 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 50 hp x 2/3 = 33.333, the speed scale); RollingResistance 0.044 x g = the 2026-12-04 physical StopTime 21.5 s as rolling drag ((MaxSpeed 33.33 / 3.6) / 21.5 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.7 s = MaxSpeed 33.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 3500} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 3500}
+		}
+		{speed {Normal 33.33} {Fast 33.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 50 km/h); was {speed {Normal 50} {Fast 50}} (set 2026-12-04 from {speed {Normal 18} {Slow 18}})
+	}
+	{Extension "t20.mdl"}
+	{tag "sgf_10 sgr_10 sgs_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm, side 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+	{volume "body7" {tags "op_bay"} {able {holed}}}
+	{volume "inventory" {tags "op_in"}}
+	("vol_body_hole_only" name(hole_bnch))
+	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor = floor box of the open compartment (model volume), op_in so a falling
+	;   round bursts inside
+	; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses": inside floor box
+	;   thickness back from 27 (otfinal) to its value before (new otfinal boxes: 1). A round piercing an op_in volume
+	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
+	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
+	{tag "robz_ckv robz_pm_t20 robz_prk_0 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(19.7) y(7.5) z(10) l(8) w(20) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun), was none
+	("robz_repair_spot" part(mantlet) x(19.7) y(7.5) z(10) l(8) w(20) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone mgun), was none
+}

@@ -1,0 +1,287 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_light/chi-ha57/chi-ha57.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2651) sy(0.5317))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.46 x 2.35 m [I] from the model, box 6.70 x 3.34 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+
+	{collider "tank.light"}
+	{props "light" "turret_rotator" "vision_vehicle_medium" "muzzle_small"}
+
+	{extender "enumerator"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: chi-ha57.def) ---
+	{Volume "body01"	;нижн€€ часть корпуса
+		{component "body"}
+		{tags "body"}
+		{thickness 25	;нижн€€ боковина 20мм	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] lower hull side 20 (Type 97 Chi-Ha; Godny chi-ha57.def the same); base, own value now read on left; was read left 15 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] lower hull side 25, body1 base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:27); base (sides and every slot without its own line); was 20
+			{rear	20}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] hull rear 20, engine rear (MACE +japan/tank_medium/chi_ha/chi_ha.ext:83); was 20 from the base, unchanged
+			{front	20}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] lower hull front (nose) 20, body1 front (MACE +japan/tank_medium/chi_ha/chi_ha.ext:27); was 25
+			;	{rear	20}
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 8 (area body)
+			{bottom	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] belly 8 (Type 97 Chi-Ha; Godny has 10); was own 10, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] belly 12, body1 bottom (MACE +japan/tank_medium/chi_ha/chi_ha.ext:27); was 8
+			{right	25}	;гласис	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] glacis (front deck), Godny figure (chi-ha57.def), lower than read before; own value now read; was own 12, read 15 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] front deck (glacis) 25, body1 top (lower hull top = front deck, Gates of Hell layout) (MACE +japan/tank_medium/chi_ha/chi_ha.ext:27); was 12
+		}
+	}
+	{Volume "body02"	;верхн€€ лева€ часть корпуса
+		{component "body"}
+		{tags "body"}
+		{thickness 25	;верхн€€ боковина 25мм	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] upper hull side 25 (Type 97 Chi-Ha; Godny chi-ha57.def the same); base, own value now read on left; was read left 15 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] upper hull side 25, body2-body7 base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:34-60); value unchanged, was 25 [I]
+			;	{front	25}
+			{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull rear 20 (Type 97 Chi-Ha; Godny chi-ha57.def the same); own value now read; was own 20, read 7 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] hull rear 20, engine rear (MACE +japan/tank_medium/chi_ha/chi_ha.ext:83); value unchanged, was 20 [I]
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull roof 10 (Type 97 Chi-Ha; Godny has 12); was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] hull roof 11, body2..body7 top (MACE +japan/tank_medium/chi_ha/chi_ha.ext:34); was 10
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 15 (area body)
+		}
+	}
+	{Volume "body03"	;верхн€€ права€ часть корпуса
+		{component "body"}
+		{tags "body"}
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] upper hull side 25 (Type 97 Chi-Ha; Godny chi-ha57.def the same); base, own value now read on left; was read left 15 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] upper hull side 25, body2-body7 base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:34-60); value unchanged, was 25 [I]
+			{front	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 25 (area body)
+			{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull rear 20 (Type 97 Chi-Ha; Godny chi-ha57.def the same); own value now read; was own 20, read 7 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] hull rear 20, engine rear (MACE +japan/tank_medium/chi_ha/chi_ha.ext:83); value unchanged, was 20 [I]
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull roof 10 (Type 97 Chi-Ha; Godny has 12); was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] hull roof 11, body2..body7 top (MACE +japan/tank_medium/chi_ha/chi_ha.ext:34); was 10
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 15 (area body)
+		}
+	}
+	{Volume "body04"	;мехвод
+		{component "body"}
+		{tags "body"}
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] upper hull side 25 (Type 97 Chi-Ha; Godny chi-ha57.def the same); base, own value now read on left, right; was read left 15 (area body), right 15 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] upper hull side 25, body2-body7 base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:34-60); value unchanged, was 25 [I]
+			;	{front	25}
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 7 (area body)
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull roof 10 (Type 97 Chi-Ha; Godny has 12); was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] hull roof 11, body2..body7 top (MACE +japan/tank_medium/chi_ha/chi_ha.ext:34); was 10
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body)
+		}
+	}
+	{Volume "body05"	;моторное верхнее
+		{component "body"}
+		{tags "body"}
+		{thickness 25	;верхн€€ боковина 25мм	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] upper hull side 25 (Type 97 Chi-Ha; Godny chi-ha57.def the same); base, own value now read on left, right; was read left 15 (area body), right 15 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] upper hull side 25, body2-body7 base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:34-60); value unchanged, was 25 [I]
+			{front	10}	;стенка моторного	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] engine wall, Godny figure (chi-ha57.def), lower than read before; own value now read; was own 10, read 25 (area body)
+			{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull rear 20 (Type 97 Chi-Ha; Godny chi-ha57.def the same); own value now read; was own 20, read 7 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] hull rear 20, engine rear (MACE +japan/tank_medium/chi_ha/chi_ha.ext:83); value unchanged, was 20 [I]
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull roof 10 (Type 97 Chi-Ha; Godny has 12); was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] engine deck 11, engine top (MACE +japan/tank_medium/chi_ha/chi_ha.ext:83); was 10
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body)
+		}
+	}
+	{Volume "turret"
+		{component "turret"}
+		{tags "turret"}
+		{able {holed}}
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] turret 25 all round (Type 97 Chi-Ha / Shinhoto turret); base, own value now read on rear; was read rear 12 (area turret) | 2026-12-03 (owner: "get all the entities done"): [M] turret 25 all round, turret1 base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:89); value unchanged, was 25 [I]
+			{front	32}	; 2026-11-30 (owner: "77.9 adjust both to 32"): [M] turret front 32, as the Ke-Nu turret front (MACE +japan/tank_light/ke_nu/ke_nu.ext:87-93, turret1 front 32); same early 57 mm Chi-Ha turret; was 25 (base)
+			;	{rear	25}
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] turret roof 10 (Type 97 Chi-Ha); own value now read; was own 10, read 8 (area turret) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] turret roof 11, turret1/turret2 top (MACE +japan/tank_medium/chi_ha/chi_ha.ext:89-98); was 10
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area turret)
+		}
+	}
+	{Volume "turret1"	;командирска€ башенка
+		{component "turret"}
+		{tags "turret"}
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] commander cupola, Godny figure (chi-ha57.def), lower than read before; base; was 17 | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] commander cupola 25, cupola base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:107); base (sides and every slot without its own line); was 17
+			{front	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] commander cupola, Godny figure (chi-ha57.def), lower than read before; was own 17, read 25 (area turret) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] commander cupola 25, cupola base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:107); was 17
+			{rear	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 17, read 12 (area turret) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] commander cupola 25, cupola base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:107); was 12
+			{left	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] commander cupola, Godny figure (chi-ha57.def), lower than read before; was own 17, read 25 (area turret) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] commander cupola 25, cupola base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:107); was 17
+			{right	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] commander cupola, Godny figure (chi-ha57.def), lower than read before; was own 17, read 25 (area turret) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] commander cupola 25, cupola base (MACE +japan/tank_medium/chi_ha/chi_ha.ext:107); was 17
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 17, read 8 (area turret) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] cupola roof 11, cupola top (MACE +japan/tank_medium/chi_ha/chi_ha.ext:107); was 8
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 17, read 8 (area turret)
+		}
+	}
+	("vol_turret_hole_only" name(hole_man))
+	{volume "mantlet"
+		;{thickness 30	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "mantlet", hidden on every slot by the mantlet area (reads 35 35 35 35 35 35); commented out, read values unchanged
+			;;	{front	30}
+			;{rear	10}	;орудие дает небольшую броню
+		;}
+	}
+	{Volume "gun1"
+		{tags "gun"}
+		{component "gun"}
+		{tags "no_target"}
+		;{thickness 35}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "gun1", hidden on every slot by the gun area (reads 15 15 15 15 15 15); commented out, read values unchanged
+		{able {Visible 0} {Obstacle 0} {Contact 0}}
+	}
+	{volume "engine"
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 12 12 12 12 12 12); commented out, read values unchanged
+	}
+	{Volume "cover1"	; 2026-12-03 (owner: "get all the entities done"): volume name corrected to the model name cover1 (chi-ha57.mdl); was "cover01", which the model does not have
+		{component "cover1"}
+		{thickness 10}
+	}
+	{Volume "cover2"	; 2026-12-03 (owner: "get all the entities done"): volume name corrected to the model name cover2 (chi-ha57.mdl); was "cover02", which the model does not have
+		{component "cover1"}
+		{thickness 10}
+	}
+	{Volume "hole1"	;дырка в люке
+		{able clear {hole}}
+	}
+	{Volume "detail6"
+		{component "detail6"}
+		{thickness 6}
+	}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0526 right stowage box detail5, same as detail6 (own component, 6) [I]. Was: none
+	{Volume "detail5"
+		{component "detail5"}
+		{thickness 6}
+	}
+	; --- end Godny hitbox armor ---
+	{Volume "cover1"
+		{able {holed}}
+	}
+	{Volume "cover2"
+	}
+	;{Volume "engine01"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (chi-ha57.mdl) has no volume "engine01"; commented out, was active (lines 127-130)
+		;{component "engine"}
+		;{tags "engine"}
+	;}
+	;{Volume "engine02"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (chi-ha57.mdl) has no volume "engine02"; commented out, was active (lines 131-134)
+		;{component "engine"}
+		;{tags "engine"}
+	;}
+	;{Volume "gun2"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (chi-ha57.mdl) has no volume "gun2"; commented out, was active (lines 135-138)
+		;{component "gun"}
+		;{tags "gun"}
+	;}
+	;{Volume "turret2"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (chi-ha57.mdl) has no volume "turret2"; commented out, was active (lines 139-142)
+		;{component "turret"}
+		;{tags "turret"}
+	;}
+	;{Volume "turret3"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (chi-ha57.mdl) has no volume "turret3"; commented out, was active (lines 143-146)
+		;{component "turret"}
+		;{tags "turret"}
+	;}
+
+	; 2026-12-11 owner: "1 move": breech box 0.30 x 0.25 x 0.25 m, the next smaller size of the calibre norm of BREECH.md (57 mm; the norm box showed through the small turret); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 6 5 5})
+	("armor_light" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(25 25 12 8) body(25 15 7 8)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (0.66 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box moved 0.15 m back from the trunnion rule (at the trunnion it showed through the turret front and sides on the sheet), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -7 0.61 0.95}}
+	; 2026-12-11 owner: "6 add them": MG barrel volume mgun (new in the .mdl), 6 mm = MG barrel figure of ANSWERS A6; no MG part exists in the components, so it is plate only [I]. Was: none
+	{volume "mgun" {thickness 6}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 18}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 18 = 57mm_type97 mean wall 26.0 (how scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun1" {thickness 18}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun1 18 = 57mm_type97 mean wall 26.0 (how scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
+	; 2026-12-11 owner: "you can change the paper designs and those that disagree" / "Use sourced values"; owner: "Remember that any changed numbers still need to keep the earlier applied cast numbers": mantlet 25.0 = Type 97 Chi-Ha 57 mm turret mantlet 25 (Tomczyk via en Wikipedia; combat1 spec; US Special Series 34 front 25 to 33; one source 50, ja Wikipedia / Kamado) [I]; rolled: nominal 25 mm 1:1 = 25.0; the 35 (MACE chi_ha.ext) disagrees with both readings. Was: t(35)
+	("armor_mantlet" t(25.0))	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] mantlet 35 (MACE +japan/tank_medium/chi_ha/chi_ha.ext:102, mantlet); was 25
+	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): the mantlet has a plate behind it (turret front 25), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,
+	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new 0.1 mm plate_mantlet behind the mantlet (chi-ha57.mdl plate_mantlet.vol, turret bone, FULL): the turret is cut open behind the whole mantlet down to this plate, so the mantlet alone is the turret armour there; blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285, so the plate never takes blast on its own; a shell that pierced the mantlet still hits it); full-sphere ray check (10313 directions, about 2 degree steps), exposed/rays at gun elevation 0 0/495024, +20 0/495024, -20 0/495024; interior gap rays before->after 0->0, 0->0, 0->0. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet57 jap aphe" 25}
+			{item "ammo bullet57 jap fg" 60}
+			{item "ammo bullet57 jap heat" 15}
+			{item "ammo type97_mag" 2300}	; 2026-12-04 owner: "use actual sources for where AP was given out" [M] MACE, 0 % AP, safix AP line removed, was 2300
+		}
+	}
+
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "57mm_type97" filling "ammo bullet57 jap aphe" 1}
+			("abm_low_v4")
+		}
+
+		{place "mgun"
+			{basic}
+			{type "mgun_hull"}
+			{weapon "type97_mg" filled}
+			{gunner "driver"}
+			{charger "driver"}
+			{foresight "foresight3"}
+			("abm_mgun")
+			{basic}
+		}
+		{place "mgun2"
+			{type "mgun_rear"}
+			{weapon "type97_mg" filled}
+			{gunner "commander"}
+			{charger "commander"}
+			{foresight "foresight5"}
+			("abm_mgun")
+		}
+	}
+	{sensor
+		{visor "back"
+			{vision "tank_back"}
+			{bone "foresight5"}
+		}
+	}
+
+	("crew_4_human")
+	{placer
+		{place "commander" {visor "back"}}
+	}
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_Kv"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_MiddleArmor"} {end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_MiddleArmor"} {end "pose_seat_armor_2"}}
+			{reverse 	{end	"emit_body"}}
+		}
+
+	}
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit3)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit4)  animation(armor1))
+	("seat_human" place(seat4) bone(seat04) door(emit4)  animation(armor))
+
+	{mass 15000}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.56) len(0.3))
+		{Locomotion ("locomotion")
+			{MaxSpeed 25.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 25.33 km/h = 2/3 x real 38 km/h [H]; was {MaxSpeed 38} (set 2026-12-04 from {MaxSpeed	34})
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 23.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 11.3 hp/t (170 hp [H], 15 t [H]): pull in top gear = 0.75 x P / (m x 0.8 x V real 38 km/h, middle of the top gear) = 0.75 m/s2, less rolling 0.046 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	 25}
+			{TurnTime	14}
+			{TurnStart  1.5}
+			{BrakeTime  1.5}
+			{StopTime   2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.6 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.046 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.45 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{TurnRadius 9}
+			{TurnStop   0.7}
+			{Gears 0.075 0.15 0.329 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Type 97 Chi-Ha 4F1R high-low range 8F2R (chiha_4x2), 5 forward [E]: real 2.9 5.7 12.5 22.8 38 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.2 0.3 1.0}
+			{RearGears 0.225}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), chiha_4x2, 1 gear [E]: real 5.7 km/h (old share x real top 38 km/h) = game 5.7 km/h, share = real / MaxSpeed 25.33; was {RearGears 0.15} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of chiha_4x2, 1 gear [E]: real 5.7 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 34}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 34 deg [H1] (67.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 170} {RollingResistance 0.046} {DriveBrakeTime 2.05}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 170 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 170 hp x 2/3 = 113.333, the speed scale); RollingResistance 0.046 x g = the 2026-12-04 physical StopTime 15.6 s as rolling drag ((MaxSpeed 25.33 / 3.6) / 15.6 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.05 s = MaxSpeed 25.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 15000} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 15000}
+		}
+		{speed {Normal 25.33} {Fast 25.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 38 km/h); was {speed {Normal 38} {Fast 38}} (set 2026-12-04 from {speed {Normal 34} {Slow 34}})
+		{FuelBag
+			{volume 390 }
+			{rate	 15 }
+			{remain 390 }
+			{fuel "fuel"}
+		}
+	}
+	{Extension "chi-ha57.mdl"}
+
+	{bone "gun_rot"
+		{limits -8 25}
+		{speed 0.001}
+	}
+	{bone "turret"
+		{speed 0.003}
+	}
+	{tag "sgf_20 sgr_20 sgs_25 sgtf_30 sgts_25 sgtr_25"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 20 mm, side 25 mm, turret front 30 mm, side 25 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Type 97 Chi-Ha chassis, Mitsubishi SA12200VD diesel [H] (Zaloga, Japanese Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
+	{tag "robz_nxt_68 robz_nxr_15 robz_ckv robz_pm_chi_ha57 robz_prk_100 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet57_jap_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 20.3 kg (count 289, other 19), explodes over 3.04 kg = count 62.35 (bucket 68), 14.24 counts per kg (bucket 15); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 104 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+}

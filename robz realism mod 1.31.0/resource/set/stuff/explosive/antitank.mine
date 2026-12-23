@@ -18,4 +18,14 @@
 		{energy 1}
 		{area 3 6}
 	}
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines):
+	;   marker layer for vehicles with a high floor (M8, Sd.Kfz. 7, 8, 232, Lancia ...: 0.51 to 0.78 m over the mine, out of
+	;   reach of the core above). robz_mine.inc robz_mine_under reads it (energy 0.009 to 0.011) on a hull part and gives the
+	;   belly rule. Was: none.
+	;   Review of the same day: energy 0.01, far under every rule that counts blast energy. Was: 1.1, which broke the thin plates of guns
+	;   (a Nebelwerfer 42 at 0.7 m was lost every time instead of never, the Nebelwerfer 41 lost a wheel).
+	{damage add blastwave
+		{energy 0.01}
+		{area 0.795 0.8}
+	}
 }

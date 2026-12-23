@@ -146,4 +146,8 @@
 	{volume "body2" {component "trail"}}
 	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0187, volume body3 is the outrigger fore and aft arm: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
 	{volume "body3" {component "trail"}}
+	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(0.54) y(0.143) z(-16.695) l(80) w(8) h(2))	; 2026-12-22 repair spot of part turret: the volume turret is blocked by the obstacle zones
+	("robz_repair_spot_on" part(gun) n(1) bone(turret) x(-0.707) y(0.186) z(-16.695) l(28) w(28) h(2))	; 2026-12-22 repair spot of part gun: the volume gun2 is blocked by the obstacle zones
+	("robz_repair_spot_on" part(gun) n(2) bone(turret) x(0.104) y(0.186) z(-16.695) l(28) w(28) h(2))	; 2026-12-22 repair spot of part gun: the volume gun2 is blocked by the obstacle zones
+	("robz_repair_spot_on" part(trail) n(1) bone(body) x(-0.181) y(3.714) z(-7.133) l(8) w(28) h(2))	; 2026-12-22 repair spot of part trail: the volume body2 is blocked by the obstacle zones
 }

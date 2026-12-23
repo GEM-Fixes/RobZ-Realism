@@ -20,6 +20,11 @@
 {boarder}
 {placer {crew}}
 
+; 2026-12-22 owner: "Make sure all repair spots are easily reachable": the macros robz_repair_spot and robz_repair_spot_on (helper
+;   repair places, called at the end of a def) are read here, because every vehicle, gun, mortar and stand reads this file.
+;   The file holds macros only and changes nothing by itself. Was: no line
+(include "/properties/robz_repair_spots.inc")
+
 ; brain_vehicle: {brain "vehicle" {state} {const}}
 ;   e.g. ("brain_vehicle")
 (define "brain_vehicle"

@@ -317,7 +317,7 @@
 			{view stop "smoke3"}
 			{stop_sound "smoke"}
 		}
-		{delay 122
+		{delay 92	; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-24, was 122: the smoke stops at 90 s, its sight block stayed 30 s longer. Now as the smoke grenades
 			{hide 1}
 		}
 	}

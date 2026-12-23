@@ -1,0 +1,231 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/pz4h/pz4j_vet.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.304) sy(0.5651))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.85 x 2.81 m [I] from the model, box 7.12 x 3.83 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "turret_rotator" "vision_vehicle_high" "muzzle_medium_sides" "vehicle_camo_2var2"}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): own plates per hull part, read because the body macro below
+	;   is now 0 on side and top (eGameEntityArmor.cpp:135; as the built pz4h / pz4f). body1 = lower hull, body2 = superstructure.
+	;   Form b on pz4j__body1.vol (read only by pz4j.mdl; E:/arsenal-tmp/wave21/medB/scripts/pz4j_vol.js): right wall -> left (both
+	;   walls on the left slot), glacis -> right (own slot), lower nose slope -> front (as the pz4f / pz4g / pz4h re-tag). Real mm.
+	;   Was ("vol_body_plate_lower" name(body1) mm(30)) and (... name(body2) mm(30)): every slot from the body area 80 30 20 26.
+	{volume "body1"	; lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; hull side walls (left slot, both sides), [G] Gates of Hell panzer4j.ext:49 base 30; was 30 (body area)
+			{front	80}	; nose and lower nose slope (form b), [G] Gates of Hell panzer4j.ext:50; was 80 (body area; lower nose slope 26, bottom slot)
+			{top	0.1}	; inner face under body2 (body2 covers it end to end), as the built pz4f / pz4g; was 26 (body area)
+			{right	20}	; glacis (form b, own slot), [G] Gates of Hell panzer4j.ext:51; was 80 (body area, front slot)
+			{rear	20}	; lower rear plate, [G] Gates of Hell panzer4j.ext:66 (engine1 rear); was 20 (body area)
+			{bottom	10}	; belly, [G] Gates of Hell panzer4j.ext:53; was 26 (body area)
+		}
+	}
+	{volume "body2"	; superstructure
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; superstructure sides and angled front corners, [G] Gates of Hell panzer4j.ext:57 base 30 (engine bay upper side 20, Gates of Hell panzer4j.ext:71, shares the slot); was 30 (body area)
+			{front	80}	; driver plate, [G] Gates of Hell panzer4j.ext:58; was 80 (body area)
+			{top	12}	; roof and engine deck (deck 10, [G] Gates of Hell panzer4j.ext:73, not split: no free slot), [G] Gates of Hell panzer4j.ext:59; was 26 (body area)
+			{rear	20}	; upper rear plate, [G] Gates of Hell panzer4j.ext:74 (engine2 rear); was 20 (body area)
+			{bottom	26}	; hidden join over body1 and the floor over the tracks, keeps the figure it read, as the built pz4f / pz4g; was 26 (body area)
+		}
+	}
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): the def named "shieldl61" and "shieldl62", which pz4j.mdl does not have; the model has the part as
+	;   "shieldl6" (bone shieldl6, ID=shieldL6), so the name is corrected and the second copy is a comment; was {volume "shieldl61"} and {volume "shieldl62"}
+	{volume "shieldl6"
+		{tags "shield"}
+		{component "shieldl6"}
+	}
+	; {volume "shieldl62" {tags "shield"} {component "shieldl6"}}	; 2026-12-03: second copy of the same part, see above
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): body area 0 on side and top so the own plates of body1 and body2 above are read; front 80
+	;   and rear 20 stay ([G] Gates of Hell panzer4j.ext:50,58 / :66,74). Turret top 0 so the own turret slots below are read. turret front 50, side 30,
+	;   rear 30 = [G] Gates of Hell panzer4j.ext:78-79 (rear 25 at :81 is the flat rear roof part, as the built pz4h). Was turret(50 30 30 10) body(80 30 20 26)
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_medium" turret(50 30 30 0) body(80 0 20 0))	; was turret(50 30 30 10) body(80 30 20 26)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.03 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box 0.25 to 0.75 m behind the trunnion, as the pz4h trial (same turret: at the trunnion the 0.5 m box shows through the turret front edge), measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -10 0.14 -1.28}}
+	; 2026-12-11 owner: "6 add them": new hull MG barrel volume mgun1 (place mgun1), box on the barrel mesh in the mdl; 6 = MG barrel figure of ANSWERS.md A6 (no figure in this def) [I]. Was: none
+	{volume "mgun1" {thickness 6}}
+	; 2026-12-11 owner: "6 add them": new coaxial MG barrel volume mgun2 (place mgun2), box on the barrel mesh in the mdl; 6 = MG barrel figure of ANSWERS.md A6 (no figure in this def) [I]. Was: none
+	{volume "mgun2" {thickness 6}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 33}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 33 = 75mm_kwk40 mean wall 47.3 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): turret roof 16, [G] Gates of Hell panzer4j.ext:80; was 10 (turret area). Bottom (turret ring, hidden) keeps 10; was 10
+	{volume "turret" {thickness 30 {top 16} {bottom 10}}}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": new volumes zip1 (turret bin) and cupola, as pz4h.def: zip1 5 [G] Gates of Hell panzer4j basket 5; cupola 50, top 8 [G] Gates of Hell panzer4j cupola, tag and part turret as pz4h. Was: no volumes
+	{volume "zip1" {thickness 5}}
+	{volume "cupola" {tags "turret"} {component "turret"} {thickness 50 {top 8}}}
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": engine box is interior (no face seen in any of the six sheet views; the hull plates around it carry the plate figures), so it reads a realistic engine figure, not the hull plates: 10 all round, the [I] figure for tanks in ANSWERS.md A8. Was: t(30 30 20 26)
+	("armor_engine"  t(10 10 10 10))
+	("armor_mantlet" t(50))
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): the model names its mantlet "mantled", which the "mantlet*" area does not cover:
+	;   it read 0 on every slot. Own figure 50 on every slot, [G] Gates of Hell panzer4j.ext:85 mantlet 50 (mantlet1 front 50 at :89 is the gun mount); not
+	;   cast; as the built pz4f / pz4g; was 0. The armor_mantlet line above is left as it is: the model has no "mantlet" volume.
+	{volume "mantled"
+		{tags "mantlet"}
+		{component "mantlet"}
+		{thickness 50}
+	}
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "move the mantlet to gun group , remove it from the spalling"): the turret front 50 sits behind the mantlet
+	;   as on the built pz4f / pz4h (same family; no own ray check for pz4j, [I]), so it is part of the gun: tag "mantlet_gun" takes
+	;   it out of the spall rows and the turret hit rows (tank.inc); "-turret" drops a turret tag if one is set; was: no mantlet tag
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantled" {tags "-turret" "mantlet" "mantlet_gun"}}
+	; 2026-12-11 owner: "Do as you think best for all the mantlet changes. Just make sure none of the 0.1 backing turret dummy plates are exposed to blasts or hits by themselves": new plate_mantlet (pz4j.mdl, pz4j__port_plate.vol, on the elevating bone gun_rot so it moves with the mantlet; component turret):
+	;   the turret volume is cut open behind the mantlet (port, opening 40 % of the mantlet face, inset 10 % or more), so the mantlet alone is the armour over the gun port; 0.1 on every side;
+	;   blast off ({able {blast 0}}: the blast wave skips a volume without the blast able, edamageblastwave.cpp:285); full-sphere ray check (2 deg steps, gun at 0 / min / max and 3 elevations between): 0 rays reach it without the mantlet or a real plate first. Was: no volume
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	; 2026-12-11 owner: "amend the polygon shape and add another most likely. So have another agent make sure it all aligns perfectly": new plate_ring (gap filler round plate_mantlet on gun_rot), the turret front figure 50 on every face (no 0.1 face), component turret. Was: no volume
+	{volume "plate_ring" {tags "turret"} {component "turret"} {thickness 50}}
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "Spaced plates are their own thing"): skirts, own shield* volumes, 5, [G] Gates of Hell panzer4j.ext:7,25-35; was 10
+	("shield" args 5)
+
+	{extender "shield"
+		{on}
+	}
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldl3" {tags "shield"}}
+	{component "shieldl4" {tags "shield"}}
+	{component "shieldl5" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+	{component "shieldr3" {tags "shield"}}
+	{component "shieldr4" {tags "shield"}}
+	{component "shieldr5" {tags "shield"}}
+
+	("crew_4_human_extended")
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_pz4_driver"} {end "seat_gunner_stand"} {base "open_driver"}}
+			{reverse 	{end	"board_pz4_driver" -1} {base "open_driver" -1}}
+		}
+		{anm "left"
+			{forward	{begin	"board_tank_right"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_left"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_highArmor"} 	{end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_lowArmor"} {end "pose_seat_armor_2"}}
+			{reverse 	{end	"emit_body"}}
+		}
+		{anm "armor2"
+			{forward	{begin	"board_lowArmor"} {end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	("gunner_visible")
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor1))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor2))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+
+
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 3150 (box + loaded in the weapons; MG AP belt 40 %); [H] Pz IV H and J: 3150 rounds of 7.92 mm (de.wikipedia, Quartermaster Section) [G] GoH 3150
+	{extender "inventory"
+		{box
+			{item "ammo bullet75 ger apcbc" 37}
+			{item "ammo bullet75 ger fg" 40}
+			{item "ammo bullet75 ger apcr" 4}
+			{item "ammo bullet75 ger heatc" 5}
+			{item "mg42" filled {user "mgun"}}
+			{item "ammo mg_mauser belt" 1600}	; 2026-12-05 vehloads2: was 950; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 600 AP below, was 1550
+			{item "ammo mg_mauser belt ap" 1250}	; 2026-12-05 vehloads2: was 600
+		}
+	}
+
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "75mm_kwk40(L48)_vet" filling "ammo bullet75 ger apcbc" 1}
+			("abm_veteran")
+		}
+		{place "mgun"
+			{type "mgun_aa"}
+			{gunner "gunner2"}
+			{charger "gunner2"}
+			{LinkBone "mgun1_rot"}
+			{LinkAnimation "off"}
+			("abm_mgun")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "mg34_optic" filled}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "mg34_optic" filled}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{mass 25500}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.21))
+		{Locomotion ("locomotion")
+			{MaxSpeed 25.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 25.33 km/h = 2/3 x real 38 km/h [H]; was {MaxSpeed 38} (set 2026-12-04 from {MaxSpeed	 28})
+			{maxSpeedAtMaxTurn 4}
+			{StartTime 18.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12 hp/t (300 hp [H], 25 t [H]): pull in top gear = 0.75 x P / (m x 0.74 x V real 38 km/h, middle of the top gear) = 0.86 m/s2, less rolling 0.049 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	  40.8}
+			{TurnTime  	  17.1}
+			{TurnStart  1.4}
+			{BrakeTime    1}
+			{StopTime     2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 14.6 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.049 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.48 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
+			{TurnRadius   8}
+			{TurnStop   0.8}
+			{Gears 0.107 0.2 0.324 0.486 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF SSG 76 6F 1R synchromesh (ssg76), 6 forward [E]: real 4.5 8.4 13.6 20.4 29.4 42 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.13 0.23 0.33 1}
+			{RearGears 0.207}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), ssg76, 1 gear [H] IL-2 sheet (game studio) Pz IV G: 6.7 at 48.5 top: real 5.2 km/h at real top 38 km/h = game 5.2 km/h (was 4.2), share = real / MaxSpeed 25.33; was {RearGears 0.165} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), ssg76, 1 gear [E]: real 4.2 km/h (old share x real top 38 km/h) = game 4.2 km/h, share = real / MaxSpeed 25.33; was {RearGears 0.11} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ssg76, 1 gear [E]: real 4.6 km/h as share of the top forward speed; was {RearGears 0.28}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 300} {DriveMass 25000} {RollingResistance 0.049} {DriveGears 0.118 0.221 0.358 0.537 0.774 1.105} {DriveBrakeTime 2.05}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 300 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 300 hp x 2/3 = 200, the speed scale); DriveMass 25000 kg = 25 t (loco.report; the entity {mass} 25500 stays for the physics); RollingResistance 0.049 x g = the 2026-12-04 physical StopTime 14.6 s as rolling drag ((MaxSpeed 25.33 / 3.6) / 14.6 / g); Gears = the whole ssg76 box, 6 gears, real km/h / real top 38 (governed: last gear 42 km/h above the top) (Classic keeps {Gears 0.107 0.2 0.324 0.486 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.05 s = MaxSpeed 25.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 670 }
+			{rate	37 }
+			{remain 670 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 25.33} {Fast 25.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 38 km/h); was {speed {Normal 38} {Fast 38}} (set 2026-12-04 from {speed {Normal 28} {Slow 28}})
+	}
+
+	{Extension "pz4j.mdl"}
+
+	{bone "turret"
+		{speed 0.0021}
+	}
+	{bone "gun_rot"
+		{speed 0.0012}
+	}
+
+	{bone "turret_mgun"
+		{limits -30 30}
+		{speed 0.03}
+		{terminator}
+	}
+	{tag "sgf_80 sgr_20 sgs_30 sgtf_50 sgts_30 sgtr_30"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 20 mm, side 30 mm, turret front 50 mm, side 30 mm, rear 30 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_68 robz_nxr_10 robz_ckv robz_pm_pz4j_vet robz_prk_220 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 28.11 kg (count 292.1, other 19), explodes over 4.22 kg = count 62.81 (bucket 68), 10.39 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 202.96 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+}

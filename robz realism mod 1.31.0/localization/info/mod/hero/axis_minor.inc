@@ -34,4 +34,5 @@
 {"hungarian_tiger_ace_hero(axis_minor)" "Brings: PzKpfw VI Tiger Ausf. E 'Tiger Ace'\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 250 m | pen 143 mm at 250 m (APCR)\n Rounds: AP 40, APCR 6, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; -- button hero, group h15 --
 ; [new] card "karlthor" cost 12 lvl 1 | soldiers axm_ger_vehicle_supporter x5, axm_ita_tankcommander | vehicles karlthor | tags sheavy hero 44 artillery heavyart heavy 45 ger 43 42 41 | units/axis_minor/vehicles.set:155 | also under ger/v22
-{"karlthor" "Karl-Gerät heavy mortar 'Thor' with specialist crews. Devastating siege fire; extremely valuable and slow - operate from depth with ample security."}
+; 2026-12-22 card renamed; the key was "karlthor"
+{"karlthor_hero(axis_minor)" "Karl-Gerät heavy mortar 'Thor' with specialist crews. Devastating siege fire; extremely valuable and slow - operate from depth with ample security."}

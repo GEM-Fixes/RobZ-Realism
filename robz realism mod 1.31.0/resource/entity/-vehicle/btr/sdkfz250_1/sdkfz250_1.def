@@ -1,6 +1,7 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position 12 0 -0.9}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2357) sy(0.473) ox(-1.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.78 x 2.01 m [I] from the model, box 5.96 x 2.97 m, class l3w2, centre -0.06 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_medium" "switch_mgun" "opened"}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
@@ -171,7 +172,7 @@
 			{Gears 0.079 0.121 0.281 0.429 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Maybach Variorex SRG 102 128 H semi-automatic 7F3R Sd.Kfz. 10 / 250 (variorex_250), 7 forward [E]: real 6 9.2 14 21.4 32.6 49.8 76 km/h, share of top; 7 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
 			{RearGears 0.127 0.207 0.3}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), variorex_250, 3 gears [H1] IL-2 sheet (game studio) Sd.Kfz. 10/5, same box: 5.9 9.6 13.9 at 69.6 top: real 6.4 10.5 15.2 km/h at real top 76 km/h = game 6.4 10.5 15.2 km/h (was 6 9.2 14), share = real / MaxSpeed 50.67; was {RearGears 0.119 0.182 0.276} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), variorex_250, 3 gears [E]: real 6 9.2 14 km/h (old share x real top 76 km/h) = game 6 9.2 14 km/h, share = real / MaxSpeed 50.67; was {RearGears 0.079 0.121 0.184} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of variorex_250, 3 gears [E]: real 6 9.2 14 km/h as share of the top forward speed; was {RearGears  0.25}
 			{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [H1] (44.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 100} {DriveClass "halftrack"} {DriveMass 5700} {DriveBrakeTime 3.42})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 100 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 100 hp x 2/3 = 66.667, the speed scale); DriveClass halftrack; DriveMass 5700 kg = 5.7 t (loco.report; the entity {mass} 5800 stays for the physics); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.42 s = MaxSpeed 50.67 km/h / 3.6 / (0.42 x g), fallback rule 0.42 g halftrack (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 100} {DriveClass "halftrack"} {DriveMass 5700} {DriveBrakeTime 3.42})
 		}
 		{FuelBag
 			{volume 140}
@@ -193,9 +194,12 @@
 	{bone "mgun_rot2"
 		{limits -15 15}		;gun min up to max down
 	}
-	{tag "sgf_16 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_16 sgr_8 sgs_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 8 mm, side 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	{tag "robz_ckv robz_pm_sdkfz250_1 robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_m24 robz_ckt_6 robz_cki_t_m24x5 robz_ckd_1 robz_ckk_18 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events g6 t6 d1 + small arms, box 17.68 kg, mass small. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(-0.7) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret_mgun), was none
+	("robz_repair_spot" part(gun) x(-0.7) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret_mgun), was none
+	("robz_repair_spot" part(mantlet) x(-0.7) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret_mgun), was none
 }

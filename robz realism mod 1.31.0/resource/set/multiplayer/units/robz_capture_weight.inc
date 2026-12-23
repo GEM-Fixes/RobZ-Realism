@@ -12,6 +12,9 @@
 ; Read last in every era list (units_41 .. units_45.set, after vehicles_x.set): each line below merges into the card
 ; of the same name and sets only its cw. Tanks keep cw 0, ammo boxes, airdrop and off-map spawners keep their values.
 ; Units that already had a cw above 0 are left as they are and are not listed here (scorecheck --check --verbose).
+; Names here must be all lower case, whatever the card list writes. The game keeps card names in lower case and looks
+; a repeated name up exactly as typed: a capital letter makes a second, empty card, and that one hides the real card.
+; 2026-12-22 owner: "The lancia car is definitely missing in game". Lancia1ZM -> lancia1zm, bredaM31 -> bredam31.
 ; Check: node build/scorecheck/scorecheck.js --check (fails on a cannon, car or armoured car with cw 0).
 ; ===============================================================================================================
 
@@ -34,7 +37,7 @@
 {"bl6"                                 ("robz_cw_cannon")}
 {"bl72"                                ("robz_cw_cannon")}
 {"bofors"                              ("robz_cw_cannon")}
-{"bredaM31"                            ("robz_cw_cannon")}
+{"bredam31"                            ("robz_cw_cannon")}
 {"bredasafat77_stan"                   ("robz_cw_cannon")}
 {"brixia45"                            ("robz_cw_cannon")}
 {"cannone9053"                         ("robz_cw_cannon")}
@@ -93,7 +96,7 @@
 {"zb53_stan"                           ("robz_cw_cannon")}
 
 ; ----- armoured car: cw 2, 74 units ---------------------------------------------------------------------------------
-{"Lancia1ZM"                           ("robz_cw_armoured_car")}
+{"lancia1zm"                           ("robz_cw_armoured_car")}
 {"ab41"                                ("robz_cw_armoured_car")}
 {"ba11"                                ("robz_cw_armoured_car")}
 {"ba64"                                ("robz_cw_armoured_car")}

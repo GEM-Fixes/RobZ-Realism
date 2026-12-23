@@ -423,8 +423,8 @@
 {"pz4h_seq(ger)" "Brings: PzKpfw IV Ausf. H\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; carddesc v1 c87a891b 2026-12-10
 {"pz4h_seqx2(ger)" "Brings: PzKpfw IV Ausf. H\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
-; carddesc v1 4955f043 2026-12-10
-{"stug3g_seq(ger)" "Brings: StuG III Ausf. G\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
+; carddesc v1 d7f84907 2026-12-10
+{"stug3g_seq(ger)" "Brings: StuG III Ausf. G\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
 ; carddesc v1 83adeb7c 2026-12-10
 {"pak38_elite" "Brings: 50mm PaK 38 [Elite], Heavy Ammunition Crate (German)\n 50mm PaK 38 [Elite]: Gun, crew 2 | 50mm PaK 38, range 210 m, pen 51 mm at 210 m (APCR) | AP 5, APCR 5, HEAT 5, HE 5 | needs a tow\n Heavy Ammunition Crate (German): Ammunition crate, crew 2 | resupplies ammunition nearby"}
 ; carddesc v1 bbaf1115 2026-12-10
@@ -432,7 +432,8 @@
 ; carddesc v1 9b2cc357 2026-12-10
 {"lssah_mech(ger_ss)" "Brings: SdKfz 251/1, 11 men\n Armoured vehicle, light armour | Crew 1\n MGs: main MG 34 x2\n Does: tows guns, resupplies ammunition nearby\n Notes: open top\n Men 11 | Skill 8 (1 man 9, 2 men 6), start rank 5\n Weapons: Karabiner 98k [Veteran] x3, StG 44 x2, G43 x2\n AT: Panzerfaust 100 x2, Panzerfaust 60, RPzB 54 'Panzerschreck'"}
 ; carddesc v1 7e19d0bd 2026-12-10
-{"elites_44_drop(ger_ss)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 3 (4 leaders 10/9/6, 2 men 10), start rank 5\n Weapons: Karabiner 98k x6, MP 40 x4, MG 34 x2\n AT: Panzerfaust 30, Panzerwurfmine x7"}
+; 2026-12-22 skills and ranks as in the soldier files; was: {"elites_44_drop(ger_ss)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 3 (4 leaders 10/9/6, 2 men 10), start rank 5\n Weapons: Karabiner 98k x6, MP 40 x4, MG 34 x2\n AT: Panzerfaust 30, Panzerwurfmine x7"}
+{"elites_44_drop(ger_ss)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 3 (leader 7, asst. 7, 2 MG men 6)\n Weapons: Karabiner 98k x6, MP 40 x4, MG 34 x2\n AT: Panzerfaust 30, Panzerwurfmine x7"}
 ; carddesc v1 bb4fd89e 2026-12-10
 {"schwimmwagen" "Brings: Schwimmwagen\n Car, unarmoured | Crew 3 | Riders 2\n MGs: main MG 42 w/ 250-round Belt\n Does: tows guns\n Notes: amphibious"}
 ; carddesc v1 e5f8c2d1 2026-12-10
@@ -553,8 +554,8 @@
 {"flammpz38" "Brings: Flammpanzer 38\n Flame tank, heavy armour | Crew 4\n MGs: roof MG 42\n Flamer: Flamer Flamm 40\n Notes: no turret, side skirts"}
 ; carddesc v1 97d1feb1 2026-12-10
 {"stug3f" "Brings: StuG III Ausf. F\n Medium tank destroyer, medium armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 19, APCR 2, HEAT 5, HE 17\n Notes: no turret"}
-; carddesc v1 1395017a 2026-12-10
-{"stug4g" "Brings: StuG IV Ausf. G\n Medium tank destroyer, medium armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 29, APCR 2, HEAT 5, HE 26\n MGs: coaxial MG 34, roof MG 42\n Notes: side skirts"}
+; carddesc v1 1264c6a3 2026-12-10
+{"stug4g" "Brings: StuG IV Ausf. G\n Medium tank destroyer, medium armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 29, APCR 2, HEAT 5, HE 26\n MGs: coaxial MG 34, roof MG 42\n Notes: side skirts"}
 ; carddesc v1 44fbf52f 2026-12-10
 {"sdkfz_251_16_flammpanzerwagen_hero(ger_ss)" "Brings: SdKfz 251/16 Flammpanzerwagen\n Flame carrier, light armour | Crew 5\n MGs: main MG 34, rear MG 34\n Flamer: Flammenwerfer 14 x2\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 b2541d7d 2026-12-10
@@ -579,8 +580,8 @@
 {"sfh18_towed_ger2" "Brings: sFH 18 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n sFH 18: Gun, crew 2 | 150mm sFH 18, range 440 m | HE 6, Smoke 6 | needs a tow"}
 ; carddesc v1 17a7934c 2026-12-10
 {"sdkfz182b" "Brings: PzKpfw VI Tiger Ausf. B 'Porsche Turret'\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 43 | range 250 m | pen 176 mm at 250 m (AP)\n Rounds: AP 38, HEAT 5, HE 36\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
-; carddesc v1 82c6ca54 2026-12-10
-{"stug3g_vet" "Brings: StuG III Ausf. G [Veteran]\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 | range 210 m | pen 111 mm at 210 m (APCR)\n Rounds: AP 22, APCR 4, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
+; carddesc v1 0c4c279f 2026-12-10
+{"stug3g_vet" "Brings: StuG III Ausf. G [Veteran]\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 210 m | pen 111 mm at 210 m (APCR)\n Rounds: AP 22, APCR 4, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
 ; carddesc v1 eae52f0d 2026-12-10
 {"pz4j_vet" "Brings: PzKpfw IV Ausf. J [Veteran]\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/48 | range 210 m | pen 111 mm at 210 m (APCR)\n Rounds: AP 37, APCR 4, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; carddesc v1 12b3acc8 2026-12-10
@@ -811,8 +812,8 @@
 {"pz5g" "Brings: PzKpfw V Panther Ausf. G\n Medium tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 42 L/70 | range 230 m | pen 159 mm at 230 m (APCR)\n Rounds: AP 36, APCR 4, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; carddesc v1 17f3f804 2026-12-10
 {"pz6e" "Brings: PzKpfw VI Tiger Ausf. E\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 43, APCR 2, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
-; carddesc v1 4955f043 2026-12-10
-{"stug3g" "Brings: StuG III Ausf. G\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
+; carddesc v1 d7f84907 2026-12-10
+{"stug3g" "Brings: StuG III Ausf. G\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
 ; carddesc v1 343125cf 2026-12-10
 {"vickers" "Brings: 3.7-Inch QF AA Mk.II\n AA gun | Crew 2\n Gun: 93mm 32pdr | range 230 m | pen 119 mm at 230 m (AP)\n Rounds: AP 5, HE 4\n Notes: needs a tow"}
 ; carddesc v1 0ef90b47 2026-12-10
@@ -849,8 +850,8 @@
 {"pz5d" "Brings: PzKpfw V Panther Ausf. D\n Medium tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 42 L/70 | range 230 m | pen 159 mm at 230 m (APCR)\n Rounds: AP 34, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), left 3 x smoke gun, right 3 x smoke gun\n Notes: side skirts"}
 ; carddesc v1 c1e74e03 2026-12-10
 {"marder_3h" "Brings: Marder III Ausf. H\n Light tank destroyer, medium armour | Crew 4\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 19, APCR 4, HEAT 4, HE 10\n MGs: hull TK vz. 37 mounted\n Notes: open top, no turret"}
-; carddesc v1 585147ea 2026-12-10
-{"stug3f_8" "Brings: StuG III Ausf. F/8\n Self-propelled gun, medium armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 19, APCR 2, HEAT 5, HE 17\n Notes: no turret"}
+; carddesc v1 83d03ff8 2026-12-10
+{"stug3f_8" "Brings: StuG III Ausf. F/8\n Self-propelled gun, medium armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 19, APCR 2, HEAT 5, HE 17\n Notes: no turret"}
 ; carddesc v1 1e651615 2026-12-10
 {"elites_42_drop(jap)" "Brings: Dropzone, 15 men\n Drop-zone\n Men 15 | Skill 7\n Weapons: Type 2 TERA x9, Type 100 SMG x4, Type 99 LMG x2\n AT: Type 3 AT grenade x15"}
 ; carddesc v1 cbb911b6 2026-12-10
@@ -893,8 +894,8 @@
 {"m4a3_75_seqx2(usa)" "Brings: 2 x M4A3 Sherman\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 38, HE 55, Smoke 10\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; carddesc v1 e619712f 2026-12-10
 {"m4a3e8_seqx2(usa)" "Brings: 2 x M4A3E8(76)W Sherman\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 76mm M1A2 | range 200 m | pen 156 mm at 200 m (APCR)\n Rounds: AP 28, APCR 2, HE 36, Smoke 4\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
-; carddesc v1 3e226b7a 2026-12-10
-{"stug3g_seqx2(ger)" "Brings: 2 x StuG III Ausf. G\n Each: medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
+; carddesc v1 078bf828 2026-12-10
+{"stug3g_seqx2(ger)" "Brings: 2 x StuG III Ausf. G\n Each: medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
 ; carddesc v1 b5de7977 2026-12-10
 {"staghound_seqx2(eng)" "Brings: 2 x Staghound Mk.I\n Each: armoured car, medium armour | Crew 4\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 40, HE 40\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Does: tows guns"}
 ; carddesc v1 dba28828 2026-12-10

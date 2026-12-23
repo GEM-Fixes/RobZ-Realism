@@ -301,13 +301,13 @@ function sourceLines(cards, price, classOf) {
 function capture(cards, classOf) {
   const rows = [];
   for (const era of ERAS) {
-    const last = new Map();
-    for (const c of cards) if (c.era === era) { const o = last.get(c.name) || {}; if (c.cw !== undefined) { o.cw = c.cw; o.cwLine = c.cwLine; } o.card = true; last.set(c.name, o); }
+    const last = new Map();   // 2026-12-23: names in lower case, as the game keeps them. Was: compared as typed, so Lancia1ZM and bredaM31 showed cw 0
+    for (const c of cards) if (c.era === era) { const o = last.get(c.name.toLowerCase()) || {}; if (c.cw !== undefined) { o.cw = c.cw; o.cwLine = c.cwLine; } o.card = true; last.set(c.name.toLowerCase(), o); }
     const sold = new Set();
     for (const c of cards) if (c.era === era && c.button && c.cost !== undefined && !/^mp\//.test(c.name)) for (const e of entitiesOf(c)) sold.add(e);
     for (const e of sold) {
       const cls = classOf(e);
-      const o = last.get(e);
+      const o = last.get(e.toLowerCase());
       const cw = !o ? 1 : (o.cw === undefined ? 1 : parseFloat(o.cw));    // engine: no card or no {cw} = 1
       rows.push({ era, entity: e, cls, cw, from: o ? (o.cwLine || 'card without cw') : 'no card' });
     }
@@ -337,8 +337,11 @@ function main() {
   console.log('capture weight (entity x era list): ' + Object.entries(by).sort().map(([k, n]) => k + ': ' + n).join(', '));
   for (const r of zero) console.log('  CW0 ' + r.era + ' ' + r.entity + ' (' + r.cls + ') cw ' + r.cw + ' from ' + r.from);
   if (verbose) { const t = {}; for (const r of cap.filter(r => r.cls === 'tank')) { const k = 'tank cw ' + r.cw; t[k] = (t[k] || 0) + 1; } console.log('left alone: ' + JSON.stringify(t)); }
-  const fail = bad.length + zero.length;
-  console.log(fail ? 'FAIL: ' + bad.length + ' score lines off the rule, ' + zero.length + ' cannons / cars / armoured cars with cw 0' : 'OK');
+  // 2026-12-23: a capital in a name of robz_capture_weight.inc makes a second, empty card that hides the real one (the Lancia fault)
+  const caps = fs.readFileSync(path.join(UNITS, 'robz_capture_weight.inc'), 'latin1').split(/\r?\n/).map((t, i) => [i + 1, (t.match(/^\s*\{"([^"]+)"/) || [])[1]]).filter(x => x[1] && /[A-Z]/.test(x[1]));
+  for (const [l, n] of caps) console.log('  CAPITAL robz_capture_weight.inc:' + l + ' ' + n + ': write it in lower case, else the card disappears');
+  const fail = bad.length + zero.length + caps.length;
+  console.log(fail ? 'FAIL: ' + bad.length + ' score lines off the rule, ' + zero.length + ' cannons / cars / armoured cars with cw 0, ' + caps.length + ' names with a capital' : 'OK');
   process.exit(fail ? 1 : 0);
 }
 if (require.main === module) main();

@@ -1,0 +1,129 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/car/botond/botond.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/car.ext")
+
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2532) sy(0.5611) ox(-2.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.81 x 2.21 m [I] from the model, box 7.07 x 3.19 m, class l3w2, centre -0.13 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
+	{collider "truck"}
+	{props "vehicle" "car" "truck" "-wheeled" "wheeled_6" "windowed" "vision_vehicle_medium" "open_door2"}	; 2026-12-22 owner: "yes" (N-876): six wheels, two flat = slow, three = stop; "-wheeled" takes out the word of car.ext. Was: "wheeled" (stop at two)
+	{able "emit_on_attack"}
+	("armor_medium" args 1.0)
+
+	("crew_2_human")
+	("board_animation"
+		place(driver)
+		board_begin(board_big-midcar_driver)
+		board_end(seat_driver_car)
+		base(doorleft)
+	)
+	("board_animation"
+		place(commander)
+		board_begin(board_big-midcar)
+		board_end(seat_passenger)
+		base(doorright)
+	)
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+	;	("seat_inside")
+	{boarder
+		{anm "passenger"
+			{forward	{begin	"board_dodge_bodyback"} {end "seat_passenger"} {base "doorback"}}
+			{reverse 	{end	"emit_body" 1} {base "doorback"}}
+		}
+	}
+	("crew_human" place(seat1)	bone(seat01)	door(emit3)	animation(passenger))
+	("crew_human" place(seat2)	bone(seat02)	door(emit3)	animation(passenger))
+	("crew_human" place(seat3)	bone(seat03)	door(emit3)	animation(passenger))
+	("crew_human" place(seat4)	bone(seat04)	door(emit3)	animation(passenger))
+	("crew_human" place(seat5)	bone(seat05)	door(emit3)	animation(passenger))
+	("crew_human" place(seat6)	bone(seat06)	door(emit3)	animation(passenger))
+	("crew_human" place(seat7)	bone(seat07)	door(emit3)	animation(passenger))
+	("crew_human" place(seat8)	bone(seat08)	door(emit3)	animation(passenger))
+	;	("crew_human" place(seat9)	bone(seat09)	door(emit3)	animation(passenger))
+	;	("crew_human" place(seat10) 	bone(seat10)	door(emit3)	animation(passenger))
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	("wheel" args "wheelright3")
+	("wheel" args "wheelleft3")
+
+	{Volume "bodyback"
+		;{thickness 5}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 5 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 5
+	}
+	{volume "shieldr1"
+		{thickness 0.5}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": shieldr1 is the canvas cover, 1 -> 0.5 canvas figure (BAL:4725 canvas 0.5; W0360) [I]. Was: {thickness 1}
+	}
+	{component "shieldr1"
+		{RepairTime 10}
+	}
+	{component "cabin"
+		{RepairTime 12}
+	}
+	{volume "cabin"
+		;{thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area cabin figure 2 of this def, which is what the volume reads (said once there); was 3
+	}
+	{volume "engine"
+		;{thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area engine figure 1.5 of this def, which is what the volume reads (said once there); was 3
+	}
+	; 2026-12-11 owner: "9 rename": volume name Body -> body, the lower-case name of the model volume, so this def block names it the standard way [I: reading unchanged where names match without case; where the engine matches case-sensitively the block was dead and now gives the body volume its tag body / component body]. Was: Body
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
+
+
+	{mass 2000}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 40}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 40 km/h = 2/3 x real 60 km/h [H1]; was {MaxSpeed 60} (set 2026-12-04 from {MaxSpeed   38})
+			{maxSpeedAtMaxTurn 12}
+			{TurnRadius 6}
+							{Gears 0.132 0.228 0.445 0.798 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 5F1R truck box Fiat 626 NLM, Botond 38M (truck_5sp_generic), 5 forward [E]: real 8.6 14.8 28.9 51.9 65 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/botond/botond.def:76)
+						{RearGears 0.201}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), truck_5sp_generic, 1 gear [E]: real 8 km/h (old share x real top 60 km/h) = game 8 km/h, share = real / MaxSpeed 40; was {RearGears 0.134} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of truck_5sp_generic, 1 gear [E]: real 8.7 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/botond/botond.def:76)
+					{StartTime 9.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 35 hp/t (70 hp [H1], 2 t [H]): pull in top gear = 0.85 x P / (m x 0.9 x V real 60 km/h, middle of the top gear) = 1.48 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was 15 from resource/properties/car.ext:107 (via resource/entity/-vehicle/car/botond/botond.def:76)
+				{StopTime 4}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04); 1.30.10 had no line here, the value was inherited from properties/car.ext ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/car/botond/botond.def:76)
+			{MaxSlope 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [H1] (36.4 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 70} {DriveGears 0.143 0.247 0.482 0.865 1.083} {DriveBrakeTime 2.27}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 70 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 70 hp x 2/3 = 46.667, the speed scale); Gears = the whole truck_5sp_generic box, 5 gears, real km/h / real top 60 (governed: last gear 65 km/h above the top) (Classic keeps {Gears 0.132 0.228 0.445 0.798 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.27 s = MaxSpeed 40 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/car.ext (Classic keeps it); {DriveMass 2000} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 2000}
+		}
+		{FuelBag
+			{volume 150 }
+			{rate	30 }
+			{remain 150 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 40} {Fast 40}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 60 km/h); was {speed {Normal 60} {Fast 60}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	{extender "shield"
+		{on}
+	}
+
+	{Extension "botond.mdl"}
+
+	{extender "inventory"
+		{box
+			{size 6 12}	; 2026-12-22 owner: "Increase the inventory sizes uniformally by class then to fix these issues": truck box, 12 rows; was {size 6 10}
+			{clear}
+			{item "dynamite"}
+			{item "can"}
+			{item "antipersonnel" "mine" 15}
+			{item "repair_kit"}
+
+		}
+	}
+
+	; 2026-12-03 armour split ("give them opel"): Opel Blitz figures for this soft truck or car as a family, [G family Opel Blitz] Gates of Hell car.ext:198 (body(2.0) engine(1.5), cab part of body), vehicle.ext:546 (wheel 0.5), vehicle.ext:440 (fuel 2)
+	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 4 -> 2 mm; was 4
+	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area cabin 1.5 -> 2 mm; was 1.5
+	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give them opel"): area engine 6 -> 1.5 mm; was 6
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
+	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: mines 15)
+	{tag "robz_nxt_never robz_ckv robz_pm_botond robz_prk_0 robz_cka_4 robz_cki_a_antipersonnel robz_ckd_1 robz_ckk_5 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events a4 d1, box 5 kg, mass small. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+}
+

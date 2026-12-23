@@ -1416,7 +1416,8 @@ game [T]; since review 4 no alert of this table is expected in a match.
 |                             | free)                                      | to step red. Rare since 2026-12-11: MG   |
 |                             |                                            | stands now have part gun (review F2,     |
 |                             |                                            | review 2 H2 for cannon_mgun_1.ext)       |
-| robz_cf_blast_unknown       | cannon.inc define robz_cf_sn_mark (last    | a blast over 0.0002 on a gun carried no  |
+| robz_cf_blast_unknown       | cannon.inc define robz_cf_sn_mark (last    | a blast over 0.02 (since 2026-12-22, was |
+|                             |                                            | 0.0002) on a gun carried no              |
 |                             | else, free)                                | known round tag; gated as small. Since   |
 |                             |                                            | review 2: waits 0.1 s, quiet after a     |
 |                             |                                            | pierce (the burst of an AP shell)        |
@@ -1493,6 +1494,144 @@ Review fix (same day): no new alert. robz_rl_mend_failed now follows only a mend
 (tag rl_eng, set in {on break_armor}, taken off in {on break} and by a 0.1 s delay), not other rules' breaks.
 robz_rl_round_unknown no longer prints for the ptr_fg rounds ("fg ptr20"): row ptr20, 8 points. Cost: {on
 break_armor} two tag tests and a part test per armour break on a launcher def; {on break} one tag test as before.
+
+## The owner's issue list, fix plan (main mod and deploy scripts, 2026-12-22)
+
+Notes: notes/robz-fix-plan-2026-12-22.md; tests: open items N-916 to N-918 and N-849 to N-852. Nothing has run in the game [T].
+
+| alert                    | where                                       | means                                    | cost            |
+|--------------------------|---------------------------------------------|------------------------------------------|-----------------|
+| robz_mount_only_fired    | human.inc, {on fire "hand_right"}           | a man fired a .50 class gun from his     | 1 test per shot |
+|                          |                                             | hands: jam_recheck did not switch the    |                 |
+|                          |                                             | hand off; check link_weapon. Should not  |                 |
+|                          |                                             | print                                    |                 |
+| robz_rl_salvo_short      | robz_rocket_launchers.inc                   | a rocket salvo stopped before its last   | shot count tags |
+|                          | robz_rl_salvo_check, 3 s after the last     | rocket. Normal with a part load, a       | and the 3 s     |
+|                          | shot                                        | broken launcher or a lost crew. Else     | timer that was  |
+|                          |                                             | the salvo froze in the engine: the       | there before    |
+|                          |                                             | launcher takes no more orders (N-862)    |                 |
+| robz_rl_salvo_unknown    | robz_rocket_launchers.inc                   | a launcher fired, but no salvo size is   | last else, free |
+|                          | robz_rl_salvo_start, last else              | known for its tags: add it to the list   |                 |
+|                          |                                             | there. Should not print                  |                 |
+| robz_goliath_charge_dud  | tank.inc, sdkfz303 explosion                | the Goliath charge still exists 2 s      | 1 timer per     |
+|                          |                                             | after its spawn: it did not go off, did  | Goliath         |
+|                          |                                             | no damage and is deleted. Should not     |                 |
+|                          |                                             | print                                    |                 |
+| AS64TWIN                 | build/deploy/lib.js, before the pack (a     | a root file was changed without its      | one check per   |
+|                          | deploy alert, not in the game; exit 1,      | as64/ copy, or an AS64+ key is in a root | deploy run      |
+|                          | target untouched)                           | file. Run from E:/RobZ Realism:          |                 |
+|                          |                                             | node build/as64twin/as64twin.js --sync   |                 |
+|                          |                                             | --write; move a key left in a root file  |                 |
+|                          |                                             | to the as64 copy by hand                 |                 |
+
+Changed the same day: robz_cf_blast_unknown counts only a blast over 0.02 without a known round tag, so the weak muzzle
+blast of the heaviest guns (layers of 0.01) does not print it. Known rounds keep 0.0002.
+
+## HE wear by plate thickness, midhe (main mod, tank/safeties/safety_pool.inc, 2026-12-22)
+
+Notes: notes/robz-fix-plan-2026-12-22/9-mid-calibre-he-wear.md; test: open item N-864. Nothing has run in the game [T].
+None of these should print with the mod's own vehicles: all 393 carry the tags. A sub-mod with its own .def copies can print the
+first two.
+
+| alert                        | where                              | means                                          | cost              |
+|------------------------------|------------------------------------|------------------------------------------------|-------------------|
+| robz_pool_turret_tag_missing | safety_pool.inc robz_wp_plate_pick | a turret was hit and the unit has no turret    | tag tests when no |
+|                              |                                    | plate tags (sgtf_ sgts_ sgtr_): the hull       | turret plate is   |
+|                              |                                    | plate is used. Once per unit (sg_okt).         | found; else none  |
+|                              |                                    | Run tools/safetygen on the unit                |                   |
+| robz_pool_side_tag_missing   | safety_pool.inc robz_wp_plate_pick | a unit has a rear tag of its own but no side   | tag tests when no |
+|                              |                                    | tag (sgs_): the rear plate is used. Once per   | hull plate is     |
+|                              |                                    | unit (sg_oks). Run tools/safetygen on it       | found; else none  |
+| robz_wp_level_missing        | safety_pool.inc robz_wp_feed       | a direct hit of a 75 to 128 mm gun shell found | 1 tag test per    |
+|                              |                                    | no wear tag: no wear for that hit. No plate    | such hit          |
+|                              |                                    | tag, or an old safety_rungs.inc                |                   |
+| robz_turr_stick_no_drive     | safety_modules.inc                 | a turret was to stick (30 s) on a unit with no | none on the       |
+|                              | robz_mod_turret_stick              | turret drive part: nothing is done             | normal path       |
+| robz_nm_two_sides            | robz_nearmiss.inc robz_nm_face     | a near miss marked both sides of the vehicle   | 2 tag tests per   |
+|                              |                                    | as the burst side: taken as side unknown.      | near miss         |
+|                              |                                    | Never seen in the simulation                   |                   |
+| robz_nm_class_unknown        | robz_nearmiss_cap.inc              | a near miss on a tank without a class flag     | up to 5 tests per |
+|                              | robz_nm_apply                      | (light, medium, heavy): medium rolls used      | near miss         |
+
+## Spall effects (2026-12-22, tank/safeties/safety_spall.inc)
+
+- robz_spall_no_seat_row: the shell has no known shell size tag. The medium shell row is used.
+- robz_spall_no_tank_class: the unit has no light, medium or heavy tank flag. The medium tank seats are used.
+- robz_spall_plate_missing: the unit has no plate tag for the place hit. Plate step 1 is used. Once per unit.
+- robz_spall_no_shock_time: a class row has a shock time without a line in safety_spall.inc. 8 s is used.
+- Moved here with the same meaning: robz_spall_after_pierce, robz_spall_no_class, robz_spall_wrong_volume, robz_hew_lodged_no_half.
+  robz_spall_pend_stuck stays in the watch in tank.inc.
+
+## Bots (2026-12-22, bot.lua)
+
+New lines in game.log, all start with [AISPAWN]
+- CARD_NOT_SOLD: no card of this unit in the chosen year; normal in early years.
+- ALERT ARMY_NOT_SOLD: 20 units tried, none sold, nothing bought; the army has no cards in this preset.
+- ALERT CARD_OUT_OF_STEP: cards that were bought before did not arrive; tried again after a minute.
+- ALERT CARD_LATE: a squad arrived after the bot had given it up; it is taken in as usual.
+- ALERT SEAT_UNKNOWN: game.log could not be read in time; the assault gun is drawn one in two, lanes follow the player number.
+- SEAT_MARK, SEAT: information about the place of the bot in its team.
+- ALERT MAP_UNSURE dropped=<map>: the bot did not find its own mark in game.log within 340 s, so the map name is not proven. It
+  plays without flag data. Usual cause: a second copy of the game with its own log folder.
+- MAP_FIXED from=<map> to=<map>: information; the map name of the start was wrong or missing and was corrected.
+- Trenches, smoke and burning men: no new alerts.
+- robz_dam_step_missing (tank/safeties/damage_counter.inc, robz_dam_add): the damage counter was called without a step tag and
+  counts nothing. Usual cause: a new caller does not use the define robz_dam_step.
+- robz_turr_stick_no_drive (safety_modules.inc) now means: a turret was to stick (30 s or 90 s) on a unit with neither a turret
+  drive part nor a turret part.
+- Moved, same meaning: robz_damage_counter_no_row to the defines robz_dam_row_1 to _10; robz_blast_counter_retired_call to the
+  define delay_tag of tank.inc; robz_moto_blast_ko_failed to the define robz_moto_blast_wreck of moto.inc.
+
+## Mines, load and high floors (2026-12-22, set/interaction_entity/robz_mine.inc)
+
+- robz_mine_load: the load roll of a mine set off the rockets or the flame fuel. Report line, not a fault.
+- robz_mine_beside: a mine within 0.8 m of the hull broke no plate and the vehicle is not in the list of high floors; nothing
+  is done. Normal for a mine beside the vehicle. If the mine was under it, the vehicle needs a row in robz_mine_high_floor.
+- robz_mine_no_hull_death: a belly mine knocked out a vehicle that has no hull death of its own; it becomes a quiet wreck.
+  Expected on np_sdkfz8 only.
+
+## Near bursts, fragments, floor rule (2026-12-22)
+
+Files: robz_nearmiss.inc, robz_nearmiss_cap.inc, robz_frag.inc, tank/safeties/safety_pool.inc. Nothing has run in the game [T].
+
+- robz_floor_hull_left (new, safety_pool.inc robz_pool_floor_hold): the floor rule held the hull, but when the hold ended the hull
+  was broken all the same and no real hit came in that time. The next burst can set off the ammunition. Should never come.
+- robz_nm_wreck_blocked (robz_nearmiss.inc): a near miss would have knocked the vehicle out and was held; the text names what was
+  held. The vehicle lives with its damage. Normal line, not a fault. Since 2026-12-22 for shells from 75 mm up, on trucks and
+  cars from 37 mm; before only 150 and 203 mm.
+- robz_nm_band_gap (robz_nearmiss.inc robz_nm_band): a burst with a layer over 1.5 found no distance band; nothing applied.
+  Should never come.
+- robz_nm_pool_stuck (robz_nearmiss.inc robz_nm_step_back): the body pool is still full after the step back.
+- robz_nm_family_unknown (robz_nearmiss.inc robz_nm_end): a near miss reached a vehicle without a car, tank or cannon handler;
+  nothing applied. The vehicle needs one of the three blocks of robz_nearmiss_cap.inc.
+- robz_frag_class_unknown (robz_frag.inc robz_frag_class): the gun carries two class tags (the larger is taken), or a gc_he105 gun
+  gave over 12 energy. Check the tag of the gun.
+- robz_he_class_by_energy (robz_frag.inc robz_frag_class): a burst without a class tag gave over 17.5 energy (taken as gc_he203) or
+  over 10.6 (taken as gc_he150). Usual cause: a gun of a sub-mod, a bomb or a scripted blast without the tag.
+- robz_frag_part_unknown (robz_frag.inc robz_frag_part, robz_frag_break): a track volume whose part is neither trackleft nor
+  trackright, or the marked part does not exist on the vehicle. No break.
+- robz_frag_double_roll (robz_frag.inc robz_frag_roll_body): a second fragment roll for one burst; the unit is in two blocks that
+  both call robz_frag_part. No outcome.
+
+## Part wear, older alerts (2026-12-10, tank/safeties/safety_pool.inc)
+
+- robz_wp_part_unknown (robz_wp_rung_part, robz_wp_feed): a wear event has no known part tag. No wear.
+- robz_wp_plate_unknown (robz_wp_rung_track, robz_wp_rung_gun): the unit has no class tag; the medium step is used. Once per unit.
+- robz_wp_full_no_part (robz_wp_full_*): the pool of a part came full, but the unit does not have that part. Check the part tag of
+  the volume.
+- robz_wp_old_tags (robz_wp_migrate): old pool tags pf_ pr_ ps_ on a live unit, moved to the body pool.
+- robz_elev_jam_no_gun (robz_wp_elev_jam): the gun elevation was to jam on a unit without a gun part. No jam.
+
+## Mines, older alerts (set/interaction_entity/robz_mine.inc)
+
+- robz_mine_class_unknown (robz_mine_class, robz_mine_crew_class): the mine has no class tag (taken as mine_heavy), or the vehicle
+  has no class flag or tag (crew class medium).
+- robz_mine_volume_unknown (robz_mine_break): the first armour a mine broke is no track, wheel, engine or body, or a body plate
+  without front or back. The hull is held.
+- robz_mine_part_not_black (robz_mine_track, _rear, _car, _wheel_check): the part a mine destroyed is not destroyed afterwards.
+- robz_mine_ko (robz_mine_belly, robz_mine_car, robz_mine_wheel_ko): a mine knocked the vehicle out. Report line, not a fault.
+- robz_mine_ko_family (robz_mine_wreck): a mine under a wheel called the knock-out, but the vehicle still lives. Its class has no
+  knock-out of its own.
 
 ## Broken hull, the crew gets out, hullbail (main mod, tank/general_scripts_defines.inc, 2026-12-22)
 

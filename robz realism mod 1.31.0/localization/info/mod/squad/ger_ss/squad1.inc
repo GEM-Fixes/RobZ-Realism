@@ -25,7 +25,8 @@
 ; -- group squad_6 --
 ; [new] card "elites_44(ger_ss)" cost 246 lvl 1 | soldiers ss_fallschirm_sl, ss_fallschirm_sl_asst_smg, ss_fallschirm_smg x2, ss_fallschirm_rifle x4, ss_fallschirm_mg x2, ss_fallschirm_mg_asst x2, 607 | tags infantry all inf_only 44 45 | units/ger/squads_44.set:78
 ; carddesc v1 10a390b5 2026-12-10
-{"elites_44(ger_ss)" "Men 12 | Skill 3 (4 leaders 10/9/6, 2 men 10), start rank 5\n Rifles: Karabiner 98k x6 | SMGs: MP 40 x4\n MGs: MG 34 x2 | AT: Panzerfaust 30, Panzerwurfmine x7\n Grenades: M39 grenade x16, M24x5 bundle grenade\n Smoke: 4\n Tools: Small shovel x12, Shovel and bags x2, MG barrel case x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; 2026-12-22 skills and ranks as in the soldier files; was: {"elites_44(ger_ss)" "Men 12 | Skill 3 (4 leaders 10/9/6, 2 men 10), start rank 5\n Rifles: Karabiner 98k x6 | SMGs: MP 40 x4\n MGs: MG 34 x2 | AT: Panzerfaust 30, Panzerwurfmine x7\n Grenades: M39 grenade x16, M24x5 bundle grenade\n Smoke: 4\n Tools: Small shovel x12, Shovel and bags x2, MG barrel case x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+{"elites_44(ger_ss)" "Men 12 | Skill 3 (leader 7, asst. 7, 2 MG men 6)\n Rifles: Karabiner 98k x6 | SMGs: MP 40 x4\n MGs: MG 34 x2 | AT: Panzerfaust 30, Panzerwurfmine x7\n Grenades: M39 grenade x16, M24x5 bundle grenade\n Smoke: 4\n Tools: Small shovel x12, Shovel and bags x2, MG barrel case x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- group squad_1 --
 ; [new] card "ssvts_41(ger_ss)" cost 133 lvl 1 | soldiers ssvt_sl, ssvt_sl_asst, ssvt_rifle x6, ssvt_mg, ssvt_mg_asst | tags infantry 41 42 43 | units/ger/squads_43.set:5
 ; carddesc v1 96c8b450 2026-12-11

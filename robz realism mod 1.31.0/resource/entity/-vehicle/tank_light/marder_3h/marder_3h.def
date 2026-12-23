@@ -187,7 +187,7 @@
 			{Gears 0.119 0.219 0.381 0.619 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Praga-Wilson Typ CV preselector 5F1R (praga_wilson_cv), 5 forward [E]: real 5 9.2 16 26 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.2 0.3 1}
 			{RearGears 0.179}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), praga_wilson_cv, 1 gear [E]: real 5.6 km/h (old share x real top 47 km/h) = game 5.6 km/h, share = real / MaxSpeed 31.33; was {RearGears 0.119} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of praga_wilson_cv, 1 gear [E]: real 5 km/h as share of the top forward speed; was {RearGears  0.3}
 			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 140} {RollingResistance 0.042} {DriveBrakeTime 2.53})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 140 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 140 hp x 2/3 = 93.333, the speed scale); RollingResistance 0.042 x g = the 2026-12-04 physical StopTime 21.1 s as rolling drag ((MaxSpeed 31.33 / 3.6) / 21.1 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.53 s = MaxSpeed 31.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 10800} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 10800}
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 140} {RollingResistance 0.042} {DriveBrakeTime 2.53})
 		}
 		{FuelBag
 			{volume 220 }
@@ -214,8 +214,8 @@
 	{bone "gun_rot"
 		{speed 0.002}
 	}
-	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_47 robz_nxr_12 robz_ckv robz_pm_marder_3h robz_prk_82 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_gerp_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 10.11 kg (count 111.76, other 21), explodes over 2 kg = count 43.11 (bucket 47), 11.06 counts per kg (bucket 12); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 87.32 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "sgf_50 sgr_10 sgs_16 sgtf_10"}	; SAFETYGEN: hidden wear pool rungs, front 50 mm, rear 10 mm, side 16 mm, turret front 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_39 robz_nxr_12 robz_ckv robz_pm_marder_3h robz_prk_82 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_gerp_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 10.11 kg (count 111.76, other 19), explodes over 2 kg = count 41.11 (bucket 39), 11.06 counts per kg (bucket 12); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 87.32 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
@@ -224,4 +224,6 @@
 	;   Was: part mantlet
 	{volume "mantlet" {component "body"}}
 
+	("robz_repair_spot" part(turret) x(7.7) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot" part(mantlet) x(7.7) y(-0.2) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
 }

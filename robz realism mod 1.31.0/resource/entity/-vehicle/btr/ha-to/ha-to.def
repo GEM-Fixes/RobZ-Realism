@@ -138,7 +138,7 @@
 
 	{extender "inventory"
 		{box
-			{size 8 10}
+			{size 8 12}	; 2026-12-22 owner: "Increase the inventory sizes uniformally by class then to fix these issues": armoured car and half-track box, 12 rows; was {size 8 10}
 			{item "ammo 30cm_rocket" 9}
 		}
 	}
@@ -168,7 +168,7 @@
 			{Gears 0.075 0.15 0.329 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Type 97 Chi-Ha 4F1R high-low range 8F2R (chiha_4x2), 5 forward [E]: real 2.9 5.7 12.5 22.8 38 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.2 0.3 1}
 			{RearGears 0.225}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), chiha_4x2, 1 gear [E]: real 6 km/h (old share x real top 40 km/h) = game 6 km/h, share = real / MaxSpeed 26.67; was {RearGears 0.15} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of chiha_4x2, 1 gear [E]: real 5.7 km/h as share of the top forward speed; was {RearGears  0.25}
 			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E], fully tracked class figure (60 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 115} {RollingResistance 0.031} {DriveBrakeTime 2.16})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 115 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 115 hp x 2/3 = 76.667, the speed scale); RollingResistance 0.031 x g = the 2026-12-04 physical StopTime 24.4 s as rolling drag ((MaxSpeed 26.67 / 3.6) / 24.4 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.16 s = MaxSpeed 26.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 14300} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 14300}
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 115} {RollingResistance 0.031} {DriveBrakeTime 2.16})
 		}
 		{FuelBag
 			{volume 470 }
@@ -187,7 +187,7 @@
 			{fire_mode hold}
 		}
 	}
-	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_13 sgr_13 sgs_13 sgtf_10 sgts_10 sgtr_10"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 13 mm, side 13 mm, turret front 10 mm, side 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
 	{volume "body2" {tags "op_bay"} {able {holed}}}
 	{volume "hole_bod" {able clear {hole}} {component "body"}}
@@ -198,9 +198,10 @@
 	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
 	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
 	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
-	{tag "robz_nxt_100 robz_nxr_1 robz_ckv robz_pm_ha_to robz_prk_270 robz_cktail robz_cks_8 robz_cki_s_30cm_rocket robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 450 kg (count 533.7, other 21), explodes over 67.5 kg = count 101.06 (bucket 100), 1.19 counts per kg (bucket 1); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 260.1 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_100 robz_nxr_1 robz_ckv robz_pm_ha_to robz_prk_270 robz_cktail robz_cks_8 robz_cki_s_30cm_rocket robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 450 kg (count 533.7, other 19), explodes over 67.5 kg = count 99.06 (bucket 100), 1.19 counts per kg (bucket 1); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 260.1 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel [I] Ha-To chassis engine taken as Mitsubishi diesel.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_diesel"}
 	{tag "ff_diesel"}	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): the older diesel tag (safety_fire.inc engine fire roll) completed to match fuel_diesel. Was: no ff_diesel (safety_fire took petrol)
+	("robz_repair_spot" part(mantlet) x(-24.4) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
 }

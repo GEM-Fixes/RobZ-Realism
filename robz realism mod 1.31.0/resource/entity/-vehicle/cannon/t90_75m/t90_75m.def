@@ -153,4 +153,6 @@
 	{volume "gun_rot" {component "gun"} {tags "gun"}}
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, low): gun mount box on the body bone volume mount had no part: part body (rule B: it carries the gun, carriage roll, direct hit); last in the entity (last write wins). Was: no part
 	{volume "mount" {component "body"}}
+	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(-2.5) y(0) z(-15.112) l(14) w(28) h(2))	; 2026-12-22 repair spot of part turret: the volume turret is blocked by the obstacle zones
+	("robz_repair_spot_on" part(turret) n(2) bone(turret) x(-3.5) y(0) z(-15.112) l(14) w(28) h(2))	; 2026-12-22 repair spot of part turret: the volume turret_repair is blocked by the obstacle zones
 }

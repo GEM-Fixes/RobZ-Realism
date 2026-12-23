@@ -89,7 +89,7 @@ actor
 
 {extender "inventory"
 	{box
-		{Size 6 10}
+		{Size 6 12}	; 2026-12-22 owner: "Increase the inventory sizes uniformally by class then to fix these issues": armoured car and half-track box, 12 rows; was {Size 6 10}
 		{weight 10000}
 		{item "repair_kit"}
 		{item "can" filling "fuel" 60}
@@ -125,8 +125,10 @@ actor
 	{RepairTime 120}
 	{tags "mover" "noDestroyedView"}
 }
+; 2026-12-22 owner: "yes" to "engine repair time 15 s -> 60 s": light tank 75 x 0.8 = 60, as the gearbox below. Was: {RepairTime 15}
+;   A def with a time of its own keeps it. Trucks (car.ext) keep 15.
 {component "engine"
-	{RepairTime 15}
+	{RepairTime 60}
 }
 ; 2026-12-10 (owner: "mantlet should be its own component"; "Make sure all components are part of their right group and with the right tags as well"): turret, gun and mantlet parts, so the turret, gun and mantlet volumes feed a part and the tank turret
 ;   and gun rows run as on tanks. Repair times = light tank (components_tank repair 1.5) x 0.8 (body 120 here, 150 there).
@@ -139,6 +141,38 @@ actor
 }
 {component "mantlet"
 	{RepairTime 42}
+}
+; 2026-12-22 owner: "Make sure all armored cars have a transmission": the gearbox part, as tanks have (components_tank,
+;   tank_unarmed.ext). Tag mover: a broken gearbox stops the vehicle. Repair time = light tank 75 x 0.8 = 60, the rule of the
+;   parts above. Was: no part transmission, the scripts reported a destroyed gearbox that did not exist.
+{component "transmission"
+	{RepairTime 60}
+	{tags "mover" "noDestroyedView"}
+}
+; its box: 0.40 x 0.30 x 0.25 m (20 units = 1 m) on the hull bone. Each def moves it to the real place of the gearbox with one
+;   line {volume "transmission" {Position x y z}}, x forward and z up, counted from the bone body. The place here (the bone
+;   itself, mid hull) only serves an entity without such a line. A model without a bone body gets no box, the part stays.
+;   Tag no_target: the AI does not pick this inside box as an aim point, so its aim stays as before.
+{volume "transmission"
+	{Box 8 6 5}
+	{Bone "body"}
+	{Position 0 0 -1}
+	{tags "no_target"}
+	{component "transmission"}
+}
+; armour area of the box: same as on tanks (tank_unarmed.ext). No plate and no damage from the engine side: only the scripts
+;   break the gearbox, with their own chances.
+{armor
+	{setting "transmission"
+		{durability
+			{blast {koef 10000}}
+			{pierce {value 10000}}
+		}
+		{threshold
+			{blast {value 10000}}
+		}
+		{volumes "transmission*"}
+	}
 }
 
 {Chassis "wheel"
@@ -164,7 +198,7 @@ actor
 	{SteerOn    20}         ; скорость поворота колес, градусов в секунду
 	{SteerOff   40}         ; скорость возврата колес в исх. состояние, градусов в секунду
 	{SplineRadius 3}        ; ограничение радиуса поворота на сплайнах, метров
-	(mod "as64_enhanced" {DriveClass "wheeled"})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): the drive class of every vehicle that takes this macro, for the class defaults of the model (efficiency, rolling, grip, shift time, steering drag); half-tracks, carriers and bikes set their own in their def; with it the vehicle drives by the model in Enhanced; was: no drive model keys
+	; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {DriveClass "wheeled"})
 )
 
 ; armor_btr: {armor {setting}}

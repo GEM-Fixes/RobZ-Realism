@@ -43,7 +43,7 @@ actor
 
 {extender "inventory"
 	{box
-		{Size 10 10}
+		{Size 10 12}	; 2026-12-22 owner: "Increase the inventory sizes uniformally by class then to fix these issues": truck box, 12 rows; was {Size 10 10}
 		{weight 10000}
 		{item "repair_kit"}
 		{item "can" filling "fuel" 60}

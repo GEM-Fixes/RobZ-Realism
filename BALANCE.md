@@ -18,6 +18,19 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 0zzzzzzzzzE. AT rifle, launcher and Panzerfaust men and their assistants: skill = their own level (2026-12-23)
 0zzzzzzzzzD. Cards off the price formula put on it; Tunnel Digger 150 (2026-12-23)
 0zzzzzzzzzC. Mortars of 107 to 150 mm and rocket launchers over 10 rockets +25 %, their ammo +50 %; .50 cal half-tracks (2026-12-23)
+0zzzzzzzzzK. One satchel breaks the track of a heavy tank (2026-12-22)
+0zzzzzzzzzJ. Near bursts from 75 mm, satchel, Goliath, small HE on thin inner plates (2026-12-22)
+0zzzzzzzzzI. Mines: load of rockets and flame fuel, vehicles with a high floor (2026-12-22)
+0zzzzzzzzzH. Script faults part 2: load fires, mines, M26E4 front, casemates, turret jam of cars, motorcycles (2026-12-22)
+0zzzzzzzzzG. Front of the 6-Rad, 251/1 and 251/9 as 16 mm for HE wear (2026-12-22)
+0zzzzzzzzzF. Trench points, smoke times, bots (2026-12-22)
+0zzzzzzzzzS. Armoured cars against small HE, stuns, mines, wheels, charges; SS Fallschirmjaeger skills (2026-12-22)
+0zzzzzzzzzP. Effects of a spall; gearbox of armoured cars (2026-12-22)
+0zzzzzzzzzO. Near misses of 150 and 203 mm on tanks and light armour (2026-12-22)
+0zzzzzzzzzN. Engine stall and stuck turret (2026-12-22)
+0zzzzzzzzzM. HE wear by plate thickness, 75 to 128 mm guns, six plates per vehicle; track parts from real drawings (2026-12-22)
+0zzzzzzzzzR. The owner's issue list: .50 cal, charges, guns, launchers, crashes, muzzle blast, buy lists (2026-12-22)
+0zzzzzzzzzQ. AT rifle limit on the ground, bigger inventories, small HE near bursts against guns (2026-12-22)
 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like (2026-12-22)
 0zzzzzzzzzA. Infantry on foot without a cooldown; half-track squads at their half-track's times (2026-12-22)
 0zzzzzzzzZ. 33 more units in the 1944-45 lists; five put on the current standards (2026-12-22)
@@ -430,6 +443,867 @@ but their price is set by hand, not by the formula: 414 -> 472, the 58 MP that t
 (axis_minor) has one 120 mm mortar among five guns: 10 -> 11 SP, only the mortar's share (650 of 1510 MP) x 1.25; its CP
 goes 39 -> 42 with the mortar.
 
+## 0zzzzzzzzzK. One satchel breaks the track of a heavy tank (2026-12-22)
+
+Undo tag: `n902-satchel`. Off-game tool, satchel 1 m beside the hull. Not run in the game. Percent after 1 / 2 satchels.
+
+| Vehicle                                                       | Track broken, was | Track broken, now | Knocked out |
+| ------------------------------------------------------------- | ----------------- | ----------------- | ----------- |
+| Panther, Tiger, Tiger II, Jagdtiger, Sturmtiger, Brummbar     | 0/100             | 100/100           | 0/0         |
+| KV-1, KV-1S, KV-85, KV-2, IS-1, IS-2                          | 0/100             | 100/100           | 0/0         |
+| Churchill, Black Prince, Centurion, Pershing, Jumbo, Chi-Ri   | 0/100             | 100/100           | 0/0         |
+| Karl                                                          | 0/100             | 100/100           | 0/0         |
+| Turan II, Turan III, Zrinyi I, Turan I 1944 (right side only) | 0/100             | 100/100           | 0/0         |
+| Matilda II                                                    | 0/0               | 100/100           | 0/0         |
+| T-34, Sherman, Pz IV H                                        | 100/100           | 100/100           | 0/0         |
+
+- Track armour: heavy tanks 40, others 25 and less. Satchel ring: energy 5.5, x 5 = 27.5, so 0.69 of a heavy track.
+- New rule: satchel energy over 5 at a track (or at a full side skirt in front of it) breaks this track. Energy 5 is reached to
+  about 1.7 m between charge and track. At 1.75 m from the hull a Tiger or KV-1 still needs two, at 2.5 m the first does nothing.
+- The second satchel can tear the broken track off for good (black) in part of the cases, as on a T-34.
+- A charge midway between both tracks can break both: 1 m in front of the KV-1 1941, under the belly of the Jagdtiger. Was: none.
+- A satchel that lies on the hull keeps its old results. Dynamite beside a heavy tank still needs two.
+- All 371 tracked units measured: every one loses the near track to the first satchel (the Goliath vehicle just blows up).
+
+## 0zzzzzzzzzJ. Near bursts from 75 mm, satchel, Goliath, small HE on thin inner plates (2026-12-22)
+
+Undo tag: `sumfix-20261222`. Figures from the off-game tool, 48 samples per cell; one sample is 2 points. Percent after 1 / 2 / 3
+shells or charges. Not run in the game. Classes: 203 = 203 mm and up, 150 = 149 to 152 mm, 105 = 105 to 128 mm,
+75 = 75 to 100 mm. An 88 mm shell within about 1.7 m counts as class 105.
+
+### Knocked out by near bursts, 1 m beside the vehicle
+
+| Vehicle       | 75 mm | 105 mm | 150 mm sFH | 150 mm StuH 43 | 203 mm  |
+| ------------- | ----- | ------ | ---------- | -------------- | ------- |
+| T-70          | 0/0/0 | 0/0/2  | 0/6/13     | 0/10/31        | 0/6/15  |
+| Ha-Go         | 0/0/0 | 0/0/2  | 0/4/13     | -              | 0/21/35 |
+| TACAM T-60    | 0/0/0 | 0/2/2  | 0/6/17     | -              | 0/19/31 |
+| LVT-4         | 0/0/0 | 0/2/2  | 0/4/15     | -              | 0/6/29  |
+| Nimrod        | 0/0/0 | 0/0/0  | 0/0/4      | -              | 0/2/6   |
+| Sd.Kfz. 251/1 | 0/0/0 | 0/0/0  | 0/6/15     | 0/4/13         | 0/15/31 |
+| Sd.Kfz. 222   | 0/0/0 | 0/0/0  | 0/6/13     | 0/10/27        | 0/6/27  |
+| Opel Blitz    | 0/0/0 | 0/6/19 | 0/29/65    | 0/35/73        | 0/69/94 |
+
+- "-" = not listed here. Opel Blitz, 88 mm: 0/8/8.
+- Sherman, T-34, Pz IV H, Panther, KV-1, Tiger: 105 mm 0/0/0 at 1, 2 and 3 m. 203 mm at 1 m, after the third shell: Sherman 10,
+  T-34 8, Pz IV H 6, KV-1 2, Tiger 2, Panther 0.
+- Before, 1 m: 105 mm at the T-70 0/0/100, Sd.Kfz. 222 92/100/100, 251/1 0/67/100, Blitz 100/100/100. StuH 43 at the T-70
+  100/100/100. 75 mm at the Blitz 0/100/100. 105 mm guns without the word gun: TACAM T-60 67/92/100, LVT-4 and 222 96/100/100.
+
+### Tracks or tyres broken by near bursts
+
+| Vehicle, distance | 75 mm    | 105 mm   | 150 mm   | 203 mm    |
+| ----------------- | -------- | -------- | -------- | --------- |
+| T-70, 1 m         | 10/15/15 | 40/65/77 | 58/81/92 | 77/94/100 |
+| T-70, 8 m         | 0/0/0    | 15/19/19 | 17/25/29 | 58/92/98  |
+| Sd.Kfz. 222, 1 m  | 6/23/35  | 31/67/75 | 75/79/92 | 73/96/96  |
+| Opel Blitz, 8 m   | 0/0/0    | 19/27/44 | 27/35/58 | 52/90/96  |
+| Sherman, 1 m      | 0/0/0    | 31/50/56 | 52/73/88 | 75/98/98  |
+
+T-70 engine at 1 m: 105 mm 2/4/4 (was 67/67/67), 150 mm 6/17/23, 203 mm 48/73/88.
+
+### Rule values
+
+Class 105, one step weaker than 150 mm:
+
+| Distance to  | What it rolls                                 |
+| ------------ | --------------------------------------------- |
+| about 0.85 m | the 150 mm table, band 3                      |
+| about 2.8 m  | the close band of 150 mm, in 75 of 100 bursts |
+| about 4.6 m  | the close band of 150 mm, in 45 of 100 bursts |
+| farther      | the outer ring below                          |
+
+Outer ring, chance per burst in percent. It only turns parts red, never black. Reach: 203 mm about 22 m, 150 mm 13 m, 105 mm 9 m,
+75 to 100 mm 4.8 to 6 m.
+
+| Vehicle and part                     | 203 | 150 | 105 | 75        |
+| ------------------------------------ | --- | --- | --- | --------- |
+| Light, track on the burst side       | 15  | 10  | 6   | 5         |
+| Light, track on the far side         | 5   | 4   | 2   | 2         |
+| Light, track, side unknown           | 10  | 7   | 4   | 4         |
+| Light, tyres                         | 28  | 18  | 10  | 8         |
+| Medium tank, track on the burst side | 8   | 5   | 2   | 0         |
+| Medium tank, track on the far side   | 2   | 1   | 1   | 0         |
+| Medium tank, track, side unknown     | 5   | 3   | 2   | 0         |
+| Heavy tank, track on the burst side  | 5   | 3   | 1   | 0         |
+| Heavy tank, track on the far side    | 1   | 1   | 0   | 0         |
+| Heavy tank, track, side unknown      | 3   | 2   | 1   | 0         |
+| Truck, tyres                         | 30  | 20  | 12  | see below |
+| Open vehicle, each man               | 3   | 2   | 1   | 1         |
+| Tyres by fragments                   | 10  | 6   | 3   | 0         |
+| Tyres by fragments, at the edge      | 3   | 2   | 1   | 0         |
+
+- Truck, 75 to 100 mm: 30 of 100 bursts roll the close band of 150 mm, the weakest one.
+- A burst that only reaches the outer ring does not use up the protection of the first near miss, except 75 to 100 mm.
+- 37 to 57 mm near bursts act on trucks and cars only. 20 mm never.
+
+### Charges
+
+| Charge and place           | Vehicles                                                  | Knocked out | Track broken |
+| -------------------------- | --------------------------------------------------------- | ----------- | ------------ |
+| Satchel, 1 m beside        | T-34, Sherman, Pz IV H                                    | 0/0/0       | 100/100/100  |
+| Satchel, 1 m beside        | Panther, KV-1, Tiger (newer: section 0zzzzzzzzzK)         | 0/0/0       | 0/100/100    |
+| Satchel, 1 m beside        | T-70, Ha-Go, TACAM T-60, LVT-4, Nimrod, 251/1, 222, Blitz | 100         | -            |
+| Satchel on the engine deck | all measured, with KV-1 and Tiger                         | 100         | -            |
+| Goliath, 2 m               | all measured                                              | 100         | -            |
+
+- The KV-1 1941 (kv1_41) is another unit than the KV-1 above and lives with a satchel on the engine deck.
+- A second run gave a Pz II F 67 on the first satchel and a Pz IV H 0 to 8 after the third.
+- Goliath: sure knock-out over 20 energy, about 2.8 m, for tanks, armoured cars and half-tracks. Was, at 2 m: KV-1 0/0/0, Tiger
+  0/100/100. Trucks and guns by the normal blast rows. Farther out as before.
+- Tanks with thin or open hulls can still die from a satchel beside them.
+
+### HE of 20 to 57 mm, direct hits
+
+Limit: plate tag 16 and up. Plates of 14.5 mm carry the tag 16 and count as thick.
+
+| Shell and place            | Vehicle    | Knocked out |
+| -------------------------- | ---------- | ----------- |
+| 37 mm, rear or engine deck | Sherman    | 0/0/0       |
+| 75 mm, rear                | Sherman    | 25/50/75    |
+| 75 mm, engine deck         | Sherman    | 29/54/79    |
+| 37 mm, rear                | Ha-Go      | 13/25/42    |
+| 37 mm, engine deck         | Ha-Go      | 58/58/60    |
+| 37 mm, rear                | LVT-4      | 0/88/100    |
+| 37 mm, engine deck         | LVT-4      | 13/71/100   |
+| 37 mm, rear                | Nimrod     | 25/50/63    |
+| 37 mm, rear                | TACAM T-60 | 8/10/17     |
+| 37 mm, engine deck         | TACAM T-60 | 13/17/21    |
+
+- Before, 20 mm on the engine deck of a Sherman: 25 of 100 hits knocked it out.
+- 20 mm hit and then a satchel on the deck or a Goliath, Sherman: 100. It was 4 while the small hit still protected the tank.
+
+## 0zzzzzzzzzI. Mines: load of rockets and flame fuel, vehicles with a high floor (2026-12-22)
+
+Undo tag: `leftover-20261222`. Rule values; the off-game tool gives the same within a few points.
+
+Anti-tank mine of the 4 kg class, chance of a knock-out
+
+| Vehicle                                                        | Belly now          | Belly before         | Track now | Track before |
+| -------------------------------------------------------------- | ------------------ | -------------------- | --------- | ------------ |
+| Half-track with rockets (251 Stuka, Sd.Kfz. 4)                 | 0.37               | 1.00                 | 0.10, 0   | 1.00, 0      |
+| Rocket half-track S 303(f) (zgkw303f)                          | 0.37               | 0.30                 | 0, torn   | 0.30         |
+| Rocket trucks BM-13, BM-8-48, BM-31                            | 0.55               | 1.00 (BM-13), 0.50   | -         | -            |
+| Flame fuel: Wasp, Sd.Kfz. 251/16                               | 0.44               | 1.00                 | 0.10      | 1.00         |
+| Flame tank ss-d (SS-Ki)                                        | 0.22               | 1.00                 | 0.10      | 1.00         |
+| High floor: M8, M20, Sd.Kfz. 232, 7, 7/2, 8, Lancia, M15A1, M2 | 0.30               | 0 (nothing happened) | as before | as before    |
+| High floor: Jagdtiger / M4A3 mine roller version               | 0.03 / 0.10        | 0 (nothing happened) | as before | as before    |
+| Sd.Kfz. 301 Wanze                                              | 0.30 front, 0 rear | 0.58                 | 0, torn   | 0.52         |
+
+- Belly = class roll and load roll together: 1 - 0.70 x 0.90 = 0.37 (rockets), 1 - 0.70 x 0.80 = 0.44 (flame fuel), trucks
+  1 - 0.50 x 0.90 = 0.55, ss-d 1 - 0.97 x 0.80 = 0.22.
+- Load rolls 0.10 and 0.20 are estimates without a source. The rockets stand about 1 m over the floor and need a fragment or a
+  fire to go off; the flame fuel tanks stand on the floor, which the mine tears open. The fuel burns, there is no blast.
+- Engine steam ends with the repair (was: always 30 s).
+
+## 0zzzzzzzzzH. Script faults part 2: load fires, mines, M26E4 front, casemates, turret jam of cars, motorcycles (2026-12-22)
+
+Undo tag: `faults29b-20261222`. Figures from the off-game tool.
+
+- Ammunition fire by load (breech fire and small rounds only), factor on the base chance: 80 percent 1.64, 90 percent 1.80,
+  100 percent 2.00. The 90 percent row worked as 0.90 before. Breech fire: 0.328 / 0.360 / 0.400 (was 0.328 / 0.180 / 0.400).
+- Mine (4 kg class) under a wheel, knocked out, off-game samples of 60 runs: M8 0.55, Staghound 0.70, Daimler 0.67, Sd.Kfz.
+  234/3 and 234/4 0.55, half-tracks with ammunition 0.32 to 0.35. All were 1.00. Rule values in robz_mine.inc unchanged: 0.70
+  cars, 0.40 half-tracks, belly 0.30.
+- Mine under the belly of light tanks: about 0.3 (was 1.00 with ammunition aboard). Where the rear floor is hit first, the
+  engine is destroyed and the tank stays (BT, Stuart M3, Crusader, Marder III M, SU-76).
+- M26E4, HE hits needed to knock it out from the front (mean of 150 runs):
+  - nose plate shield1: 75 mm 18.1 (was 11.5), 105 mm 7.5 (was 5.5), 150 mm 4.1 (was 2.0), 203 mm knocked out by the first hit
+    0.50 (was 1.00)
+  - nose plate shield2: 75 mm 18.1 (was 7.5), 105 mm 7.5 (was 3.4), 150 mm 4.1 (was 1.3), 203 mm 0.50 (was 1.00)
+  - plate before the mantlet: 105 mm 14.5 (was 3.4), 150 mm 2.2 (was 1.3), 203 mm 1.00
+  - these are the figures of the bare M26 at the same place
+- M26, right track: 150 mm 2.25 hits, 203 mm knocked out by the first hit 1.00, equal to the left track.
+- 149 mm and bigger on the mantlet of a casemate: hull numbers of the face that is hit. StuG front 0.65 at the first 150 mm
+  hit. If the hit knocks it out: gunner, loader and commander dead at 0.5 each. StuG, men dead per hit: 150 mm 1.09, 203 mm
+  1.61.
+- Turret of a vehicle without a turret drive part: jam 30 s, bent ring 90 s [estimate, same as the gun elevation jam].
+- Motorcycle, part already red: blast or mine above energy 3 = wreck (was: nothing). Red engine to black 0.5 per further hit.
+  Flat wheel torn 0.5 per further hit by blast, shell, AT rifle, .50, 13.2 or 15 mm (shared rule robz_rb_again, as on cars).
+- Motorcycle fire: burn-out 5 s after the first ignition (was: 5 s after the last one).
+- Crater of vehicles that blow up with their rockets: blast step 5 and 6 (40 to about 160 kg) crater_big, about 4 m; step 7
+  crater_extra_big, about 12 m; below step 5 the normal hole. Full BM-13 = step 5, full Stuka zu Fuss = step 7, full sdkfz4 =
+  step 3.
+- No change to armour, ranges, prices, stun times or near miss chances. The event budget changes no value.
+
+## 0zzzzzzzzzG. Front of the 6-Rad, 251/1 and 251/9 as 16 mm for HE wear (2026-12-22)
+
+Later the same day the 251/10, 251/16, 251/1w, late 251/1 and 251/4 got the same front (owner "Yes, all five"); the table holds
+for the hull front of all seven 251s.
+
+HE hits to knock out by wear, front of the 6-Rad, 251/1 and 251/9 (off-game, live scripts)
+
+| Shell          | Before                                                                                                                                          | Now    |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 20 to 57 mm    | 4 to 5 on the 6-Rad driver plate and turret front and on the small upper and lower nose plates of the 251/1 and 251/9; never on the engine nose | never  |
+| 75 and 88 mm   | 1                                                                                                                                               | 1 or 2 |
+| 105 and 128 mm | 1                                                                                                                                               | 1      |
+
+- 75 mm HE on the front: the first hit knocks the vehicle out in about half of the cases (was always). A survivor of a hit on
+  the engine nose has its engine damaged. On the driver plate, turret front and body nose plates the gearbox is damaged in
+  about 6 of 10 hits (was never), and about 3 of 10 hits leave a living vehicle with a damaged gearbox.
+- One 37 mm HE hit on the 6-Rad engine nose no longer damages the engine (was about 1 in 3).
+- Sides and rear of all three: unchanged (4 to 5, 1, 1; the engine volume never by 20 to 57 mm).
+- 6-Rad hull roof and turret roof (5.5 mm, were named front): 20 to 57 mm HE now 4 to 5 hits (was never). Roofs and bonnet: 75
+  and 88 mm now 1 hit (was 1 or 2).
+- 251/9: the 14.5 mm gun shield still wears as 8 mm (4 to 5 hits of 20 to 57 mm, 1 hit of 75 or 88 mm), because its front face
+  is named top. Only one narrow end edge of it, named front in the model, now counts as 16.
+- Near bursts: no change in the tested cases.
+
+Other results that moved with the corrected names (off-game samples):
+
+| Vehicle and place                                                  | Result                       | Before                                                                    | Now                           |
+| ------------------------------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------- | ----------------------------- |
+| 6-Rad driver plate and turret front                                | 75 mm AP damages the gearbox | 49 %                                                                      | 73 %                          |
+| 6-Rad hull roof and turret roof                                    | 75 mm AP damages the gearbox | 73 %                                                                      | 49 %                          |
+| 6-Rad driver plate and turret front                                | 75 mm HE damages the gearbox | 0 %                                                                       | 60 %                          |
+| 6-Rad hull roof                                                    | 75 mm HE damages the gearbox | 60 %                                                                      | 0 %                           |
+| All seven 251s, upper and lower nose                               | 75 mm AP damages the gearbox | 26 to 32 %                                                                | 63 to 67 %                    |
+| All seven 251s, right side of the tub and of the bonnet            | 75 mm AP damages the gearbox | 63 to 67 %                                                                | 26 to 32 %                    |
+| All seven 251s, rear door                                          | 75 mm AP damages the gearbox | 63 to 67 %                                                                | 13 to 15 %                    |
+| All seven 251s, belly                                              | 75 mm AP damages the gearbox | 13 to 15 %                                                                | 26 to 32 %                    |
+| All seven 251s, upper and lower nose                               | 75 mm HE damages the gearbox | 0 %                                                                       | 58 to 60 %                    |
+| All seven 251s, right side of the tub and of the bonnet, rear door | 75 mm HE damages the gearbox | 58 %                                                                      | 0 %                           |
+| 251 family nose (body plates)                                      | 150 mm HE damages            | right track and loader                                                    | gearbox and driver            |
+| 251 family sides                                                   | 150 mm HE damages            | left: neither track nor loader; right side of the tub: gearbox and driver | track of that side and loader |
+| 251 family rear door                                               | 150 mm HE damages            | gearbox and driver                                                        | engine                        |
+| 6-Rad engine nose                                                  | 150 mm HE damages            | engine                                                                    | gearbox and driver            |
+| 6-Rad upper rear                                                   | 150 mm HE damages the engine | 0 %                                                                       | 100 %                         |
+
+- The seven 251s are the 251/1, 251/9, 251/10, 251/16, 251/1w, 251/1 late and 251/4. The last five got the 16 mm front later
+  the same day; sides and rear keep their HE wear; only these other results moved.
+- 75 mm and smaller: the results are now in the right place. The belly is the exception, with little effect in play.
+- 150 mm HE: the vehicle was knocked out by the same hit at every place tested, before and now, so the 150 mm rows only change
+  which part is shown as destroyed. The engine result is not in the right place: these vehicles have the engine in front, and
+  the big HE rule assumes it is at the back.
+
+### The other 251s: car folder (251/1, /10, /16, /1w, single late 251/1, Hungarian) and 251/17
+
+Undo tag: `plates16c-20261222`.
+
+HE hits to knock out by wear, front of the remaining 251s (off-game, live scripts)
+
+| Shell          | Engine nose, before | Engine nose, now | Other front plates, before | Other front plates, now |
+| -------------- | ------------------- | ---------------- | -------------------------- | ----------------------- |
+| 20 to 57 mm    | never               | never            | 4 to 5                     | never                   |
+| 75 and 88 mm   | 1                   | 1 or 2           | 1                          | 1 or 2                  |
+| 105 and 128 mm | 1                   | 1                | 1                          | 1                       |
+
+- Other front plates: upper and lower nose on the car 251s; lower and upper front on the 251/17.
+- One 75 mm HE hit on these plates knocks the vehicle out in about 50 % of cases (was 100 %).
+- Sides, rear, top, driver plate of the car 251s, their gun shields, and the turret and gun cradle of the 251/17: hits
+  unchanged.
+
+Other results that moved with the corrected names (one hit, 200 samples each, off-game). These replace the gearbox tables in
+the earlier drafts.
+Group A: car 251/1, single late 251/1, Hungarian. Group B: car 251/10, /16, /1w.
+
+| Place                                                 | Shell and result   | Before                        | Now                                  |
+| ----------------------------------------------------- | ------------------ | ----------------------------- | ------------------------------------ |
+| Lower nose, group A                                   | 75 mm AP, gearbox  | 33 %                          | 65 %                                 |
+| Lower nose, group B                                   | 75 mm AP, gearbox  | 51 to 55 %                    | 76 %                                 |
+| Lower nose, all six                                   | 75 mm HE, gearbox  | 0 %                           | 59 %                                 |
+| Right side of the tub, group A                        | 75 mm AP, gearbox  | 65 %                          | 33 %                                 |
+| Right side of the tub, group B                        | 75 mm AP, gearbox  | 76 %                          | 51 to 55 %                           |
+| Right side of the tub, all six                        | 75 mm HE, gearbox  | 56 %                          | 0 %                                  |
+| Rear door, group A                                    | 75 mm AP, gearbox  | 65 %                          | 15 %                                 |
+| Rear door, group B                                    | 75 mm AP, gearbox  | 76 %                          | 41 to 47 %                           |
+| Rear door, all six                                    | 75 mm HE, gearbox  | 56 %                          | 0 %                                  |
+| MG shield, group A                                    | 75 mm AP, gearbox  | 65 %                          | 33 %                                 |
+| MG shield, /16 and /1w                                | 75 mm AP, gearbox  | 76 %                          | 51 to 55 %                           |
+| MG shield, all but the /10                            | 75 mm HE, gearbox  | 56 %                          | 0 %                                  |
+| MG shield, all but the /10                            | 150 mm HE, gearbox | 86 %                          | 0 %                                  |
+| Lower nose, all six                                   | 150 mm HE          | right track 67 %, loader 26 % | gearbox 86 %, driver 24 %            |
+| Right side of the tub, all six                        | 150 mm HE          | gearbox 86 %, driver 24 %     | right track 67 %, loader 26 %        |
+| Left side of the tub, all six                         | 150 mm HE          | no track, no loader           | left track 67 %, loader 26 %         |
+| Rear door, all six                                    | 150 mm HE          | gearbox 86 %, driver 24 %     | engine 100 %                         |
+| Tub rear, all six                                     | 150 mm HE          | left track 67 %, loader 26 %  | engine 100 %                         |
+| 251/17 side plates, right face of the small MG shield | 75 mm AP, gearbox  | 72 %                          | 49 %                                 |
+| 251/17 side plates, right face of the small MG shield | 75 mm HE, gearbox  | 56 %                          | 0 %                                  |
+| 251/17 side plates, right face of the small MG shield | 150 mm HE          | gearbox 86 %, driver 24 %     | track of that side 67 %, loader 26 % |
+
+- Known limit: the 251 has its engine in front, yet a 150 mm HE hit on the rear always damages the engine. That comes from the
+  rule in safety_bighe.inc, not from these files.
+- MG shield of the 251/16 (btr), sdkfz251_1 and the Stuka: 8 mm, wears as 8 mm again from every side (was 16 mm).
+  251/16 (btr), shot at the MG shield, before -> now: gearbox by 75 mm AP 78 -> 52 %, by 75 mm HE 60 -> 0 %, by 150 mm HE
+  84 -> 0 %; driver by 150 mm HE 25 -> 0 %. The shield was moved for this (2026-12-22).
+
+## 0zzzzzzzzzF. Trench points, smoke times, bots (2026-12-22)
+
+### Trench table: points per direct hit on a trench piece, it breaks above 10
+
+- 75 mm 1, 85 to 105 mm 3, 128 mm 4, 122 mm 6, 149 to 170 mm 8 (was 6 up to 155 mm), 203 mm breaks it at once.
+- Hits needed stay: 75 mm 11, 105 mm 4, 122 to 155 mm 2, 203 mm 1.
+- New mix: one 155 mm and one 105 mm break it. One 155 mm and one 75 mm do not.
+- Near bursts stay: 203 mm and M31 rocket 6.
+
+### Smoke
+
+- Small smoke rounds (2 inch, 76 and 81 mm, smoke gun, Nebelkerze): smoke 90 s, sight block 92 s (was 122 s). Medium and big
+  smoke shells unchanged: 120 s and 122 s.
+
+### Bots
+
+- No price, charge time, limit or income changed. The figures come from an off-game comparison without a fight, one bot, 30
+  minutes. They compare two script versions and are no forecast of a match.
+- Tank purchases on normal difficulty: 2 to 9 in 41 to 43 for armies that have cards (was 0 to 8), 0 to 8 in 44 and 45 (was 0
+  to 7). An x2 card brings two vehicles; that adds at most about 0.4 vehicles per match in the armies measured (England, USA
+  and Soviets in 44).
+- On hard and heroic a bot buys about 7 to 18 tanks in 30 minutes. In 1942 this is new (was 2 to 4), in 1944 it was already so.
+- 1941: English bots buy about 9 tanks, 6 to 7 of them Crusaders. Soviet bots buy 6, German bots 4.
+- Empty purchases: from up to 1036 to at most 67 in 41 to 43, from up to 1090 to at most 10 in 44 and 45.
+- Self-propelled artillery (900 to 1700 MP) is bought less, because money now goes into the normal refill. Average of 6
+  matches in 1944: Japan 1.8 to 0, USA 0.5 to 0.3, Soviets 1.8 to 1.5, Germany 0 before and after.
+- Japanese bots in 1944 buy about 6 Type 1 Chi-He per match (was 3), see the open items.
+
+## 0zzzzzzzzzS. Armoured cars against small HE, stuns, mines, wheels, charges; SS Fallschirmjaeger skills (2026-12-22)
+
+### Small HE against engine and gearbox (hits, median, no repair in between)
+
+| target                                        | before           | now        |
+|-----------------------------------------------|------------------|------------|
+| nose of Sd.Kfz. 222, M8, BA-64, Sd.Kfz. 251   | stopped at 3     | 19         |
+| nose of Daimler                               | 1                | 4 (mostly knocked out by wear) |
+| nose of Puma                                  | not in 40        | not in 40  |
+| engine side or rear of these cars             | 1, destroyed     | 2, red     |
+| nose of Pz I / T-60                           | 1 / 3            | 4 / 19     |
+| engine of Pz II F, T-70, T-60, M24 rear, Pz IV H rear | 2        | 5, red     |
+| engine of Pz I                                | 1                | 2, red     |
+
+- 20, 37, 50 and 57 mm are one shell class. On the engine or gearbox itself they count the same; on a plate, 37 and 57 mm
+  break it sooner than 20 mm.
+- A working engine or gearbox turns red at most in one small HE hit. A red one can be destroyed by a later hit (owner
+  2026-12-22: "Destroying already damaged should be the case no?"). HE of 75 mm and up is unchanged. T-34/41, StuG III G and
+  Tiger are unchanged.
+- The column "now" of the table above was measured before this change. The second table below replaces it for the vehicles it
+  names.
+
+### Small HE on a part that is already red: chance that one hit destroys it (off-game tool, exact, 20 mm HE)
+
+Damage roll only: no wear from earlier hits, no plate break.
+
+| part    | place hit         | 0.35                    | 0.15                 | 0.05           |
+| ------- | ----------------- | ----------------------- | -------------------- | -------------- |
+| engine  | engine, from rear | 222, M8, 232, 251/1, M2 | T-70, Pz II F, AB 41 | -              |
+| gearbox | hull front        | -                       | 232, M2, BT-5        | 222, M8, 251/1 |
+
+### Small HE: hits until red and until destroyed (off-game tool, 200 runs, middle, 10 to 90 percent in brackets)
+
+"Destroyed, repaired once" counts all hits from the first one, with one repair as soon as the part is red.
+
+| place hit                             | shell       | red     | destroyed | destroyed, repaired once | vehicle knocked out |
+| ------------------------------------- | ----------- | ------- | --------- | ------------------------ | ------------------- |
+| AB 41, engine rear plate              | 20 mm       | 5 (1-5) | 6 (4-10)  | 10 (5-15)                | never               |
+| AB 41, engine rear plate              | 37 / 57 mm  | 3 (1-3) | 4 (3-5)   | 6 (5-8)                  | never               |
+| Sd.Kfz. 232, engine rear plate        | 20 mm       | 4 (4-4) | 7 (7-7)   | 10 (10-10)               | never               |
+| Sd.Kfz. 232, engine rear plate        | 37 / 57 mm  | 3 (3-3) | 4 (4-4)   | 6 (6-7)                  | never               |
+| Sd.Kfz. 251/1 and 251/9, engine plate | 20 mm       | 2 (1-2) | 3 (2-4)   | 4 (4-6), 251/1 only      | never               |
+| Sd.Kfz. 251/1 and 251/9, engine plate | 37 / 57 mm  | 2 (1-2) | 33 of 200 | never, 251/1 only        | 3                   |
+| M2 half-track, engine plate           | 20 mm       | 2 (1-4) | 4 (2-7)   | 6 (4-8)                  | never               |
+| M2 half-track, engine plate           | 37 / 57 mm  | 2 (1-3) | 4 (3-4)   | 5 (4-7), 37 mm only      | never               |
+| Sd.Kfz. 222, M8, engine itself *      | 20 to 57 mm | 2 (1-4) | 4 (2-7)   | 6 (4-8)                  | -                   |
+| T-70, Pz IV H, engine itself *        | 20 to 57 mm | 5 (1-5) | 6 (5-10)  | 10 (5-15)                | -                   |
+| 222, M8, AB 41, 251, gearbox itself * | 20 to 57 mm | 5       | 10        | 15 (222 and AB 41 only)  | -                   |
+| Sd.Kfz. 232, M2, gearbox itself *     | 20 to 57 mm | 4       | 7         | 10 (232 only)            | -                   |
+
+* Hit given to the part directly, without plate break or burst: in the tool a shell never meets this box first.
+
+- Through the plates in front of the part, up to 14 hits (Pz IV H 16):
+  - 222 and M8, rear hull plate: the engine is never damaged; the vehicle is knocked out at 5 (20 mm) or 3 (37 / 57 mm).
+  - 222 and M8, front hull plate: 20 mm turns the gearbox red in 97 of 200 runs and destroys it in 22 of 200. With 37 / 57 mm
+    it is 23 and 1 of 200, because the vehicle is knocked out at 3.
+  - T-70 and Pz IV H: engine and gearbox are never damaged.
+- Working to destroyed in one hit: 0 in all of these runs.
+- Near bursts of 20, 37 and 57 mm HE 0.2 m and 1 m beside the engine end: 8 bursts changed neither engine nor gearbox (222, AB
+  41, 232, 251/1, M2, T-70).
+- The table of hits and the lines under it were measured before the last small change of the day (any direct hit ends the 0.2
+  s protection). That change does not touch hits of small HE alone.
+- All figures come from the off-game tool. The chances are estimates. Undo tag: `redengine-20261222`.
+
+### AP and bullets against cars
+
+- AP through a car, gearbox hit: 45 mm front 22 to 24 percent, side 9; 75 mm front 64, side 27. Was 0.
+- Rifle AP through an M8: knocked out 7.5 -> 2.4 percent per hit.
+
+### Stuns, guns back after
+
+- Tiger hit through by 122 mm, then by rifle AP: 1.5 -> 14 s; then a near burst: 2 -> 14 s.
+- Near burst of 105 mm at an open car or half-track: guns 1 -> 3.5 s, driving 1 -> 2 s.
+
+### Anti-tank mine, chance of a knock-out
+
+| place  | car, truck | armoured car | half-track | light | medium | heavy |
+|--------|------------|--------------|------------|-------|--------|-------|
+| wheel  | 1          | 0.70         | 0.40       | -     | -      | -     |
+| belly  | 0.50       | 0.30         | 0.30       | 0.30  | 0.10   | 0.03  |
+| track  | -          | -            | 0, torn    | 0, torn | 0, torn | 0, torn |
+| engine | engine destroyed | 0.30   | 0.30       | 0, engine destroyed | same | same |
+
+- Light mine under a wheel: armoured car 0.35, half-track 0.20. Truck driver killed 0.15; men in the back take no roll and
+  climb out.
+- Rocket trucks: 0.55 under the belly since 0zzzzzzzzzI (was: the BM-13 always died). The S 303(f) takes the half-track row (0.30)
+  and the rocket roll, together 0.37. Fuel trucks always die by a belly mine.
+- Vehicles with ammunition aboard follow the table since part 2 (0zzzzzzzzzH); rockets and flame fuel have a roll of their own
+  (0zzzzzzzzzI).
+
+### Wheels
+
+- Isuzu TX40: six wheel parts in the def, four wheels that can be hit; it stops at 3 of its 4 real wheels flat.
+
+### SS Fallschirmjaeger 1944 (squad 224 MP, airdrop 269 MP)
+
+- Skill with start rank: leader 7, assistant leader 7, MG gunners 6, SMG men 3, riflemen 3, MG assistants 3. The card texts
+  say the same. MG 34 x2.
+- Start rank 5: leader, assistant leader and both gunners; the card text does not name it.
+
+## 0zzzzzzzzzP. Effects of a spall; gearbox of armoured cars (2026-12-22)
+
+Built, not run in the game [T], not committed, repack needed. Checked off game (build/offgame).
+Undo copies: "robz realism mod 1.31.0.arsenal-undo/spall-20261222", "spall-20261222-fix", "five-fixes-20261222".
+Owner: "yes and do the spall plan, just don't break the other systems", "Make sure all armored cars have a transmission".
+
+Spall effect = penetration chance x fraction. Fraction = shell base x plate step, never above .55.
+- Shell base, AP: small .15, medium .25, big .35, very big .45. HE: 89 to 105 mm .25, 114 mm and more .45.
+- Plate step: shell thinner than the plate .85, up to twice the plate 1, more than twice 1.2.
+- Man killed: seat chance of the penetration row x fraction. Engine hit: nobody.
+- Ammunition fire: penetration fire chance x fraction x .4 (not for small AP, not at the engine).
+- Gun damaged, can be repaired: fraction x .25, front of the turret or mantlet only.
+- Turret stuck 30 s: fraction x .4, AP only. Engine stalls 10 s: fraction x .4, AP only.
+- HE burst inside a thin plate (89 to 105 mm on up to 50 mm, 114 to 128 mm on up to 60 mm): crew at .30 or .54 of a penetration, and the shock. Nothing else.
+Examples, simulator (driver / gunner / loader / commander / second gunner, percent of spalls):
+- 76 mm BR-350B on T-34 hull front: 15/3/5/3/3
+- 88 mm L/71 on Tiger I turret side: 12/35/9/10/11
+- 122 mm HE on Pz IV H hull front: 45/14/18/16/14
+- 122 mm AP on Tiger II hull front: 35/12/17/10/14
+
+Gearbox of armoured cars and half-tracks: the part exists now, so rules that were there before reach it. HE of 20 to 57 mm on the
+front hull destroys it at .6 per hit (plate to 13 mm) or .3 (16 to 20 mm). Median Sd.Kfz. 222: stopped by hit 2, before: never.
+That is too often; proposal in notes/robz-armoured-car-numbers.md, waits for the owner (N-877).
+
+## 0zzzzzzzzzO. Near misses of 150 and 203 mm on tanks and light armour (2026-12-22)
+
+Built, not run in the game [T], not committed, repack needed. Checked with a simulation of the script text on ten vehicles.
+Undo copy: "robz realism mod 1.31.0.arsenal-undo/near-miss-20261222". Reasons and sources: notes/robz-near-miss-realism.md.
+Owner: "Engine, turret, and transmission are probably a too common. Especially without direct line of sight from the blast to those
+parts", "Question it realistically", "Build the changes you're asking about".
+
+One roll per part and near miss, in percent [I]. "Reached" means:
+
+| part               | reached when                                                                                    |
+|--------------------|-------------------------------------------------------------------------------------------------|
+| engine             | more than 4 energy at the engine box, and the blast broke the plate of that box                  |
+| transmission       | more than 4 inside the hull, or the engine was reached                                          |
+| turret, gun        | more than 5 at the turret; more than 1.5 at the gun                                             |
+| turret drives      | more than 4 inside the turret or casemate, or the turret was reached and its plate broke         |
+| crew               | more than 4 inside hull or turret, or the turret plate broke; open tops always                  |
+| side 60 mm and up  | engine, transmission, drives and crew count as not reached (tags sgs_60 and higher)             |
+
+```
+   distance to (m)                 0.9 1.4 2.3 7.6  12   | 0.7 1.3 1.8 5.7
+                                   203 class             | 150 class
+
+ light tanks, armoured cars, half-tracks (lt)
+   engine          reached         55  48  40  20  10   |  40  34  28  12
+                   not reached     20  14   8   2   0   |  13   9   5   1
+   transmission    reached         35  28  20   7   3   |  24  19  14   4
+                   not reached     10   6   3   0   0   |   6   4   2   0
+   turret          reached         18  13   8   2   0   |  12   9   5   1
+                   not reached      4   2   1   0   0   |   2   1   0   0
+   gun             reached         45  40  33  20  12   |  32  28  23  10
+                   not reached     15  13  11   6   4   |  10   9   7   3
+   mantlet         always          20  16  12   6   3   |  14  11   8   3
+   hull strain     always          45  38  30  15   7   |  32  26  20   7
+   crew, each man  reached         25  22  18  10   5   |  17  15  12   5
+                   not reached     10   7   4   1   0   |   6   4   2   0
+   track           burst side      82  80  76  72  63   |  62  57  52  42
+                   far side        25  18  12   6   3   |  16  11   7   2
+                   side unknown    56  55  52  48  40   |  38  35  32  24
+   tyres           as before       70  70  66  60  49   |  60  60  57  42
+   Was, every direction: engine 80/74/69/55/39, transmission 70/65/59/47/33, turret 70/65/59/47/33,
+     gun 70/65/59/47/33, each track 55/55/52/47/39,
+     (as written; in fact these units took the medium rolls until 2026-12-22, N-859)
+     hull 62/57/52/40/28, crew 28/25/23/17/12 (203 class)
+
+ medium tanks (md)
+   engine          reached         30  25  18   7   3   |  21  17  12   4
+                   not reached      6   4   2   0   0   |   4   2   1   0
+   transmission    reached         12   8   4   1   0   |   8   5   3   0
+                   not reached      4   2   1   0   0   |   2   1   0   0
+   turret          reached         10   6   3   0   0   |   7   4   2   0
+                   not reached      2   1   0   0   0   |   1   0   0   0
+   turret drive    reached          8   5   3   0   0   |   5   3   2   0
+                   not reached      3   2   1   0   0   |   2   1   0   0
+   elevation drive reached          6   4   2   0   0   |   4   2   1   0
+                   not reached      2   1   0   0   0   |   1   0   0   0
+   gun             reached         30  26  22  14   9   |  20  17  14   7
+                   not reached     10   8   6   3   2   |   6   5   4   2
+   hull strain     always          20  16  12   5   2   |  14  11   8   2
+   crew, each man  reached         12  10   8   4   2   |   8   6   5   2
+                   not reached      4   3   2   0   0   |   2   1   1   0
+   track           burst side      75  72  68  62  52   |  55  50  45  34
+                   far side        20  15  10   5   3   |  12   8   5   2
+                   side unknown    45  43  41  36  30   |  31  28  25  18
+   Was, every direction: engine 75/70/64/51/36, transmission 64/59/54/42/29, turret 64/59/54/42/29,
+     turret_drive 51/47/42/33/23, vertical_drive 44/40/36/28/19, gun 58/53/48/38/26, each track 40/40/38/34/28,
+     hull 39/36/32/25/17, crew 15/14/12/9/6 (203 class)
+
+ heavy tanks (hv)
+   engine          reached         18  15  10   4   1   |  12   9   6   2
+                   not reached      4   3   1   0   0   |   2   1   0   0
+   transmission    reached          8   5   2   0   0   |   5   3   1   0
+                   not reached      2   1   0   0   0   |   1   0   0   0
+   turret          reached          7   4   2   0   0   |   4   2   1   0
+                   not reached      1   0   0   0   0   |   0   0   0   0
+   turret drive    reached          5   3   2   0   0   |   3   2   1   0
+                   not reached      2   1   0   0   0   |   1   0   0   0
+   elevation drive reached          4   3   1   0   0   |   2   1   0   0
+                   not reached      1   1   0   0   0   |   0   0   0   0
+   gun             reached         24  20  17  10   6   |  16  13  11   5
+                   not reached      8   7   5   3   2   |   5   4   3   1
+   hull strain     always          10   8   6   2   1   |   6   5   3   1
+   crew, each man  reached          8   6   4   2   1   |   5   4   3   1
+                   not reached      3   2   1   0   0   |   1   1   0   0
+   track           burst side      65  62  58  52  42   |  45  41  37  25
+                   far side        15  11   8   4   2   |   9   6   4   1
+                   side unknown    38  36  33  28  22   |  25  23  20  13
+   Was, every direction: engine 58/53/48/38/26, transmission 51/47/42/33/23, turret 44/40/36/28/19,
+     turret_drive 36/33/29/23/15, vertical_drive 28/25/23/17/12, gun 36/33/29/23/15, each track 30/30/28/26/21,
+     (as written; in fact these units took the medium rolls until 2026-12-22, N-859)
+     hull 17/16/14/11/7, crew 8/7/6/5/3 (203 class)
+```
+
+Class: flags super_heavy_tank, heavy_tank, medium_tank, light_tank (set on spawn in tank.inc), tag armored_car. The "Was" lines of
+light and heavy tanks were written but never used: both took the medium line until 2026-12-22 (N-859).
+
+Files: robz_nearmiss.inc (robz_nm_reach, robz_nm_through, robz_nm_face), robz_nearmiss_cap.inc (robz_nm_roll_lt, _md, _hv).
+These three rolls are written by a script from this table; the older gen_cap.js must not be run over them.
+
+## 0zzzzzzzzzN. Engine stall and stuck turret (2026-12-22)
+
+Owner: "I guess we can have an increased engine stall time and turret sticks." Not run in the game. Chances and times are estimates [I].
+
+| effect             | when                                              | chance | lasts                | was            |
+|--------------------|---------------------------------------------------|--------|----------------------|----------------|
+| stall by ramming   | tank against tank, closing above 40 km/h          | always | 6 s                  | 3 s            |
+| stall by a hit     | direct HE hit, engine or gearbox at wear step 5-9 | 0.3    | 10 s                 | none           |
+| turret stuck       | direct HE hit on the turret, bands f3, l1, l2     | 0.25   | 30 s                 | none           |
+| turret ring jammed | same hits                                         | 0.15   | until it is repaired | 0.4            |
+
+A second stall or a second stick while one runs adds nothing. A crew stun and these effects never end each other early.
+Files: robz_crash.inc robz_engine_stall; tank/safeties/safety_modules.inc robz_mod_stall, robz_mod_turret_stick; the hold in
+vehicle.inc and car.inc check_work_mover; the shared turret check in tank.inc update_turret.
+
+## 0zzzzzzzzzM. HE wear by plate thickness, 75 to 128 mm guns, six plates per vehicle; track parts from real drawings (2026-12-22)
+
+Built, not run in the game [T], not committed, repack needed. Counts come from a simulation of the script text, not from a game run.
+Undo copy: "robz realism mod 1.31.0.arsenal-undo/safetygen-20261222". In plain words: CHANGES.md, entries of 2026-12-22. Plan and
+sources: notes/robz-fix-plan-2026-12-22/9-mid-calibre-he-wear.md. Tests and open points: notes/robz-open-items.md N-864 to N-868.
+Owner: "Mid caliber he should factor in thickness better to account for the wear. That's why per unit tags were made.", "Armor should
+degrade more no? And not be invincible from mid sized hits no?", "Do the he system fixes."
+
+### 1. The rule for direct HE hits of 75 to 128 mm guns
+
+Steps per hit (of 10) = k x (plate the shell breaks / plate hit)^1.3
+
+| what                                        | 75 to 94 mm | 95 to 105 mm | 114 to 128 mm |
+|---------------------------------------------|-------------|--------------|---------------|
+| k [I]                                       | 3           | 5            | 7             |
+| plate the shell breaks                      | 29.2 mm     | 38.4 mm      | 49 mm         |
+| shell breaks the plate (ratio 0.95 and up)  | x 1.75 [I]  | x 1.75 [I]   | x 1.75 [I]    |
+
+- 18 steps or more in one hit [I]: knocked out on that hit. Otherwise the last step is 1 in 2 per hit, and sure on the hit after.
+- No plate is immune: the stops at step 6, 8 and 9 are off for these hits. Was: a stop by class and plate, and 75 to 94 mm halved on
+  medium and heavy tanks.
+- k, the power 1.3, the 1.75 and the 18 are estimates [I]. No trial gives a count of hits.
+
+Hits to knock out by wear alone, was -> now (medium tank, 10th to 90th percentile; one figure = no change; never = not after 150 hits):
+
+| plate hit | 75 to 94 mm    | 95 to 105 mm   | 114 to 128 mm  |
+|-----------|----------------|----------------|----------------|
+| 13 mm     | 7-8 -> 1-2     | 4-5 -> 1       | 4-5 -> 1       |
+| 20 mm     | 7-8 -> 2-3     | 4-5 -> 1       | 4-5 -> 1       |
+| 30 mm     | 9-10 -> 2-3    | 4-5 -> 1-2     | 4-5 -> 1       |
+| 40 mm     | 14-15 -> 5-6   | 5-6 -> 2-3     | 4-5 -> 1-2     |
+| 45 mm     | 14-15 -> 6-7   | 5-6 -> 3-4     | 4-5 -> 1-2     |
+| 50 mm     | never -> 7-8   | 5-6 -> 3-4     | 5-6 -> 1-2     |
+| 60 mm     | never -> 9-10  | never -> 4-5   | 5-6 -> 2-3     |
+| 70 mm     | never -> 11-12 | never -> 5-6   | never -> 3-4   |
+| 80 mm     | never -> 13-14 | never -> 6-7   | never -> 3-4   |
+| 90 mm     | never -> 15-16 | never -> 7-8   | never -> 4-5   |
+| 100 mm    | never -> 17-19 | never -> 7-8   | never -> 4-5   |
+| 120 mm    | never -> 20-22 | never -> 9-10  | never -> 5-6   |
+| 150 mm    | never -> 29-32 | never -> 12-13 | never -> 7-8   |
+| 180 mm    | never -> 34-37 | never -> 16-17 | never -> 8-9   |
+| 220 mm    | never -> 50-55 | never -> 20-22 | never -> 10-11 |
+| 260 mm    | never -> 67-74 | never -> 25-28 | never -> 13-14 |
+
+### 2. Named vehicles
+
+Each cell: hits of 75 / 105 / 122 mm. Holes, fire, tracks, gun and crew losses can end a tank sooner.
+
+Now:
+
+| vehicle        | hull front          | hull side         | hull rear         | turret front        | turret side         |
+|----------------|---------------------|-------------------|-------------------|---------------------|---------------------|
+| Jumbo          | 17-19 / 7-8 / 4-5   | 13-14 / 6-7 / 3-4 | 5-6 / 2-3 / 1-2   | 29-32 / 12-13 / 7-8 | 29-32 / 12-13 / 7-8 |
+| M4A3 75        | 9-10 / 4-5 / 2-3    | 5-6 / 2-3 / 1-2   | 5-6 / 2-3 / 1-2   | 11-12 / 5-6 / 3-4   | 6-7 / 3-4 / 1-2     |
+| M4A1           | 6-7 / 3-4 / 1-2     | 5-6 / 2-3 / 1-2   | 5-6 / 2-3 / 1-2   | 11-12 / 5-6 / 3-4   | 6-7 / 3-4 / 1-2     |
+| T-34/76 (1942) | 6-7 / 3-4 / 1-2     | 5-6 / 2-3 / 1-2   | 5-6 / 2-3 / 1-2   | 6-7 / 3-4 / 1-2     | 6-7 / 3-4 / 1-2     |
+| T-34/85        | 6-7 / 3-4 / 1-2     | 6-7 / 3-4 / 1-2   | 6-7 / 3-4 / 1-2   | 13-14 / 6-7 / 3-4   | 11-12 / 5-6 / 3-4   |
+| Panther G      | 13-14 / 6-7 / 3-4   | 7-8 / 3-4 / 1-2   | 5-6 / 2-3 / 1-2   | 17-19 / 7-8 / 4-5   | 6-7 / 3-4 / 1-2     |
+| Tiger I        | 17-19 / 7-8 / 4-5   | 13-14 / 6-7 / 3-4 | 13-14 / 6-7 / 3-4 | 20-22 / 9-10 / 5-6  | 13-14 / 6-7 / 3-4   |
+| Tiger II       | 29-32 / 12-13 / 7-8 | 13-14 / 6-7 / 3-4 | 13-14 / 6-7 / 3-4 | 34-37 / 16-17 / 8-9 | 13-14 / 6-7 / 3-4   |
+| KV-1           | 15-16 / 7-8 / 4-5   | 15-16 / 7-8 / 4-5 | 11-12 / 5-6 / 3-4 | 17-19 / 7-8 / 4-5   | 17-19 / 7-8 / 4-5   |
+| IS-2           | 15-16 / 7-8 / 4-5   | 13-14 / 6-7 / 3-4 | 9-10 / 4-5 / 2-3  | 15-16 / 7-8 / 4-5   | 15-16 / 7-8 / 4-5   |
+| Churchill VII  | 29-32 / 12-13 / 7-8 | 17-19 / 7-8 / 4-5 | 7-8 / 3-4 / 1-2   | 29-32 / 12-13 / 7-8 | 15-16 / 7-8 / 4-5   |
+| Pz IV H        | 13-14 / 6-7 / 3-4   | 2-3 / 1-2 / 1     | 2-3 / 1 / 1       | 7-8 / 3-4 / 1-2     | 2-3 / 1-2 / 1       |
+| StuG III G     | 13-14 / 6-7 / 3-4   | 2-3 / 1-2 / 1     | 7-8 / 3-4 / 1-2   | no turret           | no turret           |
+
+Was:
+
+| vehicle        | hull front            | hull side             | hull rear             | turret front          | turret side           |
+|----------------|-----------------------|-----------------------|-----------------------|-----------------------|-----------------------|
+| Jumbo          | never / never / never | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | never / never / never | 14-15 / 5-6 / 4-5     |
+| M4A3 75        | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     |
+| M4A1           | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     |
+| T-34/76 (1942) | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     |
+| T-34/85        | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     |
+| Panther G      | never / never / never | 14-15 / 5-6 / 4-5     | 14-15 / 5-6 / 4-5     | never / never / never | 14-15 / 5-6 / 4-5     |
+| Tiger I        | never / never / never | never / never / never | never / never / never | never / never / never | never / never / never |
+| Tiger II       | never / never / never | never / never / never | never / never / never | never / never / never | never / never / never |
+| KV-1           | never / never / never | never / never / never | never / never / never | never / never / never | never / never / never |
+| IS-2           | never / never / never | never / never / 5-6   | never / never / 5-6   | never / never / never | never / never / 5-6   |
+| Churchill VII  | never / never / 5-6   | 7-8 / 4-5 / 4-5       | 7-8 / 4-5 / 4-5       | never / never / 5-6   | 7-8 / 4-5 / 4-5       |
+| Pz IV H        | never / 5-6 / 5-6     | 7-8 / 4-5 / 4-5       | 7-8 / 4-5 / 4-5       | never / 5-6 / 5-6     | 7-8 / 4-5 / 4-5       |
+| StuG III G     | never / never / never | never / 5-6 / 5-6     | never / 5-6 / 5-6     | no turret             | no turret             |
+
+Plate in mm (the script rounds it to the nearest step of its plate table):
+
+| vehicle        | hull front | hull side | hull rear | turret front | turret side |
+|----------------|------------|-----------|-----------|--------------|-------------|
+| Jumbo          | 101.6      | 76.2      | 38.1      | 152.4        | 152.4       |
+| M4A3 75        | 63.5       | 38.1      | 38.1      | 69.2         | 44.3        |
+| M4A1           | 44.1       | 38.1      | 38.1      | 69.2         | 44.3        |
+| T-34/76 (1942) | 45         | 40        | 40        | 46.2         | 46.2        |
+| T-34/85        | 45         | 45        | 45        | 83.8         | 68          |
+| Panther G      | 82         | 50        | 40        | 100          | 45          |
+| Tiger I        | 102        | 82        | 82        | 129.3        | 82          |
+| Tiger II       | 150        | 80        | 80        | 185          | 80          |
+| KV-1           | 94         | 90        | 70        | 100.2        | 100.2       |
+| IS-2           | 94.7       | 83.8      | 60        | 94.7         | 94.7        |
+| Churchill VII  | 139.7      | 95.25     | 50.8      | 152.4        | 89.4        |
+| Pz IV H        | 80         | 30        | 20        | 50           | 30          |
+| StuG III G     | 80         | 30        | 50        | -            | -           |
+
+Engine and mantlet hits, 75 / 105 / 122 mm. Was for the vehicle: never out by wear from these hits. "Vehicle out after" counts all
+mantlet hits, also those that broke the gun first. "Gun out" is was -> now:
+
+| vehicle        | engine hit: out after | mantlet hit: gun out after  | mantlet hit: vehicle out after |
+|----------------|-----------------------|-----------------------------|--------------------------------|
+| Jumbo          | 5-6 / 2-3 / 1-2       | 67 -> 29, 34 -> 12, 34 -> 7 | 58-61 / 24-25 / 14-15          |
+| M4A3 75        | 5-6 / 2-3 / 1-2       | 10 -> 11, 5 -> 5, 4 -> 3    | 22-23 / 10-11 / 6-7            |
+| M4A1           | 5-6 / 2-3 / 1-2       | 10 -> 11, 5 -> 5, 4 -> 3    | 22-23 / 10-11 / 6-7            |
+| T-34/76 (1942) | 5-6 / 2-3 / 1-2       | 10 -> 6, 5 -> 3, 4 -> 1     | 12-13 / 6-7 / 2-3              |
+| T-34/85        | 6-7 / 3-4 / 1-2       | 10 -> 13, 5 -> 6, 4 -> 3    | 26-27 / 12-13 / 6-7            |
+| Panther G      | 5-6 / 2-3 / 1-2       | 34 -> 17, 34 -> 7, 10 -> 4  | 34-36 / 14-15 / 8-9            |
+| Tiger I        | 13-14 / 6-7 / 3-4     | 67 -> 20, 34 -> 9, 34 -> 5  | 40-42 / 18-19 / 10-11          |
+| Tiger II       | 13-14 / 6-7 / 3-4     | 34 -> 34, 34 -> 16, 10 -> 8 | 68-71 / 32-33 / 16-17          |
+| KV-1           | 11-12 / 5-6 / 3-4     | 67 -> 17, 34 -> 7, 20 -> 4  | 34-36 / 14-15 / 8-9            |
+| IS-2           | 9-10 / 4-5 / 2-3      | 67 -> 15, 34 -> 7, 20 -> 4  | 30-31 / 14-15 / 8-9            |
+| Churchill VII  | 7-8 / 3-4 / 1-2       | 34 -> 29, 10 -> 12, 5 -> 7  | 58-61 / 24-25 / 14-15          |
+| Pz IV H        | 2-3 / 1 / 1           | 20 -> 7, 5 -> 3, 5 -> 1     | 14-15 / 6-7 / 2-3              |
+| StuG III G     | 7-8 / 3-4 / 1-2       | 34 -> 7, 34 -> 3, 10 -> 1   | 14-15 / 6-7 / 2-3              |
+
+### 3. Plates per vehicle
+
+| what                   | now                                                           | was                                |
+|------------------------|---------------------------------------------------------------|------------------------------------|
+| tags, 393 vehicles     | hull front, side, rear: sgf_ sgs_ sgr_                        | hull front and rear only           |
+|                        | turret front, side, rear: sgtf_ sgts_ sgtr_                   |                                    |
+| side hit reads         | the side plate                                                | the rear plate                     |
+| turret hit reads       | the turret plate of that side                                 | the hull plate                     |
+| sg_rf, 13 vehicles     | their nose plate is labelled "right": a hit there counts      | read as the rear plate             |
+|                        | as front                                                      |                                    |
+| engine, transmission   | the hit wears the part and the hull                           | the part only                      |
+| mantlet                | the hit wears the mantlet; with the gun already dead also     | the mantlet only                   |
+|                        | the turret (the hull on a vehicle without a turret)           |                                    |
+
+### 4. 149 to 170 mm and up: never weaker than 122 mm on the same plate (safety_bighe.inc)
+
+| plate hit                                   | now                                        | was                                    |
+|---------------------------------------------|--------------------------------------------|----------------------------------------|
+| up to 37 mm (bh_thin)                       | knocked out                                | by vehicle class                       |
+| 38 to 65 mm (bh_mid)                        | the medium-tank row for every vehicle      | by vehicle class                       |
+| 66 to 164 mm (bh_thick), hull front of a    | the heavy row: 2 steps + 10 q              | 1 step + 10 q                          |
+| super heavy, 149 to 170 mm shells           |                                            |                                        |
+
+q = twentieths of a step.
+
+### 5. Unchanged, and one typo
+
+- 20 to 57 mm HE keeps its stop; mortar bombs, rockets, mines and charges keep their rules. Near bursts keep their rule but read the
+  corrected plates, so fronts that were read too thin wear less (Pz IV H, Churchill VII).
+- set/stuff/shell/bullet114_fin.fg.ammo: tag shell_verybigfg -> shell_verybig. Its direct hits gave no wear before.
+- Files: safety_pool.inc, safety_bighe.inc, safety_rungs.inc (generated) in set/interaction_entity/tank/safeties; one tag line in 393
+  defs; tools/safetygen in C:/dev/as64/src (49 tests passed). The as64 copies are in step: 439 pairs, 0 faults.
+
+### 6. Track hit shapes from real drawings
+
+No armour value changed. Parts the models do not draw or draw wrong are solid now, so a shot there hits the track and no longer the
+hull behind it. 524 track sides in the mod have a computed shape, 244 of them (122 models) with parts from drawings. Offline ray
+check: 0 wrong first hits; a plate of 1 mm or less is met first on 53 models, 56 before. List and sources: notes/robz-track-parts-real-drawings.md.
+
+## 0zzzzzzzzzR. The owner's issue list: .50 cal, charges, guns, launchers, crashes, muzzle blast, buy lists (2026-12-22)
+
+Built from notes/robz-fix-plan-2026-12-22.md. git only (no undo folder). Not run in the game [T]; distances are computed.
+In plain words: CHANGES.md, entries of 2026-12-22. Tests and questions: notes/robz-open-items.md N-916 to N-918 and N-849 to N-863.
+
+### 1. Soldiers
+
+| what                                                  | now                          | was                                         |
+|-------------------------------------------------------|------------------------------|---------------------------------------------|
+| hmgun (12.7 to 13.2 mm), torso hit                    | 500                          | 0.9: 110 to 200, else 75 to 125             |
+| bullet15 (15 mm), torso hit                           | 500, survivor bleeds         | flat 250, no bleeding                       |
+| hmgun, upper leg                                      | always, 200 x 0.75 to 1.25   | chance 0.7, 125 x 0.75 to 1.25              |
+| bullet15, upper leg                                   | always, 250 x 0.75 to 1.25   | chance 0.9, 200 x 0.75 to 1.25              |
+| major bleeding, upper leg, hmgun / bullet15           | 0.5 / 0.5                    | 0.15 / 0.20                                 |
+| hmgun / bullet15, lower leg                           | 125 / 150 x 0.75 to 1.25,    | only the engine's bullet damage             |
+|                                                       | major bleeding 0.5           |                                             |
+| .50 M2, AN/M2, DShK, 13.2 mm from the hands           | cannot fire (tag mount_only) | could fire                                  |
+| AT rifles on the ground (entitymanager.set guns4)     | 100                          | 40 (earlier the same day), 15 before        |
+| machine guns on the ground (guns2)                    | 100                          | 20                                          |
+| rocket launchers on the ground (guns3)                | 100                          | 15                                          |
+
+### 2. Goliath and charges
+
+Energy @ full radius - end radius in m. The layer that reaches soldiers is unchanged for the
+Goliath and shorter for the thrown charges (2026-12-22, table below). Thrown charges and the Goliath are out of the
+near-miss rule (robz_nearmiss.inc); the Goliath has its own rule robz_nm_goliath.
+
+| charge                     | now                                      | was                                                      |
+|----------------------------|------------------------------------------|----------------------------------------------------------|
+| Goliath, vehicle           | 63.5 @ 1-3.5, 10 @ 8-16, 1.5 @ 25-35     | 30 @ 5-10, 15 @ 15-20, 1.5 @ 25-35                       |
+| goliath.ammo (item)        | the same three layers                    | 63.5 @ 5-12.5, 28.6 @ 12.5-24, 1.5 @ 25-35, 0.1 @ 45     |
+| satchel                    | 12.5 @ 0.3-0.6, new 5.5 @ 1.5-3.5        | 20 @ 4-6                                                 |
+| dynamite                   | 12.5 @ 0.3-0.6, new 5.5 @ 1.5-3.5        | 20 @ 3-5                                                 |
+| Geballte Ladung, 3 kg      | 14 @ 0.35-0.7, new 5.5 @ 1.7-4           | 30 @ 3-8                                                 |
+| Greek charge, 2 kg         | 12.5 @ 0.3-0.6, new 5.5 @ 1.5-3.5        | 20 @ 0.4                                                 |
+| Greek charge, 4 kg         | 15.5 @ 0.4-0.8, new 5.5 @ 1.9-4.4        | 40 @ 0.4                                                 |
+
+| result (computed)                                   | Goliath               | satchel, dynamite               |
+|-----------------------------------------------------|-----------------------|---------------------------------|
+| light tank, armoured car, half-track                | dies to about 8 m     | wrecked to about 2 m            |
+| truck                                               | dies to about 13 m    | wrecked to about 2 m            |
+| medium tank                                         | dies to about 2.5 m   | track, or dies with the charge  |
+|                                                     |                       | on the engine deck              |
+| Tiger, KV-1 1941                                    | dies to about 1.5 m   | Tiger: on the deck or under the |
+|                                                     |                       | belly; KV-1 1941 lives          |
+| 81 mm mortar                                        | dies to about 8 m     | dies to about 3 m               |
+| house wall breaks                                   | 13 m, was 19          | 2.4 m, was 5.7                  |
+| soldier killed, standing                            | about 31 to 32 m,     | 3.5 m, was 12.1                 |
+|                                                     | unchanged             |                                 |
+
+| soldiers (2026-12-22)  | dies to, standing | lying | was, standing | energy 1 layer now | was     |
+|------------------------|-------------------|-------|---------------|--------------------|---------|
+| satchel, dynamite      | 3.5 m             | 2.8 m | 12.1 m        | 3 - 4.2            | 10 - 15 |
+| Geballte Ladung        | 4.0 m             | 3.2 m | 17.1 m        | 3.4 - 4.8          | 15 - 20 |
+| Greek charge, 2 kg     | 3.5 m             | 2.8 m | 4.2 m         | 3 - 4.2            | 3.2 - 5.6 |
+| Greek charge, 4 kg     | 4.4 m             | 3.5 m | 5.3 m         | 3.8 - 5.2          | 4 - 7   |
+
+Side effect: a satchel no longer damages truck bodies, fuel tanks (was to about 12 m) or gun wheels (was 11 to 15 m) beyond about
+3.5 to 4.3 m. Opel Blitz wrecked to 2.5 m (was 3.0). Ladung: trucks and jeep 0.25 to 0.5 m less. Guns, armoured cars, half-tracks,
+T-70 and Pz IV unchanged.
+
+The M24 Chaffee has the prop medium, so the Goliath kills it to 2.5 m only.
+
+Newer the same day, section 0zzzzzzzzzJ: the Goliath kills every tank to about 2.8 m, also Tiger, KV-1 and M24. A satchel beside a
+medium or heavy tank only breaks the track.
+
+### 3. Guns, launchers, vehicles
+
+| what                                                   | now                              | was                             |
+|--------------------------------------------------------|----------------------------------|---------------------------------|
+| small gun, round through the carriage: AT rifle / HMG  | 0.30 / 0.15, red at most         | 0                               |
+| the same, rifle or MG AP / ball                        | 0.04 / 0                         | 0                               |
+|   also taken by                                        | dshk_stan, dshk_stank,           | -                               |
+|                                                        | dshk_zenit, maxson, maxson_fix   |                                 |
+|   not taken by                                         | other MG stands, light mortars,  | -                               |
+|                                                        | rocket launchers                 |                                 |
+| tyre of a towed gun, near burst of 75 mm HE and up     | 0.20 per hit wheel               | 0                               |
+| flat vehicle wheel hit by rifle, MG, pistol, SMG       | stays flat                       | 0.5 torn off                    |
+| direct HE, strongest step, gun: 20-57 mm / 75-94 mm    | 0.05 / 0.15, red at most         | 0.30 black                      |
+| the same, 95 mm and up                                 | 0.30 black                       | the same                        |
+| elevation jam by a pierced mantlet                     | all tanks with a mantlet         | about 26 vehicles, the L3/35    |
+|                                                        | (0.10 to 0.60, unchanged)        | types and the Ho-Ri never       |
+| mantlet part goes red                                  | elevation jam 90 s, 0.1 s after  | nothing                         |
+|                                                        | the break, not on a dead tank    |                                 |
+| Type 89 150 mm gun, wheeled DShK                       | can be towed                     | no tow eye                      |
+
+Crash steps, real km/h (robz_crash.inc). "-" = nothing.
+
+| obstacle                                    | car: wheel / out / crew / wreck | truck: wheel / out / wreck | motorcycle: out / thrown |
+|---------------------------------------------|---------------------------------|----------------------------|--------------------------|
+| rock, pillbox, house, heavy steel           | 20 / 30 / 40 / 40               | 20 / 30 / 40               | 20 / 40                  |
+| garden wall, timber house, sheet steel wall | 25 / 50 / 60 / 70               | 45 / 60 / -                | 20 / 40                  |
+| low masonry, iron fence, wire gate, barrel  | 35 / 60 / - / -                 | - / - / -                  | 20 / 40                  |
+| wire, lamp post, plank fence, crate         | -                               | -                          | -                        |
+
+Armoured cars, half-tracks and tanks: a rock or pillbox can break a touched wheel or track from 40 km/h, was nothing.
+
+### 4. Muzzle blast of the heaviest guns
+
+| what                              | now                                                      | was                    |
+|-----------------------------------|----------------------------------------------------------|------------------------|
+| energy                            | 5 layers of 0.01                                         | 1 layer of 0.5         |
+| reach                             | 1.5 m around a point 1 m ahead of the muzzle             | full to 2 m, end 4 m   |
+| along the barrel line             | 0.5 m behind to 2.5 m ahead of the muzzle                | 4 m around the muzzle  |
+| AI soldier, per shot              | 10 health                                                | not worked out         |
+| player soldier, per shot          | 17.5 health [T], open question N-851                     | not worked out         |
+| player soldier, bleeding wound    | 30 % per shot (22 % of these major, the rest minor)      | not worked out         |
+| guns, wheels, glass, crew         | not damaged                                              | could be damaged       |
+
+The game multiplies blast damage on a player's men by 7 (translate_damage, set/difficulty/difficulty_generic.inc). A first
+estimate of 2.5 health left that out. OPEN, the owner decides: keep about 17.5, or bring it nearer 2.5 (N-851).
+
+| script                              | counts a blast from                           | was          |
+|-------------------------------------|-----------------------------------------------|--------------|
+| gun, small HE near burst mark       | over 0.02 without a round tag, else 0.0002    | over 0.0002  |
+| rocket launcher tally               | over 0.02 (0.02 to 0.1162 = 1 point)          | over 0.0002  |
+| tank, step-8 electrical fire check  | over 0.02 (bursts only, pierces unchanged)    | every blast  |
+
+### 5. Buy lists
+
+| card                                        | now                                                   | was                               |
+|---------------------------------------------|-------------------------------------------------------|-----------------------------------|
+| axis minor, 1945 preset                     | 102 cards                                             | 56 cards                          |
+| GrW 34 81 mm / sGrW 42 120 mm (German)      | German crew, 320 / 670 MP                             | Romanian crew, same price         |
+| Karl "Thor" (German), 1941-43 and 1945      | 1600 MP, German crew                                  | the axis minor hero card, 12 pts  |
+| Karl (axis minor hero), 1944, 1945, 44-45   | own card, 12 points                                   | shared name                       |
+| M4A3M (USA), 1943, 1944, 44-45              | American crew, 350 MP                                 | British crew, 350 MP              |
+| bots, 44-45                                 | mk7_43, mk3_43, is2_44, isu122_44, is2_guard_44,      | six names with no card            |
+|                                             | isu122_guard_44                                       |                                   |
+
+### 6. No value changed
+
+- The AS64+ 1.3.0 keys (drive model and the other as64_enhanced parts) moved from 439 root files into full copies under
+  as64/resource/, and set/features.set moved there too. Same values in both games.
+- Track hit shapes follow the drawn running gear on 263 tracked models: a shot through a gap meets the hull side. No armour value in a
+  def changed. Ha-To: two faces of the right lower hull wall now read 12 mm, was 0.1 mm (own body1 shape).
+
+## 0zzzzzzzzzQ. AT rifle limit on the ground, bigger inventories, small HE near bursts against guns (2026-12-22)
+
+| what | where | old | new | why |
+|---|---|---|---|---|
+| AT rifles lying on the ground | set/entitymanager.set guns4 | shared "guns": 25 with all rifles, removed at once | own group: 40, fade out (later the same day 100, topic 0zzzzzzzzzR) | owner: "Split the at rifles out" |
+| near burst breaks a gun, 105 mm class | interaction_entity/cannon.inc robz_cf_held | 0.5 | 0.25 | owner: "Adapt it if that puts it in line" (US 81 mm heavy bomb) |
+| near burst breaks a gun, smaller HE | same | 0.5 | 0.08 | same; holds for every round below the 105 mm class, not only the 81 mm |
+| soldier box | properties/human.ext | 6 x 10 | 6 x 13 | owner: "Increase the inventory sizes uniformally by class then"; the weight limit of 100 is unchanged |
+| truck boxes | properties/car.ext, car1.ext, 36 size lines in entity/-vehicle/car | 6 x 10, 8 x 8, 8 x 10, 10 x 10 | same width, 12 rows | same |
+| armoured car and half-track boxes | properties/armoredcar.ext, 4 .def files in btr | 6 x 10, 6 x 5, 8 x 8, 8 x 10, 9 x 4 | same width, 12 rows | same |
+| tank boxes | properties/tank_unarmed.ext, Toldi, Stuart early, Pz I | 6 x 10, 8 x 8, 6 x 7, 5 x 8 | at least 6 wide, 12 rows | same |
+
+Effect of the boxes: items that were already in the files but had no place now load (US tanks: all .30 AP belts, 300 to 2500 rounds).
+
 ## 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like
 
 Owner 2026-12-22: "All sp buys should be unlinked in groups from anything"; "Flame tanks should be grouped with only
@@ -654,8 +1528,8 @@ Tally per launcher [E]: 24 points break it. No chance. Cleared on repair, on the
 | rifle / MG ball, carbine, kurz, unknown bullet                | 2                 | break      |
 | pistol, SMG, shotgun, bayonet                                 | 1                 | break      |
 | flame, grenade, throwable body                                | 0                 | break      |
-| blast layer E 0.0002 or less                                  | 0                 | nothing    |
-| blast layer E over 0.0002 to 0.1162                           | 1                 | break      |
+| blast layer E 0.02 or less (2026-12-22, was 0.0002 or less)   | 0                 | nothing    |
+| blast layer E over 0.02 to 0.1162 (2026-12-22, was 0.0002)    | 1                 | break      |
 | blast layer E over 0.1162 to 0.4141                           | 3                 | break      |
 | blast layer E over 0.4141 to 0.9295                           | 6                 | break      |
 | blast layer E over 0.9295 to 2                                | 12                | break      |
@@ -668,8 +1542,8 @@ Review fix (2026-12-17): only that engine armour break is mended now; breaks of 
 (cannon.inc AT rifle, near burst, near miss and red-to-black rows, tank/general_scripts_defines.inc, robz_crash.inc)
 stand again, as before this topic. A mend no longer runs the lower break and repair handlers, and a near-miss mend
 keeps the tally. The crate launchers below get the same mend: an engine armour break of their rack is undone, so a
-tube hit never breaks them (other rules' gun breaks still do). A muzzle_maximum gun firing within 4 m of a launcher
-adds blast points (no script test can tell its blast apart; documented, not changed).
+tube hit never breaks them (other rules' gun breaks still do). Since 2026-12-22 a muzzle_maximum
+gun firing next to a launcher adds no points any more (topic 0zzzzzzzzzR, part 4).
 
 | other value                          | now                                  | was                             |
 |--------------------------------------|--------------------------------------|---------------------------------|
@@ -4545,13 +5419,14 @@ the bayonet melee round have no row; the De Lisle fires rifle.ammo (full rifle r
 the SKS clip (7.62x39) sits in 7-62_rifle; rifle_fg (sniper HE clips) has a body row only. Rows with no round
 that any weapon loads: sniper, carbine, stg, 6_5rifle, 6_5mgun.
 
-Every bullet (mark NEW = added or renamed since the import, FIXED = this change):
+Every bullet (mark NEW = added or renamed since the import, FIXED = this change, 12-22 = changed 2026-12-22, topic 0zzzzzzzzzR; was hmgun
+0.9 110-200 / 75-125, bullet15 flat 250):
 
 | ammo (set/stuff/ammo/)               | class tag              | body row    | roll: high / low     | mark  |
 |--------------------------------------|------------------------|-------------|----------------------|-------|
 | vanilla shotgun.ammo                 | shotgun (name)         | NONE        | none (pierce only)   |       |
 | 10x20.ammo                           | 7-62_pistol            | 7-62_pistol | 0.3 50-90 / 15-35    |       |
-| 13x96.ammo                           | hmgun 7-7_rifle        | hmgun       | 0.9 110-200 / 75-125 |       |
+| 13x96.ammo                           | hmgun 7-7_rifle        | hmgun       | flat 500             | 12-22 |
 | 6_5mgun.ammo                         | 6_5mm                  | 6_5mgun     | 0.4 60-100 / 20-60   |       |
 | 6_5rifle.ammo                        | 6_5mm                  | 6_5rifle    | 0.4 60-100 / 20-60   |       |
 | 6x52.ammo                            | 6-5_rifle              | 6-5_rifle   | 0.4 60-100 / 20-60   |       |
@@ -4569,14 +5444,14 @@ Every bullet (mark NEW = added or renamed since the import, FIXED = this change)
 | 9x19c.ammo                           | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
 | 9x25.ammo                            | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
 | beam.ammo                            | beam (name)            | NONE        | none (pierce only)   |       |
-| bullet15.ammo                        | bullet15 (name)        | bullet15    | flat 250             |       |
+| bullet15.ammo                        | bullet15 (name)        | bullet15    | flat 500             | 12-22 |
 | carbine.ammo                         | carbine (name)         | carbine     | 0.3 50-90 / 20-40    |       |
-| dshk_belt.ammo                       | hmgun inc              | hmgun       | 0.9 110-200 / 75-125 |       |
-| dshk_belt.ap.ammo                    | hmgun inc              | hmgun       | 0.9 110-200 / 75-125 |       |
+| dshk_belt.ammo                       | hmgun inc              | hmgun       | flat 500             | 12-22 |
+| dshk_belt.ap.ammo                    | hmgun inc              | hmgun       | flat 500             | 12-22 |
 | durability_melee.ammo                | stab                   | NONE        | none (pierce only)   |       |
-| hmgun.ammo                           | hmgun (name)           | hmgun       | 0.9 110-200 / 75-125 |       |
-| hmgun.ap.ammo                        | hmgun (name)           | hmgun       | 0.9 110-200 / 75-125 |       |
-| hmgun.inc.ammo                       | hmgun (name)           | hmgun       | 0.9 110-200 / 75-125 |       |
+| hmgun.ammo                           | hmgun (name)           | hmgun       | flat 500             | 12-22 |
+| hmgun.ap.ammo                        | hmgun (name)           | hmgun       | flat 500             | 12-22 |
+| hmgun.inc.ammo                       | hmgun (name)           | hmgun       | flat 500             | 12-22 |
 | arisaka6-5_clip.ammo                 | 6-5_rifle              | 6-5_rifle   | 0.4 60-100 / 20-60   |       |
 | arisaka7-7_clip.ammo                 | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
 | bar_mag.ammo                         | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
@@ -6355,7 +7230,7 @@ Guns by weight class (180 defs): g0 under 150 kg (46), g1 150 to 600 kg (31), g2
 | gun wrecked                            | quiet wreck: no blast, smoke or cook-off; gun crew thrown, unharmed        |
 | tank against bike, car, truck          | crushed from 5 (a light tank crushes bike and car, disables a truck)      |
 | tank against armoured car / half-track | wheels and the touched part break, pushed aside                            |
-| tank against tank                      | touched track from 20; both stall 3 s above 40; two classes heavier breaks |
+| tank against tank                      | touched track from 20; both stall 6 s above 40; two classes heavier breaks |
 |                                        | any touched part. A tank never crushes a tank                              |
 | tank over a truck or a g2+ gun         | own touched track breaks, chance 0.15, from 20                             |
 | wheeled against wheeled                | wheel or engine roll 0.3 at 10, parts at 20, wrecked above 40              |
@@ -8606,7 +9481,7 @@ All CRLF, ASCII, no bare LF, no apostrophes [V counted].
 | module      | where               | chance by band                            | effect                                 |
 |-------------|---------------------|-------------------------------------------|----------------------------------------|
 | fittings    | any part, any half  | d 1, h .8, l2/l1 .6, f3 .4, f2 .25, f1 .1 | report only (repairable)               |
-| ring jam    | turret part         | f3 / l1 / l2: 0.4                         | turret_drive break, repairable         |
+| ring jam    | turret part         | f3 / l1 / l2: 0.15 (0.4 until 2026-12-22) | turret_drive break, repairable         |
 | ring bent   | turret part         | h 0.3, d 0.6                              | turret_drive destroy, flag existing    |
 | gun barrel  | turret part, front  | d 0.3                                     | gun destroy, flag gun_destroyed        |
 | sight       | turret part, front  | h 0.3, d 0.6                              | tag mod_sight_gone + report; no effect |
@@ -11948,7 +12823,7 @@ One file is in two passes: shell/bullet25_fra.ap.ammo 1.6 -> 0.32 (pass 1) -> 0.
 only).
 
 Goliath: soldier kill radius (E > 0.59, linear falloff) held at 31.1 m. Layers 3 and 4 keep their earlier values; the
-cubic rule would have given 1.2@39.5-55.5 and 0.1@63.5 = 47.6 m.
+cubic rule would have given 1.2@39.5-55.5 and 0.1@63.5 = 47.6 m. Layers changed again 2026-12-22: topic 0zzzzzzzzzR, part 2.
 
 | file                  | key           | before                              | after                                     | basis                                                     |
 |-----------------------|---------------|-------------------------------------|-------------------------------------------|-----------------------------------------------------------|

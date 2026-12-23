@@ -10,5 +10,5 @@
 {"stug3f" "Medium tank destroyer, medium armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 19, APCR 2, HEAT 5, HE 17\n Notes: no turret"}
 ; -- group f7 --
 ; [new] card "stug4g_ss(ger_ss)" cost 575 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug4g | tags medium all 44 45 | units/ger_ss/vehicles_44.set:136 | {info stug4g}; also under ger/v5; cards stug4g_ss(ger_ss), stug4g; copy of stug4g (with crew)
-; carddesc v1 0c331ed6 2026-12-10
-{"stug4g" "Medium tank destroyer, medium armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 29, APCR 2, HEAT 5, HE 26\n MGs: coaxial MG 34, roof MG 42\n Notes: side skirts"}
+; carddesc v1 82ef100c 2026-12-10
+{"stug4g" "Medium tank destroyer, medium armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 29, APCR 2, HEAT 5, HE 26\n MGs: coaxial MG 34, roof MG 42\n Notes: side skirts"}

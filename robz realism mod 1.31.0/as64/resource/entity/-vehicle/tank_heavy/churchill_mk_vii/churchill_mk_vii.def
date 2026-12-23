@@ -1,0 +1,189 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_heavy/churchill_mk_vii/churchill_mk_vii.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 10 7 7})
+	(include "churchill_mk_vii.inc" maxspeed(13.4) starttime(6.2) stoptime(3) dpower(350) dmass(40600) drolling(0.05) dgears(0.174 0.398 0.716 1.239) dbrake(1.08))	; as64-keys 1 args: 2026-12-22 dpower, dmass, drolling, dgears, dbrake are not in the root file | 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 7.6 (speed23 hand edit, 2026-12-04); 1.30.10 value from churchill_mk_vii.inc (no stoptime argument then) ; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 13.4 km/h = 2/3 x real 20.1 km/h [H] passed to churchill_mk_vii.inc; was maxspeed(20.1) (set 2026-12-04, real figure) | 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): StartTime 6.2 s: power to weight 8.6 hp/t (350 hp [H], 40.6 t [H]): pull in top gear = 0.75 x P / (m x 0.79 x V real 20.1 km/h, middle of the top gear) = 1.09 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling). StopTime 7.6 s: rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it ; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 350 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 350 hp x 2/3 = 233.333, the speed scale); DriveMass 40600 kg = 40.6 t (loco.report; the entity {mass} 40500 stays for the physics); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 7.6 s as rolling drag ((MaxSpeed 13.4 / 3.6) / 7.6 / g); Gears = the whole mb_h4_churchill box, 4 gears, real km/h / real top 20.1 (governed: last gear 24.9 km/h above the top) (Classic keeps {Gears 0.141 0.321 0.578 1}); was: no drive parameters | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): dbrake 1.08 s = MaxSpeed 13.4 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure); was: BrakeTime 2 (outside this list; Classic keeps it)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin to the breech: elevating bone gun_rot, on the bore axis, front face at the trunnion, measured with breech.js (FIX\coord), recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 0.67 1.07}}
+	; 2026-12-11 owner: "6 add them": new barrel volume mgun (model) on the hull MG (place mgun1, besa): visible barrel mesh with no volume; 6 = MG barrel figure of ANSWERS A6 (as the wave 1 MG barrels, Maxim 6 BALANCE.md:4524); no MG component in the def, so a hit stops on it and damages no part [I]. Was: no volume
+	{volume "mgun" {thickness 6}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_mk5 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
+	{extender "inventory"
+		{box
+			{item "ammo bullet75 us eng apcbc" 22}	; M61 APC added (rounds audit N1, GoH Shermans/Churchill/Cromwell carry M61; M61:M72 = 28:10 as on m4a3_75) 2026-11-29
+			{item "ammo bullet75 us ap" 8}	; M72 AP, was 30 (total kept) 2026-11-29
+			{item "ammo bullet75 us fg" 54}
+			{item "ammo mg_mauser belt red" 3475}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D8 Ammunition Bulletin 7 1940, [G] GoH, 0 % AP, safix AP line removed, was 3475
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "75mm_mk5" filling "ammo bullet75 us ap" 1}
+			("abm_medium")
+			{basic}
+		}
+		{place "mgun"
+			{type "mgun_aa"}
+			{gunner "gunner2"}
+			{charger "gunner2"}
+			{LinkBone "mgun1_rot"}
+			{LinkAnimation "off"}
+			("abm_mgun_heavy")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "besa" filling "mg_mauser belt red" 225}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "besa_optic" filling "mg_mauser belt red" 225}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	; --- Godny hitbox armor (ported from GodnyMod: churchill_mk_vii.def) ---
+	{volume "body1"	;низ корпуса
+		{component "body"}
+		{tags "body"}
+		{able {holed}}
+		{thickness 57.15	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side plate 57.15 (Gates of Hell churchill_mk7.ext body1 side); base, own value now read on left; was read left 95 (area body)
+			{front	139.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 139.7 (Gates of Hell churchill_mk7.ext); own value now read; was own 139.7, read 152 (area body)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk7.ext engine2 rear); own value now read; was own 50.8, read 51 (area body)
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
+			{bottom	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 19.05 (Gates of Hell churchill_mk7.ext); was own 25.4, read 20 (area body)
+		;	{right	57.15}	;гласис
+		}
+	}
+	{volume "body2"	;верхн€€ часть корпуса, бо
+		{component "body"}
+		{tags "body"}
+		{able {holed}}
+		{thickness 82.55	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 82.55 (Gates of Hell churchill_mk7.ext); base, own value now read on left, right; was read left 95 (area body), right 95 (area body)
+			{front	152.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 152.4 (Gates of Hell churchill_mk7.ext 152); own value now read; was own 152.4, read 152 (area body)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 51 (area body)
+			{top	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 19.05 (Gates of Hell churchill_mk7.ext); own value now read; was own 19.05, read 20 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
+		}
+	}
+	{volume "body3"	;моторное
+		{component "body"}
+		{tags "body"}
+		{able {holed}}
+		{thickness 82.55	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 82.55 (Gates of Hell churchill_mk7.ext); base, own value now read on left; was read left 95 (area body)
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 82.55, read 95 (area body)
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bulkhead 20 (Gates of Hell churchill_mk7.ext); was own 10, read 152 (area body)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk7.ext); own value now read; was own 50.8, read 51 (area body)
+			{top	15.88}	;мто	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 15.88 (Gates of Hell churchill_mk7.ext 15.9); own value now read; was own 15.88, read 20 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 19.05, read 20 (area body)
+		}
+	}
+	{volume "body4"	;левый спонсон
+		{component "body"}
+		{tags "body"}
+		{thickness 95.25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): outer side (pannier) 95.25 (Gates of Hell churchill_mk7.ext); base, own value now read on left; was read left 95 (area body)
+			{front	63.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier front 63.5 (Gates of Hell churchill_mk7.ext); own value now read; was own 63.5, read 152 (area body)
+			{rear	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier rear 19.05 (Gates of Hell churchill_mk7.ext 19); was own 50.8, read 51 (area body)
+			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier top 15.88 (Gates of Hell churchill_mk7.ext); own value now read; was own 15.88, read 20 (area body)
+			{bottom	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier bottom 15.88 (Gates of Hell churchill_mk7.ext); own value now read; was own 15.88, read 20 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
+		}
+	}
+	{volume "body5"	;правый спонсон
+		{component "body"}
+		{tags "body"}
+		{thickness 95.25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): outer side (pannier) 95.25 (Gates of Hell churchill_mk7.ext); base, own value now read on left; was read left 95 (area body)
+			{front	63.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier front 63.5 (Gates of Hell churchill_mk7.ext); own value now read; was own 63.5, read 152 (area body)
+			{rear	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier rear 19.05 (Gates of Hell churchill_mk7.ext 19); was own 50.8, read 51 (area body)
+			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier top 15.88 (Gates of Hell churchill_mk7.ext); own value now read; was own 15.88, read 20 (area body)
+			{bottom	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier bottom 15.88 (Gates of Hell churchill_mk7.ext); own value now read; was own 15.88, read 20 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
+		}
+	}
+	{Volume "turret"
+		{component "turret"}
+		{tags "turret"}
+		{thickness 89.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk7.ext); cast: nominal 95.25 mm x 0.9390 = 89.4; base; was 95.25
+			{front	152.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, cast (Gates of Hell churchill_mk7.ext 152); cast: nominal 152.4 mm x 1 (capped) = 152.4; own value now read; was own 152.4, read 152 (area turret)
+			;	{rear	95.25}
+			{top	20}
+			{bottom	21}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor ring, cast (Gates of Hell churchill_mk7.ext); cast: nominal 25.4 mm x 0.8272 = 21; was own 28.57, read 20 (area turret)
+		}
+	}
+	("vol_body_hole_only" name(hole_bod))
+	{volume "engine"
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept the value read before, area engine of the inc moved here; base; was one-line {thickness 10}
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept the value read before, area engine of the inc moved here; was own 10, read 10 (area engine)
+			{rear	51}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept (inc armor_engine rear 51); was own 10, read 51 (area engine)
+			{left	95}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept (inc armor_engine side 95); was own 10, read 95 (area engine)
+			{right	95}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept (inc armor_engine side 95); was own 10, read 95 (area engine)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept (inc armor_engine top 20); was own 10, read 20 (area engine)
+			{bottom	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept (inc armor_engine top 20); was own 10, read 20 (area engine)
+		}
+	}
+	{volume "trackleft"
+		{able {holed}}
+	}
+	{volume "trackright"
+		{able {holed}}
+	}
+	{volume "strutl1"
+		{component "strutl1"}
+		{thickness 10
+			{left	38.1}
+			{right	38.1}
+		}
+	}
+	{volume "strutl2"
+		{component "strutl2"}
+		{thickness 10
+			{left	38.1}
+			{right	0.1}	;отключить двойную стенку
+		}
+	}
+	{volume "strutr1"
+		{component "strutr1"}
+		{thickness 10
+			{left	38.1}
+			{right	38.1}
+		}
+	}
+	{volume "strutr2"
+		{component "strutr2"}
+		{thickness 10
+			{left	38.1}
+			{right	0.1}	;отключить двойную стенку
+		}
+	}
+	{volume "detail3"
+		{component "detail3"}
+		{thickness 6}
+	}
+	; --- end Godny hitbox armor ---
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is fully enclosed by the hull volumes (interior on every view of the before sheet), so it gets an engine figure, 10 = the tank figure of ANSWERS A8 (no interior engine figure in RULES / BALANCE) [I]. Was: own slots front 10 top 20 left 95 right 95 rear 51 bottom 20 (engine block above; inc armor_engine t(0 0 0 0)) The later thickness line resets all six slots (RULES.md 22).
+	{volume "engine" {thickness 10}}
+	{Extension "churchill_mk_vii.mdl"}
+	{bone "turret"
+		{speed 0.0025}
+	}
+	{bone "gun_rot"
+		{speed 0.0008}
+	}
+	{tag "sgf_150 sgr_50 sgs_100 sgtf_150 sgts_90 sgtr_90"}	; SAFETYGEN: hidden wear pool rungs, front 150 mm, rear 50 mm, side 100 mm, turret front 150 mm, side 90 mm, rear 90 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_68 robz_nxr_8 robz_ckv robz_pm_churchill_mk_vii robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_us_fg_art robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 36.5 kg (count 323.28, other 19), explodes over 5.48 kg = count 67.49 (bucket 68), 8.86 counts per kg (bucket 8); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 198.24 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(13.7) y(-0.6) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+}
+

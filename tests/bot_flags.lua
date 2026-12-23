@@ -60,9 +60,10 @@ local function game(script, n, team)
 		track(flags)
 	end
 	function g:tick()
-		local before = self.reads
+		local before, map = self.reads, env.Context.MapName
 		env.OnGameQuant()
-		if script == current then assert(self.reads == before + 1, "expected one flag read per quant") end
+		-- One read per quant. The one quant in which the bot sets another map name (CheckMap, MAP_UNSURE) reads the flags anew.
+		if script == current and env.Context.MapName == map then assert(self.reads == before + 1, "expected one flag read per quant") end
 	end
 	return g
 end
@@ -140,39 +141,37 @@ spawn.board[1].occupant, spawn.board[2].occupant = "", "b"
 spawn.bot.OnGameSpawn({squadId = 1})
 assert(spawn.orders[1] == "1/f1")
 
--- A name that is not on sale is answered with true and no squad. The bot then tries the names of the other years,
--- keeps the one that arrives, and drops a unit none of whose names arrives.
+-- A card that is not on sale is answered with true and no squad. The bot then steps to the next card of the unit
+-- (CardPlaces), keeps the one that arrives, and leaves out a unit none of whose cards arrives.
 local names = game(current, 3, "a")
 local onSale = {["unit_42"] = true}
+names.bot.CardPlaces["unit_44"] = {"unit_44", "unit_43", "unit_42"}
+names.bot.CardPlaces["gone_44"] = {"gone_44", "gone_43"}
 names.bot.BotApi.Commands.Spawn = function(_, unit) table.insert(names.buys, unit) return true end
-local function lose(info)
+local function buy(info)
 	local ctx = names.ctx
-	ctx.PendingSpawn, ctx.PendingSpawnQuant = {kind = "trickle", info = info}, 0
 	for _ = 1, 9 do
-		if onSale[info.unit] then
+		if not names.bot.UnitReady(info) then return false end
+		assert(names.bot.SpawnUnit(info, 1))
+		names.bot.ClaimSpawnSlot({kind = "trickle", info = info})
+		assert(not names.bot.SpawnSlotFree(), "a second purchase while one is on its way")
+		if onSale[ctx.AskedCard] then
 			names.squads[1] = 1
 			names.bot.OnGameSpawn({squadId = 1})
-			return
+			return true
 		end
 		ctx.MatchQuants = ctx.PendingSpawnQuant + 21
-		if names.bot.SpawnSlotFree() then return end
+		assert(names.bot.SpawnSlotFree(), "the spawn slot never came free")
 	end
-	error("the spawn slot never came free")
+	error("the bot asks for cards without an end")
 end
-local renamed = {unit = "unit_44", also = {"unit_43", "unit_42"}}
-lose(renamed)
-assert(renamed.unit == "unit_42" and renamed.arrived and #names.buys == 2)
-onSale = {}
-lose(renamed)
-assert(renamed.unit == "unit_42" and #names.buys == 2, "a unit that has arrived keeps its name")
-local roster = names.bot.Purchases[1].Units.usa
-local missing, size = {unit = "gone_44", also = {"gone_43"}}, #roster
-table.insert(roster, 2, missing)
-for i = 1, 3 do
-	assert(roster[2] == missing)
-	lose(missing)
-end
-assert(#roster == size and roster[2] ~= missing)
+local renamed = {unit = "unit_44"}
+assert(buy(renamed) and #names.buys == 3 and names.ctx.AskedCard == "unit_42")
+assert(buy(renamed) and #names.buys == 4 and names.ctx.AskedCard == "unit_42", "a card that has arrived is kept")
+local missing = {unit = "gone_44"}
+assert(not buy(missing) and #names.buys == 6 and names.bot.CardOut(missing))
+assert(not buy(missing) and #names.buys == 6, "a unit without a card is not asked for again")
+assert(not names.bot.CardOut(renamed))
 
 local function run(script, n, team)
 	local sim = game(script, n, team)

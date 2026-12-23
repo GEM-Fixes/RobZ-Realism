@@ -535,6 +535,8 @@
 				}
 				else min_energy 1.5
 				("robz_tear_flat")
+				else min_energy 1.1	; 2026-12-22 owner: "More realistic handling of HE gun sizes vs subcomponent damage": 75 mm and up near bursts cut a tyre at 0.2, hand grenades do not. Was: none
+				{if not stuff "throwable" {if rand 0.2 ("robz_tear_flat")}}
 			}
 		}
 		("robz_tear_gun_stand_blast" args standl standl_tear standr_tear)
@@ -805,11 +807,11 @@
 ;		}
 ;	}
 	{on contact
-		(mod not "as64_enhanced"	; 2026-12-16 owner: "You can remove the heavy tow script unlinker since this effectively supplements it": skipped in AS64+ Enhanced, where the drive model pulls the towed gun's weight on the tractor's own grip; kept in Classic and the game exe, which have no such physics. Was: read in every mode
+		; as64-keys 1 begin: 2026-12-22 not in the as64 copy (AS64+ does not read it); was in (mod not "as64_enhanced" ...) | 2026-12-16 owner: "You can remove the heavy tow script unlinker since this effectively supplements it": skipped in AS64+ Enhanced, where the drive model pulls the towed gun's weight on the tractor's own grip; kept in Classic and the game exe, which have no such physics. Was: read in every mode
 		{if effector "tow_checker"
 			{unlink_trailer}
 		}
-		)
+		; as64-keys 1 end
 		{if effector "tow_check_heavy"
 			{spawn "tow_gun_signal" "link1"}
 		}
@@ -1317,8 +1319,13 @@
 			{delay 0.5 0.2
 				{weapon_work "gun" 0}
 				{delay 0.7 0.1
-					{weapon_work "gun" 1}
+					; 2026-12-22 owner: "Broken aa guns keep firing": the gun comes back only when it works and no crew stun holds it (robz_stun,
+					;   robz_wpn_off, contused); the end of the stun or the repair switches it on. Was: {weapon_work "gun" 1} with no test
 					{tags remove "burst_stop"}
+					{if tagged "robz_stun" else tagged "robz_wpn_off" else tagged "contused"
+						else work "gun"
+						{weapon_work "gun" 1}
+					}
 				}
 			}
 		}
@@ -1339,6 +1346,29 @@
 	}
 }
 
+; 2026-12-22 owner: "Broken aa guns keep firing": the DShK on the wheeled stand (dshk_stan, the one unit with both props mg_stan and
+;   flak) stops firing when its gun is broken and fires again after the repair. Its weapon place is named mgun, not gun, so no
+;   {weapon_work "gun"} row (with_gun, burst_stop, the contused pause) reaches it; this block switches the place mgun.
+;   The number 1 needs a real, working part.
+;   2026-12-22 owner: "yes" (N-879): the same for every machine gun stand (Browning, Vickers, Degtyarev, Maxim, MG 34, MG 42, Breda,
+;   Bredasafat, Type 1): all fire from the place mgun and nothing else switches it. Was: block mg_stan flak, the DShK alone;
+;   the other stands kept firing with a broken gun.
+;   Was: no row for the place mgun, plus a repair row {weapon_work "gun" 1} in the block flak, which did nothing here and
+;   repeated with_gun on every other flak unit; that row is removed.
+{"mg_stan"
+	{on break
+		{if component "gun"
+			{weapon_work "mgun" 0}
+		}
+	}
+	{on repair
+		{if component "gun"
+			{if work "gun" 1
+				{weapon_work "mgun" 1}
+			}
+		}
+	}
+}
 {"flak barrel1"
 	{on fire "gun" overload
 		{view start "flashbarrel00"}
@@ -1406,17 +1436,42 @@
 			{set "big_explosion" 1}
 		}
 	}
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-11): the big crater
+	;   when the rockets go up with the launcher, by the answer of the explosion gate (nx_ok, blast step), as in car.inc katusha,
+	;   where the reasons stand. Was: {if "big_explosion" ...}, never set because __explosion above is never called
+	;   Step 5 and 6 crater_big, only step 7 crater_extra_big (review of the same day). Was: crater_extra_big for all three
 	{on "spawn_shellhole"
-		{if "big_explosion"
-			{spawn "crater_extra_big" "basis" terrain_texmod}
-			{spawn "shellhole_big_dead" "basis"}
+		{if tagged "nx_ok"
+			{if not "crush"
+				{if not tagged "energy_overload"
+					{if tagged "nx_step7"
+						{spawn "crater_extra_big" "basis" terrain_texmod}
+						{spawn "shellhole_big_dead" "basis"}
+						else tagged "nx_step6"
+						{spawn "crater_big" "basis" terrain_texmod}
+						{spawn "shellhole_big_dead" "basis"}
+						else tagged "nx_step5"
+						{spawn "crater_big" "basis" terrain_texmod}
+						{spawn "shellhole_big_dead" "basis"}
+					}
+				}
+			}
 		}
 	}
 	{on blast
 		{if volume "body"
 			{if min_energy 4
-				{delay 0.1
-					{call "explosion"}
+				; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (N-894 mines): a mine under a rocket
+				;   vehicle rolls for the rockets (robz_mine.inc); a towed launcher goes up as before. Was: explosion always
+				{tags remove "rzm_lv"}
+				{if stuff "mine" {if tagged "armored_car" {tags add "rzm_lv"}}}
+				{if tagged "rzm_lv"
+					{tags remove "rzm_lv"}
+					("robz_mine_rockets")
+					else
+					{delay 0.1
+						{call "explosion"}
+					}
 				}
 			}
 		}
@@ -1460,8 +1515,13 @@
 			{delay 0.5 0.2
 				{weapon_work "gun" 0}
 				{delay 0.7 0.1
-					{weapon_work "gun" 1}
+					; 2026-12-22 owner: "Broken aa guns keep firing": the gun comes back only when it works and no crew stun holds it (robz_stun,
+					;   robz_wpn_off, contused); the end of the stun or the repair switches it on. Was: {weapon_work "gun" 1} with no test
 					{tags remove "burst_stop"}
+					{if tagged "robz_stun" else tagged "robz_wpn_off" else tagged "contused"
+						else work "gun"
+						{weapon_work "gun" 1}
+					}
 				}
 			}
 		}
@@ -1682,7 +1742,8 @@
 ;   robz_cf_held_dh_late     a hold was followed within 0.1 s by the direct-hit mark cf_dh: a direct hit may have been
 ;                            held (review 5 L1). Cost: one 0.1 s timer per window with a hold.
 ;   robz_cf_held_no_gun      the held near burst found no gun part to step. Cost: none (last else).
-;   robz_cf_blast_unknown    a blast over 0.0002 on a gun carried no known round tag; gated as small. Cost: none.
+;   robz_cf_blast_unknown    a blast over 0.02 on a gun carried no known round tag; gated as small. Cost: none.
+;                            2026-12-22: floor 0.02 (weak muzzle blast of muzzle.inc, layers of 0.01). Was: over 0.0002
 ;   robz_cf_no_class         a shell pierced a gun that has no rgs_ class tag; tier 3 / break 0.3 used. Cost: none.
 ;   (robz_cf_gun_no_part removed 2026-12-11, review W2: it could not fire)
 ;   robz_cf_gun_kill_failed  the gun was set black but does not read black after it. Cost: one test per kill.
@@ -1715,6 +1776,7 @@
 		else tagged "sg_dh"
 		else tagged "bh_hit"
 		else stuff "throwable"	; thrown grenades and charges: not a shell, not gated
+		else stuff "goliath" {if tagged "nm_dh" else min_energy 1.5 else ("robz_cf_sn_open")}	; 2026-12-22: the inner zone kills, the thin outer ring (1.5 energy, 25 to 35 m) stays a small near burst. Was: none
 		else stuff "mine"
 		else stuff "mine_heavy"
 		else stuff "mine_light"
@@ -1736,7 +1798,10 @@
 			else stuff "fg" ("robz_cf_sn_open")
 			else stuff "shell" ("robz_cf_sn_open")
 			else stuff "grenade" ("robz_cf_sn_open")
-			else
+			; 2026-12-22: a blast with no known round tag counts only over 0.02 (the floor of robz_frag.inc and robz_nearmiss.inc): the muzzle
+			;   blast of a heavy gun (muzzle.inc, layers of 0.01, no source) opens no window and raises no alert. A known round keeps 0.0002.
+			;   Was: else (every untagged blast over 0.0002)
+			else min_energy 0.02
 			("robz_cf_sn_open")
 			; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 2, low): the alert waits 0.1 s and stays quiet after a pierce (the burst of an AP shell carries no round
 			;   tag; that is the normal case). Was: the con line at once
@@ -1757,7 +1822,17 @@
 		;   (event order). Once per window, one 0.1 s timer. Was: none
 		{delay 0.1 {if tagged "cf_dh" {con "ROBZ-ALERT robz_cf_held_dh_late: a gun death was held as a small HE near burst but the direct-hit mark came 0.1 s later, a direct hit may have been held, in cannon.inc robz_cf_held"}}}
 		;   Was: {delay 0.1 {if not tagged "cf_pc" {con "ROBZ-ALERT robz_cf_near_burst_held: a small HE near burst asked a gun for %w, held, the gun stays with its damage, in cannon.inc robz_cf_held"}}}
-		{if rand 0.5
+		; 2026-12-22 owner: "Adapt it if that puts it in line" (US 81 mm heavy bomb too strong against guns): a near burst breaks the gun
+		;   at 0.25 for the 105 mm class (cf_c1) and at 0.08 for every smaller round. Direct hits and 150 mm and up are not changed here.
+		;   Was: {if rand 0.5 ...} for every size
+		{tags remove "cf_hg"}
+		{if tagged "cf_c1"
+			{if rand 0.25 {tags add "cf_hg"}}
+			else rand 0.08
+			{tags add "cf_hg"}
+		}
+		{if tagged "cf_hg"
+			{tags remove "cf_hg"}
 			{if work "gun" 1
 				{components "gun" break}
 				{damage_report "gun" "<c(FFFF00)>Near Burst: Gun Damaged<c(FFFFFF)>"}
@@ -1938,26 +2013,60 @@
 	}
 	{tags remove "cf_r3 cf_r2 cf_r1"}
 )
+(define "robz_cf_gun_red_small"
+	{components "gun" break}
+	{damage_report "gun" "<c(FFFF00)>Bullet Hit: Gun Damaged<c(FFFFFF)>"}
+)
+; robz_cf_carr_small: a bullet or AT rifle round went through the carriage of a small gun (prop cannon_small: 20 to 50 mm guns, light howitzers, mortars)
+; 2026-12-22 owner: "small cannons too resistant to very small AP". Real: sight, recoil gear, breech and laying gear sit behind 7 to 10 mm at most.
+;   Chance per round that gets through [E]: AT rifle 0.3, heavy MG 0.15, rifle or MG AP 0.04; ball does nothing. The gun goes red (crew repairs it), never black.
+;   Not for rocket launchers (robz_rl_on, robz_rl_cased: own count of hits), MG stands and light mortars (class g0: rgs_s0), fixed MG stands (gw_size_g0). Was: none
+;   cf_small = the unit has the prop cannon_small (set on spawn in the second block cannon_small below; the test "tagged" does not see props)
+(define "robz_cf_carr_small"
+	{if tagged "robz_rl_on"
+		else tagged "robz_rl_cased"
+		else tagged "rgs_s0"
+		else tagged "gw_size_g0"
+		else tagged "cf_small"
+		{if work "gun" 1
+			{if stuff "ptr" {if rand 0.3 ("robz_cf_gun_red_small")}
+				else stuff "ptr20" {if rand 0.3 ("robz_cf_gun_red_small")}
+				else stuff "hmgun" {if rand 0.15 ("robz_cf_gun_red_small")}
+				else stuff "bullet15" {if rand 0.15 ("robz_cf_gun_red_small")}
+				else stuff "ap" {if rand 0.04 ("robz_cf_gun_red_small")}
+				else stuff "inc" {if rand 0.04 ("robz_cf_gun_red_small")}
+			}
+		}
+	}
+)
 ; robz_cf_carr_once: one carriage roll per shell (a shell through several carriage volumes rolls once)
 (define "robz_cf_carr_once"
 	{if tagged "cf_ch"
 		else
 		{tags add "cf_ch"}
 		{delay 0 {tags remove "cf_ch"}}
-		("robz_cf_carr_hit")
+		; 2026-12-22 owner: "small cannons too resistant to very small AP": was ("robz_cf_carr_hit") alone
+		{if stuff "bullet" ("robz_cf_carr_small")
+			else stuff "ptr" ("robz_cf_carr_small")
+			else stuff "ptr20" ("robz_cf_carr_small")
+			else
+			("robz_cf_carr_hit")
+		}
 	}
 )
 ; robz_cf_pierce: pierce context, which rule
 (define "robz_cf_pierce"
 	{if tagged "destroyed"
 		else able "exploded"
-		else stuff "bullet"
-		else stuff "ptr"
-		else stuff "ptr20"
+		; 2026-12-22 owner: "small cannons too resistant to very small AP": bullets and AT rifle rounds no longer stop here. The part gun keeps its own rows
+		;   (nothing more here); through the carriage they roll robz_cf_carr_small. Was: else stuff "bullet", else stuff "ptr", else stuff "ptr20" (no effect at all)
 		else stuff "fg"
 		else stuff "throwable"
 		else component "gun"
-		{if tagged "cf_gh"	; one roll per shell: a shell through two volumes of the part gun rolls once
+		{if stuff "bullet"
+			else stuff "ptr"
+			else stuff "ptr20"
+			else tagged "cf_gh"	; one roll per shell: a shell through two volumes of the part gun rolls once
 			else
 			{tags add "cf_gh"}
 			{delay 0 {tags remove "cf_gh"}}
@@ -2007,6 +2116,15 @@
 		else component "turret" ("robz_cf_carr_once")
 	}
 )
+
+; 2026-12-22 owner: "small cannons too resistant to very small AP": tag cf_small tells robz_cf_carr_small above that this is a small gun. Was: none
+;   A block of its own down here on purpose: the blocks "cannon flak" and "mortar" have {on spawn overload}, which drops every spawn row
+;   that stands before them, so a row in the first block cannon_small never ran on the 20 to 37 mm flak guns.
+{"cannon_small"
+	{on spawn
+		{tags add "cf_small"}
+	}
+}
 
 {"cannon"
 	{on bullet_hit

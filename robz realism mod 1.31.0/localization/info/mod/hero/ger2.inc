@@ -34,8 +34,8 @@
 {"beutepanzer_t_34_85_hero(ger2)" "Brings: PzKpfw 747(r) Mod. 1944\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 19, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
 ; -- button hero, group h10 --
 ; [new] card "stug_iii_ausf_g_ace_hero(ger2)" cost 8 lvl 1 | soldiers ost_elite_tankman2, ost_elite_tankman x3 | vehicles stug3g_ace | tags all 44 45 hero | units/ger2/vehicles_all.set:138 | copy of stug3g_ace (with crew)
-; carddesc v1 cdd7b538 2026-12-10
-{"stug_iii_ausf_g_ace_hero(ger2)" "Brings: StuG III Ausf. G [Ace]\n Self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 | range 220 m | pen 107 mm at 220 m (APCR)\n Rounds: AP 22, APCR 4, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
+; carddesc v1 70efeaba 2026-12-10
+{"stug_iii_ausf_g_ace_hero(ger2)" "Brings: StuG III Ausf. G [Ace]\n Self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 220 m | pen 107 mm at 220 m (APCR)\n Rounds: AP 22, APCR 4, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
 ; -- button hero, group h11 --
 ; [new] card "sdkfz_8_flak_37_hero(ger2)" cost 8 lvl 1 | soldiers tankman x3, tankman2 | vehicles sdkfz8 | tags all 44 45 hero | units/ger2/vehicles_all.set:139 | copy of sdkfz8 (with crew)
 ; carddesc v1 b2f536de 2026-12-10

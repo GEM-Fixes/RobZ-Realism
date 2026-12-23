@@ -20,7 +20,7 @@
 {"m4a3r2_croc_hero(usa)" "M4A3R2 Croc"}
 ; -- button hero, group h7 --
 ; [new] card "support_weapon_platoon_hero(usa)" cost 8 lvl 1 | soldiers vehicle_supporter x10 | vehicles 81mm_brandt_usa x2, m1_57mm x2, 30_browning_m1919a4 | tags all 42 43 44 45 hero | units/usa/vehicles_43-45.set:135
-{"support_weapon_platoon_hero(usa)""Support weapon platoon"}
+{"support_weapon_platoon_hero(usa)" "Support weapon platoon"}
 ; -- button hero, group h5516 --
 ; [new] card "mechanized_marine_raiders_hero(usa)" cost 7 lvl 1 | soldiers tankman x6, tankman2 x2, usa_raiderchad x2, usa_raider x6, usa_raidergren x2, usa_raiderbar x6, usa_raiderasst x6, usa_raiderdemo x2 | vehicles lvt4 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:137
 {"mechanized_marine_raiders_hero(usa)" "Mechanized Marine Raiders"}

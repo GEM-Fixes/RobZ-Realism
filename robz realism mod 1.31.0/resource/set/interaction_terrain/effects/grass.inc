@@ -22,6 +22,11 @@
 			else stuff "big smoke"
 			{spawn "ex_arm_big"}
 			{spawn "smoke_shell"}
+			; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-23, the 2 inch
+			;   smoke round (tags mortar smoke) by its {tag} words. It made smoke here before too, by the branch sm below: the words
+			;   of the file name (mortar50.eng.sm.ammo) are tags as well.
+			else stuff "mortar smoke"
+			{spawn "smoke_shell"}
 			else stuff "medium_smoke"
 			{spawn "ex_arm_big"}
 			{spawn "smoke_shell_medium"}

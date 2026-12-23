@@ -1,0 +1,9 @@
+; robz_goliath_charge.def
+; Invisible Goliath charge: carries reactive/goliath.ammo, set off with stuff_detonate by tank.inc (sdkfz303 tank explosion).
+; 2026-12-22 owner: "goliath not killing tank from behind/under t70 engine". Was: none (new file)
+{game_entity
+	{Skeleton}	; no model
+	{extender "stuff"
+		{item "goliath ammo"}	; reactive/goliath.ammo
+	}
+}

@@ -1,5 +1,6 @@
 {game_enitity
 	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -17 0 -0.8}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": just ahead of the rear engine (box and part in armoredcar.ext). Was: none
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2444) sy(0.4571) ox(-1.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.59 x 2.11 m [I] from the model, box 5.76 x 3.08 m, class l3w2, centre -0.06 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	{props "vehicle" "armored_car" "tank" "zenite" "turret" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_zenite" "switch_mgun" "opened"}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
@@ -132,7 +133,7 @@
 			{Gears 0.131 0.229 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Horch 5F1R crash Sd.Kfz. 221/222/223 (horch_801_ac), 5 forward [E]: real 10.5 18.3 35.5 63.9 80 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
 			{RearGears 0.201}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), horch_801_ac, 1 gear [E]: real 10.7 km/h (old share x real top 80 km/h) = game 10.7 km/h, share = real / MaxSpeed 53.33; was {RearGears 0.134} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of horch_801_ac, 1 gear [E]: real 10.7 km/h as share of the top forward speed; was {RearGears  0.25}
 			{MaxSlope 26}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 26 deg [H1] (48.8 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 90} {DriveBrakeTime 3.02})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 90 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 90 hp x 2/3 = 60, the speed scale); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.02 s = MaxSpeed 53.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 4800} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 4800}
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 90} {DriveBrakeTime 3.02})
 		}
 		{FuelBag
 			{volume 110}
@@ -151,9 +152,10 @@
 	{bone "gun_rot"
 		{speed 0.003}
 	}
-	{tag "sgf_16 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "sgf_16 sgr_5 sgs_10 sgtf_10 sgts_10 sgtr_10"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 5 mm, side 10 mm, turret front 10 mm, side 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	{tag "robz_ckv robz_pm_sdkfz222 robz_prk_7 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 6.8 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(-4) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
 }

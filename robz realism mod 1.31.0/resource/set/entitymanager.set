@@ -92,6 +92,14 @@
 		{entity "#grunt2"}
 		{entity "#flotsam2"}
 	}
+	; 2026-12-22 owner: "Split the at rifles out": this group now stands before "guns". AT rifles also carry the tag rifle, so "guns"
+	;   (limit 25, instant) took them all and this group stayed empty. The 5 rifle grenade rifles tagged at_rifle move with them.
+	;   Was: last of the four gun groups, limit 15.
+	{group "guns4" stuff
+		{limit 100}	; 2026-12-22 owner: "The dropped weapons listed should have their limits go up to 100 each." AT rifles on the ground at once. Was: 15, then 40
+		{remove dissolve}
+		{tag "at_rifle"}
+	}
 	{group "guns" stuff
 		{limit 25}
 		{remove instant}
@@ -100,19 +108,14 @@
 		{tag "pistol"}
 	}
 	{group "guns2" stuff
-		{limit 20}
+		{limit 100}	; 2026-12-22 owner: "The dropped weapons listed should have their limits go up to 100 each." Machine guns on the ground at once. Was: 20
 		{remove dissolve}
 		{tag "mgun"}
 	}
 	{group "guns3" stuff
-		{limit 15}
+		{limit 100}	; 2026-12-22 owner: "The dropped weapons listed should have their limits go up to 100 each." AT rocket launchers on the ground at once. Was: 15
 		{remove dissolve}
 		{tag "rocketlauncher"}
-	}
-	{group "guns4" stuff
-		{limit 15}
-		{remove dissolve}
-		{tag "at_rifle"}
 	}
 	{group "stuff" stuff
 		{limit 30}

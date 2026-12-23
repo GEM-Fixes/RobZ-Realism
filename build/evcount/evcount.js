@@ -23,7 +23,8 @@ console.log('interaction blocks',blocks.length);
 const out=[];
 for(const it of src.folderItems()){if(!/\.def$/i.test(it.key)||!/(^|\/)entity\//i.test(it.key))continue;
  let t;try{t=sdlx.read(it.get(),{file:it.file,key:it.key,open:src.open,onError(){}});}catch(e){continue;}
- const tags=new Set();const w=n=>{const p=M.parts(n,false);if(p.keyTok&&p.keyTok.k==='IDENT'&&p.keyTok.text.toLowerCase()==='props')for(const x of p.toks)if(x.k==='STRING')x.value.toLowerCase().split(/\s+/).filter(Boolean).forEach(s=>tags.add(s));for(const c of p.kids)w(c);};
+ // 2026-12-22: a word with "-" takes the prop off again, in file order (engine gem/core/eTags.cpp, Add). Was: counted as a word of its own
+ const tags=new Set();const w=n=>{const p=M.parts(n,false);if(p.keyTok&&p.keyTok.k==='IDENT'&&p.keyTok.text.toLowerCase()==='props')for(const x of p.toks)if(x.k==='STRING')x.value.toLowerCase().split(/\s+/).filter(Boolean).forEach(s=>s[0]==='-'?tags.delete(s.slice(1)):tags.add(s));for(const c of p.kids)w(c);};
  if(!t||!t.root)continue;const rp=M.parts(t.root,true);for(const c of rp.kids)w(c);
  const name=path.basename(it.key).replace(/\.def$/i,'').toLowerCase();tags.add(name);tags.add('generic');
  const ev=new Set(),by=[];for(const b of blocks)if(b.tags.every(x=>tags.has(x))){let add=0;for(const e of b.ev.keys())if(!ev.has(e)){ev.add(e);add++;}by.push({tags:b.tags.join(' '),n:b.ev.size,add,file:b.file,line:b.line});}

@@ -1,3 +1,13 @@
+; robz_dam_step: add n steps to the total damage of the vehicle (tags 0_dam to 30_dam). The caller sets the tag <n>_dam or
+;   <n>_2_dam first. The tag robz_dam_s<n> tells the one event robz_dam_add (damage_counter.inc) which table to run.
+;   n - steps, 1 to 10, e.g. ("robz_dam_step" n(3))
+;   2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (event budget: at most 255 events per unit).
+;   Was: {call "<n>_dam_add"} at each place, ten events. The totals are the same.
+(define "robz_dam_step"
+	{tags add "robz_dam_s%n"}
+	{call "robz_dam_add"}
+)
+
 {on pierce
 	; 2026-12-06 owner: "Halftracks still show the % degraded from rifle fire" (job scrfix1, diagnosis degr1): only HMG rounds (stuff hmgun or bullet15) add to the damage count; pistol and rifle calibre add nothing. Was: every bullet pierce of a body, turret or engine volume added 1 (10 percent Degraded per pierce, knock-out at 11).
 	; ALERT robz_pierce_count_tag_stale (2026-12-06, job scrfix1): see notes/robz-script-alerts.md
@@ -12,28 +22,28 @@
 		{if volume "body"
 			{if not tagged "1_dam"
 				{tags add "1_dam"}
-				{call "1_dam_add"}
+				("robz_dam_step" n(1))
 				else
 				{tags add "1_2_dam"}
-				{call "1_dam_add"}
+				("robz_dam_step" n(1))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "1_dam"
 				{tags add "1_dam"}
-				{call "1_dam_add"}
+				("robz_dam_step" n(1))
 				else
 				{tags add "1_2_dam"}
-				{call "1_dam_add"}
+				("robz_dam_step" n(1))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "1_dam"
 				{tags add "1_dam"}
-				{call "1_dam_add"}
+				("robz_dam_step" n(1))
 				else
 				{tags add "1_2_dam"}
-				{call "1_dam_add"}
+				("robz_dam_step" n(1))
 			}
 		}
 		}	; 2026-12-06 owner: "Halftracks still show the % degraded from rifle fire" (job scrfix1, diagnosis degr1): end of the HMG-only count
@@ -42,280 +52,280 @@
 		{if volume "body"
 			{if not tagged "2_dam"
 				{tags add "2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 				else
 				{tags add "2_2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "2_dam"
 				{tags add "2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 				else
 				{tags add "2_2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "2_dam"
 				{tags add "2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 				else
 				{tags add "2_2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 			}
 		}
 		else stuff "20mm"
 		{if volume "body"
 			{if not tagged "2_dam"
 				{tags add "2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 				else
 				{tags add "2_2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "2_dam"
 				{tags add "2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 				else
 				{tags add "2_2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "2_dam"
 				{tags add "2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 				else
 				{tags add "2_2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 			}
 		}
 		else stuff "shell_minimum"
 		{if volume "body"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		else stuff "shell_small_no_filler"
 		{if volume "body"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		else stuff "shell_small_apcr"
 		{if volume "body"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		else stuff "shell_small"
 		{if volume "body"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		else stuff "shell_medium_no_filler"
 		{if volume "body"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		else stuff "shell_medium_apcr"
 		{if volume "body"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "3_dam"
 				{tags add "3_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 				else
 				{tags add "3_2_dam"}
-				{call "3_dam_add"}
+				("robz_dam_step" n(3))
 			}
 		}
 		else stuff "shell_medium"
 		{if volume "body"
 			{if not tagged "5_dam"
 				{tags add "5_dam"}
-				{call "5_dam_add"}
+				("robz_dam_step" n(5))
 				else
 				{tags add "5_2_dam"}
-				{call "5_dam_add"}
+				("robz_dam_step" n(5))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "5_dam"
 				{tags add "5_dam"}
-				{call "5_dam_add"}
+				("robz_dam_step" n(5))
 				else
 				{tags add "5_2_dam"}
-				{call "5_dam_add"}
+				("robz_dam_step" n(5))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "5_dam"
 				{tags add "5_dam"}
-				{call "5_dam_add"}
+				("robz_dam_step" n(5))
 				else
 				{tags add "5_2_dam"}
-				{call "5_dam_add"}
+				("robz_dam_step" n(5))
 			}
 		}
 		else stuff "heat_small"
 		{if volume "body"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		else stuff "shell_big_no_filler"	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): one step below shell_big (7 -> 6), as small 4 -> 3 and medium 5 -> 4
@@ -323,336 +333,336 @@
 		{if volume "body"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		else stuff "shell_big_apcr"
 		{if volume "body"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		else stuff "shell_big"
 		{if volume "body"
 			{if not tagged "7_dam"
 				{tags add "7_dam"}
-				{call "7_dam_add"}
+				("robz_dam_step" n(7))
 				else
 				{tags add "7_2_dam"}
-				{call "7_dam_add"}
+				("robz_dam_step" n(7))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "7_dam"
 				{tags add "7_dam"}
-				{call "7_dam_add"}
+				("robz_dam_step" n(7))
 				else
 				{tags add "7_2_dam"}
-				{call "7_dam_add"}
+				("robz_dam_step" n(7))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "7_dam"
 				{tags add "7_dam"}
-				{call "7_dam_add"}
+				("robz_dam_step" n(7))
 				else
 				{tags add "7_2_dam"}
-				{call "7_dam_add"}
+				("robz_dam_step" n(7))
 			}
 		}
 		else stuff "heat_medium"
 		{if volume "body"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		else stuff "shell_verybig"
 		{if volume "body"
 			{if not tagged "9_dam"
 				{tags add "9_dam"}
-				{call "9_dam_add"}
+				("robz_dam_step" n(9))
 				else
 				{tags add "9_2_dam"}
-				{call "9_dam_add"}
+				("robz_dam_step" n(9))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "9_dam"
 				{tags add "9_dam"}
-				{call "9_dam_add"}
+				("robz_dam_step" n(9))
 				else
 				{tags add "9_2_dam"}
-				{call "9_dam_add"}
+				("robz_dam_step" n(9))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "9_dam"
 				{tags add "9_dam"}
-				{call "9_dam_add"}
+				("robz_dam_step" n(9))
 				else
 				{tags add "9_2_dam"}
-				{call "9_dam_add"}
+				("robz_dam_step" n(9))
 			}
 		}
 		else stuff "heat_big"
 		{if volume "body"
 			{if not tagged "8_dam"
 				{tags add "8_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 				else
 				{tags add "8_2_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "8_dam"
 				{tags add "8_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 				else
 				{tags add "8_2_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "8_dam"
 				{tags add "8_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 				else
 				{tags add "8_2_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 			}
 		}
 		else stuff "shell_maximum"
 		{if volume "body"
 			{if not tagged "10_dam"
 				{tags add "10_dam"}
-				{call "10_dam_add"}
+				("robz_dam_step" n(10))
 				else
 				{tags add "10_2_dam"}
-				{call "10_dam_add"}
+				("robz_dam_step" n(10))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "10_dam"
 				{tags add "10_dam"}
-				{call "10_dam_add"}
+				("robz_dam_step" n(10))
 				else
 				{tags add "10_2_dam"}
-				{call "10_dam_add"}
+				("robz_dam_step" n(10))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "10_dam"
 				{tags add "10_dam"}
-				{call "10_dam_add"}
+				("robz_dam_step" n(10))
 				else
 				{tags add "10_2_dam"}
-				{call "10_dam_add"}
+				("robz_dam_step" n(10))
 			}
 		}
 		else stuff "cumulative_charge"
 		{if volume "body"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		else stuff "cumulative_tiny"
 		{if volume "body"
 			{if not tagged "2_dam"
 				{tags add "2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 				else
 				{tags add "2_2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "2_dam"
 				{tags add "2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 				else
 				{tags add "2_2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "2_dam"
 				{tags add "2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 				else
 				{tags add "2_2_dam"}
-				{call "2_dam_add"}
+				("robz_dam_step" n(2))
 			}
 		}
 		else stuff "cumulative_small"
 		{if volume "body"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "4_dam"
 				{tags add "4_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 				else
 				{tags add "4_2_dam"}
-				{call "4_dam_add"}
+				("robz_dam_step" n(4))
 			}
 		}
 		else stuff "cumulative"
 		{if volume "body"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "6_dam"
 				{tags add "6_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 				else
 				{tags add "6_2_dam"}
-				{call "6_dam_add"}
+				("robz_dam_step" n(6))
 			}
 		}
 		else stuff "cumulative_big"
 		{if volume "body"
 			{if not tagged "8_dam"
 				{tags add "8_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 				else
 				{tags add "8_2_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 			}
 		}
 		{if volume "turret"
 			{if not tagged "8_dam"
 				{tags add "8_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 				else
 				{tags add "8_2_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 			}
 		}
 		{if volume "engine"
 			{if not tagged "8_dam"
 				{tags add "8_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 				else
 				{tags add "8_2_dam"}
-				{call "8_dam_add"}
+				("robz_dam_step" n(8))
 			}
 		}
 		else

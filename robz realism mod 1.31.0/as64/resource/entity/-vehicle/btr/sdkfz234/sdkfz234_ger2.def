@@ -1,0 +1,220 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/btr/sdkfz234/sdkfz234_ger2.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -5.1 0 -4.8}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": mid hull, just ahead of the rear engine (box and part in armoredcar.ext). Was: none
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.273) sy(0.573) ox(-1.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.94 x 2.44 m [I] from the model, box 7.22 x 3.44 m, class l3w3, centre -0.09 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "with_gun" "vision_vehicle_low" "muzzle_small" "switch_mgun_coax" "sdkfz234"}
+	{targetClass "armoredcar" "ap fg bullet"}
+	{targetSelector "tank"}
+
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+	{extension "crew.ext"}
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): lower hull under the belly, [G] Gates of Hell sdkfz234.ext:38; was base 10
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face under the belly; was 10
+			{front	10}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell sdkfz234.ext:39; was 30
+		}
+	}
+	{volume "body"
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): hull and superstructure sides, [G] Gates of Hell sdkfz234.ext:44; was base 10
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell sdkfz234.ext:38; was 10
+			{top	5}	; 2026-11-30 armour split ("yes begin doing it"): roof and engine deck, [G] Gates of Hell sdkfz234.ext:52, :83; was 10
+			{rear	10}	; 2026-11-30 armour split ("yes begin doing it"): hull rear (superstructure rear shares the slot), [G] Gates of Hell sdkfz234.ext:78; was 10
+			{front	30}	; 2026-11-30 (owner: "77.6 yes"): nose and driver front plate, [G] Gates of Hell sdkfz234_2/sdkfz234.ext:45, :51; value unchanged 30, the glacis left this slot (form b, body.vol triangles 52, 53 -> right slot)
+			{right	15}	; 2026-11-30 (owner: "77.6 yes"): glacis, own slot after form b (body.vol triangles 52, 53 front -> right; side walls 0-19 right -> left, both 8), [G] Gates of Hell sdkfz234_2/sdkfz234.ext:46 (body2 top 15, Glacis); was 30 (read through the front slot with the nose)
+		}
+	}
+	{volume "turret"
+		{component "turret"}
+		{tags "turret"}
+		{thickness 14.5	; 2026-11-30 armour split ("yes begin doing it"): turret sides and rear, [G] Gates of Hell sdkfz234.ext:57; was base 10
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): turret floor (top slot of this vol), inner face; was 10
+			{right	30}	; 2026-11-30 armour split ("yes begin doing it"): turret front (right slot of this vol), [G] Gates of Hell sdkfz234.ext:58; was 10
+			{front	8}	; 2026-11-30 armour split ("yes begin doing it"): turret roof (front slot of this vol), [G] Gates of Hell sdkfz234.ext:59; was 15
+		}
+	}
+	{component "turret"
+		{RepairTime 20}
+	}
+
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0105 engine deck 5 (BALANCE 234 engine deck 5, wave 18d); the deck faces read the top slot (engine.vol faces 2 and 3, measured). Was: thickness 10, rear 15 (deck read 10)
+	{volume "engine"
+		{thickness 10
+			{rear 15}
+			{top	5}
+		}
+	}
+	; 2026-12-11 owner: "6 add them": coaxial MG 42 muzzle: new MG barrel volume, box fitted to the barrel part of mgun.ply (whole mesh, the 0.08 m muzzle out of the mantlet) on bone mgun (bone space, measured with meshprof.js) [M]; 6 = MG barrel figure (ANSWERS.md A6; precedent ba11 / mk2daimler mgun1 6).
+	;   No weapon component: the mod has no MG component (precedent ba11 / mk2daimler) [I]. Was: no volume on this barrel
+	{Volume "mgun1" {Box 1.59 0.56 0.56} {Bone "mgun"} {Position 3.115 0.47 4.99} {thickness 6}}
+	{Volume "gun"	; 2026-12-11 owner: "9 rename": lower-case volume name; volume names are tags and the engine lower-cases tags (eTag.cpp:52-76), so it reads the same [V]. Was: "Gun"
+		; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"; "Assume goh is right"): base kept for the barrel faces (left slot) and the muzzle (front slot); value unchanged 10
+		{thickness 26	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel faces (front left bottom) Gun 26 = 50mm_kwk39 mean wall 37.0 (small scale, measured) x 0.7 [E], was 10/0.1/10/40.3/80.6/10; mantlet faces on the side lines below unchanged
+			{right	40.3}	; 2026-11-30 (owner: "Then keep working on the armor updates"; "Assume goh is right"): cast Saukopf mantlet, cone sides and collar (gun.vol form b (owner 2026-11-30 "Then keep working on the armor updates"): triangles 8-39 left -> right), [G] Gates of Hell germany/btr/sdkfz234_2/sdkfz234.ext:62-75 (turret2 30, mantlet1 sides 50, mantlet2 50, CastSteel); cast: nominal 50 mm x 0.8063 = 40.3; was 10 (read through the left slot with the barrel)
+			{rear	80.6}	; 2026-11-30 (owner: "Then keep working on the armor updates"; "Assume goh is right"): cast Saukopf mantlet nose face (gun.vol form b (owner 2026-11-30 "Then keep working on the armor updates"): triangles 40-55 left -> rear), [G] Gates of Hell germany/btr/sdkfz234_2/sdkfz234.ext:66-68 (mantlet1 front 100, Nose, CastSteel); cast: nominal 100 mm x 0.8063 = 80.6; was 10 (read through the left slot with the barrel)
+			{top	0.1}	; 2026-11-30 (owner: "Then keep working on the armor updates"; "Assume goh is right"): inner back face of the gun volume against the turret front (top slot of this vol), inner face; was 10
+		}
+	}
+	{component "Gun"
+		{RepairTime 20}
+	}
+
+	("armor_medium" args 1.1)
+	; 2026-12-03 (owner 122.2 "maybe keep a script to cause shot tires by classes to go damaged"): combat tyre durability pierce 240 [E] (about 120 rifle hits wear it through,
+	;   was 96, about 48) and tag robz_tyre_combat: the car.inc tyre script lets it down only after 3 holes, in 60 to
+	;   180 s. Earlier comment on the armor line kept below.
+	{tag "robz_tyre_combat"}
+	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [H] US TM 9-2800 Tires-Combat (half-tracks, M3A1 scout car); Sd.Kfz. 234 bullet-proof cross-country tyres (axisafvs); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
+
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 55 (box + loaded in the weapons); as sdkfz234
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 1050 (box + loaded in the weapons; MG AP belt 40 %); [H] Sd.Kfz. 234/2 Puma: 1050 rounds of 7.92 mm (Quartermaster Section); GoH 3000
+	{extender "inventory"
+		{box
+			{item "ammo bullet50 gerl apc" 27}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 30
+			{item "ammo bullet50 gerl fg" 25}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 27
+			{item "ammo bullet50 gerl apcr" 2}
+			{item "ammo mg_mauser belt" 500}	; 2026-12-05 vehloads2: was 700; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 500 AP below, was 1200
+			{item "ammo mg_mauser belt ap" 400}	; 2026-12-05 vehloads2: was 500
+			{item "grenade m39" 3}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "50mm_kwk39" filling "ammo bullet50 gerl apc" 1}
+			; 2026-11-30 owner: "44.2 down to tank settings" gun abm_low_v2 to abm_medium
+			("abm_medium")
+			{charger "commander"}
+		}
+		{place "mgun"
+			{type "mgun_coaxial"}
+			{weapon "mg34_optic" filled}
+			{charger "gunner"}
+			("abm_mgun")
+			{basic}
+		}
+	;{place "mgun17"
+	;	{type "mgun_right"}
+	;	{weapon "3xsmokegun" filled}
+	;	{gunner "gunner"}
+	;	{foresight "foresight20"}
+	;}
+	;{place "mgun18"
+	;	{type "mgun_left"}
+	;	{weapon "3xsmokegun" filled}
+	;	{gunner "gunner"}
+	;	{foresight "foresight21"}
+	;}
+	}
+	{sensor
+		{visor "main"
+			{vision "tank_main-l"}
+		}
+		{visor "gunner" {bone "visor"}}
+	}
+	{placer
+		{place "driver" {visor "driver"}}
+		{place "gunner" {useVision} {visor "gunner"}}
+	}
+	{Placer
+		{place "canr1"
+			{entity "can"}
+			{Linkbone "canr1"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+		{place "canr2"
+			{entity "can"}
+			{Linkbone "canr2"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+		{place "canl1"
+			{entity "can"}
+			{Linkbone "canl1"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+		{place "canl2"
+			{entity "can"}
+			{Linkbone "canl2"}
+			{handlebone "basis"}
+			{obstacle disable}
+		}
+
+	}
+	; define_place_squat_lie: {placer {place}} {Volume "%place" {tags} {able}}
+	;   place - name of {place}, name of {linkbone}, name of {Volume}
+	;   e.g. none (not called)
+	(define "define_place_squat_lie"
+		{placer
+			{place "%place"
+				{linkbone "%place"}
+				{attach squat_lie}
+				{turnoff {shadow}}
+				{obstacle disable}
+			}
+		}
+		{Volume "%place"
+			{tags "attach" "attach_%place"}
+			{able clear {bullet 0} {touch 1}}
+		}
+	)
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	("wheel" args "wheelright3")
+	("wheel" args "wheelleft3")
+	("wheel" args "wheelright4")
+	("wheel" args "wheelleft4")
+
+	{mass 11750}
+	{Chassis
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL3") boner("FXtraceR3"))
+		{Locomotion ("locomotion")
+			{MaxSpeed 60}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 60 km/h = 2/3 x real 90 km/h [H]; was {MaxSpeed 90} (set 2026-12-04 from {MaxSpeed	38})
+			{maxSpeedAtMaxTurn 8}
+			{StartTime 74.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 18.8 hp/t (220 hp [H1], 11.7 t [H1]): pull in top gear = 0.85 x P / (m x 0.84 x V real 90 km/h, middle of the top gear) = 0.57 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	20}
+			{BrakeTime	1.5}
+			{StopTime	3}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	3}
+			{TurnRadius	7}
+			{Gears 0.109 0.196 0.288 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 6F6R dual drive Sd.Kfz. 234, Tatra 103 diesel (tatra_234), 6 forward [E]: real 9.8 17.6 25.9 34.2 61.1 90 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.109 0.196 0.288 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of tatra_234, 6 gears [E]: real 9.8 17.6 25.9 34.2 61.1 90 km/h as share of the top forward speed; engine takes 5; was {RearGears  0.25} ; 2026-12-12 owner: "amend all entity reverse speeds to their full realistic value": kept as the mirror of the forward gears (same box both ways, rear driver): reverse top = forward top at the game scale; the x 1.5 list with a cap written earlier today was taken back
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 220} {DriveMass 11700} {DriveGears 0.109 0.196 0.288 0.38 0.679 1} {DriveBrakeTime 3.4}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 220 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 220 hp x 2/3 = 146.667, the speed scale); DriveMass 11700 kg = 11.7 t (loco.report; the entity {mass} 11750 stays for the physics); Gears = the whole tatra_234 box, 6 gears, real km/h / real top 90 (Classic keeps {Gears 0.109 0.196 0.288 0.679 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.4 s = MaxSpeed 60 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 360 }
+			{rate	11 }
+			{remain 360 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 60} {Fast 60}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 90 km/h); was {speed {Normal 90} {Fast 90}} (set 2026-12-04 from {speed {Normal 38} {Slow 38}})
+	}
+	{Extension "sdkfz234.mdl"}
+
+	{bone "turret"
+		{speed 0.004}
+	}
+	{bone "gun_rot"
+		{speed 0.001}
+	}
+	{tag "sgf_30 sgr_10 sgs_8 sgtf_30 sgts_16 sgtr_16"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 10 mm, side 8 mm, turret front 30 mm, side 16 mm, rear 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 50 mm)
+	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Sd.Kfz. 234 series, Tatra 103 V-12 diesel [H] (Jentz and Doyle, Panzer Tracts 13); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
+	{tag "robz_nxt_56 robz_nxr_27 robz_ckv robz_pm_sdkfz234_ger2 robz_prk_39 robz_cksa robz_cktail robz_ckg_3 robz_cki_g_m39 robz_cks_8 robz_cki_s_bullet50_gerl_apc"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.37 kg (count 111.9, other 5.4), explodes over 2 kg = count 56.66 (bucket 56), 25.63 counts per kg (bucket 27); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 37.8 kg, events g3 s8 + small arms, box 0.34 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel (as its ff_diesel line).
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	("robz_repair_spot" part(mantlet) x(12.3) y(0) z(10) l(36) w(28) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the gun mount (bone turret), was none
+}
+

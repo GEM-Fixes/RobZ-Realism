@@ -27,7 +27,9 @@
 ;
 ; Tags (entity tags only, no flag name): bh_c1 bh_c2 bh_c3 (class), bh_on, bh_gt (turret group), bh_ff (front face),
 ;   bh_fs (left or right face), bh_fr (rear face), bh_hit (this shell ran, 0.05 s), bh_nopart (no pool part met),
-;   bh_crew (the crew roll hit).
+;   bh_crew (the crew roll hit), bh_thin / bh_mid / bh_thick (2026-12-22: plate hit up to 37 / 65 / 164 mm,
+;   set by safety_pool.inc), bq_gt bq_ff bq_fs (2026-12-22: the crew roll waits for the spall), bh_cm and bq_cm (2026-12-22:
+;   hit on the gun or mantlet of a casemate; this hit knocked it out). Read: sg_ff (plate on the nose, safety_pool.inc).
 ;
 ; Alerts (ROBZ-ALERT on the console):
 ;   robz_bighe_double         a second run for the same shell inside 0.05 s (the unit is in two calling class blocks,
@@ -48,6 +50,8 @@
 ;   heavy                hold 0.3 + 2 steps  side, turret: hold 0.3   KO 0.5, else 6       knocked out     KO 0.8 / 8
 ;                        + 10 q              + 6 steps; rear 4 steps
 ;   super heavy          1 step + 10 q       3 steps                  4 steps              KO 0.5, else 6  KO 0.5 / 6
+;   2026-12-22: on a plate up to 37 mm every row reads knocked out; on 38 to 65 mm every vehicle uses the medium row;
+;   a super heavy hull front of 66 to 164 mm takes the heavy numbers (2 steps + 10 q, was 1 step + 10 q) from c1.
 ;   (c3 front hull of heavy: KO 0.8 else 8 steps; super heavy front: KO 0.5 else 6; c3 elsewhere knocked out.)
 ;   The normal feed (safety_pool.inc robz_pool_direct) adds its own band on the part met first, so the totals differ
 ;   by face: Tiger front 150 = the feed band + 2 steps 10 q a hit; Tiger side meets the track first.
@@ -63,6 +67,8 @@
 ;     hull, top or bottom      no part roll
 ;   crew: shock to all (c1 12 s, c2 / c3 15 s); one crew roll, c1 0.25, c2 / c3 0.5: driver on a front hull hit,
 ;     gunner on a turret group hit, charger on a side hit, none on rear or top.
+;     2026-12-22: mantlet or gun of a casemate and knocked out by this hit: gunner, charger and commander 0.5 each instead.
+;     2026-12-22: not when the hit spalled or broke the turret, that rolled the crew already (safety_spall.inc).
 ; HIST (src s2, plan point 1 (d)): 122 and 152 mm HE on the Tiger II front did not penetrate but burst welds and would
 ;   have destroyed the transmission; 152 mm HE breached a Panther turret; one 100 mm HE hit broke three track links.
 ;   No direct trial of 149+ against a tank was found: the hits-to-out targets stay [I].
@@ -111,7 +117,10 @@
 )
 (define "robz_bighe_super"
 	{if tagged "bh_c1"
-		{if tagged "bh_ff" ("robz_wp_add" p(%g) steps(1) cap(10))("robz_wp_addq" p(%g) q(10) cap(10))
+		{if tagged "bh_ff"
+			; 2026-12-22: 66 to 164 mm plate: the heavy numbers, never weaker than 122 mm there. Was: 1 step + 10 q on every plate
+			{if tagged "bh_thick" {if rand 0.3 {tags add "wh_%g"}}("robz_wp_add" p(%g) steps(1) cap(10))}
+			("robz_wp_add" p(%g) steps(1) cap(10))("robz_wp_addq" p(%g) q(10) cap(10))
 			else ("robz_wp_add" p(%g) steps(3) cap(10))
 		}
 		else tagged "bh_c2"
@@ -125,9 +134,14 @@
 	}
 )
 ; ALERT robz_bighe_class_unknown (2026-12-10): see the header. Costs nothing on the normal path (final else).
+; 2026-12-22 owner: "Armor should degrade more no? And not be invincible from mid sized hits no?", "Do the he system fixes.": the plate that was hit counts first, so a 150 mm shell is
+;   never weaker than a 122 mm one there: bh_thin (plate up to 37 mm) = knocked out, bh_mid (38 to 65 mm, a 150 mm shell
+;   breaks it) = the medium row on every vehicle; bh_thick (66 to 164 mm): see robz_bighe_super. Marks from robz_wp_big_plate (safety_pool.inc), only on a hull part or mantlet. Was: vehicle class alone
 (define "robz_bighe_class"
 	{if tagged "armored_car" ("robz_bighe_ko" g(%g))
 		else "light_tank" ("robz_bighe_ko" g(%g))
+		else tagged "bh_thin" ("robz_bighe_ko" g(%g))
+		else tagged "bh_mid" ("robz_bighe_medium" g(%g))
 		else "medium_tank" ("robz_bighe_medium" g(%g))
 		else "super_heavy_tank" ("robz_bighe_super" g(%g))
 		else "heavy_tank" ("robz_bighe_heavy" g(%g))
@@ -222,7 +236,7 @@
 ; ALERT robz_bighe_double and robz_bighe_part_unknown (2026-12-10): see the header. Each costs one tag test per 149+ hit.
 (define "robz_bighe_direct"
 	{if stuff "fg"
-		{tags remove "bh_c1 bh_c2 bh_c3 bh_on bh_gt bh_ff bh_fs bh_fr bh_nopart"}
+		{tags remove "bh_c1 bh_c2 bh_c3 bh_on bh_gt bh_ff bh_fs bh_fr bh_nopart bh_cm"}
 		{if stuff "shell_super" {tags add "bh_c3 bh_on"}
 			else stuff "size_maximum" {tags add "bh_c2 bh_on"}
 			else stuff "shell_maximum" {tags add "bh_c1 bh_on"}
@@ -256,11 +270,34 @@
 					{if not work "turret" 1
 						{if not broken "turret" 1 {tags remove "bh_gt"}}
 					}
+					; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"
+					;   (fault B-7): without a real turret (flag turret) a hit on mantlet, gun or drive is a hull hit with the numbers of its
+					;   face; a hit on a turret volume stays. Was: the part alone, and casemates have a part turret too
+					;   Tag bh_cm = such a hit on a vehicle whose hull pool is not full yet: if this hit fills it, the men behind the gun roll below.
+					{if not "turret"
+						{if not tagged "sg_dh_turret"
+							{tags remove "bh_gt"}
+							{if not tagged "wp_body_10" {tags add "bh_cm"}}
+						}
+					}
 				}
 				; face
-				{if hit_side front {tags add "bh_ff"}
+				{if tagged "sg_ff" {tags add "bh_ff"}	; 2026-12-22: a plate on the nose of the M26E4 (safety_pool.inc robz_pool_nose_plate)
+					else hit_side front {tags add "bh_ff"}
 					else hit_side left {tags add "bh_fs"}
-					else hit_side right {tags add "bh_fs"}
+					; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"
+					;   (fault B-4): on a unit with the tag sg_rf (M26, T-70, SU-76) the label right is the nose, as in safety_pool.inc.
+					;   Only hull plates are labelled that way: a track or wheel met first keeps the side numbers, as on the left flank.
+					;   Was: always the side numbers there. A turret hit loses bh_ff again below.
+					else hit_side right
+					{if tagged "sg_rf"
+						{if tagged "sg_dh_trackright" {tags add "bh_fs"}
+							else tagged "sg_dh_trackleft" {tags add "bh_fs"}
+							else tagged "sg_dh_wheel" {tags add "bh_fs"}
+							else {tags add "bh_ff"}
+						}
+						else {tags add "bh_fs"}
+					}
 					else hit_side back {tags add "bh_fr"}
 				}
 				{if tagged "bh_gt" {tags remove "bh_ff bh_fr"}}	; turret group: the side numbers on every face (owner: turret near the side)
@@ -279,15 +316,42 @@
 					("crew_shock" crew_shock_time(15))
 					{if rand 0.5 {tags add "bh_crew"}}
 				}
+				; 2026-12-22 owner: "do the spall plan, just dont break the other systems.": one crew roll per hit. The roll waits
+				;   for the spall (tank.inc, delay 0): a spall rolled the crew (sp_men) or a broken turret did (sp_tbrk): none here.
+				;   Tags bq_gt bq_ff bq_fs carry the place. Was: killed at once, on top of a spall
+				; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (review of
+				;   fault B-7): a hit on the mantlet of a casemate that knocks it out rolls gunner, loader and commander, 0.5 each, the numbers of
+				;   a broken turret (tank.inc on break). Until today the part turret broke there and rolled them. Tag bq_cm. Still one roll per hit
+				{tags remove "bq_gt bq_ff bq_fs bq_cm"}
+				{if tagged "bh_cm" {if tagged "wp_body_10" {tags add "bq_cm"}}}
 				{if tagged "bh_crew"
 					{tags remove "bh_crew"}
-					{if tagged "bh_gt" {kill_crew "gunner"}
-						else tagged "bh_ff" {kill_crew "driver"}
-						else tagged "bh_fs" {kill_crew "charger"}
+					{if tagged "bh_gt" {tags add "bq_gt"}
+						else tagged "sg_dh_mantlet" {tags add "bq_gt"}	; 2026-12-22 (fault B-7): the gunner sits behind the gun of a casemate too, as before
+						else tagged "sg_dh_gun" {tags add "bq_gt"}
+						else tagged "sg_dh_turret_drive" {tags add "bq_gt"}
+						else tagged "bh_ff" {tags add "bq_ff"}
+						else tagged "bh_fs" {tags add "bq_fs"}
+					}
+				}
+				{delay 0
+					{delay 0	; one step later than the spall roll, whatever the order of the two
+						{if tagged "sp_men"
+							else tagged "sp_tbrk"
+							else tagged "wp_turret_10"	; 2026-12-22 review fix: a full turret pool rolled gunner, loader and commander, also when the player drives (no sp_tbrk then). Was: none
+							else tagged "bq_cm"
+							{if rand 0.5 {kill_crew "gunner"}}
+							{if rand 0.5 {kill_crew "charger"}}
+							{if rand 0.5 {kill_crew "commander"}}
+							else tagged "bq_gt" {kill_crew "gunner"}
+							else tagged "bq_ff" {kill_crew "driver"}
+							else tagged "bq_fs" {kill_crew "charger"}
+						}
+						{tags remove "bq_gt bq_ff bq_fs bq_cm sp_men"}
 					}
 				}
 			}
 		}
-		{tags remove "bh_c1 bh_c2 bh_c3 bh_on bh_gt bh_ff bh_fs bh_fr bh_nopart"}
+		{tags remove "bh_c1 bh_c2 bh_c3 bh_on bh_gt bh_ff bh_fs bh_fr bh_nopart bh_thin bh_mid bh_thick bh_cm sg_ff"}
 	}
 )

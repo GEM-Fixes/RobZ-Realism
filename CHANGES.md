@@ -23,6 +23,23 @@ indirectly or directly".
   in base, winter and desert paint, new wreck textures, new card picture, unit icon and damage picture. The def, model
   file, price and texts are unchanged; the turret hit volume is 8 % wider, like the new turret. N-909.
 
+## Local work of 2026-12-10 to 2026-12-22 joined with GitHub; load gates renewed (2026-12-23)
+
+Owner 2026-12-23: "Everything" (asked what goes into the commit) and "Yes, show in 1945" (asked about three Axis Minor cards).
+- All work that was only on the owner's computer is in: armour and tracks, damaged and wreck models, near misses, spalling, HE
+  wear, crew and gun faults, repair spots, engine and turret effects, the as64 copies of the vehicle files, the off-game tests.
+  Each has its own entry below.
+- Finnish T-34-85, Finnish StuG III G and Finnish PaK 40 are also on sale in 1945 (were 1944 only).
+- Load gates: the satchel each tank carries counts 19 since "One satchel" of 2026-12-22, was 21. The load at which a vehicle may
+  explode is worked out again: 43 defs move by one step or more, most of them down, for example Tiger I 120 -> 100 and StuG IV 56 -> 47.
+- Numbers changed in the notes, because GitHub had used them too: N-840 to N-848 are N-910 to N-918; BALANCE.md sections
+  0zzzzzzzzzA to D, E, 0zzzzzzzzY and Z of 2026-12-22 are 0zzzzzzzzzM to P, S, Q and R.
+- build/scorecheck compares names in lower case, as the game does (it reported Lancia 1ZM and Breda M31 wrongly), and fails on a
+  capital in robz_capture_weight.inc.
+- Checked: all off-game tests pass. The joined mod was loaded once in AS64 1.3.0 with the vehicle drive model on: a test mission
+  with the GAZ-AAA DShK and the Skink (both shoot and drive) ran without a new complaint in the log. No match was played, so
+  most of the older work has not been seen in the game yet [T].
+
 ## AT rifle and launcher infantry: skill at their own level, assistants too (2026-12-23, not run in the game)
 
 Owner 2026-12-23: "Fix all of them" (asked: the 6 gunners with a low launcher skill, and the assistants); "Adjust prices
@@ -62,6 +79,620 @@ BALANCE.md 0zzzzzzzzzC (every card), N-846, job mortarmlrs.
   203 -> 261, Mechanized Rifle Section 249 -> 307, Mechanized Shock SMG 202 -> 260.
 - Owner, later the same day: "Raise both". Mechanized Rangers 414 -> 472 (price set by hand, 58 more as the others) and
   Static Defence 10 -> 11 SP (one 120 mm mortar among five guns, only its share).
+
+## One satchel breaks the track of a heavy tank (2026-12-22, not run in the game)
+
+Owner: "One satchel". Closes N-902. Figures: BALANCE.md 0zzzzzzzzzK.
+
+- One satchel about 1 m beside a tracked vehicle now breaks the track on that side at once, also on heavy tanks: Panther, Tiger,
+  Tiger II, KV-1, KV-2, IS-1, IS-2, Churchill, Jagdtiger, Sturmtiger, Pershing, Jumbo Sherman, Karl and others. Was: the first
+  satchel did nothing to be seen, the second broke the track.
+- The same on tanks whose side skirts hide the whole track: Turan I (1944), II and III, Zrinyi I (second satchel before) and
+  Matilda II (never before).
+- Cause: the track armour of heavy tanks lasts to 40, that of the others to 25. The satchel gives 27.5.
+- It works to about 1.7 m between charge and track, the limit T-34 and Sherman already have. Farther out nothing changes.
+- The tank is not knocked out. The broken track can be repaired, as on a T-34.
+- Dynamite, Ladung, Greek charges, grenades, mines, Goliath and shells: no change.
+- Files: robz_nearmiss.inc (robz_sc_track), robz_nearmiss_cap.inc (one line). Undo copies: `n902-satchel`.
+- Off-game: charges 114 of 114 (32 fail on the old scripts), static 177, mines 189, wheels 85, nearmiss 112, burst 82, all pass.
+
+## Near bursts from 75 mm, satchel, Goliath, small HE on thin inner plates (2026-12-22, not run in the game)
+
+Owner rules: the first near miss never kills; a satchel beside a medium tank breaks the track; the Goliath kills all tanks at
+the hull; HE of 20 to 57 mm only damages. Closes N-898. Figures: BALANCE.md 0zzzzzzzzzJ.
+
+- Near bursts of gun, mortar and rocket shells from 75 mm up now follow the near-miss rule on all vehicles. The first one never
+  knocks a vehicle out, unless it is already burning. Was: only 150 and 203 mm. The first 105 mm shell 1 to 2 m beside a T-70,
+  Ha-Go, TACAM T-60, LVT-4 or Nimrod blew it up in 50 to 96 of 100 cases, because the new track meshes have gaps and the blast
+  reached the ammunition. Towed guns keep their own rule.
+- Trucks: the same. Was: a first 105 mm shell at 1 m always destroyed an Opel Blitz, 37 and 75 mm shells did it with the second.
+  Now 37 to 75 mm bursts only damage it by chance.
+- A 105 to 128 mm shell does what a 150 mm shell does, one step weaker. Was: worse than 150 and 203 mm for engine and crew of
+  light tanks and armoured cars.
+- 75 to 100 mm shells have a small chance to break tyres and the tracks of light vehicles. Medium and heavy tanks: only an 88 mm
+  class burst within about 1.7 m. Was: nothing.
+- Tracks and tyres break farther out: 105 mm to about 9 m, 150 mm to about 13 m, 203 mm to about 22 m. Was: nothing beyond about
+  6 m (150 mm) and 11.5 m (203 mm). Fragments can now break tyres too, not only tracks and guns.
+- Satchel, dynamite, 3 kg charge and the Greek 2 and 4 kg charges beside a medium or heavy tank break the track and do not knock
+  it out through the thin floor over the tracks. They kill on the engine deck, turret or belly. Was: a satchel 1 m beside a
+  T-34/41 knocked it out. The KV-1 1941 still lives with the charge on it. Light vehicles are wrecked as before.
+- The Greek anti-tank hand grenade (kasapanos) follows the rule of the other anti-tank grenades (RPG-40).
+- The Goliath knocks out every tank, armoured car and half-track to about 2.8 m. Was: a KV-1 lived, a Tiger lived through the
+  first one. Trucks and guns die by the normal blast rows, as before.
+- HE of 20 to 57 mm on a plate that counts as 16 mm or more only wears and damages parts: no knock-out, no ammunition fire, no
+  crew roll. Was: one shell on the engine deck knocked out a Sherman; about 30 tanks have such a 0.1 mm inner face. On thinner
+  plates it can still kill.
+- That small hit does not protect against what follows: a mine, charge or Goliath ends the mark. A hit by a shell of 75 mm or
+  more ends the near-miss window and counts in full. A 20 to 57 mm HE hit or a plain bullet does not end the window.
+- When the floor rule holds the hull, the hull is mended at every layer of the burst. Was: only at the first, so the next layer
+  broke it again and set off the ammunition.
+- The size of the gun is asked before the word bullet, so near bursts of the StuH 43, sIG 33 and ML-20 count with their real
+  size.
+- New alert: robz_floor_hull_left. robz_nm_wreck_blocked now also prints for 75 mm and up, on trucks from 37 mm (normal line).
+- Files: robz_nearmiss.inc, robz_nearmiss_cap.inc, robz_frag.inc, tank/general_scripts_defines.inc,
+  tank/safeties/safety_pool.inc. Undo copies: `sumfix-20261222`.
+- Off-game (last figures of the repair job): burst 82 of 82, charges 72 of 72, static 177 of 177.
+
+## Mines: rocket and flame vehicles, high floors; engine steam (2026-12-22, not run in the game)
+
+Owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic". Closes N-894. Figures: BALANCE.md 0zzzzzzzzzI.
+
+- Rocket and flame vehicles no longer die from every mine. The class roll decides, plus a roll for the load. Rockets 0.10:
+  Sd.Kfz. 251 Stuka, Sd.Kfz. 4, and the trucks BM-13, BM-8-48, BM-31 and zgkw303f. Flame fuel 0.20 under the belly, 0.10 under
+  a track or wheel: Wasp, Sd.Kfz. 251/16, flame tank ss-d (SS-Ki). Was: a sure loss on the Stuka, Sd.Kfz. 4 (belly), BM-13
+  (belly), Wasp, 251/16 and ss-d; no rocket roll at all on the BM-8-48, BM-31 and zgkw303f. A towed rocket launcher still goes
+  up as before.
+- A mine under a vehicle with a high floor now works: M8, M20, Sd.Kfz. 232, 7, 7/2, 8, Lancia 1ZM, M15A1, the M2 half-track
+  family, K50 tractor and others. Also the Jagdtiger and the M4A3 mine roller version: heavy or medium belly rule, engine
+  destroyed under the rear half. Was: nothing happened, because the core of the mine (0.51 m) did not reach the floor (0.51 to
+  0.78 m). antitank.mine has a third layer (energy 0.01, 0.8 m) that does no damage and only marks the hull. robz_mine.inc
+  robz_mine_under then gives the belly rule, only for the 43 defs in the list robz_mine_high_floor.
+- Review of the same day: the first version of this layer had energy 1.1 and ran for every armoured vehicle. It destroyed a
+  Nebelwerfer 42 at 0.7 m, tore wheels off a Nebelwerfer 41 and knocked out a Humber (0.7 m beside) or Staghound (0.3 m
+  beside) in one case of three. All of that is gone.
+- Sd.Kfz. 301 Wanze: only the light tank rule. A track strike tears the track off and never knocks it out; front belly 0.30;
+  middle and rear belly destroy the engine. Was: car rule and tank rule both.
+- zgkw303f and np_sdkfz8: a track strike tears the track off (black), no knock-out. Was: zgkw303f 0.30 knock-out, np_sdkfz8 a
+  red track only.
+- A second death of the same vehicle after a mine (alert robz_pool_ko_twice) is gone.
+- The white steam of a broken engine on tanks and armoured cars ends when the engine is repaired. Was: always 30 s.
+- New alerts: robz_mine_load, robz_mine_beside, robz_mine_no_hull_death (notes/robz-script-alerts.md).
+- Files: antitank.mine, robz_mine.inc, tank_armoredcar.inc, tank_light.inc, tank_medium.inc, tank_heavy.inc, tank.inc, car.inc,
+  cannon.inc (and its as64 copy), new/tank_sounds.inc, general_scripts_defines.inc. Undo copies: `leftover-20261222`.
+- Off-game: group mines 189 of 189; static, charges, wheels, stall, transmission, fire, nearmiss, crew, modules and pierce all
+  pass. The ammunition of a unit is now looked up by the name tag of its def (build/offgame/lib.js); before, the BM-8-48 and the
+  251/1w were tested without rockets.
+
+## Front of all other 251s counts as 16 mm for HE wear (2026-12-22, not run in the game)
+
+Owner: "Do the other 251s the same".
+
+- Car folder (car/np_sdkfz251_1): 251/1, /10, /16, /1w, single late 251/1, Hungarian 251. Tag sgf_16 sgr_8 sgs_8 (was sgf_8);
+  the turret of the /10 stays at 5.
+- 251/17 (btr/np_sdkfz251_17): tag sgf_16 sgr_8 sgs_8 sgtf_10 sgts_10 sgtr_10 (was sgf_10). Its front is the nose box (14.5),
+  the lower front (14.5) and the upper front plate (10).
+- Plate thickness in mm is unchanged on every face. The as64 copies are synced.
+- Car folder: the 16 hull volume files are now equal to the corrected ones in btr/np_sdkfz251_1. The per-side thickness lines
+  in the defs and in np_sdkfz251_1_body.inc moved with the names. mgun_shield.vol: faces front to top, so the 8 mm MG shield
+  and the flame gun shields of the /16 still wear as 8 mm.
+- 251/17: side names corrected in bodyl.vol, bodyr.vol, mgun_turret.vol, gun_rot.vol and gun_rot1.vol. The side plates (outer
+  face and underside) and the right faces of the small MG shield and of the gun cradle were named front.
+- The side plates and the right face of the small MG shield of the 251/17 wore as 10 mm (front tag) and now wear as 8 mm like
+  the rest of the sides. Hits to knock out are unchanged for the tested shells.
+- The hit message now names the side that was really hit. Car folder: as on the btr copies; the shields read "Hull top" (was
+  "Hull front"). 251/17: a hit on a side plate reads "Hull left side" or "Hull right side" (was "Hull front").
+- tools/safetygen/rules/robz.seed.inc: the 251 overrides are written without a folder and cover btr and car alike; added
+  np_sdkfz251_1_late_single, np_sdkfz251_hun and np_sdkfz251_17 (front 14.5).
+- Undo copies: `plates16c-20261222`.
+- MG shield of the btr 251/16 (with its two flame gun shields), of sdkfz251_1 (5 defs) and of the Stuka zu Fuss
+  (sdkfz251_1_stuka): 8 mm, all faces named front, so it wore as 16 mm from every side. The faces are now named top, as on the
+  car folder copies: 20 to 57 mm HE takes 4 to 5 hits again. sdkfz251_1 and the Stuka got their own copy of mgun_shield.vol
+  for that (was: the base game file). To undo, also delete these two new files.
+
+## Front of the 6-Rad, 251/1 and 251/9 counts as 16 mm for HE wear (2026-12-22, not run in the game)
+
+Owner: "Yes, all three" (the front counts as 16 mm, sides and rear stay 8).
+
+- Vehicles: 6-Rad (np_sdkfz231: nose, driver plate, turret front), 251/1 (np_sdkfz251_1: nose), 251/9 (np_sdkfz251_9: nose).
+  Sides and rear stay 8 mm. Plate thickness in mm is unchanged on every face.
+- Cause: the armour volume files carried wrong side names. The nose was named right; on the 6-Rad the roofs were named front;
+  on the 251 the right flank and the rear doors were named front. The names are corrected in 36 .vol files (folders
+  btr/np_sdkfz231, btr/np_sdkfz251_1, btr/np_sdkfz251_9), and the per-side thickness lines in 8 defs moved with them.
+- Tags: 6-Rad sgf_16 sgr_8 sgs_8 sgtf_16 sgts_8 sgtr_8 (was sgtf_5); 251/1 sgf_16 sgr_8 sgs_8 (was sgf_8); 251/9 sgf_16 sgr_8
+  sgs_8 sgtf_16 (was sgf_8). The overrides are in tools/safetygen/rules/robz.seed.inc; an override can now also name
+  folder/def, and the safetygen test covers that.
+- The 251/10, 251/16, 251/1w, 251/1 late and 251/4 use the same volume files. Their mm are unchanged; their front
+  followed later the same day, see below. Hits on the nose, right side and rear now damage the parts that belong there
+  (figures in BALANCE.md).
+- The hit message now names the side that was really hit, also on those five. Examples: 6-Rad driver plate and 251 body nose
+  plates "Hull front" (was "Hull right side"); 6-Rad turret front "Turret front" (was "Turret right side"); 6-Rad roof "Hull
+  top" (was "Hull front"); left flank of the 251 "Hull left side" (was mostly "Hull top").
+- The other five of the btr folder too (owner, same day: "Yes, all five"): 251/10, 251/16, 251/1w, late 251/1 and 251/4 now carry
+  sgf_16 (was sgf_8), sides and rear 8, turret of the /10 stays 5, plate mm unchanged. Undo copies: plates16b-20261222.
+  The copies in the car folder and
+  the 251/17 followed the same day (section above).
+- Undo copies: robz realism mod 1.31.0.arsenal-undo/plates16-20261222.
+- Not tested in game.
+
+## Script faults, part 2: tanks, cars, motorcycles, mines, event limit (2026-12-22, not run in the game)
+
+Owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic". Undo copies: `faults29b-20261222`.
+
+Tanks
+- Mines: a mine under an armoured car, a half-track or a light tank with ammunition aboard is no longer a sure loss. The mine
+  rule alone decides, as for other vehicles (MINE; some units are still open, see below).
+- Ammunition fire: a tank with 90 to 100 percent of its load burns as often as its neighbours in the table suggest. Before,
+  half of these fires did nothing (B-3).
+- 150 mm and bigger shells on the nose of M26, T-70, SU-76 and L3/35 damage the gearbox, not the right track. A hit on the
+  right track itself counts as a track hit, the same as on the left (B-4).
+- M26E4: the plates welded on the nose count as the hull front, and the plate before the mantlet counts as the mantlet.
+  Before, they counted as side, rear or top, so the M26E4 was weaker from the front than the bare M26. No armour value changed
+  (B-4, review).
+- A knocked-out tank does not become selectable again by a hull repair. A tank saved by the floor rule keeps its engine sound
+  and exhaust (B-6).
+- Casemate tanks (StuG, SU-85, Jagdtiger, ISU and others) no longer collect turret wear from mantlet hits. The wear goes to
+  the hull. A big shell that knocks one out through the mantlet can kill gunner, loader and commander (B-7).
+- A gun jam or a stuck turret lasts its full time, also after an earlier one was repaired (B-8).
+- Four more skirt plates are torn off by big shells: shieldr10, shieldl7, shieldl9, shieldl10 (B-9).
+- A call to a name that does not exist was removed. The crew stayed in a tank with a broken hull, as before (B-10).
+  Replaced 2026-12-23 by the bail-out that came with the merge (tag robz_hull_bail): the crew leaves a broken hull.
+- Armoured cars and half-tracks: a jammed turret sticks for 30 s, a bent turret ring for 90 s, then the crew has it free.
+  Before, they showed the fault of a part these vehicles do not have (B-13).
+- Checked, no change needed: a small bullet does not end a long crew stun (B-2).
+
+Cars, guns and motorcycles
+- Stunned crews stay put. A track, wheel or gearbox that breaks or is repaired during a crew stun or after a near burst no
+  longer lets the vehicle drive early (B-5).
+- Rocket launchers, Ha-To and Sturmtiger leave a big crater when they blow up with their rockets aboard. Its size follows the
+  blast: about 4 m across for step 5 and 6, about 12 m for step 7. Rockets fired, small load, crushed or quietly wrecked:
+  normal hole (B-11).
+- Engine switched off again within a few seconds of the start: no idle sound and no exhaust any more (B-16).
+- Smoke of a broken cabin (cars) and a broken body (motorcycles) shows again for 10 s. A repaired cabin or engine ends its own
+  smoke (B-17).
+- A damaged motorcycle can be wrecked by a further blast above energy 3, as on the first hit. This includes mines. Bullets do
+  not wreck it this way (B-18).
+- A motorcycle catches fire once, is a wreck about 5 s later and does not flare up again (B-19).
+
+Event budget
+- Every unit is at 246 script events or fewer (limit of the game 255). Panzer II F and L had 260, the M16 had 256. No change
+  in play is intended.
+  - car.inc: the 18 tyre events belong only to wheeled vehicles (define robz_tyre_events).
+  - penetration_safety.inc and damage_counter.inc: the ten events 1_dam_add to 10_dam_add are one event, robz_dam_add, with a
+    step tag (defines robz_dam_step and robz_dam_row_1 to robz_dam_row_10). The tables are unchanged.
+  - tank.inc: the event delay_tag is gone. Its alert stands in the define delay_tag.
+- build/evcount/evcount.js: a prop with a minus, such as "-turret", now takes the prop off, as the engine does.
+
+Tests (build/offgame/groups)
+- New or changed checks in static, modules, fire, bighe, stall, crew, wheels and mines.
+
+## Script faults, part 1: bots, trenches, smoke, burning men (2026-12-22, not run in the game)
+
+Owner: "Do all 29 but review that it doesn't break anything or becomes unrealistic". Undo copies: `faults29-20261222`.
+
+Bots (B-28 to B-34)
+- Bots buy their main tanks and rotating squads through the whole match. Before, each was bought once, because the bot kept
+  asking for a card the menu had already hidden. Table CardPlaces in bot.data.lua lists the cards of each unit.
+- When the unit picked for the next purchase turns out to have no card, the bot picks another one. Before, it took this for a
+  lack of money and saved for 90 s.
+- In the presets 41, 42, 43 and 45 bots use the squad or vehicle of that year and drop units that are not sold. Soviet bots in
+  43 stay with the T-34 model 1943 late in the match. English bots in 41 buy the Crusader to the end.
+- A sniper, gun or machine gun that is still charging no longer stops the refill between waves.
+- Assault guns go to every second bot of each team. Before, one side could get all of them.
+- Lanes follow the place of the bot in its team, so allied bots spread over the front.
+- Flag data for 241 maps (was 54), including nearly all 4v4 to 8v8 maps, made by build/flagsectors/flagsectors.js. Only
+  6v6_desert_plains has none, because all its 13 flags carry the name f1; bots use a simple fallback there.
+- Map name: read again from the log text that holds the bot's own mark. Was: the name of another match or of a second running
+  game could stay for the whole match, with the flag places of the wrong map.
+- After an airborne drop the next wave no longer asks for the same airborne squad again. Was: possible past the cap of 2.
+- Axis Minor bots send single Romanian riflemen to empty flags.
+- Axis Minor units with capital letters in their names (Bulgarian infantry, Alpini, Bersaglieri, Boys AT rifle and others) can
+  be bought by bots.
+
+Files: resource/script/multiplayer/bot.lua, bot.data.lua, flag_sectors.lua. New tools: build/flagsectors/flagsectors.js,
+build/offgame/groups/bots.js, bots-core.js, luabox.js.
+
+Trenches, smoke and burning men (B-21 to B-25)
+- Trenches (fortify.inc, B-21): a weak blast no longer shields a trench from the heavy shell that follows. The lock against
+  double counting is set only by a hit that counts. Was: set by every blast.
+- Trenches (fortify.inc, B-22): 149 to 170 mm shells count 8 points, was 6 as 122 mm. A piece breaks above 10 points. The near
+  burst of the M31 rocket stays at 6.
+- Smoke and white phosphorus on rock (rock.inc, B-23): WP from the rifle grenade and from 50, 60, 81 and 82 mm mortars makes
+  the WP effect, the British 2 inch smoke round and the D-832 smoke round make smoke. Was: WP and 2 inch smoke made an HE
+  burst, D-832 made nothing. The other 76 and 81 mm smoke rounds already worked.
+- Wooden bridge (bridge.inc, B-23): 76 and 81 mm smoke, the 8 cm smoke rocket, the smoke gun and the 2 inch smoke round make
+  smoke. Was: nothing, the 2 inch round an HE burst.
+- Puddles (water.inc, B-23): smoke and WP rounds make their smoke and WP effects. Was: 2 inch smoke and the small WP rounds made
+  an HE burst with a crater, WP shells and 75 and 105 mm smoke an AP hit, most other smoke rounds nothing.
+- 2 inch smoke on ground, grass, sand, mud, roads, ice, snow and the stone bridge: no change, it made smoke there before too.
+- Smoke rounds (grenade.inc, smoke_shell, B-24): the sight block ends at 92 s, was 122 s. The smoke stops at 90 s.
+- Burning men (human.inc, B-25): a man saved by water can be selected again, if he could be before the fire. New tag
+  robz_burn_select.
+- Left as they are: B-26 and B-27, see the bug note.
+- Checks: build/offgame/groups/ground.js (80 checks) and bots.js (67 checks), 0 faults. Not run in the game.
+
+## Armoured cars, stuns, mines, wheels, machine gun stands, charges (2026-12-22, not run in the game)
+
+Armoured cars and small HE
+- Direct HE hits of 20 to 57 mm damage a working gearbox or engine (red), and it can be repaired. One such hit never takes a
+  working one to destroyed.
+- Owner 2026-12-22: "Destroying already damaged should be the case no?" An engine or gearbox that is already red can now be
+  destroyed by further small HE hits, by the damage roll, by a break of the plate over it, or by wear. Was, for a few hours
+  the same day: small HE left it red for good.
+- Repaired: one shell could make the engine red and destroy it in the same hit through its own plate break. Seen before the
+  repair in 40 first hits each: Sd.Kfz. 251/1 4 to 6, M2 half-track 3, AB 41 1. Now 0 of 200.
+- The protection against that lasts 0.2 s and ends with the next direct hit of any kind. An AP shell right after a small HE
+  hit can destroy the red part.
+- Chances, by shell size, for every vehicle: gearbox through the hull front 0.15 / 0.05 (was 0.60 / 0.30, destroyed at once),
+  engine from rear and side 0.35 / 0.15 (was sure / 0.50, destroyed at once), further plate break on a red part 0.5. On a red
+  part the same rolls now destroy it.
+- A repair does not clear the wear steps of the engine or gearbox. A repaired engine usually lasts about 3 to 6 more small HE
+  hits.
+- Owner "yes": AP that goes through can hit the gearbox of cars, with the light tank values. Was 0.
+- Owner "yes": bullets below 12.7 mm start no ammunition fire in cars. Was 0.05.
+- Owner "yes": engine repair of armoured cars and half-tracks takes 60 s. Was 15 s, or 10 or 20 s in 16 files of the Sd.Kfz.
+  251 family, Sd.Kfz. 8 and Type 93. Trucks keep their times.
+
+Stuns
+- Owner "yes": a short stun no longer ends a longer one (N-875). This also cures B-2 (a rifle bullet through thin plate ended
+  a stun).
+- The Sd.Kfz. 8 tractor (np_sdkfz8) now has an end of the stun; it had none.
+
+Mines
+- An anti-tank mine under a wheel now knocks out every car and truck. The rule of 2026-12-11 asked for a tag that no vehicle
+  has.
+- Every vehicle with tracks and wheels takes the half-track chance 0.40 on a wheel or track, also the SS rocket launcher S
+  303(f) (zgkw303f). Mine under the belly of such a vehicle: 0.30, was 0.50 (truck chance) for the zgkw303f.
+- The Sd.Kfz. 251 family now gets its 0.30 roll for a mine under the belly.
+- The Sd.Kfz. 8 tractor can now be knocked out by a wheel strike (0.40).
+
+Wheels
+- BM-13, BM-31, Botond, Fiat 35, Fiat AA 35, GMC and Isuzu TX40 use the 6 wheel rule: 2 flat = slow, 3 = stop. Was: stop at 2.
+- Sd.Kfz. 232 uses the 8 wheel rule (3 slow, 5 stop). Csaba 39M uses the 4 wheel rule (1 slow, 2 stop).
+
+Machine gun stands
+- Browning, Vickers, Degtyarev, Maxim, MG 34, MG 42, Breda, Bredasafat and Type 1 stop firing when the gun is broken and fire
+  again after repair. Was: only the DShK.
+
+Charges
+- Soldiers die much closer to a satchel, dynamite and Ladung, a little closer to the Greek charges. Figures in BALANCE.md.
+
+Tests
+- Off-game: new group mines; new checks in spall, crew and modules. 2248 of 2249 PASS. The one FAIL is the M8 (open items).
+
+SS Fallschirmjaeger 1944
+- Owner "34": nothing to change. The two gunners already carry the MG 34; ammunition, barrel case and card texts agree.
+  Skills: see the entry "skills back to 1.30.10".
+
+Undo copies: `answers-20261222`.
+
+## SS Fallschirmjaeger 1944: skills back to 1.30.10, health by the level table (2026-12-22, not run in the game)
+
+Owner: "How did they end up at 10 and 9 skill they weren't that way in 1.30.10 that's a bug". Right.
+
+- Cause: on 2026-11-18 (breed remap, pass eight) skill levels were read off the owner's price sheet. Those figures already
+  held the +3 of start rank 5. They were written as the base skill, so the rank was counted twice.
+- Skill with the start rank (base + rank):
+
+| soldier          | 1.30.10     | wrong, until today | now         |
+|------------------|-------------|--------------------|-------------|
+| leader           | 4 + 3 = 7   | 7 + 3 = 10         | 4 + 3 = 7   |
+| assistant leader | 3 + 3 = 6   | 6 + 3 = 9          | 4 + 3 = 7   |
+| MG gunners       | 3 + 3 = 6   | 7 + 3 = 10         | 3 + 3 = 6   |
+| SMG men          | 3           | 6                  | 3           |
+| riflemen, MG asst| 3           | 3                  | 3           |
+
+- The assistant is one above 1.30.10 by the owner's rule of 2026-11-18 (leaders and assistant leaders one level above the squad).
+- Rocket skill follows the lower level; SMG men are on the standard rank table again.
+- Health and stamina are not back to 1.30.10. They follow the level table for SS soldiers:
+
+| soldier          | 1.30.10 health / stamina | now         |
+|------------------|--------------------------|-------------|
+| leader           | 250% / 150%              | 200% / 100% |
+| assistant leader | 400% / 200%              | 200% / 100% |
+| MG gunners       | 250% / 150%              | 200% / 100% |
+| SMG men          | 150% / 100%              | 200% / 100% |
+- Prices by the price rule: squad 262 -> 224, airdrop 315 -> 269. Card texts: "Skill 3 (leader 7, asst. 7, 2 MG men 6)".
+- The soldiers that also exist in 1.30.10 were compared again, each by the main weapon he carries. No other soldier has his start
+  rank counted twice. More than 1 level above 1.30.10 are:
+  - 19 tank crew breeds, by the crew table of 2026-11-18 (question to the owner, N-882);
+  - 2 assistants and 1 squad leader, by the owner's rules for assistants and leaders (N-882);
+  - the kamikaze and lunge mine men, raised on purpose.
+  The first version of this entry said that no other soldier went up by more than 1. That was wrong.
+- The price levels level_455 and level_522, used by nobody since this change, are removed from soldiers.set. No effect in the game.
+- Undo copies: `ssfsj-20261222`, and `par-20261222` for soldiers.set before the two unused levels were removed.
+
+## Spalls: a fraction of what the same shell does when it goes through (2026-12-22, not run in the game)
+
+Owner: "The effects were to account for the target hit, location, and the shell size as everything else does", then "yes and do the
+spall plan, just don't break the other systems."
+- The chance of a spall is unchanged. What a spall does now follows the shell, the place hit, the seats of that tank and its plate.
+- Tanks only. Armoured cars are unchanged.
+- Removed: the second crew roll and the knock-out roll of HE spalls, and the old ammunition fire ladder.
+- One crew roll per hit for HE of 149 mm and more (it was two when the hit also spalled). The 100 mm Soviet HE spalls once, not twice.
+- New: HE of 89 mm and more that bursts inside a thin plate (T-34, T-70) hurts the crew.
+- A hit on the turret stops the turret and the guns, not the driving. Crew stuns of a spall no longer end each other early.
+- Checked off game: 498 spall checks, 494 right. The 4 others are an older fault of two other stuns (N-875).
+- Files: new tank/safeties/safety_spall.inc (made by build/offgame/spallgen/gen.js), one short block in tank.inc, small edits in
+  general_scripts_defines.inc, safety_bighe.inc, safety_fire.inc, safety_pool.inc. Figures: BALANCE.md 0zzzzzzzzzP.
+
+## Five repairs of parts and scripts (2026-12-22, not run in the game)
+
+Owner: "Batch other sub agents to fix the roof machine gun bug / Make sure all armored cars have a transmission / Make sure all repair
+spots are easily reachable and the vehicle does not obstrcut / The engine off bug / Broken aa guns keep firing".
+- Roof machine gun: it works again after the stun of a big burst (it stayed dead).
+- Engine off: a vehicle that was switched off, or has a dead engine, no longer drives again after a flat tyre, a repair or a lost wheel.
+  A car that is switched off and left stays off for the next crew until the engine button is pressed.
+- Broken AA guns stop firing and fire again after the repair, the DShK stand included.
+- All armoured cars and half-tracks have a gearbox that can break and be repaired. Left out: zgkw303f (a truck) and the LCVP.
+- Repair spots: every part of a vehicle or gun that can break has a place a soldier can reach. 389 units got one or more helper spots
+  (they cannot be hit, weigh nothing and block nobody). 702 units checked in multiplayer and co-op: no blocked spot. Without a spot
+  are only aircraft, ammunition boxes, airdrop spawners and the off-map smoke unit.
+- 15 guns: the left leg zone now blocks when the gun is deployed, not when it is closed.
+- Co-op and missions: the inside boxes of turretless vehicles are there in every mode, and no longer twice.
+- New file properties/robz_repair_spots.inc. Details: notes/robz-repair-spots.md.
+
+## Axis minor: Lancia 1ZM and Breda M31 are back in the buy menu (2026-12-22, seen in the game)
+
+Owner: "The lancia car is definitely missing in game."
+- Cause: robz_capture_weight.inc named both cards with capital letters (Lancia1ZM, bredaM31). The game keeps card names in
+  lower case and compares a repeated name letter for letter, so it made a second, empty card that hid the real one.
+- Fix: both names are lower case in that file. No other card in any year list had the same fault.
+- Seen in the game (axis minor, 44-45): both cards were missing before and are there now, 96 of 96 cards shown.
+- It was missing since that file came in (2026-12-05), so also in the packed 1.31.5 and 1.31.6 copies.
+
+## Near misses of 150 and 203 mm break inside parts much less often (2026-12-22, not run in the game)
+
+Owner: "Engine, turret, and transmission are probably a too common. Especially without direct line of sight from the blast to those
+parts", "Question it realistically", then "Build the changes you're asking about".
+- Tanks, light tanks, armoured cars and half-tracks. Cars, trucks and towed guns are unchanged. Direct hits are unchanged.
+- Engine, transmission, turret, drives, gun and crew now depend on whether the blast got to them. If armour is in the way, they rarely break.
+- Side armour of 60 mm and more keeps the blast away from engine, transmission, drives and crew.
+- Tracks break more often on the side of the burst and less often on the far side. The chance to lose a track went up on light and
+  medium tanks. On heavy tanks it is somewhat lower than it was in play (about 48 % instead of 57 % at 7 m), see the next point.
+- Fault fixed with it: light and heavy tanks always used the figures of medium tanks. The script asked for tags that no vehicle has.
+  They now use their own figures. Only armoured cars and half-tracks were right before.
+- The same fault sat in the Goliath rule above: trucks, light tanks and guns did not get their wider kill distance. Now they do.
+- Casemate tanks (StuG, Hetzer, SU-85): a blast into the fighting room now counts as inside.
+- Two shells on both sides within 1.2 seconds: the side counts as unknown, both tracks get the middle chance.
+- Medium tank, 203 mm shell 0.9 m away, chance per near miss:
+
+  | part         | before | now, blast reaches it | now, armour in the way |
+  |--------------|--------|-----------------------|------------------------|
+  | engine       | 75 %   | 30 %                  | 6 %                    |
+  | transmission | 64 %   | 12 %                  | 4 %                    |
+  | turret       | 64 %   | 10 %                  | 2 %                    |
+  | gun          | 58 %   | 30 %                  | 10 %                   |
+  | each track   | 40 %   | 75 % burst side       | 20 % far side          |
+
+- A first near miss still never knocks a vehicle out; later ones do it less often than before.
+- The chances are estimates; no source gives figures. Values: BALANCE.md 0zzzzzzzzzO. Test: N-865.
+
+## Engines stall longer, turrets can stick for 30 seconds (2026-12-22, not run in the game)
+
+Owner: "I guess we can have an increased engine stall time and turret sticks."
+- Tank rams tank (closing above 40 km/h): both engines stall 6 s, was 3 s.
+- New: a direct HE hit on an engine or gearbox part that is already half worn (step 5 or more) stalls the engine for 10 s,
+  chance 0.3. The tank then drives on by itself. Text "Engine stalled".
+- New: a direct HE hit on the turret can make it stick for 30 s: no turning, the gun still fires. Text "Turret stuck".
+  Chance 0.25. The jam that needs a repair is now 0.15, was 0.4; both together are still 0.4.
+- A crew stun that ends first no longer ends a stall or a stuck turret early, and the other way round.
+- The chances and times are estimates; no source gives figures. Values: BALANCE.md 0zzzzzzzzzN. Test: N-869.
+
+## HE shells of 75 to 128 mm wear every plate by its real thickness (2026-12-22, not run in the game)
+
+Owner: "Mid caliber he should factor in thickness better to account for the wear. That's why per unit tags were made.", "Armor
+should degrade more no? And not be invincible from mid sized hits no?", "Do the he system fixes."
+- Every direct HE hit of a 75 to 128 mm gun on the hull, turret or mantlet now wears the armour, and enough hits always finish the
+  vehicle. Only the shell and the plate that was hit count, no longer the vehicle class. Before, 75 to 94 mm never finished a
+  medium or heavy tank whose plate was read as 50 mm or more.
+- Hits to knock out by wear alone, before -> now (holes, fire, tracks and crew losses come on top):
+
+  | plate hit | 75 to 94 mm    | 95 to 105 mm   | 114 to 128 mm |
+  |-----------|----------------|----------------|---------------|
+  | 30 mm     | 9-10 -> 2-3    | 4-5 -> 1-2     | 4-5 -> 1      |
+  | 40 mm     | 14-15 -> 5-6   | 5-6 -> 2-3     | 4-5 -> 1-2    |
+  | 60 mm     | never -> 9-10  | never -> 4-5   | 5-6 -> 2-3    |
+  | 80 mm     | never -> 13-14 | never -> 6-7   | never -> 3-4  |
+  | 100 mm    | never -> 17-19 | never -> 7-8   | never -> 4-5  |
+  | 150 mm    | never -> 29-32 | never -> 12-13 | never -> 7-8  |
+
+- 393 vehicles now carry six plates: front, side and rear of the hull and of the turret. Before, a side hit was read as the rear plate
+  and a turret hit as the hull. So some places last longer now: 75 mm on the turret side of a Jumbo 29-32 hits, was 14-15.
+- A hit on the engine or transmission plate also wears the hull. A mantlet hit wears the turret once the gun no longer works. Before,
+  such hits never finished a vehicle.
+- 150 mm guns and bigger are never weaker than a 122 mm on the same plate. A plate up to 37 mm: knocked out on the first hit.
+- Unchanged: 20 to 57 mm HE still cannot finish a vehicle through 15 mm of plate or more; mortar bombs, rockets, mines, charges and
+  near bursts keep their rules. Near bursts now read the right plate too.
+- The 114 mm Finnish HE shell wears armour again; a typo had switched it off.
+- The hit counts are estimates: no trial gives such a count. Values: BALANCE.md 0zzzzzzzzzM. Tests: notes/robz-open-items.md N-864.
+
+## Tracks: rollers and other parts set from real drawings (2026-12-22, not run in the game)
+
+Owner: "Look at real technical diagrams to place the track components right you keep missing the upper rollers and other pieces on some
+units", "Then that should be in the hitbox".
+- Parts of the running gear that a model does not draw, or draws wrong, are now solid in the track hit shape. What is open on the
+  real vehicle stays open. 524 track sides now have a computed shape; 244 of them (122 models) carry parts from real drawings.
+- Churchill: the two steel rails that carry the top run of the track. Real Churchills have no return rollers.
+- Matilda II: skid rail, brackets, springs and jockey wheel. Centurion: the fifth return roller. Valentine: coil springs and the arms
+  of the big wheels.
+- Ho-Ni III, Chi-Ri, Ho-Ri: whole return rollers and the bogie cranks (the Chi-Ri and Ho-Ri crank outline is an estimate).
+- Shermans, M10, M36, M12, Stuart, M8: the track skids on the bogies. US half-tracks: the bogie bracket. LVT-4: the return rollers.
+- StuG III E and G, StuH: bump stops. Panther, Jagdpanther: a small roller behind the sprocket (an estimate).
+- Whole return rollers: Panzer I, II, 38(t), Marder, Hetzer, T-60, T-70, SU-76M, T-20, several Japanese vehicles. KV and IS-1: the bump
+  stops above the wheels. Turan, Zrinyi: the girder between the bogies. L3: the rail under the top run.
+- Without return rollers in reality, so nothing was added: Crusader, Cromwell, Challenger, Tetrarch and the T-34 family.
+- Computed check: no wrong first hit. List with sources: notes/robz-track-parts-real-drawings.md. Tests: N-867.
+
+## .50 cal against men, no .50 from the hands, dropped weapons stay (2026-12-22, not run in the game)
+
+- .50 cal and the other 12.7 to 13.2 mm machine guns against men (owner: "50 cal needs to do more damage troops surviving up
+  the 3 hits from it"): a torso hit does 500 damage, so one hit kills every normal and veteran soldier. Was 110 to 200 in 9 of
+  10 hits, else 75 to 125. Only the few heroes with 400 to 600 % health can live through one. 15 mm: 500, was 250.
+- Legs: every upper leg hit counts, about 150 to 250 (was a 70 % chance of 94 to 156), major bleeding 50 % (was 15 %). 15 mm:
+  about 190 to 310 (was 90 %, 150 to 250), bleeding 50 % (was 20 %). Lower legs now add about 94 to 156 (15 mm: 113 to 188);
+  before, only the plain bullet damage counted there.
+- The .50 Browning, the DShK and the 13.2 mm Hotchkiss can no longer be fired from a soldier's hands (owner: "50 cal should be
+  blocked from firing in a single soldiers hands"). He can carry one; drawing it shows "needs a mount to fire". Tripods,
+  stands and vehicles work as before. Limit: with such a gun as his last drawn weapon he cannot throw grenades until he draws
+  another gun.
+- Weapons on the ground (owner: "The dropped weapons listed should have their limits go up to 100 each."): up to 100 AT rifles
+  (was 40 earlier today, 15 before), 100 machine guns (was 20) and 100 rocket launchers (was 15). The game's entity count
+  setting multiplies these figures.
+
+## Goliath and satchel charges kill vehicles (2026-12-22, not run in the game)
+
+Owner: "goliath not killing tank from behind/under t70 engine", "81 survived satchel charge?". Cause: the script took these
+charges for a near miss of a heavy shell, and the first near miss may never kill. The distances are computed.
+- Goliath: light tanks, armoured cars, half-tracks and guns die within about 8 m, trucks within about 13 m, medium and heavy
+  tanks only up close (about 2.5 m; Tiger and KV-1 1941 about 1.5 m). To about 14 m a tank can lose a track, the engine or
+  other parts. The vehicle now sets off its real 100 kg charge.
+- Satchel and dynamite: trucks and light tanks beside the charge are wrecked (to about 2 m), a charge at the track breaks it, a
+  charge on the engine deck kills most tanks, an 81 mm mortar dies within 3 m. Geballte Ladung and the Greek 2 and 4 kg charges
+  got the same change. Thrown charges are no longer held back as a near miss; this also frees the No. 73 grenade.
+- Soldiers: the reach of all these charges is unchanged.
+- House walls: they break from less far away, satchel about 2.4 m (was 5.7), Goliath about 13 m (was 19). Question N-854.
+- The outermost layer (0.1 energy to 45 m) is out of goliath.ammo: the Goliath vehicle never used it in the game.
+
+## Towed guns, rocket launchers, towing, paradrop (2026-12-22, not run in the game)
+
+- Small guns (20 to 50 mm guns, light howitzers, medium mortars): AP bullets and AT rifle rounds through the carriage can damage
+  the gun. Chance per round: AT rifle 30 %, heavy machine gun 15 %, rifle or MG AP 4 %, plain ball nothing. Was 0 % for all. The
+  gun goes red and can be repaired; these hits never destroy it. The DShK stands and the quad .50 mounts maxson and
+  maxson_fix take this rule too (question N-856). Other machine gun stands, light mortars and rocket launchers do not.
+- Tyres of towed guns: a near burst of 75 mm HE or larger can cut a tyre, 20 % per hit wheel. Was nothing. Not by hand
+  grenades or thrown charges.
+- Rocket launchers: a launcher broken by any cause stops firing until it is repaired. Before, some causes left a red launcher
+  that still fired. Two new alerts report a salvo that stops early (notes/robz-script-alerts.md). The salvo that freezes in
+  the engine is not cured by this: engine pull request, N-862.
+- BM-13, BM-31, BM-8-48: a turned launcher no longer widens the footprint of the truck, so soldiers can reach the repair
+  points. BM-13 with a turned launcher: 5.94 x 2.13 m, was 6.62 x 3.38 m. Bullets and blasts still hit the launcher.
+- Towing: the Type 89 150 mm gun and the DShK on its wheeled mount can be hooked to a vehicle. The B-4 and Br-5 are unchanged.
+- Paradrop: the two men of the M8 howitzer and the 57 mm M1 land about 8 and 18 m from the gun, was about 122 and 112 m.
+
+## Muzzle blast of the heaviest guns: weak, for soldiers only (2026-12-22, not run in the game)
+
+Owner: "Okay then we can adapt the muzzle blast energy to still hurt infantry without damaging the gun no?"
+- The largest guns (Type 89, Pak 44, ISU-122, Brummbar and others) no longer damage their own wheels or thin plates. Men right
+  at the muzzle are still hurt: about 10 health per shot for an AI soldier, about 17.5 for a player's soldier (computed; the
+  game multiplies blast damage on a player's men by 7).
+- Reach: 1.5 m around a point 1 m ahead of the muzzle. muzzle.inc, four places: five layers of c4 0.01 r0 1.49 r1 1.5, offset
+  20 0 -05. Was one layer of c4 0.5 r0 2 r1 4 at the muzzle.
+- Guns, wheels, glass and crew take no damage from it (by reading). Three scripts that reacted to every blast over 0.0002 now ignore
+  it, floor 0.02: the small HE mark on guns (cannon.inc), the launcher tally (robz_rocket_launchers.inc) and the electrical
+  fire check of a badly worn tank (safety_fire.inc; shell pierces check as before).
+
+## Wheels, mantlets, broken parts, wrecks, crashes (2026-12-22, not run in the game)
+
+- Wheels: rifles, rifle-calibre machine guns, pistols and SMGs can flatten a vehicle wheel (red) but no longer destroy it. Was a
+  50 % chance per hit on a flat wheel. .50 cal and up, AT rifles, shells and blasts keep the 50 %.
+- Mantlets: a pierced mantlet can jam the gun elevation on every tank that has one, now also on about 26 vehicles whose mantlet
+  counts as the gun (Shermans, Grant, Hetzer, SU-122, Comet), the L3/35 types and the Ho-Ri. Chances unchanged, 10 to 60 % by
+  shell size. A mantlet that goes red jams the elevation for 90 s or until repaired. This starts 0.1 s after the break and is
+  skipped on a destroyed tank, so a dying tank shows no jam text.
+- Broken guns stop firing on 22 more vehicles (M16, Sd.Kfz. 7/2, 234/1, 234/3, 234/4, 251/9, 251/10, 251/17, Panzer I, Csaba,
+  AB 41, M4 mortar half-track, Isuzu and GAZ AA trucks and others). Before, the text said broken and the gun kept firing.
+- Tanks: a broken turret drive stops the turret, a broken vertical drive stops the elevation, a broken second gun stops firing.
+  Before, only the text came. After a stun the second gun and the Calliope rack come back only if they still work.
+- Stopped vehicles stay stopped: engine on, a transmission repair or the end of a stun no longer makes a vehicle drive with
+  broken drive parts or too many broken wheels.
+- Direct HE hits below 95 mm, strongest damage step: the gun is only damaged, 5 % for 20 to 57 mm and 15 % for 75 to 94 mm. Was a
+  30 % chance to destroy it. Bigger shells keep 30 %.
+- Wrecks of cars and trucks that lost their wheels while alive should lie on the ground, and torn-off gun parts should not come
+  back on the wreck. 26 broken trench pieces should follow the slope.
+- Crashes depend on what is hit (real speeds, straight on):
+
+| obstacle                                    | car                                            | truck                       | armoured cars, half-tracks, tanks |
+|---------------------------------------------|------------------------------------------------|-----------------------------|-----------------------------------|
+| rock, boulder, pillbox, house, heavy steel  | damage from 20 km/h, out 30, wrecked 40        | the same                    | rock, pillbox: wheel or track     |
+|                                             |                                                |                             | can break from 40 km/h            |
+| garden wall, timber house, sheet steel wall | wheel 25, out 50, crew lost 60, wrecked 70     | wheel 45, out 60            | nothing                           |
+| low masonry, iron fence, wire gate, barrel  | wheel 35, out 60                               | nothing                     | nothing                           |
+| wire, lamp post, plank fence, crate         | nothing                                        | nothing                     | nothing                           |
+
+  Before: rocks and pillboxes did nothing, garden walls hurt like a house, wire wrecked cars above 40 km/h. Motorcycles are
+  stopped by any solid obstacle: out from 20 km/h, rider thrown from 40. Trees are unchanged.
+
+## Buy lists, card texts and bots (2026-12-22, not run in the game)
+
+- Axis minor, 1945 preset: trucks, most guns and all armour can be bought, 102 cards, was 56. The 44-45 preset had all 102.
+- German 81 mm GrW 34 (1941 to 1943, 1945) and 120 mm sGrW 42 (1942, 1943, 1945) have a German crew again. An axis minor card of
+  the same name had overwritten them. Prices unchanged, 320 and 670 MP. The two axis minor mortars left the 1941-43 presets.
+- Karl "Thor": the German card is back in 1941, 1942, 1943 and 1945, German crew, 1600 MP. The axis minor hero Karl is a card of
+  its own in 1944, 1945 and 44-45, still 12 points.
+- M4A3M mine roller: American crew again on the American card (1943, 1944, 44-45). Britain keeps its own card. 350 MP as before.
+- Card texts now match the guns (no gun changed): KwK 40 and StuK 40 L/43 133 - 85 mm; FlaK 41 250 m, 212 - 146 mm, 980 m/s;
+  veteran FlaK 36 240 m; ZiS-3 91 - 48 mm. SS Fallschirmjaeger squad and airdrop: the ranks in the text are right.
+- The Botond truck card has its picture.
+- Bots, 44-45: British, Soviet and Guards bots can buy six tanks again (mk7_43, mk3_43, is2_44, isu122_44, is2_guard_44,
+  isu122_guard_44). The IS-2 and ISU-122 year versions that were switched off stay off.
+
+## The AS64+ 1.3.0 keys moved into full copies under as64/ (2026-12-22, not run in the game)
+
+Nothing changes for the player. Owner: the new keys of the 1.3.0 update belong in duplicate files under the mod's as64 folder,
+same path, not in a "mod" modifier.
+- 439 root files (vehicle .def and .inc, properties, set/pather.set, set/interaction_entity) no longer hold a (mod
+  "as64_enhanced" ...) list or include values that only feed AS64+ keys. Each has a full copy at as64/resource/<same path> with
+  the keys written plainly. AS64+ takes the copy; the original game 3.262 never reads the as64 folder.
+- set/features.set (turns the vehicle drive model on) moved to as64/resource/set/features.set.
+- How to edit from now on: a drive value in the as64 copy, at a place marked "as64-keys N". Everything else in the root file,
+  then run from E:/RobZ Realism: node build/as64twin/as64twin.js --sync --write
+- The deploy scripts stop with the alert AS64TWIN when a root file and its copy do not agree.
+- Checked by computing, with the tool and a second script: 439 pairs, 0 faults, no value changed.
+
+## Damaged and wreck models line up again, open tracks, ten card pictures (2026-12-22, not run in the game)
+
+- Damaged and wreck models (owner: "Manually check and fix so that none of the x or xx models break things then. I know the IS1
+  engine still has issues when the engine goes damaged."). Cause: the refit of 2026-12-10 fitted the meshes to the rest pose of
+  the damaged file, but the game hangs them on the bones of the living vehicle. 401 models are back to the state before the
+  refit (commit 3e0356337), 8 use the base game files, 90 keep the refit.
+- IS-1: its damaged and wreck models were built from IS-2 1943 parts. It now has its own, from the base game IS-1.
+- By hand after looking at pictures: Sd.Kfz. 251/10 gun no longer jumps when damaged; shield of the 251/16, 1w and Hungarian
+  251 wrecks upright, with its hit volume; damaged np_pak40 uses the fitting PaK 40 parts.
+- Tracks (owner: "Can you properly hole the tracks on the models based on the mesh?", then "Should be using the mesh as a
+  reference to where the actual track wheels and stuff are"): a shot through a real gap in the running gear now hits the hull
+  side behind it, or passes under the belly between the wheels. A shot at the track or a wheel hits the track, as before.
+  - Solid: the drawn track, road wheels, rollers, sprocket, idler, bogies and arms, also what is drawn behind side shields. Open:
+    the real gaps between them, about 23 % of the side outline (66 models measured). Small gaps and spokes stay solid.
+  - Done on 263 of 264 tracked models. su76.mdl stays solid; no unit uses it. A first version of the same day, a plain ring, is replaced.
+  - Churchill (owner: "I'm pretty sure there are rollers above behind the shield"): the model was looked at with the side panels
+    taken off. It draws the big front and rear wheels, 11 small road wheels per side and their arms; all are solid. It draws no
+    rollers along the top run, so there are none to make solid. In the middle the hull side stands just outside the track, so
+    level shots there hit the side armour as before. Later the same day the skid rails of the top run were added, see the entry
+    "Tracks: rollers and other parts set from real drawings".
+  - One hit volume per side, because the game has one breakable track part per side: a hit on a roller counts as a track hit.
+  - Ha-To: its right lower hull wall was read as 0.1 mm. It has its own body1 shape now and reads 12 mm. No armour value in a def
+    was changed by the track work.
+  - AI gunners aim at a point inside the track volume. In about 32 % of cases that point lies in a gap (computed on 66 models), so
+    some AI shots meant for the track will hit the hull.
+  - Small leftovers (10 models with one gap still closed, thin plates on US half-tracks): notes/robz-open-items.md N-853.
+- Card pictures: pak43_ss, flak18a_ss and the eight Japanese rifle squads _42_2 to _42_5 showed the stub picture (1941-43 and
+  1945 lists). They now use the picture of their sister card. Text line of support_weapon_platoon_hero(usa): missing space added.
+
+## Rifle grenadiers hold and prefer their launcher (2026-12-22, not run in the game)
+
+Owner's issue list: "rifle grenadiers spawning with sandbags in their hands", "rifle grenadier not prioritizing rifle grenade?".
+- Wrong item in hand: 11 American grenadiers and usa_ranger_sniper. The AP clip added to rifle_garand on 2026-12-04 moved
+  their item list by one, so in_hands pointed at the sandbags or the bandage. All 12 point at the launcher (the sniper at
+  the M1903A4) again.
+- Launcher in hand at the start, was the plain rifle: ger_volksgren_grenadier, ss_grenadier_rifle_grenadier3,
+  jap/rifle_grenadier_he. All 15 checked by script against the kit macros in breed_kit.inc.
+- set/target/ammo.set: the Japanese Type 99 and the British EM-3 HE rifle grenades had no line of their own and ranked as a
+  hand grenade, below bullets, so these men went back to the rifle against men in the open. Both now stand right after the
+  K98 rifle grenade in all 5 target groups that list it (16 lines).
+- Not in the mod: under an attack order the engine keeps the gun in hand whenever it can hit. That part is an engine change
+  for AS64 Enhanced, proposed to the as2 repo.
+
+## AT rifle limit, L/48 gun names, bigger inventories, small HE against guns (2026-12-22, not run in the game)
+
+- AT rifles on the ground have their own limit again (owner: "Split the at rifles out"). set/entitymanager.set: group
+  guns4 (at_rifle) now stands before group guns, limit 15 -> 40 (later the same day 100). AT rifles also carry the tag rifle, so guns (25, removed
+  at once) took all of them. The 5 rifle grenade rifles with the tag at_rifle move with them.
+- Gun names (owner: "Fix the names then"): 75 mm StuK 40 and PaK 39 now say L/48, in 5 gun texts and 17 card texts. No number changed.
+- Inventories (owner: "Increase the inventory sizes uniformally by class then to fix these issues"): soldiers 6 x 13; trucks,
+  armoured cars, half-tracks and tanks at least 6 wide and 12 rows (50 size lines in 46 files). Checked by script: 20 vehicles and
+  56 soldier types lost an item, now none. Not changed, nothing is lost there: jeeps and staff cars, guns, mortars, boats.
+- Near bursts of small HE against guns (owner on the US 81 mm heavy bomb: "Adapt it if that puts it in line"): the gun breaks
+  (red, never black) at 0.25 for the 105 mm class and 0.08 below it, was 0.5 for all. interaction_entity/cannon.inc robz_cf_held.
 
 ## Sparks and dust for bullets out of penetration (2026-12-22, not run in the game)
 

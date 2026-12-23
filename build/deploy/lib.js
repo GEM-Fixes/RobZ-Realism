@@ -403,6 +403,9 @@ function run({ name, stripped = false, prepare = null }) {
     // 1. checks
     const target = checkPaths(o);
     say(`  source  ${fwd(o.src)}\n  target  ${fwd(target)}${o.out ? '  (--out)' : '  (game mod folder)'}`);
+    // 2026-12-22 alert AS64TWIN: a root file was changed without its as64/ copy, or an AS64+ key is in a root file
+    const tw = cp.spawnSync(process.execPath, [path.join(__dirname, '..', 'as64twin', 'as64twin.js'), '--check', '--full', '--src', o.src], { encoding: 'utf8' });
+    if (tw.status !== 0) throw new Stop(1, 'AS64TWIN: root files and as64 copies do not agree; run node build/as64twin/as64twin.js --sync --write\n' + (tw.stdout || '') + (tw.stderr || ''));
     checkLeftovers(target);
     const locked = checkLock(target, o.write);
     say(`  lock check: ${locked} pak(s) in the target, none in use`);

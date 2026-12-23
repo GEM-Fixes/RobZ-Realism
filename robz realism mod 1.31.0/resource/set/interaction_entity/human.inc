@@ -656,18 +656,19 @@
 					}
 					{if rand 0.15 {call "bleeding"} else {call "bleed_minor"}}
 				}
+				; hmgmen 2026-12-22 (owner: "50 cal needs to do more damage troops surviving up the 3 hits from it"): a torso hit by 12.7 to
+				;   15 mm does 500, as the head row does: it kills men up to 500 HP in the open, 350 HP behind cover (x 0.7). The bleeding
+				;   line is for the few breeds above that (health 400% to 600%). Was: hmgun 90 % rand_damage 110 125 150 175 200, else
+				;   75 90 100 110 125, then the same bleeding line; bullet15 health_damage 250, no bleeding line
 				{if stuff "hmgun"
 					{spawn "blood_hit"}
-					{if rand 0.9
-						("rand_damage" args 110 125 150 175 200)
-						else
-						("rand_damage" args 75 90 100 110 125)
-					}
+					("health_damage" c(500))
 					{if rand 0.3 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "bullet15"
 					{spawn "blood_hit"}
-					("health_damage" c(250))
+					("health_damage" c(500))
+					{if rand 0.3 {call "bleeding"} else {call "bleed_minor"}}
 				}
 			}
 		}
@@ -696,8 +697,10 @@
 				{if stuff "7-92_rifle"  {if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
 				{if stuff "sniper" 		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
 				{if stuff "mgun"   		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
-				{if stuff "hmgun"  		{if rand 0.15 {call "bleeding"}} {if rand 0.7 ("rand_damage2" dmg(125)) {call "bleed_minor"}}}
-				{if stuff "bullet15"  	{if rand 0.20 {call "bleeding"}} {if rand 0.9 ("rand_damage2" dmg(200)) {call "bleed_minor"}}}
+				; hmgmen 2026-12-22 (owner: "50 cal needs to do more damage troops surviving up the 3 hits from it"): every hit counts.
+				;   Was: hmgun bleeding 0.15, damage chance 0.7, dmg(125); bullet15 bleeding 0.20, damage chance 0.9, dmg(200)
+				{if stuff "hmgun"  		{if rand 0.5 {call "bleeding"}} ("rand_damage2" dmg(200)) {call "bleed_minor"}}
+				{if stuff "bullet15"  	{if rand 0.5 {call "bleeding"}} ("rand_damage2" dmg(250)) {call "bleed_minor"}}
 			}
 		}
 		; minorbleed 2026-12-04 (owner 2026-12-04: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate."): the major roll now comes first (chance unchanged),
@@ -725,8 +728,18 @@
 				{if stuff "7-92_rifle"  {if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
 				{if stuff "sniper" 		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
 				{if stuff "mgun"   		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
-				{if stuff "hmgun"  		{if rand 0.15 {call "bleeding"}} {if rand 0.7 ("rand_damage2" dmg(125)) {call "bleed_minor"}}}
-				{if stuff "bullet15"  	{if rand 0.20 {call "bleeding"}} {if rand 0.9 ("rand_damage2" dmg(200)) {call "bleed_minor"}}}
+				; hmgmen 2026-12-22 (owner: "50 cal needs to do more damage troops surviving up the 3 hits from it"): every hit counts.
+				;   Was: hmgun bleeding 0.15, damage chance 0.7, dmg(125); bullet15 bleeding 0.20, damage chance 0.9, dmg(200)
+				{if stuff "hmgun"  		{if rand 0.5 {call "bleeding"}} ("rand_damage2" dmg(200)) {call "bleed_minor"}}
+				{if stuff "bullet15"  	{if rand 0.5 {call "bleeding"}} ("rand_damage2" dmg(250)) {call "bleed_minor"}}
+			}
+		}
+		; hmgmen 2026-12-22 (owner: "50 cal needs to do more damage troops surviving up the 3 hits from it"): lower legs (foot2l,
+		;   foot2r), the only volumes with no block above. Was: none, only the engine pierce of 75 HP x range curve counted there.
+		{if volume "head" else volume "body" else volume "foot1l" else volume "foot1r" else
+			{if not dead
+				{if stuff "hmgun"  		{if rand 0.5 {call "bleeding"}} ("rand_damage2" dmg(125)) {call "bleed_minor"}}
+				{if stuff "bullet15"  	{if rand 0.5 {call "bleeding"}} ("rand_damage2" dmg(150)) {call "bleed_minor"}}
 			}
 		}
 		; bleedrows 2026-12-05 (owner 2026-12-05: "these are generally already lethal but they can get bleeding"): rounds with no class tag
@@ -1664,6 +1677,7 @@
 	{on "_burn"
 		{if not burned
 			{able "burning" 1}
+			{if able "select" {tags add "robz_burn_select"}}	; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-25, remembers that he could be selected, burn_scream gives it back when water saves him
 			{able select 0}
 			("try_get_off" args 1.0)
 			("try_get_off" args 2.0)
@@ -1725,6 +1739,11 @@
 					{view stop "burn_fire"}
 					{set "quench" 0}
 					{able "burning" 0}
+					; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-25, a man saved by water can be selected again, only if he could be before the fire. Was: nothing, he stayed out of reach for good
+					{if tagged "robz_burn_select"
+						{tags remove "robz_burn_select"}
+						{able select 1}
+					}
 				}
 			}
 		}
@@ -1923,6 +1942,15 @@
 		; cur_<model> (human_jam_models.inc), jam_recheck switches hand_right off for a
 		; jammed model and on for any other. Work and its animation stop on a gun change;
 		; drawing a jammed gun shows "jammed" at once.
+		; mountonly 2026-12-22 (owner: "50 cal should be blocked from firing in a single soldiers hands"): a gun tagged mount_only (.50 M2,
+		;   AN/M2, DShK, 13.2 Hotchkiss) can be carried, not fired: jam_recheck below keeps hand_right off while it is in hand.
+		;   Tripods and vehicles fire from their own weapon place and do not run this. Was: none.
+		{if stuff "mount_only"
+			{tags add "mount_only"}
+			{damage_report "body" "<c(9e8af6)>needs a mount to fire"}
+			else
+			{tags remove "mount_only"}
+		}
 		{call "jam_cur"}
 		{if tagged "jam_working" {call "jam_ani_stop"}}
 		{call "jam_recheck"}
@@ -2047,6 +2075,8 @@
 		{tags remove "jam_held"}
 		{call "jam_held_find"}
 		{if tagged "jam_held"
+			{weapon_work "hand_right" 0}
+			else tagged "mount_only"	; mountonly 2026-12-22 (owner: "50 cal should be blocked from firing in a single soldiers hands"): was no such branch
 			{weapon_work "hand_right" 0}
 			else not tagged "hangfire"
 			{weapon_work "hand_right" 1}
@@ -2281,6 +2311,8 @@
 
 	{on fire "hand_right"
 		{call "bleed_quiet_reset"}	; bleedfix-20261128: firing restarts the bleeding quiet time (keep this line at the top)
+		; ALERT robz_mount_only_fired (2026-12-22, notes/robz-script-alerts.md): a man fired a gun that needs a mount; jam_recheck should have switched the hand off
+		{if tagged "mount_only" {con "ROBZ-ALERT robz_mount_only_fired: a soldier fired a mount-only gun from his hands, in human.inc on fire hand_right"}}
 		; bolt-action cycling (from Bolt-Action Animation mod), speed matched to each rifle's recoveryTime
 		; animation length at 30 fps: standing 1.90s, prone 1.37s; speed = length / (recoveryTime - 0.2)
 		{if tagged "bolt_r075"	; recoveryTime 0.75s

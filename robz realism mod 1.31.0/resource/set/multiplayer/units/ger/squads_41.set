@@ -89,7 +89,7 @@
 
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 
-;{price {rule squad} {members 69.65} {cost 70}}
+;{price {rule squad} {members 52.15} {single_buy "at_team_ger"} {mult 1.75} {cost 91}}
 ("squad_2" side(ger) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(91) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(70) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(84) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------MG infantry || vet 2-------------------------------------------------------------

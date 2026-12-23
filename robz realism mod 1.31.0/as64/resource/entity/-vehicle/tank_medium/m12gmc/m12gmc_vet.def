@@ -1,0 +1,262 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/m12gmc/m12gmc_vet.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2897) sy(0.554) ox(-2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.72 x 2.64 m [I] from the model, box 6.98 x 3.65 m, class l3w3, centre -0.10 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.heavy"}
+	; 2026-11-30 owner: "60.4 a": props "opened" added: the open-top state E4 (tank.inc block "opened tank": tag op_top on
+	;   spawn, explosive_broken calls the explosion at once). Was: the same props without "opened"
+	{props "medium" "turret_rotator" "vision_vehicle_high" "muzzle_maximum_nodust" "gun_mode_change_art" "m12gmc" "opened"}
+
+	{extender "enumerator"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: m12gmc.def) ---
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body macro sides 0 below, so the own plates of each volume are read
+	;   (eGameEntityArmor.cpp:135). Figures: Gates of Hell m12_gmc.ext (real mm). Cast parts = nominal x (0.7866 + 0.0016 x mm),
+	;   commented. The open gun platform has no volume of its own. Not run in the game.
+	("vol_sticky_grenade_target" name(sticky))
+	{volume "body1"	;нижняя часть корпуса
+		{component "body"}
+		{tags "body"}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower front sides, [G] Gates of Hell m12_gmc.ext:19 (body1 38.1); was 19.05 own, read 19 (body area)
+			{front	44.1}	;трансмиссия	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): three-piece nose, cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m12_gmc.ext:20, :27, :30 (50.8); was 50.8 own, read 51 (body area)
+			{rear	0.1}	;внутрення стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face 0.1 now read; was read 19 (body area)
+			{top	12.7}	;влд	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sloped upper front and roof (top slot), [G] Gates of Hell m12_gmc.ext:21 (body1 top 12.7); was 25.4 own, read 13 (body area)
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m12_gmc.ext:23 (25); was 19.05 own, read 13 (body area)
+		}
+	}
+	{Volume "body2"	;мехвод
+		{tags "body"}
+		{component "body"}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver cab side, [G] Gates of Hell m12_gmc.ext:33 (body4 38.1); was 19.05 own, read 19 (body area)
+			{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver cab front, [G] Gates of Hell m12_gmc.ext:34 (body4 front 50.8); was 25.4 own, read 51 (body area)
+			{rear	0.1}	;внутрення стенка
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cab roof 12.7 kept, now read (Gates of Hell body4 has no own top value); was read 13 (body area)
+			{bottom	0.1}	;внутрення стенка
+			{right	0.1}	;внутрення стенка
+		}
+	}
+	{Volume "body3"	;нижняя часть корпуса
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower sides and lower rear, [G] Gates of Hell m12_gmc.ext:40 (body5 38.1); was 19.05 own, read 19 (body area)
+			{front	0.1}	;внутренняя стенка
+			;	{rear	19.05}
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor of the gun platform and deck 12.7 now read, [G] Gates of Hell m12_gmc.ext:43; was read 13 (body area)
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m12_gmc.ext:42 (25); was 12.7 own, read 13 (body area)
+		}
+	}
+	{Volume "body4"	;моторное
+		{tags "body"}
+		{component "body"}
+		{thickness 0.1
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall 10 now read, [G] Gates of Hell m12_gmc.ext:81; was read 51 (body area)
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay rear wall to the gun platform, [G] Gates of Hell m12_gmc.ext:82, :89 (engine rear 10); was 12.7 own, read 19 (body area)
+			{top	12.7}
+		;	{bottom	0.1}	;внутренняя стенка
+		}
+	}
+	{Volume "body5"	;правая консоль
+		{tags "body"}
+		{component "body"}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): right sponson sides, [G] Gates of Hell m12_gmc.ext:72 (body8 38.1); was 16 own, read 19 (body area)
+			{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): right sponson front, [G] Gates of Hell m12_gmc.ext:73 (body8 front 50.8); was commented, read 51 (body area)
+			{rear	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson rear, [G] Gates of Hell m12_gmc.ext:50 (25); was commented, read 19 (body area)
+			{top	12.7}
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor, [G] Gates of Hell m12_gmc.ext:52, :75 (25); was 12.7 own, read 13 (body area)
+		}
+	}
+	{Volume "body6"	;правая консоль
+		{tags "body"}
+		{component "body"}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): left sponson sides and front, [G] Gates of Hell m12_gmc.ext:56 (body7 38.1), :94 (engine3 38.1); was 16 own, read 19 (body area)
+			;	{front	16.0}
+			{rear	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson rear, [G] Gates of Hell m12_gmc.ext:58 (25); was commented, read 19 (body area)
+			{top	12.7}
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor, [G] Gates of Hell m12_gmc.ext:60 (25); was 12.7 own, read 13 (body area)
+		}
+	}
+	("vol_body_hole_only" name(hole_bod))
+	{Volume "mantlet1"
+		{tags "mantlet"}
+		{component "mantlet"}
+	}
+	{Volume "mantlet3"
+		{tags "mantlet"}
+		{component "mantlet"}
+	}
+	{Volume "mantlet"
+		{tags "mantlet"}
+		{component "mantlet"}
+	}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (5); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
+	{Volume "bucket"
+		{component "bucket"}
+		{thickness 10}
+	}
+	; --- end Godny hitbox armor ---
+	{component "sticky_body"}
+
+	; 2026-12-11 owner: "1 move": breech box 0.9 x 0.6 x 0.6 m by the calibre norm of BREECH.md (155 mm M1918); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}
+	(define "robz_breech_box" {Box 18 12 12})
+	("armor_spa_heavy" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was armor(51 19 19 13)
+	; 2026-12-11 owner: "No game test" / "1 move": gun_breech moved from the model origin (1.16 m under the gun) to the breech: elevating bone gun_rot, on the bore axis, box over the rear end of the breech mesh, 0.88 to 1.78 m behind the trunnion, measured from the mesh with E:/arsenal-tmp/wave28/FIX/coord/breech.js, recipe BREECH.md [I]. Was: bone additional_components/gun_breech at the model origin
+	{volume "gun_breech" {Bone "gun_rot"} {Position -26.69 -0.04 -0.12}}
+	{armor {setting "gun" {thickness 53}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 53 (gun 53 = 155mm_m12 mean wall 76.3 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
+	("armor_engine"  t(5 5 5 5))
+	("armor_mantlet" t(15))
+
+	("crew_4_human")
+
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_su76"}}
+			{reverse 	{end	"board_su76" -1}}
+		}
+		{anm "charger"
+			{forward	{begin	"board_hummel"} {end "pose_pak40_charger"} {base "open_back_door"}}
+			{reverse 	{end	"emit_body" 1} {base "open_back_door" -1}}
+
+		}
+		{anm "gunner"
+			{forward	{begin	"board_hummel"} {end "pose_pak40_gunlayer"} {base "open_back_door"}}
+			{reverse 	{end	"emit_body" 1} {base "open_back_door" -1}}
+		}
+		{anm "gunner2"
+			{forward	{begin	"board_su76"} {end "seat_driver_car"}}
+			{reverse 	{end	"board_su76" -1}}
+		}
+		{anm "commander"
+			{forward	{begin	"board_hummel"} {end "pose_seat_armor_2"} {base "open_back_door"}}
+			{reverse 	{end	"emit_body" 1} {base "open_back_door" -1}}
+		}
+	}
+
+	(include "/properties/robz/crew.inc")
+
+	{placer
+		{place "driver" {group "crew"} {visor "driver"}}
+	}
+	{boarder
+		{door "emit1"}
+		{door "emit2"}
+		{link "emit1" "driver" {anm "driver"} {forward putoff} {reverse puton}}
+		{link "emit2" "driver" {anm "driver"} {forward putoff} {reverse puton}}
+		{link "emit1" "commander" {anm "commander"} {forward putoff} {reverse puton}}
+		{link "emit2" "commander" {anm "commander"} {forward putoff} {reverse puton}}
+	}
+
+	("crew_human_visor_main" place(gunner) door1(emit1) door2(emit2) visor(main))
+	("crew_human_visor_main" place(charger)	door1(emit1) door2(emit2))
+	("crew_human_visor_main" place(commander)	door1(emit1) door2(emit2))
+
+	{placer
+		{place "commander" {group "crew"} {visor "main"}}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet155 us fg" 6}
+			{item "ammo bullet155 us sm" 3}
+			{item "ammo bullet155 us wp" 3}
+			{item "ammo bullet155 us aphe" 2}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "155mm_m12_vet" filling "bullet155 us fg" 3}
+			{Rotate}
+			{StationaryFiring}
+			("abm_howitzer")
+		}
+		{place "gun1_2"
+			{RestoreIKAfterAim}
+			{type "gun_change_direct"}
+			{weapon "155mm_m12_2_vet"}
+			("abm_veteran")
+			{basic}
+		}
+	}
+
+	{mass 26300}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 26300 kg = 26.3 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 42500}
+	{Chassis
+		("tank_trace" fx("tracks_sm") step(0.3) len(0.6))
+		{Locomotion ("locomotion")
+			{MaxSpeed 26}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26 km/h = 2/3 x real 39 km/h [H1]; was {MaxSpeed 39} (set 2026-12-04 from {MaxSpeed   22})
+			{maxSpeedAtMaxTurn 4.5}
+			{StartTime 12.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 15.2 hp/t (400 hp [H], 26.3 t [H]): pull in top gear = 0.8 x P / (m x 0.83 x V real 39 km/h, middle of the top gear) = 1.01 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  25.5}
+			{TurnStart  1.8}
+			{TurnTime   15.3}
+			{TurnRadius 9}
+			{TurnStop   0.8}
+			{BrakeTime  1.5}
+			{StopTime   2.5}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 16.4 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{Gears 0.098 0.236 0.41 0.657 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Spicer synchromesh 5F 1R M3/M4 medium family (m4_synchro), 5 forward [H]: real 4.1 9.9 17.2 27.6 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.13 0.23 0.33 1}
+			{RearGears 0.194}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), m4_synchro, 1 gear [H]: real 5 km/h (old share x real top 39 km/h) = game 5 km/h, share = real / MaxSpeed 26; was {RearGears 0.129} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m4_synchro, 1 gear [H]: real 5.4 km/h as share of the top forward speed; was {RearGears  0.3}
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 400} {RollingResistance 0.045} {DriveGears 0.105 0.254 0.441 0.708 1.077} {DriveBrakeTime 2.1}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 400 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 400 hp x 2/3 = 266.667, the speed scale); RollingResistance 0.045 x g = the 2026-12-04 physical StopTime 16.4 s as rolling drag ((MaxSpeed 26 / 3.6) / 16.4 / g); Gears = the whole m4_synchro box, 5 gears, real km/h / real top 39 (governed: last gear 42 km/h above the top) (Classic keeps {Gears 0.098 0.236 0.41 0.657 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.1 s = MaxSpeed 26 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 26300} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 26300}
+		}
+		{FuelBag
+			{volume 660 }
+			{rate	35 }
+			{remain 660 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 26} {Fast 26}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 39 km/h); was {speed {Normal 39} {Fast 39}} (set 2026-12-04 from {speed {Normal 22} {Slow 22}})
+		{DisableMoveWhileFiring}
+	}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open gun platform already caught (body3 holed + hole_bod, grenade rests on the platform floor box sticky). Tags.
+	{volume "inventory" {tags "op_in"}}
+	{volume "inventory1" {tags "op_in"}}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   ot_floor = interior floor box on the platform floor (op_in), at the sticky box.
+	; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses": inside floor box
+	;   thickness back from 27 (otfinal) to its value before (new otfinal boxes: 1). A round piercing an op_in volume
+	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
+	;   needed to stop bullets. ot_floor 2 (as before otfinal)
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
+	{Extension "m12_gmc.mdl"}
+
+	{bone "mantlet"
+		{limits -15 15}
+		{speed 0.0006}
+	}
+	{bone "gun_rot"
+		{limits -5 50}
+		{speed 0.0007}
+	}
+	(mod "mp"
+		{brain
+			{properties
+				{fire_mode hold}
+			}
+		}
+	)
+	{tag "sgf_45 sgr_40 sgs_40 sgtf_16"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 40 mm, side 40 mm, turret front 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_39 robz_nxr_3 robz_ckv robz_pm_m12gmc_vet robz_prk_270 robz_cktail robz_cks_8 robz_cki_s_bullet155_us_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 42.72 kg (count 126.42, other 19), explodes over 6.41 kg = count 37.96 (bucket 39), 2.96 counts per kg (bucket 3); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 291.9 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   no plate behind the mantlet (nothing behind on 49 rays, open mount); it is the front armour, so not its own thing: 2026-11-29 rule "it stays turret", body here (no turret bone).
+	;   Was: part mantlet
+	{volume "mantlet" {component "body"}}
+
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   no plate behind the mantlet1 (only other mantlet volumes behind, open mount); it is the front armour, so not its own thing: 2026-11-29 rule "it stays turret", body here (no turret bone).
+	;   Was: part mantlet
+	{volume "mantlet1" {component "body"}}
+
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   no plate behind the mantlet3 (only other mantlet volumes behind, open mount); it is the front armour, so not its own thing: 2026-11-29 rule "it stays turret", body here (no turret bone).
+	;   Was: part mantlet
+	{volume "mantlet3" {component "body"}}
+
+	("robz_repair_spot" part(turret) x(-28.2) y(0.4) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot" part(mantlet) x(-28.2) y(0.4) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+}

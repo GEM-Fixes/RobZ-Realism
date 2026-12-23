@@ -3,7 +3,7 @@
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2389) sy(0.5643) ox(-13.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.84 x 2.05 m [I] from the model, box 7.11 x 3.01 m, class l3w2, centre -0.67 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
 	{targetSelector "cannon_rocket"}
 	{collider "truck"}
-	{props "vehicle" "car" "wheeled" "np_bm31" "truck" "vision_vehicle_high"}
+	{props "vehicle" "car" "-wheeled" "wheeled_6" "np_bm31" "truck" "vision_vehicle_high"}	; 2026-12-22 owner: "yes" (N-876): six wheels, two flat = slow, three = stop; "-wheeled" takes out the word of car.ext. Was: "wheeled" (stop at two)
 	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
 	{tag "robz_rl_on robz_rlt_300 robz_rln_12 robz_rlck"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 300 s (bm31.weapon, heavy_artillery), 12 M-31, cook-off armed (robz_cki_s_m31). Was: none
 	{component "gun" {RepairTime 20}}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher component, so a hit breaks it and the crew repairs it; RepairTime 20 [E] as cannon.ext. Was: none
@@ -34,7 +34,7 @@
 	{volume "shield" {thickness 6}}	; 2026-12-03 armour check ("get all the entities done, dont stop"): cab window blast shield, model volume "shield" read 0 (no line); 6 [G] bm31_12.def:25-26 shield_group shield1 / shield2 6
 	{volume "gun"
 		; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): frames can be hit (easy to break); was {able {bullet 0} {visible 0}}
-		{able {visible 0}}
+		{able {visible 0} {obstacle 0}} ; 2026-12-22 repair access: the launcher no longer widens the footprint that blocks soldiers and routes (still hit by bullets, blast and vehicles); was {able {visible 0}}
 		{thickness 2} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") launch frames 2 [G] bm31_12.def gun thickness(2), was 6
 	}
 
@@ -46,7 +46,7 @@
 
 	{extender "inventory"
 		{box
-			{size 8 10}
+			{size 8 12}	; 2026-12-22 owner: "Increase the inventory sizes uniformally by class then to fix these issues": truck box, 12 rows; was {size 8 10}
 			{item "ammo m31" 24}
 		}
 	}
@@ -70,7 +70,7 @@
 					{StartTime 20.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 19.2 hp/t (86 hp [H1], 4.48 t [H]): pull in top gear = 0.85 x P / (m x 0.72 x V real 65 km/h, middle of the top gear) = 0.93 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was 15 from resource/properties/car.ext:107 (via resource/entity/-vehicle/car/np_bm31/np_bm31.def:61)
 				{StopTime 4}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 30 (speedset rolling resistance rule, 2026-12-04); 1.30.10 had no line here, the value was inherited from properties/car.ext ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/car/np_bm31/np_bm31.def:61)
 			{MaxSlope 25}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 25 deg [E], all-wheel drive class figure (about 47 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			(mod "as64_enhanced" {Power 86} {DriveGears 0.056 0.146 0.252 0.492 0.885 1.108} {DriveBrakeTime 2.45})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 86 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 86 hp x 2/3 = 57.333, the speed scale); Gears = the whole warner_t93 box, 6 gears, real km/h / real top 65 (governed: last gear 72 km/h above the top), 1 added low gear(s) kept (Classic keeps {Gears 0.051 0.132 0.228 0.444 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.45 s = MaxSpeed 43.33 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/car.ext (Classic keeps it); {DriveMass 4480} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 4480}
+			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 86} {DriveGears 0.056 0.146 0.252 0.492 0.885 1.108} {DriveBrakeTime 2.45})
 		}
 		{speed {Normal 43.33} {Fast 43.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 65 km/h); was {speed {Normal 65} {Fast 65}}
 		{FuelBag
@@ -108,4 +108,5 @@
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}
+	("robz_repair_spot" part(bodyback) x(-42.5) y(-0.8) z(10) l(8) w(14) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
 }

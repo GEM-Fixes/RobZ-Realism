@@ -1,0 +1,207 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_light/pz1b/pz1b_ger2.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	(include "/properties/tank_unarmed.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2373) sy(0.4397) ox(1))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.39 x 2.03 m [I] from the model, box 5.54 x 2.99 m, class l3w2, centre 0.05 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.light"}
+	{props "light" "turret_rotator" "vision_vehicle_low" "switch_mgun" "pz1b"}
+	{targetClass "light_tank" "bullet"}
+	{targetSelector "tank_bullet"}
+	{patherId "tank.light"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: pz1b_ger2.def) ---
+	{volume "body1"	;нижн€€ часть корпуса
+		{tags "body"}
+		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull side 13 (base) now read, [G] Gates of Hell panzer1b.ext:17; was 10 (body area); nose front 13 (base) as before, [G] Gates of Hell panzer1b.ext:17
+		{thickness 13
+			;	{front	13}	;нлд-14, гласис-8, влд-18
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear is the inner wall to the engine bay (body4 front carries the firewall), Godny inner-wall value; was 10 (body area)
+			{rear	0.1}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): top is an inner wall, now read (body top side 0); was 6 (body area)
+			{top	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly 5 now read, [G] Gates of Hell panzer1b.ext:20; was 6 (body area)
+			{bottom	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): glacis (72 deg) 8 now read, [G] Gates of Hell panzer1b.ext:18; was 10 (body area)
+			{right	8}	;гласис
+		}
+	}
+	{volume "body2"	;бо
+		{tags "body"}
+		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure sides 13 (base) now read, [G] Gates of Hell panzer1b.ext:24; was 10 (body area)
+		{thickness 13
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure front plate, [G] Gates of Hell panzer1b.ext:24 (body1 base 13); was own 18, read 13 (body area)
+			{front	13}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear is an inner wall, now read; was 10 (body area)
+			{rear	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure roof, [G] Gates of Hell panzer1b.ext:25; was own 7, read 6 (body area)
+			{top	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): underside of the superstructure over the tracks (hidden) 5 now read, [G] Gates of Hell panzer1b.ext:27; was 6 (body area)
+			{bottom	5}
+		}
+	}
+	{volume "body3"	;средн€€ часть, скосы консолей левой и правой
+		{tags "body"}
+		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): small side faces 13 (base) now read, [G] Gates of Hell panzer1b.ext:31; was 10 (body area); top has no faces
+		{thickness 13
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper glacis (72 deg) 8 now read, [G] Gates of Hell panzer1b.ext:32 (body2 front); was 13 (body area)
+			{front	8}	;гласис
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear is an inner wall, now read; was 10 (body area)
+			{rear	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): underside over the tracks (hidden) 5 now read, [G] Gates of Hell panzer1b.ext:34; was 6 (body area)
+			{bottom	5}
+		}
+	}
+	{volume "body4"	;мто
+		{tags "body"}
+		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay sides 13 (base) now read, [G] Gates of Hell panzer1b.ext:38 (engine1); was 10 (body area)
+		{thickness 13
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): front is the firewall to the crew space, [G] Gates of Hell panzer1b.ext:39 (engine1 front 5); was own 10, read 13 (body area)
+			{front	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull rear plates 13, [G] Gates of Hell panzer1b.ext:38 (engine1 base 13); was 10 (body area)
+			{rear	13}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell panzer1b.ext:47 (engine2 top 8); was own 5, read 6 (body area)
+			{top	8}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly 5 now read, [G] Gates of Hell panzer1b.ext:41; was 6 (body area)
+			{bottom	5}
+		}
+	}
+	{volume "body5"	;задн€€ часть бо
+		{tags "body"}
+		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear superstructure sides 13 (base) now read, [G] Gates of Hell panzer1b.ext:24; was 10 (body area)
+		{thickness 13
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): front is an inner wall, now read; was 13 (body area)
+			{front	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure rear wall over the engine deck, [G] Gates of Hell panzer1b.ext:26 (body1 rear 8); was 10 (body area)
+			{rear	8}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure roof, [G] Gates of Hell panzer1b.ext:25; was own 7, read 6 (body area)
+			{top	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): bottom is an inner wall, now read; was 6 (body area)
+			{bottom	0.1}	;внутренн€€ стенка
+		}
+	}
+	{Volume "turret"
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret sides and rear 13 (base) now read, [G] Gates of Hell panzer1b.ext:52; was 15 (turret area)
+		{thickness 13
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret front slot = mantlet and turret front plate one behind the other (no mantlet volume in the model): Gates of Hell mantlet 15 (panzer1b.ext:59, its larger figure; rear face 5 :60), turret front plate 14 (:53) not added; entered 15, not cast; was 15 (turret area)
+			{front	15}
+			;	{rear	13}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret roof 8 now read, [G] Gates of Hell panzer1b.ext:54; was 15 (turret area)
+			{top	8}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret floor at the ring 5 now read, [G] Gates of Hell panzer1b.ext:55; was 15 (turret area)
+			{bottom	5}
+		}
+	}
+	{volume "engine"
+		{thickness 10}
+	}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive (module box, properties/new_components) is in the turret area; with the turret
+	;   sides 0 it needs an own value: kept at what it read before; was 15 (turret area)
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 15
+	{volume "turret_drive"	{thickness 0}}	; was 15; internal part, owner 2026-11-29: "0 for now store otherwise"
+	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "detail1" (a box on the body bone, added to
+	;   pz1b.mdl), the spare track lying across the upper glacis (one band of links on the RobZ mesh; Gates of Hell has
+	;   two rows, shield1 / shield2). Gates of Hell panzer1b.ext:9-10 ("shield_track" args "shield1" 15), shield_track =
+	;   CastSteel 0.5, so 15 x 0.5 = 7.5 (as stug3g detail7); name in the tank.inc pierce list, no armour area; was: no volume
+	{volume "detail1" {thickness 7.5}}
+	; --- end Godny hitbox armor ---
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): the armour macro sides are 0, so the own plates above are read (eGameEntityArmor.cpp:135,
+	;   E:\arsenal-tmp\wave5\armour\MACRO0.md). Figures: Gates of Hell panzer1b (Panzer I B), real nominal mm, no cast parts.
+	("armor_light" turret(0) body(0 0 0 0))	; was turret(15) body(13 10 10 6)
+	; 2026-12-11 owner: "1 move": no main gun (twin MG only), so no breech box to hit: gun_breech is no target and clear (robz_breech_none, BREECH.md step 6) [I]. Was: 0.5 m box at the model origin, read 15 / 25
+	("robz_breech_none")
+	("armor_engine"  t(5 10 10 6))
+	; 2026-12-11 owner: "8 if the face is enclosed by other polygons then engines should just be some realistic number": the engine box is interior (no face shows in any of the six armorview views), so it reads an engine figure, not hull plates: 10 on every face (inner engine faces 10, BALANCE wave 18b) [I]. Was: t(5 10 10 6), front 5 sides 10 top and bottom 6
+	;("armor_engine" t(10))
+	; 2026-12-11 owner: "do as you think for these": interior engine 5 on all faces (light armour figure of ANSWERS.md A8): the A8 figure 10 raised
+	;   the front 5 and rear 6 above the thin hull plates of a Panzer I [I]. Was: t(10) (before A8: t(5 10 10 6))
+	("armor_engine" t(5))
+
+	("crew_2_human_inside_left")
+	("seat_3_human")
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_LowTank_left"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_LowTank_left"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+	}
+
+	{boarder
+		{anm "armor"
+			{forward	{begin	"board_LowArmor"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+	}
+
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 1525 (box + loaded in the weapons; MG AP belt 40 %); [H] Pz I B: 61 magazines of 25 = 1525 rounds of 7.92 mm (de.wikipedia; QMS 2250)
+	{extender "inventory"
+		{box
+			{item "ammo mg_mauser belt" 775}	; 2026-12-05 vehloads2: was 1200; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 800 AP below, was 2000
+			{item "ammo mg_mauser belt ap" 600}	; 2026-12-05 vehloads2: was 800
+		}
+	}
+	{Weaponry
+		{place "mgun"
+			{type "mgun_main"}
+			{weapon "mg13_x2" filled}
+			{Barrels 2}
+			{charger "gunner"}
+			("abm_mgun")
+		}
+	}
+
+	{mass 5900}
+	{Chassis
+		("tank_trace" fx("tracks_sm2") step(0.15) len(0.13))
+		{Locomotion ("locomotion")
+			{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40} (set 2026-12-04 from {maxspeed   30})
+			{maxSpeedAtMaxTurn 7}
+			{StartTime 12.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 17.2 hp/t (100 hp [H], 5.8 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 40 km/h, middle of the top gear) = 1.07 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  20}
+			{TurnTime   12}
+			{TurnStart  0.9}
+			{TurnRadius 6}
+			{TurnStop   0.5}
+			{BrakeTime  1}
+			{StopTime   2}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 15.1 (speedset rolling resistance rule, 2026-12-04) ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF FG 31 5F1R Pz I B (zf_fg31), 5 forward [E]: real 4.8 8.8 15.2 24.8 40 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.18}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), zf_fg31, 1 gear [E]: real 4.8 km/h (old share x real top 40 km/h) = game 4.8 km/h, share = real / MaxSpeed 26.67; was {RearGears 0.12} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of zf_fg31, 1 gear [E]: real 4.8 km/h as share of the top forward speed; was {RearGears  0.3}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 100} {DriveMass 5800} {RollingResistance 0.05} {DriveBrakeTime 2.16}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 100 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 100 hp x 2/3 = 66.667, the speed scale); DriveMass 5800 kg = 5.8 t (loco.report; the entity {mass} 5900 stays for the physics); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 15.1 s as rolling drag ((MaxSpeed 26.67 / 3.6) / 15.1 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.16 s = MaxSpeed 26.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it)
+		}
+		{FuelBag
+			{volume 140 }
+			{rate	9 }
+			{remain 140 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}} (set 2026-12-04 from {speed {Normal 30} {Slow 30}})
+	}
+
+	; 2026-12-11 owner: "6 add them": twin turret MG13 mgun barrel volume (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "mgun" {thickness 6}}
+	; 2026-12-11 owner: "6 add them": twin turret MG13 mgun1 barrel volume (new in the model), MG barrel 6 mm (ANSWERS.md A6; precedent DP / Maxim 6, BALANCE barrel rule) [E]. Was: none
+	{volume "mgun1" {thickness 6}}
+	{Extension "pz1b.mdl"}
+
+	{bone "gun_rot"
+		{limits -10 18}
+	}
+	{bone "turret"
+		{speed 0.005}
+	}
+	{tag "sgf_13 sgr_13 sgs_13 sgtf_16 sgts_13 sgtr_13"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 13 mm, side 13 mm, turret front 16 mm, side 13 mm, rear 13 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_never robz_ckv robz_pm_pz1b_ger2 robz_prk_0 robz_cksa robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(16.4) y(4) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot at bone gun_rot, was none (owner: "Make sure all repair spots are easily reachable")
+}

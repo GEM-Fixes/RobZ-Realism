@@ -68,7 +68,7 @@
 					{delay 1.2
 						{if not tagged "commander_down"
 							{with_linked_entity "gunner2" {ani_wind "%anm" end}}
-							{weapon_work "%mgun" 1}
+							{if tagged "robz_stun" else tagged "robz_wpn_off" else {weapon_work "%mgun" 1}}	; 2026-12-22 owner: "the roof machine gun bug": not during a crew stun, the stun end switches it on. Was: no stun test
 						}
 					}
 				}
@@ -81,7 +81,7 @@
 					{delay 1.2
 						{if not tagged "commander_down"
 							{with_linked_entity "gunner2" {ani_wind "%anm" end}}
-							{weapon_work "%mgun" 1}
+							{if tagged "robz_stun" else tagged "robz_wpn_off" else {weapon_work "%mgun" 1}}	; 2026-12-22 owner: "the roof machine gun bug": not during a crew stun, the stun end switches it on. Was: no stun test
 						}
 					}
 				}
@@ -105,7 +105,7 @@
 										{with_linked_entity "gunner2" {ani_play "into_hatch_common" -1}}
 										{delay 1.2
 											{if not tagged "commander_down"
-												{weapon_work "%mgun" 1}
+												{if tagged "robz_stun" else tagged "robz_wpn_off" else {weapon_work "%mgun" 1}}	; 2026-12-22 owner: "the roof machine gun bug": not during a crew stun, the stun end switches it on. Was: no stun test
 												{with_linked_entity "gunner2" {ani_wind "%anm" end}}
 											}
 										}
@@ -602,6 +602,7 @@
 
 		{call "init_gun"}
 		{call "add_movement_sound"}
+		{tags remove "robz_engine_off"}	; 2026-12-22 owner: "The engine off bug": the engine runs on spawn and after loading a save. Was: none
 		{call "update_moveable"}
 		{call "update_lights"}
 		{set "burn_fire" 0}
@@ -750,14 +751,21 @@
 					{if "engine_on"
 						;{if not stuff_filled "fuel" 0
 						{set "engine_on" 0}
+						; 2026-12-22 owner: "The engine off bug": wheeled vehicles and half-tracks read this tag (car.inc check_work_mover); a tag and not the
+						;   flag, because engine_on is still 0 when update_moveable runs on spawn. Not on guns (no engine part). Was: none
+						{if work "engine" 1 {tags add "robz_engine_off"}}
 						{stop_sound "idle"}
 						{stop_sound "move"}
 						{view pause "exhaust2"}
+						; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-16): the
+						;   start puff ends with the engine as well. Was: no line
+						{view pause "exhaust_start"}
 						{play_sound "engine_end"}
 						{chassis_work 0}
 						;}
 						else
 						{set "engine_on" 1}
+						{tags remove "robz_engine_off"}	; 2026-12-22 owner: "The engine off bug". Was: none
 						{delay 1.5
 							{if work "engine"
 								{if work "hull"
@@ -792,16 +800,22 @@
 			}
 		}
 	}
+	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-16): idle
+	;   sound, exhaust and the word engine_running come only while the engine is still switched on 2 s later; the start puff
+	;   always ends. Was: only update_moveable asked for engine_on, so a second press of the button in these 2 s left a vehicle
+	;   that was off idling and smoking.
 	{on "engine_idle"
 		{delay 2
+			{view pause "exhaust_start"}
 			;{if not stuff_filled "fuel" 0
-			{if work "engine"
-				{if work "transmission"
-					{if work "trackleft" {if work "trackright" {chassis_work 1}}}
-					{view pause "exhaust_start"}
-					{play_sound "idle" 1}
-					{view start "exhaust2"}
-					{set "engine_running" 1}
+			{if "engine_on"
+				{if work "engine"
+					{if work "transmission"
+						{call "update_moveable"}	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": all drive parts and wheels are tested. Was: {if work "trackleft" {if work "trackright" {chassis_work 1}}}
+						{play_sound "idle" 1}
+						{view start "exhaust2"}
+						{set "engine_running" 1}
+					}
 				}
 			}
 		;}
@@ -925,8 +939,13 @@
 	{on break
 		{if component "body"
 			{call "stat_break"}
+			; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-6): a hull
+			;   break that the floor rule mends at once (tag sg_gbt, safety_pool.inc robz_pool_floor_hold) leaves engine sound and
+			;   exhaust on. Was: {if "engine_on" {call "engine stop view"}}, a working tank stood silent until the next engine or move event.
 			{if "engine_on"
-				{call "engine stop view"}
+				{if not tagged "sg_gbt"
+					{call "engine stop view"}
+				}
 			}
 			else component "turret"
 		;			{stat_notify break}
@@ -1021,7 +1040,7 @@
 			{delay 0.6 0.15
 				{weapon_work "%mgun" 0}
 				{delay 0.7 0.1
-					{weapon_work "%mgun" 1}
+					{if tagged "robz_stun" else tagged "robz_wpn_off" else {weapon_work "%mgun" 1}}	; 2026-12-22 owner: "the roof machine gun bug": not during a crew stun, the stun end switches it on. Was: no stun test
 					{tags remove "burst_stop_%mgun"}
 				}
 			}
@@ -1036,7 +1055,7 @@
 			{delay 0.3 0.1
 				{weapon_work "%mgun" 0}
 				{delay 0.7 0.1
-					{if not tagged "commander_down"{weapon_work "%mgun" 1}}
+					{if not tagged "commander_down" {if tagged "robz_stun" else tagged "robz_wpn_off" else {weapon_work "%mgun" 1}}}	; 2026-12-22 owner: "the roof machine gun bug": not during a crew stun, the stun end switches it on. Was: no stun test
 					{tags remove "burst_stop_%mgun"}
 				}
 			}
@@ -1180,6 +1199,12 @@
 			else
 			{chassis_work 0}
 		}
+		{if tagged "robz_stall" {chassis_work 0}}	; 2026-12-22: a stalled engine (robz_crash.inc robz_engine_stall) stays off for its full time. Was: none
+		; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (B-5): a part
+		;   that breaks or is repaired during a stun does not end the driving halt. stopped = halt of a crew stun, stopped1 = halt of a
+		;   near burst; both ends take their tag off before they call update_moveable. Was: none
+		{if tagged "stopped" {chassis_work 0}}
+		{if tagged "stopped1" {chassis_work 0}}
 	}
 
 	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode;
@@ -1303,6 +1328,7 @@
 				{call "mp_destroy"}
 				{set "no_burn_volumes" 1}
 				{set_skeleton "_xx" sync}
+				("robz_tear_ghost_wheels")	; 2026-12-22 owner: "floating when losing all wheels on us jeep". Was: no line
 			}
 			; 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well" (job cookoff build 1):
 			;   the slow cook-off starts (robz_cookoff.inc robz_ck_start): rounds and charges left aboard pop and burn for up
@@ -1482,6 +1508,7 @@
 			{set_skeleton "_xx" sync}
 			{ani_play "death"}
 			{call "cut_parts"}
+			("robz_tear_ghost_wheels")	; 2026-12-22 owner: "floating when losing all wheels on us jeep". Was: no line
 		}
 	}
 	{on "destroy_energy_overload"
@@ -1511,6 +1538,7 @@
 			{set_skeleton "_xx" sync}
 			{ani_play "death"}
 			{call "cut_parts"}
+			("robz_tear_ghost_wheels")	; 2026-12-22 owner: "floating when losing all wheels on us jeep". Was: no line
 		}
 	}
 	{on "explosion_blastwave"
@@ -2007,8 +2035,13 @@
 			{delay 0.5 0.2
 				{weapon_work "gun" 0}
 				{delay 0.7 0.1
-					{weapon_work "gun" 1}
+					; 2026-12-22 owner: "Broken aa guns keep firing": the gun comes back only when it works and no crew stun holds it (robz_stun,
+					;   robz_wpn_off, contused); the end of the stun or the repair switches it on. Was: {weapon_work "gun" 1} with no test
 					{tags remove "burst_stop"}
+					{if tagged "robz_stun" else tagged "robz_wpn_off" else tagged "contused"
+						else work "gun"
+						{weapon_work "gun" 1}
+					}
 				}
 			}
 		}

@@ -142,7 +142,7 @@ actor
 
 {extender "inventory"
 	{box
-		{Size 6 10}
+		{Size 6 12}	; 2026-12-22 owner: "Increase the inventory sizes uniformally by class then to fix these issues": tank box, 12 rows; was {Size 6 10}
 		{Weight 15000}
 		{item "repair_kit" 2}
 		{item "dynamite"}
@@ -200,6 +200,15 @@ actor
 )
 (define "robz_breech_none"
 	{volume "gun_breech" {tags "no_target"} {able clear}}
+)
+
+; 2026-12-22 owner: "Make sure all armored cars have a transmission": robz_transmission_box is the shape of the transmission block of
+;   new_components below. A def that needs another size redefines it BEFORE its class macro call, the same way as robz_breech_box:
+;   (define "robz_transmission_box" {Box L W H}). Never write a second {Box} line for this volume in a def: the engine frees the
+;   first shape while the volume still points at it (eGameEntityVolumeGeneric.cpp:74-80, eGameEntityVolume.cpp eVolume::Read).
+;   Was: {Box 10 10 10} written in the transmission block
+(define "robz_transmission_box"
+	{Box 10 10 10}
 )
 
 ; new_components: {skeleton} {Volume "internal_components"} {Volume "turret_drive"} {Volume "vertical_drive"} {Volume "gun_breech"} {Volume "transmission"}
@@ -305,7 +314,7 @@ actor
 		}
 	}
 	{Volume "transmission"
-		{Box 10 10 10}
+		("robz_transmission_box")	; 2026-12-22: shape from the define above, so a def can size it; was {Box 10 10 10}
 		{Bone "transmission"}
 		{Matrix34
 			1	0	0
@@ -574,7 +583,7 @@ actor
 	{Gears 0.2 0.3 0.5 0.7 1.0} ; передаточные коэф-ты коробки передач
 	{RearGears 0.2 0.5} ; передаточные коэф-ты коробки передач
 	;	{GearSwitchDelay 2.0}   ; время смены направления движения, sec	2026-12-12 owner: "gear switch delay can go": line off, the engine default is 0 (no wait at standstill after a reversal)
-	(mod "as64_enhanced" {DriveClass "tracked"})	; 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): the drive class of every vehicle that takes this macro, for the class defaults of the model (efficiency, rolling, grip, shift time, steering drag); half-tracks, carriers and bikes set their own in their def; with it the vehicle drives by the model in Enhanced; was: no drive model keys
+	; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {DriveClass "tracked"})
 )
 
 ; armor_mantlet: {volume "mantlet" {tags} {component}} {armor {setting}}
@@ -874,7 +883,7 @@ actor
 		}
 	}
 )
-; armor_spa: armor system details you will find at "set/interaction_entity/tank.inc" (makes {armor {setting}}, calls "new_components", per mod "mp")
+; armor_spa: armor system details you will find at "set/interaction_entity/tank.inc" (makes {armor {setting}}, calls "new_components")
 ;   track_mm - {thickness}, mm
 ;   dur - {koef}, [?]
 ;   track_b - {value}, [?]
@@ -885,7 +894,10 @@ actor
 ;   en - {thickness}, mm
 ;   e.g. ("armor_spa" t(8) track_b(16) bod(%armor) en(25) gun(35) dur(5) thr(1.5) pierce_dur(99999))
 (define "armor_spa"
-	(mod "mp"("new_components"))
+	("new_components")	; 2026-12-22 owner: "Make sure all repair spots are easily reachable": the internal boxes are now there in every
+		;   mode, as in armor_light, armor_medium and armor_heavy; the same at the 7 other calls marked 2026-12-22 below.
+		;   Without the boxes turret_drive, vertical_drive, transmission and internal_components could break in co-op and
+		;   missions but had no spot to repair them (59 defs). Was: (mod "mp" ("new_components"))
 	{armor
 		{setting "track"
 			{thickness %track_mm}
@@ -979,7 +991,7 @@ actor
 		}
 	}
 )
-; armor_light_custom: {sensor {visor}}, calls "armor_tank" "components_tank" "new_components", per mod "mp"
+; armor_light_custom: {sensor {visor}}, calls "armor_tank" "components_tank" "new_components"
 ;   body - {thickness}, mm via "armor_tank"
 ;   turret - {thickness}, mm via "armor_tank"
 ;   e.g. ("armor_light_custom" turret(10 10) body(30 15 15 7))
@@ -991,7 +1003,7 @@ actor
 	;   within about 1 m breaks it). Plate kept. Was: track_b(15), durability 1 x 2.5 x 15 = 37.5
 	("armor_tank" track_mm(15) track_b(18.5) track_d(18) bod(%body) tur(%turret) en(12) gun(25) dur(1) thr(1) pierce_dur(99999))	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 25, [G] zis30.ext:12; was 15
 	("components_tank" repair(1.5))
-	(mod "mp" ("new_components"))
+	("new_components")	; 2026-12-22 repair spots: in every mode; was (mod "mp" ...)
 
 	{sensor
 		{visor "view-around"
@@ -1055,7 +1067,7 @@ actor
 	}
 )
 
-; armor_medium_custom: {sensor {visor}}, calls "armor_tank" "components_tank" "new_components", per mod "mp"
+; armor_medium_custom: {sensor {visor}}, calls "armor_tank" "components_tank" "new_components"
 ;   body - {thickness}, mm via "armor_tank"
 ;   turret - {thickness}, mm via "armor_tank"
 ;   e.g. ("armor_medium_custom" turret(11 11 0 0) body(50 15 15 10))
@@ -1067,7 +1079,7 @@ actor
 	;   within about 1 m breaks it). Plate kept. Was: track_b(18), durability 1.5 x 2.5 x 20 = 75
 	("armor_tank" track_mm(20) track_b(18.5) track_d(25) bod(%body) tur(%turret) en(25) gun(20) dur(1.5) thr(1.1) pierce_dur(99999))	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 20, [G] grant.ext:23, m3_lee.ext:10 (25: marder3m); was 35
 	("components_tank" repair(2.5))
-	(mod "mp" ("new_components"))
+	("new_components")	; 2026-12-22 repair spots: in every mode; was (mod "mp" ...)
 
 	{sensor
 		{visor "view-around"
@@ -1154,7 +1166,7 @@ actor
 	}
 )
 
-; armor_spa_light: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components", per mod "mp"
+; armor_spa_light: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components"
 ;   armor - {thickness}, mm
 ;   e.g. ("armor_spa_light" armor(80 30 30 30))
 (define "armor_spa_light"
@@ -1163,7 +1175,7 @@ actor
 		{tags "turret" "body"}
 	}
 	("components_tank" repair(2.5))
-	(mod "mp" ("new_components"))
+	("new_components")	; 2026-12-22 repair spots: in every mode; was (mod "mp" ...)
 	{armor
 		; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 20, [G] stug3g.ext:23, stuh42.ext:13, su85.ext:20, su100.ext:20, archer.ext:35 (15: hetzer.ext:24 (hetzer_body, hetzer_ger2), su76.ext:15, wespe.ext:19); was 6
 		; 2026-12-10 owner: "5 option a, it should still require a direct hit with nothing not massive. Then shrapnel and very large blasts can hurt it"
@@ -1268,7 +1280,7 @@ actor
 		}
 	}
 )
-; armor_spa_heavy: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components", per mod "mp"
+; armor_spa_heavy: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components"
 ;   armor - {thickness}, mm
 ;   e.g. ("armor_spa_heavy" armor(90 75 60 30))
 (define "armor_spa_heavy"
@@ -1278,7 +1290,7 @@ actor
 	}
 
 	("components_tank" repair(3))
-	(mod "mp" ("new_components"))
+	("new_components")	; 2026-12-22 repair spots: in every mode; was (mod "mp" ...)
 	{armor
 		; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 20, [G] jagdpanther.ext:25, jagdpanzer4_l48.ext:28, hummel.ext:24, nashorn.ext:27, m7_hmc.ext:15 (30: isu122s.ext:11, isu152.ext:18, su152.ext:15, ferdinand.ext:9 (elefant); 15: sig33b.ext:8); was 6
 		; 2026-12-10 owner: "5 option a, it should still require a direct hit with nothing not massive. Then shrapnel and very large blasts can hurt it"
@@ -1362,7 +1374,7 @@ actor
 		}
 	}
 )
-; armor_spa_heavy_advanced: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components", per mod "mp"
+; armor_spa_heavy_advanced: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components"
 ;   body_mm - {thickness}, mm
 ;   body2 - {thickness}, mm
 ;   body3 - {thickness}, mm
@@ -1374,7 +1386,7 @@ actor
 	}
 
 	("components_tank" repair(3))
-	(mod "mp" ("new_components"))
+	("new_components")	; 2026-12-22 repair spots: in every mode; was (mod "mp" ...)
 	{armor
 		; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 30, [G] jagdtiger.ext:35; was 6
 		; 2026-12-10 owner: "5 option a, it should still require a direct hit with nothing not massive. Then shrapnel and very large blasts can hurt it"
@@ -1492,7 +1504,7 @@ actor
 		}
 	}
 )
-; armor_spa_heavy_sturmtiger: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components", per mod "mp"
+; armor_spa_heavy_sturmtiger: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components"
 ;   body_mm - {thickness}, mm
 ;   body2 - {thickness}, mm
 ;   body3 - {thickness}, mm
@@ -1505,7 +1517,7 @@ actor
 	}
 
 	("components_tank" repair(3))
-	(mod "mp" ("new_components"))
+	("new_components")	; 2026-12-22 repair spots: in every mode; was (mod "mp" ...)
 	{armor
 		; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 30, [G] sturmtiger.ext:19; was 6
 		; 2026-12-10 owner: "5 option a, it should still require a direct hit with nothing not massive. Then shrapnel and very large blasts can hurt it"
@@ -1673,7 +1685,7 @@ actor
 	}
 )
 
-; armor_jagdpanzer: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components", per mod "mp"
+; armor_jagdpanzer: {volume "turret"} {armor} {sensor}, calls "components_tank" "new_components"
 ;   body_mm - {thickness}, mm
 ;   body2 - {thickness}, mm
 ;   body3 - {thickness}, mm
@@ -1686,7 +1698,7 @@ actor
 		{tags "turret" "body"}
 	}
 	("components_tank" repair(2.3))
-	(mod "mp" ("new_components"))
+	("new_components")	; 2026-12-22 repair spots: in every mode; was (mod "mp" ...)
 	{armor
 		; 2026-12-10 owner: "5 option a, it should still require a direct hit with nothing not massive. Then shrapnel and very large blasts can hurt it"
 		;   track threshold 18.5 (near bursts of shells that are not massive mark nothing past their core), durability 20 kept.

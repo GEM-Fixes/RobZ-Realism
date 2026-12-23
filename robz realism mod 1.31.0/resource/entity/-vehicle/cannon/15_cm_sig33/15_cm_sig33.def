@@ -102,4 +102,5 @@
 	{tag "robz_nxt_39 robz_nxr_4"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 61.68 kg (count 254.4, other 0), explodes over 9.25 kg = count 38.16 (bucket 39), 4.12 counts per kg (bucket 4); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
 	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	("robz_repair_spot" part(turret) x(-6.7) y(0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot of part turret, was none
 }

@@ -662,13 +662,17 @@
 	{Bone "body"}
 	{Position -10.0	0.0	8.6}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackl.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Polyhedron "trackleft.vol"}
 {Volume "trackleft"
-	{Polyhedron "trackleft.vol"}
+	{Polyhedron "sdkfz8__trackl.vol"}
 	{Bone "wheelsl"}
 	{Position 9.68085	6.20239	0.657412}
 }
+; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackr.ply),
+;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Polyhedron "trackright.vol"}
 {Volume "trackright"
-	{Polyhedron "trackright.vol"}
+	{Polyhedron "sdkfz8__trackr.vol"}
 	{Bone "wheelsr"}
 	{Position 9.6848	-6.50188	0.657644}
 }

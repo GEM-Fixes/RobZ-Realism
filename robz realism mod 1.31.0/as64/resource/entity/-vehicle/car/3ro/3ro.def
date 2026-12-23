@@ -1,0 +1,167 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/car/3ro/3ro.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+(include "/properties/robz/volumes.inc")
+{entity
+	(include "/properties/car.ext")
+
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2754) sy(0.5786) ox(-3.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.01 x 2.47 m [I] from the model, box 7.29 x 3.47 m, class l3w3, centre -0.18 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
+
+	{collider "truck"}
+	{props "vehicle" "car" "truck" "wheeled" "with_gun" "vision_vehicle_medium" "muzzle_large"  "open_door2" "medium_weapons"}
+	{able "emit_on_attack"}
+	("armor_medium" args 1.0)
+
+	("crew_2_human")
+	("board_animation"
+		place(driver)
+		board_begin(board_big-midcar)
+		board_end(seat_driver_car)
+		base(doorright)
+	)
+	("board_animation"
+		place(commander)
+		board_begin(board_big-midcar_driver)
+		board_end(seat_passenger)
+		base(doorleft)
+	)
+	{placer
+		{place "gunner" {visor "main"} {useVision 0}}
+		{place "commander" {visor "main"} {useVision 0}}
+	}
+	{boarder
+		{anm "charger"
+			{forward	{begin	"board_body"}{end "cannon_m8_gunlayer" 10}}
+			{reverse 	{end	"emit_body"}}
+		}
+		{anm "gunner"
+			{forward	{begin	"board_body"}{end "pose_61K_gunlayer_left" 10}}	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): the model has no back door and no doorback sequence (only doorleft / doorright cab doors and close), the gun crew climbs onto the bed, the base did nothing, was {base "doorback"}
+			{reverse 	{end	"emit_body"}}	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): the model has no back door and no doorback sequence (only doorleft / doorright cab doors and close), the gun crew climbs onto the bed, the base did nothing, was {base "doorback" -1}
+		}
+	}
+
+	("crew_human" place(gunner)		bone(gunner)	door(emit4) animation(charger))
+	("crew_human" place(charger)		bone(charger)	door(emit3) animation(charger))
+
+	{sensor
+		{visor "main"
+			{vision "tank_main-l"}
+			{bone "visor1"}
+		}
+		{Visor "driver"
+			{vision "moto_around"}
+			{bone "visor2"}
+		}
+	}
+
+	;{extender "enumerator"}
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+
+	{mass 5610}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 5610 kg = 5.61 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass); was: {mass 2750}
+
+	{extender "inventory"
+		{box
+			{size 8 12}	; 2026-12-22 owner: "Increase the inventory sizes uniformally by class then to fix these issues": truck box, 12 rows; was {size 8 10}
+			{item "bullet90_ita ap" 20}
+			{item "bullet90_ita fg" 10}
+
+			{item "sandbag_kit2" 2}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "90mm_m90_53" filling "bullet90_ita ap" 1}
+			;("abm_low")
+			("abm_low_v4")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix B2: car gun on the tank ladder rung low_v4 (owner 44.2); was ("abm_low")
+		}
+	}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 30}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 30 km/h = 2/3 x real 45 km/h [H]; was {MaxSpeed 45} (set 2026-12-04 from {MaxSpeed   30})
+			(mod "mp"
+				{MaxSpeed 30}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 30 km/h = 2/3 x real 45 km/h [H]; was {maxspeed 45} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 45 km/h [H]; was {maxspeed   28}
+			)
+			{maxSpeedAtMaxTurn 13}
+			{TurnRadius 6}
+							{Gears 0.078 0.157 0.323 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 4F1R x 2 ranges 8F2R off-road truck SPA Dovunque 35, Lancia 3Ro, SOMUA (truck_4x2range_generic), 5 forward [E]: real 4.7 9.4 19.4 35.5 60 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/3ro/3ro.def:79)
+						{RearGears 0.192}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), truck_4x2range_generic, 1 gear [E]: real 5.8 km/h (old share x real top 45 km/h) = game 5.8 km/h, share = real / MaxSpeed 30; was {RearGears 0.128} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of truck_4x2range_generic, 1 gear [E]: real 7.7 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/3ro/3ro.def:79)
+					{StartTime 11.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 16.6 hp/t (93 hp [H1], 5.61 t [H1]): pull in top gear = 0.85 x P / (m x 0.8 x V real 45 km/h, middle of the top gear) = 1.06 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was 15 from resource/properties/car.ext:107 (via resource/entity/-vehicle/car/3ro/3ro.def:79)
+				{StopTime 4}	; 2026-12-11 owner: "restore their 1.30.10 stopping time with the new commented next to it". Was: 24.3 (speedset rolling resistance rule, 2026-12-04); 1.30.10 had no line here, the value was inherited from properties/car.ext ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/car/3ro/3ro.def:79)
+			{MaxSlope 26}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 26 deg [E] (48.8 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
+			{Power 93} {DriveGears 0.104 0.209 0.431 0.789 1.333} {DriveBrakeTime 1.7}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 93 hp [E] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 93 hp x 2/3 = 62, the speed scale); Gears = the whole truck_4x2range_generic box, 5 gears, real km/h / real top 45 (governed: last gear 60 km/h above the top), 1 added low gear(s) kept (Classic keeps {Gears 0.078 0.157 0.323 0.592 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.7 s = MaxSpeed 30 km/h / 3.6 / (0.5 x g), fallback rule 0.5 g wheeled (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 from the ("locomotion") macro of properties/car.ext (Classic keeps it); {DriveMass 5610} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 5610}
+		}
+		{speed {Normal 30} {Fast 30}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 45 km/h); was {speed {Normal 45} {Fast 45}}
+		{FuelBag
+			{volume 70 }
+			{rate	19 }
+			{remain 65 }
+			{fuel "fuel"}
+		}
+		("car_trace" fx("tracewheel03") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel03") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	("vol_body_part_lower" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(15) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate_lower" mm(15)
+	("vol_body_part" name(body2))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(15) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(15)
+	{component "cabin"
+		{RepairTime 12}
+	}
+	{volume "cabine"	; 2026-12-03 armour check ("get all the entities done, dont stop"): name corrected, the model calls the cab "cabine"; was "cabin" (dead line)
+		;{thickness 13}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 13 hidden by the area cabin figure 2 of this def, which is what the volume reads (said once there); was 13
+	}
+	{component "engine"
+		{RepairTime 10}
+	}
+	{volume "engine"
+		;{thickness 15}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 15 hidden by the area engine figure 1.5 of this def, which is what the volume reads (said once there); was 15
+	}
+	{Volume "gunrot"	; 2026-12-03 armour check (owner on 3ro: "as suggested"): name corrected to the model volume "gunrot"; was "gun_rot" (dead line, read 0)
+	; earlier: 2026-12-03 armour check (owner on 3ro: "as suggested"): gunrot keeps the figure the def meant, 15 (no source, unsourced and kept)
+		{thickness 7}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gunrot 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
+	}
+	{Volume "gun"
+		{thickness 40}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 40 = 90mm_m90_53 mean wall 56.8 (hv scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	}
+	{volume "shield"	; 2026-12-03 armour check (owner on 3ro: "as suggested"): name corrected to the model volume "shield"; was "sheld" (dead line, the shield read 0)
+		{tags "turret"}
+		{component "turret"}
+		{thickness 8}	; 2026-12-03 armour check (owner on 3ro: "as suggested"): 90/53 gun shield 8 mm [H1] guerra-abierta.blogspot.com (Lancia 3Ro, citing N. Pignato 2010), War Thunder Breda 90/53 7 [W]; was 15 (meant, read 0)
+	}
+	{Volume "turret"
+		{thickness 10}
+	}
+	{Extension "3ro.mdl"}
+
+	{sensor
+		{visor "main"
+			{vision "moto_around"}
+			{bone "visor2						"}
+		}
+	}
+;("eng_2_sight")
+	; 2026-12-03 armour split ("give them opel"): Opel Blitz figures for this soft truck or car as a family, [G family Opel Blitz] Gates of Hell car.ext:198 (body(2.0) engine(1.5), cab part of body), vehicle.ext:546 (wheel 0.5), vehicle.ext:440 (fuel 2)
+	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 4 -> 2 mm; was 4
+	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area cabin 1.5 -> 2 mm; was 1.5
+	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give them opel"): area engine 6 -> 1.5 mm; was 6
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
+	{volume "gun_stand" {thickness 7}}	; 2026-12-03 (owner 108.1: "108.1 estimate"): gun_stand is the pedestal of the 90/53 on the truck bed (bone gun_stand under turret, part body): a pedestal or stand, 7 [E] = owner rule 93.2 old carriage figure; was 0 (no line)
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 90 mm)
+	{tag "robz_nxt_27 robz_nxr_15 robz_ckv robz_pm_3ro robz_prk_120 robz_cktail robz_cks_8 robz_cki_s_bullet90_ita_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 8.96 kg (count 132.8, other 0), explodes over 2 kg = count 29.64 (bucket 27), 14.82 counts per kg (bucket 15); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 122.4 kg, events s8, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume cabine joins part cabin and gets the tag cabin; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag cabin
+	{volume "cabine" {component "cabin"} {tags "cabin"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): gun and turret parts as on towed guns (cannon.ext repair times), so the gun and turret
+	;   volumes feed a part; the gun part ties to place gun through vehicle.inc with_gun (update_gun).
+	;   Was: car.ext parts only (body, bodyback, cabin, engine, fuel, wheels); the volumes gun and turret (and shield, which names part turret) fed no part
+	{component "gun"
+		{RepairTime 20}
+	}
+	{component "turret"
+		{RepairTime 30}
+	}
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, diesel.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_diesel"}
+	{tag "ff_diesel"}	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): the older diesel tag (safety_fire.inc engine fire roll) completed to match fuel_diesel. Was: no ff_diesel (safety_fire took petrol)
+	("robz_repair_spot" part(bodyback) x(-36.6) y(0) z(10) l(36) w(20) h(2))	; 2026-12-22 owner: Make sure all repair spots are easily reachable: repair spot at the rear body, was none
+}
