@@ -88,7 +88,7 @@
 ; [new] card "imperial_guard_defensive_squad_hero(jap)" cost 3 lvl 1 | soldiers elite_ig1h x6, 3002, jap_kanoeshidan_mg x3, jap_kanoeshidan_type100_44 x2, jap_kanoeshidan_at x2, jap_kanoeshidan_type99rifle x2 | tags infantry all 44 45 hero | units/jap/vehicles_all.set:147
 {"imperial_guard_defensive_squad_hero(jap)" "Imperial Guard Defensive Squad"}
 ; -- button hero, group h4 --
-; [new] card "type_97_mortar_hero(jap)" cost 4 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | copy of type_97_150mm (with crew)
+; [new] card "type_97_mortar_hero(jap)" cost 5 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | copy of type_97_150mm (with crew)
 {"type_97_mortar_hero(jap)" "Type 97 Mortar"}
 ; -- button hero, group h10 --
 ; [new] card "pack_artillery_detachment_hero(jap)" cost 4 lvl 1 | soldiers vehicle_supporter x4, tankman2 | vehicles type41_mountaingun x2 | tags all hero 42 43 44 45 | units/jap/vehicles_all.set:151

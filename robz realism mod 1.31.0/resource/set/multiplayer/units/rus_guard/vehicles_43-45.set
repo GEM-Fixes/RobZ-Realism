@@ -49,7 +49,7 @@
 ;   Button support 2    artillery guns
 
 ("unit_vehicle_supporters" side(rus_guard) name(bm_37_guard) breed(vehicle_supporter) crew(2) charge(10) tags(all 43 44 45 mortar) group(c7) button(v22) score(450) weight(2) points(10) level(1) cost(450) fore(-2.0))	;30sec
-("unit_vehicle_supporters" side(rus_guard) name(pm_38_vet) breed(vehicle_supporter) crew(2) charge(60) tags(all 43 44 45 mortar) group(c8) button(v22) score(790) weight(2) points(15) level(1) cost(790) fore(-9.0))	;600sec
+("unit_vehicle_supporters" side(rus_guard) name(pm_38_vet) breed(vehicle_supporter) crew(2) charge(60) tags(all 43 44 45 mortar) group(c8) button(v22) score(988) weight(2) points(19) level(1) cost(988) fore(-9.0))	;600sec ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(790) score(790) points(15)
 
 ("unit_vehicle_supporters_guard_sided" side(rus_guard) name(m30_1938_guard) vehicle1(m30_1938) crew(2) charge(60) tags(artillery 43 44 45) group(c15) button(v22) level(1) cost(500) fore(-9.0))	;600sec
 ("unit_howitzer_tractor" side(rus_guard) name(m30_1938_towed_guard) vehicle1(m3_rus) vehicle2(m30_1938) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(artillery 43 44 45) group(c15) button(v22) level(1) cost(597) fore(-9.0))			;600sec
@@ -60,10 +60,10 @@
 
 ("unit_vehicle_supporters_guard_noinfo_sided" side(rus_guard) name(203b4_guard) vehicle1(203b4) crew(2) charge(60) tags(all artillery heavyart heavy 43 44 45) group(c17) button(v22) level(1) cost(1300) fore(-19.0)) 		;1200sec
 
-("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm_8_24_guard) vehicle1(bm_8_24) crew(2) charge(60) tags(all artillery heavyart rocket 43 44 45) group(c22_bm8) button(v22) level(1) cost(500) fore(-21.0)) ;1200sec ; 2026-12-22 was group(c22) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
-("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm8-48_guard) vehicle1(bm8-48) crew(2) charge(60) tags(artillery heavyart rocket 43 44 45) group(c23) button(v22) level(1) cost(650) fore(-16.0)) 		;900sec
-("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm13_guard) vehicle1(bm13) crew(2) charge(60) tags(all artillery heavyart rocket 43 44 45) group(c24) button(v22) level(1) cost(850) fore(-21.0)) 		;1200sec
-("unit_vehicle_supporters_guard_sided" side(rus_guard) name(np_bm31_guard) vehicle1(np_bm31) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c25) button(v22) level(1) cost(1450) fore(-21.0)) 		;1200sec
+("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm_8_24_guard) vehicle1(bm_8_24) crew(2) charge(60) tags(all artillery heavyart rocket 43 44 45) group(c22_bm8) button(v22) level(1) cost(625) fore(-21.0)) ;1200sec ; 2026-12-22 was group(c22) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together") ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(500)
+("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm8-48_guard) vehicle1(bm8-48) crew(2) charge(60) tags(artillery heavyart rocket 43 44 45) group(c23) button(v22) level(1) cost(813) fore(-16.0)) 		;900sec ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(650)
+("unit_vehicle_supporters_guard_sided" side(rus_guard) name(bm13_guard) vehicle1(bm13) crew(2) charge(60) tags(all artillery heavyart rocket 43 44 45) group(c24) button(v22) level(1) cost(1063) fore(-21.0)) 		;1200sec ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(850)
+("unit_vehicle_supporters_guard_sided" side(rus_guard) name(np_bm31_guard) vehicle1(np_bm31) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c25) button(v22) level(1) cost(1813) fore(-21.0)) 		;1200sec ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(1450)
 
 ;   Button 3
 
@@ -118,7 +118,7 @@
 
 ("unit_two_vehicles_members_sided" side(rus_guard) name(sg_43_mg_platoon_hero) vehicle1(sg43_goryunov) member1(vehicle_supporter:2) member2(tankman:0) charge(60) tags(all hero 44 45) group(h3_sp2) button(hero) level(1) cost(3.0) fore(-0.5)) ; 2026-12-22 was group(h3) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
-;{price {rule hero_squad} {paid "sp"} {cost 5} {add "halftrack+halftrack"} {add_price 116} {members 375.5}}
+;{price {rule hero_squad} {paid "sp"} {cost 5} {add "halftrack+halftrack"} {add_price 232} {members 375.5}}
 ("unit_vehicles1_members6_sided" side(rus_guard) name(mechanized_guards_squads_hero) vehicle1(m3_rus) member1(guard_sl:1) member2(guard_smg:2) member3(guard_smg2:1) member4(guard_sa:1) member5(guard_mg:2) member6(guard_mg_asst:2) charge(270) tags(all hero 44 45) group(h4) button(hero) level(1) cost(5.0) fore(-0.5))
 
 ("unit_vehicles1_members2_sided" side(rus_guard) name(lend_lease_m4a2_76w_shermans_hero) vehicle1(m4a2_76w) member1(tankman:4) member2(tankman2:1) charge(750) tags(all hero 44 45) group(h9) button(hero) level(1) cost(7.0) fore(-0.493))	;1120sec
@@ -129,9 +129,9 @@
 
 ("unit_two_vehicles_members_sided" side(rus_guard) name(dual_kv_85_unit_hero) vehicle1(kv85_guard) member1(tankman:3) member2(tankman2:1) charge(900) tags(all hero 44 45) group(h11) button(hero) level(1) cost(10.0) fore(-0.877))	;1690sec
 
-("unit_two_vehicles_members_sided" side(rus_guard) name(veteran_120mm_pm_38_mortar_platoon_hero) vehicle1(pm_38_vet) member1(vehicle_supporter:2) member2(tankman:0) charge(600) tags(all hero 44 45) group(h6) button(hero) level(1) cost(13.0) fore(-0.5))
+("unit_two_vehicles_members_sided" side(rus_guard) name(veteran_120mm_pm_38_mortar_platoon_hero) vehicle1(pm_38_vet) member1(vehicle_supporter:2) member2(tankman:0) charge(600) tags(all hero 44 45) group(h6) button(hero) level(1) cost(16.0) fore(-0.5)) ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - SP x 1.25, nearest whole, halves up: was cost(13.0)
 
-("unit_vehicle_members_sided" side(rus_guard) name(bm_31_12_heavy_rocket_artillery_hero) vehicle1(np_bm31) member1(vehicle_supporter:2) member2(vehicle_supporter:0) charge(900) tags(all hero artillery rocket 44 45) group(h7) button(hero) level(1) cost(13.0) fore(-0.5))
+("unit_vehicle_members_sided" side(rus_guard) name(bm_31_12_heavy_rocket_artillery_hero) vehicle1(np_bm31) member1(vehicle_supporter:2) member2(vehicle_supporter:0) charge(900) tags(all hero artillery rocket 44 45) group(h7) button(hero) level(1) cost(16.0) fore(-0.5)) ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - SP x 1.25, nearest whole, halves up: was cost(13.0)
 
 ("unit_vehicle_members_sided" side(rus_guard) name(elite_is_2_hero) vehicle1(is2_elite) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(all hero 45 sheavy) group(h12) button(hero) level(1) cost(20.0) fore(-0.44)) ;2160sec	; 1945 only, BR-471B; 1944 card is elite_is_2_hero_44 (rounds audit X10) 2026-11-29
 ; 2026-12-11 owner: "Take out the split cards with the lesser shells for now": 1944 half of the year split, taken out. Was: ("unit_vehicle_members_sided" side(rus_guard) name(elite_is_2_hero_44) vehicle1(is2_elite_44) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(hero 44 sheavy) group(h12) button(hero) level(1) cost(19.0) fore(-0.44)) ;2160sec	; 1944 card: BR-471 in place of BR-471B, cost 20.0 -> 19.0 (rounds audit X10, owner) 2026-11-29

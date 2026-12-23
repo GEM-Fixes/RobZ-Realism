@@ -191,3 +191,17 @@ American light mortars are fixed price"
 - A new light mortar item: put it in light_mortar (medium, or smoke_only with a {when_carried} HE line), rerun the
   calculator, write the costs, pricecheck --sync and --check.
 Card table: robz-price-model-current.md section 11.00; BALANCE.md 0zzzzzzz9.
+
+## Mortars of 107 to 150 mm and rocket launchers over 10 rockets x 1.25 (2026-12-23, job mortarmlrs)
+
+Owner 2026-12-23: "In robz. Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10
+rockets by 25 percent in mp, sp, and CP. Increase the cost of their ammo by 50 percent rounded up. Leave nothing to
+interpretation. Double the mp price formula addition for halfatracks that have 50 cals like the US mechanized infantry"
+
+- Class: a mortar with a bore of 107 to 150 mm, or a launcher whose full load ({filling "..." N}) is more than 10 rockets.
+- MP, SP and CP x 1.25, nearest whole, halves up, as the self-propelled artillery above. Kill score = the new MP price.
+- A towed launcher: the launcher x 1.25, its tractor as before.
+- Their resupply rows: {value} x 1.5, rounded up.
+- A new unit of the class is priced at its level with these cards; the 1.25 is not applied a second time.
+- Half-track addition of the formula: 116 for a half-track with a .50 cal (was 58), 50 for the Sd.Kfz. 250 and 251.
+Tables: BALANCE.md 0zzzzzzzzzC.

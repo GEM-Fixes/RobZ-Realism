@@ -211,7 +211,8 @@ refill captured German weapons and lend-lease US and British ammunition. Capture
 times the normal price and refills only up to the largest starting load of that round on your side. Supply limits were
 raised where a unit could never get back to its starting load, and supply lines that gave nothing because of misspelt
 names now work. Snipers and anti-tank riflemen get their special rounds back from supply, so keep a supply truck close
-to a long fight.
+to a long fight. Rounds for the 107 to 150 mm mortars and for rocket launchers with more than 10 rockets cost half as
+much again.
 
 ## Bleeding and bandages
 
@@ -247,7 +248,8 @@ Every soldier carries one small shovel that weighs 1 kg instead of 16 kg, with i
 much lighter on their feet. Infantry buy sequences are now five buys of the same squad with an even discount, the 1940
 to 1943 officer cards cost nothing, and Panzerfaust add-on prices are a quarter of what they were. The Mosin sniper
 rifle works its bolt twice as fast and the Springfield sniper rifle is now built on the real weapon, so snipers hit
-harder than before.
+harder than before. Mortars of 107 to 150 mm and rocket launchers with more than 10 rockets cost a quarter more, and
+squads that ride in a half-track with a .50 cal pay twice as much for it.
 
 ## Names, buy cards and hero cards
 

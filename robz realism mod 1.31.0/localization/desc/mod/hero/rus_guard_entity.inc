@@ -23,10 +23,10 @@
 ; [new] card "dual_kv_85_unit_hero(rus_guard)" cost 10 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles kv85_guard x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:117 | in {content} of card "dual_kv_85_unit_hero(rus_guard)"; also under rus_guard/v4; cards kv85_guard, hero_guard_kv85(rus_guard)
 {"kv85_guard" "KV-85 [Veteran]"}
 ; -- button hero, group h6 --
-; [new] card "veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)" cost 13 lvl 1 | soldiers vehicle_supporter x4, tankman | vehicles pm_38_vet x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:119 | in {content} of card "veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)"; also under rus_guard/v22; cards pm_38_vet, hero_guard_pm38(rus_guard)
+; [new] card "veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)" cost 16 lvl 1 | soldiers vehicle_supporter x4, tankman | vehicles pm_38_vet x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:119 | in {content} of card "veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)"; also under rus_guard/v22; cards pm_38_vet, hero_guard_pm38(rus_guard)
 {"pm_38_vet" "PM-38 [Veteran]"}
 ; -- button hero, group h7 --
-; [new] card "bm_31_12_heavy_rocket_artillery_hero(rus_guard)" cost 13 lvl 1 | soldiers vehicle_supporter x2 | vehicles np_bm31 | tags all hero artillery rocket 44 45 | units/rus_guard/vehicles_43-45.set:121 | in {content} of card "bm_31_12_heavy_rocket_artillery_hero(rus_guard)"; also under rus/v22, rus_guard/v22; cards np_bm31, np_bm31_guard(rus_guard), hero_guard_bm31(rus_guard); copy of np_bm31 (with crew)
+; [new] card "bm_31_12_heavy_rocket_artillery_hero(rus_guard)" cost 16 lvl 1 | soldiers vehicle_supporter x2 | vehicles np_bm31 | tags all hero artillery rocket 44 45 | units/rus_guard/vehicles_43-45.set:121 | in {content} of card "bm_31_12_heavy_rocket_artillery_hero(rus_guard)"; also under rus/v22, rus_guard/v22; cards np_bm31, np_bm31_guard(rus_guard), hero_guard_bm31(rus_guard); copy of np_bm31 (with crew)
 {"np_bm31" "BM-31-12"}
 ; -- button hero, group h12 --
 ; [new] card "elite_is_2_hero(rus_guard)" cost 20 lvl 1 | soldiers elite_tankman x4, elite_tankman2 | vehicles is2_elite | tags all hero 44 45 sheavy | units/rus_guard/vehicles_43-45.set:123 | in {content} of card "elite_is_2_hero(rus_guard)"; copy of is2_elite (with crew)

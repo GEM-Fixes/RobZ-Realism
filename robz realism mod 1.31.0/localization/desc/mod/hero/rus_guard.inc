@@ -28,10 +28,10 @@
 ; [new] card "dual_kv_85_unit_hero(rus_guard)" cost 10 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles kv85_guard x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:117
 {"dual_kv_85_unit_hero(rus_guard)" "2x KV-85 Unit"}
 ; -- button hero, group h6 --
-; [new] card "veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)" cost 13 lvl 1 | soldiers vehicle_supporter x4, tankman | vehicles pm_38_vet x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:119
+; [new] card "veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)" cost 16 lvl 1 | soldiers vehicle_supporter x4, tankman | vehicles pm_38_vet x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:119
 {"veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)" "Veteran 120mm PM-38 Mortar Platoon"}
 ; -- button hero, group h7 --
-; [new] card "bm_31_12_heavy_rocket_artillery_hero(rus_guard)" cost 13 lvl 1 | soldiers vehicle_supporter x2 | vehicles np_bm31 | tags all hero artillery rocket 44 45 | units/rus_guard/vehicles_43-45.set:121 | copy of np_bm31 (with crew)
+; [new] card "bm_31_12_heavy_rocket_artillery_hero(rus_guard)" cost 16 lvl 1 | soldiers vehicle_supporter x2 | vehicles np_bm31 | tags all hero artillery rocket 44 45 | units/rus_guard/vehicles_43-45.set:121 | copy of np_bm31 (with crew)
 {"bm_31_12_heavy_rocket_artillery_hero(rus_guard)" "BM-31-12 Heavy Rocket Artillery"}
 ; -- button hero, group h12 --
 ; [new] card "elite_is_2_hero(rus_guard)" cost 20 lvl 1 | soldiers elite_tankman x4, elite_tankman2 | vehicles is2_elite | tags all hero 44 45 sheavy | units/rus_guard/vehicles_43-45.set:123 | copy of is2_elite (with crew)

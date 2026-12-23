@@ -49,7 +49,7 @@
 ; carddesc v1 0b08c55f 2026-12-10
 {"imperial_guard_defensive_squad_hero(jap)" "Men 15 | Skill 5\n Rifles: Type 4 Semi-Automatic Rifle x6, Type 99 Arisaka x2\n SMGs: Type 100-44 SMG x2, Type 100 SMG x2\n MGs: Type 99 LMG x3\n AT: Type 4 70mm AT Rocket Launcher x2 (10 rockets), Type 3 AT grenade x25\n Grenades: Type 97 grenade x50 | Smoke: 2\n Mines: AP mine x50\n Tools: Shovel and bags x16, Small shovel x9"}
 ; -- button hero, group h4 --
-; [new] card "type_97_mortar_hero(jap)" cost 4 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | copy of type_97_150mm (with crew)
+; [new] card "type_97_mortar_hero(jap)" cost 5 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | copy of type_97_150mm (with crew)
 ; carddesc v1 e3b20bd8 2026-12-10
 {"type_97_mortar_hero(jap)" "Brings: 150mm Type 97 Mortar\n Heavy mortar | Crew 2\n Gun: 150mm Type 97 mortar | range 275 m\n Rounds: HE 6\n Notes: needs a tow"}
 ; -- button hero, group h10 --

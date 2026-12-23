@@ -19,7 +19,7 @@
 ; [new] card "t_34_85_hero(rus)" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles t34_3 | tags all hero 44 45 | units/rus/vehicles_44-45.set:132 | copy of t34_3 (with crew)
 {"t_34_85_hero(rus)" "T-34-85"}
 ; -- button hero, group h10 --
-; [new] card "stalins_organ_hero(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm13 | tags all hero artillery rocket 44 45 43 42 41 | units/rus/vehicles_44-45.set:134 | copy of bm13 (with crew)
+; [new] card "stalins_organ_hero(rus)" cost 9 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm13 | tags all hero artillery rocket 44 45 43 42 41 | units/rus/vehicles_44-45.set:134 | copy of bm13 (with crew)
 {"stalins_organ_hero(rus)" "Stalin's Organ"}
 ; -- button hero, group h4 --
 ; [new] card "bs_3_w_t34m_hero(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x4 | vehicles t34m, bs3 | tags all hero 44 45 | units/rus/vehicles_44-45.set:136

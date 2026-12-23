@@ -7,7 +7,7 @@
 ; [changed] card "t_34_85_hero(rus)" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles t34_3 | tags all hero 44 45 | units/rus/vehicles_44-45.set:132 | in {content} of card "t_34_85_hero(rus)"; also under rus/v4; cards t34_3_seq(rus), t34_3_seqx2(rus), hero_t34(rus); copy of t34_3 (with crew)
 {"t34_3" "T-34-85 1944"}
 ; -- button hero, group h10 --
-; [changed] card "stalins_organ_hero(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm13 | tags all hero artillery rocket 44 45 43 42 41 | units/rus/vehicles_44-45.set:134 | in {content} of card "stalins_organ_hero(rus)"; also under rus/v22, rus_guard/v22; cards bm13, bm13_guard(rus_guard), hero_orgel(rus); copy of bm13 (with crew)
+; [changed] card "stalins_organ_hero(rus)" cost 9 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm13 | tags all hero artillery rocket 44 45 43 42 41 | units/rus/vehicles_44-45.set:134 | in {content} of card "stalins_organ_hero(rus)"; also under rus/v22, rus_guard/v22; cards bm13, bm13_guard(rus_guard), hero_orgel(rus); copy of bm13 (with crew)
 {"bm13" "BM-13-16 Katyusha"}
 ; -- button hero, group h4 --
 ; [changed] card "bs_3_w_t34m_hero(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x4 | vehicles t34m, bs3 | tags all hero 44 45 | units/rus/vehicles_44-45.set:136 | in {content} of card "bs_3_w_t34m_hero(rus)"; also under rus/v2, rus/v22, rus_guard/v2, rus_guard/v22; cards np_52k_43_towed, bs3_towed, d1_towed, np_ml20_towed +6

@@ -1134,7 +1134,9 @@
 	{fixed_cp "radio" {match "radio"} {single 5} {not_single 0}}
 
 	{squad
-		{addon "halftrack" {price 58} {crew "(^|_)vehicle_supporter$"} {match "halftrack" "^m3" "^m5" "m3a1" "m5a1" "m16"}}	; sheet "M5/3 Halftrack Cost" [I] vehicle name patterns
+		; 2026-12-23 owner: "Double the mp price formula addition for halfatracks that have 50 cals like the US mechanized infantry": 58 -> 116. This row is the American half-tracks (M2, M3, M5, M16), and each has a .50 cal M2HB.
+		;   The Sd.Kfz. 250 and 251 rows below (MG34 / MG42) stay at 50. A half-track with no .50 cal needs a row of its own, not this one.
+		{addon "halftrack" {price 116} {crew "(^|_)vehicle_supporter$"} {match "halftrack" "^m3" "^m5" "m3a1" "m5a1" "m16"}}	; sheet "M5/3 Halftrack Cost" [I] vehicle name patterns
 		{addon "251" {price 50} {crew "(^|_)vehicle_supporter$"} {match "251" "sdkfz_?251" "sd_kfz_251"}}	; sheet "Sdfkz 251" [I] vehicle name patterns
 		{addon "truck" {price 16} {crew "(^|_)vehicle_supporter$"} {match "truck" "opel" "blitz" "gaz" "zis" "studebaker" "bedford" "gmc" "isuzu" "dodge"}}	; sheet "Truck" [I] vehicle name patterns
 		; 2026-12-05 job pricemodel, owner 2026-12-05 "Do the price model changes. Also give me a table of the current updated model." Plan step 6: drop surcharge = 20 % of the member sum [E] (was a flat price 50);

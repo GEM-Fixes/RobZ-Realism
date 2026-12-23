@@ -42,7 +42,7 @@
 {"np_pak40"  		("extra" t() sc(400) cw(2) cp(10))}	;9
 {"pz4h"  		("extra" t() sc(550) cw(0) cp(20))}	;9	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the vehicle card (most common over era lists 43=550 44-45=500 45=550): was sc(500)
 
-{"zgkw303f"  		("extra" t() sc(750) cw(0) cp(19))}	;9	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - CP of the SS card zgkw303f_ss (ger_ss/vehicles_44.set, no base card), x 1.25 rounded to nearest whole: was cp(15)
+{"zgkw303f"  		("extra" t() sc(938) cw(0) cp(24))}	;9	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - CP of the SS card zgkw303f_ss (ger_ss/vehicles_44.set, no base card), x 1.25 rounded to nearest whole: was cp(15) ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - CP x 1.25, kill score = the new price: was sc(750) cp(19)
 
 
 {"ha-go"  		("extra" t() sc(160) cw(0) cp(5))}	;9
@@ -101,7 +101,7 @@
 {"stug3g_ace"		("extra" t() sc(825) cw(0) cp(15))}	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the base vehicle stug3g (hero only vehicle): was sc(950)	; 2026-12-05 owner: "The ace tanks should be 150 percent of base mp" / "Base score*", "Veterans that do not have an mp buy equivalent to service score should be 125% of base", "Also this is only for u[nits] with the ace or vet weapon presets" - ace weapon preset 75mm_stuk40_ace, kill score = 1.5 x MP price of the base vehicle stug3g (550): was sc(950) before the scorecap job, sc(825) before this change
 
 {"ho-ni_3"        	("extra" t() sc(320) cw(0) cp(10))}	;2	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the vehicle card: was sc(340)
-{"type_97_150mm"        ("extra" t() sc(590) cw(0) cp(15))}	;3
+{"type_97_150mm"        ("extra" t() sc(738) cw(0) cp(19))}	;3 ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - CP x 1.25, kill score = the new price: was sc(590) cp(15)
 {"chi-ha120"        	("extra" t() sc(500) cw(0) cp(15))}	;3
 {"type4_75mm_elite"     ("extra" t() sc(900) cw(0) cp(10))}	;5	; 2026-12-05 owner: "Yes same rule" (hero vehicles with an elite weapon preset: 1.5 x the base vehicle MP price) - weapon preset 75mm_type5_elite, kill score = 1.5 x MP price of the base vehicle type4_75mm (600): was sc(1000)
 {"type4_200mm"        	("extra" t() sc(600) cw(0) cp(15))}	;5
@@ -126,7 +126,7 @@
 
 
 {"universal_carrier_ptrs"       ("extra" t() sc(250) cw(0) cp(2.5))}	;13
-{"pm_38_vet"    		("extra" t() sc(790) cw(0) cp(10))}	;13	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the vehicle card: was sc(1580)
+{"pm_38_vet"    		("extra" t() sc(988) cw(0) cp(13))}	;13	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the vehicle card: was sc(1580) ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - CP x 1.25, kill score = the new price: was sc(790) cp(10)
 {"t34_3_elite"    		("extra" t() sc(938) cw(0) cp(15))}	;8	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the base vehicle t34_3 (hero only vehicle): was sc(1350)	; 2026-12-05 owner: "The ace tanks should be 150 percent of base mp" / "Base score*", "Veterans that do not have an mp buy equivalent to service score should be 125% of base", "Also this is only for u[nits] with the ace or vet weapon presets" - ace weapon preset 85mm_zis53_elite, kill score = 1.5 x MP price of the base vehicle t34_3 (625): was sc(1350) before the scorecap job, sc(938) before this change
 {"is2_elite"    		("extra" t() sc(2700) cw(0) cp(50))}	;20	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the base vehicle is2 (hero only vehicle): was sc(2850)	; 2026-12-05 owner: "The ace tanks should be 150 percent of base mp" / "Base score*", "Veterans that do not have an mp buy equivalent to service score should be 125% of base", "Also this is only for u[nits] with the ace or vet weapon presets" - ace weapon preset 122mm_d25_elite, kill score = 1.5 x MP price of the base vehicle is2 (1800): was sc(2850) before the scorecap job, sc(2700) before this change
 {"is2_elite_44"    	("extra" t() sc(2700) cw(0) cp(50))}	;19, 1944 copy of is2_elite (rounds audit X10) 2026-11-29	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the base vehicle is2_elite (hero only vehicle): was sc(2850)	; 2026-12-05 owner: "The ace tanks should be 150 percent of base mp" / "Base score*", "Veterans that do not have an mp buy equivalent to service score should be 125% of base", "Also this is only for u[nits] with the ace or vet weapon presets" - ace weapon preset 122mm_d25_elite, kill score = 1.5 x MP price of the base vehicle is2 (via is2_elite) (1800): was sc(2850) before the scorecap job, sc(2700) before this change
@@ -176,7 +176,7 @@
 {"bl6"  			("extra" t() sc(650) cw(0) cp(15))}	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the vehicle card (most common over era lists 41=650 42=650 43=545 44-45=545 45=650): was sc(547)
 {"bl45"  			("extra" t() sc(650) cw(0) cp(20))}	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the vehicle card (most common over era lists 41=650 42=650 43=550 44-45=550 45=650): was sc(550)
 {"bl72"  			("extra" t() sc(1100) cw(0) cp(25))}
-{"land_mattress"  		("extra" t() sc(650) cw(0) cp(20))}
+{"land_mattress"  		("extra" t() sc(813) cw(0) cp(25))} ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - CP x 1.25, kill score = the new price: was sc(650) cp(20)
 
 {"np_52k_43"  			("extra" t() sc(400) cw(2) cp(15))}
 {"bs3"  			("extra" t() sc(725) cw(2) cp(15))}

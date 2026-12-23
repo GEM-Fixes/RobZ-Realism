@@ -22,7 +22,7 @@
 ; carddesc v1 5f91e435 2026-12-10
 {"t_34_76_platoon_hero(rus)" "Brings: 3 x T-34-76 1943\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic), hull DT-29\n Notes: side skirts"}
 ; -- button hero, group h10 --
-; [new] card "stalins_organ_hero(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm13 | tags all hero artillery rocket 44 45 43 42 41 | units/rus/vehicles_44-45.set:134 | copy of bm13 (with crew)
+; [new] card "stalins_organ_hero(rus)" cost 9 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm13 | tags all hero artillery rocket 44 45 43 42 41 | units/rus/vehicles_44-45.set:134 | copy of bm13 (with crew)
 ; carddesc v1 756dcce0 2026-12-10
 {"stalins_organ_hero(rus)" "Brings: BM-13-16 Katyusha\n Rocket artillery, unarmoured | Crew 2\n Gun: 132mm BM-13 rockets | range 330 m\n Rounds: HE 32\n Does: tows guns"}
 ; -- button hero, group h4 --

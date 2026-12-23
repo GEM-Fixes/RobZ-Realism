@@ -1,4 +1,4 @@
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzC. Mortars of 107 to 150 mm and rocket launchers over 10 rockets +25 %, their ammo +50 %; .50 cal half-tracks (2026-12-23)
 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like (2026-12-22)
 0zzzzzzzzzA. Infantry on foot without a cooldown; half-track squads at their half-track's times (2026-12-22)
 0zzzzzzzzZ. 33 more units in the 1944-45 lists; five put on the current standards (2026-12-22)
@@ -238,6 +239,85 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzC. Mortars of 107 to 150 mm and rocket launchers over 10 rockets +25 %, their ammo +50 %; .50 cal half-tracks
+
+Owner 2026-12-23: "In robz. Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10
+rockets by 25 percent in mp, sp, and CP. Increase the cost of their ammo by 50 percent rounded up. Leave nothing to
+interpretation. Double the mp price formula addition for halfatracks that have 50 cals like the US mechanized infantry"
+Job mortarmlrs, N-846. git only (no undo folder). Not run in the game [T]. Files: set/multiplayer/units (card lines,
+vehicles_x.set, price_model.inc), properties/resupply_generic.inc. The old value is in the comment behind each line.
+
+How the words were read:
+
+- MP = cost(N) of a card, SP = cost(N) of a hero card, CP = points() / cp() of the unit (robz-price-charts-current.md).
+- x 1.25, nearest whole, halves up, on MP, SP and CP: the rule of the self-propelled artillery (robz-price-rule.md).
+  CP is raised on the unit, not on its crew. The rocket launchers' CP rise of 2026-12-05 stays; this one is on top.
+- Kill score = the new MP price (standing owner rule, 0zzzzzq).
+- Mortars: every mortar with a bore of 107 to 150 mm. Rocket launchers: the rockets of one full load ({filling "..." N}).
+- Ammo: {value V} of every resupply row of these rounds, x 1.5 rounded up, smoke and phosphorus included.
+
+| unit | armies and lists | MP | CP | SP card |
+|---|---|---|---|---|
+| 4.2 inch Mk II (107 mm) | eng 42, 43, 44-45, 45 | 620 -> 775 | 10 -> 13 | - |
+| M2 4.2 inch (107 mm) | usa 43, 44-45, 45 | 600 -> 750 | 15 -> 19 | - |
+| PM-38 (120 mm) | rus 41, 42, 43, 44-45, 45 | 690 -> 863 | 10 -> 13 | - |
+| PM-38 Veteran (120 mm) | rus_guard 43, 44-45, 45 | 790 -> 988 | 10 -> 13 | two of them: 13 -> 16 |
+| sGrW 42 (120 mm) | ger 42, 43, 44-45, 45; ger_ss the same | 670 -> 838 | 13 -> 16 | - |
+| sGrW 42 (120 mm) | axis_minor 44-45 | 650 -> 813 | 13 -> 16 | in Static Defence, 10 kept |
+| sGrW 42 Veteran (120 mm) | ger2 44-45, 45 | 770 -> 963 | 10 -> 13 | - |
+| Type 97 150 mm mortar | jap 42 to 45 | 590 -> 738 | 15 -> 19 | 4 -> 5 |
+| BM-8-24, 24 rockets | rus 41 to 45, rus_guard 43 to 45 | 500 -> 625 | 13 -> 16 | - |
+| BM-8-48, 48 rockets | rus 41 to 45, rus_guard 43 to 45 | 650 -> 813 | 13 -> 16 | - |
+| BM-13, 16 rockets | rus 41 to 45, rus_guard 43 to 45 | 850 -> 1063 (1942: 900 -> 1125) | 25 -> 31 | 7 -> 9 |
+| BM-31-12, 12 rockets | rus and rus_guard 44-45, 45 | 1450 -> 1813 | 25 -> 31 | 13 -> 16 |
+| Calliope, 60 rockets | usa 43, 44-45, 45 | 900 -> 1125 | 25 -> 31 | - |
+| Land Mattress, 32 rockets | eng 44-45; 45 | 650 -> 813; 750 -> 938 | 20 -> 25 | - |
+| Land Mattress with tractor | eng 44-45 | 735 -> 898 (launcher 813 + tractor 85) | 23 -> 28 | - |
+| 8 cm R-Vielfachwerfer (zgkw303f), 48 rockets | ger_ss 44-45 | 750 -> 938 | 19 -> 24 | - |
+
+German sGrW 42 in the lists 42, 43 and 45: the axis_minor card has the same name and is read later, so the game loads
+its 813 (was 650) for Germany too; the German line says 838 (was 670). Left as it was.
+
+Not in the range: 90 mm Type 97 and its truck, 81 and 82 mm mortars, the 3 inch carrier, the M4 mortar carrier, 50 and
+60 mm mortars; Type 4 200 mm, Ha-To 300 mm, AVRE 290 mm, Sturmtiger 380 mm, Karl. sIG 33, Grille, Brummbaer and StuIG
+33B are 150 mm howitzers, not mortars. 10 rockets or fewer: Panzerwerfer 42 (10), Nebelwerfer 41 (6), Nebelwerfer 42 (6),
+sWG 41 (6), Stuka zu Fuss (6), Staghound with rockets (4), Tulip Shermans (2), Buzoganyveto (2), Type 4 200 mm (1),
+Ha-To (1).
+
+Resupply value of one hand-out (45 rows; no weapon outside the list is sold with one of these rounds):
+
+| round | rounds per hand-out | value |
+|---|---|---|
+| 107 mm HE (eng, us) | 1 | 5 -> 8 |
+| 107 mm smoke (eng, us) | 1 | 3 -> 5 |
+| 107 mm WP (eng, us) | 1 | 8 -> 12 |
+| 120 mm HE (ger, rus fg and hefg) | 1 | 6 -> 9 |
+| 120 mm smoke (ger) | 1 | 3 -> 5 |
+| 120 mm WP, incendiary (rus) | 1 | 10 -> 15 |
+| 150 mm HE (jap) | 1 | 7 -> 11 |
+| BM-8 rocket | 4 | 10 -> 15 |
+| BM-13 rocket | 2 | 20 -> 30 |
+| BM-31 rocket | 1 | 20 -> 30 |
+| Calliope rocket | 4 | 10 -> 15 |
+| Land Mattress rocket | 4 | 15 -> 23 |
+| 8 cm Wurfgranate HE / smoke | 4 | 10 -> 15 / 5 -> 8 |
+| generic list truck_ammo_art: 150 mm; Calliope, Land Mattress, BM-8, BM-13 | 2; 5, 5, 5, 3 | 2 -> 3; 5 -> 8 |
+
+Half-tracks: the price formula adds a fixed MP for the vehicle of a squad (price_model.inc {addon}). The row "halftrack"
+is the American half-tracks (M2, M3, M5, M16), and each has a .50 cal: 58 -> 116. The Sd.Kfz. 250 and 251 (MG34, MG42)
+stay at 50.
+
+| card | members + addition | MP |
+|---|---|---|
+| usa mech_armor_rifles (M3) | 144.93 + 116 | 203 -> 261 |
+| eng mech_rifles (M5) | 191.43 + 116 | 249 -> 307 |
+| rus shock_assault_mech (M3) | 143.68 + 116 | 202 -> 260 |
+| rus_guard mechanized_guards_squads_hero (2 x M5) | 375.5 + 232 | 5 SP, not from the formula: kept |
+
+Open (N-846): Mechanized Rangers (usa storm_mech, 414) ride in an M3 too, but their price is set by hand, not by the
+formula: kept at 414. Static Defence (axis_minor, 10 SP) has one 120 mm mortar among five guns: kept at 10 SP; its CP
+goes 39 -> 42 with the mortar.
 
 ## 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like
 

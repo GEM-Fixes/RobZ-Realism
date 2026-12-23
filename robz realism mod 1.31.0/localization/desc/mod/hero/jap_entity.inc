@@ -21,5 +21,5 @@
 ; [new] card "2x_elite_type_4_75mm_aa_gun_crews_hero(jap)" cost 10 lvl 1 | soldiers jap_elite_vehicle_supporter x8 | vehicles ss-ki x2, type4_75mm_elite x2 | tags all hero 44 45 | units/jap/vehicles_all.set:162 | in {content} of card "2x_elite_type_4_75mm_aa_gun_crews_hero(jap)"
 {"type4_75mm_elite" "75mm Type 4 [Elite]"}
 ; -- case standardized: moved here from the vanilla part (a lngsplit re-split puts these in buy-list order) --
-; [changed] card "type_97_mortar_hero(jap)" cost 4 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | in {content} of card "type_97_mortar_hero(jap)"; also under jap/v22; cards type_97_150mm, heronew3(jap); copy of type_97_150mm (with crew)
+; [changed] card "type_97_mortar_hero(jap)" cost 5 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | in {content} of card "type_97_mortar_hero(jap)"; also under jap/v22; cards type_97_150mm, heronew3(jap); copy of type_97_150mm (with crew)
 {"type_97_150mm" "150mm Type 97 Mortar"}

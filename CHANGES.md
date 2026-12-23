@@ -1,4 +1,4 @@
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,19 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Heavy mortars, big rocket launchers and .50 cal half-tracks cost more (2026-12-23, not run in the game)
+
+Owner 2026-12-23: "In robz. Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10
+rockets by 25 percent in mp, sp, and CP. Increase the cost of their ammo by 50 percent rounded up. Leave nothing to
+interpretation. Double the mp price formula addition for halfatracks that have 50 cals like the US mechanized infantry"
+BALANCE.md 0zzzzzzzzzC (every card), N-846, job mortarmlrs.
+- Mortars of 107, 120 and 150 mm and rocket launchers with 12 to 60 rockets: MP, SP, CP and kill score x 1.25, nearest
+  whole number. The Panzerwerfer 42 has 10 rockets and is not in it.
+- Their ammo costs 50 % more at trucks and boxes, rounded up, smoke and phosphorus too.
+- Price formula: the addition for an American half-track (.50 cal) is 116 MP, was 58. Mechanized Armored Rifles
+  203 -> 261, Mechanized Rifle Section 249 -> 307, Mechanized Shock SMG 202 -> 260.
+- Kept: Mechanized Rangers (414, set by hand) and Static Defence (10 SP, one 120 mm mortar among five guns).
 
 ## Sparks and dust for bullets out of penetration (2026-12-22, not run in the game)
 

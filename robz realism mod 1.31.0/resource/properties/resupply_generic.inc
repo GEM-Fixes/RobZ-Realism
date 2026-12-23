@@ -38,8 +38,8 @@
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
-			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
+			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 3
 			;
 			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 1000}
@@ -99,8 +99,8 @@
 			{item "nebel42" "ammo" 1 {max 30}{value 15}}
 			{item "nebel" "fg" "ammo" 1 {max 30}{value 25}}
 			;{item "nebel" "incendiary" "ammo" 1 {max 30}{value 25}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_ger_special only; this row was here: count 1, max 30, value 25
-			{item "8cm_wurfgranate" "ammo" 4 {max 48}{value 10}}
-			{item "8cm_wurfgranate" "sm" "ammo" 4 {max 48}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 10 (engine reads value as an integer, rounded up)
+			{item "8cm_wurfgranate" "ammo" 4 {max 48}{value 15}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 10
+			{item "8cm_wurfgranate" "sm" "ammo" 4 {max 48}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 10 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 5
 
 			{item "sturmtiger" "ammo" 1 {max 30}{value 50}}
 			{item "bullet600" "60cm_light" "ammo" 1 {max 30}{value 75}}
@@ -147,8 +147,8 @@
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 30}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 30}{value 3}}
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
-			{item "mortar120" "ger" "fg" "ammo" 1 {max 10}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
+			{item "mortar120" "ger" "fg" "ammo" 1 {max 10}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 3
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
@@ -290,8 +290,8 @@
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 30}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 30}{value 3}}
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
-			{item "mortar120" "ger" "fg" "ammo" 1 {max 10}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
+			{item "mortar120" "ger" "fg" "ammo" 1 {max 10}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 3
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
@@ -618,7 +618,7 @@
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 8}{value 2}}
 			{item "mortar90" "fg" "ammo" 2 {max 100}{value 3}}
-			{item "mortar150" "fg" "ammo" 1 {max 100}{value 7}}
+			{item "mortar150" "fg" "ammo" 1 {max 100}{value 11}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 7
 			;
 			{item "bullet20" "jap" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet20" "jap" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
@@ -722,7 +722,7 @@
 		{resupply
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
 			{item "mortar90" "fg" "ammo" 2 {max 30}{value 3}}
-			{item "mortar150" "fg" "ammo" 1 {max 10}{value 7}}
+			{item "mortar150" "fg" "ammo" 1 {max 10}{value 11}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 7
 			;
 			{item "bullet20" "jap" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
 			{item "bullet20" "jap" "zenite" "fg" "ammo" 10 {max 200}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
@@ -1013,8 +1013,8 @@
 			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 100}{value 4}}	; 2026-12-05 owner: "Increase us 81mm heavy ammo resupply cost by 25 percent." - value x 1.25 = 2.5, nearest whole 3 (value must be a whole number): was value 2
 			{item "mortar81" "us" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			;{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 3
-			{item "mortar107" "us" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
-			{item "mortar107" "us" "fg" "ammo" 1 {max 100}{value 5}}
+			{item "mortar107" "us" "sm" "ammo" 1 {max 100}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 3
+			{item "mortar107" "us" "fg" "ammo" 1 {max 100}{value 8}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 5
 			;{item "mortar107" "us" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 8); value 8 halved to 4 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 4
 			;
 			{item "bullet37" "us_aa" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}	; 2026-11-30 owner: "Set 53 default" - was "bullet37" "us" "zenite"
@@ -1062,7 +1062,7 @@
 			;{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 4, value 16); value 16 halved to 8 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 8
 			{item "bullet203" "us" "ammo" 1 {max 3}{value 40}}
 			;
-			{item "calliope" "ammo" 4 {max 120}{value 10}}
+			{item "calliope" "ammo" 4 {max 120}{value 15}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 10
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -1091,7 +1091,7 @@
 			{item "m18recoilless" "wp" "ammo" 1 {max 3}}
 			{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
 			{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 6}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
-			{item "mortar107" "us" "wp" "ammo" 1 {max 10}{value 8}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
+			{item "mortar107" "us" "wp" "ammo" 1 {max 10}{value 12}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 8
 			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, was in truck_ammo_us_art, truck_ammo_us_inf, halftrack_ammo_us_inf, box_ammo_small_us, box_ammo_us_inf; no like row here: own numbers of the old rows
 
 			{item "bullet57" "eng" "apcr" "ammo" 1 {max 10}{value 4}}
@@ -1143,8 +1143,8 @@
 			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 30}{value 4}}	; 2026-12-05 owner: "Increase us 81mm heavy ammo resupply cost by 25 percent." - value x 1.25 = 2.5, nearest whole 3 (value must be a whole number): was value 2
 			{item "mortar81" "us" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			;{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 3
-			{item "mortar107" "us" "sm" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
-			{item "mortar107" "us" "fg" "ammo" 1 {max 10}{value 5}}
+			{item "mortar107" "us" "sm" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 3
+			{item "mortar107" "us" "fg" "ammo" 1 {max 10}{value 8}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 5
 			;{item "mortar107" "us" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 8); value 8 halved to 4 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 4
 			{item "mortar_60_flare" "ammo" 1 {max 5}{value 10}}
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
@@ -1197,7 +1197,7 @@
 			;{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 4, value 16); value 16 halved to 8 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 8
 			{item "bullet203" "us" "ammo" 1 {max 3}{value 40}}
 			;
-			{item "calliope" "ammo" 4 {max 120}{value 10}}
+			{item "calliope" "ammo" 4 {max 120}{value 15}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 10
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -1535,8 +1535,8 @@
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "eng" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			;{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 3
-			{item "mortar107" "eng" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
-			{item "mortar107" "eng" "fg" "ammo" 1 {max 100}{value 5}}
+			{item "mortar107" "eng" "sm" "ammo" 1 {max 100}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 3
+			{item "mortar107" "eng" "fg" "ammo" 1 {max 100}{value 8}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 5
 			;{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 8); value 8 halved to 4 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 4
 
 			;
@@ -1601,7 +1601,7 @@
 			;{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 4, value 16); value 16 halved to 8 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 8
 			{item "bullet183" "ammo" 1 {max 3}{value 35}}
 			;
-			{item "lm_ammo" "ammo" 4 {max 64}{value 15}}
+			{item "lm_ammo" "ammo" 4 {max 64}{value 23}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 15
 			{item "bullet290" "ammo" 1 {max 20}{value 15}}
 			{item "tulip" "ammo" 1 {max 6}{value 10}}
 
@@ -1630,7 +1630,7 @@
 		{resupply
 			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
 			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 6}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
-			{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 8}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
+			{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 12}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 8
 
 			{item "bullet57" "us-eng" "eng" "apcr" "ammo" 1 {max 10}{value 4}}
 			{item "bullet57" "us-eng" "eng" "apds" "ammo" 1 {max 10}{value 4}}
@@ -1670,8 +1670,8 @@
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 30}{value 3}}
 			{item "mortar81" "eng" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			;{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 3
-			{item "mortar107" "eng" "sm" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
-			{item "mortar107" "eng" "fg" "ammo" 1 {max 10}{value 5}}
+			{item "mortar107" "eng" "sm" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 3
+			{item "mortar107" "eng" "fg" "ammo" 1 {max 10}{value 8}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 5
 			;{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 8); value 8 halved to 4 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 4
 			;
 			{item "bullet20" "eng" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
@@ -1735,7 +1735,7 @@
 			;{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 4, value 16); value 16 halved to 8 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 8
 			{item "bullet183" "ammo" 1 {max 3}{value 35}}
 			;
-			{item "lm_ammo" "ammo" 4 {max 64}{value 15}}
+			{item "lm_ammo" "ammo" 4 {max 64}{value 23}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 15
 			{item "bullet290" "ammo" 1 {max 20}{value 15}}
 			{item "tulip" "ammo" 1 {max 6}{value 10}}
 
@@ -2054,8 +2054,8 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 100}{value 3}}
 			;{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
-			{item "mortar120" "rus" "fg" "ammo" 1 {max 100}{value 6}}
-			{item "mortar120" "rus" "hefg" "ammo" 1 {max 100}{value 6}}
+			{item "mortar120" "rus" "fg" "ammo" 1 {max 100}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
+			{item "mortar120" "rus" "hefg" "ammo" 1 {max 100}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
 			;{item "mortar120" "rus" "wp" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 10); value 10 halved to 5 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 5
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
@@ -2111,9 +2111,9 @@
 			{item "bullet280" "f674k" "ammo" 1 {max 3}{value 50}}
 			{item "bullet280" "f674" "ammo" 1 {max 3}{value 50}}
 			;
-			{item "bm8" "ammo" 4 {max 48}{value 10}}
-			{item "katusha" "ammo" 2 {max 32}{value 20}}
-			{item "m31" "ammo" 1 {max 24}{value 20}}
+			{item "bm8" "ammo" 4 {max 48}{value 15}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 10
+			{item "katusha" "ammo" 2 {max 32}{value 30}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 20
+			{item "m31" "ammo" 1 {max 24}{value 30}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 20
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -2150,8 +2150,8 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
-			{item "mortar120" "rus" "wp" "ammo" 1 {max 10}{value 10}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
-			{item "mortar120" "rus" "inc" "ammo" 1 {max 10}{value 10}}
+			{item "mortar120" "rus" "wp" "ammo" 1 {max 10}{value 15}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 10
+			{item "mortar120" "rus" "inc" "ammo" 1 {max 10}{value 15}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 10
 
 			{item "bullet45" "rus" "apcr" "ammo" 1 {max 10}{value 3}}
 
@@ -2189,8 +2189,8 @@
 		{resupply
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
 			;{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
-			{item "mortar120" "rus" "fg" "ammo" 1 {max 10}{value 6}}
-			{item "mortar120" "rus" "hefg" "ammo" 1 {max 10}{value 6}}
+			{item "mortar120" "rus" "fg" "ammo" 1 {max 10}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
+			{item "mortar120" "rus" "hefg" "ammo" 1 {max 10}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
 			;{item "mortar120" "rus" "wp" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 10); value 10 halved to 5 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 5
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
@@ -2246,9 +2246,9 @@
 			{item "bullet280" "f674k" "ammo" 1 {max 3}{value 50}}
 			{item "bullet280" "f674" "ammo" 1 {max 3}{value 50}}
 			;
-			{item "bm8" "ammo" 4 {max 48}{value 10}}
-			{item "katusha" "ammo" 2 {max 32}{value 20}}
-			{item "m31" "ammo" 1 {max 24}{value 20}}
+			{item "bm8" "ammo" 4 {max 48}{value 15}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 10
+			{item "katusha" "ammo" 2 {max 32}{value 30}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 20
+			{item "m31" "ammo" 1 {max 24}{value 30}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 20
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -2486,8 +2486,8 @@
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
-			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
+			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 3
 			{item "bullet75" "gers" "apc" "ammo" 2 {max 20}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "ap"
 			{item "bullet75" "gers" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "fg"
 ;			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
@@ -2610,8 +2610,8 @@
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
-			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
+			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 3
 			{item "bullet75" "gers" "apc" "ammo" 2 {max 20}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "ap"
 			{item "bullet75" "gers" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "fg"
 ;			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
@@ -3013,7 +3013,7 @@
 			{item "shotgun" "ammo" 5 {max 30}}
 			{item "mortar" "fg" "ammo" 5 {max 30}{value 2}}
 			{item "hmgun" "ammo" 50 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
-			{item "mortar150" "fg" "ammo" 2 {max 15}{value 2}}
+			{item "mortar150" "fg" "ammo" 2 {max 15}{value 3}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 2
 			;
 			{item "bullet20" "zenite" "ammo" 10 {max 100}{value 2}}
 			{item "bullet25" "zenite" "ammo" 10 {max 100}{value 2}}
@@ -3069,10 +3069,10 @@
 			{item "bullet203" "ammo" 1 {max 5}{value 5}}
 			{item "bullet290" "ammo" 1 {max 5}{value 5}}
 			;
-			{item "calliope" "ammo" 5 {max 60}{value 5}}
-			{item "lm_ammo" "ammo" 5 {max 32}{value 5}}
-			{item "bm8" "ammo" 5 {max 24}{value 5}}
-			{item "katusha" "ammo" 3 {max 16}{value 5}}
+			{item "calliope" "ammo" 5 {max 60}{value 8}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 5
+			{item "lm_ammo" "ammo" 5 {max 32}{value 8}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 5
+			{item "bm8" "ammo" 5 {max 24}{value 8}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 5
+			{item "katusha" "ammo" 3 {max 16}{value 8}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 5
 			{item "panzerwerfer42" "ammo" 2 {max 10}{value 5}}
 			{item "nebel41" "ammo" 2 {max 12}{value 5}}
 			{item "nebel42" "ammo" 2 {max 12}{value 5}}

@@ -211,12 +211,17 @@ sniper_flame_at_rifle 1.5). Comment line: ;{price {rule sequence} {members 44.25
 
 | add-on    | price                      | driver                     | matches                                   |
 |-----------|----------------------------|----------------------------|-------------------------------------------|
-| halftrack | 58                         | vehicle_supporter left out | halftrack, m3, m5, m3a1, m5a1, m16        |
+| halftrack | 116 (was 58)               | vehicle_supporter left out | halftrack, m3, m5, m3a1, m5a1, m16        |
 | 251       | 50                         | vehicle_supporter left out | 251, sdkfz_251                            |
 | 250       | 50                         | vehicle_supporter left out | sdkfz_250                                 |
 | truck     | 16                         | vehicle_supporter left out | truck, opel, blitz, gaz, zis, studebaker, |
 |           |                            |                            | bedford, gmc, isuzu, dodge                |
 | para drop | 20 % of the member sum [E] | -                          | airborne, para, spawner                   |
+
+Owner 2026-12-23: "Double the mp price formula addition for halfatracks that have 50 cals like the US mechanized
+infantry". The halftrack row is the American half-tracks, and each has a .50 cal: 58 -> 116. The Sd.Kfz. 250 and 251
+(MG34 / MG42) stay at 50. Cards: usa mech_armor_rifles 203 -> 261, eng mech_rifles 249 -> 307, rus shock_assault_mech
+202 -> 260. BALANCE.md 0zzzzzzzzzC.
 
 Plan step 6: the add-on price includes its driver, so a vehicle_supporter member of a transport card is not also
 summed (4 cards, all 251: ger sturmgrens_44_mech, ger pzgren_mech, ger_ss pzgren_mech, ger_ss lssah_mech).
@@ -349,7 +354,8 @@ A regular single (riflemans2: one grenadier_rifle 9.21): 9.21 x 1.15 = 10.6 -> c
 
 ### 10.3 Transport and drop
 
-eng/squads_42-45.set mech_rifles: members 189.93 + halftrack 58 = 247.93 -> cost(248) (was 213).
+eng/squads_42-45.set mech_rifles: members 191.43 + halftrack 116 = 307.43 -> cost(307) (since 2026-12-23; with the
+old addition of 58 and members of 189.93 it was 248).
 ger/squads_42.set elites_42_drop: members 408.2 + drop 20 % (81.64) = 489.84 -> cost(490) (was 527).
 
 ### 10.4 Sequence: jap/squads_42-43.set riflemans_42
