@@ -22,7 +22,8 @@ BALANCE.md 0zzzzzzzzzC (every card), N-846, job mortarmlrs.
 - Their ammo costs 50 % more at trucks and boxes, rounded up, smoke and phosphorus too.
 - Price formula: the addition for an American half-track (.50 cal) is 116 MP, was 58. Mechanized Armored Rifles
   203 -> 261, Mechanized Rifle Section 249 -> 307, Mechanized Shock SMG 202 -> 260.
-- Kept: Mechanized Rangers (414, set by hand) and Static Defence (10 SP, one 120 mm mortar among five guns).
+- Owner, later the same day: "Raise both". Mechanized Rangers 414 -> 472 (price set by hand, 58 more as the others) and
+  Static Defence 10 -> 11 SP (one 120 mm mortar among five guns, only its share).
 
 ## Sparks and dust for bullets out of penetration (2026-12-22, not run in the game)
 

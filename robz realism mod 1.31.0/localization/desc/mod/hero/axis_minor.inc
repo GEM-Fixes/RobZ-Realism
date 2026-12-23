@@ -15,7 +15,7 @@
 {"hungarian_recon_hero(axis_minor)" "Hungarian Recon"}
 ; [new] card "hungarian_mobile_unit_hero(axis_minor)" cost 12 lvl 1 | soldiers axm_hun_tankman x8, axm_hun_tankcommander x2, axm_hun_assualt_rifle x8, axm_hun_assualt_pzf x6, axm_hun_assualt_squadleader x2, axm_hun_assualt_mgun x4 | vehicles turan3 x2, botond x2 | tags all hero 44 45 | units/axis_minor/vehicles.set:132
 {"hungarian_mobile_unit_hero(axis_minor)" "Hungarian Mobile Unit"}
-; [new] card "static_defence_hero(axis_minor)" cost 10 lvl 1 | soldiers axm_rom_vehicle_supporter x10 | vehicles resita x2, bredasafat77_stan x2, sgrw_42 | tags all hero 44 45 | units/axis_minor/vehicles.set:145
+; [new] card "static_defence_hero(axis_minor)" cost 11 lvl 1 | soldiers axm_rom_vehicle_supporter x10 | vehicles resita x2, bredasafat77_stan x2, sgrw_42 | tags all hero 44 45 | units/axis_minor/vehicles.set:145
 {"static_defence_hero(axis_minor)" "Static Defence"}
 ; [new] card "veteran_m9053_hero(axis_minor)" cost 8 lvl 1 | soldiers axm_ita_vettankman x3, axm_ita_vettankcommander | vehicles m9053_vet | tags all hero 44 45 | units/axis_minor/vehicles.set:147 | copy of m9053_vet (with crew)
 {"veteran_m9053_hero(axis_minor)" "Veteran M9053"}

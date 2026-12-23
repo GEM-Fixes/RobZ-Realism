@@ -10826,8 +10826,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-846 TEST 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more
                   than 10 rockets by 25 percent in mp, sp, and CP" (job mortarmlrs, BALANCE.md 0zzzzzzzzzC). Check [T]:
                   1944-45: the BM-13 shows 1063 MP and 31 CP, the Type 97 150 mm hero card 5 SP, Mechanized Armored
-                  Rifles 261; an ammo truck next to a PM-38 gives 9 for a shell, was 6. Open for the owner: Mechanized
-                  Rangers (hand price 414, 472 with 58 more) and Static Defence (10 SP; 11 with the mortar's share).
+                  Rifles 261; an ammo truck next to a PM-38 gives 9 for a shell, was 6. Mechanized Rangers
+                  472 and Static Defence 11 SP (owner: "Raise both").
             N-845 TEST 2026-12-22 owner: "Build both" (sparks for bullets out of penetration). Check [T], on the new AS64: a
                   rifle in direct control at 200 m at a tank, a house, sandbags and hay: sparks and dust show, and nobody
                   is wounded; at 100 m the hits look as before. On AS64 each unit has one event more ("bullet_spent", as64

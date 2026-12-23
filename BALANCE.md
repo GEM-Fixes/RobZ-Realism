@@ -264,7 +264,7 @@ How the words were read:
 | PM-38 (120 mm) | rus 41, 42, 43, 44-45, 45 | 690 -> 863 | 10 -> 13 | - |
 | PM-38 Veteran (120 mm) | rus_guard 43, 44-45, 45 | 790 -> 988 | 10 -> 13 | two of them: 13 -> 16 |
 | sGrW 42 (120 mm) | ger 42, 43, 44-45, 45; ger_ss the same | 670 -> 838 | 13 -> 16 | - |
-| sGrW 42 (120 mm) | axis_minor 44-45 | 650 -> 813 | 13 -> 16 | in Static Defence, 10 kept |
+| sGrW 42 (120 mm) | axis_minor 44-45 | 650 -> 813 | 13 -> 16 | in Static Defence, 10 -> 11 |
 | sGrW 42 Veteran (120 mm) | ger2 44-45, 45 | 770 -> 963 | 10 -> 13 | - |
 | Type 97 150 mm mortar | jap 42 to 45 | 590 -> 738 | 15 -> 19 | 4 -> 5 |
 | BM-8-24, 24 rockets | rus 41 to 45, rus_guard 43 to 45 | 500 -> 625 | 13 -> 16 | - |
@@ -315,8 +315,9 @@ stay at 50.
 | rus shock_assault_mech (M5) | 143.68 + 116 | 202 -> 260 |
 | rus_guard mechanized_guards_squads_hero (2 x M5) | 375.5 + 232 | 5 SP, not from the formula: kept |
 
-Open (N-846): Mechanized Rangers (usa storm_mech, 414) ride in an M3 too, but their price is set by hand, not by the
-formula: kept at 414. Static Defence (axis_minor, 10 SP) has one 120 mm mortar among five guns: kept at 10 SP; its CP
+Two cards the rule did not settle, owner 2026-12-23: "Raise both". Mechanized Rangers (usa storm_mech) ride in an M3 too,
+but their price is set by hand, not by the formula: 414 -> 472, the 58 MP that the addition rose. Static Defence
+(axis_minor) has one 120 mm mortar among five guns: 10 -> 11 SP, only the mortar's share (650 of 1510 MP) x 1.25; its CP
 goes 39 -> 42 with the mortar.
 
 ## 0zzzzzzzzzB. Timer groups: SP cards alone, flame tanks together, the rest only with their like
