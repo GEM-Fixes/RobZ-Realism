@@ -2311,7 +2311,16 @@
 ;	}
 }
 {"tractor"
-	; as64-keys 1: 2026-12-22 left out for AS64+; was (mod not "as64_enhanced" {on accelerate on {if tagged "heavy_tow" else {spawn "tow_checker" "link2"}}})
+	; as64-keys 1 begin: 2026-12-22 left out for AS64+; was (mod not "as64_enhanced" {on accelerate on {if tagged "heavy_tow" else {spawn "tow_checker" "link2"}}})
+	(mod not "as64_enhanced"
+	{on accelerate on
+		{if tagged "heavy_tow"
+			else
+			{spawn "tow_checker" "link2"}
+		}
+	}
+	)
+	; as64-keys 1 end
 ;{on contact
 ;	{if effector "tow_gun_signal"
 ;		{damage_report "tow" "tow"}

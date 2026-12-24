@@ -171,7 +171,7 @@
 			{Gears 0.098 0.236 0.41 0.657 1}	; Spicer synchromesh 5F 1R (M3/M4 medium family)
 			{RearGears 0.194}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), m4_synchro, 1 gear [H]: real 5 km/h (old share x real top 39 km/h) = game 5 km/h, share = real / MaxSpeed 26; was {RearGears 0.129}
 			{MaxSlope 31}
-			{Power 400} {RollingResistance 0.05} {DriveGears 0.105 0.254 0.441 0.708 1.077} {DriveBrakeTime 2.1}	; as64-keys 1: 2026-12-23 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-23 drive model (owner: "Fix the other vehicles then too."): this vehicle had no engine power on the figures sheet and drove by the old pull formula. Power = 400 hp [H] (R-975, the M4A1 hull); RollingResistance and DriveGears as m4a1.def (same hull, top speed 26 km/h, 5-gear box); DriveBrakeTime = MaxSpeed 26 km/h / 3.6 / (0.35 x g), the rule of brief 4; was: no drive model keys
+			(mod "as64_enhanced" {Power 400} {RollingResistance 0.05} {DriveGears 0.105 0.254 0.441 0.708 1.077} {DriveBrakeTime 2.1})	; as64-keys 1: 2026-12-23 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-23 drive model (owner: "Fix the other vehicles then too."): this vehicle had no engine power on the figures sheet and drove by the old pull formula. Power = 400 hp [H] (R-975, the M4A1 hull); RollingResistance and DriveGears as m4a1.def (same hull, top speed 26 km/h, 5-gear box); DriveBrakeTime = MaxSpeed 26 km/h / 3.6 / (0.35 x g), the rule of brief 4; was: no drive model keys
 		}
 		{FuelBag
 			{volume 660 }

@@ -6,5 +6,9 @@
 	; The vehicle drive model: vehicles drive by engine power, mass, gears, grip, rolling resistance and the grade
 	; (RobZ's vehicles carry the Power, DriveClass and Drive... keys for it). AS64+ leaves it off unless a mod turns
 	; it on (2026-12-18). In multiplayer the host can still switch it off in the lobby (Realistic vehicle driving).
-	{vehicleDriveModel 1}
+	; 2026-12-24 owner: "how do I not break stable as64 while keeping that functionality key": AS64 before 1.3.0 ends the game on a feature
+	;   it does not know. Only AS64 1.3.0 and later in Enhanced reads a (mod "as64_enhanced" ...) list, 1.2.31 skips it. Put the list round
+	;   every feature that is newer than 1.2.31. Was: {vehicleDriveModel 1} with no list
+	; Stopgap: remove the lists when AS64 1.3.0 or later is the stable release: as2 todo/launcher-and-release/robz-condition-goes-when-1-3-0-is-stable.md
+	(mod "as64_enhanced" {vehicleDriveModel 1})
 }

@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## AS64 1.2.31 can play the mod again; the new driving stays on in 1.3.0 (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "how do I not break stable as64 while keeping that functionality key". Open item N-880.
+- Was: AS64 1.2.31 in Enhanced ended at mod start on the feature vehicleDriveModel. Behind it were two more stops, both on keys it does not
+  know: DriveTerrain in pather.set at the start of a match, and Power, DriveMass and the others in every vehicle file.
+- Now all of them stand in the list (mod "as64_enhanced" ...). AS64 1.3.0 in Enhanced reads it, 1.2.31 skips it and gets the text of the
+  root file: the game's own driving and the old tow scripts. 449 as64 copies and features.set; the root files have no such list.
+- as64twin.js: new option --gate writes the lists, --sync keeps them, --check fails when an older AS64 would read something else than
+  the root file.
+- Checked with the file readers of both AS64 versions, taken from their sources: 1.2.31 reads no unknown feature and no drive key in all
+  458 files, 1.3.0 reads the same as before.
+- A new feature in features.set needs the same list.
+- A stopgap: the lists go when AS64 1.3.0 or later is the stable release (N-930). The AS64 release script shows a note about it.
+- Owner 2026-12-24: "No we don't need any tests". Merged without a run in the game.
+
 ## Land Mattress: reload 480 s (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "Increase the land mattress reload time". Values: BALANCE.md 0zzzzzzzzzZ.

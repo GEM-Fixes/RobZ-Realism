@@ -808,7 +808,13 @@
 ;		}
 ;	}
 	{on contact
-		; as64-keys 1: 2026-12-22 left out for AS64+; was (mod not "as64_enhanced" {if effector "tow_checker" {unlink_trailer}})
+		; as64-keys 1 begin: 2026-12-22 left out for AS64+; was (mod not "as64_enhanced" {if effector "tow_checker" {unlink_trailer}})
+		(mod not "as64_enhanced"
+		{if effector "tow_checker"
+			{unlink_trailer}
+		}
+		)
+		; as64-keys 1 end
 		{if effector "tow_check_heavy"
 			{spawn "tow_gun_signal" "link1"}
 		}
