@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Land Mattress: reload 480 s (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Increase the land mattress reload time". Values: BALANCE.md 0zzzzzzzzzZ.
+- Reload 330 -> 480 s (lm.weapon). The real launcher took 10 to 15 minutes.
+- The reload clock tag of the gun follows (robz_rlt_480), so the scripts count the launcher as empty for the whole reload.
+
 ## Stuka zu Fuss of Kampfgruppe Ost: same values as the Wehrmacht one (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "3 can be done too", "Update the locals as well". Values: BALANCE.md 0zzzzzzzzzY.

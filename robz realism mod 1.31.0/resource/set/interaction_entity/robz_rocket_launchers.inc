@@ -424,7 +424,7 @@
 ;   None of these and the launcher takes no more orders = the frozen salvo of the engine (eWeaponShooterBullet.cpp:72-81).
 (define "robz_rl_salvo_start"
 	{if tagged "robz_rlt_400" {tags add "rl_c8 rl_c4"}
-		else tagged "robz_rlt_330" {tags add "rl_c16"}
+		else tagged "robz_rlt_480" {tags add "rl_c16"}	; 2026-12-24 owner: "Increase the land mattress reload time": Land Mattress, was robz_rlt_330
 		else tagged "robz_rlt_190" {tags add "rl_c8"}
 		else tagged "robz_rlt_290" {tags add "rl_c8"}
 		else tagged "robz_rln_24" {tags add "rl_c16"}
@@ -491,7 +491,7 @@
 		("robz_rl_salvo_shot")
 		{delay 3 {tags remove "rl_shot"} ("robz_rl_salvo_check")}
 		{if tagged "robz_rlt_400" {delay 405 ("robz_rl_reloaded")}
-			else tagged "robz_rlt_330" {delay 335 ("robz_rl_reloaded")}
+			else tagged "robz_rlt_480" {delay 485 ("robz_rl_reloaded")}	; 2026-12-24 owner: "Increase the land mattress reload time": was robz_rlt_330, 335
 			else tagged "robz_rlt_300" {delay 305 ("robz_rl_reloaded")}
 			else tagged "robz_rlt_290" {delay 295 ("robz_rl_reloaded")}
 			else tagged "robz_rlt_250" {delay 255 ("robz_rl_reloaded")}
