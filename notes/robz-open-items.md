@@ -11268,6 +11268,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-932 TEST 2026-12-24 owner: "They shouldn't be able to hold it in hand as a weapon" (CHANGES 2026-12-24). In game: (1) rifleman with a .50 in
+                  his inventory, enemy squad at 60 m and at 140 m, then an armoured car: he fires his rifle or stays, never draws the .50;
+                  (2) double click on the .50, then an enemy comes: he goes back to the rifle; (3) M2HB tripod, DShK stand, Sherman roof .50
+                  and M16 fire as before and change between ball and AP; (4) take the .50 off the Sherman and put it back: it fires.
+                  OPEN: AS64 keeps mount_only out of the hands (own change in as2). With it: (5) double click does nothing, a pickup leaves the
+                  rifle in the hands, grenades can always be thrown.
+
             N-931 TEST 2026-12-24 owner: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already".
                   Smoke zones from the first moment: smoke_zone_start 2 m, smoke_zone_grow 4 m at 2 s, the full zone at 5 s as before.
                   Check [T]: a smoke grenade between two squads 20 m apart, they lose sight within a second and do not get it back at 2 s or

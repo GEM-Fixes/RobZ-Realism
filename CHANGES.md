@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## .50 cal, DShK and 13.2 mm: no longer chosen as a hand weapon (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Also the way you blocked the 50 cal is and. They shouldn't be able to hold it in hand as a weapon". BALANCE.md
+0zzzzzzzzz4, open item N-932.
+- Was (2026-12-22): only the shot was blocked. In a fight the game still ranked a carried .50 above the rifle, so the soldier put his
+  rifle away for a gun he could not fire.
+- Now a player's soldier with such a gun in his inventory never chooses it, in any range and against any target. If he has it in his hands
+  he changes to his own weapon as soon as he sees an enemy. Works in Classic, Enhanced and the game exe (set/target/ammo.set).
+- Unchanged: he can pick one up, carry it, drop it and put it on a mount. Tripods, stands and vehicles choose these rounds as before.
+- Limits of the mod alone: a double click on the gun, or picking it up from the ground, still puts it in his hands, where it does not
+  fire; a bot's soldier may still choose it. The game has no mod setting for either. AS64 needs a change that keeps weapons with the
+  tag mount_only out of the hands; the tag is already on these guns, so the mod then needs no further edit. The text "needs a mount to
+  fire" and the script block stay for players without it.
+
 ## Smoke blocks sight from the first moment (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already". BALANCE.md 0zzzzzzzzz3,
