@@ -35,11 +35,15 @@
 }
 ;-----------------------------------trenches/foxholes
 
+; {delete} at the end of the four builders (trench, foxhole, long trench, tree line): 2026-12-24 owner: "Check and fix" (double trenches after loading a save).
+;   Loading a saved game runs spawn again, and the invisible builder was still there: each load built everything once more. Seen in
+;   a hidden game: 1, 2, 3 trenches and 5, 10, 14 trees after 0, 1 and 2 loads. Was: no {delete}.
 {"spawner_trench_bighole"
 	{on spawn
 		{delay 0.2
 			{spawn "spheredust_norm" "basis"}
 			{spawn "trench_big" "trench1" x }
+			{delete}
 		}
 	}
 }
@@ -48,6 +52,7 @@
 		{delay 0.2
 			{spawn "spheredust_norm" "basis"}
 			{spawn "trench_sit_2" "trench1" x }
+			{delete}
 		}
 	}
 } ;deep foxhole
@@ -58,6 +63,7 @@
 			{spawn "trench_low" "trench1" x }
 			{spawn "trench_low_exit" "trench2" x }
 			{spawn "trench_low_exit" "trench3" x }
+			{delete}
 		}
 	}
 } ;long trench
@@ -138,6 +144,7 @@
 					{spawn "tree_attach" "tree4" x }
 					{spawn "tree_attach" "tree5" x }
 			}
+			{delete}	; after the whole if: see the note at spawner_trench_bighole
 		}
 	}
 }
@@ -254,39 +261,50 @@
 		{delete}
 	}
 }
+; robz_zone_life: run on spawn, the zone goes after t seconds. 2026-12-24 owner: "Check and fix" (loading a saved game runs spawn again):
+;   was a plain {delay t {delete}}, which started again in full on each load, so the zone blocked the view after its smoke was gone.
+;   The saved timer goes on by itself; the one in the else branch is a reserve in case a mod update lost the saved one.
+(define "robz_zone_life"
+	{if not tagged "robz_timed"
+		{tags add "robz_timed"}
+		{delay %t {delete}}
+		else
+		{delay %t {delete}}
+	}
+)
 {"smoke_zone_grenade"
 	{on spawn
-		{delay 87{delete}}
+		("robz_zone_life" t(87))
 	}
 }
 {"smoke_zone_wp_small"
 	{on spawn
-		{delay 40{delete}}
+		("robz_zone_life" t(40))
 	}
 }
 {"smoke_zone_wp"
 	{on spawn
-		{delay 50{delete}}
+		("robz_zone_life" t(50))
 	}
 }
 {"smoke_zone_wp_medium"
 	{on spawn
-		{delay 60{delete}}
+		("robz_zone_life" t(60))
 	}
 }
 {"smoke_zone_wp_big"
 	{on spawn
-		{delay 60{delete}}
+		("robz_zone_life" t(60))
 	}
 }
 {"smoke_zone_medium"
 	{on spawn
-		{delay 120{delete}}
+		("robz_zone_life" t(120))
 	}
 }
 {"smoke_zone_big"
 	{on spawn
-		{delay 120{delete}}
+		("robz_zone_life" t(120))
 	}
 }
 {"part"
@@ -2028,6 +2046,7 @@
 {"waffen_camo_helmet"
 	{on spawn
 		{delay 0.1
+			; no "done" tag here (2026-12-24): a tag on an item keeps its hidden entity alive after it is picked up; a new look after a load is the smaller harm
 			{if rand 0.5 {delay 0.1 {tex_mod "1var1"}}} ;2 skins
 
 			{if rand 0.25 {delay 0.1 {tex_mod "4var1"}}	;5 skins

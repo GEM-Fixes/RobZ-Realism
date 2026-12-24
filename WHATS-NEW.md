@@ -98,7 +98,8 @@ Tank pits now work the same way as the other trench pieces instead of being soli
 Japanese bunker floors, tank ditches and bonfires can now be destroyed by enough heavy shells and then lie flat, where
 before most of them could never break. A trench piece takes about eleven 75 mm shells, four 105 mm shells or two 122 to
 152 mm shells, while bullets, small guns and armour-piercing rounds do nothing to it. Log bunkers now count as medium
-armour with protection against grenades, so bring artillery rather than a light gun to crack one.
+armour with protection against grenades, so bring artillery rather than a light gun to crack one. Trenches, foxholes and
+tree lines that you place are no longer built a second time when you load a saved game.
 
 ## Ammunition by nation and year
 

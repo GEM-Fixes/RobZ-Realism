@@ -85,7 +85,7 @@
 			{add_view	"exhaust_dark_big_diesel"	"exhaust"			"FXsmoke2"}
 			{add_view	"exhaust_dark_big2_diesel"	"exhaust2"			"FXsmoke1"}
 			{add_view	"exhaust_dark_big2_diesel"	"exhaust2"			"FXsmoke2"}
-			{tags remove "diesel_exhaust"}
+			; 2026-12-24 owner: "Check and fix": {tags remove "diesel_exhaust"} taken out here; after loading a save the tank had no tag and petrol smoke
 		else
 			{add_view	"exhaust_dark_big"		"exhaust"			"FXsmoke1"}
 			{add_view	"exhaust_dark_big"		"exhaust"			"FXsmoke2"}

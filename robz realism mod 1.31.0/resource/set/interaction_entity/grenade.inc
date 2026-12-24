@@ -288,7 +288,19 @@
 	{on spawn
 		{call "add_smoke"}
 		{link_sound "smoke" "detonation/grenade_smoke/grenade_smoke"}
-		{call "activate"}
+		; 2026-12-24 owner: "Check and fix": activate once. Was a plain call: each load of a save gave the smoke its full time again
+		;   and a second smoke zone. The saved timers go on by themselves; the else branch brings the sound back and is the reserve.
+		{if not tagged "robz_smoke_on"
+			{tags add "robz_smoke_on"}
+			{call "activate"}
+			else
+			{if not tagged "robz_smoke_out"
+				{play_sound "smoke" 1}
+			}
+			{delay 92
+				{hide 1}
+			}
+		}
 		{volumes disable touch select}
 	}
 	{on "add_smoke"
@@ -316,6 +328,7 @@
 		{delay 90
 			{view stop "smoke3"}
 			{stop_sound "smoke"}
+			{tags add "robz_smoke_out"}	; the sound does not come back when a save made in the last 2 s is loaded
 		}
 		{delay 92	; 2026-12-22 (owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"): B-24, was 122: the smoke stops at 90 s, its sight block stayed 30 s longer. Now as the smoke grenades
 			{hide 1}
@@ -350,7 +363,19 @@
 	{on spawn
 		{call "add_smoke"}
 		{link_sound "smoke" "detonation/grenade_smoke/grenade_smoke"}
-		{call "activate"}
+		; 2026-12-24 owner: "Check and fix": activate once. Was a plain call: each load of a save gave the smoke its full time again
+		;   and a second smoke zone. The saved timers go on by themselves; the else branch brings the sound back and is the reserve.
+		{if not tagged "robz_smoke_on"
+			{tags add "robz_smoke_on"}
+			{call "activate"}
+			else
+			{if not tagged "robz_smoke_out"
+				{play_sound "smoke" 1}
+			}
+			{delay 122
+				{hide 1}
+			}
+		}
 		{volumes disable touch select}
 	}
 	{on "add_smoke"
@@ -378,6 +403,7 @@
 		{delay 120
 			{view stop "smoke3"}
 			{stop_sound "smoke"}
+			{tags add "robz_smoke_out"}	; the sound does not come back when a save made in the last 2 s is loaded
 		}
 		{delay 122
 			{hide 1}
@@ -412,7 +438,19 @@
 	{on spawn
 		{call "add_smoke"}
 		{link_sound "smoke" "detonation/grenade_smoke/grenade_smoke"}
-		{call "activate"}
+		; 2026-12-24 owner: "Check and fix": activate once. Was a plain call: each load of a save gave the smoke its full time again
+		;   and a second smoke zone. The saved timers go on by themselves; the else branch brings the sound back and is the reserve.
+		{if not tagged "robz_smoke_on"
+			{tags add "robz_smoke_on"}
+			{call "activate"}
+			else
+			{if not tagged "robz_smoke_out"
+				{play_sound "smoke" 1}
+			}
+			{delay 122
+				{hide 1}
+			}
+		}
 		{volumes disable touch select}
 	}
 	{on "add_smoke"
@@ -440,6 +478,7 @@
 		{delay 120
 			{view stop "smoke3"}
 			{stop_sound "smoke"}
+			{tags add "robz_smoke_out"}	; the sound does not come back when a save made in the last 2 s is loaded
 		}
 		{delay 122
 			{hide 1}

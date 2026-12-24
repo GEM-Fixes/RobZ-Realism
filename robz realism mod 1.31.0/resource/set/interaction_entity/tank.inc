@@ -2474,10 +2474,15 @@
 	;   tracks or hull instead. The mine_exploder props stay (mines still go off at once on contact). A repair of the
 	;   part puts the drums back. Notes: E:/RobZ Realism/notes/robz-damage-model-audit.md, Set 57.
 	{on spawn
-		{bone hide "wheel_work"}
 		{add_view "dustrun_sand_big"	"wheel_work_dust"	"FXWheel_Work1"}
 		{add_view "dustrun_sand_big"	"wheel_work_dust"	"FXWheel_Work2"}
-		{volumes "wheel_work" disable all}
+		; 2026-12-24 owner: "Check and fix": once per tank. Was: on each load of a save too, so a tank saved while driving came back without
+		;   a working roller until it stopped. The saved state of the drums is right by itself.
+		{if not tagged "robz_roller_init"
+			{tags add "robz_roller_init"}
+			{bone hide "wheel_work"}
+			{volumes "wheel_work" disable all}
+		}
 		{ani_play "wheel_stop"}
 	}
 	{on move on

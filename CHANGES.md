@@ -1,4 +1,4 @@
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,20 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Nothing is built or rolled twice after loading a saved game (2026-12-24, hidden game test)
+
+Owner 2026-12-24: "Check and fix". Cause: loading a save runs the first script of every unit again. Open item N-924.
+- Trench, foxhole, long trench and tree line: each load built them once more on top of the old ones. Seen in a hidden game with the old
+  files: 1, 2, 3 trenches and 5, 10, 14 trees after 0, 1 and 2 loads. The invisible builder now goes away when it has built (dummy.inc).
+- Smoke: a load gave each smoke shell and smoke zone its full time again, and a second zone. Now the time runs on (grenade.inc, dummy.inc).
+- Soldiers: face and uniform are rolled once. Before, a man could look different after a load (human.inc).
+- RP-3 rocket strike: a load during the approach could add a second strike from another side. Now one strike (explosive.inc).
+- Diesel tanks keep their diesel exhaust after a load; before, they got the exhaust of a petrol tank (general_scripts_defines.inc).
+- Mine roller Shermans: the roller of a tank saved while driving was gone until the tank stopped (tank.inc).
+- Tested in a hidden game with the new files, two loads in a row: nothing is added, the smoke times run on, faces, diesel tag and
+  roller tag stay, one strike comes. A save made before this change builds one last copy at its first load and none after that.
+  Read only: the roller while driving, the look of the exhaust.
 
 ## Each gun is served by the man beside it; mission crews; false alarms after loading (2026-12-24, hidden game test)
 

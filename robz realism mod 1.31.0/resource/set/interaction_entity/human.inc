@@ -32,7 +32,14 @@
 			{call "add_burn_fx"}
 			{view start "burn_fire"}
 		}
-		(include "human_texmods.inc")
+		; 2026-12-24 owner: "Check and fix": face and uniform are rolled once per man. Was: rolled again on each load of a save. The test
+		;   stands inside the delay because a man in a seat gets his saved tags only after spawn.
+		{delay 0.05
+			{if not tagged "robz_look_set"
+				{tags add "robz_look_set"}
+				(include "human_texmods.inc")
+			}
+		}
 
 	}
 	{on "throw_smoke"

@@ -607,14 +607,21 @@
 			}
 		)
 
-		{if rand 0.25
-			("airstrike_rockets" direction(north))
-			else rand 0.25
-			("airstrike_rockets" direction(south))
-			else rand 0.25
-			("airstrike_rockets" direction(west))
+		; 2026-12-24 owner: "Check and fix": one roll per strike. Was: a new roll on each load of a save, so a second strike from another side could
+		;   come on top. The saved timers go on by themselves; the else branch is the reserve that takes the caller away.
+		{if not tagged "robz_callin_rolled"
+			{tags add "robz_callin_rolled"}
+			{if rand 0.25
+				("airstrike_rockets" direction(north))
+				else rand 0.25
+				("airstrike_rockets" direction(south))
+				else rand 0.25
+				("airstrike_rockets" direction(west))
+				else
+				("airstrike_rockets" direction(east))
+			}
 			else
-			("airstrike_rockets" direction(east))
+			{delay 60 {delete}}
 		}
 	}
 }

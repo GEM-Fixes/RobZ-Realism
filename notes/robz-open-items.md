@@ -11258,14 +11258,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
-            N-924 OPEN 2026-12-24 loading a saved game runs the spawn event of every unit again. Found by reading scripts and engine code,
-                  not seen in the game yet. (1) dummy.inc: the invisible spawners behind the trench, foxhole, barbed wire and tree line
-                  buttons stay on the map with no "done" tag, so each load should build their trenches or trees once more on top of the old
-                  ones. Check: dig one foxhole, save, load, count. (2) dummy.inc smoke zones and tank.inc airborne drops start their time
-                  again. (3) construction/parts.inc: the 50 % roll for crushable walls is rolled again, so more become crushable per load.
-                  (4) The 10 s crash grace starts again (harmless, may help). (5) human_texmods.inc: a soldier may get another face.
-                  rec: a tag set at the first spawn for (1), (2), (3) and (5).
-                  Repaired the same day: three false alarms from the same cause (CHANGES 2026-12-24). A save made before that day gives
+            N-925 OPEN 2026-12-24 weapon places that a script switched off come back on after loading a save, because the engine does not
+                  save that switch (eWeaponPlace.cpp, read only, not tried in the game). Expected: (1) a broken second gun or rocket rack
+                  (gun2, for example the Calliope) can fire again; (2) the roof machine gun can fire while the commander stays down by the
+                  player's order; (3) guns are back at once when the save was made during a crew stun. rec: switch these places off again
+                  in the {delay 0.1} of the tank spawn (general_scripts_defines.inc) by the state the tank has; first show it in a hidden
+                  game.
+            N-924 DONE 2026-12-24 owner: "Check and fix": loading a saved game runs the spawn event of every unit again. Seen in a hidden game
+                  with the old files (1, 2, 3 trenches; 5, 10, 14 trees; a new soldier face), repaired and seen gone with the new ones
+                  (CHANGES 2026-12-24). A save made before the repair builds one last copy at its first load. Read only: mine roller
+                  while driving, look of the diesel exhaust.
+                  Left as it is on purpose: loose Waffen camouflage helmets may change their pattern (a tag on an item keeps its hidden
+                  entity in the game after it is picked up, eInventoryItem.cpp:113), the 50 % roll for crushable large rubble (more become crushable per load, nobody notices),
+                  the 10 s crash grace (helps units settle), airborne drops and call-ins up to 15 s late, one extra 105 mm shell when
+                  saved within 6 s of the call-in.
+                  Rule for new scripts: what a spawn block builds, rolls or times runs again on every load. A builder deletes itself after
+                  building; anything else gets a tag, but never an item; for men in a seat the test stands inside a short delay, their tags come late.
+                  Running timers are saved by number: any script change can shift them in a save made during a fight.
+                  Earlier the same day: three false alarms from the same cause. A save made before that day gives
                   robz_gun_two_classes once more. Alert robz_pool_volume_unknown came once in the Wadi Akarit mission; unit not traced
                   (known cause: N-900). Not a fault: ss-d, ss-ki and ss-ki_single have more guns than men.
             N-923 TEST 2026-12-23 owner: "whatever is realistic for those handlings": M4A1 roof gun, M3 Grant crew. State: hidden game test: old files against new.
