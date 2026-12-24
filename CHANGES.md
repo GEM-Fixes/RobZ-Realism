@@ -47,6 +47,17 @@ Owner 2026-12-24: "Check and fix". Cause: a save keeps the broken part, but not 
 - Tested in a hidden game: shots of 10 vehicles before a save, after one load, after a second load and after the repair. Read only: the
   elevation lock, the k18, a rack broken by a crash.
 
+## Target rules of AS64 know the RobZ artillery and machine guns (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Also make sure robz has all 1.3.0 features turned on if it doesnt". Open item N-929.
+- Was: the target rules "Artillery and mortars" and "MGs and snipers" of AS64 1.3.0 (order panel) know the guns of the base game by name.
+  They missed 62 RobZ units (nearly every mortar, half of the howitzers and rocket launchers) and 28 machine gun mounts.
+- Now these units carry the word "artillery" or "heavy_mg" in their props: howitzers, infantry and mountain guns, mortars, rocket launchers;
+  every machine gun on a tripod (cannon_mgun.ext, cannon_mgun_1.ext) and both DShK anti-aircraft mounts. Both words stand at the end of robz_load.inc
+  with no script, so nothing else changes and the script numbers in saves stay.
+- Left out: the 44M Buzoganyveto, anti-tank and anti-aircraft guns with a barrage mode, assault guns and tanks with a howitzer (SU-122, StuH 42, M8 Scott).
+- The original game and Classic have no target rules; there the words do nothing. A new artillery unit needs {props "artillery"}.
+
 ## Nothing is built or rolled twice after loading a saved game (2026-12-24, hidden game test)
 
 Owner 2026-12-24: "Check and fix". Cause: loading a save runs the first script of every unit again. Open item N-924.

@@ -128,3 +128,9 @@
 		{tags remove "moving jam_ticking"}
 	}
 }
+
+; ---- words for the target rules of AS64+ ("Artillery and mortars", "MGs and snipers" on the order panel); no script ----
+; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": AS64+ knows the units of the base game by name, RobZ
+;   units carry the word in their props (N-929). At the end of the last file so that no script before them changes its number in saves.
+{"artillery"}
+{"heavy_mg"}

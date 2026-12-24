@@ -5,6 +5,7 @@
 	{component "trail" {RepairTime 20}}
 	{component "shield" {RepairTime 20}}
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_large" "turret" "turret_rotator"}
+	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": howitzer or heavy gun; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
 	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): Canon de 155 C mle 1917 Schneider, 3300 kg [H1r], rules in robz_crash.inc
 	{PatherID  "cannon.large"}
 	("armor_heavy")
