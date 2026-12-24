@@ -1,4 +1,4 @@
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
 0zzzzzzzzzX. Calliope: the rocket rack can break (2026-12-24)
 0zzzzzzzzzW. Who serves which gun (2026-12-24)
 0zzzzzzzzzV. M4A1 roof gun and M3 Grant crew (2026-12-23)
@@ -259,6 +260,19 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
+
+Owner 2026-12-24: "3 can be done too". sdkfz251_1_stuka (wurfrahmen40.weapon) is the same launcher with the same rockets as the
+Wehrmacht and SS one (nebel.weapon). Reason: notes/robz-rocket-launcher-strength.md.
+
+| value | before | now |
+|---|---|---|
+| range | 250 m | 230 m |
+| reload | 210 s | 250 s |
+
+Blast, spread, price and rockets are unchanged. The unit texts now say 230 m, also those of the Wehrmacht and SS one, which still said
+250 m since its change of 2026-12-13. The Schweres Wurfgeraet 41 (swg41.weapon) stays at 250 m.
 
 ## 0zzzzzzzzzX. Calliope: the rocket rack can break (2026-12-24)
 
@@ -13661,7 +13675,7 @@ Left, and why:
   14.3 t.
 
 Open questions for the owner:
-- Should wurfrahmen40, nebel and swg41 also go from 250 to the rule's 230, as nebel42 did?
+- Should swg41 also go from 250 to the rule's 230, as nebel42 did? (nebel: done 2026-12-13, wurfrahmen40: done 2026-12-24)
 - nebelwerfer42.def: set mass 1130 kg, and which crew and reload, from which source?
 - Ha-To def mass 24000 against the real 14.3 t: change it?
 

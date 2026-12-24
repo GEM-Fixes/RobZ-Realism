@@ -16,4 +16,4 @@
 ; -- group c16 --
 ; [new] card "sdkfz251_1_stuka" cost 1500 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:62
 ; carddesc v1 1d0becd0 2026-12-10
-{"sdkfz251_1_stuka" "Rocket carrier, light armour | Crew 2\n Gun: 280/320mm Wurfrahmen 40 rockets | range 250 m\n Rounds: HE 12, Incendiary 12\n MGs: roof MG 34\n Does: tows guns\n Notes: open top"}
+{"sdkfz251_1_stuka" "Rocket carrier, light armour | Crew 2\n Gun: 280/320mm Wurfrahmen 40 rockets | range 230 m\n Rounds: HE 12, Incendiary 12\n MGs: roof MG 34\n Does: tows guns\n Notes: open top"}

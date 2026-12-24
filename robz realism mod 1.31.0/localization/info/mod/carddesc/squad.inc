@@ -523,7 +523,7 @@
 ; carddesc v1 30889428 2026-12-10
 {"sdkfz4" "Brings: Panzerwerfer\n Rocket artillery, light armour | Crew 2\n Gun: 150mm Nebelwerfer rockets | range 310 m\n Rounds: HE 10, Smoke 10\n Does: tows guns"}
 ; carddesc v1 38fa8113 2026-12-10
-{"np_sdkfz251_1w" "Brings: SdKfz 251/1 Wurfrahmen 40 'Stuka Zu Fuss'\n Rocket artillery, light armour | Crew 3\n Gun: 280/320mm Wurfrahmen 40 | range 250 m\n Rounds: HE 12, Incendiary 12\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+{"np_sdkfz251_1w" "Brings: SdKfz 251/1 Wurfrahmen 40 'Stuka Zu Fuss'\n Rocket artillery, light armour | Crew 3\n Gun: 280/320mm Wurfrahmen 40 | range 230 m\n Rounds: HE 12, Incendiary 12\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 79d2b7a0 2026-12-10
 {"np_sdkfz251_10" "Brings: SdKfz 251/10\n Armoured vehicle, light armour | Crew 4\n Gun: 37mm PaK 35 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 105, APCR 8, HE 54\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 61966eaf 2026-12-10
