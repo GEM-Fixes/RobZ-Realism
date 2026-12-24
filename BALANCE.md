@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz3. Smoke blocks sight and aim from the first moment (2026-12-24)
 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
 0zzzzzzzzz1. Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24)
@@ -262,6 +263,20 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz3. Smoke blocks sight and aim from the first moment (2026-12-24)
+
+Owner 2026-12-24: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already". N-931. Read only, not
+run in the game [T]. Files: set/interaction_entity/grenade.inc (the six smoke entries), dummy.inc (both copies), and the new
+entity/service/zones/smoke/smoke_zone_start.def and smoke_zone_grow.def.
+
+| solid smoke zone, from the start of the cloud | before | now |
+|---|---|---|
+| 0 to 2 s | none | 2 m |
+| 2 to 5 s | none | 4 m |
+| from 5 s | 6 / 8 / 10 m | the same |
+
+White phosphorus had its zones from the start and is unchanged. The new zones are copies of the white phosphorus zones of the same size.
 
 ## 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
 

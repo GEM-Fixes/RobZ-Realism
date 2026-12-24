@@ -11268,6 +11268,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-931 TEST 2026-12-24 owner: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already".
+                  Smoke zones from the first moment: smoke_zone_start 2 m, smoke_zone_grow 4 m at 2 s, the full zone at 5 s as before.
+                  Check [T]: a smoke grenade between two squads 20 m apart, they lose sight within a second and do not get it back at 2 s or
+                  5 s; the same with a launcher grenade, a mortar round and a 105 mm shell; after 95 s sight is clear; a save made 1 s
+                  and 4 s after the smoke starts, loaded: the cloud goes on and ends at its time. Open [I]: the zones rest on the base
+                  game's /properties/piece.ext, which is not in this repository.
+                  Known: the timers of a save made with an older version can be off once, on units too (script numbers moved, as in N-925).
+                  rec: before the next upload, move the new lines to the end of robz_load.inc, then the numbers in older saves stay.
             N-928 OPEN 2026-12-24 range scale check of all weapons (CHANGES 2026-12-24, BALANCE.md 0zzzzzzzzz1). 26 guns and 7 machine guns
                   corrected, not run in the game. To test: AS 42 on an attack order with AP and with HE (stops, hits), Ho-Ri HE at 230 m,
                   Semovente 75/18 AP at 180 m, ZiS-3 WP at 180 m, Breda and Type 97 at 150 m, game.log without new errors.

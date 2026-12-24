@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Smoke blocks sight from the first moment (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already". BALANCE.md 0zzzzzzzzz3,
+open item N-931.
+- Was: nothing solid for the first 5 s of a cloud. Grenades had a small ball that a soldier looks through from 70 m and an officer or a
+  sniper from 100 m; medium and big shells and the launcher grenade hid nothing.
+- Now the solid zone starts with the cloud and grows with it: 2 m, 4 m after 2 s, the full 6, 8 or 10 m after 5 s as before (grenade.inc,
+  dummy.inc, smoke_zone_start.def, smoke_zone_grow.def). Works in Classic, Enhanced and the game exe.
+- The new zones keep their time over a saved game like the others (robz_zone_life).
+- Known: in a save made with an older version, script timers that were running can be lost or do something else once after the load, on units
+  too, because the new lines stand in the middle of the scripts and move the script numbers (as in N-925). New saves are not affected.
+- AS64 1.3.0 Enhanced goes further by itself: nobody looks through a cloud from close by, and an enemy behind smoke leaves the screen at
+  once and does not come back because he fires.
+
 ## AS64 1.2.31 can play the mod again; the new driving stays on in 1.3.0 (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "how do I not break stable as64 while keeping that functionality key". Open item N-880.
