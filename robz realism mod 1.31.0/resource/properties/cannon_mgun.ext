@@ -12,6 +12,7 @@ actor
 {collider "cannon"}
 {constrain ground}
 {props "mg_stan" "vehicle" "steel" "cannon" "emit_on_sink"}
+{props "heavy_mg"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": every machine gun mount; the target rule "MGs and snipers" of AS64+ finds the unit by this word. Was: none
 {able "emit_crew_on_injure"}
 {targetClass "cannon" "bullet"}
 {targetSelector "cannon_bullet"}

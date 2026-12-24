@@ -2,6 +2,7 @@
 	(include "/properties/tank.ext")
 	(include "/properties/selection/vehicle.inc" scale(1.2))
 	{props "medium" "-turret" "vision_vehicle_high" "muzzle_large"}
+	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": howitzer or heavy gun; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
 	
 	{extender "enumerator"}	
 

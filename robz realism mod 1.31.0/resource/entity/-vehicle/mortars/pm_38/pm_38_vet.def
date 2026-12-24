@@ -1,6 +1,7 @@
 {(include "/properties/cannon.ext")
 
 	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "round_sandbag" "wheeled" "vision_cannon_minimum"}
+	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": mortar; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
 	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
 	{component "wheelleft" {RepairTime 10} {tags "wheel"}}	; volume wheelleft
