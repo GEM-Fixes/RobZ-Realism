@@ -659,9 +659,16 @@
 ; robz_gun_spawn: run by each gun class block of cannon.inc on spawn. Marks the gun as classed (read by the
 ;   robz_gun_unclassed alert), flags a second class word, and gives the gun the 10 s crash grace when no
 ;   vehicle.inc spawn gave it (the spawn overloads of cannon.inc blocks mortar, cannon flak, small cannon).
+;   Arg c = the class word without "robz_gun_" (g0 to g4, fixed). The tag robz_gun_is_<c> stays on the gun: a saved game
+;   runs the spawn event of every unit again, and a hidden gun still has robz_gun_class_now then, because its 1 s timer
+;   has not run. That is not a second class word. A save made before 2026-12-24 gives the alarm once more.
+;   2026-12-24 save test of 12 missions: was without arg c, 17 false alarms after loading one save.
 (define "robz_gun_spawn"
-	{if tagged "robz_gun_class_now"
-		{con "ROBZ-ALERT robz_gun_two_classes: a gun def carries two robz_gun class words, both rules run, fix the def, robz_crash.inc robz_gun_spawn"}
+	{if not tagged "robz_gun_is_%c"
+		{if tagged "robz_gun_class_now"
+			{con "ROBZ-ALERT robz_gun_two_classes: a gun def carries two robz_gun class words, both rules run, fix the def, robz_crash.inc robz_gun_spawn"}
+		}
+		{tags add "robz_gun_is_%c"}
 	}
 	{tags add "robz_gun_class_now"}
 	{delay 1 {tags remove "robz_gun_class_now"}}

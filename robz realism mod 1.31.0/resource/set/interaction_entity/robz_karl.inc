@@ -273,11 +273,14 @@
 
 {"karlthor tank"
 	; rule 8: open crew (safety_open.inc state E4)
+	;   2026-12-24: tag robz_karl_spawned is new: loading a saved game runs spawn again and the Karl met its own op_top, one false alarm per load
 	{on spawn
-		{if tagged "op_top"
-			{con "ROBZ-ALERT robz_karl_op_top_preset: the Karl already had op_top at spawn, another rule marks it open, nothing changes, in robz_karl.inc spawn"}
+		{if not tagged "robz_karl_spawned"
+			{if tagged "op_top"
+				{con "ROBZ-ALERT robz_karl_op_top_preset: the Karl already had op_top at spawn, another rule marks it open, nothing changes, in robz_karl.inc spawn"}
+			}
 		}
-		{tags add "op_top"}
+		{tags add "op_top robz_karl_spawned"}
 	}
 	; rule 8: the man hit in an open-top burst is one of the five Karl seats (the stock pick names charger,
 	;   commander and gunner2, which the Karl does not have). Other states: the stock pick.

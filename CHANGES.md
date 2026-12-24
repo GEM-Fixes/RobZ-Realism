@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Each gun is served by the man beside it; mission crews; false alarms after loading (2026-12-24, hidden game test)
+
+Owner 2026-12-23: "whatever is realistic for those handlings". Old and new seats: BALANCE.md 0zzzzzzzzzW. Open item N-924.
+- 22 vehicle files: a turret machine gun or flamethrower is aimed by the man at the main gun, a hull gun by the man in the hull.
+  Before, some were aimed by a man who sits elsewhere, or by a seat that is empty on the bought vehicle (Tetrarch: the engine then
+  had to move a man over). Guns, loads, prices and crew numbers are unchanged.
+- L35 Lf flamethrower and the Panzer III turret emplacement: their loader was a seat they do not have, so by the engine code they could
+  not reload. The gunner loads now.
+- Missions: 10 M4A1 with 4 men got the fifth man, in 8 missions.
+- Script alarms: loading a saved game repeated robz_gun_two_classes, robz_gw_two_sizes and robz_karl_op_top_preset for units that
+  have no fault (24 lines after one save). They stay quiet now and still report a real fault.
+- Tested in a hidden game: the 12 missions loaded, saved and loaded again, crews and seats the same each time (the M4A1 in El Alamein
+  has no crew by design); 19 guns of the 22 files fire and hit, nobody changes seat. Read only: both reload repairs, KV-85, IS-1 and
+  IS-122 Guard, the Karl alarm. A battle with bought tanks was not played.
+
 ## M4A1 roof gun, M3 Grant gunner and commander (2026-12-23, hidden game test: old files against new)
 
 Owner 2026-12-23: "whatever is realistic for those handlings" and "some of those roof guns are used for opened up visibility only too".
@@ -23,8 +38,8 @@ Loads, crews, sources and estimates: BALANCE.md 0zzzzzzzzzV.
 - Scripts (general_scripts_defines.inc): new tag robz_gunner2_inside. The seat "gunner2" of the Grant is an inside seat, so the scripts do
   not take this man for one who stands in the roof hatch. The hatches still open for an empty tank and close with a crew in it.
 - Missions: tanks saved while the seat was missing kept it blocked. Freed on 12 M4A1, 6 Churchill VII and one Panzer IV J in
-  12 missions. The player's M4A1 76W in the Overlord mission has the roof gun in its saved load. Most of these mission crews still
-  have 4 men; a fifth can board.
+  12 missions. The player's M4A1 76W in the Overlord mission has the roof gun in its saved load. 10 mission M4A1 with 4 men got
+  their fifth man on 2026-12-24, see the section above.
 - Unit texts: crew 5, and the roof gun in the list of the US tanks.
 
 ## Roof gunners look along the roof gun, drivers look ahead (2026-12-23, hidden game test: old files against new)

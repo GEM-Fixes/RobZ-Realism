@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzW. Who serves which gun (2026-12-24)
 0zzzzzzzzzV. M4A1 roof gun and M3 Grant crew (2026-12-23)
 0zzzzzzzzzU. Telescopes of guns: every gunned vehicle has its sight, view points that saw nothing (2026-12-23)
 0zzzzzzzzzL. GAZ-AAA DShK: a new AA truck of the Red Army and the Soviet Guards (2026-12-23)
@@ -257,6 +258,28 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzW. Who serves which gun (2026-12-24)
+
+Owner 2026-12-23: "whatever is realistic for those handlings". Rule: the man at the mount aims the gun, his loader feeds it.
+Where the gun hangs is read from the model; the crew duties are estimates [E]. Loads, prices and crew numbers are unchanged.
+
+| unit | gun | aimed / loaded before | now |
+|---|---|---|---|
+| m3grant | coaxial MG beside the 37 mm | commander / loader | 37 mm gunner / loader |
+| m3grant | fixed hull MG | commander / loader | driver / driver |
+| kv8_41 | turret flamethrower | driver / driver | gunner / loader |
+| ho-ri_1 | MG on the hull 37 mm | gunner / loader, who serve the main gun | driver / driver |
+| tacam_r2 | hull MG | gunner / gunner | driver / driver |
+| mk7, mk7_43 | coaxial MG | commander, an empty seat with 3 men | gunner / loader |
+| m24, m5a1, m5a1_eng, pz2f, pz2l | coaxial MG | commander / commander | gunner / gunner |
+| pz3e, ba11 | coaxial MG | commander / commander | gunner / loader |
+| ba11 | hull MG, loader only | gunner | driver |
+| pzkpfw38t_aufk | coaxial MG | gunner | commander, who fires the main gun |
+| is1, is1_guard, is122, is122_guard | coaxial MG | loader / loader | gunner / loader |
+| kv85, kv85_guard | coaxial MG, loader only | commander | loader |
+| l35lf | flamethrower, loader only | commander, a seat it does not have | gunner |
+| pz_turret | MG 34, loader only | loader, a seat it does not have | gunner |
 
 ## 0zzzzzzzzzV. M4A1 roof gun and M3 Grant crew (2026-12-23)
 

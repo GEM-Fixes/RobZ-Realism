@@ -490,7 +490,8 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | light, medium, heavy touched a     |
 |                                |                                           | thick tree; it falls as before     |
 | robz_gun_two_classes           | robz_crash.inc, robz_gun_spawn            | a gun def carries two robz_gun     |
-|                                |                                           | class words; both rules run        |
+|                                |                                           | class words; both rules run. Quiet |
+|                                |                                           | after loading a save (2026-12-24)  |
 | robz_gun_unclassed             | robz_crash.inc, robz_gun_unclassed_check  | a gun with the cannon prop has no  |
 |                                |                                           | class word; no gun crash rule runs |
 | robz_crash_gun_striker_unclassed | robz_crash.inc, robz_crash_chain        | striker is a gun with no class     |
@@ -919,7 +920,8 @@ Added 2026-12-05 (job answers193), owner: "186 add wear classes" (BALANCE.md 0zz
 |                                | robz_gw_feed_fixed, final else (once per  | gun with no wear-only prop         |
 |                                | gun)                                      | robz_gun_wear_g0..g4: old g1 table |
 | robz_gw_two_sizes              | robz_gun_wear.inc define                  | a def carries two wear-only props; |
-|                                | robz_gw_size_check (spawn)                | the smallest class wins            |
+|                                | robz_gw_size_check (spawn)                | the smallest class wins. Quiet     |
+|                                |                                           | after loading a save (2026-12-24)  |
 
 ## Blast test spawners, blastspawn (main mod, set/interaction_entity/robz_test_blast.inc, 2026-12-05)
 
@@ -963,7 +965,8 @@ in the game [T]. Each alert branch holds only the con line.
 | robz_karl_fuel_held            | robz_karl.inc, overloads fuel_leak,       | a fuel or engine fire was asked of |
 |                                | fuel_fire, fuel_fire_2, robz_fire_engine  | the Karl: none starts (rule 4)     |
 | robz_karl_op_top_preset        | robz_karl.inc, spawn                      | the Karl already had op_top at     |
-|                                |                                           | spawn: another rule marks it open  |
+|                                |                                           | spawn: another rule marks it open. |
+|                                |                                           | Quiet after a load (2026-12-24)    |
 
 Checked and not alerted: a second mp_destroy on a dead Karl does nothing (burn and pool paths call it more than
 once, normal). A big hit on a wreck does nothing (tag robz_karl_wreck). The rung results fire once each by their

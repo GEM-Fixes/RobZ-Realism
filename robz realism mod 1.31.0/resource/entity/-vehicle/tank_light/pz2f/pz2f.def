@@ -118,8 +118,8 @@
 		{place "mgun"
 			{type "mgun_coaxial"}
 			{weapon "mg34_optic" filled}
-			{gunner "commander"}
-			{charger "commander"}
+			; 2026-12-24 owner: "whatever is realistic for htose handlings"; coaxial MG is aimed by the main gunner. Was: gunner commander, charger commander
+			{charger "gunner"}
 			("abm_mgun")
 			{basic}
 		}

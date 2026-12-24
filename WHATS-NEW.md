@@ -203,7 +203,8 @@ On open vehicles the rest of the crew keeps the wide view. About 100 vehicles al
 all; they see now. Several hull and side machine guns that could not fire, or had nobody looking along them, work now, and the
 T-34M has a gunner beside the driver. The American M4A1 and M4A1 76W can fire their roof .50 cal; on the British ones the
 fifth man looks out of the open hatch instead. In the M3 Grant the commander fires the cupola machine gun and a gunner of
-his own serves the 37 mm gun.
+his own serves the 37 mm gun. On 20 more vehicles, such as the Tetrarch, Chaffee, Stuart M5A1, IS-1 and Panzer II F, the turret or hull
+machine gun is served by the man who sits beside it.
 
 ## Accuracy on the move
 

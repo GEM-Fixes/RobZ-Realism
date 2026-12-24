@@ -3307,6 +3307,14 @@
 		{NameId 26 0}
 		{LastItem "webley"}
 	}
+	{Human "mp/eng/tankman" 0xfd00
+		{Position -742.61 -4355.36}
+		{xform zl 179.14}
+		{Player 1}
+		{MID 551}
+		{NameId 26 12}
+		{LastItem "webley"}
+	}
 	{Human "mp/ger/sturmovik2" 0xe006
 		{Position 44.09 4322.61}
 		{xform zl -103.76}
@@ -4732,6 +4740,7 @@
 	{Link 0xc023 {0xb800 "driver"}}
 	{Link 0xc02b {0xb800 "charger"}}
 	{Link 0x8186 {0xb800 "commander"}}
+	{Link 0xfd00 {0xb800 "gunner2"}}
 	{Link 0xc00a {0x9800 "gunner"}}
 	{Link 0xf00a {0x9800 "driver"}}
 	{Link 0xd014 {0x9800 "charger"}}
@@ -5144,6 +5153,7 @@
 	{Tags "enemy" "pistolw" "jammable" 0xc026}
 	{Tags "enemy" "smgw" "jammable" 0xc02a}
 	{Tags "enemy" "pistolw" "jammable" 0xc02b}
+	{Tags "enemy" "pistolw" "jammable" 0xfd00}
 	{Tags "player" "player_special_01" "hidden" "riflew" "jammable" 0xe006}
 	{Tags "enemy" 0xc025}
 	{Tags "enemy" 0xc02c}
@@ -9041,6 +9051,19 @@
 			{item "beret_eng1" {cell 2 1}{user "head"}}
 		}
 	}
+	{Inventory 0xfd00
+		{box
+			{clear}
+			{item "webley" filled {cell 0 0}}
+			{item "webley_clip" "ammo" 6 {cell 2 0}}
+			{item "webley_clip" "ammo" 6 {cell 3 0}}
+			{item "webley_clip" "ammo" 6 {cell 4 0}}
+			{item "webley_clip" "ammo" 6 {cell 5 0}}
+			{item "webley_clip" "ammo" 6 {cell 0 1}}
+			{item "webley_clip" "ammo" 6 {cell 1 1}}
+			{item "beret_eng1" {cell 2 1}{user "head"}}
+		}
+	}
 	{Inventory 0xe006
 		{box
 			{clear}
@@ -11049,6 +11072,14 @@
 		}
 	}
 	{Brain 0xc02b
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xfd00
 		{Properties
 			{control user}
 			{no_retreat}

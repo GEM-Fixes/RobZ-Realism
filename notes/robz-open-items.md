@@ -11258,8 +11258,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-924 OPEN 2026-12-24 loading a saved game runs the spawn event of every unit again. Found by reading scripts and engine code,
+                  not seen in the game yet. (1) dummy.inc: the invisible spawners behind the trench, foxhole, barbed wire and tree line
+                  buttons stay on the map with no "done" tag, so each load should build their trenches or trees once more on top of the old
+                  ones. Check: dig one foxhole, save, load, count. (2) dummy.inc smoke zones and tank.inc airborne drops start their time
+                  again. (3) construction/parts.inc: the 50 % roll for crushable walls is rolled again, so more become crushable per load.
+                  (4) The 10 s crash grace starts again (harmless, may help). (5) human_texmods.inc: a soldier may get another face.
+                  rec: a tag set at the first spawn for (1), (2), (3) and (5).
+                  Repaired the same day: three false alarms from the same cause (CHANGES 2026-12-24). A save made before that day gives
+                  robz_gun_two_classes once more. Alert robz_pool_volume_unknown came once in the Wadi Akarit mission; unit not traced
+                  (known cause: N-900). Not a fault: ss-d, ss-ki and ss-ki_single have more guns than men.
             N-923 TEST 2026-12-23 owner: "whatever is realistic for those handlings": M4A1 roof gun, M3 Grant crew. State: hidden game test: old files against new.
-                  Not run in the game: the 12 repaired missions (read only), a battle with bought tanks, saves. A save made
+                  2026-12-24: the 12 repaired missions load, save and load again with the same crews and seats. A battle with bought
+                  tanks was not played (owner 2026-12-24: "you dont need to run a battle if you already tested int he editor"). A save made
                   before this change keeps the blocked roof seat of its M4A1. Estimates: BALANCE 0zzzzzzzzzV.
                   In a mission, tags set on a unit replace the tags of its file, so a tagged Grant loses robz_gunner2_inside
                   and its gunner ducks like a man in a hatch (the same holds for all tags of the mod).

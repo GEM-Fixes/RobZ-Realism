@@ -1594,7 +1594,7 @@
 ; ============================================================================================================
 {"robz_gun_g0"
 	{on spawn
-		("robz_gun_spawn")
+		("robz_gun_spawn" c(g0))
 	}
 	{on contact
 		("robz_crash_gun_g0")
@@ -1605,7 +1605,7 @@
 }
 {"robz_gun_g1"
 	{on spawn
-		("robz_gun_spawn")
+		("robz_gun_spawn" c(g1))
 	}
 	{on contact
 		("robz_crash_gun_g1")
@@ -1616,7 +1616,7 @@
 }
 {"robz_gun_g2"
 	{on spawn
-		("robz_gun_spawn")
+		("robz_gun_spawn" c(g2))
 	}
 	{on contact
 		("robz_crash_gun_g2")
@@ -1627,7 +1627,7 @@
 }
 {"robz_gun_g3"
 	{on spawn
-		("robz_gun_spawn")
+		("robz_gun_spawn" c(g3))
 	}
 	{on contact
 		("robz_crash_gun_g3")
@@ -1638,7 +1638,7 @@
 }
 {"robz_gun_g4"
 	{on spawn
-		("robz_gun_spawn")
+		("robz_gun_spawn" c(g4))
 	}
 	{on contact
 		("robz_crash_gun_g4")
@@ -1649,7 +1649,7 @@
 }
 {"robz_gun_fixed"
 	{on spawn
-		("robz_gun_spawn")
+		("robz_gun_spawn" c(fixed))
 	}
 	{on contact
 		("robz_crash_gun_fixed")
@@ -1667,31 +1667,31 @@
 ; ============================================================================================================
 {"robz_gun_wear_g0"
 	{on spawn
-		("robz_gw_size_check")
+		("robz_gw_size_check" c(g0))
 		{tags add "gw_size_g0"}
 	}
 }
 {"robz_gun_wear_g1"
 	{on spawn
-		("robz_gw_size_check")
+		("robz_gw_size_check" c(g1))
 		{tags add "gw_size_g1"}
 	}
 }
 {"robz_gun_wear_g2"
 	{on spawn
-		("robz_gw_size_check")
+		("robz_gw_size_check" c(g2))
 		{tags add "gw_size_g2"}
 	}
 }
 {"robz_gun_wear_g3"
 	{on spawn
-		("robz_gw_size_check")
+		("robz_gw_size_check" c(g3))
 		{tags add "gw_size_g3"}
 	}
 }
 {"robz_gun_wear_g4"
 	{on spawn
-		("robz_gw_size_check")
+		("robz_gw_size_check" c(g4))
 		{tags add "gw_size_g4"}
 	}
 }

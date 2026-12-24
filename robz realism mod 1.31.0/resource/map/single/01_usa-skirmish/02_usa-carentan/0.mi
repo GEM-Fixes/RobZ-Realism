@@ -1410,6 +1410,14 @@
 		{NameId 135 52}
 		{LastItem "colt"}
 	}
+	{Human "mp/usa/tankman" 0xfd00
+		{Position -3487.38 7908.43}
+		{xform zl -115.08 y 4.18 zw -62.68}
+		{Player 2}
+		{MID 515}
+		{NameId 135 68}
+		{LastItem "colt"}
+	}
 	{Human "mp/usa/tankman" 0xd009
 		{Position -3226.83 7891.46}
 		{xform zl -27.69 y 7.18 zw -154.55}
@@ -9928,6 +9936,7 @@
 	{Link 0x81cc {0xac00 "driver"}}
 	{Link 0xd031 {0xac00 "charger"}}
 	{Link 0xd01f {0xac00 "commander"}}
+	{Link 0xfd00 {0xac00 "gunner2"}}
 	{Link 0xd028 {0xe800 "driver"}}
 	{Link 0xd013 {0xe800 "gunner"}}
 	{Link 0x81a2 {0xe800 "commander"}}
@@ -10169,6 +10178,7 @@
 	{Tags "pistolw" "jammable" 0xd028}
 	{Tags "pistolw" "jammable" 0xd021}
 	{Tags "pistolw" "jammable" 0xd031}
+	{Tags "pistolw" "jammable" 0xfd00}
 	{Tags "pistolw" "jammable" 0xd009}
 	{Tags "smgw" "jammable" 0xd00b}
 	{Tags "pistolw" "jammable" 0xd02b}
@@ -11542,6 +11552,17 @@
 		}
 	}
 	{Inventory 0xd031
+		{box
+			{clear}
+			{item "colt" filled {cell 0 0}}
+			{item "colt_mag" "ammo" 7 {cell 2 0}}
+			{item "colt_mag" "ammo" 7 {cell 3 0}}
+			{item "colt_mag" "ammo" 7 {cell 4 0}}
+			{item "bandage" 3 {cell 0 1}}
+			{item "tankhelmet_usa" {cell 2 1}{user "head"}}
+		}
+	}
+	{Inventory 0xfd00
 		{box
 			{clear}
 			{item "colt" filled {cell 0 0}}
@@ -17841,6 +17862,15 @@
 		}
 	}
 	{Brain 0xd031
+		{Properties
+			{control user}
+			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xfd00
 		{Properties
 			{control user}
 			{move_mode hold}

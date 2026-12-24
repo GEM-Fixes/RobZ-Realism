@@ -1552,6 +1552,14 @@
 		{NameId 28 69}
 		{LastItem "webley"}
 	}
+	{Human "mp/eng/tankman" 0xfd00
+		{Position -1923.35 -5694.45}
+		{xform zl 179.82}
+		{Player 1}
+		{MID 498}
+		{NameId 28 86}
+		{LastItem "webley"}
+	}
 	{Human "mp/eng/mgun" 0x9024
 		{Position -3546.03 1975.02}
 		{xform zl 133.23}
@@ -4607,6 +4615,14 @@
 		{Player 1}
 		{MID 226}
 		{NameId 26 0}
+		{LastItem "webley"}
+	}
+	{Human "mp/eng/tankman" 0xfd01
+		{Position -2144.04 -5672.55}
+		{xform zl -20.08 y 0.2 zw -159.06}
+		{Player 1}
+		{MID 499}
+		{NameId 26 67}
 		{LastItem "webley"}
 	}
 	{Human "mp/eng/tankman" 0xe04b
@@ -9628,6 +9644,7 @@
 	{Link 0x9006 {0xe800 "driver"}}
 	{Link 0x900e {0xe800 "charger"}}
 	{Link 0x900c {0xe800 "commander"}}
+	{Link 0xfd00 {0xe800 "gunner2"}}
 	{Link 0x80f4 {0xb406 "gunner"}}
 	{Link 0x80ee {0xb406 "driver"}}
 	{Link 0x80ea {0xb406 "charger"}}
@@ -9636,6 +9653,7 @@
 	{Link 0xe04d {0xa802 "driver"}}
 	{Link 0xe049 {0xa802 "charger"}}
 	{Link 0xe04b {0xa802 "commander"}}
+	{Link 0xfd01 {0xa802 "gunner2"}}
 	{Link 0xc03d {0xbe00 "gunner"}}
 	{Link 0xc03b {0xbe00 "driver"}}
 	{Link 0xc03f {0xbe00 "charger"}}
@@ -9774,6 +9792,7 @@
 	{Tags "smgw" "jammable" 0x900a}
 	{Tags "pistolw" "jammable" 0x900c}
 	{Tags "pistolw" "jammable" 0x900e}
+	{Tags "pistolw" "jammable" 0xfd00}
 	{Tags "mgunw" "jammable" 0x9024}
 	{Tags "mgunw" "jammable" 0x9026}
 	{Tags "mgunw" "jammable" 0x9028}
@@ -9986,6 +10005,7 @@
 	{Tags "smgw" "jammable" 0x82f8}
 	{Tags "pistolw" "jammable" 0xe045}
 	{Tags "pistolw" "jammable" 0xe049}
+	{Tags "pistolw" "jammable" 0xfd01}
 	{Tags "pistolw" "jammable" 0xe04b}
 	{Tags "smgw" "jammable" 0xe04d}
 	{Tags "player" "player_start" "start" "jammable" "riflew" 0x831f}
@@ -11607,6 +11627,19 @@
 		}
 	}
 	{Inventory 0x900e
+		{box
+			{clear}
+			{item "webley" filled {cell 0 0}}
+			{item "webley_clip" "ammo" 6 {cell 2 0}}
+			{item "webley_clip" "ammo" 6 {cell 3 0}}
+			{item "webley_clip" "ammo" 6 {cell 4 0}}
+			{item "webley_clip" "ammo" 6 {cell 5 0}}
+			{item "webley_clip" "ammo" 6 {cell 0 1}}
+			{item "webley_clip" "ammo" 6 {cell 1 1}}
+			{item "beret_eng1" {cell 2 1}{user "head"}}
+		}
+	}
+	{Inventory 0xfd00
 		{box
 			{clear}
 			{item "webley" filled {cell 0 0}}
@@ -14600,6 +14633,19 @@
 		}
 	}
 	{Inventory 0xe049
+		{box
+			{clear}
+			{item "webley" filled {cell 0 0}}
+			{item "webley_clip" "ammo" 6 {cell 2 0}}
+			{item "webley_clip" "ammo" 6 {cell 3 0}}
+			{item "webley_clip" "ammo" 6 {cell 4 0}}
+			{item "webley_clip" "ammo" 6 {cell 5 0}}
+			{item "webley_clip" "ammo" 6 {cell 0 1}}
+			{item "webley_clip" "ammo" 6 {cell 1 1}}
+			{item "beret_eng1" {cell 2 1}{user "head"}}
+		}
+	}
+	{Inventory 0xfd01
 		{box
 			{clear}
 			{item "webley" filled {cell 0 0}}
@@ -18536,6 +18582,14 @@
 			{retreat_ratio 0}
 		}
 	}
+	{Brain 0xfd00
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
 	{Brain 0x9024
 		{Properties
 			{control user}
@@ -19894,6 +19948,14 @@
 		}
 	}
 	{Brain 0xe049
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xfd01
 		{Properties
 			{control user}
 			{no_retreat}

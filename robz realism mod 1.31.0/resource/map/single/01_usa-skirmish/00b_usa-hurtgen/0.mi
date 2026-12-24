@@ -4983,6 +4983,13 @@
 		{MID 335}
 		{NameId 4 16}
 	}
+	{Human "mp/usa/tankman" 0xfd00
+		{Position 633.2 6889.17}
+		{xform zl 125.86 y 2.1 zw 54.45}
+		{Player 2}
+		{MID 400}
+		{NameId 4 17}
+	}
 	{Human "mp/usa/tankman" 0x81ba
 		{Position 455.38 6861.48}
 		{xform zl -33.1 y 1.46 zw 33.95}
@@ -7818,6 +7825,7 @@
 	{Link 0x81b4 {0x9801 "driver"}}
 	{Link 0x81b8 {0x9801 "charger"}}
 	{Link 0x81ae {0x9801 "commander"}}
+	{Link 0xfd00 {0x9801 "gunner2"}}
 	{Link 0xc019 {0xb01c "driver"}}
 	{Link 0xc01a {0xb01c "gunner"}}
 	{Link 0xc009 {0xb01c "gunner2"}}
@@ -8349,6 +8357,7 @@
 	{Tags "alliedcrew" 0x81b4}
 	{Tags "alliedcrew" 0x81b5}
 	{Tags "alliedcrew" 0x81b8}
+	{Tags "alliedcrew" 0xfd00}
 	{Tags "alliedcrew" 0x81ba}
 	{Tags "alliedcrew" 0x81bc}
 	{Tags "alliedcrew" 0x81bd}
@@ -13280,6 +13289,17 @@
 			{item "tankhelmet_usa" {cell 2 1}{user "head"}}
 		}
 	}
+	{Inventory 0xfd00
+		{box
+			{clear}
+			{item "colt" filled {cell 0 0}}
+			{item "colt_mag" "ammo" 7 {cell 2 0}}
+			{item "colt_mag" "ammo" 7 {cell 3 0}}
+			{item "colt_mag" "ammo" 7 {cell 4 0}}
+			{item "bandage" 3 {cell 0 1}}
+			{item "tankhelmet_usa" {cell 2 1}{user "head"}}
+		}
+	}
 	{Inventory 0x81ba
 		{box
 			{clear}
@@ -16859,6 +16879,14 @@
 		}
 	}
 	{Brain 0x81b8
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xfd00
 		{Properties
 			{control user}
 			{no_retreat}

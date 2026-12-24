@@ -420,6 +420,8 @@
 
 ; robz_gw_size_check: run by the wear-only blocks robz_gun_wear_g0 .. g4 (cannon.inc) on spawn, before their own
 ;   tag goes on. 2026-12-05 owner: "186 add wear classes": new. Alert robz_gw_two_sizes when a wear class tag is already there.
+;   Arg c = the class of the calling block (g0 to g4). Its own tag may be there already: loading a saved game runs the
+;   spawn event of every unit again. 2026-12-24 save test of 12 missions: was without arg c, 7 false alarms after one load.
 (define "robz_gw_size_check"
 	{tags remove "gw_size_any"}
 	{if tagged "gw_size_g0" {tags add "gw_size_any"}
@@ -428,6 +430,7 @@
 	else tagged "gw_size_g3" {tags add "gw_size_any"}
 	else tagged "gw_size_g4" {tags add "gw_size_any"}
 	}
+	{if tagged "gw_size_%c" {tags remove "gw_size_any"}}
 	{if tagged "gw_size_any"
 		{con "ROBZ-ALERT robz_gw_two_sizes: a gun def carries two wear-only props robz_gun_wear_g0 to g4, the smallest class wins in the dispatch, fix the def, in robz_gun_wear.inc robz_gw_size_check"}
 	}
