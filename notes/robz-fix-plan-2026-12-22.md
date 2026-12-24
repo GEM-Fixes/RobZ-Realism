@@ -67,7 +67,7 @@ E3 is pull request 335, and the reload of an empty weapon after a resupply (wide
 | E1 | A salvo that has begun goes on when the target moves out of range | `src/game/entity/eWeaponShooterBullet.cpp:71-72` | the trigger stays down: no fire, no driving, no new orders. No data edit can fix it | **do it**, exact text in 4-guns 1c |
 | E2 | A salvo that runs dry releases the trigger before the reload | same file, `:241-244` | the vehicle is locked for the whole reload | **do it**, 4-guns 1d |
 | E3 | On an attack order the launcher rifle counts too | `src/game/entity/eWeaponSelector.cpp:73-88` | the engine stops at the gun in hand | worth it; bazooka and Panzerfaust men draw the launcher too |
-| E4 | A gun with the tag mount_only never goes into the hand | `src/game/inventory/eInventoryHolderHandRight.cpp:14`, `src/game/entity/eWeaponSelector.cpp:202` | ends the grenade limit of the data edit | later |
+| E4 | A gun with the tag mount_only never goes into the hand | `src/game/inventory/eInventoryHolderHandRight.cpp:14`, `src/game/entity/eWeaponSelector.cpp:202` | ends the grenade limit of the data edit | written 2026-12-24, N-933: the pickup, the double click and the choice are closed instead of canHold |
 | E5 | Torn wheels lose their volume on the wreck | `src/game/entity/eEntityAPI.cpp`, `Entity::SetSkeleton` | cures every vehicle and mod at once | later |
 | E6 | Repair looks for the nearest place that can be reached | `eOrderBind.cpp:687-704` | it compares a distance with a squared distance | later, small |
 | E7 | A broken part switches its weapon off itself | `src/game/entity/eActorComponent.cpp:168` | no script can switch a broken gun on again | later |

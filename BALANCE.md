@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz4. .50 cal, DShK and 13.2 mm are no longer chosen as a hand weapon (2026-12-24)
 0zzzzzzzzz3. Smoke blocks sight and aim from the first moment (2026-12-24)
 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
@@ -263,6 +264,20 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz4. .50 cal, DShK and 13.2 mm are no longer chosen as a hand weapon (2026-12-24)
+
+Owner 2026-12-24: "They shouldn't be able to hold it in hand as a weapon". N-933. Read only, not run in the game [T]. File:
+set/target/ammo.set, the 29 rows for hmgun rounds without ready_for_shot or charging, in all 8 blocks that have them.
+
+| who chooses a target with 12.7 to 13.2 mm rounds | before | now |
+|---|---|---|
+| player's soldier, gun in his inventory or hands | first choice, above the rifle | never |
+| tripod, stand, vehicle, boat; player or bot      | by the table                  | the same |
+| bot's soldier, gun in his inventory              | first choice, above the rifle | the same |
+
+The rows got {enable_for_human_user 0}, and each block a row {"hmgun" {disable}} after its last hmgun row, so that the general "bullet" row
+does not take these rounds. A new row for rounds with the tag "bullet" (AP, for example) belongs below that row.
 
 ## 0zzzzzzzzz3. Smoke blocks sight and aim from the first moment (2026-12-24)
 

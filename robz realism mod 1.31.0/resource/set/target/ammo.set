@@ -88,9 +88,10 @@
 		{"zenite fg"}
 		{"zenite ap"}
 		{"zenite"}
-		{"hmgun inc"}
-		{"hmgun ap"}
-		{"hmgun"}
+		{"hmgun inc"														{enable_for_human_user 0}}
+		{"hmgun ap"															{enable_for_human_user 0}}
+		{"hmgun"															{enable_for_human_user 0}}
+		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 
 		;--------------------------------------------------------------------------------------------------------------
 
@@ -264,9 +265,10 @@
 		{"zenite fg"}
 		{"zenite ap"}
 		{"zenite"}
-		{"hmgun inc"}
-		{"hmgun ap"}
-		{"hmgun"}
+		{"hmgun inc"														{enable_for_human_user 0}}
+		{"hmgun ap"															{enable_for_human_user 0}}
+		{"hmgun"															{enable_for_human_user 0}}
+		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 
 		;--------------------------------------------------------------------------------------------------------------
 
@@ -466,9 +468,10 @@
 		{"zenite fg"}
 		{"zenite ap"}
 		{"zenite"}
-		{"hmgun inc"}
-		{"hmgun ap"}
-		{"hmgun"}
+		{"hmgun inc"														{enable_for_human_user 0}}
+		{"hmgun ap"															{enable_for_human_user 0}}
+		{"hmgun"															{enable_for_human_user 0}}
+		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 
 		;--------------------------------------------------------------------------------------------------------------
 
@@ -673,9 +676,10 @@
 		{"zenite fg"}
 		{"zenite ap"}
 		{"zenite"}
-		{"hmgun inc"}
-		{"hmgun ap"}
-		{"hmgun"}
+		{"hmgun inc"														{enable_for_human_user 0}}
+		{"hmgun ap"															{enable_for_human_user 0}}
+		{"hmgun"															{enable_for_human_user 0}}
+		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 
 		;--------------------------------------------------------------------------------------------------------------	;;;;;;;;;;;;;;;;;;
 
@@ -857,8 +861,9 @@
 		{"hmgun"															{charging}}
 
 		{"zenite"}
-		{"hmgun"}
-		{"hmgun ap"}
+		{"hmgun"															{enable_for_human_user 0}}
+		{"hmgun ap"															{enable_for_human_user 0}}
+		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 		{"zenite ap"}
 
 		;--------------------------------------------------------------------------------------------------------------
@@ -939,9 +944,10 @@
 		{"zenite"}
 		{"shell fg"}
 		{"shell ap"}
-		{"hmgun inc"}
-		{"hmgun ap"}
-		{"hmgun"}
+		{"hmgun inc"														{enable_for_human_user 0}}
+		{"hmgun ap"															{enable_for_human_user 0}}
+		{"hmgun"															{enable_for_human_user 0}}
+		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 		{"light"}
 	}
 
@@ -1114,18 +1120,19 @@
 
 		{"zenite ap" 					{volume "engine"}}
 		{"zenite" 						{volume "engine"}}
-		{"hmgun ap" 					{volume "engine"}}
-		{"hmgun" 						{volume "engine"}}
+		{"hmgun ap" 					{volume "engine"}					{enable_for_human_user 0}}
+		{"hmgun" 						{volume "engine"}					{enable_for_human_user 0}}
 
 		{"zenite ap" 					{volume "body"}}
 		{"zenite" 						{volume "body"}}
-		{"hmgun ap" 					{volume "body"}}
-		{"hmgun" 						{volume "body"}}
+		{"hmgun ap" 					{volume "body"}						{enable_for_human_user 0}}
+		{"hmgun" 						{volume "body"}						{enable_for_human_user 0}}
 
 		{"zenite ap"}
 		{"zenite"}
-		{"hmgun ap"}
-		{"hmgun"}
+		{"hmgun ap"															{enable_for_human_user 0}}
+		{"hmgun"															{enable_for_human_user 0}}
+		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 
 		;--------------------------------------------------------------------------------------------------------------
 
@@ -1383,18 +1390,19 @@
 
 		{"zenite ap" 					{volume "engine"}}
 		{"zenite" 						{volume "engine"}}
-		{"hmgun ap" 					{volume "engine"}}
-		{"hmgun" 						{volume "engine"}}
+		{"hmgun ap" 					{volume "engine"}					{enable_for_human_user 0}}
+		{"hmgun" 						{volume "engine"}					{enable_for_human_user 0}}
 
 		{"zenite ap" 					{volume "body"}}
 		{"zenite" 						{volume "body"}}
-		{"hmgun ap" 					{volume "body"}}
-		{"hmgun" 						{volume "body"}}
+		{"hmgun ap" 					{volume "body"}						{enable_for_human_user 0}}
+		{"hmgun" 						{volume "body"}						{enable_for_human_user 0}}
 
 		{"zenite ap"}
 		{"zenite"}
-		{"hmgun ap"}
-		{"hmgun"}
+		{"hmgun ap"															{enable_for_human_user 0}}
+		{"hmgun"															{enable_for_human_user 0}}
+		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 
 		;--------------------------------------------------------------------------------------------------------------
 

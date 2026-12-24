@@ -11268,6 +11268,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-933 TEST 2026-12-24 owner: "They shouldn't be able to hold it in hand as a weapon" (CHANGES 2026-12-24). In game: (1) rifleman with a .50 in
+                  his inventory, enemy squad at 60 m and at 140 m, then an armoured car: he fires his rifle or stays, never draws the .50;
+                  (2) double click on the .50, then an enemy comes: he goes back to the rifle; (3) M2HB tripod, DShK stand, Sherman roof .50
+                  and M16 fire as before and change between ball and AP; (4) take the .50 off the Sherman and put it back: it fires.
+                  OPEN: AS64 keeps mount_only out of the hands (own change in as2). With it: (5) double click does nothing, a pickup leaves the
+                  rifle in the hands, grenades can always be thrown.
+
             N-932 DONE 2026-12-24 owner: "They should be remembered by a save": running script timers in older saves. Checked with the file reader of
                   both AS64 versions, not run in the game: all numbers of 1.31.6 (db37afce3) are the same in main again.
                   RULE for scripts: new lines go to the end of robz_load.inc, never into the middle; lines for one AS64 version only go to
