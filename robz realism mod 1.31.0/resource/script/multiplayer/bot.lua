@@ -81,6 +81,7 @@ Context = {
 	LastDeepStrikeTime = 0, -- Elapsed() at last airborne deep-strike drop
 	AirborneSquads = {},    -- squadId -> true, elite airborne squads sent at enemy bases
 	LastOfficerTime = 0,  -- Elapsed() at last officer keep-alive
+	OfficerCame = nil,    -- Elapsed() at which the last officer arrived
 	LastAtRifleTime = 0,  -- Elapsed() at last AT-rifle keep-alive
 	LastAssaultGunTime = 0, -- Elapsed() at last assault-gun escort keep-alive
 	LastSupportVehicleTime = 0, -- Elapsed() at last support-vehicle keep-alive
@@ -121,6 +122,8 @@ Context = {
 	LastBarrageGunTime = 0, -- Elapsed() at last howitzer or mortar trickle
 	LastAaGunTime = 0, -- Elapsed() at last anti-aircraft gun trickle
 	GunCheckTime = nil, -- Elapsed() at the last look at them
+	LastGunBought = nil, -- Elapsed() at the last bought gun of any kind
+	ArmourSinceGun = false, -- a tank or tank destroyer has come since then
 	BigGun = nil,      -- { unit, from }: the dear gun the bot saves for right now
 	BigGunNext = 0,    -- Elapsed() from which it may save again
 	BigGuns = {},      -- unit name -> how many of this dear gun were bought
@@ -270,6 +273,9 @@ local ArtySafeMin      = 1500    -- world units; standoff floor from the nearest
 local OfficerUnlock   = 600     -- seconds before officers become available (~10 min)
 local OfficerIntervalSec  = 50   -- seconds between officer checks
 local OfficerCap      = 1       -- max live officers
+-- RobZ Realism 2026-12-24, owner: "Fix the bot scripts": a dead officer was replaced as soon as his card was charged, after
+-- 150 s in some presets of 1941 to 1943 and after 1800 s in the others. Now he is replaced after 1800 s in all of them.
+local OfficerRestSec  = 1800
 
 -- AT-rifle keep-alive: from mid phase on, keep one AT rifle on the field (anti half-track).
 local AtRifleIntervalSec  = 40   -- seconds between AT-rifle keep-alive checks
@@ -1103,6 +1109,8 @@ function SpawnSlotFree()
 			if lost.wave and lost.wave == Context.LastWaveTime then Context.WaveRemaining = Context.WaveRemaining + 1 end
 			Context.LastLost = lost
 			-- A dear gun without a card in this preset: save for another one at once (SaveForGun).
+			-- And no pause for a gun that never came.
+			if lost.info and lost.info.gun then Context.LastGunBought = nil end
 			if lost.info and lost.info.dear and lost.info.gun then
 				Context.BigGunNext = Elapsed()
 				Context.BigGuns[lost.info.unit] = math.max(0, (Context.BigGuns[lost.info.unit] or 0) - 1)
@@ -1649,7 +1657,10 @@ function GetUnitToSpawn(flags, units)
 		local elitePhaseOk = (not unit.elite) or (phase.name == "early")
 		local eliteCapOk = not (g and unit.elite and GroupEliteCount(g) >= 1)
 		local eliteOk = elitePhaseOk and eliteCapOk
+		-- Officers have their own trickle too. The last resort below (a tier without a candidate) takes anything in this pool,
+		-- so a wave of the first minutes could buy an officer, send him to the front and leave a second one to the trickle.
 		if affordable and unlockOk and retireOk and ready and phaseOk and eliteOk
+		and unit.class ~= UnitClass.Officer
 		and unit.class ~= UnitClass.Cannon then -- towed guns: own trickles, see "TOWED GUNS"
 			table.insert(pool, unit)
 		end
@@ -2272,12 +2283,14 @@ function OnGameStart()
 	Context.LastDeepStrikeTime = 0
 	Context.AirborneSquads = {}
 	Context.LastOfficerTime = 0
+	Context.OfficerCame = nil
 	Context.LastAtRifleTime = 0
 	Context.LastAssaultGunTime = 0
 	Context.LastSupportVehicleTime = 0
 	Context.LastGunTime = 0
 	Context.LastBarrageGunTime = 0
 	Context.LastAaGunTime = 0
+	Context.LastGunBought = nil
 	Context.BigGun, Context.BigGunNext, Context.BigGuns = nil, 0, {}
 	Context.Tractors = {}
 	Context.GunCheckTime = nil
@@ -2508,6 +2521,8 @@ local BigGunAskSec   = 5   -- seconds between two attempts to buy it
 local TowSec         = 300 -- the tractor drives back after this
 local TowFreeSec     = 120 -- a gun behind its tractor takes no orders; the first own order comes after this
 local GunCountSec    = 600
+local GunRestSec     = 300 -- seconds after a bought gun, of any kind, without another one: the money goes to tanks and infantry
+local GunLongRestSec = 600 -- the same as long as no tank or tank destroyer has come since that gun
 local GunRotationPeriod = 60 * 1000 -- ms between two orders; a failed push starts again with the next one
 local GunKeepDist    = 200 * UnitsPerMetre -- the reach of an anti-tank gun
 local GunShareDist   = 150 * UnitsPerMetre -- a second gun takes another flag when that one is no further from the front
@@ -2541,6 +2556,12 @@ function GunCount(kind)
 		end
 	end
 	return live, all
+end
+
+-- The kinds share one pause, or the three caps together take the money of the tanks.
+local function GunsRest()
+	if Context.LastGunBought == nil then return false end
+	return Elapsed() - Context.LastGunBought < (Context.ArmourSinceGun and GunRestSec or GunLongRestSec)
 end
 
 local function GunRoom(kind, cap)
@@ -2766,11 +2787,14 @@ end
 function GunTrickle(flags)
 	if not (Context.GunCrews and Context.GunCrews.push) or Context.GunCheckTime == Elapsed() then return false end
 	Context.GunCheckTime = Elapsed()
+	if GunsRest() then return false end
 	local tanks = BotApi.Commands:EnemyHasTanks()
-	return TryGun(flags, "front", "LastGunTime", "GUN", FrontGunIntervalSec * (tanks and 0.5 or 1), FrontGunCapNow(tanks))
+	local bought = TryGun(flags, "front", "LastGunTime", "GUN", FrontGunIntervalSec * (tanks and 0.5 or 1), FrontGunCapNow(tanks))
 		or TryGun(flags, "barrage", "LastBarrageGunTime", "BARRAGEGUN", BarrageGunIntervalSec, BarrageGunCapNow(flags),
 			function() return CurrentPhase(Elapsed()).name ~= "early" end)
 		or TryGun(flags, "aa", "LastAaGunTime", "AAGUN", AaGunIntervalSec, AaGunCapNow())
+	if bought then Context.LastGunBought, Context.ArmourSinceGun = Elapsed(), false end
+	return bought
 end
 
 -- Dear guns (dear = true): a bot spends its money as it comes and would never have enough for them. So now and then, while it is
@@ -2780,7 +2804,7 @@ function SaveForGun(flags)
 	if not (Context.GunCrews and Context.GunCrews.push) then return false end
 	local big = Context.BigGun
 	if not big then
-		if Elapsed() < Context.BigGunNext or CurrentPhase(Elapsed()).name == "early" or IsLosing(flags)
+		if GunsRest() or Elapsed() < Context.BigGunNext or CurrentPhase(Elapsed()).name == "early" or IsLosing(flags)
 		or HeldFlagCount(flags) <= 0 or Elapsed() < (Context.ArmorBankUntil or 0) then return false end
 		Context.BigGunNext = Elapsed() + BigGunAskSec
 		local guns = {}
@@ -2802,6 +2826,7 @@ function SaveForGun(flags)
 	local ok = SpawnUnit(big.unit, MaxSquadSize)
 	print("[AISPAWN] BIGGUN try=" .. tostring(big.unit.unit) .. " ok=" .. tostring(ok))
 	if ok then
+		Context.LastGunBought, Context.ArmourSinceGun = Elapsed(), false
 		ClaimSpawnSlot({ kind = "trickle", info = big.unit })
 		Context.BigGuns[big.unit.unit] = (Context.BigGuns[big.unit.unit] or 0) + 1
 		Context.BigGun, Context.BigGunNext = nil, Elapsed() + BigGunRestSec
@@ -2970,7 +2995,8 @@ function OnGameQuant()
 	if Elapsed() - Context.LastOfficerTime >= OfficerIntervalSec * IntervalMult() and SpawnSlotFree() then
 		Context.LastOfficerTime = Elapsed()
 		if Elapsed() >= OfficerUnlock
-		and OfficerOnField() < OfficerCap then
+		and OfficerOnField() < OfficerCap
+		and (Context.OfficerCame == nil or Elapsed() - Context.OfficerCame >= OfficerRestSec) then
 			local off = GetOfficerUnit()
 			if off then
 				Context.SpawnInfo = off
@@ -3415,6 +3441,10 @@ function OnGameSpawn(args)
 	Context.SpawnFlags.isRare = false
 	if info then
 		Context.FieldUnits[args.squadId] = info
+		if info.class == UnitClass.Officer then Context.OfficerCame = Elapsed() end
+		if info.class == UnitClass.Tank or info.class == UnitClass.HeavyTank or info.class == UnitClass.ATTank then
+			Context.ArmourSinceGun = true
+		end
 		if info.class == UnitClass.ArtilleryTank and info.assault then
 			print("[AISPAWN] ASSAULTGUN_SPAWNED squad=" .. tostring(args.squadId)
 				.. " unit=" .. tostring(info.unit)

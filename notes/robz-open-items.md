@@ -11290,6 +11290,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Later the same day, owner: "Nothing should be left out for the bot": all gun cards are in. Look also at: does a tractor bring the gun to
                   the flag, let it go and drive back; do heavy howitzers at the spawn stand in the way of new units; does the saving for a
                   dear gun (game.log: BIGGUN) leave the bot too weak. A player's own tractor must never drop its gun by itself.
+                  Later still, owner: "Fix the bot scripts": the guns took the money of the tanks; now 5 to 10 minutes between two guns of a bot
+                  (GunRestSec, GunLongRestSec), numbers in CHANGES. Officers: one, from minute 10, replaced after 30 minutes at the earliest.
             N-933 TEST 2026-12-24 owner: "They shouldn't be able to hold it in hand as a weapon" (CHANGES 2026-12-24). In game: (1) rifleman with a .50 in
                   his inventory, enemy squad at 60 m and at 140 m, then an armoured car: he fires his rifle or stays, never draws the .50;
                   (2) double click on the .50, then an enemy comes: he goes back to the rifle; (3) M2HB tripod, DShK stand, Sherman roof .50

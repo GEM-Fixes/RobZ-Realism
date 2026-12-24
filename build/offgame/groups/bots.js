@@ -57,13 +57,16 @@ function run(S, K, o) {
   }
 
   // ---- towed guns: only where the crews push them (AS64 1.3.0 Enhanced), few at a time, one flag each
+  const all = { with: 0, without: 0 }, armour = R => ['tanks', 'tank hunters', 'assault guns'].reduce((n, k) => n + (R.roles[k] || 0), 0);
   for (const [army, year] of MATCHES) {
     const at = army + ' ' + year + ', towed guns: ', go = crews => B.play({ cards: shops[year], lua, army, flags: F11, seed: 1, seconds: 1800, log: start('2v2_bastogne'), crews }), no = go(false), yes = go(true);
     K.is(at + 'bought where crews do not push', no.roles.guns || 0, 0, BOT);
     K.is(at + 'script errors', list(yes.errors.filter(e => !HARMLESS.test(e))), 'none', BOT);
     K.is(at + 'bought where crews push', (yes.roles.guns || 0) > 0, true, BOT);
     K.below(at + 'standing at once', yes.gunsAlive || 0, 7, BOT);
+    all.with += armour(yes); all.without += armour(no);
   }
+  K.is('towed guns: armour of all these matches with guns is 75 % or more of that without (' + all.with + ' / ' + all.without + ')', all.with >= 0.75 * all.without, true, BOT);
 
   // ---- the seat of a bot in its team, for both orders of the lobby list
   const probe = t => t.map((s, i) => '[LUA] [AISPAWN] START_PROBE team=' + s + ' enemyTeam=' + (s === 'a' ? 'b' : 'a') + ' army=ger teamSize=2 hostId=1 playerId=' + (i + 1) + ' players=nil\n').join('');
