@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## A list of the weapons that barrage by themselves (2026-12-24, AS64 1.3.0 Enhanced only, not run in the game)
+
+Owner 2026-12-24: "Anything over 250 range in robz should be considered artillery. Should probably be a list of weapons in a mod that
+tells what is barrage." and "Add handling from robz switch mode, they shouldn't do it unless switched."
+- New file as64/resource/set/as64/barrage.set: 96 weapons that AS64's crews may barrage with by themselves (howitzers, the barrage
+  mode of field, tank and anti-aircraft guns, mortars, rocket launchers) and 5 that only look like artillery and do not (the direct
+  mode of the 17 cm Kanone 18, the 260 m gun of the veteran Jagdtiger, the 44M Buzoganyveto, the rockets of the IL-2 and the P-51).
+- Mortars and rocket launchers under 250 m are on it as well. A gun that switches barrages only after the switch.
+- No weapon changes: the original game, Classic and AS64 before 1.3.0 do not read the file.
+- tests/check_barrage_list.py fails when an artillery weapon is not on the list or a listed one has no file.
+
 ## Broken weapons stay broken after loading a saved game (2026-12-24, hidden game test: old files against new)
 
 Owner 2026-12-24: "Check and fix". Cause: a save keeps the broken part, but not that the script switched its weapon off. Open item N-925.
