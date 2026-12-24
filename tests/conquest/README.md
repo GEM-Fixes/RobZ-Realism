@@ -14,6 +14,14 @@ count when AS64 compares the files of two players, as every file of a mod does.
 | `as64/localization/#robz_conquest.lng` | the names in English | by the program; the groups of the atlas and the old battalions by hand |
 | `as64/localization/as64/#robz_conquest_<language>.lng` | the names that differ in that language | by the program |
 
+## The Pacific
+
+`atlas_pacific.set`, `battalions_pacific.set` and the cards of `units_*_pacific.set` stand beside the two lists, and their names in `#robz_conquest_pacific*.lng`
+and `#robz_conquest_cards_pacific.lng`. AS64 reads them after the two lists. An AS64 that does not know them passes over them; put no fourth
+road and none of the keys `picture`, `name` and `army` into `atlas.set`, which older ones would refuse. `make_conquest_lists.py` does not write these
+files: change them by hand. The check reads them, and `--fix` writes `men` and `price` of every line. A new card of `units_*_pacific.set` needs a picture in
+`as64/resource/interface/scene/unit_icon` and `unit_icon_small`.
+
 ## Change something
 
 1. A formation, a line, a source: `plan.json` (one formation in a line). A name: `conquest_names.py`.

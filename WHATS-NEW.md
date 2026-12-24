@@ -375,6 +375,9 @@ Only for AS64 1.3.0 and later: the mod brings the lists of its Conquest mode. Yo
 section, such as a Karl mortar, a flak section or captured Panthers. Paratroopers of the airborne formations and companies land by parachute
 anywhere on the map. Normal matches do not change.
 
+The Pacific is there too, with roads through the Central Pacific, the Southwest Pacific and Burma: 15 sectors, 89 more formations and 55 more
+companies of the USA, the Commonwealth and Japan.
+
 ## Soldier animations: climbing, cover and leaning
 
 Soldiers can now climb over fences, walls, wire fences, concrete blocks and crates, with a new climb action and cursor

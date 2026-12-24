@@ -1,0 +1,29 @@
+;SDL
+; Conquest: the cards that only the battalions of battalions_pacific.set buy, beside those of units_42.set. Only AS64 reads this
+; file, and only for a battle of this mode: no other match sells them and no bot buys them there. Every soldier and vehicle is one
+; that the mod has. The price of a squad is the sum of its soldiers' scores, as for the squads of the unit lists.
+; Made by make_cards.py.
+{units
+	(include "/set/multiplayer/units/_macros.inc")
+
+	; ANZAC Section: the soldiers of 9th_division_squad_hero(eng)
+	{"anzac_section_cq(eng)"
+		{charge 0} {fore 1.0} {cost 221} {level 1}
+		{tags "inf_only 42 eng"} {group "cq_p1"} {button "squad1"}
+		{content "mp/eng/eng_anzac_sl:1 mp/eng/eng_anzac_mg:2 mp/eng/eng_anzac_mg_assist:2 mp/eng/eng_anzac_smg:2 mp/eng/eng_anzac_rifle:1 mp/eng/eng_anzac_at_rifle:1 mp/eng/eng_anzac_rifle_grenadier:1 mp/eng/eng_anzac_smg_thompson:2"}
+	}
+
+	; SNLF Rifle Squad: naval riflemen: the soldiers of stormtroopers(jap)
+	{"snlf_rifles_cq(jap)"
+		{charge 0} {fore 1.0} {cost 205} {level 1}
+		{tags "inf_only 42 jap"} {group "cq_p3"} {button "squad1"}
+		{content "mp/jap/jap_snlf_type100_44:2 mp/jap/jap_snlf_mg:1 mp/jap/jap_snlf_mg_asst:1 mp/jap/jap_snlf_rifle_type99:9"}
+	}
+
+	; Marine Raider Squad: the soldiers of mechanized_marine_raiders_hero(usa)
+	{"marine_raiders_cq(usa)"
+		{charge 0} {fore 1.0} {cost 235} {level 1}
+		{tags "inf_only 42 usa"} {group "cq_p5"} {button "squad1"}
+		{content "mp/usa/usa_raiderchad:1 mp/usa/usa_raider:3 mp/usa/usa_raidergren:1 mp/usa/usa_raiderbar:3 mp/usa/usa_raiderasst:3 mp/usa/usa_raiderdemo:1"}
+	}
+}

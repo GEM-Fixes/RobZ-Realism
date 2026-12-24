@@ -1,0 +1,381 @@
+;SDL
+; Conquest: the roads of the Pacific and of Burma. The format: AS64's MODDING.md, "Conquest", "More roads". Only AS64 with
+; these roads reads this file; an older AS64 and the original game never open it.
+; Three maps show the real place (Iwo Jima, Okinawa, the outskirts of Rangoon). Every other one is a map of another place that
+; looks close to it; its title says what it stands for, and for this sector only.
+; Made by make_lists.py.
+{conquest
+	{road "central_pacific" "mp/conquest/road/central_pacific"
+		{picture "pacific"}
+		{armies "usa" "jap"}
+		{sector "guadalcanal" "mp/conquest/sector/guadalcanal" 42
+			{at 0.7836 0.9161}
+			{places "5v5_rice" "4v4_ga'an" "4v4_desert_airport"}
+			{large "8v8_mogilev" "8v8_moldova" "8v8_river_valley"}
+			{more "4v4_hutor2" "5v5_rice" "4v4_desert_airport"}
+			{more "3v3_takama" "3v3_okinawa" "4v4_ga'an"}
+			{more "5v5_rice" "5v5_country" "5v5_rustle_of_sands"}
+			{more "8v8_moldova" "8v8_mogilev" "8v8_lombardy2"}
+			{more "8v8_lombardy2" "8v8_river_valley" "8v8_moldova"}
+			{name "5v5_rice" "mp/conquest/place/pac_jungle_ridges"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_river_mouth"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield_in_the_palms"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_river"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_swamp_clearing"}
+			{name "3v3_takama" "mp/conquest/place/pac_forest_road"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_river_plantation"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "5v5_rustle_of_sands" "mp/conquest/place/pac_sandy_shore"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+		}
+		{sector "gilberts_solomons" "mp/conquest/sector/gilberts_solomons" 43
+			{at 0.9000 0.6990}
+			{places "5v5_rice" "4v4_gold_rush" "4v4_ga'an"}
+			{large "8v8_desert_walk" "8v8_sand_and_steel_v3" "8v8_mogilev"}
+			{more "4v4_hutor2" "4v4_desert_airport" "4v4_ga'an"}
+			{more "3v3_okinawa" "3v3_cirenaica" "4v4_gold_rush"}
+			{more "5v5_rice" "5v5_rustle_of_sands" "5v5_iwo_jima"}
+			{more "8v8_mogilev" "8v8_desert_walk" "8v8_river_valley"}
+			{more "8v8_river_valley" "8v8_mogilev" "8v8_sand_and_steel_v3"}
+			{name "5v5_rice" "mp/conquest/place/pac_jungle_track"}
+			{name "4v4_gold_rush" "mp/conquest/place/pac_sand_and_palms"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_lagoon_beach"}
+			{name "8v8_desert_walk" "mp/conquest/place/pac_coral_camp"}
+			{name "8v8_sand_and_steel_v3" "mp/conquest/place/pac_long_beach"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_swamp_clearing"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_coral_airfield"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_cane_fields"}
+			{name "3v3_cirenaica" "mp/conquest/place/pac_palm_coast"}
+			{name "5v5_rustle_of_sands" "mp/conquest/place/pac_tidal_flats"}
+			{name "5v5_iwo_jima" "mp/conquest/place/pac_volcanic_shore"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+		}
+		{sector "saipan" "mp/conquest/sector/saipan" 44
+			{at 0.6306 0.4216}
+			{places "5v5_rice" "3v3_okinawa" "4v4_outskirts_rangoon"}
+			{large "8v8_lombardy2" "8v8_moldova" "8v8_country_fields"}
+			{more "4v4_hutor2" "5v5_rice" "4v4_desert_airport"}
+			{more "5v5_rice" "4v4_desert_airport" "4v4_ga'an"}
+			{more "5v5_rice" "5v5_country" "5v5_farmland"}
+			{more "8v8_moldova" "8v8_lombardy2" "8v8_mogilev"}
+			{more "8v8_country_fields" "8v8_mogilev" "8v8_sand_and_steel_v3"}
+			{name "5v5_rice" "mp/conquest/place/pac_terraced_hills"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_cane_fields"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_palm_town"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_valley"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_open_cane_fields"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_swamp_clearing"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_aslito_airfield"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_landing_beach"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "5v5_farmland" "mp/conquest/place/pac_fields_and_ponds"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "8v8_sand_and_steel_v3" "mp/conquest/place/pac_long_beach"}
+		}
+		{sector "iwo_jima" "mp/conquest/sector/iwo_jima" 45
+			{at 0.5832 0.2186}
+			{places "4v4_burnt" "5v5_iwo_jima" "4v4_desert_airport"}
+			{large "8v8_sand_and_steel_v3" "8v8_desert_walk" "8v8_desert_walk_remix"}
+			{more "4v4_burnt" "4v4_gold_rush" "5v5_iwo_jima"}
+			{more "3v3_bir_hacheim" "4v4_burnt" "4v4_gold_rush"}
+			{more "5v5_iwo_jima" "5v5_rustle_of_sands" "5v5_medenine"}
+			{more "8v8_desert_walk_remix" "8v8_sand_and_steel_v3" "8v8_desert_walk"}
+			{name "4v4_burnt" "mp/conquest/place/pac_burnt_ridge"}
+			{name "5v5_iwo_jima" "mp/conquest/place/pac_iwo_jima"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_sand_airfield"}
+			{name "8v8_sand_and_steel_v3" "mp/conquest/place/pac_ash_plain"}
+			{name "8v8_desert_walk" "mp/conquest/place/pac_dugouts"}
+			{name "8v8_desert_walk_remix" "mp/conquest/place/pac_northern_plateau"}
+			{name "4v4_gold_rush" "mp/conquest/place/pac_ash_slopes"}
+			{name "3v3_bir_hacheim" "mp/conquest/place/pac_bunker_field"}
+			{name "5v5_rustle_of_sands" "mp/conquest/place/pac_wide_sandy_river"}
+			{name "5v5_medenine" "mp/conquest/place/pac_dry_plain"}
+		}
+		{sector "okinawa" "mp/conquest/sector/okinawa" 45
+			{at 0.4392 0.1834}
+			{places "5v5_rice" "3v3_okinawa" "4v4_outskirts_rangoon"}
+			{large "8v8_lombardy2" "8v8_moldova" "6v6_port"}
+			{more "4v4_hutor2" "4v4_outskirts_rangoon" "4v4_desert_airport"}
+			{more "4v4_satsinsgerad" "5v5_rice" "4v4_ga'an"}
+			{more "5v5_rice" "5v5_country" "5v5_farmland"}
+			{more "8v8_moldova" "8v8_lombardy2" "8v8_country_fields"}
+			{more "8v8_country_fields" "8v8_mogilev" "8v8_lombardy2"}
+			{name "5v5_rice" "mp/conquest/place/pac_terraces"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_okinawa"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_village_in_the_palms"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+			{name "8v8_moldova" "mp/conquest/place/pac_southern_hills"}
+			{name "6v6_port" "mp/conquest/place/pac_harbour"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_swamp_clearing"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield"}
+			{name "4v4_satsinsgerad" "mp/conquest/place/pac_ruined_town"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_coast_and_island"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "5v5_farmland" "mp/conquest/place/pac_fields_and_ponds"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_open_fields"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+		}
+	}
+
+	{road "southwest_pacific" "mp/conquest/road/southwest_pacific"
+		{picture "pacific"}
+		{armies "usa" "jap"}
+		{army "eng" 42 43}
+		{sector "buna" "mp/conquest/sector/buna" 42
+			{at 0.6685 0.9161}
+			{places "4v4_ga'an" "4v4_hutor2" "5v5_rice"}
+			{large "8v8_mogilev" "8v8_river_valley" "8v8_moldova"}
+			{more "4v4_desert_airport" "4v4_ga'an" "5v5_rice"}
+			{more "3v3_wetland_remix" "3v3_okinawa" "3v3_takama"}
+			{more "5v5_bumpkin" "5v5_rice" "5v5_farmland"}
+			{more "8v8_moldova" "8v8_mogilev" "8v8_lombardy2"}
+			{more "8v8_river_valley" "8v8_moldova" "8v8_mogilev"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_coast_of_buna"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_swamp_and_ponds"}
+			{name "5v5_rice" "mp/conquest/place/pac_mountain_track"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_river"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_jungle_airstrip"}
+			{name "3v3_wetland_remix" "mp/conquest/place/pac_wetland"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_cane_fields"}
+			{name "3v3_takama" "mp/conquest/place/pac_forest_road"}
+			{name "5v5_bumpkin" "mp/conquest/place/pac_paddy_plain"}
+			{name "5v5_farmland" "mp/conquest/place/pac_fields_and_ponds"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+		}
+		{sector "lae" "mp/conquest/sector/lae" 43
+			{at 0.6365 0.8460}
+			{places "4v4_outskirts_rangoon" "3v3_okinawa" "4v4_hutor2"}
+			{large "8v8_mogilev" "8v8_river_valley" "8v8_moldova"}
+			{more "4v4_desert_airport" "5v5_rice" "4v4_country_roads"}
+			{more "4v4_outskirts_rangoon" "4v4_hutor2" "4v4_ga'an"}
+			{more "5v5_country" "5v5_farmland" "5v5_rice"}
+			{more "8v8_moldova" "8v8_mogilev" "8v8_lombardy2"}
+			{more "8v8_river_valley" "8v8_lombardy2" "8v8_country_fields"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_lae"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_river_crossing"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_swamp_clearing"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_markham_valley"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_river"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield_in_the_palms"}
+			{name "5v5_rice" "mp/conquest/place/pac_ridge_track"}
+			{name "4v4_country_roads" "mp/conquest/place/pac_plantation_roads"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_coast_and_island"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "5v5_farmland" "mp/conquest/place/pac_fields_and_ponds"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_open_fields"}
+		}
+		{sector "biak" "mp/conquest/sector/biak" 44
+			{at 0.5277 0.7486}
+			{places "4v4_desert_airport" "4v4_ga'an" "5v5_rice"}
+			{large "8v8_desert_walk" "8v8_mogilev" "8v8_river_valley"}
+			{more "4v4_gold_rush" "4v4_hutor2" "4v4_ga'an"}
+			{more "3v3_cirenaica" "3v3_okinawa" "3v3_takama"}
+			{more "5v5_iwo_jima" "5v5_rice" "5v5_rustle_of_sands"}
+			{more "8v8_mogilev" "8v8_moldova" "8v8_desert_walk"}
+			{more "8v8_river_valley" "8v8_sand_and_steel_v3" "8v8_mogilev"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_mokmer_airfield"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_coral_coast"}
+			{name "5v5_rice" "mp/conquest/place/pac_inland_terraces"}
+			{name "8v8_desert_walk" "mp/conquest/place/pac_coral_plateau"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+			{name "4v4_gold_rush" "mp/conquest/place/pac_coral_ridges"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_jungle_ponds"}
+			{name "3v3_cirenaica" "mp/conquest/place/pac_palm_coast"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_cane_fields"}
+			{name "3v3_takama" "mp/conquest/place/pac_forest_road"}
+			{name "5v5_iwo_jima" "mp/conquest/place/pac_volcanic_shore"}
+			{name "5v5_rustle_of_sands" "mp/conquest/place/pac_wide_sandy_river"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_river"}
+			{name "8v8_sand_and_steel_v3" "mp/conquest/place/pac_long_beach"}
+		}
+		{sector "leyte" "mp/conquest/sector/leyte" 445
+			{at 0.4083 0.5072}
+			{places "5v5_rice" "4v4_outskirts_rangoon" "3v3_okinawa"}
+			{large "8v8_lombardy2" "8v8_mogilev" "8v8_country_fields"}
+			{more "4v4_hutor2" "5v5_rice" "4v4_ga'an"}
+			{more "3v3_takama" "3v3_okinawa" "4v4_desert_airport"}
+			{more "5v5_rice" "5v5_farmland" "5v5_country"}
+			{more "8v8_mogilev" "8v8_lombardy2" "8v8_river_valley"}
+			{more "8v8_moldova" "8v8_country_fields" "8v8_lombardy2"}
+			{name "5v5_rice" "mp/conquest/place/pac_mountain_terraces"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_town_in_the_palms"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_valley_fields"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_open_fields"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_swamp_clearing"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_landing_beach"}
+			{name "3v3_takama" "mp/conquest/place/pac_forest_road"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield_in_the_palms"}
+			{name "5v5_farmland" "mp/conquest/place/pac_fields_and_ponds"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_river"}
+		}
+		{sector "luzon" "mp/conquest/sector/luzon" 45
+			{at 0.3678 0.4196}
+			{places "4v4_satsinsgerad" "5v5_farmland" "4v4_tarkov"}
+			{large "6v6_port" "8v8_moldova" "8v8_lombardy2"}
+			{more "5v5_rice" "4v4_outskirts_rangoon" "4v4_desert_airport"}
+			{more "4v4_tarkov" "4v4_satsinsgerad" "4v4_outskirts_rangoon"}
+			{more "5v5_rice" "5v5_country" "5v5_farmland"}
+			{more "8v8_mogilev" "8v8_lombardy2" "8v8_country_fields"}
+			{more "8v8_lombardy2" "8v8_river_valley" "8v8_moldova"}
+			{name "4v4_satsinsgerad" "mp/conquest/place/pac_ruined_city"}
+			{name "5v5_farmland" "mp/conquest/place/pac_fields_and_ponds"}
+			{name "4v4_tarkov" "mp/conquest/place/pac_town_on_the_river"}
+			{name "6v6_port" "mp/conquest/place/pac_harbour"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_valley"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+			{name "5v5_rice" "mp/conquest/place/pac_mountain_terraces"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_palm_suburb"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield_in_the_palms"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_open_fields"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+		}
+	}
+
+	{road "burma" "mp/conquest/road/burma"
+		{picture "burma"}
+		{armies "eng" "jap"}
+		{army "usa" 44 445}
+		{sector "imphal" "mp/conquest/sector/imphal" 44
+			{at 0.3952 0.1642}
+			{places "5v5_rice" "4v4_outskirts_rangoon" "5v5_bumpkin"}
+			{large "8v8_mogilev" "8v8_river_valley" "8v8_lombardy2"}
+			{more "4v4_hutor2" "5v5_rice" "4v4_desert_airport"}
+			{more "3v3_takama" "3v3_okinawa" "3v3_wetland_remix"}
+			{more "5v5_rice" "5v5_farmland" "5v5_bumpkin"}
+			{more "8v8_moldova" "8v8_mogilev" "8v8_river_valley"}
+			{more "8v8_lombardy2" "8v8_country_fields" "8v8_mogilev"}
+			{name "5v5_rice" "mp/conquest/place/pac_terraced_ridges"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_village_in_the_palms"}
+			{name "5v5_bumpkin" "mp/conquest/place/pac_paddy_plain"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_forest_ponds"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield_in_the_palms"}
+			{name "3v3_takama" "mp/conquest/place/pac_forest_road"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_valley_fields"}
+			{name "3v3_wetland_remix" "mp/conquest/place/pac_wetland"}
+			{name "5v5_farmland" "mp/conquest/place/pac_fields_and_ponds"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_river"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_open_fields"}
+		}
+		{sector "arakan" "mp/conquest/sector/arakan" 43
+			{at 0.3446 0.4784}
+			{places "4v4_outskirts_rangoon" "4v4_ga'an" "3v3_okinawa"}
+			{large "8v8_river_valley" "8v8_mogilev" "8v8_country_fields"}
+			{more "5v5_rice" "4v4_hutor2" "4v4_outskirts_rangoon"}
+			{more "4v4_ga'an" "5v5_rice" "4v4_desert_airport"}
+			{more "5v5_rice" "5v5_country" "5v5_bumpkin"}
+			{more "8v8_mogilev" "8v8_river_valley" "8v8_lombardy2"}
+			{more "8v8_lombardy2" "8v8_country_fields" "8v8_moldova"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_coastal_town"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_tidal_river"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_paddy_fields"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_paddy_plain"}
+			{name "5v5_rice" "mp/conquest/place/pac_mayu_foothills"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_tidal_ponds"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield_in_the_palms"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "5v5_bumpkin" "mp/conquest/place/pac_riverside_paddies"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_river"}
+		}
+		{sector "irrawaddy" "mp/conquest/sector/irrawaddy" 445
+			{at 0.4386 0.3335}
+			{places "5v5_medenine" "5v5_rustle_of_sands" "5v5_country"}
+			{large "8v8_river_valley" "8v8_sand_and_steel_v3" "8v8_lombardy2"}
+			{more "4v4_outskirts_rangoon" "4v4_ga'an" "4v4_melting_pot"}
+			{more "3v3_bir_hacheim" "3v3_okinawa" "3v3_big_desert_town"}
+			{more "4v4_desert_airport" "4v4_outskirts_rangoon" "4v4_hutor2"}
+			{more "8v8_sand_and_steel_v3" "8v8_lombardy2" "8v8_river_valley"}
+			{more "8v8_river_valley" "8v8_moldova" "8v8_country_fields"}
+			{name "5v5_medenine" "mp/conquest/place/pac_dry_zone"}
+			{name "5v5_rustle_of_sands" "mp/conquest/place/pac_wide_sandy_river"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+			{name "8v8_sand_and_steel_v3" "mp/conquest/place/pac_sandy_banks"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_crossing"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_town_in_the_palms"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_island_in_the_river"}
+			{name "4v4_melting_pot" "mp/conquest/place/pac_lakes_and_villages"}
+			{name "3v3_bir_hacheim" "mp/conquest/place/pac_dry_scrub"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_cane_fields"}
+			{name "3v3_big_desert_town" "mp/conquest/place/pac_dusty_town"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield_in_the_palms"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_forest_ponds"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_irrawaddy"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_open_fields"}
+		}
+		{sector "meiktila" "mp/conquest/sector/meiktila" 45
+			{at 0.4603 0.4856}
+			{places "4v4_outskirts_rangoon" "4v4_melting_pot" "4v4_desert_airport"}
+			{large "8v8_sand_and_steel_v3" "8v8_river_valley" "8v8_country_fields"}
+			{more "3v3_big_desert_town" "3v3_bir_hacheim" "4v4_outskirts_rangoon"}
+			{more "4v4_gold_rush" "4v4_desert_airport" "4v4_melting_pot"}
+			{more "5v5_medenine" "5v5_country" "5v5_rustle_of_sands"}
+			{more "8v8_river_valley" "8v8_country_fields" "8v8_sand_and_steel_v3"}
+			{more "8v8_desert_walk" "8v8_lombardy2" "8v8_river_valley"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_meiktila_town"}
+			{name "4v4_melting_pot" "mp/conquest/place/pac_between_the_lakes"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield_in_the_dry_zone"}
+			{name "8v8_sand_and_steel_v3" "mp/conquest/place/pac_open_dry_zone"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_open_fields"}
+			{name "3v3_big_desert_town" "mp/conquest/place/pac_dusty_town"}
+			{name "3v3_bir_hacheim" "mp/conquest/place/pac_dry_scrub"}
+			{name "4v4_gold_rush" "mp/conquest/place/pac_sandy_ridges"}
+			{name "5v5_medenine" "mp/conquest/place/pac_dry_plain"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "5v5_rustle_of_sands" "mp/conquest/place/pac_sandy_river_bed"}
+			{name "8v8_desert_walk" "mp/conquest/place/pac_dry_camp"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+		}
+		{sector "rangoon" "mp/conquest/sector/rangoon" 42
+			{at 0.4747 0.7416}
+			{places "3v3_okinawa" "5v5_country" "4v4_outskirts_rangoon"}
+			{large "8v8_river_valley" "8v8_country_fields" "8v8_lombardy2"}
+			{more "5v5_rice" "4v4_ga'an" "4v4_outskirts_rangoon"}
+			{more "4v4_hutor2" "5v5_rice" "4v4_desert_airport"}
+			{more "5v5_rice" "5v5_farmland" "5v5_country"}
+			{more "8v8_lombardy2" "8v8_river_valley" "8v8_moldova"}
+			{more "8v8_moldova" "8v8_mogilev" "8v8_country_fields"}
+			{name "3v3_okinawa" "mp/conquest/place/pac_sittang_bridgehead"}
+			{name "5v5_country" "mp/conquest/place/pac_river_village"}
+			{name "4v4_outskirts_rangoon" "mp/conquest/place/pac_outskirts_of_rangoon"}
+			{name "8v8_river_valley" "mp/conquest/place/pac_river_valley"}
+			{name "8v8_country_fields" "mp/conquest/place/pac_paddy_plain"}
+			{name "8v8_lombardy2" "mp/conquest/place/pac_river_bend"}
+			{name "5v5_rice" "mp/conquest/place/pac_paddy_terraces"}
+			{name "4v4_ga'an" "mp/conquest/place/pac_river_delta"}
+			{name "4v4_hutor2" "mp/conquest/place/pac_swamp_clearing"}
+			{name "4v4_desert_airport" "mp/conquest/place/pac_airfield_in_the_palms"}
+			{name "5v5_farmland" "mp/conquest/place/pac_fields_and_ponds"}
+			{name "8v8_moldova" "mp/conquest/place/pac_upper_river"}
+			{name "8v8_mogilev" "mp/conquest/place/pac_wooded_hills"}
+		}
+	}
+
+	; the maps that atlas.set does not have
+	{map "5v5_rice" "mp/conquest/place/pac_jungle_ridges" 5}
+	{map "3v3_takama" "mp/conquest/place/pac_forest_road" 3}
+	{map "3v3_okinawa" "mp/conquest/place/pac_river_plantation" 3}
+	{map "5v5_iwo_jima" "mp/conquest/place/pac_volcanic_shore" 5}
+	{map "4v4_outskirts_rangoon" "mp/conquest/place/pac_palm_town" 4}
+}

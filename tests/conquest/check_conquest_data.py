@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks a mod's lists for the conquest mode (set/multiplayer/conquest/atlas.set, battalions.set and, where the mod has
-them, sections.set and the cards that only this mode sells, units_<list>.set; the format: public/MODDING.md "Conquest")
+them, atlas_pacific.set, battalions_pacific.set, sections.set and the cards that only this mode sells, units_<list>.set
+and units_<list>_pacific.set; the format: public/MODDING.md "Conquest")
 against the mod's own cards, presets, maps and texts. Standard library only.
 
     python check_conquest_data.py "<mod folder>"                        the tables; exits 1 when something is wrong
@@ -24,6 +25,7 @@ What it reads as the engine does (file: what):
 """
 import argparse
 import collections
+import itertools
 import os
 import re
 import statistics
@@ -46,14 +48,17 @@ MAX_NAMES = {"roads": 8, "sectors": 8, "without": 24, "only": 24}   # ForceBook.
 IDENT = re.compile(r"[A-Za-z0-9_-]{1,32}")
 SECTORS = 5             # War.h
 MAX_SEATS = 8           # War.h: of one side
+MAX_ROADS = 8           # War.h
 MAX_PLACE_SETS = 16     # Operation.h
 SPARE_SEATS = 3         # Operation.h
 FRONT_SEATS = 4         # tools/warserver/rules.py, MAX_SEATS
 # Real formations are not equal, and their prices are only reported. These limits find slips, no more.
-MEN = (100, 1200)       # of a battalion
+MEN = (100, 1400)       # of a battalion
 TANK_COUNT = (0, 60)
 ATTACHED_MEN = (2, 300)
 MAX_PLATOON = 6
+LISTS = "/set/multiplayer/conquest/"
+EXTRA = ("atlas_pacific.set", "battalions_pacific.set")     # both or none
 
 problems = []
 notes = []
@@ -289,15 +294,15 @@ class Shop:
         self.cards = {}
         units = preset.get("apply").values[-1]
         blocks = [(block, False) for block in read(resource, "/set/multiplayer/units/%s.set" % units)[0].blocks]
-        own = "/set/multiplayer/conquest/%s.set" % units
-        if os.path.isfile(overlaid(resource + own)):
-            # mp_unit.cpp, loadConquestUnits: it only adds.
-            usual = {block.name.lower() for block, _ in blocks}
-            for block in read(resource, own)[0].blocks:
-                if block.name.lower() in usual:
-                    problem("%s: %s is in the year's list already" % (block.where, block.name))
-                else:
-                    blocks.append((block, True))
+        for own in (LISTS + units + ".set", LISTS + units + "_pacific.set"):
+            if os.path.isfile(overlaid(resource + own)):
+                # mp_unit.cpp, loadConquestUnits: it only adds.
+                usual = {block.name.lower() for block, _ in blocks}
+                for block in read(resource, own)[0].blocks:
+                    if block.name.lower() in usual:
+                        problem("%s: %s is in the year's list already" % (block.where, block.name))
+                    else:
+                        blocks.append((block, True))
         for block, is_conquest in blocks:
             card = self.cards.setdefault(block.name.lower(), Card(block.name.lower()))
             card.is_conquest = is_conquest
@@ -385,11 +390,23 @@ def names(block):
 class Atlas:
     def __init__(self, resource):
         self.sides, self.presets, self.roads, self.maps = {}, {}, [], {}
-        root = read(resource, "/set/multiplayer/conquest/atlas.set")
+        self.read_file(resource, "atlas.set")
+        self.main_roads = self.roads[:]     # the war server's
+        there = [os.path.isfile(overlaid(resource + LISTS + name)) for name in EXTRA]
+        self.extra = all(there)
+        if any(there) and not self.extra:
+            problem("%s is there without %s" % (EXTRA if there[0] else EXTRA[::-1]))
+        if self.extra:
+            self.read_file(resource, EXTRA[0], True)
+
+    def read_file(self, resource, name, extra=False):
+        root = read(resource, LISTS + name)
         if len(root) != 1 or root[0].name != "conquest":
-            problem("atlas.set is not one block 'conquest'")
+            problem("%s is not one block 'conquest'" % name)
         for block in root[0].blocks:
-            if block.name in ("axis", "allies"):
+            if extra and block.name not in ("road", "map"):
+                problem("%s: this file has roads and maps only, not %s" % (block.where, block.name))
+            elif block.name in ("axis", "allies"):
                 for army in names(block):
                     if army in self.sides:
                         problem("%s: the army %s has two sides" % (block.where, army))
@@ -407,13 +424,27 @@ class Atlas:
 
     def road(self, block):
         ident, title = typed(block, ("str", "str")) or ("?", "")
-        road = {"id": ident, "title": title, "armies": [], "sectors": []}
+        road = {"id": ident, "title": title, "armies": [], "army years": {}, "sectors": [],
+                "picture": "map"}
+        if any(other["id"] == ident for other in self.roads):
+            problem("%s: the road %s is there twice" % (block.where, ident))
         for part in block.blocks:
             if part.name == "armies":
                 road["armies"] += names(part)
+            elif part.name == "army":
+                if len(part.values) < 2 or part.tokens[0][0] != "str":
+                    problem("%s: {army} needs an army and its years" % part.where)
+                else:
+                    road["armies"].append(part.values[0])
+                    road["army years"][part.values[0]] = [int(v) for v in part.values[1:]]
+            elif part.name == "picture":
+                road["picture"] = (typed(part, ("str",)) or ["map"])[0].lower()
+                if not re.fullmatch(r"[a-z0-9_-]{1,32}", road["picture"]):
+                    problem("%s: a picture's name has letters, digits, '_' and '-' only, 32 at most" % part.where)
             elif part.name == "sector":
                 values = typed(part, ("str", "str", "num")) or ("?", "", "0")
-                sector = {"id": values[0], "title": values[1], "year": int(values[2]), "where": part.where}
+                sector = {"id": values[0], "title": values[1], "year": int(values[2]), "where": part.where,
+                          "names": {}}
                 for more in part.blocks:
                     if more.name == "at":
                         sector["at"] = tuple(float(v) for v in typed(more, ("num", "num")) or (0, 0))
@@ -423,6 +454,12 @@ class Atlas:
                         sector[more.name] = typed(more, ("str",) * 3) or []
                     elif more.name == "more":
                         sector.setdefault("more", []).append(typed(more, ("str",) * 3) or [])
+                    elif more.name == "name":
+                        name = typed(more, ("str", "str"))
+                        if name and name[0].lower() in sector["names"]:
+                            problem("%s: the map %s has two names in one sector" % (more.where, name[0]))
+                        elif name:
+                            sector["names"][name[0].lower()] = name[1]
                     else:
                         problem("%s: unknown key %s" % (more.where, more.name))
                 road["sectors"].append(sector)
@@ -495,10 +532,11 @@ def read_points(block, points):
             points[int(part.name)] = int(part.values[0])
 
 
-def read_battalions(resource, points=None):
+def read_battalions(resource, extra, points=None):
     """The battalions (an army's plain one has no id) and the attached companies."""
     battalions, attached = [], []
-    for block in read(resource, "/set/multiplayer/conquest/battalions.set")[0].blocks:
+    blocks = read(resource, LISTS + "battalions.set")[0].blocks
+    for block in blocks + (read(resource, LISTS + EXTRA[1])[0].blocks if extra else []):
         if block.name == "points":
             read_points(block, {} if points is None else points)
             continue
@@ -559,10 +597,10 @@ def check_names(atlas, one, where):
     sectors = {sector["id"] for road in atlas.roads for sector in road["sectors"]}
     for road in one["roads"]:
         if road not in roads:
-            problem("%s: no road %s in atlas.set" % (where, road))
+            problem("%s: no road %s in the atlas" % (where, road))
     for sector in one["sectors"]:
         if sector not in sectors:
-            problem("%s: no sector %s in atlas.set" % (where, sector))
+            problem("%s: no sector %s in the atlas" % (where, sector))
 
 
 def check_force(mod, atlas, one, where, bot):
@@ -661,7 +699,7 @@ def check_battalions(mod, atlas, battalions):
             for army in road["armies"]:
                 own = [one for one in battalions if one["id"] and one["army"] == army and year in one["years"]]
                 plain = any(not one["id"] and one["army"] == army and year in one["years"] for one in battalions)
-                if own and not any(not one["roads"] or road["id"] in one["roads"] for one in own):
+                if fights_there(road, army, year) and own and not any(not one["roads"] or road["id"] in one["roads"] for one in own):
                     note("%s has no formation for the road %s in %d: %s" % (army, road["id"], year,
                          "all of the year are offered" if plain else "it cannot be chosen there"))
     return table
@@ -820,6 +858,10 @@ def check_maps(mod, atlas):
     print()
 
 
+def fights_there(road, army, year):
+    return year in road["army years"].get(army, [year])
+
+
 def map_sets(sector):
     """[(the kind, its three maps)] of a sector in AS64's order: places, large, then each line {more}."""
     return ([(kind, sector[kind]) for kind in ("places", "large") if sector.get(kind)] +
@@ -842,10 +884,12 @@ def check_atlas(mod, atlas):
     for year, preset in atlas.presets.items():
         if preset not in mod.presets:
             problem("the preset %s of %d is not in battle_zones" % (preset, year))
-    if len(atlas.roads) not in (1, 3):
-        problem("the war server needs one road or three")
+    if len(atlas.main_roads) not in (1, 3):
+        problem("the war server needs one road or three in atlas.set")
+    if len(atlas.roads) > MAX_ROADS:
+        problem("%d roads, at most %d" % (len(atlas.roads), MAX_ROADS))
     for road in atlas.roads:
-        print("%s: %s" % (road["id"], " ".join(road["armies"])))
+        print("%s (%s): %s" % (road["id"], road["picture"], " ".join(road["armies"])))
         for army in road["armies"]:
             if army not in atlas.sides:
                 problem("the army %s of the road %s has no side" % (army, road["id"]))
@@ -862,6 +906,9 @@ def check_atlas(mod, atlas):
             if not all(0 <= v <= 1 for v in at):
                 problem("%s: %s has no position from 0 to 1" % (sector["where"], ident))
             sets = map_sets(sector)
+            for name in sector["names"]:
+                if not any(name in maps for _, maps in sets):
+                    problem("%s: the map %s has a name but is no place of %s" % (sector["where"], name, ident))
             if not sector.get("places"):
                 problem("%s: %s has no places" % (sector["where"], ident))
             if len(sets) > MAX_PLACE_SETS:
@@ -979,6 +1026,8 @@ def check_choice(atlas, battalions, attached):
         for sector in road["sectors"]:
             row = []
             for army in road["armies"]:
+                if not fights_there(road, army, sector["year"]):
+                    continue
                 there = [sum(bool(one["id"]) and one["army"] == army and sector["year"] in one["years"] and
                              (not one["roads"] or road["id"] in one["roads"]) for one in blocks) for blocks in (battalions, attached)]
                 row.append("%s %d/%d" % (army, *there))
@@ -994,7 +1043,8 @@ def check_languages(folder, name, keys):
     if not os.path.isdir(path):
         path = os.path.join(folder, "localization", "as64")
     found = sorted(os.listdir(path)) if os.path.isdir(path) else []
-    for language in LANGUAGES if any(each.endswith(".lng") for each in found) else []:
+    files = [name] + [name + "_pacific"] * any(each.startswith(name + "_pacific") for each in found)
+    for name, language in itertools.product(files, LANGUAGES if any(each.endswith(".lng") for each in found) else []):
         if "%s_%s.lng" % (name, language) not in found:
             problem("no %s_%s.lng: %s players read English names" % (name, language, language.capitalize()))
     for name in found:
@@ -1012,9 +1062,16 @@ def check_texts(folder, name, atlas, battalions):
     if keys is None:
         problem("no localization/%s" % name)
         return {}
+    more = text_keys(folder, name.replace(".lng", "_pacific.lng")) if atlas.extra else {}
+    if more is None:
+        problem("no localization/%s" % name.replace(".lng", "_pacific.lng"))
+    for key in set(keys) & set(more or ()):
+        problem("%s stands in both English files" % key)
+    keys.update(more or {})
     wanted = [b[field] for b in battalions for field in ("title", "unit", "table")]
     for road in atlas.roads:
         wanted += [road["title"]] + [s["title"] for s in road["sectors"]]
+        wanted += [name for s in road["sectors"] for name in s["names"].values()]
     for entry in atlas.maps.values():
         wanted += [entry["title"]] + list(entry["flags"].values())
     for key in dict.fromkeys(wanted):
@@ -1030,7 +1087,7 @@ LINE = re.compile(r'^(\s*\{\w+ ")([^"]+)(" \d+ \d+) \d+ (\d+)((?: attached)?\}.*
 
 
 def fix(mod, atlas, lists, name):
-    """Writes the cards' men and prices into battalions.set or sections.set."""
+    """Writes the cards' men and prices into a file of battalions or of sections."""
     path = overlaid(os.path.join(lists, "set", "multiplayer", "conquest", name))
     if not os.path.isfile(path):
         return
@@ -1073,7 +1130,7 @@ def write_server_atlas(path, atlas, keys):
         return "".join("%%%02X" % b if b <= 32 or b in b"%=" or b >= 127 else chr(b)
                        for b in keys.get(key, key).encode("utf-8"))
     out = ["atlas 1"]
-    for road in atlas.roads:
+    for road in atlas.main_roads:
         out.append("road id=%s title=%s" % (road["id"], text(road["title"])))
         for sector in road["sectors"]:
             out.append("sector id=%s title=%s year=%d x=%d y=%d" % (
@@ -1084,7 +1141,7 @@ def write_server_atlas(path, atlas, keys):
                     if not i or i in sets_for([set_seats(atlas, m) for _, m in map_sets(sector)], FRONT_SEATS)]
             for i, name in enumerate(name for maps in sets for name in maps):
                 out.append("place n=%d map=%s title=%s home=%s seats=%d" %
-                           (i, text(name), text(atlas.maps[name]["title"]), ("axis", "none", "allies")[i % 3],
+                           (i, text(name), text(sector["names"].get(name, atlas.maps[name]["title"])), ("axis", "none", "allies")[i % 3],
                             atlas.maps[name]["seats"]))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(out) + "\n")
@@ -1106,10 +1163,10 @@ def main():
         list_cards(mod, atlas, args.cards[0], int(args.cards[1]))
         return 0
     if args.fix:
-        fix(mod, atlas, lists, "battalions.set")
-        fix(mod, atlas, lists, "sections.set")
+        for name in ("battalions.set",) + (EXTRA[1:] if atlas.extra else ()) + ("sections.set",):
+            fix(mod, atlas, lists, name)
     points = {}
-    battalions, attached = read_battalions(lists, points)
+    battalions, attached = read_battalions(lists, atlas.extra, points)
     sections = read_sections(lists)
     print_battalions(atlas, check_battalions(mod, atlas, battalions))
     check_attached(mod, atlas, attached, battalions)

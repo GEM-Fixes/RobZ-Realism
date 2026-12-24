@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## The Pacific for AS64's Conquest mode (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Is there no Pacific?", "Build that as a separate task. Match varieties." Needs an AS64 that knows `atlas_pacific.set` (its branch
+conquest-pacific); an AS64 without it, 1.2.31 too, has no code for these files. Normal matches, their unit lists and what bots buy stay as they are.
+- as64/resource/set/multiplayer/conquest/atlas_pacific.set: the roads Central Pacific, Southwest Pacific and Burma with five sectors each, 32 maps.
+  Only the maps for Iwo Jima, Okinawa and the outskirts of Rangoon show the real place; on the other sectors a map of similar land stands for it.
+- battalions_pacific.set: 89 formations and 55 attached companies of the USA, the Commonwealth and Japan from their real tables. 48 of the formations
+  have two battalions, because one ran out of men before the fifth battle in a simulation.
+- units_42_pacific.set, units_43_pacific.set, units_44-45_pacific.set and units_45_pacific.set: 12 cards that only Conquest sells, made of soldiers and vehicles the mod has.
+  The price of a squad is the sum of its soldiers' scores. The air controller's 600 MP is an estimate.
+- as64/localization: their names in English and eight languages. No native speaker has read them.
+- as64/resource/interface/scene: pictures for the new cards. They use pictures that the mod and the game have.
+
 ## Sounds, effects and uniforms from the workshop item "robz changes" (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "smart merge this ... into the robz repo. If there are conflicts then ask ... bring the things in that were added

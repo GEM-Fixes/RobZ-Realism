@@ -1,0 +1,51 @@
+;SDL
+; Conquest: the cards that only the battalions of battalions_pacific.set buy, beside those of units_44-45.set. Only AS64 reads this
+; file, and only for a battle of this mode: no other match sells them and no bot buys them there. Every soldier and vehicle is one
+; that the mod has. The price of a squad is the sum of its soldiers' scores, as for the squads of the unit lists.
+; Made by make_cards.py.
+{units
+	(include "/set/multiplayer/units/_macros.inc")
+
+	; ANZAC Section: the soldiers of 9th_division_squad_hero(eng)
+	{"anzac_section_cq(eng)"
+		{charge 0} {fore 1.0} {cost 221} {level 1}
+		{tags "inf_only 44 45 eng"} {group "cq_p1"} {button "squad1"}
+		{content "mp/eng/eng_anzac_sl:1 mp/eng/eng_anzac_mg:2 mp/eng/eng_anzac_mg_assist:2 mp/eng/eng_anzac_smg:2 mp/eng/eng_anzac_rifle:1 mp/eng/eng_anzac_at_rifle:1 mp/eng/eng_anzac_rifle_grenadier:1 mp/eng/eng_anzac_smg_thompson:2"}
+	}
+
+	; SNLF Rifle Squad: naval riflemen: the soldiers of stormtroopers(jap)
+	{"snlf_rifles_cq(jap)"
+		{charge 0} {fore 1.0} {cost 205} {level 1}
+		{tags "inf_only 44 45 jap"} {group "cq_p3"} {button "squad1"}
+		{content "mp/jap/jap_snlf_type100_44:2 mp/jap/jap_snlf_mg:1 mp/jap/jap_snlf_mg_asst:1 mp/jap/jap_snlf_rifle_type99:9"}
+	}
+
+	; Banzai Charge: the soldiers of banzai_hero(jap)
+	{"banzai_cq(jap)"
+		{charge 0} {fore 1.0} {cost 106} {level 1}
+		{tags "inf_only 44 45 jap"} {group "cq_p4"} {button "squad1"}
+		{content "mp/jap/jap_charger_rifle:15"}
+	}
+
+	; Marine Night Fighters: infrared sights
+	{"marine_nightfighters_cq(usa)"
+		{charge 0} {fore 1.0} {cost 205} {level 1}
+		{tags "inf_only 44 45 usa"} {group "cq_p6"} {button "squad1"}
+		{content "mp/usa/usa_nightfighter_leader:3 mp/usa/usa_nightfighter_carbine:6"}
+	}
+
+	; LVT(A)-4: amphibian tank with a 75 mm howitzer
+	{"lvt4_cq(usa)"
+		{charge 10} {fore -60.0} {cost 400} {level 1}
+		{tags "medium 44 45 usa"} {group "cq_p7"} {button "v4"}
+		{content "lvt4 ( mp/usa/tankman:3 mp/usa/tankman2:1 )"}
+		{info "lvt4"}
+	}
+
+	; RAF Forward Air Controller: the soldier of raf_hawker_typhoon_airstrike_forward_air_controller_hero(eng); the price is an estimate
+	{"air_controller_cq(eng)"
+		{charge 400} {fore -0.5} {cost 600} {level 1}
+		{tags "inf_only 44 45 eng"} {group "cq_p9"} {button "squad2"}
+		{content "mp/eng/eng_radioman_airstrike:1"}
+	}
+}
