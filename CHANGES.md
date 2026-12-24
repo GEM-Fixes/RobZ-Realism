@@ -11,17 +11,28 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Saves keep their running script timers after an update (2026-12-24, checked off the game)
+
+Owner 2026-12-24: "They should be remembered by a save". Open item N-932.
+- Cause: a save names a running timer by the number of its script line, counted over all files of set/interaction_entity. The smoke lines of
+  the same day stood in the middle and moved the numbers of nearly all timers, on units too.
+- Smoke lines: moved to the end of robz_load.inc. They do the same in the same moment.
+- Two old tow scripts that only AS64 before 1.3.0 reads (dummy.inc, cannon.inc in the as64 folder): moved to the new last file robz_late.inc.
+  They would have moved the numbers when a save of AS64 1.2.31 is loaded in 1.3.0.
+- Now every number of 1.31.6 is the same again, in the original game, in Classic and in both AS64 versions. Saves of 1.31.5 and older lose
+  their running timers once: nearly all numbers moved between 1.31.5 and 1.31.6, and the mod cannot repair that.
+- New: tests/check_script_numbers.py, also run by the deploy scripts (a warning). Rule for scripts: new lines go to the end of robz_load.inc.
+
 ## Smoke blocks sight from the first moment (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already". BALANCE.md 0zzzzzzzzz3,
 open item N-931.
 - Was: nothing solid for the first 5 s of a cloud. Grenades had a small ball that a soldier looks through from 70 m and an officer or a
   sniper from 100 m; medium and big shells and the launcher grenade hid nothing.
-- Now the solid zone starts with the cloud and grows with it: 2 m, 4 m after 2 s, the full 6, 8 or 10 m after 5 s as before (grenade.inc,
-  dummy.inc, smoke_zone_start.def, smoke_zone_grow.def). Works in Classic, Enhanced and the game exe.
+- Now the solid zone starts with the cloud and grows with it: 2 m, 4 m after 2 s, the full 6, 8 or 10 m after 5 s as before (robz_load.inc,
+  smoke_zone_start.def, smoke_zone_grow.def). Works in Classic, Enhanced and the game exe.
 - The new zones keep their time over a saved game like the others (robz_zone_life).
-- Known: in a save made with an older version, script timers that were running can be lost or do something else once after the load, on units
-  too, because the new lines stand in the middle of the scripts and move the script numbers (as in N-925). New saves are not affected.
+- The new lines stand at the end of robz_load.inc, so running timers in older saves stay (N-932).
 - AS64 1.3.0 Enhanced goes further by itself: nobody looks through a cloud from close by, and an enemy behind smoke leaves the screen at
   once and does not come back because he fires.
 

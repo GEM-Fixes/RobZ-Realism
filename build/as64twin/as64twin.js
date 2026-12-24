@@ -21,6 +21,9 @@
 // the copies (never in a root file) each place is: (mod "as64_enhanced" <AS64+ text>) (mod not "as64_enhanced" <root text>).
 // Stopgap until AS64 1.3.0 or later is the stable release: N-930, as2 todo/launcher-and-release/robz-condition-goes-when-1-3-0-is-stable.md.
 // --check proves for each pair that a reader without the word gets the root file's text.
+// Owner, 2026-12-24: "They should be remembered by a save": a save names a script timer by the number of its line over all scripts of
+// set/interaction_entity, so 1.2.31 and 1.3.0 must count the same lines there. A place of those files that 1.3.0 skips is marked
+// "as64-keys N late:" in the copy, one line with no text; its root text stands in the as64 copy of robz_late.inc, the last script file.
 // Without --write and --out nothing is written. Bytes are kept (latin1 round trip, each line's own line end).
 // =================================================================================================================
 'use strict';
@@ -107,17 +110,17 @@ const unhead = s => { const b = s.startsWith(BOM) ? BOM : '', t = s.slice(b.leng
 function split(s) {
   const L = s.split(/(?<=\n)/), out = ['']; const pl = [];
   for (let i = 0; i < L.length; i++) {
-    const m = new RegExp(`; ${MARK} (\\d+)( begin| args)?:`).exec(L[i]);
+    const m = new RegExp(`; ${MARK} (\\d+)( begin| args| late)?:`).exec(L[i]);
     if (!m) { out[out.length - 1] += L[i]; continue; }
     let t = L[i]; if (m[2] === ' begin') { const end = new RegExp(`; ${MARK} ${m[1]} end`); do { if (++i >= L.length) throw new Error(`place ${m[1]}: no end line`); t += L[i]; } while (!end.test(L[i])); }
-    pl.push({ n: +m[1], kind: m[2] === ' args' ? 'args' : 'keys', t }); out.push('');
+    pl.push({ n: +m[1], kind: m[2] === ' args' ? 'args' : m[2] === ' late' ? 'late' : 'keys', t }); out.push('');
   }
   return { plain: out, pl };
 }
 const data = t => t.split(/(?<=\n)/).filter(l => l.replace(/;.*/s, '').trim()).join('');
 // a place of a copy, with its text and the root's text behind the condition; the root's part is written anew each time
 function gatePlace(c, r, eol) {
-  if (c.kind === 'args') return c.t;                                          // more include parameters: older readers never use them
+  if (c.kind === 'args' || c.kind === 'late') return c.t;                                          // more include parameters: older readers never use them
   const own = gates(c.t), enh = own.length ? own.filter(g => !g.not).map(g => c.t.slice(g.ba, g.bb)).join('') : c.t;
   const rows = data(enh), old = data(r.t); if (!rows.trim() && !old.trim()) return c.t;
   const L = c.t.split(/(?<=\n)/), ind = /^[ \t]*/.exec(L[0])[0], bare = x => x.replace(/^[ \t]*\r?\n/, '').replace(/[ \t]*(\r?\n)?[ \t]*$/, '');
@@ -135,19 +138,28 @@ function gate(root, copy, rel) {
   return head(o, rel, eol);
 }
 const bareArgs = v => v.join('\x01').replace(new RegExp('\x01(?:' + ARGS.join('|') + ')\x01\\(\x01[^()]*\\)', 'g'), '').split('\x01');
-const olderReadsRoot = (root, copy) => same(bareArgs(view(copy, false)), bareArgs(view(root, false)));
+// a "late" place: the root text without it, and '' or the text that robz_late.inc must hold for AS64 before 1.3.0
+const LATE = 'set/interaction_entity/robz_late.inc'; let lateText = null;     // lateText: what AS64 before 1.3.0 reads in the as64 copy of LATE
+const noLate = (a, b) => a.plain.map((x, i) => x + (a.pl[i] && b.pl[i].kind !== 'late' ? a.pl[i].t : '')).join('');
+const holds = (all, part) => { for (let i = 0; i + part.length <= all.length; i++) if (part.every((x, k) => all[i + k] === x)) return true; return false; };
+const olderReadsRoot = (root, copy, a, b) => same(bareArgs(view(copy, false)), bareArgs(view(noLate(a, b), false)));
 const argsBare = t => flat(t.replace(/;.*/, '').replace(argRe(ARGS), ''));
 function compare(root, copy) {                                              // '' or why the pair is out of step
   const c = unhead(copy); if (c === null) return 'the as64 copy has no header line';
   const a = split(root), b = split(c);
-  if (a.pl.map(x => x.n + x.kind).join() !== b.pl.map(x => x.n + x.kind).join()) return `places differ: root [${a.pl.map(x => x.n)}] copy [${b.pl.map(x => x.n)}]`;
+  const kd = x => x.n + (x.kind === 'late' ? 'keys' : x.kind);
+  if (a.pl.map(kd).join() !== b.pl.map(kd).join()) return `places differ: root [${a.pl.map(x => x.n)}] copy [${b.pl.map(x => x.n)}]`;
   if (!a.pl.length) return 'no as64-keys place: the copy is not needed';
   let ln = 1;
   for (let i = 0; i < a.plain.length; i++) {
     if (a.plain[i] !== b.plain[i]) { const x = a.plain[i].split('\n'), y = b.plain[i].split('\n'); let k = 0; while (x[k] === y[k]) k++; return `text differs outside the places, root line ${ln + k}`; }
     ln += a.plain[i].split('\n').length - 1; if (a.pl[i]) { if (a.pl[i].kind === 'args' && argsBare(a.pl[i].t) !== argsBare(b.pl[i].t)) return `include line ${ln} differs in other parameters`; ln += a.pl[i].t.split('\n').length - 1; }
   }
-  return balance(root) || balance(copy) || (olderReadsRoot(root, copy) ? '' : 'AS64 before 1.3.0 would not read the root text at a place: run --gate --write');
+  for (const [i, x] of b.pl.entries()) if (x.kind === 'late') {
+    if (data(x.t).trim()) return `place ${x.n} is "late" and must hold no text`;
+    if (lateText && !holds(lateText, view(a.pl[i].t, false))) return `place ${x.n}: its root text is not in the as64 copy of ${LATE}`;
+  }
+  return balance(root) || balance(copy) || (olderReadsRoot(root, copy, a, b) ? '' : 'AS64 before 1.3.0 would not read the root text at a place: run --gate --write');
 }
 function sync(root, copy, rel) {
   const eol = /\r\n/.test(root) ? '\r\n' : '\n', a = split(root), b = split(unhead(copy) === null ? copy : unhead(copy)), by = new Map(b.pl.map(x => [x.n, x]));
@@ -179,6 +191,7 @@ if (require.main === module) {
   const R = path.join(SRC, 'resource'), A = path.join(SRC, 'as64', 'resource'), rd = f => fs.readFileSync(f, 'latin1');
   const walk = (d, f = []) => { if (fs.existsSync(d)) for (const e of fs.readdirSync(d, { withFileTypes: true })) e.isDirectory() ? walk(path.join(d, e.name), f) : f.push(path.join(d, e.name)); return f; };
   const wr = (top, rel, s) => { if (!OUT && !has('--write')) return; const f = path.join(OUT ? path.join(OUT, path.relative(SRC, top)) : top, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s, 'latin1'); };
+  { const f = path.join(A, LATE); lateText = fs.existsSync(f) ? view(rd(f), false) : []; }
   let bad = 0, n = 0, ch = 0; const err = (r, m) => { bad++; console.log(`AS64TWIN ${r}: ${m}`); };
   if (has('--migrate')) {
     const list = fs.readFileSync(arg('--list'), 'utf8').split(/\r?\n/).map(x => x.split('\t')[0].trim()).filter(x => x && x !== 'path' && x.includes(only)), todo = [];

@@ -115,12 +115,7 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
-		{spawn "smoke_zone_start"}	; 2026-12-24 owner: smoke blocks sight for spotting too: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
-		{delay 2
-			{spawn "smoke_zone_grow"}
-			{update_visibility_patch}
-		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -181,12 +176,7 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
-		{spawn "smoke_zone_start"}	; 2026-12-24 owner: smoke blocks sight for spotting too: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
-		{delay 2
-			{spawn "smoke_zone_grow"}
-			{update_visibility_patch}
-		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -250,12 +240,7 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
-		{spawn "smoke_zone_start"}	; 2026-12-24 owner: smoke blocks sight for spotting too: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
-		{delay 2
-			{spawn "smoke_zone_grow"}
-			{update_visibility_patch}
-		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -329,12 +314,7 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
-		{spawn "smoke_zone_start"}	; 2026-12-24 owner: smoke blocks sight for spotting too: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
-		{delay 2
-			{spawn "smoke_zone_grow"}
-			{update_visibility_patch}
-		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -409,12 +389,7 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
-		{spawn "smoke_zone_start"}	; 2026-12-24 owner: smoke blocks sight for spotting too: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
-		{delay 2
-			{spawn "smoke_zone_grow"}
-			{update_visibility_patch}
-		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}
@@ -489,12 +464,7 @@
 		;		{view stop "smoke1"}
 		{view start "smoke2"}
 		{volumes "smoke1" enable visible}
-		{spawn "smoke_zone_start"}	; 2026-12-24 owner: smoke blocks sight for spotting too: a solid zone from the first moment, it grows with the cloud (2 m, 4 m at 2 s, the full zone at 5 s)
 		{update_visibility_patch}
-		{delay 2
-			{spawn "smoke_zone_grow"}
-			{update_visibility_patch}
-		}
 		{delay 3
 			{view stop "smoke2"}
 			{view start "smoke3"}

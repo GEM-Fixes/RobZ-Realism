@@ -44,6 +44,10 @@ which files changed). A whole run takes about 20 to 45 minutes; the staging pack
 |          | untouched): a root file was changed without its as64/ copy, or an AS64+ key is in a root file. |
 |          | Repair, from E:\RobZ Realism: node build/as64twin/as64twin.js --sync --write; move a key left  |
 |          | in a root file to the as64 copy by hand. (Added 2026-12-22; not yet seen in a real run.)       |
+| script   | runs tests/check_script_numbers.py on the source. Warning SCRIPT-NUMBERS, the run goes on:     |
+| numbers  | script lines were added or taken out in the middle of set/interaction_entity, so running       |
+|          | timers in older saves are lost once. New lines go to the end of robz_load.inc. After a version |
+|          | is published: python tests/check_script_numbers.py --write, and commit tests/script_numbers.json|
 | strip    | deploy-stripped.js only: stripped COPY in the staging folder (see "Stripping" below)           |
 | pack     | `packer.js <mod> --package --out <staging>\pkg` (C:\dev\as64\src\tools\packer, as a child)     |
 | clean    | the tool backup folders the packer copies along (.arsenal-undo, .mapviz-backup) are removed    |

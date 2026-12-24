@@ -11268,14 +11268,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-932 DONE 2026-12-24 owner: "They should be remembered by a save": running script timers in older saves. Checked with the file reader of
+                  both AS64 versions, not run in the game: all numbers of 1.31.6 (db37afce3) are the same in main again.
+                  RULE for scripts: new lines go to the end of robz_load.inc, never into the middle; lines for one AS64 version only go to
+                  robz_late.inc in the as64 folder and start no timer. Check: python tests/check_script_numbers.py. After a version is
+                  published: the same with --write, and commit tests/script_numbers.json.
+                  Not to repair in the mod: saves of 1.31.5 and older (592,722 script actions then, 682,476 in 1.31.6) and saves of the test copy
+                  of 2026-12-24 with the smoke lines in the middle. AS64 could save the timers by name: as2 issue #421.
+                  A save still forgets, on every version: a magazine change under way (single player only, matches keep it), a wait order that is
+                  still queued, the fade step of a texture change, that a burned-out unit has burned, the slow-down of a vehicle over an
+                  obstacle (a moment). Kept: script timers with their time left (smoke zones, stuns, engine stalls), the time to the next
+                  shot, a round being loaded, fires, the time left of a part's repair.
             N-931 TEST 2026-12-24 owner: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already".
                   Smoke zones from the first moment: smoke_zone_start 2 m, smoke_zone_grow 4 m at 2 s, the full zone at 5 s as before.
                   Check [T]: a smoke grenade between two squads 20 m apart, they lose sight within a second and do not get it back at 2 s or
                   5 s; the same with a launcher grenade, a mortar round and a 105 mm shell; after 95 s sight is clear; a save made 1 s
                   and 4 s after the smoke starts, loaded: the cloud goes on and ends at its time. Open [I]: the zones rest on the base
                   game's /properties/piece.ext, which is not in this repository.
-                  Known: the timers of a save made with an older version can be off once, on units too (script numbers moved, as in N-925).
-                  rec: before the next upload, move the new lines to the end of robz_load.inc, then the numbers in older saves stay.
+                  The script lines stand at the end of robz_load.inc (N-932).
             N-928 OPEN 2026-12-24 range scale check of all weapons (CHANGES 2026-12-24, BALANCE.md 0zzzzzzzzz1). 26 guns and 7 machine guns
                   corrected, not run in the game. To test: AS 42 on an attack order with AP and with HE (stops, hits), Ho-Ri HE at 230 m,
                   Semovente 75/18 AP at 180 m, ZiS-3 WP at 180 m, Breda and Type 97 at 150 m, game.log without new errors.
@@ -11299,8 +11309,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   match may run out of memory [I].
             N-930 OPEN 2026-12-24 remove the lists (mod "as64_enhanced" ...) of N-880 after AS64 1.3.0 or later is published as the stable
                   release, not before: until then AS64 1.2.31 ends on the keys. Owner: "remove this short use code when 1.3+ goes to stable".
-                  (1) as64/resource/set/features.set: the list goes, {vehicleDriveModel 1} stays. (2) The as64-keys places of the 449 other
-                  as64 copies: the AS64+ text stays, the list round it and the (mod not "as64_enhanced" ...) list go. (3) as64twin.js: --gate
+                  (1) as64/resource/set/features.set: the list goes, {vehicleDriveModel 1} stays. (2) The as64-keys places of the 447 other
+                  as64 copies: the AS64+ text stays, the list round it and the (mod not "as64_enhanced" ...) list go; robz_late.inc in the as64 folder gets empty. (3) as64twin.js: --gate
                   and its part of --sync and --check. Then as64twin.js --check --full. The note on the AS64 side, shown by its release script:
                   as2 todo/launcher-and-release/robz-condition-goes-when-1-3-0-is-stable.md; delete it when this is done.
             N-929 TEST 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt". Words "artillery" (62 units)

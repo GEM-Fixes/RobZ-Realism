@@ -7,7 +7,11 @@
 ; NOT in a save: {weapon_work} (every weapon place is on again), {ik_enable} (free again), the moving state of a man.
 ;
 ; Rules of this file
-;   Included LAST by entity.set: it runs after every {on spawn overload}, and it shifts no timer number in older saves.
+;   Included LAST by entity.set (only robz_late.inc follows): it runs after every {on spawn overload}, and it shifts no timer number in
+;   older saves.
+;   NEW SCRIPT LINES OF THE MOD GO TO THE END OF THIS FILE, also for units of the other files. A save names a running timer by the number
+;   of its line, counted over all scripts, so one line more or less in the middle moves every timer behind it in older saves. A second
+;   block with the same props adds its {on ...} to the first one. Check: python tests/check_script_numbers.py
 ;   Rows only switch OFF. Each row stands in a block with the same prop as the repair row that switches it on again.
 ;   {if work "x"} without a number is true when the unit has no part x: a new unit and a unit without the part do nothing.
 ;   One copy serves the original game and AS64.
@@ -21,6 +25,7 @@
 ;   mortar                broken k18
 ;   human                 soldier: moving, jam timer
 ;   A tank saved with its engine off: vehicle.inc {"vehicle"} {on spawn}
+;   Later additions, at the end: words for the target rules of AS64+, smoke that blocks sight from the first moment
 ;
 ; Left out on purpose (over in a few seconds, or looks only): broken hull 0.5 s, towed gun stun 2 s, change of the gun mode
 ;   5 s, burst pause, flame view 12 s, headlights, sounds, glass.
@@ -134,3 +139,34 @@
 ;   units carry the word in their props (N-929). At the end of the last file so that no script before them changes its number in saves.
 {"artillery"}
 {"heavy_mg"}
+
+; ---- smoke blocks sight from the first moment: a solid zone that grows with the cloud (2 m, 4 m at 2 s, the full zone of grenade.inc at 5 s) ----
+; 2026-12-24 owner: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already" (N-931). Then owner: "They
+;   should be remembered by a save" (the running timers): moved here from grenade.inc and dummy.inc, where it moved the numbers in older saves.
+;   It runs after the {on "activate"} of the same props in grenade.inc, in the same moment.
+{"smoke_zone_start"	; the first 2.2 s of a cloud, 2 m
+	{on spawn
+		("robz_zone_life" t(2.2))
+	}
+}
+{"smoke_zone_grow"	; 2 to 5.2 s, 4 m
+	{on spawn
+		("robz_zone_life" t(3.2))
+	}
+}
+(define "robz_smoke_from_start"
+	{on "activate"
+		{spawn "smoke_zone_start"}
+		{update_visibility_patch}
+		{delay 2
+			{spawn "smoke_zone_grow"}
+			{update_visibility_patch}
+		}
+	}
+)
+{"dummy_smoke" ("robz_smoke_from_start")}
+{"grenade smoke" ("robz_smoke_from_start")}
+{"smoke_launcher_grenade" ("robz_smoke_from_start")}
+{"smoke_shell" ("robz_smoke_from_start")}
+{"smoke_shell_medium" ("robz_smoke_from_start")}
+{"smoke_shell_big" ("robz_smoke_from_start")}

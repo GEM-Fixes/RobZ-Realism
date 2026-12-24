@@ -272,16 +272,6 @@
 		{delay %t {delete}}
 	}
 )
-{"smoke_zone_start"	; 2026-12-24 owner: smoke blocks sight: the first 2.2 s of a cloud, 2 m (grenade.inc)
-	{on spawn
-		("robz_zone_life" t(2.2))
-	}
-}
-{"smoke_zone_grow"	; 2 to 5.2 s, 4 m
-	{on spawn
-		("robz_zone_life" t(3.2))
-	}
-}
 {"smoke_zone_grenade"
 	{on spawn
 		("robz_zone_life" t(87))

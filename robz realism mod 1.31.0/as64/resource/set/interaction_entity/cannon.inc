@@ -808,13 +808,7 @@
 ;		}
 ;	}
 	{on contact
-		; as64-keys 1 begin: 2026-12-22 left out for AS64+; was (mod not "as64_enhanced" {if effector "tow_checker" {unlink_trailer}})
-		(mod not "as64_enhanced"
-		{if effector "tow_checker"
-			{unlink_trailer}
-		}
-		)
-		; as64-keys 1 end
+		; as64-keys 1 late: AS64 before 1.3.0 reads this place at the end of the scripts, robz_late.inc (2026-12-24: a script number must be the same in 1.2.31 and 1.3.0) | 2026-12-22 left out for AS64+; was (mod not "as64_enhanced" {if effector "tow_checker" {unlink_trailer}})
 		{if effector "tow_check_heavy"
 			{spawn "tow_gun_signal" "link1"}
 		}

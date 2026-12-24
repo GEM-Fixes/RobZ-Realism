@@ -406,6 +406,9 @@ function run({ name, stripped = false, prepare = null }) {
     // 2026-12-22 alert AS64TWIN: a root file was changed without its as64/ copy, or an AS64+ key is in a root file
     const tw = cp.spawnSync(process.execPath, [path.join(__dirname, '..', 'as64twin', 'as64twin.js'), '--check', '--full', '--src', o.src], { encoding: 'utf8' });
     if (tw.status !== 0) throw new Stop(1, 'AS64TWIN: root files and as64 copies do not agree; run node build/as64twin/as64twin.js --sync --write\n' + (tw.stdout || '') + (tw.stderr || ''));
+    // 2026-12-24 alert SCRIPT-NUMBERS: script lines moved, running timers of older saves are lost once (N-932). A warning only: a repair may need it
+    const sn = cp.spawnSync('python', [path.join(__dirname, '..', '..', 'tests', 'check_script_numbers.py'), o.src], { encoding: 'utf8' });
+    if (sn.error || sn.status !== 0) say('  WARNING SCRIPT-NUMBERS: ' + (sn.error ? 'not checked, python did not start' : ((sn.stdout || '') + (sn.stderr || '')).trim().replace(/\n/g, '\n    ')));
     checkLeftovers(target);
     const locked = checkLock(target, o.write);
     say(`  lock check: ${locked} pak(s) in the target, none in use`);

@@ -267,7 +267,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 ## 0zzzzzzzzz3. Smoke blocks sight and aim from the first moment (2026-12-24)
 
 Owner 2026-12-24: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already". N-931. Read only, not
-run in the game [T]. Files: set/interaction_entity/grenade.inc (the six smoke entries), dummy.inc (both copies), and the new
+run in the game [T]. Files: set/interaction_entity/robz_load.inc (the end), and the new
 entity/service/zones/smoke/smoke_zone_start.def and smoke_zone_grow.def.
 
 | solid smoke zone, from the start of the cloud | before | now |

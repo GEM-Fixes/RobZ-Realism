@@ -273,16 +273,6 @@
 		{delay %t {delete}}
 	}
 )
-{"smoke_zone_start"	; 2026-12-24 owner: smoke blocks sight: the first 2.2 s of a cloud, 2 m (grenade.inc)
-	{on spawn
-		("robz_zone_life" t(2.2))
-	}
-}
-{"smoke_zone_grow"	; 2 to 5.2 s, 4 m
-	{on spawn
-		("robz_zone_life" t(3.2))
-	}
-}
 {"smoke_zone_grenade"
 	{on spawn
 		("robz_zone_life" t(87))
@@ -2321,16 +2311,7 @@
 ;	}
 }
 {"tractor"
-	; as64-keys 1 begin: 2026-12-22 left out for AS64+; was (mod not "as64_enhanced" {on accelerate on {if tagged "heavy_tow" else {spawn "tow_checker" "link2"}}})
-	(mod not "as64_enhanced"
-	{on accelerate on
-		{if tagged "heavy_tow"
-			else
-			{spawn "tow_checker" "link2"}
-		}
-	}
-	)
-	; as64-keys 1 end
+	; as64-keys 1 late: AS64 before 1.3.0 reads this place at the end of the scripts, robz_late.inc (2026-12-24: a script number must be the same in 1.2.31 and 1.3.0) | 2026-12-22 left out for AS64+; was (mod not "as64_enhanced" {on accelerate on {if tagged "heavy_tow" else {spawn "tow_checker" "link2"}}})
 ;{on contact
 ;	{if effector "tow_gun_signal"
 ;		{damage_report "tow" "tow"}
