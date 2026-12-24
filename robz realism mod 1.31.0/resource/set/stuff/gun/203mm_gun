@@ -1,7 +1,8 @@
 {from "pattern gun_art"		; "203mm_mortar", "k18"
 	{tag "gc_he203"}	; 2026-12-10 (owner: "Near misses of super large (203+) should cause extensive damage to vehicles of all types"): HE gun class 180 mm and up for blast scripts (a blast reads the gun tags). Was: no class tag
 	{filling "bullet203"}
-	{fireSound "gun/howitzer/203mm"}
+	{fireSound "layered/cannons/howitzer_203mm_s/near/"} ;LSWAS 	{fireSound "gun/howitzer/203mm"}
+	{tag "ls_howitzer_203mm_s"} ;LS
 	{reloadSound "tankgun_r02"}
 	("range_heavy_howitzer")
 	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 770 600}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128

@@ -7,7 +7,7 @@
 ; NOT in a save: {weapon_work} (every weapon place is on again), {ik_enable} (free again), the moving state of a man.
 ;
 ; Rules of this file
-;   Included LAST by entity.set (only robz_late.inc follows): it runs after every {on spawn overload}, and it shifts no timer number in
+;   Included LAST by entity.set (only robz_late.inc and the generated layered_sounds.inc follow): it runs after every {on spawn overload}, and it shifts no timer number in
 ;   older saves.
 ;   NEW SCRIPT LINES OF THE MOD GO TO THE END OF THIS FILE, also for units of the other files. A save names a running timer by the number
 ;   of its line, counted over all scripts, so one line more or less in the middle moves every timer behind it in older saves. A second
@@ -195,3 +195,8 @@
 		}
 	}
 )
+
+; ---- soldier: layered gun sounds of hand-held weapons, winter and desert uniforms (godny "robz changes" item) ----
+; 2026-12-24 godny merge: owner "Sounds uniforms and textures can all be brought over from the workshop linked". At the end so that no
+;   older line changes its number in saves. Was: none
+(include "robz_godny_human.inc")

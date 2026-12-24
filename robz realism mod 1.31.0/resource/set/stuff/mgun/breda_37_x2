@@ -1,7 +1,8 @@
 {from "breda_37"
 	{filling "ammo 8x59" 40}
-	{fireSound	"mgun/breda_37_burst/"}
-	{reloadSound "breda30x2_reload"}
-	{tag "mgun_light"}
+	{fireSound "layered/mguns/breda_37_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/breda_37_burst/"}
+	{tag "ls_breda_37_burst_b"} ;LS
+       	{reloadSound "breda30x2_reload"}
+         {tag "mgun_light"}
 	("recoveryTime" r(900))
 }

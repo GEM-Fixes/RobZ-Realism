@@ -1,7 +1,8 @@
 {from "pattern gun2_art"       ; ml20 isu-152 artillery used version
 	{tag "gc_he150"}	; 2026-12-10 (owner: "very large hits 149+ with direct hits should be more consistent and cause more damage"): HE gun class 149-170 mm for blast scripts (a blast reads the gun tags). Was: no class tag
 	{filling "bullet152 rusl fg" 3}
-	{fireSound "gun/howitzer/152mm_ml20"}
+	{fireSound "layered/cannons/howitzer_152mm_ml20_s/near/"} ;LSWAS 	{fireSound "gun/howitzer/152mm_ml20"}
+	{tag "ls_howitzer_152mm_ml20_s"} ;LS
 	{reloadSound "tankgun_r04"}
 	{rechargeTime 23}
 	{recoveryTime 23}

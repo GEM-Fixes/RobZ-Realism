@@ -14,7 +14,8 @@
 ;            (Wikipedia gives only Mk I: 88 mm at 450 m, 30 degrees).
 {from "pattern gun"		; "mk2daimler_lj"
 	{filling "bullet40lj eng"}
-	{fireSound "gun/45mm_oqf2pdr"}
+	{fireSound "layered/cannons/45mm_oqf2pdr_s/near/"} ;LSWAS 	{fireSound "gun/45mm_oqf2pdr"}
+	{tag "ls_45mm_oqf2pdr_s"} ;LS 2026-12-24 godny merge: layered sound by the session's own mapping of "gun/45mm_oqf2pdr"
 	{reloadSound "pak35"}
 	{rechargeTime 5}
 	("range_minimum")	; range 170 (direct_hv tier "minimum") 2026-11-29

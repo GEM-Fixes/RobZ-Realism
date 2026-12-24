@@ -2,7 +2,8 @@
 	{mass 3.8}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, about 3.8 kg, Type 2, same family as Type 100 [I]; was 4 from smg.pattern
 	{filling "ammo type2_mag" 50}
 	{entity "type2smg"}
-	{fireSound	"smg/type2smg_burst/"}
+	{fireSound "layered/smgs/type2smg_burst_b/near/"} ;LSWAS 	{fireSound	"smg/type2smg_burst/"}
+	{tag "ls_type2smg_burst_b"} ;LS
 	{reloadSound "mp44"}
 
 	("recoveryTime" r(800))

@@ -2,7 +2,8 @@
 	{mass 3.1}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.1 kg, Reising M50 6.75 lb [K]; was 4 from smg.pattern
 	{filling "ammo m50reising_mag" 20}
 	{entity "m50reising"}
-	{fireSound	"smg/m50reising_burst/"}
+	{fireSound "layered/smgs/m3a_burst_c/near/"} ;LSWAS 	{fireSound	"smg/m50reising_burst/"}
+	{tag "ls_m3a_burst_c"} ;LS
 	{reloadSound "mp44"}
 
 	{healthDamage 30}

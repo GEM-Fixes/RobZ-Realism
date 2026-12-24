@@ -1,7 +1,8 @@
 {from "pattern gun_art"		; "155mm_m114"
 	{tag "gc_he150"}	; 2026-12-10 (owner: "very large hits 149+ with direct hits should be more consistent and cause more damage"): HE gun class 149-170 mm for blast scripts (a blast reads the gun tags). Was: no class tag
 	{filling "bullet150 jap" 3}
-	{fireSound "gun/howitzer/155mm_gpf"}
+	{fireSound "layered/cannons/howitzer_155mm_gpf_s/near/"} ;LSWAS 	{fireSound "gun/howitzer/155mm_gpf"}
+	{tag "ls_howitzer_155mm_gpf_s"} ;LS
 	{reloadSound "gun_r04"}
 	("range_heavy_howitzer")
 	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 870 670}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128

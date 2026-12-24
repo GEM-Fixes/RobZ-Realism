@@ -2,7 +2,8 @@
 	{mass 3.87}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.87 kg, MP 41 [K]; was 4 from smg.pattern
 	{filling "ammo mp40_mag" 32}
 	{entity "mp41"}
-	{fireSound	"smg/mp40_burst/"}
+	{fireSound "layered/smgs/mp40_burst_c/near/"} ;LSWAS 	{fireSound	"smg/mp40_burst/"}
+	{tag "ls_mp40_burst_c"} ;LS
 
 	("recoveryTime" r(500))
 	("burst_short")

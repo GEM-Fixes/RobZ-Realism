@@ -3,7 +3,8 @@
 	{filling "ammo 9x19" 8 40}
 	{mass 1.02}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 1.02 kg, Steyr M1912 empty [K]; was 2.65
 	{entity "steyer_pistol_1912"}
-	{fireSound	"pistol/valter"}
+	{fireSound "layered/pistols/valter_d/near/"} ;LSWAS 	{fireSound	"pistol/valter"}
+	{tag "ls_valter_d"} ;LS
 	{reloadSound "valter"}
 	{rechargeTime 2.721}
 	("speed" s(375))

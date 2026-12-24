@@ -27,6 +27,22 @@
 ;   gun_reload - {delay}, s
 ;   gun1_2_reload - {delay}, s
 ;   e.g. ("gun_mode_reloadtimer" gun_reload(90) gun1_2_reload(60))
+; 2026-12-24 godny merge: rev_sounds (engine rev sounds of tank.inc): the rev plays at most once every 1.5 s and is not cut by a short stop.
+;   The full godny mod (workshop 3449886519) does this with an own event {on "rev_up"}; a macro here, because the M16 has no event left (N-793).
+;   e.g. ("play_exhaust")
+(define "play_exhaust"
+	{if tagged "rev_sounds"
+		{if not tagged "rev_busy"
+			{tags add "rev_busy"}
+			{play_sound "exhaust"}
+			{delay 1.5 "rev_wait"
+				{tags remove "rev_busy"}
+			}
+		}
+		else
+		{play_sound "exhaust"}
+	}
+)
 (define "gun_mode_reloadtimer"
 	{on fire "gun"
 		{tags add "gun_reloading"}
@@ -641,14 +657,16 @@
 		{view start "exhaust"}
 	}
 	{on "exhaust_off"
-		{stop_sound "exhaust"}
+		{if not tagged "rev_sounds"	; 2026-12-24 godny merge: rev_sounds (engine rev sounds of tank.inc). Was: always stopped
+			{stop_sound "exhaust"}
+		}
 		{view pause "exhaust"}
 		{view start "exhaust2"}
 	}
 
 	{on turn on
 		{call "stop_on"}
-		{play_sound "exhaust"}
+		("play_exhaust")	; 2026-12-24 godny merge: rev_sounds (engine rev sounds of tank.inc). Was: {play_sound "exhaust"}
 		{call "exhaust_on"}
 	}
 	{on turn off
@@ -828,7 +846,7 @@
 		{stop_sound "idle"}
 		{stop_sound "move_end"}
 		{play_sound "move" 1}
-		{play_sound "exhaust"}
+		("play_exhaust")	; 2026-12-24 godny merge: rev_sounds (engine rev sounds of tank.inc). Was: {play_sound "exhaust"}
 		{call "exhaust_on"}
 		{ani_stop "stop"}
 		{ani_play "start"}
@@ -847,10 +865,16 @@
 	}
 	{on move off
 		{stop_sound "move"}
+		{if tagged "rev_sounds"	; 2026-12-24 godny merge: rev_sounds (engine rev sounds of tank.inc): their move_end is the rev of stopping. Was: none
+			{stop_sound "exhaust"}
+		}
 		{play_sound "move_end"}
 		{call "exhaust_off"}
 	}
 	{on accelerate on
+		{if tagged "rev_sounds"	; 2026-12-24 godny merge: rev_sounds (engine rev sounds of tank.inc). Was: no sound here
+			("play_exhaust")
+		}
 		{call "exhaust_on"}
 	}
 	{on accelerate off
@@ -861,6 +885,7 @@
 	}
 	{on engine on
 		{kill_delay "engine_stopped"}
+		{kill_delay "engine_stopped_rev"}	; 2026-12-24 godny merge
 		{kill_delay "engine_steam_stopped"}
 		{stop_sound "engine_end"}
 		{play_sound "engine" 1}
@@ -873,6 +898,11 @@
 			{view pause "exhaust2"}
 		}
 		{if "engine_on"
+			{if tagged "rev_sounds"	; 2026-12-24 godny merge: rev_sounds (engine rev sounds of tank.inc): the driving sound ends after 0.5 s. Was: none, 1.5 s for all
+				{delay 0.5 "engine_stopped_rev"
+					{stop_sound "engine"}
+				}
+			}
 			{delay 1.5 "engine_stopped"
 				{stop_sound "engine"}
 				;{if not stuff_filled "fuel" 0

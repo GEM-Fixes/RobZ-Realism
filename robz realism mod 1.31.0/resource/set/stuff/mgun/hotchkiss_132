@@ -2,7 +2,8 @@
 	{mass 37.5}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 37.5 kg, Hotchkiss 13.2 mm gun without mount [K]; was 34 from browning
 	{filling "ammo 13x96" 30}
 	{entity "hotchkiss132"}
-	{fireSound	"mgun/breda_37_burst/"}
+	{fireSound "layered/mguns/breda_m31_c/near/"} ;LSWAS 	{fireSound	"mgun/breda_37_burst/"}
+	{tag "ls_breda_m31_c"} ;LS
 	{reloadSound "ptrd"}
 	("recoveryTime" r(450))
 	("speed" s(800))

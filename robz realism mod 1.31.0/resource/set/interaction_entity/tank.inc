@@ -1019,6 +1019,78 @@
 		};stuff
 	)
 
+	; 2026-12-24 godny merge: hit sounds of the godny "robz changes" set (workshop 3276952902): one sound per shell hit,
+	;   penetration or ricochet, played from {on bullet_hit} of the class files (tank/tank_*.inc); {on pierce} there marks
+	;   a pierce of real armour first. Replaces the four per-size {delay 0.1 start_sound wob_ricochet/wob_penetrate}
+	;   blocks of damage_process_bullet_hit (they ran inside the rhl_once guard; 35 % chance of a ricochet sound, now always).
+	;   Was: those four blocks. Script numbers behind this point move (running timers of older saves are lost once).
+	; hit_sounds_pierce: {if stuff} {tags add snd_pen} for 0.1 s, not on skirts or add-on plates (component tags)
+	;   e.g. ("hit_sounds_pierce")	; first line of {on pierce}
+	(define "hit_sounds_pierce"
+		{if stuff "shell"
+			{if not component "shield"
+			{if not component "shield_front"
+			{if not component "shield1"
+			{if not component "shield01"
+			{if not component "shieldr1"
+			{if not component "shieldl1"
+			{if not component "shieldl6"
+			{if not component "armor_hull"
+			{if not component "armor_turret"
+				{tags add "snd_pen"}
+				{delay 0.1 {tags remove "snd_pen"}}
+			}
+			}
+			}
+			}
+			}
+			}
+			}
+			}
+			}
+		}
+	)
+	; hit_sound_play: one sound 0.05 s after the hit, hit/wob_penetrate_<size> when snd_pen is set, else hit/wob_ricochet_<size>
+	;   size - text in the sound name: small, medium, large
+	;   e.g. ("hit_sound_play" size(large))
+	(define "hit_sound_play"
+		{tags add "snd_hit"}
+		{delay 0.05
+			{if not tagged "shell_shattered"
+				{if tagged "snd_pen"
+					{start_sound "hit/wob_penetrate_%size"}
+				else
+					{start_sound "hit/wob_ricochet_%size"}
+				}
+			}
+			{tags remove "snd_pen"}
+			{tags remove "snd_hit"}
+		}
+	)
+	; hit_sounds: AP-type shell hits (stuff pierce, no HEAT), size by class tag, at most one sound at a time (tag snd_hit)
+	;   e.g. ("hit_sounds")	; first line of {on bullet_hit}
+	(define "hit_sounds"
+		{if stuff "shell pierce"
+			{if not stuff "heat_shell"
+				{if not tagged "snd_hit"
+					{if stuff "shell_verybig"
+						("hit_sound_play" size(large))
+					else stuff "shell_maximum"
+						("hit_sound_play" size(large))
+					else stuff "size_medium"
+						("hit_sound_play" size(large))
+					else stuff "highvel_big"
+						("hit_sound_play" size(large))
+					else stuff "size_small"
+						("hit_sound_play" size(medium))
+					else stuff "size_minimum"
+						("hit_sound_play" size(small))
+					}
+				}
+			}
+		}
+	)
+
 	; damage_process_bullet_hit: by Svoyak (makes {if} x7)
 	;   staff - text in {if}
 	;   hit_body__ammo_fire - {if}, [?] via "ammunition_loads", {if}, [?], {if}, [?] via "ammunition_loads_spall"
@@ -1136,56 +1208,11 @@
 			{if volume "shieldl7" {damage_report "hit_shield" "Hit: Shield"}}
 			{if volume "shieldl8" {damage_report "hit_shield" "Hit: Shield"}}
 		}
-		{if stuff "size_minimum"
-			{if not stuff "heat_shell"
-				{if stuff "pierce"
-					{if not tagged "shell_shattered"
-						{delay 0.1
-							{if not "penetrated"
-								{if rand 0.35
-									{start_sound "hit/wob_ricochet_small"}
-								}
-								else
-								{start_sound "hit/wob_penetrate_small"}
-							}
-						}
-					}
-				}
-			}
-		}
-		{if stuff "size_small"
-			{if not stuff "heat_shell"
-				{if stuff "pierce"
-					{if not tagged "shell_shattered"
-						{delay 0.1
-							{if not "penetrated"
-								{if rand 0.35
-									{start_sound "hit/wob_ricochet_medium"}
-								}
-								else
-								{start_sound "hit/wob_penetrate_medium"}
-							}
-						}
-					}
-				}
-			}
-		}
+		; 2026-12-24 godny merge: the hit sounds of size_minimum, size_small, highvel_big and shell_verybig moved to the define
+		;   hit_sounds above (one sound per hit from {on bullet_hit}). Was: four {if stuff <size> {if not stuff "heat_shell" {if stuff
+		;   "pierce" {if not tagged "shell_shattered" {delay 0.1 {if not "penetrated" {if rand 0.35 wob_ricochet_<size>} else
+		;   wob_penetrate_<size>}}}}}} blocks, small / medium / large / large.
 		{if stuff "highvel_big"
-			{if not stuff "heat_shell"
-				{if stuff "pierce"
-					{if not tagged "shell_shattered"
-						{delay 0.1
-							{if not "penetrated"
-								{if rand 0.35
-									{start_sound "hit/wob_ricochet_large"}
-								}
-								else
-								{start_sound "hit/wob_penetrate_large"}
-							}
-						}
-					}
-				}
-			}
 			{if stuff "fg" {spawn "dust_tank_hit" 	"basis"}}
 			; 2026-11-29 W5 (owner: "31.4 drop", the old armour-hit ladder goes with the old spall rows): highvel_big pool rows removed.
 			;   Was: {if not "armor_hit"} by class light / medium / heavy / super_heavy / other, a body roll and a turret
@@ -1193,21 +1220,6 @@
 			;   The original is in E:/arsenal-tmp/wave9/w5/orig/tank.inc. Spall now: the sp_pend roll further down.
 		}
 		{if stuff "shell_verybig"
-			{if not stuff "heat_shell"
-				{if stuff "pierce"
-					{if not tagged "shell_shattered"
-						{delay 0.1
-							{if not "penetrated"
-								{if rand 0.35
-									{start_sound "hit/wob_ricochet_large"}
-								}
-								else
-								{start_sound "hit/wob_penetrate_large"}
-							}
-						}
-					}
-				}
-			}
 			{if stuff "fg" {spawn "dust_tank_hit" 	"basis"}}
 			; 2026-11-29 W5 (owner: "31.4 drop", the old armour-hit ladder goes with the old spall rows): shell_verybig pool rows removed.
 			;   Was: {if not "armor_hit"} by class light / medium / heavy / super_heavy / other, a body roll and a turret
@@ -2722,7 +2734,9 @@
 ;   e.g. ("t70_sound")
 (define "t70_sound"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/t-70"}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/gaz_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
+		{link_sound "move"				"vehicle/tracks/t70"}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/t-70"
 		{link_sound "rotate_turret" 	"vehicle/turret/light"		}
 		{link_sound "engine"			"vehicle/engine/gaz"		}
 		{link_sound "engine_end"		"vehicle/engine/gaz_end"	}
@@ -2774,7 +2788,9 @@
 ;   e.g. ("kv_sound")
 (define "kv_sound"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/is"}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/kv_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
+		{link_sound "move"				"vehicle/tracks/kv1"}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/is"
 		{link_sound "rotate_turret" 	"vehicle/turret/heavy"	}
 		{link_sound "engine"			"vehicle/engine/kv"			}
 		{link_sound "engine_end"		"vehicle/engine/kv_end"		}
@@ -2967,6 +2983,8 @@
 ;   e.g. ("pz5g_sound")
 (define "pz5g_sound"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/pz5_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"			"vehicle/tracks/jugdpanther"		}
 		{link_sound "engine"			"vehicle/engine/pz5_engine"		}
 		{link_sound "engine_end"		"vehicle/engine/pz5_end"	}
@@ -3201,6 +3219,8 @@
 ;   e.g. ("m4_sound")
 (define "m4_sound"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/m4a2_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"					"vehicle/tracks/m4a2"			}
 		{link_sound "engine"				"vehicle/engine/m4"			}
 		{link_sound "engine_end"			"vehicle/engine/m4_end"		}
@@ -3272,6 +3292,8 @@
 }
 {"m4a4_firefly tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/m4a2_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"					"vehicle/tracks/m4a2"		}
 		{link_sound "engine"				"vehicle/engine/m4"		}
 		{link_sound "engine_end"			"vehicle/engine/m4_end"	}
@@ -3284,6 +3306,8 @@
 }
 {"m4a3e2_jumbo tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/m4a2_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"					"vehicle/tracks/m4a2"		}
 		{link_sound "engine"				"vehicle/engine/m4"		}
 		{link_sound "engine_end"			"vehicle/engine/m4_end"	}
@@ -3296,6 +3320,8 @@
 }
 {"m4a3e2_jumbo_76 tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/m4a2_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"					"vehicle/tracks/m4a2"		}
 		{link_sound "engine"				"vehicle/engine/m4"		}
 		{link_sound "engine_end"			"vehicle/engine/m4_end"	}
@@ -3352,6 +3378,8 @@
 ;   e.g. ("pz6_sound")
 (define "pz6_sound"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/pz6_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"				"vehicle/tracks/pz6"	}
 		{link_sound "engine"			"vehicle/engine/pz6"		}
 		{link_sound "engine_end"		"vehicle/engine/pz6_end"	}
@@ -3362,7 +3390,9 @@
 )
 {"pz6bh tank"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/jugdpanther"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/pz6bh_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
+		{link_sound "move"				"vehicle/tracks/pz6bh"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/jugdpanther"
 		{link_sound "engine"			"vehicle/engine/pz6bh"		}
 		{link_sound "engine_end"		"vehicle/engine/pz6bh_end"	}
 		{link_sound "rotate_turret" 	"vehicle/turret/pz6"	}
@@ -3377,7 +3407,9 @@
 }
 {"pz6bh_ss tank"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/jugdpanther"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/pz6bh_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
+		{link_sound "move"				"vehicle/tracks/pz6bh"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/jugdpanther"
 		{link_sound "engine"			"vehicle/engine/pz6bh"		}
 		{link_sound "engine_end"		"vehicle/engine/pz6bh_end"	}
 		{link_sound "rotate_turret" 	"vehicle/turret/pz6"	}
@@ -3482,6 +3514,8 @@
 }
 {"pz2l tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/pz2_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"				"vehicle/tracks/pz2"	}
 		{link_sound "engine"			"vehicle/engine/pz2"		}
 		{link_sound "engine_end"		"vehicle/engine/pz2_end"	}
@@ -3506,12 +3540,14 @@
 ;   e.g. ("pz3_sound")
 (define "pz3_sound"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/pz3"	}
-		{link_sound "engine"			"vehicle/engine/pz3"		}
-		{link_sound "engine_end"		"vehicle/engine/pz3_end"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/stug3_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
+		{link_sound "move"				"vehicle/tracks/stug3"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/pz3"
+		{link_sound "engine"			"vehicle/engine/stug3"		}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/pz3"
+		{link_sound "engine_end"		"vehicle/engine/stug3_end"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/pz3_end"
 		{link_sound "rotate_turret" 	"vehicle/turret/manual_turret"	}
-		{link_sound "exhaust"			"vehicle/engine/pz3_up"	}
-		{link_sound "idle"			"vehicle/engine/pz3_idle"}
+		{link_sound "exhaust"			"vehicle/engine/stug3_up"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/pz3_up"
+		{link_sound "idle"			"vehicle/engine/stug3_idle"}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/pz3_idle"
 	}
 )
 {"steyr_rso tank"
@@ -3585,6 +3621,8 @@
 ;   e.g. ("pz4_sound")
 (define "pz4_sound"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/pz4_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"				"vehicle/tracks/pz4"	}
 		{link_sound "engine"			"vehicle/engine/pz4"		}
 		{link_sound "engine_end"		"vehicle/engine/pz4_end"	}
@@ -3597,12 +3635,14 @@
 ;   e.g. ("wespe_sound")
 (define "wespe_sound"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/pz3"	}
-		{link_sound "engine"			"vehicle/engine/hetzer"		}
-		{link_sound "engine_end"		"vehicle/engine/pz2_end"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/marder_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
+		{link_sound "move"				"vehicle/tracks/marder"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/pz3"
+		{link_sound "engine"			"vehicle/engine/marder"		}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/hetzer"
+		{link_sound "engine_end"		"vehicle/engine/marder_end"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/pz2_end"
 		{link_sound "rotate_turret" 	"vehicle/turret/heavy1"	}
-		{link_sound "exhaust"			"vehicle/engine/pz2_up"	  	}
-		{link_sound "idle"			"vehicle/engine/hetzer_idle"	}
+		{link_sound "exhaust"			"vehicle/engine/marder_up"	  	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/pz2_up"
+		{link_sound "idle"			"vehicle/engine/marder_idle"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/hetzer_idle"
 	}
 )
 {"wespe tank"
@@ -3834,12 +3874,14 @@
 ;   e.g. ("hanomag_sound")
 (define "hanomag_sound"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/sdkfz251_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"				"vehicle/tracks/sdkfz251"	}
 		{link_sound "engine"			"vehicle/engine/sdkfz251"	}
 		{link_sound "engine_end"		"vehicle/engine/sdkfz251_end"}
 		{link_sound "rotate_turret" 	"vehicle/turret/light1"		}
 		{link_sound "exhaust"			"vehicle/engine/sdkfz251_up"	}
-		{link_sound "idle"			"vehicle/engine/sdkfz_idle"}
+		{link_sound "idle"			"vehicle/engine/sdkfz251_idle"}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/sdkfz_idle"
 	}
 )
 {"sdkfz4 tank"
@@ -3869,12 +3911,14 @@
 ;   e.g. ("m3_sound")
 (define "m3_sound"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/m3ht_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"				"vehicle/tracks/m3a1"	}
-		{link_sound "engine"			"vehicle/engine/m3a1"		}
-		{link_sound "engine_end"		"vehicle/engine/m3a1_end"	}
+		{link_sound "engine"			"vehicle/engine/m3ht"		}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/m3a1"
+		{link_sound "engine_end"		"vehicle/engine/m3ht_end"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/m3a1_end"
 		;		{link_sound "rotate_turret" 	"vehicle/turret/light"	}
-		{link_sound "exhaust"			"vehicle/engine/m3a1_up"	}
-		{link_sound "idle"			"vehicle/engine/m3a1"		}
+		{link_sound "exhaust"			"vehicle/engine/m3ht_up"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/m3a1_up"
+		{link_sound "idle"			"vehicle/engine/m3ht_idle"		}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/m3a1"
 	}
 )
 {"m3 tank"
@@ -4045,11 +4089,13 @@
 }
 {"m24 tank"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/m3stuart"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/chaffee_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
+		{link_sound "move"				"vehicle/tracks/chaffee"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/m3stuart"
 		{link_sound "engine"			"vehicle/engine/chaffee_engine"		}
-		{link_sound "engine_end"		"vehicle/engine/m4_end"	}
+		{link_sound "engine_end"		"vehicle/engine/chaffee_end"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/m4_end"
 		{link_sound "rotate_turret" 	"vehicle/turret/sherman"	}
-		{link_sound "exhaust"			"vehicle/engine/m4a2_up"	}
+		{link_sound "exhaust"			"vehicle/engine/chaffee_up"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/m4a2_up"
 		{link_sound "idle"			"vehicle/engine/chaffee_idle"	}
 	}
 	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
@@ -4057,12 +4103,14 @@
 }
 {"m5a1 tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/m3stuart_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"				"vehicle/tracks/m3stuart"	}
 		{link_sound "engine"			"vehicle/engine/m3stuart"		}
-		{link_sound "engine_end"		"vehicle/engine/tankengine_end"	}
+		{link_sound "engine_end"		"vehicle/engine/m3stuart_end"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/tankengine_end"
 		{link_sound "rotate_turret" 	"vehicle/turret/light"	}
-		{link_sound "exhaust"			"vehicle/engine/tankengine_up"	}
-		{link_sound "idle"			"vehicle/engine/m3stuart"	}
+		{link_sound "exhaust"			"vehicle/engine/m3stuart_up"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/tankengine_up"
+		{link_sound "idle"			"vehicle/engine/m3stuart_idle"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/m3stuart"
 	}
 	;{on "mp_destroy"
 	;	{call "explosion"}
@@ -4071,12 +4119,14 @@
 }
 {"m5a1_eng tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/m3stuart_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"				"vehicle/tracks/m3stuart"	}
 		{link_sound "engine"			"vehicle/engine/m3stuart"		}
-		{link_sound "engine_end"		"vehicle/engine/tankengine_end"	}
+		{link_sound "engine_end"		"vehicle/engine/m3stuart_end"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/tankengine_end"
 		{link_sound "rotate_turret" 	"vehicle/turret/light"	}
-		{link_sound "exhaust"			"vehicle/engine/tankengine_up"	}
-		{link_sound "idle"			"vehicle/engine/m3stuart"	}
+		{link_sound "exhaust"			"vehicle/engine/m3stuart_up"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/tankengine_up"
+		{link_sound "idle"			"vehicle/engine/m3stuart_idle"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/m3stuart"
 	}
 	{on "mp_destroy"
 		{call "explosion"}
@@ -4524,6 +4574,8 @@
 		}
 	}
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc. Was: none
+		{link_sound "move_end"		"vehicle/engine/m4a2_up"}	; 2026-12-24 godny merge: new sound slot move_end ([I] played when the vehicle stops; not in the engine source here)
 		{link_sound "move"					"vehicle/tracks/m4"			}
 		{link_sound "engine"				"vehicle/engine/m4"			}
 		{link_sound "engine_end"			"vehicle/engine/m4_end"		}
@@ -4839,7 +4891,7 @@
 		{if explosive_amount 50
 			{blastwave c4 30 r0 8 r1 16}
 			{blastwave c4 3 r0 20 r1 30}
-			{spawn "train_die" "basis"}
+			{spawn "train_die_tank" "basis"}	; 2026-12-24 godny merge: effect of the godny set. Was: {spawn "train_die" "basis"}
 			{set "big_explosion" 1}
 		}
 	}

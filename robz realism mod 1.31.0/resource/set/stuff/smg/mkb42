@@ -3,7 +3,8 @@
 	{filling "ammo stg44_mag" 30}
 	{mass 4.9}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 4.9 kg, MKb 42(H); GoH base mkb42h 4.9 [V]; was 5
 	{entity "mkb42"}
-	{fireSound	"smg/mkb42_burst/"}
+	{fireSound "layered/smgs/mkb42_burst_c/near/"} ;LSWAS 	{fireSound	"smg/mkb42_burst/"}
+	{tag "ls_mkb42_burst_c"} ;LS
 	{reloadSound "mp44"}
 
 	{range 90 90}

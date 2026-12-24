@@ -1,7 +1,8 @@
 {from "pattern rifle"
 	{mass 4.3}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, about 4.3 kg, Type 99 3.8 + Type 30 bayonet about 0.5 [I]; was 4.5 from rifle.pattern
 	{entity "type99rifle_bayonet"}
-	{fireSound "rifle/type99_shot"}
+	{fireSound "layered/rifles/type99_shot_s/near/"} ;LSWAS 	{fireSound "rifle/type99_shot"}
+	{tag "ls_type99_shot_s"} ;LS
 	{reloadSound "type38_reload"}
 	{filling "ammo arisaka7-7_clip" 5}
 

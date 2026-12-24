@@ -1,10 +1,11 @@
 {from "pattern mgun"
-	{tag "mgun_light"}
+        {tag "mgun_light"}
 	{filling "gabauer_belt" 100}
 	{entity "gebauer"}
-	{fireSound	"mgun/besa_burst/"}
+	{fireSound "layered/mguns/besa_burst_a/near/"} ;LSWAS 	{fireSound	"mgun/besa_burst/"}
+	{tag "ls_besa_burst_a"} ;LS
 	{inventory 	{handle_bone "handle_box"}}
-
+	
 	("recoveryTime" r(1000))
 	("burst_long")
 	("speed" s(890))

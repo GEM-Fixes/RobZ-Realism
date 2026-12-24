@@ -2,7 +2,8 @@
 	{tag "mgun_light"}
 	{filling "ammo bren_mag" 28}
 	{entity "bren"}
-	{fireSound	"mgun/bren_burst/"}
+	{fireSound "layered/mguns/bren_burst_c/near/"} ;LSWAS 	{fireSound	"mgun/bren_burst/"}
+	{tag "ls_bren_burst_c"} ;LS
 	{reloadSound "bren"}
 
 	{mass 10.3}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 10.3 kg, Bren Mk I/II; GoH base bren_mk2 10.3 [V]; was 10

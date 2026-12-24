@@ -3,7 +3,8 @@
 
 	{filling "ammo zb_vz26_mag" 20 20}
 	{entity "zbrojovka_brno_vz26"}
-	{fireSound	"mgun/zb30_burst/"}
+	{fireSound "layered/mguns/zb30_burst_c/near/"} ;LSWAS 	{fireSound	"mgun/zb30_burst/"}
+	{tag "ls_zb30_burst_c"} ;LS
 	{reloadSound "bren"}
 	{rechargeTime 2.5}
 	("recoveryTime" r(500))

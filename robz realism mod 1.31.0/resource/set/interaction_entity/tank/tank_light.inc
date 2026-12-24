@@ -1,4 +1,6 @@
 {on pierce
+	; 2026-12-24 godny merge: marks a pierce of real armour for the hit sound of {on bullet_hit} (define hit_sounds_pierce in tank.inc). Was: none
+	("hit_sounds_pierce")
 	;///////////////////////////////////////////////////////// bullet
 	; 2026-12-04 owner: "Rounds and scripts": the bullet row is split by calibre class (robz_sa_class in tank.inc reads the ammo tags).
 	;   Class values [E], the same in all four tank class files: engine brake / crew kill (each roll that was 0.20) / engine fire.
@@ -1813,6 +1815,9 @@
 	; 2026-12-10 build E, owner: "very large hits 149+ with direct hits should be more consistent and cause more damage."
 	;   minimum band and sure part damage of 149 mm class direct hits (safety_bighe.inc). Was: none
 	("robz_bighe_direct")
+	; 2026-12-24 godny merge: one hit sound per shell hit, penetration or ricochet (define hit_sounds in tank.inc). Was: the
+	;   per-size sounds of damage_process_bullet_hit
+	("hit_sounds")
 	;{if stuff "size_minimum"
 	;    ("blind" args 1)
 	;else stuff "size_small"

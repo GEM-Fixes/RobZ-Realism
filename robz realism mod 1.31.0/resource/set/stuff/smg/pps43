@@ -2,7 +2,8 @@
 	{mass 3.04}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.04 kg, PPS-43; GoH base pps43 3.04 [V]; was 4 from smg.pattern
 	{filling "ammo pps43_mag" 35}
 	{entity "pps43"}
-	{fireSound	"smg/pps43_burst/"}
+	{fireSound "layered/smgs/pps43_burst_b/near/"} ;LSWAS 	{fireSound	"smg/pps43_burst/"}
+	{tag "ls_pps43_burst_b"} ;LS
 	{reloadSound "mp44"}
 
 	("recoveryTime" r(700))

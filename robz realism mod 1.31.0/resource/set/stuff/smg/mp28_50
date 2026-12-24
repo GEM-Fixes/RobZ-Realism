@@ -1,11 +1,12 @@
 {from "pattern smg"
 	{filling "ammo mp28_50_mag" 50}
 	{entity "mp28_50"}
-	{fireSound	"smg/mp28_burst/"}
+	{fireSound "layered/smgs/mp28_burst_c/near/"} ;LSWAS 	{fireSound	"smg/mp28_burst/"}
+	{tag "ls_mp28_burst_c"} ;LS
 
 	{rechargeTime 5}
 	("recoveryTime" r(500))
 	("burst_long")
-	("speed" s(380))
+ 	("speed" s(380))
 	("accuracy_smg_low")
 }

@@ -2,7 +2,8 @@
 	{tag "itemin2hands mount_only"}	; 2026-12-22 owner: "50 cal should be blocked from firing in a single soldiers hands": human.inc link_weapon; was "itemin2hands"
 	{filling "ammo hmgun" 100}
 	{entity "browningm2"}
-	{fireSound	"mgun/browning_burst/"}
+	{fireSound "layered/mguns/browning_burst_c/near/"} ;LSWAS 	{fireSound	"mgun/browning_burst/"}
+	{tag "ls_browning_burst_c"} ;LS
 	{reloadSound "ptrd"}
 	{inventory
 		{size 6 2 }

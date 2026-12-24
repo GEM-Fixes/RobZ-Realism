@@ -1,7 +1,8 @@
 {from "pattern gun_art"		; "170mm Kanone"
 	{tag "gc_he150"}	; 2026-12-10 (owner: "very large hits 149+ with direct hits should be more consistent and cause more damage"): HE gun class 149-170 mm for blast scripts (a blast reads the gun tags). Was: no class tag
 	{filling "bullet170"}
-	{fireSound "gun/howitzer/203mm"}
+	{fireSound "layered/cannons/howitzer_203mm_s/near/"} ;LSWAS 	{fireSound "gun/howitzer/203mm"}
+	{tag "ls_howitzer_203mm_s"} ;LS
 	{reloadSound "tankgun_r02"}
 	("range_heavy_howitzer")
 	{projectileDamage 1000}

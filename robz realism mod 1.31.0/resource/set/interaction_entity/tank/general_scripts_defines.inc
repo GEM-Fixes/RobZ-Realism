@@ -46,7 +46,7 @@
 		{add_view	"smoke_white_steam"		"smoke1"				"FXfire1"}
 		{add_view	"smoke_black"			"smoke2"				"FXfire2"}
 		{add_view	"smoke_black"			"smoke3"				"FXfire2"}
-		{add_view	"tank_die_2"			"tank_die"				"FXfire2"}
+		{add_view	"tank_die_3"			"tank_die"				"FXfire2"}	; 2026-12-24 godny merge: effect of the godny set. Was: {add_view	"tank_die_2"			"tank_die"				"FXfire2"}
 		{add_view	"smoke_black"			"smoke4"				"FXfire1"}
 		{add_view	"smoke_dead_small2"		"smoke4_1"				"FXfire3"}
 		{add_view	"fire_cooking_smoke"		"smoke4_3"				"FXfire3"}
@@ -1666,14 +1666,14 @@
 		{start_sound "detonation/tank_die_distant/"}
 		{stop_sound "cook_off"}
 		{set "ammo_cooked" 1}
-		{spawn "tank_die" "Basis"}
+		{spawn "tank_die_2" "Basis"}	; 2026-12-24 godny merge: effect of the godny set. Was: {spawn "tank_die" "Basis"}
 	}
 	{on "spawn_shellhole"
 		{spawn "shellhole_dead_tank2" "Basis"}
 	}
 	{on "cut_parts"
 		{if not tagged "energy_overload"
-			{spawn "tank_die" "Basis"}
+			{spawn "tank_die_3" "Basis"}	; 2026-12-24 godny merge: effect of the godny set. Was: {spawn "tank_die" "Basis"}
 			;{add_view "smoke_black_big2" "deathfx" "basis"}
 			{add_view "smoke_black_big2b" "deathfx2" "basis"}
 			;{view start "deathfx"}

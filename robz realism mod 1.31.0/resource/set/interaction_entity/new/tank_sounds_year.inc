@@ -6,6 +6,8 @@
 }
 {"pz4j_vet tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: as the godny set gives pz4_sound (same pz4 engine set). Was: none
+		{link_sound "move_end"		"vehicle/engine/pz4_up"}	; 2026-12-24 godny merge: new sound slot move_end, as pz4_sound. Was: none
 		{link_sound "move"				"vehicle/tracks/pz4"	}
 		{link_sound "engine"			"vehicle/engine/pz4"		}
 		{link_sound "engine_end"		"vehicle/engine/pz4_end"	}
@@ -41,6 +43,8 @@
 }
 {"dickermax tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: as the godny set gives pz4_sound (same pz4 engine set). Was: none
+		{link_sound "move_end"		"vehicle/engine/pz4_up"}	; 2026-12-24 godny merge: new sound slot move_end, as pz4_sound. Was: none
 		{link_sound "move"				"vehicle/tracks/pz4"	}
 		{link_sound "engine"			"vehicle/engine/pz4"		}
 		{link_sound "engine_end"		"vehicle/engine/pz4_end"	}

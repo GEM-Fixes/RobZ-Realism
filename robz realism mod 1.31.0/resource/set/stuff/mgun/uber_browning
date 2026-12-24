@@ -6,7 +6,8 @@
 	{tag "mount_only"}	; 2026-12-22 owner: "50 cal should be blocked from firing in a single soldiers hands": human.inc link_weapon; was none
 	{entity "browningm2"}
 	{filling "ammo hmgun" 50}
-	{fireSound	"mgun/browning_burst/"}
+	{fireSound "layered/mguns/browning_burst_c/near/"}	; 2026-12-24 godny merge: layered near/mid/far gun sound (ground .50 M2 as mgun/browning (item: browning_burst_c; browning_an_m2 aircraft gun took _b)); was {fireSound "mgun/browning_burst/"}
+	{tag "ls_browning_burst_c"}	; 2026-12-24 godny merge: picks the mid/far layers (interaction_entity/layered_sounds.inc)
 	{inventory 	{handle_bone "handle_box"}}
 
 	("burst_long")

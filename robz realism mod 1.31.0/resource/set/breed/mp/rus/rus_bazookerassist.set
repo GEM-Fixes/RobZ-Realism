@@ -1,7 +1,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
-	("breed_look" skin(rus-smg) portrait(rus_soldier2) icon(smg) priority(1) nation(rus))
-	("breed_armor" head(fieldcap_rus))
+	("breed_look" skin(rz-rus-late-smg) portrait(rus_soldier2) icon(smg) priority(1) nation(rus))
+	("breed_armor" head(rz_fieldcap_rus))
 	{perks
 		("assistant_rifle_smg_3" rocket(3) body(line) sight(soldier))	; 2026-12-11 owner: "All assistants can have their main weapon skill up including their assist". Was: ("soldier_rifle_3" rocket(1) body(line) sight(soldier)) ; 2026-12-23 owner: "Fix all of them": launcher skill of the assistant at his own level, was rocket(1)
 	}

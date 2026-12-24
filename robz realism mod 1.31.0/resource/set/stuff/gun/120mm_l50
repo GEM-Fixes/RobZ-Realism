@@ -12,7 +12,8 @@
 {from "pattern gun_art"		; twin 12 cm L/50
 	{tag "gc_he105"}	; 2026-12-10 (owner: "Rng chance of damage into opens from long range shrapnel"): HE gun class 105-128 mm for blast scripts (a blast reads the gun tags). Was: no class tag
 	{filling "bullet120 l50" 2}
-	{fireSound "gun/howitzer/203mm"}
+	{fireSound "layered/cannons/howitzer_203mm_s/near/"} ;LSWAS 	{fireSound "gun/howitzer/203mm"}
+	{tag "ls_howitzer_203mm_s"} ;LS 2026-12-24 godny merge: layered sound by the session's own mapping of "gun/howitzer/203mm"
 	{reloadSound "tankgun_r04"}
 	("range_medium_howitzer")
 	("caliber_maximum")

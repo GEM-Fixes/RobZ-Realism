@@ -1,6 +1,7 @@
 {from "pattern mgun"
 	{mass 12.1}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 12.1 kg, model mg34_st (bipod): MG 34; GoH base mg34_belt 12.1 [V]; was 12 from mgun.pattern
-	{fireSound	"mgun/mg34_burst/"}
+	{fireSound "layered/mguns/mg34_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/mg34_burst/"}
+	{tag "ls_mg34_burst_b"} ;LS
 	{filling "ammo mg_mauser" 250}
 	{rechargeTime 12}
 	{entity "mg34_st"}

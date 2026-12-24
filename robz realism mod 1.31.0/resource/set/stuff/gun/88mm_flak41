@@ -12,7 +12,8 @@
 ;   No own Flak 41 cartridge in the mod: it fires the nearest mod rounds, the L/71 ones (bullet88 gerl) [E].
 {from "pattern gun"		; "flak41"
 	{filling "bullet88 gerl"}
-	{fireSound "gun/85to100_cal/88mm_flak41"}
+	{fireSound "layered/cannons/85to100_cal_88mm_flak41_s/near/"}	; 2026-12-24 godny merge: layered near/mid/far gun sound (same old sound as 88mm_flak36_2/flak37/flak18_2 in the item, one layered set for it); was {fireSound "gun/85to100_cal/88mm_flak41"}
+	{tag "ls_85to100_cal_88mm_flak41_s"}	; 2026-12-24 godny merge: picks the mid/far layers (interaction_entity/layered_sounds.inc)
 	{reloadSound "gun_r04"}
 	{rechargeTime 7.4}
 	("range_maximum")

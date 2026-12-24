@@ -8,7 +8,7 @@
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
-	("breed_look" skin(us_bazooker) portrait(usa_soldier2) icon(home_guard2) priority(1) nation(usa))
+	("breed_look" skin(rz-usa-inf-smg) portrait(usa_soldier2) icon(home_guard2) priority(1) nation(usa))	; 2026-12-24 godny merge: skin us_bazooker -> rz-usa-inf-smg (source breed mp/usa/smg)
 	("breed_armor" head(helmet4_usa))
 	{perks
 		("soldier_smg_3" rocket(1) body(line) sight(soldier))

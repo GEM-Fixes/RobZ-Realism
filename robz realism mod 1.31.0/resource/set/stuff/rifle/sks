@@ -7,7 +7,8 @@
 	;   = 4.7 / 4.2 / 3 / 2 / 1.1 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5).
 	{projectileDamageTable {0 4.7} {46.7 4.7} {61.7 4.2} {95 3} {128.3 2} {160 1.1} {165 0}}
 	{entity "sks_45"}
-	{fireSound "rifle/svt40_shot/"}
+	{fireSound "layered/rifles/svt40_shot_s/near/"} ;LSWAS 	{fireSound "rifle/svt40_shot/"}
+	{tag "ls_svt40_shot_s"} ;LS
 	{reloadSound "svt40"}
 
 	{Automatic}

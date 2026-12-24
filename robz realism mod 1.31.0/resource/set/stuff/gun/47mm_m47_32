@@ -1,6 +1,7 @@
 {from "pattern gun"     ; cannone 42/32,
 	{filling "bullet47_ita"}
-	{fireSound "gun/47mm_type97"}
+	{fireSound "layered/cannons/47mm_type97_s/near/"} ;LSWAS 	{fireSound "gun/47mm_type97"}
+	{tag "ls_47mm_type97_s"} ;LS
 	{reloadSound "gun_r02"}
 	{rechargeTime 4.5}
 	("speed" s(630))	; 2026-11-30 owner: "54.3 as suggested": AP 1 x real MV 630 (was 900 = 1.43 x); HE pinned below

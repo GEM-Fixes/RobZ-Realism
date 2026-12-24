@@ -2,7 +2,8 @@
 	{mass 3.6}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, about 3.6 kg, Danuvia 43M, 39M with folding stock [I]; was 4 from smg.pattern
 	{filling "ammo 9x25" 40 40}
 	{entity "danuvia_43m"}
-	{fireSound	"smg/danuvia_43m_burst/"}
+	{fireSound "layered/smgs/danuvia_43m_burst_b/near/"} ;LSWAS 	{fireSound	"smg/danuvia_43m_burst/"}
+	{tag "ls_danuvia_43m_burst_b"} ;LS
 	{reloadSound "mp40_reload"}
 	("recoveryTime" r(750))
 	("speed" s(442))

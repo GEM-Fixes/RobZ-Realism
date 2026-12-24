@@ -2,7 +2,8 @@
 	{mass 3.18}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.18 kg, Sten Mk III; GoH base sten_mk3 3.18 [V]; was 4 from smg.pattern
 	{filling "ammo sten_mag" 32}
 	{entity "sten_mkiii"}
-	{fireSound	"smg/sten_burst/"}
+	{fireSound "layered/smgs/sten_burst_c/near/"} ;LSWAS 	{fireSound	"smg/sten_burst/"}
+	{tag "ls_sten_burst_c"} ;LS
 	{reloadSound "sten"}
 
 	("recoveryTime" r(550))

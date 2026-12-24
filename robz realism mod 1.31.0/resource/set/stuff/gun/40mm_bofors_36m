@@ -1,6 +1,7 @@
 {from "pattern gun"			; nimrod
 	{filling "bullet40_hun zenite" 4}
-	{fireSound "gun/37mm_61-k"}
+	{fireSound "layered/cannons/37mm_61_k_d/near/"} ;LSWAS 	{fireSound "gun/37mm_61-k"}
+	{tag "ls_37mm_61_k_d"} ;LS
 	("recoveryTime" r(250))
 	{rechargeTime 4.5}
 	{reloadSound "61k_reload"}

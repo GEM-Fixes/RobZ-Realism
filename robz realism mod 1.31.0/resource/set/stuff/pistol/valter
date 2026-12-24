@@ -2,6 +2,7 @@
 	{mass 0.8}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 0.8 kg, Walther P38 empty (GoH p38 0.98 is loaded) [K]; was 1 from pistol.pattern
 	{filling "ammo walther_mag" 8}
 	{entity "valter"}
-	{fireSound	"pistol/valter"}
+	{fireSound "layered/pistols/valter_d/near/"} ;LSWAS 	{fireSound	"pistol/valter"}
+	{tag "ls_valter_d"} ;LS
 	{reloadSound "valter"}
 }

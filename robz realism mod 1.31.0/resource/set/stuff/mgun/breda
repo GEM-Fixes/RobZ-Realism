@@ -2,7 +2,8 @@
 	{mass 19.4}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 19.4 kg, Breda M37 gun without tripod [K]; was 12 from mgun.pattern
 	{filling "ammo 8x59" 20}
 	{entity "breda_37"}
-	{fireSound	"mgun/type99lmg_burst/"}
+	{fireSound "layered/mguns/type99_lmg_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/type99lmg_burst/"}
+	{tag "ls_type99_lmg_burst_b"} ;LS
 	{reloadSound "bren"}
 	{spreading 2}
 	{rechargeTime 6}

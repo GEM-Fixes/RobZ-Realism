@@ -262,3 +262,82 @@
 {"jappilot_cap" "Jap Pilot cap"}
 ; [new] stuff head/tank_cap2_ss
 {"tank_cap2_ss" "Tank cap"}
+; 2026-12-24 godny merge: head item names
+; [new] stuff head/rz_cap3_rus_w_cap_rus_ushanka
+{"rz_cap3_rus_w_cap_rus_ushanka" "Officer Cap"}
+; [new] stuff head/rz_cap_civilian_hat
+{"rz_cap_civilian_hat" "Civilian Hat"}
+; [new] stuff head/rz_cap_civilian_hat_beige
+{"rz_cap_civilian_hat_beige" "Civilian Hat Beige"}
+; [new] stuff head/rz_cap_civilian_hat_black
+{"rz_cap_civilian_hat_black" "Civilian Hat Black"}
+; [new] stuff head/rz_cap_civilian_hat_blue
+{"rz_cap_civilian_hat_blue" "Civilian Hat Blue"}
+; [new] stuff head/rz_cap_civilian_hat_brown
+{"rz_cap_civilian_hat_brown" "Civilian Hat Brown"}
+; [new] stuff head/rz_cap_rus_sailor_w_cap_rus_mar_ushanka
+{"rz_cap_rus_sailor_w_cap_rus_mar_ushanka" "Sailor Cap"}
+; [new] stuff head/rz_f_ger_geb_dak
+{"rz_f_ger_geb_dak" "Mountain Field Cap"}
+; [new] stuff head/rz_f_ger_heer_dak
+{"rz_f_ger_heer_dak" "Field Cap M43"}
+; [new] stuff head/rz_fieldcap1_rus
+{"rz_fieldcap1_rus" "Field Cap"}
+; [new] stuff head/rz_fieldcap_rus
+{"rz_fieldcap_rus" "Field Cap"}
+; [new] stuff head/rz_h_eng_mk3c_afr
+{"rz_h_eng_mk3c_afr" "Helmet Mk3C"}
+; [new] stuff head/rz_h_ger_m38_cover_w_m38_win
+{"rz_h_ger_m38_cover_w_m38_win" "Helmet M38 Cover"}
+; [new] stuff head/rz_h_ger_m40_camo_dak
+{"rz_h_ger_m40_camo_dak" "Helmet Camo"}
+; [new] stuff head/rz_h_ger_m40_camo_foliage_dak
+{"rz_h_ger_m40_camo_foliage_dak" "Helmet Foliage"}
+; [new] stuff head/rz_h_ger_m40_dak
+{"rz_h_ger_m40_dak" "Helmet M40"}
+; [new] stuff head/rz_h_ger_m40_fge_dak
+{"rz_h_ger_m40_fge_dak" "Helmet Goggles"}
+; [new] stuff head/rz_h_ger_m40_grass_dak
+{"rz_h_ger_m40_grass_dak" "Helmet Grass"}
+; [new] stuff head/rz_h_ger_m40_grass_w_ss_autumn_dak
+{"rz_h_ger_m40_grass_w_ss_autumn_dak" "Helmet Grass"}
+; [new] stuff head/rz_h_ger_m40_ss_w_ss_autumn_dak
+{"rz_h_ger_m40_ss_w_ss_autumn_dak" "Helmet SS"}
+; [new] stuff head/rz_h_heer_camo_dak
+{"rz_h_heer_camo_dak" "Helmet Splitter Camo"}
+; [new] stuff head/rz_h_heer_camo_w_m40_wint_dak
+{"rz_h_heer_camo_w_m40_wint_dak" "Helmet Splitter Camo"}
+; [new] stuff head/rz_h_rus_cover_camo_w_white
+{"rz_h_rus_cover_camo_w_white" "Helmet SSh-40 Camo Cover"}
+; [new] stuff head/rz_h_usa_29th
+{"rz_h_usa_29th" "Helmet 29th Infantry Division"}
+; [new] stuff head/rz_h_usa_29th_nco
+{"rz_h_usa_29th_nco" "Helmet 29th Infantry Division NCO"}
+; [new] stuff head/rz_h_usa_29th_net
+{"rz_h_usa_29th_net" "Helmet 29th Infantry Division Net"}
+; [new] stuff head/rz_helmet1_rus_w_rus_ssh40_ushanka
+{"rz_helmet1_rus_w_rus_ssh40_ushanka" "Helmet SSh-40"}
+; [new] stuff head/rz_helmet2_eng_afr
+{"rz_helmet2_eng_afr" "Helmet Mk2"}
+; [new] stuff head/rz_tank_cap1_ger_afr
+{"rz_tank_cap1_ger_afr" "Tank Officer Cap"}
+; [new] stuff head/rz_tank_cap1_ger_ss_off_afr
+{"rz_tank_cap1_ger_ss_off_afr" "Tank Officer Cap SS"}
+; [new] stuff head/rz_tank_cap2_ger_afr
+{"rz_tank_cap2_ger_afr" "Tank Cap"}
+; [new] stuff head/rz_tank_cap2_ss_ss_afr
+{"rz_tank_cap2_ss_ss_afr" "Tank Cap SS"}
+; [new] stuff head/rz_wf_f_camo_w_f_ss_autumn_dak
+{"rz_wf_f_camo_w_f_ss_autumn_dak" "Field Cap SS Camo"}
+; [new] stuff head/rz_wf_f_totenkopf_w_f_ss_autumn_dak
+{"rz_wf_f_totenkopf_w_f_ss_autumn_dak" "Field Cap SS Totenkopf"}
+; [new] stuff head/rz_wf_fieldcap_w_f_ss_autumn_dak
+{"rz_wf_fieldcap_w_f_ss_autumn_dak" "Field Cap SS"}
+; [new] stuff head/rz_wf_h_camo_w_ss_autumn_dak
+{"rz_wf_h_camo_w_ss_autumn_dak" "Helmet SS Camo"}
+; [new] stuff head/rz_wf_h_lssah_w_ss_autumn_dak
+{"rz_wf_h_lssah_w_ss_autumn_dak" "Helmet LSSAH"}
+; [new] stuff head/rz_wf_h_pe_w_ss_autumn_dak
+{"rz_wf_h_pe_w_ss_autumn_dak" "Helmet SS Prinz Eugen"}
+; [new] stuff head/rz_wf_h_totenkopf_w_ss_autumn_dak
+{"rz_wf_h_totenkopf_w_ss_autumn_dak" "Helmet SS Totenkopf"}

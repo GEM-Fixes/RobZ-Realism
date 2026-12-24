@@ -2,7 +2,8 @@
 	{mass 3.9}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.9 kg, Carcano M1891 long rifle [K]; was 4.5 from rifle.pattern
 	{filling "ammo 6x52" 6 36}
 	{entity "carcano_m1891"}
-	{fireSound "rifle/Carcano_m91"}
+	{fireSound "layered/rifles/carcano_m91_s/near/"} ;LSWAS 	{fireSound "rifle/Carcano_m91"}
+	{tag "ls_carcano_m91_s"} ;LS
 	{reloadSound "kar98k_reload"}
 	("speed" s(700))
 	{tag "bolt"}	; bolt-action cycling animation

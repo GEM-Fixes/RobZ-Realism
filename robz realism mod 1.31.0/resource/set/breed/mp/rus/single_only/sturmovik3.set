@@ -8,8 +8,8 @@
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
-	("breed_look" skin(rus-mar2-rfl) portrait(rus_elite1) icon(stormtrooper3) priority(3) nation(rus))
-	("breed_armor_vest" vest(mochila_urss) head(cap2_rus))
+	("breed_look" skin(rz-rus-mar1-rfl) portrait(rus_elite1) icon(stormtrooper3) priority(3) nation(rus))	; 2026-12-24 godny merge: skin rus-mar2-rfl -> rz-rus-mar1-rfl (source breed mp/rus/elite2 (got -svt); this breed carries the SKS (clip fed) -> -rfl)
+	("breed_armor_vest" vest(mochila_urss) head(rz_cap_rus_sailor_w_cap_rus_mar_ushanka))	; 2026-12-24 godny merge: head cap2_rus -> rz_cap_rus_sailor_w_cap_rus_mar_ushanka (source breed mp/rus/elite2)
 	{perks
 		("soldier_rifle_4" rocket(4) body(line) sight(soldier))	; 2026-12-23 owner: "Fix all of them": his launcher skill at his own level, was rocket(1)
 	}

@@ -8,8 +8,8 @@
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
-	("breed_look" skin(rus-smguner) portrait(rus_soldier4) icon(scout) priority(5) nation(rus))
-	("breed_armor" head(fieldcap1_rus))
+	("breed_look" skin(rz-rus-early2-smg) portrait(rus_soldier4) icon(scout) priority(5) nation(rus))	; 2026-12-24 godny merge: skin rus-smguner -> rz-rus-early2-smg (source breed mp/rus/sniper (got -rfl); this breed carries a PPSh -> -smg)
+	("breed_armor" head(rz_fieldcap1_rus))	; 2026-12-24 godny merge: head fieldcap1_rus -> rz_fieldcap1_rus (source breed mp/rus/sniper)
 	{perks
 		("soldier_rifle_5" rocket(1) body(line) sight(sniper))
 		("perks_sniper")

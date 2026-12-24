@@ -2,7 +2,8 @@
 	{mass 4.9}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 4.9 kg, G41(W); GoH base g41 4.9 [V]; was 4.5 from rifle.pattern
 	{filling "ammo mauser_clip mauser" 10}
 	{entity "g41"}
-	{fireSound "rifle/g43_shot"}
+	{fireSound "layered/rifles/g43_shot_s/near/"} ;LSWAS 	{fireSound "rifle/g43_shot"}
+	{tag "ls_g43_shot_s"} ;LS
 	{reloadSound "m1carbine"}
 	{rechargeTime 7.5}
 	("sa_zeroing")

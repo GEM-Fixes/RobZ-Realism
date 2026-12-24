@@ -2,7 +2,8 @@
 	{mass 4}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 4.0 kg, Arisaka Type 44 carbine [K]; was 4.5 from rifle.pattern
 	{entity "type44_carbine"}
 	{filling "ammo arisaka6-5_clip" 5}
-	{fireSound "rifle/type44_shot"}
+	{fireSound "layered/rifles/type44_shot_s/near/"} ;LSWAS 	{fireSound "rifle/type44_shot"}
+	{tag "ls_type44_shot_s"} ;LS
 	{reloadSound "type38_reload"}
 
 	("speed" s(750))

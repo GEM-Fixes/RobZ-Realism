@@ -578,6 +578,46 @@
 			{scoreCurrent 0}
 		}
 		{triggers
+			; 2026-12-24 godny merge: "winter_uniform" trigger from workshop 3276952902 (godny session), repeats every second, swaps soldiers tagged winter_new to the winter uniform (human.inc on "winter_uniform")
+			{"winter_uniform"
+				{condition
+				}
+				{actions
+					{"effect"
+						{selector
+							{source advanced}
+							{ignore_captured_by_user 0}
+							{group
+								{select
+									{tag
+										{tag winter_new}
+									}
+								}
+								{include
+									{prop
+										{prop human}
+									}
+								}
+								{exclude
+									{state
+										{state inactive}
+									}
+									{state
+										{state dead}
+									}
+								}
+							}
+						}
+						{effect winter_uniform}
+					}
+					{"delay"
+						{time 1}
+					}
+					{"trigger"
+						{name "winter_uniform"}
+					}
+				}
+			}
 			{"environment"
 				{condition
 				}

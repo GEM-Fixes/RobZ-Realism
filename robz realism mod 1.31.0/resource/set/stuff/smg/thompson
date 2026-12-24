@@ -2,7 +2,8 @@
 	{mass 4.8}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 4.8 kg, Thompson M1A1 10.6 lb [K]; was 4 from smg.pattern
 	{filling "ammo thompson_m1a1_mag" 30}
 	{entity "thompson"}
-	{fireSound	"smg/thompson_burst/"}
+	{fireSound "layered/smgs/thompson_burst_b/near/"} ;LSWAS 	{fireSound	"smg/thompson_burst/"}
+	{tag "ls_thompson_burst_b"} ;LS
 	{reloadSound "mp44"}
 
 	{healthDamage 30}

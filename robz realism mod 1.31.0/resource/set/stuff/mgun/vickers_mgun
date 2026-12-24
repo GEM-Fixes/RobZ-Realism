@@ -2,7 +2,8 @@
 	{mass 15}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, about 15 kg, Vickers .303 gun, dry, without tripod [I]; was 12 from mgun.pattern
 	{entity "maxim_inv"}
 	{filling "ammo british303_belt" 250}
-	{fireSound	"mgun/maxim_burst/"}
+	{fireSound "layered/mguns/maxim_burst_c/near/"} ;LSWAS 	{fireSound	"mgun/maxim_burst/"}
+	{tag "ls_maxim_burst_c"} ;LS
 	{rechargeTime 9}
 
 	("recoveryTime" r(500))

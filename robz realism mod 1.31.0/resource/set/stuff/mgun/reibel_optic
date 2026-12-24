@@ -1,7 +1,8 @@
 {from "pattern mgun"
 	{entity "mle31"}
 	{filling "ammo reibel_belt" 150}
-	{fireSound	"mgun/besa_burst/"}
+	{fireSound "layered/mguns/besa_burst_c/near/"} ;LSWAS 	{fireSound	"mgun/besa_burst/"}
+	{tag "ls_besa_burst_c"} ;LS
 	{reloadSound "dp27_reload"}
 	("recoveryTime" r(450))
 	("speed" s(830))

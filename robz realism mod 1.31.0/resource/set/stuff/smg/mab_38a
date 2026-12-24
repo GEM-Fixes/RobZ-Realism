@@ -2,7 +2,8 @@
 	{mass 4.2}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 4.2 kg, Beretta MAB 38A [K]; was 4 from smg.pattern
 	{filling "ammo mab_38a_mag" 40}
 	{entity "mab_38a"}
-	{fireSound	"smg/mp40_burst/"}
+	{fireSound "layered/smgs/mp40_burst_b/near/"} ;LSWAS 	{fireSound	"smg/mp40_burst/"}
+	{tag "ls_mp40_burst_b"} ;LS
 
 	("recoveryTime" r(600))
 	("burst_short")

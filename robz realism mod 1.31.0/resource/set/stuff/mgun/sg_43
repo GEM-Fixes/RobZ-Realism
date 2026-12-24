@@ -1,7 +1,8 @@
 {from "pattern mgun"
 	{filling "ammo rus_mg_belt" 250}
 	{entity "sg43"}
-	{fireSound	"mgun/sg-43_burst/"}
+	{fireSound "layered/mguns/sg_43_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/sg-43_burst/"}
+	{tag "ls_sg_43_burst_b"} ;LS
 	{reloadSound "dt_reload"}
 
 	{mass 13.8}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 13.8 kg, SG-43 gun body; GoH base sg43 13.8 [V]; was 14

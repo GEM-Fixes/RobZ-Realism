@@ -1,7 +1,8 @@
 {from "pattern mgun"
 	{filling "ammo mg_mauser" 250}
 	{entity "mg42"}
-	{fireSound	"mgun/mg42_burst/"}
+	{fireSound "layered/mguns/mg42_burst_a/near/"} ;LSWAS 	{fireSound	"mgun/mg42_burst/"}
+	{tag "ls_mg42_burst_a"} ;LS
 	{rechargeTime 12.0}
 
 	{mass 11.57}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 11.57 kg, MG 42 with bipod; GoH base mg42_belt 11.57 [V]; was 11.5

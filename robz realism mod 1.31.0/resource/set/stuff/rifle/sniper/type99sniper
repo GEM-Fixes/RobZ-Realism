@@ -1,7 +1,8 @@
 {from "pattern sniper_rifle"
 	{mass 4.4}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, about 4.4 kg, Type 99 long 4.1 + scope about 0.3 [I]; was 4.5 from rifle.pattern
 	{entity "type99sniper"}
-	{fireSound "rifle/type99sniper_shot"}
+	{fireSound "layered/rifles/type99sniper_shot_s/near/"} ;LSWAS 	{fireSound "rifle/type99sniper_shot"}
+	{tag "ls_type99sniper_shot_s"} ;LS
 	{reloadSound "type38_reload"}
 	{filling "ammo arisaka7-7_clip" 5}
 

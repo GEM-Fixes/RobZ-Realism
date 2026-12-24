@@ -2,7 +2,8 @@
 	{mass 20.3}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 20.3 kg, Maxim M1910 gun without mount and coolant [K]; was 12 from mgun.pattern
 	{filling "ammo rus_mg_belt" 250}
 	{entity "maxim_quad_inv"}
-	{fireSound	"mgun/maxim_burst/"}
+	{fireSound "layered/mguns/maxim_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/maxim_burst/"}
+	{tag "ls_maxim_burst_b"} ;LS
 	{rechargeTime 12}
 
 	("recoveryTime" r(600))

@@ -3,7 +3,7 @@
 (define "breed_body_jager_rifle"
 {breed
 	("breed_look" skin(ger-cav2-rfl) portrait(ger_soldier2) icon(rifleman) priority(1) nation(ger))
-	("breed_armor_vest" vest(ammo_ger3) head(helmet_ger_m40))
+	("breed_armor_vest" vest(ammo_ger3) head(rz_h_ger_m40_dak))	; 2026-12-24 godny merge: head helmet_ger_m40 -> rz_h_ger_m40_dak (item mp/ger/jager_rifle (moved here by RobZ))
 	{perks
 		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
 	}

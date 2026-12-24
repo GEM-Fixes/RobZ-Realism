@@ -1,7 +1,8 @@
 {from "pattern gun"     ; "m43"
 	{filling "bullet76 rusreg"}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): 1943 regimental gun, regimental 76.2x167R round: divisional rounds do not chamber (Wikipedia "76 mm regimental gun M1927"); was "bullet76 rus" (also divisional AP, APCR, WP and canister)
 	{rechargeTime 7}
-	{fireSound "gun/50to76_cal/76mm_kt26"}
+	{fireSound "layered/cannons/50to76_cal_76mm_kt26_s/near/"} ;LSWAS 	{fireSound "gun/50to76_cal/76mm_kt26"}
+	{tag "ls_50to76_cal_76mm_kt26_s"} ;LS
 	{reloadSound "gun_r03"}
 	("range_light_howitzer")
 	("caliber_medium")

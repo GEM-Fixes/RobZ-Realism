@@ -2,7 +2,8 @@
 	{mass 3.45}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.45 kg, Orita M1941 [K]; was 4 from smg.pattern
 	{filling "ammo 9x19" 32 32}
 	{entity "orita"}
-	{fireSound	"smg/orita_burst/"}
+	{fireSound "layered/smgs/orita_burst_c/near/"} ;LSWAS 	{fireSound	"smg/orita_burst/"}
+	{tag "ls_orita_burst_c"} ;LS
 	("recoveryTime" r(500))
 	("speed" s(400))
 	;{burst	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix S1: hand burst 7/15 replaced by burst_short below, like the parent ppsh

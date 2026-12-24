@@ -2,7 +2,8 @@
 	{mass 4.2}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 4.2 kg, vz. 24 [K]; was 4.5 from rifle.pattern
 	{filling "ammo 7x57" 5 5}
 	{entity "zb_24rifle"}
-	{fireSound "rifle/mosin_shot/"}
+	{fireSound "layered/rifles/mosin_shot_s/near/"} ;LSWAS 	{fireSound "rifle/mosin_shot/"}
+	{tag "ls_mosin_shot_s"} ;LS
 	{reloadSound "mosin"}
 	{tag "bolt"}	; bolt-action cycling animation
 	; 2026-12-05 owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.

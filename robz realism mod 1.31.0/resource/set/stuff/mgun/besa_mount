@@ -1,8 +1,9 @@
 {from "browning_m19"
 	{filling "ammo mg_mauser belt" 225}
 	{entity "besa"}
-	{fireSound	"mgun/besa_burst/"}
-
+	{fireSound "layered/mguns/besa_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/besa_burst/"}
+	{tag "ls_besa_burst_b"} ;LS
+	
 	{rechargeTime 9}
 	("recoveryTime" r(800))
 	("burst_long")

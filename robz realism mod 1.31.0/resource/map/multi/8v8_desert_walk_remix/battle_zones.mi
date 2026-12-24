@@ -785,6 +785,46 @@
 			{scoreCurrent 0}
 		}
 		{triggers
+			; 2026-12-24 godny merge: "desert_uniform" trigger from workshop 3276952902 (godny session), repeats every second, swaps soldiers tagged winter_new to the desert uniform (human.inc on "desert_uniform")
+			{"desert_uniform"
+				{condition
+				}
+				{actions
+					{"effect"
+						{selector
+							{source advanced}
+							{ignore_captured_by_user 0}
+							{group
+								{select
+									{tag
+										{tag winter_new}
+									}
+								}
+								{include
+									{prop
+										{prop human}
+									}
+								}
+								{exclude
+									{state
+										{state inactive}
+									}
+									{state
+										{state dead}
+									}
+								}
+							}
+						}
+						{effect desert_uniform}
+					}
+					{"delay"
+						{time 1}
+					}
+					{"trigger"
+						{name "desert_uniform"}
+					}
+				}
+			}
 			{"environment"
 				{condition
 				}

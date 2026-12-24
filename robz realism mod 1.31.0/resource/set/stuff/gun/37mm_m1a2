@@ -1,6 +1,7 @@
 {from "pattern gun"			; 37mm_m1a2
 	{filling "bullet37 us_aa zenite" 4}	; 2026-11-30 owner: "Set 53 default" - filling was "bullet37 us zenite"
-	{fireSound "gun/37mm_61-k"}
+	{fireSound "layered/cannons/37mm_61_k_s/near/"} ;LSWAS 	{fireSound "gun/37mm_61-k"}
+	{tag "ls_37mm_61_k_s"} ;LS
 	{RecoveryTime 0.303}
 	{RechargeTime 3}
 	{reloadSound "61k_reload"}

@@ -2,7 +2,8 @@
 	{mass 3.7}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.7 kg, M3 grease gun; GoH base m3_grease 3.7 [V]; was 4 from smg.pattern
 	{filling "ammo m3a_mag" 32}
 	{entity "m3a"}
-	{fireSound	"smg/m3a_burst/"}
+	{fireSound "layered/smgs/m3a_burst_c/near/"} ;LSWAS 	{fireSound	"smg/m3a_burst/"}
+	{tag "ls_m3a_burst_c"} ;LS
 	{reloadSound "mp44"}
 
 	{healthDamage 30}

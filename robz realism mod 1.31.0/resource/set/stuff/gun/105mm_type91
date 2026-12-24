@@ -1,7 +1,8 @@
 {from "pattern gun_art"		; "ho-ni 2"
 	{tag "gc_he105"}	; 2026-12-10 (owner: "Rng chance of damage into opens from long range shrapnel"): HE gun class 105-128 mm for blast scripts (a blast reads the gun tags). Was: no class tag
 	{filling "bullet105 jap fg" 4}
-	{fireSound "gun/105mm_type91"}
+	{fireSound "layered/cannons/105mm_type91_s/near/"} ;LSWAS 	{fireSound "gun/105mm_type91"}
+	{tag "ls_105mm_type91_s"} ;LS
 	{reloadSound "tankgun_r04"}
 	("range_medium_howitzer")
 	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 360 360}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128

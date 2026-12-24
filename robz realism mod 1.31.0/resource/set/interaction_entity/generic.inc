@@ -98,10 +98,15 @@
 					{spawn "metal_hit_br_small_apcr"}
 					else stuff "shell shell_small_no_filler"
 					{spawn "metal_hit_br_small_ap"}
+					else stuff "shell shell_small apcr"	; 2026-12-24 godny merge: APCR hit visual by size (blast stays in {on pierce}, same size as the fall-through)
+					{spawn "metal_hit_br_small_apcr"}
 					else stuff "shell shell_small"
 					{spawn "metal_hit_br_small"}
 					else stuff "shell fg"
 					{spawn "metal_hit_fg"}
+					else stuff "shell size_minimum apcr"	; 2026-12-24 godny merge: APCR hit visual by size (blast stays in {on pierce}, same size as the fall-through)
+					{spawn "metal_hit_br_small_apcr"}
+					;{blastwave c4 1 r0 1.5 r1 3}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell size_minimum"
 					{spawn "metal_hit_br_small_ap"}
 					;{blastwave c4 1 r0 1.5 r1 3}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
@@ -111,10 +116,16 @@
 					else stuff "shell shell_medium_no_filler"
 					{spawn "metal_hit_br_ap"}
 					;{blastwave c4 1 r0 3 r1 5}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
+					else stuff "shell shell_medium apcr"	; 2026-12-24 godny merge: APCR hit visual by size (blast stays in {on pierce}, same size as the fall-through)
+					{spawn "metal_hit_br_apcr"}
+					;{blastwave c4 1 r0 3 r1 5}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell shell_medium"
 					{spawn "metal_hit_br"}
 					;{blastwave c4 1 r0 3 r1 5}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell shell_big_apcr"
+					{spawn "metal_hit_br_big_apcr"}
+					;{blastwave c4 1 r0 4 r1 6}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
+					else stuff "shell shell_big apcr"	; 2026-12-24 godny merge: APCR hit visual by size (blast stays in {on pierce}, same size as the fall-through)
 					{spawn "metal_hit_br_big_apcr"}
 					;{blastwave c4 1 r0 4 r1 6}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell shell_big_no_filler"	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): same hit as shell_big, as medium no-filler keeps the shell_medium blast
@@ -123,6 +134,12 @@
 					else stuff "shell shell_big"
 					{spawn "metal_hit_br_big"}
 					;{blastwave c4 1 r0 4 r1 6}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
+					else stuff "shell shell_verybig apcr"	; 2026-12-24 godny merge: APCR hit visual by size (blast stays in {on pierce}, same size as the fall-through)
+					{spawn "metal_hit_br_big_apcr"}
+					;{blastwave c4 1 r0 6 r1 9}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
+					else stuff "shell shell_big_apds"	; 2026-12-24 godny merge: APCR hit visual by size (blast stays in {on pierce}, same size as the fall-through)
+					{spawn "metal_hit_br_big_apcr"}
+					;{blastwave c4 1 r0 6 r1 9}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell"
 					{spawn "metal_hit_br_max"}
 					;{blastwave c4 1 r0 6 r1 9}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below

@@ -3,8 +3,8 @@
 ;   (item as ger_ss/dr_pzgren_pzfst60_sa.set). Name text: desc/mod/human/rus.inc.
 (include "/set/breed/breed_macros.inc")
 {breed
-	("breed_look" skin(rus-sco-late-smg2) portrait(rus_elite3) icon(smg3) priority(1) nation(rus))
-	("breed_armor_vest" vest(body_armor) head(helmet_rus_ssh40_cover_camo))
+	("breed_look" skin(rz-rus-sco-smg2) portrait(rus_elite3) icon(smg3) priority(1) nation(rus))	; 2026-12-24 godny merge: skin rus-sco-late-smg2 -> rz-rus-sco-smg2 (copy of mp/rus/rus_shock_smg)
+	("breed_armor_vest" vest(body_armor) head(rz_h_rus_cover_camo_w_white))	; 2026-12-24 godny merge: head helmet_rus_ssh40_cover_camo -> rz_h_rus_cover_camo_w_white (copy of mp/rus/rus_shock_smg)
 	{perks
 		("soldier_smg_4" rocket(4) body(line) sight(soldier))	; 2026-12-23 owner: "Fix all of them": his launcher skill at his own level, was rocket(1)
 	}

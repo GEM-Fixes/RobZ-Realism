@@ -1,7 +1,8 @@
 {from "pattern rifle"
 	{mass 3.8}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.8 kg, Arisaka Type 99 short rifle [K]; was 4.5 from rifle.pattern
 	{entity "type99rifle"}
-	{fireSound "rifle/type99_shot"}
+	{fireSound "layered/rifles/type99_shot_s/near/"} ;LSWAS 	{fireSound "rifle/type99_shot"}
+	{tag "ls_type99_shot_s"} ;LS
 	{reloadSound "type38_reload"}
 	{filling "ammo arisaka7-7_clip" 5}
 

@@ -10,7 +10,8 @@
 
 {from "pattern gun"		; VYa-23
 	{filling "bullet20 airplane" 1000}
-	{fireSound "gun/zenite/20mm"}
+	{fireSound "layered/cannons/zenite_20mm_d/near/"} ;LSWAS 	{fireSound "gun/zenite/20mm"}
+	{tag "ls_zenite_20mm_d"} ;LS 2026-12-24 godny merge: layered sound by the session's own mapping of "gun/zenite/20mm"
 	{reloadSound "flak38"}
 	{RechargeTime 0.01}
 	("range_zenite")

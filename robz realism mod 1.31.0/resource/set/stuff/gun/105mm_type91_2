@@ -1,7 +1,8 @@
 {from "pattern gun2"		; "105mm type 91 direct fire
 	{tag "gc_he105"}	; 2026-12-10 (owner: "Rng chance of damage into opens from long range shrapnel"): HE gun class 105-128 mm for blast scripts (a blast reads the gun tags). Was: no class tag
 	{filling "bullet105 jap"}
-	{fireSound "gun/105mm_type91"}
+	{fireSound "layered/cannons/105mm_type91_s/near/"} ;LSWAS 	{fireSound "gun/105mm_type91"}
+	{tag "ls_105mm_type91_s"} ;LS
 	{reloadSound "tankgun_r04"}
 	("range_grazing_howitzer")
 	{RelaxationTime 0.0001}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix E-105mm_type91_2: as the 14 other direct-fire howitzers; was RelaxationTime 1 (range_grazing_howitzer)

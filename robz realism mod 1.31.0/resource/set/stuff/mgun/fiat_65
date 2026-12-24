@@ -2,7 +2,8 @@
 	{mass 18.1}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 18.1 kg, Fiat-Revelli M1935 gun without tripod [K]; was 12 from mgun.pattern
 	{filling "ammo 8x59" 50}
 	{entity "fiat65"}
-	{fireSound	"mgun/breda_37_burst/"}
+	{fireSound "layered/mguns/breda_37_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/breda_37_burst/"}
+	{tag "ls_breda_37_burst_b"} ;LS
 	{reloadSound "dt"}
 	("burst_medium")
 	("recoveryTime" r(600))

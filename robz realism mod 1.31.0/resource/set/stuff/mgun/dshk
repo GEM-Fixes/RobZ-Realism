@@ -2,7 +2,8 @@
 	{tag "itemin2hands mount_only"}	; 2026-12-22 owner: "50 cal should be blocked from firing in a single soldiers hands": human.inc link_weapon; was "itemin2hands"
 	{filling "ammo dshk_belt" 50}
 	{entity "dshk"}
-	{fireSound	"mgun/dshk_burst/"}
+	{fireSound "layered/mguns/dshk_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/dshk_burst/"}
+	{tag "ls_dshk_burst_b"} ;LS
 	{reloadSound "ptrd"}
 	{inventory
 		{size 6 2 }

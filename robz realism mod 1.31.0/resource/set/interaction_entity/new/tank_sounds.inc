@@ -139,6 +139,8 @@
 }
 {"m4a4_firefly_tulip tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: as the godny set gives m4a4_firefly and the jumbos (same m4 engine set). Was: none
+		{link_sound "move_end"		"vehicle/engine/m4a2_up"}	; 2026-12-24 godny merge: new sound slot move_end, as m4a4_firefly. Was: none
 		{link_sound "move"					"vehicle/tracks/m4a2"		}
 		{link_sound "engine"				"vehicle/engine/m4"		}
 		{link_sound "engine_end"			"vehicle/engine/m4_end"	}
@@ -602,6 +604,8 @@
 }
 {"m36b1 tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: as the godny set gives m4a4_firefly and the jumbos (same m4 engine set). Was: none
+		{link_sound "move_end"		"vehicle/engine/m4a2_up"}	; 2026-12-24 godny merge: new sound slot move_end, as m4a4_firefly. Was: none
 		{link_sound "move"			"vehicle/tracks/m4a2"	}
 		{link_sound "engine"			"vehicle/engine/m4"	}
 		{link_sound "engine_end"		"vehicle/engine/m4_end"	}
@@ -1210,28 +1214,34 @@
 }
 {"m3stuart_early tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: as the godny set gives m5a1 and m5a1_eng (same m3stuart engine set). Was: none
+		{link_sound "move_end"		"vehicle/engine/m3stuart_up"}	; 2026-12-24 godny merge: new sound slot move_end, as m5a1. Was: none
 		{link_sound "move"				"vehicle/tracks/m3stuart"	}
 		{link_sound "engine"			"vehicle/engine/m3stuart"		}
-		{link_sound "engine_end"		"vehicle/engine/tankengine_end"	}
+		{link_sound "engine_end"		"vehicle/engine/m3stuart_end"	}	; 2026-12-24 godny merge: sound of the godny set, as m5a1. Was: "vehicle/engine/tankengine_end"
 		{link_sound "rotate_turret" 	"vehicle/turret/light"	}
-		{link_sound "exhaust"			"vehicle/engine/tankengine_up"	}
-		{link_sound "idle"			"vehicle/engine/m3stuart"	}
+		{link_sound "exhaust"			"vehicle/engine/m3stuart_up"	}	; 2026-12-24 godny merge: sound of the godny set, as m5a1. Was: "vehicle/engine/tankengine_up"
+		{link_sound "idle"			"vehicle/engine/m3stuart_idle"	}	; 2026-12-24 godny merge: sound of the godny set, as m5a1. Was: "vehicle/engine/m3stuart"
 	}
 	("burn_by_engine" args 0.3)
 }
 {"m3stuart_eng tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: as the godny set gives m5a1 and m5a1_eng (same m3stuart engine set). Was: none
+		{link_sound "move_end"		"vehicle/engine/m3stuart_up"}	; 2026-12-24 godny merge: new sound slot move_end, as m5a1. Was: none
 		{link_sound "move"				"vehicle/tracks/m3stuart"	}
 		{link_sound "engine"			"vehicle/engine/m3stuart"		}
-		{link_sound "engine_end"		"vehicle/engine/tankengine_end"	}
+		{link_sound "engine_end"		"vehicle/engine/m3stuart_end"	}	; 2026-12-24 godny merge: sound of the godny set, as m5a1. Was: "vehicle/engine/tankengine_end"
 		{link_sound "rotate_turret" 	"vehicle/turret/light"	}
-		{link_sound "exhaust"			"vehicle/engine/tankengine_up"	}
-		{link_sound "idle"			"vehicle/engine/m3stuart"	}
+		{link_sound "exhaust"			"vehicle/engine/m3stuart_up"	}	; 2026-12-24 godny merge: sound of the godny set, as m5a1. Was: "vehicle/engine/tankengine_up"
+		{link_sound "idle"			"vehicle/engine/m3stuart_idle"	}	; 2026-12-24 godny merge: sound of the godny set, as m5a1. Was: "vehicle/engine/m3stuart"
 	}
 	("burn_by_engine" args 0.3)
 }
 {"pz4j tank"
 	{on "add_movement_sound" overload
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: as the godny set gives pz4_sound (same pz4 engine set). Was: none
+		{link_sound "move_end"		"vehicle/engine/pz4_up"}	; 2026-12-24 godny merge: new sound slot move_end, as pz4_sound. Was: none
 		{link_sound "move"				"vehicle/tracks/pz4"	}
 		{link_sound "engine"			"vehicle/engine/pz4"		}
 		{link_sound "engine_end"		"vehicle/engine/pz4_end"	}

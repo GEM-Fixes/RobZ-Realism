@@ -9,7 +9,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(ger-smock2-rfl) portrait(ger_soldier2) icon(medics) priority(1) nation(ger))
-	("breed_armor" head(helmet_heer_camo))
+	("breed_armor" head(rz_h_heer_camo_dak))	; 2026-12-24 godny merge: head helmet_heer_camo -> rz_h_heer_camo_dak (source breed mp/ger/bazooker2)
 	{perks
 		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
 	}

@@ -8,7 +8,7 @@
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
-	("breed_look" skin(rus-smg) portrait(rus_soldier2) icon(stormtrooper5) priority(1) nation(rus))
+	("breed_look" skin(rz-rus-early2-smg) portrait(rus_soldier2) icon(stormtrooper5) priority(1) nation(rus))	; 2026-12-24 godny merge: skin rus-smg -> rz-rus-early2-smg (source breed mp/rus/smg2)
 	("breed_armor_vest" vest(sovet_ammo1) head(helmet1_rus))
 	{perks
 		("soldier_smg_2" rocket(2) body(line) sight(soldier))	; 2026-12-23 owner: "Fix all of them": his launcher skill at his own level, was rocket(1)

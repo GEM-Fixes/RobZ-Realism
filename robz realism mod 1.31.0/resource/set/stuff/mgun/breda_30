@@ -2,7 +2,8 @@
 
 	{filling "ammo breda_mag" 20 20}
 	{entity "breda_30"}
-	{fireSound "mgun/fg42_shot"}
+	{fireSound "layered/mguns/fg42_shot_c/near/"} ;LSWAS 	{fireSound "mgun/fg42_shot"}
+	{tag "ls_fg42_shot_c"} ;LS
 	{reloadSound "breda30_reload"}
 	{tag "mgun_light"}
 	{mass 10.24}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 10.24 kg, Breda 30 [K]; was 10

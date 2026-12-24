@@ -1,9 +1,10 @@
 {from "pattern mgun"
 	{filling "ammo rus_mg_belt" 250}
 	{entity "sg43"}
-	{fireSound	"mgun/sg-43_burst/"}
+	{fireSound "layered/mguns/sg_43_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/sg-43_burst/"}
+	{tag "ls_sg_43_burst_b"} ;LS
 	{reloadSound "dt_reload"}
-
+	
 	{mass 14}
 	{rechargeTime 9}
 	("recoveryTime" r(800))

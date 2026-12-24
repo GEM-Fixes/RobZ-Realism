@@ -2,7 +2,8 @@
 	{mass 18.6}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 18.6 kg, ZB vz. 37 gun without tripod [K]; was 14 from browning_m19
 	{filling "ammo mgun" 200}
 	{entity "besa"}
-	{fireSound	"mgun/besa_burst/"}
+	{fireSound "layered/mguns/besa_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/besa_burst/"}
+	{tag "ls_besa_burst_b"} ;LS
 	{rechargeTime 12}
 
 	("recoveryTime" r(800))

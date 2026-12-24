@@ -2,7 +2,8 @@
 	{mass 4.1}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 4.1 kg, Mosin M/39; GoH base mosin_m39 4.1 [V]; was 4.5 from rifle.pattern
 	{filling "ammo 7x53" 5 30}
 	{entity "mosin_fin"}
-	{fireSound "rifle/mosin_shot/"}
+	{fireSound "layered/rifles/mosin_shot_s/near/"} ;LSWAS 	{fireSound "rifle/mosin_shot/"}
+	{tag "ls_mosin_shot_s"} ;LS
 	{reloadSound "mosin"}
 	("speed" s(850))
 	{tag "bolt"}	; bolt-action cycling animation
