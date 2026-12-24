@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24, calculated from the files, not run in the game)
+
+Request 2026-12-24 after a player report on the AS 42. Every value: BALANCE.md 0zzzzzzzzz1. Open item N-928.
+- 26 guns had a round with more range than its accuracy curve. In the last metres the spread radius rose from about 3 m to 40 m, on the
+  Semovente 75/18 to 60 m. 22 guns now stop where the curve ends, 4 got the curve that fits their range.
+- AS 42: AP and EP 200 -> 190 m, HE 200 -> 170 m. It fired HE from 190 m on an attack order, where HE already had the 40 m spread.
+- Also on units in multiplayer: Ho-Ri HE 230 m, Semovente 75/18 AP and EP 180 m, Turan I HE 170 m, Firefly and Achilles elite HE 240 m, 37 mm
+  Bofors HE 170 m, ZiS-3 and SU-76 WP 180 m, Guard 190 m.
+- 7 mounted machine guns (Breda 38 and 37 with their twins, Type 97, ZB-53, the quad Maxim) use the curve of the other mounted guns: 5 m
+  instead of 6 m spread radius at 150 m.
+- The card texts of the AS 42 and the Semovente 75/18 show the new range.
+
 ## Broken weapons stay broken after loading a saved game (2026-12-24, hidden game test: old files against new)
 
 Owner 2026-12-24: "Check and fix". Cause: a save keeps the broken part, but not that the script switched its weapon off. Open item N-925.

@@ -11,13 +11,15 @@
 ; [new] stuff gun/37mm_l40 | cal 37mm | takes bullet37_ita.ap, bullet37_ita.fg
 {"37mm_l40" "3.7cm Vickers-Terni L/40<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff0000)>23 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>8 s<c(ffffff)>"}
 ; [new] stuff gun/47mm_m47_32 | cal 47mm | takes bullet47_ita.ap, bullet47_ita.fg
-{"47mm_m47_32" "4.7cm Ansaldo L/32<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff0000)>25 mm<c(ffffff)>\n Reloading time - <c(78ff02)>4 s<c(ffffff)>"}
+; 2026-12-24 range as in the gun file; was: {"47mm_m47_32" "4.7cm Ansaldo L/32<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff0000)>25 mm<c(ffffff)>\n Reloading time - <c(78ff02)>4 s<c(ffffff)>"}
+{"47mm_m47_32" "4.7cm Ansaldo L/32<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration - <c(ff0000)>25 mm<c(ffffff)>\n Reloading time - <c(78ff02)>4 s<c(ffffff)>"}
 ; [new] stuff gun/75mm_m75_18 | cal 75mm | takes bullet75_ita.ap, bullet75_ita.fg
 {"75mm_m75_18" "7.5cm Ansaldo L/18<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff0000)>27 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>7 s<c(ffffff)>"}
 ; [new] stuff gun/75mm_m75_27 | cal 75mm | takes bullet75_ita.ap, bullet75_ita.fg
 {"75mm_m75_27" "7.5cm Ansaldo L/27<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff5a00)>39 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>8 s<c(ffffff)>"}
 ; [new] stuff gun/75mm_m75_32 | cal 75mm | takes bullet75_ita.ap, bullet75_ita.fg
-{"75mm_m75_32" "7.5cm Ansaldo L/32<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration - <c(ff5a00)>51 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>8 s<c(ffffff)>"}
+; 2026-12-24 range as in the gun file; was: {"75mm_m75_32" "7.5cm Ansaldo L/32<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration - <c(ff5a00)>51 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>8 s<c(ffffff)>"}
+{"75mm_m75_32" "7.5cm Ansaldo L/32<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration - <c(ff5a00)>51 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>8 s<c(ffffff)>"}
 ; [new] stuff gun/90mm_m90_53 | cal 90mm | takes bullet90_ita.ap, bullet90_ita.fg
 {"90mm_m90_53" "9cm Ansaldo L/53<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration - <c(ff5a00)>86 mm<c(ffffff)>\n Reloading time - <c(ff0000)>10 s<c(ffffff)>"}
 ; [new] stuff gun/90mm_m90_53_vet | cal 90mm | takes bullet90_ita.ap, bullet90_ita.fg

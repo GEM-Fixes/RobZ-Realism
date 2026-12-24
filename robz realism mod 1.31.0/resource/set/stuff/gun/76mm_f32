@@ -29,6 +29,7 @@
 	}
 
 	("accuracy_low_10m_he")
+	{parameters "wp"	{range 180 180}}	; 2026-12-24 range scale check: WP as HE, to the end of its accuracy curve; was 190
 	{parameters "shrapnel"	; Sh-354, fixed time fuze: bursts at 89.17 m game, zone ends at 180 m = HE range 180 - nothing raised (shrapnel build 2026-11-29).
 		{range 180 180}	; = this gun's HE {parameters "fg"} range: no range raised 2026-11-29
 		{speed 680}	; = this gun's HE speed 2026-11-29

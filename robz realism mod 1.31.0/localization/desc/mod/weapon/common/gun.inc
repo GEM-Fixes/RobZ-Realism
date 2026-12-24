@@ -266,9 +266,11 @@
 ; [new] stuff gun/15mm_besa | cal 15mm | takes bullet15
 {"15mm_besa" "15mm B.E.S.A."}
 ; [new] stuff gun/47mm_m47_40 | cal 47mm
-{"47mm_m47_40" "4.7cm Ansaldo L/40<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff5a00)>33 mm<c(ffffff)>\n Reloading time - <c(78ff02)>3.5 s<c(ffffff)>"}
+; 2026-12-24 range as in the gun file; was: {"47mm_m47_40" "4.7cm Ansaldo L/40<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff5a00)>33 mm<c(ffffff)>\n Reloading time - <c(78ff02)>3.5 s<c(ffffff)>"}
+{"47mm_m47_40" "4.7cm Ansaldo L/40<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration - <c(ff5a00)>33 mm<c(ffffff)>\n Reloading time - <c(78ff02)>3.5 s<c(ffffff)>"}
 ; [new] stuff gun/75mm_m75_34 | cal 75mm
-{"75mm_m75_34" "7.5cm Ansaldo L/34<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration - <c(ff5a00)>51 mm<c(ffffff)>\n Reloading time - <c(ffe100)>5.8 s<c(ffffff)>"}
+; 2026-12-24 range as in the gun file; was: {"75mm_m75_34" "7.5cm Ansaldo L/34<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration - <c(ff5a00)>51 mm<c(ffffff)>\n Reloading time - <c(ffe100)>5.8 s<c(ffffff)>"}
+{"75mm_m75_34" "7.5cm Ansaldo L/34<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration - <c(ff5a00)>51 mm<c(ffffff)>\n Reloading time - <c(ffe100)>5.8 s<c(ffffff)>"}
 ; [new] stuff gun/25mm_sa35 | cal 25mm
 {"25mm_sa35" "25mm sa35<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>"}
 ; [new] stuff gun/12mm_vickers50 | cal 12mm | weight 255 | takes hmgun, hmgun.ap, hmgun.inc

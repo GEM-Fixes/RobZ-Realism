@@ -18,7 +18,7 @@
 		{range 240 240}
 	}
 
-	("accuracy_max")
+	("accuracy_max_10m_he")	; 2026-12-24 range scale check: the HE range is 240; was accuracy_max (HE to 230)
 	{RicochetEnergyDamping 	; penetration energy damping after ricochet (angle - damping)
 		{0 	1}
 		{15	0.9}

@@ -4,6 +4,7 @@
 	{reloadSound "gun_r03"}
 	{rechargeTime 8}
 	("range_medium")
+	{range 190 190}	; 2026-12-24 range scale check: AP and EP to the end of their accuracy curve, also for the child 75mm_m75_34; was 200 (range_medium)
 	("speed" s(624))
 	("caliber_medium")
 	{projectileDamage 86}
@@ -13,5 +14,6 @@
 		{projectileDamage 70}
 		("damage_heat" damage(70) max(200))
 	}
+	{parameters "fg"	{range 170 170}}	; 2026-12-24 range scale check: HE to the end of its accuracy curve; was 200
 	("accuracy_medium")
 }
