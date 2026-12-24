@@ -25,6 +25,22 @@ open item N-931.
 - AS64 1.3.0 Enhanced goes further by itself: nobody looks through a cloud from close by, and an enemy behind smoke leaves the screen at
   once and does not come back because he fires.
 
+## Rounds that no crew ever chose (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Fix all of these", on the list of rounds that set/target/ammo.set left out. BALANCE.md 0zzzzzzzzz5, open item N-933.
+- HEAT Hl/A, B and C and the Italian EP have a rule now, the one of plain HEAT. Before, no crew loaded them by itself.
+- White phosphorus of the 107 and 120 mm mortars (and the 76 mm) and the 120 mm incendiary have rules, beside the WP of the guns.
+- The Humber's 15 mm BESA fires at armoured cars and light tanks. Before, only at men and trucks.
+- Smoke of the short 75 mm and both 105 mm howitzers was made from "pattern ap" and counted as an armour-piercing shell: the 234/3 took HE
+  out for smoke against armour. It is smoke now, like the 95 mm one, and has no rule: it is loaded only by hand.
+- Rifle-calibre armour-piercing rounds (7.62, 7.92, .30-06, 8x59) have rules against armoured cars and light tanks in AS64+ only
+  (rifle_ap.inc, the rows in its as64 copy). They hold only while the round can hurt the part in front of it, which needs the feature
+  carriedRounds of AS64 1.3.0. Classic, older AS64 and the original game cannot ask that, and would fire at any range: no rows there.
+- Ammunition boxes and trucks give those rounds back: a row after each row of ball. The most they give is 100 for belts, 60 dt29_mag, 48
+  bredam38_belt, 40 bar_mag, 20 springfield_clip, 16 garand_clip.
+- Known: a box gives by the gun, not by the kit, so a soldier or a coaxial gun without such rounds gets them there too, as with the .50 AP.
+- Left as they are: .303 and both Japanese 7.7 mm armour-piercing rounds are in no loadout and have no resupply row; no price moved.
+
 ## AS64 1.2.31 can play the mod again; the new driving stays on in 1.3.0 (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "how do I not break stable as64 while keeping that functionality key". Open item N-880.

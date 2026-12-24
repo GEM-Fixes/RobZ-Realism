@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 0zzzzzzzzz3. Smoke blocks sight and aim from the first moment (2026-12-24)
+0zzzzzzzzz5. Rounds that no crew ever chose: HEAT A/B/C, EP, mortar WP, BESA, rifle-calibre AP (2026-12-24)
 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
 0zzzzzzzzz1. Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24)
@@ -277,6 +278,36 @@ entity/service/zones/smoke/smoke_zone_start.def and smoke_zone_grow.def.
 | from 5 s | 6 / 8 / 10 m | the same |
 
 White phosphorus had its zones from the start and is unchanged. The new zones are copies of the white phosphorus zones of the same size.
+
+## 0zzzzzzzzz5. Rounds that no crew ever chose: HEAT A/B/C, EP, mortar WP, BESA, rifle-calibre AP (2026-12-24)
+
+Owner 2026-12-24: "Fix all of these". N-933. Read and computed from the files, not run in the game [T]. Files: set/target/ammo.set,
+set/target/rifle_ap.inc (with an as64 copy), three smoke rounds, properties/resupply_generic.inc.
+
+| round | rule before | rule now |
+|---|---|---|
+| 75 mm Hl/A, B, C; Italian EP 47 and 75 mm | none | as plain HEAT: car, gun, armoured car, light tank, tank |
+| WP of the 76, 107 and 120 mm mortars | none | as WP of the guns; a loaded HE bomb stays in |
+| 120 mm mortar incendiary | none | men, cars, guns; just below WP |
+| 15 mm BESA (24 mm near, 18 mm at 160 m) | men, cars | also armoured cars, light tanks |
+| smoke of the short 75 mm, 105 mm German and US | as an armour-piercing shell | none, by hand only |
+| 7.62, 7.92, .30-06, 8x59 AP (14 mm near, 8 mm at 130 m) | men, cars | AS64+: also armoured cars, light tanks, while it can hurt them |
+
+In rifle_ap.inc there is on purpose no row without a part: such a row would hold at any range. For a soldier these rows stand below
+rockets, AT rifles and grenades.
+
+Resupply, new rows, value 2 (captured guns 10), as many at a time as ball where the limit allows:
+
+| round | most |
+|---|---|
+| mg_mauser belt, springfield_belt, rus_mg_belt, 8x59, reibel_belt | 100 |
+| dt29_mag | 60 |
+| bredam38_belt | 48 |
+| bar_mag | 40 |
+| springfield_clip | 20 |
+| garand_clip | 16 |
+
+The ball rows give up to 250. A box gives by the gun, not by the kit: a unit without these rounds gets them there too.
 
 ## 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
 

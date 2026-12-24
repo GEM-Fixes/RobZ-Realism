@@ -1,8 +1,10 @@
-{from "pattern ap"
+{bullet	; 2026-12-24 owner: "Fix all of these": was {from "pattern ap", whose words "ap" and "shell" made smoke count as an armour-piercing shell: crews loaded it against armour
 	{tag "itemin2hands no_ricochet medium_smoke"}
 	{detonationThickness 2}
 	{inventory
 		{size 5 1}
+		{weight 100}
+		{fsm "stuff"}
 	}
 	{mass 15.3}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, rule: smoke round = HE of the same gun (GoH bulletger_105.he 15.3) [I]; was 19
 	{entity "shell_sm_105"}

@@ -2,11 +2,13 @@
 ; Style of bullet105.ger.sm (German howitzer smoke); medium_smoke = the smallest smoke size the mod has.
 ; Mass 6.16 kg as GoH base bulletger_75_l24.sm [V]. Model: no 75 mm smoke model in the mod, the 105 mm one is used.
 ; Loads through filling "bullet75 gers" (75mm_kwk37, 75mm_kwk37_2, 75mm_stuk37, 75mm_k51(l24)).
-{from "pattern ap"
+{bullet	; 2026-12-24 owner: "Fix all of these": was {from "pattern ap", whose words "ap" and "shell" made smoke count as an armour-piercing shell: crews loaded it against armour
 	{tag "itemin2hands no_ricochet medium_smoke"}
 	{detonationThickness 2}
 	{inventory
 		{size 5 1}
+		{weight 100}
+		{fsm "stuff"}
 	}
 	{mass 6.16}
 	{entity "shell_sm_105"}
