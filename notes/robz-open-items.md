@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-12-23.
+Last updated: 2026-12-24.
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -11032,6 +11032,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-880 OPEN 2026-12-22 the working copy does not load on an AS64 build made from the main branch: it stops at mod start with
                   "unknown feature 'vehicleDriveModel'" (as64/resource/set/features.set). The installed 1.3.0 build knows the word and
                   loads fine. Matters only for a build without the drive model.
+                  2026-12-24, packed 1.31.6 on the public AS64 1.2.31, hidden copy: Enhanced stops at mod start with this error. With
+                  the one line {vehicleDriveModel 1} removed it reaches the menu. Classic reaches the menu unchanged. Menu only, no fight.
+                  rec: keep the line and name AS64 1.3.0 as the lowest version for Enhanced.
 
             N-879 TEST 2026-12-22 built on the owner word "yes" (three stands checked off game). In game: break a stand, repair it. The
                   44m_buzoganyveto still fires with a broken launcher (other cause).
@@ -11236,7 +11239,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   PR 486, open. Seen in the game (muted copy, installed 1.3.0 game, working tree of the mod): all nine armies in 44-45 and in 44,
                   axis minor and Wehrmacht in 45: 2159 cards, every card of the files is on the screen. Owner, same day: "You don't need to
                   look at the cards anymore": stopped. Not photographed: the other seven armies in 45, years 41 to 43, frontline; their lists
-                  are checked by files only (build/offgame group cards). Packed 1.31.5 / 1.31.6 still have the fault until a repack.
+                  are checked by files only (build/offgame group cards). Packed 1.31.5 still has the fault; 1.31.6 was packed again
+                  2026-12-24 with the fix (read in the pack, not looked at in the game).
                   Owner: the Japanese hero otsu_gata_koho was removed on purpose.
 
             N-914 TEST 2026-12-22 open tracks, redone the same day from the mesh (owner: "Should be using the mesh as a reference to where the actual
@@ -11258,6 +11262,18 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-927 OPEN 2026-12-24 tests of the packed 1.31.6. Owner: "Will 1.31.6 work with the vanilla 32bit game?", later the same day:
+                  "Skip the tests for 1.3.0 and add to the todo".
+                  NOT TESTED, to do: (1) the packed 1.31.6 on AS64 1.3.0, Enhanced and Classic: start, one short skirmish with the new
+                  units, save and load once, read game.log. (2) GAZ-AAA DShK and Skink: do their guns fire and kill? In the 32-bit game
+                  the targets of both were still alive when the test fight was ended (120 s and less); the other vehicles
+                  destroyed theirs in at least one run. Cause not known, it may be only the short time. (3) Memory of a 2v2 in the
+                  32-bit game from a fresh start, without and with the memory fixer; waits until the owner has played.
+                  DONE in the original 32-bit game 3.262.1, hidden copy: starts, menu shows 1.31.6, does not close by itself (a report on
+                  1.31.4 said it closes after 10 s: not seen); 8 vehicles fight for 120 s, no script error; save and load work.
+                  2v2 skirmish on Bastogne, 3 bots, about 4.5 min: no crash, but 3.8 GB of the 4 GB address space from the first minute on,
+                  then level. Other fights had been loaded in the same start, so a fresh start may need less. A longer or larger
+                  match may run out of memory [I].
             N-926 OPEN 2026-12-24 found while reading for N-925, only read, none seen in the game, none caused by loading: (1) the end of a
                   gun mode change switches the gun on during a crew stun (vehicle.inc, gun_mode_change and _art); (2) a repair of the
                   gun, second gun or rocket rack finished during a stun gives the weapon back at once (tank.inc, vehicle.inc,
