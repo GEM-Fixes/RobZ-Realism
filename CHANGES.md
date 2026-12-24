@@ -24,6 +24,17 @@ Owner 2026-12-24: "3 can be done too", "Update the locals as well". Values: BALA
 - The reload clock tag of the vehicle follows, root file and as64 copy (robz_rlt_250).
 - Unit texts: 230 m for this one and for the Wehrmacht and SS one (three texts still said 250 m).
 
+## A list of the weapons that barrage by themselves (2026-12-24, AS64 1.3.0 Enhanced only, not run in the game)
+
+Owner 2026-12-24: "Anything over 250 range in robz should be considered artillery. Should probably be a list of weapons in a mod that
+tells what is barrage." and "Add handling from robz switch mode, they shouldn't do it unless switched."
+- New file as64/resource/set/as64/barrage.set: 101 weapons that AS64's crews may barrage with by themselves (howitzers, the barrage
+  mode of field, tank and anti-aircraft guns, mortars, those that soldiers carry too, rocket launchers) and 5 that only look like artillery and do not (the direct
+  mode of the 17 cm Kanone 18, the 260 m gun of the veteran Jagdtiger, the 44M Buzoganyveto, the rockets of the IL-2 and the P-51).
+- Mortars and rocket launchers under 250 m are on it as well. A gun that switches barrages only after the switch.
+- No weapon changes: the original game, Classic and AS64 before 1.3.0 do not read the file.
+- tests/check_barrage_list.py fails when an artillery weapon is not on the list or a listed one has no file.
+
 ## Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24, calculated from the files, not run in the game)
 
 Request 2026-12-24 after a player report on the AS 42. Every value: BALANCE.md 0zzzzzzzzz1. Open item N-928.
@@ -47,6 +58,17 @@ Owner 2026-12-24: "Check and fix". Cause: a save keeps the broken part, but not 
   repairs it in 20 s, and a broken rack does not fire, whatever broke it (m4a3c.def, robz_rocket_launchers.inc).
 - Tested in a hidden game: shots of 10 vehicles before a save, after one load, after a second load and after the repair. Read only: the
   elevation lock, the k18, a rack broken by a crash.
+
+## Target rules of AS64 know the RobZ artillery and machine guns (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Also make sure robz has all 1.3.0 features turned on if it doesnt". Open item N-929.
+- Was: the target rules "Artillery and mortars" and "MGs and snipers" of AS64 1.3.0 (order panel) know the guns of the base game by name.
+  They missed 62 RobZ units (nearly every mortar, half of the howitzers and rocket launchers) and 28 machine gun mounts.
+- Now these units carry the word "artillery" or "heavy_mg" in their props: howitzers, infantry and mountain guns, mortars, rocket launchers;
+  every machine gun on a tripod (cannon_mgun.ext, cannon_mgun_1.ext) and both DShK anti-aircraft mounts. Both words stand at the end of robz_load.inc
+  with no script, so nothing else changes and the script numbers in saves stay.
+- Left out: the 44M Buzoganyveto, anti-tank and anti-aircraft guns with a barrage mode, assault guns and tanks with a howitzer (SU-122, StuH 42, M8 Scott).
+- The original game and Classic have no target rules; there the words do nothing. A new artillery unit needs {props "artillery"}.
 
 ## Nothing is built or rolled twice after loading a saved game (2026-12-24, hidden game test)
 

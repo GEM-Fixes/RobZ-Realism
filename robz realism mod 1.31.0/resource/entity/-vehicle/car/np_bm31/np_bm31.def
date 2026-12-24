@@ -4,6 +4,7 @@
 	{targetSelector "cannon_rocket"}
 	{collider "truck"}
 	{props "vehicle" "car" "-wheeled" "wheeled_6" "np_bm31" "truck" "vision_vehicle_high"}	; 2026-12-22 owner: "yes" (N-876): six wheels, two flat = slow, three = stop; "-wheeled" takes out the word of car.ext. Was: "wheeled" (stop at two)
+	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": rocket launcher; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
 	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
 	{tag "robz_rl_on robz_rlt_300 robz_rln_12 robz_rlck"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 300 s (bm31.weapon, heavy_artillery), 12 M-31, cook-off armed (robz_cki_s_m31). Was: none
 	{component "gun" {RepairTime 20}}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher component, so a hit breaks it and the crew repairs it; RepairTime 20 [E] as cannon.ext. Was: none

@@ -1,6 +1,6 @@
 # Blast of every explosive: is it realistic, and one rule for all
 
-**State: PROPOSAL, nothing built.** Date 2026-12-24. Mod values were read at RobZ commit 725b7a375, engine rules at AS64 (as2) commit
+**State: the rule of section 6 is BUILT on a branch, not merged and not run in the game (section 10).** Sections 1 to 8 describe the mod before it. Date 2026-12-24. Mod values were read at RobZ commit 725b7a375, engine rules at AS64 (as2) commit
 f3973046 (1.3.0). Everything is calculated from the files; nothing was run in the game.
 Marks: [V] read in a file, [S] stated in a source, [F] fitted to stated figures, [E] estimate or judgement.
 **Corrected 2026-12-24, later the same day (chance rings, section 2.1).** The first version was wrong in three places:
@@ -255,8 +255,7 @@ The first version asked for a new weak wave and a new curve for every round. **W
 - Up to 105 mm the two script lines alone come close to the aim. Light mortars stay about 10 to 15 points under it. That is accepted here.
 - **What this gives up against F-long:** the chance still ends with the last wave, and it is the same for every round in a ring. **What it saves:** no
   weak wave with 1.2 to 2.9 times the area, so no cost in frame time, and no change to 174 rounds.
-- **Hand grenades** already kill as in reality. They should keep the wound only; whether the script can tell them apart by the source is to be checked
-  when it is built.
+- **Hand grenades** already kill as in reality. They keep the wound only; the script tells them apart by the tag of the thrown round.
 - For the large rounds the real figure from explosive and steel stays the measure: shells R = 5.8 x f^0.15 x m^0.20, mortar bombs R = 6.4 x m^0.32,
   rockets R = 10.3 x f^0.19 (f explosive, m steel, kg).
 - Repairing the rings is not needed, because they are not broken.
@@ -326,6 +325,113 @@ The four points of robz-rocket-launcher-strength.md:
    replaces that, and there the wide centre gives the BM-13 the same reach as a 150 mm shell, as it should.
 3. **Stuka zu Fuss of Kampfgruppe Ost: done** (725b7a375).
 4. **8 cm Raketen-Vielfachwerfer 938 to 813 MP: still holds.** It has the effect of the BM-8-48.
+
+## 10. Built 2026-12-24: half of the ring hits kill, large rounds shorter
+
+**State: BUILT on the branch `blast-rings-kill-large-rounds-shorter`, NOT merged, NOT run in the game.** Base: main e25c9d516.
+
+### Soldiers (`human.inc`)
+
+- For each man and burst one draw decides whether the fragment hits of that burst are deadly (half) or wounds (half). Then the ring chance is
+  rolled as before. A man in the rings is killed with 22, 18 or 15 % and, if he belongs to a player, wounded with 22, 18 or 15 %.
+- Computer-run men get the deadly half. They still never bleed.
+- The one place to tune: the 0.5 in `frag_kill_roll`.
+- **No deadly roll** for hand grenades and thrown charges, which kill as in reality already, and for blasts without a round (muzzle blast,
+  burning ammunition, script blasts). Those wound a player's man as before.
+
+**Why computer-run men were left out:** neither cost nor sync. The rings came with the bleeding, and bleeding is for a player's men only, because
+only they are told to bandage or keep still [I]. It is a design rule that version 1.30.10 had already, not a mistake.
+
+### Large rounds
+
+- The waves that decide over men (energy 1.5, 1.2, 1, 0.5 and 0.1) keep their energy and reach less far. New defines `fg_heavy_reach`,
+  `fg_maximum_reach`, `fg_rocket_heavy_reach` and `fg_rocket_medium_reach` take the factor as second value. The old defines stay for other callers.
+- 15 cm sFH 18, 21 cm Italian (waves) and Karl stay: 6 % or less, or already under the real figure.
+
+| Factor on the waves against men | Rounds |
+|---|---|
+| 0.91 | bullet152.eng.fg, bullet290 |
+| 0.90 | bullet183 |
+| 0.89 | katusha |
+| 0.88 | bullet150.fg, bullet155.fg, bullet155_fra.fg, nebel41.fg |
+| 0.87 | bullet149_ita.fg, bullet170.ger.fg, bullet203, 20cm_rocket |
+| 0.86 | bullet150.jap.fg |
+| 0.85 | bullet155.us.fg |
+| 0.83 | bullet210, bullet280.f674, m31 |
+| 0.82 | bullet152.rus.fg, bullet152.rusd.fg, bullet152.rusl.fg, bullet280.f674k |
+| 0.80 | bullet150.gers.fg, nebel.fg |
+| 0.78 | bullet203.us |
+| 0.77 | 30cm_rocket |
+| 0.75 | sturmtiger, air_bomb_500lb, air_bombju87, air_new_bomb |
+
+- The strong centre is now 0.95 m x kg^(1/3) for the 20 cm Type 4, BM-31, 28 cm, Petard, 21 cm Italian, Sturmtiger and the three 250 kg class bombs.
+  The second wave, which breaks light vehicles and buildings farther out, is unchanged.
+- The 15 cook-off rows that copy these rounds (`robz_cookoff_gen.inc`) got the same values by hand. The generator needs the game's own files
+  and was not run here; it should give the same rows from the round files.
+
+### Men killed by one burst, before and after
+
+One man on every 10 x 10 m, 150 HP. Computer-run / player's man. Lying = distance x 1.25, in cover = x 1.5; what the cover itself stops comes on
+top. Real = out of action, standing in the open.
+
+| Round | Real | Open, before | Open, after | Lying, before | Lying, after | Cover, before | Cover, after |
+|---|---|---|---|---|---|---|---|
+| 8 cm mortar bomb | 2.5 | 1.1 / 1.2 | 1.3 / 1.5 | 0.7 / 0.8 | 0.9 / 0.9 | 0.5 / 0.6 | 0.6 / 0.7 |
+| 120 mm mortar bomb | 6.5 | 3.9 / 4.3 | 4.5 / 4.8 | 2.5 / 2.7 | 2.9 / 3.1 | 1.7 / 1.9 | 2.0 / 2.1 |
+| 75 mm shell | 2.4 | 1.1 / 1.3 | 1.4 / 1.5 | 0.7 / 0.8 | 0.9 / 1.0 | 0.5 / 0.6 | 0.6 / 0.7 |
+| 88 mm shell | 2.4 | 1.7 / 2.0 | 2.3 / 2.5 | 1.1 / 1.3 | 1.4 / 1.6 | 0.8 / 0.9 | 1.0 / 1.1 |
+| 105 mm shell | 5.0 | 3.7 / 4.1 | 4.3 / 4.5 | 2.4 / 2.6 | 2.7 / 2.9 | 1.6 / 1.8 | 1.9 / 2.0 |
+| 15 cm sIG 33 | 7.8 | 14.8 / 16.2 | 10.9 / 11.6 | 9.5 / 10.4 | 7.0 / 7.4 | 6.6 / 7.2 | 4.8 / 5.2 |
+| 152 mm shell | 6.1 | 10.1 / 11.1 | 7.8 / 8.3 | 6.4 / 7.1 | 5.0 / 5.3 | 4.5 / 4.9 | 3.5 / 3.7 |
+| 155 mm shell | 7.1 | 10.1 / 11.1 | 8.4 / 8.9 | 6.4 / 7.1 | 5.4 / 5.7 | 4.5 / 4.9 | 3.7 / 4.0 |
+| 203 mm shell | 10.5 | 20.9 / 22.6 | 15.0 / 15.8 | 13.4 / 14.5 | 9.6 / 10.1 | 9.3 / 10.1 | 6.7 / 7.0 |
+| Calliope | 4.6 | 2.7 / 3.2 | 3.3 / 3.7 | 1.7 / 2.0 | 2.1 / 2.4 | 1.2 / 1.4 | 1.5 / 1.6 |
+| Land Mattress | 5.2 | 3.9 / 4.5 | 4.8 / 5.3 | 2.5 / 2.9 | 3.0 / 3.4 | 1.7 / 2.0 | 2.1 / 2.3 |
+| 15 cm Nebelwerfer | 4.7 | 6.3 / 7.0 | 5.4 / 5.8 | 4.0 / 4.5 | 3.4 / 3.7 | 2.8 / 3.1 | 2.4 / 2.6 |
+| BM-13 | 6.1 | 6.5 / 7.3 | 6.2 / 6.8 | 4.1 / 4.7 | 4.0 / 4.3 | 2.9 / 3.3 | 2.8 / 3.0 |
+| BM-31 | 12.2 | 19.7 / 21.6 | 15.4 / 16.4 | 12.6 / 13.8 | 9.9 / 10.5 | 8.8 / 9.6 | 6.9 / 7.3 |
+| 28 cm, Stuka zu Fuss | 15.1 | 28.4 / 31.2 | 20.6 / 22.0 | 18.2 / 19.9 | 13.2 / 14.0 | 12.6 / 13.8 | 9.2 / 9.8 |
+| Sturmtiger | 21.5 | 52.5 / 57.5 | 33.4 / 35.6 | 33.6 / 36.8 | 21.4 / 22.8 | 23.3 / 25.5 | 14.9 / 15.8 |
+| 500 lb bomb | 21.1 | 51.2 / 56.1 | 32.5 / 34.6 | 32.8 / 35.9 | 20.8 / 22.2 | 22.7 / 25.0 | 14.4 / 15.4 |
+
+Near track of a medium tank broken by one near burst, percent, before / after:
+
+| Round | 0.8 m | 1.5 m | 2 m | 3 m | 5 m | 7.5 m | 10 m | 14 m | 20 m |
+|---|---|---|---|---|---|---|---|---|---|
+| Type 4, 20 cm | 75 / 75 | 75 / 75 | 75 / 72 | 75 / 62 | 72 / 62 | 52 / 52 | 8 / 8 | 8 / 8 | 0 / 0 |
+| BM-31 | 75 / 75 | 75 / 75 | 75 / 75 | 75 / 62 | 72 / 62 | 62 / 62 | 52 / 52 | 8 / 8 | 8 / 0 |
+| 28 cm | 75 / 75 | 75 / 75 | 75 / 75 | 75 / 75 | 75 / 62 | 75 / 62 | 62 / 62 | 52 / 52 | 8 / 8 |
+| Sturmtiger | 75 / 75 | 75 / 75 | 75 / 75 | 75 / 75 | 75 / 62 | 75 / 62 | 75 / 62 | 62 / 62 | 8 / 8 |
+| 500 lb bomb | 75 / 75 | 75 / 75 | 75 / 75 | 75 / 75 | 75 / 62 | 75 / 62 | 75 / 62 | 62 / 62 | 8 / 8 |
+| 203 mm shell, unchanged centre | 75 / 75 | 68 / 68 | 68 / 68 | 62 / 62 | 62 / 62 | 62 / 62 | 52 / 52 | 8 / 8 | 8 / 0 |
+
+### Traced for side effects
+
+| Point | Result |
+|---|---|
+| Cost | One tag, one timer of 0.05 s and at most two draws for each man in the outer waves of a burst. The large rounds reach 9 to 25 % less far, so they touch fewer men and objects than before |
+| Same on every machine | The draws use the random numbers of the simulation, in the step in which the wave reaches the man. No machine sees another result |
+| Replays | A replay recorded with the older files does not match any more, as after every change of values |
+| Saved games | Tags and running timers are both saved. A save made during a fight with the older files can shift script timers once, as after every script change |
+| Original game, Classic, Enhanced | One file for all, only conditions and actions that the mod uses already. No round and no soldier script has a copy in `as64/` |
+| Own artillery | The deadly hit falls while the source of the blast is known. So with friendly fire off own rounds kill nobody through the rings, and with it on the kill counts for the gun. Own rounds can still wound with friendly fire off, as before |
+| Trenches, houses | Ground, trench walls and house walls stop the wave before it reaches the man. No wave, no roll |
+| Lying, cover | The wave counts as 1.25 to 2 times farther away, so the rings are shorter too |
+| Vehicles | Men in vehicles get no roll. Open vehicles have their own crew rolls, unchanged |
+| Medics, bandages | Unchanged. There are fewer wounded and more dead |
+| Scripts that count wounded men | None found. The bleeding tags are read only in `human.inc` |
+| Men with much health | A man with more than 500 HP left survives the hit, as with canister |
+| Aim marker, computer's choice of targets | Both read the largest radius of a round. The marker of the changed rounds is smaller, and computer-run guns may fire a little closer to their own men |
+| Prices | Unchanged. The 15 cm sIG 33, 152 and 203 mm, 28 cm, BM-31 and Sturmtiger lose 15 to 35 % of their effect against men and may be too dear now |
+| Blast test range sub-mod | Its own copies of `human.inc` and these rounds are older and override the new ones while it is on |
+
+### Checked, not checked
+
+- The script text itself was run outside the game, 20,000 men for each case: near, middle and far ring, grenade, muzzle blast, man in a vehicle, own fire
+  with friendly fire off, 600 HP. Kills 22 / 18 / 15 % as planned, no tag left behind, no alert.
+- The changed round files were read back: 30 rounds changed, each with the planned waves, the other 329 as before. `as64twin.js --sync`: 457 pairs, 0 faults.
+- **Smallest game test:** ten computer-run and ten player's soldiers standing 8 m from one 8 cm mortar bomb, five bursts, new men each time. Expected of 50 men on
+  each side: about 7 killed at once on both sides (3 to 12), and about 7 of the player's bleeding. Before: none killed, none of the computer's hurt by fragments.
 
 ## 9. Sources
 

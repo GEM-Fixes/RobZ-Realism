@@ -5,6 +5,7 @@
 	{component "standl" {RepairTime 20}}	; volume standl
 	{component "standr" {RepairTime 20}}	; volume standr
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_large" "gun_mode_change_art"}
+	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": howitzer or heavy gun; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
 	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): BL 4.5 inch medium gun, 5842 kg [H1r], rules in robz_crash.inc
 	{PatherId "cannon.large"}
 	{collider "cannon_heavy"}
