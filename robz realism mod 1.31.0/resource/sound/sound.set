@@ -45,6 +45,44 @@
    	{loudness "air attack" 			300 		0			}
    	{loudness "reactive" 			50 		0 		10	}
    	{loudness "artillery" 			50 		0 		10	}
+	; 2026-12-24 godny merge: loudness classes of the godny layered gun sounds (layer near/mid/far s1-s4, auto, c1-c6), the tank tracks and the HE blasts
+	; (wob_he_s2/s3 "blast he" 150 m, wob_he_s4 "blast he big" 200 m). Their second "engine" line (same values) is left out: RobZ defines "engine" above.
+	{loudness "blast he" 			150 		0 		40	}
+	{loudness "blast he big" 		200 		0 		10	}
+	{loudness "layer near s1" 	27 	57 	18	} ;LS
+	{loudness "layer mid s1" 	54 	457 	12	} ;LS
+	{loudness "layer far s1" 	54 	1372 	6	} ;LS
+	{loudness "layer near s2" 	30 	69 	19	} ;LS
+	{loudness "layer mid s2" 	60 	457 	13	} ;LS
+	{loudness "layer far s2" 	60 	1372 	7	} ;LS
+	{loudness "layer near s3" 	32 	69 	19	} ;LS
+	{loudness "layer mid s3" 	63 	457 	13	} ;LS
+	{loudness "layer far s3" 	63 	1372 	7	} ;LS
+	{loudness "layer near s4" 	36 	69 	20	} ;LS
+	{loudness "layer mid s4" 	68 	457 	14	} ;LS
+	{loudness "layer far s4" 	68 	1372 	8	} ;LS
+	{loudness "layer near auto" 	45 	114 	36	} ;LS
+	{loudness "layer mid auto" 	68 	457 	30	} ;LS
+	{loudness "layer far auto" 	68 	1372 	24	} ;LS
+	{loudness "layer near c1" 	46 	114 	37	} ;LS
+	{loudness "layer mid c1" 	69 	457 	31	} ;LS
+	{loudness "layer far c1" 	69 	1372 	25	} ;LS
+	{loudness "layer near c2" 	49 	114 	38	} ;LS
+	{loudness "layer mid c2" 	74 	457 	31	} ;LS
+	{loudness "layer far c2" 	74 	1372 	25	} ;LS
+	{loudness "layer near c3" 	52 	114 	38	} ;LS
+	{loudness "layer mid c3" 	78 	457 	32	} ;LS
+	{loudness "layer far c3" 	78 	1372 	26	} ;LS
+	{loudness "layer near c4" 	57 	114 	39	} ;LS
+	{loudness "layer mid c4" 	86 	457 	32	} ;LS
+	{loudness "layer far c4" 	86 	1372 	26	} ;LS
+	{loudness "layer near c5" 	62 	114 	40	} ;LS
+	{loudness "layer mid c5" 	93 	457 	33	} ;LS
+	{loudness "layer far c5" 	93 	1372 	27	} ;LS
+	{loudness "layer near c6" 	69 	114 	40	} ;LS
+	{loudness "layer mid c6" 	103 	457 	34	} ;LS
+	{loudness "layer far c6" 	103 	1372 	28	} ;LS
+	{loudness "tracks" 	12 	343	} ;LS
    	{loudness "rain" 			20 		0			}
 	; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority."
 	; New class for sound/environment/paradrop: priority 100 is above every other class (blast big 40).
