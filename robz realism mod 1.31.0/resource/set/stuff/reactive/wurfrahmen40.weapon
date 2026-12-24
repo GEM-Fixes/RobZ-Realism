@@ -11,8 +11,8 @@
 	{gravity 0.686887}	; keeps the arc of speed 100 gravity 3 (was 6.3075 at speed 145)
 	{speed 47.85}	; one third of the real muzzle velocity 145 m/s (0.33 x MV, as the barrage guns; was 145)
 	{burst {min 6} {noaiming}}
-	{range 250 250}
-	{rechargeTime 210}
+	{range 230 230}	; 2026-12-24 owner: "3 can be done too" (the two Stuka zu Fuss get the same values): as nebel.weapon, was 250
+	{rechargeTime 250}	; 2026-12-24 owner: "3 can be done too" (the two Stuka zu Fuss get the same values): as nebel.weapon, was 210
 	{spreading
 		{SpreadRadius 25}
 	}
