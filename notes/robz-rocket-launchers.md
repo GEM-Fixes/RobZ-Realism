@@ -76,7 +76,7 @@ rules (Calliope tank, Katusha truck); the launcher is only its rack.
 | sdkfz251_1_stuka        | 15 -> 5 (gun1..gun6)       | [E] as above                              | 210 | 6   | yes   |
 | swg41                   | class area 7 -> own area 5 | [E] crates on the frame; placed before    | 250 | 6   | item  |
 |                         |                            | armor_light (first area wins)             |     |     |       |
-| land_mattress           | 6 -> 2                     | [E] thin sheet steel tubes; 6 was GoH raw | 330 | 24  | no    |
+| land_mattress           | 6 -> 2                     | [E] thin sheet steel tubes; 6 was GoH raw | 480 | 24  | no    |
 | 44m_buzoganyveto        | class area 7 -> own area 2 | [E] rails and tubes                       | 20  | 2   | item  |
 | bm13, bm8-48, np_bm31   | kept 2                     | [G] rails, already thin                   | 300 | 16  | yes   |
 |                         |                            |                                           | 290 | 24  | yes   |

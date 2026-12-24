@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Land Mattress: reload 480 s (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Increase the land mattress reload time". Values: BALANCE.md 0zzzzzzzzzZ.
+- Reload 330 -> 480 s (lm.weapon). The real launcher took 10 to 15 minutes.
+- The reload clock tag of the gun follows (robz_rlt_480), so the scripts count the launcher as empty for the whole reload.
+
+## Stuka zu Fuss of Kampfgruppe Ost: same values as the Wehrmacht one (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "3 can be done too", "Update the locals as well". Values: BALANCE.md 0zzzzzzzzzY.
+- Range 250 -> 230 m and reload 210 -> 250 s (wurfrahmen40.weapon), the values of nebel.weapon.
+- The reload clock tag of the vehicle follows, root file and as64 copy (robz_rlt_250).
+- Unit texts: 230 m for this one and for the Wehrmacht and SS one (three texts still said 250 m).
+
 ## Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24, calculated from the files, not run in the game)
 
 Request 2026-12-24 after a player report on the AS 42. Every value: BALANCE.md 0zzzzzzzzz1. Open item N-928.
@@ -22,13 +35,6 @@ Request 2026-12-24 after a player report on the AS 42. Every value: BALANCE.md 0
 - 7 mounted machine guns (Breda 38 and 37 with their twins, Type 97, ZB-53, the quad Maxim) use the curve of the other mounted guns: 5 m
   instead of 6 m spread radius at 150 m.
 - The card texts of the AS 42 and the Semovente 75/18 show the new range.
-
-## Stuka zu Fuss of Kampfgruppe Ost: same values as the Wehrmacht one (2026-12-24, not run in the game)
-
-Owner 2026-12-24: "3 can be done too", "Update the locals as well". Values: BALANCE.md 0zzzzzzzzzY.
-- Range 250 -> 230 m and reload 210 -> 250 s (wurfrahmen40.weapon), the values of nebel.weapon.
-- The reload clock tag of the vehicle follows, root file and as64 copy (robz_rlt_250).
-- Unit texts: 230 m for this one and for the Wehrmacht and SS one (three texts still said 250 m).
 
 ## Broken weapons stay broken after loading a saved game (2026-12-24, hidden game test: old files against new)
 

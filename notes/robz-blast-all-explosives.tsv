@@ -1,0 +1,214 @@
+# RobZ: blast values of every explosive round that is not a hollow charge or armour piercing round, against real figures. Explained in notes/robz-blast-realism-check.md.
+# Mod values read at commit 725b7a375. Empty = no explosive mass or no real figure in the notes. R source: S = stated in a source, F = fitted. Calculated, not run in the game. Corrected 2026-12-24: all waves added up, both kinds of soldier (150 HP, standing), fragment rings counted.
+file	kind	explosive kg	steel kg	macro	value	sure kill computer-run man m	sure kill player man m	last effect now m	blast alone kills half m	real radius R m	R source	killed % of real, computer-run	killed % of real, player	killed or wounded % of real, player	layers energy@inner@outer
+ammo/brixia45.fg.ammo	mortar			inline		3.8	3.8	5.0							1@3@5
+ammo/k98_grenade.fg.ammo	ammo	0.051	0.21	pattern riflegrenade_ammo		4.2	4.2	6.0	0.1						1@3@6
+ammo/m1garand_grenade.fg.ammo	ammo	0.057	0.64	pattern riflegrenade_ammo		5.9	5.9	7.8	0.1						1.1@4.3@7.8
+ammo/ptr_fg.ammo	ammo			inline		0.1	0.2	2.5							0.8@0.1@0.2 0.2@1.5@2.5
+ammo/rifle_grenade.ammo	ammo	0.070	0.61	pattern rpg_ammo		6.9	6.9	9.0	0.1						1.1@5@9
+ammo/rifle_grenade_at.ammo	ammo			inline		2.8	2.8	4.0							1@2@4
+ammo/type99_grenade.fg.ammo	ammo			pattern riflegrenade_ammo		4.5	4.5	6.3							1@3.3@6.3
+bazooka/bazooka.ammo	bazooka			pattern rpg_ammo		2.8	2.8	4.0							1@2@4 3.08@0@0
+bazooka/boom.ammo	bazooka			pattern rpg_ammo		8.0	8.0	8.0							1@8@8
+bazooka/m18recoilless.ammo	bazooka			pattern rpg_ammo		2.8	2.8	4.0							1@2@4
+bazooka/m18recoilless.fg.ammo	bazooka	0.270	0.90	inline		4.9	4.9	7.0	0.2	4.7	F	110	110	154	1@3.5@7
+bazooka/panzerfaust.ammo	bazooka			pattern rpg_ammo		2.8	2.8	4.0							1@2@4
+bazooka/panzershreck.ammo	bazooka			pattern rpg_ammo		3.8	3.8	5.0							1@3@5 5.85@0@0
+bazooka/piatrocket.ammo	bazooka			pattern rpg_ammo		2.6	2.6	3.5							1@2@3.5
+bazooka/type_4.ammo	bazooka			pattern rpg_ammo		2.8	2.8	4.0							1@2@4
+bombing/air_bomb_500lb.ammo	bombing	120.000	107.00	inline		40.4	42.3	53.5	9.7	25.9	F	242	266	318	53.6@4@10.5 24.1@10.5@20 1.2@33.5@47 0.1@53.5@53.5
+bombing/air_bombju87.ammo	bombing			inline		41.4	43.3	55.0							55@4@11 24.8@11@20.5 1.2@34.5@48 0.1@55@55
+bombing/air_new_bomb.ammo	bombing			inline		41.4	43.3	55.0							55@4@11 24.8@11@20.5 1.2@34.5@48 0.1@55@55
+bombing/artillery_explosion_240.ammo	bombing	24.520	131.98	inline		23.6	23.6	27.5	3.6	25.1	F	88	88	101	31.5@2.5@6.5 14.2@6.5@12 1.2@19.5@27.5
+bombing/artillery_explosion_mega.ammo	bombing	58.700	227.30	inline		32.0	32.0	32.0	5.6	31.8	F	101	101	101	15@10@12 15@18@23 1.5@32@32
+bombing/mortar_explosion.ammo	mortar	0.503	3.00	inline		4.8	4.8	6.0	0.3	9.1	F	28	28	34	2@2@6
+bombing/mortar_explosion_60.ammo	mortar	0.150	1.18	inline		4.0	4.4	6.5	0.2	6.8	F	35	43	59	1.2@2.5@5.5 0.1@6.5@6.5
+explosive/antitank.mine	explosive			inline		4.2	4.2	6.0							40@0.5@0.51 1@3@6 0.01@0.795@0.8
+explosive/dynamite	explosive			pattern throwable		3.5	3.5	4.2							12.5@0.3@0.6 5.5@1.5@3.5 1@3@4.2
+explosive/dynamite_ladung	explosive			pattern throwable		4.0	4.0	4.8							14@0.35@0.7 5.5@1.7@4 1@3.4@4.8
+explosive/s_mine.antipersonnel.mine	explosive			inline		4.5	4.5	6.0							1.5@0.65@0.7 1.2@3@6
+grenade/01 grenade_ap/breda35.grenade	grenade	0.063	0.14	pattern grenade_ap		3.8	4.3	8.5	0.1	2.5	S	230	290	607	1@2@4.5 0.5@3.5@8.5
+grenade/01 grenade_ap/f1.grenade	grenade	0.060	0.54	pattern throwable		6.1	6.1	8.0	0.1	6.0	S	104	104	133	1.1@4.5@8
+grenade/01 grenade_ap/hungarian_36m.grenade	grenade	0.085	0.20	pattern grenade_ap		3.9	4.3	8.5	0.2	3.5	S	121	149	311	1.1@2@4.5 0.5@3.5@8.5
+grenade/01 grenade_ap/hungarian_42m.grenade	grenade	0.085	0.20	pattern grenade_ap		3.9	4.3	8.5	0.2	3.5	S	121	149	311	1.1@2@4.5 0.5@3.5@8.5
+grenade/01 grenade_ap/m24.grenade	grenade	0.165	0.25	pattern throwable		3.9	4.3	8.5	0.2	4.0	S	97	116	239	1.3@2@4.5 0.5@3.5@8.5
+grenade/01 grenade_ap/m39.grenade	grenade	0.112	0.12	pattern grenade_ap		3.5	3.8	7.5	0.2	3.5	S	100	119	243	1.2@2@4 0.5@3@7.5
+grenade/01 grenade_ap/m61.grenade	grenade	0.052	0.54	pattern grenade_ap		5.9	5.9	7.8	0.1	6.0	S	98	98	126	1.1@4.3@7.8
+grenade/01 grenade_ap/mk1.grenade	grenade	0.070	0.65	pattern grenade_ap		6.9	6.9	9.0	0.1	6.0	S	131	131	168	1.1@5@9
+grenade/01 grenade_ap/oto_mod35.grenade	grenade	0.036	0.17	pattern grenade_ap		3.8	4.3	8.5	0.1	2.5	S	230	290	607	1@2@4.5 0.5@3.5@8.5
+grenade/01 grenade_ap/satchel.grenade	grenade			pattern throwable		3.5	3.5	4.2							12.5@0.3@0.6 5.5@1.5@3.5 1@3@4.2
+grenade/01 grenade_ap/type97.grenade	grenade	0.065	0.38	pattern grenade_ap		4.7	4.7	6.5	0.1	6.0	S	62	62	84	1@3.5@6.5
+grenade/01 grenade_ap/type99.grenade	grenade	0.058	0.24	pattern grenade_ap		4.5	4.5	6.3	0.1						1@3.3@6.3
+grenade/02 grenade_at/hohlladung.grenade	grenade			pattern throwable		5.5	5.5	7.0							6.3@0.4@0.8 2@2@7
+grenade/02 grenade_at/kasapanos.grenade	grenade			pattern grenade_at		6.2	6.2	8.0							5@0.2@0.4 2@2@8
+grenade/02 grenade_at/m24x5.grenade	grenade			pattern throwable		11.0	11.9	15.0							5@0.4@0.8 2@4@14 0.1@15@15
+grenade/02 grenade_at/n73at.grenade	grenade			pattern grenade_at		0.4	0.4	0.4							16@0.2@0.4
+grenade/02 grenade_at/pwm1.grenade	grenade			pattern grenade_at		6.2	6.2	8.0							5@0.2@0.4 2@2@8
+grenade/02 grenade_at/rg42x3.grenade	grenade			pattern throwable		8.2	8.7	10.0							5@0.4@0.8 2@4@10 0.1@10@10
+grenade/02 grenade_at/rpg40.grenade	grenade			pattern grenade_at		6.2	6.2	8.0							5@0.2@0.4 2@2@8
+grenade/02 grenade_at/rpg43.grenade	grenade			pattern grenade_at		6.2	6.2	8.0							5@0.2@0.4 2@2@8
+grenade/02 grenade_at/type3at.grenade	grenade			pattern throwable		9.6	9.6	12.0							5@1@1.5 1@8@12
+grenade/02 grenade_at/type99at.grenade	grenade			pattern grenade_at		6.2	6.2	8.0							5@0.2@0.4 2@2@8
+grenade/kasapanos_2kg.grenade	grenade			pattern throwable		3.5	3.5	4.2							12.5@0.3@0.6 5.5@1.5@3.5 1@3@4.2
+grenade/kasapanos_4kg.grenade	grenade			pattern throwable		4.4	4.4	5.2							15.5@0.4@0.8 5.5@1.9@4.4 1@3.8@5.2
+missile/buzoganyveto215.ammo	missile			pattern missile_ammo		7.7	7.7	10.2							7.8@0.1@0.2 1.2@5.12@10.24 6@0@0
+reactive/20cm_rocket.ammo	rocket	16.200	30.00	inline		20.6	21.5	27.5	3.5	17.6	F	136	149	180	27.5@2@5.5 12.4@5.5@10.5 1.2@17@24 0.1@27.5@27.5
+reactive/30cm_rocket.ammo	rocket			inline		31.1	32.5	45.0							40@3@3.5 18@10@17 1.2@26@36 0.1@45@45
+reactive/5cm_grenade.fg.ammo	mortar	0.141	0.65	inline		3.9	4.2	6.1	0.2	5.6	F	48	56	76	1.2@2.8@5 0.1@6.1@6.1
+reactive/5cm_grenade_brixia.fg.ammo	mortar			inline		4.2	4.2	6.0							1@3@6
+reactive/8cm_wurfgranate.fg.ammo	rocket	0.600	2.50	fg_minimum	3.2	5.8	6.2	9.0	0.3	9.3	F	38	45	61	3.68@0.1@0.2 1.2@4.1@7.38 0.1@9.02@9.02
+reactive/arl_hvar.ammo	rocket	3.450	17.30	fg_rocket_medium	8.4	11.4	12.4	17.4	1.3	13.1	F	77	90	119	10.08@1@3 1.2@8.04@14.74 0.1@17.42@17.42
+reactive/arl_rs82.ammo	rocket			fg_rocket_medium	1.6	5.6	6.1	8.6							1.92@1@3 1.2@3.96@7.26 0.1@8.58@8.58
+reactive/bm8.ammo	rocket	0.640	2.50	fg_minimum	3.5	6.0	6.5	9.4	0.3	9.4	F	40	47	64	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+reactive/calliope.ammo	rocket	2.310	7.00	fg_rocket_medium	5.9	9.3	10.1	14.2	1.2	12.1	F	59	69	92	7.08@1@3 1.2@6.54@11.99 0.1@14.17@14.17
+reactive/goliath.ammo	reactive	100.000	0.00	inline		31.1	31.1	35.0	11.0						63.5@1@3.5 10@8@16 1.5@25@35
+reactive/katusha.ammo	rocket	4.900	17.00	fg_rocket_heavy	11.8	14.3	15.3	21.8	1.7	14.0	F	105	119	160	11.8@2@6 1.2@10.92@17.64 0.1@21.84@21.84
+reactive/lm_ammo.ammo	rocket	3.180	10.00	fg_rocket_medium	8.0	11.1	12.0	16.9	1.4	12.9	F	74	87	116	9.6@1@3 1.2@7.8@14.3 0.1@16.9@16.9
+reactive/m31.ammo	rocket	28.900	25.00	inline		25.1	26.2	33.5	5.2	19.7	F	162	177	213	33.3@2.5@6.5 15@6.5@12.5 1.2@21@29 0.1@33.5@33.5
+reactive/mortar107/mortar107.eng.fg.ammo	mortar	3.640	7.47	fg_medium_v3	8.1	12.3	12.9	17.0	1.6	12.2	F	103	113	140	9.315@0.4@0.5 1.5@9.17@14.41 0.1@17.03@17.03
+reactive/mortar107/mortar107.us.fg.ammo	mortar	3.640	7.47	fg_medium_v3	7.5	11.8	12.3	16.2	1.6	12.2	F	94	103	128	8.625@0.4@0.5 1.5@8.75@13.75 0.1@16.25@16.25
+reactive/mortar120/mortar120.fg.ammo	mortar	2.789	13.01	inline		9.1	9.1	10.0	1.2	14.5	F	40	40	43	2@7@10
+reactive/mortar120/mortar120.ger.fg.ammo	mortar	2.789	13.01	fg_medium_v3	6.8	11.1	11.7	15.3	1.2	14.4	S	60	66	81	7.82@0.4@0.5 1.5@8.26@12.98 0.1@15.34@15.34
+reactive/mortar120/mortar120.rus.fg.ammo	mortar	2.789	13.01	fg_medium_v3	6.8	11.1	11.7	15.3	1.2	14.4	S	60	66	81	7.82@0.4@0.5 1.5@8.26@12.98 0.1@15.34@15.34
+reactive/mortar120/mortar120.rus.hefg.ammo	mortar	1.580	14.20	fg_minimum	6.8	14.0	14.0	17.0	0.4	14.9	F	89	89	105	7.82@0.1@0.2 1.2@5.9@10.62 0.1@12.98@12.98 1@12@17
+reactive/mortar120/mortar120.rus.inc.ammo	mortar			inline		6.0	6.0	8.0							1.2@4@8
+reactive/mortar120/mortar120.wgr42.ammo	mortar	2.789	13.01	inline		9.1	9.1	10.0	1.2	14.5	F	40	40	43	2@7@10
+reactive/mortar150.fg.ammo	mortar	4.070	21.53	fg_medium_v2	10.2	14.3	15.0	19.8	1.4	17.0	F	71	78	97	11.73@0.8@1 1.5@10.64@16.72 0.1@19.76@19.76
+reactive/mortar50/mortar50.eng.fg.ammo	mortar	0.170	0.85	inline		5.0	5.4	7.8	0.2	6.1	F	67	78	106	1.2@3.6@6.4 0.1@7.8@7.8
+reactive/mortar50/mortar50.fg.ammo	mortar	0.100	0.85	inline		3.3	3.6	5.5	0.1	6.1	F	29	35	50	1.2@2@4.5 0.1@5.5@5.5
+reactive/mortar50/mortar50.ger.fg.ammo	mortar	0.115	0.80	inline		3.6	3.9	5.6	0.2	6.0	F	35	41	56	1.2@2.5@4.6 0.1@5.6@5.6
+reactive/mortar60/mortar60.fg.ammo	mortar	0.150	1.18	inline		3.3	3.6	5.5	0.2	6.8	F	23	29	41	1.2@2@4.5 0.1@5.5@5.5
+reactive/mortar60/mortar60.us.fg.ammo	mortar	0.150	1.18	inline		4.0	4.3	6.2	0.2	6.8	F	34	40	54	1.2@2.8@5.1 0.1@6.2@6.2
+reactive/mortar76/mortar76.fg.ammo	mortar	0.550	2.65	inline		5.0	5.3	8.0	0.3	8.8	F	32	36	51	2@2.5@6 0.1@8@8
+reactive/mortar81/mortar81.eng.fg.ammo	mortar	0.550	2.65	fg_minimum	3.1	5.7	6.2	8.9	0.3	8.8	F	42	49	67	3.565@0.1@0.2 1.2@4.05@7.29 0.1@8.91@8.91
+reactive/mortar81/mortar81.fg.ammo	mortar	0.550	2.65	inline		5.3	5.3	6.5	0.3	8.8	F	37	37	44	2@2.5@6.5
+reactive/mortar81/mortar81.ger.fg.ammo	mortar	0.503	3.00	fg_minimum	3.3	5.8	6.3	9.1	0.3	8.9	S	43	50	68	3.795@0.1@0.2 1.2@4.15@7.47 0.1@9.13@9.13
+reactive/mortar81/mortar81.us.fg.heavy.ammo	mortar	1.950	2.93	fg_minimum+	6.2	9.2	9.8	13.4	1.2	9.0	F	104	118	151	7.13@0.25@0.35 1.35@6.72@11.2 0.1@13.44@13.44
+reactive/mortar81/mortar81.us.fg.light.ammo	mortar	0.550	2.65	fg_minimum	3.25	5.8	6.3	9.1	0.3	8.9	S	43	50	67	3.737@0.1@0.2 1.2@4.125@7.425 0.1@9.075@9.075
+reactive/mortar81/mortar82.rus.fg.ammo	mortar	0.410	2.74	fg_minimum	2.9	5.6	6.0	8.7	0.3	8.9	S	39	46	62	3.335@0.1@0.2 1.2@3.95@7.11 0.1@8.69@8.69
+reactive/mortar90/mortar90.fg.ammo	mortar	1.000	4.20	fg_v3	5.9	7.7	8.3	12.0	0.4	10.1	F	57	67	91	6.785@0.4@0.5 1.2@5.45@9.81 0.1@11.99@11.99
+reactive/nebel.fg.ammo	rocket	49.900	18.00	inline		30.1	31.5	40.0	7.4	21.9	F	189	207	249	40@3@8 18@8@15 1.2@25@35 0.1@40@40
+reactive/nebel.incendiary.ammo	reactive			inline		6.0	6.0	8.0							1.2@4@8
+reactive/nebel41.fg.ammo	rocket	2.500	10.00	fg_rocket_medium	6.5	14.2	14.9	18.0	1.2	12.3	F	133	147	172	7.8@1@3 1.2@6.9@12.65 0.1@14.95@14.95 1@10@15 0.5@14@18
+reactive/nebel42.ammo	reactive	10.170	99.43	inline		13.6	13.6	16.0	2.1						15@1@2 1.5@10@16
+reactive/panzerwerfer42.ammo	reactive	2.500	29.30	inline		10.4	10.4	12.0	0.9						10@1@2 1.5@8@12
+reactive/sturmtiger.ammo	rocket	125.000	220.00	inline		40.9	42.8	54.5	9.0	26.1	F	244	268	323	54.3@4@11 24.4@11@20.5 1.2@34@47.5 0.1@54.5@54.5
+reactive/tulip.ammo	rocket	5.450	21.40	inline		12.9	12.9	16.0	1.8	14.3	F	81	81	99	13.1@1@2.5 1.5@8@16
+shell/bullet100.rus.fg.ammo	shell	2.160	13.74	fg_medium	6.3	10.7	11.2	14.7	0.9	11.1	F	93	102	126	7.245@0.8@1 3.6@2.5@3 1.5@7.91@12.43 0.1@14.69@14.69 3.3@4@5
+shell/bullet105.ger.fg.ammo	shell	1.474	13.53	fg_medium	5.9	10.3	10.8	14.2	0.4	10.4	F	97	107	132	6.785@0.8@1 3.6@2.5@3 1.5@7.63@11.99 0.1@14.17@14.17 3.5@4@5
+shell/bullet105.jap.fg.ammo	shell	2.300	13.60	fg_medium	6.5	10.8	11.4	15.0	1.0	11.2	F	95	104	128	7.475@0.8@1 3.6@2.5@3 1.5@8.05@12.65 0.1@14.95@14.95 3.5@4@5
+shell/bullet105.japl.fg.ammo	shell	2.300	13.70	fg_medium	6.6	10.9	11.5	15.1	1.0	11.2	F	96	105	130	7.59@0.8@1 3.6@2.5@3 1.5@8.12@12.76 0.1@15.08@15.08 3.5@4@5
+shell/bullet105.us.fg.ammo	shell	2.090	12.86	fg_medium	6.5	10.8	11.4	15.0	0.9	12.6	S	74	81	101	7.475@0.8@1 3.6@2.5@3 1.5@8.05@12.65 0.1@14.95@14.95 3.5@4@5
+shell/bullet105_hun.fg.ammo	shell			fg_medium	6.5	10.8	11.4	15.0							7.475@0.8@1 3.6@2.5@3 1.5@8.05@12.65 0.1@14.95@14.95 3.5@4@5
+shell/bullet114.eng.fg.ammo	shell	1.800	23.14	fg_medium	6.1	10.5	11.0	14.4	0.5	12.0	F	77	84	104	7.015@0.8@1 3.6@2.5@3 1.5@7.77@12.21 0.1@14.43@14.43
+shell/bullet114_fin.fg.ammo	shell	1.800	23.14	fg_medium	6.5	10.8	11.4	15.0	0.5	12.0	F	82	90	112	7.475@0.8@1 3.6@2.5@3 1.5@8.05@12.65 0.1@14.95@14.95
+shell/bullet120.jap.fg.ammo	shell	2.640	10.36	fg_medium	6.7	11.0	11.6	15.2	1.2	10.8	F	105	115	142	7.705@0.8@1 3.6@2.5@3 1.5@8.19@12.87 0.1@15.21@15.21 3.5@4@5
+shell/bullet120.l50.fg.ammo	shell			fg_medium	7.7	12.0	12.5	16.5							8.855@0.8@1 3.6@2.5@3 1.5@8.89@13.97 0.1@16.51@16.51
+shell/bullet122.rus.fg.ammo	shell	3.670	21.80	fg_medium	7.5	11.8	12.3	16.2	1.3	13.2	S	80	87	108	8.625@0.8@1 3.6@2.5@3 1.5@8.75@13.75 0.1@16.25@16.25 3.5@4@5
+shell/bullet122.rusl.fg.ammo	shell	3.605	21.93	fg_medium	7.5	11.8	12.3	16.2	1.3	13.2	S	80	87	108	8.625@0.8@1 3.6@2.5@3 1.5@8.75@13.75 0.1@16.25@16.25 3.5@4@5
+shell/bullet128.ger.fg.ammo	shell	3.083	22.92	fg_medium	7.2	11.5	12.1	15.9	1.2	12.9	F	79	87	107	8.28@0.8@1 3.6@2.5@3 1.5@8.54@13.42 0.1@15.86@15.86 3.6@4@5
+shell/bullet149_ita.fg.ammo	shell	6.300	36.00	fg_heavy	14	17.9	18.8	24.7	1.8	15.8	F	129	142	175	14@0@2 2.8@5.5@6 1.5@13.3@20.9 0.1@24.7@24.7
+shell/bullet150.fg.ammo	shell			fg_heavy	14	17.9	18.8	24.7							14@0@2 2.8@5.5@6 1.5@13.3@20.9 0.1@24.7@24.7
+shell/bullet150.ger.fg.ammo	shell	4.290	39.11	fg_heavy	10.7	14.8	15.5	20.4	1.4	15.1	F	96	105	130	10.7@0@2 2.14@5.5@6 1.5@10.99@17.27 0.1@20.41@20.41
+shell/bullet150.gers.fg.ammo	shell	8.280	29.64	fg_heavy	18	21.7	22.7	29.9	2.2	15.8	F	189	207	256	18@0@2 3.6@5.5@6 1.5@16.1@25.3 0.1@29.9@29.9
+shell/bullet150.jap.fg.ammo	shell	6.285	34.00	fg_heavy	14.2	18.1	19.0	25.0	1.8	15.6	F	135	148	184	14.2@0@2 2.84@5.5@6 1.5@13.44@21.12 0.1@24.96@24.96
+shell/bullet152.eng.fg.ammo	shell	4.900	34.10	fg_heavy	11.8	15.8	16.6	21.8	1.5	15.0	F	111	122	151	11.8@0@2 2.36@5.5@6 1.5@11.76@18.48 0.1@21.84@21.84
+shell/bullet152.rus.fg.ammo	shell	6.950	33.05	fg_heavy	14	17.9	18.8	24.7	2.0	13.9	S	166	182	226	14@0@2 2.8@5.5@6 1.5@13.3@20.9 0.1@24.7@24.7
+shell/bullet152.rusd.fg.ammo	shell	6.950	33.05	fg_heavy	14	17.9	18.8	24.7	2.0	13.9	S	166	182	226	14@0@2 2.8@5.5@6 1.5@13.3@20.9 0.1@24.7@24.7
+shell/bullet152.rusl.fg.ammo	shell	6.250	37.31	fg_heavy	14	17.9	18.8	24.7	1.8	13.9	S	166	182	226	14@0@2 2.8@5.5@6 1.5@13.3@20.9 0.1@24.7@24.7
+shell/bullet155.fg.ammo	shell	6.350	37.25	fg_heavy	14	17.9	18.8	24.7	1.8	15.9	F	127	140	173	14@0@2 2.8@5.5@6 1.5@13.3@20.9 0.1@24.7@24.7
+shell/bullet155.us.fg.ammo	shell	6.420	36.54	fg_heavy	14	17.9	18.8	24.7	1.8	15.0	S	143	157	194	14@0@2 2.8@5.5@6 1.5@13.3@20.9 0.1@24.7@24.7
+shell/bullet155_fra.fg.ammo	shell	6.350	37.25	fg_heavy	14	17.9	18.8	24.7	1.8	15.9	F	127	140	173	14@0@2 2.8@5.5@6 1.5@13.3@20.9 0.1@24.7@24.7
+shell/bullet170.ger.fg.ammo	shell	7.330	60.67	fg_heavy	17	20.7	21.7	28.6	1.8	17.9	F	134	147	183	17@0@2 3.4@5.5@6 1.5@15.4@24.2 0.1@28.6@28.6
+shell/bullet183.ammo	shell	12.640	78.53	fg_maximum	21	21.6	22.5	31.2	2.5	20.4	F	112	121	157	21@0@2.5 9.45@6.3@10.5 1.5@16.9@24.7 0.1@31.2@31.2
+shell/bullet20.eng.zenite.fg.ammo	shell			pattern fg		0.1	0.2	2.5							0.8@0.1@0.2 0.2@1.5@2.5
+shell/bullet20.ger.zenite.fg.ammo	shell			pattern fg		0.1	0.2	2.5							0.8@0.1@0.2 0.2@1.5@2.5
+shell/bullet20.jap.zenite.fg.ammo	shell			pattern fg		0.1	0.2	2.5							0.8@0.1@0.2 0.2@1.5@2.5
+shell/bullet20.rus.zenite.fg.ammo	shell			pattern fg		0.1	0.2	2.5							0.8@0.1@0.2 0.2@1.5@2.5
+shell/bullet203.ammo	shell	15.360	84.64	fg_maximum	24.1	24.2	25.2	34.9	2.8	21.4	F	128	139	179	24.1@0@2.5 10.845@7.23@12.05 1.5@18.915@27.645 0.1@34.92@34.92
+shell/bullet203.us.ammo	shell	16.660	74.04	fg_maximum	26	25.8	26.8	37.2	3.1	18.3	S	199	215	278	26@0@2.5 11.7@7.8@13 1.5@20.15@29.45 0.1@37.2@37.2
+shell/bullet20_hun.zenite.fg.ammo	shell			pattern fg		0.1	0.2	2.5							0.8@0.1@0.2 0.2@1.5@2.5
+shell/bullet20_ita.zenite.fg.ammo	shell			pattern fg		0.1	0.2	2.5							0.8@0.1@0.2 0.2@1.5@2.5
+shell/bullet20_pol.zenite.ammo	shell			pattern ap		0.0	0.0	2.5							0.25@1.5@2.5
+shell/bullet20_pol.zenite.fg.ammo	shell			pattern fg		0.1	0.2	2.5							0.8@0.1@0.2 0.2@1.5@2.5
+shell/bullet20x105b_hun.fg.ammo	shell			fg_minimum_low	0.8	2.7	3.0	4.8							0.64@0.1@0.2 1@1.92@3.84 0.1@4.8@4.8
+shell/bullet210.ammo	shell	17.350	95.59	fg_maximum	28	27.5	28.6	39.6	3.0	22.3	F	152	164	212	28@0@2.5 12.6@8.4@14 1.5@21.45@31.35 0.1@39.6@39.6
+shell/bullet210_ita.ammo	shell	15.700	85.00	pattern ap		20.6	20.6	24.0	2.9	21.5	F	92	92	105	27.2@2@5.5 12.2@5.5@10 1.2@17@24
+shell/bullet25.zenite.fg.ammo	shell			pattern fg		0.1	0.2	2.7							0.8@0.1@0.2 0.2@1.7@2.7
+shell/bullet25_fra.fg.ammo	shell			fg_minimum_low	0.9	2.8	3.1	4.9							0.72@0.1@0.2 1@1.96@3.92 0.1@4.9@4.9
+shell/bullet28.fg.ammo	shell			pattern fg		0.1	0.2	2.7							0.8@0.1@0.2 0.2@1.7@2.7
+shell/bullet280.f674.ammo	shell	58.700	227.00	fg_maximum	42	39.1	40.7	56.4	5.6	31.8	F	151	163	211	42@0@2.5 18.9@12.6@21 1.5@30.55@44.65 0.1@56.4@56.4
+shell/bullet280.f674k.ammo	shell	33.600	184.00	fg_maximum	38	35.8	37.2	51.6	4.1	28.1	F	162	176	227	38@0@2.5 17.1@11.4@19 1.5@27.95@40.85 0.1@51.6@51.6
+shell/bullet290.ammo	shell	12.700	5.44	pattern ap		18.8	18.8	22.0	3.9	16.8	F	125	125	143	24.9@2@5 11.2@5@9.5 1.2@15.5@22
+shell/bullet30.ger.zenite.fg.ammo	shell	0.115	0.21	pattern fg		0.3	0.3	3.8	0.2	3.1	F	1	1	52	1.1@0.2@0.35 0.2@2.3@3.8
+shell/bullet37.fg.ammo	shell	0.075	0.58	fg_minimum_low	1.8	3.3	3.7	5.8	0.1	3.6	F	85	106	159	1.44@0.1@0.2 1@2.32@4.64 0.1@5.8@5.8
+shell/bullet37.ger.fg.ammo	shell	0.075	0.58	fg_minimum_low	1.8	3.3	3.7	5.8	0.1	3.6	F	85	106	159	1.44@0.1@0.2 1@2.32@4.64 0.1@5.8@5.8
+shell/bullet37.ger.zenite.fg.ammo	shell	0.040	0.66	pattern fg		0.3	0.4	4.0	0.1	3.3	F	1	1	51	1.2@0.2@0.4 0.2@2.5@4
+shell/bullet37.jap.fg.ammo	shell			fg_minimum_low	1.9	3.3	3.7	5.9							1.52@0.1@0.2 1@2.36@4.72 0.1@5.9@5.9
+shell/bullet37.rus.zenite.fg.ammo	shell	0.035	0.69	pattern fg		0.3	0.4	4.0	0.1	3.3	F	1	1	52	1.2@0.2@0.4 0.2@2.5@4
+shell/bullet37.us.fg.ammo	shell	0.039	0.69	fg_minimum_low	1.8	3.3	3.7	5.8	0.1	3.3	F	96	121	181	1.44@0.1@0.2 1@2.32@4.64 0.1@5.8@5.8
+shell/bullet37.us_aa.zenite.fg.ammo	shell			pattern fg		0.3	0.4	4.0							1.2@0.2@0.4 0.2@2.5@4
+shell/bullet37_fin.fg.ammo	shell	0.095	0.58	fg_minimum_low	1.8	3.3	3.7	5.8	0.1	3.7	F	79	99	148	1.44@0.1@0.2 1@2.32@4.64 0.1@5.8@5.8
+shell/bullet37_ita.fg.ammo	shell			fg_minimum_low	1.8	3.3	3.7	5.8							1.44@0.1@0.2 1@2.32@4.64 0.1@5.8@5.8
+shell/bullet40.eng.fg.ammo	shell	0.074	1.00	fg_minimum_low	1.9	3.3	3.7	5.9	0.1	4.0	F	71	89	133	1.52@0.1@0.2 1@2.36@4.72 0.1@5.9@5.9
+shell/bullet40.fg.ammo	shell	0.074	1.00	fg_minimum_low	1.9	3.3	3.7	5.9	0.1	4.0	F	71	89	133	1.52@0.1@0.2 1@2.36@4.72 0.1@5.9@5.9
+shell/bullet40.us.zenite.fg.ammo	shell	0.068	0.81	pattern fg		0.3	0.4	4.5	0.1	3.7	F	1	1	51	1.2@0.2@0.4 0.2@2.8@4.5
+shell/bullet40_hun.fg.ammo	shell			fg_minimum_low	1.9	3.3	3.7	5.9							1.52@0.1@0.2 1@2.36@4.72 0.1@5.9@5.9
+shell/bullet40_hun.zenite.fg.ammo	shell	0.068	0.81	pattern fg		0.3	0.4	4.5	0.1	3.7	F	1	1	51	1.2@0.2@0.4 0.2@2.8@4.5
+shell/bullet45.fg.ammo	shell	0.100	2.00	fg_minimum_low	2.0	3.4	3.8	6.0	0.1	4.7	F	51	64	95	1.6@0.1@0.2 1@2.4@4.8 0.1@6@6
+shell/bullet45.rus.fg.ammo	shell	0.100	2.00	fg_minimum_low	2.0	3.4	3.8	6.0	0.1	4.2	S	65	82	122	1.6@0.1@0.2 1@2.4@4.8 0.1@6@6
+shell/bullet47.fg.ammo	shell	0.091	1.31	fg_minimum_low	2.5	3.7	4.1	6.5	0.1	4.3	F	73	91	136	2@0.1@0.2 1@2.6@5.2 0.1@6.5@6.5
+shell/bullet47.jap.fg.ammo	shell	0.091	1.31	fg_minimum_low	2.5	3.7	4.1	6.5	0.1	4.3	F	73	91	136	2@0.1@0.2 1@2.6@5.2 0.1@6.5@6.5
+shell/bullet47_ita.fg.ammo	shell			fg_minimum_low	2.2	3.5	3.9	6.2							1.76@0.1@0.2 1@2.48@4.96 0.1@6.2@6.2
+shell/bullet50.fg.ammo	shell	0.166	1.71	fg_minimum_low	2.5	3.7	4.1	6.5	0.2	5.0	F	54	68	102	2@0.1@0.2 1@2.6@5.2 0.1@6.5@6.5
+shell/bullet50.ger.fg.ammo	shell	0.166	1.71	fg_minimum_low	2.5	3.7	4.1	6.5	0.2	5.0	F	54	68	102	2@0.1@0.2 1@2.6@5.2 0.1@6.5@6.5
+shell/bullet50.gerl.fg.ammo	shell	0.166	1.71	fg_minimum_low	2.5	3.7	4.1	6.5	0.2	5.0	F	54	68	102	2@0.1@0.2 1@2.6@5.2 0.1@6.5@6.5
+shell/bullet57.fg.ammo	shell			fg_minimum_low	2.4	3.6	4.0	6.4							1.92@0.1@0.2 1@2.56@5.12 0.1@6.4@6.4
+shell/bullet57.jap.fg.ammo	shell	0.250	2.11	fg_minimum_low	2.4	3.6	4.0	6.4	0.2	5.5	F	43	54	81	1.92@0.1@0.2 1@2.56@5.12 0.1@6.4@6.4
+shell/bullet57.rus.fg.ammo	shell	0.200	3.55	fg_minimum_low	2.4	3.6	4.0	6.4	0.2	5.9	S	37	47	70	1.92@0.1@0.2 1@2.56@5.12 0.1@6.4@6.4
+shell/bullet57.us-eng.eng.apds.ammo	shell			us_apcr	0.5	1.0	1.0	1.4							1@0.65@1.4
+shell/bullet57.us-eng.eng.fg.ammo	shell	0.220	2.78	fg_minimum_low	2.4	3.6	4.0	6.4	0.2	5.7	F	40	50	75	1.92@0.1@0.2 1@2.56@5.12 0.1@6.4@6.4
+shell/bullet57.us-eng.us.fg.ammo	shell	0.170	2.82	fg_minimum_low	2.4	3.6	4.0	6.4	0.2	5.5	F	43	54	81	1.92@0.1@0.2 1@2.56@5.12 0.1@6.4@6.4
+shell/bullet600.60cm_heavy.ammo	shell	289.000	1881.00	inline		54.2	56.7	72.0	10.4	61.7	F	77	84	101	71.8@5.5@14.5 32.3@14.5@27 1.2@45@63 0.1@72@72
+shell/bullet600.60cm_light.ammo	shell	220.000	1480.00	pattern fg		49.4	51.7	65.5	9.3	56.5	F	76	84	101	65.5@5@13 29.5@13@24.5 1.2@41@57.5 0.1@65.5@65.5
+shell/bullet75.fg.ammo	shell	0.619	5.12	fg_minimum	3.5	6.0	6.5	9.4	0.3	7.5	F	63	73	100	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75.ger.fg.ammo	shell	0.619	5.12	fg_minimum	3.5	6.0	6.5	9.4	0.3	7.5	F	63	73	100	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75.gerl.fg.ammo	shell	0.546	5.19	fg_minimum	3.2	5.8	6.2	9.0	0.3	7.4	F	60	71	96	3.68@0.1@0.2 1.2@4.1@7.38 0.1@9.02@9.02 1.5@0@0
+shell/bullet75.gerlg.fg.ammo	shell	0.740	4.81	fg_minimum	3.5	6.0	6.5	9.4	0.3	7.6	F	61	71	97	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75.gerp.fg.ammo	shell	0.619	5.12	fg_minimum	3.5	6.0	6.5	9.4	0.3	7.5	F	63	73	100	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75.gers.fg.ammo	shell	0.773	4.97	fg_minimum	3.5	6.0	6.5	9.4	0.3	7.7	F	60	70	95	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75.jap.fg.ammo	shell	0.810	5.21	fg_minimum	3.5	6.0	6.5	9.4	0.3	7.9	F	58	67	91	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75.japl.fg.ammo	shell			fg_minimum	3.1	5.7	6.2	8.9							3.565@0.1@0.2 1.2@4.05@7.29 0.1@8.91@8.91
+shell/bullet75.japs.fg.ammo	shell	0.810	4.69	fg_minimum	3.5	6.0	6.5	9.4	0.4	7.7	F	60	70	95	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75.us.fg.art.ammo	shell	0.676	5.94	fg_minimum	3.5	6.0	6.5	9.4	0.3	8.7	S	47	55	75	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75.usm8.fg.art.ammo	shell	0.676	5.94	fg_minimum	3.5	6.0	6.5	9.4	0.3	8.7	S	47	55	75	4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75_hun.fg.ammo	shell			fg_minimum	3.5	6.0	6.5	9.4							4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet75_ita.fg.ammo	shell			fg_minimum	3.5	6.0	6.5	9.4							4.025@0.1@0.2 1.2@4.25@7.65 0.1@9.35@9.35
+shell/bullet76.eng.apds.ammo	shell			us_apcr	0.8	1.5	1.5	2.2							1@1.04@2.24
+shell/bullet76.eng.fg.ammo	shell	0.480	5.57	fg_minimum	3.0	5.6	6.1	8.8	0.3	7.4	F	58	68	92	3.45@0.1@0.2 1.2@4@7.2 0.1@8.8@8.8
+shell/bullet76.engs.fg.ammo	shell			fg_minimum	3.8	6.2	6.7	9.7							4.37@0.1@0.2 1.2@4.4@7.92 0.1@9.68@9.68
+shell/bullet76.rus.fg.art.ammo	shell	0.621	5.60	fg_minimum	3.4	5.9	6.4	9.2	0.3	7.7	F	59	69	94	3.91@0.1@0.2 1.2@4.2@7.56 0.1@9.24@9.24
+shell/bullet76.rusreg.fg.ammo	shell	0.621	5.60	fg_minimum	3.4	5.9	6.4	9.2	0.3	7.7	F	59	69	94	3.91@0.1@0.2 1.2@4.2@7.56 0.1@9.24@9.24
+shell/bullet76.us.fg.ammo	shell	0.390	5.28	fg_minimum	2.0	4.9	5.3	7.7	0.2	7.1	F	48	56	77	2.3@0.1@0.2 1.2@3.5@6.3 0.1@7.7@7.7
+shell/bullet76.us3inch.fg.ammo	shell	0.390	5.28	fg_minimum	2.0	4.9	5.3	7.7	0.2	7.1	F	48	56	77	2.3@0.1@0.2 1.2@3.5@6.3 0.1@7.7@7.7
+shell/bullet76_rus.fg.ammo	shell	0.621	5.60	fg_minimum	3.8	6.2	6.7	9.7	0.3	7.7	F	65	76	103	4.37@0.1@0.2 1.2@4.4@7.92 0.1@9.68@9.68
+shell/bullet77.eng.apds.ammo	shell			us_apcr	0.8	1.5	1.5	2.2							1@1.04@2.24
+shell/bullet77.eng.fg.ammo	shell	0.480	5.57	fg_minimum	3.0	5.6	6.1	8.8	0.3	7.4	F	58	68	92	3.45@0.1@0.2 1.2@4@7.2 0.1@8.8@8.8
+shell/bullet77.fg.ammo	shell	0.480	5.57	fg_minimum	3.8	6.2	6.7	9.7	0.3	7.4	F	70	82	112	4.37@0.1@0.2 1.2@4.4@7.92 0.1@9.68@9.68
+shell/bullet85.fg.ammo	shell	0.780	8.80	fg	4.5	6.7	7.2	11.4	0.3	8.7	F	59	69	102	5.175@0.4@0.5 3.6@1.5@2 1.2@4.75@8.55 0.1@11.4@11.4
+shell/bullet85.rus.fg.ammo	shell	0.780	8.80	fg	5.2	7.2	7.8	12.2	0.3	8.7	F	68	80	118	5.98@0.4@0.5 3.6@1.5@2 1.2@5.1@9.18 0.1@12.24@12.24
+shell/bullet88.eng.fg.ammo	shell	0.825	10.51	fg	5.3	7.2	7.8	12.4	0.3	9.1	F	64	74	110	6.095@0.4@0.5 3.6@1.5@2 1.2@5.15@9.27 0.1@12.36@12.36
+shell/bullet88.fg.ammo	shell			fg	5.5	7.4	8.0	12.6							6.325@0.4@0.5 3.6@1.5@2 1.2@5.25@9.45 0.1@12.6@12.6
+shell/bullet88.ger.fg.ammo	shell	0.825	8.40	fg	5.5	7.4	8.0	12.6	0.3	8.7	F	72	84	125	6.325@0.4@0.5 3.6@1.5@2 1.2@5.25@9.45 0.1@12.6@12.6
+shell/bullet88.gerl.fg.ammo	shell	0.928	8.59	fg	5.8	7.6	8.2	13.0	0.4	8.9	F	73	85	126	6.67@0.4@0.5 3.6@1.5@2 1.2@5.4@9.72 0.1@12.96@12.96
+shell/bullet88.jap.fg.ammo	shell	0.900	8.10	fg	5.5	7.4	8.0	12.6	0.4	8.7	F	71	83	123	6.325@0.4@0.5 3.6@1.5@2 1.2@5.25@9.45 0.1@12.6@12.6
+shell/bullet89.fg.ammo	shell			fg_medium	6.0	10.4	10.9	14.3							6.9@0.8@1 3.6@2.5@3 1.5@7.7@12.1 0.1@14.3@14.3 3@4@5
+shell/bullet90.fg.ammo	shell	0.975	9.59	fg	5.8	7.6	8.2	13.0	0.4	9.1	F	69	81	119	6.67@0.4@0.5 3.6@1.5@2 1.2@5.4@9.72 0.1@12.96@12.96
+shell/bullet90.us.fg.ammo	shell	0.975	9.59	fg	5.8	7.6	8.2	13.0	0.4	9.1	F	69	81	119	6.67@0.4@0.5 3.6@1.5@2 1.2@5.4@9.72 0.1@12.96@12.96
+shell/bullet90.usl.fg.ammo	shell	0.925	9.68	fg	5.8	7.6	8.2	13.0	0.3	9.1	F	70	82	121	6.67@0.4@0.5 3.6@1.5@2 1.2@5.4@9.72 0.1@12.96@12.96
+shell/bullet90_ita.fg.ammo	shell	0.896	9.10	fg	5.2	7.2	7.8	12.2	0.3	8.9	F	64	75	111	5.98@0.4@0.5 3.6@1.5@2 1.2@5.1@9.18 0.1@12.24@12.24
+shell/bullet93.fg.ammo	shell			fg	5.8	7.6	8.2	13.0							6.67@0.4@0.5 3.6@1.5@2 1.2@5.4@9.72 0.1@12.96@12.96
+shell/bullet94.eng.apds.ammo	shell			us_apcr	0.95	1.8	1.8	2.7							1@1.235@2.66
+shell/bullet94.eng.fg.ammo	shell	0.570	12.13	fg	5.8	7.6	8.2	13.0	0.3	8.8	F	74	86	127	6.67@0.4@0.5 3.6@1.5@2 1.2@5.4@9.72 0.1@12.96@12.96
+shell/bullet95.eng.fg.ammo	shell	1.700	9.63	fg_medium	6.0	10.4	10.9	14.3	0.5	9.9	F	109	119	148	6.9@0.8@1 3.6@2.5@3 1.5@7.7@12.1 0.1@14.3@14.3 3.2@4@5
+shell/bullet95.fg.ammo	shell	1.700	9.63	fg_medium	6.0	10.4	10.9	14.3	0.5	9.9	F	109	119	148	6.9@0.8@1 3.6@2.5@3 1.5@7.7@12.1 0.1@14.3@14.3 3.2@4@5

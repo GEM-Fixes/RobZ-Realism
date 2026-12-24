@@ -1,5 +1,7 @@
 # RobZ: HE blast against men, real figures against the game, and a curve proposal
 
+Later check of every explosive, rockets included, with one rule for all (2026-12-24): notes/robz-blast-realism-check.md.
+
 | field      | value                                                                                       |
 |------------|---------------------------------------------------------------------------------------------|
 | date       | 2026-11-29; section 7 (option E) and the modern-file cells 2026-11-30                       |

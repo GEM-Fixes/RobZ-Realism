@@ -14,8 +14,9 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
-0zzzzzzzzz1. Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24)
+0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
+0zzzzzzzzz1. Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24)
 0zzzzzzzzzX. Calliope: the rocket rack can break (2026-12-24)
 0zzzzzzzzzW. Who serves which gun (2026-12-24)
 0zzzzzzzzzV. M4A1 roof gun and M3 Grant crew (2026-12-23)
@@ -262,6 +263,33 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
+
+Owner 2026-12-24: "Increase the land mattress reload time". The real launcher took 10 to 15 minutes for its 32 rockets. At 330 s it
+had the best effect per MP of the launchers with more than 10 rockets. Reason and sources: notes/robz-rocket-launcher-strength.md.
+
+| value | before | now |
+|---|---|---|
+| reload (lm.weapon) | 330 s | 480 s |
+| loaded clock of the scripts (last shot + 5 s) | 335 s | 485 s |
+| sure kill area per minute and 100 MP, calculated | 119 m2 | 83 m2 (BM-8-48 80, BM-13 92) |
+
+One weapon file serves every Land Mattress: the single card, the towed one and the maps. Blast, spread, range, rockets and price are
+unchanged. No unit text names a reload time.
+
+## 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
+
+Owner 2026-12-24: "3 can be done too". sdkfz251_1_stuka (wurfrahmen40.weapon) is the same launcher with the same rockets as the
+Wehrmacht and SS one (nebel.weapon). Reason: notes/robz-rocket-launcher-strength.md.
+
+| value | before | now |
+|---|---|---|
+| range | 250 m | 230 m |
+| reload | 210 s | 250 s |
+
+Blast, spread, price and rockets are unchanged. The unit texts now say 230 m, also those of the Wehrmacht and SS one, which still said
+250 m since its change of 2026-12-13. The Schweres Wurfgeraet 41 (swg41.weapon) stays at 250 m.
+
 ## 0zzzzzzzzz1. Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24)
 
 Request 2026-12-24: "Also check that the accuracy macros are right for all of them so they don't grow exponentially before their max range".
@@ -307,19 +335,6 @@ Mounted machine guns of 150 m with the curve of a 130 m LMG: breda_38, breda_38_
 - Checked over 597 weapons and 1493 weapon and round pairs: only these 33 weapons changed, only in range and spread, and no gun passes its
   curve any more. Penetration tables, speeds, gravity, reload times and loads are unchanged. zb53_mount keeps its own values.
 - Card and weapon texts with the AP range are corrected (AS 42, Semovente 75/18, and the 47 and 75 mm Italian guns). Prices are unchanged.
-
-## 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
-
-Owner 2026-12-24: "3 can be done too". sdkfz251_1_stuka (wurfrahmen40.weapon) is the same launcher with the same rockets as the
-Wehrmacht and SS one (nebel.weapon). Reason: notes/robz-rocket-launcher-strength.md.
-
-| value | before | now |
-|---|---|---|
-| range | 250 m | 230 m |
-| reload | 210 s | 250 s |
-
-Blast, spread, price and rockets are unchanged. The unit texts now say 230 m, also those of the Wehrmacht and SS one, which still said
-250 m since its change of 2026-12-13. The Schweres Wurfgeraet 41 (swg41.weapon) stays at 250 m.
 
 ## 0zzzzzzzzzX. Calliope: the rocket rack can break (2026-12-24)
 

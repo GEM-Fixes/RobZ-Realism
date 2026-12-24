@@ -1,8 +1,15 @@
 # Rocket launchers: strength against each other, howitzers and the real weapons
 
 **State: PROPOSAL, not decided, except the Stuka zu Fuss of Kampfgruppe Ost (DONE 2026-12-24, on main with 725b7a375, pull request 8, not run
-in the game).** The other
-suggestions of section 5 wait for a study of all explosives.
+in the game).**
+**Corrected 2026-12-24 after the study of all explosives (notes/robz-blast-realism-check.md):** the BM-13 is not too strong against vehicles,
+and its suggestion is withdrawn. The first version took tracks as broken directly by the blast. Since 2026-12-22 the near miss rule
+(robz_nearmiss_cap.inc) mends such a break at once and rolls a chance instead.
+
+**Second correction 2026-12-24 (chance rings):** the kill figures in section 3 count only the sure kill line of one wave. The fragment rings
+(30 to 45 % wounds outside it), the sum of the waves and the higher loss of player-owned men are in robz-blast-realism-check.md, sections 2.1,
+4 and 8. They raise all launchers in much the same way (kill radius +0.5 to +1.4 m), the 15 cm Nebelwerfer 41 more: 14.2 to 14.9 m, not 12.0 m.
+Its row here is therefore too low. The Land Mattress reload of 480 s is in pull request 9, not merged.
 
 Date 2026-12-24. Every mod value was read at RobZ commit db37afce3, every engine rule at AS64 (as2) commit f3973046 (1.3.0). All results
 are calculated from these files. No mod file was changed and nothing here has run in the game. Mark [E] = estimate or judgement.
@@ -13,7 +20,7 @@ Launcher breaking and reload clocks: notes/robz-rocket-launchers.md.
 | Launcher | Judgement | Reason |
 |---|---|---|
 | **Land Mattress** | Too strong for its price, by its reload [E] | Reloads in 330 s. The real one took 10 to 15 minutes. Best effect per MP of the launchers with more than 10 rockets, both per salvo and per minute |
-| **BM-13** | Too strong against vehicles, normal against infantry | The strong centre of its blast reaches 6 m. The other medium rockets reach 3 m, 150 and 155 mm shells 2 m |
+| BM-13 | In line (corrected) | Against infantry normal. Against vehicles it gets the near miss chances of a 150 mm shell, to 5.5 m against 5.7 m |
 | **Stuka zu Fuss, Kampfgruppe Ost** | Slightly too strong | Same launcher and rockets as the Wehrmacht and SS one, but 250 m range against 230 m and 210 s reload against 250 s |
 | **8 cm Raketen-Vielfachwerfer** | Too weak for its price | Same effect as the BM-8-48, but 938 MP against 813 MP |
 | All others | In line | See section 3 |
@@ -68,22 +75,24 @@ Assumptions: flat ground, range 250 m or the launcher's own maximum if that is l
 - **Men in cover:** the game divides the kill radius by 1.25 lying down, by 1.5 behind cover and by 1.75 to 2 for a man who sees it coming. Land Mattress behind cover: 7.4 m. This is the same rule for all weapons. Trenches and houses also block the blast itself; that was not calculated.
 - **Reload:** it starts by itself when the last rocket is out. The crew does not change its length. Since 1.3.0 an empty launcher also reloads by itself after a resupply.
 
-### Vehicles
+### Vehicles (corrected)
 
-Radius from the burst at which one rocket passes the strength of the part.
+Chance in percent that one near burst breaks the near track of a medium tank, by the near miss rule of 2026-12-22.
 
-| Round | Halftrack or armoured car body | Track of a medium tank | Tracks broken by one salvo at a medium tank, 250 m |
-|---|---|---|---|
-| Land Mattress | 2.4 m | 2.0 m | 0.4 |
-| Calliope | 2.2 m | 1.6 m | 0.7 |
-| 15 cm Nebelwerfer 41 | 2.3 m | 1.7 m | 0.1 |
-| **BM-13** | **5.1 m** | **4.3 m** | **0.6** |
-| BM-13 with a centre of 1 to 3 m | 2.5 m | 2.2 m | 0.3 |
-| BM-31 | 11.4 m | 10.5 m | 0.9 |
-| 105 mm US shell | 4.3 m | 0.9 m | - |
-| 150 / 155 mm shell | 1.8 / 5.6 m | 1.1 / 1.3 m | - |
+| Round | 0.8 m | 2 m | 3 m | 5 m | 7.5 m | 10 m | 14 m |
+|---|---|---|---|---|---|---|---|
+| Land Mattress | 16 | 16 | 2 | 2 | 2 | 0 | 0 |
+| Calliope | 16 | 16 | 2 | 2 | 0 | 0 | 0 |
+| 15 cm Nebelwerfer 41 | 34 | 34 | 5 | 5 | 5 | 0 | 0 |
+| BM-13 | 34 | 34 | 34 | 34 | 5 | 5 | 0 |
+| BM-31 | 75 | 75 | 75 | 72 | 62 | 52 | 8 |
+| **28 cm** | 75 | 75 | 75 | 75 | **75** | 62 | 52 |
+| 105 mm US shell | 45 | 26 | 16 | 2 | 2 | 0 | 0 |
+| 150 / 152 mm shell | 50 | 34 | 34 | 34 | 5 | 5 | 5 |
+| 203 mm shell | 75 | 68 | 62 | 62 | 62 | 52 | 8 |
 
-RobZ's near miss scripts add further chances of damage, which are not in this table.
+The 28 cm rocket and the BM-31 keep the highest chance over a zone about twice as wide as a shell with the same explosive would. They, not
+the BM-13, are out of line.
 
 ### Direct fire rockets
 
@@ -119,15 +128,13 @@ The effect per supply point is highest for the 28 cm launchers (about 70 m2 a po
 | Change | File | From | To | Effect |
 |---|---|---|---|---|
 | Land Mattress reload | `set/stuff/reactive/lm.weapon` | 330 | **480** | Per minute and 100 MP 119 to 83, between the BM-8-48 (80) and the BM-13 (92). The single salvo stays as it is |
-| BM-13 blast centre | `fg_rocket_heavy` in `set/stuff/reactive/.presets` | 2 to 6 m | **1 to 3 m** | Tracks broken by one salvo about halved, 0.6 to 0.3. No change against infantry |
+| ~~BM-13 blast centre~~ | `fg_rocket_heavy` in `set/stuff/reactive/.presets` | 2 to 6 m | ~~1 to 3 m~~ | Withdrawn: 1 to 3 m would make it weaker than a 150 mm shell |
 | Stuka zu Fuss, Kampfgruppe Ost | `wurfrahmen40.weapon` | 250 m, 210 s | **230 m, 250 s** | Same as the Wehrmacht and SS one. **Done** 2026-12-24 (725b7a375), BALANCE.md 0zzzzzzzzzY |
 | 8 cm R-Vielfachwerfer price | card and score row | 938 MP | **813 MP** | Per 100 MP 62 to 71. Same price as the BM-8-48 |
 
 - **With the Land Mattress reload** the tag `robz_rlt_330` in `land_mattress.def` and its two rows in `robz_rocket_launchers.inc` have to change to 480, or the scripts count the launcher as loaded too early.
 - **Why not the full 10 minutes:** most launchers in the mod are not on a real reload time, and 600 s would leave it at 67, near the bottom of its class.
 - **Why not the price instead:** it went up by 25 % on 23 December, and a price does not touch the reload. A price change alone, 938 MP in all presets, gives 105.
-- **BM-13 against the rule for tracks:** the rule of 2026-12-10 lets only the 150 mm class and larger break a track from a near burst. The BM-13 rocket is counted in that class (4.9 kg of HE), but a 150 or 155 mm shell does it from 1.1 to 1.3 m and the rocket from 4.3 m.
-- **The BM-13 centre of 2 to 6 m** is in the original author's own table, so it was meant that way. It is out of line with the rest, not a typing fault.
 - **The 28 cm launchers' range of 250 m** (Kampfgruppe Ost's Stuka and the sWG 41 hero card) was already an open question in BALANCE.md section 0zg. The Wehrmacht's Stuka went to 230 m on 13 December.
 
 ## 6. Other findings
@@ -135,7 +142,6 @@ The effect per supply point is highest for the 28 cm launchers (about 70 m2 a po
 - **Root and as64 copies:** the weapon and rocket files exist only once. The as64 copies of the launcher units differ from the root files only in the driving values.
 - **Automatic barrage of AS64 1.3.0:** off by default, and RobZ main does not switch it on. The branch `barrage-weapon-list` lists the Land Mattress and all the other launchers. With the feature on, only a crew at fire at will uses it, and in multiplayer the launchers start on hold fire. If it is switched on, launchers fire more often.
 - **15 cm Nebelwerfer 41** has two extra blast rings that no other rocket has. They raise its kill radius from 9.8 to 12.0 m. By its 2.5 kg of HE about 10.8 m would fit. Small, and the launcher is cheap, so no change is suggested.
-- **Tracks and the smaller rockets:** Land Mattress, Calliope and 15 cm rockets break a medium tank's track from 1.6 to 2.0 m, a 105 mm shell from 0.9 m. By the same rule they should need a direct hit. In return they are weaker than a 105 mm shell against halftracks (2.4 m against 4.3 m). No change is suggested; it is a decision for the owner.
 - **Card text:** the Land Mattress is called "76mm RP-3 rockets". The real rocket is a 3 inch motor with a 5 inch naval warhead of 29 lb.
 
 ## 7. What a match has to show

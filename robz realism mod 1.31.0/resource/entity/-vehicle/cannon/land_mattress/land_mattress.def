@@ -5,7 +5,7 @@
 	{component "trail" {RepairTime 20}}
 	{props "vehicle" "cannon" "nebelwerfer" "round_sandbag2" "wheeled" "vision_cannon_maximum"}
 	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
-	{tag "robz_rl_on robz_rlt_330 robz_rln_24 robz_rl_nock"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 330 s (lm.weapon), 32 rockets (events capped at 24); no item blast row for lm_ammo, so it only breaks (robz_rl_nock). Was: none
+	{tag "robz_rl_on robz_rlt_480 robz_rln_24 robz_rl_nock"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 480 s (lm.weapon; 2026-12-24 owner: "Increase the land mattress reload time": was 330 s, robz_rlt_330), 32 rockets (events capped at 24); no item blast row for lm_ammo, so it only breaks (robz_rl_nock). Was: none
 	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): Land Mattress launcher, 1118 kg [H1r], rules in robz_crash.inc
 	{targetSelector "cannon_rocket"}
 
