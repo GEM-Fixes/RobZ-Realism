@@ -1,0 +1,176 @@
+;SDL
+; Conquest: the sections, the small third choice beside a formation and an attached company. Only AS64 with sections reads this
+; file; an older AS64 and the original game never open it. The format: AS64's MODDING.md, "Conquest".
+;   {section "id" "army" "title" {years ...} {sectors ...} {unique} {unit "text"} {table "text"} {units {role "card" units platoon men price} ...}}
+; A section has 1 to 6 units of at most 3 cards and costs at most 40 points (100 MP = 1 point). Its losses never come back.
+; {unique}: one for a whole side. Several blocks of one id are its lists for different years.
+; Made by tests/conquest/make_conquest_lists.py: change packs.json instead.
+{conquest
+	{section "sec_ss_beute_t34" "ger_ss" "mp/conquest/section/sec_ss_beute_t34"
+		{years 43} {sectors "kharkov"}
+		{unit "mp/conquest/unit/sec_ss_beute_t34"} {table "mp/conquest/table/sec_ss_beute_t34"}
+		{units
+			{medium_tank "t34_2_ger_cq(ger_ss)" 5 5 4 380}
+		}
+	}
+	{section "sec_usa_super_pershing" "usa" "mp/conquest/section/sec_usa_super_pershing"
+		{years 45} {sectors "rhine"} {unique}
+		{unit "mp/conquest/unit/sec_usa_super_pershing"} {table "mp/conquest/table/sec_usa_super_pershing"}
+		{units
+			{heavy_tank "m26e4" 1 1 5 2100}
+		}
+	}
+	{section "sec_ger_karl" "ger" "mp/conquest/section/sec_ger_karl"
+		{years 44 445} {sectors "vistula" "ardennes"} {unique}
+		{unit "mp/conquest/unit/sec_ger_karl"} {table "mp/conquest/table/sec_ger_karl"}
+		{units
+			{artillery "karlthor_cq(ger)" 1 1 5 1600}
+			{transport "blitz3_6art" 2 2 2 300}
+		}
+	}
+	{section "sec_ger_karl" "ger" "mp/conquest/section/sec_ger_karl"
+		{years 45} {sectors "rhine"} {unique}
+		{unit "mp/conquest/unit/sec_ger_karl"} {table "mp/conquest/table/sec_ger_karl"}
+		{units
+			{artillery "karlthor" 1 1 5 1600}
+			{transport "blitz3_6art" 2 2 2 300}
+		}
+	}
+	{section "sec_ger_flak_37" "ger" "mp/conquest/section/sec_ger_flak_37"
+		{years 44 445} {sectors "normandy" "seine" "vistula" "ardennes" "low_countries"}
+		{unit "mp/conquest/unit/sec_ger_flak_37"} {table "mp/conquest/table/sec_ger_flak_37"}
+		{units
+			{aa_gun "ostwind" 4 2 4 300}
+		}
+	}
+	{section "sec_ger_flak_37" "ger" "mp/conquest/section/sec_ger_flak_37"
+		{years 45} {sectors "oder" "rhine"}
+		{unit "mp/conquest/unit/sec_ger_flak_37"} {table "mp/conquest/table/sec_ger_flak_37"}
+		{units
+			{aa_gun "ostwind" 4 2 4 350}
+		}
+	}
+	{section "sec_ger_flak_20" "ger" "mp/conquest/section/sec_ger_flak_20"
+		{years 42} {sectors "volga"}
+		{unit "mp/conquest/unit/sec_ger_flak_20_42"} {table "mp/conquest/table/sec_ger_flak_20_42"}
+		{units
+			{aa_gun "2cm_flak38" 3 3 2 200}
+		}
+	}
+	{section "sec_ger_flak_20" "ger" "mp/conquest/section/sec_ger_flak_20"
+		{years 445} {sectors "ardennes" "low_countries"}
+		{unit "mp/conquest/unit/sec_ger_flak_20_445"} {table "mp/conquest/table/sec_ger_flak_20_445"}
+		{units
+			{aa_gun "welberwind" 3 3 4 250}
+		}
+	}
+	{section "sec_ger_flak_20" "ger" "mp/conquest/section/sec_ger_flak_20"
+		{years 45} {sectors "oder" "rhine"}
+		{unit "mp/conquest/unit/sec_ger_flak_20_45"} {table "mp/conquest/table/sec_ger_flak_20_45"}
+		{units
+			{aa_gun "welberwind" 3 3 4 300}
+		}
+	}
+	{section "sec_usa_aaa" "usa" "mp/conquest/section/sec_usa_aaa"
+		{years 44 445 45} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/sec_usa_aaa"} {table "mp/conquest/table/sec_usa_aaa"}
+		{units
+			{aa_gun "np_m15a1" 2 2 5 220}
+			{aa_gun "m16" 2 2 3 250}
+		}
+	}
+	{section "sec_eng_aa_troop" "eng" "mp/conquest/section/sec_eng_aa_troop"
+		{years 44} {sectors "normandy"}
+		{unit "mp/conquest/unit/sec_eng_aa_troop"} {table "mp/conquest/table/sec_eng_aa_troop"}
+		{units
+			{aa_gun "crusaderaa2" 6 3 3 250}
+		}
+	}
+	{section "sec_rus_aa" "rus" "mp/conquest/section/sec_rus_aa"
+		{years 43} {sectors "dnieper" "vistula"}
+		{unit "mp/conquest/unit/sec_rus_aa"} {table "mp/conquest/table/sec_rus_aa"}
+		{units
+			{aa_gun "dshk_zenit" 3 3 2 200}
+		}
+	}
+	{section "sec_rus_aa" "rus" "mp/conquest/section/sec_rus_aa"
+		{years 44} {sectors "dnieper" "vistula"}
+		{unit "mp/conquest/unit/sec_rus_aa"} {table "mp/conquest/table/sec_rus_aa"}
+		{units
+			{aa_gun "dshk_zenit" 3 3 2 190}
+		}
+	}
+	{section "sec_rus_aa" "rus" "mp/conquest/section/sec_rus_aa"
+		{years 45} {sectors "oder"}
+		{unit "mp/conquest/unit/sec_rus_aa"} {table "mp/conquest/table/sec_rus_aa"}
+		{units
+			{aa_gun "m16(rus)" 3 3 3 250}
+		}
+	}
+	{section "sec_ger_sniper" "ger" "mp/conquest/section/sec_ger_sniper"
+		{years 44 445 45} {sectors "normandy" "seine" "vistula" "ardennes" "low_countries" "oder" "rhine"}
+		{unit "mp/conquest/unit/sec_ger_sniper"} {table "mp/conquest/table/sec_ger_sniper"}
+		{units
+			{sniper "sniper3(ger)" 6 2 1 79}
+		}
+	}
+	{section "sec_rus_sniper" "rus" "mp/conquest/section/sec_rus_sniper"
+		{years 44 45} {sectors "vistula" "oder"}
+		{unit "mp/conquest/unit/sec_rus_sniper"} {table "mp/conquest/table/sec_rus_sniper"}
+		{units
+			{sniper "snipers(rus)" 3 1 2 100}
+		}
+	}
+	{section "sec_eng_sniper" "eng" "mp/conquest/section/sec_eng_sniper"
+		{years 44 445 45} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/sec_eng_sniper"} {table "mp/conquest/table/sec_eng_sniper"}
+		{units
+			{sniper "snipers(eng)" 4 2 1 79}
+		}
+	}
+	{section "sec_usa_sniper" "usa" "mp/conquest/section/sec_usa_sniper"
+		{years 44 445 45} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/sec_usa_sniper"} {table "mp/conquest/table/sec_usa_sniper"}
+		{units
+			{sniper "snipers(usa)" 3 1 1 68}
+		}
+	}
+	{section "sec_usa_bastogne" "usa" "mp/conquest/section/sec_usa_bastogne"
+		{years 445} {sectors "ardennes"}
+		{unit "mp/conquest/unit/sec_usa_bastogne"} {table "mp/conquest/table/sec_usa_bastogne"}
+		{units
+			{transport "ammo_box_us_art" 4 2 2 50}
+			{transport "ammo_box_us_special" 1 1 2 150}
+			{transport "ammo_box_us_inf" 1 1 2 30}
+		}
+	}
+	{section "sec_ger_stalingrad" "ger" "mp/conquest/section/sec_ger_stalingrad"
+		{years 42} {sectors "volga"}
+		{unit "mp/conquest/unit/sec_ger_stalingrad"} {table "mp/conquest/table/sec_ger_stalingrad"}
+		{units
+			{transport "ammo_box_ger_inf" 3 1 2 25}
+			{transport "ammo_box_ger_art" 3 1 2 75}
+		}
+	}
+	{section "sec_grd_captured_panthers" "rus_guard" "mp/conquest/section/sec_grd_captured_panthers"
+		{years 44} {sectors "vistula"} {unique}
+		{unit "mp/conquest/unit/sec_grd_captured_panthers"} {table "mp/conquest/table/sec_grd_captured_panthers"}
+		{units
+			{heavy_tank "pz5a_cq(rus_guard)" 3 3 5 1300}
+		}
+	}
+	{section "sec_eng_cuckoo" "eng" "mp/conquest/section/sec_eng_cuckoo"
+		{years 445} {sectors "low_countries"} {unique}
+		{unit "mp/conquest/unit/sec_eng_cuckoo"} {table "mp/conquest/table/sec_eng_cuckoo"}
+		{units
+			{heavy_tank "pz5g_cq(eng)" 1 1 5 1325}
+		}
+	}
+	{section "sec_eng_cuckoo" "eng" "mp/conquest/section/sec_eng_cuckoo"
+		{years 45} {sectors "rhine"} {unique}
+		{unit "mp/conquest/unit/sec_eng_cuckoo"} {table "mp/conquest/table/sec_eng_cuckoo"}
+		{units
+			{heavy_tank "pz5g_cq(eng)" 1 1 5 1500}
+		}
+	}
+}

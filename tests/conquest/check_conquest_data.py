@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Checks a mod's lists for the conquest mode (set/multiplayer/conquest/atlas.set and battalions.set; the format:
-public/MODDING.md "Conquest") against the mod's own cards, presets, maps and texts. Standard library only.
+"""Checks a mod's lists for the conquest mode (set/multiplayer/conquest/atlas.set, battalions.set and, where the mod has
+them, sections.set and the cards that only this mode sells, units_<list>.set; the format: public/MODDING.md "Conquest")
+against the mod's own cards, presets, maps and texts. Standard library only.
 
     python check_conquest_data.py "<mod folder>"                        the tables; exits 1 when something is wrong
     python check_conquest_data.py "<mod folder>" --maps "<mod folder>"  the maps are in another copy of the mod
     python check_conquest_data.py "<mod folder>" --lists "<folder>"     the lists and their texts are in a mod of their
                                                                         own
     python check_conquest_data.py "<mod folder>" --fix                  writes the men and prices of the cards into
-                                                                        battalions.set, then checks
+                                                                        battalions.set and sections.set, then checks
     python check_conquest_data.py "<mod folder>" --cards ger 43         the cards an army can buy in a year
     python check_conquest_data.py "<mod folder>" --server-atlas FILE    writes the atlas for tools/warserver
 
@@ -37,6 +38,9 @@ TANKS = ROLES[ROLES.index("light_tank"):]
 YEARS = (41, 42, 43, 44, 445, 45)
 MAX_LINES = 36          # Battalion.h, MAX_FORMATION_LINES
 MAX_ATTACHED_LINES = 6  # Battalion.h
+MAX_SECTION_LINES = 3   # Battalion.h, as the two below
+MAX_SECTION_UNITS = 6
+MAX_SECTION_POINTS = 40
 MAX_OFFERS = 64         # ForceBook.h: of one army in one year
 MAX_NAMES = {"roads": 8, "sectors": 8, "without": 24, "only": 24}   # ForceBook.h
 IDENT = re.compile(r"[A-Za-z0-9_-]{1,32}")
@@ -239,6 +243,7 @@ class Card:
     def __init__(self, name):
         self.name, self.tags, self.fields = name, [], {}
         self.place = 1      # in its button's queue
+        self.is_conquest = False    # of units_<list>.set: no other mode sells it
 
     def number(self, name, default=0.0):
         try:
@@ -282,8 +287,20 @@ class Shop:
         self.allowed = [t for t in allowed.lower().split("|") if t]
         self.refused = [t for t in refused.lower().split("|") if t]
         self.cards = {}
-        for block in read(resource, "/set/multiplayer/units/%s.set" % preset.get("apply").values[-1])[0].blocks:
+        units = preset.get("apply").values[-1]
+        blocks = [(block, False) for block in read(resource, "/set/multiplayer/units/%s.set" % units)[0].blocks]
+        own = "/set/multiplayer/conquest/%s.set" % units
+        if os.path.isfile(overlaid(resource + own)):
+            # mp_unit.cpp, loadConquestUnits: it only adds.
+            usual = {block.name.lower() for block, _ in blocks}
+            for block in read(resource, own)[0].blocks:
+                if block.name.lower() in usual:
+                    problem("%s: %s is in the year's list already" % (block.where, block.name))
+                else:
+                    blocks.append((block, True))
+        for block, is_conquest in blocks:
             card = self.cards.setdefault(block.name.lower(), Card(block.name.lower()))
+            card.is_conquest = is_conquest
             for field in block.blocks:
                 name = field.name.lower()
                 if name == "tags":
@@ -430,14 +447,15 @@ class Atlas:
         self.maps[folder] = entry
 
 
-def read_force(block, attached):
-    """A {battalion} or an {attached} block; None when its head is wrong."""
+def read_force(block, attached, section=False):
+    """A {battalion}, an {attached} or a {section} block (`attached` too); None when its head is wrong."""
     values = typed(block, ("str",) * (3 if attached else 2))
     if not values:
         return None
     one = {"id": values[0] if attached else "", "army": values[-2], "title": values[-1], "type": "", "unit": "",
            "table": "", "years": [],
-           "roads": [], "sectors": [], "without": [], "only": [], "lines": [], "where": block.where}
+           "roads": [], "sectors": [], "without": [], "only": [], "unique": False, "lines": [],
+           "where": block.where}
     companies = {"units": "attached"} if attached else {name: name for name in COMPANIES}
     for part in block.blocks:
         if part.name == "years":
@@ -453,11 +471,13 @@ def read_force(block, attached):
                 elif values:
                     one["lines"].append((companies[part.name], line.name, values[0]) +
                                         tuple(int(v) for v in values[1:]) + (line.where,))
-        elif part.name in ("roads", "sectors") or attached and part.name in ("without", "only"):
+        elif section and part.name == "unique":
+            one["unique"] = True
+        elif part.name in ("roads", "sectors") or attached and not section and part.name in ("without", "only"):
             one[part.name] = names(part)
             if len(one[part.name]) > MAX_NAMES[part.name]:
                 problem("%s: at most %d names in {%s}" % (part.where, MAX_NAMES[part.name], part.name))
-        elif part.name in ("type", "unit", "table") or part.name == "id" and not attached:
+        elif part.name in ("unit", "table") or part.name == "type" and not section or part.name == "id" and not attached:
             one[part.name] = (typed(part, ("str",)) or [""])[0]
         else:
             problem("%s: unknown key %s" % (part.where, part.name))
@@ -491,6 +511,20 @@ def read_battalions(resource, points=None):
     return battalions, attached
 
 
+def read_sections(resource):
+    """The sections, when the mod has the file."""
+    name = "/set/multiplayer/conquest/sections.set"
+    sections = []
+    for block in read(resource, name)[0].blocks if os.path.isfile(overlaid(resource + name)) else []:
+        if block.name != "section":
+            problem("%s: unknown key %s" % (block.where, block.name))
+            continue
+        one = read_force(block, True, True)
+        if one:
+            sections.append(one)
+    return sections
+
+
 def bot_cards(mod):
     """The cards that the mod's AI asks for by name (bot.data.lua), or None: this mod has no such file."""
     path = os.path.join(mod.resource, "script", "multiplayer", "bot.data.lua")
@@ -508,7 +542,8 @@ def check_line(where, role, card, units, platoon, men, price, limit):
             problem("%s: %s costs %d MP: that looks like its special points" % (where, card.name, price))
     elif card.price <= 1:
         problem("%s: %s has no price" % (where, card.name))
-    if card.is_airdrop() or (card.men and "off_map" in card.content.lower()):
+    # A squad or a gun that lands by parachute is wanted only from the mode's own cards.
+    if (card.is_airdrop() and not card.is_conquest) or (card.men and "off_map" in card.content.lower()):
         problem("%s: %s comes from the air or is off the map" % (where, card.name))
     if (men, price) != (max(card.men, 1), price if card.is_special() else card.price):
         problem("%s: %s has %d men and costs %d, the list says %d and %d (--fix)" %
@@ -658,6 +693,34 @@ def check_attached(mod, atlas, attached, battalions):
     for row in sorted(rows, key=lambda r: YEARS.index(r[0])):
         print("%-6d %-11s %-34s %5d %6d %7d %6d" % row)
     if attached:
+        print()
+
+
+def check_sections(mod, atlas, sections):
+    check_ids(sections, "sections")
+    if sections:
+        print("Sections\n\n%-6s %-11s %-34s %5s %6s %7s %6s" % ("year", "army", "id", "men", "units", "price", "points"))
+    rows = []
+    for one in sections:
+        where = "%s: %s" % (one["where"], one["id"])
+        units = sum(line[3] for line in one["lines"])
+        points = (sum(line[3] * line[6] for line in one["lines"]) + 50) // 100
+        if one["army"] not in atlas.sides:
+            problem("%s: the army has no side in atlas.set" % where)
+        if not 1 <= len(one["lines"]) <= MAX_SECTION_LINES or units > MAX_SECTION_UNITS:
+            problem("%s: %d units of %d cards, at most %d of %d" %
+                    (where, units, len(one["lines"]), MAX_SECTION_UNITS, MAX_SECTION_LINES))
+        if points > MAX_SECTION_POINTS:
+            problem("%s: %d points, at most %d" % (where, points, MAX_SECTION_POINTS))
+        check_names(atlas, one, where)
+        if one["sectors"] and not any(sector["id"] in one["sectors"] and sector["year"] in one["years"]
+                                      for road in atlas.roads if one["army"] in road["armies"] for sector in road["sectors"]):
+            problem("%s: none of its sectors is of its years and has its army: nobody can choose it" % where)
+        for year, (men, _, _, price, _, _) in check_force(mod, atlas, one, where, None).items():
+            rows.append((year, one["army"], one["id"], men, units, price, points))
+    for row in sorted(rows, key=lambda r: YEARS.index(r[0])):
+        print("%-6d %-11s %-34s %5d %6d %7d %6d" % row)
+    if sections:
         print()
 
 
@@ -966,13 +1029,15 @@ def check_texts(folder, name, atlas, battalions):
 LINE = re.compile(r'^(\s*\{\w+ ")([^"]+)(" \d+ \d+) \d+ (\d+)((?: attached)?\}.*)$')
 
 
-def fix(mod, atlas, lists):
-    """Writes the cards' men and prices into battalions.set."""
-    path = overlaid(os.path.join(lists, "set", "multiplayer", "conquest", "battalions.set"))
+def fix(mod, atlas, lists, name):
+    """Writes the cards' men and prices into battalions.set or sections.set."""
+    path = overlaid(os.path.join(lists, "set", "multiplayer", "conquest", name))
+    if not os.path.isfile(path):
+        return
     lines, changed = open(path, encoding="utf-8", newline="").read().split("\n"), 0
     army = shop = None
     for i, line in enumerate(lines):
-        head = re.match(r'\s*\{(?:battalion|attached "[^"]*") "([^"]+)"', line)
+        head = re.match(r'\s*\{(?:battalion|(?:attached|section) "[^"]*") "([^"]+)"', line)
         army = head.group(1) if head else army
         years = re.search(r"\{years (\d+)", line)
         if years:
@@ -988,7 +1053,7 @@ def fix(mod, atlas, lists):
     if changed:
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write("\n".join(lines))
-    print("%d lines changed\n" % changed)
+    print("%s: %d lines changed\n" % (name, changed))
 
 
 def list_cards(mod, atlas, army, year):
@@ -1041,16 +1106,19 @@ def main():
         list_cards(mod, atlas, args.cards[0], int(args.cards[1]))
         return 0
     if args.fix:
-        fix(mod, atlas, lists)
+        fix(mod, atlas, lists, "battalions.set")
+        fix(mod, atlas, lists, "sections.set")
     points = {}
     battalions, attached = read_battalions(lists, points)
+    sections = read_sections(lists)
     print_battalions(atlas, check_battalions(mod, atlas, battalions))
     check_attached(mod, atlas, attached, battalions)
+    check_sections(mod, atlas, sections)
     check_points(atlas, points, battalions, attached)
     check_choice(atlas, battalions, attached)
     check_atlas(mod, atlas)
     check_maps(mod, atlas)
-    keys = check_texts(args.lists or mod.folder, "#robz_conquest.lng", atlas, battalions + attached)
+    keys = check_texts(args.lists or mod.folder, "#robz_conquest.lng", atlas, battalions + attached + sections)
     check_languages(args.lists or mod.folder, "#robz_conquest", keys)
     if args.server_atlas:
         write_server_atlas(args.server_atlas, atlas, keys)

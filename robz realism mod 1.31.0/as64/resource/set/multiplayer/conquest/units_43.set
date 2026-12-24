@@ -1,0 +1,27 @@
+;SDL
+; Cards that only the mode Conquest of AS64 sells, beside the list units_43.set (1943). The format is that list's.
+; A normal match, the original game and AS64 1.2.31 do not read this file, so nothing here is in their menus or known to
+; their bots. AS64 reads it after the year's own list: a card may use every soldier and vehicle of that list. A name
+; that the list has already is passed over, so give a card a name of its own: the vehicle's, "_cq" and the army.
+; {info} names the card whose text and picture it takes. Prices are MP. Cards of the mode's lists: battalions.set.
+{units
+	(include "/set/multiplayer/units/_macros.inc")
+
+	; A vehicle and a gun that this year's list does not set up; the figures of their cards in other years
+	{"t34_2_ger" {score 380} {cw 0} {cp 15}}
+	{"qf6_43" {score 350} {cw 2} {cp 10}}
+
+	; British 6-pounder of 1943
+	("unit_vehicle_supporters_info_sided" side(eng) name(qf6_43_cq) vehicle1(qf6_43) crew(2) charge(20) tags(43) group(cq_c1) button(v2) level(1) cost(350) fore(-14.0))
+
+	; Captured T-34 of the SS Division Das Reich
+	("unit_tank_info_sided" side(ger_ss) name(t34_2_ger_cq) vehicle1(t34_2_ger) crew1(3) crew2(1) charge(10) tags(medium 43) group(cq_e1) button(v4) level(1) cost(380) fore(-74.0))
+
+	; Captured German tanks with Soviet crews
+	("unit_tank_info_sided" side(rus) name(pz3_l_cq) vehicle1(pz3_l) crew1(3) crew2(1) charge(10) tags(medium 43) group(cq_e1) button(v4) level(1) cost(370) fore(-49.0))
+	("unit_tank_info_sided" side(rus) name(pz4f_cq) vehicle1(pz4f) crew1(3) crew2(1) charge(10) tags(medium 43) group(cq_e2) button(v4) level(1) cost(480) fore(-65.0))
+
+	; Guards airborne squad of the Dnieper drop
+	("squad_6_vehicle" side(rus) name(paras_drop_cq) vehicle1(airborne_spawner) member1(rus_para_sl:1) member2(rus_para_smg3:2) member3(rus_para_sa:2) member4(rus_para_rifle:2) member5(rus_para_mg:2) member6(rus_para_mg_asst:2) charge(300) tags(43) group(cq_drop) button(squad1) level(1) cost(308) fore(1.0))
+	{"paras_drop_cq(rus)" {info "paras_drop(rus)"}}
+}
