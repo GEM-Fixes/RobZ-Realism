@@ -36,6 +36,7 @@ have not been tested in a match.
 - [Tanks against guns](#tanks-against-guns)
 - [Crushing objects and trees](#crushing-objects-and-trees)
 - [Bots](#bots)
+- [Conquest in AS64](#conquest-in-as64)
 - [Soldier animations: climbing, cover and leaning](#soldier-animations-climbing-cover-and-leaning)
 - [Paradrop sound](#paradrop-sound)
 - [Multiplayer set-up fixes](#multiplayer-set-up-fixes)
@@ -365,6 +366,11 @@ the flags next to the ones it already holds, and leans towards strong guns when 
 was removed to make room for it. It buys the new 1944 to 1945 tanks and tank destroyers too, but no towed guns and no special
 units. In 1941 to 1943 and 1945 games it now finds the cards of that year for most of its infantry and tanks; before, it
 kept asking for 1944 cards that were not on sale. It gets no extra income on hard.
+
+## Conquest in AS64
+
+Only for AS64 1.3.0 and later: the mod brings the lists of its Conquest mode. You lead a battalion of a real division through several battles:
+94 formations from the real tables of their armies and 77 companies that you can attach, with the cards you know. Normal matches do not change.
 
 ## Soldier animations: climbing, cover and leaning
 

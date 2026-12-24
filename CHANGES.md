@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Lists for AS64's Conquest mode (2026-12-24, not run in the game)
+
+Owner 2026-12-22: "Build the whole conquest thing but make it battalion in strength per player", RobZ first; 2026-12-24: "Use real toe
+based on ktsn and other sources", "Formations don't have to be balanced", "It can go into robz as64 as long as it won't crash it for 1.2.31
+users". Needs an AS64 with Conquest (its branch conquest-mode). Everything stands under as64/: the original game never opens that folder, and
+AS64 1.2.31 reads the names without using them and has no code for the lists (read in its sources, not run).
+- as64/resource/set/multiplayer/conquest/battalions.set: 94 formations and 77 attached companies from the real tables (KStN, T/O&E, WE, shtat), with
+  RobZ's purchase cards; the points of a seat for each year; and as before 31 battalions, one for each army in each of its years, for AI
+  players and operations that began without formations. Romanians in 1942 and Italians in 1942 and 1943 use cards of 1944, and the IS-2 of 1945 is
+  the card of 1944: only Conquest brings them, a normal match sells what it sold before. The cards that cost special
+  points in a normal match (Sturmtiger, Goliath, Wasp, penal platoon, Typhoon controller, Guards scouts) cost MP in Conquest only.
+- as64/resource/set/multiplayer/conquest/atlas.set: three roads with five sectors each, their year, and several sets of maps for each sector and
+  size of group. The minor Axis fights on the desert road too. Which real place a map stands for is a guess from its name and look.
+- as64/localization: the names in English and eight languages. No native speaker has read them. Roads, sectors and places are English only.
+- tests/conquest: plan.json (the formations with a source for each line), the program that writes the lists, the check, README.md.
+  After a change of a card's price or men run both programs again.
+
 ## Bots: guns no longer take the money of the tanks, one officer (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "Fix the bot scripts". Open item N-934.

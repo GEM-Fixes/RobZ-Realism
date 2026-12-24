@@ -1,0 +1,366 @@
+;SDL
+; Conquest: the roads of the world war, their sectors and the maps. The format: AS64's MODDING.md, "Conquest".
+; A road goes from the Allies' end to the Axis' end. The maps of a sector: the Axis' place, the middle, the Allies'
+; place. `places` are for 1 to 4 players a side, `large` for more, each `more` line is another choice for the operation: it
+; takes one line that has enough seats. Some maps show the real place of their name. The others only look like the region
+; and have their own name or a description, and can stand in several sectors.
+; Left out: maps with two flags of one name, where the AI goes for one of them only (3v3_vapi, 4v4_desert_hills, 4v4_desert_hills_remix, 4v4_kansas, 4v4_russia,
+; 4v4_shattered, 4v4_westland, 5v5_railway_town, 6v6_desert_plains), maps without start points in battle_zones.mi, and
+; Omaha and Utah, where team a, the Axis, would land from the sea.
+{conquest
+	{axis "ger" "ger2" "ger_ss" "axis_minor" "jap"}
+	{allies "usa" "eng" "rus" "rus_guard"}
+
+	; the preset of the game mode battle_zones for each year
+	{preset 41 "c:custom_120_41"}
+	{preset 42 "c:custom_120_42"}
+	{preset 43 "c:custom_120_43"}
+	{preset 44 "c:custom_120_44"}
+	{preset 445 "c:custom_120_44-45"}
+	{preset 45 "c:custom_120_45"}
+
+	{road "east" "mp/conquest/road/east"
+		{armies "rus" "rus_guard" "ger" "ger2" "ger_ss" "axis_minor"}
+		{sector "volga" "mp/conquest/sector/volga" 42
+			{at 0.6693 0.3068}
+			{places "4v4_gu_stalingrad" "4v4_stanlingrad_2" "4v4_manufactory"}
+			{large "5v5_astrakhan" "5v5_stalingrad_tractor_factory" "8v8_volga_river"}
+			{more "4v4_stanlingrad_2" "2v2_mamayev_kurgan" "4v4_gu_stalingrad"}
+			{more "4v4_satsinsgerad" "5v5_outskirts_moscow" "5v5_december_remix"}
+			{more "4v4_burnt" "4v4_hutor2" "5v5_astrakhan_remixed"}
+			{more "6v6_warfare_3" "6v6_dubovka" "8v8_volga_river"}
+			{more "8v8_river_valley" "8v8_volga_river" "8v8_winter_walk"}
+			{more "8v8_winter_walk" "8v8_river_valley_remix2" "8v8_volga_river"}
+		}
+		{sector "kharkov" "mp/conquest/sector/kharkov" 43
+			{at 0.5898 0.3164}
+			{places "3v3_medvedovka" "4v4_balakliia" "4v4_kurchatov"}
+			{large "6v6_russian_summer_3" "6v6_prokhorovka" "6v6_kalinina"}
+			{more "4v4_hutor2" "4v4_tarkov" "5v5_bakmut"}
+			{more "4v4_burnt" "4v4_creek" "4v4_roadway"}
+			{more "8v8_river_valley_remix2" "8v8_country_fields" "8v8_belarus"}
+			{more "8v8_forest2" "8v8_warfare_2" "8v8_river_valley"}
+		}
+		{sector "dnieper" "mp/conquest/sector/dnieper" 43
+			{at 0.5370 0.3597}
+			{places "4v4_hutor" "4v4_ukraine" "6v6_dubovka"}
+			{large "8v8_moldova" "8v8_river_valley" "8v8_mogilev"}
+			{more "3v3_ostfront" "3v3_river" "3v3_medvedovka"}
+			{more "4v4_tarkov" "4v4_creek" "4v4_hutor2"}
+			{more "6v6_russian_summer_3" "6v6_dubovka_remix" "6v6_kalinina"}
+			{more "8v8_belarus" "8v8_river_valley_remix2" "8v8_forest2"}
+		}
+		{sector "vistula" "mp/conquest/sector/vistula" 44
+			{at 0.4405 0.2962}
+			{places "4v4_poland" "5v5_bumpkin" "5v5_forest"}
+			{large "6v6_pomorze" "6v6_vistula_river" "6v6_lublin"}
+			{more "3v3_litynka" "3v3_station2" "3v3_summer_fields"}
+			{more "4v4_town" "4v4_village" "4v4_roadway"}
+			{more "8v8_forest2" "8v8_river_valley" "8v8_belarus"}
+			{more "8v8_country_fields" "8v8_warfare_2" "8v8_mogilev"}
+		}
+		{sector "oder" "mp/conquest/sector/oder" 45
+			{at 0.3998 0.2753}
+			{places "5v5_grand_suburb" "4v4_to_berlin" "4v4_ostwind2"}
+			{large "8v8_warfare_2" "8v8_country_fields" "8v8_sarbogard2"}
+			{more "4v4_village" "4v4_town" "4v4_creek"}
+			{more "5v5_outskirts_moscow" "5v5_shattered" "5v5_december_remix"}
+			{more "6v6_port" "6v6_hills" "6v6_warfare_3"}
+			{more "8v8_winter_walk" "8v8_forest2" "8v8_river_valley"}
+		}
+	}
+
+	{road "west" "mp/conquest/road/west"
+		{armies "usa" "eng" "ger" "ger2" "ger_ss"}
+		{sector "normandy" "mp/conquest/sector/normandy" 44
+			{at 0.2231 0.3176}
+			{places "4v4_falaise" "4v4_rauray" "4v4_merville"}
+			{large "6v6_hunting" "6v6_westland" "6v6_sainte_mere_eglise_2"}
+			{more "2v2_st._lo_remix" "2v2_bocage2" "3v3_russy_2"}
+			{more "3v3_french_community" "3v3_brettevillette" "3v3_summer_fields"}
+			{more "5v5_fields" "5v5_june" "5v5_castle"}
+			{more "8v8_lombardy2" "8v8_belarus" "6v6_sainte_mere_eglise_2"}
+			{more "8v8_country_fields" "6v6_sainte_mere_eglise_2" "8v8_warfare_2"}
+		}
+		{sector "seine" "mp/conquest/sector/seine" 44
+			{at 0.2491 0.3414}
+			{places "4v4_langres" "4v4_country_roads" "6v6_hunting"}
+			{large "8v8_belarus" "8v8_lombardy2" "5v5_castle"}
+			{more "3v3_french_community" "3v3_river" "3v3_summer_fields"}
+			{more "4v4_village" "4v4_town" "4v4_creek"}
+			{more "6v6_westland" "6v6_hills" "6v6_hunting"}
+			{more "8v8_country_fields" "8v8_warfare_2" "8v8_belarus"}
+			{more "8v8_forest2" "8v8_river_valley" "8v8_lombardy2"}
+		}
+		{sector "ardennes" "mp/conquest/sector/ardennes" 445
+			{at 0.2843 0.3201}
+			{places "4v4_bulge" "4v4_bastogne2" "4v4_rochefort"}
+			{large "6v6_bulge" "5v5_road_to_bagstogne_day" "8v8_winter_walk"}
+			{more "1v1_hemeroulle_1219" "1v1_bastogne_town" "2v2_bastogne"}
+			{more "3v3_malmedy" "5v5_december_remix" "3v3_general_winter"}
+			{more "5v5_frozenriver_winterwar" "5v5_warfare3_remix" "5v5_december_remix"}
+			{more "6v6_warfare_3" "6v6_bulge" "8v8_winter_walk"}
+			{more "8v8_forest2" "8v8_winter_walk" "8v8_sarbogard2"}
+			{more "8v8_winter_walk" "8v8_sarbogard2" "8v8_river_valley"}
+		}
+		{sector "low_countries" "mp/conquest/sector/low_countries" 445
+			{at 0.2949 0.2625}
+			{places "4v4_depot" "5v5_fields" "6v6_port"}
+			{large "8v8_forest2" "5v5_farmland" "6v6_port"}
+			{more "2v2_docklands" "2v2_heilshoop" "2v2_lakeland2"}
+			{more "3v3_wetland_remix" "3v3_tessel" "3v3_french_community"}
+			{more "4v4_creek" "4v4_town" "5v5_country_fields"}
+			{more "6v6_westland" "6v6_port" "6v6_hunting"}
+			{more "8v8_country_fields" "8v8_forest2" "8v8_lombardy2"}
+			{more "8v8_belarus" "8v8_warfare_2" "8v8_river_valley"}
+		}
+		{sector "rhine" "mp/conquest/sector/rhine" 45
+			{at 0.3201 0.3224}
+			{places "5v5_disaster" "5v5_country" "4v4_warfare11"}
+			{large "6v6_hills" "6v6_rhein" "8v8_river_valley_remix"}
+			{more "2v2_yard" "2v2_spaetburgunder" "2v2_river_bank"}
+			{more "3v3_station2" "3v3_river" "3v3_summer_fields"}
+			{more "5v5_forest" "5v5_suburb_remixed" "5v5_shattered"}
+			{more "8v8_country_fields" "8v8_river_valley_remix" "8v8_forest2"}
+			{more "8v8_warfare_2" "8v8_lombardy2" "8v8_belarus"}
+		}
+	}
+
+	{road "desert" "mp/conquest/road/desert"
+		{armies "eng" "usa" "ger" "axis_minor"}
+		{sector "el_alamein" "mp/conquest/sector/el_alamein" 42
+			{at 0.5471 0.8860}
+			{places "3v3_sidi_abdel_rahman" "4v4_gold_rush" "4v4_desert_airport"}
+			{large "5v5_rustle_of_sands" "8v8_sand_and_steel_v3" "8v8_desert_walk"}
+			{more "4v4_gold_rush" "3v3_big_desert_town" "5v5_rustle_of_sands"}
+			{more "4v4_melting_pot" "4v4_desert_airport" "4x4_gsm_bigdeserttown_remix"}
+			{more "8v8_desert_walk" "8v8_desert_walk_remix" "8v8_sand_and_steel_v3"}
+			{more "8v8_sand_and_steel_v3" "8v8_desert_walk" "8v8_desert_walk_remix"}
+		}
+		{sector "tobruk" "mp/conquest/sector/tobruk" 42
+			{at 0.4848 0.8644}
+			{places "3v3_bir_hacheim" "3v3_tobruk_outskirts" "5v5_rustle_of_sands"}
+			{more "1v1_gazala" "2v2_sidi_el-barrani" "3v3_bir_hacheim"}
+			{more "4v4_gold_rush" "4v4_melting_pot" "4v4_desert_airport"}
+			{more "4v4_melting_pot" "5v5_rustle_of_sands" "8v8_desert_walk"}
+			{more "8v8_desert_walk" "8v8_sand_and_steel_v3" "8v8_desert_walk_remix"}
+			{more "8v8_sand_and_steel_v3" "8v8_desert_walk_remix" "8v8_desert_walk"}
+		}
+		{sector "benghazi" "mp/conquest/sector/benghazi" 42
+			{at 0.4363 0.8731}
+			{places "3v3_big_desert_town" "3v3_cirenaica" "4v4_ga'an"}
+			{more "4x4_gsm_bigdeserttown_remix" "4v4_gold_rush" "4v4_ga'an"}
+			{more "5x5_greece" "4v4_melting_pot" "6v6_hills"}
+			{more "8v8_desert_walk" "8v8_lombardy2" "8v8_sand_and_steel_v3"}
+			{more "8v8_sand_and_steel_v3" "8v8_desert_walk_remix" "8v8_lombardy2"}
+		}
+		{sector "tripoli" "mp/conquest/sector/tripoli" 43
+			{at 0.3557 0.8538}
+			{places "4v4_satsinsgerad" "8v8_desert_walk" "4x4_gsm_bigdeserttown_remix"}
+			{more "4v4_gold_rush" "4v4_desert_airport" "4v4_ga'an"}
+			{more "5v5_rustle_of_sands" "4v4_melting_pot" "5x5_greece"}
+			{more "8v8_sand_and_steel_v3" "8v8_desert_walk" "8v8_lombardy2"}
+			{more "8v8_lombardy2" "8v8_sand_and_steel_v3" "8v8_desert_walk_remix"}
+		}
+		{sector "tunisia" "mp/conquest/sector/tunisia" 43
+			{at 0.3027 0.7971}
+			{places "6v6_hills" "5x5_greece" "5v5_medenine"}
+			{more "4v4_ga'an" "4v4_gold_rush" "4v4_desert_airport"}
+			{more "4v4_satsinsgerad" "4v4_melting_pot" "4x4_gsm_bigdeserttown_remix"}
+			{more "8v8_lombardy2" "8v8_sand_and_steel_v3" "8v8_desert_walk"}
+			{more "8v8_desert_walk_remix" "8v8_lombardy2" "8v8_sand_and_steel_v3"}
+		}
+	}
+
+	; {map "folder in lower case" "text key" seats}: seats of one side. {centre ...}: the flags the holder has in a Relief, where the
+	; third nearest to the middle of the start points lies on one side, in deep water, or is a tie.
+	{map "4v4_gu_stalingrad" "mp/conquest/place/stalingrad_centre" 4}
+	{map "4v4_stanlingrad_2" "mp/conquest/place/stalingrad_rail_yards" 4}
+	{map "4v4_manufactory" "mp/conquest/place/stalingrad_factories" 4}
+	{map "3v3_medvedovka" "mp/conquest/place/medvedovka" 3}
+	{map "4v4_balakliia" "mp/conquest/place/balakliia" 4
+		{centre "f1" "f8" "f9"}
+	}
+	{map "4v4_kurchatov" "mp/conquest/place/kurchatov" 4}
+	{map "4v4_hutor" "mp/conquest/place/khutor" 4}
+	{map "4v4_ukraine" "mp/conquest/place/two_rivers" 4
+		{centre "f1" "f10" "f11"}
+	}
+	{map "6v6_dubovka" "mp/conquest/place/dubovka" 6}
+	{map "4v4_poland" "mp/conquest/place/polish_fields" 4
+		{centre "f1" "f2" "f3"}
+	}
+	{map "5v5_bumpkin" "mp/conquest/place/village_on_the_river" 5}
+	{map "5v5_forest" "mp/conquest/place/forest_road" 5
+		{centre "f1" "f10" "f11"}
+	}
+	{map "5v5_grand_suburb" "mp/conquest/place/berlin_suburb" 5}
+	{map "4v4_to_berlin" "mp/conquest/place/road_to_berlin" 4}
+	{map "4v4_ostwind2" "mp/conquest/place/oder_ponds" 4}
+	{map "4v4_falaise" "mp/conquest/place/falaise" 4}
+	{map "4v4_rauray" "mp/conquest/place/rauray" 4}
+	{map "4v4_merville" "mp/conquest/place/merville_battery" 4
+		{flag "f1" "mp/conquest/flag/battery"}
+	}
+	{map "4v4_langres" "mp/conquest/place/langres" 4}
+	{map "4v4_country_roads" "mp/conquest/place/country_roads" 4}
+	{map "6v6_hunting" "mp/conquest/place/hunting_grounds" 6}
+	{map "4v4_bulge" "mp/conquest/place/bulge_forest" 4}
+	{map "4v4_bastogne2" "mp/conquest/place/bastogne" 4
+		{flag "f1" "mp/conquest/flag/crossroads"}
+	}
+	{map "4v4_rochefort" "mp/conquest/place/rochefort" 4}
+	{map "4v4_depot" "mp/conquest/place/rail_depot" 4
+		{flag "f1" "mp/conquest/flag/rail_yard"}
+	}
+	{map "5v5_fields" "mp/conquest/place/hedged_fields" 5}
+	{map "6v6_port" "mp/conquest/place/the_port" 6}
+	{map "5v5_disaster" "mp/conquest/place/highway" 5}
+	{map "5v5_country" "mp/conquest/place/river_village" 5}
+	{map "4v4_warfare11" "mp/conquest/place/factory_village" 4}
+	{map "3v3_sidi_abdel_rahman" "mp/conquest/place/sidi_abd_el_rahman" 3}
+	{map "4v4_gold_rush" "mp/conquest/place/desert_ridges" 4}
+	{map "4v4_desert_airport" "mp/conquest/place/desert_airfield" 4
+		{centre "f1" "f8" "f9"}
+		{flag "f1" "mp/conquest/flag/airstrip"}
+	}
+	{map "3v3_bir_hacheim" "mp/conquest/place/bir_hakeim" 3
+		{centre "f1" "f6"}
+	}
+	{map "3v3_tobruk_outskirts" "mp/conquest/place/tobruk_outskirts" 3}
+	{map "5v5_rustle_of_sands" "mp/conquest/place/rustle_of_sands" 5}
+	{map "3v3_big_desert_town" "mp/conquest/place/desert_town" 3}
+	{map "3v3_cirenaica" "mp/conquest/place/cyrenaica" 3}
+	{map "4v4_ga'an" "mp/conquest/place/green_coast" 4
+		{centre "f2" "f4" "f8"}
+		{flag "f2" "mp/conquest/flag/island"}
+	}
+	{map "4v4_satsinsgerad" "mp/conquest/place/refinery_suburbs" 4}
+	{map "8v8_desert_walk" "mp/conquest/place/desert_camp" 8}
+	{map "4x4_gsm_bigdeserttown_remix" "mp/conquest/place/oasis_town" 4}
+	{map "6v6_hills" "mp/conquest/place/lake_hills" 6
+		{centre "f1" "f10" "f11"}
+	}
+	{map "5x5_greece" "mp/conquest/place/river_crossing" 5}
+	{map "5v5_medenine" "mp/conquest/place/medenine" 5}
+	{map "5v5_astrakhan" "mp/conquest/place/astrakhan" 5}
+	{map "5v5_stalingrad_tractor_factory" "mp/conquest/place/tractor_factory" 5
+		{centre "f2" "f3" "f6" "f7" "f8" "f11" "f12"}
+	}
+	{map "8v8_volga_river" "mp/conquest/place/town_on_the_volga" 8}
+	{map "6v6_russian_summer_3" "mp/conquest/place/russian_summer" 7}
+	{map "6v6_prokhorovka" "mp/conquest/place/prokhorovka" 6}
+	{map "6v6_kalinina" "mp/conquest/place/kalinina" 6}
+	{map "8v8_moldova" "mp/conquest/place/moldova" 8}
+	{map "8v8_river_valley" "mp/conquest/place/river_valley" 8}
+	{map "8v8_mogilev" "mp/conquest/place/mogilev" 8}
+	{map "6v6_pomorze" "mp/conquest/place/pomorze" 6}
+	{map "6v6_vistula_river" "mp/conquest/place/vistula_river" 6
+		{centre "f2" "f4" "f9" "f10"}
+	}
+	{map "6v6_lublin" "mp/conquest/place/lublin" 6}
+	{map "8v8_warfare_2" "mp/conquest/place/long_village" 8}
+	{map "8v8_country_fields" "mp/conquest/place/country_fields" 8}
+	{map "8v8_sarbogard2" "mp/conquest/place/rail_junction_town" 8}
+	{map "6v6_westland" "mp/conquest/place/westland" 6}
+	{map "6v6_sainte_mere_eglise_2" "mp/conquest/place/sainte_mere_eglise" 8}
+	{map "8v8_belarus" "mp/conquest/place/hedge_country" 8}
+	{map "8v8_lombardy2" "mp/conquest/place/river_bend" 8}
+	{map "5v5_castle" "mp/conquest/place/the_castle" 5}
+	{map "6v6_bulge" "mp/conquest/place/bulge" 6}
+	{map "5v5_road_to_bagstogne_day" "mp/conquest/place/road_to_bastogne" 5}
+	{map "8v8_winter_walk" "mp/conquest/place/winter_forest" 8}
+	{map "8v8_forest2" "mp/conquest/place/wide_forest" 8}
+	{map "5v5_farmland" "mp/conquest/place/farmland" 5}
+	{map "6v6_rhein" "mp/conquest/place/rhine_fields" 6}
+	{map "8v8_river_valley_remix" "mp/conquest/place/rhine_crossing" 8}
+	{map "8v8_sand_and_steel_v3" "mp/conquest/place/sand_and_steel" 8}
+	{map "1v1_bastogne_town" "mp/conquest/place/bastogne_town" 1}
+	{map "1v1_gazala" "mp/conquest/place/gazala" 1
+		{centre "f1" "f5"}
+	}
+	{map "1v1_hemeroulle_1219" "mp/conquest/place/hemroulle" 1
+		{centre "f1" "f7"}
+	}
+	{map "2v2_bastogne" "mp/conquest/place/bastogne_road" 2}
+	{map "2v2_bocage2" "mp/conquest/place/bocage" 2
+		{centre "f1" "f2" "f3"}
+	}
+	{map "2v2_docklands" "mp/conquest/place/docklands" 2}
+	{map "2v2_heilshoop" "mp/conquest/place/heilshoop" 2
+		{centre "f1" "f5" "f9"}
+	}
+	{map "2v2_lakeland2" "mp/conquest/place/lakeland" 2}
+	{map "2v2_mamayev_kurgan" "mp/conquest/place/mamayev_kurgan" 2}
+	{map "2v2_river_bank" "mp/conquest/place/river_bank" 2
+		{centre "f1" "f5"}
+	}
+	{map "2v2_sidi_el-barrani" "mp/conquest/place/sidi_barrani" 2}
+	{map "2v2_spaetburgunder" "mp/conquest/place/river_vineyards" 2
+		{centre "f5" "f2"}
+	}
+	{map "2v2_st._lo_remix" "mp/conquest/place/saint_lo" 2}
+	{map "2v2_yard" "mp/conquest/place/goods_yard" 2}
+	{map "3v3_brettevillette" "mp/conquest/place/brettevillette" 3
+		{centre "f6" "f5"}
+	}
+	{map "3v3_french_community" "mp/conquest/place/french_village" 3}
+	{map "3v3_general_winter" "mp/conquest/place/general_winter" 3
+		{centre "f5" "f7"}
+	}
+	{map "3v3_litynka" "mp/conquest/place/litynka" 3}
+	{map "3v3_malmedy" "mp/conquest/place/malmedy" 3}
+	{map "3v3_ostfront" "mp/conquest/place/village_at_the_bend" 3
+		{centre "f7" "f6"}
+	}
+	{map "3v3_river" "mp/conquest/place/the_river" 3
+		{centre "f1" "f9" "f8"}
+	}
+	{map "3v3_russy_2" "mp/conquest/place/russy" 2
+		{centre "f10" "f11"}
+	}
+	{map "3v3_station2" "mp/conquest/place/train_station" 3}
+	{map "3v3_summer_fields" "mp/conquest/place/summer_fields" 3
+		{centre "flag_6" "flag_9"}
+	}
+	{map "3v3_tessel" "mp/conquest/place/tessel" 3}
+	{map "3v3_wetland_remix" "mp/conquest/place/wetland" 3
+		{centre "f7" "f6"}
+	}
+	{map "4v4_burnt" "mp/conquest/place/burnt_steppe" 4}
+	{map "4v4_creek" "mp/conquest/place/the_creek" 4}
+	{map "4v4_hutor2" "mp/conquest/place/steppe_village" 4
+		{centre "f1" "f2" "f3"}
+	}
+	{map "4v4_melting_pot" "mp/conquest/place/desert_fort" 5}
+	{map "4v4_roadway" "mp/conquest/place/crossing_roads" 4
+		{centre "f1" "f7"}
+	}
+	{map "4v4_tarkov" "mp/conquest/place/river_loop" 4}
+	{map "4v4_town" "mp/conquest/place/small_town" 4}
+	{map "4v4_village" "mp/conquest/place/the_village" 4
+		{centre "f1" "f2" "f3"}
+	}
+	{map "5v5_astrakhan_remixed" "mp/conquest/place/astrakhan_steppe" 5}
+	{map "5v5_bakmut" "mp/conquest/place/bakhmut" 5}
+	{map "5v5_country_fields" "mp/conquest/place/country_fields" 5
+		{centre "f6" "f7" "f5" "f10"}
+	}
+	{map "5v5_december_remix" "mp/conquest/place/december_village" 5}
+	{map "5v5_frozenriver_winterwar" "mp/conquest/place/frozen_river" 5
+		{flag "f1" "mp/conquest/flag/island"}
+	}
+	{map "5v5_june" "mp/conquest/place/june_village" 5}
+	{map "5v5_outskirts_moscow" "mp/conquest/place/winter_suburbs" 5}
+	{map "5v5_shattered" "mp/conquest/place/shattered_town" 5
+		{centre "f9" "f12" "f10" "f11" "f6" "f8"}
+	}
+	{map "5v5_suburb_remixed" "mp/conquest/place/lakeside_suburb" 5}
+	{map "5v5_warfare3_remix" "mp/conquest/place/winter_hills" 5}
+	{map "6v6_dubovka_remix" "mp/conquest/place/dubovka_crossing" 6}
+	{map "6v6_warfare_3" "mp/conquest/place/winter_hills" 6}
+	{map "8v8_desert_walk_remix" "mp/conquest/place/desert_walk" 8}
+	{map "8v8_river_valley_remix2" "mp/conquest/place/river_islands" 8
+		{centre "f4" "f5"}
+	}
+}
