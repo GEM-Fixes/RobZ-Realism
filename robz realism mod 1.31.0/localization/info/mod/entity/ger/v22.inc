@@ -28,7 +28,7 @@
 ; -- group cc7 --
 ; [new] card "np_sdkfz251_1w" cost 1500 lvl 1 | soldiers vehicle_supporter x3 | tags artillery heavyart rocket 44 45 43 42 41 | units/ger/vehicles_44.set:86 | also under ger_ss/v22; cards np_sdkfz251_1w, np_sdkfz251_1w_ss(ger_ss)
 ; carddesc v1 1599524d 2026-12-10
-{"np_sdkfz251_1w" "Rocket artillery, light armour | Crew 3\n Gun: 280/320mm Wurfrahmen 40 | range 250 m\n Rounds: HE 12, Incendiary 12\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+{"np_sdkfz251_1w" "Rocket artillery, light armour | Crew 3\n Gun: 280/320mm Wurfrahmen 40 | range 230 m\n Rounds: HE 12, Incendiary 12\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; -- group cc1 --
 ; [new] card "flak18a" cost 600 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 45 43 42 41 | units/vehicles_x.set:200 | also under ger_ss/v22; cards flak18a, flak18a_ss(ger_ss)
 ; carddesc v1 a4eced77 2026-12-10

@@ -36,7 +36,7 @@
 ; -- button hero, group h8 --
 ; [new] card "sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_hero(ger_ss)" cost 16 lvl 1 | soldiers ss_support x3, tankman2 | vehicles np_sdkfz251_1w | tags all hero artillery rocket 41 42 43 44 45 | units/ger_ss/vehicles_44.set:180
 ; carddesc v1 38fa8113 2026-12-10
-{"sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_hero(ger_ss)" "Brings: SdKfz 251/1 Wurfrahmen 40 'Stuka Zu Fuss'\n Rocket artillery, light armour | Crew 3\n Gun: 280/320mm Wurfrahmen 40 | range 250 m\n Rounds: HE 12, Incendiary 12\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+{"sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_hero(ger_ss)" "Brings: SdKfz 251/1 Wurfrahmen 40 'Stuka Zu Fuss'\n Rocket artillery, light armour | Crew 3\n Gun: 280/320mm Wurfrahmen 40 | range 230 m\n Rounds: HE 12, Incendiary 12\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; -- button hero, group h14 --
 ; [new] card "tiger_ace_hero(ger_ss)" cost 16 lvl 1 | soldiers elite_tankman x4, elite_tankman2 | vehicles pz6e_ace | tags all hero 44 45 | units/ger_ss/vehicles_44.set:182 | copy of pz6e_ace (with crew)
 ; carddesc v1 273485fa 2026-12-10

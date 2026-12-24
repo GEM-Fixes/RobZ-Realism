@@ -23,6 +23,13 @@ Request 2026-12-24 after a player report on the AS 42. Every value: BALANCE.md 0
   instead of 6 m spread radius at 150 m.
 - The card texts of the AS 42 and the Semovente 75/18 show the new range.
 
+## Stuka zu Fuss of Kampfgruppe Ost: same values as the Wehrmacht one (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "3 can be done too", "Update the locals as well". Values: BALANCE.md 0zzzzzzzzzY.
+- Range 250 -> 230 m and reload 210 -> 250 s (wurfrahmen40.weapon), the values of nebel.weapon.
+- The reload clock tag of the vehicle follows, root file and as64 copy (robz_rlt_250).
+- Unit texts: 230 m for this one and for the Wehrmacht and SS one (three texts still said 250 m).
+
 ## Broken weapons stay broken after loading a saved game (2026-12-24, hidden game test: old files against new)
 
 Owner 2026-12-24: "Check and fix". Cause: a save keeps the broken part, but not that the script switched its weapon off. Open item N-925.

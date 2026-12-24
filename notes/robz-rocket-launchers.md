@@ -4,6 +4,7 @@ Written 2026-12-05. Loose tree `robz realism mod 1.31.0` only. Nothing here has 
 [T]. Tags: [G] Gates of Hell file, [M] mod or measured file, [H] historical source, [W] web reference,
 [E] estimate, [I] inferred, [V] read in a file or the engine source, [T] needs a game run.
 Open items N-241 (part 2) and N-242 (part 3); BALANCE.md 0zzzzzl and 0zzzzzm.
+Strength, reload and price of the launchers against each other: notes/robz-rocket-launcher-strength.md.
 
 Owner 2026-12-05, word for word:
 
