@@ -1,6 +1,7 @@
 # Rocket launchers: strength against each other, howitzers and the real weapons
 
-**State: PROPOSAL, not decided, except the Stuka zu Fuss of Kampfgruppe Ost (accepted 2026-12-24, built on its own branch).** The other
+**State: PROPOSAL, not decided, except the Stuka zu Fuss of Kampfgruppe Ost (DONE 2026-12-24, on main with 725b7a375, pull request 8, not run
+in the game).** The other
 suggestions of section 5 wait for a study of all explosives.
 
 Date 2026-12-24. Every mod value was read at RobZ commit db37afce3, every engine rule at AS64 (as2) commit f3973046 (1.3.0). All results
@@ -119,7 +120,7 @@ The effect per supply point is highest for the 28 cm launchers (about 70 m2 a po
 |---|---|---|---|---|
 | Land Mattress reload | `set/stuff/reactive/lm.weapon` | 330 | **480** | Per minute and 100 MP 119 to 83, between the BM-8-48 (80) and the BM-13 (92). The single salvo stays as it is |
 | BM-13 blast centre | `fg_rocket_heavy` in `set/stuff/reactive/.presets` | 2 to 6 m | **1 to 3 m** | Tracks broken by one salvo about halved, 0.6 to 0.3. No change against infantry |
-| Stuka zu Fuss, Kampfgruppe Ost | `wurfrahmen40.weapon` | 250 m, 210 s | **230 m, 250 s** | Same as the Wehrmacht and SS one. Accepted 2026-12-24 |
+| Stuka zu Fuss, Kampfgruppe Ost | `wurfrahmen40.weapon` | 250 m, 210 s | **230 m, 250 s** | Same as the Wehrmacht and SS one. **Done** 2026-12-24 (725b7a375), BALANCE.md 0zzzzzzzzzY |
 | 8 cm R-Vielfachwerfer price | card and score row | 938 MP | **813 MP** | Per 100 MP 62 to 71. Same price as the BM-8-48 |
 
 - **With the Land Mattress reload** the tag `robz_rlt_330` in `land_mattress.def` and its two rows in `robz_rocket_launchers.inc` have to change to 480, or the scripts count the launcher as loaded too early.
