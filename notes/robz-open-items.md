@@ -11262,6 +11262,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-928 TEST 2026-12-24 owner: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already".
+                  Smoke zones from the first moment: smoke_zone_start 2 m, smoke_zone_grow 4 m at 2 s, the full zone at 5 s as before.
+                  Check [T]: a smoke grenade between two squads 20 m apart, they lose sight within a second and do not get it back at 2 s or
+                  5 s; the same with a launcher grenade, a mortar round and a 105 mm shell; after 95 s sight is clear; a save made 1 s
+                  and 4 s after the smoke starts, loaded: the cloud goes on and ends at its time. Open [I]: the zones rest on the base
+                  game's /properties/piece.ext, which is not in this repository.
             N-927 OPEN 2026-12-24 tests of the packed 1.31.6. Owner: "Will 1.31.6 work with the vanilla 32bit game?", later the same day:
                   "Skip the tests for 1.3.0 and add to the todo".
                   NOT TESTED, to do: (1) the packed 1.31.6 on AS64 1.3.0, Enhanced and Classic: start, one short skirmish with the new

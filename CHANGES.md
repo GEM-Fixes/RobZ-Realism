@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Smoke blocks sight from the first moment (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Also make sure the new smoke blocks line of sight for spotting as well if it doesn't already". BALANCE.md 0zzzzzzzzzY,
+open item N-928.
+- Was: nothing solid for the first 5 s of a cloud. Grenades had a small ball that a soldier looks through from 70 m and an officer or a
+  sniper from 100 m; medium and big shells and the launcher grenade hid nothing.
+- Now the solid zone starts with the cloud and grows with it: 2 m, 4 m after 2 s, the full 6, 8 or 10 m after 5 s as before (grenade.inc,
+  dummy.inc, smoke_zone_start.def, smoke_zone_grow.def). Works in Classic, Enhanced and the game exe.
+- The new zones keep their time over a saved game like the others (robz_zone_life).
+- AS64 1.3.0 Enhanced goes further by itself: nobody looks through a cloud from close by, and an enemy behind smoke leaves the screen at
+  once and does not come back because he fires.
+
 ## Broken weapons stay broken after loading a saved game (2026-12-24, hidden game test: old files against new)
 
 Owner 2026-12-24: "Check and fix". Cause: a save keeps the broken part, but not that the script switched its weapon off. Open item N-925.
