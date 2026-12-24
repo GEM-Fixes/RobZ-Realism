@@ -44,6 +44,18 @@ Credits: credit.md sections 5 to 8. Open items N-938 to N-942.
 - Saves: script numbers move (generic.inc, vehicle.inc, tank.inc, tank/*.inc, new/tank_sounds*.inc). Running script timers of a save made before this version are lost
   once. tests/check_script_numbers.py reports it; the list is written again when the version is packed.
 
+## Conquest: sections, parachute companies, captured tanks, five formations (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Do all of them as the separate task and not hold up main", "They can drop wherever", "No they would be made into all mp for
+this mode". Needs the AS64 that has sections (its branch conquest-packs): an older one does not know the new cards. Everything stands under as64/.
+- as64/resource/set/multiplayer/conquest/units_42, _43, _44-45 and _45.set: 30 cards that only Conquest sells: parachute squads and guns, captured
+  tanks with crews of their new army. No other match and no bot of one reads them. The two parachute guns cost MP; their prices are by hand.
+- battalions.set: five formations (1st Free French Brigade 1942, 4th Indian Division 1942 and 1943, 761st Tank Battalion 1944-45 and 1945, 1st Polish
+  Infantry Division 1944 and 1945, 6th Parachute Regiment 1944 and 1944-45) and 11 companies (five parachute companies, two airborne gun units, four of captured vehicles).
+  The first company of the 82nd and 101st Airborne (1944, 1944-45) and of the 1st Parachute Brigade lands by parachute. The points of a seat do not change.
+- sections.set: 16 sections, the third choice beside a formation and its company, one to six units of at most 40 points.
+- tests/conquest: packs.json has them with their names and sources; the program and the check read it.
+
 ## Lists for AS64's Conquest mode (2026-12-24, not run in the game)
 
 Owner 2026-12-22: "Build the whole conquest thing but make it battalion in strength per player", RobZ first; 2026-12-24: "Use real toe

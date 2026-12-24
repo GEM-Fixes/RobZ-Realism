@@ -4,7 +4,9 @@
     python3 make_conquest_lists.py plan.json "<mod folder>" [--all-years] [--waiting]
 
 plan.json: the formations and attached companies from the real tables (KStN, T/O&E, WE, shtat), with a source for every line. The names are
-in conquest_names.py. Written, all under <mod folder>/as64, which AS64 alone reads:
+in conquest_names.py. packs.json beside it has more of them, ready as lists, with their names, and the sections. Written, all under
+<mod folder>/as64, which AS64 alone reads:
+  resource/set/multiplayer/conquest/sections.set        the sections; only an AS64 that has them opens the file
   resource/set/multiplayer/conquest/battalions.set      what stands before the line "; made by" stays: the battalions without an id
   localization/#robz_conquest.lng                       the names in English, and for a language without its own
   localization/as64/#robz_conquest_<language>.lng       the other eight: AS64 looks for as64/<language>/<key> first
@@ -32,6 +34,15 @@ WORTH = {"sturmtiger_hero(ger)": 1500, "goliath_hero(ger)": 100, "strafbataillon
          "universal_carrier_wasp_hero(eng)": 350, "guards_recon_squad_hero(rus_guard)": 71,
          "raf_hawker_typhoon_airstrike_forward_air_controller_hero(eng)": 900}
 MADE = "; made by tests/conquest/make_conquest_lists.py from here to the end: change plan.json or conquest_names.py instead"
+SECTIONS = """;SDL
+; Conquest: the sections, the small third choice beside a formation and an attached company. Only AS64 with sections reads this
+; file; an older AS64 and the original game never open it. The format: AS64's MODDING.md, "Conquest".
+;   {section "id" "army" "title" {years ...} {sectors ...} {unique} {unit "text"} {table "text"} {units {role "card" units platoon men price} ...}}
+; A section has 1 to 6 units of at most 3 cards and costs at most 40 points (100 MP = 1 point). Its losses never come back.
+; {unique}: one for a whole side. Several blocks of one id are its lists for different years.
+; Made by tests/conquest/make_conquest_lists.py: change packs.json instead.
+{conquest
+"""
 TYPES = (("volksgrenadier", "infantry"), ("light infantry", "light_infantry"), ("motorised infantry", "motorised"),
          ("(motorised) infantry", "motorised"), ("infantry (motorised)", "motorised"), ("panzer", None), ("motorised, later panzer", "panzer"),
          ("naval", "naval"), ("mechanised", "mechanised"), ("armoured", "armoured"), ("tank", "tank"), ("airborne", "airborne"),
@@ -201,6 +212,36 @@ class Writer:
         return out
 
 
+def pack_blocks(writer, packs):
+    """The lists of packs.json: the formations' lines, the companies' and the sections'."""
+    def text(key):
+        return writer.text(key, lambda lang: packs["texts"][key].get(lang) or packs["texts"][key]["english"])
+
+    def line(one, item):
+        return "\t\t\t" + writer.line(one["army"], one["years"][0], {"role": item[0], "card": item[1], "units": item[2], "platoon": item[3]},
+                                      item[4:] == ["attached"])
+
+    def head(one):
+        parts = ["{years %s}" % " ".join(map(str, one["years"]))]
+        parts += ["{%s %s}" % (name, " ".join('"%s"' % v for v in one[name])) for name in ("roads", "sectors") if one.get(name)]
+        parts += ["{unique}"] if one.get("unique") else []
+        return ["\t\t" + " ".join(parts), '\t\t{unit "%s"} {table "%s"}' % (text(one["unit"]), text(one["table"]))]
+
+    formations, companies, sections = [], [], []
+    for one in packs["formations"]:
+        formations += ['\t{battalion "%s" "%s"' % (one["army"], text("formation/" + one["id"])),
+                       '\t\t{id "%s"} {type "%s"}' % (one["id"], one["type"])] + head(one)
+        for company in COMPANIES:
+            if one["companies"].get(company):
+                formations += ["\t\t{%s" % company] + [line(one, item) for item in one["companies"][company]] + ["\t\t}"]
+        formations.append("\t}")
+    for kind, word, group, out in (("companies", "attached", "company", companies), ("sections", "section", "section", sections)):
+        for one in packs[kind]:
+            out += ['\t{%s "%s" "%s" "%s"' % (word, one["id"], one["army"], text(group + "/" + one["id"]))] + head(one)
+            out += ["\t\t{units"] + [line(one, item) for item in one["lines"]] + ["\t\t}", "\t}"]
+    return formations, companies, sections
+
+
 # --- The files -------------------------------------------------------------------------------------------------------
 def read_atlas(path):
     roads = []
@@ -319,10 +360,16 @@ def main():
     out = ["\t" + MADE, "\t{points %s}" % " ".join("{%d %d}" % p for p in points), ""]
     for one in taken:
         out += writer.formation(one)
+    # In the points of a seat they do not count: those are the plan's.
+    packs = json.load(open(os.path.join(os.path.dirname(os.path.abspath(args.plan)), "packs.json"), encoding="utf-8"))
+    formations, companies, sections = pack_blocks(writer, packs)
+    out += formations
     out.append("")
     for one in plan["companies"]:
         if one["army"] in armies:
             out += writer.company(one)
+    out += companies
+    write(os.path.join(lists, "sections.set"), SECTIONS + "\n".join(sections) + "\n}\n")
     write(path, own.rstrip("\n") + "\n\n" + "\n".join(out) + "\n}\n")
 
     english = os.path.join(as64, "localization", "#robz_conquest.lng")

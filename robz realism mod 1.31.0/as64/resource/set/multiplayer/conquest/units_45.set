@@ -1,0 +1,31 @@
+;SDL
+; Cards that only the mode Conquest of AS64 sells, beside the list units_45.set (1945). The format is that list's.
+; A normal match, the original game and AS64 1.2.31 do not read this file, so nothing here is in their menus or known to
+; their bots. AS64 reads it after the year's own list: a card may use every soldier and vehicle of that list. A name
+; that the list has already is passed over, so give a card a name of its own: the vehicle's, "_cq" and the army.
+; {info} names the card whose text and picture it takes. Prices are MP. Cards of the mode's lists: battalions.set.
+{units
+	(include "/set/multiplayer/units/_macros.inc")
+
+	; Parachute squads that every squad of a list may use: no "only-one", first drop as in the normal list, then 5 minutes
+	("squad_9_vehicle" side(usa) name(elites_drop_cq) vehicle1(airborne_spawner) member1(usa_elite_sgt:1) member2(usa_82ndairborne_carbine:2) member3(usa_82ndairborne_sniper:1) member4(usa_82ndairborne_rifle:3) member5(usa_elite_grenadier:1) member6(usa_82ndairborne_bar:1) member7(usa_82ndairborne_barassist:1) member8(usa_82ndairborne_mg:1) member9(usa_82ndairborne_mgassist:1) charge(300) tags(45) group(cq_drop) button(squad1) level(1) cost(340) fore(-2.0))
+	{"elites_drop_cq(usa)" {info "elites_drop(usa)"}}
+	("squad_9_vehicle" side(usa) name(elites_101st_drop_cq) vehicle1(airborne_spawner) member1(usa_elite_101st_para_sgt:1) member2(usa_elite_101st_para:1) member3(usa_elite_101st_parab:2) member4(usa_elite_101st_para_grenadier:1) member5(usa_elite_101st_para3:2) member6(usa_elite_101st_para3_asst:2) member7(usa_elite_101st_para3b:1) member8(usa_elite_101st_para3b_asst:1) member9(usa_elite_101st_para4:1) charge(300) tags(45) group(cq_drop) button(squad1) level(1) cost(408) fore(-2.0))
+	{"elites_101st_drop_cq(usa)" {info "elites_101st_drop(usa)"}}
+	("squad_6_vehicle" side(eng) name(paratroopers_drop_cq) vehicle1(airborne_spawner) member1(eng_paratrooper_cpl_smg:1) member2(eng_paratrooper_sic:1) member3(eng_paratrooper_bren:3) member4(eng_paratrooper_carbine:2) member5(eng_paratrooper_smg:2) member6(eng_paratrooper_lightmortar:1) charge(300) tags(45) group(cq_drop) button(squad1) level(1) cost(278) fore(-0.5))
+	{"paratroopers_drop_cq(eng)" {info "paratroopers_drop(eng)"}}
+	("squad_8_vehicle" side(eng) name(stormtroopers_drop_cq) vehicle1(airborne_spawner) member1(eng_sas_cpl:1) member2(eng_sas_2ic:1) member3(eng_sas_bran_assist:1) member4(eng_sas_at_rifle:1) member5(eng_sas_bren2:2) member6(eng_sas_bren2_assist:2) member7(eng_sas_rifle1:1) member8(eng_sas_at_rifle_assist:1) charge(300) tags(45) group(cq_drop) button(squad1) level(1) cost(313) fore(-0.5))
+	{"stormtroopers_drop_cq(eng)" {info "stormtroopers_drop(eng)"}}
+
+	; Guns that land by parachute. Price: the gun's own card and two paratroopers, by hand
+	{"m8_howitzer_drop_cq(usa)" {charge 120} {tags "artillery 45 usa"} {group "cq_howitzer_drop"} {button "v2"} {content "airborne_spawner_m8_howitzer ( mp/usa/usa_82ndairborne_carbine:2 )"} {info "paradropped_m8_howitzer_hero(usa)"} {level 1} {cost 384} {fore -0.5}}
+	{"m1_57mm_drop_cq(usa)" {charge 300} {tags "45 usa"} {group "cq_at_gun_drop"} {button "v2"} {content "airborne_spawner_m1_57mm ( mp/usa/usa_82ndairborne_carbine:2 )"} {info "paradropped_m1_57mm_at_gun_hero(usa)"} {level 1} {cost 360} {fore -0.8}}
+	{"m8_howitzer_drop_cq(eng)" {charge 120} {tags "artillery 45 eng"} {group "cq_howitzer_drop"} {button "v2"} {content "airborne_spawner_m8_howitzer ( mp/eng/eng_paratrooper_carbine:2 )"} {info "paradropped_m8_howitzer_hero(usa)"} {level 1} {cost 384} {fore -0.5}}
+	{"m1_57mm_drop_cq(eng)" {charge 300} {tags "45 eng"} {group "cq_at_gun_drop"} {button "v2"} {content "airborne_spawner_m1_57mm ( mp/eng/eng_paratrooper_carbine:2 )"} {info "paradropped_m1_57mm_at_gun_hero(usa)"} {level 1} {cost 360} {fore -0.8}}
+
+	; Captured Panther with a British crew
+	("unit_tank_info_sided" side(eng) name(pz5g_cq) vehicle1(pz5g) crew1(4) crew2(1) charge(60) tags(45 heavy) group(cq_e1) button(v4) level(1) cost(1500) fore(-14.0))
+
+	; Pack howitzer of the airborne divisions: the normal list sells it in 1944
+	("unit_vehicle_supporters_info_sided" side(eng) name(m8_howitzer_cq) vehicle1(m8_howitzer) crew(2) charge(60) tags(artillery 45) group(cq_c5) button(v2) level(1) cost(320) fore(-1.0))
+}

@@ -1,0 +1,23 @@
+;SDL
+; Cards that only the mode Conquest of AS64 sells, beside the list units_42.set (1942). The format is that list's.
+; A normal match, the original game and AS64 1.2.31 do not read this file, so nothing here is in their menus or known to
+; their bots. AS64 reads it after the year's own list: a card may use every soldier and vehicle of that list. A name
+; that the list has already is passed over, so give a card a name of its own: the vehicle's, "_cq" and the army.
+; {info} names the card whose text and picture it takes. Prices are MP. Cards of the mode's lists: battalions.set.
+{units
+	(include "/set/multiplayer/units/_macros.inc")
+
+	; 1st Free French Brigade at Bir Hakeim: French, German and US guns with Commonwealth crews
+	("unit_vehicle_supporters_info_sided" side(eng) name(t90_75m_cq) vehicle1(t90_75m) crew(2) charge(20) tags(42) group(cq_c1) button(v2) level(1) cost(270) fore(-19.0))	; for the 75 mm Mle 1897: the Japanese Type 90 is the nearest gun
+	("unit_vehicle_supporters_info_sided" side(eng) name(pak47_cq) vehicle1(pak47) crew(2) charge(10) tags(42) group(cq_c2) button(v2) level(1) cost(150) fore(-2.0))	; for the 47 mm Mle 1937
+	("unit_vehicle_supporters_info_sided" side(eng) name(pak36_cq) vehicle1(pak36) crew(2) charge(10) tags(42) group(cq_c3) button(v2) level(1) cost(125) fore(-2.0))	; for the 25 mm Hotchkiss
+	("unit_vehicle_supporters_info_sided" side(eng) name(bofors_cq) vehicle1(bofors) crew(2) charge(10) tags(42) group(cq_c4) button(v2) level(1) cost(250) fore(-6.0))
+	("unit_vehicle_supporters_info_sided" side(eng) name(m8_howitzer_cq) vehicle1(m8_howitzer) crew(2) charge(60) tags(artillery 42) group(cq_c5) button(v2) level(1) cost(320) fore(-1.0))	; for the 75 mm field guns that fired indirectly
+	{"81mm_brandt_usa_cq(eng)" {charge 10} {tags "mortar 42 eng"} {group "cq_c6"} {button "v2"} {content "81mm_brandt_usa ( mp/eng/vehicle_supporter:2 )"} {info "81mm_brandt_usa"} {level 1} {cost 385} {fore -2.0}}
+	{"60mm_brandt_usa_cq(eng)" {charge 10} {tags "mortar 42 eng"} {group "cq_c7"} {button "v2"} {content "60mm_brandt_usa ( mp/eng/vehicle_supporter:1 )"} {info "60mm_brandt_usa"} {level 1} {cost 220} {fore -2.0}}
+
+	; Captured British tanks with German crews
+	("unit_tank_info_sided" side(ger) name(mk3_cq) vehicle1(mk3) crew1(3) crew2(1) charge(10) tags(medium 42) group(cq_e1) button(v4) level(1) cost(370) fore(-53.0))
+	("unit_tank_info_sided" side(ger) name(crusaderii_cq) vehicle1(crusaderii) crew1(3) crew2(1) charge(10) tags(medium 42) group(cq_e2) button(v4) level(1) cost(325) fore(-49.0))
+	("unit_tank_info_sided" side(ger) name(m3stuart_eng_cq) vehicle1(m3stuart_eng) crew1(3) crew2(1) charge(10) tags(42) group(cq_e3) button(v3) level(1) cost(280) fore(-45.0))
+}

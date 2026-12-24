@@ -4782,7 +4782,7 @@
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/usa_82_airborne"} {table "T/O 7-36, 7-37 (1944)"}
 		{first
-			{assault "elites(usa)" 6 2 12 283}
+			{assault "elites_drop_cq(usa)" 6 2 12 340}
 			{mortar "60mm_brandt_usa" 3 1 1 220}
 			{at_infantry "bazookers(usa)" 3 1 2 48}
 		}
@@ -4812,7 +4812,7 @@
 		{years 445} {roads "west"} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/usa_82_airborne"} {table "T/O&E 7-36, 7-37 (1944)"}
 		{first
-			{assault "elites(usa)" 6 2 12 283}
+			{assault "elites_drop_cq(usa)" 6 2 12 340}
 			{mortar "60mm_brandt_usa" 3 1 1 220}
 			{at_infantry "bazookers(usa)" 3 1 2 48}
 			{sniper "snipers(usa)" 3 1 1 68}
@@ -4880,7 +4880,7 @@
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/usa_101_airborne"} {table "T/O 7-36, 7-37 (1944)"}
 		{first
-			{assault "elites_101st(usa)" 6 2 12 340}
+			{assault "elites_101st_drop_cq(usa)" 6 2 12 408}
 			{mortar "60mm_brandt_usa" 3 1 1 220}
 			{at_infantry "bazookers(usa)" 3 1 2 48}
 		}
@@ -4910,7 +4910,7 @@
 		{years 445} {roads "west"} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/usa_101_airborne"} {table "T/O&E 7-36, 7-37 (1944)"}
 		{first
-			{assault "elites_101st(usa)" 6 2 12 340}
+			{assault "elites_101st_drop_cq(usa)" 6 2 12 408}
 			{mortar "60mm_brandt_usa" 3 1 1 220}
 			{at_infantry "bazookers(usa)" 3 1 2 48}
 			{sniper "snipers(usa)" 3 1 1 68}
@@ -5879,7 +5879,7 @@
 		{years 44 445} {roads "desert" "west"} {sectors "low_countries"}
 		{unit "mp/conquest/unit/eng_1_parachute"} {table "WE I/241/1 (1944)"}
 		{first
-			{assault "paratroopers(eng)" 9 3 10 232}
+			{assault "paratroopers_drop_cq(eng)" 9 3 10 278}
 			{at_infantry "bazookers(eng)" 3 1 2 89}
 		}
 		{second
@@ -7159,6 +7159,318 @@
 			{assault_gun "su122" 2 2 4 600 attached}
 		}
 	}
+	{battalion "eng" "mp/conquest/formation/eng_1_free_french"
+		{id "eng_1_free_french"} {type "rifle"}
+		{years 42} {roads "desert"} {sectors "tobruk" "el_alamein"}
+		{unit "mp/conquest/unit/eng_1_free_french"} {table "mp/conquest/table/eng_1_free_french"}
+		{first
+			{rifle "riflemans_can(eng)" 9 3 10 130}
+			{machine_gun "mgs2(eng)" 5 1 2 46}
+			{at_infantry "at_rifles(eng)" 5 1 2 60}
+		}
+		{second
+			{rifle "riflemans_can(eng)" 9 3 10 130}
+			{machine_gun "mgs2(eng)" 5 1 2 46}
+			{at_infantry "at_rifles(eng)" 5 1 2 60}
+		}
+		{third
+			{rifle "riflemans_can(eng)" 9 3 10 130}
+			{machine_gun "mgs2(eng)" 5 1 2 46}
+			{at_infantry "at_rifles(eng)" 5 1 2 60}
+		}
+		{support
+			{at_infantry "at_rifles(eng)" 2 2 2 60}
+			{machine_gun "303_vickers_mkiv" 15 3 2 125}
+			{mortar "81mm_brandt_usa_cq(eng)" 4 2 2 385}
+			{mortar "60mm_brandt_usa_cq(eng)" 5 1 1 220}
+			{at_gun "t90_75m_cq(eng)" 8 2 2 270 attached}
+			{at_gun "pak47_cq(eng)" 4 2 2 150 attached}
+			{at_gun "pak36_cq(eng)" 4 2 2 125 attached}
+			{infantry_gun "m8_howitzer_cq(eng)" 6 2 2 320 attached}
+			{aa_gun "bofors_cq(eng)" 4 2 2 250 attached}
+			{engineer "ap_miners(eng)" 4 2 4 100 attached}
+			{engineer "at_miners(eng)" 4 2 4 150 attached}
+		}
+		{armour
+			{transport "universal_carrier" 12 3 2 125}
+			{transport "bedford" 6 2 2 100}
+		}
+	}
+	{battalion "eng" "mp/conquest/formation/eng_4_indian"
+		{id "eng_4_indian"} {type "rifle"}
+		{years 42} {roads "desert"} {sectors "el_alamein"}
+		{unit "mp/conquest/unit/eng_4_indian"} {table "mp/conquest/table/eng_4_indian_42"}
+		{first
+			{rifle "riflemans(eng)" 9 3 10 191}
+			{mortar "light_mortar_eng" 2 1 2 47}
+		}
+		{second
+			{rifle "riflemans(eng)" 9 3 10 191}
+			{mortar "light_mortar_eng" 2 1 2 47}
+		}
+		{third
+			{rifle "riflemans(eng)" 9 3 10 191}
+			{mortar "light_mortar_eng" 2 1 2 47}
+		}
+		{support
+			{rifle "riflemans(eng)" 9 3 10 191}
+			{mortar "light_mortar_eng" 2 1 2 47}
+			{at_infantry "at_rifles(eng)" 12 2 2 60}
+			{machine_gun "303_bren_tripod" 4 2 2 100}
+			{at_gun "qf2_40" 8 2 2 225}
+			{machine_gun "303_vickers_mkiv" 4 2 2 125 attached}
+			{at_gun "qf6_42" 4 2 2 350 attached}
+			{infantry_gun "how_b(eng)" 8 4 2 400 attached}
+			{engineer "ap_miners(eng)" 8 4 4 100 attached}
+			{engineer "at_miners(eng)" 4 2 4 150 attached}
+		}
+		{armour
+			{mortar "gun_carrier_3_inch" 6 2 4 390}
+			{transport "universal_carrier" 10 3 2 125}
+		}
+	}
+	{battalion "eng" "mp/conquest/formation/eng_4_indian"
+		{id "eng_4_indian"} {type "rifle"}
+		{years 43} {roads "desert"} {sectors "tunisia"}
+		{unit "mp/conquest/unit/eng_4_indian"} {table "mp/conquest/table/eng_4_indian_43"}
+		{first
+			{rifle "riflemans(eng)" 9 3 10 191}
+			{mortar "light_mortar_eng" 2 1 2 47}
+		}
+		{second
+			{rifle "riflemans(eng)" 9 3 10 191}
+			{mortar "light_mortar_eng" 2 1 2 47}
+		}
+		{third
+			{rifle "riflemans(eng)" 9 3 10 191}
+			{mortar "light_mortar_eng" 2 1 2 47}
+		}
+		{support
+			{rifle "riflemans(eng)" 9 3 10 191}
+			{mortar "light_mortar_eng" 2 1 2 47}
+			{at_infantry "at_rifles(eng)" 12 2 2 60}
+			{machine_gun "303_bren_tripod" 4 2 2 100}
+			{at_gun "qf2" 8 2 2 150}
+			{machine_gun "303_vickers_mkiv" 4 2 2 100 attached}
+			{at_gun "qf6_43_cq(eng)" 6 2 2 350 attached}
+			{infantry_gun "pdr25" 12 4 2 400 attached}
+			{mortar "4_2_inch_mk_ii" 2 2 2 775 attached}
+			{engineer "pioneers(eng)" 4 4 12 251 attached}
+		}
+		{armour
+			{mortar "gun_carrier_3_inch" 6 2 4 490}
+			{transport "universal_carrier_seq(eng)" 10 3 2 125}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_761_tank"
+		{id "usa_761_tank"} {type "tank"}
+		{years 445} {roads "west"} {sectors "ardennes"}
+		{unit "mp/conquest/unit/usa_761_tank_445"} {table "mp/conquest/table/usa_761_tank"}
+		{first
+			{rifle "riflemans_bar(usa)" 6 3 12 191}
+			{rifle "riflemans(usa)" 3 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{sniper "snipers(usa)" 3 1 1 68}
+		}
+		{second
+			{rifle "riflemans_bar(usa)" 6 3 12 191}
+			{rifle "riflemans(usa)" 3 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{sniper "snipers(usa)" 3 1 1 68}
+		}
+		{third
+			{rifle "riflemans_bar(usa)" 6 3 12 191}
+			{rifle "riflemans(usa)" 3 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{sniper "snipers(usa)" 3 1 1 68}
+		}
+		{support
+			{machine_gun "browning_30cal" 8 2 2 110}
+			{mortar "81mm_brandt_usa" 6 2 2 385}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{infantry_gun "m2a1l" 2 2 2 495 attached}
+			{engineer "at_miners(usa)" 1 1 4 150 attached}
+		}
+		{armour
+			{medium_tank "m4a3_75_seq(usa)" 12 4 5 350}
+			{medium_tank "m4a1_76w" 5 5 5 480}
+			{medium_tank "m4a3_105" 4 3 5 600}
+			{light_tank "m5a1" 5 5 4 270}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_761_tank"
+		{id "usa_761_tank"} {type "tank"}
+		{years 45} {roads "west"} {sectors "rhine"}
+		{unit "mp/conquest/unit/usa_761_tank_45"} {table "mp/conquest/table/usa_761_tank"}
+		{first
+			{rifle "riflemans_bar(usa)" 6 3 12 191}
+			{rifle "riflemans(usa)" 3 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{sniper "snipers(usa)" 3 1 1 68}
+		}
+		{second
+			{rifle "riflemans_bar(usa)" 6 3 12 191}
+			{rifle "riflemans(usa)" 3 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{sniper "snipers(usa)" 3 1 1 68}
+		}
+		{third
+			{rifle "riflemans_bar(usa)" 6 3 12 191}
+			{rifle "riflemans(usa)" 3 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{sniper "snipers(usa)" 3 1 1 68}
+		}
+		{support
+			{machine_gun "browning_30cal" 8 2 2 110}
+			{mortar "81mm_brandt_usa" 6 2 2 385}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{engineer "engineers(usa)" 3 3 12 228 attached}
+			{light_vehicle "m20" 1 1 2 155 attached}
+			{light_vehicle "np_willysmb" 3 3 3 105 attached}
+		}
+		{armour
+			{medium_tank "m4a3_75_seq(usa)" 24 4 5 350}
+			{medium_tank "m4a1_76w" 10 5 5 480}
+			{medium_tank "m4a3_105" 5 3 5 600}
+			{light_tank "m5a1" 17 5 4 270}
+			{mortar "m4halftrack" 3 3 5 535}
+		}
+	}
+	{battalion "rus" "mp/conquest/formation/rus_1_polish_infantry"
+		{id "rus_1_polish_infantry"} {type "rifle"}
+		{years 44} {roads "east"} {sectors "vistula"}
+		{unit "mp/conquest/unit/rus_1_polish_infantry_44"} {table "mp/conquest/table/rus_1_polish_infantry"}
+		{first
+			{rifle "riflemans_rifle(rus)" 8 4 11 132}
+			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+		}
+		{second
+			{rifle "riflemans_rifle(rus)" 8 4 11 132}
+			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+		}
+		{third
+			{rifle "riflemans_rifle(rus)" 8 4 11 132}
+			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+		}
+		{support
+			{machine_gun "maxim_1910_30_seq(rus)" 12 4 2 120}
+			{mortar "bm_37_seq(rus)" 9 3 2 350}
+			{at_infantry "at_rifles(rus)" 16 4 2 74}
+			{sniper "snipers(rus)" 12 2 2 100}
+			{at_gun "m42" 4 2 2 150}
+			{assault "smgs(rus)" 6 3 10 123 attached}
+			{infantry_gun "m43" 2 2 2 350 attached}
+			{mortar "pm_38" 2 2 2 863 attached}
+			{at_gun "zis3_seq(rus)" 4 4 2 255 attached}
+			{engineer "sapper_squad(rus)" 3 3 9 135 attached}
+		}
+		{armour
+			{medium_tank "t34_2_seq(rus)" 5 5 4 350 attached}
+			{tank_destroyer "su85" 5 5 4 500 attached}
+		}
+	}
+	{battalion "rus" "mp/conquest/formation/rus_1_polish_infantry"
+		{id "rus_1_polish_infantry"} {type "rifle"}
+		{years 45} {roads "east"} {sectors "oder"}
+		{unit "mp/conquest/unit/rus_1_polish_infantry_45"} {table "mp/conquest/table/rus_1_polish_infantry"}
+		{first
+			{rifle "riflemans_rifle(rus)" 8 4 11 132}
+			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+		}
+		{second
+			{rifle "riflemans_rifle(rus)" 8 4 11 132}
+			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+		}
+		{third
+			{rifle "riflemans_rifle(rus)" 8 4 11 132}
+			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+		}
+		{support
+			{machine_gun "maxim_1910_30_seq(rus)" 12 4 2 120}
+			{mortar "bm_37_seq(rus)" 9 3 2 350}
+			{at_infantry "at_rifles(rus)" 16 4 2 74}
+			{sniper "snipers(rus)" 12 2 2 100}
+			{at_gun "m42" 4 2 2 150}
+			{assault "smgs(rus)" 6 3 10 123 attached}
+			{infantry_gun "m43" 2 2 2 350 attached}
+			{mortar "pm_38" 2 2 2 863 attached}
+			{at_gun "zis3_seq(rus)" 4 4 2 255 attached}
+			{engineer "sapper_squad(rus)" 3 3 9 135 attached}
+			{infantry_gun "m30_1938" 2 2 2 500 attached}
+		}
+		{armour
+			{medium_tank "t34_3_seq(rus)" 5 5 4 625 attached}
+			{assault_gun "su76" 4 4 4 280 attached}
+		}
+	}
+	{battalion "ger" "mp/conquest/formation/ger_6_parachute_regiment"
+		{id "ger_6_parachute_regiment"} {type "parachute"}
+		{years 44} {roads "west"} {sectors "normandy"}
+		{unit "mp/conquest/unit/ger_6_parachute_regiment_44"} {table "mp/conquest/table/ger_6_parachute_regiment_44"}
+		{first
+			{assault "elites_44(ger)" 9 3 10 378}
+		}
+		{second
+			{assault "elites_44(ger)" 9 3 10 378}
+		}
+		{third
+			{assault "elites_44(ger)" 9 3 10 378}
+		}
+		{support
+			{machine_gun "mg42_lafette_seq(ger)" 12 4 2 150}
+			{mortar "sgrw_34_ger" 6 2 2 320}
+			{mortar "sgrw_42_ger" 3 3 2 838 attached}
+			{at_infantry "bazookers(ger)" 6 2 2 92 attached}
+			{at_gun "np_pak40_seq(ger)" 1 1 2 400 attached}
+			{engineer "pzgren_pios(ger)" 3 3 10 273 attached}
+			{at_gun "flak36a_towed" 2 2 4 700 attached}
+		}
+		{armour
+			{assault_gun "stug4g_cq(ger)" 3 3 4 575 attached}
+			{transport "blitz3_6" 8 2 2 100}
+		}
+	}
+	{battalion "ger" "mp/conquest/formation/ger_6_parachute_regiment"
+		{id "ger_6_parachute_regiment"} {type "parachute"}
+		{years 445} {roads "west"} {sectors "low_countries"}
+		{unit "mp/conquest/unit/ger_6_parachute_regiment_445"} {table "mp/conquest/table/ger_6_parachute_regiment_445"}
+		{first
+			{assault "elites_44(ger)" 7 3 10 378}
+			{rifle "jagers_44(ger)" 2 2 10 205}
+		}
+		{second
+			{rifle "jagers_44(ger)" 9 3 10 205}
+		}
+		{third
+			{rifle "jagers_44(ger)" 9 3 10 205}
+		}
+		{support
+			{machine_gun "mg42_lafette_seq(ger)" 12 4 2 150}
+			{mortar "sgrw_34_ger" 6 2 2 320}
+			{mortar "sgrw_42_ger" 3 3 2 838 attached}
+			{at_infantry "bazookers(ger)" 6 2 2 92 attached}
+			{at_gun "np_pak40_seq(ger)" 1 1 2 400 attached}
+			{engineer "pzgren_pios(ger)" 3 3 10 273 attached}
+			{aa_gun "2cm_flak38" 4 2 2 200 attached}
+			{aa_gun "2cm_flakvierling38" 1 1 4 250 attached}
+			{sniper "snipers(ger)" 2 1 1 79 attached}
+		}
+		{armour
+			{assault_gun "stug3g_seq(ger)" 3 3 4 550 attached}
+		}
+	}
 
 	{attached "ger_assault_gun" "ger" "mp/conquest/company/ger_assault_gun"
 		{years 42} {roads "east"} {sectors "volga"}
@@ -8394,6 +8706,183 @@
 			{light_vehicle "willysmb_eng" 39 3 3 125}
 			{assault "stormtroopers(eng)" 3 1 10 261}
 			{mortar "ml_3_inch_mk_ii" 2 2 2 340}
+		}
+	}
+	{attached "usa_parachute_company" "usa" "mp/conquest/company/usa_parachute_company"
+		{years 44} {sectors "normandy"}
+		{unit "mp/conquest/unit/usa_parachute_company_44"} {table "mp/conquest/table/usa_parachute_company_44"}
+		{units
+			{rifle "elites_drop_cq(usa)" 6 2 12 340}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{at_infantry "bazookers(usa)" 3 1 2 48}
+			{transport "ammo_box_us_inf" 2 1 2 30}
+		}
+	}
+	{attached "usa_parachute_company" "usa" "mp/conquest/company/usa_parachute_company"
+		{years 445} {sectors "low_countries"}
+		{unit "mp/conquest/unit/usa_parachute_company_445"} {table "mp/conquest/table/usa_parachute_company_445"}
+		{units
+			{rifle "elites_drop_cq(usa)" 6 2 12 340}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{at_infantry "bazookers(usa)" 3 1 2 48}
+			{sniper "snipers(usa)" 3 1 1 68}
+			{transport "ammo_box_us_inf" 2 1 2 30}
+		}
+	}
+	{attached "usa_parachute_company" "usa" "mp/conquest/company/usa_parachute_company"
+		{years 45} {sectors "rhine"}
+		{unit "mp/conquest/unit/usa_parachute_company_45"} {table "mp/conquest/table/usa_parachute_company_45"}
+		{units
+			{rifle "elites_drop_cq(usa)" 9 3 12 340}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{at_infantry "bazookers(usa)" 3 1 2 48}
+			{sniper "snipers(usa)" 3 1 1 68}
+			{at_infantry "stormtrooper_at(usa)" 2 1 1 58}
+		}
+	}
+	{attached "usa_airborne_guns" "usa" "mp/conquest/company/usa_airborne_guns"
+		{years 44} {sectors "normandy"}
+		{unit "mp/conquest/unit/usa_airborne_guns"} {table "mp/conquest/table/usa_airborne_guns"}
+		{units
+			{infantry_gun "m8_howitzer_drop_cq(usa)" 4 2 2 384}
+			{at_gun "m1_57mm_drop_cq(usa)" 4 2 2 360}
+			{light_vehicle "np_willysmb" 4 2 3 105}
+			{transport "ammo_box_us_art" 2 1 2 50}
+		}
+	}
+	{attached "usa_airborne_guns" "usa" "mp/conquest/company/usa_airborne_guns"
+		{years 445} {sectors "low_countries"}
+		{unit "mp/conquest/unit/usa_airborne_guns"} {table "mp/conquest/table/usa_airborne_guns"}
+		{units
+			{infantry_gun "m8_howitzer_drop_cq(usa)" 8 4 2 384}
+			{at_gun "m1_57mm_drop_cq(usa)" 2 2 2 360}
+			{light_vehicle "np_willysmb" 4 2 3 105}
+			{transport "ammo_box_us_art" 2 1 2 50}
+		}
+	}
+	{attached "usa_airborne_guns" "usa" "mp/conquest/company/usa_airborne_guns"
+		{years 45} {sectors "rhine"}
+		{unit "mp/conquest/unit/usa_airborne_guns"} {table "mp/conquest/table/usa_airborne_guns"}
+		{units
+			{infantry_gun "m8_howitzer_drop_cq(usa)" 8 4 2 384}
+			{at_gun "m1_57mm_drop_cq(usa)" 2 2 2 360}
+			{at_infantry "stormtrooper_at(usa)" 4 2 1 58}
+			{light_vehicle "np_willysmb" 4 2 3 105}
+			{transport "ammo_box_us_art" 2 1 2 50}
+		}
+	}
+	{attached "eng_parachute_company" "eng" "mp/conquest/company/eng_parachute_company"
+		{years 44 445} {sectors "normandy" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/eng_parachute_company_44"} {table "mp/conquest/table/eng_parachute_company"}
+		{units
+			{rifle "paratroopers_drop_cq(eng)" 9 3 10 278}
+			{at_infantry "bazookers(eng)" 3 1 2 89}
+			{transport "ammo_box_eng_inf" 2 1 2 30}
+		}
+	}
+	{attached "eng_parachute_company" "eng" "mp/conquest/company/eng_parachute_company"
+		{years 45} {sectors "normandy" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/eng_parachute_company_45"} {table "mp/conquest/table/eng_parachute_company"}
+		{units
+			{rifle "paratroopers_drop_cq(eng)" 9 3 10 278}
+			{at_infantry "bazookers(eng)" 3 1 2 89}
+			{transport "ammo_box_eng_inf" 2 1 2 25}
+		}
+	}
+	{attached "eng_airlanding_guns" "eng" "mp/conquest/company/eng_airlanding_guns"
+		{years 44} {sectors "normandy"}
+		{unit "mp/conquest/unit/eng_airlanding_guns_44"} {table "mp/conquest/table/eng_airlanding_guns"}
+		{units
+			{at_gun "m1_57mm_drop_cq(eng)" 4 2 2 360}
+			{infantry_gun "m8_howitzer_drop_cq(eng)" 4 2 2 384}
+			{light_vehicle "willysmb_eng" 4 2 3 105}
+			{light_tank "mk7_43" 4 2 3 200}
+			{transport "ammo_box_eng_art" 2 1 2 75}
+		}
+	}
+	{attached "eng_airlanding_guns" "eng" "mp/conquest/company/eng_airlanding_guns"
+		{years 445} {sectors "low_countries"}
+		{unit "mp/conquest/unit/eng_airlanding_guns_445"} {table "mp/conquest/table/eng_airlanding_guns"}
+		{units
+			{at_gun "m1_57mm_drop_cq(eng)" 8 2 2 360}
+			{infantry_gun "m8_howitzer_drop_cq(eng)" 4 2 2 384}
+			{at_gun "qf17" 4 2 2 600}
+			{light_vehicle "willysmb_eng" 8 2 3 105}
+			{transport "ammo_box_eng_art" 2 1 2 75}
+		}
+	}
+	{attached "eng_airlanding_guns" "eng" "mp/conquest/company/eng_airlanding_guns"
+		{years 45} {sectors "rhine"}
+		{unit "mp/conquest/unit/eng_airlanding_guns_45"} {table "mp/conquest/table/eng_airlanding_guns"}
+		{units
+			{at_gun "m1_57mm_drop_cq(eng)" 8 2 2 360}
+			{infantry_gun "m8_howitzer_drop_cq(eng)" 4 2 2 384}
+			{mortar "4_2_inch_mk_ii" 2 2 2 775}
+			{light_vehicle "willysmb_eng" 8 2 3 125}
+			{light_tank "mk7_43" 4 2 3 230}
+		}
+	}
+	{attached "eng_sas_parachute_squadron" "eng" "mp/conquest/company/eng_sas_parachute_squadron"
+		{years 44} {sectors "seine"}
+		{unit "mp/conquest/unit/eng_sas_parachute_squadron"} {table "mp/conquest/table/eng_sas_parachute_squadron"}
+		{units
+			{rifle "stormtroopers_drop_cq(eng)" 14 2 10 313}
+			{light_vehicle "willysmb_eng" 6 2 3 105}
+		}
+	}
+	{attached "rus_guards_airborne_company" "rus" "mp/conquest/company/rus_guards_airborne_company"
+		{years 43} {sectors "dnieper"}
+		{unit "mp/conquest/unit/rus_guards_airborne_company"} {table "mp/conquest/table/rus_guards_airborne_company"}
+		{units
+			{rifle "paras_drop_cq(rus)" 9 3 11 308}
+			{at_infantry "at_rifles(rus)" 9 3 2 74}
+			{mortar "bm_37" 2 2 2 350}
+			{transport "ammo_box_rus_inf" 4 1 2 25}
+		}
+	}
+	{attached "ger_heydte_company" "ger" "mp/conquest/company/ger_heydte_company"
+		{years 445} {sectors "ardennes"}
+		{unit "mp/conquest/unit/ger_heydte_company"} {table "mp/conquest/table/ger_heydte_company"}
+		{units
+			{rifle "elites_44_drop_cq(ger)" 9 3 10 454}
+			{machine_gun "mg42_lafette_seq(ger)" 2 2 2 150}
+			{transport "ammo_box_ger_inf" 2 1 2 30}
+		}
+	}
+	{attached "rus_51_motorcycle" "rus" "mp/conquest/company/rus_51_motorcycle"
+		{years 44} {sectors "vistula"}
+		{unit "mp/conquest/unit/rus_51_motorcycle"} {table "mp/conquest/table/rus_51_motorcycle"}
+		{units
+			{heavy_tank "pz6e_cq(rus)" 5 1 5 1300}
+			{heavy_tank "pz5a_cq(rus)" 2 1 5 1300}
+			{light_vehicle "m72" 9 3 2 95}
+			{rifle "riflemans_riflev3(rus)" 9 3 11 116}
+		}
+	}
+	{attached "rus_213_captured_tanks" "rus" "mp/conquest/company/rus_213_captured_tanks"
+		{years 43} {sectors "dnieper"}
+		{unit "mp/conquest/unit/rus_213_captured_tanks"} {table "mp/conquest/table/rus_213_captured_tanks"}
+		{units
+			{medium_tank "pz3_l_cq(rus)" 7 3 4 370}
+			{medium_tank "pz4f_cq(rus)" 3 3 4 480}
+			{assault "smgs(rus)" 3 3 10 123}
+		}
+	}
+	{attached "ger_captured_tanks_africa" "ger" "mp/conquest/company/ger_captured_tanks_africa"
+		{years 42} {sectors "benghazi" "tobruk" "el_alamein"}
+		{unit "mp/conquest/unit/ger_captured_tanks_africa"} {table "mp/conquest/table/ger_captured_tanks_africa"}
+		{units
+			{medium_tank "mk3_cq(ger)" 12 4 4 370}
+			{light_tank "crusaderii_cq(ger)" 5 5 4 325}
+		}
+	}
+	{attached "ger_kampfstaffel_kiehl" "ger" "mp/conquest/company/ger_kampfstaffel_kiehl"
+		{years 42} {sectors "tobruk" "el_alamein"}
+		{unit "mp/conquest/unit/ger_kampfstaffel_kiehl"} {table "mp/conquest/table/ger_kampfstaffel_kiehl"}
+		{units
+			{light_tank "m3stuart_eng_cq(ger)" 12 4 4 280}
+			{assault "stormtroopers_42(ger)" 3 3 10 222}
+			{at_gun "pak38" 1 1 2 200}
 		}
 	}
 }
