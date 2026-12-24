@@ -123,7 +123,7 @@ Context = {
 	LastAaGunTime = 0, -- Elapsed() at last anti-aircraft gun trickle
 	GunCheckTime = nil, -- Elapsed() at the last look at them
 	LastGunBought = nil, -- Elapsed() at the last bought gun of any kind
-	ArmourSinceGun = false, -- a tank or tank destroyer has come since then
+	ArmourSinceGun = false, -- a tank has come since then
 	BigGun = nil,      -- { unit, from }: the dear gun the bot saves for right now
 	BigGunNext = 0,    -- Elapsed() from which it may save again
 	BigGuns = {},      -- unit name -> how many of this dear gun were bought
@@ -2522,7 +2522,7 @@ local TowSec         = 300 -- the tractor drives back after this
 local TowFreeSec     = 120 -- a gun behind its tractor takes no orders; the first own order comes after this
 local GunCountSec    = 600
 local GunRestSec     = 300 -- seconds after a bought gun, of any kind, without another one: the money goes to tanks and infantry
-local GunLongRestSec = 600 -- the same as long as no tank or tank destroyer has come since that gun
+local GunLongRestSec = 900 -- the same as long as no tank has come since that gun; tank destroyers have a trickle of their own and come anyway
 local GunRotationPeriod = 60 * 1000 -- ms between two orders; a failed push starts again with the next one
 local GunKeepDist    = 200 * UnitsPerMetre -- the reach of an anti-tank gun
 local GunShareDist   = 150 * UnitsPerMetre -- a second gun takes another flag when that one is no further from the front
@@ -3442,7 +3442,7 @@ function OnGameSpawn(args)
 	if info then
 		Context.FieldUnits[args.squadId] = info
 		if info.class == UnitClass.Officer then Context.OfficerCame = Elapsed() end
-		if info.class == UnitClass.Tank or info.class == UnitClass.HeavyTank or info.class == UnitClass.ATTank then
+		if info.class == UnitClass.Tank or info.class == UnitClass.HeavyTank then
 			Context.ArmourSinceGun = true
 		end
 		if info.class == UnitClass.ArtilleryTank and info.assault then

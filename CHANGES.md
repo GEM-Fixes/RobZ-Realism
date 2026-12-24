@@ -14,11 +14,14 @@ yet: the map picture batch, still running.
 ## Bots: guns no longer take the money of the tanks, one officer (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "Fix the bot scripts". Open item N-934.
-- After a bought gun a bot buys no other one for 5 minutes, and for 10 minutes while no tank or tank destroyer has come since. Before, front guns,
+- After a bought gun a bot buys no other one for 5 minutes, and for 15 minutes while no tank has come since. Before, front guns,
   barrage guns, anti-aircraft guns and the saving for dear guns each had a clock of their own. A gun that never came does not count.
 - Purchases per bot and match (43 minutes) in the bot script played outside the game, 105 matches, 35 pairs of army and year, given as without
   guns / before / now: guns 0 / 7.8 / 3.7, tanks 6.5 / 4.6 / 5.7, tank destroyers and assault guns 3.0 / 2.2 / 2.5, infantry squads 10.9 / 8.7 / 8.9,
   single men for the flags 97 / 97 / 97. Soviets 1944, tanks: 7.7 / 2.7 / 6.3.
+- Those numbers are from a pause of 10 minutes that a tank destroyer ended too. Japan 1942 lost half its tanks with it: its tank destroyers come
+  all the time by a rule of their own. With 15 minutes, ended by tanks only, 9 matches each, tanks without guns / 10 / 15 minutes:
+  Japan 1942 5.9 / 3.0 / 4.2, SS 1941 1.7 / 1.1 / 1.6, SS 1942 3.3 / 2.1 / 2.6, Soviets 1942 8.6 / 6.3 / 6.4.
 - Officers: a wave could buy one in the first minutes when its unit type had no card, and send him to the front. Waves leave them out now.
 - A dead officer was replaced at once where his card charges in 150 s (12 pairs of army and year in 1941 to 1943). Now after 30 minutes, as in
   the other presets. The two checks of build/offgame that failed (Germany 1941, Japan 1942) pass.
