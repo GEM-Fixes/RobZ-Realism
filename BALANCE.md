@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
 0zzzzzzzzzX. Calliope: the rocket rack can break (2026-12-24)
 0zzzzzzzzzW. Who serves which gun (2026-12-24)
@@ -260,6 +261,20 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
+
+Owner 2026-12-24: "Increase the land mattress reload time". The real launcher took 10 to 15 minutes for its 32 rockets. At 330 s it
+had the best effect per MP of the launchers with more than 10 rockets. Reason and sources: notes/robz-rocket-launcher-strength.md.
+
+| value | before | now |
+|---|---|---|
+| reload (lm.weapon) | 330 s | 480 s |
+| loaded clock of the scripts (last shot + 5 s) | 335 s | 485 s |
+| sure kill area per minute and 100 MP, calculated | 119 m2 | 83 m2 (BM-8-48 80, BM-13 92) |
+
+One weapon file serves every Land Mattress: the single card, the towed one and the maps. Blast, spread, range, rockets and price are
+unchanged. No unit text names a reload time.
 
 ## 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
 
