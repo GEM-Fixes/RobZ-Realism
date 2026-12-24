@@ -1,6 +1,6 @@
-;Exported by: Vlad
-;Date:        Sat Jan 10 22:34:11 2015
-;File:        D:\маё\Проги всякие\3д проэкты\MOD\ger\ger-soldier3.max
+
+
+
 {Skeleton
 	{bone revolute "basis"
 		{limits -30 30}
@@ -286,7 +286,20 @@
 				-0.22496	0.00759426	0.974339
 				0.771893	0.200911	17.218
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

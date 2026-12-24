@@ -1,6 +1,6 @@
-;Exported by: sk
-;Date:        Mon Apr 10 14:38:55 2006
-;File:        D:\-Projects1_5-\-3DWork-\-Model-\Soldier\Ger_tank_Officer\ger_tank_officer.max
+
+
+
 {Skeleton
 	{extension "/properties/animation/human/human_anm.ext"}
 	{bone revolute "basis"
@@ -287,10 +287,29 @@
 				0.422618	0	0.906308
 				-0.115372	-6.89244e-005	26.9396
 			}
-			{LODView
+			{bone "skins"
+{Position 0 0 0}
+{LODView
 				{VolumeView "skin.ply"}
 				{VolumeView "skin_lod1.ply"}
 			}
+}
+{bone "skinw"
+{Position 0 0 0}
+{LODView
+				{VolumeView "skin.ply"}
+				{VolumeView "skin_lod1.ply"}
+			}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{LODView
+				{VolumeView "skin.ply"}
+				{VolumeView "skin_lod1.ply"}
+			}
+{visibility 0}
+}
 		}
 	}
 }

@@ -1,6 +1,6 @@
-;Exported by: Administrator
-;Date:        Thu Oct 04 17:58:25 2012
-;File:        C:\Documents and Settings\Administrator\My Documents\3dsMax\scenes\jap\pilotgear.max
+
+
+
 {Skeleton
 	{bone revolute "basis"
 		{limits -30 30}
@@ -281,7 +281,20 @@
 		}
 		{bone "skin"
 			{Position -0.046025	0.0253999	17.6868}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

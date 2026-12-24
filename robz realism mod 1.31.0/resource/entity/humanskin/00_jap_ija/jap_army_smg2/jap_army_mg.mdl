@@ -1,6 +1,6 @@
-;Exported by: 因诚之名
-;Date:        Wed Oct 26 16:19:30 2011
-;File:        C:\Documents and Settings\因诚之名\My Documents\3dsmax\scenes\jap\army\jap mg gear.max
+
+
+
 {Skeleton
 	{bone revolute "basis"
 		{limits -30 30}
@@ -286,7 +286,20 @@
 				0	0	1
 				-0.250226	0.00864482	15.6238
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

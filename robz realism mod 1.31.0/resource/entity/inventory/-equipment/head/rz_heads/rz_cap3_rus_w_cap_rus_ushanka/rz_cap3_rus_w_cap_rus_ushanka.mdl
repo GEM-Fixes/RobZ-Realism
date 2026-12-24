@@ -1,0 +1,56 @@
+
+
+
+{Skeleton
+	{bone "officer_ru"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "a0.ply"}
+	}
+{bone "look_w0"
+{Matrix34
+1.000000 0.000000 0.000000
+0.000000 -1.000000 0.000000
+0.000000 0.000000 1.000000
+0.000000 0.000000 0.000000
+}
+{VolumeView "b0.ply"}
+}
+}
+{Volume "body"
+	{Sphere 2.54202}
+	{Bone "officer_ru"}
+	{Position 0.193216	-0.0573442	3.46955}
+}
+{Volume "select"
+	{Box 8.34791 8.20985 7.71118}
+	{Bone "officer_ru"}
+	{Position 0.241677	0.16112	3.24646}
+}
+{Extender "preview"
+	{"Stuff"
+		{camera
+			{origin 12.3459	-6.09405	3.67608}
+			{lookat 1.78706	-0.658217	4.34699}
+			{fov 22.6199}
+			{horizon -3.38634}
+		}
+		{lights
+			{"0"
+				{type directional}
+				{direction -0.171162	0.146829	-0.446256}
+			}
+			{"1"
+				{type directional}
+				{direction -0.189277	0.266067	0.378659}
+			}
+			{"2"
+				{type directional}
+				{direction -0.105484	-0.229601	-0.431458}
+			}
+		}
+	}
+}

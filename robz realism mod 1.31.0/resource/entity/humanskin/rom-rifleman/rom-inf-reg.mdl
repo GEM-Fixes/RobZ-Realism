@@ -1,6 +1,6 @@
-;Exported by: Justano
-;Date:        Mon Dec 21 20:21:33 2020
-;File:        F:\3d projects etc\human\rom\Final\rom-inf-reg_1.max
+
+
+
 {Skeleton
 	{bone revolute "basis"
 		{limits -30 30}
@@ -444,7 +444,20 @@
 				0.422618	0	0.906308
 				0.993741	0.0452756	26.9396
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin_winter.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

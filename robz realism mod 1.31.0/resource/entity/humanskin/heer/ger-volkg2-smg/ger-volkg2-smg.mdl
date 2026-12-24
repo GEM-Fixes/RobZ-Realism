@@ -296,7 +296,21 @@
 				0.422618	0	0.906308
 				0.992398	-6.89244e-005	26.9396
 			}
-			{VolumeView "skin.ply"}
+			; 2026-12-24 godny merge: summer, winter and desert views; human.inc "winter_uniform" / "desert_uniform" cut "skins" and show "skinw" or "skind"
+			{bone "skins"
+				{Position 0 0 0}
+				{VolumeView "skin.ply"}
+			}
+			{bone "skinw"
+				{Position 0 0 0}
+				{VolumeView "skin_winter.ply"}
+				{visibility 0}
+			}
+			{bone "skind"
+				{Position 0 0 0}
+				{VolumeView "skin.ply"}
+				{visibility 0}
+			}
 		}
 	}
 }

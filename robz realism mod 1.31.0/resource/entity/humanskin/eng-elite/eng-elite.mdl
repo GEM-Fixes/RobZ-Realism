@@ -1,6 +1,6 @@
-;Exported by: Vlad
-;Date:        Thu Jan 15 15:26:55 2015
-;File:        D:\маё\Проги всякие\3д проэкты\MOD\usa\eng-smg.max
+
+
+
 {Skeleton
 	{bone revolute "basis"
 		{limits -30 30}
@@ -286,7 +286,20 @@
 				-0.160265	-0.00799448	0.987042
 				-0.311117	0.0941849	15.5031
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

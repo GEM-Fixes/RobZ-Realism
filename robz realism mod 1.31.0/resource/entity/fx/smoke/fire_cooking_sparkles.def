@@ -1,21 +1,87 @@
 {fx
 	{fire}
-	{particleview sparks
+	{#+ particleview "sparks burst fast"
 		{generator
+			{totalparticles 50}
+			{particlesinblock 5}
 			{emissionarea
-				{radius 1}
+				{radius 4 4}
+				{alpha0 0 5}
+				{alpha1 15 5}
+				{speed 2}
+				{distributionlaw sphere}
+				{psi 180 180}
+				{theta 15 5}
+			}
+			{particleinit
+				{speed 20 15}
+				{lifetime 0.3 0.1}
+			}
+			; 2026-12-11 owner: "The throw sparks up fx during a cook off still continues to happen long after (many minutes) the model died"
+			;   2026-12-24 godny merge: the item's three-emitter look, the owner's 3 s fountain per cook-off event. Item: {timetolive 15}
+			{timetolive 3}
+			{axisz}
+		}
+		{mover
+			{damping 0.955}
+			{gravity
+				{value 0.25}
+			}
+			{collisions
+				{terrain}
+				{restitution 0.5}
+			}
+		}
+		{visualizer
+			{stage 
+				{flags trace }
+				{sprite "$/additional/sparks_long"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 1
+						{linear
+							{min 3 1}
+							{max 0.085 0.05}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{preturn 90 0}
+					{highlight 0xff7d32}
+					{scaley 0.085 0.05}
+				}
+			}
+		}
+		{offset 0 0 -5}
+	}
+	{#+ particleview "sparks fast"
+		{generator
+			{totalparticles 300}
+			{emissionarea
+				{radius 1 1}
 				{alpha0 0}
-				{alpha1 0 20}
+				{alpha1 20 5}
+				{speed 2}
 			}
 			{particleinit
 				{speed 20 5}
-				{lifetime 0.6 0.4}
+				{lifetime 0.5 0.15}
 			}
 			; 2026-12-11 owner: "The throw sparks up fx during a cook off still continues to happen long after (many minutes) the model died"
-			;   then: "Do the proposed fixes to the fx." Shorter fountain per cook-off event, the slow cook-off fires many [I]. Was: {timetolive 16.2}
+			;   2026-12-24 godny merge: the item's three-emitter look, the owner's 3 s fountain per cook-off event. Item: {timetolive 15}
 			{timetolive 3}
-			{totalparticles 100}
-			{particlesinblock 1}
 			{axisz}
 		}
 		{mover
@@ -29,12 +95,12 @@
 			}
 		}
 		{visualizer
-			{stage
+			{stage 
 				{flags trace }
-				{sprite "$/particle/metal_drops1"
+				{sprite "$/additional/sparks_long"
 					{timer
 						{mode play }
-						{duration 0.5}
+						{duration -1}
 					}
 					{scalex 1
 						{linear
@@ -42,9 +108,124 @@
 							{max 0.08}
 						}
 					}
+					{visibility 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{preturn 90 0}
+					{highlight 0xff7d32}
 					{scaley 0.08}
 				}
 			}
 		}
+		{offset 0 0 10}
+	}
+	{#+ particleview "sparkles up down"
+		{generator
+			{totalparticles 250}
+			{## particlesinblock 250}
+			{emissionarea
+				{radius 2 2}
+				{alpha0 10 5}
+				{alpha1 30 5}
+			}
+			{particleinit
+				{speed 8 4}
+				{lifetime 3.5 1.5}
+			}
+			; 2026-12-11 owner: "The throw sparks up fx during a cook off still continues to happen long after (many minutes) the model died"
+			;   2026-12-24 godny merge: the item's three-emitter look, the owner's 3 s fountain per cook-off event. Item: {timetolive 15}
+			{timetolive 3}
+			{axisz}
+		}
+		{mover
+			{damping 0.985}
+			{gravity
+				{value 0.1}
+			}
+			{collisions
+				{terrain}
+				{restitution 0.1}
+				{objects}
+			}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/sparks_long"
+					{scalex 1
+						{linear
+							{min 0.35 0.115}
+							{max 0.025}
+						}
+					}
+					{scaley 1
+						{linear
+							{min 0.15 0.05}
+							{max 0.025}
+						}
+					}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{preturn 90 0}
+					{highlight 0xff7d32}
+				}
+				{sprite "$/additional/sparks_long"
+					{scalex 1
+						{linear
+							{min 0.25 0.085}
+							{max 0.025}
+						}
+					}
+					{scaley 1
+						{linear
+							{min 0.075 0.025}
+							{max 0.025}
+						}
+					}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{preturn 90 0}
+					{highlight 0xff7d32}
+				}
+				{flags trace }
+			}
+		}
+		{offset 0 0 10}
 	}
 }

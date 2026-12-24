@@ -1,6 +1,6 @@
-;Exported by: Vlad
-;Date:        Sat May 02 18:21:44 2015
-;File:        D:\маё\Проги всякие\3д проэкты\MOD\sovets\soldier.max
+
+
+
 {Skeleton
 	{bone revolute "basis"
 		{limits -30 30}
@@ -286,7 +286,20 @@
 				-0.401242	0.904877	-0.142136
 				0.000680685	-0.508044	31.3399
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

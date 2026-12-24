@@ -1,6 +1,6 @@
-;Exported by: 因诚之名
-;Date:        Thu Oct 27 11:25:31 2011
-;File:        C:\Documents and Settings\因诚之名\My Documents\3dsmax\scenes\jap\engineer（不搞）\snlf tankman_gear.max
+
+
+
 {Skeleton
 	{bone revolute "basis"
 		{limits -30 30}
@@ -286,7 +286,20 @@
 				0	0	1
 				0.0111529	0.0223349	30.1293
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

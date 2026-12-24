@@ -1086,7 +1086,7 @@
 	}
 	{notifyowner}
 }
-{#+ particleview "dust area"
+{##+ particleview "dust area"	; 2026-12-24 godny merge: white smoke off (session change of ex_mort_big; this body also serves ex_mort_big_wood). Was: {#+ particleview "dust area" (live)
 	{generator
 		{totalparticles 75}
 		{emissionarea
@@ -2344,7 +2344,7 @@
 	}
 	{notifyowner}
 }
-{#+ particleview "dust up"
+{##+ particleview "dust up"	; 2026-12-24 godny merge: white smoke off (session change of ex_mort_big; this body also serves ex_mort_big_wood). Was: {#+ particleview "dust up" (live)
 	{generator
 		{totalparticles 70}
 		{particlesinblock 70}

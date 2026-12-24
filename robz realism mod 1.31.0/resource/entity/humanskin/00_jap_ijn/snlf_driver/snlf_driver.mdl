@@ -1,6 +1,6 @@
-;Exported by: 因诚之名
-;Date:        Thu Mar 22 13:48:53 2012
-;File:        C:\Documents and Settings\因诚之名\My Documents\3dsmax\scenes\模型\snlf driver\snlfdriverbone+gear.max
+
+
+
 {Skeleton
 	{bone revolute "basis"
 		{limits -30 30}
@@ -286,7 +286,20 @@
 				0	0	1
 				0	0	15.3057
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

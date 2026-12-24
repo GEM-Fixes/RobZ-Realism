@@ -1,6 +1,6 @@
-;Exported by: sk
-;Date:        Tue May 20 12:41:45 2008
-;File:        D:\-Projects1_5-\-3DWork-\-Model-\Soldier\Jap_elitesmg\jap_elitesmg.max
+
+
+
 {Skeleton
 	{extension "/properties/animation/human/human_anm.ext"}
 	{bone revolute "basis"
@@ -287,7 +287,20 @@
 				0.422616	0	0.906309
 				-0.115372	-6.89244e-005	26.9396
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

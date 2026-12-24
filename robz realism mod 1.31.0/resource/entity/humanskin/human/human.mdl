@@ -1,6 +1,6 @@
-;Exported by: User
-;Date:        Fri Feb 08 17:39:50 2013
-;File:        X:\documents\us_soldier_skinned\us_soldier_skined_2.max
+
+
+
 {Skeleton
 	{extension "/properties/animation/human/human_anm.ext"}
 	{bone revolute "basis"
@@ -95,7 +95,7 @@
 							0	0   0
 						}
 						{bone revolute "ik_updown"
-							;{limits -40 20}
+							
 							{limits 0 0}
 							{speed 0.1}
 							{Matrix34
@@ -554,7 +554,20 @@
 				0	0	1
 				0	-1	0
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }

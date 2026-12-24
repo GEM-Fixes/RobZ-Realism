@@ -1,6 +1,6 @@
-;Exported by: 因诚之名
-;Date:        Tue Oct 25 12:08:44 2011
-;File:        C:\Documents and Settings\因诚之名\My Documents\3dsmax\scenes\jap\snlf officer\nslf nco gear.max
+
+
+
 {Skeleton
 	{bone revolute "basis"
 		{limits -30 30}
@@ -286,7 +286,20 @@
 				0	0	1
 				-0.227668	-0.228384	18.7998
 			}
-			{VolumeView "skin.ply"}
+			{bone "skins"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+}
+{bone "skinw"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
+{bone "skind"
+{Position 0 0 0}
+{VolumeView "skin.ply"}
+{visibility 0}
+}
 		}
 	}
 }
