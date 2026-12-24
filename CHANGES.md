@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Guns and artillery start on fire at will (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Have guns and artillery start off hold fire then", for every version of the game ("No it's fine" to a limit on AS64
+1.3.0). BALANCE.md 0zzzzzzzzz6, open item N-935.
+- 61 units that started on hold fire start on fire at will: 35 towed guns and launchers, 26 vehicles, their as64 copies as well. In AS64 1.3.0
+  Enhanced they barrage by themselves what their side sees; elsewhere they fire at the enemies their own crew sees.
+- 57 of them held fire only in multiplayer, four (Type 4 half-track, Stuka zu Fuss, Panzerwerfer 42, 8 cm Vielfachwerfer) everywhere.
+- Not changed: a gun set to hold fire stays there, also in an older save; a mission's own setting; the bots, which were at will before.
+- Howitzers start in the indirect mode with HE loaded, as before, and the crew never switches the mode.
+- Smoke shells of 105 mm (German, US) and 75 mm (IG 18) took the tag of an armour-piercing shell from their pattern, so a gun without HE fired
+  them at vehicles by itself. Now no crew chooses them, as with the 88, 150 and 155 mm smoke. Fire them at a point on the ground.
+- The Nebelwerfer 41 of the hero group (nebelwerfer41_2) starts with smoke loaded, as before: it barrages only once HE is loaded.
+
 ## 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "do it". Values: BALANCE.md 0zzzzzzzzz5.

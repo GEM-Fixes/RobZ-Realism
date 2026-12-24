@@ -561,6 +561,9 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{car
+		; 2026-12-24 owner: "Have guns and artillery start off hold fire then": the 105 mm and 75 mm smoke shells take "shell ap" from
+		; their pattern, so a gun without HE fired them at vehicles by itself. Keep this row above the "shell ap" rows
+		{"shell ap medium_smoke"											{disable}}
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
@@ -753,6 +756,7 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{cannon
+		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
@@ -936,6 +940,7 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{airborne
+		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"}
 
@@ -956,6 +961,7 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{armoredcar
+		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
@@ -1233,6 +1239,7 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{light_tank
+		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
@@ -1508,6 +1515,7 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{tank
+		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"					{ground}}
 		{"field_glass"}

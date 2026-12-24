@@ -128,13 +128,7 @@
 	{Extension "karlthor.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.4317) sy(0.9968) ox(1.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 10.89 x 4.30 m [I] from the model, box 12.56 x 5.44 m, class l4w3, centre 0.06 m fore; was (include "/properties/selection/cannon.inc" scale(1.2))
 
-	(mod "mp"
-		{brain
-			{properties
-				{fire_mode hold}
-			}
-		}
-	)
+	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold in multiplayer
 	{tag "sgf_16 sgr_16"}	; 2026-12-05 owner: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to change that.", then on the rung question "wear by its real plates" (job karlrule): hidden wear pool rungs front 16, rear 16 = the nearest rung to the real 15 mm plates (safetygen nearest by ratio: 15 / 16, not 13). Was: no rung tag, the pool class fallback medium sgf_50 / sgr_30 (safety_pool.inc robz_pool_rung_front / _rear)
 	{tag "robz_nxt_47 robz_nxr_1 robz_ckv robz_pm_karlthor robz_prk_2200 robz_cktail robz_cks_2 robz_cki_s_bullet600_60cm_heavy robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 509 kg (count 201.7, other 19), explodes over 76.35 kg = count 49.26 (bucket 47), 0.4 counts per kg (bucket 1); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 2419.2 kg, events s2 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 	("robz_repair_spot" part(mantlet) x(15.7) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot of part mantlet, was none

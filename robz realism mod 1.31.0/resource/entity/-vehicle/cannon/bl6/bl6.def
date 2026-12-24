@@ -149,13 +149,7 @@
 	{bone "basis"
 		{speed 0.003}
 	}
-	(mod "mp"
-		{brain
-			{properties
-				{fire_mode hold}
-			}
-		}
-	)
+	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold in multiplayer
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 152 mm)
 	{tag "robz_nxt_15 robz_nxr_3"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 29.4 kg (count 94.56, other 0), explodes over 4.41 kg = count 14.18 (bucket 15), 3.22 counts per kg (bucket 3); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier

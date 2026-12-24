@@ -264,13 +264,7 @@
 		{DisableMoveWhileFiring}
 	}
 	{Extension "m4a3c.mdl"}
-	(mod "mp"
-		{brain
-			{properties
-				{fire_mode hold}
-			}
-		}
-	)
+	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold in multiplayer
 	{bone "turret"
 		{speed 0.0036}
 	}

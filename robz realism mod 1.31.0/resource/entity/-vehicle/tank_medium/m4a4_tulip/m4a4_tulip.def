@@ -259,13 +259,7 @@
 		{speed 0.03}
 		{terminator}
 	}
-	(mod "mp"
-		{brain
-			{properties
-				{fire_mode hold}
-			}
-		}
-	)
+	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold in multiplayer
 	{bone "turret"
 		{speed 0.004}
 	}

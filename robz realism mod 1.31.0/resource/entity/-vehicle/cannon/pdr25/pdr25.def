@@ -150,13 +150,7 @@
 		{limits -10 50}
 		{speed 0.0007}
 	}
-	(mod "mp"
-		{brain
-			{properties
-				{fire_mode hold}
-			}
-		}
-	)
+	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold in multiplayer
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 88 mm)
 	{tag "robz_nxt_27 robz_nxr_12"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 9.9 kg (count 132, other 0), explodes over 2 kg = count 26.67 (bucket 27), 13.33 counts per kg (bucket 12); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(-6.902) y(0.407) z(-0.148) l(14) w(28) h(2))	; 2026-12-22 repair spot of part turret: the volume turret_repair has under 3 free places

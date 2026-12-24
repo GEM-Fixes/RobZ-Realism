@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz6. Guns and artillery start on fire at will (2026-12-24)
 0zzzzzzzzz5. 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24)
 0zzzzzzzzz4. .50 cal, DShK and 13.2 mm are no longer chosen as a hand weapon (2026-12-24)
 0zzzzzzzzz3. Smoke blocks sight and aim from the first moment (2026-12-24)
@@ -265,6 +266,22 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz6. Guns and artillery start on fire at will (2026-12-24)
+
+Owner 2026-12-24: "Have guns and artillery start off hold fire then". Fire mode at the start, before: hold fire, now: fire at will.
+
+| group | units |
+|---|---|
+| Towed howitzers and guns | leFH 18 (lefh18, lefh18_ger2), sFH 18 (sfh18, sfh18_ger2), M2A1 (m2a1l, _vet), M114 (_vet), 155 mm Long Tom (_vet), M115 (_vet), 25-pounder (pdr25, _vet), BL 5.5 inch (bl6), BL 7.2 inch (bl72), M-30 (m30_1938, _41), D-1, ML-20 (np_ml20), B-4 (203b4), Br-5 (280br5), Type 91, Type 96, Type 89, Obice 149/40, Obice 210 |
+| Heavy mortar | Karl (karlthor) |
+| Towed launchers | Nebelwerfer 41 (_2) and 42, sWG 41, Land Mattress, Type 4 20 cm (_elite) |
+| Self-propelled guns | Wespe (_ger2), Hummel, sdkfz138_1, M7 (_eng), M12 (_vet), Bishop, M149, Ho-Ni II, Ho-Ro, Sturmtiger |
+| Gun carriers | Sd.Kfz. 7/2 (3.7 cm), Sd.Kfz. 8 (8.8 cm) |
+| Rocket vehicles | BM-13, BM-8-48, BM-8-24, BM-31, Panzerwerfer 42 (sdkfz4), Stuka zu Fuss (sdkfz251_1_stuka, np_sdkfz251_1w), 8 cm Vielfachwerfer (zgkw303f), Type 4 30 cm (ha-to), Calliope (m4a3c), Tulip (m4a4_tulip) |
+
+No unit held fire for another reason (ambush, mine, transport). set/target/ammo.set: new row {"shell ap medium_smoke" {disable}} at the top of
+the blocks for cars, guns, aircraft, armoured cars and tanks.
 
 ## 0zzzzzzzzz5. 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24)
 

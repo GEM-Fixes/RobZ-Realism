@@ -89,13 +89,7 @@
 		}
 	}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2071) sy(0.304) ox(4.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.81 x 1.68 m [I] from the model, box 3.83 x 2.61 m, class l2w2, centre 0.21 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
-	(mod "mp"
-		{brain
-			{properties
-				{fire_mode hold}
-			}
-		}
-	)
+	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold in multiplayer
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:20cm_rocket)
 	{tag "robz_nxt_12 robz_nxr_3"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 32.4 kg (count 82.4, other 0), explodes over 4.86 kg = count 12.36 (bucket 12), 2.54 counts per kg (bucket 3); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	("robz_repair_spot" part(turret) x(-6.4) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot of part turret, was none

@@ -11268,6 +11268,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-935 TEST 2026-12-24 owner: "Have guns and artillery start off hold fire then" (CHANGES 2026-12-24). In game: (1) buy a leFH 18, a Hummel
+                  and a Katyusha: the button says fire at will; AS64 1.3.0 Enhanced: they barrage what a scout sees; (2) set one to hold fire, supply
+                  it, change its crew, save and load: still on hold; (3) a leFH 18 with smoke only and a truck in view: no shot; smoke at a point on
+                  the ground works; (4) Calliope and Tulip tanks: do they empty their rockets at a single car? If so, back to hold for these two.
+                  Seen, not changed: Obice 210 starts with 149 mm shells named for a 210 mm gun ("bullet149_ita fg").
             N-934 TEST 2026-12-24 owner: "If the AI can move it's cannons and they understand the ene system add cannons to robz bots as you
                   think is logical", "And the barrage stuff", "Well I mean the AI should know how to push them forward now. They could not in
                   the base game". Bots buy towed cannons, howitzers and 8 cm mortars (CHANGES 2026-12-24), in AS64 1.3.0 Enhanced only.

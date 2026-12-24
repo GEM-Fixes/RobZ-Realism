@@ -140,13 +140,7 @@
 		;{limits -45 5}
 		{speed 0.0005}
 	}
-	(mod "mp"
-		{brain
-			{properties
-				{fire_mode hold}
-			}
-		}
-	)
+	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold in multiplayer
 
 	{tag "sgf_40 sgr_20 sgs_13 sgtf_20 sgts_20 sgtr_20"}	; SAFETYGEN: hidden wear pool rungs, front 40 mm, rear 20 mm, side 13 mm, turret front 20 mm, side 20 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	{tag "robz_nxt_68 robz_nxr_3 robz_ckv robz_pm_m149 robz_prk_390 robz_cktail robz_cks_8 robz_cki_s_bullet149_ita_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 126.54 kg (count 368, other 19), explodes over 18.98 kg = count 74.2 (bucket 68), 2.91 counts per kg (bucket 3); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 370.4 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
