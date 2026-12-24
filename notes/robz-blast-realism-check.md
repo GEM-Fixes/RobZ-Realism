@@ -340,7 +340,7 @@ The four points of robz-rocket-launcher-strength.md:
   burning ammunition, script blasts). Those wound a player's man as before.
 
 **Why computer-run men were left out:** neither cost nor sync. The rings came with the bleeding, and bleeding is for a player's men only, because
-only they are told to bandage or keep still. It is a design rule from the mod before 1.31, not a mistake.
+only they are told to bandage or keep still [I]. It is a design rule that version 1.30.10 had already, not a mistake.
 
 ### Large rounds
 
@@ -367,7 +367,7 @@ only they are told to bandage or keep still. It is a design rule from the mod be
 - The strong centre is now 0.95 m x kg^(1/3) for the 20 cm Type 4, BM-31, 28 cm, Petard, 21 cm Italian, Sturmtiger and the three 250 kg class bombs.
   The second wave, which breaks light vehicles and buildings farther out, is unchanged.
 - The 15 cook-off rows that copy these rounds (`robz_cookoff_gen.inc`) got the same values by hand. The generator needs the game's own files
-  and was not run; it gives the same rows from the round files.
+  and was not run here; it should give the same rows from the round files.
 
 ### Men killed by one burst, before and after
 
