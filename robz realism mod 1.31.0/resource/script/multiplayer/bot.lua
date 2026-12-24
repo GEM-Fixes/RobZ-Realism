@@ -114,13 +114,19 @@ Context = {
 	MapRefused = false, -- true while the entry of a map name that is not sure is left out (LabelFlags)
 	FlagTurn = {},     -- flag name -> order for flags without coordinates, different for each bot
 	-- RobZ Realism 2026-12-24 (see "TOWED GUNS" below)
-	Guns = {},         -- squadId -> { since = Elapsed() when it was bought, flag = the flag it is to hold }
+	Guns = {},         -- squadId -> { since = Elapsed() when it was bought, flag = the flag it is to hold, towed, freeAt }
+	Tractors = {},     -- squadId of a tractor -> { flag = where it takes its gun, till = Elapsed() when it drives back }
 	GunCrews = nil,    -- { push, barrage }: what the crews of this game version do by themselves (CrewsPushGuns)
 	LastGunTime = 0,   -- Elapsed() at last front gun trickle
 	LastBarrageGunTime = 0, -- Elapsed() at last howitzer or mortar trickle
-	GunCheckTime = nil, -- Elapsed() at the last look at both
-	PairInfo = nil,    -- the unit of the pair card that has just arrived; its second gun comes in the same quant
+	LastAaGunTime = 0, -- Elapsed() at last anti-aircraft gun trickle
+	GunCheckTime = nil, -- Elapsed() at the last look at them
+	BigGun = nil,      -- { unit, from }: the dear gun the bot saves for right now
+	BigGunNext = 0,    -- Elapsed() from which it may save again
+	BigGuns = {},      -- unit name -> how many of this dear gun were bought
+	PairInfo = nil,    -- the unit of the card of two squads that has just arrived; the second one comes in the same quant
 	PairQuant = nil,
+	PairTractor = nil, -- squadId of the first of the two when it is a tractor
 }
 
 -- Wave spawning. The engine accepts at most ~1 Spawn per quant tick, so a wave
@@ -661,6 +667,8 @@ end
 function UnitReady(unit)
 	local state = CardState(unit.unit)
 	if state.out or Elapsed() < state.waitUntil then return false end
+	-- The bot saves for a dear gun (SaveForGun): only this gun and cappers may be bought.
+	if Context.BigGun and unit ~= Context.BigGun.unit and not unit.line then return false end
 	local failed = Context.FailCooldown[unit.unit]
 	return failed == nil or Elapsed() - failed >= FailCooldownSec
 end
@@ -671,7 +679,8 @@ function SpawnUnit(unit, size)
 	if state.out then return false end
 	Context.AskedCard = state.steps[state.step][state.at]
 	-- A pair of guns comes as two squads, or the order to a squad would move only the first gun.
-	if GunPairs and GunPairs[Context.AskedCard] then size = 1 end
+	-- So does a tractor with its gun, or the gun could get no order of its own.
+	if GunPairs and (GunPairs[Context.AskedCard] or GunTows[Context.AskedCard]) then size = 1 end
 	return BotApi.Commands:Spawn(Context.AskedCard, size)
 end
 
@@ -1093,6 +1102,11 @@ function SpawnSlotFree()
 			end
 			if lost.wave and lost.wave == Context.LastWaveTime then Context.WaveRemaining = Context.WaveRemaining + 1 end
 			Context.LastLost = lost
+			-- A dear gun without a card in this preset: save for another one at once (SaveForGun).
+			if lost.info and lost.info.dear and lost.info.gun then
+				Context.BigGunNext = Elapsed()
+				Context.BigGuns[lost.info.unit] = math.max(0, (Context.BigGuns[lost.info.unit] or 0) - 1)
+			end
 		else
 			return false
 		end
@@ -2263,9 +2277,12 @@ function OnGameStart()
 	Context.LastSupportVehicleTime = 0
 	Context.LastGunTime = 0
 	Context.LastBarrageGunTime = 0
+	Context.LastAaGunTime = 0
+	Context.BigGun, Context.BigGunNext, Context.BigGuns = nil, 0, {}
+	Context.Tractors = {}
 	Context.GunCheckTime = nil
 	Context.Guns = {}
-	Context.PairInfo, Context.PairQuant = nil, nil
+	Context.PairInfo, Context.PairQuant, Context.PairTractor = nil, nil, nil
 	Context.GunCrews = CrewsPushGuns()
 	print("[AISPAWN] GUN_CREWS push=" .. tostring(Context.GunCrews.push == true)
 		.. " barrage=" .. tostring(Context.GunCrews.barrage == true) .. PidTag())
@@ -2470,16 +2487,26 @@ end
 --                flag is lost or the front has moved on by GunKeepDist.
 --   barrage guns (gun = "howitzer", "mortar"): the rearmost held flag from which the weapon covers the front. The crews
 --                pick the targets themselves (AS64's aiBarrage, list as64/resource/set/as64/barrage.set).
+--   anti-aircraft guns (gun = "aa"): a held flag like the front guns, one that has no other gun if there is one.
+-- Guns too heavy to push far (slow = true) stay where they first stand: at the rearmost held flag, or, howitzers, at the spawn.
+-- Cards with a tractor (GunTows, bot.data.lua): the tractor takes the gun to its flag. The bots have no order to unhitch, so the
+-- script at the end of robz_load.inc lets the gun go when the tractor of a bot has stopped.
 -- The bot cannot see whether the crew of a gun still lives, and a gun without a crew stays in the list of squads. So a gun
 -- counts against its cap for GunCountSec only, and GunSpare is how many more than the cap may stand at most.
 -- ==========================================================================================
 local UnitsPerMetre = 20 -- map units, the scale of the coordinates in flag_sectors.lua
 FrontGunCap      = 1     -- front guns; one more against tanks for every second bot of a team
 BarrageGunCap    = 1     -- howitzers and mortars together, besides the artillery on vehicles and the light mortars
+AaGunCap         = 1     -- for the bots that have no howitzers: every other one of a team, or a bot that is alone
 GunSpare         = 2
 local FrontGunIntervalSec   = 120 -- seconds between front guns, half of it against tanks
 local BarrageGunIntervalSec = 120
-local BarrageGunRetrySec = 20
+local AaGunIntervalSec = 180
+local BigGunSaveSec  = 200 -- the bot saves for a dear gun for so long and buys only cappers meanwhile,
+local BigGunRestSec  = 720 -- and starts to save again this long after it ended
+local BigGunAskSec   = 5   -- seconds between two attempts to buy it
+local TowSec         = 300 -- the tractor drives back after this
+local TowFreeSec     = 120 -- a gun behind its tractor takes no orders; the first own order comes after this
 local GunCountSec    = 600
 local GunRotationPeriod = 60 * 1000 -- ms between two orders; a failed push starts again with the next one
 local GunKeepDist    = 200 * UnitsPerMetre -- the reach of an anti-tank gun
@@ -2498,11 +2525,16 @@ local function IsBarrageGun(entry)
 	return entry.gun == "howitzer" or entry.gun == "mortar"
 end
 
--- Bought front guns (barrage = false) or barrage guns (true): those that count against the cap, and all that stand.
-function GunCount(barrage)
+local function GunKind(entry)
+	if IsBarrageGun(entry) then return "barrage" end
+	return entry.gun == "aa" and "aa" or "front"
+end
+
+-- Bought guns of a kind ("front", "barrage", "aa"): those that count against the cap, and all that stand.
+function GunCount(kind)
 	local live, all = 0, 0
 	for squadId, entry in pairs(Context.FieldUnits) do
-		if entry.class == UnitClass.Cannon and IsBarrageGun(entry) == barrage then
+		if entry.class == UnitClass.Cannon and GunKind(entry) == kind then
 			all = all + 1
 			local gun = Context.Guns[squadId]
 			if gun and Elapsed() - gun.since < GunCountSec then live = live + 1 end
@@ -2511,8 +2543,8 @@ function GunCount(barrage)
 	return live, all
 end
 
-local function GunRoom(barrage, cap)
-	local _, all = GunCount(barrage)
+local function GunRoom(kind, cap)
+	local _, all = GunCount(kind)
 	return all < cap + GunSpare and cap or 0
 end
 
@@ -2520,28 +2552,42 @@ function FrontGunCapNow(tanks)
 	if Elapsed() < (Context.ArmorBankUntil or 0) then return 0 end
 	local cap = FrontGunCap
 	if Context.AssaultGunDesignated and tanks then cap = cap + 1 end
-	return GunRoom(false, cap)
+	return GunRoom("front", cap)
 end
 
 -- Like the artillery on vehicles: none while the bot is far behind or saves for armour.
 function BarrageGunCapNow(flags)
 	if not Context.GunCrews.barrage then return 0 end
 	if Elapsed() < (Context.ArmorBankUntil or 0) or FlagDeficit(flags) >= BadlyLosingDeficit then return 0 end
-	return GunRoom(true, BarrageGunCap)
+	return GunRoom("barrage", BarrageGunCap)
+end
+
+function AaGunCapNow()
+	if Elapsed() < (Context.ArmorBankUntil or 0) then return 0 end
+	if Context.AssaultGunDesignated and (BotApi.Instance.teamSize or 1) > 1 then return 0 end
+	return GunRoom("aa", AaGunCap)
+end
+
+-- Cap of a kind of gun right now.
+local function GunCapNow(flags, kind)
+	if kind == "front" then return FrontGunCapNow(BotApi.Commands:EnemyHasTanks()) end
+	if kind == "barrage" then return BarrageGunCapNow(flags) end
+	return AaGunCapNow()
 end
 
 -- A towed gun that can be bought now, or nil. A card that brings two is taken only while no such gun counts.
-function GetGunUnit(barrage)
+function GetGunUnit(kind, dear)
 	local roster = Purchases[1] and Purchases[1].Units[BotApi.Instance.army]
 	if not roster then return nil end
 	local elapsed = Elapsed()
-	local live = GunCount(barrage)
+	local live = GunCount(kind)
 	local tanks = BotApi.Commands:EnemyHasTanks()
 	local guns = {}
 	for i, t in pairs(roster) do
-		if t.class == UnitClass.Cannon and IsBarrageGun(t) == barrage
+		if t.class == UnitClass.Cannon and GunKind(t) == kind
 		and (t.unlock == nil or elapsed >= t.unlock)
 		and (t.gun ~= "howitzer" or Context.AssaultGunDesignated) -- howitzers for every second bot of a team
+		and not t.dear == not dear
 		and UnitReady(t)
 		and (live == 0 or not GunPairs[CardNow(t)]) then
 			table.insert(guns, t)
@@ -2549,6 +2595,7 @@ function GetGunUnit(barrage)
 	end
 	if #guns == 0 then return nil end
 	return GetRandomItem(guns, function(t)
+		if dear then return t.priority / (1 + 3 * (Context.BigGuns[t.unit] or 0)) end -- each of them gets its turn
 		if t.gun == "infantry" then return t.priority * (tanks and 0.3 or 1.5) end
 		if t.gun == "at" then return t.priority * (tanks and GunRatingMul(t.unit) or 0.5) end
 		return t.priority
@@ -2584,13 +2631,16 @@ local function GunFlagGood(flags, entry, name, isNew)
 	if IsBarrageGun(entry) then
 		local reach = entry.reach * UnitsPerMetre
 		if isNew then return d >= BarrageMinDist and d <= reach * BarrageShare end
-		return d >= BarrageMinDist / 2 and d <= reach
+		return d >= BarrageMinDist / 2 and (entry.slow or d <= reach)
 	end
+	if entry.slow then return true end
 	return d <= GunKeepDist
 end
 
--- The held flag for a gun, or nil: a howitzer that covers the front from no held flag stays where it is.
-local function PickGunFlag(flags, squad, entry)
+-- The held flag for a gun, or nil: a howitzer that covers the front from no held flag stays where it is. A gun behind a
+-- tractor always gets one, or it would never be let go.
+local function PickGunFlag(flags, squad, entry, towed)
+	if entry.slow and not towed and IsBarrageGun(entry) then return nil end
 	local taken = {}
 	for other, gun in pairs(Context.Guns) do
 		if other ~= squad and gun.flag then taken[gun.flag] = true end
@@ -2603,7 +2653,9 @@ local function PickGunFlag(flags, squad, entry)
 			local d = FrontDistance(flags, label)
 			local key = 0
 			if IsBarrageGun(entry) then
-				if d then key = GunFlagGood(flags, entry, name, true) and (label.axis or 0.5) or nil end
+				if d then key = GunFlagGood(flags, entry, name, true) and (label.axis or 0.5) or towed and 9 + (label.axis or 0.5) or nil end
+			elseif entry.slow and not towed then
+				key = label and label.axis or 0.5
 			else
 				local owner = Context.FlagOwner[name]
 				key = (d or 0) + (taken[name] and GunShareDist or 0)
@@ -2623,8 +2675,9 @@ function OrderGun(flags, squad, entry)
 		gun = { since = Elapsed() }
 		Context.Guns[squad] = gun
 	end
+	if entry.slow and gun.flag and not GunFlagGood(flags, entry, gun.flag) then return end -- it stays and fights there
 	if not (gun.flag and GunFlagGood(flags, entry, gun.flag)) then
-		local name = PickGunFlag(flags, squad, entry)
+		local name = PickGunFlag(flags, squad, entry, gun.towed and not gun.flag)
 		if name and name ~= gun.flag then
 			print("[AISPAWN] GUN_FLAG squad=" .. tostring(squad) .. " unit=" .. tostring(entry.unit)
 				.. " flag=" .. tostring(name) .. PidTag())
@@ -2632,7 +2685,28 @@ function OrderGun(flags, squad, entry)
 		gun.flag = name or gun.flag
 		if not name then return end
 	end
+	if gun.freeAt and Elapsed() < gun.freeAt then return end
 	BotApi.Commands:CaptureFlag(squad, gun.flag)
+end
+
+-- To the flag of its gun first, later to the rearmost held flag.
+function OrderTractor(flags, squad)
+	local tow = Context.Tractors[squad]
+	if tow and Elapsed() < tow.till and flags.byName[tow.flag] and not IsEnemyFlag(flags, flags.byName[tow.flag]) then
+		BotApi.Commands:CaptureFlag(squad, tow.flag)
+		return
+	end
+	local best, bestKey
+	for _, flag in pairs(flags.list) do
+		if IsCapturedFlag(flags, flag) then
+			local label = Context.FlagLabel[flag.name]
+			local key = label and label.axis or 0.5
+			if not best or key < bestKey or (key == bestKey and FlagBefore(flag.name, best)) then
+				best, bestKey = flag.name, key
+			end
+		end
+	end
+	if best then BotApi.Commands:CaptureFlag(squad, best) end
 end
 
 -- Shared "capped keep-alive trickle" pattern: attempt at most one spawn of a capped,
@@ -2679,27 +2753,60 @@ function TryCappedTrickle(flags, cfg)
 	return ok
 end
 
--- The two trickles of the towed guns, looked at once a second at most.
+-- One trickle of the towed guns.
+local function TryGun(flags, kind, field, label, interval, cap, phaseGate)
+	return TryCappedTrickle(flags, {
+		lastTimeField = field, interval = interval, cap = cap, label = label, phaseGate = phaseGate,
+		liveCountFn = function() return (GunCount(kind)) end,
+		unitPickerFn = function() return GetGunUnit(kind) end,
+	})
+end
+
+-- The trickles of the towed guns, looked at once a second at most.
 function GunTrickle(flags)
 	if not (Context.GunCrews and Context.GunCrews.push) or Context.GunCheckTime == Elapsed() then return false end
 	Context.GunCheckTime = Elapsed()
 	local tanks = BotApi.Commands:EnemyHasTanks()
-	if TryCappedTrickle(flags, {
-		lastTimeField = "LastGunTime", interval = FrontGunIntervalSec * (tanks and 0.5 or 1), cap = FrontGunCapNow(tanks),
-		liveCountFn = function() return (GunCount(false)) end,
-		unitPickerFn = function() return GetGunUnit(false) end, label = "GUN",
-	}) then return true end
-	local bought = TryCappedTrickle(flags, {
-		lastTimeField = "LastBarrageGunTime", interval = BarrageGunIntervalSec, cap = BarrageGunCapNow(flags),
-		liveCountFn = function() return (GunCount(true)) end,
-		unitPickerFn = function() return GetGunUnit(true) end, label = "BARRAGEGUN",
-		phaseGate = function() return CurrentPhase(Elapsed()).name ~= "early" end,
-	})
-	-- Refused, mostly for want of money: ask again soon, or the dear howitzers hardly ever come.
-	if not bought and Context.LastBarrageGunTime == Elapsed() then
-		Context.LastBarrageGunTime = Elapsed() - BarrageGunIntervalSec + BarrageGunRetrySec
+	return TryGun(flags, "front", "LastGunTime", "GUN", FrontGunIntervalSec * (tanks and 0.5 or 1), FrontGunCapNow(tanks))
+		or TryGun(flags, "barrage", "LastBarrageGunTime", "BARRAGEGUN", BarrageGunIntervalSec, BarrageGunCapNow(flags),
+			function() return CurrentPhase(Elapsed()).name ~= "early" end)
+		or TryGun(flags, "aa", "LastAaGunTime", "AAGUN", AaGunIntervalSec, AaGunCapNow())
+end
+
+-- Dear guns (dear = true): a bot spends its money as it comes and would never have enough for them. So now and then, while it is
+-- not behind, it picks one and saves: no waves, no refills, only cappers (UnitReady), until the gun is bought or BigGunSaveSec
+-- are over. True while it saves.
+function SaveForGun(flags)
+	if not (Context.GunCrews and Context.GunCrews.push) then return false end
+	local big = Context.BigGun
+	if not big then
+		if Elapsed() < Context.BigGunNext or CurrentPhase(Elapsed()).name == "early" or IsLosing(flags)
+		or HeldFlagCount(flags) <= 0 or Elapsed() < (Context.ArmorBankUntil or 0) then return false end
+		Context.BigGunNext = Elapsed() + BigGunAskSec
+		local guns = {}
+		for _, kind in ipairs({ "front", "barrage", "aa" }) do
+			local gun = GunCount(kind) < GunCapNow(flags, kind) and GetGunUnit(kind, true)
+			if gun then table.insert(guns, gun) end
+		end
+		if #guns == 0 then return false end
+		big = { unit = guns[math.random(#guns)], from = Elapsed(), ask = 0 }
+		Context.BigGun = big
+		print("[AISPAWN] BIGGUN saves for " .. tostring(big.unit.unit) .. PidTag())
 	end
-	return bought
+	if Elapsed() - big.from >= BigGunSaveSec or IsLosing(flags) or CardOut(big.unit) then
+		Context.BigGun, Context.BigGunNext = nil, Elapsed() + BigGunRestSec
+		return false
+	end
+	if Elapsed() < big.ask or not SpawnSlotFree() or not UnitReady(big.unit) then return true end
+	big.ask = Elapsed() + BigGunAskSec
+	local ok = SpawnUnit(big.unit, MaxSquadSize)
+	print("[AISPAWN] BIGGUN try=" .. tostring(big.unit.unit) .. " ok=" .. tostring(ok))
+	if ok then
+		ClaimSpawnSlot({ kind = "trickle", info = big.unit })
+		Context.BigGuns[big.unit.unit] = (Context.BigGuns[big.unit.unit] or 0) + 1
+		Context.BigGun, Context.BigGunNext = nil, Elapsed() + BigGunRestSec
+	end
+	return true
 end
 
 function OnGameQuant()
@@ -2738,7 +2845,9 @@ function OnGameQuant()
 
 	-- Drive the in-progress wave: one Spawn every WaveSpawnSpacing quants (the
 	-- engine accepts ~1 spawn per tick, so attempts must be spread across quants).
-	if Context.WaveRemaining > 0 then
+	if SaveForGun(flags) then
+		-- nothing else is bought for the time being
+	elseif Context.WaveRemaining > 0 then
 		Context.LastBackfillTime = Elapsed() -- no idle backfill while a wave is running
 		Context.WaveCooldown = Context.WaveCooldown - 1
 		if Context.WaveCooldown <= 0 then
@@ -3002,6 +3111,7 @@ function OnGameQuant()
 			Context.CapperTarget[squadId] = nil
 			Context.AirborneSquads[squadId] = nil
 			Context.Guns[squadId] = nil
+			Context.Tractors[squadId] = nil
 		end
 	end
 	PruneGroups()
@@ -3197,6 +3307,10 @@ function CaptureFlag(squad, flags)
 		return
 	end
 	-- A gun with a crew keeps to one flag; a new one every few minutes would have the crew push it about all the time.
+	if Context.Tractors[squad] then
+		OrderTractor(flags, squad)
+		return
+	end
 	local gunner = Context.FieldUnits[squad]
 	if gunner and gunner.gun then
 		OrderGun(flags, squad, gunner)
@@ -3265,12 +3379,30 @@ function OnGameSpawn(args)
 	end
 	Context.LastLost = nil
 	if d and d.info and d.card then CardArrived(d.info, d.card) end
-	-- The second gun of a pair card (GunPairs) comes right behind the first.
+	-- Cards of two squads: the second gun of a pair (GunPairs), the gun behind its tractor (GunTows). It comes right behind the
+	-- first squad.
 	if not d and Context.PairInfo and Context.PairQuant == Context.MatchQuants then
 		d = { kind = "trickle", info = Context.PairInfo }
-		Context.PairInfo = nil
-	elseif d and d.info and d.card and GunPairs[d.card] then
+		if Context.PairTractor then
+			local gun = { since = Elapsed(), towed = true, freeAt = Elapsed() + TowFreeSec }
+			Context.Guns[args.squadId] = gun
+			Context.FieldUnits[args.squadId] = d.info
+			local flags = ReadFlags()
+			OrderGun(flags, args.squadId, d.info)
+			if gun.flag then
+				Context.Tractors[Context.PairTractor] = { flag = gun.flag, till = Elapsed() + TowSec }
+				OrderTractor(flags, Context.PairTractor)
+			end
+		end
+		Context.PairInfo, Context.PairTractor = nil, nil
+	elseif d and d.info and d.card and (GunPairs[d.card] or GunTows[d.card]) then
 		Context.PairInfo, Context.PairQuant = d.info, Context.MatchQuants
+		Context.PairTractor = nil
+		if GunTows[d.card] then
+			Context.PairTractor = args.squadId
+			Context.Tractors[args.squadId] = { till = 0 }
+			d = { kind = "trickle", info = { class = UnitClass.Support, unit = "tractor of " .. tostring(d.info.unit) } }
+		end
 	end
 	local info = d and d.info
 	print("[AISPAWN] CONFIRM squad=" .. tostring(args.squadId)

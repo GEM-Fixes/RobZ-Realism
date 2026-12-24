@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Bots buy every gun: AA, heavy howitzers, 8.8 cm and more, guns with a tractor (2026-12-24, AS64 1.3.0 Enhanced only, not run in the game)
+
+Owner 2026-12-24: "Nothing should be left out for the bot". Open item N-934.
+- All gun cards of the buy lists are now in the bots' lists, 121 more, for every army and year (without the hero cards).
+- Anti-aircraft guns, 20 to 40 mm: at a held flag near the front, one at a time, for the bots of a team that buy no howitzers.
+- 15 cm howitzers and more, heavy mortars, Nebelwerfer 42, Land Mattress, 20 cm rockets: barrage guns, under the same cap as before.
+- 8.8 cm, 3.7 inch, 85 to 128 mm guns, the heavy MG stands and the sIG 33: front guns.
+- Guns with a tractor: the tractor takes the gun to its flag, lets it go when it has stood for 4 s, and drives back. New script at the end of
+  robz_load.inc, only for tractors that no player leads and only in matches.
+- Guns that a crew can hardly push (Pak 43, Moerser 18, Long Tom and others) follow no front: without a tractor an anti-tank gun takes the
+  rearmost held flag, a howitzer barrages from the spawn.
+- Guns of 450 MP and more: now and then, while it is not behind, a bot saves up to 200 s for one and buys only cappers meanwhile; then
+  12 minutes without that. Before, it had never enough for them.
+
 ## Guns and artillery start on fire at will (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "Have guns and artillery start off hold fire then", for every version of the game ("No it's fine" to a limit on AS64

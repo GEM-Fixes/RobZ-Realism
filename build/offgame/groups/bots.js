@@ -62,7 +62,7 @@ function run(S, K, o) {
     K.is(at + 'bought where crews do not push', no.roles.guns || 0, 0, BOT);
     K.is(at + 'script errors', list(yes.errors.filter(e => !HARMLESS.test(e))), 'none', BOT);
     K.is(at + 'bought where crews push', (yes.roles.guns || 0) > 0, true, BOT);
-    K.below(at + 'standing at once', yes.gunsAlive || 0, 7, BOT);
+    K.below(at + 'standing at once', yes.gunsAlive || 0, 9, BOT);
   }
 
   // ---- the seat of a bot in its team, for both orders of the lobby list

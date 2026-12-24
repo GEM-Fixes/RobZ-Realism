@@ -12,7 +12,8 @@
 --   year presets stand in CardPlaces.
 -- 2026-12-23: two rows for the GAZ-AAA with DShK (rus, rus_guard).
 -- 2026-12-24 owner: "If the AI can move it's cannons and they understand the ene system add cannons to robz bots as you
---   think is logical", "And the barrage stuff": towed cannons, howitzers and 8 cm mortars, the rows of class Cannon.
+--   think is logical", "And the barrage stuff": towed cannons, howitzers and 8 cm mortars, the rows of class Cannon. Later the same day:
+--   "Nothing should be left out for the bot": all other guns, with and without a tractor.
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
 -- Licence of the source, kept as its terms ask:
@@ -199,7 +200,7 @@ FactionBias = {
 -- All names are checked against the buy lists by build/offgame/groups/bots.js.
 -- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything": the names of that change
 -- (first written as `also` lists in the rows of Purchases) stand here too, one table for everything (joined 2026-12-23).
--- Without a line on purpose: fixed guns and hero cards.
+-- Without a line on purpose: hero cards.
 -- 2026-12-24: towed guns have lines too. Was: left out, because bots placed them once and left them.
 -- ====================================================================================================
 CardPlaces = {
@@ -221,6 +222,12 @@ CardPlaces = {
 	["qf2"]                        = { "qf2", "qf2_40" },
 	["qf6"]                        = { "qf6", "qf6_42" },
 	["pdr25"]                      = { "pdr25", "how_b(eng)" },
+	["3.7_towed"]                  = { "3.7_towed", "how_aa(eng)" },
+	["bl45_towed"]                 = { "bl45_towed", "bl45(eng)" },
+	["bl6_towed"]                  = { "bl6_towed", "how_a(eng)" },
+	["long_tom_towed_eng"]         = { "long_tom_towed_eng", "long_tom(eng)" },
+	["bl72_towed"]                 = { "bl72_towed", "bl72(eng)" },
+	["land_mattress(eng)"]         = { "land_mattress(eng)", "land_mattress" },
 
 	-- GERMANY
 	["grenadiers_44(ger)"]        = { "grenadiers_44(ger)", "grenadiers_43(ger)", "grenadiers_42(ger)", "grenadiers_40(ger)" },
@@ -247,6 +254,10 @@ CardPlaces = {
 	["np_pak40_seq(ger)"]          = { { "np_pak40_seq(ger)", "np_pak40_seqx2(ger)" }, "np_pak40" },
 	["75mm_leig18_seq(ger)"]       = { { "75mm_leig18_seq(ger)", "75mm_leig18_seq2(ger)" }, "75mm_leig18" },
 	["lefh18"]                     = { "lefh18", "how_b(ger)" },
+	["flak36a_towed"]              = { "flak36a_towed", "how_aa(ger)", "how_aa_2(ger)" },
+	["sfh18_towed"]                = { "sfh18_towed", "how_a(ger)" },
+	["morser18"]                   = { "morser18", "morser18(ger)" },
+	["pak43_towed"]                = { "pak43_towed", "pak43" },
 
 	-- GERMANY SS
 	["grenadiers_44(ger_ss)"]    = { "grenadiers_44(ger_ss)", "grenadiers_43(ger_ss)", "grenadiers_42(ger_ss)", "grenadiers_41(ger_ss)" },
@@ -266,6 +277,11 @@ CardPlaces = {
 	["marder_3m_ss"]             = { "marder_3m_ss", "marder_3h_ss(ger_ss)" },
 	["np_pak40_ss(ger_ss)"]        = { { "np_pak40_ss(ger_ss)", "np_pak40_ssx2(ger_ss)" } },
 	["lefh18_ss(ger_ss)"]          = { "lefh18_ss(ger_ss)", "how_b(ger_ss)" },
+	["flak36a_towed_ss"]           = { "flak36a_towed_ss", "how_aa(ger_ss)" },
+	["flak18a_towed_ss"]           = { "flak18a_towed_ss", "flak18a_ss(ger_ss)" },
+	["sfh18_towed_ss"]             = { "sfh18_towed_ss", "how_a(ger_ss)" },
+	["morser18_ss"]                = { "morser18_ss", "morser18(ger_ss)" },
+	["pak44_towed_ss"]             = { "pak44_towed_ss", "pak44_ss(ger_ss)" },
 
 	-- OSTFRONT
 	["officers(ger2)"] = { { "officers(ger2)", "officers_40(ger2)" } },
@@ -277,6 +293,10 @@ CardPlaces = {
 	["m4a3e8_seq(usa)"]  = { { "m4a3e8_seq(usa)", "m4a3e8_seqx2(usa)" }, "m4sherman" },
 	["m10wolverine"]     = { "m10wolverine", "m10wolverine_42" },
 	["m2a1l"]                      = { "m2a1l", "how_b(usa)" },
+	["bofors"]                     = { "bofors", "how_aa(usa)" },
+	["m114_towed"]                 = { "m114_towed", "how_a(usa)" },
+	["longtom_155mm_towed"]        = { "longtom_155mm_towed", "longtom_155mm(usa)" },
+	["m115_towed"]                 = { "m115_towed", "m115(usa)" },
 
 	-- SOVIET UNION
 	["riflemans(rus)"] = { { "riflemans(rus)", "riflemansv2(rus)", "riflemansv3(rus)", "riflemansv4(rus)", "riflemansv5(rus)" }, "riflemans_42(rus)", "riflemans_41(rus)" },
@@ -295,6 +315,10 @@ CardPlaces = {
 	["zis3_seq(rus)"]              = { { "zis3_seq(rus)", "zis3_seqx2(rus)" }, "zis3", "zis3_42" },
 	["m30_1938"]                   = { "m30_1938", "how_b(rus)" },
 	["bm_37_seq(rus)"]             = { { "bm_37_seq(rus)", "bm_37_seqx2(rus)" }, "bm_37" },
+	["k61(rus)"]                   = { "k61(rus)", "how_aa(rus)" },
+	["np_ml20_towed"]              = { "np_ml20_towed", "np_ml20(rus)" },
+	["np_52k_43_towed"]            = { "np_52k_43_towed", "np_52k_43" },
+	["d1_towed"]                   = { "d1_towed", "how_a(rus)" },
 
 	-- SOVIET GUARDS
 	["officers(rus_guard)"] = { { "officers(rus_guard)", "officers_40(rus_guard)" } },
@@ -319,6 +343,7 @@ CardPlaces = {
 	["m1139_seq"]           = { { "m1139_seq", "m1139_seqx2" } },
 	["m7518_seq"]           = { { "m7518_seq", "m7518_seqx2" } },
 	["resita_seq"]                 = { { "resita_seq", "resita_seqx2" } },
+	["brixia45_seq"]               = { { "brixia45_seq", "brixia45_seqx2", "brixia45_seqx3" } },
 }
 
 -- Units of one roster that sit in the same place of the buy menu use the same line, so the bot keeps one pointer for them.
@@ -334,6 +359,31 @@ GunPairs = {
 	["zis3_seqx2(rus)"]       = true,
 	["bm_37_seqx2(rus)"]      = true,
 	["resita_seqx2"]          = true,
+}
+
+-- Cards that bring a tractor with the gun behind it. The bot asks for them as two squads: the tractor drives to the flag, lets
+-- the gun go there (robz_load.inc, {on move off} of the tractors) and drives back. 2026-12-24, all of them in the buy lists.
+GunTows = {
+	["155mm_mle1917"] = true, ["15_cm_sig33_towed"] = true, ["15_cm_sig33_towed_ss"] = true, ["25-pdr_towed"] = true,
+	["2cm_flakvierling38_towed"] = true, ["2cm_flakvierling38_towed_ss"] = true, ["3.7_towed"] = true,
+	["37mm_flak_36_towed"] = true, ["37mm_flak_36_towed_ger2"] = true, ["37mm_flak_36_towed_ss"] = true,
+	["61k_towed_guard"] = true, ["61k_towed_rus"] = true, ["bl45_towed"] = true, ["bl6_towed"] = true, ["bl72_towed"] = true,
+	["bofors_towed"] = true, ["bofors_towed_eng"] = true, ["bs3_towed"] = true, ["bs3_towed_guard"] = true,
+	["cannone9053"] = true, ["d1_towed"] = true, ["d1_towed_guard"] = true, ["flak18a_towed_ss"] = true,
+	["flak36a_fin"] = true, ["flak36a_towed"] = true, ["flak36a_towed_ss"] = true, ["flak36a_vet_towed_ger2"] = true,
+	["how_pak3"] = true, ["land_mattress_towed"] = true, ["lefh18_towed"] = true, ["lefh18_towed_ger2"] = true,
+	["lefh18_towed_ss"] = true, ["long_tom_towed_eng"] = true, ["longtom_155mm_towed"] = true,
+	["longtom_155mm_vet_towed"] = true, ["m114_towed"] = true, ["m114_vet_towed"] = true, ["m115_towed"] = true,
+	["m115_vet_towed"] = true, ["m2a1l_towed"] = true, ["m2a1l_vet_towed"] = true, ["m30_1938_towed"] = true,
+	["m30_1938_towed_guard"] = true, ["morser18"] = true, ["morser18_ss"] = true, ["nebelwerfer41_towed"] = true,
+	["nebelwerfer41_towed_ss"] = true, ["nebelwerfer42_towed"] = true, ["nebelwerfer42_towed_ss"] = true,
+	["np_52k_43_towed"] = true, ["np_52k_43_towed_guard"] = true, ["np_m5cannon_towed"] = true, ["np_ml20_towed"] = true,
+	["np_ml20_towed_guard"] = true, ["np_pak40_towed"] = true, ["np_pak40_towed_ss"] = true, ["obice14940"] = true,
+	["obice210"] = true, ["pak43_towed"] = true, ["pak43_towed_hun"] = true, ["pak43_vet_towed_ger2"] = true,
+	["pak44_towed_ss"] = true, ["qf17_towed"] = true, ["sfh18_towed"] = true, ["sfh18_towed_ger2"] = true,
+	["sfh18_towed_ss"] = true, ["t4_75mm_towed"] = true, ["t90_75m_towed"] = true, ["t91_105mm_towed"] = true,
+	["t96_150mm_towed"] = true, ["type4_200mm_towed"] = true, ["type_89_towed"] = true, ["zis2_towed"] = true,
+	["zis2_towed_guard"] = true, ["zis3_towed"] = true, ["zis3_towed_guard"] = true,
 }
 
 -- The single soldier that takes empty flags: "riflemans2(<army>)" in every army but this one, whose cards have their own
@@ -354,7 +404,11 @@ Purchases = {
 	-- RobZ Realism 2026-12-24: `gun` marks a gun with a crew: "at" (anti-tank) and "infantry" (direct fire) go to the held flag
 	-- next to the front; "howitzer" and "mortar" to a held flag further back, from which `reach` (metres, the range of the
 	-- weapon) covers the front. `unlock` of these rows is the first time the card can be bought.
-	-- Left out: crews of one man (they cannot push), guns too heavy to push (8.8 cm Pak 43, 15 cm and more), fixed and AA guns.
+	-- "aa" (light anti-aircraft guns) go to a held flag like the front guns, under their own cap. `slow` marks guns that the crew
+	-- pushes at 1.5 to 3 km/h: without a tractor (GunTows) an anti-tank gun takes the rearmost held flag, a howitzer stays at the
+	-- spawn and barrages from there, and none of them follows the front.
+	-- `dear` marks guns of 450 MP and more: the bot saves for one of them now and then (SaveForGun).
+	-- 2026-12-24 owner: "Nothing should be left out for the bot": every gun card of the buy lists is in (all but the hero cards).
 	{--single full roster, infinite (category-driven selection)
 		Repeat = 0,
 		Units = {
@@ -403,10 +457,24 @@ Purchases = {
 				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
 				{priority=1.0, class=UnitClass.Cannon,     unit="qf2", gun="at",},
 				{priority=1.5, class=UnitClass.Cannon,     unit="qf6", gun="at", unlock=300,},
-				{priority=0.5, class=UnitClass.Cannon,     unit="qf17", gun="at", unlock=900,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="qf17", gun="at", unlock=900, dear=true,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="m8_howitzer(eng)", gun="infantry", unlock=120,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="pdr25", gun="howitzer", reach=410, unlock=120,},
 				{priority=0.8, class=UnitClass.Cannon,     unit="ml_3_inch_mk_ii", gun="mortar", reach=260, unlock=30,},
+				-- 2026-12-24 owner: "Nothing should be left out for the bot"
+				{priority=0.7, class=UnitClass.Cannon,     unit="3.7_towed", gun="at", unlock=900, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="qf17_towed", gun="at", unlock=900, dear=true,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="oerlikon", gun="aa", unlock=150,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="bofors(eng)", gun="aa", unlock=70,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="bofors_towed_eng", gun="aa", unlock=240,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="bl45_towed", gun="howitzer", reach=600, unlock=900, dear=true,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="bl6_towed", gun="howitzer", reach=350, unlock=720, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="25-pdr_towed", gun="howitzer", reach=410, unlock=120, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="long_tom_towed_eng", gun="howitzer", reach=760, unlock=1200, slow=true, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="bl72_towed", gun="howitzer", reach=600, unlock=1200, slow=true, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="land_mattress(eng)", gun="howitzer", reach=315, unlock=1200, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="land_mattress_towed", gun="howitzer", reach=315, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="4_2_inch_mk_ii", gun="mortar", reach=270, unlock=600, dear=true,},
 			},
 			["ger"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="volksgrens(ger)", line=true, inf="rifle",},
@@ -492,8 +560,29 @@ Purchases = {
 				{priority=2.0, class=UnitClass.Cannon,     unit="np_pak40_seq(ger)", gun="at", unlock=400,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="75mm_leig18_seq(ger)", gun="infantry", unlock=120,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="lefh18", gun="howitzer", reach=350, unlock=600,},
-				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer41", gun="howitzer", reach=310, unlock=900,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer41", gun="howitzer", reach=310, unlock=900, dear=true,},
 				{priority=0.8, class=UnitClass.Cannon,     unit="sgrw_34_ger", gun="mortar", reach=255, unlock=30,},
+				-- 2026-12-24 owner: "Nothing should be left out for the bot"
+				{priority=0.7, class=UnitClass.Cannon,     unit="flak36a_towed", gun="at", unlock=900, slow=true, dear=true,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="flak18a", gun="at", unlock=900, slow=true, dear=true,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="pak43_towed", gun="at", unlock=1200, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="np_pak40_towed", gun="at", unlock=400, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="pak44", gun="at", unlock=1200, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="15_cm_sig33", gun="infantry", unlock=600, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="15_cm_sig33_towed", gun="infantry", unlock=600, dear=true,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="2cm_flak38", gun="aa", unlock=150,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="2cm_flakvierling38", gun="aa", unlock=150,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="2cm_flakvierling38_towed", gun="aa", unlock=180,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="37mm_flak_36", gun="aa", unlock=180,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="37mm_flak_36_towed", gun="aa", unlock=180,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="sfh18_towed", gun="howitzer", reach=440, unlock=1200, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="morser18", gun="howitzer", reach=560, unlock=1200, slow=true, dear=true,},
+				{priority=0.2, class=UnitClass.Cannon,     unit="karlthor", gun="howitzer", reach=260, unlock=1200, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer42", gun="howitzer", reach=230, unlock=900, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer42_towed", gun="howitzer", reach=230, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="lefh18_towed", gun="howitzer", reach=350, unlock=600, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="nebelwerfer41_towed", gun="howitzer", reach=310, unlock=1020, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="sgrw_42_ger", gun="mortar", reach=300, unlock=600, dear=true,},
 			},
 			["ger_ss"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="grenadiers_44(ger_ss)", line=true, inf="rifle",},
@@ -577,8 +666,28 @@ Purchases = {
 				{priority=2.0, class=UnitClass.Cannon,     unit="np_pak40_ss(ger_ss)", gun="at", unlock=400,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="75mm_leig18_ss(ger_ss)", gun="infantry", unlock=120,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="lefh18_ss(ger_ss)", gun="howitzer", reach=350, unlock=600,},
-				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer41_ss(ger_ss)", gun="howitzer", reach=310, unlock=900,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer41_ss(ger_ss)", gun="howitzer", reach=310, unlock=900, dear=true,},
 				{priority=0.8, class=UnitClass.Cannon,     unit="sgrw_34_ss(ger_ss)", gun="mortar", reach=255, unlock=30,},
+				-- 2026-12-24 owner: "Nothing should be left out for the bot"
+				{priority=0.7, class=UnitClass.Cannon,     unit="flak36a_towed_ss", gun="at", unlock=900, slow=true, dear=true,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="flak18a_towed_ss", gun="at", unlock=900, slow=true, dear=true,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="pak43_ss(ger_ss)", gun="at", unlock=1200, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="np_pak40_towed_ss", gun="at", unlock=400, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="pak44_towed_ss", gun="at", unlock=1200, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="15_cm_sig33_ss(ger_ss)", gun="infantry", unlock=600, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="15_cm_sig33_towed_ss", gun="infantry", unlock=600, dear=true,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="2cm_flak38_ss(ger_ss)", gun="aa", unlock=150,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="2cm_flakvierling38_ss(ger_ss)", gun="aa", unlock=150,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="2cm_flakvierling38_towed_ss", gun="aa", unlock=180,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="37mm_flak_36_ss(ger_ss)", gun="aa", unlock=180,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="37mm_flak_36_towed_ss", gun="aa", unlock=180,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="sfh18_towed_ss", gun="howitzer", reach=440, unlock=1200, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="morser18_ss", gun="howitzer", reach=560, unlock=1200, slow=true, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer42_ss(ger_ss)", gun="howitzer", reach=230, unlock=900, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer42_towed_ss", gun="howitzer", reach=230, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="lefh18_towed_ss", gun="howitzer", reach=350, unlock=600, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="nebelwerfer41_towed_ss", gun="howitzer", reach=310, unlock=1020, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="sgrw_42_ss(ger_ss)", gun="mortar", reach=300, unlock=600, dear=true,},
 			},
 			["usa"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(usa)", line=true, inf="rifle",},
@@ -632,8 +741,24 @@ Purchases = {
 				{priority=1.5, class=UnitClass.Cannon,     unit="m1_57mm", gun="at", unlock=300,},
 				{priority=1.5, class=UnitClass.Cannon,     unit="np_m5cannon", gun="at", unlock=400,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="m8_howitzer", gun="infantry", unlock=120,},
-				{priority=1.0, class=UnitClass.Cannon,     unit="m2a1l", gun="howitzer", reach=380, unlock=600,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m2a1l", gun="howitzer", reach=380, unlock=600, dear=true,},
 				{priority=0.8, class=UnitClass.Cannon,     unit="81mm_brandt_usa", gun="mortar", reach=250, unlock=30,},
+				-- 2026-12-24 owner: "Nothing should be left out for the bot"
+				{priority=0.5, class=UnitClass.Cannon,     unit="np_m5cannon_towed", gun="at", unlock=400, dear=true,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="bofors", gun="aa", unlock=70,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="bofors_towed", gun="aa", unlock=240,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="maxson", gun="aa", unlock=150,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="m114_towed", gun="howitzer", reach=500, unlock=1200, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="longtom_155mm_towed", gun="howitzer", reach=760, unlock=1200, slow=true, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="m115_towed", gun="howitzer", reach=560, unlock=1200, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="m2a1l_towed", gun="howitzer", reach=380, unlock=600, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="m2a1l_vet", gun="howitzer", reach=380, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="m2a1l_vet_towed", gun="howitzer", reach=380, unlock=1200, dear=true,},
+				{priority=0.3, class=UnitClass.Cannon,     unit="m114_vet_towed", gun="howitzer", reach=500, unlock=1500, dear=true,},
+				{priority=0.3, class=UnitClass.Cannon,     unit="longtom_155mm_vet_towed", gun="howitzer", reach=790, unlock=1500, slow=true, dear=true,},
+				{priority=0.3, class=UnitClass.Cannon,     unit="m115_vet_towed", gun="howitzer", reach=560, unlock=1500, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="60mm_brandt_usa", gun="mortar", reach=245, unlock=30,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="4_2_inch_mortar_m_2", gun="mortar", reach=280, unlock=600, dear=true,},
 			},
 			["rus"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(rus)", line=true, inf="rifle",},
@@ -695,8 +820,23 @@ Purchases = {
 				{priority=2.0, class=UnitClass.Cannon,     unit="zis3_seq(rus)", gun="at", unlock=300,},
 				{priority=1.5, class=UnitClass.Cannon,     unit="zis2", gun="at", unlock=400,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="m43", gun="infantry", unlock=120,},
-				{priority=1.0, class=UnitClass.Cannon,     unit="m30_1938", gun="howitzer", reach=390, unlock=600,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m30_1938", gun="howitzer", reach=390, unlock=600, dear=true,},
 				{priority=0.8, class=UnitClass.Cannon,     unit="bm_37_seq(rus)", gun="mortar", reach=265, unlock=30,},
+				-- 2026-12-24 owner: "Nothing should be left out for the bot"
+				{priority=1.0, class=UnitClass.Cannon,     unit="np_52k", gun="at", unlock=600, dear=true,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="np_52k_43_towed", gun="at", unlock=600, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="zis3_towed", gun="at", unlock=300,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="zis2_towed", gun="at", unlock=400,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="bs3_towed", gun="at", unlock=1200, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="dshk_stank", gun="infantry", unlock=30,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="dshk_zenit", gun="aa", unlock=30,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="k61(rus)", gun="aa", unlock=210,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="61k_towed_rus", gun="aa", unlock=210,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="np_ml20_towed", gun="howitzer", reach=580, unlock=1200, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="203b4", gun="howitzer", reach=600, unlock=1200, dear=true,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="d1_towed", gun="howitzer", reach=410, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="m30_1938_towed", gun="howitzer", reach=390, unlock=600, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="pm_38", gun="mortar", reach=300, unlock=600, dear=true,},
 			},
 			["jap"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(jap)", line=true, inf="rifle",},
@@ -742,8 +882,18 @@ Purchases = {
 				{priority=1.5, class=UnitClass.Cannon,     unit="pak47", gun="at",},
 				{priority=1.5, class=UnitClass.Cannon,     unit="t90_75m", gun="at", unlock=400,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="type41_mountaingun", gun="infantry", unlock=180,},
-				{priority=1.0, class=UnitClass.Cannon,     unit="t91_105m", gun="howitzer", reach=360, unlock=600,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="t91_105m", gun="howitzer", reach=360, unlock=600, dear=true,},
 				{priority=0.8, class=UnitClass.Cannon,     unit="type97mortar", gun="mortar", reach=275, unlock=30,},
+				-- 2026-12-24 owner: "Nothing should be left out for the bot"
+				{priority=0.5, class=UnitClass.Cannon,     unit="t90_75m_towed", gun="at", unlock=400,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="t4_75mm_towed", gun="at", unlock=600, dear=true,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="type2_20mm", gun="aa", unlock=150,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="t91_105mm_towed", gun="howitzer", reach=360, unlock=600, dear=true,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="t96_150mm_towed", gun="howitzer", reach=400, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="type_89_towed", gun="howitzer", reach=670, unlock=1200, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="type4_200mm", gun="howitzer", reach=255, unlock=600, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="type4_200mm_towed", gun="howitzer", reach=255, unlock=600, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="type_97_150mm", gun="mortar", reach=275, unlock=600, dear=true,},
 			},
 			["ger2"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(ger2)", line=true, inf="rifle",},
@@ -790,9 +940,19 @@ Purchases = {
 				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
 				{priority=1.0, class=UnitClass.Cannon,     unit="pak36_ger2", gun="at",},
 				{priority=1.5, class=UnitClass.Cannon,     unit="pak38_ger2", gun="at", unlock=150,},
-				{priority=2.0, class=UnitClass.Cannon,     unit="pak40_ger2", gun="at", unlock=400,},
+				{priority=2.0, class=UnitClass.Cannon,     unit="pak40_ger2", gun="at", unlock=400, dear=true,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="lefh18_ger2", gun="howitzer", reach=350, unlock=600,},
 				{priority=0.8, class=UnitClass.Cannon,     unit="sgrw_34_vet", gun="mortar", reach=255, unlock=30,},
+				-- 2026-12-24 owner: "Nothing should be left out for the bot"
+				{priority=0.5, class=UnitClass.Cannon,     unit="how_pak3", gun="at", unlock=400, dear=true,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="flak36a_vet_towed_ger2", gun="at", unlock=900, slow=true, dear=true,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="pak43_vet_towed_ger2", gun="at", unlock=1200, slow=true, dear=true,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="2cm_flak38_ger2", gun="aa", unlock=90,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="37mm_flak_36_ger2", gun="aa", unlock=180,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="37mm_flak_36_towed_ger2", gun="aa", unlock=180,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="lefh18_towed_ger2", gun="howitzer", reach=350, unlock=900, dear=true,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="sfh18_towed_ger2", gun="howitzer", reach=440, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="sgrw_42_vet", gun="mortar", reach=300, unlock=600, dear=true,},
 			},
 			["rus_guard"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="specialinf(rus_guard)", line=true, inf="smg",},
@@ -842,8 +1002,22 @@ Purchases = {
 				{priority=2.0, class=UnitClass.Cannon,     unit="zis3_guard", gun="at", unlock=300,},
 				{priority=1.5, class=UnitClass.Cannon,     unit="zis2_guard", gun="at", unlock=400,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="m43_guard(rus_guard)", gun="infantry", unlock=120,},
-				{priority=1.0, class=UnitClass.Cannon,     unit="m30_1938_guard(rus_guard)", gun="howitzer", reach=390, unlock=600,},
-				{priority=0.8, class=UnitClass.Cannon,     unit="bm_37_guard", gun="mortar", reach=265, unlock=30,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m30_1938_guard(rus_guard)", gun="howitzer", reach=390, unlock=600, dear=true,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="bm_37_guard", gun="mortar", reach=265, unlock=30, dear=true,},
+				-- 2026-12-24 owner: "Nothing should be left out for the bot"
+				{priority=0.5, class=UnitClass.Cannon,     unit="zis3_towed_guard", gun="at", unlock=300,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="zis2_towed_guard", gun="at", unlock=400, dear=true,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="np_52k_43_towed_guard", gun="at", unlock=600, dear=true,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="bs3_towed_guard", gun="at", unlock=1200, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="dshk_stank_guard(rus_guard)", gun="infantry", unlock=30,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="dshk_zenit_guard(rus_guard)", gun="aa", unlock=30,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="k61", gun="aa", unlock=210,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="61k_towed_guard", gun="aa", unlock=210,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="m30_1938_towed_guard", gun="howitzer", reach=390, unlock=600, dear=true,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="d1_towed_guard", gun="howitzer", reach=410, unlock=1200, dear=true,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="np_ml20_towed_guard", gun="howitzer", reach=580, unlock=1200, dear=true,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="203b4_guard(rus_guard)", gun="howitzer", reach=600, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="pm_38_vet", gun="mortar", reach=300, unlock=600, dear=true,},
 			},
 			["axis_minor"] = {
 				-- Six-nation coalition (BUL/HUN/ROM/FIN/ITA + captured German heavies). Whole
@@ -907,6 +1081,16 @@ Purchases = {
 				{priority=1.5, class=UnitClass.Cannon,     unit="np_pak40(axis_minor)", gun="at", unlock=400,},
 				{priority=1.0, class=UnitClass.Cannon,     unit="skoda_75mm_gebirgskanone", gun="infantry", unlock=180,},
 				{priority=0.8, class=UnitClass.Cannon,     unit="sgrw_34", gun="mortar", reach=255, unlock=30,},
+				-- 2026-12-24 owner: "Nothing should be left out for the bot"
+				{priority=0.7, class=UnitClass.Cannon,     unit="cannone9053", gun="at", unlock=900, slow=true, dear=true,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="flak36a_fin", gun="at", unlock=1080, slow=true, dear=true,},
+				{priority=0.7, class=UnitClass.Cannon,     unit="pak43_towed_hun", gun="at", unlock=1200, slow=true, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="bredasafat77_stan", gun="infantry", unlock=30,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="bredam31", gun="infantry", unlock=30,},
+				{priority=0.6, class=UnitClass.Cannon,     unit="155mm_mle1917", gun="howitzer", reach=400, unlock=660, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="obice14940", gun="howitzer", reach=710, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="obice210", gun="howitzer", reach=560, unlock=1200, dear=true,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="brixia45_seq", gun="mortar", reach=150, unlock=10,},
 			},
 		},
 	},

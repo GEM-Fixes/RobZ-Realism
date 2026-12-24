@@ -5,7 +5,7 @@
 --   author marcohwlam (LICENSE copyright line), made for RobZ 1.30.x on game 3.262.
 --   mod.info: "Based on cbyyy2013 Better AI and frontlines AI concepts."
 -- File taken: resource/script/multiplayer/gun_ratings.lua of that mod. Everything below this block is the source file
---   byte for byte, except: 18 keys renamed to match the renamed unit names in bot.data.lua (each line says what it was); values unchanged, they are RobZ 1.30.10 figures. 2026-12-22: 31 rows added at the end. 2026-12-24: 14 rows for the towed guns.
+--   byte for byte, except: 18 keys renamed to match the renamed unit names in bot.data.lua (each line says what it was); values unchanged, they are RobZ 1.30.10 figures. 2026-12-22: 31 rows added at the end. 2026-12-24: rows for the towed guns.
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
 -- Licence of the source, kept as its terms ask:
@@ -318,4 +318,37 @@ return {
     ["m43"] = 52, -- as 75mm_leig18_seq, a HEAT shell too
     ["m43_guard(rus_guard)"] = 52, -- as 75mm_leig18_seq, a HEAT shell too
     ["m8_howitzer(eng)"] = 25, -- as m8_howitzer
+    -- 2026-12-24 owner: "Nothing should be left out for the bot"
+    ["flak36a_towed"] = 162, -- as pz6e
+    ["flak18a"] = 162, -- as pz6e
+    ["pak43_towed"] = 236, -- as nashorn
+    ["np_pak40_towed"] = 146, -- as np_pak40_seq
+    ["pak44"] = 269, -- as jagdtiger
+    ["15_cm_sig33"] = 52, -- as 75mm_leig18_seq, a HEAT shell too
+    ["15_cm_sig33_towed"] = 52, -- as 15_cm_sig33
+    ["flak36a_towed_ss"] = 162, -- as pz6e
+    ["flak18a_towed_ss"] = 162, -- as pz6e
+    ["pak43_ss(ger_ss)"] = 236, -- as nashorn
+    ["np_pak40_towed_ss"] = 146, -- as np_pak40_seq
+    ["pak44_towed_ss"] = 269, -- as jagdtiger
+    ["3.7_towed"] = 162, -- as pz6e, 94 mm AA gun
+    ["qf17_towed"] = 161, -- as qf17
+    ["np_52k"] = 145, -- as su85
+    ["np_52k_43_towed"] = 145, -- as su85
+    ["zis3_towed"] = 86, -- as zis3_seq
+    ["zis2_towed"] = 121, -- as zis2
+    ["bs3_towed"] = 210, -- as su100
+    ["np_m5cannon_towed"] = 155, -- as np_m5cannon
+    ["t90_75m_towed"] = 101, -- as t90_75m
+    ["t4_75mm_towed"] = 135, -- as m1_57mm, the 75 mm Type 4 AA gun
+    ["zis3_towed_guard"] = 86, -- as zis3_guard
+    ["zis2_towed_guard"] = 121, -- as zis2_guard
+    ["np_52k_43_towed_guard"] = 145, -- as su85
+    ["bs3_towed_guard"] = 210, -- as su100
+    ["how_pak3"] = 146, -- as pak40_ger2
+    ["flak36a_vet_towed_ger2"] = 162, -- as pz6e
+    ["pak43_vet_towed_ger2"] = 236, -- as nashorn
+    ["cannone9053"] = 137, -- as m9053
+    ["flak36a_fin"] = 162, -- as pz6e
+    ["pak43_towed_hun"] = 236, -- as nashorn
 }

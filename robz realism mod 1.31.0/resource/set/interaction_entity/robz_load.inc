@@ -170,3 +170,28 @@
 {"smoke_shell" ("robz_smoke_from_start")}
 {"smoke_shell_medium" ("robz_smoke_from_start")}
 {"smoke_shell_big" ("robz_smoke_from_start")}
+
+; ---- the tractor of a bot lets its gun go at the flag ----
+; 2026-12-24 owner: "Nothing should be left out for the bot": bots buy the cards of a gun with its tractor (bot.lua, TOWED GUNS), but have no
+;   order to unhitch, so the gun stayed behind the tractor. The first time a tractor that no player leads has stood for 4 s, the gun is let go
+;   and set up; after that the bot orders the gun itself. Matches only: in missions a script decides over its tractors.
+(mod "mp"
+	{"tractor"
+		{on move off
+			{if not user_control
+				{if not tagged "robz_gun_let_go"
+					{delay 4
+						{if not user_control
+							{if not velocity 0.5
+								{if not tagged "robz_gun_let_go"
+									{tags add "robz_gun_let_go"}
+									{unlink_trailer}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+)

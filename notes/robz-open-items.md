@@ -11285,7 +11285,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Known: (1) the bot cannot see a gun whose crew is dead; such a gun counts for 10 minutes. (2) After a saved match is loaded the
                   bot script starts anew and knows none of its old squads, so old guns are sent to any flag like the tanks and MGs, and the
                   limits start at zero. (3) gun_crews.lua reads AS64's own features.set; when AS64 1.3.0 is the stable release (N-930) that
-                  look can go and the file can say yes. (4) Left out: AA guns, crews of one man, 15 cm and heavier, 8.8 cm Pak 43.
+                  look can go and the file can say yes. (4) The robz_load.inc script lets a bot's
+                  tractor drop its gun once, 4 s after a stop, also when it stops on the way; the crew then pushes the rest.
+                  Later the same day, owner: "Nothing should be left out for the bot": all gun cards are in. Look also at: does a tractor bring the gun to
+                  the flag, let it go and drive back; do heavy howitzers at the spawn stand in the way of new units; does the saving for a
+                  dear gun (game.log: BIGGUN) leave the bot too weak. A player's own tractor must never drop its gun by itself.
             N-933 TEST 2026-12-24 owner: "They shouldn't be able to hold it in hand as a weapon" (CHANGES 2026-12-24). In game: (1) rifleman with a .50 in
                   his inventory, enemy squad at 60 m and at 140 m, then an armoured car: he fires his rifle or stays, never draws the .50;
                   (2) double click on the .50, then an enemy comes: he goes back to the rifle; (3) M2HB tripod, DShK stand, Sherman roof .50
