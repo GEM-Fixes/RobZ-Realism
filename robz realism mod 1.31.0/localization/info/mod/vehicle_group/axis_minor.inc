@@ -26,11 +26,11 @@
 {"m1139_seqx2" "Brings: Carro Armato M11/39\n Tank, medium armour | Crew 3\n Gun: 3.7cm Vickers-Terni L/40 | range 180 m | pen 34 mm at 180 m (AP)\n Rounds: AP 41, HE 42\n MGs: main 2 x Breda modello 38"}
 ; -- button v4, group e2 --
 ; [new] card "m7518_seq" cost 280 lvl 1 | soldiers axm_ita_tankman x2, axm_ita_tankcommander | vehicles m7518 | tags 44 medium | units/axis_minor/vehicles.set:76 | copy of m7518 (with crew)
-; carddesc v1 ad577bd8 2026-12-10
-{"m7518_seq" "Brings: Semovente M40 Da 75/18\n Self-propelled gun, medium armour | Crew 3\n Gun: 7.5cm Ansaldo L/18 | range 190 m | pen 70 mm at 190 m (HEAT)\n Rounds: AP 13, HEAT 5, HE 25\n MGs: main Breda modello 38\n Notes: no turret"}
+; carddesc v1 8ac75db8 2026-12-24
+{"m7518_seq" "Brings: Semovente M40 Da 75/18\n Self-propelled gun, medium armour | Crew 3\n Gun: 7.5cm Ansaldo L/18 | range 180 m | pen 70 mm at 180 m (HEAT)\n Rounds: AP 13, HEAT 5, HE 25\n MGs: main Breda modello 38\n Notes: no turret"}
 ; [new] card "m7518_seqx2" cost 215 lvl 1 | soldiers axm_ita_tankman x2, axm_ita_tankcommander | vehicles m7518 | tags 44 medium | units/axis_minor/vehicles.set:77 | copy of m7518 (with crew)
-; carddesc v1 ad577bd8 2026-12-10
-{"m7518_seqx2" "Brings: Semovente M40 Da 75/18\n Self-propelled gun, medium armour | Crew 3\n Gun: 7.5cm Ansaldo L/18 | range 190 m | pen 70 mm at 190 m (HEAT)\n Rounds: AP 13, HEAT 5, HE 25\n MGs: main Breda modello 38\n Notes: no turret"}
+; carddesc v1 8ac75db8 2026-12-24
+{"m7518_seqx2" "Brings: Semovente M40 Da 75/18\n Self-propelled gun, medium armour | Crew 3\n Gun: 7.5cm Ansaldo L/18 | range 180 m | pen 70 mm at 180 m (HEAT)\n Rounds: AP 13, HEAT 5, HE 25\n MGs: main Breda modello 38\n Notes: no turret"}
 ; -- button squad1, group squad_7 --
 ; [new] card "Motorized_Hungarian_Rifles(axis_minor)" cost 111 lvl 1 | soldiers axm_hun_squadleader_smg, axm_hun_rifle x3, axm_hun_smg_danuvia x3, axm_hun_smg_ppsh, axm_hun_rifle3 x2 | vehicles botond | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:16
 ; carddesc v1 64978380 2026-12-10

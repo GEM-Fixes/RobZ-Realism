@@ -185,6 +185,7 @@ grew. Rocket artillery now flies at one third of its real muzzle speed on the sa
 takes about three times as long to land, while the bazooka, Panzerschreck, PIAT and other anti-tank launchers fly at
 their real speed. Howitzers no longer tilt every shot half a degree upward, so their shells land on the aim point
 instead of long, and the heaviest guns fire their far shots lower so shells no longer vanish at the top of the sky.
+No gun fires past the range its accuracy is made for any more: the AS 42, for example, stops at 190 m, and at 170 m with HE.
 
 ## Gun elevation, traverse and aim
 

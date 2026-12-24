@@ -11268,6 +11268,15 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-928 OPEN 2026-12-24 range scale check of all weapons (CHANGES 2026-12-24, BALANCE.md 0zzzzzzzzz1). 26 guns and 7 machine guns
+                  corrected, not run in the game. To test: AS 42 on an attack order with AP and with HE (stops, hits), Ho-Ri HE at 230 m,
+                  Semovente 75/18 AP at 180 m, ZiS-3 WP at 180 m, Breda and Type 97 at 150 m, game.log without new errors.
+                  Found in the same check and left as it is, needs a decision: (1) breda_38_optic, gebauer_optic and reibel_optic have
+                  130 m, the other coaxial guns 150 m; (2) reactive/5cm_type89.weapon: the last radiusFunction point repeats 0.5 0.6,
+                  other mortars go on to 2.5 2.5; (3) gun/.presets: fg_acc 3.14 in accuracy_curve_260m and _260m_anti_far (series: 3.26),
+                  2.90 in accuracy_curve_210m_20m_he_elite (series: 2.84), ap() instead of radius_table() in
+                  accuracy_curve_direct_howitz_180m_anti_far, _210m and _220m (no gun uses them); (4) 90mm_m90_53_vet AP +20 m instead of the
+                  veteran +10 m; (5) guns whose HE step does not fit their speeds, for example the 12.8 cm KwK 44 and PaK 44 (10 m).
             N-927 OPEN 2026-12-24 tests of the packed 1.31.6. Owner: "Will 1.31.6 work with the vanilla 32bit game?", later the same day:
                   "Skip the tests for 1.3.0 and add to the todo".
                   NOT TESTED, to do: (1) the packed 1.31.6 on AS64 1.3.0, Enhanced and Classic: start, one short skirmish with the new

@@ -16,6 +16,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 ## Topics (newest first)
 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
+0zzzzzzzzz1. Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24)
 0zzzzzzzzzX. Calliope: the rocket rack can break (2026-12-24)
 0zzzzzzzzzW. Who serves which gun (2026-12-24)
 0zzzzzzzzzV. M4A1 roof gun and M3 Grant crew (2026-12-23)
@@ -288,6 +289,52 @@ Wehrmacht and SS one (nebel.weapon). Reason: notes/robz-rocket-launcher-strength
 
 Blast, spread, price and rockets are unchanged. The unit texts now say 230 m, also those of the Wehrmacht and SS one, which still said
 250 m since its change of 2026-12-13. The Schweres Wurfgeraet 41 (swg41.weapon) stays at 250 m.
+
+## 0zzzzzzzzz1. Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24)
+
+Request 2026-12-24: "Also check that the accuracy macros are right for all of them so they don't grow exponentially before their max range".
+Player report: the AS 42 fires to 200 m, its accuracy curve ends near 192 m. Rule: the range of a round = the last range of its accuracy
+curve. 3 m past the curve the spread radius is still 2.5 to 3.7 m, from 5 m past it 40 m (75/18: 60 m). All values are calculated with a full
+macro expansion of the mod, before and after. Not run in the game [T].
+
+Range lowered to the curve:
+
+| gun | unit | round | range before | now |
+|---|---|---|---|---|
+| 47mm_m47_40 (values in 47mm_m47_32) | AS 42 | AP, EP / HE | 200 / 200 | 190 / 170 |
+| 105mm_type6 | Ho-Ri | HE | 250 | 230 |
+| 75mm_m75_18 | Semovente 75/18 | AP, EP | 190 | 180 |
+| 40mm_41M | Turan I | HE | 180 | 170 |
+| 76mm_mk4_elite, 76mm_mk4_2elite | Firefly and Achilles, elite | HE | 250 | 240 |
+| 37mm_bofors | 37 mm Bofors | HE | 180 | 170 |
+| 76mm_zis3 / 76mm_zis3_vet | ZiS-3, SU-76 / Guard | WP | 190 / 200 | 180 / 190 |
+| 75mm_m75_32, 75mm_m75_34 (child) | P40 | AP, EP / HE | 200 / 200 | 190 / 170 |
+| 75mm_m75_27 | Cannone 75/27 | HE | 180 | 170 |
+| 88mm_type99 / np_76mm_f22 | none in the mod folder | HE | 220 / 190 | 200 / 170 |
+| 76mm_f32, 76mm_f34, 76mm_l11 | no unit carries WP | WP | 190 | 180 |
+| 76mm_f34_vet, 76mm_zis5_vet | no unit carries WP | WP | 200 | 190 |
+| 76mm_m1a2_vet / 75mm_mk5 | no unit carries WP | WP | 210 / 190 | 200 / 170 |
+
+Range kept, curve lengthened to it (same multiplier, so the spread inside the old curve is the same within 0.1 m):
+
+| gun | round | range | macro before | now |
+|---|---|---|---|---|
+| 88mm_flak41 | AP, APCR, HEAT | 250 | accuracy_maximum_230m_vet | accuracy_maximum_250m_vet |
+| 105mm_k18 | AP, smoke / HE | 230 / 210 | accuracy_maximum | accuracy_maximum_230m |
+| 128mm_l61 | HE | 240 | accuracy_max | accuracy_max_10m_he |
+| 76mm_1909 | HE | 180 | accuracy_low | accuracy_low_10m_he |
+
+Mounted machine guns of 150 m with the curve of a 130 m LMG: breda_38, breda_38_x2, breda_37, breda_37_x2, type97_mg, zb53, maxim_quad.
+
+| value | accuracy_mgun, before | accuracy_mgun_mount, now |
+|---|---|---|
+| spread radius at 100 / 150 m | 2.62 / 6.0 m | 2.59 / 5.0 m |
+
+- Where two values fit: Firefly and Achilles elite HE follow the 17 pdr rule (HE 10 m less than AP) and not the elite rule (HE as AP). 37 mm
+  Bofors HE gets 10 m less, as the other guns with HE as fast as AP. 76 mm M1909 keeps the 180 m of the light howitzers.
+- Checked over 597 weapons and 1493 weapon and round pairs: only these 33 weapons changed, only in range and spread, and no gun passes its
+  curve any more. Penetration tables, speeds, gravity, reload times and loads are unchanged. zb53_mount keeps its own values.
+- Card and weapon texts with the AP range are corrected (AS 42, Semovente 75/18, and the 47 and 75 mm Italian guns). Prices are unchanged.
 
 ## 0zzzzzzzzzX. Calliope: the rocket rack can break (2026-12-24)
 

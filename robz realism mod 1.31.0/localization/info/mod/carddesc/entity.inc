@@ -64,8 +64,8 @@
 {"pzkpfw756" "Tank, heavy armour | Crew 4 | Riders 6\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 37, APCR 4, HE 38\n MGs: coaxial MG 34 (optic), hull DT-29, rear DT-29"}
 ; carddesc v1 f1b490b3 2026-12-10
 {"jagdpanther_vet" "Heavy tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 24, APCR 5, HEAT 5, HE 22\n MGs: hull MG 34 (optic)\n Notes: no turret, side skirts"}
-; carddesc v1 bc058841 2026-12-10
-{"as423" "Car, unarmoured | Crew 4 | Riders 2\n Gun: 4.7cm Ansaldo L/40 | range 200 m | pen 60 mm at 200 m (HEAT)\n Rounds: AP 32, HEAT 2, HE 35\n MGs: hull Breda modello 38\n Does: tows guns"}
+; carddesc v1 65cdfc0b 2026-12-24
+{"as423" "Car, unarmoured | Crew 4 | Riders 2\n Gun: 4.7cm Ansaldo L/40 | range 190 m | pen 60 mm at 190 m (HEAT)\n Rounds: AP 32, HEAT 2, HE 35\n MGs: hull Breda modello 38\n Does: tows guns"}
 ; carddesc v1 86004bd7 2026-12-10
 {"fiat626_inf" "Truck, unarmoured | Crew 2\n Does: tows guns, resupplies ammunition nearby"}
 ; carddesc v1 86004bd7 2026-12-10
