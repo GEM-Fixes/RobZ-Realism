@@ -38,6 +38,7 @@ have not been tested in a match.
 - [Bots](#bots)
 - [Conquest in AS64](#conquest-in-as64)
 - [Soldier animations: climbing, cover and leaning](#soldier-animations-climbing-cover-and-leaning)
+- [Gun sounds, explosions and uniforms](#gun-sounds-explosions-and-uniforms)
 - [Paradrop sound](#paradrop-sound)
 - [Multiplayer set-up fixes](#multiplayer-set-up-fixes)
 - [Map previews](#map-previews)
@@ -397,6 +398,13 @@ command point and score totals count again. Fiat 35 trucks and crate supply boxe
 board again, and a unit limit preset was corrected. Wrong machine gun ammunition and grenade names in some vehicle boxes
 were fixed as well.
 
+## Gun sounds, explosions and uniforms
+
+Guns now sound different near, at middle distance and far away: rifles, pistols, submachine guns, machine guns and cannons have three layers
+and a tail. Hits on armour, ricochets, penetrations and explosions have new sounds, and larger explosions carry further. Burning and
+exploding tanks, ammunition fires and shell hits have new effects. On snow maps soldiers wear winter clothing and headgear, on desert maps
+desert clothing, and many uniforms were redone. Ranges, damage, armour and prices do not change with this. Not yet heard or seen in a match.
+
 ## Map previews
 
 The map pictures in the lobby, on the loading screen and in the map list are being redrawn in a recon style. The batch
@@ -417,5 +425,11 @@ Parts of these mods are built into RobZ Realism 1.31.0 and remain the work of th
 - AI Spawn Improved for RobZ 1.30.x (Workshop 3756666257): marcohwlam, MIT License, based on cbyyy2013 Better AI and
   frontlines AI concepts. The multiplayer bot.
 
-Also used: damage pictures from the Valour mod for some Italian, Hungarian, Bulgarian and Finnish units, and the small
+- "robz changes" (Workshop 3276952902): author not named in the mod files; the godny session work on RobZ 1.30.10. Gun sounds, effects,
+  uniforms and their switching by map. Some engine and track sounds from the full mod (Workshop 3449886519).
+- Super Robz Realism Effect (Workshop 2376450562): cbyyy2013. Explosions, ground hits, smoke and their pictures.
+- Skins for Robz Realism Mod (Workshop 742047091): author not named in the mod files. Uniforms.
+
+Also used: winter uniforms and headgear pictures from the Valour mod, some gun sounds from Gates of Hell, the PPSh sound from Realistic
+Weapon Sounds 5.7 (GTA V), damage pictures from the Valour mod for some Italian, Hungarian, Bulgarian and Finnish units, and the small
 shovel model from GodnyMod (author Igetfer).

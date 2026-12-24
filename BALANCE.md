@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz9. Sounds, effects and uniforms of "robz changes": no balance value changed (2026-12-24)
 0zzzzzzzzz8. Smoke as the last round, WP lower except against open tops (2026-12-24)
 0zzzzzzzzz6. Guns and artillery start on fire at will (2026-12-24)
 0zzzzzzzzz5. 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24)
@@ -268,6 +269,17 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz9. Sounds, effects and uniforms of "robz changes": no balance value changed (2026-12-24)
+
+Workshop item 3276952902, CHANGES.md 2026-12-24. Ranges, damage, penetration, armour, prices, ammunition and blast waves stay at the RobZ 1.31
+values. New are only sounds, effects and looks:
+
+| what | now |
+|---|---|
+| gun sounds | near, middle and far layer and a tail; was one layer |
+| explosion sounds s2 and s3 / s4 | heard to 150 m / 200 m (sound/sound.set "blast he", "blast he big") |
+| uniform on snow and desert maps | winter or desert look; no armour or camouflage value |
 
 ## 0zzzzzzzzz8. Smoke as the last round, WP lower except against open tops (2026-12-24)
 

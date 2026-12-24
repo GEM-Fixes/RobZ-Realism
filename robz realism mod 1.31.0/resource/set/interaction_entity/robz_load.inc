@@ -200,3 +200,12 @@
 ; 2026-12-24 godny merge: owner "Sounds uniforms and textures can all be brought over from the workshop linked". At the end so that no
 ;   older line changes its number in saves. Was: none
 (include "robz_godny_human.inc")
+
+; ---- vehicle: guard tags of the hit sounds (tank.inc hit_sounds) and of the engine rev (vehicle.inc play_exhaust) ----
+; 2026-12-24 godny merge: snd_hit / snd_pen / rev_busy live 0.05 / 0.1 / 1.5 s. A save loaded after the script numbers moved loses their
+;   timer, and the vehicle would never play a hit sound or an engine rev again. Was: none
+{"vehicle"
+	{on spawn
+		{tags remove "snd_hit snd_pen rev_busy"}
+	}
+}

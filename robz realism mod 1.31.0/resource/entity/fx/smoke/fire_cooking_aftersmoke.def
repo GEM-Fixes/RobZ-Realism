@@ -133,6 +133,7 @@
 				{lifetime 1.0 0.25}
 			}
 			{axisz}
+			{timetolive 30}	; 2026-12-24 godny merge: sparks capped at 30 s (owner 2026-12-11: sparks "long after (many minutes) the model died"). Item: no timetolive (unlimited)
 		}
 		{mover
 			{damping 0.99}

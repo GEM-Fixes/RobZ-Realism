@@ -11317,6 +11317,34 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and 4 s after the smoke starts, loaded: the cloud goes on and ends at its time. Open [I]: the zones rest on the base
                   game's /properties/piece.ext, which is not in this repository.
                   The script lines stand at the end of robz_load.inc (N-932).
+            N-943 OPEN 2026-12-24 seven cook-off effects are silent, from before the merge of "robz changes": {sound "explosion/vehic_die_new"} names no
+                  file; sound/detonation/vehic_die_new.wav exists and fire_cooking_explosion.def uses it. Files: fire_cooking_body.inc and
+                  fire_cooking_explosion_flames, _med_high, _presmoke, _turret_ring, _turret_ring2, _turret_smoke (.def). A change is heard in
+                  the game, so the owner decides. Also: 160 uniform models of the item have no snow or desert picture (Japanese, crews,
+                  *_t1 to *_t4); these men keep their normal look on such maps, by the design of the item.
+            N-942 OPEN 2026-12-24 size of the repository: the merge of "robz changes" adds about 1.6 GB in 11,600 files, largest file 12 MB. GitHub
+                  refuses a push over 2 GB and advises to stay below 5 GB. The commits are split by kind (sound, texture, entity, rest).
+            N-941 OPEN 2026-12-24 sources before a public release (credit.md section 5). From Gates of Hell byte for byte: 3 sounds, 2 pictures,
+                  4 empty placeholder pictures; converted from Gates of Hell, by the item's own words: most new shotgun, M1903, Breda, Danuvia,
+                  ZB26, Carcano and Gebauer sounds. From GTA V: smgs/tacsmg_burst_b, 39 files (PPSh). Owner 2026-12-24 allowed the sounds into
+                  RobZ. Open: may they go into the published Workshop copy. The packer's guard does not see them (no GOH-ORIGIN.tsv).
+            N-940 TEST 2026-12-24 effects of "robz changes" (CHANGES 2026-12-24). In game: (1) shells of 20, 75 and 150 mm into ground, sand and
+                  snow: one shock, one flash each, small and medium hits not too large; (2) a tank burns out: a spark fountain lasts 3 s, no
+                  sparks after 30 s; (3) smoke of a wreck with a torn-off turret (smoke_black_big2, big2a): fire and smoke go on, no sparks after
+                  30 s; (4) frame rate with many tanks burning; (5) the ground mark of a campfire (atlas entry particle/burn); (6) game.log.
+                  Not from this merge: 11 effect lines name the sound explosion/vehic_die_new, which does not exist (detonation/vehic_die_new
+                  does); silent before and after.
+            N-939 TEST 2026-12-24 uniforms of "robz changes" (CHANGES 2026-12-24). In game: (1) a snow map: winter clothing and headgear, crews
+                  after they get out too; (2) a desert map; (3) a normal map: base uniforms; (4) save and load on a snow map, a man on foot and
+                  a crew: the uniform stays; (5) load a save of 1.31.6; (6) memory of the original 32-bit game in a large snow battle: the
+                  uniform pictures are 404 MB on disk, 68 have no smaller versions; (7) 26 old soldier files keep their old look (eng/elite*,
+                  rus_bsf_marine*, usa_devil_brigade*, ger_officer), so they have no snow or desert version; (8) game.log.
+            N-938 TEST 2026-12-24 sounds of "robz changes" (CHANGES 2026-12-24). In game: (1) a rifle, an MG 42, a 20 mm and an 8.8 cm at 20, 300
+                  and 800 m; (2) a rifleman picks up an MG: the sound follows; (3) AP, APCR and ricochet hits on a tank: one sound per hit;
+                  (4) save, load, fire: the far layers are still heard; (5) pz4g_ger2 and sdkfz234_ger2: one sound per shot; (6) 155 stereo
+                  sounds: do they fade with distance; (7) a large firefight: no sounds cut off; (8) explosion s6 has one sound now, was 12:
+                  too uniform?; (9) memory of the 32-bit game: 576 MB of layered sounds; (10) engine and track sounds of Stuart, Chaffee, Marder, StuG;
+                  (11) a tank that turns and stops often: the engine rev at most every 1.5 s.
             N-937 TEST 2026-12-24 owner: "Crews should fire smoke at vehicles if they run out"; "For robz wp should be lower in targeting unless
                   the vehicle is open topped" (CHANGES 2026-12-24, BALANCE 0zzzzzzzzz8). In game: (1) a leFH 18 or StuH 42 with smoke alone, an
                   enemy tank in view: it fires smoke at it, in 1.3.0 Enhanced it stops while the cloud stands between; with one HE left: the HE

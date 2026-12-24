@@ -11,6 +11,39 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Sounds, effects and uniforms from the workshop item "robz changes" (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "smart merge this ... into the robz repo. If there are conflicts then ask ... bring the things in that were added
+specifically by this set and not from old versions of the mod"; "Sounds uniforms and textures can all be brought over from the workshop
+linked". Source: Workshop item 3276952902, the files the godny session of 2026-12-22 to 2026-12-25 changed in its RobZ 1.30.10.
+Credits: credit.md sections 5 to 8. Open items N-938 to N-942.
+- Merge: three-way against RobZ 1.30.10, so only what that session changed came in. RobZ 1.31 values stay (ranges, damage, prices, armour,
+  ammunition, blast waves, dated owner fixes). Of 13,645 item files 11,573 are new, 699 replace files RobZ had not changed, 1,367 were
+  merged, 2 went into files RobZ had moved (ger/grenadier_stg_43, ger/jager_rifle). Not taken: 155mm_long and 90mm_m90_53_2 (dropped as
+  unused on 2026-11-28) and two missions of 3v3_alexandria (map removed on 2026-12-04).
+- Gun sounds: layered near / middle / far sounds with tails for rifles, pistols, submachine guns, machine guns and cannons
+  (sound/weapon/shot/layered). Guns that only RobZ has get the set of the gun they are built from. Without a layered set, old sound kept:
+  gun 75mm_m75_18, 125mm_ampulomet, mgun mg13, zb24_s, mannlicher_m1895, beretta_m1934.
+- Vehicles: set/interaction_entity/layered_sounds.inc is generated per unit by build/layered/layered_vehicle_gen.js. The item's own file put
+  17 to 20 events on every vehicle and took the M16 over the limit; this one adds 1 event to 2 units. Highest count 249 of 250, on AS64
+  Enhanced 250 of 250 (M16, both as before). It also links the sounds again after a load, which the item did not. Run it again after a change of a gun or a vehicle's weapons.
+- Hits: own sounds for penetration, ricochet and APCR, one per shell hit (tank.inc, tank/*.inc; was one of four sizes, a ricochet in 35 % of
+  cases); APCR hit effects by size (generic.inc). The blast stays in {on pierce} (54.4 b).
+- 63 old sounds replaced or moved: 48 explosion sounds (wob_he_s3 to s6) by the new sets, because a folder is one random pool; 15 of
+  hit/medium/metal moved to metal_small, metal_apcr_small and metal_apcr. wob_he_s6 has one sound now, was 12. Every other RobZ sound stays.
+- 40 engine and track sounds are not in the item but in the full mod it was made from (3449886519). Owner: copy them.
+- Engine: the new rev sounds of tanks play at most once every 1.5 s and when the tank stops (vehicle.inc, macro play_exhaust, tag rev_sounds). The
+  item left out the script for it; the full mod has it as an own event, a macro here because the M16 has no event left.
+- Effects: cook-off, tank explosions, flashes, dust and hits combined with the CBYYY effects mod. Ground hits (23 ex_fg_*) and metal hits
+  (10 metal_hit_br*): owner chose the new look without the repeated shock, flash and halo (rule of 2026-12-11). Cook-off sparks: owner chose
+  the new fountain at 3 s per event, no other cook-off spark over 30 s, wreck smoke included; the item had 15 s, 150 to 600 s and no end.
+- Uniforms: 819 soldier files changed skin or headgear, 39 new headgear items; 50 soldiers that only RobZ has follow the soldier they were
+  split from. Winter and desert uniforms are switched on by a trigger in 184 missions (121 snow, 63 desert); the item had 158, the others are
+  snow and desert missions of RobZ it did not cover. Script in robz_godny_human.inc, at the end of robz_load.inc.
+- 22 headgear pictures cropped by 1 to 3 pixels: the engine does not load a compressed picture whose side is not a multiple of 4.
+- Saves: script numbers move (generic.inc, vehicle.inc, tank.inc, tank/*.inc, new/tank_sounds*.inc). Running script timers of a save made before this version are lost
+  once. tests/check_script_numbers.py reports it; the list is written again when the version is packed.
+
 ## Lists for AS64's Conquest mode (2026-12-24, not run in the game)
 
 Owner 2026-12-22: "Build the whole conquest thing but make it battalion in strength per player", RobZ first; 2026-12-24: "Use real toe
