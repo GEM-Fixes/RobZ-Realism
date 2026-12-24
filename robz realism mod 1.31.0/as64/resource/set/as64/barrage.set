@@ -1,0 +1,50 @@
+; The weapons that AS64 counts as artillery: under "aiBarrage" (Enhanced only, switched in features.set) a crew that may
+; fire at will, with nobody of its own to fight, shells enemies that stand still and that its side sees. The names are the
+; file names in set/stuff without ".weapon". This file replaces AS64's own list; its head explains the format.
+;
+; In the list: every weapon with a range of more than 250 m, all mortars and rocket launchers whatever their range, and the
+; barrage mode of guns that can switch (place "gun1_2", or "gun" of a howitzer). A gun that can switch fires by itself only
+; while that mode is on: the crew never switches. A weapon that is not listed never barrages by itself, and fires otherwise
+; as before.
+; A new artillery weapon needs a line here. tests/check_barrage_list.py compares the list with the weapon files.
+{barrage
+	; Howitzers and heavy guns.
+	{weapons
+		"105mm_l31" "105mm_m2a1" "105mm_m2a1_vet" "105mm_type91" "114mm_bl45" "120mm_l50" "122mm_m30"
+		"149mm_obice" "149mm_obice_vet" "150mm_sfh18" "150mm_sig33a" "150mm_type96" "150mm_type_89" "152mm_bl6"
+		"152mm_d1" "152mm_ml20" "155mm_c17s" "155mm_gpf" "155mm_longtom" "155mm_longtom_vet" "155mm_m114"
+		"155mm_m114_vet" "155mm_m12" "155mm_m12_vet" "170mm_kanone_18" "183mm_bl72" "203mm_gun" "203mm_m115"
+		"203mm_m115_vet" "210mm_gun" "210mm_mrs18" "280mm_gun" "600mm_gun" "88mm_oqfmk2" "88mm_oqfmk2_vet"
+	}
+	; The barrage mode of field, tank, anti-tank and anti-aircraft guns: on only after the switch.
+	{weapons
+		"105mm_m4a3_2" "122mm_m30s_2" "128mm_pak44_2" "150mm_sig33_2" "150mm_type38_2" "152mm_ml20a_2"
+		"152mm_ml20a_2_vet" "380mm_rw61_2" "75mm_dt_2" "75mm_dt_2_elite" "75mm_leig18_2" "75mm_m2_2" "75mm_m3_2"
+		"75mm_type41_2" "75mm_type90_2" "76mm_m1a2_2" "76mm_m43_2" "76mm_m7_2" "76mm_zis3_2" "76mm_zis3_2_vet"
+		"88mm_flak18_2" "88mm_flak36_2" "88mm_flak36_2_vet" "88mm_flak37_2" "90mm_m3_m36_2" "90mm_m3_m36_2_vet"
+		"skoda_75mm_gebirgskanone_2"
+	}
+	; Mortars.
+	{weapons
+		"12cm_sgrw42" "12cm_sgrw42_vet" "2inch_mk_ii" "3_inch_mortar" "4_2_inch_m2" "4_2_inch_mortar"
+		"5cm_grw36" "60mm_m2" "81mm_m1" "8cm_sgrw34" "8cm_sgrw34_vet" "90mm_type97" "bm37" "bm37_vet" "brixia45"
+		"mortar150" "pm38" "pm38_vet"
+	}
+	; Mortars that soldiers carry: 5 cm leGrW 36, 2-inch Mk VII, Type 89, Brixia M35. One who is idle and out of cover fires
+	; up to three shells at a place. Rifle grenades are left out.
+	{weapons
+		"5cm_type89" "brixia45_m35" "mortar_legrw_36" "mortar_mkvii" "type89_grenadelauncher"
+	}
+	; Rocket launchers.
+	{weapons
+		"8cm_wurfgranate_48" "bm31" "bm8" "bm8_48" "calliope" "katusha" "lm" "nebel" "nebel41" "nebel42"
+		"panzerwerfer42" "swg41" "t4_20cm" "t4_20cm_elite" "t4_30cm" "wurfrahmen40"
+	}
+	; Not artillery, although the range or the salvo looks like it: the direct mode of the 17 cm Kanone 18, the 260 m
+	; direct gun of the Jagdtiger veteran, the 44M Buzoganyveto and the rockets of aircraft.
+	{never
+		"128mm_pak44_vet" "170mm_kanone_18_2" "arl_il2" "arl_mustang" "buzoganyveto"
+	}
+	; Every other weapon: no barrage by itself.
+	{others never}
+}
