@@ -123,6 +123,9 @@ on the energy the round still has at that range. An armour-piercing shell that b
 next to the tank, and the Soviet 120 mm bombs and German fire rockets burst once where they land instead of bouncing on.
 Solid shot of 85 to 105 mm such as the 25-pounder and 3.7-inch AP got its own damage class, and the Sherman Calliope now
 fires its gun at armour before its rockets.
+Crews also load the early German and Italian hollow charge rounds by themselves now, heavy mortars use their white
+phosphorus and fire bombs, the Humber fires its 15 mm BESA at light armour, and the 234/3 no longer swaps high explosive
+for smoke. In AS64+ 1.3.0, machine guns and rifles with armour-piercing rounds use them on light armour they can hurt.
 
 ## High explosive against vehicles
 
@@ -229,6 +232,7 @@ raised where a unit could never get back to its starting load, and supply lines 
 names now work. Snipers and anti-tank riflemen get their special rounds back from supply, so keep a supply truck close
 to a long fight. Rounds for the 107 to 150 mm mortars and for rocket launchers with more than 10 rockets cost half as
 much again.
+Armour-piercing belts, magazines and clips come back from supply too, up to 100 rounds for a belt.
 
 ## Bleeding and bandages
 

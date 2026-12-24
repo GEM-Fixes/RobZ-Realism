@@ -52,19 +52,31 @@
 		{"calliope" 					{enable_for_user 0}}
 
 		{"shell wp" 					{ground} 							{ready_for_shot}}
+		{"big dropboxed wp" 					{ground} 							{ready_for_shot}}	; 2026-12-24 owner: "Fix all of these": new rows "big dropboxed wp" after each "shell wp": the WP of the 76, 107 and 120 mm mortars had no rule
+		{"shell incendiary_med" 					{ground} 							{ready_for_shot}}	; 2026-12-24 owner: "Fix all of these": new rows "shell incendiary_med": the 120 mm mortar incendiary had no rule; men, cars and guns only, like the other mortar fire bombs
 		{"shell wp"  														{ready_for_shot}}
+		{"big dropboxed wp"  														{ready_for_shot}}
+		{"shell incendiary_med"  														{ready_for_shot}}
 
 		{"shell fg" 					{ground} 							{ready_for_shot}}
 		{"shell fg"  														{ready_for_shot}}
 
 		{"shell wp"						{ground} 							{charging}}
+		{"big dropboxed wp"						{ground} 							{charging}}
+		{"shell incendiary_med"						{ground} 							{charging}}
 		{"shell wp" 									 					{charging}}
+		{"big dropboxed wp" 									 					{charging}}
+		{"shell incendiary_med" 									 					{charging}}
 
 		{"shell fg" 					{ground}							{charging}}
 		{"shell fg"								 							{charging}}
 
 		{"shell wp"						{ground}}
+		{"big dropboxed wp"						{ground}}
+		{"shell incendiary_med"						{ground}}
 		{"shell wp"}
+		{"big dropboxed wp"}
+		{"shell incendiary_med"}
 
 		{"shell fg"						{ground}}
 		{"shell fg"}
@@ -229,19 +241,31 @@
 		{"calliope" 					{enable_for_user 0}}
 
 		{"shell wp" 					{ground} 							{ready_for_shot}}
+		{"big dropboxed wp" 					{ground} 							{ready_for_shot}}
+		{"shell incendiary_med" 					{ground} 							{ready_for_shot}}
 		{"shell wp"  														{ready_for_shot}}
+		{"big dropboxed wp"  														{ready_for_shot}}
+		{"shell incendiary_med"  														{ready_for_shot}}
 
 		{"shell fg" 					{ground} 							{ready_for_shot}}
 		{"shell fg"  														{ready_for_shot}}
 
 		{"shell wp"						{ground} 							{charging}}
+		{"big dropboxed wp"						{ground} 							{charging}}
+		{"shell incendiary_med"						{ground} 							{charging}}
 		{"shell wp" 									 					{charging}}
+		{"big dropboxed wp" 									 					{charging}}
+		{"shell incendiary_med" 									 					{charging}}
 
 		{"shell fg" 					{ground}							{charging}}
 		{"shell fg"								 							{charging}}
 
 		{"shell wp"						{ground}}
+		{"big dropboxed wp"						{ground}}
+		{"shell incendiary_med"						{ground}}
 		{"shell wp"}
+		{"big dropboxed wp"}
+		{"shell incendiary_med"}
 
 		{"shell fg"						{ground}}
 		{"shell fg"}
@@ -417,13 +441,21 @@
 		{"calliope" 					{enable_for_user 0}}
 
 		{"shell wp" 					{ground} 							{ready_for_shot}}
+		{"big dropboxed wp" 					{ground} 							{ready_for_shot}}
+		{"shell incendiary_med" 					{ground} 							{ready_for_shot}}
 		{"shell wp"  														{ready_for_shot}}
+		{"big dropboxed wp"  														{ready_for_shot}}
+		{"shell incendiary_med"  														{ready_for_shot}}
 
 		{"shell fg" 					{ground} 							{ready_for_shot}}
 		{"shell fg"  														{ready_for_shot}}
 
 		{"shell wp"						{ground} 							{charging}}
+		{"big dropboxed wp"						{ground} 							{charging}}
+		{"shell incendiary_med"						{ground} 							{charging}}
 		{"shell wp" 									 					{charging}}
+		{"big dropboxed wp" 									 					{charging}}
+		{"shell incendiary_med" 									 					{charging}}
 
 		{"shell fg" 					{ground}							{charging}}
 		{"shell fg"								 							{charging}}
@@ -444,7 +476,11 @@
 		{"shrapnel"																{charging}}	; 2026-11-29 shrapnel targeting
 
 		{"shell wp"						{ground}}
+		{"big dropboxed wp"						{ground}}
+		{"shell incendiary_med"						{ground}}
 		{"shell wp"}
+		{"big dropboxed wp"}
+		{"shell incendiary_med"}
 
 		{"shell fg"						{ground}}
 		{"shell fg"}
@@ -612,6 +648,8 @@
 
 		{"shell fg"  														{ready_for_shot}}
 		{"shell wp"  														{ready_for_shot}}
+		{"big dropboxed wp"  														{ready_for_shot}}
+		{"shell incendiary_med"  														{ready_for_shot}}
 		{"shell apcbc"  													{ready_for_shot}}
 		{"shell aphebc"  													{ready_for_shot}}
 		{"shell br350b"  													{ready_for_shot}}
@@ -624,9 +662,12 @@
 		{"shell apc"  														{ready_for_shot}}
 		{"shell ap"  														{ready_for_shot}}
 		{"shell heat"  														{ready_for_shot}}
+		{"shell heat_shell"  														{ready_for_shot}}	; 2026-12-24 owner: "Fix all of these": new rows "shell heat_shell" after each "shell heat": Hl/A, B, C (heata, heatb, heatc) and Italian EP (cu) had no rule, so no crew loaded them
 
 		{"shell fg" 														{charging}}
 		{"shell wp" 									 					{charging}}
+		{"big dropboxed wp" 									 					{charging}}
+		{"shell incendiary_med" 									 					{charging}}
 		{"shell apcbc" 														{charging}}
 		{"shell aphebc" 													{charging}}
 		{"shell br350b" 								 					{charging}}
@@ -639,9 +680,12 @@
 		{"shell apc" 														{charging}}
 		{"shell ap" 									 					{charging}}
 		{"shell heat" 														{charging}}
+		{"shell heat_shell" 														{charging}}
 
 		{"shell fg"}
 		{"shell wp"}
+		{"big dropboxed wp"}
+		{"shell incendiary_med"}
 
 		{"shell apcbc"}
 		{"shell aphebc"}
@@ -655,6 +699,7 @@
 		{"shell apc"}
 		{"shell ap"}
 		{"shell heat"}
+		{"shell heat_shell"}
 
 		{"shell apds"					{enable_for_user 0}}
 		{"shell hvap"					{enable_for_user 0}}
@@ -815,7 +860,10 @@
 		{"shell apc"  														{ready_for_shot}}
 		{"shell ap"  														{ready_for_shot}}
 		{"shell heat"  														{ready_for_shot}}
+		{"shell heat_shell"  														{ready_for_shot}}
 		{"shell wp"  														{ready_for_shot}}
+		{"big dropboxed wp"  														{ready_for_shot}}
+		{"shell incendiary_med"  														{ready_for_shot}}
 
 		{"shell fg" 														{charging}}
 		{"shell apcbc" 														{charging}}
@@ -830,10 +878,15 @@
 		{"shell apc" 														{charging}}
 		{"shell ap" 									 					{charging}}
 		{"shell heat" 														{charging}}
+		{"shell heat_shell" 														{charging}}
 		{"shell wp" 									 					{charging}}
+		{"big dropboxed wp" 									 					{charging}}
+		{"shell incendiary_med" 									 					{charging}}
 
 		{"shell fg"}
 		{"shell wp"}
+		{"big dropboxed wp"}
+		{"shell incendiary_med"}
 
 		{"shell apcbc"}
 		{"shell aphebc"}
@@ -847,6 +900,7 @@
 		{"shell apc"}
 		{"shell ap"}
 		{"shell heat"}
+		{"shell heat_shell"}
 
 		{"shell apds"}
 		{"shell hvap"}
@@ -990,7 +1044,9 @@
 		{"shell apc" 					{volume "body"} 					{ready_for_shot}}
 		{"shell ap" 					{volume "body"} 					{ready_for_shot}}
 		{"shell heat" 					{volume "body"} 					{ready_for_shot}}
+		{"shell heat_shell" 					{volume "body"} 					{ready_for_shot}}
 		{"shell wp" 					{volume "body"} 					{ready_for_shot}}
+		{"big dropboxed wp" 					{volume "body"} 					{ready_for_shot}}
 		{"shell bullet28 apcr"  		{volume "body"}						{ready_for_shot}}
 
 		{"shell apcbc"  													{ready_for_shot}}
@@ -1005,7 +1061,9 @@
 		{"shell apc"  														{ready_for_shot}}
 		{"shell ap"  														{ready_for_shot}}
 		{"shell heat"  														{ready_for_shot}}
+		{"shell heat_shell"  														{ready_for_shot}}
 		{"shell wp"  														{ready_for_shot}}
+		{"big dropboxed wp"  														{ready_for_shot}}
 		{"shell bullet28 apcr"  		{volume "body"}						{ready_for_shot}}
 
 		{"shell_maximum fg" 			{volume "body"}						{charging}}
@@ -1030,7 +1088,9 @@
 		{"shell apc" 					{volume "body"} 					{charging}}
 		{"shell ap" 					{volume "body"} 					{charging}}
 		{"shell heat" 					{volume "body"} 					{charging}}
+		{"shell heat_shell" 					{volume "body"} 					{charging}}
 		{"shell wp" 					{volume "body"} 					{charging}}
+		{"big dropboxed wp" 					{volume "body"} 					{charging}}
 		{"shell bullet28 apcr"  		{volume "body"}						{charging}}
 
 		{"shell apcbc" 														{charging}}
@@ -1045,7 +1105,9 @@
 		{"shell apc" 														{charging}}
 		{"shell ap" 									 					{charging}}
 		{"shell heat" 														{charging}}
+		{"shell heat_shell" 														{charging}}
 		{"shell wp" 									 					{charging}}
+		{"big dropboxed wp" 									 					{charging}}
 		{"shell bullet28 apcr"												{charging}}
 
 		{"shell_maximum fg" 			{volume "body"}}
@@ -1068,6 +1130,7 @@
 		{"shell apc" 					{volume "body"}}
 		{"shell ap" 					{volume "body"}}
 		{"shell heat" 					{volume "body"}}
+		{"shell heat_shell" 					{volume "body"}}
 		{"shell bullet28 apcr"  		{volume "body"}}
 
 		{"shell apcbc"}
@@ -1083,6 +1146,7 @@
 		{"shell ap"}
 		{"shell fg"}
 		{"shell heat"}
+		{"shell heat_shell"}
 		{"shell bullet28 apcr"}
 
 		{"shell apds"					{enable_for_user 0}}
@@ -1090,7 +1154,9 @@
 		{"shell apcr"					{enable_for_user 0}}
 
 		{"shell wp"					 	{volume "engine"}}
+		{"big dropboxed wp"					 	{volume "engine"}}
 		{"shell wp"}
+		{"big dropboxed wp"}
 
 		;--------------------------------------------------------------------------------------------------------------
 
@@ -1141,6 +1207,11 @@
 		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 
 		;--------------------------------------------------------------------------------------------------------------
+
+		; 2026-12-24 owner: "Fix all of these": the 15 mm BESA of the Humber had the rule "bullet" alone (men and cars). It goes through 24 mm near and 18 mm at 160 m.
+		{"bullet15" 					{volume "engine"}}
+		{"bullet15" 					{volume "body"}}
+		{"bullet15"}
 
 		{"ammo rocketlauncher heat"  	{volume "engine"}}
 		{"ammo rocketlauncher"  		{volume "engine"}}
@@ -1223,6 +1294,8 @@
 		{"grenade ic" 					{volume "engine"}}
 		{"grenade ic" 					{volume "body"}}
 		{"grenade ic"}
+
+		(include "rifle_ap.inc")	; 2026-12-24 owner: "Fix all of these": rifle-calibre armour-piercing rounds, AS64+ only; below what a soldier has against armour, so he takes a rocket or a grenade first
 
 		{"grenade fg" 					{volume "grenade_fg_target"}}
 
@@ -1266,6 +1339,7 @@
 		{"shell apc" 					{volume "body"} 					{ready_for_shot}}
 		{"shell ap" 					{volume "body"} 					{ready_for_shot}}
 		{"shell heat" 					{volume "body"} 					{ready_for_shot}}
+		{"shell heat_shell" 					{volume "body"} 					{ready_for_shot}}
 		{"shell bullet28 apcr"  		{volume "body"}						{ready_for_shot}}
 
 		{"shell apcbc"  													{ready_for_shot}}
@@ -1280,6 +1354,7 @@
 		{"shell apc"  														{ready_for_shot}}
 		{"shell ap"  														{ready_for_shot}}
 		{"shell heat"  														{ready_for_shot}}
+		{"shell heat_shell"  														{ready_for_shot}}
 		{"shell bullet28 apcr"  											{ready_for_shot}}
 
 		{"shell_maximum fg" 			{volume "body"}						{charging}}
@@ -1302,6 +1377,7 @@
 		{"shell apc" 					{volume "body"} 					{charging}}
 		{"shell ap" 					{volume "body"} 					{charging}}
 		{"shell heat" 					{volume "body"} 					{charging}}
+		{"shell heat_shell" 					{volume "body"} 					{charging}}
 		{"shell bullet28 apcr"  		{volume "body"}						{charging}}
 
 		{"shell apcbc" 														{charging}}
@@ -1316,7 +1392,9 @@
 		{"shell apc" 														{charging}}
 		{"shell ap" 									 					{charging}}
 		{"shell heat" 														{charging}}
+		{"shell heat_shell" 														{charging}}
 		{"shell wp" 									 					{charging}}
+		{"big dropboxed wp" 									 					{charging}}
 		{"shell bullet28 apcr"  											{charging}}
 
 		{"shell_maximum fg" 			{volume "body"}}
@@ -1339,6 +1417,7 @@
 		{"shell apc" 					{volume "body"}}
 		{"shell ap" 					{volume "body"}}
 		{"shell heat" 					{volume "body"}}
+		{"shell heat_shell" 					{volume "body"}}
 		{"shell bullet28 apcr"  		{volume "body"}}
 
 		{"shell apcbc"}
@@ -1354,6 +1433,7 @@
 		{"shell ap"}
 		{"shell fg"}
 		{"shell heat"}
+		{"shell heat_shell"}
 		{"shell bullet28 apcr"}
 
 		{"shell apds"					{enable_for_user 0}}
@@ -1361,7 +1441,9 @@
 		{"shell apcr"					{enable_for_user 0}}
 
 		{"shell wp"					 	{volume "engine"}}
+		{"big dropboxed wp"					 	{volume "engine"}}
 		{"shell wp"}
+		{"big dropboxed wp"}
 
 		;--------------------------------------------------------------------------------------------------------------
 
@@ -1412,6 +1494,10 @@
 		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
 
 		;--------------------------------------------------------------------------------------------------------------
+
+		; 2026-12-24 owner: "Fix all of these": the 15 mm BESA of the Humber had the rule "bullet" alone (men and cars). It goes through 24 mm near and 18 mm at 160 m.
+		{"bullet15" 					{volume "engine"}}
+		{"bullet15" 					{volume "body"}}
 
 		{"ammo rocketlauncher heat"  	{volume "engine"}}
 		{"ammo rocketlauncher"  		{volume "engine"}}
@@ -1499,6 +1585,8 @@
 		{"grenade ic" 					{volume "engine"}}
 		{"grenade ic" 					{volume "body"}}
 		{"grenade ic"}
+
+		(include "rifle_ap.inc")	; 2026-12-24 owner: "Fix all of these": rifle-calibre armour-piercing rounds, AS64+ only; below what a soldier has against armour, so he takes a rocket or a grenade first
 
 		{"grenade fg" 					{volume "grenade_fg_target"}}
 
@@ -1556,6 +1644,7 @@
 		{"shell apc" 					{volume "body"} 					{ready_for_shot}}
 		{"shell ap" 					{volume "body"} 					{ready_for_shot}}
 		{"shell heat" 					{volume "body"} 					{ready_for_shot}}
+		{"shell heat_shell" 					{volume "body"} 					{ready_for_shot}}
 		{"shell bullet28 apcr"  		{volume "body"}						{ready_for_shot}}
 
 		{"shell apcbc"  													{ready_for_shot}}
@@ -1570,6 +1659,7 @@
 		{"shell apc"  														{ready_for_shot}}
 		{"shell ap"  														{ready_for_shot}}
 		{"shell heat"  														{ready_for_shot}}
+		{"shell heat_shell"  														{ready_for_shot}}
 		{"shell bullet28 apcr"  											{ready_for_shot}}
 
 		{"shell_maximum fg" 			{volume "body"}						{charging}}
@@ -1606,6 +1696,7 @@
 		{"shell apc" 					{volume "body"} 					{charging}}
 		{"shell ap" 					{volume "body"} 					{charging}}
 		{"shell heat" 					{volume "body"} 					{charging}}
+		{"shell heat_shell" 					{volume "body"} 					{charging}}
 		{"shell bullet28 apcr"  		{volume "body"}						{charging}}
 
 		{"shell apcbc" 														{charging}}
@@ -1620,6 +1711,7 @@
 		{"shell apc" 														{charging}}
 		{"shell ap" 									 					{charging}}
 		{"shell heat" 														{charging}}
+		{"shell heat_shell" 														{charging}}
 		{"shell bullet28 apcr"  											{charging}}
 
 		{"shell_maximum fg" 			{volume "body"}}
@@ -1658,6 +1750,7 @@
 		{"shell apc" 					{volume "body"}}
 		{"shell ap" 					{volume "body"}}
 		{"shell heat" 					{volume "body"}}
+		{"shell heat_shell" 					{volume "body"}}
 		{"shell bullet28 apcr"  		{volume "body"}}
 
 		{"shell apcbc"}
@@ -1673,10 +1766,13 @@
 		{"shell ap"}
 		{"shell fg"}
 		{"shell heat"}
+		{"shell heat_shell"}
 		{"shell bullet28 apcr"}
 
 		{"shell wp"					 	{volume "engine"}}
+		{"big dropboxed wp"					 	{volume "engine"}}
 		{"shell wp"}
+		{"big dropboxed wp"}
 
 		{"shell sm"}
 

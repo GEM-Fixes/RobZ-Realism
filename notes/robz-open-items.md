@@ -11311,6 +11311,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and 4 s after the smoke starts, loaded: the cloud goes on and ends at its time. Open [I]: the zones rest on the base
                   game's /properties/piece.ext, which is not in this repository.
                   The script lines stand at the end of robz_load.inc (N-932).
+            N-935 TEST 2026-12-24 owner: "Fix all of these" (rounds without a targeting rule; CHANGES 2026-12-24). In game: (1) Pz IV or StuG
+                  with only Hl/B or Hl/C left against a tank: it loads it; (2) 234/3 with HE loaded against an armoured car: HEAT, never smoke;
+                  (3) 4.2 inch mortar with WP alone: it fires at men; (4) Humber against a light tank; (5) AS64 1.3.0 with carriedRounds: a coaxial
+                  gun with an AP belt fires at an armoured car at 80 m, not at 300 m; a rifleman with an AP clip loads it for one at 60 m;
+                  (6) ammunition truck: the belts come back up to 100.
+                  Not done on purpose: no loadout got .303 or Japanese AP; no price moved.
             N-928 OPEN 2026-12-24 range scale check of all weapons (CHANGES 2026-12-24, BALANCE.md 0zzzzzzzzz1). 26 guns and 7 machine guns
                   corrected, not run in the game. To test: AS 42 on an attack order with AP and with HE (stops, hits), Ho-Ri HE at 230 m,
                   Semovente 75/18 AP at 180 m, ZiS-3 WP at 180 m, Breda and Type 97 at 150 m, game.log without new errors.
