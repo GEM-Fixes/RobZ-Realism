@@ -19,6 +19,7 @@
 // Owner, 2026-12-24: "how do I not break stable as64 while keeping that functionality key". AS64 1.2.31 mounts the as64
 // folder too, but ends on the drive keys. The list (mod "as64_enhanced" ...) is read by AS64 1.3.0 in Enhanced alone, so in
 // the copies (never in a root file) each place is: (mod "as64_enhanced" <AS64+ text>) (mod not "as64_enhanced" <root text>).
+// Stopgap until AS64 1.3.0 or later is the stable release: N-930, as2 todo/launcher-and-release/robz-condition-goes-when-1-3-0-is-stable.md.
 // --check proves for each pair that a reader without the word gets the root file's text.
 // Without --write and --out nothing is written. Bytes are kept (latin1 round trip, each line's own line end).
 // =================================================================================================================

@@ -23,6 +23,8 @@ Owner 2026-12-24: "how do I not break stable as64 while keeping that functionali
 - Checked with the file readers of both AS64 versions, taken from their sources: 1.2.31 reads no unknown feature and no drive key in all
   458 files, 1.3.0 reads the same as before.
 - A new feature in features.set needs the same list.
+- A stopgap: the lists go when AS64 1.3.0 or later is the stable release (N-930). The AS64 release script shows a note about it.
+- Owner 2026-12-24: "No we don't need any tests". Merged without a run in the game.
 
 ## Land Mattress: reload 480 s (2026-12-24, not run in the game)
 

@@ -11029,7 +11029,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Not from the repair spots: the log from before them has the same lines. To check: can the body of these guns still
                   be hit?
 
-            N-880 TEST 2026-12-22 the working copy does not load on an AS64 build made from the main branch: it stops at mod start with
+            N-880 BUILT 2026-12-22 the working copy does not load on an AS64 build made from the main branch: it stops at mod start with
                   "unknown feature 'vehicleDriveModel'" (as64/resource/set/features.set). The installed 1.3.0 build knows the word and
                   loads fine. Matters only for a build without the drive model.
                   2026-12-24, packed 1.31.6 on the public AS64 1.2.31, hidden copy: Enhanced stops at mod start with this error. With
@@ -11039,7 +11039,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   keeping that functionality key". Built: features.set and the as64-keys places of the copies stand in (mod "as64_enhanced"
                   ...), which only AS64 1.3.0 in Enhanced reads (CHANGES 2026-12-24). This is the word that the owner did not want
                   in the unit files (2026-12: "Not a 'mod' modifier."); it is in the as64 copies only.
-                  Check [T]: AS64 1.2.31 Enhanced, one skirmish with a tank, a truck and a towed gun; the same on 1.3.0 with realistic driving on.
+                  Owner 2026-12-24: "No we don't need any tests": merged without a run in the game, on 1.2.31 or on 1.3.0. Only the file
+                  readers of both versions were run on the files.
 
             N-879 TEST 2026-12-22 built on the owner word "yes" (three stands checked off game). In game: break a stand, repair it. The
                   44m_buzoganyveto still fires with a broken launcher (other cause).
@@ -11279,6 +11280,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   2v2 skirmish on Bastogne, 3 bots, about 4.5 min: no crash, but 3.8 GB of the 4 GB address space from the first minute on,
                   then level. Other fights had been loaded in the same start, so a fresh start may need less. A longer or larger
                   match may run out of memory [I].
+            N-930 OPEN 2026-12-24 remove the lists (mod "as64_enhanced" ...) of N-880 after AS64 1.3.0 or later is published as the stable
+                  release, not before: until then AS64 1.2.31 ends on the keys. Owner: "remove this short use code when 1.3+ goes to stable".
+                  (1) as64/resource/set/features.set: the list goes, {vehicleDriveModel 1} stays. (2) The as64-keys places of the 449 other
+                  as64 copies: the AS64+ text stays, the list round it and the (mod not "as64_enhanced" ...) list go. (3) as64twin.js: --gate
+                  and its part of --sync and --check. Then as64twin.js --check --full. The note on the AS64 side, shown by its release script:
+                  as2 todo/launcher-and-release/robz-condition-goes-when-1-3-0-is-stable.md; delete it when this is done.
             N-929 TEST 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt". Words "artillery" (62 units)
                   and "heavy_mg" (every machine gun mount) for the target rules of AS64 1.3.0 (CHANGES 2026-12-24). Check [T]: a unit with the rule
                   "Artillery and mortars" picks a 5 cm GrW 36, a Long Tom and a Panzerwerfer 42 before infantry beside it; "MGs and
