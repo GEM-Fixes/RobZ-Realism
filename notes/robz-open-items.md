@@ -11029,12 +11029,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Not from the repair spots: the log from before them has the same lines. To check: can the body of these guns still
                   be hit?
 
-            N-880 OPEN 2026-12-22 the working copy does not load on an AS64 build made from the main branch: it stops at mod start with
+            N-880 TEST 2026-12-22 the working copy does not load on an AS64 build made from the main branch: it stops at mod start with
                   "unknown feature 'vehicleDriveModel'" (as64/resource/set/features.set). The installed 1.3.0 build knows the word and
                   loads fine. Matters only for a build without the drive model.
                   2026-12-24, packed 1.31.6 on the public AS64 1.2.31, hidden copy: Enhanced stops at mod start with this error. With
                   the one line {vehicleDriveModel 1} removed it reaches the menu. Classic reaches the menu unchanged. Menu only, no fight.
-                  rec: keep the line and name AS64 1.3.0 as the lowest version for Enhanced.
+                  Read in the source of 1.2.31 (d794e0583): without the line it would still end at the start of a match (DriveTerrain in
+                  pather.set) and at the first vehicle (Power and others). Owner 2026-12-24: "how do I not break stable as64 while
+                  keeping that functionality key". Built: features.set and the as64-keys places of the copies stand in (mod "as64_enhanced"
+                  ...), which only AS64 1.3.0 in Enhanced reads (CHANGES 2026-12-24). This is the word that the owner did not want
+                  in the unit files (2026-12: "Not a 'mod' modifier."); it is in the as64 copies only.
+                  Check [T]: AS64 1.2.31 Enhanced, one skirmish with a tank, a truck and a towed gun; the same on 1.3.0 with realistic driving on.
 
             N-879 TEST 2026-12-22 built on the owner word "yes" (three stands checked off game). In game: break a stand, repair it. The
                   44m_buzoganyveto still fires with a broken launcher (other cause).

@@ -584,7 +584,7 @@ actor
 	{Gears 0.2 0.3 0.5 0.7 1.0} ; передаточные коэф-ты коробки передач
 	{RearGears 0.2 0.5} ; передаточные коэф-ты коробки передач
 	;	{GearSwitchDelay 2.0}   ; время смены направления движения, sec	2026-12-12 owner: "gear switch delay can go": line off, the engine default is 0 (no wait at standstill after a reversal)
-	{DriveClass "tracked"}	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): the drive class of every vehicle that takes this macro, for the class defaults of the model (efficiency, rolling, grip, shift time, steering drag); half-tracks, carriers and bikes set their own in their def; with it the vehicle drives by the model in Enhanced; was: no drive model keys
+	(mod "as64_enhanced" {DriveClass "tracked"})	; as64-keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): the drive class of every vehicle that takes this macro, for the class defaults of the model (efficiency, rolling, grip, shift time, steering drag); half-tracks, carriers and bikes set their own in their def; with it the vehicle drives by the model in Enhanced; was: no drive model keys
 )
 
 ; armor_mantlet: {volume "mantlet" {tags} {component}} {armor {setting}}

@@ -13,7 +13,13 @@
 //   node as64twin.js --check   [--full]                   exit 1 when a pair differs outside the places (run by deploy)
 //                              --full also reads the root trees that may hold a gate or a drive key (entity/-vehicle,
 //                              properties, set) and reports any that is left there
+//   node as64twin.js --gate    [--write | --out <dir>]    put the as64-keys places of the copies behind a condition, so
+//                                                         that AS64 before 1.3.0 reads there what the root file says
 //   options: --src <loose mod folder>, --only <text in the path>
+// Owner, 2026-12-24: "how do I not break stable as64 while keeping that functionality key". AS64 1.2.31 mounts the as64
+// folder too, but ends on the drive keys. The list (mod "as64_enhanced" ...) is read by AS64 1.3.0 in Enhanced alone, so in
+// the copies (never in a root file) each place is: (mod "as64_enhanced" <AS64+ text>) (mod not "as64_enhanced" <root text>).
+// --check proves for each pair that a reader without the word gets the root file's text.
 // Without --write and --out nothing is written. Bytes are kept (latin1 round trip, each line's own line end).
 // =================================================================================================================
 'use strict';
@@ -91,7 +97,7 @@ function migrate(s, rel, inc) {
     pl.push({ line: k.line, kind: 'args', old: cut.join('').trim() });
   }
   root += s.slice(p); copy += s.slice(p);
-  return { root, copy: head(copy, rel, eol), places: pl };
+  return { root, copy: gate(root, head(copy, rel, eol), rel), places: pl };
 }
 const BOM = '\xEF\xBB\xBF';
 const head = (s, rel, eol) => (s.startsWith(BOM) ? BOM + HEAD(rel) + eol + s.slice(3) : HEAD(rel) + eol + s);
@@ -107,6 +113,28 @@ function split(s) {
   }
   return { plain: out, pl };
 }
+const data = t => t.split(/(?<=\n)/).filter(l => l.replace(/;.*/s, '').trim()).join('');
+// a place of a copy, with its text and the root's text behind the condition; the root's part is written anew each time
+function gatePlace(c, r, eol) {
+  if (c.kind === 'args') return c.t;                                          // more include parameters: older readers never use them
+  const own = gates(c.t), enh = own.length ? own.filter(g => !g.not).map(g => c.t.slice(g.ba, g.bb)).join('') : c.t;
+  const rows = data(enh), old = data(r.t); if (!rows.trim() && !old.trim()) return c.t;
+  const L = c.t.split(/(?<=\n)/), ind = /^[ \t]*/.exec(L[0])[0], bare = x => x.replace(/^[ \t]*\r?\n/, '').replace(/[ \t]*(\r?\n)?[ \t]*$/, '');
+  const list = (not, x) => /\n/.test(bare(x)) ? `${ind}(mod ${not}"${GATE}"${eol}${bare(x)}${eol}${ind})${eol}` : null;
+  const one = L.length === 1 && !old.trim();                                  // {keys}\t; as64-keys N: ...  ->  (mod "as64_enhanced" {keys})\t; ...
+  if (one) { const ci = c.t.indexOf(`; ${MARK} `), body = (own.length ? enh : c.t.slice(0, ci)).trim(); return `${ind}(mod "${GATE}" ${body})\t${c.t.slice(ci)}`; }
+  const m = L.length === 1 ? c.t.slice(c.t.indexOf(`; ${MARK} `)).replace(new RegExp(`^; ${MARK} (\\d+):`), `; ${MARK} $1 begin:`) : L[0].slice(ind.length);
+  const end = L.length === 1 ? `; ${MARK} ${c.n} end${/\r?\n$/.exec(c.t) || ''}` : L[L.length - 1].slice(/^[ \t]*/.exec(L[L.length - 1])[0].length);
+  const wrap = (not, x) => !x.trim() ? '' : list(not, x) || `${ind}(mod ${not}"${GATE}" ${bare(x).trim()}${/;/.test(bare(x)) ? eol + ind : ''})${eol}`;
+  return `${ind}${m.replace(/\r?\n$/, '')}${eol}${wrap('', rows)}${wrap('not ', old)}${ind}${end}`;
+}
+function gate(root, copy, rel) {
+  const eol = /\r\n/.test(root) ? '\r\n' : '\n', a = split(root), b = split(unhead(copy)); let o = b.plain[0];
+  b.pl.forEach((x, i) => { o += gatePlace(x, a.pl[i], eol) + b.plain[i + 1]; });
+  return head(o, rel, eol);
+}
+const bareArgs = v => v.join('\x01').replace(new RegExp('\x01(?:' + ARGS.join('|') + ')\x01\\(\x01[^()]*\\)', 'g'), '').split('\x01');
+const olderReadsRoot = (root, copy) => same(bareArgs(view(copy, false)), bareArgs(view(root, false)));
 const argsBare = t => flat(t.replace(/;.*/, '').replace(argRe(ARGS), ''));
 function compare(root, copy) {                                              // '' or why the pair is out of step
   const c = unhead(copy); if (c === null) return 'the as64 copy has no header line';
@@ -118,7 +146,7 @@ function compare(root, copy) {                                              // '
     if (a.plain[i] !== b.plain[i]) { const x = a.plain[i].split('\n'), y = b.plain[i].split('\n'); let k = 0; while (x[k] === y[k]) k++; return `text differs outside the places, root line ${ln + k}`; }
     ln += a.plain[i].split('\n').length - 1; if (a.pl[i]) { if (a.pl[i].kind === 'args' && argsBare(a.pl[i].t) !== argsBare(b.pl[i].t)) return `include line ${ln} differs in other parameters`; ln += a.pl[i].t.split('\n').length - 1; }
   }
-  return balance(root) || balance(copy);
+  return balance(root) || balance(copy) || (olderReadsRoot(root, copy) ? '' : 'AS64 before 1.3.0 would not read the root text at a place: run --gate --write');
 }
 function sync(root, copy, rel) {
   const eol = /\r\n/.test(root) ? '\r\n' : '\n', a = split(root), b = split(unhead(copy) === null ? copy : unhead(copy)), by = new Map(b.pl.map(x => [x.n, x]));
@@ -127,12 +155,12 @@ function sync(root, copy, rel) {
   a.pl.forEach((x, i) => { let t = by.get(x.n).t;
     if (x.kind === 'args' && argsBare(x.t) !== argsBare(t)) { const add = (t.replace(/;.*/s, '').match(argRe(ARGS)) || []).filter(v => !x.t.replace(/;.*/s, '').includes(v)), ci = x.t.indexOf(';'), d = x.t.slice(0, ci), q = d.lastIndexOf(')'); t = d.slice(0, q) + add.join('') + d.slice(q) + t.slice(t.indexOf(';')); }
     o += t + a.plain[i + 1]; });
-  return head(o, rel, eol);
+  return gate(root, head(o, rel, eol), rel);
 }
 // proof of a migrated pair against the file it came from
 function prove(old, r, inc) {
   const bad = []; const strip = v => inc ? v.join('\x01').replace(new RegExp('\x01(?:' + inc.args.join('|') + ')\x01\\(\x01[^()]*\\)', 'g'), '').split('\x01') : v;
-  if (gates(r.root).length || gates(r.copy).length) bad.push('a gate is left');
+  if (gates(r.root).length) bad.push('a gate is left');
   if (!same(view(r.copy, true), view(old, true))) bad.push('copy differs from what Enhanced reads now');
   if (!same(view(r.root, false), strip(view(old, false)))) bad.push('root differs from what vanilla and Classic read now');
   for (const [w, s] of [['root', r.root], ['copy', r.copy]]) if (balance(s)) bad.push(w + ' ' + balance(s));
@@ -142,7 +170,7 @@ function prove(old, r, inc) {
 }
 const INCS = { 'moto.inc': ARGS.filter(x => x !== 'dmass'), 'churchill_mk_vii.inc': ARGS };   // moto.inc reads dmass in every mode ({mass %dmass})
 const incOf = s => { for (const f in INCS) if (new RegExp(`\\(include "${f.replace(/\./g, '\\.')}"[^;\\n]*\\bdpower\\(`).test(s)) return { file: f, args: INCS[f] }; return null; };
-module.exports = { lex, balance, gates, view, same, migrate, compare, sync, prove, incOf, split, flat, ONLY_ENH, GATE, ARGS };
+module.exports = { lex, balance, gates, view, same, migrate, compare, sync, prove, incOf, split, flat, gate, ONLY_ENH, GATE, ARGS };
 
 if (require.main === module) {
   const av = process.argv.slice(2), has = x => av.includes(x), arg = (x, d) => (has(x) ? av[av.indexOf(x) + 1] : d);
@@ -160,7 +188,7 @@ if (require.main === module) {
   } else for (const f of walk(A)) {
     const rel = path.relative(A, f).split(path.sep).join('/'), rf = path.join(R, rel); if (!rel.includes(only) || !rd(f).includes(MARK)) continue; n++;
     if (!fs.existsSync(rf)) { err(rel, 'the root file is gone'); continue; }
-    try { if (has('--sync')) { const o = rd(f), s = sync(rd(rf), o, rel), c = compare(rd(rf), s); if (c) err(rel, c); else if (s !== o) { ch++; console.log('changed ' + rel); wr(A, rel, s); } } else { const c = compare(rd(rf), rd(f)); if (c) err(rel, c); } } catch (e) { err(rel, e.message); }
+    try { if (has('--gate')) { const o = rd(f), s = gate(rd(rf), o, rel), c = compare(rd(rf), s); if (c) err(rel, c); else if (!same(view(o, true), view(s, true))) err(rel, 'AS64 1.3.0 would read other text'); else if (gate(rd(rf), s, rel) !== s) err(rel, 'a second --gate changes the text'); else if (s !== o) { ch++; wr(A, rel, s); } } else if (has('--sync')) { const o = rd(f), s = sync(rd(rf), o, rel), c = compare(rd(rf), s); if (c) err(rel, c); else if (s !== o) { ch++; console.log('changed ' + rel); wr(A, rel, s); } } else { const c = compare(rd(rf), rd(f)); if (c) err(rel, c); } } catch (e) { err(rel, e.message); }
   }
   if (has('--full')) for (const top of ['entity/-vehicle', 'properties', 'set']) for (const f of walk(path.join(R, top))) if (/\.(def|inc|ext|set)$/i.test(f)) {
     const s = rd(f); if (!FULL_RE.test(s)) continue; const rel = path.relative(R, f).split(path.sep).join('/'), k = lex(s);
