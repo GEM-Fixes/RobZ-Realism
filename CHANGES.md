@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "do it". Values: BALANCE.md 0zzzzzzzzz5.
+- Waffen-SS card: 938 -> 813 MP, kill score the same, CP 24 -> 21 (card with crew 25 -> 22). It is now priced like the BM-8-48, which has the
+  same effect.
+
 ## .50 cal, DShK and 13.2 mm: no longer chosen as a hand weapon (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "Also the way you blocked the 50 cal is and. They shouldn't be able to hold it in hand as a weapon". BALANCE.md

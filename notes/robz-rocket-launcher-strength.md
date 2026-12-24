@@ -1,7 +1,7 @@
 # Rocket launchers: strength against each other, howitzers and the real weapons
 
-**State: PROPOSAL, not decided, except the Stuka zu Fuss of Kampfgruppe Ost (DONE 2026-12-24, on main with 725b7a375, pull request 8, not run
-in the game).**
+**State: DONE 2026-12-24, on main, not run in the game: Stuka zu Fuss of Kampfgruppe Ost (725b7a375), Land Mattress reload 480 s (e25c9d516),
+8 cm Raketen-Vielfachwerfer 813 MP and 21 CP. The BM-13 suggestion is withdrawn.** Tables and prices below show the state before these changes.
 **Corrected 2026-12-24 after the study of all explosives (notes/robz-blast-realism-check.md):** the BM-13 is not too strong against vehicles,
 and its suggestion is withdrawn. The first version took tracks as broken directly by the blast. Since 2026-12-22 the near miss rule
 (robz_nearmiss_cap.inc) mends such a break at once and rolls a chance instead.
@@ -9,7 +9,7 @@ and its suggestion is withdrawn. The first version took tracks as broken directl
 **Second correction 2026-12-24 (chance rings):** the kill figures in section 3 count only the sure kill line of one wave. The fragment rings
 (30 to 45 % wounds outside it), the sum of the waves and the higher loss of player-owned men are in robz-blast-realism-check.md, sections 2.1,
 4 and 8. They raise all launchers in much the same way (kill radius +0.5 to +1.4 m), the 15 cm Nebelwerfer 41 more: 14.2 to 14.9 m, not 12.0 m.
-Its row here is therefore too low. The Land Mattress reload of 480 s is in pull request 9, not merged.
+Its row here is therefore too low. The Land Mattress reload of 480 s is on main (e25c9d516).
 
 Date 2026-12-24. Every mod value was read at RobZ commit db37afce3, every engine rule at AS64 (as2) commit f3973046 (1.3.0). All results
 are calculated from these files. No mod file was changed and nothing here has run in the game. Mark [E] = estimate or judgement.
@@ -123,14 +123,14 @@ Left out: Ha-To and Sturmtiger (a mortar and a gun in this mod) and the Buzogany
 
 The effect per supply point is highest for the 28 cm launchers (about 70 m2 a point), then for the Land Mattress and the BM-31 (30). Calliope 25, BM-13 21, BM-8-48 18, 8 cm 17.
 
-## 5. Suggested values (proposals, not decided)
+## 5. Suggested values
 
 | Change | File | From | To | Effect |
 |---|---|---|---|---|
-| Land Mattress reload | `set/stuff/reactive/lm.weapon` | 330 | **480** | Per minute and 100 MP 119 to 83, between the BM-8-48 (80) and the BM-13 (92). The single salvo stays as it is |
+| Land Mattress reload | `set/stuff/reactive/lm.weapon` | 330 | **480** | Per minute and 100 MP 119 to 83, between the BM-8-48 (80) and the BM-13 (92). The single salvo stays as it is. **Done** 2026-12-24 (e25c9d516), BALANCE.md 0zzzzzzzzzZ |
 | ~~BM-13 blast centre~~ | `fg_rocket_heavy` in `set/stuff/reactive/.presets` | 2 to 6 m | ~~1 to 3 m~~ | Withdrawn: 1 to 3 m would make it weaker than a 150 mm shell |
 | Stuka zu Fuss, Kampfgruppe Ost | `wurfrahmen40.weapon` | 250 m, 210 s | **230 m, 250 s** | Same as the Wehrmacht and SS one. **Done** 2026-12-24 (725b7a375), BALANCE.md 0zzzzzzzzzY |
-| 8 cm R-Vielfachwerfer price | card and score row | 938 MP | **813 MP** | Per 100 MP 62 to 71. Same price as the BM-8-48 |
+| 8 cm R-Vielfachwerfer price | card and score row | 938 MP | **813 MP** | Per 100 MP 62 to 71. Same price as the BM-8-48. CP 24 to 21. **Done** 2026-12-24, BALANCE.md 0zzzzzzzzz5 |
 
 - **With the Land Mattress reload** the tag `robz_rlt_330` in `land_mattress.def` and its two rows in `robz_rocket_launchers.inc` have to change to 480, or the scripts count the launcher as loaded too early.
 - **Why not the full 10 minutes:** most launchers in the mod are not on a real reload time, and 600 s would leave it at 67, near the bottom of its class.

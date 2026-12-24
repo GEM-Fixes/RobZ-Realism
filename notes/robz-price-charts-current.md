@@ -2,7 +2,8 @@
 
 Date: 2026-12-10. Read-only chart job (wave28 PRICE); nothing in the mod was changed.
 Not updated since: on 2026-12-23 the 107 to 150 mm mortars, the rocket launchers with more than 10 rockets and the
-halftrack add-on (58 -> 116) went up. New numbers: BALANCE.md 0zzzzzzzzzC.
+halftrack add-on (58 -> 116) went up. New numbers: BALANCE.md 0zzzzzzzzzC; since
+2026-12-24 the 8 cm Raketen-Vielfachwerfer 813 MP, 21 CP: 0zzzzzzzzz5.
 Read from: E:\RobZ Realism\robz realism mod 1.31.0\resource\set\multiplayer\units\
   price_model.inc (the model), the year lists units_41 / 42 / 43 / 44-45 / 45.set, every card file in the army
   folders, soldiers.set (soldier CP), vehicles_x.set (CP / score overlays), set\multiplayer\games\presets_*.inc.

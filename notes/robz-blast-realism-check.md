@@ -320,11 +320,11 @@ Read at b1b8e224a: https://github.com/Pannoniae/as2/pull/488. Open, in conflict 
 
 The four points of robz-rocket-launcher-strength.md:
 
-1. **Land Mattress reload 330 to 480 s: still holds, pull request 9.** Its blast is not the reason; it reloads twice as fast as the real one.
+1. **Land Mattress reload 330 to 480 s: done (e25c9d516).** Its blast is not the reason; it reloads twice as fast as the real one.
 2. **BM-13 centre 2 to 6 m to 1 to 3 m: withdrawn.** It rested on tracks broken directly by the blast. Since 2026-12-22 the near miss rule
    replaces that, and there the wide centre gives the BM-13 the same reach as a 150 mm shell, as it should.
 3. **Stuka zu Fuss of Kampfgruppe Ost: done** (725b7a375).
-4. **8 cm Raketen-Vielfachwerfer 938 to 813 MP: still holds.** It has the effect of the BM-8-48.
+4. **8 cm Raketen-Vielfachwerfer 938 to 813 MP: done 2026-12-24.** It has the effect of the BM-8-48.
 
 ## 10. Built 2026-12-24: half of the ring hits kill, large rounds shorter
 

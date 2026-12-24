@@ -264,8 +264,9 @@ Every soldier carries one small shovel that weighs 1 kg instead of 16 kg, with i
 much lighter on their feet. Infantry buy sequences are now five buys of the same squad with an even discount, the 1940
 to 1943 officer cards cost nothing, and Panzerfaust add-on prices are a quarter of what they were. The Mosin sniper
 rifle works its bolt twice as fast and the Springfield sniper rifle is now built on the real weapon, so snipers hit
-harder than before. Mortars of 107 to 150 mm and rocket launchers with more than 10 rockets cost a quarter more, and
-squads that ride in a half-track with a .50 cal pay twice as much for it.
+harder than before. Mortars of 107 to 150 mm and rocket launchers with more than 10 rockets cost a quarter more (the
+Waffen-SS 8 cm Raketen-Vielfachwerfer only a twelfth more), and squads that ride in a half-track with a .50 cal pay
+twice as much for it.
 
 ## Names, buy cards and hero cards
 

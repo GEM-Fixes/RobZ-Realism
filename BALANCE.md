@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz5. 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24)
 0zzzzzzzzz4. .50 cal, DShK and 13.2 mm are no longer chosen as a hand weapon (2026-12-24)
 0zzzzzzzzz3. Smoke blocks sight and aim from the first moment (2026-12-24)
 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
@@ -264,6 +265,21 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz5. 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24)
+
+Owner 2026-12-24: "do it", on the proposal to lower the price from 938 to 813 MP. The launcher (zgkw303f, Waffen-SS, card zgkw303f_ss) has the
+effect of the BM-8-48, 48 rockets each, and now has its price. Reason: notes/robz-rocket-launcher-strength.md.
+
+| value | before | now |
+|---|---|---|
+| MP | 938 | 813 |
+| kill score (= MP) | 938 | 813 |
+| CP of the launcher | 24 | 21 |
+| CP of the card with its crew | 25 | 22 |
+
+CP goes by the same factor as the MP, nearest whole: 24 x 813 / 938 = 20.8. The rise of 25 % of 2026-12-23 (0zzzzzzzzzC) is contained in the
+new price: 650 x 1.25 = 813, from the price of the BM-8-48 before that day. One card serves all years. Rockets, reload and supply are unchanged.
 
 ## 0zzzzzzzzz4. .50 cal, DShK and 13.2 mm are no longer chosen as a hand weapon (2026-12-24)
 

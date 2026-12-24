@@ -208,5 +208,7 @@ interpretation. Double the mp price formula addition for halfatracks that have 5
 - A towed launcher: the launcher x 1.25, its tractor as before.
 - Their resupply rows: {value} x 1.5, rounded up.
 - A new unit of the class is priced at its level with these cards; the 1.25 is not applied a second time.
+- 2026-12-24 owner: "do it": the 8 cm Raketen-Vielfachwerfer (zgkw303f) costs the same as the BM-8-48, 813 MP (was 938). Its CP went by the same
+  factor, 24 -> 21. BALANCE.md 0zzzzzzzzz5.
 - Half-track addition of the formula: 116 for a half-track with a .50 cal (was 58), 50 for the Sd.Kfz. 250 and 251.
 Tables: BALANCE.md 0zzzzzzzzzC.
