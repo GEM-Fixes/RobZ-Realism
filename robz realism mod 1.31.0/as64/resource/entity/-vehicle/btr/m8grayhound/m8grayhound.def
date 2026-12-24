@@ -296,9 +296,9 @@
 	}
 	{tag "sgf_16 sgr_10 sgs_10 sgtf_20 sgts_20 sgtr_20"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 10 mm, side 10 mm, turret front 20 mm, side 20 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
-	{volume "turret1" {tags "op_bay"} {able {holed}}}
+	{volume "turret1" {tags "op_bay" "open_top"} {able {holed}}}
 	{volume "body1" {able {holed}}}
-	{volume "turret" {tags "op_bay"}}
+	{volume "turret" {tags "op_bay" "open_top"}}
 	{volume "inturret" {tags "op_in"}}
 	("vol_turret_hole_only" name(hole_tur))
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)

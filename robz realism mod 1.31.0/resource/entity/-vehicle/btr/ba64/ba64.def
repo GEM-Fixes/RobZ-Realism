@@ -120,7 +120,7 @@
 	}
 	{tag "sgf_16 sgr_5 sgs_10 sgtf_10 sgts_10 sgtr_10"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 5 mm, side 10 mm, turret front 10 mm, side 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
-	{volume "turret" {tags "op_bay"} {able {holed}}}
+	{volume "turret" {tags "op_bay" "open_top"} {able {holed}}}
 	{volume "body1" {able {holed}}}
 	{volume "inturret" {tags "op_in"}}
 	("vol_body_hole_only" name(hole_tur))

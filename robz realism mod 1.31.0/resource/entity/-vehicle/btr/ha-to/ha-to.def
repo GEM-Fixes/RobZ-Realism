@@ -186,7 +186,7 @@
 	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold
 	{tag "sgf_13 sgr_13 sgs_13 sgtf_10 sgts_10 sgtr_10"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 13 mm, side 13 mm, turret front 10 mm, side 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
-	{volume "body2" {tags "op_bay"} {able {holed}}}
+	{volume "body2" {tags "op_bay" "open_top"} {able {holed}}}
 	{volume "hole_bod" {able clear {hole}} {component "body"}}
 	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor = floor box of the open compartment (model volume), op_in so a falling
 	;   round bursts inside

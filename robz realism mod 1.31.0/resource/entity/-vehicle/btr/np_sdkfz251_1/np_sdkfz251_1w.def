@@ -6,6 +6,7 @@
 	{Extension "sdkfz251_1w.mdl"}
 	{extension "crew2.ext"}
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_high" "opened"}
+	{volume "body" {tags "open_top"}}	; 2026-12-24 owner: "For robz wp should be lower in targeting unless the vehicle is open topped": open_top marks a part under the open roof for target/ammo.set
 	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": rocket launcher; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
 	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
 	;{tag "robz_rl_on robz_rlt_250 robz_rln_6 robz_rlck"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 250 s (nebel.weapon), 6 Wurfkoerper 28/32 cm, cook-off armed (robz_cki_s_nebel_fg). Was: none

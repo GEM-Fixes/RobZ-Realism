@@ -210,7 +210,7 @@
 	;   grenade is caught inside (engine in_hole) and rests on the crew floor; plates, shields and closed driver parts unchanged
 	;   tags per opentop2/contract.md: op_bay = holed body volume whose top is the open roof over the crew
 	("vol_body_hole_only" name(hole_open))
-	{volume "body2" {able {holed}} {tags "op_bay"}}
+	{volume "body2" {able {holed}} {tags "op_bay" "open_top"}}
 	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0603 new interior boxes crew and inventory (su76m.mdl) sit inside the open fighting compartment: op_in as on grille.def and marder_3m_body.inc (opentop2 contract). Was: no such volumes
 	{volume "crew" {tags "op_in"}}
 	{volume "inventory" {tags "op_in"}}

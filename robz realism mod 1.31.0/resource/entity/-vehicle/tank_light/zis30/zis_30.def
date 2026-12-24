@@ -221,8 +221,8 @@
 	("vol_body_hole_only" name(hole_open))
 	("vol_body_hole_only" name(hole_open_l))
 	("vol_body_hole_only" name(hole_open_r))
-	{volume "body6" {able {holed}} {tags "op_bay"}}
-	{volume "body7" {able {holed}} {tags "op_bay"}}
+	{volume "body6" {able {holed}} {tags "op_bay" "open_top"}}
+	{volume "body7" {able {holed}} {tags "op_bay" "open_top"}}
 	{volume "inventory" {tags "op_in"}}
 	{volume "inventory1" {tags "op_in"}}
 	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor, ot_floor2 = floor box of the open compartment (model volume), op_in so a falling

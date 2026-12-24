@@ -259,8 +259,8 @@
 
 {mass 6500}	; 2026-12-16 brief 4 (owner: entity mass = the real weight, both modes, N-820): 6500 kg = 6.5 t, the real weight (loco.report.tsv, the wave 23 speedset's sources; the drive model's DriveMass), for ho-ha3mgun.def, ho-ha3mgun_single.def; was: {mass 8200}
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
-{volume "body2" {tags "op_bay"}}
-{volume "body5" {tags "op_bay"}}
+{volume "body2" {tags "op_bay" "open_top"}}
+{volume "body5" {tags "op_bay" "open_top"}}
 {volume "inbody" {tags "op_in"}}
 {volume "inventory" {tags "op_in"}}
 {volume "inventory1" {tags "op_in"}}

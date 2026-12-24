@@ -4,6 +4,7 @@
 {Extension "sdkfz251_d.mdl"}
 {extension "crew.ext"}
 {props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_medium" "switch_mgun" "sdkfz251_1" "opened"}
+{volume "body" {tags "open_top"}}	; 2026-12-24 owner: "For robz wp should be lower in targeting unless the vehicle is open topped": open_top marks a part under the open roof for target/ammo.set
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
 ;   open top; bay_floor and the interior boxes listed get op_in (inside burst, contract.md); hole_bod already holds
 ;   the bay (otbtr_b)

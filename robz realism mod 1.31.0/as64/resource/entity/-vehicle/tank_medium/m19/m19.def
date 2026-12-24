@@ -195,7 +195,7 @@
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
 	;   open-topped turret: turret floor slab turret1 holed under hole_ot_tur; ot_floor = interior floor box on the
 	;   turret floor (op_in). Tag op_bay per contract.md.
-	{volume "turret1" {able {holed}} {tags "op_bay"}}
+	{volume "turret1" {able {holed}} {tags "op_bay" "open_top"}}
 	("vol_turret_hole_only" name(hole_ot_tur))
 	; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses": inside floor box
 	;   thickness back from 27 (otfinal) to its value before (new otfinal boxes: 1). A round piercing an op_in volume

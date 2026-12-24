@@ -241,9 +241,9 @@
 	}
 	{tag "sgf_16 sgr_10 sgs_10 sgtf_8 sgts_8 sgtr_8"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 10 mm, side 10 mm, turret front 8 mm, side 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
-	{volume "body1" {tags "op_bay"}}
-	{volume "body5" {tags "op_bay"}}
-	{volume "turret1" {tags "op_bay"}}
+	{volume "body1" {tags "op_bay" "open_top"}}
+	{volume "body5" {tags "op_bay" "open_top"}}
+	{volume "turret1" {tags "op_bay" "open_top"}}
 	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): interior box inbody (no body tag) gets op_in: falling rounds struck its top inside the open
 	;   compartment without the inside burst
 	{volume "inbody" {tags "op_in"}}

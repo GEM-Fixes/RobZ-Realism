@@ -5,6 +5,7 @@
 	{collider "tank.light"}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
 	{props "opened" "vehicle" "armored_car" "tractor" "tank" "explosion_throw_crew" "vision_vehicle_low" "heavy_tractor" "t20"}
+	{volume "body" {tags "open_top"}}	; 2026-12-24 owner: "For robz wp should be lower in targeting unless the vehicle is open topped": open_top marks a part under the open roof for target/ammo.set
 	{targetClass "tank" "bullet"}
 	{targetSelector "tank_bullet"}
 	{patherId "tank.light"}

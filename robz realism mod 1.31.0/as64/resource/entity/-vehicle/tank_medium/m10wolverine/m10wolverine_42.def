@@ -268,8 +268,8 @@
 	;   open turret over a closed hull: turret holed (already) with hole_ot_tur over the whole open top; turret ring
 	;   plate body4 and hull top body2 holed under hole_ot_ring, so the turret crew have no plate above them; the
 	;   loader (place charger) gets his link bone "charger" (open turret). Tags op_bay / op_in per contract.md.
-	{volume "turret" {tags "op_bay"}}
-	{volume "body4" {able {holed}} {tags "op_bay"}}
+	{volume "turret" {tags "op_bay" "open_top"}}
+	{volume "body4" {able {holed}} {tags "op_bay" "open_top"}}
 	{volume "body2" {able {holed}}}
 	("vol_turret_hole_only" name(hole_ot_tur))
 	("vol_body_hole_only" name(hole_ot_ring))

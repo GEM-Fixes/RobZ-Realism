@@ -3,6 +3,7 @@
 {volume "transmission" {Position 25.4 0 -1}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": gearbox box behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none (box at the bone body, mid hull)
 (include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.273) sy(0.6937) ox(-2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by np_sdkfz8_single np_sdkfz8, hull 7.35 x 2.44 m [I] from the model, box 8.74 x 3.44 m, class l4w3, centre -0.10 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
 {props "vehicle" "armored_car" "wheeled_8" "vision_vehicle_medium" "opened"}
+{volume "body" {tags "open_top"}}	; 2026-12-24 owner: "For robz wp should be lower in targeting unless the vehicle is open topped": open_top marks a part under the open roof for target/ammo.set
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
 ;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
 ;   interior boxes listed get op_in (inside burst, contract.md); shield opened by the hole; open tractor, all seats;

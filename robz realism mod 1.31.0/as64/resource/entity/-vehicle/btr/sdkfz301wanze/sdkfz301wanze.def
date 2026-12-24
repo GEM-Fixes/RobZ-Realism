@@ -6,6 +6,7 @@
 	{collider "tank.light"}
 	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": prop with_gun, a broken gun stops firing. Was: without it
 	{props "vehicle" "car" "truck" "wheeled" "vision_vehicle_high" "opened" "with_gun"}
+	{volume "body1" {tags "open_top"}}	; 2026-12-24 owner: "For robz wp should be lower in targeting unless the vehicle is open topped": open_top marks a part under the open roof for target/ammo.set
 	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): class prop light,
 	;   so the light tank class rows and the class flag light_tank apply (it has the prop tank from tank_unarmed.ext).
 	;   Was: no light, medium or heavy prop

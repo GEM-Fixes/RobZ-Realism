@@ -6,6 +6,7 @@
 	{Extension "t15.mdl"}
 	{extension "crew_t15.ext"}
 	{props "vehicle" "armored_car" "tank" "turret" "with_gun" "wheeled_6" "explosion_throw_crew" "vision_vehicle_medium" "muzzle_medium_no_blast" "opened"}	; 2026-12-04 halftrack fix X11 (owner: "Make sure all the half-tracks are setup correctly."): open fighting compartment [H], as the other US half-tracks; was no "opened"
+	{volume "body1" {tags "open_top"}}	; 2026-12-24 owner: "For robz wp should be lower in targeting unless the vehicle is open topped": open_top marks a part under the open roof for target/ammo.set
 
 	{extender "enumerator"}
 

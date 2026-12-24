@@ -597,9 +597,6 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{car
-		; 2026-12-24 owner: "Have guns and artillery start off hold fire then": the 105 mm and 75 mm smoke shells take "shell ap" from
-		; their pattern, so a gun without HE fired them at vehicles by itself. Keep this row above the "shell ap" rows
-		{"shell ap medium_smoke"											{disable}}
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
@@ -794,6 +791,11 @@
 		{"grenade sm" 					{ground}}
 
 		{"light"}
+
+		; 2026-12-24 owner: "Crews should fire smoke at vehicles if they run out": every smoke shell, bomb and rocket, not hand grenades and not
+		; the smoke dischargers of tanks. Last of all rows, so everything else goes first. AS64+ asks for more: nothing else aboard, and a vehicle
+		; that can fight and is in plain sight
+		{"no_ricochet sm"}
 	}
 
 	;--------------------------------------------------------------------------------------------------------------
@@ -801,7 +803,6 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{cannon
-		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
@@ -994,7 +995,6 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{airborne
-		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"}
 
@@ -1015,7 +1015,6 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{armoredcar
-		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
@@ -1045,8 +1044,11 @@
 		{"shell ap" 					{volume "body"} 					{ready_for_shot}}
 		{"shell heat" 					{volume "body"} 					{ready_for_shot}}
 		{"shell heat_shell" 					{volume "body"} 					{ready_for_shot}}
-		{"shell wp" 					{volume "body"} 					{ready_for_shot}}
-		{"big dropboxed wp" 					{volume "body"} 					{ready_for_shot}}
+		; 2026-12-24 owner: "For robz wp should be lower in targeting unless the vehicle is open topped": a loaded WP shell goes
+		; before the carried HE and AP only against an open top (volume tag open_top in the unit files); against a closed vehicle WP comes after them.
+		; Was: {volume "body"}, and the same rows without a part
+		{"shell wp" 					{volume "open_top"} 					{ready_for_shot}}
+		{"big dropboxed wp" 					{volume "open_top"} 					{ready_for_shot}}
 		{"shell bullet28 apcr"  		{volume "body"}						{ready_for_shot}}
 
 		{"shell apcbc"  													{ready_for_shot}}
@@ -1062,8 +1064,6 @@
 		{"shell ap"  														{ready_for_shot}}
 		{"shell heat"  														{ready_for_shot}}
 		{"shell heat_shell"  														{ready_for_shot}}
-		{"shell wp"  														{ready_for_shot}}
-		{"big dropboxed wp"  														{ready_for_shot}}
 		{"shell bullet28 apcr"  		{volume "body"}						{ready_for_shot}}
 
 		{"shell_maximum fg" 			{volume "body"}						{charging}}
@@ -1089,8 +1089,8 @@
 		{"shell ap" 					{volume "body"} 					{charging}}
 		{"shell heat" 					{volume "body"} 					{charging}}
 		{"shell heat_shell" 					{volume "body"} 					{charging}}
-		{"shell wp" 					{volume "body"} 					{charging}}
-		{"big dropboxed wp" 					{volume "body"} 					{charging}}
+		{"shell wp" 					{volume "open_top"} 					{charging}}
+		{"big dropboxed wp" 					{volume "open_top"} 					{charging}}
 		{"shell bullet28 apcr"  		{volume "body"}						{charging}}
 
 		{"shell apcbc" 														{charging}}
@@ -1106,8 +1106,6 @@
 		{"shell ap" 									 					{charging}}
 		{"shell heat" 														{charging}}
 		{"shell heat_shell" 														{charging}}
-		{"shell wp" 									 					{charging}}
-		{"big dropboxed wp" 									 					{charging}}
 		{"shell bullet28 apcr"												{charging}}
 
 		{"shell_maximum fg" 			{volume "body"}}
@@ -1305,6 +1303,13 @@
 		{"grenade sm" 					{ground}}
 
 		{"light"}
+
+		; smoke as the last round, as in the car block; without the 50 and 81 mm mortars, whose HE has no row here: they would fire smoke with HE left.
+		; AS64+ gives them these vehicles too, once the HE is gone
+		{"itemin2hands no_ricochet sm"}
+		{"medium_smoke sm"}
+		{"big_smoke sm"}
+		{"8cm_wurfgranate sm"}
 	}
 
 	;--------------------------------------------------------------------------------------------------------------
@@ -1312,7 +1317,6 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{light_tank
-		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
@@ -1340,6 +1344,9 @@
 		{"shell ap" 					{volume "body"} 					{ready_for_shot}}
 		{"shell heat" 					{volume "body"} 					{ready_for_shot}}
 		{"shell heat_shell" 					{volume "body"} 					{ready_for_shot}}
+		; as in the armoredcar block, was only {charging} and without a part
+		{"shell wp" 				{volume "open_top"} 				{ready_for_shot}}
+		{"big dropboxed wp" 				{volume "open_top"} 				{ready_for_shot}}
 		{"shell bullet28 apcr"  		{volume "body"}						{ready_for_shot}}
 
 		{"shell apcbc"  													{ready_for_shot}}
@@ -1378,6 +1385,8 @@
 		{"shell ap" 					{volume "body"} 					{charging}}
 		{"shell heat" 					{volume "body"} 					{charging}}
 		{"shell heat_shell" 					{volume "body"} 					{charging}}
+		{"shell wp" 				{volume "open_top"} 				{charging}}
+		{"big dropboxed wp" 				{volume "open_top"} 				{charging}}
 		{"shell bullet28 apcr"  		{volume "body"}						{charging}}
 
 		{"shell apcbc" 														{charging}}
@@ -1393,8 +1402,6 @@
 		{"shell ap" 									 					{charging}}
 		{"shell heat" 														{charging}}
 		{"shell heat_shell" 														{charging}}
-		{"shell wp" 									 					{charging}}
-		{"big dropboxed wp" 									 					{charging}}
 		{"shell bullet28 apcr"  											{charging}}
 
 		{"shell_maximum fg" 			{volume "body"}}
@@ -1596,6 +1603,13 @@
 		{"grenade sm" 					{ground}}
 
 		{"light"}
+
+		; smoke as the last round, as in the car block; without the 50 and 81 mm mortars, whose HE has no row here: they would fire smoke with HE left.
+		; AS64+ gives them these vehicles too, once the HE is gone
+		{"itemin2hands no_ricochet sm"}
+		{"medium_smoke sm"}
+		{"big_smoke sm"}
+		{"8cm_wurfgranate sm"}
 	}
 
 	;--------------------------------------------------------------------------------------------------------------
@@ -1603,7 +1617,6 @@
 	;--------------------------------------------------------------------------------------------------------------
 
 	{tank
-		{"shell ap medium_smoke"											{disable}}	; as in the car block
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
@@ -1645,6 +1658,9 @@
 		{"shell ap" 					{volume "body"} 					{ready_for_shot}}
 		{"shell heat" 					{volume "body"} 					{ready_for_shot}}
 		{"shell heat_shell" 					{volume "body"} 					{ready_for_shot}}
+		; as in the armoredcar block, new here
+		{"shell wp" 				{volume "open_top"} 				{ready_for_shot}}
+		{"big dropboxed wp" 				{volume "open_top"} 				{ready_for_shot}}
 		{"shell bullet28 apcr"  		{volume "body"}						{ready_for_shot}}
 
 		{"shell apcbc"  													{ready_for_shot}}
@@ -1697,6 +1713,8 @@
 		{"shell ap" 					{volume "body"} 					{charging}}
 		{"shell heat" 					{volume "body"} 					{charging}}
 		{"shell heat_shell" 					{volume "body"} 					{charging}}
+		{"shell wp" 				{volume "open_top"} 				{charging}}
+		{"big dropboxed wp" 				{volume "open_top"} 				{charging}}
 		{"shell bullet28 apcr"  		{volume "body"}						{charging}}
 
 		{"shell apcbc" 														{charging}}
@@ -1773,8 +1791,6 @@
 		{"big dropboxed wp"					 	{volume "engine"}}
 		{"shell wp"}
 		{"big dropboxed wp"}
-
-		{"shell sm"}
 
 		;--------------------------------------------------------------------------------------------------------------
 
@@ -1897,6 +1913,13 @@
 		{"grenade sm" 					{ground}}
 
 		{"light"}
+
+		; smoke as the last round, as in the car block; without the 50 and 81 mm mortars, whose HE has no row here: they would fire smoke with HE left.
+		; AS64+ gives them these vehicles too, once the HE is gone. Was: {"shell sm"} above the "zenite" rows
+		{"itemin2hands no_ricochet sm"}
+		{"medium_smoke sm"}
+		{"big_smoke sm"}
+		{"8cm_wurfgranate sm"}
 	}
 
 	; 2026-12-11 owner: "pu the calliope rockets back on top of targeting of its main gun": the 2026-11-29 lowering is

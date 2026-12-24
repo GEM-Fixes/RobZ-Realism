@@ -212,7 +212,7 @@
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
 	;   open fighting compartment: hull top body3 holed under hole_ot_hull, which spans the hull from the floor up into
 	;   the superstructure hole hole_bod1 (driver seat included: he sat in the open compartment). Tags per contract.md.
-	{volume "body4" {tags "op_bay"}}
+	{volume "body4" {tags "op_bay" "open_top"}}
 	{volume "body3" {able {holed}}}
 	("vol_body_hole_only" name(hole_ot_hull))
 	{volume "inbody" {tags "op_in"}}

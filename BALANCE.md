@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz8. Smoke as the last round, WP lower except against open tops (2026-12-24)
 0zzzzzzzzz6. Guns and artillery start on fire at will (2026-12-24)
 0zzzzzzzzz5. 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24)
 0zzzzzzzzz4. .50 cal, DShK and 13.2 mm are no longer chosen as a hand weapon (2026-12-24)
@@ -268,6 +269,27 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzzz8. Smoke as the last round, WP lower except against open tops (2026-12-24)
+
+Owner 2026-12-24: "Crews should fire smoke at vehicles if they run out"; "For robz wp should be lower in targeting unless the vehicle is open
+topped". File: set/target/ammo.set. The order in which a crew chooses among the rounds of one gun, highest first:
+
+| target | before | now |
+|---|---|---|
+| closed armoured car | loaded AP/HEAT, loaded WP, carried AP/HEAT, HE, carried WP | loaded AP/HEAT, carried AP/HEAT, HE, WP, smoke |
+| open armoured car, half-track | the same as closed | loaded AP/HEAT, loaded WP, carried AP/HEAT, HE, carried WP, smoke |
+| closed light tank, tank | AP/HEAT, HE, WP | AP/HEAT, HE, WP, smoke |
+| open light tank, tank, self-propelled gun | AP/HEAT, HE, WP | loaded AP/HEAT, loaded WP, carried AP/HEAT, HE, carried WP, smoke |
+| truck, jeep | HE, WP, AP | HE, WP, AP, smoke |
+| soldier, towed gun, building | | unchanged |
+
+- Open top: volume tag open_top on a part of the hull or the turret, in 127 unit files (every unit with the word "opened"). Not marked: the
+  steyr_rso (closed cab, open bed). The zgkw303f (closed) is of the class car and keeps that row.
+- Smoke rounds: 75 gers, 76 us, 88 eng, 95 eng, 105 ger and us, 150 ger and gers, 155 us, mortars 107 eng and us, 120 ger, nebel41,
+  8cm_wurfgranate; mortars 50 eng and 81 eng, ger, us at the class car alone, because their HE has no row at armour and they would fire smoke
+  with HE left. AS64 1.3.0 Enhanced fires these at armour too, once the HE is gone.
+- Gone: the rows {"shell ap medium_smoke" {disable}} (the rounds lost the tag "shell ap" the same day) and {"shell sm"} of the class tank.
+
 ## 0zzzzzzzzz6. Guns and artillery start on fire at will (2026-12-24)
 
 Owner 2026-12-24: "Have guns and artillery start off hold fire then". Fire mode at the start, before: hold fire, now: fire at will.
@@ -282,7 +304,7 @@ Owner 2026-12-24: "Have guns and artillery start off hold fire then". Fire mode 
 | Rocket vehicles | BM-13, BM-8-48, BM-8-24, BM-31, Panzerwerfer 42 (sdkfz4), Stuka zu Fuss (sdkfz251_1_stuka, np_sdkfz251_1w), 8 cm Vielfachwerfer (zgkw303f), Type 4 30 cm (ha-to), Calliope (m4a3c), Tulip (m4a4_tulip) |
 
 No unit held fire for another reason (ambush, mine, transport). set/target/ammo.set: new row {"shell ap medium_smoke" {disable}} at the top of
-the blocks for cars, guns, aircraft, armoured cars and tanks.
+the blocks for cars, guns, aircraft, armoured cars and tanks. Gone the same day, see 0zzzzzzzzz8.
 
 ## 0zzzzzzzzz5. 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24)
 

@@ -125,7 +125,8 @@ Solid shot of 85 to 105 mm such as the 25-pounder and 3.7-inch AP got its own da
 fires its gun at armour before its rockets.
 Crews also load the early German and Italian hollow charge rounds by themselves now, heavy mortars use their white
 phosphorus and fire bombs, the Humber fires its 15 mm BESA at light armour, and the 234/3 no longer swaps high explosive
-for smoke. In AS64+ 1.3.0, machine guns and rifles with armour-piercing rounds use them on light armour they can hurt.
+for smoke. A crew that has nothing but smoke left fires it at vehicles, and white phosphorus is kept for open-topped
+vehicles while other shells last. In AS64+ 1.3.0, machine guns and rifles with armour-piercing rounds use them on light armour they can hurt.
 
 ## High explosive against vehicles
 

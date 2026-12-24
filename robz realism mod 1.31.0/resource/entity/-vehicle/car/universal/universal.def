@@ -4,6 +4,7 @@
 
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
 	{props "opened" "vehicle" "car" "wheeled" "truck" "vision_vehicle_low"}
+	{volume "body" {tags "open_top"}}	; 2026-12-24 owner: "For robz wp should be lower in targeting unless the vehicle is open topped": open_top marks a part under the open roof for target/ammo.set
 	{able "emit_on_attack"}
 	("armor_medium" args 1.0)
 

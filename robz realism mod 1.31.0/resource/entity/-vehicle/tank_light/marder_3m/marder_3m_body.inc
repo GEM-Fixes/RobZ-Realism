@@ -151,9 +151,9 @@
 ;   grenade is caught inside (engine in_hole) and rests on the crew floor; plates, shields and closed driver parts unchanged
 ;   tags per opentop2/contract.md: op_bay = holed body volume whose top is the open roof over the crew, op_in = interior box inside the open compartment
 ("vol_body_hole_only" name(hole_open))
-{volume "body9" {able {holed}} {tags "op_bay"}}
-{volume "body1" {able {holed}} {tags "op_bay"}}
-{volume "body1_vol01" {able {holed}} {tags "op_bay"}}
+{volume "body9" {able {holed}} {tags "op_bay" "open_top"}}
+{volume "body1" {able {holed}} {tags "op_bay" "open_top"}}
+{volume "body1_vol01" {able {holed}} {tags "op_bay" "open_top"}}
 {volume "inventory" {tags "op_in"}}
 	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor = floor box of the open compartment (model volume), op_in so a falling
 	;   round bursts inside

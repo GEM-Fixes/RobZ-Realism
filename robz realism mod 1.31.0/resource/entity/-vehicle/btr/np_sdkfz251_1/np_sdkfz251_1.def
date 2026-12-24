@@ -8,6 +8,7 @@
 	{bone "mgun1_rot" {limits -15 10}}	; 2026-12-05 owner: "Build the checker and fix" (selffire): with the bore turned, mgun1_rot plus now lowers the rear barrel: -15 10 keeps the drawn rear arc of -10 down to +15 up [E]; was the model limits -10 15
 	{extension "crew.ext"}
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_medium" "switch_mgun" "opened"}
+	{volume "body" {tags "open_top"}}	; 2026-12-24 owner: "For robz wp should be lower in targeting unless the vehicle is open topped": open_top marks a part under the open roof for target/ammo.set
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
 	;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
 	;   interior boxes listed get op_in (inside burst, contract.md); driver and co-driver keep the body5 roof (hole ends

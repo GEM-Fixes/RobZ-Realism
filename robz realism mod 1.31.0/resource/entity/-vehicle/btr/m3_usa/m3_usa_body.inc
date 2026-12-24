@@ -172,9 +172,9 @@
 }
 
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
-{volume "body1" {tags "op_bay"}}
-{volume "body2" {tags "op_bay"}}
-{volume "body5" {tags "op_bay"}}
+{volume "body1" {tags "op_bay" "open_top"}}
+{volume "body2" {tags "op_bay" "open_top"}}
+{volume "body5" {tags "op_bay" "open_top"}}
 {volume "inventory" {tags "op_in"}}
 {volume "inventory1" {tags "op_in"}}
 {volume "sticky" {tags "op_in"}}

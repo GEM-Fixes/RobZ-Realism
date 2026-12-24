@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Smoke as the last round, WP lower except against open tops (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Crews should fire smoke at vehicles if they run out"; "For robz wp should be lower in targeting unless the vehicle is open
+topped". BALANCE.md 0zzzzzzzzz8, open item N-937.
+- Smoke: a crew with no other round left fires its smoke at vehicles, for all 17 smoke shells, bombs and rockets that units carry. It is the last
+  row of the car, armoured car, light tank and tank lists. This takes back the entry below, "Now no crew chooses them".
+- Not at soldiers or towed guns, and not from the smoke dischargers of tanks. Outside AS64 1.3.0 Enhanced the 50 and 81 mm mortars fire
+  smoke at trucks alone.
+- AS64 1.3.0 Enhanced asks for more: nothing else loaded or carried, an armed vehicle in plain sight, no smoke before it yet.
+- White phosphorus: against a closed armoured car a loaded WP shell no longer goes before the carried HE, HEAT and AP; the crew loads those
+  first. Closed light tanks and tanks: WP was below them already, now also while it is being loaded.
+- Open-topped armour: a loaded WP shell is fired before HE, as it was at armoured cars; now at light tanks and tanks as well (M10, Marder,
+  Wespe, Priest and others). 127 unit files have a part with the new volume tag open_top.
+- Unchanged: soldiers, towed guns, buildings, trucks and jeeps, which have no armour over the crew. The Vielfachwerfer and the RSO tractor
+  have closed cabs and keep the row of their class.
+- AS64 1.3.0 Enhanced also makes rocket launchers wait for groups worth their volley (in the game, not in the mod's files).
+
 ## Bots buy every gun: AA, heavy howitzers, 8.8 cm and more, guns with a tractor (2026-12-24, AS64 1.3.0 Enhanced only, not run in the game)
 
 Owner 2026-12-24: "Nothing should be left out for the bot". Open item N-934.
@@ -36,6 +53,7 @@ Owner 2026-12-24: "Have guns and artillery start off hold fire then", for every 
 - Howitzers start in the indirect mode with HE loaded, as before, and the crew never switches the mode.
 - Smoke shells of 105 mm (German, US) and 75 mm (IG 18) took the tag of an armour-piercing shell from their pattern, so a gun without HE fired
   them at vehicles by itself. Now no crew chooses them, as with the 88, 150 and 155 mm smoke. Fire them at a point on the ground.
+  Changed the same day: fired as the last round, see "Smoke as the last round".
 - The Nebelwerfer 41 of the hero group (nebelwerfer41_2) starts with smoke loaded, as before: it barrages only once HE is loaded.
 
 ## 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24, not run in the game)
