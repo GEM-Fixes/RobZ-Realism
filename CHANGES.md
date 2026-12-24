@@ -87,7 +87,7 @@ open item N-931.
 
 ## Rounds that no crew ever chose (2026-12-24, not run in the game)
 
-Owner 2026-12-24: "Fix all of these", on the list of rounds that set/target/ammo.set left out. BALANCE.md 0zzzzzzzzz6, open item N-935.
+Owner 2026-12-24: "Fix all of these", on the list of rounds that set/target/ammo.set left out. BALANCE.md 0zzzzzzzzz7, open item N-936.
 - HEAT Hl/A, B and C and the Italian EP have a rule now, the one of plain HEAT. Before, no crew loaded them by itself.
 - White phosphorus of the 107 and 120 mm mortars (and the 76 mm) and the 120 mm incendiary have rules, beside the WP of the guns.
 - The Humber's 15 mm BESA fires at armoured cars and light tanks. Before, only at men and trucks.

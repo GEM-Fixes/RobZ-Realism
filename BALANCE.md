@@ -18,7 +18,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 0zzzzzzzzz5. 8 cm Raketen-Vielfachwerfer: 813 MP, 21 CP (2026-12-24)
 0zzzzzzzzz4. .50 cal, DShK and 13.2 mm are no longer chosen as a hand weapon (2026-12-24)
 0zzzzzzzzz3. Smoke blocks sight and aim from the first moment (2026-12-24)
-0zzzzzzzzz6. Rounds that no crew ever chose: HEAT A/B/C, EP, mortar WP, BESA, rifle-calibre AP (2026-12-24)
+0zzzzzzzzz7. Rounds that no crew ever chose: HEAT A/B/C, EP, mortar WP, BESA, rifle-calibre AP (2026-12-24)
 0zzzzzzzzzZ. Land Mattress: reload 480 s (2026-12-24)
 0zzzzzzzzzY. Stuka zu Fuss of Kampfgruppe Ost: the values of the Wehrmacht one (2026-12-24)
 0zzzzzzzzz1. Guns no longer fire past the end of their accuracy curve; mounted machine guns (2026-12-24)
@@ -327,9 +327,9 @@ entity/service/zones/smoke/smoke_zone_start.def and smoke_zone_grow.def.
 
 White phosphorus had its zones from the start and is unchanged. The new zones are copies of the white phosphorus zones of the same size.
 
-## 0zzzzzzzzz6. Rounds that no crew ever chose: HEAT A/B/C, EP, mortar WP, BESA, rifle-calibre AP (2026-12-24)
+## 0zzzzzzzzz7. Rounds that no crew ever chose: HEAT A/B/C, EP, mortar WP, BESA, rifle-calibre AP (2026-12-24)
 
-Owner 2026-12-24: "Fix all of these". N-935. Read and computed from the files, not run in the game [T]. Files: set/target/ammo.set,
+Owner 2026-12-24: "Fix all of these". N-936. Read and computed from the files, not run in the game [T]. Files: set/target/ammo.set,
 set/target/rifle_ap.inc (with an as64 copy), three smoke rounds, properties/resupply_generic.inc.
 
 | round | rule before | rule now |
