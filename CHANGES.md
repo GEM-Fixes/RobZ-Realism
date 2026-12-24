@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Broken weapons stay broken after loading a saved game (2026-12-24, hidden game test: old files against new)
+
+Owner 2026-12-24: "Check and fix". Cause: a save keeps the broken part, but not that the script switched its weapon off. Open item N-925.
+- After a load these weapons fired again although they were broken or blocked, now they stay off until the repair (new file
+  robz_load.inc): the second gun of the M3 Grant, rocket launchers, machine guns on a broken stand, the second firing mode of a broken
+  gun, the k18, the roof machine gun while the commander stays down, all weapons during a crew stun, the elevation of a jammed gun.
+- A tank saved with its engine switched off could not drive after the load. Now it can (vehicle.inc).
+- M4A3 Calliope: the rocket rack had no part of its own, so it could never break. It has one now: hits on the rack break it, the crew
+  repairs it in 20 s, and a broken rack does not fire, whatever broke it (m4a3c.def, robz_rocket_launchers.inc).
+- Tested in a hidden game: shots of 10 vehicles before a save, after one load, after a second load and after the repair. Read only: the
+  elevation lock, the k18, a rack broken by a crash.
+
 ## Nothing is built or rolled twice after loading a saved game (2026-12-24, hidden game test)
 
 Owner 2026-12-24: "Check and fix". Cause: loading a save runs the first script of every unit again. Open item N-924.

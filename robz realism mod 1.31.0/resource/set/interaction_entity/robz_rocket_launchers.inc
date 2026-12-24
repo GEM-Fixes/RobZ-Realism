@@ -804,6 +804,14 @@
 	;}
 	{on break overload
 		("robz_rl_eng_break" c(guns))
+		; 2026-12-24 (N-925): a rack broken by any rule (crash, flying stone) stops firing, as the robz_rl block. A break mended just above
+		;   works again: nothing. Was: no row, the red rack kept firing until a save was loaded
+		{if component "guns"
+			{if work "guns" 1
+				else
+				{weapon_work "gun2" 0}
+			}
+		}
 	}
 	; 2026-12-17 review fix (N-838): as the robz_rl block, for the rack part guns. New handler, was: none.
 	{on break_armor

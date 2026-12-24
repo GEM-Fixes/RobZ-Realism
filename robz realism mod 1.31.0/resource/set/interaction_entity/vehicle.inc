@@ -602,7 +602,10 @@
 
 		{call "init_gun"}
 		{call "add_movement_sound"}
-		{tags remove "robz_engine_off"}	; 2026-12-22 owner: "The engine off bug": the engine runs on spawn and after loading a save. Was: none
+		; 2026-12-22 owner: "The engine off bug": the engine runs on spawn and after loading a save. Was: none
+		; 2026-12-24 owner: "Check and fix" (N-925): engine_on is set here, before update_moveable; it was still 0 there, so a tank saved with its
+		;   engine off did not drive after the load. Was: {tags remove "robz_engine_off"} only
+		{if tagged "robz_engine_off" {tags remove "robz_engine_off"}{set "engine_on" 1}}
 		{call "update_moveable"}
 		{call "update_lights"}
 		{set "burn_fire" 0}
@@ -752,7 +755,7 @@
 						;{if not stuff_filled "fuel" 0
 						{set "engine_on" 0}
 						; 2026-12-22 owner: "The engine off bug": wheeled vehicles and half-tracks read this tag (car.inc check_work_mover); a tag and not the
-						;   flag, because engine_on is still 0 when update_moveable runs on spawn. Not on guns (no engine part). Was: none
+						;   flag, so that spawn can tell it apart (2026-12-24: spawn sets engine_on by it, before update_moveable). Not on guns (no engine part). Was: none
 						{if work "engine" 1 {tags add "robz_engine_off"}}
 						{stop_sound "idle"}
 						{stop_sound "move"}

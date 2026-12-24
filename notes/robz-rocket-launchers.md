@@ -89,6 +89,7 @@ armed: yes = the def already had its robz_cki_s_ item tag; item = robz_cki_s_ ta
 no = no item blast row exists for its rocket (lm_ammo, 20cm_rocket): tag robz_rl_nock, it only breaks.
 bm13 and np_bm31: the rail volume was {able {bullet 0}} (could not be hit); now it can. bm13, np_bm31 and
 44m_buzoganyveto got a launcher component {component "gun" {RepairTime 20}} [E] (they had none).
+2026-12-24 (N-925): m4a3c (Calliope) got its rack part {component "guns" {RepairTime 20}} [E]; without it the rack could not break.
 Not covered (no own tube volume): toldi1_rocket, m4a4_tulip, m4a4_firefly_tulip, staghound_e1. Out of scope:
 Sturmtiger, Ha-To (guns, not launchers).
 Correction 2026-12-05 (job answers193), owner: "I thought we already established that it is supposed to the the

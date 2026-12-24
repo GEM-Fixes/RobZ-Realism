@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzzX. Calliope: the rocket rack can break (2026-12-24)
 0zzzzzzzzzW. Who serves which gun (2026-12-24)
 0zzzzzzzzzV. M4A1 roof gun and M3 Grant crew (2026-12-23)
 0zzzzzzzzzU. Telescopes of guns: every gunned vehicle has its sight, view points that saw nothing (2026-12-23)
@@ -258,6 +259,15 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzzX. Calliope: the rocket rack can break (2026-12-24)
+
+Owner: "Check and fix" (N-925). M4A3 Calliope only; the damage count is the one of every rocket launcher (0zzzzzzzzX).
+
+| value | before | now |
+|---|---|---|
+| rack breaks at | never (the vehicle had no such part) | 24 points: 12 rifle bullets, 4 heavy machine gun bullets or 2 small shells |
+| repair of a broken rack | - | 20 s, by the crew |
 
 ## 0zzzzzzzzzW. Who serves which gun (2026-12-24)
 

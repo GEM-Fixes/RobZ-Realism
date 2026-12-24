@@ -144,7 +144,7 @@
 	; 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic"
 	;   (fault B-8): the timer has a name and an older one is ended first, here and on a gun repair (tank.inc). Was: {delay 90 ...}
 	;   without a name: after a repair the old timer ran on and freed the next jam too early
-	{kill_delay "robz_elev_free"}
+	{kill_delay "robz_elev_free"}{kill_delay "robz_load_elev"}	; 2026-12-24 (N-925): the timer set after loading a save (robz_load.inc) ends too, it cannot free this new jam. Was: robz_elev_free only
 	{delay 90 "robz_elev_free" {if tagged "robz_elev_jam" {tags remove "robz_elev_jam"}{if not destroyed "gun" 1 ("robz_elev_update")}}}	; ELEV_FREE [I]; 2026-12-22: was {ik_enable "gun_rot" 1}, also with a broken vertical drive
 )
 ; Elevation jam with no engine change: {ik_enable "gun_rot" 0} freezes the elevation bone (modweb interaction/act-flow:

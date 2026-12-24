@@ -100,6 +100,7 @@ before most of them could never break. A trench piece takes about eleven 75 mm s
 152 mm shells, while bullets, small guns and armour-piercing rounds do nothing to it. Log bunkers now count as medium
 armour with protection against grenades, so bring artillery rather than a light gun to crack one. Trenches, foxholes and
 tree lines that you place are no longer built a second time when you load a saved game.
+A weapon that is broken when you save stays broken when you load, and a tank saved with its engine off can drive again.
 
 ## Ammunition by nation and year
 

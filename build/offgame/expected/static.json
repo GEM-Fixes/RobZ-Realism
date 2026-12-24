@@ -1,5 +1,5 @@
 {
- "about": "Places accepted on 2026-12-22 (gun and gun2 in general_scripts_defines.inc: 2026-12-23, the lines that give the guns back after a broken hull; right also without that part). brackets = defines of the original mod that share brackets on purpose. work = {if work} without a number, per file and part. never_cleared = lasting state tags.",
+ "about": "Places accepted on 2026-12-22 (gun and gun2 in general_scripts_defines.inc: 2026-12-23, the lines that give the guns back after a broken hull; right also without that part; robz_load.inc: 2026-12-24, rows that switch a broken weapon off after a load: a unit without the part must stay as it is). brackets = defines of the original mod that share brackets on purpose. work = {if work} without a number, per file and part. never_cleared = lasting state tags.",
  "bare_lf": [],
  "brackets": ["small_expl", "small_expl_script"],
  "early": [],
@@ -29,7 +29,10 @@
   "robz_karl.inc trackright": 3,
   "robz_karl.inc gun": 1,
   "robz_karl.inc engine": 1,
-  "robz_rocket_launchers.inc gun": 2
+  "robz_rocket_launchers.inc gun": 2,
+  "robz_load.inc gun2": 1,
+  "robz_load.inc vertical_drive": 1,
+  "robz_load.inc gun": 5
 },
  "never_cleared": ["30_dam","31_dam","abandoned","af_burn","af_det","af_roll","armored_car","body_destroyed",
   "cf_nm1","cf_small","cf_sw","ck_alast","ck_aon","ck_blast","ck_bon","ck_cap",

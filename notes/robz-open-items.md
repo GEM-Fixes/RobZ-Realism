@@ -11258,12 +11258,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
-            N-925 OPEN 2026-12-24 weapon places that a script switched off come back on after loading a save, because the engine does not
-                  save that switch (eWeaponPlace.cpp, read only, not tried in the game). Expected: (1) a broken second gun or rocket rack
-                  (gun2, for example the Calliope) can fire again; (2) the roof machine gun can fire while the commander stays down by the
-                  player's order; (3) guns are back at once when the save was made during a crew stun. rec: switch these places off again
-                  in the {delay 0.1} of the tank spawn (general_scripts_defines.inc) by the state the tank has; first show it in a hidden
-                  game.
+            N-926 OPEN 2026-12-24 found while reading for N-925, only read, none seen in the game, none caused by loading: (1) the end of a
+                  gun mode change switches the gun on during a crew stun (vehicle.inc, gun_mode_change and _art); (2) a repair of the
+                  gun, second gun or rocket rack finished during a stun gives the weapon back at once (tank.inc, vehicle.inc,
+                  robz_rocket_launchers.inc); (3) both Tulips: the rack can not break (no part "guns", as robz-rocket-launchers.md
+                  says), but they have tube volumes since 2026-12-11, so the text there is out of date; (4) cannone9053: no script
+                  switches its second place gun_indirect; (5) lcvp: hull boxes name a part "body" that the boat does not have.
+                  rec: (1) and (2) test the stun tags first; the stun is 15 s at most, so the effect is small.
+            N-925 DONE 2026-12-24 owner: "Check and fix": weapons that a script switched off came back on after loading a save. Seen in a
+                  hidden game with the old files, shots before the save and after the load: Grant second gun broken 0 and 7, roof
+                  machine gun with the commander down 0 and 4, machine gun on a broken stand 0 and 107, broken BM-13 0 and 17; a
+                  tank saved with its engine off did not drive after the load (0.0 m). With the new files every one of them stays at
+                  0 after one and two loads, fires again after the repair, and the tank drives (32.5 m) (CHANGES 2026-12-24).
+                  New file: set/interaction_entity/robz_load.inc, included last. Rule for new scripts: {weapon_work} and
+                  {ik_enable} are not in a save; a script that switches one off for longer than a few seconds needs a row there.
+                  Read only: elevation lock, k18, soldier tags, a stun whose timer was lost, a rack broken by a crash.
+                  Known: the timers of a save made with the older files can be off by a few places once (script numbers moved).
             N-924 DONE 2026-12-24 owner: "Check and fix": loading a saved game runs the spawn event of every unit again. Seen in a hidden game
                   with the old files (1, 2, 3 trenches; 5, 10, 14 trees; a new soldier face), repaired and seen gone with the new ones
                   (CHANGES 2026-12-24). A save made before the repair builds one last copy at its first load. Read only: mine roller
