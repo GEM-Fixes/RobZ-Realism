@@ -6,6 +6,11 @@ in the game).**
 and its suggestion is withdrawn. The first version took tracks as broken directly by the blast. Since 2026-12-22 the near miss rule
 (robz_nearmiss_cap.inc) mends such a break at once and rolls a chance instead.
 
+**Second correction 2026-12-24 (chance rings):** the kill figures in section 3 count only the sure kill line of one wave. The fragment rings
+(30 to 45 % wounds outside it), the sum of the waves and the higher loss of player-owned men are in robz-blast-realism-check.md, sections 2.1,
+4 and 8. They raise all launchers in much the same way (kill radius +0.5 to +1.4 m), the 15 cm Nebelwerfer 41 more: 14.2 to 14.9 m, not 12.0 m.
+Its row here is therefore too low. The Land Mattress reload of 480 s is in pull request 9, not merged.
+
 Date 2026-12-24. Every mod value was read at RobZ commit db37afce3, every engine rule at AS64 (as2) commit f3973046 (1.3.0). All results
 are calculated from these files. No mod file was changed and nothing here has run in the game. Mark [E] = estimate or judgement.
 Launcher breaking and reload clocks: notes/robz-rocket-launchers.md.

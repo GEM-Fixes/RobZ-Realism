@@ -3,37 +3,78 @@
 **State: PROPOSAL, nothing built.** Date 2026-12-24. Mod values were read at RobZ commit 725b7a375, engine rules at AS64 (as2) commit
 f3973046 (1.3.0). Everything is calculated from the files; nothing was run in the game.
 Marks: [V] read in a file, [S] stated in a source, [F] fitted to stated figures, [E] estimate or judgement.
+**Corrected 2026-12-24, later the same day (chance rings, section 2.1).** The first version was wrong in three places:
+1. **It left out the chance rings of the fragments.** It said that a man outside the sharp edge only "loses some health and can bleed", and its
+   tables and its rule counted nothing there. In fact each burst rolls a fragment wound of 45, 37 or 30 % in three rings outside the edge.
+2. **It counted only the script's kill line (energy over 0.59).** The waves of a burst add up, and a soldier in a player's hands loses more
+   health from a weak wave than a computer-run one. The true edge is 0 to 2 m wider (15 cm Nebelwerfer 14.2 m, not 12.1 m).
+3. **It therefore judged the light mortars and small guns too harshly**, and the large rounds too mildly. Sections 1, 2, 4, 5, 6 and 8 are redone.
+
 Every round, 211 rows: notes/robz-blast-all-explosives.tsv. Rockets as weapons: notes/robz-rocket-launcher-strength.md.
 Builds on robz-blast-curve-proposal.md (section 8), robz-blast-real-ranges-west / -east / -modern.md, robz-near-miss-realism.md.
 
 ## 1. Result
 
-**Partly realistic.** Three things are right, three are not.
+**Partly realistic. The chance rings work, but they wound and do not kill.**
 
 | Part | Judgement |
 |---|---|
 | Size against explosive | Right. The kill radius grows with the cube root of the explosive, about 6 to 11 m x kg^(1/3), hand grenades more |
-| Near misses on vehicles | Right in kind since 2026-12-22: chances for tracks, tyres and parts, no sure wreck, thick plates protect |
+| Near misses on vehicles | Right in kind since 2026-12-22: chance rings for tracks, tyres, guns and parts, no sure wreck, thick plates protect |
 | Walls, ground, posture | Right in kind: ground and walls stop a blast, lying and cover shorten its reach |
-| **Falling chance to kill** | **Wrong. Every man inside a sharp edge dies, nobody outside it does. In reality the chance falls slowly: 75 mm at 6 m about 60 %, at 10 m 27 %, at 15 m 5 %** |
-| **Steel is not counted** | **Wrong. In the open, fragments kill, not blast. The mod sizes a round by its explosive alone, so mortars and guns up to 100 mm are too weak and most rounds from 150 mm up too strong** |
+| How often fragments hit a man outside the edge | About right up to 105 mm: 30 to 45 %, in reality 25 to 60 % over the same distance. It ends with the outer wave, too early |
+| **What such a hit does** | **Too little. In reality it puts the man out of action. Here 78 % of the wounds cost about 5 of 150 health and 22 % about 27, if he keeps still** |
+| **Computer-run soldiers** | **They get no fragment roll at all. For them the edge is really sharp** |
+| **Steel is not counted** | **Wrong. In the open, fragments kill, not blast. The mod sizes a round by its explosive alone. Mortars of 50 to 82 mm reach about 55 to 70 % of the real effect with the rings counted (35 to 50 % without), most rounds from 150 mm up 130 to 280 %** |
 | **Hand-written large rounds** | **Out of line. The 28 cm, BM-31, Type 4, Sturmtiger, Petard, Karl, 21 cm Italian and bomb rounds have a strong centre twice as wide as shells with the same explosive** |
 
-The realistic curve was already designed and chosen on 2026-11-30 (F-long, curve proposal 8.8). It was built only in the blast test
-range sub-mod and never run or moved into the mod. That is the main reason why the first two faults still stand.
+The rings that kill by chance out to the real distance (F-long, curve proposal 8.8) were chosen on 2026-11-30, built only in the blast test
+range sub-mod, and never moved into the mod. With the wound rings already there, a much smaller change does most of that work (section 6).
 
 ## 2. How it works today
 
 - A burst is 2 to 5 waves. Each has full energy to an inner radius and falls in a straight line to 0 at an outer radius (as2
   `edamageblastwave.cpp`) [V].
-- A man over energy 0.59 loses 200 HP or more and dies (`human.inc`, blast_hit_main) [V]. "Sure kill now" below is that radius. Outside
-  it he loses some health and can bleed.
+- A man over energy 0.59 loses 200 HP or more from the script (`human.inc`, blast_hit_main) [V]. Below that each wave takes health by its
+  energy E, and the waves of one burst add up: a computer-run man loses 200 x E, a man in a player's hands more (E 0.1: 35, E 0.3: 90 HP;
+  `eIA_Actor.cpp` eHealthDamageBlast x 7 from `difficulty_generic.inc`) [V]. A line soldier has 150 HP (100 to 200 by level).
+  "Sure kill" below is the distance at which a standing man with 150 HP dies from one burst.
+- Outside it he loses 125 to 35 HP (player) or 100 to 20 HP (computer), and the fragment rings roll (2.1). So in the outer ring the fifth burst
+  kills a player's man and the eighth a computer-run one, without any roll.
 - Posture multiplies the distance: 1.15 crouching, 1.25 lying, 1.5 in cover, 1.75 to 2.0 when prepared [V]. In reality the risk of a man
   lying down is 1/3 and in an open trench 1/15 to 1/50 [S1]. The game gives 1/1.6 lying and at best 1/4, but ground and trench walls
   also block the wave itself.
 - Vehicles: since 2026-12-22 the near miss rule takes over (`robz_nearmiss.inc`, `robz_nearmiss_cap.inc`). A plate or track that a near
   burst breaks is mended at once, and one chance table for each size class decides instead [V]. A direct hit has its own rules.
 - Rockets have no rule of their own. A rocket and a shell with the same explosive get about the same radius.
+
+### 2.1 The chance rings: do they work?
+
+Traced in the scripts of e04a3e9b5 and the engine code, not from older notes. **Soldiers: yes, for player-owned men, as wounds only.
+Vehicles: yes. Rings that kill: only for canister and shrapnel, and those rounds are not in the main mod.**
+
+| Ring | Where in the files | Rounds | Chance | Effect |
+|---|---|---|---|---|
+| Near, energy 0.3 to 0.59 | `human.inc` blast_hit_main, frag_roll | every burst with a wave | 45 % | wound |
+| Middle, 0.1 to 0.3 | same | same | 37 % | wound |
+| Far, up to 0.1 | same | same, as far as the last wave reaches | 30 % | wound |
+| Vehicles | `robz_frag.inc`, `robz_nearmiss.inc`, `robz_nearmiss_cap.inc` | every burst | 1 to 75 % by size, distance and part | track, tyres, gun, wheels, open crew |
+| Canister and shrapnel | `human.inc` canister_ring | 37, 45, 75, 76, 105 mm | 5 to 95 % | kill |
+
+- **The wound:** 22 % are bleeding (7 HP at once, then 10 HP every 5 s), 78 % minor bleeding (2.5 HP every 5 s, the third one turns into
+  bleeding). It stops after 10 s of keeping still without firing, or with a bandage. So a man who keeps still loses about 27 or 5 HP.
+- **It comes on top of the wave and after it:** all waves of a burst mark the man, one roll follows 0.05 s later at the nearest ring. A man
+  whom the wave killed gets no roll.
+- **Who gets it:** `user_control` is true for every soldier owned by a human player, selected or not (`eActor::IsPlayerControlled`, brain
+  mode "user", set when the unit is handed to the player) [V]. Computer-run men (bots, mission enemies) and men in vehicles get none. That is
+  written so on purpose: computer-run men never bleed in this mod.
+- **Every version and every player:** `human.inc` is one file for the original game, Classic and Enhanced; `as64/` has no copy. The brain mode and the
+  roll are part of the simulation that runs alike on every machine, so no player sees another result. Running script timers are written into saved games.
+- **Nothing blocks it:** every shell, grenade, mine or bomb has a source and goes to blast_hit_main; the tags are set and cleared in the same handler.
+  With friendly fire off, own bursts take no health by the wave, but the roll and the bleeding still come [I].
+- **Canister and shrapnel** moved to the sub-mod "robz shrapnel canister" on 2026-12-04. Without it nothing in the mod starts a ring that kills.
+- **Not seen in a game yet** [T]: the wound rings were added on 2026-12-04 and no log shows them. Smallest test: ten player-owned soldiers at 8 m
+  from one 8 cm mortar bomb of the test range. Expected: none dies, each loses about 53 HP, and about three print `robz_bleed`.
 
 ## 3. Real figures
 
@@ -44,94 +85,59 @@ range sub-mod and never run or moved into the mod. That is the main reason why t
   half of the men only to about 2 m by the lung curves (robz-blast-real-ranges-modern.md 6.2).
 - Published areas in which a man is put out of action [S2], as the radius R of a circle with that area:
 
-| Round | Explosive kg | Area m2 | R m |
-|---|---|---|---|
-| 60 / 81 / 120 mm mortar | 0.3 / 0.8 / 2.5 | 150 / 250 / 650 | 6.9 / 8.9 / 14.4 |
-| 105 / 122 / 152 / 155 mm shell | 2 / 3.6 / 6.25 / 6.9 (table: 11) | 495 / 550 / 605 / 665 | 12.6 / 13.2 / 13.9 / 14.5 |
-| 107 / 122 / 220 / 300 mm rocket | 1.3 / 6.4 / 52 / 75 | 450 / 700 / 1700 / 2400 | 12.0 / 14.9 / 23.3 / 27.6 |
-
-- The chance by distance is published for one round, the 122 mm rocket [S3]: 96 % at 3 m, 85 % at 6, 64 % at 10, 36 % at 15, 17 % at 20.
-  It fits P = exp(-(r/R)^2) to the percent.
-- British wartime comparison of shells [S1], 25-pounder = 1: 76 mm 0.9, 105 mm US 1.7, 122 mm 2.2, 15 cm 2.8, 155 mm 2.9, 152 mm 3.8,
-  203 mm 3.5 to 4.6. The 203 mm has 8 times the explosive of the 105 mm and only 2 to 2.7 times the effect.
-
-### 3.2 Rockets: thin walls
-
-- US intelligence on the German rockets: "The walls of the rocket yield little fragmentation, and the effect is chiefly blast" [S4].
-- A thin case takes less from the blast. By Fisher's formula, blast charge = explosive x (0.2 + 0.8 / (1 + steel / explosive)) [S5]:
-  155 mm shell 32 %, Land Mattress 39 %, 28 cm rocket 79 % of the explosive [E for the steel of the rockets].
-- So a rocket should have a somewhat wider sure zone from blast and no more reach than a shell with the same explosive. The 28 cm rocket
-  is the clearest case: 50 kg of explosive, but only about 18 kg of steel around it. Blast alone kills half of the men to about 7 m.
-- M-13 (BM-13): fragment radius 8 to 10 m, single fragments to 25 or 30 m [S6].
-- **The mod does not reflect any of this.** For the medium rockets it makes little difference, for the 28 cm rocket a lot.
-
-### 3.3 Vehicles
-
-- 155 mm shells within about 30 m usually damaged road wheels and tracks of tanks, often sights and machine guns, in US firing tests of
-  1988 and 2003 [S7]. That supports chances over a wide zone, which the near miss rule has.
-- By blast alone a tank must be very close: about 1.3 m for a 500 lb bomb (table in robz-heavy-he-and-mine-sources.md, report not
-  named). Scaled with the cube root that is 0.3 m x kg^(1/3).
-
-## 4. The rounds against the real figures
-
-R = real radius: at this distance 37 % of standing men are put out of action, and the area of the circle equals the real total. "Kill area
-now" compares the game's sure kill circle with that total: 100 % = as many men as in reality. "Half way" is the change in kills under the
-rule of section 6. Blast alone: distance at which blast kills half of the men (Kinney-Graham pressure, Bass 2008 lung curve, Fisher's
-formula for the case) [F]. Error of a fitted R up to about 16 %; steel of rocket warheads is estimated [E].
-
-| Round | Explosive kg | Steel kg | Sure kill now m | Blast alone m | R m | Kill area now, real = 100 % | Half way, x now |
-|---|---|---|---|---|---|---|---|
-| **Hand grenades** | | | | | | | |
-| F-1 | 0.06 | 0.54 | 6.1 | 0.1 | 6.0 S | 104 % | 0.98 |
-| Mk 2 | 0.05 | 0.54 | 5.9 | 0.1 | 6.0 S | 97 % | 1.01 |
-| M24 stick grenade | 0.17 | 0.25 | 3.4 | 0.2 | 4.0 S | 71 % | 1.19 |
-| M39 egg grenade | 0.11 | 0.12 | 3.0 | 0.2 | 3.5 S | 74 % | 1.16 |
-| OTO 35 | 0.04 | 0.17 | 3.0 | 0.1 | 2.5 S | 146 % | 0.83 |
-| **Mortars** | | | | | | | |
-| 50 mm | 0.12 | 0.80 | 3.6 | 0.2 | 6.0 F | 35 % | 1.68 |
-| 60 mm | 0.15 | 1.2 | 4.0 | 0.2 | 6.8 F | 34 % | 1.71 |
-| 82 mm | 0.41 | 2.7 | 5.6 | 0.3 | 8.9 S | 39 % | 1.60 |
-| 8 cm | 0.50 | 3.0 | 5.8 | 0.3 | 8.9 S | 43 % | 1.52 |
-| 81 mm heavy bomb | 1.9 | 2.9 | 9.2 | 1.2 | 9.0 F | 104 % | 0.98 |
-| 4.2 inch | 3.6 | 7.5 | 11.8 | 1.6 | 12.2 F | 94 % | 1.03 |
-| 120 mm | 2.8 | 13.0 | 11.1 | 1.2 | 14.4 S | 60 % | 1.29 |
-| 150 mm | 4.1 | 21.5 | 14.3 | 1.4 | 17.0 F | 71 % | 1.19 |
-| **Guns and howitzers** | | | | | | | |
-| 37 mm | 0.07 | 0.58 | 3.3 | 0.1 | 3.6 F | 85 % | 1.09 |
-| 45 mm | 0.10 | 2.0 | 3.4 | 0.1 | 4.2 S | 65 % | 1.24 |
-| 50 mm | 0.17 | 1.7 | 3.7 | 0.2 | 5.0 F | 54 % | 1.36 |
-| 57 mm | 0.20 | 3.5 | 3.6 | 0.2 | 5.9 S | 37 % | 1.63 |
-| 75 mm US | 0.68 | 5.9 | 6.0 | 0.3 | 8.7 S | 47 % | 1.46 |
-| 76 mm Soviet | 0.62 | 5.6 | 5.9 | 0.3 | 7.7 F | 59 % | 1.30 |
-| 88 mm | 0.82 | 8.4 | 7.4 | 0.3 | 8.7 F | 72 % | 1.18 |
-| 105 mm US | 2.1 | 12.9 | 10.8 | 0.9 | 12.6 S | 74 % | 1.16 |
-| 10.5 cm German | 1.5 | 13.5 | 10.3 | 0.4 | 10.4 F | 97 % | 1.01 |
-| 122 mm | 3.7 | 21.8 | 11.8 | 1.3 | 13.2 S | 80 % | 1.12 |
-| 128 mm | 3.1 | 22.9 | 11.5 | 1.2 | 12.9 F | 79 % | 1.12 |
-| 15 cm sFH 18 | 4.3 | 39.1 | 14.8 | 1.4 | 15.1 F | 96 % | 1.02 |
-| 15 cm sIG 33 | 8.3 | 29.6 | 21.7 | 2.2 | 15.8 F | 188 % | 0.73 |
-| 152 mm | 6.2 | 37.3 | 17.9 | 1.8 | 13.9 S | 166 % | 0.78 |
-| 155 mm US | 6.4 | 36.5 | 17.9 | 1.8 | 15.0 S | 143 % | 0.84 |
-| 183 mm | 12.6 | 78.5 | 21.6 | 2.5 | 20.4 F | 112 % | 0.95 |
-| 203 mm US | 16.7 | 74.0 | 25.8 | 3.1 | 18.3 S | 199 % | 0.71 |
-| 21 cm | 17.4 | 95.6 | 27.5 | 3.0 | 22.3 F | 152 % | 0.81 |
-| 280 mm | 58.7 | 227 | 39.1 | 5.6 | 31.8 F | 151 % | 0.81 |
-| 290 mm Petard | 12.7 | 5.4 | 18.8 | 3.9 | 16.8 F | 125 % | 0.89 |
-| 60 cm Karl, light shell | 220 | 1480 | 49.4 | 9.3 | 56.5 F | 76 % | 1.14 |
-| **Rockets** | | | | | | | |
-| BM-8, 82 mm | 0.64 | 2.5 | 6.0 | 0.3 | 9.4 F | 40 % | 1.58 |
-| 8 cm R-Vielfachwerfer | 0.60 | 2.5 | 5.8 | 0.3 | 9.3 F | 38 % | 1.62 |
-| Calliope, 4.5 inch | 2.3 | 7.0 | 9.3 | 1.2 | 12.1 F | 59 % | 1.30 |
-| Land Mattress | 3.2 | 10.0 | 11.1 | 1.4 | 12.9 F | 74 % | 1.16 |
-| 15 cm Nebelwerfer 41 | 2.5 | 10.0 | 12.1 | 1.2 | 12.3 F | 96 % | 1.02 |
-| BM-13, 132 mm | 4.9 | 17.0 | 14.3 | 1.7 | 14.0 F | 105 % | 0.98 |
-| Tulip, 60 lb | 5.5 | 21.4 | 12.9 | 1.8 | 14.3 F | 81 % | 1.11 |
-| Type 4, 20 cm | 16.2 | 30.0 | 20.6 | 3.5 | 17.6 F | 136 % | 0.86 |
-| BM-31, 300 mm | 28.9 | 25.0 | 25.1 | 5.2 | 19.7 F | 162 % | 0.79 |
-| 28 cm, Stuka zu Fuss | 49.9 | 18.0 | 30.1 | 7.4 | 21.9 F | 189 % | 0.73 |
-| 38 cm Sturmtiger | 125 | 220 | 40.9 | 9.0 | 26.1 F | 244 % | 0.64 |
-| **Bombs** | | | | | | | |
-| 500 lb bomb | 120 | 107 | 40.4 | 9.7 | 25.9 F | 242 % | 0.64 |
+| Round | Explosive kg | Steel kg | Sure kill now m | Last wave m | Blast alone m | R m | Killed, % | Killed or wounded, % |
+|---|---|---|---|---|---|---|---|---|
+| **Hand grenades** | | | | | | | | |
+| F-1 | 0.06 | 0.54 | 6.1 / 6.1 | 8.0 | 0.1 | 6.0 S | 104 / 104 | 133 |
+| Mk 2 | 0.05 | 0.54 | 5.9 / 5.9 | 7.8 | 0.1 | 6.0 S | 98 / 98 | 126 |
+| M24 stick grenade | 0.17 | 0.25 | 3.9 / 4.3 | 8.5 | 0.2 | 4.0 S | 97 / 116 | 239 |
+| M39 egg grenade | 0.11 | 0.12 | 3.5 / 3.8 | 7.5 | 0.2 | 3.5 S | 100 / 119 | 243 |
+| OTO 35 | 0.04 | 0.17 | 3.8 / 4.3 | 8.5 | 0.1 | 2.5 S | 230 / 290 | 607 |
+| **Mortars** | | | | | | | | |
+| 50 mm | 0.12 | 0.80 | 3.6 / 3.9 | 5.6 | 0.2 | 6.0 F | 35 / 41 | 56 |
+| 60 mm | 0.15 | 1.2 | 4.0 / 4.3 | 6.2 | 0.2 | 6.8 F | 34 / 40 | 54 |
+| 82 mm | 0.41 | 2.7 | 5.6 / 6.0 | 8.7 | 0.3 | 8.9 S | 39 / 46 | 62 |
+| 8 cm | 0.50 | 3.0 | 5.8 / 6.3 | 9.1 | 0.3 | 8.9 S | 43 / 50 | 68 |
+| 81 mm heavy bomb | 1.9 | 2.9 | 9.2 / 9.8 | 13.4 | 1.2 | 9.0 F | 104 / 118 | 151 |
+| 4.2 inch | 3.6 | 7.5 | 11.8 / 12.3 | 16.2 | 1.6 | 12.2 F | 94 / 103 | 128 |
+| 120 mm | 2.8 | 13.0 | 11.1 / 11.7 | 15.3 | 1.2 | 14.4 S | 60 / 66 | 81 |
+| 150 mm | 4.1 | 21.5 | 14.3 / 15.0 | 19.8 | 1.4 | 17.0 F | 71 / 78 | 97 |
+| **Guns and howitzers** | | | | | | | | |
+| 37 mm | 0.07 | 0.58 | 3.3 / 3.7 | 5.8 | 0.1 | 3.6 F | 85 / 106 | 159 |
+| 45 mm | 0.10 | 2.0 | 3.4 / 3.8 | 6.0 | 0.1 | 4.2 S | 65 / 82 | 122 |
+| 50 mm | 0.17 | 1.7 | 3.7 / 4.1 | 6.5 | 0.2 | 5.0 F | 54 / 68 | 102 |
+| 57 mm | 0.20 | 3.5 | 3.6 / 4.0 | 6.4 | 0.2 | 5.9 S | 37 / 47 | 70 |
+| 75 mm US | 0.68 | 5.9 | 6.0 / 6.5 | 9.4 | 0.3 | 8.7 S | 47 / 55 | 75 |
+| 76 mm Soviet | 0.62 | 5.6 | 5.9 / 6.4 | 9.2 | 0.3 | 7.7 F | 59 / 69 | 94 |
+| 88 mm | 0.82 | 8.4 | 7.4 / 8.0 | 12.6 | 0.3 | 8.7 F | 72 / 84 | 125 |
+| 105 mm US | 2.1 | 12.9 | 10.8 / 11.4 | 15.0 | 0.9 | 12.6 S | 74 / 81 | 101 |
+| 10.5 cm German | 1.5 | 13.5 | 10.3 / 10.8 | 14.2 | 0.4 | 10.4 F | 97 / 107 | 132 |
+| 122 mm | 3.7 | 21.8 | 11.8 / 12.3 | 16.2 | 1.3 | 13.2 S | 80 / 87 | 108 |
+| 128 mm | 3.1 | 22.9 | 11.5 / 12.1 | 15.9 | 1.2 | 12.9 F | 79 / 87 | 107 |
+| 15 cm sFH 18 | 4.3 | 39.1 | 14.8 / 15.5 | 20.4 | 1.4 | 15.1 F | 96 / 105 | 130 |
+| 15 cm sIG 33 | 8.3 | 29.6 | 21.7 / 22.7 | 29.9 | 2.2 | 15.8 F | 189 / 207 | 256 |
+| 152 mm | 6.2 | 37.3 | 17.9 / 18.8 | 24.7 | 1.8 | 13.9 S | 166 / 182 | 226 |
+| 155 mm US | 6.4 | 36.5 | 17.9 / 18.8 | 24.7 | 1.8 | 15.0 S | 143 / 157 | 194 |
+| 183 mm | 12.6 | 78.5 | 21.6 / 22.5 | 31.2 | 2.5 | 20.4 F | 112 / 121 | 157 |
+| 203 mm US | 16.7 | 74.0 | 25.8 / 26.8 | 37.2 | 3.1 | 18.3 S | 199 / 215 | 278 |
+| 21 cm | 17.4 | 95.6 | 27.5 / 28.6 | 39.6 | 3.0 | 22.3 F | 152 / 164 | 212 |
+| 280 mm | 58.7 | 227 | 39.1 / 40.7 | 56.4 | 5.6 | 31.8 F | 151 / 163 | 211 |
+| 290 mm Petard | 12.7 | 5.4 | 18.8 / 18.8 | 22.0 | 3.9 | 16.8 F | 125 / 125 | 143 |
+| 60 cm Karl, light shell | 220 | 1480 | 49.4 / 51.7 | 65.5 | 9.3 | 56.5 F | 76 / 84 | 101 |
+| **Rockets** | | | | | | | | |
+| BM-8, 82 mm | 0.64 | 2.5 | 6.0 / 6.5 | 9.4 | 0.3 | 9.4 F | 40 / 47 | 64 |
+| 8 cm R-Vielfachwerfer | 0.60 | 2.5 | 5.8 / 6.2 | 9.0 | 0.3 | 9.3 F | 38 / 45 | 61 |
+| Calliope, 4.5 inch | 2.3 | 7.0 | 9.3 / 10.1 | 14.2 | 1.2 | 12.1 F | 59 / 69 | 92 |
+| Land Mattress | 3.2 | 10.0 | 11.1 / 12.0 | 16.9 | 1.4 | 12.9 F | 74 / 87 | 116 |
+| 15 cm Nebelwerfer 41 | 2.5 | 10.0 | 14.2 / 14.9 | 18.0 | 1.2 | 12.3 F | 133 / 147 | 172 |
+| BM-13, 132 mm | 4.9 | 17.0 | 14.3 / 15.3 | 21.8 | 1.7 | 14.0 F | 105 / 119 | 160 |
+| Tulip, 60 lb | 5.5 | 21.4 | 12.9 / 12.9 | 16.0 | 1.8 | 14.3 F | 81 / 81 | 99 |
+| Type 4, 20 cm | 16.2 | 30.0 | 20.6 / 21.5 | 27.5 | 3.5 | 17.6 F | 136 / 149 | 180 |
+| BM-31, 300 mm | 28.9 | 25.0 | 25.1 / 26.2 | 33.5 | 5.2 | 19.7 F | 162 / 177 | 213 |
+| 28 cm, Stuka zu Fuss | 49.9 | 18.0 | 30.1 / 31.5 | 40.0 | 7.4 | 21.9 F | 189 / 207 | 249 |
+| 38 cm Sturmtiger | 125 | 220 | 40.9 / 42.8 | 54.5 | 9.0 | 26.1 F | 244 / 268 | 323 |
+| **Bombs** | | | | | | | | |
+| 500 lb bomb | 120 | 107 | 40.4 / 42.3 | 53.5 | 9.7 | 25.9 F | 242 / 266 | 318 |
 
 Not in the table:
 
@@ -145,26 +151,50 @@ Not in the table:
 ### Where the numbers are weak
 
 - "Out of action" is not "dead". Of the men hit, about 11 to 13 % were killed in the surveys quoted in the older notes. The game has no
-  third state, so out of action counts as killed here, as decided on 2026-11-30.
+  real state for that, so out of action counts as killed here, as decided on 2026-11-30. A wounded man of the rings keeps fighting: the truth lies
+  between the last two columns.
 - The modern mortar and rocket figures are for rounds with more or better fragments than the wartime ones. The rockets were therefore
   reduced by 8 % [E], the mortars were not.
 - The published areas are marked as general estimates by their own authors [S2]. Hand grenades and 37 to 57 mm rest on old Soviet and US tables.
 - 203 mm: British figures give R 18 to 21 m, the US manual 18.3 m.
 
-## 5. Chance to be killed by distance
+## 5. Chance to be killed or wounded by distance
 
-Standing man in the open, percent: **today / real / half-way rule**.
+Standing player's man in the open with 150 HP, one burst, percent: **killed / wounded in a fragment ring / real, out of action**.
+A computer-run man: the same with 0 in the middle, and an edge 0 to 1.4 m closer.
 
-| Round | 3 m | 6 m | 10 m | 15 m | 20 m | 30 m |
-|---|---|---|---|---|---|---|
-| 81/82 mm mortar bomb | 100 / 89 / 93 | 0 / 63 / 40 | 0 / 28 / 14 | 0 / 6 / 3 | 0 / 1 / 1 | 0 / 0 / 0 |
-| 75 mm shell | 100 / 89 / 98 | 0 / 62 / 41 | 0 / 27 / 14 | 0 / 5 / 3 | 0 / 1 / 1 | 0 / 0 / 0 |
-| 105 mm shell | 100 / 94 / 100 | 100 / 80 / 87 | 100 / 53 / 44 | 0 / 24 / 17 | 0 / 8 / 6 | 0 / 0 / 0 |
-| 155 mm shell | 100 / 96 / 100 | 100 / 85 / 100 | 100 / 64 / 88 | 100 / 37 / 45 | 0 / 17 / 19 | 0 / 2 / 2 |
-| 203 mm shell | 100 / 97 / 100 | 100 / 90 / 100 | 100 / 74 / 100 | 100 / 51 / 83 | 100 / 30 / 47 | 0 / 7 / 9 |
-| Land Mattress | 100 / 95 / 100 | 100 / 80 / 89 | 100 / 55 / 46 | 0 / 26 / 18 | 0 / 9 / 6 | 0 / 0 / 1 |
-| BM-13 | 100 / 96 / 100 | 100 / 83 / 100 | 100 / 60 / 66 | 0 / 32 / 30 | 0 / 13 / 11 | 0 / 1 / 1 |
-| 28 cm rocket | 100 / 98 / 100 | 100 / 93 / 100 | 100 / 81 / 100 | 100 / 63 / 100 | 100 / 43 / 67 | 100 / 15 / 21 |
+| Round | 3 m | 6 m | 8 m | 10 m | 15 m | 20 m | 25 m | 30 m |
+|---|---|---|---|---|---|---|---|---|
+| 81/82 mm mortar bomb | 100 / 0 / 89 | 100 / 0 / 63 | 0 / 30 / 45 | 0 / 0 / 28 | 0 / 0 / 6 | 0 / 0 / 1 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 75 mm shell | 100 / 0 / 89 | 100 / 0 / 62 | 0 / 30 / 43 | 0 / 0 / 27 | 0 / 0 / 5 | 0 / 0 / 1 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 105 mm shell | 100 / 0 / 94 | 100 / 0 / 80 | 100 / 0 / 67 | 100 / 0 / 53 | 0 / 0 / 24 | 0 / 0 / 8 | 0 / 0 / 2 | 0 / 0 / 0 |
+| 155 mm shell | 100 / 0 / 96 | 100 / 0 / 85 | 100 / 0 / 75 | 100 / 0 / 64 | 100 / 0 / 37 | 0 / 37 / 17 | 0 / 0 / 6 | 0 / 0 / 2 |
+| 203 mm shell | 100 / 0 / 97 | 100 / 0 / 90 | 100 / 0 / 83 | 100 / 0 / 74 | 100 / 0 / 51 | 100 / 0 / 30 | 100 / 0 / 15 | 0 / 30 / 7 |
+| Land Mattress | 100 / 0 / 95 | 100 / 0 / 80 | 100 / 0 / 68 | 100 / 0 / 55 | 0 / 30 / 26 | 0 / 0 / 9 | 0 / 0 / 2 | 0 / 0 / 0 |
+| BM-13 | 100 / 0 / 96 | 100 / 0 / 83 | 100 / 0 / 72 | 100 / 0 / 60 | 100 / 0 / 32 | 0 / 30 / 13 | 0 / 0 / 4 | 0 / 0 / 1 |
+| 28 cm rocket | 100 / 0 / 98 | 100 / 0 / 93 | 100 / 0 / 88 | 100 / 0 / 81 | 100 / 0 / 63 | 100 / 0 / 43 | 100 / 0 / 27 | 100 / 0 / 15 |
+
+Where the rings lie, in metres, with the health that the wave itself takes there from a player's man:
+
+| Round | Near, 45 % | Middle, 37 % | Far, 30 % |
+|---|---|---|---|
+| 81/82 mm mortar bomb | 6.3 to 6.6 (150 to 126 HP) | 6.6 to 7.2 (125 to 70 HP) | 7.2 to 9.1 (69 to 35 HP) |
+| 75 mm shell | 6.5 to 6.8 (150 to 125 HP) | 6.8 to 7.4 (125 to 71 HP) | 7.4 to 9.4 (70 to 35 HP) |
+| 105 mm shell | 11.4 to 11.7 (149 to 126 HP) | 11.7 to 12.3 (125 to 70 HP) | 12.3 to 14.9 (69 to 35 HP) |
+| 155 mm shell | 18.8 to 19.4 (150 to 126 HP) | 19.4 to 20.4 (125 to 70 HP) | 20.4 to 24.7 (70 to 35 HP) |
+| 203 mm shell | 26.9 to 27.6 (150 to 126 HP) | 27.6 to 28.8 (125 to 71 HP) | 28.8 to 37.2 (70 to 35 HP) |
+| Land Mattress | 12.0 to 12.7 (150 to 126 HP) | 12.7 to 13.8 (125 to 71 HP) | 13.8 to 16.9 (70 to 35 HP) |
+| BM-13 | 15.3 to 16.0 (150 to 126 HP) | 16.0 to 17.1 (125 to 71 HP) | 17.1 to 21.9 (70 to 35 HP) |
+| 28 cm rocket | 31.5 to 32.5 (150 to 126 HP) | 32.5 to 34.2 (125 to 70 HP) | 34.2 to 40.0 (70 to 35 HP) |
+| F-1 hand grenade | 6.1 to 7.0 (139 to 91 HP) | 7.0 to 7.7 (90 to 35 HP) | 7.7 to 8.0 (34 to 1 HP) |
+| 120 mm mortar bomb | 11.7 to 12.0 (150 to 126 HP) | 12.0 to 12.7 (125 to 71 HP) | 12.7 to 15.3 (69 to 35 HP) |
+
+- The near and middle rings are narrow, 0.7 to 3 m together, because the waves fall steeply. Most wounds come from the far ring.
+- **The rings kill only later, and only sometimes.** A man who keeps still or gets a bandage survives nearly every ring wound. If he fights on
+  without one, the heavier bleeding (22 % of the wounds) can kill him in a little over a minute.
+- The far ring ends at once with the last wave. In reality the chance falls slowly past it: an 8 cm bomb still stops 28 % of the men at 10 m.
+- For large rounds the rings begin where the real chance is already low (155 mm: 37 % at 20 m, in reality 17 %). There they add to an effect
+  that is too large already.
 
 ### Vehicles: chance that one near burst breaks the near track of a medium tank, percent today
 
@@ -182,6 +212,8 @@ Standing man in the open, percent: **today / real / half-way rule**.
 | 28 cm | 75 | 75 | 75 | 75 | 75 | 75 | 62 | 52 |
 | Sturmtiger | 75 | 75 | 75 | 75 | 75 | 75 | 75 | 62 |
 
+- This table is the near miss rule. The fragment ring for vehicles (`robz_frag.inc`) comes on top farther out: 1 to 12 % for a track, 1 to 10 % for
+  wheels, more for an open crew, by size of the round.
 - The 203 mm shell reaches the top row (75 %) only within 0.9 m, the 28 cm rocket within 7.8 m, although it has only 3 times the explosive.
 - Strong centre of shells, 105 to 210 mm: 0.7 to 1.05 m x kg^(1/3). Hand-written rounds: 2.05 to 2.16 m x kg^(1/3).
 - The outer zone of shells is 2.9 to 5.2 m x kg^(1/3), of the BM-13 3.2, but of the Land Mattress, Calliope and 15 cm Nebelwerfer only 1.8 to 1.9
@@ -189,21 +221,49 @@ Standing man in the open, percent: **today / real / half-way rule**.
 
 ## 6. One rule for all explosives
 
-### Men
+### Men: what is left of the rule
 
-1. **Sure kill** to half of today's radius (decided 2026-11-30), but never less than the radius where blast alone kills half.
-2. **Beyond it a falling chance**, one roll for each man and burst, out to the real 1 % distance (2.1 x R): the curve F-long.
-3. **Size from explosive and steel**, f and m in kg:
-   - shells R = 5.8 x f^0.15 x m^0.20
-   - mortar bombs R = 6.4 x m^0.32
-   - rockets R = 10.3 x f^0.19
-   - hand grenades: stated values, 2.5 to 6 m
-4. **Total kills half way** between today and the real figure (K^2 = today's radius x R). This is one number for each round and can be
-   moved toward real or toward today later without a new design.
+The first version asked for a new weak wave and a new curve for every round. **With the rings counted that is not needed.** What is left:
+
+1. **Half of the fragment hits in the rings kill, the other half wound as now.** One line in frag_wound, no new wave and no new roll.
+2. **Computer-run men get the same roll for the killing half.** Their men still do not bleed. Without this only a player's men gain a risk.
+3. **Rounds that are too strong get shorter waves**, by the factor in the table. This is still needed: the rings make them stronger, not weaker.
+4. **Aim, as before:** kills half way between today and the real figure (sure kill now of a computer-run man x R).
+
+| Round | Killed now, % of real | With 1 and 2 | Aim | Waves x |
+|---|---|---|---|---|
+| 60 mm | 34 | 43 | 58 | 1 |
+| 8 cm | 43 | 54 | 66 | 1 |
+| 120 mm | 60 | 69 | 77 | 1 |
+| 75 mm US | 47 | 59 | 69 | 1 |
+| 88 mm | 72 | 95 | 85 | 1 |
+| 105 mm US | 74 | 85 | 86 | 1 |
+| 15 cm sIG 33 | 189 | 217 | 137 | 0.80 |
+| 152 mm | 166 | 191 | 129 | 0.82 |
+| 155 mm US | 143 | 164 | 119 | 0.85 |
+| 203 mm US | 199 | 234 | 141 | 0.78 |
+| 21 cm | 152 | 178 | 123 | 0.83 |
+| Calliope, 4.5 inch | 59 | 73 | 77 | 1 |
+| Land Mattress | 74 | 91 | 86 | 1 |
+| 15 cm Nebelwerfer 41 | 133 | 148 | 115 | 0.88 |
+| BM-13, 132 mm | 105 | 128 | 102 | 0.89 |
+| BM-31, 300 mm | 162 | 184 | 127 | 0.83 |
+| 28 cm, Stuka zu Fuss | 189 | 214 | 137 | 0.80 |
+| 38 cm Sturmtiger | 244 | 277 | 156 | 0.75 |
+| 500 lb bomb | 242 | 274 | 156 | 0.75 |
+
+- Up to 105 mm the two script lines alone come close to the aim. Light mortars stay about 10 to 15 points under it. That is accepted here.
+- **What this gives up against F-long:** the chance still ends with the last wave, and it is the same for every round in a ring. **What it saves:** no
+  weak wave with 1.2 to 2.9 times the area, so no cost in frame time, and no change to 174 rounds.
+- **Hand grenades** already kill as in reality. They should keep the wound only; whether the script can tell them apart by the source is to be checked
+  when it is built.
+- For the large rounds the real figure from explosive and steel stays the measure: shells R = 5.8 x f^0.15 x m^0.20, mortar bombs R = 6.4 x m^0.32,
+  rockets R = 10.3 x f^0.19 (f explosive, m steel, kg).
+- Repairing the rings is not needed, because they are not broken.
 
 ### Vehicles
 
-5. **Strong centre 0.95 m x kg^(1/3)** for every round, **outer zone 3.5 to 4.5 m x kg^(1/3)**. Shells from 105 mm up have this already. Only
+5. **Unchanged by the correction: strong centre 0.95 m x kg^(1/3)** for every round, **outer zone 3.5 to 4.5 m x kg^(1/3)**. Shells from 105 mm up have this already. Only
    the hand-written rounds and the medium rockets change:
 
 | Round | Strong centre now m | By the rule m | Outer zone now m | By the rule m |
@@ -224,28 +284,22 @@ Standing man in the open, percent: **today / real / half-way rule**.
 
 ### What changes most in play
 
-- A soldier 7 m from an 82 mm bomb is no longer safe because he stands outside a line, and one 5 m from it can live.
-- Kills by mortars of 50 to 82 mm rise by 50 to 70 %, by 75 and 76 mm guns by 30 to 45 %, by the 120 mm mortar by 30 %, by 105 mm by about 15 %.
-- Kills by 152 and 155 mm fall by 15 to 22 %, by 203 mm and the 15 cm sIG 33 by about 30 %, by the 28 cm rocket by about 30 %.
-- Most hand grenades, the 122 mm and the BM-13 change by 20 % at most.
-- Rounds that gain should be watched in the price formula, above all the light mortars.
+- Between the sure edge and the last wave a burst kills 15 to 23 % of the men, also of the computer's side. Today it kills none there.
+- Kills by mortars of 50 to 82 mm rise by about 20 to 25 % for both sides, by 75 to 105 mm guns by 15 to 30 %.
+- Kills by 152 and 155 mm fall by about 20 %, by 203 mm, the 15 cm sIG 33 and the 28 cm rocket by about 30 %.
 
 ### What it needs
 
-- The build of 2026-11-30 (`robz blast test range/build/blast_f/`) covers 174 rounds with one shared table of 32 steps. It is older than the
-  bleeding, near miss and rocket work in `human.inc` and in the rounds, so it has to be written again on the present files.
-- New against that build: own R values for rockets (there each took the row of the nearest shell or mortar), the sure zone from blast, and
-  section 6 rule 5.
-- **Save and load:** one tag of 0.05 s on a man, nothing else is stored. **Multiplayer:** the roll is a script roll like the ones in use.
-  **Two bursts within 0.05 s** on one man count as one. **Speed:** the weak wave reaches further, 2.7 to 2.9 times the area for mortars and
-  1.2 to 2.4 times for guns; the frame time was never measured. **Cover:** light cover that the burst destroys keeps saving nobody (decided 2026-11-30).
-- One game run in the test range before a release: does the roll come once for each man, does the wave order hold, frame time in a barrage.
+- `human.inc` (frag_roll, frag_wound, the user_control test), the waves of about 30 large rounds, the vehicle centres of the hand-written ones.
+- **Save and load, multiplayer:** the roll, its tag of 0.05 s and its timer exist already. Two bursts within 0.05 s on one man count as one.
+- **Alternative:** F-long as chosen on 2026-11-30, if the slow fall of the chance past the last wave is wanted.
+- One game run in the test range before a release: the count of section 2.1 with killed men added.
 
 ## 7. AS64 pull request 488 (energy falling with the cube, penetration apart from damage)
 
 Read at b1b8e224a: https://github.com/Pannoniae/as2/pull/488. Open, in conflict with main at the time of reading.
 
-- **Men: not needed.** Fragments do not fall with the cube of the distance, and the script roll can draw any curve already.
+- **Men: not needed.** Fragments do not fall with the cube of the distance, and the fragment roll sets the chance already.
 - **Vehicles: more realistic in the near zone.** Pressure does fall about with the cube there. One wave could replace the two or three
   layers of a round, and `penetration` could stop a man-killing layer from wearing plates.
 - **Cost:** the original game and older AS64 stop with an error on the new keys, so every changed round would need a second copy in `as64/`.
@@ -254,20 +308,20 @@ Read at b1b8e224a: https://github.com/Pannoniae/as2/pull/488. Open, in conflict 
 
 ## 8. Back to the rockets
 
-| Rocket | Against men, real = 100 % | Against vehicles | Judgement of the blast |
+| Rocket | Killed (computer-run / player's man), real = 100 % | Against vehicles | Judgement of the blast |
 |---|---|---|---|
-| Land Mattress | 74 % | weaker than a 105 mm shell | **Not too strong. Slightly weak for 3.18 kg** |
-| Calliope | 59 % | weaker than a 105 mm shell | Weak |
-| BM-8 and 8 cm | about 40 % | small | Weak, like the 8 cm mortar bombs |
-| 15 cm Nebelwerfer 41 | 96 % | small outer zone | Right |
-| BM-13 | 105 % | like a 150 mm shell | Right |
-| Type 4, 20 cm | 136 % | strong centre twice too wide | A little strong |
-| BM-31 | 162 % | strong centre twice too wide | Too strong |
-| 28 cm (Nebelwerfer, Stuka zu Fuss, sWG 41) | 189 % | strong centre twice too wide | **Too strong, the clearest outlier** |
+| Land Mattress | 74 / 87 %, with wounds 116 % | weaker than a 105 mm shell | **Not too strong. About right for 3.18 kg** |
+| Calliope | 59 / 69 %, with wounds 92 % | weaker than a 105 mm shell | A little weak |
+| BM-8 and 8 cm | 40 / 47 %, with wounds 64 % | small | Weak, like the 8 cm mortar bombs, but less than first written |
+| 15 cm Nebelwerfer 41 | 133 / 147 %, with wounds 172 % | small outer zone | **Somewhat strong. The first version said right, because it did not add the waves up** |
+| BM-13 | 105 / 119 %, with wounds 160 % | like a 150 mm shell | Right, at the upper end |
+| Type 4, 20 cm | 136 / 149 %, with wounds 180 % | strong centre twice too wide | Too strong |
+| BM-31 | 162 / 177 %, with wounds 213 % | strong centre twice too wide | Too strong |
+| 28 cm (Nebelwerfer, Stuka zu Fuss, sWG 41) | 189 / 207 %, with wounds 249 % | strong centre twice too wide | **Too strong, the clearest outlier** |
 
 The four points of robz-rocket-launcher-strength.md:
 
-1. **Land Mattress reload 330 to 480 s: still holds.** Its blast is not the reason; it reloads twice as fast as the real one.
+1. **Land Mattress reload 330 to 480 s: still holds, pull request 9.** Its blast is not the reason; it reloads twice as fast as the real one.
 2. **BM-13 centre 2 to 6 m to 1 to 3 m: withdrawn.** It rested on tracks broken directly by the blast. Since 2026-12-22 the near miss rule
    replaces that, and there the wide centre gives the BM-13 the same reach as a 150 mm shell, as it should.
 3. **Stuka zu Fuss of Kampfgruppe Ost: done** (725b7a375).
