@@ -11278,8 +11278,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and "heavy_mg" (every machine gun mount) for the target rules of AS64 1.3.0 (CHANGES 2026-12-24). Check [T]: a unit with the rule
                   "Artillery and mortars" picks a 5 cm GrW 36, a Long Tom and a Panzerwerfer 42 before infantry beside it; "MGs and
                   snipers" picks an MG 42 tripod and an SG-43; game.log has no "Unknown props".
-                  Open: mortar rounds have no ammo tag "shell", so AS64 shows no ammo badge and no loading timer for mortars [I]; the tag
-                  would change the hit scripts here, so AS64 should ask for the kind of round instead.
+                  Mortars: their rounds have no ammo tag "shell" (the hit scripts read it), so AS64 showed no ammo badge and no loading timer.
+                  AS64 1.3.0 asks for the kind of round since its commit dcab59f29 (2026-12-24); nothing to change here. Check [T]: an
+                  81 mm mortar with HE and smoke shows the badge and the timer, and follows a group lock.
             N-926 OPEN 2026-12-24 found while reading for N-925, only read, none seen in the game, none caused by loading: (1) the end of a
                   gun mode change switches the gun on during a crew stun (vehicle.inc, gun_mode_change and _art); (2) a repair of the
                   gun, second gun or rocket rack finished during a stun gives the weapon back at once (tank.inc, vehicle.inc,
