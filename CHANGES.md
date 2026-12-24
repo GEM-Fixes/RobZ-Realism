@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Bots buy towed cannons (2026-12-24, AS64 1.3.0 Enhanced only, not run in the game)
+
+Owner 2026-12-24: "If the AI can move it's cannons and they understand the ene system add cannons to robz bots as you think is logical",
+"And the barrage stuff". Open item N-934.
+- Front guns: anti-tank and infantry guns of all nine armies in all years, from the 37 mm to the Pak 40, ZiS-3, 17-pounder and Resita. The
+  crew pushes the gun to the held flag nearest to the enemy and moves on when the front does. One at a time per bot, two against tanks for
+  every second bot of a team; asked for every 120 s, every 60 s against tanks, the better gun for armour first.
+- Barrage guns: 10.5 cm to 12.2 cm howitzers, the 25-pounder, the Nebelwerfer 41 and 8 cm mortars, on the rearmost held flag from which
+  they reach the front. One at a time per bot, from the middle of the match on, none while the bot is far behind or saves for a tank.
+  Howitzers go to every second bot of a team, mortars to all.
+- Prices, cooldowns and limits are those of the players. Guns with two in one card come as two squads.
+- The Scotti 20 mm and the 12 cm mortar of the axis minor bots, in the list before, now keep to one flag too.
+- Classic, the original game and AS64 before 1.3.0: no change, because crews do not push there. The new file
+  as64/resource/script/multiplayer/gun_crews.lua tells the bot.
+- Files: bot.lua (TOWED GUNS), bot.data.lua (rows of class Cannon, GunPairs), gun_ratings.lua. Offline check: build/offgame, group bots.
+
 ## .50 cal, DShK and 13.2 mm: no longer chosen as a hand weapon (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "Also the way you blocked the 50 cal is and. They shouldn't be able to hold it in hand as a weapon". BALANCE.md

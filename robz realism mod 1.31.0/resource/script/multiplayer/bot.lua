@@ -10,6 +10,8 @@
 --   "RobZ Realism 2026-12-22" are ours too: the cards of a unit, the seat of a bot in its team, maps without flag data.
 --   2026-12-22: units under their card names of every year preset (owner: "Add them for bots, make sure bots have all the
 --   updated names for eveything"). First done by a function TryOtherName; since 2026-12-23 "CARDS OF A UNIT" below does it.
+--   2026-12-24: "TOWED GUNS" below (owner: "If the AI can move it's cannons and they understand the ene system add cannons
+--   to robz bots as you think is logical", "And the barrage stuff").
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
 -- Licence of the source, kept as its terms ask:
@@ -111,6 +113,14 @@ Context = {
 	MapSure = false,   -- true once the map name comes from the log of this very match (CheckMap)
 	MapRefused = false, -- true while the entry of a map name that is not sure is left out (LabelFlags)
 	FlagTurn = {},     -- flag name -> order for flags without coordinates, different for each bot
+	-- RobZ Realism 2026-12-24 (see "TOWED GUNS" below)
+	Guns = {},         -- squadId -> { since = Elapsed() when it was bought, flag = the flag it is to hold }
+	GunCrews = nil,    -- { push, barrage }: what the crews of this game version do by themselves (CrewsPushGuns)
+	LastGunTime = 0,   -- Elapsed() at last front gun trickle
+	LastBarrageGunTime = 0, -- Elapsed() at last howitzer or mortar trickle
+	GunCheckTime = nil, -- Elapsed() at the last look at both
+	PairInfo = nil,    -- the unit of the pair card that has just arrived; its second gun comes in the same quant
+	PairQuant = nil,
 }
 
 -- Wave spawning. The engine accepts at most ~1 Spawn per quant tick, so a wave
@@ -345,6 +355,7 @@ DefenderClasses = {
 	[UnitClass.Officer]       = true,
 	[UnitClass.MG]            = true,  -- MG teams dig in on owned flags
 	[UnitClass.Mortar]        = true,  -- mortars sit back on owned flags, same as MG
+	[UnitClass.Cannon]        = true,  -- towed guns hold one owned flag each, see "TOWED GUNS"
 }
 
 local PIter = {}
@@ -635,6 +646,12 @@ local function NextCard(state)
 	return false
 end
 
+-- The card that stands for the unit now.
+function CardNow(unit)
+	local state = CardState(unit.unit)
+	return state.steps[state.step][state.at]
+end
+
 -- True when the unit has no card at all in this preset.
 function CardOut(unit)
 	return CardState(unit.unit).out
@@ -653,6 +670,8 @@ function SpawnUnit(unit, size)
 	local state = CardState(unit.unit)
 	if state.out then return false end
 	Context.AskedCard = state.steps[state.step][state.at]
+	-- A pair of guns comes as two squads, or the order to a squad would move only the first gun.
+	if GunPairs and GunPairs[Context.AskedCard] then size = 1 end
 	return BotApi.Commands:Spawn(Context.AskedCard, size)
 end
 
@@ -1616,7 +1635,8 @@ function GetUnitToSpawn(flags, units)
 		local elitePhaseOk = (not unit.elite) or (phase.name == "early")
 		local eliteCapOk = not (g and unit.elite and GroupEliteCount(g) >= 1)
 		local eliteOk = elitePhaseOk and eliteCapOk
-		if affordable and unlockOk and retireOk and ready and phaseOk and eliteOk then
+		if affordable and unlockOk and retireOk and ready and phaseOk and eliteOk
+		and unit.class ~= UnitClass.Cannon then -- towed guns: own trickles, see "TOWED GUNS"
 			table.insert(pool, unit)
 		end
 	end
@@ -2241,6 +2261,14 @@ function OnGameStart()
 	Context.LastAtRifleTime = 0
 	Context.LastAssaultGunTime = 0
 	Context.LastSupportVehicleTime = 0
+	Context.LastGunTime = 0
+	Context.LastBarrageGunTime = 0
+	Context.GunCheckTime = nil
+	Context.Guns = {}
+	Context.PairInfo, Context.PairQuant = nil, nil
+	Context.GunCrews = CrewsPushGuns()
+	print("[AISPAWN] GUN_CREWS push=" .. tostring(Context.GunCrews.push == true)
+		.. " barrage=" .. tostring(Context.GunCrews.barrage == true) .. PidTag())
 	-- AssaultGunCap is enforced per bot INSTANCE (Context is per-player; Instance/Scene are
 	-- opaque with no cross-player squad visibility -- START_PROBE above confirms players/
 	-- playerCount/teamPlayers/allies all read nil). With teamSize>1 (multiple AI players
@@ -2430,6 +2458,183 @@ function DeepStrikeTrickle(flags)
 	end
 end
 
+-- ==========================================================================================
+-- TOWED GUNS
+-- RobZ Realism 2026-12-24, owner: "If the AI can move it's cannons and they understand the ene system add cannons to robz
+-- bots as you think is logical", "And the barrage stuff", "Well I mean the AI should know how to push them forward now.
+-- They could not in the base game".
+-- A bought gun stands at the spawn. In AS64 1.3.0 Enhanced the order to a flag makes its crew push it there: it stops for
+-- enemy vehicles in sight, sets up, fires, packs up again and goes on, and sets up at the flag. The same order given again
+-- changes nothing. In every other game version the order only turns the gun, so the bot buys none there (CrewsPushGuns).
+--   front guns   (gun = "at", "infantry"): the held flag next to a flag that is not ours. A gun keeps its flag until the
+--                flag is lost or the front has moved on by GunKeepDist.
+--   barrage guns (gun = "howitzer", "mortar"): the rearmost held flag from which the weapon covers the front. The crews
+--                pick the targets themselves (AS64's aiBarrage, list as64/resource/set/as64/barrage.set).
+-- The bot cannot see whether the crew of a gun still lives, and a gun without a crew stays in the list of squads. So a gun
+-- counts against its cap for GunCountSec only, and GunSpare is how many more than the cap may stand at most.
+-- ==========================================================================================
+local UnitsPerMetre = 20 -- map units, the scale of the coordinates in flag_sectors.lua
+FrontGunCap      = 1     -- front guns; one more against tanks for every second bot of a team
+BarrageGunCap    = 1     -- howitzers and mortars together, besides the artillery on vehicles and the light mortars
+GunSpare         = 2
+local FrontGunIntervalSec   = 120 -- seconds between front guns, half of it against tanks
+local BarrageGunIntervalSec = 120
+local BarrageGunRetrySec = 20
+local GunCountSec    = 600
+local GunRotationPeriod = 60 * 1000 -- ms between two orders; a failed push starts again with the next one
+local GunKeepDist    = 200 * UnitsPerMetre -- the reach of an anti-tank gun
+local GunShareDist   = 150 * UnitsPerMetre -- a second gun takes another flag when that one is no further from the front
+local BarrageMinDist = 80 * UnitsPerMetre  -- crews do not barrage with an enemy within 60 m
+local BarrageShare   = 0.8 -- share of the reach to a new flag, to cover the ground behind the front too
+
+-- What the crews of the AI do by themselves: { push, barrage }. The file stands in the as64 folder of the mod alone.
+function CrewsPushGuns()
+	local ok, crews = pcall(require, [[/script/multiplayer/gun_crews]])
+	if ok and type(crews) == "table" then return crews end
+	return {}
+end
+
+local function IsBarrageGun(entry)
+	return entry.gun == "howitzer" or entry.gun == "mortar"
+end
+
+-- Bought front guns (barrage = false) or barrage guns (true): those that count against the cap, and all that stand.
+function GunCount(barrage)
+	local live, all = 0, 0
+	for squadId, entry in pairs(Context.FieldUnits) do
+		if entry.class == UnitClass.Cannon and IsBarrageGun(entry) == barrage then
+			all = all + 1
+			local gun = Context.Guns[squadId]
+			if gun and Elapsed() - gun.since < GunCountSec then live = live + 1 end
+		end
+	end
+	return live, all
+end
+
+local function GunRoom(barrage, cap)
+	local _, all = GunCount(barrage)
+	return all < cap + GunSpare and cap or 0
+end
+
+function FrontGunCapNow(tanks)
+	if Elapsed() < (Context.ArmorBankUntil or 0) then return 0 end
+	local cap = FrontGunCap
+	if Context.AssaultGunDesignated and tanks then cap = cap + 1 end
+	return GunRoom(false, cap)
+end
+
+-- Like the artillery on vehicles: none while the bot is far behind or saves for armour.
+function BarrageGunCapNow(flags)
+	if not Context.GunCrews.barrage then return 0 end
+	if Elapsed() < (Context.ArmorBankUntil or 0) or FlagDeficit(flags) >= BadlyLosingDeficit then return 0 end
+	return GunRoom(true, BarrageGunCap)
+end
+
+-- A towed gun that can be bought now, or nil. A card that brings two is taken only while no such gun counts.
+function GetGunUnit(barrage)
+	local roster = Purchases[1] and Purchases[1].Units[BotApi.Instance.army]
+	if not roster then return nil end
+	local elapsed = Elapsed()
+	local live = GunCount(barrage)
+	local tanks = BotApi.Commands:EnemyHasTanks()
+	local guns = {}
+	for i, t in pairs(roster) do
+		if t.class == UnitClass.Cannon and IsBarrageGun(t) == barrage
+		and (t.unlock == nil or elapsed >= t.unlock)
+		and (t.gun ~= "howitzer" or Context.AssaultGunDesignated) -- howitzers for every second bot of a team
+		and UnitReady(t)
+		and (live == 0 or not GunPairs[CardNow(t)]) then
+			table.insert(guns, t)
+		end
+	end
+	if #guns == 0 then return nil end
+	return GetRandomItem(guns, function(t)
+		if t.gun == "infantry" then return t.priority * (tanks and 0.3 or 1.5) end
+		if t.gun == "at" then return t.priority * (tanks and GunRatingMul(t.unit) or 0.5) end
+		return t.priority
+	end)
+end
+
+-- Distance from a flag to the nearest flag that is not ours, or nil.
+function FrontDistance(flags, label)
+	if not (label and label.x) then return nil end
+	local best = nil
+	for _, flag in pairs(flags.list) do
+		local o = flag.occupant ~= flags.team and Context.FlagLabel[flag.name]
+		if o and o.x then
+			local dx, dy = label.x - o.x, label.y - o.y
+			local d = math.sqrt(dx * dx + dy * dy)
+			if not best or d < best then best = d end
+		end
+	end
+	return best
+end
+
+-- True while a gun may stay at the flag it holds, or, with isNew, go to this flag. The limits for staying are wider, or a flag
+-- that changes hands would have the crew push to and fro. Without coordinates, or with no flag left to take, only the owner
+-- counts.
+local function GunFlagGood(flags, entry, name, isNew)
+	local flag = flags.byName[name]
+	if not flag then return false end
+	if not IsCapturedFlag(flags, flag) then
+		return not IsBarrageGun(entry) and IsNeutralFlag(flags, flag) -- being taken: the gun fights for it
+	end
+	local d = FrontDistance(flags, Context.FlagLabel[name])
+	if not d then return true end
+	if IsBarrageGun(entry) then
+		local reach = entry.reach * UnitsPerMetre
+		if isNew then return d >= BarrageMinDist and d <= reach * BarrageShare end
+		return d >= BarrageMinDist / 2 and d <= reach
+	end
+	return d <= GunKeepDist
+end
+
+-- The held flag for a gun, or nil: a howitzer that covers the front from no held flag stays where it is.
+local function PickGunFlag(flags, squad, entry)
+	local taken = {}
+	for other, gun in pairs(Context.Guns) do
+		if other ~= squad and gun.flag then taken[gun.flag] = true end
+	end
+	local best, bestKey
+	for _, flag in pairs(flags.list) do
+		if IsCapturedFlag(flags, flag) then
+			local name = flag.name
+			local label = Context.FlagLabel[name]
+			local d = FrontDistance(flags, label)
+			local key = 0
+			if IsBarrageGun(entry) then
+				if d then key = GunFlagGood(flags, entry, name, true) and (label.axis or 0.5) or nil end
+			else
+				local owner = Context.FlagOwner[name]
+				key = (d or 0) + (taken[name] and GunShareDist or 0)
+					+ ((owner and not owner.mine) and GunShareDist or 0) -- our own lane first
+			end
+			if key and (not best or key < bestKey or (key == bestKey and FlagBefore(name, best))) then
+				best, bestKey = name, key
+			end
+		end
+	end
+	return best
+end
+
+function OrderGun(flags, squad, entry)
+	local gun = Context.Guns[squad]
+	if not gun then
+		gun = { since = Elapsed() }
+		Context.Guns[squad] = gun
+	end
+	if not (gun.flag and GunFlagGood(flags, entry, gun.flag)) then
+		local name = PickGunFlag(flags, squad, entry)
+		if name and name ~= gun.flag then
+			print("[AISPAWN] GUN_FLAG squad=" .. tostring(squad) .. " unit=" .. tostring(entry.unit)
+				.. " flag=" .. tostring(name) .. PidTag())
+		end
+		gun.flag = name or gun.flag
+		if not name then return end
+	end
+	BotApi.Commands:CaptureFlag(squad, gun.flag)
+end
+
 -- Shared "capped keep-alive trickle" pattern: attempt at most one spawn of a capped,
 -- cooldown-gated unit category. An optional per-faction floor (cfg.floorValue) bypasses the
 -- interval cooldown -- but never the cap -- when the category's live count is currently below
@@ -2472,6 +2677,29 @@ function TryCappedTrickle(flags, cfg)
 	end
 	UpdateUnitToSpawn(flags, Context.Purchase)
 	return ok
+end
+
+-- The two trickles of the towed guns, looked at once a second at most.
+function GunTrickle(flags)
+	if not (Context.GunCrews and Context.GunCrews.push) or Context.GunCheckTime == Elapsed() then return false end
+	Context.GunCheckTime = Elapsed()
+	local tanks = BotApi.Commands:EnemyHasTanks()
+	if TryCappedTrickle(flags, {
+		lastTimeField = "LastGunTime", interval = FrontGunIntervalSec * (tanks and 0.5 or 1), cap = FrontGunCapNow(tanks),
+		liveCountFn = function() return (GunCount(false)) end,
+		unitPickerFn = function() return GetGunUnit(false) end, label = "GUN",
+	}) then return true end
+	local bought = TryCappedTrickle(flags, {
+		lastTimeField = "LastBarrageGunTime", interval = BarrageGunIntervalSec, cap = BarrageGunCapNow(flags),
+		liveCountFn = function() return (GunCount(true)) end,
+		unitPickerFn = function() return GetGunUnit(true) end, label = "BARRAGEGUN",
+		phaseGate = function() return CurrentPhase(Elapsed()).name ~= "early" end,
+	})
+	-- Refused, mostly for want of money: ask again soon, or the dear howitzers hardly ever come.
+	if not bought and Context.LastBarrageGunTime == Elapsed() then
+		Context.LastBarrageGunTime = Elapsed() - BarrageGunIntervalSec + BarrageGunRetrySec
+	end
+	return bought
 end
 
 function OnGameQuant()
@@ -2600,6 +2828,7 @@ function OnGameQuant()
 			liveCountFn = LiveSniperCount, unitPickerFn = GetSniperUnit, label = "SNIPER",
 			floorValue = BiasFloor(FactionBias[BotApi.Instance.army], "sniper", CurrentPhase(Elapsed()).name),
 		}) then
+		elseif GunTrickle(flags) then
 		elseif Elapsed() - Context.LastWaveTime >= BackfillQuietSec
 		and Elapsed() - Context.LastBackfillTime >= BackfillIntervalSec * IntervalMult() and SpawnSlotFree() then
 			Context.LastBackfillTime = Elapsed()
@@ -2772,6 +3001,7 @@ function OnGameQuant()
 			Context.Cappers[squadId] = nil
 			Context.CapperTarget[squadId] = nil
 			Context.AirborneSquads[squadId] = nil
+			Context.Guns[squadId] = nil
 		end
 	end
 	PruneGroups()
@@ -2966,6 +3196,12 @@ function CaptureFlag(squad, flags)
 		end
 		return
 	end
+	-- A gun with a crew keeps to one flag; a new one every few minutes would have the crew push it about all the time.
+	local gunner = Context.FieldUnits[squad]
+	if gunner and gunner.gun then
+		OrderGun(flags, squad, gunner)
+		return
+	end
 	-- Defenders (MG, AT, sniper, etc.) hold owned flags. Artillery uses a range-aware
 	-- priority so each piece sits where its reach covers the contested center.
 	if IsDefender(squad) then
@@ -3029,6 +3265,13 @@ function OnGameSpawn(args)
 	end
 	Context.LastLost = nil
 	if d and d.info and d.card then CardArrived(d.info, d.card) end
+	-- The second gun of a pair card (GunPairs) comes right behind the first.
+	if not d and Context.PairInfo and Context.PairQuant == Context.MatchQuants then
+		d = { kind = "trickle", info = Context.PairInfo }
+		Context.PairInfo = nil
+	elseif d and d.info and d.card and GunPairs[d.card] then
+		Context.PairInfo, Context.PairQuant = d.info, Context.MatchQuants
+	end
 	local info = d and d.info
 	print("[AISPAWN] CONFIRM squad=" .. tostring(args.squadId)
 		.. " matched=" .. tostring(d ~= nil)
@@ -3069,7 +3312,8 @@ function OnGameSpawn(args)
 	-- everyone else uses the slow standard rotation.
 	local entry = Context.FieldUnits[args.squadId]
 	if not (entry and entry.class == UnitClass.Officer) then
-		local period = Context.Cappers[args.squadId] and CapperRotationPeriod or OrderRotationPeriod
+		local period = Context.Cappers[args.squadId] and CapperRotationPeriod
+			or entry and entry.gun and GunRotationPeriod or OrderRotationPeriod
 		SetSquadOrder(CaptureFlag, args.squadId, period)
 	end
 end

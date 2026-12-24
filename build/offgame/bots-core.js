@@ -8,7 +8,7 @@
 //   * cards of one group and one picture number share a place: one is shown, a purchase hides it and shows the next one
 //   * a purchase starts the charge of every card of the group again
 //   * a hidden or missing card: the game says "bought" and brings nothing. No money, still charging, over a limit: "no"
-//   * the squad is reported to the script one tick later
+//   * the squad is reported to the script one tick later; a card of two guns asked for with size 1 comes as two squads
 //   * the money comes in as in the presets: 200 at the start, 7000 over 2600 s, a part of lost units is paid back
 // Not modelled: the fight. Squads live for a random time that is the same before and after a change, flags change hands by a
 // seeded clock. So the figures compare two versions of the script. They are no forecast of a real match.
@@ -75,15 +75,16 @@ class Shop {
 // ---------------------------------------------------------------- one bot, one match
 const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const lua = (mod, over) => Object.fromEntries(FILES.map(f => [f, over && over[f] !== undefined ? over[f] : fs.readFileSync(path.join(mod, LUA, f), 'latin1')]));
-const ROLE = { infantry: 'squads', tank: 'tanks', 'heavy-tank': 'tanks', 'at-tank': 'tank hunters', 'artillery-tank': 'artillery', vehicle: 'vehicles', 'aa-tank': 'vehicles', 'at-infantry': 'teams', mg: 'teams', mortar: 'teams', sniper: 'teams', officer: 'officers', airborne: 'squads' };
+const ROLE = { infantry: 'squads', tank: 'tanks', 'heavy-tank': 'tanks', 'at-tank': 'tank hunters', 'artillery-tank': 'artillery', vehicle: 'vehicles', 'aa-tank': 'vehicles', 'at-infantry': 'teams', mg: 'teams', mortar: 'teams', sniper: 'teams', officer: 'officers', airborne: 'squads', cannon: 'guns' };
 
-// o: cards, lua, army, seconds, seed, map, flags [{name, x, y}], team, playerId, teamSize, log (text of game.log), players
+// o: cards, lua, army, seconds, seed, map, flags [{name, x, y}], team, playerId, teamSize, log (text of game.log), players,
+//    crews (true: AS64 1.3.0 Enhanced, whose crews push guns; else the file gun_crews is not there)
 function play(o) {
   const rnd = mulberry(o.seed || 1), life = mulberry((o.seed || 1) * 7919), war = mulberry((o.seed || 1) * 104729);
   const shop = new Shop(o.cards.sold(o.army), { mp: o.mp || 1, cp: 1, payback: 2 }), R = { bought: {}, roles: {}, refused: 0, why: {}, empty: 0, idle: 0, alerts: {}, errors: [], lines: [], list: [], orders: {} };
   const flags = (o.flags || []).map(f => ({ name: f, occupant: '' })), squads = new Map(), handlers = {}; let now = 0, wait = null, id = 100, last = 0, log = o.log || '', timers = [], pend = '', flushed = 0;   // game.log reaches the disk every 32 KB or 250 s
   const note = s => { if (o.keep) R.lines.push(s); if (/ALERT/.test(s)) { const k = s.replace(/^\[AISPAWN\] /, '').replace(/[=]?\d+/g, ''); R.alerts[k] = (R.alerts[k] || 0) + 1; } pend += '[LUA] ' + s + '\n'; if (pend.length > 32768 || now - flushed > 250) { log += pend; pend = ''; flushed = now; } };
-  const box = L.box({ readFile: n => o.lua[n.split('/').pop() + '.lua'], print: note, now: () => 1000000 + Math.floor(now), random: rnd, getenv: n => n === 'USERPROFILE' ? 'C:\\u' : undefined,
+  const box = L.box({ readFile: n => { const f = n.split('/').pop(); if (f !== 'gun_crews') return o.lua[f + '.lua']; if (!o.crews) throw new Error('no repository file ' + n); return 'return { push = true, barrage = true }'; }, print: note, now: () => 1000000 + Math.floor(now), random: rnd, getenv: n => n === 'USERPROFILE' ? 'C:\\u' : undefined,
     open: f => /\\u\\Documents.*game\.log$/.test(f) ? log : undefined, onCaught: e => R.errors.push('caught: ' + e.message) });
   const self = f => (s, ...a) => f(...a), noflags = () => { const t = new L.Table(); flags.forEach((f, i) => t.set(i + 2, L.table(f))); return t; };
   const api = new L.Table(), obj = (n, m) => { const t = new L.Table(); for (const k of Object.keys(m)) t.set(k, m[k]); api.set(n, t); return t; };
@@ -91,13 +92,13 @@ function play(o) {
   const scene = obj('Scene', { IsSquadExists: self(s => [squads.has(s)]) });
   scene.meta = new L.Table(); scene.meta.set('__index', (t, k) => k === 'Flags' ? [noflags()] : k === 'Squads' ? [L.table(Object.assign([], [...squads.keys()]))] : [undefined]);
   obj('Commands', {
-    EnemyHasTanks: self(() => [now >= 240]), Income: self(() => [shop.rate]), CaptureFlag: self((s, f) => { R.orders[f] = (R.orders[f] || 0) + 1; return []; }), SayChat: self(() => []),
-    Spawn: self(name => {
+    EnemyHasTanks: self(() => [now >= 240]), Income: self(() => [shop.rate]), CaptureFlag: self((s, f) => { R.orders[f] = (R.orders[f] || 0) + 1; if (o.onOrder) o.onOrder(s, f, now, flags); return []; }), SayChat: self(() => []),
+    Spawn: self((name, size) => {
       if (wait) { R.refused++; R.why.busy = (R.why.busy || 0) + 1; return [false]; }
       const a = shop.ask(name); if (a === 'missing') note('DBG: Spawning Unit Not found - ' + name);
       if (a === 'missing' || a === 'hidden') { R.empty++; R.why[a] = (R.why[a] || 0) + 1; R.lost = R.lost || {}; R.lost[name] = (R.lost[name] || 0) + 1; return [true]; }
       if (a !== 'ok') { R.refused++; R.why[a] = (R.why[a] || 0) + 1; return [false]; }
-      const c = shop.buy(name); wait = { c, id: ++id }; R.idle += Math.max(0, now - last - 20); last = now; R.bought[name] = (R.bought[name] || 0) + 1; return [true];
+      const c = shop.buy(name); wait = { c, id: ++id, pair: size === 1 && (c.content || '').split(/\s+/).filter(w => w === '*' || !/[()]/.test(w) && !w.includes(':')).length === 2 }; R.idle += Math.max(0, now - last - 20); last = now; R.bought[name] = (R.bought[name] || 0) + 1; return [true];
     }),
   });
   let timer = 0; const addTimer = (f, ms) => { timers.push({ f, at: now + ms / 1000, id: ++timer }); return [timer]; }, kill = i => { timers = timers.filter(t => t.id !== i); return []; };
@@ -117,7 +118,9 @@ function play(o) {
       if (now > 45) for (const f of flags) if (war() < 1 / 100) f.occupant = war() < 0.5 ? 'a' : 'b';
     }
     if (wait && !wait.sent) wait.sent = true; else if (wait) { const w = wait; wait = null; const u = info[w.c.name] || { class: 'infantry' }, big = !['squads', 'teams', 'officers'].includes(ROLE[u.class]);
-      squads.set(w.id, { c: w.c, end: now + (big ? 240 : 120) * (0.5 + 1.5 * life()) }); const role = /^(riflemans2(_40)?|zb_24rifle)\(/.test(w.c.name) ? 'single men' : u.class === 'artillery-tank' && u.assault ? 'assault guns' : ROLE[u.class] || u.class; R.roles[role] = (R.roles[role] || 0) + 1; R.list.push([now, w.c.name, role]); call('spawn', { squadId: w.id }); }
+      squads.set(w.id, { c: w.c, end: now + (big ? 240 : 120) * (0.5 + 1.5 * life()) }); const role = /^(riflemans2(_40)?|zb_24rifle)\(/.test(w.c.name) ? 'single men' : u.class === 'artillery-tank' && u.assault ? 'assault guns' : ROLE[u.class] || u.class; R.roles[role] = (R.roles[role] || 0) + 1; R.list.push([now, w.c.name, role]); call('spawn', { squadId: w.id });
+      if (w.pair) { squads.set(++id, { c: { total: 0, cost: 0 }, end: squads.get(w.id).end }); call('spawn', { squadId: id }); }
+      if (role === 'guns') { const G = box.G.get('Context').get('Guns'); R.gunsAlive = Math.max(R.gunsAlive || 0, G.keys().length); } }
     const due = timers.filter(t => t.at <= now); if (due.length) { timers = timers.filter(t => t.at > now); for (const t of due) try { t.f(); } catch (e) { R.errors.push('timer: ' + e.message); } }
     call('quant');
   }

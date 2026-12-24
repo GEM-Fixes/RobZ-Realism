@@ -11,6 +11,8 @@
 --   6 more names changed (each line says what it was), 28 rows added for the new 1944-45 cards. The names of the other
 --   year presets stand in CardPlaces.
 -- 2026-12-23: two rows for the GAZ-AAA with DShK (rus, rus_guard).
+-- 2026-12-24 owner: "If the AI can move it's cannons and they understand the ene system add cannons to robz bots as you
+--   think is logical", "And the barrage stuff": towed cannons, howitzers and 8 cm mortars, the rows of class Cannon.
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
 -- Licence of the source, kept as its terms ask:
@@ -56,6 +58,7 @@ UnitClass = {
 	MG            = "mg",
 	Support       = "support",
 	Mortar        = "mortar",
+	Cannon        = "cannon", -- RobZ Realism 2026-12-24: towed guns, see TOWED GUNS in bot.lua
 }
 
 -- Wave phase config. `upto` is the exclusive upper time bound in seconds; the last
@@ -196,7 +199,8 @@ FactionBias = {
 -- All names are checked against the buy lists by build/offgame/groups/bots.js.
 -- 2026-12-22 owner: "Add them for bots, make sure bots have all the updated names for eveything": the names of that change
 -- (first written as `also` lists in the rows of Purchases) stand here too, one table for everything (joined 2026-12-23).
--- Without a line on purpose: towed and fixed guns (bots place them once and leave them) and hero cards.
+-- Without a line on purpose: fixed guns and hero cards.
+-- 2026-12-24: towed guns have lines too. Was: left out, because bots placed them once and left them.
 -- ====================================================================================================
 CardPlaces = {
 	-- ENGLAND
@@ -214,6 +218,9 @@ CardPlaces = {
 	["grant_m3"]                  = { "grant_m3", "m3grant" },
 	["cromwell_mk_iv_seq(eng)"]    = { { "cromwell_mk_iv_seq(eng)", "cromwell_mk_iv_seqx2(eng)" }, "cromwell_mk_iv", "m4a1_eng", "crusaderii" },
 	["m4a1_76w_eng"]               = { "m4a1_76w_eng", "m4a1_eng", "crusaderii" },
+	["qf2"]                        = { "qf2", "qf2_40" },
+	["qf6"]                        = { "qf6", "qf6_42" },
+	["pdr25"]                      = { "pdr25", "how_b(eng)" },
 
 	-- GERMANY
 	["grenadiers_44(ger)"]        = { "grenadiers_44(ger)", "grenadiers_43(ger)", "grenadiers_42(ger)", "grenadiers_40(ger)" },
@@ -236,6 +243,10 @@ CardPlaces = {
 	["pz6e"]                      = { "pz6e", "pz6h" },
 	["stug4g(ger)"]               = { "stug4g(ger)", "stug4g" },
 	["pz5g"]                      = { "pz5g", "pz5a" },
+	["pak36"]                      = { "pak36", "pak36_41" },
+	["np_pak40_seq(ger)"]          = { { "np_pak40_seq(ger)", "np_pak40_seqx2(ger)" }, "np_pak40" },
+	["75mm_leig18_seq(ger)"]       = { { "75mm_leig18_seq(ger)", "75mm_leig18_seq2(ger)" }, "75mm_leig18" },
+	["lefh18"]                     = { "lefh18", "how_b(ger)" },
 
 	-- GERMANY SS
 	["grenadiers_44(ger_ss)"]    = { "grenadiers_44(ger_ss)", "grenadiers_43(ger_ss)", "grenadiers_42(ger_ss)", "grenadiers_41(ger_ss)" },
@@ -253,6 +264,8 @@ CardPlaces = {
 	["stug4g_ss(ger_ss)"]        = { "stug4g_ss(ger_ss)", "stug3g_ss(ger_ss)", "stug3f_8_ss(ger_ss)", "stug3e_ss(ger_ss)" },
 	["stug3f_ss(ger_ss)"]        = { "stug3f_ss(ger_ss)", "stug3g_ss(ger_ss)", "stug3e_ss(ger_ss)" },
 	["marder_3m_ss"]             = { "marder_3m_ss", "marder_3h_ss(ger_ss)" },
+	["np_pak40_ss(ger_ss)"]        = { { "np_pak40_ss(ger_ss)", "np_pak40_ssx2(ger_ss)" } },
+	["lefh18_ss(ger_ss)"]          = { "lefh18_ss(ger_ss)", "how_b(ger_ss)" },
 
 	-- OSTFRONT
 	["officers(ger2)"] = { { "officers(ger2)", "officers_40(ger2)" } },
@@ -263,6 +276,7 @@ CardPlaces = {
 	["m4a3_75_seq(usa)"] = { { "m4a3_75_seq(usa)", "m4a3_75_seqx2(usa)" }, "m4sherman", "m4a1" },
 	["m4a3e8_seq(usa)"]  = { { "m4a3e8_seq(usa)", "m4a3e8_seqx2(usa)" }, "m4sherman" },
 	["m10wolverine"]     = { "m10wolverine", "m10wolverine_42" },
+	["m2a1l"]                      = { "m2a1l", "how_b(usa)" },
 
 	-- SOVIET UNION
 	["riflemans(rus)"] = { { "riflemans(rus)", "riflemansv2(rus)", "riflemansv3(rus)", "riflemansv4(rus)", "riflemansv5(rus)" }, "riflemans_42(rus)", "riflemans_41(rus)" },
@@ -277,6 +291,10 @@ CardPlaces = {
 	["kv1s"]           = { "kv1s", "kv1s_42" },
 	["is2_44"]         = { "is2_44", "is122" },
 	["su76"]           = { "su76", "zis_30" },
+	["m42"]                        = { "m42", "m37" },
+	["zis3_seq(rus)"]              = { { "zis3_seq(rus)", "zis3_seqx2(rus)" }, "zis3", "zis3_42" },
+	["m30_1938"]                   = { "m30_1938", "how_b(rus)" },
+	["bm_37_seq(rus)"]             = { { "bm_37_seq(rus)", "bm_37_seqx2(rus)" }, "bm_37" },
 
 	-- SOVIET GUARDS
 	["officers(rus_guard)"] = { { "officers(rus_guard)", "officers_40(rus_guard)" } },
@@ -300,6 +318,7 @@ CardPlaces = {
 	["officer(axis_minor)"] = { { "officer(axis_minor)", "officers_40(axis_minor)" } },
 	["m1139_seq"]           = { { "m1139_seq", "m1139_seqx2" } },
 	["m7518_seq"]           = { { "m7518_seq", "m7518_seqx2" } },
+	["resita_seq"]                 = { { "resita_seq", "resita_seqx2" } },
 }
 
 -- Units of one roster that sit in the same place of the buy menu use the same line, so the bot keeps one pointer for them.
@@ -307,6 +326,15 @@ CardPlaces["smgsv2(rus)"]            = CardPlaces["smgs(rus)"]
 CardPlaces["smgsv3(rus)"]            = CardPlaces["smgs(rus)"]
 CardPlaces["at_riflesv2(rus)"]       = CardPlaces["at_rifles(rus)"]
 CardPlaces["type89mortarinfx2(jap)"] = CardPlaces["type89mortarinf(jap)"]
+
+-- Cards that bring two towed guns at once. The bot asks for them as two squads and only while it has no such gun.
+GunPairs = {
+	["np_pak40_seqx2(ger)"]   = true,
+	["np_pak40_ssx2(ger_ss)"] = true,
+	["zis3_seqx2(rus)"]       = true,
+	["bm_37_seqx2(rus)"]      = true,
+	["resita_seqx2"]          = true,
+}
 
 -- The single soldier that takes empty flags: "riflemans2(<army>)" in every army but this one, whose cards have their own
 -- names. "zb_24rifle(axis_minor)" is one Romanian rifleman (11 MP), the like of the other armies' rifleman.
@@ -323,6 +351,10 @@ Purchases = {
 	-- tanks and open-top / gun-superseded tank destroyers (UnitClass.ATTank) carry `retire`:
 	-- the tanks otherwise keep diluting the medium-armor pick share, and the TDs keep getting
 	-- trickled onto the field long after their armored, better-gunned successor unlocked.
+	-- RobZ Realism 2026-12-24: `gun` marks a gun with a crew: "at" (anti-tank) and "infantry" (direct fire) go to the held flag
+	-- next to the front; "howitzer" and "mortar" to a held flag further back, from which `reach` (metres, the range of the
+	-- weapon) covers the front. `unlock` of these rows is the first time the card can be bought.
+	-- Left out: crews of one man (they cannot push), guns too heavy to push (8.8 cm Pak 43, 15 cm and more), fixed and AA guns.
 	{--single full roster, infinite (category-driven selection)
 		Repeat = 0,
 		Units = {
@@ -368,6 +400,13 @@ Purchases = {
 				{priority=2.0, class=UnitClass.ATTank,        unit="m10wolverine_eng",     min_income=1.5, unlock=820, retire=1500,},
 				{priority=1.5, class=UnitClass.ATTank,        unit="achilles",             min_income=1.5, unlock=1500,},
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="m7_eng", min_income=2.0, min_team=1, unlock=900, arty="field",},
+				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
+				{priority=1.0, class=UnitClass.Cannon,     unit="qf2", gun="at",},
+				{priority=1.5, class=UnitClass.Cannon,     unit="qf6", gun="at", unlock=300,},
+				{priority=0.5, class=UnitClass.Cannon,     unit="qf17", gun="at", unlock=900,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m8_howitzer(eng)", gun="infantry", unlock=120,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="pdr25", gun="howitzer", reach=410, unlock=120,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="ml_3_inch_mk_ii", gun="mortar", reach=260, unlock=30,},
 			},
 			["ger"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="volksgrens(ger)", line=true, inf="rifle",},
@@ -447,6 +486,14 @@ Purchases = {
 				{priority=0.6, class=UnitClass.ArtilleryTank, unit="stuh42", min_income=1.5, min_team=1, unlock=880, arty="field", assault=true,},
 				{priority=0.4, class=UnitClass.ArtilleryTank, unit="brummbar_early", min_income=2.0, min_team=1, unlock=1120, arty="heavy", assault=true,},
 				{priority=1.0, class=UnitClass.AATank,        unit="ostwind",             min_income=1.5, unlock=550,},
+				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
+				{priority=1.0, class=UnitClass.Cannon,     unit="pak36", gun="at",},
+				{priority=1.5, class=UnitClass.Cannon,     unit="pak38", gun="at", unlock=150,},
+				{priority=2.0, class=UnitClass.Cannon,     unit="np_pak40_seq(ger)", gun="at", unlock=400,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="75mm_leig18_seq(ger)", gun="infantry", unlock=120,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="lefh18", gun="howitzer", reach=350, unlock=600,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer41", gun="howitzer", reach=310, unlock=900,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="sgrw_34_ger", gun="mortar", reach=255, unlock=30,},
 			},
 			["ger_ss"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="grenadiers_44(ger_ss)", line=true, inf="rifle",},
@@ -524,6 +571,14 @@ Purchases = {
 				-- main group (close-support) instead of parking at a rear artillery flag.
 				{priority=0.6, class=UnitClass.ArtilleryTank, unit="stuh42_ss(ger_ss)", min_income=1.5, min_team=1, unlock=870, arty="field", assault=true,}, -- 2026-12-04 was "stuh42_ss": the 1.31.0 buy card is "stuh42_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
 				{priority=0.4, class=UnitClass.ArtilleryTank, unit="brummbar_ss(ger_ss)", min_income=2.0, min_team=1, unlock=1125, arty="heavy", assault=true,}, -- 2026-12-04 was "brummbar_ss": the 1.31.0 buy card is "brummbar_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
+				{priority=1.0, class=UnitClass.Cannon,     unit="pak36_ss(ger_ss)", gun="at",},
+				{priority=1.5, class=UnitClass.Cannon,     unit="pak38_ss(ger_ss)", gun="at", unlock=150,},
+				{priority=2.0, class=UnitClass.Cannon,     unit="np_pak40_ss(ger_ss)", gun="at", unlock=400,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="75mm_leig18_ss(ger_ss)", gun="infantry", unlock=120,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="lefh18_ss(ger_ss)", gun="howitzer", reach=350, unlock=600,},
+				{priority=0.4, class=UnitClass.Cannon,     unit="nebelwerfer41_ss(ger_ss)", gun="howitzer", reach=310, unlock=900,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="sgrw_34_ss(ger_ss)", gun="mortar", reach=255, unlock=30,},
 			},
 			["usa"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(usa)", line=true, inf="rifle",},
@@ -572,6 +627,13 @@ Purchases = {
 				{priority=0.5, class=UnitClass.ArtilleryTank, unit="m12gmc", min_income=2.5, min_team=1, unlock=1200, arty="heavy",},
 				{priority=0.3, class=UnitClass.ArtilleryTank, unit="m4a3c", min_income=2.0, min_team=1, unlock=1200, arty="rocket",},
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="np_t19", min_income=2.0, min_team=1, unlock=900, arty="field",},
+				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
+				{priority=1.0, class=UnitClass.Cannon,     unit="m3cannon", gun="at",},
+				{priority=1.5, class=UnitClass.Cannon,     unit="m1_57mm", gun="at", unlock=300,},
+				{priority=1.5, class=UnitClass.Cannon,     unit="np_m5cannon", gun="at", unlock=400,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m8_howitzer", gun="infantry", unlock=120,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m2a1l", gun="howitzer", reach=380, unlock=600,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="81mm_brandt_usa", gun="mortar", reach=250, unlock=30,},
 			},
 			["rus"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(rus)", line=true, inf="rifle",},
@@ -628,6 +690,13 @@ Purchases = {
 				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm8-48", min_income=2.0, min_team=1, unlock=1020, arty="rocket",},
 				{priority=0.3, class=UnitClass.ArtilleryTank, unit="np_bm31", min_income=2.5, min_team=1, unlock=1320, arty="rocket",},
 				{priority=0.5, class=UnitClass.ArtilleryTank, unit="280br5", min_income=2.5, min_team=1, unlock=1200, arty="heavy",},
+				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
+				{priority=1.0, class=UnitClass.Cannon,     unit="m42", gun="at",},
+				{priority=2.0, class=UnitClass.Cannon,     unit="zis3_seq(rus)", gun="at", unlock=300,},
+				{priority=1.5, class=UnitClass.Cannon,     unit="zis2", gun="at", unlock=400,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m43", gun="infantry", unlock=120,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m30_1938", gun="howitzer", reach=390, unlock=600,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="bm_37_seq(rus)", gun="mortar", reach=265, unlock=30,},
 			},
 			["jap"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(jap)", line=true, inf="rifle",},
@@ -669,6 +738,12 @@ Purchases = {
 				{priority=0.5, class=UnitClass.ArtilleryTank, unit="ha-to", min_income=2.0, min_team=1, unlock=1200, arty="heavy",},
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="ho-ni2", min_income=2.0, min_team=1, unlock=900, arty="field",},
 				{priority=0.5, class=UnitClass.ArtilleryTank, unit="ho-ro", min_income=2.0, min_team=1, unlock=900, arty="heavy",},
+				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
+				{priority=1.5, class=UnitClass.Cannon,     unit="pak47", gun="at",},
+				{priority=1.5, class=UnitClass.Cannon,     unit="t90_75m", gun="at", unlock=400,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="type41_mountaingun", gun="infantry", unlock=180,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="t91_105m", gun="howitzer", reach=360, unlock=600,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="type97mortar", gun="mortar", reach=275, unlock=30,},
 			},
 			["ger2"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(ger2)", line=true, inf="rifle",},
@@ -712,6 +787,12 @@ Purchases = {
 				{priority=1.0, class=UnitClass.ATTank,        unit="nashorn_ger2",        min_income=2.0, min_team=1, unlock=1960,},
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="wespe_ger2", min_income=2.0, min_team=1, unlock=900, arty="field",},
 				{priority=0.5, class=UnitClass.ArtilleryTank, unit="sdkfz138_1", min_income=2.0, min_team=1, unlock=900, arty="heavy",},
+				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
+				{priority=1.0, class=UnitClass.Cannon,     unit="pak36_ger2", gun="at",},
+				{priority=1.5, class=UnitClass.Cannon,     unit="pak38_ger2", gun="at", unlock=150,},
+				{priority=2.0, class=UnitClass.Cannon,     unit="pak40_ger2", gun="at", unlock=400,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="lefh18_ger2", gun="howitzer", reach=350, unlock=600,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="sgrw_34_vet", gun="mortar", reach=255, unlock=30,},
 			},
 			["rus_guard"] = {
 				{priority=2.0, class=UnitClass.Infantry,   unit="specialinf(rus_guard)", line=true, inf="smg",},
@@ -756,6 +837,13 @@ Purchases = {
 				{priority=0.3, class=UnitClass.ArtilleryTank, unit="np_bm31_guard(rus_guard)", min_income=2.5, min_team=1, unlock=1320, arty="rocket",}, -- 2026-12-04 was "np_bm31_guard": the 1.31.0 buy card is "np_bm31_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
 				-- su122_guard: same rationale as the rus entry above -- escorts the main group.
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="su122_guard(rus_guard)", min_income=2.0, min_team=1, unlock=1120, arty="field", assault=true,}, -- 2026-12-04 was "su122_guard": the 1.31.0 buy card is "su122_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
+				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
+				{priority=1.0, class=UnitClass.Cannon,     unit="m42_guard", gun="at",},
+				{priority=2.0, class=UnitClass.Cannon,     unit="zis3_guard", gun="at", unlock=300,},
+				{priority=1.5, class=UnitClass.Cannon,     unit="zis2_guard", gun="at", unlock=400,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m43_guard(rus_guard)", gun="infantry", unlock=120,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="m30_1938_guard(rus_guard)", gun="howitzer", reach=390, unlock=600,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="bm_37_guard", gun="mortar", reach=265, unlock=30,},
 			},
 			["axis_minor"] = {
 				-- Six-nation coalition (BUL/HUN/ROM/FIN/ITA + captured German heavies). Whole
@@ -811,8 +899,14 @@ Purchases = {
 				{priority=1.5, class=UnitClass.ArtilleryTank, unit="m7518_seq", min_income=1.5, unlock=490, arty="field", assault=true,},
 				{priority=1.5, class=UnitClass.ArtilleryTank, unit="bt42",      min_income=1.5, unlock=540, arty="field", assault=true,},
 				{priority=1.5, class=UnitClass.ArtilleryTank, unit="zrinyi2",   min_income=1.5, unlock=950, arty="field", assault=true,},
-				{priority=1.0, class=UnitClass.Mortar    ,   unit="sgrw_42", unlock=600,},
-				{priority=1.0, class=UnitClass.Mortar    ,   unit="22",      unlock=180,},
+				{priority=1.0, class=UnitClass.Mortar    ,   unit="sgrw_42", gun="mortar", reach=300, unlock=600,},
+				{priority=1.0, class=UnitClass.Mortar    ,   unit="22",      gun="at", unlock=180,},
+				-- 2026-12-24 owner: "add cannons to robz bots as you think is logical", "And the barrage stuff"
+				{priority=1.0, class=UnitClass.Cannon,     unit="37mm_bofors", gun="at", unlock=150,},
+				{priority=2.0, class=UnitClass.Cannon,     unit="resita_seq", gun="at", unlock=390,},
+				{priority=1.5, class=UnitClass.Cannon,     unit="np_pak40(axis_minor)", gun="at", unlock=400,},
+				{priority=1.0, class=UnitClass.Cannon,     unit="skoda_75mm_gebirgskanone", gun="infantry", unlock=180,},
+				{priority=0.8, class=UnitClass.Cannon,     unit="sgrw_34", gun="mortar", reach=255, unlock=30,},
 			},
 		},
 	},
