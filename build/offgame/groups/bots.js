@@ -8,7 +8,7 @@ const F5 = ['f1', 'f2', 'f3', 'f4', 'f5'], F11 = [...F5, 'f6', 'f7', 'f8', 'f9',
 const start = map => 'Starting "multi/' + map + ':battle_zones"\n';
 const list = a => a.length ? a.join('; ') : 'none';
 const flat = place => Object.values(place).map(s => typeof s === 'string' ? [s] : Object.values(s));
-const HARMLESS = /caught: bad argument to pairs/;                            // the probe of the script looks for fields that are not there
+const HARMLESS = /caught: (bad argument to pairs|no repository file \/script\/multiplayer\/gun_crews)/;   // the probe of the script looks for fields that are not there; gun_crews stands in the as64 folder alone
 
 // the matches that are played: army, year, tanks bought in 30 minutes at most (one bot alone in its team)
 const MATCHES = [['ger', '41', 12], ['ger', '44', 14], ['rus', '44', 20], ['jap', '42', 12], ['axis_minor', '44', 14], ['usa', '44-45', 16], ['ger_ss', '45', 14]];
@@ -56,6 +56,15 @@ function run(S, K, o) {
     for (const k of ['squads', 'teams']) K.value(at + k, R.roles[k] || 0);
   }
 
+  // ---- towed guns: only where the crews push them (AS64 1.3.0 Enhanced), few at a time, one flag each
+  for (const [army, year] of MATCHES) {
+    const at = army + ' ' + year + ', towed guns: ', go = crews => B.play({ cards: shops[year], lua, army, flags: F11, seed: 1, seconds: 1800, log: start('2v2_bastogne'), crews }), no = go(false), yes = go(true);
+    K.is(at + 'bought where crews do not push', no.roles.guns || 0, 0, BOT);
+    K.is(at + 'script errors', list(yes.errors.filter(e => !HARMLESS.test(e))), 'none', BOT);
+    K.is(at + 'bought where crews push', (yes.roles.guns || 0) > 0, true, BOT);
+    K.below(at + 'standing at once', yes.gunsAlive || 0, 7, BOT);
+  }
+
   // ---- the seat of a bot in its team, for both orders of the lobby list
   const probe = t => t.map((s, i) => '[LUA] [AISPAWN] START_PROBE team=' + s + ' enemyTeam=' + (s === 'a' ? 'b' : 'a') + ' army=ger teamSize=2 hostId=1 playerId=' + (i + 1) + ' players=nil\n').join('');
   const text = s => 'START_PROBE team=a enemyTeam=b playerId=9 \n' + start('x') + probe([...s]) + 'MARK;', bots = B.play({ cards: shops['44'], lua, army: 'ger', flags: F5, seconds: 1, log: start('x') }).box.G;
@@ -74,7 +83,7 @@ function run(S, K, o) {
   const first = [1, 2, 3, 4].map(p => { const g = B.play({ cards: shops['44'], lua, army: 'ger', flags: F11, seconds: 2, playerId: p, teamSize: 4, log: start('no_such_map') }).box.G, t = box.js(g.get('Context').get('FlagTurn')); return F11.find(f => t[f] === 0); });
   K.is('map without data: bots that start at different flags, of 4', new Set(first).size, 4, BOT);
 }
-module.exports = { about: 'the bot script played outside the game: cards it asks for, seats in the team, flag table', run, alone: true,
+module.exports = { about: 'the bot script played outside the game: cards it asks for, towed guns, seats in the team, flag table', run, alone: true,
   breaks: [
     { what: 'a card name in CardPlaces that is not in the buy lists', edits: [{ file: DATA, from: '"pz4g_42"', to: '"pz4g_1942"' }] },
     { what: 'the bot does not step to the next card of a place', edits: [{ file: BOT, from: '	state.known[card] = true\r\n	for name in pairs(state.known) do state.gone[name] = nil end\r\n	NextCard(state)\r\n', to: '	state.known[card] = true\r\n' }] },

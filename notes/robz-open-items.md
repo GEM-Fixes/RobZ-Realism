@@ -11268,6 +11268,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   movement, ZiS-2 / ZiS-3 cradle 15 cm, a few wreck pieces in the air or ground, 12 old missing wreck
                   textures. The packed game copy must lose the deleted files too, or the bad ones stay.
 
+            N-934 TEST 2026-12-24 owner: "If the AI can move it's cannons and they understand the ene system add cannons to robz bots as you
+                  think is logical", "And the barrage stuff", "Well I mean the AI should know how to push them forward now. They could not in
+                  the base game". Bots buy towed cannons, howitzers and 8 cm mortars (CHANGES 2026-12-24), in AS64 1.3.0 Enhanced only.
+                  [V] from the AS64 1.3.0 code: a flag order makes the crew push the gun, stop for enemy vehicles, set up, go on and set up at the
+                  flag; howitzers appear in the barrage mode. The bot script was played outside the game. [T] nothing was run in the game.
+                  First match against bots, game.log lines with [AISPAWN]: GUN_CREWS push=true barrage=true at the start; GUN and BARRAGEGUN are
+                  the purchases, GUN_FLAG is the flag a gun goes to. Look at: does the gun leave the spawn, does it get past houses and other
+                  units there, does it stand at the front flag facing the enemy, does it follow when the front moves on, do howitzers fire
+                  barrages from the rear flag. In Classic and AS64 1.2.31: push=false and no gun is bought.
+                  Known: (1) the bot cannot see a gun whose crew is dead; such a gun counts for 10 minutes. (2) After a saved match is loaded the
+                  bot script starts anew and knows none of its old squads, so old guns are sent to any flag like the tanks and MGs, and the
+                  limits start at zero. (3) gun_crews.lua reads AS64's own features.set; when AS64 1.3.0 is the stable release (N-930) that
+                  look can go and the file can say yes. (4) Left out: AA guns, crews of one man, 15 cm and heavier, 8.8 cm Pak 43.
             N-933 TEST 2026-12-24 owner: "They shouldn't be able to hold it in hand as a weapon" (CHANGES 2026-12-24). In game: (1) rifleman with a .50 in
                   his inventory, enemy squad at 60 m and at 140 m, then an armoured car: he fires his rifle or stays, never draws the .50;
                   (2) double click on the .50, then an enemy comes: he goes back to the rifle; (3) M2HB tripod, DShK stand, Sherman roof .50

@@ -5,7 +5,7 @@
 --   author marcohwlam (LICENSE copyright line), made for RobZ 1.30.x on game 3.262.
 --   mod.info: "Based on cbyyy2013 Better AI and frontlines AI concepts."
 -- File taken: resource/script/multiplayer/gun_ratings.lua of that mod. Everything below this block is the source file
---   byte for byte, except: 18 keys renamed to match the renamed unit names in bot.data.lua (each line says what it was); values unchanged, they are RobZ 1.30.10 figures. 2026-12-22: 31 rows added at the end.
+--   byte for byte, except: 18 keys renamed to match the renamed unit names in bot.data.lua (each line says what it was); values unchanged, they are RobZ 1.30.10 figures. 2026-12-22: 31 rows added at the end. 2026-12-24: 14 rows for the towed guns.
 -- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
 --   set/stuff artillery presets (PrepareTime 0), tools and docs.
 -- Licence of the source, kept as its terms ask:
@@ -303,4 +303,19 @@ return {
     ["pz4h(axis_minor)"] = 135, -- as pz4h_vet
     ["stug3g(axis_minor)"] = 135, -- as stug3g_vet
     ["hetzer(axis_minor)"] = 135, -- as hetzer
+    -- 2026-12-24 owner: "add cannons to robz bots as you think is logical": the towed guns of the bots.
+    ["np_pak40_seq(ger)"] = 146, -- as np_pak40_seq
+    ["np_pak40_ss(ger_ss)"] = 146, -- as np_pak40_ss
+    ["np_pak40(axis_minor)"] = 146, -- as np_pak40_seq
+    ["pak38_ss(ger_ss)"] = 97, -- as pak38
+    ["pak36"] = 65, -- as pak36_ger2
+    ["pak36_ss(ger_ss)"] = 65, -- as pak36_ger2
+    ["37mm_bofors"] = 65, -- as pak36_ger2
+    ["zis3_seq(rus)"] = 86, -- as zis3_seq
+    ["resita_seq"] = 146, -- as np_pak40_seq, 7.5 cm Resita with the shells of the KwK 40
+    ["75mm_leig18_seq(ger)"] = 52, -- as 75mm_leig18_seq
+    ["75mm_leig18_ss(ger_ss)"] = 52, -- as 75mm_leig18_ss
+    ["m43"] = 52, -- as 75mm_leig18_seq, a HEAT shell too
+    ["m43_guard(rus_guard)"] = 52, -- as 75mm_leig18_seq, a HEAT shell too
+    ["m8_howitzer(eng)"] = 25, -- as m8_howitzer
 }
