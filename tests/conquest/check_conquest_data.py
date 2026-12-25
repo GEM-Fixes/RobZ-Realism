@@ -762,6 +762,30 @@ def check_sections(mod, atlas, sections):
         print()
 
 
+def check_pictures(mod, blocks):
+    """A card of Conquest's own shows its picture, or that of the unit it is a version of (CardPictures.cpp)."""
+    folder = os.path.join("interface", "scene", "unit_icon")
+    files = set()
+    for root in (os.path.dirname(os.path.dirname(mod.maps)), mod.resource, os.path.join(mod.folder, "as64", "resource")):
+        path = os.path.join(root, folder)
+        for file in os.listdir(path) if os.path.isdir(path) else ():
+            files.add(re.sub(r"(_\d+)?\.\w+$", "", file.lower()))
+    if not files:
+        note("no card pictures in this copy of the mod: not checked")
+        return
+    usual = {name for shop in mod.shops.values() for name, card in shop.cards.items() if not card.is_conquest}
+    own = {name: card for shop in mod.shops.values() for name, card in shop.cards.items() if card.is_conquest}
+    used = {line[2].lower() for one in blocks for line in one["lines"]}
+    for name in sorted(used & set(own)):
+        unit, bracket, army = name.partition("(")
+        asked = [name, unit, own[name].fields.get("info", "").lower()]
+        for ending in ("_cq", "_drop"):
+            unit = unit[:-len(ending)] if unit.endswith(ending) else unit
+            asked += [unit + bracket + army, unit]
+        if not any(each in files or each in usual for each in asked):
+            problem("%s has no picture, and none of the names it can stand for has one" % name)
+
+
 def side_mean(atlas, rows, side):
     prices = [row[5] for row in rows if atlas.sides.get(row[0]) == side]
     return sum(prices) / len(prices) if prices else 0
@@ -1171,6 +1195,7 @@ def main():
     print_battalions(atlas, check_battalions(mod, atlas, battalions))
     check_attached(mod, atlas, attached, battalions)
     check_sections(mod, atlas, sections)
+    check_pictures(mod, battalions + attached + sections)
     check_points(atlas, points, battalions, attached)
     check_choice(atlas, battalions, attached)
     check_atlas(mod, atlas)
