@@ -1,0 +1,6 @@
+; 2026-12-25 owner: "Fix the shell hits and the sounds": the 81-90 mm mortars (3 inch, 81 mm M1, 8 cm sGrW 34, 90 mm Type 97, BM-37, Werfer 42) played 3 to 4 dB under the gun line at 60 to 100 m;
+; the near file is at full scale, so the carry distance is raised: class "blast small" (75 m) instead of "default" (20 m). Measured: within 1.2 dB of the line at 60 and 100 m.
+; Only the loudness class is stated: a folder.set resets min/max distance to "default" (eFolder::Read). Tag, signal, volume and priority stay inherited from the parent folder. Was: no file (class "default" 20 m)
+{sound
+	{loudness "blast small"}
+}

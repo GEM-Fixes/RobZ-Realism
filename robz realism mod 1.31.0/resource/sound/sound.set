@@ -49,6 +49,8 @@
 	; (wob_he_s2/s3 "blast he" 150 m, wob_he_s4 "blast he big" 200 m). Their second "engine" line (same values) is left out: RobZ defines "engine" above.
 	{loudness "blast he" 			150 		0 		40	}
 	{loudness "blast he big" 		200 		0 		10	}
+	{loudness "blast he huge" 		320 		0 		40	}	; 2026-12-25 owner: "Fix the shell hits and the sounds": new class for detonation/wob_he_s5 (203 mm and up). Full level to 320 m, then min/d: far from the burst it is 1.4 dB over wob_he_s4 (15 cm), the mod scale of 0.45 dB in game per real dB for 203 mm HE +42 dB vs 15 cm +39 (measured, all 18 files). Inside about 275 m it stays up to 2.8 dB under wob_he_s4: its files are that much quieter. Was: none (s5 used "artillery" 50 m)
+	{loudness "blast bomb" 			275 		0 		40	}	; 2026-12-25 owner: "Fix the shell hits and the sounds": new class for detonation/wob_he_s6 (bombs, 280 mm and up, satchels). Full level to 275 m, then min/d: far from the burst it is 4.2 dB over wob_he_s4 and 2.8 dB over wob_he_s5, the mod scale for a 100 kg bomb +48 dB (measured). Smaller than "blast he huge" because its file is 4.1 dB louder. Was: none (s6 used "artillery" 50 m)
 	{loudness "layer near s1" 	27 	57 	18	} ;LS
 	{loudness "layer mid s1" 	54 	457 	12	} ;LS
 	{loudness "layer far s1" 	54 	1372 	6	} ;LS

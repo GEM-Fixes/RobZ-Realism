@@ -1,7 +1,8 @@
 {weapon_bullet ;;;{from "pattern bullet"
 	{tag "weapon mrl rifle bullet to_hand"}
 	{entity "mortar_legrw_36"}
-	{fireSound "reactive/mortar_light"}
+	{fireSound "reactive/type89_mortar"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": the light mortar was far too quiet in the game mix (measured -31 dB K at 30 m, line -5.3); the Type 89 recording with class "blast small" (sound/weapon/shot/reactive/type89_mortar/folder.set) plus the Carcano mid and far layers puts it on the scaled line of the guns (+11 dB over a rifle), same reactive folder so signal shot 40 stays. Was: {fireSound "reactive/mortar_light"}
+	{tag "ls_carcano_m91_s"} ;LS ; 2026-12-25 owner: "Fix the shell hits and the sounds": mid and far layers of the light mortar, played by robz_godny_human.inc for a man with this weapon in his hand. Was: no line
 	{filling "mortar50 ger" 1}
 	{inventory
 		{size 3 4}

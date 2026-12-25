@@ -1,5 +1,5 @@
 {from "pattern smoke1"
-	{fireSound "reactive/mortar"}
+	{fireSound "reactive/grnd_launch"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": a smoke discharger played the mortar shot folder reactive/mortar; reactive/grnd_launch is the launcher sound smokecaller uses (same reactive folder settings). Was: {fireSound "reactive/mortar"}
 	{filling "ammo smoke" 1}
 	{reloadSound "mg1"}
 	{speed 27}

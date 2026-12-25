@@ -10,6 +10,6 @@
 	}
 	{mass 0.012}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): one inventory unit = one cartridge, 9x19 Glisenti cartridge about 12 g [I]; was 0.008
 	{entity "pistol_ammo"}
-	{view "pistol_bullet"}
+	{view "smg_bullet"} ; 2026-12-25 owner: "Fix the missing ones as you see fit": no def named pistol_bullet (SetSkeleton failed on every shot); same view as 9x17 and 10x20. Was: {view "pistol_bullet"}
 
 }

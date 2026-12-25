@@ -92,8 +92,33 @@
 		{spawn "ex_water_big"}
 		else stuff "tnt_bag"
 		{spawn "ex_water_big"}
+		; 2026-12-25 owner: "Fix the missing ones as you see fit": one splash per round, sized as in water_bullets/shallow_water_bullets. Was: only "shell fg" -> ex_water_big here (20-57 mm HE the big splash); AP, APCR, HEAT, 20-40 mm and bullets no splash
+		else stuff "shell size_minimum fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": review: before "zenite", so 20-40 mm zenite HE (size_minimum fg) gets the small splash like 28-57 mm HE, not the bullet ripple. Was: after "shell size_big fg"
+		{spawn "ex_water_sm"}
+		else stuff "zenite"	; 2026-12-25 sndfix
+		{spawn "ex_bul_big_w"}
+		else stuff "bullet"	; 2026-12-25 sndfix
+		{spawn "ex_bul_sm_w"}
+		else stuff "big shell extra"	; 2026-12-25 sndfix
+		{spawn "ex_water_extra_big"}
+		else stuff "shell size_maximum"	; 2026-12-25 sndfix
+		{spawn "ex_water_extra_big"}
+		else stuff "shell size_big fg"	; 2026-12-25 sndfix
+		{spawn "ex_water_extra_big"}
+		else stuff "heat_big"	; 2026-12-25 sndfix
+		{spawn "ex_water_big"}
+		else stuff "big shell"	; 2026-12-25 sndfix
+		{spawn "ex_water_big"}
+		else stuff "big mortar"	; 2026-12-25 sndfix
+		{spawn "ex_water_extra_big"}
+		else stuff "mortar"	; 2026-12-25 sndfix
+		{spawn "ex_water_big"}
+		else stuff "ap shell fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the launcher brixia45.fg (tags ap shell fg) reached "shell fg" below and made the big splash; small splash as the other launchers.
+		{spawn "ex_water_sm"}
 		else stuff "shell fg"
 		{spawn "ex_water_big"}
+		else stuff "shell"	; 2026-12-25 sndfix
+		{spawn "ex_water_sm"} else stuff "wp ammo big" {spawn "ex_water_big"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": WP 107/120 mm mortars and mortar76.wp ("wp ammo big", no shell or mortar tag) made no splash in water; now the splash of the 107/120 mm HE mortars (ex_water_big). Was: {spawn "ex_water_sm"}
 	}
 )
 
@@ -118,8 +143,33 @@
 		{spawn "ex_watersh_big"}
 		else stuff "tnt_bag"
 		{spawn "ex_watersh_big"}
+		; 2026-12-25 owner: "Fix the missing ones as you see fit": one splash per round, sized as in water_bullets/shallow_water_bullets. Was: only "shell fg" -> ex_watersh_big here (20-57 mm HE the big splash); AP, APCR, HEAT, 20-40 mm and bullets no splash (in shallow water these got a second splash from water_bullets)
+		else stuff "shell size_minimum fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": review: before "zenite", so 20-40 mm zenite HE (size_minimum fg) gets the small splash like 28-57 mm HE, not the bullet ripple. Was: after "shell size_big fg"
+		{spawn "ex_water_sm"}
+		else stuff "zenite"	; 2026-12-25 sndfix
+		{spawn "ex_bul_big_w"}
+		else stuff "bullet"	; 2026-12-25 sndfix
+		{spawn "ex_bul_sm_w"}
+		else stuff "big shell extra"	; 2026-12-25 sndfix
+		{spawn "ex_water_extra_big"}
+		else stuff "shell size_maximum"	; 2026-12-25 sndfix
+		{spawn "ex_water_extra_big"}
+		else stuff "shell size_big fg"	; 2026-12-25 sndfix
+		{spawn "ex_water_extra_big"}
+		else stuff "heat_big"	; 2026-12-25 sndfix
+		{spawn "ex_watersh_big"}
+		else stuff "big shell"	; 2026-12-25 sndfix
+		{spawn "ex_watersh_big"}
+		else stuff "big mortar"	; 2026-12-25 sndfix
+		{spawn "ex_water_extra_big"}
+		else stuff "mortar"	; 2026-12-25 sndfix
+		{spawn "ex_watersh_big"}
+		else stuff "ap shell fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the launcher brixia45.fg (tags ap shell fg) reached "shell fg" below and made the big splash; small splash as the other launchers.
+		{spawn "ex_water_sm"}
 		else stuff "shell fg"
 		{spawn "ex_watersh_big"}
+		else stuff "shell"	; 2026-12-25 sndfix
+		{spawn "ex_water_sm"} else stuff "wp ammo big" {spawn "ex_watersh_big"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": WP 107/120 mm mortars and mortar76.wp made no splash in shallow water; now the splash of the 107/120 mm HE mortars (ex_watersh_big). Was: {spawn "ex_water_sm"}
 	}
 )
 
@@ -128,7 +178,7 @@
 	{on hit   ("water_hits")    }
 	{on detonate
 		("shallow_water_detonate")
-		("water_bullets")
+;		("water_bullets")	; 2026-12-25 owner: "Fix the missing ones as you see fit": one splash per round: shallow_water_detonate now holds every size, this second chain gave a second splash.
 	}
 }
 {"water"
@@ -191,8 +241,11 @@
 			{spawn "ex_wp"}
 			;------------------ smoke and white phosphorus
 			else stuff "dynamite"
-			{spawn "ex_bomb_big"}
+			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			{spawn "shellhole_big"}
+			else stuff "mortar_fg_medium"	; 2026-12-25 owner: "Fix the missing ones as you see fit": 81/82/90 mm mortars as ground.inc:92. Was: ex_grenade_big (a HEAT sample) below
+			{spawn "ex_fg_medium_mortar"}
+			{spawn "grenade_at_shellhole"}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
 			{spawn "grenade_at_shellhole"}
@@ -211,6 +264,13 @@
 			else stuff "mortar"
 			{spawn "ex_bomb_big"}
 			{spawn "shellhole_medium"}
+			; 2026-12-24 owner: "explosion fx for bm 13 16 is not right": rockets without a size_ tag, same burst as on open ground. Was: the aircraft bomb burst of "big shell fg bomb" below
+			else stuff "medium_deep_fx bomb"	; M-13 (BM-13, BM-13-16)
+			{spawn "ex_fg_medium_deep"}
+			{spawn "crater_norm"}
+			else stuff "small_deep_fx bomb"	; Panzerwerfer 42
+			{spawn "ex_fg_small_deep"}
+			{spawn "crater_norm"}
 			else stuff "shell size_minimum fg"
 			{spawn "ex_fg_minimum"}
 			{spawn "grenade_shellhole" terrain_texmod}
@@ -258,18 +318,21 @@
 			{spawn "shockwave"}
 			{spawn "ex_anti_small"}
 			{spawn "shellhole_big_ground"}
+			else stuff "ap shell fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the launcher brixia45.fg (tags ap shell fg) reached "shell fg" below and made the big HE burst; same burst as the other launchers and ground.inc:193.
+			{spawn "ex_grenade_sm"}
+			{spawn "shellhole_big_ground"}
 			else stuff "shell fg"
 			{spawn "shockwave"}
 			{spawn "ex_anti_big"}
 			{spawn "crater_norm"}
 			else stuff "shell ap"
-			{spawn "ex_arm_sm"}
+			{spawn "ex_grenade_sm"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": launchers and AT rifle grenades (shell ap without a size tag) made the smoke shell puff ex_arm_sm; same burst as ground.inc:194. Was: {spawn "ex_arm_sm"}
 			{spawn "shellhole_big_ground"}
 			else stuff "mine antipersonnel"
 			{spawn "ex_grenade_big"}
 			{spawn "shellhole_medium"}
 			else stuff "mine antitank"
-			{spawn "ex_anti_big"}
+			{spawn "ex_mine_at"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": AT mine in a puddle made the single mega-bomb sample (ex_anti_big, wob_he_s6); same AT mine burst as on ground. Was: {spawn "ex_anti_big"}
 			{spawn "shellhole_big"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big"}
@@ -290,7 +353,7 @@
 	{on hit   ("water_hits")    }
 	{on bullet  ("water_bullets") }
 	{on detonate("water_detonate")
-		("water_bullets")
+;		("water_bullets")	; 2026-12-25 owner: "Fix the missing ones as you see fit": one splash per round: water_detonate now holds every size, this second chain gave a second splash.
 		{if stuff "shell"
 			{spawn "shellhole_big_ground"}
 		}

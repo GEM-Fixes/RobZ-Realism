@@ -5,6 +5,7 @@
 	{fillingVisible "rocket"}
 
 	{fireSound "reactive/mortar_heavy"}
+	{tag "ls_120mm_type97_s"} ; 2026-12-25 owner: "Fix the shell hits and the sounds": the 15 cm mortar played 2-4 dB under the gun line at 60-100 m (measured); mid and far layer of the next bigger gun set (105 mm Type 91 -> 120 mm Type 97) keeps it above the 107-120 mm mortars, which now use the 105 mm set: now 3.0 dB under at 60 m, 1.5 under at 100 m, 1.4 over at 200 m. Takes effect when layered_sounds.inc is generated again (build/layered/layered_vehicle_gen.js). Was: {tag "ls_105mm_type91_s"} ;LS 2026-12-25 owner: "Fix the missing ones as you see fit": the mortar had only its old single near sound, no mid or far layer; its own near stays. Was: no line
 	{foresight "foresight"}
 
 	{spreading

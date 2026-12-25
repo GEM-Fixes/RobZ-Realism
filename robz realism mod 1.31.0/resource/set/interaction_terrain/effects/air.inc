@@ -7,13 +7,17 @@
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
 			else stuff "dynamite"
-			{spawn "ex_bomb_big"}
+			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			else stuff "grenade"
 			{spawn "ex_air_big"}
+			; 2026-12-24 owner: "explosion fx for bm 13 16 is not right": a rocket that hits a vehicle or a building more than 1 m up shows only the hit effect of generic.inc robz_hit_fx, as the
+			;   rockets with a size_ tag do. Was: the aircraft bomb burst below on top of it
+			else stuff "medium_deep_fx bomb"
+			else stuff "small_deep_fx bomb"
 			else stuff "big shell fg bomb"
 			{spawn "ex_bomb_big"}
 			else stuff "size_maximum"
-			{spawn "ex_air_big2"}
+			{spawn "ex_fg_maximum"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": 203-600 mm and 20/30 cm rockets bursting more than 1 m up played ex_air_big2 (wob_he_s3), the same round on the ground plays ex_fg_maximum (wob_he_s5). Was: {spawn "ex_air_big2"}
 			;------------------ Normand Pack
 			else stuff "big sm"		;for smoke shell
 			{spawn "ex_arm_big"}

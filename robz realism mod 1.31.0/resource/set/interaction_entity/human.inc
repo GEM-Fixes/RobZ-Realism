@@ -398,8 +398,8 @@
 		{if volume "head"
 			{if not dead
 				{if volume_armored
-					{play_sound "hit/small/helmet"}
-					{spawn "metal_hit_bul"}
+					; 2026-12-25 owner: "Fix the missing ones as you see fit": play_sound on a slot that is never linked, so the helmet sound never played; the next line now spawns metal_hit_helmet, which plays it in place of the metal ping. Was: {play_sound "hit/small/helmet"}
+					{spawn "metal_hit_helmet"} ; 2026-12-25 owner: "Fix the missing ones as you see fit": helmet hit sound in place of the metal hit sound. Was: {spawn "metal_hit_bul"}
 					{if stuff "pistol" {if rand 0.7 ("health_damage" c(400))}
 						else stuff "smg" {if rand 0.7 ("health_damage" c(400))}
 						else stuff "rifle" {if rand 0.95 ("health_damage" c(500))}
@@ -2191,7 +2191,7 @@
 				{call "jam_ani_play"}
 			}
 		}
-		{if rand 0.3 {start_sound "weapon/reload"}}
+		{if rand 0.3 {start_sound "weapon/reload/jam"}} ; 2026-12-25 owner: "Fix the missing ones as you see fit": the jam sound picked a random file of all reload sounds, cannon breeches included; now a small-arms bolt or magazine sound. Was: {start_sound "weapon/reload"}
 	}
 	; jamweapon-20261128: jam_ani_play - (re)start the clearing one-shot that fits the stance.
 	{on "jam_ani_play"
@@ -2256,7 +2256,7 @@
 		{call "jam_unmark"}
 		{call "jam_ani_stop"}
 		{call "jam_recheck"}
-		{call "spawn_shell"}{start_sound "weapon/reload"} ;the evil shell has been removed.
+		{call "spawn_shell"}{start_sound "weapon/reload/jam"} ;the evil shell has been removed. ; 2026-12-25 owner: "Fix the missing ones as you see fit": the jam-clear sound picked a random file of all reload sounds, cannon breeches included. Was: {start_sound "weapon/reload"}
 		{talk "jubilation"} ;soldier "get ready for medals!"
 		{if not dead {if able "select" {if not senseless
 			{damage_report "body" "<c(00ff00)>jam fixed"}

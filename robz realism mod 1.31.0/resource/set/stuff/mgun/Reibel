@@ -4,7 +4,7 @@
 	{filling "ammo reibel_belt" 150}
 	{fireSound "layered/mguns/besa_burst_c/near/"} ;LSWAS 	{fireSound	"mgun/besa_burst/"}
 	{tag "ls_besa_burst_c"} ;LS
-	{reloadSound "dp27_reload"}
+	{reloadSound "dt"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "dp27_reload"}
 	("recoveryTime" r(450))
 	("speed" s(830))
 	("burst_long")

@@ -410,6 +410,17 @@ and a tail. Hits on armour, ricochets, penetrations and explosions have new soun
 exploding tanks, ammunition fires and shell hits have new effects. On snow maps soldiers wear winter clothing and headgear, on desert maps
 desert clothing, and many uniforms were redone. Ranges, damage, armour and prices do not change with this. Not yet heard or seen in a match.
 
+Vehicle engines and tracks have new or quieter sounds, tanks and half-tracks rev when they start, turn and stop, and small shells have longer
+explosions. Year and army versions of a vehicle (the IS-2 of 1944, for example) no longer have the engine sound of the original game. Rockets of
+the BM-13 and the Panzerwerfer 42 show the right burst on sand, snow, ice, water, wooden bridges and vehicles. The M4A3E8 has new textures.
+
+Many missing sounds were filled in: reloading of about 35 weapons, engines, turrets and idling of about 40 vehicles, and the voices of Ostfront
+Germans, Commonwealth, British gun crews and Japanese vehicle crews. Shells in mud, in water and on wooden bridges have bursts that fit their size, and a
+shell that hits low on a vehicle is heard as one explosion, not two.
+
+Every shell hit is now heard as one explosion, also on walls, wood, sand and ice and with white phosphorus. Shells of 203 mm and more and bombs are heard
+as far as they should be, and mortars are as loud as their size asks for next to the guns.
+
 ## Map previews
 
 The map pictures in the lobby, on the loading screen and in the map list are being redrawn in a recon style. The batch

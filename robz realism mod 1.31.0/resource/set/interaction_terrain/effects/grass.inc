@@ -117,7 +117,7 @@
 			else stuff "wp ammo"
 			{spawn "ex_wp"}
 			else stuff "dynamite"
-			{spawn "ex_bomb_big"}
+			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			{spawn "shellhole_big"}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
@@ -210,7 +210,7 @@
 			{spawn "ex_mine_ap"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "mine antitank"
-			{spawn "ex_arm_big"}
+			{spawn "ex_mine_at"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": AT mine burst was ex_arm_big, whose sound is now the smoke shell pop (wob_smoke); ex_mine_at is the same look with an HE burst sound. Was: {spawn "ex_arm_big"}
 			{spawn "shellhole_big"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big"}

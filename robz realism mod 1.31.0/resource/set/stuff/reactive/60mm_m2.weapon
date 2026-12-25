@@ -3,7 +3,8 @@
 	{filling "mortar60 us"}
 	{fillingVisible "rocket"}
 
-	{fireSound "reactive/mortar_light"}
+	{fireSound "reactive/type89_mortar"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": the near file of reactive/mortar_light is 25 dB under its layers, so only the anti-tank rifle layer was heard, 3.4 dB over the scaled line at 200 m; the Type 89 recording, class "blast small", is a mortar thump heard to 300 m. Was: {fireSound "reactive/mortar_light"}
+	{tag "ls_carcano_m91_s"} ;LS ; 2026-12-25 owner: "Fix the shell hits and the sounds": quieter mid and far layer: with ls_ptr_ptrs_s the mortar measured +1.1 / +1.6 / +3.4 dB over the scaled line at 60 / 100 / 200 m, now -1.1 / -0.2 / +1.4. Was: {tag "ls_ptr_ptrs_s"}
 	{foresight "foresight"}
 
 	{spreading

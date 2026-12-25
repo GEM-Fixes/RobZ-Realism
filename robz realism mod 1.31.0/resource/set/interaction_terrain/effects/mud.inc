@@ -108,7 +108,7 @@
 			else stuff "wp ammo"
 			{spawn "ex_wp"}
 			else stuff "dynamite"
-			{spawn "ex_bomb_big"}
+			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			{spawn "shellhole_big"}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
@@ -150,6 +150,37 @@
 ;			else stuff "big mortar_smoke"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_smoke, the branch never ran; kept as comment, was a live branch
 ;			{spawn "mortar_smoke"}
 ;			{spawn "spheredust_small_short"}
+			; 2026-12-25 owner: "Fix the missing ones as you see fit": size steps of ground.inc:163-192 (same bursts and craters). Was: no size steps, so 20-600 mm HE reached "big shell fg"/"shell fg" below (ex_anti_big, the single mega-bomb sample wob_he_s6) and APCR gave nothing
+			else stuff "shell size_minimum fg"	; 2026-12-25 sndfix
+			{spawn "ex_fg_minimum"}
+			{spawn "grenade_shellhole" terrain_texmod}
+			else stuff "shell size_minimum"	; 2026-12-25 sndfix
+			{spawn "ex_ap_minimum"}
+			{spawn "shellhole_small"}
+			else stuff "shell big size_small fg"	; 2026-12-25 sndfix
+			{spawn "ex_fg_small"}
+			{spawn "crater_small" terrain_texmod}
+			else stuff "shell size_small fg"	; 2026-12-25 sndfix
+			{spawn "ex_fg_small"}
+			{spawn "crater_small_road" terrain_texmod}
+			else stuff "shell size_small"	; 2026-12-25 sndfix
+			{spawn "ex_ap_small"}
+			{spawn "shellhole_small"}
+			else stuff "shell size_medium fg"	; 2026-12-25 sndfix
+			{spawn "ex_fg_medium"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "shell size_medium"	; 2026-12-25 sndfix
+			{spawn "ex_ap_medium"}
+			{spawn "shellhole_medium"}
+			else stuff "shell size_big fg"	; 2026-12-25 sndfix
+			{spawn "ex_fg_big"}
+			{spawn "crater_norm" terrain_texmod}
+			else stuff "shell size_big"	; 2026-12-25 sndfix
+			{spawn "ex_ap_medium"}
+			{spawn "shellhole_medium"}
+			else stuff "shell size_maximum"	; 2026-12-25 sndfix
+			{spawn "ex_fg_maximum"}
+			{spawn "crater_big" terrain_texmod}
 			else stuff "big shell extra"
 			{spawn "ex_bomb_big"}
 			{spawn "crater_norm"}
@@ -174,12 +205,15 @@
 			{spawn "shockwave"}
 			{spawn "ex_anti_small"}
 			{spawn "shellhole_big_ground"}
+			else stuff "ap shell fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the launcher brixia45.fg (tags ap shell fg) reached "shell fg" below and made the big HE burst; same burst as the other launchers and ground.inc:193.
+			{spawn "ex_grenade_sm"}
+			{spawn "crater_small"}
 			else stuff "shell fg"
 			{spawn "shockwave"}
 			{spawn "ex_anti_big"}
 			{spawn "crater_norm"}
 			else stuff "shell ap"
-			{spawn "ex_arm_sm"}
+			{spawn "ex_grenade_sm"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": launchers and AT rifle grenades (shell ap without a size tag) made the smoke shell puff ex_arm_sm; same burst as ground.inc:194. Was: {spawn "ex_arm_sm"}
 			{spawn "crater_small"}
 			else stuff "mine s_mine"
 			{spawn "ex_mine_ap_air"}
@@ -187,7 +221,7 @@
 			{spawn "ex_mine_ap"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "mine antitank"
-			{spawn "ex_arm_big"}
+			{spawn "ex_mine_at"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": AT mine burst was ex_arm_big, whose sound is now the smoke shell pop (wob_smoke); ex_mine_at is the same look with an HE burst sound. Was: {spawn "ex_arm_big"}
 			{spawn "shellhole_big"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big"}

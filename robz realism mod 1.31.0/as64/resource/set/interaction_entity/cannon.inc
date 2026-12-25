@@ -1095,7 +1095,7 @@
 
 		{add_view	"flash_cannon_small"	"flashbarrel1"	"Foresight1"}
 		{add_view	"powdersmoke_big"	"flashbarrel1s"	"Foresight1"}
-		{add_view	"smoke_zenite"		"smkafire"	"Foresight1"}
+		{add_view	"smoke_zenit"		"smkafire"	"Foresight1"} ; 2026-12-25 owner: "Fix the missing ones as you see fit": no def named smoke_zenite exists, so the muzzle smoke never showed. Was: {add_view "smoke_zenite" "smkafire" "Foresight1"}
 		{add_view	"spheredust_big"	"dust"		"basis"}
 	}
 	{on fire "gun" overload

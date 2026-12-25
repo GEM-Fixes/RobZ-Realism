@@ -19,7 +19,8 @@
 	{preloaded}
 	{mass 4.4}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, about 4.4 kg, No.1 Mk III 3.96 + No.1 cup discharger about 0.45 [I]; was 6
 
-	{fireSound "smg/beretta_burst/"}
+	{fireSound "layered/rifles/enfield_shot_s/near/"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": a rifle grenade is fired with a blank rifle round, it played a burst of a submachine gun. Was: {fireSound "smg/beretta_burst/"}
+	{tag "ls_enfield_shot_s"} ;LS
 	{calibre 50}
 
 	{DisableRicochet}

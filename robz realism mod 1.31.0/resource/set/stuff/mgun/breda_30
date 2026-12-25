@@ -4,7 +4,7 @@
 	{entity "breda_30"}
 	{fireSound "layered/mguns/fg42_shot_c/near/"} ;LSWAS 	{fireSound "mgun/fg42_shot"}
 	{tag "ls_fg42_shot_c"} ;LS
-	{reloadSound "breda30_reload"}
+	{reloadSound "fg42"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "breda30_reload"}
 	{tag "mgun_light"}
 	{mass 10.24}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 10.24 kg, Breda 30 [K]; was 10
 	{rechargeTime 6}

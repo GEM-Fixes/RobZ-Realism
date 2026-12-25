@@ -2,7 +2,8 @@
 	{mass 4.6}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, about 4.6 kg, vz. 24 4.2 + scope and mount about 0.4 [I]; was 4.5 from rifle.pattern
 	{filling "ammo 7x57" 5 30}
 	{entity "rifle_vz24_scope"}
-	{fireSound "rifle/mosin_sniper"}
+	{fireSound "layered/rifles/mauzer_s_s/near/"}	; 2026-12-24 (owner: "fixes all the sound issues"): the sound named here did not exist, so the gun fired without a sound; now the layers of the mauzer sniper rifle (the vz. 24 is a Mauser). Was: {fireSound "rifle/mosin_sniper"}
+	{tag "ls_mauzer_s_s"}	; the mid and far layers of the sound above
 	{reloadSound "mosin_s_reload"}
 	{tag "bolt"}	; bolt-action cycling animation
 	{tag "bolt_r140"}	; bolt animation speed class (recoveryTime 1.40s)

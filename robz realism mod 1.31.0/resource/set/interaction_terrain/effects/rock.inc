@@ -56,7 +56,7 @@
 			{spawn "ex_wp"}
 			;------------------ smoke and white phosphorus
 			else stuff "dynamite"
-			{spawn "ex_bomb_big"}
+			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			{spawn "shellhole_medium"}
 			else stuff "mortar_fg_medium"
 			{spawn "ex_fg_medium_mortar"}
@@ -206,18 +206,20 @@
 			else stuff "small shell fg"
 			{spawn "shockwave"}
 			{spawn "ex_anti_small"}
+			else stuff "ap shell fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the launcher brixia45.fg (tags ap shell fg) reached "shell fg" below and made the big HE burst; same burst as the other launchers and ground.inc:193.
+			{spawn "ex_grenade_sm"}
 			else stuff "shell fg"
 			{spawn "shockwave"}
 			{spawn "ex_anti_big"}
 			else stuff "shell ap"
-			{spawn "ex_arm_sm"}
+			{spawn "ex_grenade_sm"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": launchers and AT rifle grenades (shell ap without a size tag) made the smoke shell puff ex_arm_sm; same burst as ground.inc:194. Was: {spawn "ex_arm_sm"}
 			else stuff "mine s_mine"
 			{spawn "ex_mine_ap_air"}
 			else stuff "mine antipersonnel"
 			{spawn "ex_mine_ap"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "mine antitank"
-			{spawn "ex_arm_big"}
+			{spawn "ex_mine_at"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": AT mine burst was ex_arm_big, whose sound is now the smoke shell pop (wob_smoke); ex_mine_at is the same look with an HE burst sound. Was: {spawn "ex_arm_big"}
 			{spawn "shellhole_medium"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big"}

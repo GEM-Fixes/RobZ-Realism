@@ -19,7 +19,8 @@
 	{preloaded}
 	{mass 4.4}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, about 4.4 kg, Type 99 3.8 + Type 2 grenade launcher about 0.6 [I]; was 6
 
-	{fireSound "smg/beretta_burst/"}
+	{fireSound "layered/rifles/type99_shot_s/near/"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": a rifle grenade is fired with a blank rifle round, it played a burst of a submachine gun. Was: {fireSound "smg/beretta_burst/"}
+	{tag "ls_type99_shot_s"} ;LS
 	{calibre 50}
 
 	{DisableRicochet}

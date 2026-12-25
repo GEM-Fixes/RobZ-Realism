@@ -3,7 +3,7 @@
 	{entity "sg43"}
 	{fireSound "layered/mguns/sg_43_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/sg-43_burst/"}
 	{tag "ls_sg_43_burst_b"} ;LS
-	{reloadSound "dt_reload"}
+	{reloadSound "mg42_reload"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "dt_reload"}
 	
 	{mass 14}
 	{rechargeTime 9}

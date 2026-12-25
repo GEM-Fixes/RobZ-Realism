@@ -209,3 +209,390 @@
 		{tags remove "snd_hit snd_pen rev_busy"}
 	}
 }
+
+; ---- vehicle: copies of a unit with the engine, track and turret sounds of their parent ----
+; 2026-12-24 owner: "is2 uses vanilla engine sound", "fixes all the sound issues". A block here runs on a unit only by its props or by its
+;   own file name. The copies below have a name of their own and not the name of the parent in {props}, so the parent's block never ran on
+;   them: they played the engine sound of the base game (tank/general_scripts_defines.inc, vehicle/engine/tank) and had no track, turret or
+;   idle sound. Each block is the same as the parent's block (tank.inc, new/tank_sounds.inc): change both together. Was: no block
+;   Left out: ("burn_by_engine"), nothing calls it any more. A new copy of a tank needs a row here too, or its parent's name in {props}.
+;   Not done with a prop: the parent's layered gun sounds (layered_sounds.inc) would then also run on the copy.
+; --- year copies made on 2026-11-29 (the units the 1942 to 1945 buy lists sell)
+{"is2_44 tank"	; as "is2"
+	("is_sound")
+	{on "gunner_hatch_open" overload
+		{ani_play "open2"}
+	}
+}
+{"isu122_44 tank"	; as "isu122"
+	{on "add_movement_sound" overload
+		{link_sound "move"			"vehicle/tracks/is"		}
+		{link_sound "rotate_turret" 		"vehicle/turret/heavy1"		}
+		{link_sound "engine"			"vehicle/engine/is2_engine"		}
+		{link_sound "engine_end"		"vehicle/engine/is2_stop"		}
+		{link_sound "exhaust"			"vehicle/engine/is2_start"	}
+		{link_sound "idle"			"vehicle/engine/is2_idle"	}
+	}
+}
+{"kv1_42 tank"	; as "kv1"
+	("kv_sound")
+}
+{"kv1s_42 tank"	; as "kv1s"
+	("kv_sound")
+}
+{"mk7_43 tank"	; as "mk7"
+	("mk7_sound")
+}
+{"mk3_43 tank"	; as "mk3"
+	("bishop_sound")
+}
+{"mk2daimler_43"	; as "mk2daimler"
+	{on "add_movement_sound" overload
+		{link_sound "move"				"vehicle/wheels/wheels"			}
+		{link_sound "engine"			"vehicle/engine/sdkfz234"		}
+		{link_sound "engine_end"		"vehicle/engine/sdkfz234_end"	}
+		{link_sound "rotate_turret" 	"vehicle/turret/light1"			}
+		{link_sound "exhaust"			"vehicle/engine/sdkfz234_up"	}
+		{link_sound "idle"			"vehicle/engine/sdkfz222_idle"}
+	}
+}
+{"mk2daimler_lj"	; as "mk2daimler"
+	{on "add_movement_sound" overload
+		{link_sound "move"				"vehicle/wheels/wheels"			}
+		{link_sound "engine"			"vehicle/engine/sdkfz234"		}
+		{link_sound "engine_end"		"vehicle/engine/sdkfz234_end"	}
+		{link_sound "rotate_turret" 	"vehicle/turret/light1"			}
+		{link_sound "exhaust"			"vehicle/engine/sdkfz234_up"	}
+		{link_sound "idle"			"vehicle/engine/sdkfz222_idle"}
+	}
+}
+; --- older copies (Hungarian, Finnish, veteran and other variants) with the same gap
+{"pz6e_hun tank"	; as "pz6e"
+	("pz6_sound")
+	{on "gunner_hatch_open" overload
+		{ani_play "open2"}
+	}
+}
+{"pz6e_hun_vet tank"	; as "pz6e"
+	("pz6_sound")
+	{on "gunner_hatch_open" overload
+		{ani_play "open2"}
+	}
+}
+{"m26e4_ace tank"	; as "m26e4"
+	{on "add_movement_sound" overload
+		{link_sound "move"				"vehicle/tracks/m26"	}
+		{link_sound "rotate_turret" 	"vehicle/turret/pershing"		}
+		{link_sound "engine"			"vehicle/engine/m26_engine"		}
+		{link_sound "engine_end"		"vehicle/engine/m4a2_end"	}
+		{link_sound "exhaust"			"vehicle/engine/m4a2_up"	}
+		{link_sound "idle"			"vehicle/engine/m26_idle"	}
+	}
+}
+{"chi-ri_2 tank"	; as "chi-ri"
+	{on "add_movement_sound" overload
+		{link_sound "rotate_turret" 		"vehicle/turret/heavy2"	}
+		{link_sound "move"			"vehicle/tracks/chi-ha"	}
+		{link_sound "engine"			"vehicle/engine/heavy"	}
+		{link_sound "engine_end"		"vehicle/engine/heavy_end"}
+		{link_sound "exhaust"			"vehicle/engine/heavy_up"}
+		{link_sound "idle"			"vehicle/engine/heavy_idle"}
+	}
+}
+{"toldi1_rocket tank"	; as "toldi1"
+	{on "add_movement_sound" overload
+		{link_sound "move"				"vehicle/tracks/mk2"	}
+		{link_sound "engine"			"vehicle/engine/pz2"		}
+		{link_sound "engine_end"		"vehicle/engine/pz2_end"	}
+		{link_sound "exhaust"			"vehicle/engine/pz2_up" 	}
+		{link_sound "idle"			"vehicle/engine/pz2_idle"}
+	}
+}
+{"m149_vet tank"	; as "m149"
+	("pz4_sound")
+}
+{"m9053_vet tank"	; as "m9053"
+	("pz4_sound")
+}
+{"t34_3_fin_vet tank"	; as "t34_3"
+	{on "add_movement_sound" overload
+		{link_sound "move"			"vehicle/tracks/t34"	}
+		{link_sound "rotate_turret" 	"vehicle/turret/t34"		}
+		{link_sound "engine"			"vehicle/engine/t34"		}
+		{link_sound "engine_end"		"vehicle/engine/t3485_end"	}
+		{link_sound "exhaust"			"vehicle/engine/t34_up"	}
+		{link_sound "idle"			"vehicle/engine/t34_idle"	}
+	}
+}
+{"t34_42m tank"	; as "t34_42"
+	("t34_sound")
+}
+{"turan1_44 tank"	; as "turan1"
+	("pz4_sound")
+}
+{"turan2_vet tank"	; as "turan2"
+	("pz4_sound")
+}
+{"m3_rus tank"	; as "m3"
+	("m3_sound")
+}
+{"t20_fin tank"	; as "t20"
+	("su76_sound")
+}
+{"universal_carrier_ptrs tank"	; as "universal_carrier"
+	("mk7_sound")
+}
+{"pzkpfw38t_aufk tank"	; as "pzkpfw38t_b"
+	{on "add_movement_sound" overload
+		{link_sound "move"				"vehicle/tracks/hetzer"	}
+		{link_sound "engine"			"vehicle/engine/pz38"		}
+		{link_sound "engine_end"		"vehicle/engine/pz38_end"	}
+		{link_sound "rotate_turret" 	"vehicle/turret/light1"		}
+		{link_sound "exhaust"			"vehicle/engine/pz38_up"	}
+		{link_sound "idle"			"vehicle/engine/hetzer_idle"	}
+	}
+}
+; --- half-track copies, 2026-12-24 owner: "Merge, plus copies": as above, no block in the godny mod either. Was: the engine sound of the base game
+{"np_sdkfz8_single"	; as "np_sdkfz8"
+	("sdkfz250_sound")
+}
+{"np_sdkfz251_hun"	; as "np_sdkfz251_1"
+	("sdkfz250_sound")
+}
+{"np_sdkfz251_1_late_single tank"	; as "np_sdkfz251_1_late"
+	("hanomag_sound")
+}
+{"sdkfz251_1_single tank"	; as "sdkfz251_1"
+	("hanomag_sound")
+}
+{"sdkfz250_1_single tank"	; as "sdkfz250_1"
+	("hanomag_sound")
+}
+
+; ---- vehicle: units with no engine, idle, track or turret sound of their own (2026-12-25 sound audit, silent-units / script-sounds) ----
+; 2026-12-25 owner: "Fix the missing ones as you see fit":
+;   Rows with ("x_sound") or {on "add_movement_sound" overload} replace the generic set (car.inc {"car"}, tank defaults in
+;   tank/general_scripts_defines.inc) with the set of the parent or the nearest peer: change both together. A flak truck row also
+;   carries rotate_turret, because the overload stops the {"flak"} block of cannon.inc. Rows without overload only add a slot that no
+;   other block links (first link of a slot wins). No new event names: add_movement_sound and spawn run on every vehicle already.
+; --- turret traverse sound (the unit has a turret but no rotate_turret link)
+{"pz1 tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": turret turned in silence (covers pz1 and pz1_ger2; same file as pz1b). Was: no row
+	{on "add_movement_sound"
+		{link_sound "rotate_turret"		"vehicle/turret/light1"}
+	}
+}
+{"toldi1 tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": turret turned in silence; hand-traversed turret. Was: no row
+	{on "add_movement_sound"
+		{link_sound "rotate_turret"		"vehicle/turret/manual_turret"}
+	}
+}
+{"toldi2 tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": turret turned in silence; hand-traversed turret. Was: no row
+	{on "add_movement_sound"
+		{link_sound "rotate_turret"		"vehicle/turret/manual_turret"}
+	}
+}
+{"toldi1_rocket tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": turret turned in silence; hand-traversed turret, as toldi1. Was: no row
+	{on "add_movement_sound"
+		{link_sound "rotate_turret"		"vehicle/turret/manual_turret"}
+	}
+}
+{"np_sdkfz250_9"	; 2026-12-25 owner: "Fix the missing ones as you see fit": turret turned in silence (sdkfz250_sound has no rotate_turret). Was: no row
+	{on "add_movement_sound"
+		{link_sound "rotate_turret"		"vehicle/turret/light1"}
+	}
+}
+{"np_sdkfz251_17"	; 2026-12-25 owner: "Fix the missing ones as you see fit": flak mount turned in silence (sdkfz250_sound has no rotate_turret). Was: no row
+	{on "add_movement_sound"
+		{link_sound "rotate_turret"		"vehicle/turret/light"}
+	}
+}
+; --- copies and variants on the generic tank set
+{"m3_rus_single tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "m3_rus": generic tank engine and track clank. Was: no row
+	("m3_sound")
+}
+{"m3_single tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "m3": generic tank engine and track clank. Was: no row
+	("m3_sound")
+}
+{"ho-ha3mgun_single tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "ho-ha3mgun": generic tank engine and track clank. Was: no row
+	("hanomag_sound")
+}
+{"tacam_r2 tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": LT vz.35 chassis, same set as tacam_t60 (tank.inc "r2 tank" is dead and holds the same set): generic tank engine and track clank. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/tracks/t-70"}
+		{link_sound "engine"		"vehicle/engine/t26"}
+		{link_sound "engine_end"		"vehicle/engine/bt_end"}
+		{link_sound "exhaust"		"vehicle/engine/bt_up"}
+		{link_sound "idle"		"vehicle/engine/t26"}
+	}
+}
+{"ss-d tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": covers ss-d, ss-ki, ss-ki_single (Type 97 chassis, Mitsubishi diesel, set of chi-ha120 without its turret): generic tank engine and track clank. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/tracks/chi-ha"}
+		{link_sound "engine"		"vehicle/engine/chi-ha"}
+		{link_sound "engine_end"		"vehicle/engine/mb_end"}
+		{link_sound "exhaust"		"vehicle/engine/mb_up"}
+		{link_sound "idle"		"vehicle/engine/chi-ha"}
+	}
+}
+{"lancia1zm tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": wheeled armoured car played track clank and the generic tank engine and had no turret sound; armoured car set of ab41 (rotate_turret light1 inside). Was: no row
+	("sdkfz_sound")
+}
+{"sdkfz303 tank"	; 2026-12-25 owner: "Fix the missing ones as you see fit": idle was the generic big tank engine; the 4 links of tank.inc "sdkfz303 tank" (kept as in vanilla) plus a small idle. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/engine/dodge_move_new"}
+		{link_sound "engine"		"vehicle/wheels/valami"}
+		{link_sound "engine_end"		"vehicle/engine/pz1_end"}
+		{link_sound "exhaust"		"vehicle/engine/Dodge_end"}
+		{link_sound "idle"		"vehicle/engine/pz1_idle"}
+	}
+}
+; --- cars and trucks on the generic car set (vehicle/engine/car, no idle)
+{"isuzutx40art car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "isuzutx40": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"isuzutx40_inf car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "isuzutx40": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"isuzutx40_eng car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "isuzutx40": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"isuzutx40_mort car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "isuzutx40": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"bedford car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": 3 t truck, truck set opel_sound: generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"bedford_art car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "bedford": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"bedford_eng car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "bedford": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"bedford_inf car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "bedford": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"botond car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": truck set opel_sound: generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"botond2 car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "botond": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"fiat626 car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": truck set opel_sound: generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"fiat626_art car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "fiat626": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"fiat626_inf car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "fiat626": generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"zgkw303f car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": Maultier truck, truck set opel_sound: generic car sound, no idle. Was: no row
+	("opel_sound")
+}
+{"isuzutx40_aa car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "isuzutx40": generic car sound, no idle; opel_sound written out to keep the flak turret sound of cannon.inc. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/blitz"}
+		{link_sound "engine"		"vehicle/engine/Blitz"}
+		{link_sound "engine_end"		"vehicle/engine/Blitz_end"}
+		{link_sound "exhaust"		"vehicle/engine/Blitz_up"}
+		{link_sound "idle"		"vehicle/engine/truck_idle"}
+		{link_sound "rotate_turret"		"vehicle/turret/light"}
+	}
+}
+{"gmc_fuel car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "gmc": generic car sound. Was: no row
+	("gmc_sound")
+}
+{"zis5art car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "zis5": generic car sound, no idle (there is no define zis5_sound: body of car.inc "zis5 car"). Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/blitz"}
+		{link_sound "engine"		"vehicle/engine/zis"}
+		{link_sound "engine_end"		"vehicle/engine/zis_end"}
+		{link_sound "exhaust"		"vehicle/engine/zis_up"}
+		{link_sound "idle"		"vehicle/engine/zis"}
+	}
+}
+{"zis5inf car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "zis5": generic car sound, no idle (body of car.inc "zis5 car"). Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/blitz"}
+		{link_sound "engine"		"vehicle/engine/zis"}
+		{link_sound "engine_end"		"vehicle/engine/zis_end"}
+		{link_sound "exhaust"		"vehicle/engine/zis_up"}
+		{link_sound "idle"		"vehicle/engine/zis"}
+	}
+}
+{"gaz_aaa_dshk car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": GAZ-AA truck, ZiS truck set: generic car sound, no idle; keeps the flak turret sound of cannon.inc. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/blitz"}
+		{link_sound "engine"		"vehicle/engine/zis"}
+		{link_sound "engine_end"		"vehicle/engine/zis_end"}
+		{link_sound "exhaust"		"vehicle/engine/zis_up"}
+		{link_sound "idle"		"vehicle/engine/zis"}
+		{link_sound "rotate_turret"		"vehicle/turret/light"}
+	}
+}
+{"gazaaa4m car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": GAZ-AA truck, ZiS truck set: generic car sound, no idle; keeps the flak turret sound of cannon.inc. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/blitz"}
+		{link_sound "engine"		"vehicle/engine/zis"}
+		{link_sound "engine_end"		"vehicle/engine/zis_end"}
+		{link_sound "exhaust"		"vehicle/engine/zis_up"}
+		{link_sound "idle"		"vehicle/engine/zis"}
+		{link_sound "rotate_turret"		"vehicle/turret/light"}
+	}
+}
+{"willysmb_eng car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "willysmb": generic car sound, no idle (body of car.inc "willysmb car"). Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/MB"}
+		{link_sound "engine"		"vehicle/engine/MB"}
+		{link_sound "engine_end"		"vehicle/engine/MB_end"}
+		{link_sound "exhaust"		"vehicle/engine/MB_up"}
+		{link_sound "idle"		"vehicle/engine/kubel_idle"}
+	}
+}
+{"gaz67 car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": jeep-class 4x4, set of willysmb: generic car sound, no idle. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/MB"}
+		{link_sound "engine"		"vehicle/engine/MB"}
+		{link_sound "engine_end"		"vehicle/engine/MB_end"}
+		{link_sound "exhaust"		"vehicle/engine/MB_up"}
+		{link_sound "idle"		"vehicle/engine/kubel_idle"}
+	}
+}
+{"gaz67b car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": jeep-class 4x4, set of willysmb: generic car sound, no idle. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/MB"}
+		{link_sound "engine"		"vehicle/engine/MB"}
+		{link_sound "engine_end"		"vehicle/engine/MB_end"}
+		{link_sound "exhaust"		"vehicle/engine/MB_up"}
+		{link_sound "idle"		"vehicle/engine/kubel_idle"}
+	}
+}
+{"dodge car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": Dodge set of the dead car.inc "dodgewc56 car" plus truck_idle: generic car sound, no idle. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/dodge"}
+		{link_sound "engine"		"vehicle/engine/dodge"}
+		{link_sound "engine_end"		"vehicle/engine/dodge_end"}
+		{link_sound "exhaust"		"vehicle/engine/dodge_up"}
+		{link_sound "idle"		"vehicle/engine/truck_idle"}
+	}
+}
+{"dodgewc55 car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": Dodge set of the dead car.inc "dodgewc56 car" plus truck_idle: generic car sound, no idle. Was: no row
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/dodge"}
+		{link_sound "engine"		"vehicle/engine/dodge"}
+		{link_sound "engine_end"		"vehicle/engine/dodge_end"}
+		{link_sound "exhaust"		"vehicle/engine/dodge_up"}
+		{link_sound "idle"		"vehicle/engine/truck_idle"}
+	}
+}
+; --- fire sound of a burning wreck (no tank or car prop, so no flame link)
+{"np_sdkfz8"	; 2026-12-25 owner: "Fix the missing ones as you see fit": a burning wreck made no fire sound. Was: no row
+	{on spawn
+		{link_sound "flame"		"fire/big"}
+	}
+}
+{"np_sdkfz8_single"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "np_sdkfz8": a burning wreck made no fire sound. Was: no row
+	{on spawn
+		{link_sound "flame"		"fire/big"}
+	}
+}

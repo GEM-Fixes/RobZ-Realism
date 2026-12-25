@@ -4,7 +4,7 @@
 	{entity "bodeo_m1889"}
 	{fireSound "layered/pistols/colt_d/near/"} ;LSWAS 	{fireSound	"pistol/colt"}
 	{tag "ls_colt_d"} ;LS
-	{reloadSound "webley_reload"}
+	{reloadSound "webley"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "webley_reload"}
 	{rechargeTime 8}
 	("recoveryTime" r(240))
 	("speed" s(256))

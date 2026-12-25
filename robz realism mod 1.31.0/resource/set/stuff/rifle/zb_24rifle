@@ -4,7 +4,7 @@
 	{entity "zb_24rifle"}
 	{fireSound "layered/rifles/mosin_shot_s/near/"} ;LSWAS 	{fireSound "rifle/mosin_shot/"}
 	{tag "ls_mosin_shot_s"} ;LS
-	{reloadSound "mosin"}
+	{reloadSound "kar98k_reload"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "mosin"}
 	{tag "bolt"}	; bolt-action cycling animation
 	; 2026-12-05 owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.
 	;   Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then

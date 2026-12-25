@@ -1,0 +1,6 @@
+; 2026-12-25 owner: "Fix the missing ones as you see fit": new file.
+; The look of metal_hit_fg / metal_hit_fg_small without a sound: generic.inc robz_hit_fx spawns it on steel where the terrain
+; burst plays at the same point (hit less than 1 m above the ground, bombs, rifle grenades, size_maximum), so one burst is heard, not two.
+{fx
+	(include "metal_hit_fg_body.inc")
+}

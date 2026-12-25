@@ -5148,7 +5148,7 @@
 		{link_sound "rotate_turret" 	"vehicle/turret/t34"		}
 		{link_sound "engine"			"vehicle/engine/t3485"		}
 		{link_sound "engine_end"		"vehicle/engine/t3485_end"	}
-		{link_sound "exhaust"			"vehicle/engine/m3a1_up"	}
+		{link_sound "exhaust"			"vehicle/engine/t3485_up"	}	; 2026-12-25 owner: "Fix the missing ones as you see fit": the rev was the M3A1 half-track sound; now the rev of the T-34-85 engine set this block already uses. Was: "vehicle/engine/m3a1_up"
 		{link_sound "idle"			"vehicle/engine/t34_idle"		}
 	}
 	("burn_by_engine" args 0.3)

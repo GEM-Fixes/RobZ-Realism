@@ -1,0 +1,23 @@
+{from "pattern gun"		; 
+	{filling "bullet305" 3}
+	{fireSound "layered/cannons/203mm_s/near/"} ;LSWAS 	{fireSound "gun/203mm"} ; 2026-12-25 owner: "Fix the missing ones as you see fit": copy of the base-game file; the old single near sound played under the layered mid and far of this file's set. Was: {fireSound "gun/203mm"}
+	{tag "ls_203mm_s"} ;LS 2026-12-25 owner: "Fix the missing ones as you see fit": mid and far layers of the same set. Was: no line
+	{range 300 450}
+	{spreading 2}
+	{RecoveryTime 2}
+	{RechargeTime 135}
+	{Automatic}
+	("speed" s(1000))
+	("caliber_howitzer")
+	{burst
+		{min 3}
+		{short 2.5 1}
+		{long 7 2}
+	}	
+   	{RelaxationTime 0}
+	{projectileDamage 1000}
+	
+}
+
+
+

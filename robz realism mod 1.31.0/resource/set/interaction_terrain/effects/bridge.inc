@@ -101,7 +101,7 @@
 			else stuff "wp ammo"
 			{spawn "ex_wp"}
 			else stuff "dynamite"
-			{spawn "ex_bomb_big"}
+			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
 			else stuff "grenade"
@@ -174,7 +174,7 @@
 			{spawn "ex_mine_ap"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "mine antitank"
-			{spawn "ex_arm_big"}
+			{spawn "ex_mine_at"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": AT mine burst was ex_arm_big, whose sound is now the smoke shell pop (wob_smoke); ex_mine_at is the same look with an HE burst sound. (stone bridge) Was: {spawn "ex_arm_big"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big"}
 			else stuff "dynamite_clockwork"
@@ -247,6 +247,13 @@
 			{spawn "ex_incendiary_med"}
 			else stuff "nebel incendiary"
 			{spawn "ex_incendiary"}
+			; 2026-12-25 owner: "Fix the missing ones as you see fit": dynamite before "grenade big"/"grenade" as ground.inc:118, and the 81/82/90 mm mortars as ground.inc:92. Was: dynamite, its charge and the satchel made the hand grenade burst; these mortars made ex_grenade_big (a HEAT sample)
+			else stuff "dynamite"	; 2026-12-25 sndfix
+			{spawn "ex_satchel_wood"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big_wood"}
+			else stuff "dynamite_clockwork"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the clockwork dynamite (tag dynamite_clockwork only) gave nothing on the wooden bridge; same burst as dynamite here and ground.inc:223.
+			{spawn "ex_bomb_big_wood"}
+			else stuff "mortar_fg_medium"	; 2026-12-25 sndfix
+			{spawn "ex_fg_medium_mortar"}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
 			else stuff "grenade"
@@ -266,21 +273,58 @@
 			{spawn "ex_bomb_big_wood"}
 			else stuff "big shell extra"
 			{spawn "ex_bomb_big_wood"}
+			; 2026-12-24 owner: "explosion fx for bm 13 16 is not right": no base game burst on a wooden bridge. Was: "big shell fg bomb" below (ex_bomb_big_wood, the look of the base game)
+			else stuff "medium_deep_fx bomb"	; M-13 (BM-13, BM-13-16)
+			{spawn "ex_mort_big_wood"}
+			else stuff "small_deep_fx bomb"	; Panzerwerfer 42, as nebel41.fg
+			{spawn "shockwave"}
+			{spawn "ex_mort_sm_wood"}
 			else stuff "big shell fg bomb"
 			{spawn "ex_bomb_big_wood"}
+			; 2026-12-25 owner: "Fix the missing ones as you see fit": HEAT and the size steps of ground.inc on the wooden deck (wood bursts, no craters). Was: every HE shell from 20 mm up reached "big shell fg"/"shell fg" below (ex_anti_big_wood, the single mega-bomb sample wob_he_s6), HEAT and APCR gave nothing, AP an HE burst
+			else stuff "heat_small"	; 2026-12-25 sndfix
+			{spawn "ex_heat_small"}
+			else stuff "heat_medium"	; 2026-12-25 sndfix
+			{spawn "ex_heat_medium"}
+			else stuff "heat_big"	; 2026-12-25 sndfix
+			{spawn "ex_heat_big"}
+			else stuff "shell size_minimum fg"	; 2026-12-25 sndfix
+			{spawn "ex_fg_minimum"}
+			else stuff "shell size_minimum"	; 2026-12-25 sndfix
+			{spawn "ex_ap_minimum"}
+			else stuff "shell size_small fg"	; 2026-12-25 sndfix
+			{spawn "shockwave"}
+			{spawn "ex_mort_sm_wood"}
+			else stuff "shell size_small"	; 2026-12-25 sndfix
+			{spawn "ex_ap_small"}
+			else stuff "shell size_medium fg"	; 2026-12-25 sndfix
+			{spawn "shockwave"}
+			{spawn "ex_mort_big_wood"}
+			else stuff "shell size_medium"	; 2026-12-25 sndfix
+			{spawn "ex_ap_medium"}
+			else stuff "shell size_big fg"	; 2026-12-25 sndfix
+			{spawn "shockwave"}
+			{spawn "ex_fg_big"}
+			else stuff "shell size_big"	; 2026-12-25 sndfix
+			{spawn "ex_ap_medium"}
+			else stuff "shell size_maximum"	; 2026-12-25 sndfix
+			{spawn "shockwave"}
+			{spawn "ex_fg_maximum"}
 			else stuff "big shell fg"
 			{spawn "shockwave"}
 			{spawn "ex_anti_big_wood"}
 			else stuff "big shell ap"
-			{spawn "ex_mort_big_wood"}
+			{spawn "ex_ap_medium"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": big AP shells without a size tag made an HE burst; AP impact as ground.inc:188. Was: {spawn "ex_mort_big_wood"}
 			else stuff "small shell fg"
 			{spawn "shockwave"}
 			{spawn "ex_mort_sm_wood"}
+			else stuff "ap shell fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the launcher brixia45.fg (tags ap shell fg) reached "shell fg" below and made the big HE burst; same burst as the other launchers and ground.inc:193.
+			{spawn "ex_grenade_sm"}
 			else stuff "shell fg"
 			{spawn "shockwave"}
 			{spawn "ex_anti_big_wood"}
 			else stuff "shell ap"
-			{spawn "ex_mort_sm_wood"}
+			{spawn "ex_grenade_sm"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": launchers and AT rifle grenades (shell ap without a size tag) made an HE mortar burst; same burst as ground.inc:194 and the stone bridge. Was: {spawn "ex_mort_sm_wood"}
 			else stuff "mine s_mine"
 			{spawn "ex_mine_ap_air"}
 			else stuff "mine antipersonnel"
@@ -290,8 +334,8 @@
 			{spawn "ex_mort_big_wood"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big_wood"}
-			else stuff "dynamite"
-			{spawn "ex_bomb_big_wood"}
+;			else stuff "dynamite"	; 2026-12-25 owner: "Fix the missing ones as you see fit": moved above "grenade big" (dynamite carries the tag grenade, so this never ran).
+;			{spawn "ex_bomb_big_wood"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": moved above "grenade big" (dynamite carries the tag grenade, so this never ran).
 			else stuff "flaerammo"
 			{spawn "artillery_explosion_flaer"}
 		}

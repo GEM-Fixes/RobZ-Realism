@@ -1,4 +1,4 @@
-{sound "detonation/air_bomb"}
+; 2026-12-25 owner: "Fix the missing ones as you see fit": sound line moved to metal_hit_fg.def and metal_hit_fg_small.def, so metal_hit_fg_quiet.def can show this look without a sound. Was: {sound "detonation/air_bomb"}
 {#+ lightview
 	{type point}
 	{animator

@@ -4,7 +4,7 @@
 	{entity "suomi_m31"}
 	{fireSound "layered/smgs/ppsh_burst_b/near/"} ;LSWAS 	{fireSound	"smg/ppsh_burst/"}
 	{tag "ls_ppsh_burst_b"} ;LS
-	{reloadSound "suomikpreload"}
+	{reloadSound "mp44"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "suomikpreload"}
 	("recoveryTime" r(700))
 	("speed" s(396))
 	;{recoveryTime 0.07}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix S2: hand recoveryTime 0.07 (857 rpm) dropped, the macro line recoveryTime r(700) above applies

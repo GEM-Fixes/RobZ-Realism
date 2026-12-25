@@ -1,4 +1,4 @@
-{sound "explosion/vehic_die_new"}
+; 2026-12-25 owner: "Fix the missing ones as you see fit": removed, sound explosion/vehic_die_new does not exist (no sound/explosion folder), so it only logged a warning; cook_off already plays where needed (N-943). Was: {sound "explosion/vehic_die_new"}
 {#+ particleview cooking
 	{generator
 		{totalparticles 1}

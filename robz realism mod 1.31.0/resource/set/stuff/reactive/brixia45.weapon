@@ -5,7 +5,8 @@
 
 	{fillingVisible "rocket"}
 
-	{fireSound "reactive/brixia"}
+	{fireSound "gun/mortar"}	; 2026-12-24 (owner: "fixes all the sound issues"): the sound named here did not exist, so the gun fired without a sound; now the sound of the infantry Brixia (rifle/brixia45_m35). Was: {fireSound "reactive/brixia"}
+	; 2026-12-25 owner: "Fix the shell hits and the sounds": layer taken off: gun/mortar with the anti-tank rifle layer measured +2.4 / +3.9 / +4.0 / +5.7 dB over the scaled line at 30 / 60 / 100 / 200 m; the near alone (class "shoot loud", as the hand-held Brixia) is within 1.6 dB of it. Was: {tag "ls_ptr_ptrs_s"} ;LS
 	{foresight "foresight"}
 
 	{spreading

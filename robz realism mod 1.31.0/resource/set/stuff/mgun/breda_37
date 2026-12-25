@@ -4,7 +4,7 @@
 	{fireSound "layered/mguns/fg42_shot_c/near/"} ;LSWAS 	{fireSound "mgun/fg42_shot"}
 	{tag "ls_fg42_shot_c"} ;LS
 	{tag "mgun_light"}
-	{reloadSound "breda30_reload"}
+	{reloadSound "mg1"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "breda30_reload"}
 	{mass 19.4}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 19.4 kg, Breda M37 gun without tripod [K]; was 10
 	{rechargeTime 6}
 	("burst_long")

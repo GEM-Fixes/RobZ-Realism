@@ -2,8 +2,9 @@
 	{filling "ammo 9x17" 7 35}
 	{mass 0.66}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 0.66 kg, Beretta M1934 empty [K]; was 1.075
 	{entity "beretta_m_1934"}
-	{fireSound	"pistol/beretta"}
-	{reloadSound "vis"}
+	{fireSound "layered/pistols/valter_d/near/"}	; 2026-12-24 (owner: "fixes all the sound issues"): the sound named here did not exist, so the gun fired without a sound; now the layers of the other small pistols (valter). Was: {fireSound	"pistol/beretta"}
+	{tag "ls_valter_d"}	; the mid and far layers of the sound above
+	{reloadSound "valter"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "vis"}
 	("speed" s(229))
 
 

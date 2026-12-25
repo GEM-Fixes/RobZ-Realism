@@ -134,12 +134,12 @@
 }
 {"84_smoke_off_map"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/1"}
-		{link_sound "engine"			"vehicle/engine/1"		}
-		{link_sound "engine_end"		"vehicle/engine/1"	}
-		{link_sound "exhaust"			"vehicle/engine/1"	}
-		{link_sound "idle"			"vehicle/engine/1"	}
-		{link_sound "flying_sound"		"vehicle/engine/1"}
+		{link_sound "move"				"vehicle/silent"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound vehicle/tracks/1 exists (log warning on every spawn). Was: "vehicle/tracks/1"
+		{link_sound "engine"			"vehicle/silent"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound vehicle/engine/1 exists (log warning on every spawn). Was: "vehicle/engine/1"
+		{link_sound "engine_end"		"vehicle/silent"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound vehicle/engine/1 exists (log warning on every spawn). Was: "vehicle/engine/1"
+		{link_sound "exhaust"			"vehicle/silent"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound vehicle/engine/1 exists (log warning on every spawn). Was: "vehicle/engine/1"
+		{link_sound "idle"			"vehicle/silent"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound vehicle/engine/1 exists (log warning on every spawn). Was: "vehicle/engine/1"
+		{link_sound "flying_sound"		"vehicle/silent"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound vehicle/engine/1 exists (log warning on every spawn). Was: "vehicle/engine/1"
 	}
 	{on "artillery_smoke_84"
 		{damage_report "smoke_launcher" "Time on Target 60 Seconds"}; 2026-12-11 owner: "Make the smoke to 60 s". Was: "Time on Target 90 Seconds". Old note: so this worked on other vehicles and works on spawn on the air drop, but wont work now???????

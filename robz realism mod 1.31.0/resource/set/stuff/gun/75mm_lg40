@@ -1,0 +1,19 @@
+{from "pattern gun"     ; "LG40"
+	{filling "bullet75"}
+	{fireSound "layered/cannons/50to76_cal_75mm_pak40_s/near/"} ;LSWAS 	{fireSound "gun/50to76_cal/75mm_pak40"} ; 2026-12-25 owner: "Fix the missing ones as you see fit": copy of the base-game file; the old single near sound played under the layered mid and far of this file's set. Was: {fireSound "gun/50to76_cal/75mm_pak40"}
+	{tag "ls_50to76_cal_75mm_pak40_s"} ;LS 2026-12-25 owner: "Fix the missing ones as you see fit": mid and far layers of the same set. Was: no line
+	{reloadSound "gun_r03"}
+	{rechargeTime 6}
+	("range_short")  
+	
+	("speed" s(740))
+	("caliber_medium")
+	{projectileDamage 114}
+	("damage" a(114) b(105) c(94) d(83) e(73))
+	{parameters "apcr"
+        ("damage" a(139) b(125) c(109) d(93) e(78))
+	}
+	
+	("accuracy_low")
+}
+

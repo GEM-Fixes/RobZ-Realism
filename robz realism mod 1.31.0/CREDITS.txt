@@ -691,6 +691,18 @@ Paths are inside `robz realism mod 1.31.0/resource/`.
                    - changed RobZ 1.30.10 files (the session's own edits): 2,056 text and model files
                    - new, source not provable by hash: 8,405 files (897 MB), most of them the layered gun sounds
                      (3,731 .wav, 563 MB) and new uniform models (.ply, .mtl, .mdl)
+- Added on 2026-12-24 from the same full godny mod (Workshop 3449886519): 147 sounds, byte for byte. Engine and track sounds,
+                   117 files (sound/vehicle/engine, sound/vehicle/tracks); explosion sounds, 30 files
+                   (sound/detonation/wob_he_s1, wob_he_s2). None is a file of Gates of Hell or of the base game (compared by
+                   CRC32 and size with their sound paks); the mod names no other source for them.
+- Added later the same day, from the full godny mod (Workshop 3449886519, update of 2026-12-24): 9 textures of the
+                   M4A3E8 (entity/-vehicle/tank_medium/m4a3e8, x/m4a3e8_x, x/m4a3e8_xx). The mod names no other source for them.
+- Added on 2026-12-25 from the same full godny mod: 46 weapon sounds (sound/weapon/shot: gun/mortar, gun/sturmtiger_burst, pistol/silent/welrod,
+                   reactive/launch03, reactive/nebelwerfer_real, reactive/type89_mortar, smg/beam-rifle_burst). gun/mortar and
+                   gun/sturmtiger_burst 02 to 07 were turned down by 1.3 and 0.9 dB to fit the sound RobZ had; the others are byte for byte.
+- 2026-12-25: the 5 files of sound/weapon/shot/reactive/mortar_heavy were turned up by 4.7 dB; otherwise unchanged.
+- Voices, 2026-12-25: 747 files under sound/human, cannon and vehicle/talk (ger2, anzac, eng, jap) are byte copies of voices of the base game
+                   Men of War: Assault Squad 2 and of RobZ, placed under a second army name.
 - Gates of Hell material:
                    - Byte for byte from Gates of Hell (sound/weapon.pak, weapon/shot/smallarms/s3/d2/FIN/LS26/Tail/):
                      3 files, sound/weapon/shot/layered/mguns/type99_lmg_burst_b/mid_tail/
@@ -783,4 +795,5 @@ These parts remain the work of their authors. Thank you to all of them.
   Some cannon sounds: "Mastering by Maurice T. Anderson" (wav header). Explosions vehic_die_new2/3: "volcanic_fury",
   "Deepz0ne" (wav header).
   Full list: credit.md sections 5 to 8.
-  40 engine and track sounds from the full mod (Steam Workshop item 3449886519).
+  40 engine and track sounds from the full mod (Steam Workshop item 3449886519), and on 2026-12-24 another 117 engine
+  and track sounds and 30 explosion sounds.

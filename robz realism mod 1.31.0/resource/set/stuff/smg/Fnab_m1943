@@ -2,9 +2,10 @@
 	{mass 3.25}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.25 kg, FNAB-43 [K]; was 4 from smg.pattern
 	{filling "ammo 9x19" 20 100}
 	{entity "fnab_m1943open"}
-	{fireSound	"smg/fnab_m1943_burst/"}
+	{fireSound "layered/smgs/mp40_burst_b/near/"}	; 2026-12-24 (owner: "fixes all the sound issues"): the sound named here did not exist, so the gun fired without a sound; now the layers of the Beretta mab_38a. Was: {fireSound	"smg/fnab_m1943_burst/"}
+	{tag "ls_mp40_burst_b"}	; the mid and far layers of the sound above
 	{tag "-ls_mp40_burst_c"} ;LS
-	{reloadSound "m3a1_reload"}
+	{reloadSound "mp40_reload"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "m3a1_reload"}
 	("burst_medium_v2")
 	("recoveryTime" r(400))
 	("speed" s(381))

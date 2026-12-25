@@ -2,7 +2,7 @@
 	{filling "ammo 8x59" 40}
 	{fireSound "layered/mguns/breda_37_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/breda_37_burst/"}
 	{tag "ls_breda_37_burst_b"} ;LS
-       	{reloadSound "breda30x2_reload"}
+       	{reloadSound "type97lmgx2_reload"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "breda30x2_reload"}
          {tag "mgun_light"}
 	("recoveryTime" r(900))
 }

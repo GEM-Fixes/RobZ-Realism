@@ -108,7 +108,7 @@
 			else stuff "wp ammo"
 			{spawn "ex_wp"}
 			else stuff "dynamite"
-			{spawn "ex_bomb_big"}
+			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			{spawn "shellhole_big_sand"}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
@@ -150,6 +150,13 @@
 			else stuff "mortar"
 			{spawn "ex_bomb_big"}
 			{spawn "shellhole_big_sand"}
+			; 2026-12-24 owner: "explosion fx for bm 13 16 is not right": rockets without a size_ tag, same burst as on open ground. Was: the aircraft bomb burst of "big shell fg bomb" below
+			else stuff "medium_deep_fx bomb"	; M-13 (BM-13, BM-13-16)
+			{spawn "ex_fg_medium_deep"}
+			{spawn "crater_norm" terrain_texmod}
+			else stuff "small_deep_fx bomb"	; Panzerwerfer 42
+			{spawn "ex_fg_small_deep"}
+			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_minimum fg"
 			{spawn "ex_fg_minimum"}
 			{spawn "grenade_shellhole" terrain_texmod}

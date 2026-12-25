@@ -1,6 +1,7 @@
 {from "pattern gun"     ; Semovente M75_18
 	{filling "bullet75_ita"}
-	{fireSound "gun/50to76_cal/75mm_obice75"}
+	{fireSound "layered/cannons/50to76_cal_75mm_kwk40_s/near/"}	; 2026-12-24 (owner: "fixes all the sound issues"): the sound named here did not exist, so the gun fired without a sound; now the layers of the other Italian 75 mm guns. Was: {fireSound "gun/50to76_cal/75mm_obice75"}
+	{tag "ls_50to76_cal_75mm_kwk40_s"}	; the mid and far layers of the sound above
 	{reloadSound "gun_r03"}
 	{rechargeTime 8}
 	("speed" s(450))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was s(792); [H] real MV about 450 m/s (en.wikipedia Semovente da 75/18); AP, EP and HE all take it

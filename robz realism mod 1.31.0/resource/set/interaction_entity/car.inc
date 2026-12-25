@@ -1356,20 +1356,24 @@
 ;   e.g. ("sdkfz250_sound")
 (define "sdkfz250_sound"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/sdkfz250"	}
-		{link_sound "engine"			"vehicle/engine/sdkfz250"		}
-		{link_sound "engine_end"		"vehicle/engine/sdkfz250_end"	}
-		{link_sound "exhaust"			"vehicle/engine/sdkfz250_up"	}
-		{link_sound "idle"			"vehicle/engine/sdkfz_idle"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc (full godny mod, workshop 3449886519). Was: none
+		{link_sound "move_end"		"vehicle/engine/sdkfz251_up"}	; 2026-12-24 godny merge: new sound slot move_end, the rev of stopping (vehicle.inc). Was: none
+		{link_sound "move"				"vehicle/tracks/sdkfz251"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/sdkfz250"
+		{link_sound "engine"			"vehicle/engine/sdkfz251"		}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/sdkfz250"
+		{link_sound "engine_end"		"vehicle/engine/sdkfz251_end"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/sdkfz250_end"
+		{link_sound "exhaust"			"vehicle/engine/sdkfz251_up"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/sdkfz250_up"
+		{link_sound "idle"			"vehicle/engine/sdkfz251_idle"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/sdkfz_idle"
 	}
 )
-{"sdkfz251"
+{"sdkfz251"	; no unit has this name or prop (dead in the godny mod too); kept in step with sdkfz250_sound
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/sdkfz250"	}
-		{link_sound "engine"			"vehicle/engine/sdkfz250"		}
-		{link_sound "engine_end"		"vehicle/engine/sdkfz250_end"	}
-		{link_sound "exhaust"			"vehicle/engine/sdkfz250_up"	}
-		{link_sound "idle"			"vehicle/engine/sdkfz_idle"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc (full godny mod, workshop 3449886519). Was: none
+		{link_sound "move_end"		"vehicle/engine/sdkfz251_up"}	; 2026-12-24 godny merge: new sound slot move_end, the rev of stopping (vehicle.inc). Was: none
+		{link_sound "move"				"vehicle/tracks/sdkfz251"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/sdkfz250"
+		{link_sound "engine"			"vehicle/engine/sdkfz251"		}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/sdkfz250"
+		{link_sound "engine_end"		"vehicle/engine/sdkfz251_end"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/sdkfz250_end"
+		{link_sound "exhaust"			"vehicle/engine/sdkfz251_up"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/sdkfz250_up"
+		{link_sound "idle"			"vehicle/engine/sdkfz251_idle"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/sdkfz_idle"
 	}
 }
 {"np_sdkfz250_1"
@@ -1381,7 +1385,7 @@
 		{link_sound "rotate_gun" "vehicle/turret/medium"}
 		{add_view	"flash_cannon_small"		"flashbarrel1"	"Foresight1"}
 		{add_view	"powdersmoke_big"		"flashbarrel1s"		"Foresight1"}
-		{add_view	"smoke_zenite"		    "smkafire"		"Foresight1"}
+		{add_view	"smoke_zenit"		    "smkafire"		"Foresight1"} ; 2026-12-25 owner: "Fix the missing ones as you see fit": no def named smoke_zenite exists, so the muzzle smoke never showed. Was: {add_view "smoke_zenite" "smkafire" "Foresight1"}
 	}
 	("sdkfz250_sound")
 	{on fire "gun"

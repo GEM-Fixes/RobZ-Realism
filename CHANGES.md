@@ -1,4 +1,4 @@
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,136 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## One burst per shell hit; big explosions and mortars on the loudness scale (2026-12-25, not run in the game)
+
+Owner 2026-12-25: "Fix the shell hits and the sounds. Use the scaled difference that exists now for the mortars vs real life".
+Damage, armour, ranges and prices are not touched.
+
+Shell hits (generic.inc robz_hit_fx, water.inc)
+- Wood, concrete, sand, ice, and white phosphorus on every material: one burst per hit. Below 1 m the ground plays it and the target shows only
+  its hit look; above 1 m the target plays it. Rifle grenades, 81/82 mm mortars, bombs and 203 mm and larger burst in the air block too: only the look here.
+- Over water the ground only splashes, so the target keeps its burst there (test terrain_fx), also soldiers and vehicles.
+- White phosphorus of 76, 107 and 120 mm mortars splashes in water. Was: nothing.
+- Simulated over 37,128 cases: 8,484 with two bursts before, 60 now (two script explosions, artillery_explosion.small and outburst_small_nc).
+
+Big explosions (sound.set, wob_he_s5, wob_he_s6)
+- 203 mm and larger: new class "blast he huge" 320 m; bombs: "blast bomb" 275 m. Was: "artillery" 50 m, so at 200 m and more a 15 cm shell was louder.
+  Far away 203 mm is now 1.4 dB and a bomb 4.2 dB over 15 cm. Within about 275 m the 203 mm stays up to 2.8 dB under 15 cm (its files are quieter).
+- Dynamite and satchel charges (2 to 3 kg) played the bomb sound: now that of a 15 cm shell, same look (new ex_satchel, _snow, _wood).
+
+Mortars
+- Scale: the guns give 0.45 dB in the game for 1 dB in reality at 60 m (139 sounds). Real values over a rifle: 5-6 cm +11, 8 cm +13, 12 cm +19, 15 cm +21 dB.
+- 5 to 6 cm: the recordings of the Type 89 (class 75 m) with a rifle layer; the hand-carried leGrW 36, Mk VII and Type 89 had no far sound.
+  The crewed Brixia lost its layer, it was 2 to 6 dB too loud. 8 to 9 cm: class "blast small" 75 m, was 20 m.
+- 107 to 150 mm and 30 cm: class "shoot loud" 60 m, files 4.7 dB louder; far layer of a 105 mm gun for 107-120 mm and of a 120 mm gun for 15 cm.
+- Result at 60 and 100 m: up to 9 cm within 1.5 dB of the scale; 107 mm and up still 2 to 4 dB under it near the gun (the files are at their limit).
+- Generated script layered_sounds.inc follows; no line moved. Highest event count 249, on AS64 Enhanced 250, as before. Test: N-949.
+
+## Missing sounds and effects (2026-12-25, not run in the game)
+
+Owner 2026-12-25: "Test the pathing and data to all sounds and fx"; "Fix the missing ones as you see fit"; "make sure nothing will play twice".
+Every sound and effect name in the scripts was compared with the files of the mod and of the base game (7,217 sound and 4,062 effect places).
+Loudness is not changed in this step (see the entry above). Damage, armour, ranges and prices are not touched.
+
+Weapons (set/stuff)
+- 22 reload sounds named a file that does not exist (Breda, SG-43, Solothurn 31M, Reibel, Suomi and others); 14 guns and launchers had none
+  (8.5 cm ZiS-53, 10 cm D-10, 10.5 cm guns, 12.8 cm L/61, Solothurn 20 mm and others). They have the reload sound of a weapon like them.
+- Rifle grenades (Garand, K98, EM-3 Mark 1, Type 99): the shot of their rifle with its layers. Was: a machine pistol burst or an old single sound.
+- 18 mortars and heavy launchers have the middle and far layers of a gun of like size; their own near sound stays. Also the 30.5 cm gun and the
+  7.5 cm LG 40 of the base game, which mixed an old near sound with new far layers (new files gun/305mm_gun and gun/75mm_lg40).
+- Several takes instead of one for silenced weapons, M18 recoilless, Sturmtiger, Brixia, Nebelwerfer, Type 89 mortar and beam rifle.
+- Smoke dischargers of vehicles: the launch sound of a discharger. Was: the sound of a mortar.
+
+Units (robz_load.inc, tank.inc, explosive.inc)
+- About 40 vehicles without a block of their own had the sound of a generic tank or car, no idle or no turret sound (Opel, Bedford, Botond, Fiat 626,
+  GMC and ZiS copies, GAZ 67, Lancia 1ZM, SS-D, TACAM R-2, Goliath, Panzer I, Toldi and others). They have the set of the vehicle they are a copy of.
+- Voices: 747 files so that Ostfront Germans, Commonwealth, British gun crews and Japanese vehicle crews speak all their lines.
+  They come from the voices of Germany, Great Britain, the USA and Japan of the base game and the mod.
+
+Effects
+- Mud had no burst sizes: 20-88 mm and 100-600 mm HE used the sound of the largest bomb. Sizes as on open ground now; the wooden bridge and water too.
+- Rounds on water splashed twice; they splash once. Anti-tank mines have the burst of a mine (new ex_mine_at). Was: the pop of a smoke shell.
+- 20 mm HE on snow and ice has the sound it has on open ground.
+- A shell hit lower than 1 m played two bursts, one of the vehicle or soldier and one of the ground. The first one shows only its look there now
+  (new metal_hit_fg_*_quiet). Above 1 m only the hit plays. Rockets and bombs: one burst.
+- HEAT on wood, concrete and sand walls: burst of a HEAT round. Was: sparks of steel. 28-57 mm HE on concrete above 1 m had no burst.
+- Gun smoke of towed guns and mortars (smoke_zenit, smoke_zenit_2), the jam sound of small arms (was any reload sound, also of a cannon), the helmet hit (one
+  sound), the case of the 9 mm pistol, and 34 shell materials with a wrong path.
+- 2 maps (birds) and 5 single missions (message sound) named sounds that do not exist.
+
+Checked and left alone
+- Playing twice: no gun plays two layered sets, no effect has two sounds. The several explosions of a dying tank are older than the merge and
+  intended (owner: "Multiple blasts are fine if it seems intended").
+- No layered set exists for rockets, shoulder launchers, silenced weapons, flamethrowers and flares; they keep one sound for all distances.
+- Events per unit: highest 249 of 250, on AS64 Enhanced 250 of 250 (M16), as before.
+- Saves: layered_sounds.inc and the end of robz_load.inc grew; no script timer runs in the file after them. The merge of 2026-12-24
+  already needs a new match. Size: about 42 MB more. Test: N-947. Loudness: N-948.
+
+## Engine, track and explosion sounds from the full godny mod (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "handle this with the smart merge just targeting these things", with the list of the sounds' maker. Source: Workshop 3449886519,
+the full mod that the item "robz changes" was cut from. Compared file by file and script line by script line.
+- Already the same in RobZ, nothing to do: the layered gun sounds (4,440 files) and the scripts that play them, the hit sounds, every folder.set.
+  sound.set of RobZ holds everything of theirs and RobZ's own engine and paradrop lines.
+- Engine and track sounds: 117 files (69 replaced, 48 new) in sound/vehicle/engine and tracks, copied as they are. Of the 69, 40 are the old sound 2.5 dB
+  quieter, 29 are new recordings (Tiger, Tiger II, Panther, Panzer II and IV, KV, GAZ, Chaffee,
+  the idle sounds of the M4A2 and of the half-tracks).
+- Explosions of small shells: wob_he_s1 (13 files) and wob_he_s2 (17 files), 3 to 6 s long; were 12 each, 1.6 to 3.0 s. The wob_he_s1 files
+  are stereo now, as are 20 of the engine files (Tiger, Panther, Panzer II, Sd.Kfz. 251); the old explosions were mono.
+- sound/detonation/at_detonation deleted (30 files): no script, unit or map names it. They are the sounds of wob_he_s4, and two of wob_he_s3, in lower quality.
+- Engine rev when a vehicle starts to turn, speeds up and stops: now also BT-5, BT-7, Sd.Kfz. 182 and the half-tracks Sd.Kfz. 250, 251 and 8, with their new
+  sounds (car.inc, new/tank_sounds.inc). Tanks had it since the first merge.
+- Five half-track copies had no engine sound of their own, in the godny mod either, and played the one of the base game: np_sdkfz8_single, np_sdkfz251_hun,
+  np_sdkfz251_1_late_single, sdkfz251_1_single, sdkfz250_1_single (end of robz_load.inc). They sound like the vehicle they were split from now.
+- Not taken: 143 files outside the layered folder that differ. The maker of the sounds: they "are unchanged and can be left alone".
+- Size: 157 MB copied, 126 MB more on disk than before (32-bit game: test the memory). Saves: car.inc is one more file whose script numbers move, see the
+  entry of the "robz changes" merge. No unit gets a new kind of event from these lines. Test: open item N-945. Known gaps: N-946.
+
+## New textures of the M4A3E8 (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "just do the e8 then" (not the M4A3(75), whose new textures need new model parts).
+- 9 textures from the full godny mod (Workshop 3449886519, made 2026-12-24): resource/entity/-vehicle/tank_medium/m4a3e8 (2048 x 2048) and
+  x/m4a3e8_x, x/m4a3e8_xx (burnt and wreck, 1024 x 1024), each with the normal picture, #1 and #2.
+- The three #2 files replace ours (720 x 720). The normal and #1 pictures came from the game itself until now.
+- Same picture layout as before, so models, armour and materials are not changed. The M4A2 and the Fury have their own textures and keep them.
+- Size: 25.2 MB on disk. Saves and multiplayer rules are not touched. Test: open item N-944.
+
+## Unused old gun sounds removed (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "okay remove the dead files".
+- 780 old single-layer gun sounds (88.9 MB; 20 of them were copies in a .svn folder) and 2 folder.set files deleted from resource/sound/weapon/shot (gun, mgun, pistol, rifle, smg). The layered
+  sounds of the "robz changes" merge took their place; no script, unit or map of the mod names them, and the full mod the sounds come from has
+  dropped them too.
+- Not deleted: 72 old files in the same five folders (browning_burst, thompson_burst, beretta_burst, mauzer_s, 152mm_ml20, 88mm_kwk43 and others)
+  and the 14 files of the distant_* folders.
+
+## Layered gun sounds and other sound faults of the merge (2026-12-24, not run in the game)
+
+Owner 2026-12-24: "Layered sound got broken in the merge", with a report of another session. Two of its three points hold.
+- Covered by the old distant sound: muzzle.inc played one distant sound (weapon/shot/distant_small, distant_cannon_medium, _large, _verylarge) at
+  every shot of a gun, at full volume up to 400 m. It covered the new middle and far sounds and took their place when many sounds play. The 27
+  lines are switched off; the full mod the sounds come from has the lines too, but not the sound files. Two guns with no layered sound keep their
+  old distant sound: Ha-To and Toldi with rockets (now in layered_sounds.inc).
+- Machine guns on the roof: 136 guns had only the near sound, because the generator read {weapon} of a place and not a gun that lies in the
+  inventory and is put on the place ({item "browning" ... {user "mgun"}}), such as the .50 of the Shermans and the MG 42 of the Panzers.
+  They have all layers now. No unit gets a new event: highest count 249 of 250, on AS64 Enhanced 250 of 250 (M16), as before.
+- Not changed: the sounds are still linked in {on spawn}. The report took that for a cause; engine and track sounds are linked the same way,
+  and a sound linked at the first shot is gone after a save is loaded.
+- Seven guns fired without a sound, because their stuff file named one that neither mod has. They have the sound of a gun like them now, with its
+  layers: 75mm_m75_18 (Semovente M75/18), mg13, beretta_m1934, brixia45.weapon (one sound, no layers), mannlicher_m1895, zb24_s, fnab_m1943.
+- 23 vehicles split off as year or army copies (IS-2 1944, ISU-122 1944, KV-1 1942, Tetrarch and Valentine 1943, Tiger of
+  Hungary and more) played the engine sound of the base game and had no track, turret or idle sound. They have those of the vehicle they were split from (end of robz_load.inc). Owner: "is2 uses vanilla engine sound".
+- Rockets of the BM-13 and BM-13-16, and of the Panzerwerfer 42 (owner: "explosion fx for bm 13 16 is not right"): on sand, snow, ice, puddles, wooden bridges, in the air and on
+  vehicle armour they showed the aircraft bomb of the base game or the burst of a small shell. They show the burst they have on open ground now; on armour the M-13 the
+  medium hit (owner choice), the Panzerwerfer 42 the small one, as the same rocket of the Nebelwerfer 41. Looks only, damage is not changed.
+  Files: interaction_terrain/effects sand, snow, ice, water, air and bridge.inc, generic.inc.
+- A machine gun that a player puts on a mount that comes empty (Churchill VII and IX, the M4A1 engineer tanks with 75 mm and with 76 mm gun) has all its
+  layers (owner: "Fix those three"; the 76 mm one is the engineer tank that the buy lists sell).
+- Known limit: a machine gun put by hand in the place of the one a vehicle came with keeps the middle and far sound of the first gun.
+- The full godny mod has all of these faults too (checked 2026-12-24), so none of the fixes was replaced by its files.
+- Saves: script numbers after muzzle.inc move; the same one-time loss of running timers as the "robz changes" merge of this day.
+- Test: open item N-938.
 
 ## Tracer sound of guns removed (2026-12-24, not run in the game)
 
@@ -57,7 +187,8 @@ Credits: credit.md sections 5 to 8. Open items N-938 to N-942.
   unused on 2026-11-28) and two missions of 3v3_alexandria (map removed on 2026-12-04).
 - Gun sounds: layered near / middle / far sounds with tails for rifles, pistols, submachine guns, machine guns and cannons
   (sound/weapon/shot/layered). Guns that only RobZ has get the set of the gun they are built from. Without a layered set, old sound kept:
-  gun 75mm_m75_18, 125mm_ampulomet, mgun mg13, zb24_s, mannlicher_m1895, beretta_m1934.
+  gun 75mm_m75_18, 125mm_ampulomet, mgun mg13, zb24_s, mannlicher_m1895, beretta_m1934. (All but the 125mm_ampulomet named sounds
+  that do not exist; mended the same day, see "Layered gun sounds and other sound faults".)
 - Vehicles: set/interaction_entity/layered_sounds.inc is generated per unit by build/layered/layered_vehicle_gen.js. The item's own file put
   17 to 20 events on every vehicle and took the M16 over the limit; this one adds 1 event to 2 units. Highest count 249 of 250, on AS64
   Enhanced 250 of 250 (M16, both as before). It also links the sounds again after a load, which the item did not. Run it again after a change of a gun or a vehicle's weapons.
@@ -75,7 +206,7 @@ Credits: credit.md sections 5 to 8. Open items N-938 to N-942.
   split from. Winter and desert uniforms are switched on by a trigger in 184 missions (121 snow, 63 desert); the item had 158, the others are
   snow and desert missions of RobZ it did not cover. Script in robz_godny_human.inc, at the end of robz_load.inc.
 - 22 headgear pictures cropped by 1 to 3 pixels: the engine does not load a compressed picture whose side is not a multiple of 4.
-- Saves: script numbers move (generic.inc, vehicle.inc, tank.inc, tank/*.inc, new/tank_sounds*.inc). Running script timers of a save made before this version are lost
+- Saves: script numbers move (generic.inc, vehicle.inc, tank.inc, tank/*.inc, car.inc, new/tank_sounds*.inc). Running script timers of a save made before this version are lost
   once. tests/check_script_numbers.py reports it; the list is written again when the version is packed.
 
 ## Conquest: sections, parachute companies, captured tanks, five formations (2026-12-24, not run in the game)

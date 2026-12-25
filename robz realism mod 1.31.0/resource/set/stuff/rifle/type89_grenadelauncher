@@ -4,6 +4,8 @@
 	{entity "type89zhidan"}
 	{filling "ammo 5cm_grenade" 1}
 	{fireSound "reactive/type89_mortar"}
+	{tag "ls_carcano_m91_s"} ;LS ; 2026-12-25 owner: "Fix the shell hits and the sounds": the Type 89 had no mid or far layer and measured -13.8 / -20.2 / -25.2 dB K at 30 / 60 / 100 m against the line -5.4 / -6.8 / -10.9; with class "blast small" and this layer -7.7 / -7.7 / -10.8. Was: no line
+	{reloadSound "rifle_at"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": the weapon had no reload sound. Was: no line
 	{inventory
 		{size 4 2}
 		{link_bone "gun_back"}

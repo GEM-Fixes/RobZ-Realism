@@ -5,7 +5,7 @@
 	{entity "solothurn_31m"}
 	{fireSound "layered/mguns/solothurn_31m_b/near/"} ;LSWAS 	{fireSound	"mgun/solothurn_31m/"}
 	{tag "ls_solothurn_31m_b"} ;LS
-	{reloadSound "bar_reload"}
+	{reloadSound "bar"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "bar_reload"}
 	{RechargeTime 5}
 	("recoveryTime" r(700))
 	("speed" s(808))

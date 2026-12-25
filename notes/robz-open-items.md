@@ -11317,10 +11317,48 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and 4 s after the smoke starts, loaded: the cloud goes on and ends at its time. Open [I]: the zones rest on the base
                   game's /properties/piece.ext, which is not in this repository.
                   The script lines stand at the end of robz_load.inc (N-932).
-            N-943 OPEN 2026-12-24 seven cook-off effects are silent, from before the merge of "robz changes": {sound "explosion/vehic_die_new"} names no
-                  file; sound/detonation/vehic_die_new.wav exists and fire_cooking_explosion.def uses it. Files: fire_cooking_body.inc and
-                  fire_cooking_explosion_flames, _med_high, _presmoke, _turret_ring, _turret_ring2, _turret_smoke (.def). A change is heard in
-                  the game, so the owner decides. Also: 160 uniform models of the item have no snow or desert picture (Japanese, crews,
+            N-949 TEST 2026-12-25 one burst per hit, loudness of big explosions and mortars (CHANGES 2026-12-25). In game: (1) game.log has no error of generic.inc;
+                  (2) HE, a rifle grenade and white phosphorus low and high on wood, concrete, sand, ice, a tank, a soldier, a boat, and at a shore: one burst;
+                  (3) 203 mm, bomb, 15 cm and satchel at 60 and 300 m; (4) all mortars at 60 to 200 m, the hand-carried ones too.
+                  Left: (a) the Goliath plays two explosions 0.1 s apart (tank.inc:2658-2664 ex_fg_maximum, then the ground burst of its charge); (b) AP, 20-40 mm
+                  flak and incendiary rounds that hit the ground without a ricochet detonate twice in the engine (eBullet.cpp 743-751, 567-571), no data fix [I];
+                  (c) the HVAR rocket has the bomb sound; (d) the falling barrage shells of explosive.inc may burst twice (ground_hit and contact) [T];
+                  (e) type_89_knee_mortar_shot.wav is clipped in its first 60 ms; (f) wob_he_s5 files are 2.8 dB quieter than wob_he_s4.
+            N-948 PART DONE 2026-12-25 (points 1 and 2 fixed the same day, see N-949; 3 and 4 open) loudness of guns and explosions (owner: "Actually listen to the sounds"). Measured twice from the files with separate programs
+                  (BS.1770, 400 ms); nothing changed. The order is right (pistol and SMG, rifle and machine gun, 20-50 mm, 75 mm, 88 mm and up), the
+                  differences are smaller than in reality. Found: (1) wob_he_s5 and s6 (203 mm and up, bombs) are as loud as s4 in the file, but have the class
+                  "artillery" (50 m) and s4 has "blast he big" (200 m): from 200 m on they are 12 dB quieter than the smaller burst, at 56 m 1 to 2 dB. The godny
+                  mod has the same setting. (2) reactive/mortar_light (50 and 60 mm mortars) is 19 dB under reactive/mortar in the file. (3) Enfield is 3 dB
+                  over Mauser and Mosin near, 5 dB far; MG 34 4 dB and MG 42 6 dB under the M1919 at 100 m and more. (4) The middle and far layers ask
+                  for volume 1.5 to 2.4 and the game stops at 1.0: with the effects volume at 50 % explosions lose 6 dB, near guns about 2 dB. Proposal: (1) and (2).
+            N-947 TEST 2026-12-25 missing sounds and effects (CHANGES 2026-12-25). In game: (1) game.log: no "unknown sound file", no error of generic.inc or
+                  water.inc; (2) HE of 20, 75, 105, 150 mm on a tank low (hull) and high (turret), on a wooden and a concrete wall and on a soldier: one
+                  burst, the look stays; (3) the same on mud, water, a wooden bridge, snow; bursts of a machine gun into water (frame rate); (4) an anti-tank mine;
+                  (5) mortars at 50, 300 and 800 m, also after save and load; (6) reload of the guns in the list; rifle grenades; a jam; a hit on a
+                  helmet (one sound?); (7) trucks and cars of the list: engine, idle, turret of the flak trucks; Goliath; Lancia; (8) voices of Ostfront,
+                  Commonwealth, Japanese tanks, British guns; (9) smoke of towed guns, original game and AS64 Enhanced; (10) memory of the 32-bit game.
+                  Open: Finland, Italy, Hungary, Romania and Bulgaria have no voices of their own; which voice they get is a choice of the owner.
+            N-946 OPEN 2026-12-24 sound gaps found in the comparison with the full godny mod (3449886519). They are older than the merge and the same in
+                  the godny mod. Reload sounds, the smoke barrage and N-943 fixed 2026-12-25. Left: the blocks of the B1 bis and the Lorraine
+                  (new/tank_sounds.inc) name engine sounds that do not exist; no unit uses these blocks.
+                  Other finds, not changed: (1) np_sdkfz8_single has not the heavy mine rule (N-894) and the windscreen glass rule of np_sdkfz8 (car.inc); (2) pz6e_hun, pz6e_hun_vet,
+                  turan1_44 and turan2_vet have no smoke launcher, the vehicles they were split from have one (robz_smoke_launchers.inc);
+                  (3) wooden bridge: fixed 2026-12-25; (4) sound/weapon/shot/mgun/dshk_burst holds a .svn folder (21 files, not needed); (5) distant_cannon_medium
+                  and distant_cannon_large are named by no script any more, only the layered generator may ask for them.
+            N-945 TEST 2026-12-24 engine, track and explosion sounds of the full godny mod (CHANGES 2026-12-24). In game: (1) Tiger, Panther,
+                  Panzer II, Sd.Kfz. 251 (20 files) and small HE bursts (wob_he_s1, 13 files, mono before) are stereo: check that the
+                  sound comes from its place and fades with distance; (2) a Tiger that
+                  idles and drives for more than 40 s: a click where the engine sound starts again; (3) Sd.Kfz. 251 and 250, Mittlever, Panther: idle and
+                  engine stop are very quiet (made so); (4) BT-7, Sd.Kfz. 182, half-tracks: rev at start and stop, at most every 1.5 s;
+                  (5) the copies: Sd.Kfz. 8 and 251 bought alone, Hungarian Sd.Kfz. 251, IS-2 of 1944: not the engine of the base game;
+                  (6) heavy fire of small HE shells: explosions are not cut off (they last 3 to 6 s now); (7) a machine gun put on the empty mount of a
+                  Churchill VII and an M4A1 (76) engineer tank: all layers, also after save and load, also after a change of the gun; (8) BM-13 and
+                  Panzerwerfer 42 on sand, snow, ice, a puddle, a wooden bridge and a tank; (9) memory of the 32-bit game (+126 MB of sound files);
+                  (10) game.log: no "unknown sound file".
+            N-944 TEST 2026-12-24 new textures of the M4A3E8 (CHANGES 2026-12-24). In game: the tank on a normal, a snow and a desert map, burnt
+                  and as a wreck: no parts with a wrong picture, brightness fits the other Shermans.
+            N-943 DONE 2026-12-25 seven cook-off effects named a sound that does not exist ("explosion/vehic_die_new"). The line is switched off, not pointed at
+                  another blast: the cook-off has its own sound and would play twice. Also: 160 uniform models of the item have no snow or desert picture (Japanese, crews,
                   *_t1 to *_t4); these men keep their normal look on such maps, by the design of the item.
             N-942 OPEN 2026-12-24 size of the repository: the merge of "robz changes" adds about 1.6 GB in 11,600 files, largest file 12 MB. GitHub
                   refuses a push over 2 GB and advises to stay below 5 GB. The commits are split by kind (sound, texture, entity, rest).
@@ -11344,7 +11382,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (4) save, load, fire: the far layers are still heard; (5) pz4g_ger2 and sdkfz234_ger2: one sound per shot; (6) 155 stereo
                   sounds: do they fade with distance; (7) a large firefight: no sounds cut off; (8) explosion s6 has one sound now, was 12:
                   too uniform?; (9) memory of the 32-bit game: 576 MB of layered sounds; (10) engine and track sounds of Stuart, Chaffee, Marder, StuG;
-                  (11) a tank that turns and stops often: the engine rev at most every 1.5 s.
+                  (11) a tank that turns and stops often: the engine rev at most every 1.5 s; (12) 2026-12-24 after the fix of the covered layers
+                  (CHANGES "Layered gun sounds"): Sherman, Panzer IV and Tiger, main gun close, at 150 m and at 500 m: the sound changes with
+                  distance; coaxial, hull and roof machine gun at 150 m; Ha-To and Toldi with rockets are heard at 500 m;
+                  the seven guns that were silent (Semovente M75/18, MG 13, Beretta 1934, Brixia, Mannlicher 1895, ZB 24 sniper, FNAB) are heard.
+                  Test with RobZ packed after this change and the Workshop item "robz changes" switched off: the last game log of 2026-12-24
+                  (19:45) had RobZ 1.31.6 from before the merge with the item on top.
             N-937 TEST 2026-12-24 owner: "Crews should fire smoke at vehicles if they run out"; "For robz wp should be lower in targeting unless
                   the vehicle is open topped" (CHANGES 2026-12-24, BALANCE 0zzzzzzzzz8). In game: (1) a leFH 18 or StuH 42 with smoke alone, an
                   enemy tank in view: it fires smoke at it, in 1.3.0 Enhanced it stops while the cloud stands between; with one HE left: the HE

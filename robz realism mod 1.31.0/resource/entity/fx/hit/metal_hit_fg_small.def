@@ -1,4 +1,5 @@
-; same as the other 1 def here; body in metal_hit_fg_body.inc
+; body in metal_hit_fg_body.inc (also used by metal_hit_fg_small.def, metal_hit_fg.def and metal_hit_fg_quiet.def)
 {fx
+	{sound "detonation/wob_he_s2"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": 75-90 mm HE on steel played the aircraft bomb (base-game and godny files mixed); now the new wob burst of its size, as ex_fg_small on the ground. Was: the sound line {sound "detonation/air_bomb"} in metal_hit_fg_body.inc
 	(include "metal_hit_fg_body.inc")
 }

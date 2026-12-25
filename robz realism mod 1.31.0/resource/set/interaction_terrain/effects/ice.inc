@@ -105,7 +105,7 @@
 			else stuff "wp ammo"
 			{spawn "ex_wp"}
 			else stuff "dynamite"
-			{spawn "ex_bomb_big_snow"}
+			{spawn "ex_satchel_snow"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big_snow"}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big_snow"}
 			else stuff "grenade"
@@ -133,6 +133,13 @@
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "mortar"
 			{spawn "ex_bomb_big_snow"}
+			; 2026-12-24 owner: "explosion fx for bm 13 16 is not right": rockets without a size_ tag, same burst as on open ground. Was: the aircraft bomb burst of "big shell fg bomb" below (ex_bomb_big_snow)
+			else stuff "medium_deep_fx bomb"	; M-13 (BM-13, BM-13-16); crater as on snow and open ground
+			{spawn "ex_fg_medium_w"}
+			{spawn "crater_norm" terrain_texmod}
+			else stuff "small_deep_fx bomb"	; Panzerwerfer 42; crater as on snow and open ground
+			{spawn "ex_fg_small_w"}
+			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_minimum fg"
 			{spawn "ex_fg_minimum_w"}
 			else stuff "shell size_minimum"
@@ -175,11 +182,14 @@
 			{spawn "shockwave"}
 			{spawn "ex_anti_small"}
 			{spawn "snow_hit_big"}
+			else stuff "ap shell fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the launcher brixia45.fg (tags ap shell fg) reached "shell fg" below and made the big HE burst; same burst as the other launchers and ground.inc:193.
+			{spawn "ex_grenade_sm"}
+			{spawn "snow_hit_big"}
 			else stuff "shell fg"
 			{spawn "shockwave"}
 			{spawn "ex_mort_big_snow"}
 			else stuff "shell ap"
-			{spawn "ex_arm_sm"}
+			{spawn "ex_grenade_sm"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": launchers and AT rifle grenades (shell ap without a size tag) made the smoke shell puff ex_arm_sm; same burst as ground.inc:194. snow_hit_big spray kept. Was: {spawn "ex_arm_sm"}
 			{spawn "snow_hit_big"}
 			else stuff "mine antipersonnel"
 			{spawn "ex_mort_sm_snow"}

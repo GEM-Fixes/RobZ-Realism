@@ -11,9 +11,17 @@
 //     - the sounds are linked in {on spawn} (every vehicle and gun has that event already), which also runs again after a save is
 //       loaded: linked sounds are not in a save (eInteractionEntity m_sounds), tags are. The item linked them once behind a saved tag,
 //       so after a load only the near layer was left.
+//     - {weapon} of a place, or the inventory item that is put on the place ({user "mgun"}): most roof machine guns. 2026-12-24 owner:
+//       "Layered sound got broken in the merge": those 136 guns were missing until then (only the near layer played).
+//     - a gun with no layered sound (Toldi with rockets) plays the old distant sound of its size; a mortar never does (2026-12-25:
+//       mortars carry an ls_ tag of a fitting gun set for mid and far, their own thump stays the near; Ha-To had distant_cannon_verylarge)
+//     - 2026-12-25: *.weapon stuff files (mortars, rockets, launchers) are read too: a def names them "weapon <name>" (word set)
 //     - no {on "link_weapon"} and no {on "layered_default_*"}: those were 1 to 4 custom events per unit.
-//   What is lost: a weapon put into a vehicle slot by hand keeps the mid and far layer of the def's weapon (the near layer is the
-//   fireSound of the weapon itself and follows it).
+//     - a mount that comes EMPTY (EMPTY_MOUNTS: Churchill VII and IX, both M4A1 engineer tanks; owner 2026-12-24: "Fix those three"): the gun
+//       a player puts there is read in {on "link_weapon"} (no new event, vehicle.inc has it), kept as a tag, and gets all its layers.
+//       Tag ls_<slot>_<sound>_l = its sounds are linked now; {on spawn} clears it and links again, as sounds are not in a save.
+//   What is lost: a machine gun put by hand on a mount that came with one keeps the mid and far layer of the def's gun (the item did
+//   the same after the first shot). The near layer is the fireSound of the weapon itself and always follows it.
 //
 // usage
 //   node layered_vehicle_gen.js --mod "<RobZ mod folder>" --game "<AS2 folder>" --types layered_types.json --out <file>
@@ -34,6 +42,7 @@ const A = process.argv.slice(2);
 const arg = (n, d) => { const i = A.indexOf(n); return i >= 0 ? A[i + 1] : d; };
 const args = n => A.reduce((a, x, i) => (x === n ? a.concat(A[i + 1]) : a), []);
 const MOD = arg('--mod'), GAME = arg('--game'), OUT = arg('--out'), TYPES = arg('--types', path.join(__dirname, 'layered_types.json'));
+const EMPTY_MOUNTS = ['churchill_mk_vii', 'churchill_mk_ix', 'm4a1_eng', 'm4a1_76w_eng'];   // units whose empty machine gun mount gets the layers of any gun put on it
 const LIMIT = 250, MIN = Number(arg('--min', 247));
 if (!MOD || !GAME || !OUT) { console.error('usage: see the head of this file'); process.exit(2); }
 const T = 'C:/dev/as64/src/tools/';
@@ -54,9 +63,13 @@ const walk = (dir, acc) => { let l; try { l = fs.readdirSync(dir, { withFileType
 for (const layer of stuffLayers) {
   for (const p of walk(path.join(layer, 'set', 'stuff'), [])) {
     const name = path.basename(p).toLowerCase();
-    if (name.includes('.')) continue;                      // patterns (x.pattern), presets: no weapon
-    if (stuff.has(name)) continue;                         // a higher layer has it
-    stuff.set(name, parseStuff(rd(p), p));
+    // 2026-12-25 owner: "Fix the missing ones as you see fit": every *.weapon file (mortars, rockets, launchers) was skipped, so 62
+    //   vehicle slots got no mid or far layer. Was: if (name.includes('.')) continue; / if (stuff.has(name)) ... / stuff.set(name, ...)
+    if (/\.(pattern|presets|fsm)$/.test(name)) continue;   // patterns, presets: no weapon
+    const parts = name.split('.'), key = parts.length > 1 ? parts.slice().sort().join(' ') : name;   // 81mm_m1.weapon = stuff "weapon 81mm_m1" (file name tags, SDL-57)
+    if (stuff.has(key)) continue;                          // a higher layer has it
+    stuff.set(key, parseStuff(rd(p), p));
+    if (parts.length > 1 && parts[parts.length - 1] === 'weapon' && !stuff.has(parts[0])) stuff.set(parts[0], stuff.get(key));   // a bare {weapon "90mm_type97"} finds the .weapon file too
   }
 }
 function parseStuff(raw, p) {
@@ -71,7 +84,9 @@ function parseStuff(raw, p) {
 }
 // a weapon of the base game that no layer has: the game's own file (vfs)
 const STUFF_DIRS = ['gun', 'mgun', 'rifle', 'smg', 'pistol', 'bazooka', 'flame', 'smokegun', 'special', 'reactive', 'missile', 'bombing'];
+const nk = n => String(n).toLowerCase().split(/\s+/).filter(Boolean).sort().join(' ');   // stuff names are word sets: 'weapon 81mm_m1' = '81mm_m1 weapon'
 function stuffGet(n) {
+  n = nk(n);   // 2026-12-25 (dotted *.weapon names, see the stuff walk). Was: no line
   if (stuff.has(n)) return stuff.get(n);
   for (const d of STUFF_DIRS) { const k = 'resource/set/stuff/' + d + '/' + n; const b = src.readVfs ? src.readVfs(k) : src.get(k);
     if (b) { const s = parseStuff(b.toString('latin1'), '(game) ' + k); stuff.set(n, s); return s; } }
@@ -81,7 +96,7 @@ function stuffGet(n) {
 const norm = s => (s || '').toLowerCase().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
 const oldFire = new Map();
 for (const [, s] of stuff) if (s && s.ls.length && s.was) { const k = norm(s.was); if (!oldFire.has(k)) oldFire.set(k, s.ls[0]); }
-const chain = n => { const c = []; const seen = new Set(); while (n && stuffGet(n) && !seen.has(n)) { seen.add(n); c.push(n); n = stuff.get(n).from; } return c; };
+const chain = n => { const c = []; const seen = new Set(); while (n && (n = nk(n)) && stuffGet(n) && !seen.has(n)) { seen.add(n); c.push(n); n = stuff.get(n).from; } return c; };
 // the weapon's type: its own ls_ tag first (the most derived file), then up the {from} chain; then its fireSound
 function typeOf(weapon) {
   const c = chain(weapon); if (!c.length) return { type: null, why: 'no stuff file' };
@@ -101,22 +116,49 @@ for (const it of folderDefs.concat(gameDefs)) {
   let t; try { t = sdlx.read(it.get(), { file: it.file, key: it.key, open: src.open, onError() {} }); } catch (e) { continue; }
   if (!t || !t.root) continue;
   const tags = new Set(), places = {};
+  const slots = new Set(), linked = new Set(), mounted = [];   // weapon places of the unit; [slot, weapon] of the inventory items put on a place
+  let inWeapons = 0;
   const w = n => { const p = M.parts(n, false); const k = p.keyTok && p.keyTok.k === 'IDENT' ? p.keyTok.text.toLowerCase() : null;
     if (k === 'props') for (const x of p.toks) if (x.k === 'STRING') x.value.toLowerCase().split(/\s+/).filter(Boolean).forEach(s => s[0] === '-' ? tags.delete(s.slice(1)) : tags.add(s));
+    const weapons = k === 'weaponry' || (k === 'extender' && p.toks[0] && /weapon/i.test(p.toks[0].value || ''));
+    if (weapons) inWeapons++;
+    if (k === 'item' && p.toks[0] && p.toks[0].k === 'STRING') for (const c of p.kids) { const cp = M.parts(c, false);
+      if (cp.keyTok && cp.keyTok.k === 'IDENT' && cp.keyTok.text.toLowerCase() === 'user' && cp.toks[0] && cp.toks[0].k === 'STRING') mounted.push([cp.toks[0].value.toLowerCase(), p.toks[0].value.toLowerCase()]); }
     if (k === 'place' && p.toks[0] && p.toks[0].k === 'STRING') { const slot = p.toks[0].value.toLowerCase();
+      if (inWeapons) slots.add(slot);
       for (const c of p.kids) { const cp = M.parts(c, false);
+        if (inWeapons && cp.keyTok && cp.keyTok.k === 'IDENT' && cp.keyTok.text.toLowerCase() === 'linkbone') linked.add(slot);
         if (cp.keyTok && cp.keyTok.k === 'IDENT' && cp.keyTok.text.toLowerCase() === 'weapon' && cp.toks[0] && cp.toks[0].k === 'STRING' && !(slot in places)) places[slot] = cp.toks[0].value.toLowerCase(); } }
-    for (const c of p.kids) w(c); };
+    for (const c of p.kids) w(c);
+    if (weapons) inWeapons--; };
   for (const c of M.parts(t.root, true).kids) w(c);
+  // a gun that lies in the inventory and is put on a place ({item "browning" ... {user "mgun"}}): most roof machine guns
+  for (const [slot, weapon] of mounted) if (slots.has(slot) && !(slot in places)) places[slot] = weapon;
   const name = path.basename(it.key).replace(/\.def$/i, '').toLowerCase(); tags.add(name); tags.add('generic');
-  ents.push({ name, key: it.key, tags, places, cfg: {}, game: gameDefs.includes(it) });
+  // a mount with a bone for a gun of the inventory (LinkBone) and no gun on it
+  const empty = [...linked].filter(x => /^mgun/.test(x) && !(x in places));
+  ents.push({ name, key: it.key, tags, places, empty, cfg: {}, game: gameDefs.includes(it) });
 }
 const byName = new Map(ents.map(e => [e.name, e]));
 let bad = 0; const noSound = [];
 for (const e of ents) for (const slot of Object.keys(e.places).sort()) {
   const r = typeOf(e.places[slot]);
   if (r.type && !TT.types[r.type]) { console.error('ERROR type ' + r.type + ' of ' + e.places[slot] + ' is not in the table'); bad++; continue; }
-  if (r.type) { e.cfg[slot] = r.type; (e.why = e.why || {})[slot] = r.why; } else if (stuffGet(e.places[slot]) && /[\\/](gun|mgun)[\\/]/.test(stuff.get(e.places[slot]).file)) noSound.push([e.name, slot, e.places[slot], r.why]);
+  if (r.type) { e.cfg[slot] = r.type; (e.why = e.why || {})[slot] = r.why; } else if (stuffGet(e.places[slot]) && /[\\/](gun|mgun|reactive|missile|bazooka|smokegun|pistol)[\\/]/.test(stuffGet(e.places[slot]).file)) noSound.push([e.name, slot, e.places[slot], r.why]);
+}
+
+// a gun with no layered sound keeps the one distant sound that muzzle.inc played until 2026-12-24 for a main gun with a muzzle_small,
+// _medium, _large or _maximum prop (see its head)
+const DISTANT = [[/^muzzle_small/, 'distant_small'], [/^muzzle_medium/, 'distant_cannon_medium'], [/^muzzle_large/, 'distant_cannon_large'], [/^muzzle_maximum/, 'distant_cannon_verylarge']];
+// a mortar: a reactive/ stuff file whose fireSound (up the {from} chain) is a mortar sound; rockets and launchers are not
+const isMortar = w => { const c = chain(w); const s = c.length && stuff.get(c[0]); if (!s || !/[\\/]reactive[\\/]/.test(s.file)) return false;
+  const f = c.map(n => stuff.get(n).fire).find(Boolean) || ''; return /mortar/i.test(f); };
+for (const [, d] of DISTANT) TT.types[d] = { links: [['far', 'weapon/shot/' + d + '/']], delay: 0, plays: ['far'], tailPlays: [] };
+for (const e of ents) for (const slot of ['gun', 'gun1_2']) {
+  if (!(slot in e.places) || e.cfg[slot]) continue;
+  if (isMortar(e.places[slot])) continue;   // 2026-12-25 owner: "Fix the missing ones as you see fit": a mortar got a cannon boom far off (Ha-To). Rockets keep it (Toldi). Was: no line
+  const d = DISTANT.find(([re]) => [...e.tags].some(x => re.test(x)));
+  if (d) { e.cfg[slot] = d[1]; (e.why = e.why || {})[slot] = 'no layered sound: distant sound of its muzzle_ prop'; }
 }
 
 // ---- 4. blocks: one per unit with sounds, keyed by its name; gated by a tag where the block also matches other units -------
@@ -146,6 +188,18 @@ for (const b of order) {
 for (const b of order) for (const [s, t] of b.hs) if (others.get(b.owner.name).some(y => y.cfg[s] !== t)) b.gated.add(s);
 // (after gating) a lower gated handler with the same sound as this unit keeps its tag: nothing to remove; ungated ones: see check 6
 
+// ---- 4b. empty mounts: every sound type a machine gun of the mod carries, in the order of the item's chain (first match wins there) -----
+const mgTypes = TT.order.filter(t => [...stuff].some(([, x]) => x && /[\\/]mgun[\\/]/.test(x.file) && x.ls.includes(t)));
+for (const [n, x] of stuff) if (x && /[\\/]mgun[\\/]/.test(x.file)) {   // a gun that inherits a second tag must still get its own sound
+  const all = [...new Set(chain(n).flatMap(c => stuff.get(c).ls))], first = mgTypes.find(t => all.includes(t));
+  if (all.length > 1 && first !== typeOf(n).type) console.log('note: on an empty mount ' + n + ' plays ' + first + ', its own sound is ' + typeOf(n).type); }
+const emptyOf = new Map();   // unit -> slot
+for (const n of EMPTY_MOUNTS) { const e = byName.get(n), b = blocks.get(n);
+  if (!e || !b || e.empty.length !== 1) { console.error('ERROR empty mount: ' + n + ' has ' + (e ? e.empty.length + ' empty mounts' : 'no def')); bad++; continue; }
+  const o = others.get(n).filter(x => x.empty[0] !== e.empty[0]); if (o.length) { console.error('ERROR empty mount: the block of ' + n + ' also runs on ' + o.map(x => x.name)); bad++; continue; }
+  emptyOf.set(n, e.empty[0]); }
+{ const o = ents.filter(e => e.empty.length && !EMPTY_MOUNTS.includes(e.name) && !/^ammo_box/.test(e.name)).map(e => e.name + (e.game ? ' (base game)' : '')); console.log('other units with an empty mount (ammunition boxes left out):', o.length, o.slice(0, 20).join(', ')); }
+
 // ---- 5. write ------------------------------------------------------------------------------------------------------
 const L = [];
 const today = '2026-12-24';
@@ -161,22 +215,48 @@ L.push('; Event budget (N-793, 250 a unit): no new event on a unit but {on fire 
 L.push(';   the generator counts every unit on both readers. The sounds are linked in {on spawn}, which runs again after a save is loaded');
 L.push(';   (linked sounds are not in a save). A block that also runs on another unit (its name is a prop there) plays on a tag ls_<slot>_<sound>.');
 L.push('; Script numbers: included by entity.set after robz_load.inc (the end of the scripts but for robz_late.inc). A save names a running');
-L.push(';   timer by its line: the tail {delay} lines here only last a fraction of a second. Regenerating moves only lines of this file.');
+L.push(';   timer by its line: the tail {delay} lines here only last a fraction of a second. Regenerating moves only lines of this file and of robz_late.inc, which starts no timer.');
 L.push('; ---------------------------------------------------------------------------------------------------------------------');
+if (emptyOf.size) {
+  const five = t => TT.types[t].links.map(([l]) => l).join(' ');
+  if (new Set(mgTypes.map(five)).size !== 1) { console.error('ERROR the machine gun sounds do not all have the same layers'); bad++; }
+  L.push('; ---- the gun a player puts on a mount that comes empty (owner 2026-12-24: "Fix those three"): ' + [...emptyOf.keys()].join(', '));
+  L.push(';   ls_mount_gun: which gun it is, as a tag ls_<slot>_<sound> (the tag is in a save); ls_mount_link: links its sounds once');
+  L.push(';   (tag ls_<slot>_<sound>_l, cleared at spawn because linked sounds are not in a save); ls_mount_fire: plays them');
+  L.push(';   e.g. ("ls_mount_gun" args mgun)');
+  L.push('(define "ls_mount_gun"');
+  L.push('\t{tags remove "' + mgTypes.map(t => 'ls_%0_' + t).join(' ') + '"}');
+  mgTypes.forEach((t, i) => { L.push((i ? '\t\telse' : '\t{if') + ' stuff "ls_' + t + '"'); L.push('\t\t\t{tags add "ls_%0_' + t + '"}'); });
+  L.push('\t}', ')');
+  L.push('(define "ls_mount_link"');
+  mgTypes.forEach((t, i) => { L.push((i ? '\t\telse' : '\t{if') + ' tagged "ls_%0_' + t + '"'); L.push('\t\t\t{if not tagged "ls_%0_' + t + '_l"', '\t\t\t\t{tags add "ls_%0_' + t + '_l"}');
+    for (const [layer, folder] of TT.types[t].links) L.push('\t\t\t\t{link_sound "ls_%0_' + t + '_' + layer + '" "' + folder + '"}'); L.push('\t\t\t}'); });
+  L.push('\t}', ')');
+  L.push('(define "ls_mount_fire"');
+  mgTypes.forEach((t, i) => { const ty = TT.types[t]; L.push((i ? '\t\telse' : '\t{if') + ' tagged "ls_%0_' + t + '"');
+    for (const p of ty.plays) L.push('\t\t\t{play_sound "ls_%0_' + t + '_' + p + '"}');
+    if (ty.delay) { L.push('\t\t\t{kill_delay "layered_tail_%0"}', '\t\t\t{delay ' + ty.delay + ' "layered_tail_%0"'); for (const p of ty.tailPlays) L.push('\t\t\t\t{play_sound "ls_%0_' + t + '_' + p + '"}'); L.push('\t\t\t}'); } });
+  L.push('\t}', ')');
+  L.push('; ---------------------------------------------------------------------------------------------------------------------');
+}
 const tq = (b, s, t) => 'ls_' + s + '_' + t;
 let nH = 0;
 for (const b of order) {
   const x = b.owner;
   if (!b.hs.size && !b.remove.length) continue;
   const list = Object.keys(x.places).filter(s => x.cfg[s]).map(s => s + ' ' + x.places[s] + ' = ' + x.cfg[s]).join(', ');
-  L.push('{"' + x.name + '"' + '\t; ' + (list || 'no layered sound') );
+  L.push('{"' + x.name + '"' + '\t; ' + (list || 'no layered sound') + (emptyOf.has(x.name) ? ', ' + emptyOf.get(x.name) + ' comes empty = the gun put on it' : ''));
   // spawn: tags (gated), links
   const sp = [];
   if (b.remove.length) sp.push('\t\t{tags remove "' + [...new Set(b.remove)].join(' ') + '"}');
   const add = [...b.hs].filter(([s]) => b.gated.has(s)).map(([s, t]) => tq(b, s, t));
   if (add.length) sp.push('\t\t{tags add "' + add.join(' ') + '"}');
   for (const [s, t] of b.hs) for (const [layer, folder] of TT.types[t].links) sp.push('\t\t{link_sound "ls_' + s + '_' + t + '_' + layer + '" "' + folder + '"}');
+  const em = emptyOf.get(x.name);
+  if (em) sp.push('\t\t{tags remove "' + mgTypes.map(t => 'ls_' + em + '_' + t + '_l').join(' ') + '"}', '\t\t("ls_mount_link" args ' + em + ')');
   if (sp.length) { L.push('\t{on spawn'); L.push(...sp); L.push('\t}'); }
+  if (em) { L.push('\t{on "link_weapon"', '\t\t{if name "' + em + '"', '\t\t\t("ls_mount_gun" args ' + em + ')', '\t\t\t("ls_mount_link" args ' + em + ')', '\t\t}', '\t}');
+    L.push('\t{on fire "' + em + '"', '\t\t("ls_mount_fire" args ' + em + ')', '\t}'); nH++; }
   for (const [s, t] of b.hs) {
     const ty = TT.types[t], ind = b.gated.has(s) ? '\t\t\t' : '\t\t';
     L.push('\t{on fire "' + s + '"'); nH++;

@@ -218,7 +218,7 @@
 		{link_sound "rotate_gun" "vehicle/turret/medium"}
 		{add_view	"flash_cannon_small"		"flashbarrel1"	"Foresight1"}
 		{add_view	"powdersmoke_big"		"flashbarrel1s"		"Foresight1"}
-		{add_view	"smoke_zenite"		    "smkafire"		"Foresight1"}
+		{add_view	"smoke_zenit"		    "smkafire"		"Foresight1"} ; 2026-12-25 owner: "Fix the missing ones as you see fit": no def named smoke_zenite exists, so the muzzle smoke never showed. Was: {add_view "smoke_zenite" "smkafire" "Foresight1"}
 	}
 	{on fire "gun"
 		{view start "flashbarrel1"}
@@ -243,7 +243,7 @@
 		{link_sound "rotate_gun" "vehicle/turret/medium"}
 		{add_view	"flash_cannon_small"		"flashbarrel1"	"Foresight1"}
 		{add_view	"powdersmoke_big"		"flashbarrel1s"		"Foresight1"}
-		{add_view	"smoke_zenite"		    "smkafire"		"Foresight1"}
+		{add_view	"smoke_zenit"		    "smkafire"		"Foresight1"} ; 2026-12-25 owner: "Fix the missing ones as you see fit": no def named smoke_zenite exists, so the muzzle smoke never showed. Was: {add_view "smoke_zenite" "smkafire" "Foresight1"}
 	}
 	{on fire "gun"
 		{view start "flashbarrel1"}
@@ -364,12 +364,14 @@
 ;   e.g. ("bt7_sound")
 (define "bt7_sound"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/bt"		}
-		{link_sound "engine"			"vehicle/engine/V-2"		}
-		{link_sound "engine_end"		"vehicle/engine/V-2_end"	}
-		{link_sound "exhaust"			"vehicle/engine/V-2_up"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc (full godny mod, workshop 3449886519). Was: none
+		{link_sound "move_end"		"vehicle/engine/bt5_up"}	; 2026-12-24 godny merge: new sound slot move_end, the rev of stopping (vehicle.inc). Was: none
+		{link_sound "move"				"vehicle/tracks/bt5"		}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/bt"
+		{link_sound "engine"			"vehicle/engine/bt5"		}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/V-2"
+		{link_sound "engine_end"		"vehicle/engine/bt5_end"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/V-2_end"
+		{link_sound "exhaust"			"vehicle/engine/bt5_up"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/V-2_up"
 		{link_sound "rotate_turret" 	"vehicle/turret/light"	}
-		{link_sound "idle"			"vehicle/engine/V-2_idle"}
+		{link_sound "idle"			"vehicle/engine/bt5_idle"}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/engine/V-2_idle"
 	}
 )
 ; break_glass: {volumes "glass%1"} {spawn "glass_hit2"} {delay}
@@ -787,7 +789,9 @@
 }
 {"sdkfz182h tank"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/jugdpanther"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc (full godny mod, workshop 3449886519). Was: none
+		{link_sound "move_end"		"vehicle/engine/pz6bh_up"}	; 2026-12-24 godny merge: new sound slot move_end, the rev of stopping (vehicle.inc). Was: none
+		{link_sound "move"				"vehicle/tracks/pz6bh"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/jugdpanther"
 		{link_sound "engine"			"vehicle/engine/pz6bh"		}
 		{link_sound "engine_end"		"vehicle/engine/pz6bh_end"	}
 		{link_sound "rotate_turret" 	"vehicle/turret/pz6"	}
@@ -798,7 +802,9 @@
 }
 {"sdkfz182b tank"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/jugdpanther"	}
+		{tags add "rev_sounds"}	; 2026-12-24 godny merge: engine rev at most once every 1.5 s, read in vehicle.inc (full godny mod, workshop 3449886519). Was: none
+		{link_sound "move_end"		"vehicle/engine/pz6bh_up"}	; 2026-12-24 godny merge: new sound slot move_end, the rev of stopping (vehicle.inc). Was: none
+		{link_sound "move"				"vehicle/tracks/pz6bh"	}	; 2026-12-24 godny merge: sound of the godny set. Was: "vehicle/tracks/jugdpanther"
 		{link_sound "engine"			"vehicle/engine/pz6bh"		}
 		{link_sound "engine_end"		"vehicle/engine/pz6bh_end"	}
 		{link_sound "rotate_turret" 	"vehicle/turret/pz6"	}

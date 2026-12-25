@@ -4,7 +4,7 @@
 	{entity "bredasafat88"}
 	{fireSound "layered/mguns/breda_safat_b/near/"} ;LSWAS 	{fireSound "mgun/fg42_shot"}
 	{tag "ls_breda_safat_b"} ;LS
-	{reloadSound "breda30"}
+	{reloadSound "mg42_reload"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": no sound file had the old name, so the reload was silent. Was: {reloadSound "breda30"}
 	("burst_long")
 	("recoveryTime" r(800))
 	("speed" s(730))
