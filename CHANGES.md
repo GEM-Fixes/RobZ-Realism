@@ -36,6 +36,12 @@ Mortars
 - Result at 60 and 100 m: up to 9 cm within 1.5 dB of the scale; 107 mm and up still 2 to 4 dB under it near the gun (the files are at their limit).
 - Generated script layered_sounds.inc follows; no line moved. Highest event count 249, on AS64 Enhanced 250, as before. Test: N-949.
 
+## KV-1 and KV-1S cheaper from 1943 on (2026-12-25, not run in the game)
+
+Owner 2026-12-25: "Do the kv1 prices", on the proposal with the T-34 as the reference. Values and reasons: BALANCE.md 0zzzzzzzzz2.
+- KV-1: 1943 625 -> 500 MP, 1944 and 1945 525 -> 425. KV-1S: 1943 625 -> 475, 1944 560 -> 425. Guards KV-1S, 1943 to 1945: 600 -> 525.
+- Kill scores follow. Four lines of the Conquest lists of 1943 follow (battalions.set). The other KVs keep their prices.
+
 ## Missing sounds and effects (2026-12-25, not run in the game)
 
 Owner 2026-12-25: "Test the pathing and data to all sounds and fx"; "Fix the missing ones as you see fit"; "make sure nothing will play twice".

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz2. KV-1 and KV-1S cheaper from 1943 on, by the T-34 (2026-12-25)
 0zzzzzzzzz9. Sounds, effects and uniforms of "robz changes": no balance value changed (2026-12-24)
 0zzzzzzzzz8. Smoke as the last round, WP lower except against open tops (2026-12-24)
 0zzzzzzzzz6. Guns and artillery start on fire at will (2026-12-24)
@@ -269,6 +270,26 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz2. KV-1 and KV-1S cheaper from 1943 on, by the T-34 (2026-12-25)
+
+Owner 2026-12-25: "Also kv1 and variants in robz are considered too weak because of the armor fix, especially in 44 -45 what price shift would
+you suggest. Use t34 as a reference"; then "Do the kv1 prices". Kill score follows the price. CP, cooldown and first buy time stay.
+
+| card | army | years | MP before | MP now | T-34 of the same years |
+|---|---|---|---:|---:|---:|
+| kv1 | Red Army | 1943 | 625 | 500 | 370 |
+| kv1 | Red Army | 1944, 1945 | 525 | 425 | 350 |
+| kv1s | Red Army | 1943 | 625 | 475 | 370 |
+| kv1s | Red Army | 1944 | 560 | 425 | 350 |
+| kv1s_guard | Soviet Guards | 1943 to 1945 | 600 | 525 | 430 |
+
+- Reason: same gun as the T-34-76, turret half as fast, KV-1 18.7 against 36 km/h. Against the German guns of 1941 and 1942 the old prices fit;
+  against the long 75 mm of 1943 to 1945 the armour is worth less. HE now wears a KV-1 out (it never did), still 2 to 3 times later than a T-34.
+- Price = T-34 price x root of (share of hits through the T-34 / through the KV x 1.17 for the milder heavy tank rows), less 4 to 8 percent for
+  speed and turret [E]. The weights of the German guns and of the angles are estimates [E]. Slope rule: notes/robz-slope-and-ricochet.md.
+- Unchanged: KV-85 (750, guard 850: level with the T-34-85), KV-1 and KV-1S of 1941 and 1942, KV-8, KV-2, captured KV-1 (no T-34 to compare).
+- Conquest 1943: four lines of as64 conquest/battalions.set follow the cards. Not run in the game [T].
 
 ## 0zzzzzzzzz9. Sounds, effects and uniforms of "robz changes": no balance value changed (2026-12-24)
 
