@@ -72,6 +72,13 @@ Mortars
 - Result at 60 and 100 m: up to 9 cm within 1.5 dB of the scale; 107 mm and up still 2 to 4 dB under it near the gun (the files are at their limit).
 - Generated script layered_sounds.inc follows; no line moved. Highest event count 249, on AS64 Enhanced 250, as before. Test: N-949.
 
+## ISU-122 hero card: command points and kill score back (2026-12-25, not run in the game)
+
+Owner 2026-12-25: "Sp isu122 is missing CP and score". Values: BALANCE.md 0zzzzzzzzz0.
+- A hero card takes its CP from the units it buys, and a unit's CP, kill score and capture weight stand in the entry named as the unit. The ISU-122 of 1945
+  had only its ordinary card, switched off on 2026-12-11. Now it has an entry without a card (rus/vehicles_44-45.set); the ordinary card stays off.
+- All hero cards of all armies and year lists compared: no other hero card that is on sale buys a unit without an entry.
+
 ## KV-1 and KV-1S cheaper from 1943 on (2026-12-25, not run in the game)
 
 Owner 2026-12-25: "Do the kv1 prices", on the proposal with the T-34 as the reference. Values and reasons: BALANCE.md 0zzzzzzzzz2.

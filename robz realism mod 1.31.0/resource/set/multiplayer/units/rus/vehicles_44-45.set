@@ -176,3 +176,7 @@
 
 ; 2026-11-29 audit F4: set-up entry only (no card) for a vehicle that cards of this list spawn; figures of the same vehicle's card in rus/vehicles_43.set
 {"m3"                    ("extra" t() sc(200) cw(0) cp(0))}	; twin m3 card (rus/vehicles_43.set:10)
+
+; 2026-12-25 owner: "Sp isu122 is missing CP and score": set-up entry only (no card) for the ISU-122 that isu_122_hero buys; its own card is switched off
+;   above since 2026-12-11. Figures of that card. Without it: no CP, no kill score, capture weight 1. If the card comes back, take this line out.
+{"isu122"                ("extra" t() sc(1300) cw(0) cp(25))}	; as the isu122_44 card

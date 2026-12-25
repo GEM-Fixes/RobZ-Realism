@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz0. ISU-122 hero card: 25 CP and 1300 kill score again (2026-12-25)
 0zzzzzzzzz2. KV-1 and KV-1S cheaper from 1943 on, by the T-34 (2026-12-25)
 0zzzzzzzzz9. Sounds, effects and uniforms of "robz changes": no balance value changed (2026-12-24)
 0zzzzzzzzz8. Smoke as the last round, WP lower except against open tops (2026-12-24)
@@ -270,6 +271,16 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz0. ISU-122 hero card: 25 CP and 1300 kill score again (2026-12-25)
+
+Owner 2026-12-25: "Sp isu122 is missing CP and score". The values are those of the ordinary ISU-122 card (isu122, isu122_44), which has 1300 MP.
+
+| unit | card | CP before | CP now | kill score before | kill score now | capture weight before | capture weight now |
+|---|---|---:|---:|---:|---:|---:|---:|
+| isu122 | isu_122_hero (Red Army, 1945, 8 SP) | 0 | 25 | 0 | 1300 | 1 | 0 |
+
+- Capture weight 0 is that of every tank: before, this ISU-122 took and held flags. Price (8 SP), cooldown and crew stay. Not run in the game [T].
 
 ## 0zzzzzzzzz2. KV-1 and KV-1S cheaper from 1943 on, by the T-34 (2026-12-25)
 
