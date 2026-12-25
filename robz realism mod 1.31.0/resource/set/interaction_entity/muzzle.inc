@@ -1,3 +1,5 @@
+; 2026-12-24 owner: delete the sound folder weapon/shot/tracer. Its 22 start_sound lines below are switched off (a leading ;), because the
+;   folder is not in the original game either and each shot would write "unknown sound file" into the log.
 {"muzzle_zenite"
 	{on spawn
 		{add_view	"flash_cannon_small"		"flashbarrel1"			"Foresight1"}
@@ -40,7 +42,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -53,7 +55,7 @@
 
 	{on fire "gun1_2"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -73,7 +75,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -85,7 +87,7 @@
 
 	{on fire "gun1_2"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -103,7 +105,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -116,7 +118,7 @@
 
 	{on fire "gun1_2"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -136,7 +138,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -149,7 +151,7 @@
 
 	{on fire "gun1_2"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -168,7 +170,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -180,7 +182,7 @@
 
 	{on fire "gun1_2"
 		{start_sound "weapon/shot/distant_cannon_medium/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot/"}
 		{spawn "volume_sphere_6m" 		"Foresight1" x}
 		{delay 1
@@ -199,7 +201,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_large/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_large/"}
 		{spawn "volume_sphere_10m" 		"Foresight1" x}
 		;{spawn "dust_shot_big" 					"basis"}
@@ -209,7 +211,7 @@
 
 	{on fire "gun1_2"
 		{start_sound "weapon/shot/distant_cannon_large/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_large/"}
 		{spawn "volume_sphere_10m" 		"Foresight1" x}
 		{spawn "dust_shot_big" 					"basis"}
@@ -225,7 +227,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_large/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_large/"}
 		{spawn "volume_sphere_10m" 		"Foresight1" x}
 		{spawn "dust_shot_big" 					"basis"}
@@ -234,7 +236,7 @@
 
 	{on fire "gun1_2"
 		{start_sound "weapon/shot/distant_cannon_large/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_large/"}
 		{spawn "volume_sphere_10m" 		"Foresight1" x}
 		;{spawn "dust_shot_big" 					"basis"}
@@ -249,7 +251,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_large/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_large/"}
 		{spawn "volume_sphere_10m" 		"Foresight1" x}
 		;{spawn "dust_shot_big" 					"basis"}
@@ -259,7 +261,7 @@
 
 	{on fire "gun1_2"
 		{start_sound "weapon/shot/distant_cannon_large/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_large/"}
 		{spawn "volume_sphere_10m" 		"Foresight1" x}
 		;{spawn "dust_shot_big" 					"basis"}
@@ -275,7 +277,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_large/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_large/"}
 		{spawn "volume_sphere_10m" 		"Foresight1" x}
 		;{spawn "dust_shot_big" 					"basis"}
@@ -285,7 +287,7 @@
 
 	{on fire "gun1_2"
 		{start_sound "weapon/shot/distant_cannon_large/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_large/"}
 		{spawn "volume_sphere_10m" 		"Foresight1" x}
 		;{spawn "dust_shot_big" 					"basis"}
@@ -302,7 +304,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_verylarge/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_heavy/"}
 		{spawn "volume_sphere_15m" 		"Foresight1" x}
 		{delay 1
@@ -341,7 +343,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_verylarge/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_heavy/"}
 		{spawn "volume_sphere_15m" 		"Foresight1" x}
 		{delay 1
@@ -370,7 +372,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_verylarge/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_heavy/"}
 		{spawn "volume_sphere_15m" 		"Foresight1" x}
 		{delay 1
@@ -399,7 +401,7 @@
 	}
 	{on fire "gun"
 		{start_sound "weapon/shot/distant_cannon_verylarge/"}
-		{start_sound "weapon/shot/tracer/"}
+		;{start_sound "weapon/shot/tracer/"}
 		{start_sound "weapon/shot/aftersounds/aftershot_heavy/"}
 		{spawn "volume_sphere_15m" 		"Foresight1" x}
 		{delay 1

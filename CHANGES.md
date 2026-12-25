@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Tracer sound of guns removed (2026-12-24, not run in the game)
+
+Owner 2026-12-24: delete the folder resource/sound/weapon/shot/tracer.
+- 24 files deleted: 8 in the folder, and its subfolders old, old2 and testsound, which nothing used.
+- muzzle.inc: the 22 lines that played it when a medium, large or maximum gun fires are switched off. The shot, its distant sound and
+  its after-sounds stay. The original game has no such folder, so with the lines left on each shot would write a warning into the log.
+- Saves: script numbers after muzzle.inc move; the same one-time loss of running timers as the "robz changes" merge of this day.
+
 ## Conquest: sections for every army on every road (2026-12-25, not run in the game)
 
 Owner 2026-12-24, after the first game: "Not everyone has sections", "Yes put them in". The first 16 left out the whole desert, the Pacific,
