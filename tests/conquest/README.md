@@ -26,6 +26,7 @@ files: change them by hand. The check reads them, and `--fix` writes `men` and `
 
 1. A formation, a line, a source: `plan.json` (one formation in a line). A name: `conquest_names.py`.
    `packs.json` has more formations and companies and all sections, ready as lists, with their names and sources.
+   Give an army at least two sections that are not unique in every sector where it has a formation. The sections of the Pacific stand there too.
 2. `python3 make_conquest_lists.py plan.json "../../robz realism mod 1.31.0"`
 3. `python3 check_conquest_data.py "../../robz realism mod 1.31.0"` must end with "All correct."
 

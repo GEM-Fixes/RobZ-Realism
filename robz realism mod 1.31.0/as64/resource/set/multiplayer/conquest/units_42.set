@@ -20,4 +20,8 @@
 	("unit_tank_info_sided" side(ger) name(mk3_cq) vehicle1(mk3) crew1(3) crew2(1) charge(10) tags(medium 42) group(cq_e1) button(v4) level(1) cost(370) fore(-53.0))
 	("unit_tank_info_sided" side(ger) name(crusaderii_cq) vehicle1(crusaderii) crew1(3) crew2(1) charge(10) tags(medium 42) group(cq_e2) button(v4) level(1) cost(325) fore(-49.0))
 	("unit_tank_info_sided" side(ger) name(m3stuart_eng_cq) vehicle1(m3stuart_eng) crew1(3) crew2(1) charge(10) tags(42) group(cq_e3) button(v3) level(1) cost(280) fore(-45.0))
+
+	; Parachute squad of the raid on El Djem: no "only-one", first drop as in the normal list, then 5 minutes
+	("squad_6_vehicle" side(usa) name(elites_drop_cq) vehicle1(airborne_spawner) member1(elite_sgt:1) member2(elite:3) member3(elitec:1) member4(eliteb:5) member5(elite3:1) member6(elite3b:1) charge(300) tags(42) group(cq_drop) button(squad1) level(1) cost(323) fore(1.0))
+	{"elites_drop_cq(usa)" {info "elites_drop(usa)"}}
 }

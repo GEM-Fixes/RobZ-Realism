@@ -28,4 +28,8 @@
 
 	; Pack howitzer of the airborne divisions: the normal list sells it in 1944
 	("unit_vehicle_supporters_info_sided" side(eng) name(m8_howitzer_cq) vehicle1(m8_howitzer) crew(2) charge(60) tags(artillery 45) group(cq_c5) button(v2) level(1) cost(320) fore(-1.0))
+
+	; Teishin squad of the Giretsu raid on Yontan: no "only-one", first drop as in the normal list, then 5 minutes
+	("squad_6_vehicle" side(jap) name(elites_drop_cq) vehicle1(airborne_spawner) member1(jap_teishin_type2rifle:2) member2(jap_teishin_type2rifle_apminer:3) member3(jap_teishin_mg:2) member4(jap_teishin_type100_44_apminer:4) member5(teishin_type97_atr:1) member6(teishin_type97_atr_asst:3) charge(300) tags(45) group(cq_drop) button(squad1) level(1) cost(355) fore(1.0))
+	{"elites_drop_cq(jap)" {info "elites_drop(jap)"}}
 }

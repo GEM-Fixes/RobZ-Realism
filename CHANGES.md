@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Conquest: sections for every army on every road (2026-12-25, not run in the game)
+
+Owner 2026-12-24, after the first game: "Not everyone has sections", "Yes put them in". The first 16 left out the whole desert, the Pacific,
+the second Wehrmacht army, the minor Axis and Japan. Now there are 65, and each army has at least two sections that are not unique in every sector where it
+has a formation. Needs the AS64 that has sections and the Pacific: sections.set names its sectors, and an AS64 with sections but without the Pacific
+refuses the file.
+- as64/resource/set/multiplayer/conquest/sections.set: 49 new sections from real units, new years for the flak of the Wehrmacht, the US half-tracks and the Soviet
+  AA machine guns. The sources stand in tests/conquest/packs.json. Weak ones: the Italian 90 mm trucks in 1943, the number of Japanese snipers, the size of
+  several platoons, US units in Egypt and Libya in 1942. Cards of 1944 stand in for Romanian and Italian vehicles of 1942 and 1943.
+- units_42.set, units_43.set, units_45.set: five cards that only Conquest sells: the parachute squad of the USA for 1942 and 1943 and of Japan for 1945, the
+  Bofors and the Churchill Mk.IV of the Commonwealth for 1943.
+- as64/localization: the names in English and eight languages. No native speaker has read them.
+
 ## The Pacific for AS64's Conquest mode (2026-12-24, not run in the game)
 
 Owner 2026-12-24: "Is there no Pacific?", "Build that as a separate task. Match varieties." Needs an AS64 that knows `atlas_pacific.set` (its branch

@@ -372,7 +372,7 @@ kept asking for 1944 cards that were not on sale. It gets no extra income on har
 
 Only for AS64 1.3.0 and later: the mod brings the lists of its Conquest mode. You lead a battalion of a real division through several battles:
 99 formations from the real tables of their armies and 88 companies that you can attach, with the cards you know. Beside them you can take one
-section, such as a Karl mortar, a flak section or captured Panthers. Paratroopers of the airborne formations and companies land by parachute
+of 65 sections, such as a Karl mortar, armoured cars, code talkers or captured Panthers. Every army has some on every front. Paratroopers of the airborne formations and companies land by parachute
 anywhere on the map. Normal matches do not change.
 
 The Pacific is there too, with roads through the Central Pacific, the Southwest Pacific and Burma: 15 sectors, 89 more formations and 55 more

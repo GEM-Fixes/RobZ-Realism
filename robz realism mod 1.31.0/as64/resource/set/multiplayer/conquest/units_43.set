@@ -7,9 +7,10 @@
 {units
 	(include "/set/multiplayer/units/_macros.inc")
 
-	; A vehicle and a gun that this year's list does not set up; the figures of their cards in other years
+	; Vehicles and a gun that this year's list does not set up; the figures of their cards in other years
 	{"t34_2_ger" {score 380} {cw 0} {cp 15}}
 	{"qf6_43" {score 350} {cw 2} {cp 10}}
+	{"mk4_42" {score 700} {cw 0} {cp 15}}
 
 	; British 6-pounder of 1943
 	("unit_vehicle_supporters_info_sided" side(eng) name(qf6_43_cq) vehicle1(qf6_43) crew(2) charge(20) tags(43) group(cq_c1) button(v2) level(1) cost(350) fore(-14.0))
@@ -24,4 +25,12 @@
 	; Guards airborne squad of the Dnieper drop
 	("squad_6_vehicle" side(rus) name(paras_drop_cq) vehicle1(airborne_spawner) member1(rus_para_sl:1) member2(rus_para_smg3:2) member3(rus_para_sa:2) member4(rus_para_rifle:2) member5(rus_para_mg:2) member6(rus_para_mg_asst:2) charge(300) tags(43) group(cq_drop) button(squad1) level(1) cost(308) fore(1.0))
 	{"paras_drop_cq(rus)" {info "paras_drop(rus)"}}
+
+	; Parachute squad of the raid on El Djem: no "only-one", first drop as in the normal list, then 5 minutes
+	("squad_9_vehicle" side(usa) name(elites_drop_cq) vehicle1(airborne_spawner) member1(usa_elite_sgt:1) member2(usa_82ndairborne_carbine:2) member3(usa_82ndairborne_sniper:1) member4(usa_82ndairborne_rifle:3) member5(usa_elite_grenadier:1) member6(usa_82ndairborne_bar:1) member7(usa_82ndairborne_barassist:1) member8(usa_82ndairborne_mg:1) member9(usa_82ndairborne_mgassist:1) charge(300) tags(43) group(cq_drop) button(squad1) level(1) cost(340) fore(0.0))
+	{"elites_drop_cq(usa)" {info "elites_drop(usa)"}}
+
+	; Commonwealth: the Bofors of the light anti-aircraft regiments, the Churchill of Tunisia
+	("unit_vehicle_supporters_info_sided" side(eng) name(bofors_cq) vehicle1(bofors) crew(2) charge(10) tags(43) group(cq_c4) button(v2) level(1) cost(250) fore(-6.0))
+	("unit_tank_info_sided" side(eng) name(mk4_cq) vehicle1(mk4_42) crew1(3) crew2(1) charge(10) tags(43) group(cq_e2) button(v4) level(1) cost(700) fore(-85.0))
 }
