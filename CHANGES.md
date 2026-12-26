@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Near bursts and direct hits of large rounds (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Is there no shrapnel classes above 203. If not we should definitely add them". Numbers: BALANCE.md, first topic.
+- A near burst from 75 mm up can destroy trucks, towed guns, mortars, machine guns on stands and rocket stands. Before, it never did. If it does not, it wears them, out to the edge of the blast.
+- Rounds from 183 mm up have a blast zone in which all of these, half-tracks, armored cars and light open tops are destroyed. From 280 mm up tanks too.
+- New classes: 280 mm, 28 and 30 cm rockets, BM-31, 38 cm rocket and aircraft bombs, 600 mm. Before, all of them counted as 203 mm.
+- Crews of open vehicles lose many more men within 5 m.
+- A near burst from 105 mm up can destroy half-tracks and armored cars, less often than a truck.
+- A direct hit from 280 mm up, and one on the hull from 183 mm up, always destroys a tank. On a track, a 203 mm shell destroys a heavy tank in about one case of three; else the track is gone.
+- A direct hit of 150 mm HE destroys a heavy tank at once in 40 percent of cases, on any plate. Before, the first hit on 66 mm and more never did.
+- The B-4 and Br-5 take the rows of the towed guns, before those of a closed tank. The Nebelwerfer 42 is in the class of the 28 cm rockets.
+- Files: robz_nearwear.inc (new, at the end of robz_load.inc), small guards in car, tank, robz_nearmiss, robz_nearmiss_cap and safety_bighe, 152 weapon files (one tag).
+
 ## Conquest: the ammunition section is a choice (2026-12-26, not run in the game)
 
 Owner 2026-12-26: "the extra 2 trucks we added were meant to be sections not added to main groups". Needs the AS64 with a stock for each kind of round.

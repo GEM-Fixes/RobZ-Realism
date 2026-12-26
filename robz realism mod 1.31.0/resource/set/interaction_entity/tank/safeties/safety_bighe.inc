@@ -47,6 +47,7 @@
 ;   -------------------  ------------------  -----------------------  -------------------  --------------  -----------
 ;   light, armoured car  knocked out         knocked out              knocked out          knocked out     knocked out
 ;   medium               KO 0.65, else 6     KO 0.65, else 6          knocked out          knocked out     knocked out
+;   2026-12-26: from 183 mm up every hull hit knocks out, from 280 mm up every hit; the rows below for c2 and c3 are the old numbers
 ;   heavy                hold 0.3 + 2 steps  side, turret: hold 0.3   KO 0.5, else 6       knocked out     KO 0.8 / 8
 ;                        + 10 q              + 6 steps; rear 4 steps
 ;   super heavy          1 step + 10 q       3 steps                  4 steps              KO 0.5, else 6  KO 0.5 / 6
@@ -96,22 +97,24 @@
 ; ---- minimum band by vehicle class (TUNING table above) ----
 (define "robz_bighe_medium"
 	{if tagged "bh_c1" ("robz_bighe_ko_or" g(%g) k(0.65) s(6))
-		else ("robz_bighe_ko" g(%g))
+		else tagged "sg_dh_trackleft" else tagged "sg_dh_trackright" else tagged "sg_dh_wheel" else ("robz_bighe_ko" g(%g))	; 2026-12-26 owner: "Do R3, R4, R9": 183 to 210 mm on a track or wheel: robz_nearwear.inc rolls. Was: always knocked out
 	}
 )
 (define "robz_bighe_heavy"
-	{if tagged "bh_c1"
-		{if tagged "bh_ff" {if rand 0.3 {tags add "wh_%g"}}("robz_wp_add" p(%g) steps(2) cap(10))("robz_wp_addq" p(%g) q(10) cap(10))
-			else tagged "bh_fr" ("robz_wp_add" p(%g) steps(4) cap(10))
-			else ("robz_bighe_side" g(%g) h(0.3) s(6))
+	; 2026-12-26 owner: "Do R3, R4, R9": nw_fk = this 149 to 170 mm shell knocks out at once (rolled in robz_nearwear.inc, 0.40). bh_c3 never comes here (bh_thin). The branches changed places: the number of actions is the same.
+	;   Was: 149 to 170 mm never on the first hit; bh_c2 front 0.5 else 6 steps, else sure; bh_c3 front 0.8 else 8 steps, else sure
+	{if tagged "bh_c2"
+		{if tagged "sg_dh_trackleft" else tagged "sg_dh_trackright" else tagged "sg_dh_wheel" else tagged "bh_ff" ("robz_bighe_ko_or" g(%g) k(1.1) s(6))	; 2026-12-26 owner: "A direct hull 203 should also kill every time": 1.1 = sure; a track or wheel: robz_nearwear.inc rolls
+			else ("robz_bighe_ko" g(%g))
 		}
-		else tagged "bh_c2"
-		{if tagged "bh_ff" ("robz_bighe_ko_or" g(%g) k(0.5) s(6))
+		else tagged "nw_fk"
+		{if tagged "bh_none" ("robz_bighe_ko_or" g(%g) k(0.8) s(8))	; bh_none is never set, the row stays for the numbers in saves
 			else ("robz_bighe_ko" g(%g))
 		}
 		else
-		{if tagged "bh_ff" ("robz_bighe_ko_or" g(%g) k(0.8) s(8))
-			else ("robz_bighe_ko" g(%g))
+		{if tagged "bh_ff" {if rand 0.3 {tags add "wh_%g"}}("robz_wp_add" p(%g) steps(2) cap(10))("robz_wp_addq" p(%g) q(10) cap(10))
+			else tagged "bh_fr" ("robz_wp_add" p(%g) steps(4) cap(10))
+			else ("robz_bighe_side" g(%g) h(0.3) s(6))
 		}
 	}
 )
@@ -124,8 +127,9 @@
 			else ("robz_wp_add" p(%g) steps(3) cap(10))
 		}
 		else tagged "bh_c2"
-		{if tagged "bh_ff" ("robz_wp_add" p(%g) steps(4) cap(10))
-			else ("robz_bighe_ko_or" g(%g) k(0.5) s(6))
+		; 2026-12-26 owner: "A direct hull 203 should also kill every time": k = 1.1 on the hull (sure), 0.5 on the turret. Was: hull front 4 steps, all else 0.5. bh_none is never set, the row stays for the numbers in saves
+		{if tagged "sg_dh_trackleft" else tagged "sg_dh_trackright" else tagged "sg_dh_wheel" else tagged "bh_none" ("robz_wp_add" p(%g) steps(4) cap(10))
+			else ("robz_bighe_ko_or" g(%g) k(%k) s(6))
 		}
 		else
 		{if tagged "bh_ff" ("robz_bighe_ko_or" g(%g) k(0.5) s(6))
@@ -143,7 +147,7 @@
 		else tagged "bh_thin" ("robz_bighe_ko" g(%g))
 		else tagged "bh_mid" ("robz_bighe_medium" g(%g))
 		else "medium_tank" ("robz_bighe_medium" g(%g))
-		else "super_heavy_tank" ("robz_bighe_super" g(%g))
+		else "super_heavy_tank" ("robz_bighe_super" g(%g) k(%k))
 		else "heavy_tank" ("robz_bighe_heavy" g(%g))
 		else
 		{con "ROBZ-ALERT robz_bighe_class_unknown: a 149 mm class direct hit on a unit with no class tag or flag, medium rule used, in safety_bighe.inc robz_bighe_class"}
@@ -237,7 +241,7 @@
 (define "robz_bighe_direct"
 	{if stuff "fg"
 		{tags remove "bh_c1 bh_c2 bh_c3 bh_on bh_gt bh_ff bh_fs bh_fr bh_nopart bh_cm"}
-		{if stuff "shell_super" {tags add "bh_c3 bh_on"}
+		{if stuff "shell_super" {tags add "bh_c3 bh_on bh_thin"}	; 2026-12-26 owner: "How is a heavy tank surviving a karl or other similar size shells with direct hits": bh_thin = knocked out on every face, super heavy too. Was: front 0.8 (heavy), 0.5 (super heavy)
 			else stuff "size_maximum" {tags add "bh_c2 bh_on"}
 			else stuff "shell_maximum" {tags add "bh_c1 bh_on"}
 		}
@@ -259,9 +263,9 @@
 					else tagged "sg_dh_body" {tags remove "bh_nopart"}
 					else tagged "sg_dh_engine" {tags remove "bh_nopart"}
 					else tagged "sg_dh_transmission" {tags remove "bh_nopart"}
-					else tagged "sg_dh_trackleft" {tags remove "bh_nopart"}
-					else tagged "sg_dh_trackright" {tags remove "bh_nopart"}
-					else tagged "sg_dh_wheel" {tags remove "bh_nopart"}
+					else tagged "sg_dh_trackleft" {tags remove "bh_nopart nw_fk"}	; 2026-12-26 owner: "Do R3, R4, R9": nw_fk only for a plate
+					else tagged "sg_dh_trackright" {tags remove "bh_nopart nw_fk"}
+					else tagged "sg_dh_wheel" {tags remove "bh_nopart nw_fk"}
 				}
 				{if tagged "bh_nopart"
 					{con "ROBZ-ALERT robz_bighe_part_unknown: a 149 mm class direct hit met no pool part first, body pool used and no part roll, in safety_bighe.inc robz_bighe_direct"}
@@ -302,8 +306,8 @@
 				}
 				{if tagged "bh_gt" {tags remove "bh_ff bh_fr"}}	; turret group: the side numbers on every face (owner: turret near the side)
 				; minimum band on the group pool
-				{if tagged "bh_gt" ("robz_bighe_class" g(turret))
-					else ("robz_bighe_class" g(body))
+				{if tagged "bh_gt" ("robz_bighe_class" g(turret) k(0.5))
+					else ("robz_bighe_class" g(body) k(1.1))
 				}
 				; sure part damage, fittings, crew (bh_ff was cleared for the turret group: the gun roll keys on the part)
 				{if tagged "bh_c1" ("robz_bighe_parts_by" b(0.6) d(0.2) e(0.1))

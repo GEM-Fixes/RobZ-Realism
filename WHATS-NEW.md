@@ -137,8 +137,17 @@ through is knocked out, its crew bails out and it is destroyed. The size of that
 rear armour of each vehicle instead of one figure for its whole class. Only the core of a medium or large burst wears a
 tank, so near misses no longer grind it down, and wear can break fittings, the turret ring, the gun barrel, the sight,
 the transmission, the torsion bars or the engine. Some of these, such as a bent turret ring or barrel, cannot be fixed
-by a repair truck. Blast power now follows the real filler of each shell and rocket, and every shell of 183 mm and up
-hits a vehicle as hard as a 15 cm shell, so heavy artillery is a real threat to armour.
+by a repair truck. Blast power now follows the real filler of each shell and rocket, so heavy artillery is a real threat
+to armour.
+
+A near burst from 75 mm up can now destroy a truck, a towed gun, a mortar or a machine gun on a stand without a direct
+hit. If it does not, it wears them down, out to the edge of the blast. From 105 mm up it can destroy half-tracks and
+armoured cars too, less often than a truck. Very close to a shell of 183 mm and up nothing with thin armour survives, and
+very close to one of 280 mm and up no tank does. Crews of open vehicles lose many more men within 5 m.
+
+A direct hit of 183 mm and up on the hull destroys any tank. On a track, a 203 mm shell destroys about one heavy tank in
+three, and the others lose the track for good. A 150 mm high explosive shell destroys a heavy tank with the first hit in
+40 percent of cases.
 
 ## Fire and ammunition fire
 

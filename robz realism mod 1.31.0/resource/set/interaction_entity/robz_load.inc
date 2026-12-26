@@ -596,3 +596,8 @@
 		{link_sound "flame"		"fire/big"}
 	}
 }
+
+; ---- near bursts from 75 mm up: blast zone, shrapnel chances and wear of trucks, guns and light vehicles ----
+; 2026-12-26 owner: "Shrapnel zones are fare to weak, especially with wear to cannons and trucks"; "The new ones are to be just blast energy then moves over to shrapnel system overall". At the end so that no older line
+;   changes its number in saves. Was: none
+(include "robz_nearwear.inc")

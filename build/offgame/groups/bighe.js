@@ -8,8 +8,8 @@ const FIRST = {
   '222': { 'hull front': [1, 1], 'hull left': [1, 1] }, t70: { 'hull front': [1, 1], 'turret front': [1, 1] },
   t34: { 'hull front': [.65, 1], 'hull left': [.65, 1], 'turret front': [.65, 1] },
   pz4h: { 'hull front': [.65, 1], 'hull left': [1, 1], 'hull back': [1, 1] }, stug: { 'hull front': [.65, 1], 'hull left': [1, 1] },
-  tiger: { 'hull front': [0, .5], 'hull left': [0, 1], 'hull back': [0, 1], 'turret left': [0, 1] },
-  is2: { 'hull front': [0, .5], 'hull left': [0, 1] },
+  tiger: { 'hull front': [.4, 1], 'hull left': [.4, 1], 'hull back': [.4, 1], 'turret left': [.4, 1] },
+  is2: { 'hull front': [.4, 1], 'hull left': [.4, 1] },
 };
 // hits of 150 mm until out by steps alone. The last step is 1 in 2 per hit and sure one hit later (BALANCE.md 0zzzzzzzzzM),
 // so the unlucky count may be one higher, never more
@@ -61,7 +61,7 @@ function review(S, K) {
   const E = U('m26e4'), P = U('m26_pershing'), R = 'safety_pool.inc robz_pool_nose_plate';
   for (const s of ['he75', 'he105', 'he150', 'he203']) { for (const [v, side] of [['shield1', 'left'], ['shield2', 'back'], ['shield3', 'front'], ['shield4', 'front']]) K.is('m26e4 ' + s + ' on ' + v + ' (label ' + side + '): wear as on the nose of the M26', steps(E, v, side, s), steps(P, 'body1', 'front', s), R);
     K.is('m26e4 ' + s + ' on the plate before the mantlet: wear as on the mantlet of the M26', steps(E, 'shield5', 'top', s), steps(P, 'mantlet', 'front', s), R); }
-  K.near('m26e4 nose plate he203: knocked out by the first hit', first(E, 'shield2', 'back', 'he203'), .5, .002, R);
+  K.near('m26e4 nose plate he203: knocked out by the first hit', first(E, 'shield2', 'back', 'he203'), 1, .002, R);
   // casemate: a mantlet hit that knocks it out rolls the three men behind the gun, 0.5 each. One that does not: the gunner alone
   for (const [n, folder] of [['stug3g', 'tank_medium'], ['su85', 'tank_medium']]) { const V = S.unit(n, folder), v = C.place(L, V, 'mantlet'), T = W_ + ' bq_cm';
     for (const m of ['gunner', 'charger', 'commander']) K.near(n + ' mantlet he203: ' + m + ' dead', first(V, v, 'front', 'he203', 'dead ' + m), .5, .002, T);

@@ -1,6 +1,6 @@
 // burst: fired shells on the real armour shapes: near bursts of 75 to 203 mm, and small HE on the engine deck and from the rear.
 // A burst of a fired shell carries the words of the GUN, not of the shell (engine: eBullet::Detonate). This group does the same.
-// Expected: owner rules of 2026-12-22: a first near burst never knocks out, a larger shell is not weaker than a smaller one,
+// Expected: owner rules of 2026-12-22: a first near burst never knocks out (2026-12-26: trucks and guns from 75 mm up yes, robz_nearwear.inc), a larger shell is not weaker than a smaller one,
 // a 105 mm shell is never worse than a 150 mm one at the same distance (knock-out, engine, crew), HE of 20 to 57 mm only damages. Text: BALANCE.md. Samples: 24 per cell, 48 in the comparisons, always the same seed.
 'use strict';
 const L = require('../lib.js'), C = require('../common.js');
@@ -45,12 +45,13 @@ function run(S, K) {
   ia.fire = (W, ev, c) => fire(W, ev, c && c.blast && words && c.source ? Object.assign({}, c, { source: words }) : c);
   try {
     // first near burst: none. Third burst: a 105 mm one is no worse than a 150 mm one (0.17 beside a T-70) with room for 24 samples
-    for (const [n, m, gs] of [['t70', 1, ['75 mm', '105 mm', '122 mm', '150 mm StuH 43', '203 mm']], ['t70', 2, ['105 mm']], ['hago', 2, ['105 mm']], ['lvt4', 1, ['105 mm', '105 mm gun2', '76 mm gun2', '150 mm']], ['nimrod', 1, ['105 mm', '88 mm gun2']], ['tacam_t60', 1, ['105 mm gun2', '76 mm gun2', 'HVAR']], ['222', 1, ['105 mm', '105 mm gun2', '76 mm gun2']], ['truck', 1, ['57 mm', '75 mm', '105 mm', '105 mm gun2', '150 mm']]]) {
+    for (const [n, m, gs] of [['t70', 1, ['75 mm', '105 mm', '122 mm', '150 mm StuH 43', '203 mm']], ['t70', 2, ['105 mm']], ['hago', 2, ['105 mm']], ['lvt4', 1, ['105 mm', '105 mm gun2', '76 mm gun2', '150 mm']], ['nimrod', 1, ['105 mm', '88 mm gun2']], ['tacam_t60', 1, ['105 mm gun2', '76 mm gun2', 'HVAR']], ['222', 1, ['105 mm', '105 mm gun2', '76 mm gun2']], ['truck', 1, ['57 mm']]]) {
       const rays = beside(ctxOf(n).x, m);
       for (const g of gs) { const r = go(n, g, rays, n === 't70' && g === '105 mm' ? 3 : 1), id = n + ' ' + g + ' beside, ' + m + ' m';
         K.is(id + ': knocked out by the first burst', L.r4(r.out[0]), 0, W_); if (r.out.length > 1) K.below(id + ': knocked out after the third burst', r.out[2], .25, W_);
         K.is(id + ': alerts', [...r.al].filter(a => /floor_hull_left|floor_break_missing|nm_band_gap|nm_family|pool_stuck/.test(a)).join(' '), '', W_); }
     }
+    for (const [g, least] of [['75 mm', .1], ['105 mm', .5], ['150 mm', .6]]) { const r = go('truck', g, beside(ctxOf('truck').x, 1), 1); K.put('truck ' + g + ' beside, 1 m: destroyed by the first burst', r.out[0] >= least, 'at least ' + least, L.r4(r.out[0]), 'robz_nearwear.inc: truck'); }
     // three bursts: 105 mm against 150 mm at the same distance; 0.1 room for 48 samples. A 75 mm shell reaches the running gear
     for (const [n, m] of [['t70', 1], ['t70', 2], ['222', 1], ['251', 1], ['truck', 1], ['truck', 3]]) {
       const rays = beside(ctxOf(n).x, m), a = go(n, '105 mm', rays, 3, 48), b = go(n, '150 mm', rays, 3, 48), id = n + ' beside, ' + m + ' m, three bursts, 105 mm not above 150 mm: ';

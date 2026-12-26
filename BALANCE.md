@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_A. Near bursts from 75 mm up: blast zone, shrapnel chances and wear; direct hits from 183 mm up (2026-12-26)
 0zzzzzzzzz0. ISU-122 hero card: 25 CP and 1300 kill score again (2026-12-25)
 0zzzzzzzzz2. KV-1 and KV-1S cheaper from 1943 on, by the T-34 (2026-12-25)
 0zzzzzzzzz9. Sounds, effects and uniforms of "robz changes": no balance value changed (2026-12-24)
@@ -271,6 +272,111 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_A. Near bursts from 75 mm up: blast zone, shrapnel chances and wear; direct hits from 183 mm up (2026-12-26)
+
+Owner 2026-12-26: "Shrapnel zones are fare to weak, especially with wear to cannons and trucks"; "A first near miss can destroy cannons and unarmored vehicles";
+"Those very large blasts should destroy tanks too. It also depends on their blast systems"; "I'd rather you be on the high side of damage to trucks and cannons and portable weapons";
+"A direct hull 203 should also kill every time". This ends two older rules for trucks, guns and portable weapons: a first near burst never knocks out (2026-12-22),
+and small HE needs a direct hit to destroy a gun (2026-12-11). Both stay for tanks.
+
+- Blast zone: 0.95 m x kg^(1/3) of explosive [E]. Trucks, guns, portable weapons, half-tracks, armored cars and light open tops are destroyed by the first burst from 183 mm up, every tank from 280 mm up.
+- Outside it: first a chance to be destroyed, else wear, out to the edge of the blast. Wear pool of 6 points, near burst up to 3, far burst 1. In a salvo, bursts of one class within 0.05 s share a roll.
+- Half-tracks, armored cars and light open tops ("Do R3, R4, R9"): a first near burst of 105 mm up can destroy them, much less often than a truck: 105 mm 4 to 15 percent, 150 mm 8 to 30, 203 mm 8 to 35. No chance in the far zone.
+- Portable weapons: machine guns on stands, mortars, rocket stands. Their chances are the truck's or higher.
+- Open crews: each of the five named seats rolls by itself. On a medium hull only from 280 mm up, 0.6 of the chance. Passengers do not roll.
+- Script: robz_nearwear.inc, made by notes/robz-near-wear/make_script.py from rules.py. Weapon tags gc_he075, gc_hw200, gc_he280, gc_rk280, gc_rk300, gc_rk380, gc_he600.
+- Direct hits (safety_bighe.inc): 280 mm and up kill on every face, was 0.8 on the front of a heavy tank and 0.5 on that of a super heavy. 183 to 210 mm kill on every hull face, was 0.5 on the front of a heavy tank
+  and 0 (front) or 0.5 on a super heavy. Its turret stays: 0.5, else 6 of 10 steps.
+- 183 to 210 mm that meets a track or wheel first ("Do R3, R4, R9"): 0.75 on a medium tank, 0.35 on a heavy, 0.25 on a super heavy, else 6 of 10 steps and the track is gone for good. Was: as a hull hit. Light tanks, armored cars, B-4 and Br-5: always.
+- 149 to 170 mm on a heavy tank: 0.40 at once on every hull and turret plate, else the steps as before. This replaces "heavy front 150 out at 4 / 4 / 5 hits" of 2026-12-10. The rounds are those with stuff fg and shell_maximum: HE shells of 149 to 170 mm and the 132 mm M-13 rocket. No AP or HEAT; there is no concrete-piercing shell in this class. Plates up to 65 mm keep the higher 0.65. A track met first and super heavy tanks: as before.
+
+Distances in m, before -> now where it changed:
+
+| round | blast zone, thin targets | blast zone, tanks | wear, trucks | wear, guns |
+|---|---:|---:|---:|---:|
+| 75 mm | - | - | 5.1 -> 9.4 | - -> 9.4 |
+| 88 mm | - | - | 6.3 -> 13 | - -> 13 |
+| 105 mm | - | - | 4.6 -> 15 | 9.4 -> 15 |
+| 122 mm | - | - | 4.6 -> 16 | 10 -> 16 |
+| 155 mm | - | - | 5.7 -> 25 | 5.7 -> 25 |
+| 203 mm | 2.3 | - | 11 -> 35 | 11 -> 35 |
+| 280 mm Br-5 | 2.4 | 2.4 | 20 -> 56 | 20 -> 56 |
+| 600 mm Karl | 7.0 | 6.3 | 26 -> 72 | 26 -> 72 |
+| 82 mm mortar | - | - | 4.7 -> 8.7 | - -> 8.7 |
+| 120 mm mortar | - | - | 0.5 -> 15 | 9.6 -> 15 |
+| BM-13 | - | - | 5.5 -> 22 | 5.5 -> 22 |
+| 15 cm Nebelwerfer | - | - | 2.6 -> 18 | 2.6 -> 18 |
+| BM-31 | 2.9 | 2.5 | 12 -> 28 | 12 -> 28 |
+| 28 cm rocket | 3.5 | 3.1 | 14 -> 31 | 14 -> 31 |
+| Sturmtiger 380 mm | 4.8 | 4.1 | 20 -> 42 | 20 -> 42 |
+| 500 lb bomb | 4.7 | 4.0 | 19 -> 41 | 16 -> 41 |
+
+Destroyed by the first burst, trucks and guns, percent (was 0 everywhere, but for a 500 lb bomb at 16 to 19 m from a truck). out = blast zone. [I]
+
+| round | 1 m | 2 m | 3 m | 5 m | 10 m | 15 m | 20 m | 30 m |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 75 mm | 35 | 35 | 35 | 20 | 0 | 0 | 0 | 0 |
+| 88 mm | 60 | 35 | 35 | 35 | 2 | 0 | 0 | 0 |
+| 105 mm | 80 | 80 | 60 | 45 | 12 | 0 | 0 | 0 |
+| 122 mm | 80 | 80 | 60 | 45 | 18 | 3 | 0 | 0 |
+| 155 mm | 95 | 80 | 80 | 80 | 45 | 20 | 8 | 0 |
+| 203 mm | 100 | 100 | 90 | 90 | 60 | 45 | 20 | 6 |
+| 280 mm Br-5 | 100 | 100 | 90 | 90 | 90 | 70 | 50 | 28 |
+| 600 mm Karl | 100 | 100 | 100 | 100 | 92 | 92 | 72 | 35 |
+| 82 mm mortar | 35 | 35 | 35 | 8 | 0 | 0 | 0 | 0 |
+| 120 mm mortar | 45 | 45 | 45 | 45 | 12 | 3 | 0 | 0 |
+| BM-13 | 80 | 80 | 80 | 80 | 20 | 8 | 4 | 0 |
+| 15 cm Nebelwerfer | 80 | 80 | 20 | 20 | 12 | 8 | 0 | 0 |
+| BM-31 | 100 | 100 | 95 | 90 | 55 | 30 | 30 | 0 |
+| 28 cm rocket | 100 | 100 | 100 | 95 | 60 | 30 | 30 | 8 |
+| Sturmtiger 380 mm | 100 | 100 | 100 | 95 | 90 | 62 | 30 | 30 |
+| 500 lb bomb | 100 | 100 | 100 | 95 | 90 | 62 | 30 | 30 |
+
+Destroyed by the first burst, half-tracks, armored cars and light open tops, percent (was 0). out = blast zone. [I]
+
+| round | 1 m | 2 m | 3 m | 5 m | 10 m | 15 m | 20 m | 30 m |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 75 mm | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 88 mm | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 105 mm | 15 | 15 | 8 | 4 | 0 | 0 | 0 | 0 |
+| 122 mm | 15 | 15 | 8 | 4 | 0 | 0 | 0 | 0 |
+| 155 mm | 30 | 20 | 20 | 20 | 8 | 0 | 0 | 0 |
+| 203 mm | 100 | 100 | 35 | 35 | 20 | 8 | 0 | 0 |
+| 280 mm Br-5 | 100 | 100 | 40 | 40 | 40 | 35 | 15 | 5 |
+| 600 mm Karl | 100 | 100 | 100 | 100 | 55 | 55 | 40 | 18 |
+| 82 mm mortar | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120 mm mortar | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 |
+| BM-13 | 20 | 20 | 20 | 20 | 0 | 0 | 0 | 0 |
+| 15 cm Nebelwerfer | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| BM-31 | 100 | 100 | 45 | 40 | 25 | 8 | 8 | 0 |
+| 28 cm rocket | 100 | 100 | 100 | 45 | 35 | 8 | 8 | 0 |
+| Sturmtiger 380 mm | 100 | 100 | 100 | 55 | 42 | 35 | 15 | 15 |
+| 500 lb bomb | 100 | 100 | 100 | 55 | 42 | 35 | 15 | 15 |
+
+Each named crew man of a half-track, armored car or light open top killed, percent [I]
+
+| round | 1 m | 2 m | 3 m | 5 m | 10 m | 15 m | 20 m | 30 m |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 75 mm | 1 | 1 | 1 | 0.1 | 0 | 0 | 0 | 0 |
+| 88 mm | 25 | 1 | 1 | 1 | 0.1 | 0 | 0 | 0 |
+| 105 mm | 45 | 45 | 25 | 4 | 0.2 | 0 | 0 | 0 |
+| 122 mm | 45 | 45 | 25 | 4 | 2 | 0.2 | 0 | 0 |
+| 155 mm | 70 | 30 | 30 | 30 | 4 | 3 | 0.5 | 0 |
+| 203 mm | out | out | 40 | 40 | 8 | 5 | 3 | 0.3 |
+| 280 mm Br-5 | out | out | 42 | 42 | 42 | 10 | 6 | 5 |
+| 600 mm Karl | out | out | out | out | 55 | 55 | 25 | 5 |
+| 82 mm mortar | 1 | 1 | 1 | 0.1 | 0 | 0 | 0 | 0 |
+| 120 mm mortar | 4 | 4 | 4 | 4 | 0.2 | 0.2 | 0 | 0 |
+| BM-13 | 30 | 30 | 30 | 30 | 3 | 0.5 | 0.2 | 0 |
+| 15 cm Nebelwerfer | 30 | 30 | 3 | 3 | 0.5 | 0.5 | 0 | 0 |
+| BM-31 | out | out | 62 | 42 | 6 | 5 | 5 | 0.3 |
+| 28 cm rocket | out | out | out | 62 | 40 | 5 | 5 | 0.8 |
+| Sturmtiger 380 mm | out | out | out | 70 | 42 | 12 | 5 | 5 |
+| 500 lb bomb | out | out | out | 70 | 42 | 12 | 5 | 5 |
+
+- Known limits: where a blast layer is flat, the chance is flat too. A 500 lb bomb no longer destroys every truck in a ring at 16 to 19 m. The scripts cannot see whether a gun is dug in; an earth wall already blocks the ray of the blast.
+- All chances [I]. Checked off-game by running the scripts (957 cases). Not run in the game [T].
 
 ## 0zzzzzzzzz0. ISU-122 hero card: 25 CP and 1300 kill score again (2026-12-25)
 
