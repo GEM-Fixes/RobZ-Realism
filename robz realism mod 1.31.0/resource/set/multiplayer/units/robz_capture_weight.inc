@@ -192,6 +192,7 @@
 {"dodge"                               ("robz_cw_car")}
 {"dodgewc55"                           ("robz_cw_car")}
 {"fiat35"                              ("robz_cw_car")}
+{"fiat35_eng"                          ("robz_cw_car")}
 {"fiat626_art"                         ("robz_cw_car")}
 {"fiat626_inf"                         ("robz_cw_car")}
 {"fiataa35"                            ("robz_cw_car")}

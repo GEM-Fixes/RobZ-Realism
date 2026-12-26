@@ -3,7 +3,7 @@
 	(include "/properties/car1.ext")
 	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l3w2.ebm") sx(0.2389) sy(0.5111) ox(0) oy(1.6))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 5.22 x 2.05 m [I] from the model, box 6.44 x 3.01 m, class l3w2, centre 0.08 m along model Y; was (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w2.ebm") sx(0.2389) sy(0.5111)) earlier: 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.22 x 2.05 m [I] from the model, box 6.44 x 3.01 m, class l3w2; was (include "/properties/selection/vehicle.inc" scale(1.1))
 	{collider "truck"}
-	{props "vehicle" "car" "truck" "-wheeled" "wheeled_6" "vision_vehicle_high" "standard_netting" "open_door2"}	; 2026-12-22 owner: "yes" (N-876): six wheels, two flat = slow, three = stop; "-wheeled" takes out the word of car.ext. Was: "wheeled" (stop at two)
+	{props "vehicle" "car" "truck" "-wheeled" "wheeled_6" "vision_vehicle_high" "standard_netting" "open_door2" "fiat35"}	; "fiat35": engine and wheel sounds and engine fire of the Fiat 35, tank.inc; 2026-12-26 owner: "Add a Fiat 35 card"	; 2026-12-22 owner: "yes" (N-876): six wheels, two flat = slow, three = stop; "-wheeled" takes out the word of car.ext. Was: "wheeled" (stop at two)
 	{able "emit_on_attack" "emit_passengers_on_enemy"}
 	("armor_medium_car_v2" args 1.0)
 	{PatherID  "vehicle.large"}
@@ -70,25 +70,24 @@
 
 	{extender "inventory"
 		{box
+			{size 6 12}
 			{clear}
-			{item "hedgehog_kit" 7 {cell 0 0}}
-			{item "hedgehog_kit" 7 {cell 0 2}}
-			{item "sandbag_kit" 6 {cell 2 0}}
-			{item "sandbag_kit" 6 {cell 2 2}}
-			{item "sandbag_kit" 6 {cell 4 0}}
-			{item "sandbag_kit" 6 {cell 4 2}}
-			{item "barbwire_kit" 6 {cell 2 4}}
-			{item "barbwire_kit" 6 {cell 2 6}}
-			{item "barbwire_kit" 6 {cell 4 4}}
-			{item "barbwire_kit" 6 {cell 4 6}}
-			{item "antipersonnel" "mine" 30 {cell 0 4}}
-			{item "antipersonnel" "mine" 30 {cell 0 5}}
-			{item "antitank" "mine" 20 {cell 0 6}}
-			{item "antitank" "mine" 20 {cell 0 8}}
+			; 2026-12-26 owner: "Add a Fiat 35 card": the load of the other engineering trucks, so that the same price buys the same. Was: 14 hedgehog_kit, 24 sandbag_kit, 24 barbwire_kit, 60 AP mines, 40 AT mines, 5 dynamite, mine_detector, 4 cord_wood, no shovels, no fuel
+			{item "hedgehog_kit" 1 {cell 0 0}}
+			{item "hedgehog_kit" 1 {cell 0 2}}
+			{item "sandbag_kit" 10 {cell 2 0}}
+			{item "sandbag_kit" 10 {cell 2 2}}
+			{item "sandbag_kit" 10 {cell 4 0}}
+			{item "sandbag_kit" 10 {cell 4 2}}
+			{item "trench_spade" 10 {cell 2 4}}
+			{item "barbwire_kit" 1 {cell 2 6}}
+			{item "barrel" 2 filling "fuel" 500 {cell 0 7}}
+			{item "barbwire_kit" 1 {cell 4 6}}
 			{item "dynamite" 5 {cell 2 8}}
+			{item "antitank" "mine" 20 {cell 0 5}}
+			{item "antipersonnel" "mine" 30 {cell 0 4}}
+			{item "antipersonnel" "mine" 30 {cell 1 4}}
 			{item "repair_kit" 10 {cell 4 8}}	; 2026-12-26 owner: "allow engineering trucks should have 10 repair kits"; was 1
-			{item "mine_detector"}
-			{item "cord_wood" 4}
 		}
 	}
 
@@ -132,7 +131,7 @@
 	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
 	; 2026-12-04 owner: "Engineering trucks need not explode" (job noexplode2): was {tag "robz_he_stock"} (always explodes);
 	;   now untagged: the normal rule for cars, it burns out (mines and charges not counted).
-	{tag "robz_ckv robz_pm_fiat35_eng robz_prk_0 robz_cka_4 robz_cki_a_antipersonnel robz_ckm_6 robz_ckd_3 robz_ckk_220 robz_ckq_big"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events a4 m6 d3, box 242 kg, mass big. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_ckv robz_pm_fiat35_eng robz_prk_0 robz_cka_4 robz_cki_a_antipersonnel robz_ckm_6 robz_ckd_3 robz_ckk_120 robz_ckq_big"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events a4 m6 d3, box 242 kg, mass big. build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}

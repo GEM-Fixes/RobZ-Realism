@@ -10,6 +10,7 @@
 ; new
 {"m3_eng" "<c(c3baae)>half-track</c>"}
 {"universal_carrier" "<c(c3baae)>troop carrier</c>"}
+{"fiat35_eng" "<c(c3baae)>engineer truck</c>"}
 {"universal_carrier_ptrs" "<c(c3baae)>troop carrier</c>"}
 {"churchill_kangaroo" "<c(c3baae)>heavy troop carrier</c>"}
 {"bedford" "<c(c3baae)>supply truck</c>"}

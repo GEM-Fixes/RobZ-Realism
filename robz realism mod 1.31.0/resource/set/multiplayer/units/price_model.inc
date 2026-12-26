@@ -1199,7 +1199,7 @@
 		; 1.5 x the price the other sides pay for the same card kind in the same years (the most common one), worked out by the
 		; calculator ({side_factor}). New class engineer_truck ({vehicles 1}: vehicle cards); was: no such class, every
 		; engineering truck a plain hand priced vehicle card at 250, ger2 sappers 100.
-		{hand_priced "engineer_truck" {label "engineering truck"} {cards "^blitz3_6eng" "^bedford_eng$" "^zis5eng" "^gmc_eng$" "^isuzutx40_eng$"} {vehicles 1} {why "owner 2026-12-05: engineering trucks, hand priced vehicle cards; class named for the ger2 side factor"}}
+		{hand_priced "engineer_truck" {label "engineering truck"} {cards "^blitz3_6eng" "^bedford_eng$" "^zis5eng" "^gmc_eng$" "^isuzutx40_eng$" "^fiat35_eng$"} {vehicles 1} {why "owner 2026-12-05: engineering trucks, hand priced vehicle cards; class named for the ger2 side factor"}}
 		{side_factor "ger2_ostfront_engineers" {sides "ger2"} {classes "engineer_truck" "mine_disposal"} {factor 1.5} {why "owner 2026-12-05: ostfront is ger2; its engineering truck and mine disposal experts should be 150% of other factions prices"}}
 		; 2026-12-05 job pricetune, owner 2026-12-05: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys."
 		; {single_buy}: these cards take the single buy multiplier of the {single} rules even as a sequence buy or a 2-man team (the man whose

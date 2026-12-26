@@ -289,7 +289,7 @@
 		else tagged "robz_pm_fiat35_ai"	{tags add "ck_kit100 ck_gun100"}
 		else tagged "robz_pm_fiat35_art"	{if explosive_amount 44.8 {tags add "ck_kit100"} else explosive_amount 32 {tags add "ck_kit75"} else explosive_amount 19.2 {tags add "ck_kit50"} else explosive_amount 8.96 {tags add "ck_kit25"} else explosive_amount 2.56 {tags add "ck_kit10"} else {tags add "ck_kit0"}} {tags add "ck_gun100"}
 		else tagged "robz_pm_fiat35_bomb"	{tags add "ck_kit100 ck_gun100"}
-		else tagged "robz_pm_fiat35_eng"	{if explosive_amount 1660.23 {tags add "ck_kit100"} else explosive_amount 1185.88 {tags add "ck_kit75"} else explosive_amount 711.53 {tags add "ck_kit50"} else explosive_amount 332.05 {tags add "ck_kit25"} else explosive_amount 94.87 {tags add "ck_kit10"} else {tags add "ck_kit0"}} {tags add "ck_gun100"}
+		else tagged "robz_pm_fiat35_eng"	{if explosive_amount 942.55 {tags add "ck_kit100"} else explosive_amount 673.25 {tags add "ck_kit75"} else explosive_amount 403.95 {tags add "ck_kit50"} else explosive_amount 188.51 {tags add "ck_kit25"} else explosive_amount 53.86 {tags add "ck_kit10"} else {tags add "ck_kit0"}} {tags add "ck_gun100"}
 		else tagged "robz_pm_fiat35_inf"	{if explosive_amount 105.88 {tags add "ck_kit100"} else explosive_amount 75.63 {tags add "ck_kit75"} else explosive_amount 45.38 {tags add "ck_kit50"} else explosive_amount 21.17 {tags add "ck_kit25"} else explosive_amount 6.05 {tags add "ck_kit10"} else {tags add "ck_kit0"}} {tags add "ck_gun100"}
 		else tagged "robz_pm_fiat626"	{tags add "ck_kit100 ck_gun100"}
 		else tagged "robz_pm_fiat626_art"	{tags add "ck_kit100 ck_gun100"}
@@ -795,7 +795,7 @@
 		else tagged "robz_pm_fiat35_ai"	{tags add "ck_now100"}
 		else tagged "robz_pm_fiat35_art"	{if explosive_amount 44.8 {tags add "ck_now100"} else explosive_amount 32 {tags add "ck_now75"} else explosive_amount 19.2 {tags add "ck_now50"} else explosive_amount 8.96 {tags add "ck_now25"} else explosive_amount 2.56 {tags add "ck_now10"} else {tags add "ck_now0"}}
 		else tagged "robz_pm_fiat35_bomb"	{tags add "ck_now100"}
-		else tagged "robz_pm_fiat35_eng"	{if explosive_amount 1660.23 {tags add "ck_now100"} else explosive_amount 1185.88 {tags add "ck_now75"} else explosive_amount 711.53 {tags add "ck_now50"} else explosive_amount 332.05 {tags add "ck_now25"} else explosive_amount 94.87 {tags add "ck_now10"} else {tags add "ck_now0"}}
+		else tagged "robz_pm_fiat35_eng"	{if explosive_amount 942.55 {tags add "ck_now100"} else explosive_amount 673.25 {tags add "ck_now75"} else explosive_amount 403.95 {tags add "ck_now50"} else explosive_amount 188.51 {tags add "ck_now25"} else explosive_amount 53.86 {tags add "ck_now10"} else {tags add "ck_now0"}}
 		else tagged "robz_pm_fiat35_inf"	{if explosive_amount 105.88 {tags add "ck_now100"} else explosive_amount 75.63 {tags add "ck_now75"} else explosive_amount 45.38 {tags add "ck_now50"} else explosive_amount 21.17 {tags add "ck_now25"} else explosive_amount 6.05 {tags add "ck_now10"} else {tags add "ck_now0"}}
 		else tagged "robz_pm_fiat626"	{tags add "ck_now100"}
 		else tagged "robz_pm_fiat626_art"	{tags add "ck_now100"}

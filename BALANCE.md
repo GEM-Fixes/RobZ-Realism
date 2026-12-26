@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_E. Fiat 35 engineering truck for the Axis minors (2026-12-26)
 0zzzzzzzzz_D. Engineering trucks: 10 repair kits (2026-12-26)
 0zzzzzzzzz_C. Marder II, Soviet M10, Skink, GAZ-AAA DShK: general damage rules, weight and load of the Marder II (2026-12-26)
 0zzzzzzzzz_B. Buy menus of 1941 to 1945: squads, single buys and special points by the tables of each year (2026-12-26)
@@ -275,6 +276,20 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_E. Fiat 35 engineering truck for the Axis minors
+
+Owner 2026-12-26: "Add a Fiat 35 card". Not run in the game.
+
+| card | army | years | MP | CP | SP | wait | first buy |
+|------|------|-------|----|----|----|------|-----------|
+| fiat35_eng | axis_minor | 41, 42, 43, 44, 44-45, 45 | 250 | 0 | 0 | 0 s | 0:00 |
+
+| load of fiat35_eng | old | new, as the other engineering trucks |
+|--------------------|-----|------|
+| tank traps, sandbags, barbed wire, shovels | 14, 24, 24, 0 | 2, 40, 2, 10 |
+| AP mines, AT mines, dynamite | 60, 40, 5 | 60, 20, 5 |
+| fuel drums, mine detector, cord wood | 0, 1, 4 | 2, 0, 0 |
 
 ## 0zzzzzzzzz_D. Engineering trucks: 10 repair kits
 

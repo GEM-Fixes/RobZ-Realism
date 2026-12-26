@@ -11,6 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Fiat 35 engineering truck for the Axis minors (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Add a Fiat 35 card". Values: BALANCE.md, first topic.
+- New card fiat35_eng in the vehicle menu of the Axis minors, in every year from 1941 to 1945 and in the preset 1944-45: 250 MP, two Italian crewmen, no wait, as the engineering trucks of the other armies.
+- The truck has the load of the other engineering trucks now, with the ammunition fire values that go with it. Before: 14 tank traps and 24 rolls of barbed wire, but no shovels and no fuel.
+- It has the engine and wheel sounds of the Fiat 35. Before: the general car sound.
+- Name, help texts and pictures; the pictures are made from the small Fiat 35 pictures of the mod.
+- Bots and Conquest have no engineering trucks for any army, so not this one either.
+
 ## Engineering trucks: 10 repair kits (2026-12-26, not run in the game)
 
 Owner 2026-12-26: "allow engineering trucks should have 10 repair kits" (read as "all").

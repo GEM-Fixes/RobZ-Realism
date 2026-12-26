@@ -12,6 +12,9 @@
 ; -- group b4 --
 ; [new] card "botond" cost 75 lvl 1 | soldiers axm_hun_vehicle_supporter x2 | tags 44 medium | units/axis_minor/vehicles.set:11
 {"botond" "38/42M Botond light truck that quickly moves troops and ammo for fast flanks and point captures. Fragile under fire."}
+; -- group b9 --
+; [new] card "fiat35_eng" cost 250 lvl 1 | soldiers axm_ita_vehicle_supporter x2 | tags 41 42 43 44 45 | units/axis_minor/vehicles.set
+{"fiat35_eng" "Fiat Dovunque engineer truck - delivers construction and repair supplies. Guard against raids."}
 ; -- group b5 --
 ; [new] card "ammo_box_axm_inf" cost 50 lvl 1 | soldiers axm_bul_vehicle_supporter x2 | tags 44 | units/axis_minor/vehicles.set:13
 {"ammo_box_axm_inf" "Infantry ammo crate that resupplies small arms and the Brixia 45mm and 81mm mortars, including HE, smoke, WP and illum bombs. Best sited under cover near infantry positions."}

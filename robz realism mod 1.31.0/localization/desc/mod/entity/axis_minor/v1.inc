@@ -9,6 +9,9 @@
 ; -- group b3 --
 ; [new] card "fiat626_art" cost 300 lvl 1 | soldiers axm_bul_vehicle_supporter x2 | tags 44 | units/axis_minor/vehicles.set:10
 {"fiat626_art" "FIAT 626"}
+; -- group b9 --
+; [new] card "fiat35_eng" cost 250 lvl 1 | soldiers axm_ita_vehicle_supporter x2 | tags 41 42 43 44 45 | units/axis_minor/vehicles.set
+{"fiat35_eng" "Fiat Dovunque M35"}
 ; -- group b5 --
 ; [new] card "ammo_box_axm_inf" cost 50 lvl 1 | soldiers axm_bul_vehicle_supporter x2 | tags 44 | units/axis_minor/vehicles.set:13
 {"ammo_box_axm_inf" "Infantry Ammo"}
