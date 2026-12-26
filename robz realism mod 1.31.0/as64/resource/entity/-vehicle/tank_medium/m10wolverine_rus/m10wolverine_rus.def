@@ -1,9 +1,10 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_medium/m10wolverine_rus/m10wolverine_rus.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
 ; Soviet M10 (lend-lease): new model and paint; every value is that of RobZ 1.31.6's m10wolverine.def
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3198) sy(0.5706) ox(-2.6))
-	{props "m10_rus_damage" "turret" "heavy" "turret_rotator" "vision_vehicle_high" "muzzle_medium" "gun_mode_change" "opened" "m10wolverine" "m10_rus_look"}	; "m10wolverine": engine, track and gun sounds of RobZ's M10; "m10_rus_look": set/interaction_entity/m10wolverine_rus.inc
+	{props "heavy" "turret_rotator" "vision_vehicle_high" "muzzle_medium" "gun_mode_change" "opened" "vehicle_camo_2var3" "m10wolverine"}	; "m10wolverine": engine, track and gun sounds of the M10 of this mod; net and bushes: set/interaction_entity/robz_vehicle_look.inc. 2026-12-26 owner: "Update the marder, m10, and skink to robz standards with tags, props". Was: also "turret", "m10_rus_damage", "m10_rus_look"
 
 
 	("vol_sticky_grenade_target" name(sticky))
@@ -208,7 +209,7 @@
 			{Gears 0.098 0.236 0.41 0.657 1}
 			{RearGears 0.194}
 			{MaxSlope 26.6}
-			(mod "as64_enhanced" {Power 375} {RollingResistance 0.04} {DriveBrakeTime 2.59})
+			(mod "as64_enhanced" {Power 375} {RollingResistance 0.04} {DriveBrakeTime 2.59})	; as64-keys 1: 2026-12-26 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...)
 		}
 		{FuelBag
 			{volume 750 }
@@ -244,7 +245,7 @@
 	}
 	{tag "sgf_40 sgr_20 sgs_20 sgtf_60 sgts_25 sgtr_25"}
 	{tag "ff_diesel"}
-	{tag "robz_nxt_56 robz_nxr_18 robz_ckv robz_pm_m10wolverine robz_prk_120 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_us3inch_apcbc robz_ckd_1"}
+	{tag "robz_nxt_56 robz_nxr_18 robz_ckv robz_pm_m10wolverine_rus robz_prk_120 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_us3inch_apcbc robz_ckd_1"}
 	{tag "fuel_diesel"}
 	("us_3x_sight")
 }

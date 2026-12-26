@@ -8476,6 +8476,16 @@
 		{play_sound "ls_gun_85to100_cal_88mm_flak41_s_far"}
 	}
 }
+{"marder_2"	; gun 76mm_pak36r = 50to76_cal_75mm_pak40_s (marder_2_ger2 has the prop marder_2)
+	{on spawn
+		{link_sound "ls_gun_50to76_cal_75mm_pak40_s_mid" "weapon/shot/layered/cannons/50to76_cal_75mm_pak40_s/mid/"}
+		{link_sound "ls_gun_50to76_cal_75mm_pak40_s_far" "weapon/shot/layered/cannons/50to76_cal_75mm_pak40_s/far/"}
+	}
+	{on fire "gun"
+		{play_sound "ls_gun_50to76_cal_75mm_pak40_s_mid"}
+		{play_sound "ls_gun_50to76_cal_75mm_pak40_s_far"}
+	}
+}
 {"marder_3h"	; gun 75mm_pak40 = 50to76_cal_75mm_pak40_s, mgun1 zb53 = besa_burst_b
 	{on spawn
 		{link_sound "ls_gun_50to76_cal_75mm_pak40_s_mid" "weapon/shot/layered/cannons/50to76_cal_75mm_pak40_s/mid/"}

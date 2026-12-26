@@ -677,6 +677,7 @@ Purchases = {
 				{priority=1.5, class=UnitClass.ATTank,     unit="stug4g(ger)", min_income=1.5, unlock=950,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.5, class=UnitClass.ATTank,        unit="hetzer",               min_income=1.5, unlock=880,},
 				{priority=1.5, class=UnitClass.ATTank,        unit="marder_3m",            min_income=1.5, unlock=750, retire=880,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="marder_2",             min_income=1.5, unlock=750, retire=880,}, -- 2026-12-26 owner: "Update the marder, m10, and skink to robz standards"
 				{priority=1.0, class=UnitClass.ATTank,        unit="jagdpanzer_iv",        min_income=2.0, unlock=1500,},
 				{priority=1.0, class=UnitClass.ATTank,        unit="jagdpanther",          min_income=2.5, min_team=1, unlock=1998,},
 				{priority=0.8, class=UnitClass.ArtilleryTank, unit="wespe", min_income=2.0, min_team=1, unlock=900, arty="field",},
@@ -1146,6 +1147,7 @@ Purchases = {
 				{priority=2.0, class=UnitClass.ATTank,        unit="stug3g_ger2",         min_income=1.5, unlock=950,},
 				{priority=1.5, class=UnitClass.ATTank,     unit="stug4g(ger2)", min_income=1.5, unlock=950,}, -- 2026-12-22 owner: "Add them for bots" (1944-45 cards of that day)
 				{priority=1.5, class=UnitClass.ATTank,        unit="hetzer_ger2",         min_income=1.5, unlock=840,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="marder_2_ger2",       min_income=1.5, unlock=750, retire=840,}, -- 2026-12-26 owner: "Update the marder, m10, and skink to robz standards"
 				{priority=1.5, class=UnitClass.ATTank, unit="jagdpanzer_iv_l48(ger2)", min_income=1.5, unlock=950,}, -- 2026-12-24 missing years and copies (BALANCE.md 0zzzzzzzzz9)
 				{priority=1.0, class=UnitClass.ATTank, unit="jagdpanzer_iv(ger2)", min_income=2.0, unlock=1500,}, -- 2026-12-24 missing years and copies (BALANCE.md 0zzzzzzzzz9)
 				{priority=1.0, class=UnitClass.ATTank,        unit="nashorn_ger2",        min_income=2.0, min_team=1, unlock=1960,},

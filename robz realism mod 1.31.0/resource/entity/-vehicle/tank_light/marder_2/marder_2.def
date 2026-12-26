@@ -3,7 +3,7 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2437) sy(0.4563) ox(0))
-	{props "light" "turret" "opened" "vision_vehicle_medium" "muzzle_medium_sides" "wespe" "marder2_toss" "marder2_look"}	; "turret": gun, mount and shield are one part that an ammunition explosion throws off (as on RobZ's ZiS-30); "marder2_toss": set/interaction_entity/marder_2.inc; "wespe": engine and track sounds of RobZ's Wespe, which has the same Panzer II chassis
+	{props "light" "turret" "opened" "vision_vehicle_medium" "muzzle_medium_sides" "vehicle_camo_2var2"}	; "turret": gun, mount and shield are one part that an ammunition explosion can throw off (as on the ZiS-30); engine sounds, net and bushes: set/interaction_entity/robz_vehicle_look.inc. 2026-12-26 owner: "Update the marder, m10, and skink to robz standards with tags, props". Was: also "wespe", "marder2_toss", "marder2_look"
 
 	("vol_sticky_grenade_target" name(sticky))
 	{component "sticky_body"}
@@ -82,7 +82,7 @@
 		}
 	}
 
-	{mass 10800}	; the figure RobZ gives his Marder III Ausf. H; the ammunition fire table for this load (robz_pm_marder_3h) is worked out for it. Real: 11.5 t
+	{mass 11500}	; 11.5 t, the real weight, as every vehicle of this mod. 2026-12-26, was 10800 (Marder III H)
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.56) len(0.711))
 		{Locomotion ("locomotion")
@@ -99,6 +99,7 @@
 			{RearGears 0.15}
 			{MaxSlope 30}
 		}
+		; as64-keys 1: 2026-12-26 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 140} {RollingResistance 0.042} {DriveGears 0.1 0.17 0.28 0.45 0.68 1} {DriveBrakeTime 2.97})
 		{FuelBag
 			{volume 200 }
 			{rate	11 }
@@ -123,7 +124,7 @@
 		{speed 0.002}
 	}
 	{tag "sgf_30 sgr_10 sgs_16 sgtf_16 sgts_10"}
-	{tag "robz_nxt_39 robz_nxr_12 robz_ckv robz_pm_marder_3h robz_prk_82 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_gerp_apcbc robz_ckd_1"}
+	{tag "robz_nxt_47 robz_nxr_12 robz_ckv robz_pm_marder_2 robz_prk_68 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_gerp_apcbc robz_ckd_1"}
 	{tag "fuel_petrol"}
 	("robz_repair_spot" part(turret) x(-12) y(0) z(10) l(8) w(14) h(2))
 	("robz_repair_spot" part(mantlet) x(-12) y(0) z(10) l(8) w(14) h(2))

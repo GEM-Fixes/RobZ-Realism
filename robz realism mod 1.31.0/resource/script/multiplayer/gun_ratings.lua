@@ -291,6 +291,8 @@ return {
     ["np_t48(rus)"] = 135, -- as np_t48
     ["np_t48(rus_guard)"] = 135, -- as np_t48
     ["m10wolverine(rus)"] = 155, -- as m10wolverine
+    ["marder_2"] = 146, -- as marder_3m
+    ["marder_2_ger2"] = 146, -- as marder_3m
     ["t34_3_43"] = 145, -- as t34_3_guard
     ["t34_3_43(rus_guard)"] = 145, -- as t34_3_guard
     ["kv1s"] = 86, -- as kv1s_guard

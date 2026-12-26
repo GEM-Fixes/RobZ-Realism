@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Marder II, Soviet M10, Skink and GAZ-AAA DShK to the standard of the mod (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Update the marder, m10, and skink to robz standards with tags, props, and conform to script, hole their tracks if they don't have like other robz models"; "Bring dshk up to those standards as well". Values: BALANCE.md, first topic.
+- Tracks and wheels: a shell breaks the track (Marder II, M10, Skink) or the wheel (GAZ-AAA DShK) by the chances of its class, as on every other vehicle. Before, each hit broke it.
+- Turrets: an ammunition explosion throws the turret by the general rules. Before, scripts of their own always threw it.
+- Track volumes of the Marder II and the M10 are made from the mesh, with real gaps between track, wheels and hull. The Skink had such volumes, and its update did not change them.
+- Marder II: tags for ammunition fire and propellant for its own load and weight, 11.5 t. Before: the tags and the weight of the Marder III H. The far sound of a 105 mm howitzer no longer plays with its gun. Its second summer paint is used now. Bots buy it, for the Wehrmacht and the Ostfront Veterans.
+- Soviet M10: tags for ammunition fire of its own. Paint, net and bushes stay as they were.
+- Net, bushes or neither: the choice stays after a save is loaded.
+- Files: robz_vehicle_look.inc (new, at the end of robz_load.inc) replaces marder_2.inc and m10wolverine_rus.inc; skink.inc and gaz_aaa_dshk.inc are gone; four new .vol files. The defs of the Marder II and the M10 are pairs in build/as64twin/files.txt.
+
 ## New paint for American vehicles and Soviet markings (2026-12-26, seen only in previews, not run in the game)
 
 - 24 American vehicles have new paint, made from the HD Vehicles Package (Workshop 3171424636). Models did not change. Not painted: M3 half-tracks, M12, M19, M7, M4A3M, Fury.

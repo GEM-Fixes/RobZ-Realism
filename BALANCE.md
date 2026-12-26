@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_C. Marder II, Soviet M10, Skink, GAZ-AAA DShK: general damage rules, weight and load of the Marder II (2026-12-26)
 0zzzzzzzzz_B. Buy menus of 1941 to 1945: squads, single buys and special points by the tables of each year (2026-12-26)
 0zzzzzzzzz_A. Near bursts from 75 mm up: blast zone, shrapnel chances and wear; direct hits from 183 mm up (2026-12-26)
 0zzzzzzzzz0. ISU-122 hero card: 25 CP and 1300 kill score again (2026-12-25)
@@ -273,6 +274,20 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_C. Marder II, Soviet M10, Skink, GAZ-AAA DShK: general damage rules, weight and load of the Marder II
+
+Owner 2026-12-26: "Update the marder, m10, and skink to robz standards with tags, props, and conform to script"; "Bring dshk up to those standards as well". Not run in the game. Prices did not change.
+
+| vehicle | value | old | new |
+|---------|-------|-----|-----|
+| marder_2, marder_2_ger2, m10wolverine_rus, skink | shell on a track | always broken | chance of the shell class (tank.inc) |
+| gaz_aaa_dshk | shell on a wheel | always broken | tyre and wheel rules of car.inc |
+| marder_2, marder_2_ger2, m10wolverine_rus, skink | turret after an ammunition explosion | always thrown | general rule |
+| marder_2, marder_2_ger2 | mass | 10,800 kg | 11,500 kg (real) |
+| marder_2, marder_2_ger2 | load tags | robz_nxt_39, robz_prk_82 (Marder III H) | robz_nxt_47, robz_prk_68: 30 rounds, propellant 73.8 kg |
+| marder_2, marder_2_ger2, m10wolverine_rus | track volume | solid | gaps from the mesh, 15 % and 25 % of the side open |
+| marder_2, marder_2_ger2 | gun rating for bots | none | 146, as marder_3m |
 
 ## 0zzzzzzzzz_B. Buy menus of 1941 to 1945: squads, single buys and special points by the tables of each year (2026-12-26)
 
