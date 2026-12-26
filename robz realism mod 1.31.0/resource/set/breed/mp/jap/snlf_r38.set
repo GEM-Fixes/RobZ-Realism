@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; snlf_r38: ordinary naval landing infantry with a Type 38 rifle; made from jap/rifleb, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(snlf_rifle_gear2) portrait(jap_soldier5) icon(rifleman) priority(1) nation(jap))
+	("breed_armor" head(helmet_japmc9))
+	{perks
+		("soldier_rifle_3" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_type38rifle")
+		{item "ammo type96_mag" 30}
+		{item "bandage" 5}
+		("give" item(grenade type97) count(1))
+		{item "sandbag_kit" 1}
+		("give" item(mine antipersonnel) count(2))
+		{in_hands 0}
+	}
+}

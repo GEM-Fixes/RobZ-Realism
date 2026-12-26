@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; ostb_rifle: volunteer of an eastern battalion, captured Mosin-Nagant; made from ger/grenadier_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-arty-rfl) portrait(ger2_soldier2) icon(rifleman) priority(1) nation(ger))
+	("breed_armor" head(fieldcap_ger))
+	{perks
+		("soldier_rifle_2" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(1))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

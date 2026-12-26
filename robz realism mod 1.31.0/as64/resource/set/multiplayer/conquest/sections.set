@@ -322,7 +322,7 @@
 		{years 44} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_fi_patrol"} {table "mp/conquest/table/sec_fi_patrol"}
 		{units
-			{rifle "fin_kaukopartio(axis_minor)" 2 2 9 161}
+			{rifle "fin_kaukopartio_41(axis_minor)" 2 2 9 176}
 			{sniper "finnish_sniper(axis_minor)" 2 2 1 75}
 		}
 	}
@@ -415,7 +415,7 @@
 		{unit "mp/conquest/unit/sec_jap_engineers_42"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
 			{engineer "sappers(jap)" 2 2 2 50}
-			{engineer "flamers(jap)" 2 2 2 48}
+			{engineer "flamers(jap)" 2 2 2 49}
 			{engineer "at_miners(jap)" 1 1 4 150}
 		}
 	}
@@ -424,7 +424,7 @@
 		{unit "mp/conquest/unit/sec_jap_engineers_43"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
 			{engineer "sappers(jap)" 2 2 2 50}
-			{engineer "flamers(jap)" 2 2 2 48}
+			{engineer "flamers(jap)" 2 2 2 49}
 			{engineer "at_miners(jap)" 1 1 4 150}
 		}
 	}
@@ -432,9 +432,9 @@
 		{years 44} {sectors "saipan" "biak" "imphal"}
 		{unit "mp/conquest/unit/sec_jap_engineers_44"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
-			{engineer "sappers(jap)" 2 2 2 70}
-			{engineer "flamers(jap)" 2 2 2 48}
-			{engineer "at_miners(jap)" 1 1 6 150}
+			{engineer "sappers_44(jap)" 2 2 2 70}
+			{engineer "flamers_44(jap)" 2 2 2 49}
+			{engineer "at_miners_44(jap)" 1 1 6 150}
 		}
 	}
 	{section "sec_jap_engineers" "jap" "mp/conquest/section/sec_jap_engineers"
@@ -450,9 +450,9 @@
 		{years 45} {sectors "iwo_jima" "okinawa" "luzon" "meiktila"}
 		{unit "mp/conquest/unit/sec_jap_engineers_45"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
-			{engineer "sappers(jap)" 2 2 2 70}
-			{engineer "flamers(jap)" 2 2 2 48}
-			{engineer "at_miners(jap)" 1 1 6 150}
+			{engineer "sappers_44(jap)" 2 2 2 70}
+			{engineer "flamers_44(jap)" 2 2 2 49}
+			{engineer "at_miners_44(jap)" 1 1 6 150}
 		}
 	}
 	{section "sec_jap_light_tanks" "jap" "mp/conquest/section/sec_jap_light_tanks"
@@ -516,7 +516,7 @@
 		{unit "mp/conquest/unit/sec_jap_giretsu"} {table "mp/conquest/table/sec_jap_giretsu"}
 		{units
 			{rifle "elites_drop_cq(jap)" 1 1 15 355}
-			{engineer "sappers(jap)" 2 2 2 70}
+			{engineer "sappers_44(jap)" 2 2 2 70}
 		}
 	}
 	{section "sec_rus_aa" "rus" "mp/conquest/section/sec_rus_aa"
@@ -551,8 +551,8 @@
 		{years 42} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_rus_pavlov"} {table "mp/conquest/table/sec_rus_pavlov"}
 		{units
-			{rifle "riflemans_42(rus)" 2 2 9 78}
-			{at_infantry "at_rifles(rus)" 3 3 2 74}
+			{rifle "riflemans_42(rus)" 2 2 9 76}
+			{at_infantry "at_rifles(rus)" 3 3 2 69}
 			{machine_gun "maxim_1910_30" 1 1 2 125}
 		}
 	}
@@ -584,8 +584,8 @@
 		{unit "mp/conquest/unit/sec_rus_partisan_drop"} {table "mp/conquest/table/sec_rus_partisan_drop"}
 		{units
 			{rifle "paras_drop_cq(rus)" 2 2 11 308}
-			{rifle "home_guards(rus)" 2 2 11 80}
-			{engineer "at_miners(rus)" 1 1 4 150}
+			{rifle "home_guards_43(rus)" 2 2 11 79}
+			{engineer "at_miners_sb(rus)" 1 1 4 150}
 		}
 	}
 	{section "sec_grd_captured_panthers" "rus_guard" "mp/conquest/section/sec_grd_captured_panthers"
@@ -601,7 +601,7 @@
 		{units
 			{assault "specialinf_smg(rus_guard)" 2 2 10 147}
 			{at_gun "m42_guard" 1 1 2 225}
-			{at_infantry "at_rifles(rus_guard)" 1 1 2 117}
+			{at_infantry "at_rifles_43(rus_guard)" 1 1 2 112}
 		}
 	}
 	{section "sec_grd_armoured_cars" "rus_guard" "mp/conquest/section/sec_grd_armoured_cars"
@@ -657,7 +657,7 @@
 		{years 45} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_grd_storm_group"} {table "mp/conquest/table/sec_grd_storm_group"}
 		{units
-			{assault "guards_shock_assault(rus_guard)" 2 2 11 214}
+			{assault "guards_shock_assault_43(rus_guard)" 2 2 11 214}
 			{engineer "sapper_squad(rus_guard)" 1 1 8 136}
 			{assault_gun "isu152_guard" 1 1 5 1000}
 		}
@@ -720,14 +720,14 @@
 		{unit "mp/conquest/unit/sec_usa_el_djem"} {table "mp/conquest/table/sec_usa_el_djem"}
 		{units
 			{rifle "elites_drop_cq(usa)" 2 2 12 340}
-			{engineer "sappers(usa)" 2 2 2 70}
+			{engineer "sappers_43(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usmc_scouts" "usa" "mp/conquest/section/sec_usmc_scouts"
 		{years 42} {sectors "guadalcanal"}
 		{unit "mp/conquest/unit/sec_usmc_scouts_42"} {table "mp/conquest/table/sec_usmc_scouts_42"}
 		{units
-			{sniper "snipers(usa)" 4 2 1 68}
+			{sniper "snipers_42(usa)" 4 2 1 68}
 		}
 	}
 	{section "sec_usmc_scouts" "usa" "mp/conquest/section/sec_usmc_scouts"
@@ -783,7 +783,7 @@
 		{years 42} {sectors "guadalcanal" "buna"}
 		{unit "mp/conquest/unit/sec_usa_flame_team_42"} {table "mp/conquest/table/sec_usa_flame_team_42"}
 		{units
-			{engineer "flamers(usa)" 2 2 2 53}
+			{engineer "flamers(usa)" 2 2 2 54}
 			{engineer "sappers(usa)" 2 2 2 50}
 		}
 	}
@@ -791,8 +791,8 @@
 		{years 43} {sectors "gilberts_solomons" "lae"}
 		{unit "mp/conquest/unit/sec_usa_flame_team_43"} {table "mp/conquest/table/sec_usa_flame_team_43"}
 		{units
-			{engineer "flamers(usa)" 3 3 2 53}
-			{engineer "sappers(usa)" 2 2 2 70}
+			{engineer "flamers_43(usa)" 3 3 2 54}
+			{engineer "sappers_43(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_flame_team" "usa" "mp/conquest/section/sec_usa_flame_team"
@@ -800,7 +800,7 @@
 		{unit "mp/conquest/unit/sec_usa_flame_team_44"} {table "mp/conquest/table/sec_usa_flame_team_44"}
 		{units
 			{engineer "flamers(usa)" 3 3 2 53}
-			{engineer "sappers(usa)" 2 2 2 70}
+			{engineer "sappers_sb(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_flame_team" "usa" "mp/conquest/section/sec_usa_flame_team"
@@ -816,7 +816,7 @@
 		{unit "mp/conquest/unit/sec_usa_flame_team_45"} {table "mp/conquest/table/sec_usa_flame_team_45"}
 		{units
 			{engineer "flamers(usa)" 3 3 2 53}
-			{engineer "sappers(usa)" 2 2 2 70}
+			{engineer "sappers_sb(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_demolition" "usa" "mp/conquest/section/sec_usa_demolition"
@@ -832,9 +832,9 @@
 		{years 44} {sectors "imphal"}
 		{unit "mp/conquest/unit/sec_usa_demolition_44"} {table "mp/conquest/table/sec_usa_demolition_44"}
 		{units
-			{engineer "sappers(usa)" 2 2 2 70}
-			{engineer "ap_miners(usa)" 1 1 4 100}
-			{engineer "at_miners(usa)" 1 1 4 150}
+			{engineer "sappers_sb(usa)" 2 2 2 70}
+			{engineer "ap_miners_sb(usa)" 1 1 4 100}
+			{engineer "at_miners_sb(usa)" 1 1 4 150}
 		}
 	}
 	{section "sec_usa_demolition" "usa" "mp/conquest/section/sec_usa_demolition"
@@ -907,8 +907,8 @@
 		{years 43} {sectors "gilberts_solomons"}
 		{unit "mp/conquest/unit/sec_usa_code_talkers_43"} {table "mp/conquest/table/sec_usa_code_talkers"}
 		{units
-			{officer "radioman_mortar(usa)" 1 1 1 200}
-			{officer "radioman_105(usa)" 1 1 1 450}
+			{officer "radioman_mortar_43(usa)" 1 1 1 200}
+			{officer "radioman_105_42(usa)" 1 1 1 450}
 		}
 	}
 	{section "sec_usa_code_talkers" "usa" "mp/conquest/section/sec_usa_code_talkers"
@@ -1014,7 +1014,7 @@
 		{unit "mp/conquest/unit/sec_eng_popski"} {table "mp/conquest/table/sec_eng_popski"}
 		{units
 			{light_vehicle "willysmb_eng" 4 4 3 105}
-			{engineer "sappers(eng)" 1 1 2 70}
+			{engineer "sappers_sb(eng)" 1 1 2 70}
 		}
 	}
 	{section "sec_eng_steamroller" "eng" "mp/conquest/section/sec_eng_steamroller"
@@ -1098,24 +1098,24 @@
 		{years 42} {sectors "rangoon"}
 		{unit "mp/conquest/unit/sec_eng_burma_sappers_42"} {table "mp/conquest/table/sec_eng_burma_sappers_42"}
 		{units
-			{engineer "sappers(eng)" 2 2 2 70}
-			{engineer "ap_miners(eng)" 1 1 4 100}
+			{engineer "sappers_sb(eng)" 2 2 2 70}
+			{engineer "ap_miners_sb(eng)" 1 1 4 100}
 		}
 	}
 	{section "sec_eng_burma_sappers" "eng" "mp/conquest/section/sec_eng_burma_sappers"
 		{years 43} {sectors "arakan"}
 		{unit "mp/conquest/unit/sec_eng_burma_sappers_43"} {table "mp/conquest/table/sec_eng_burma_sappers_43"}
 		{units
-			{engineer "sappers(eng)" 2 2 2 70}
-			{engineer "ap_miners(eng)" 1 1 4 100}
+			{engineer "sappers_sb(eng)" 2 2 2 70}
+			{engineer "ap_miners_sb(eng)" 1 1 4 100}
 		}
 	}
 	{section "sec_eng_burma_sappers" "eng" "mp/conquest/section/sec_eng_burma_sappers"
 		{years 44} {sectors "imphal"}
 		{unit "mp/conquest/unit/sec_eng_burma_sappers_44"} {table "mp/conquest/table/sec_eng_burma_sappers_44"}
 		{units
-			{engineer "sappers(eng)" 2 2 2 70}
-			{engineer "ap_miners(eng)" 1 1 4 100}
+			{engineer "sappers_sb(eng)" 2 2 2 70}
+			{engineer "ap_miners_sb(eng)" 1 1 4 100}
 		}
 	}
 	{section "sec_eng_burma_sappers" "eng" "mp/conquest/section/sec_eng_burma_sappers"
@@ -1130,8 +1130,8 @@
 		{years 45} {sectors "meiktila"}
 		{unit "mp/conquest/unit/sec_eng_burma_sappers_45"} {table "mp/conquest/table/sec_eng_burma_sappers_45"}
 		{units
-			{engineer "sappers(eng)" 2 2 2 70}
-			{engineer "ap_miners(eng)" 1 1 4 100}
+			{engineer "sappers_sb(eng)" 2 2 2 70}
+			{engineer "ap_miners_sb(eng)" 1 1 4 100}
 		}
 	}
 	{section "sec_ro_pak" "axis_minor" "mp/conquest/section/sec_ro_pak"

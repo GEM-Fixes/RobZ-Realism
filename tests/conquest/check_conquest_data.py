@@ -27,6 +27,7 @@ What it reads as the engine does (file: what):
 import argparse
 import collections
 import itertools
+import json
 import os
 import re
 import statistics
@@ -62,7 +63,7 @@ MAX_PLACE_SETS = 16     # Operation.h
 SPARE_SEATS = 3         # Operation.h
 FRONT_SEATS = 4         # tools/warserver/rules.py, MAX_SEATS
 # Real formations are not equal, and their prices are only reported. These limits find slips, no more.
-MEN = (100, 1400)       # of a battalion
+MEN = (100, 1450)       # of a battalion; the teams of the Type 89 discharger and the sections have their ammunition bearers since 2026-12-26
 TANK_COUNT = (0, 60)
 ATTACHED_MEN = (2, 300)
 MAX_PLATOON = 6
@@ -294,7 +295,8 @@ class Card:
 class Shop:
     """What a preset sells: the cards by name, and its unit limits."""
 
-    def __init__(self, resource, preset, armies):
+    def __init__(self, resource, preset, armies, left_out=()):
+        self.left_out = left_out    # cards that the menus of the year no longer sell and the formations keep
         common = preset.get("common")
         self.limits = [(tag, int(float(count))) for tag, _, count in
                        (p.partition("=") for p in common.value("unitlimits", "").split(";")) if count]
@@ -352,11 +354,11 @@ class Shop:
         return card, None
 
     def is_other_year(self, army, card):
-        """In the year's list, but sold in other years only: a paper of Conquest brings it (Match::brings). Two kinds are
-        wanted: a card of 1944 in 1945, and one of the minor Axis of 1944 and 1945 in 1942 and 1943."""
+        """In the year's list, but sold in other years only: a paper of Conquest brings it (Match::brings). Three kinds are
+        wanted: a card of 1944 in 1945, one of the minor Axis of 1944 and 1945 in 1942 and 1943, and those of cards_by_year.json, left_out."""
         if self.sells(card):
             return False
-        return "45" in self.allowed and "44" in card.tags or (
+        return card.name in self.left_out or "45" in self.allowed and "44" in card.tags or (
             army == "axis_minor" and ("42" in self.allowed or "43" in self.allowed) and
             ("44" in card.tags or "45" in card.tags))
 
@@ -376,11 +378,14 @@ class Mod:
                     self.presets[preset.name] = preset
         self.shops = {}
         self.entities = None      # {name: file} of the vehicles, guns and crates
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cards_by_year.json"), encoding="utf-8") as f:
+            self.year_cards = json.load(f)
         self.special_prices = {}  # what the lists ask for a card that the mod sells for special points
 
     def shop(self, name, armies):
         if name not in self.shops:
-            self.shops[name] = Shop(self.resource, self.presets[name], armies)
+            year = re.search(r"_(\d\d)$", name)
+            self.shops[name] = Shop(self.resource, self.presets[name], armies, self.year_cards["left_out"].get(year and year[1], ()))
         return self.shops[name]
 
     def supply_kind(self, card):

@@ -332,3 +332,258 @@
 {"elite2_40" "<c(c3baae)>Morskaya Pekhota"}
 ; [new] 2026-11-29 name added (audit F1) | first in card "home_guards_41(rus)" | units/rus/squads_41-42.set:6 | wording from rus_partisan_smg
 {"home_guard3" "<c(c3baae)>Partisan"}
+; -- squads of 2026-12-24 --
+; [new] first in card "smgs_41(rus)" rus/squad1 cost 83 | units/rus/squads_41-42.set:39
+{"rus_smg_sl_41" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "riflemans_coat_42(rus)" rus/squad1 cost 84 | units/rus/squads_41-42.set:43
+{"coat_sl_42" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "riflemans_coat_42(rus)" rus/squad1 cost 84 | units/rus/squads_41-42.set:43
+{"coat_rifle_42" "<c(c3baae)>Strelok"}
+; [new] first in card "riflemans_coat_42(rus)" rus/squad1 cost 84 | units/rus/squads_41-42.set:43
+{"coat_smg_42" "<c(c3baae)>Avtomatchik"}
+; [new] first in card "riflemans_coat_42(rus)" rus/squad1 cost 84 | units/rus/squads_41-42.set:43
+{"coat_mgun_42" "<c(c3baae)>Pulemetchik"}
+; [new] first in card "riflemans_coat_42(rus)" rus/squad1 cost 84 | units/rus/squads_41-42.set:43
+{"coat_mgun_asst_42" "<c(c3baae)>Pomoshchnik Pulemetchika"}
+; [new] first in card "smgs_coat_42(rus)" rus/squad1 cost 83 | units/rus/squads_41-42.set:46
+{"coat_smg_sl_42" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "riflemans_coat(rus)" rus/squad1 cost 116 | units/rus/squads_43-45.set:69
+{"coat_sl" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "riflemans_coat(rus)" rus/squad1 cost 116 | units/rus/squads_43-45.set:69
+{"coat_rifle" "<c(c3baae)>Strelok"}
+; [new] first in card "riflemans_coat(rus)" rus/squad1 cost 116 | units/rus/squads_43-45.set:69
+{"coat_sa" "<c(c3baae)>Strelok"}
+; [new] first in card "riflemans_coat(rus)" rus/squad1 cost 116 | units/rus/squads_43-45.set:69
+{"coat_smg" "<c(c3baae)>Avtomatchik"}
+; [new] first in card "smgs_coat(rus)" rus/squad1 cost 108 | units/rus/squads_43-45.set:72
+{"coat_smg2" "<c(c3baae)>Avtomatchik"}
+; [new] first in card "riflemans_coat(rus)" rus/squad1 cost 116 | units/rus/squads_43-45.set:69
+{"coat_mgun" "<c(c3baae)>Pulemetchik"}
+; [new] first in card "riflemans_coat(rus)" rus/squad1 cost 116 | units/rus/squads_43-45.set:69
+{"coat_mgun_asst" "<c(c3baae)>Pomoshchnik Pulemetchika"}
+; [new] first in card "recons(rus)" rus/squad1 cost 78 | units/rus/squads_43-45.set:20
+{"scout_sl" "<c(c3baae)>Komandir Otdeleniya Razvedki [Serzhant]"}
+; [new] first in card "recons_41(rus)" rus/squad1 cost 75 | units/rus/squads_41-42.set:25
+{"scout_sl_41" "<c(c3baae)>Komandir Otdeleniya Razvedki [Serzhant]"}
+; [new] first in card "recons(rus)" rus/squad1 cost 78 | units/rus/squads_43-45.set:20
+{"scout_smg" "<c(c3baae)>Razvedchik"}
+; [new] first in card "recons_41(rus)" rus/squad1 cost 75 | units/rus/squads_41-42.set:25
+{"scout_smg_41" "<c(c3baae)>Razvedchik"}
+; [new] first in card "recons(rus)" rus/squad1 cost 78 | units/rus/squads_43-45.set:20
+{"scout_sa" "<c(c3baae)>Razvedchik"}
+; [new] first in card "recons_41(rus)" rus/squad1 cost 75 | units/rus/squads_41-42.set:25
+{"scout_sa_41" "<c(c3baae)>Razvedchik"}
+; [new] first in card "nkvd_rifles(rus)" rus/squad1 cost 141 | units/rus/squads_41-42.set:62
+{"nkvd_sl" "<c(c3baae)>Komandir Otdeleniya NKVD [Serzhant]"}
+; [new] first in card "nkvd_rifles(rus)" rus/squad1 cost 141 | units/rus/squads_41-42.set:62
+{"nkvd_smg" "<c(c3baae)>Boets NKVD, Avtomatchik"}
+; [new] first in card "nkvd_rifles(rus)" rus/squad1 cost 141 | units/rus/squads_41-42.set:62
+{"nkvd_sa" "<c(c3baae)>Boets NKVD"}
+; [new] first in card "nkvd_rifles(rus)" rus/squad1 cost 141 | units/rus/squads_41-42.set:62
+{"nkvd_rifle" "<c(c3baae)>Boets NKVD"}
+; [new] first in card "nkvd_rifles(rus)" rus/squad1 cost 141 | units/rus/squads_41-42.set:62
+{"nkvd_mgun" "<c(c3baae)>Boets NKVD, Pulemetchik"}
+; [new] first in card "nkvd_rifles(rus)" rus/squad1 cost 141 | units/rus/squads_41-42.set:62
+{"nkvd_mgun_asst" "<c(c3baae)>Boets NKVD, Pomoshchnik Pulemetchika"}
+; [new] first in card "cossacks(rus)" rus/squad1 cost 119 | units/rus/squads_41-42.set:66
+{"cossack_sl" "<c(c3baae)>Komandir Otdeleniya, Kazak"}
+; [new] first in card "cossacks(rus)" rus/squad1 cost 119 | units/rus/squads_41-42.set:66
+{"cossack_rifle" "<c(c3baae)>Kazak"}
+; [new] first in card "cossacks(rus)" rus/squad1 cost 119 | units/rus/squads_41-42.set:66
+{"cossack_smg" "<c(c3baae)>Kazak, Avtomatchik"}
+; [new] first in card "cossacks(rus)" rus/squad1 cost 119 | units/rus/squads_41-42.set:66
+{"cossack_mgun" "<c(c3baae)>Kazak, Pulemetchik"}
+; [new] first in card "cossacks(rus)" rus/squad1 cost 119 | units/rus/squads_41-42.set:66
+{"cossack_mgun_asst" "<c(c3baae)>Kazak, Pomoshchnik Pulemetchika"}
+; [new] first in card "riflemans_lwp(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:76
+{"lwp_sl" "<c(c3baae)>Dowódca Drużyny [Kapral]"}
+; [new] first in card "riflemans_lwp(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:76
+{"lwp_smg" "<c(c3baae)>Fizylier"}
+; [new] first in card "riflemans_lwp(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:76
+{"lwp_rifle" "<c(c3baae)>Strzelec"}
+; [new] first in card "riflemans_lwp(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:76
+{"lwp_mgun" "<c(c3baae)>Celowniczy RKM"}
+; [new] first in card "riflemans_lwp(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:76
+{"lwp_mgun_asst" "<c(c3baae)>Amunicyjny RKM"}
+; [new] first in card "riflemans_cz(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:83
+{"czs_sl" "<c(c3baae)>Velitel družstva [Desátník]"}
+; [new] first in card "riflemans_cz(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:83
+{"czs_smg" "<c(c3baae)>Samopalník"}
+; [new] first in card "riflemans_cz(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:83
+{"czs_rifle" "<c(c3baae)>Střelec"}
+; [new] first in card "riflemans_cz(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:83
+{"czs_mgun" "<c(c3baae)>Kulometčík"}
+; [new] first in card "riflemans_cz(rus)" rus/squad1 cost 115 | units/rus/squads_43-45.set:83
+{"czs_mgun_asst" "<c(c3baae)>Pomocník kulometčíka"}
+; [new] first in card "partisan_demo(rus)" rus/squad1 cost 29 | units/rus/squads_41-42.set:19
+{"partisan_demo_sl" "<c(c3baae)>Komandir Podryvnikov"}
+; [new] first in card "partisan_demo(rus)" rus/squad1 cost 29 | units/rus/squads_41-42.set:19
+{"partisan_demo_rifle" "<c(c3baae)>Podryvnik"}
+; [new] first in card "partisan_demo(rus)" rus/squad1 cost 29 | units/rus/squads_41-42.set:19
+{"partisan_demo_mines" "<c(c3baae)>Podryvnik"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners_41(rus)" rus/squad2 cost 100 | units/rus/squads_41-42.set:195
+{"ap_miner_rfl_41" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners_41(rus)" rus/squad2 cost 150 | units/rus/squads_41-42.set:198
+{"at_miner_rfl_41" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "at_rifles(rus)" rus/squad2 cost 69 | units/rus/squads_41-42.set:144
+{"at_rifle_asst_41" "<c(c3baae)>Broneboyshik Asst."}
+; [new] first in card "smgs_coat_41(rus)" rus/squad1 cost 83 | units/rus/squads_41-42.set:65
+{"coat_ppd_41" "<c(c3baae)>Avtomatchik"}
+; [new] first in card "smgs_coat_41(rus)" rus/squad1 cost 83 | units/rus/squads_41-42.set:65
+{"coat_ppd_sl_41" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "cossacks(rus)" rus/squad1 cost 109 | units/rus/squads_41-42.set:96
+{"cossack_sl_41" "<c(c3baae)>Komandir Otdeleniya, Kazak"}
+; [new] first in card "vehic_supporter_41_41(rus)" rus/squad2 cost 40 | units/rus/squads_41-42.set:204
+{"crew_rifle_41" "<c(c3baae)>Raschot Orudiya"}
+; [new] first in card "flamers_41(rus)" rus/squad2 cost 48 | units/rus/squads_41-42.set:164
+{"flamer_roks2" "<c(c3baae)>Flamethrower Infantry"}
+; [new] first in card "flamers_43(rus)" rus/squad2 cost 49 | units/rus/squads_43-45.set:271
+{"flamer_roks3" "<c(c3baae)>Ognemetchik"}
+; [new] first in card "nkvd_rifles(rus)" rus/squad1 cost 129 | units/rus/squads_41-42.set:92
+{"nkvd_sl_41" "<c(c3baae)>Komandir Otdeleniya NKVD [Serzhant]"}
+; [new] first in card "radioman_mortar_41(rus)" rus/squad2 cost 250 | units/rus/squads_41-42.set:192
+{"radio_mortar_ppd" "<c(c3baae)>Radist"}
+; [new] first in card "at_rifles_43(rus)" rus/squad2 cost 69 | units/rus/squads_43-45.set:221
+{"rus_at_rfl_asst" "<c(c3baae)>Broneboyshik Asst."}
+; [new] first in card "paras_43(rus)" rus/squad1 cost 202 | units/rus/squads_43-45.set:164
+{"rus_para_dp" "<c(c3baae)>Desantnik Pulemetchik"}
+; [new] first in card "paras_43(rus)" rus/squad1 cost 202 | units/rus/squads_43-45.set:164
+{"rus_para_dp_asst" "<c(c3baae)>Desantnik Pulemetchik Asst."}
+; [new] first in card "paradropped_airborne_squad_hero(rus)" rus/hero cost 2.0 | units/rus/vehicles_42.set:136
+{"rus_para_rfl_42" "<c(c3baae)>Desantnik"}
+; [new] first in card "paradropped_airborne_squad_hero(rus)" rus/hero cost 2.0 | units/rus/vehicles_42.set:136
+{"rus_para_sa_42" "<c(c3baae)>Desantnik"}
+; [new] first in card "pps_smg_section_hero(rus)" rus/hero cost 2.0 | units/rus/vehicles_42.set:133
+{"rus_pps_sl_42" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "pps_smg_section_hero(rus)" rus/hero cost 2.0 | units/rus/vehicles_42.set:133
+{"rus_pps_smg_42" "<c(c3baae)>Avtomatchik"}
+; [new] first in card "ptr_anti_tank_detachment_42_hero(rus)" rus/hero cost 1.0 | units/rus/vehicles_42.set:125
+{"rus_ptrs_42" "<c(c3baae)>Broneboyshik (PTRS)"}
+; [new] first in card "captured_panzerfaust_team(rus)" rus/squad2 cost 29 | units/rus/squads_43-45.set:242
+{"rus_pzf_rifle" "<c(c3baae)>Strelok (Panzerfaust 60)"}
+; [new] first in card "captured_panzerfaust_team(rus)" rus/squad2 cost 29 | units/rus/squads_43-45.set:242
+{"rus_pzf_smg" "<c(c3baae)>Avtomatchik (Panzerfaust 60)"}
+; [new] first in card "bazookers_44(rus)" rus/squad2 cost 79 | units/rus/squads_43-45.set:239
+{"rus_pzschreck" "<c(c3baae)>Broneboyshik (Panzerschreck)"}
+; [new] first in card "bazookers_44(rus)" rus/squad2 cost 79 | units/rus/squads_43-45.set:239
+{"rus_pzschreck_as" "<c(c3baae)>Broneboyshik Asst. (Panzerschreck)"}
+; [new] first in card "il_2_airstrike_ground_controller_hero(rus)" rus/hero cost 4.0 | units/rus/vehicles_43.set:154
+{"rus_radio_air" "<c(c3baae)>Aviatsionnyy Navodchik"}
+; [new] first in card "assault_sapper(rus)" rus/squad1 cost 148 | units/rus/squads_43-45.set:111
+{"rus_shock_satch" "<c(c3baae)>Shturmovik Saper"}
+; [new] first in card "ptrd_at_rifle_43(rus)" rus/squad2 cost 222 | units/rus/squads_43-45.set:236
+{"rus_sl_rifle" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "sappers_41(rus)" rus/squad2 cost 50 | units/rus/squads_41-42.set:201
+{"saper_rifle_41" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle1_41" "<c(c3baae)>Saper"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle2_41" "<c(c3baae)>Saper"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle3_41" "<c(c3baae)>Saper"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle4_41" "<c(c3baae)>Saper"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle5_41" "<c(c3baae)>Saper"}
+; [new] first in card "recons_41_41(rus)" rus/squad1 cost 123 | units/rus/squads_41-42.set:21
+{"scout_mgun_41" "<c(c3baae)>Razvedchik, Pulemetchik"}
+; [new] first in card "recons_41_41(rus)" rus/squad1 cost 123 | units/rus/squads_41-42.set:21
+{"scout_rifle_41" "<c(c3baae)>Razvedchik"}
+; [new] first in card "recons_41_41(rus)" rus/squad1 cost 123 | units/rus/squads_41-42.set:21
+{"scout_sl_ppd_41" "<c(c3baae)>Komandir Otdeleniya Razvedki [Serzhant]"}
+; [new] first in card "shock_assault_43(rus)" rus/squad1 cost 144 | units/rus/squads_43-45.set:107
+{"shock_flame_r3" "<c(c3baae)>Shturmovik Ognemetchik"}
+; [new] first in card "rifle_svt_40(rus)" rus/squad1 cost 126 | units/rus/squads_41-42.set:43
+{"sl_sa_41" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "riflemans_41(rus)" rus/squad1 cost 91 | units/rus/squads_41-42.set:39
+{"smg_ppd_41" "<c(c3baae)>Avtomatchik"}
+; [new] first in card "tankmans_41(rus)" rus/squad2 cost 70 | units/rus/squads_41-42.set:207
+{"tankman2_ppd_41" "<c(c3baae)>Tankist Komandir [Junior Sergeant]"}
+; [new] first in card "elite_tankmans_41(rus)" rus/squad2 cost 120 | units/rus/squads_41-42.set:210
+{"vet_tankman2_ppd" "<c(c3baae)>Tankist Komandir [Senior Sergeant] [Veteran]"}
+; [new] first in card "elite_tankmans_41(rus)" rus/squad2 cost 120 | units/rus/squads_41-42.set:210
+{"vet_tankman_nag" "<c(c3baae)>Tankist [Veteran]"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners_41(rus)" rus/squad2 cost 100 | units/rus/squads_41-42.set:195
+{"ap_miner_rfl_41" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners_41(rus)" rus/squad2 cost 150 | units/rus/squads_41-42.set:198
+{"at_miner_rfl_41" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "at_rifles(rus)" rus/squad2 cost 69 | units/rus/squads_41-42.set:144
+{"at_rifle_asst_41" "<c(c3baae)>Broneboyshik Asst."}
+; [new] first in card "smgs_coat_41(rus)" rus/squad1 cost 83 | units/rus/squads_41-42.set:65
+{"coat_ppd_41" "<c(c3baae)>Avtomatchik"}
+; [new] first in card "smgs_coat_41(rus)" rus/squad1 cost 83 | units/rus/squads_41-42.set:65
+{"coat_ppd_sl_41" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "cossacks(rus)" rus/squad1 cost 109 | units/rus/squads_41-42.set:96
+{"cossack_sl_41" "<c(c3baae)>Komandir Otdeleniya, Kazak"}
+; [new] first in card "vehic_supporter_41_41(rus)" rus/squad2 cost 40 | units/rus/squads_41-42.set:204
+{"crew_rifle_41" "<c(c3baae)>Raschot Orudiya"}
+; [new] first in card "flamers_41(rus)" rus/squad2 cost 48 | units/rus/squads_41-42.set:164
+{"flamer_roks2" "<c(c3baae)>Flamethrower Infantry"}
+; [new] first in card "flamers_43(rus)" rus/squad2 cost 49 | units/rus/squads_43-45.set:271
+{"flamer_roks3" "<c(c3baae)>Ognemetchik"}
+; [new] first in card "nkvd_rifles(rus)" rus/squad1 cost 129 | units/rus/squads_41-42.set:92
+{"nkvd_sl_41" "<c(c3baae)>Komandir Otdeleniya NKVD [Serzhant]"}
+; [new] first in card "radioman_mortar_41(rus)" rus/squad2 cost 250 | units/rus/squads_41-42.set:192
+{"radio_mortar_ppd" "<c(c3baae)>Radist"}
+; [new] first in card "at_rifles_43(rus)" rus/squad2 cost 69 | units/rus/squads_43-45.set:221
+{"rus_at_rfl_asst" "<c(c3baae)>Broneboyshik Asst."}
+; [new] first in card "paras_43(rus)" rus/squad1 cost 202 | units/rus/squads_43-45.set:164
+{"rus_para_dp" "<c(c3baae)>Desantnik Pulemetchik"}
+; [new] first in card "paras_43(rus)" rus/squad1 cost 202 | units/rus/squads_43-45.set:164
+{"rus_para_dp_asst" "<c(c3baae)>Desantnik Pulemetchik Asst."}
+; [new] first in card "paradropped_airborne_squad_hero(rus)" rus/hero cost 2.0 | units/rus/vehicles_42.set:136
+{"rus_para_rfl_42" "<c(c3baae)>Desantnik"}
+; [new] first in card "paradropped_airborne_squad_hero(rus)" rus/hero cost 2.0 | units/rus/vehicles_42.set:136
+{"rus_para_sa_42" "<c(c3baae)>Desantnik"}
+; [new] first in card "pps_smg_section_hero(rus)" rus/hero cost 2.0 | units/rus/vehicles_42.set:133
+{"rus_pps_sl_42" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "pps_smg_section_hero(rus)" rus/hero cost 2.0 | units/rus/vehicles_42.set:133
+{"rus_pps_smg_42" "<c(c3baae)>Avtomatchik"}
+; [new] first in card "ptr_anti_tank_detachment_42_hero(rus)" rus/hero cost 1.0 | units/rus/vehicles_42.set:125
+{"rus_ptrs_42" "<c(c3baae)>Broneboyshik (PTRS)"}
+; [new] first in card "captured_panzerfaust_team(rus)" rus/squad2 cost 29 | units/rus/squads_43-45.set:242
+{"rus_pzf_rifle" "<c(c3baae)>Strelok (Panzerfaust 60)"}
+; [new] first in card "captured_panzerfaust_team(rus)" rus/squad2 cost 29 | units/rus/squads_43-45.set:242
+{"rus_pzf_smg" "<c(c3baae)>Avtomatchik (Panzerfaust 60)"}
+; [new] first in card "bazookers_44(rus)" rus/squad2 cost 79 | units/rus/squads_43-45.set:239
+{"rus_pzschreck" "<c(c3baae)>Broneboyshik (Panzerschreck)"}
+; [new] first in card "bazookers_44(rus)" rus/squad2 cost 79 | units/rus/squads_43-45.set:239
+{"rus_pzschreck_as" "<c(c3baae)>Broneboyshik Asst. (Panzerschreck)"}
+; [new] first in card "il_2_airstrike_ground_controller_hero(rus)" rus/hero cost 4.0 | units/rus/vehicles_43.set:154
+{"rus_radio_air" "<c(c3baae)>Aviatsionnyy Navodchik"}
+; [new] first in card "assault_sapper(rus)" rus/squad1 cost 148 | units/rus/squads_43-45.set:111
+{"rus_shock_satch" "<c(c3baae)>Shturmovik Saper"}
+; [new] first in card "ptrd_at_rifle_43(rus)" rus/squad2 cost 222 | units/rus/squads_43-45.set:236
+{"rus_sl_rifle" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "sappers_41(rus)" rus/squad2 cost 50 | units/rus/squads_41-42.set:201
+{"saper_rifle_41" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle1_41" "<c(c3baae)>Saper"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle2_41" "<c(c3baae)>Saper"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle3_41" "<c(c3baae)>Saper"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle4_41" "<c(c3baae)>Saper"}
+; [new] first in card "sapper(rus)" rus/squad1 cost 120 | units/rus/squads_41-42.set:69
+{"sapper_rifle5_41" "<c(c3baae)>Saper"}
+; [new] first in card "recons_41_41(rus)" rus/squad1 cost 123 | units/rus/squads_41-42.set:21
+{"scout_mgun_41" "<c(c3baae)>Razvedchik, Pulemetchik"}
+; [new] first in card "recons_41_41(rus)" rus/squad1 cost 123 | units/rus/squads_41-42.set:21
+{"scout_rifle_41" "<c(c3baae)>Razvedchik"}
+; [new] first in card "recons_41_41(rus)" rus/squad1 cost 123 | units/rus/squads_41-42.set:21
+{"scout_sl_ppd_41" "<c(c3baae)>Komandir Otdeleniya Razvedki [Serzhant]"}
+; [new] first in card "shock_assault_43(rus)" rus/squad1 cost 144 | units/rus/squads_43-45.set:107
+{"shock_flame_r3" "<c(c3baae)>Shturmovik Ognemetchik"}
+; [new] first in card "rifle_svt_40(rus)" rus/squad1 cost 126 | units/rus/squads_41-42.set:43
+{"sl_sa_41" "<c(c3baae)>Komandir Otdeleniya [Junior Sergeant]"}
+; [new] first in card "riflemans_41(rus)" rus/squad1 cost 91 | units/rus/squads_41-42.set:39
+{"smg_ppd_41" "<c(c3baae)>Avtomatchik"}
+; [new] first in card "tankmans_41(rus)" rus/squad2 cost 70 | units/rus/squads_41-42.set:207
+{"tankman2_ppd_41" "<c(c3baae)>Tankist Komandir [Junior Sergeant]"}
+; [new] first in card "elite_tankmans_41(rus)" rus/squad2 cost 120 | units/rus/squads_41-42.set:210
+{"vet_tankman2_ppd" "<c(c3baae)>Tankist Komandir [Senior Sergeant] [Veteran]"}
+; [new] first in card "elite_tankmans_41(rus)" rus/squad2 cost 120 | units/rus/squads_41-42.set:210
+{"vet_tankman_nag" "<c(c3baae)>Tankist [Veteran]"}

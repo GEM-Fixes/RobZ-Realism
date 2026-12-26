@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; vg_pzf60: Panzerfaust 60 in place of the Panzerfaust 100, 1944; made from ger/ger_volksgren_pzfst, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-volkg2-rfl) portrait(ger_soldier2) icon(rifleman) priority(1) nation(ger))
+	("breed_armor_vest" vest(ammo_ger3) head(rz_h_heer_camo_dak))
+	{perks
+		("soldier_rifle_2" rocket(2) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mauzer")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(1))
+		{item "small_shovel" 1}
+		{item "panzerfaust_60 weapon" 0 1 filled}
+		{in_hands 0}
+	}
+}

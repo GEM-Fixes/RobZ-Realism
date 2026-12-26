@@ -105,58 +105,73 @@
 
 ("unit_tank" side(ger) name(welberwind) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(30) tags(45) group(d19) button(v3) score(300) weight(0) points(10) level(1) cost(300) fore(-16.3))	;520sec
 ("unit_tank" side(ger) name(ostwind) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(30) tags(45) group(d20) button(v3) score(350) weight(0) points(10) level(1) cost(350) fore(-18.3))	;580sec
+; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
+("unit_tank_info_sided" side(ger) name(sdkfz7_2) vehicle1(sdkfz7_2) crew1(3) crew2(1) charge(10) tags(45) group(d21) button(v3) level(1) cost(275) fore(-52.0))
 
 ;같캛utton 4같�
 
-("unit_tank" side(ger) name(pz4h) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(44 45 medium) group(e14) button(v4) score(550) weight(0) points(20) level(1) cost(550) fore(-65.0))	;660sec
-("unit_tank" side(ger) name(pz4j) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(44 45 medium) group(e15) button(v4) score(500) weight(0) points(20) level(1) cost(500) fore(-65.0))		;660sec
+("unit_tank" side(ger) name(pz4h) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(medium 45) group(e14) button(v4) score(550) weight(0) points(20) level(1) cost(550) fore(-65.0))	;660sec
+("unit_tank" side(ger) name(pz4j) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(medium 45) group(e15) button(v4) score(500) weight(0) points(20) level(1) cost(500) fore(-65.0))		;660sec
 
-("unit_tank" side(ger) name(pz5g) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(44 45 heavy) group(e16) button(v4) score(1500) weight(0) points(30) level(1) cost(1500) fore(-19.0))	;1200sec
+("unit_tank" side(ger) name(pz5g) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(heavy 45) group(e16) button(v4) score(1500) weight(0) points(30) level(1) cost(1500) fore(-19.0))	;1200sec
 
-("unit_tank" side(ger) name(pz6e) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(600) tags(44 45 heavy) group(e17) button(v4) score(1250) weight(0) points(30) level(1) cost(1250) fore(-1.0))  	;1200sec
+("unit_tank" side(ger) name(pz6e) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(600) tags(heavy 45) group(e17) button(v4) score(1250) weight(0) points(30) level(1) cost(1250) fore(-1.0))  	;1200sec
 
-("unit_tank" side(ger) name(sdkfz182b) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(120) tags(44 45 sheavy) group(e19) button(v4) score(2200) weight(0) points(40) level(1) cost(2200) fore(-14.0)) 	;1800sec
-("unit_tank" side(ger) name(pz6bh) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(120) tags(44 45 sheavy) group(e19) button(v4) score(2750) weight(0) points(40) level(1) cost(2750) fore(-14.0)) 	;1800sec
+("unit_tank" side(ger) name(sdkfz182b) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(120) tags(sheavy 45) group(e19) button(v4) score(2200) weight(0) points(40) level(1) cost(2200) fore(-14.0)) 	;1800sec
+("unit_tank" side(ger) name(pz6bh) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(120) tags(sheavy 45) group(e19) button(v4) score(2750) weight(0) points(40) level(1) cost(2750) fore(-14.0)) 	;1800sec
 ; [removed - unit not in 1.30.10] {"maus"             ("v" c(900) t(postwar sheavy maus) 	s(ger) n1(5) n2(1) g(e20) sc(225.00) b(v4) cw(0) cp(45)) {level 1} {cost 4500} {fore -1.0}} 	;1800sec
 
 ;같캛utton 5같�
 
-("unit_tank" side(ger) name(marder_2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 44 45) group(f0_marder2) button(v5) score(450) weight(0) points(12) level(1) cost(450) fore(-59.0))
-("unit_tank" side(ger) name(marder_3m) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 44 45) group(f0) button(v5) score(500) weight(0) points(12) level(1) cost(500) fore(-59.0)) 	;600sec
+("unit_tank" side(ger) name(marder_2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 45) group(f0_marder2) button(v5) score(450) weight(0) points(12) level(1) cost(450) fore(-59.0))
+("unit_tank" side(ger) name(marder_3m) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 45) group(f0) button(v5) score(500) weight(0) points(12) level(1) cost(500) fore(-59.0)) 	;600sec
 
-("unit_tank_commander_first" side(ger) name(hetzer) breed1(tankman2) breed2(tankman) crew1(3) crew2(1) charge(10) tags(medium 44 45) group(f1) button(v5) score(650) weight(0) points(15) level(1) cost(650) fore(-69.0)) 	;700sec
-("unit_tank_commander_first" side(ger) name(flammpz38) breed1(tankman2) breed2(tankman) crew1(3) crew2(1) charge(700) tags(medium 44 45) group(flame) button(v5) score(500) weight(0) points(15) level(1) cost(500) fore(0.0)) 	;700sec
+("unit_tank_commander_first" side(ger) name(hetzer) breed1(tankman2) breed2(tankman) crew1(3) crew2(1) charge(10) tags(medium 45) group(f1) button(v5) score(650) weight(0) points(15) level(1) cost(650) fore(-69.0)) 	;700sec
+("unit_tank_commander_first" side(ger) name(flammpz38) breed1(tankman2) breed2(tankman) crew1(3) crew2(1) charge(700) tags(medium 45) group(flame) button(v5) score(500) weight(0) points(15) level(1) cost(500) fore(0.0)) 	;700sec
 
-("unit_tank_commander_first" side(ger) name(stug3g) breed1(tankman2) breed2(tankman) crew1(3) crew2(1) charge(10) tags(medium 44 45) group(f6) button(v5) score(550) weight(0) points(15) level(1) cost(550) fore(-75.0)) 	;760sec
-("unit_tank_commander_first" side(ger) name(stug4g) breed1(tankman2) breed2(tankman) crew1(3) crew2(1) charge(10) tags(medium 44 45) group(f7) button(v5) score(550) weight(0) points(15) level(1) cost(550) fore(-75.0)) 	;760sec
-("unit_tank" side(ger) name(nashorn) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(heavy 44 45) group(f9) button(v5) score(1400) weight(0) points(30) level(1) cost(1400) fore(-26.0))  	;1620sec
+("unit_tank_commander_first" side(ger) name(stug3g) breed1(tankman2) breed2(tankman) crew1(3) crew2(1) charge(10) tags(medium 45) group(f6) button(v5) score(550) weight(0) points(15) level(1) cost(550) fore(-75.0)) 	;760sec
+("unit_tank_commander_first" side(ger) name(stug4g) breed1(tankman2) breed2(tankman) crew1(3) crew2(1) charge(10) tags(medium 45) group(f7) button(v5) score(550) weight(0) points(15) level(1) cost(550) fore(-75.0)) 	;760sec
+("unit_tank" side(ger) name(nashorn) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(heavy 45) group(f9) button(v5) score(1400) weight(0) points(30) level(1) cost(1400) fore(-26.0))  	;1620sec
 
-("unit_tank" side(ger) name(jagdpanzer_iv_l48) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 44 45) group(f12) button(v5) score(500) weight(0) points(20) level(1) cost(500) fore(-75.0)) 	;760sec
-("unit_tank" side(ger) name(jagdpanzer_iv) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(heavy 44 45) group(f13) button(v5) score(1100) weight(0) points(30) level(1) cost(1100) fore(-19.0)) 	;1200sec
-("unit_tank" side(ger) name(jagdpanther) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(850) tags(heavy 44 45) group(f14) button(v5) score(1950) weight(0) points(30) level(1) cost(1950) fore(-1.0)) 	;1700sec
-("unit_tank" side(ger) name(elefant) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(850) tags(sheavy 44 45) group(f15) button(v5) score(2100) weight(0) points(40) level(1) cost(2100) fore(-1.0)) 	;1700sec
+("unit_tank" side(ger) name(jagdpanzer_iv_l48) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 45) group(f12) button(v5) score(500) weight(0) points(20) level(1) cost(500) fore(-75.0)) 	;760sec
+("unit_tank" side(ger) name(jagdpanzer_iv) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(heavy 45) group(f13) button(v5) score(1100) weight(0) points(30) level(1) cost(1100) fore(-19.0)) 	;1200sec
+("unit_tank" side(ger) name(jagdpanther) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(850) tags(heavy 45) group(f14) button(v5) score(1950) weight(0) points(30) level(1) cost(1950) fore(-1.0)) 	;1700sec
+("unit_tank" side(ger) name(elefant) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(850) tags(sheavy 45) group(f15) button(v5) score(2100) weight(0) points(40) level(1) cost(2100) fore(-1.0)) 	;1700sec
 
-("unit_tank" side(ger) name(jagdtiger) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(900) tags(sheavy 44 45) group(f16) button(v5) score(2400) weight(0) points(40) level(1) cost(2400) fore(-1.0)) 	;1800sec
+("unit_tank" side(ger) name(jagdtiger) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(900) tags(sheavy 45) group(f16) button(v5) score(2400) weight(0) points(40) level(1) cost(2400) fore(-1.0)) 	;1800sec
 
 
 
 
 ;같캛utton Hero같�
 
+
+;------------------------------Veteran MG42 Lafette------------------------------
+{"veteran_mg42_lafette_hero(ger)" {charge 120} {content "mg42_lafette_vet ( mp/ger/vet_vehicle_supporter:2 )"} {tags "ger hero 45"} {group "h1"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran crew and 188 MP for 1 SP.
 ; [removed - unit not in 1.30.10] {"hero1_ger"        ("i1" c(120)			t(hero 45) s(ger) n1(sniper2:1) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
-("unit_vehicle_members_sided" side(ger) name(goliath_hero) vehicle1(sdkfz303) member1(tankman:0) member2(tankman2:0) charge(120) tags(hero 45) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
+{"goliath_hero(ger)" {charge 120} {content "sdkfz303 ( mp/ger/vehicle_supporter:1 ) sdkfz303 ( mp/ger/vehicle_supporter:1 ) sdkfz303 ( mp/ger/vehicle_supporter:1 )"} {tags "ger hero 45"} {group "h1321"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; 2026-12-26 was cost 1.0, sdkfz303 ( tankman:0 tankman2:0 ) (owner 2026-12-26: "Do the buy menus and their parts"); Remote controlled demolition vehicle, no normal card has it.
+
+;------------------------------Elite 50mm PaK 38------------------------------
+{"pak38_elite_41(ger)" {charge 200} {content "pak38_elite ( mp/ger/elite_vehicle_supporter:2 ) ammo_box_ger_art ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 45"} {group "pak38_elite"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Elite gun crew with its own ammunition, the best infantry anti-tank gun against T-34 and KV until the PaK 40 came.
+
+;------------------------------Volksgrenadier Sturm Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 451.34}}
+{"volksgrenadier_sturm_platoon_hero(ger)" {charge 200} {content "mp/ger/ger_volksgren_sl_stg:2 mp/ger/ger_volksgren_sl_smg:1 mp/ger/ger_volksgren_sl_asst:3 mp/ger/ger_volksgren_stg44:5 mp/ger/ger_volksgren_pzfst2:2 mp/ger/ger_volksgren_smg:1 mp/ger/ger_volksgren_sa:3 mp/ger/ger_volksgren_rifle:6 mp/ger/ger_volksgren_mg:2 mp/ger/ger_volksgren_mg_asst:1 mp/ger/ger_volksgren_mg_asst3:1 mp/ger/ger_volksgren_grenadier:3 mp/ger/ger_panzerschreck:1 mp/ger/ger_panzerschreckassist:1"} {tags "frontline_cp infantry ger hero 45"} {group "h22"} {button "hero"} {level 1} {cost 3} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A platoon for 3 SP.
+
+;------------------------------Kugelblitz------------------------------
+("unit_vehicle_members_sided" side(ger) name(kblitz_45) vehicle1(kblitz) member1(tankman:3) member2(tankman2:1) charge(345) tags(hero 45) group(kblitz) button(hero) level(1) cost(4.0) fore(-0.65)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The first pre-series vehicles were built in early 1945, there is no normal card.
 ("unit_vehicle_members_sided" side(ger) name(marder_iii_ausf_m_hero) vehicle1(marder_3m) member1(tankman:3) member2(tankman2:1) charge(360) tags(hero 45) group(h2) button(hero) level(1) cost(4.0) fore(-0.5))
 
-("unit_vehicle_members_sided" side(ger) name(sturmkampfgruppe_hero) vehicle1(nebelwerfer41) member1(vehicle_supporter:2) member2(tankman2:0) charge(480) tags(hero artillery rocket 45) group(h4) button(hero) level(1) cost(4.0) fore(-0.5))
+{"sturmkampfgruppe_hero(ger)" {charge 540} {content "sdkfz251_1_late ( mp/ger/skg_sl:1 mp/ger/skg_p1:1 mp/ger/skg_p2:1 mp/ger/skg_p3:1 mp/ger/skg_fl:1 mp/ger/skg_mg:2 mp/ger/skg_ma:1 mp/ger/skg_at:1 ) nebelwerfer41_2 ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero artillery rocket 45"} {group "h_sturmkampfgruppe"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; 2026-12-26 was cost 4.0, nebelwerfer41 ( vehicle_supporter:2 tankman2:0 ) (owner 2026-12-26: "Do the buy menus and their parts"); Rocket launcher, half-track and assault pioneers in one group.
 ("unit_vehicle_members_sided" side(ger) name(stuh_42_hero) vehicle1(stuh42) member1(tankman:4) member2(tankman2:1) charge(600) tags(hero 45) group(h5) button(hero) level(1) cost(5.0) fore(-0.5))
-("unit_two_vehicles_members_sided" side(ger) name(dual_pzkpfw_ivh_hero) vehicle1(pz4j) member1(tankman:4) member2(tankman2:1) charge(650) tags(hero 45) group(h6) button(hero) level(1) cost(10.0) fore(-0.5))
+{"dual_pzkpfw_ivh_hero(ger)" {charge 633} {content "pz4h ( mp/ger/tankman:4 mp/ger/tankman2:1 ) pz4h ( mp/ger/tankman:4 mp/ger/tankman2:1 )"} {tags "ger hero 45"} {group "h_dual_pzkpfw_ivh"} {button "hero"} {level 1} {cost 6.0} {fore -0.501}} ; 2026-12-26 was cost 10.0, pz4j ( tankman:4 tankman2:1 ) pz4j ( tankman:4 tankman2:1 ) (owner 2026-12-26: "Do the buy menus and their parts"); Two tanks for less than 1100 MP.
 
-("unit_vehicle_pair_sided" side(ger) name(pak_44_w_sdkfz_8_hero) vehicle1(steyr_rso) vehicle2(pak43) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(hero 45) group(h7) button(hero) level(1) cost(9.0) fore(-0.5))
-("unit_two_vehicles_members_sided" side(ger) name(two_flak_18_artillery_guns_hero) vehicle1(flak18a) member1(vehicle_supporter:2) member2(tankman2:0) charge(650) tags(hero artillery 45) group(h8) button(hero) level(1) cost(10.0) fore(-0.5))
-("unit_vehicle_members_sided" side(ger) name(veteran_tiger_hero) vehicle1(veteran_tiger) member1(vet_tankman:4) member2(vet_tankman2:1) charge(1140) tags(hero 45) group(h10) button(hero) level(1) cost(13.0) fore(-0.5))
-("unit_vehicle_members_sided" side(ger) name(veteran_panther_hero) vehicle1(pz5g_veteran) member1(vet_tankman:4) member2(vet_tankman2:1) charge(1200) tags(hero 45) group(h11) button(hero) level(1) cost(16.0) fore(-0.5))
-("unit_vehicle_members_sided" side(ger) name(sturmtiger_hero) vehicle1(sturmtiger) member1(tankman:3) member2(tankman2:1) charge(1000) tags(hero 45) group(h12) button(hero) level(1) cost(16.0) fore(-0.5))
-("unit_vehicle_members_sided" side(ger) name(tiger_ii_ace_hero) vehicle1(pz6bh_ace) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(hero 44) group(h13) button(hero) level(1) cost(20.0) fore(-0.5))
+{"pak_44_w_sdkfz_8_hero(ger)" {charge 900} {content "np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) pak44 ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 45"} {group "h_pak_44_w_sdkfz_8"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; 2026-12-26 was steyr_rso ( vehicle_supporter:2 ) pak43 ( vehicle_supporter:2 ) (owner 2026-12-26: "Do the buy menus and their parts"); Very rare 128mm gun with its tractor.
+{"two_flak_18_artillery_guns_hero(ger)" {charge 600} {content "np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) flak18a ( mp/ger/vehicle_supporter:2 ) np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) flak18a ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero artillery 45"} {group "h_two_flak_18_artillery_gu"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; 2026-12-26 was cost 10.0, flak18a ( vehicle_supporter:2 tankman2:0 ) flak18a ( vehicle_supporter:2 tankman2:0 ) (owner 2026-12-26: "Do the buy menus and their parts"); Two guns with tractors for less than 1400 MP.
+("unit_vehicle_members_sided" side(ger) name(veteran_tiger_hero) vehicle1(veteran_tiger) member1(vet_tankman:4) member2(vet_tankman2:1) charge(950) tags(hero 45) group(h_veteran_tiger) button(hero) level(1) cost(14.0) fore(-0.989)) ; 2026-12-26 was cost(13.0) (owner 2026-12-26: "Do the buy menus and their parts"); Veteran crew.
+("unit_vehicle_members_sided" side(ger) name(veteran_panther_hero) vehicle1(pz5g_veteran) member1(vet_tankman:4) member2(vet_tankman2:1) charge(1100) tags(hero 45) group(h_veteran_panther) button(hero) level(1) cost(14.0) fore(-0.718)) ; 2026-12-26 was cost(16.0) (owner 2026-12-26: "Do the buy menus and their parts"); Veteran crew.
+("unit_vehicle_members_sided" side(ger) name(sturmtiger_hero) vehicle1(sturmtiger) member1(tankman:3) member2(tankman2:1) charge(1000) tags(hero 45) group(h_sturmtiger) button(hero) level(1) cost(14.0) fore(-0.5)) ; 2026-12-26 was cost(16.0) (owner 2026-12-26: "Do the buy menus and their parts"); 380mm rocket mortar, no normal card has it.
+("unit_vehicle_members_sided" side(ger) name(tiger_ii_ace_hero) vehicle1(pz6bh_ace) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(hero 45) group(h13) button(hero) level(1) cost(20.0) fore(-0.5))
 ; 2026-12-04 moved here from ger_ss/vehicles_45.set - commented cards written with s(ger), owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
 ;{"panzerfaust_squad_hero(ger)"     ("i2" c(120)			t(all hero 42 43 44 45) s(ger) n1(bazooker3:2) n2(rifle:4) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
 ;{"brandenburger_hero(ger)"        ("i3" c(240)			t(all hero 43 44 45) s(ger) n1(elite4:3) n2(elite5:4) n3(elite6:1) g(h2) b(hero)) {level 1} {cost 2.0} {fore -0.5}}

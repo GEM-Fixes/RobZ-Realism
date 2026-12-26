@@ -301,3 +301,36 @@
 {"stalins_organ_hero_y41_42_43(rus)" "Stalin's Organ"}
 ; carddesc v1 b55af339 2026-12-10 name of isu_122_hero(rus)
 {"isu_122_hero_y43(rus)" "ISU-122"}
+; 2026-12-26 owner: "Do the buy menus and their parts": year text keys of the corrected cards
+; carddesc v1 975f71e4 2026-12-26 name of at_rifles(ger)
+{"at_rifles_y41(ger)" "PzB 39 AT-Rifle Team"}
+; carddesc v1 9023c842 2026-12-26 name of ap_miners(ger)
+{"ap_miners_y41(ger)" "Combat Engineers (AP Mines)"}
+; carddesc v1 1ae5e1be 2026-12-26 name of at_miners(ger)
+{"at_miners_y41(ger)" "Combat Engineers (AT Mines)"}
+; carddesc v1 c062f94b 2026-12-26 name of sappers(ger)
+{"sappers_y41(ger)" "Mine Disposal Experts"}
+; carddesc v1 f99d8a53 2026-12-26 name of at_rifles(ger_ss)
+{"at_rifles_y41(ger_ss)" "SS PzB 39 AT-Rifle Team"}
+; carddesc v1 05960e8c 2026-12-26 name of ap_miners(ger_ss)
+{"ap_miners_y41(ger_ss)" "SS Combat Engineers (AP Mines)"}
+; carddesc v1 ed5323eb 2026-12-26 name of at_miners(ger_ss)
+{"at_miners_y41(ger_ss)" "SS Combat Engineers (AT Mines)"}
+; carddesc v1 511e3916 2026-12-26 name of sappers(ger_ss)
+{"sappers_y41(ger_ss)" "SS Mine Disposal Experts"}
+; carddesc v1 b103a448 2026-12-26 name of paratroopers_drop(eng)
+{"paratroopers_drop_y41(eng)" "Paradropped Paratrooper Section"}
+; carddesc v1 db10db10 2026-12-26 name of nkvd_rifles(rus)
+{"nkvd_rifles_y43_44_45(rus)" "NKVD Rifle Squad"}
+; carddesc v1 5005ae58 2026-12-26 name of cossacks(rus)
+{"cossacks_y43_44_45(rus)" "Cossack Squad on Foot"}
+; carddesc v1 4b0b6adc 2026-12-26 name of radioman_105(usa)
+{"radioman_105_y42(usa)" "Radioman 105mm Artillery Call-In"}
+; carddesc v1 3ca93e3c 2026-12-26 name of radioman_155(usa)
+{"radioman_155_y42(usa)" "Radioman 155mm Artillery Call-In"}
+; carddesc v1 fc37bd93 2026-12-26 name of tankmans(usa)
+{"tankmans_y42(usa)" "Tank Crew"}
+; carddesc v1 8a14bc3a 2026-12-26 name of mechanized_75mm_pak_40_platoon_hero(ger_ss)
+{"mechanized_75mm_pak_40_platoon_hero_y45(ger_ss)" "Mechanized 75mm PaK 40 Platoon"}
+; 2026-12-26 owner: "Do the buy menus and their parts": year text keys of the corrected cards
+

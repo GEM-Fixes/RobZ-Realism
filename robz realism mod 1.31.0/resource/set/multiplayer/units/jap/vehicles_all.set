@@ -98,77 +98,146 @@
 
 
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 152.6}}
-("unit_infantry_sided_members3" side(jap) name(at_riflegrenade_squad_hero) member1(jap_rifle_grenadier:4) member2(jap_rifle_grenadier_asst:4) member3(jap_rifle:4) charge(30) tags(all 44 45 hero) group(h1_sp1) button(hero) level(1) cost(1.0) fore(-2.0)) ; 2026-11-29 cardfix pass2, owner: "it should just be rifle men, riflegrenadiers, and the rifle grenadier assts. I dont know the specifics" - was unit_infantry_sided_members2 member1(jap__type99_at:4) (no breed file) member2(jap_rifle:8) ; 2026-12-22 was group(h1) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
+("unit_infantry_sided_members3" side(jap) name(at_riflegrenade_squad_hero) member1(jap_rifle_grenadier:4) member2(jap_rifle_grenadier_asst:4) member3(jap_rifle:4) charge(30) tags(all hero 43 44 45) group(h1_sp1) button(hero) level(1) cost(1.0) fore(-2.0)) ; 2026-11-29 cardfix pass2, owner: "it should just be rifle men, riflegrenadiers, and the rifle grenadier assts. I dont know the specifics" - was unit_infantry_sided_members2 member1(jap__type99_at:4) (no breed file) member2(jap_rifle:8) ; 2026-12-22 was group(h1) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
+
+;------------------------------Ki-Gata Koho------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 158.1}}
+("squad_5" side(jap) name(ki_gata_koho_43_hero) member1(ki_sl:1) member2(ki_sa:1) member3(ki_smoke:4) member4(ki_at_grenade:4) member5(ki_rifle:5) charge(30) tags(hero 43) group(h_ki_gata_koho) button(hero) level(1) cost(2.0) fore(-2.0)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); One year before the infiltration team, raiding parties harassed the camps on New Georgia in July 1943
+
+;------------------------------Motorized Infantry Section------------------------------
+{"mechanized_infantry_section_hero(jap)" {charge 120} {content "isuzutx40 ( mp/jap/vehicle_supporter:1 mp/jap/rifle:9 mp/jap/mgun:1 mp/jap/rifle_grenadier_he:1 ) mp/jap/rifle:4"} {tags "jap hero 43"} {group "h_mechanized_infantry_sect"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A rifle section with its own truck, more MP than other squads for 2 SP
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 36}}
 ("unit_infantry_sided" side(jap) name(kamikaze_hero) member1(jap_kamikaze:6) charge(30) tags(all 44 45 hero) group(h1_sp2) button(hero) level(1) cost(1.0) fore(-3.0)) ; 2026-12-22 was group(h1) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
+;------------------------------Company Assault Squad W/ Flamethrower------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 139.25}}
+("squad_3" side(jap) name(company_assault_squad_flame_hero) member1(rifleb:5) member2(otsu_sa:6) member3(jap_flamer:1) charge(90) tags(hero 42) group(h_company_assault_squad_fl) button(hero) level(1) cost(1.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); One year before its normal card, the Type 100 flamethrower was used in the Philippines and the Dutch East Indies in 1942
+
+;------------------------------Tank Fighter Section------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 91.8}}
+("squad_2" side(jap) name(tank_fighter_section_hero) member1(kamikaze_r99:6) member2(ki_smoke:3) charge(90) tags(hero 42) group(h_tank_fighter_section) button(hero) level(1) cost(1.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A whole section against tanks with magnetic mines, the normal card brings single men
+
+;------------------------------Captured 40mm Bofors------------------------------
+{"captured_bofors_hero(jap)" {charge 120} {content "bofors ( mp/jap/vehicle_supporter:2 )"} {tags "jap medium hero 42 43"} {group "h_captured_bofors"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Guns taken at Singapore, no Japanese gun of this size is on a normal card
+
+;------------------------------Motorcycle Patrol------------------------------
+{"motorcycle_patrol_hero(jap)" {charge 90} {content "type97 ( mp/jap/vehicle_supporter:2 ) type97 ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero 41"} {group "h_motorcycle_patrol"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two motorcycles for 1 SP, the only fast scouts of the year
+
+;------------------------------47mm Type 1------------------------------
+{"type_1_47mm_hero(jap)" {charge 90} {content "pak47 ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero 41"} {group "h_type_1_47mm"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); One year before its normal card
+
+;------------------------------Type 99 LMG Section------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 177.65}}
+("squad_2" side(jap) name(type_99_lmg_section_hero) member1(rifle:13) member2(mgun:2) charge(120) tags(hero 41) group(h_type_99_lmg_section) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); First 7.7mm rifles and machine guns, one year before the normal section
+
+;------------------------------SS-Bo-Gata Flame Tank------------------------------
+("unit_vehicle_members_sided" side(jap) name(ss_bo_gata_flame_tank_41_hero) vehicle1(ss-d) member1(tankman:3) member2(tankman_t44:1) charge(360) tags(hero 41) group(h_ss_bo_gata_flame_tank) button(hero) level(1) cost(2.0) fore(0.0)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Flamethrower vehicle, the army has no armor on normal cards in 1941. About 20 went to the Philippines in December 1941
+
+;------------------------------2x Captured 37mm AT Guns------------------------------
+{"captured_37mm_ra_type_hero(jap)" {charge 120} {content "pak36_41 ( mp/jap/vehicle_supporter:2 ) pak36_41 ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero 41"} {group "h_captured_37mm_ra_type"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Guns taken from the Chinese army and used by local units
+
+;------------------------------2x Type 92 HMG------------------------------
+{"type_92_hmg_section_hero(jap)" {charge 120} {content "type92_stan ( mp/jap/vehicle_supporter:2 ) type92_stan ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero 41"} {group "h_type_92_hmg_section"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two heavy machine guns, the normal card starts in 1942
+
+;------------------------------Sniper Team------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 160}}
+("squad_1" side(jap) name(sniper_team_41_hero) member1(jap_sniper_type97:4) charge(240) tags(sniper_h_g hero 41 42) group(h_sniper_team) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Four snipers in one buy, with the Type 97 rifle of 1937
+
+;------------------------------SNLF Strongpoint------------------------------
+{"rikusentai_strongpoint_hero(jap)" {charge 270} {content "type92_stan ( mp/jap/vehicle_supporter:2 ) type92_stan ( mp/jap/vehicle_supporter:2 ) mp/jap/snlf_r38:12 mp/jap/snlf_t96:1"} {tags "jap hero 43"} {group "h_rikusentai_strongpoint"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Island garrison of the navy as on Tarawa in November 1943, guns and men in one buy
+
+;------------------------------Captured M3 75mm GMC------------------------------
+{"captured_m3_gmc_hero(jap)" {charge 270} {content "np_t15 ( mp/jap/vehicle_supporter:4 )"} {tags "jap hero 42"} {group "h_captured_m3_gmc"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A few were taken in the Philippines in 1942 and used by the Japanese army
+
+;------------------------------SNLF Tank Landing------------------------------
+{"snlf_tank_landing_hero(jap)" {charge 270} {content "ha-go ( mp/jap/tankman:2 mp/jap/tankman2:1 ) ha-go ( mp/jap/tankman:2 mp/jap/tankman2:1 ) mp/jap/snlf_r38:12 mp/jap/snlf_t96:1"} {tags "jap light hero 42"} {group "h_snlf_tank_landing"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two tanks and a full section for 3 SP, as at Milne Bay in August 1942
+
+;------------------------------2x Captured M3 Stuarts------------------------------
+{"dual_captured_m3_stuart_hero(jap)" {charge 270} {content "m3stuart_eng ( mp/jap/tankman:3 mp/jap/tankman2:1 ) m3stuart_eng ( mp/jap/tankman:3 mp/jap/tankman2:1 )"} {tags "jap hero 43"} {group "h_dual_captured_m3_stuart"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Tanks of the British 7th Armoured Brigade, used by the 4th Company of the 14th Tank Regiment in Burma
+
+;------------------------------Matsuoka Detachment------------------------------
+{"matsuoka_detachment_hero(jap)" {charge 340} {content "chi-ha47 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) chi-ha47 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) m3stuart_early ( mp/jap/tankman:3 mp/jap/tankman2:1 )"} {tags "jap light hero 42"} {group "h_matsuoka_detachment"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The three tanks that landed on Corregidor in May 1942, first use of the 47mm Chi-Ha
+
+;------------------------------Army Air Strike 'Air Liaison Operator'------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 200}}
+("squad_1" side(jap) name(air_liaison_officer_hero) member1(jap_air_radio:1) charge(400) tags(hero 42) group(h_air_liaison_officer) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Air support, no other Japanese card has it. About 100 aircraft supported the attack on Bataan on 3 April 1942
+
+;------------------------------2x 75mm Type 90 W/ Ho-Ha------------------------------
+{"dual_type_90_75mm_hero(jap)" {charge 340} {content "t90_75m ( mp/jap/vehicle_supporter:2 ) t90_75m ( mp/jap/vehicle_supporter:2 ) ho-ha3mgun ( mp/jap/vehicle_supporter:2 ) ho-ha3mgun ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero 43"} {group "h_dual_type_90_75mm"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two of the best AT guns of the year with tractors, about a fourth cheaper
+
+;------------------------------Paradropped SNLF Platoon------------------------------
+("unit_vehicle_members_sided" side(jap) name(paradropped_snlf_platoon_hero) vehicle1(airborne_spawner) member1(para_r38_y41:26) member2(para_t96_y41:2) charge(450) tags(hero 42) group(h_paradropped_snlf_platoon) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Naval paratroopers from the air as at Menado on 11 January 1942, the normal navy card walks in
+
+;------------------------------2x Ho-Ni 1------------------------------
+{"dual_ho_ni_1_hero(jap)" {charge 340} {content "ho-ni1 ( mp/jap/tankman:2 mp/jap/tankman2:1 ) ho-ni1 ( mp/jap/tankman:2 mp/jap/tankman2:1 )"} {tags "jap medium hero 43"} {group "h_dual_ho_ni_1"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two at once, about a seventh cheaper, all 26 were built in 1942
+
 ;banzai sequence
 ;{price {rule hero_squad} {paid "sp"} {cost 5} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_hero) c(30) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(5) f(0.0))	;30 sec (its based on cooldown only for seq, for startup cooldown) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_hero) c(30) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(5) f(0.0))	;30 sec (its based on cooldown only for seq, for startup cooldown) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_2_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_2_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-89.0))	;15 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_3_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_3_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-89.0))	;15 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_4_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_4_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_5_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_5_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_6_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_6_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_7_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_7_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_8_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_8_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_9_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_9_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_10_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_10_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_11_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_11_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_12_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_12_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_13_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_13_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_14_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_14_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_15_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_15_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_16_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_16_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_17_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_17_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_18_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_18_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_19_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_19_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_20_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_20_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_21_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_21_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_22_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_22_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_23_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_23_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_24_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_24_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_25_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_25_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_26_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_26_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_27_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_27_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_28_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_28_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_29_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_29_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_30_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_30_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with1types" side(jap) name(banzai_31_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
+("i_seq_with1types" side(jap) name(banzai_31_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;else
 
@@ -178,19 +247,60 @@
 ("unit_infantry_sided_members6" side(jap) name(ki_gata_koho_hero) member1(ki_sl:1) member2(ki_sa:1) member3(ki_smoke:4) member4(ki_at_grenade:2) member5(ki_at_stick:2) member6(ki_rifle:5) charge(30) tags(all 44 45 hero) group(h1222) button(hero) level(1) cost(2.0) fore(-2.0))
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 160}}
-("unit_infantry_sided" side(jap) name(sniper_team_hero) member1(jap_sniper_type99:4) charge(240) tags(all hero 44 45 sniper_h_g) group(h_sniper) button(hero) level(1) cost(3.0) fore(-0.5))	; 2026-12-11 owner: "Add a new Japanese hero buy of 4 snipers for 3 sp, generate relevant files based on already established systems. Place it in order based on cost, give it same unlock time as other sniper hero buys" - new card: 4 Type 99 snipers (breed jap_sniper_type99, has the tree), placed after the 2 sp ki_gata_koho_hero and before the 3 sp cards; unlock as veteran_sniper_hero(rus) and guards_elite_sniper_team_hero(rus_guard): charge 240 x (1 - fore -0.5) = 360 s; limit tag sniper_h_g as the rus and rus_guard sniper hero cards
+("unit_infantry_sided" side(jap) name(sniper_team_hero) member1(jap_sniper_type99:4) charge(240) tags(all hero sniper_h_g 43 44 45) group(h_sniper) button(hero) level(1) cost(3.0) fore(-0.5))	; 2026-12-11 owner: "Add a new Japanese hero buy of 4 snipers for 3 sp, generate relevant files based on already established systems. Place it in order based on cost, give it same unlock time as other sniper hero buys" - new card: 4 Type 99 snipers (breed jap_sniper_type99, has the tree), placed after the 2 sp ki_gata_koho_hero and before the 3 sp cards; unlock as veteran_sniper_hero(rus) and guards_elite_sniper_team_hero(rus_guard): charge 240 x (1 - fore -0.5) = 360 s; limit tag sniper_h_g as the rus and rus_guard sniper hero cards
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 6000}}
-("unit_infantry_sided" side(jap) name(rikugun_shosho_hero) member1(super_officer:4) charge(10) tags(all 44 45 hero officer super_officer) group(h12222) button(hero) level(1) cost(3.0) fore(-179.0));	30 minutes
+("unit_infantry_sided" side(jap) name(rikugun_shosho_hero) member1(super_officer:4) charge(10) tags(all hero officer super_officer 41 42 43 44 45) group(h12222) button(hero) level(1) cost(3.0) fore(-179.0));	30 minutes
 
-("unit_vehicle_members_sided" side(jap) name(ss_bo_gata_flame_tank_hero) vehicle1(ss-d) member1(tankman:3) member2(tankman2:1) charge(360) tags(all 44 45 hero) group(h1_sp3) button(hero) level(1) cost(2.0) fore(0.0)) ; 2026-12-22 was group(h1) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
+;------------------------------90mm Type 94 Mortar------------------------------
+{"type_94_mortar_hero(jap)" {charge 270} {content "type94 ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero 41"} {group "h_type_94_mortar"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A mortar no other card brings, used in China and the Philippines
+
+;------------------------------Light Tank Platoon------------------------------
+{"light_tank_platoon_hero(jap)" {charge 270} {content "ha-go ( mp/jap/tankman:2 mp/jap/tankman_t44:1 ) ha-go ( mp/jap/tankman:2 mp/jap/tankman_t44:1 ) ha-go ( mp/jap/tankman:2 mp/jap/tankman_t44:1 )"} {tags "jap light hero 41"} {group "h_light_tank_platoon"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three light tanks, the army has no tank on normal cards in 1941
+
+("unit_vehicle_members_sided" side(jap) name(ss_bo_gata_flame_tank_hero) vehicle1(ss-d) member1(tankman:3) member2(tankman2:1) charge(360) tags(all hero 42 43 44 45) group(h1_sp3) button(hero) level(1) cost(2.0) fore(0.0)) ; 2026-12-22 was group(h1) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
+
+;------------------------------Medium Tank Platoon------------------------------
+{"medium_tank_platoon_43_hero(jap)" {charge 400} {content "chi-ha47 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) chi-ha47 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) chi-ha47 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) chi-ha47 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) chi-ha47 ( mp/jap/tankman:4 mp/jap/tankman2:1 )"} {tags "jap hero 43"} {group "h_medium_tank_platoon"} {button "hero"} {level 1} {cost 5.0} {fore -1.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Five tanks at once, the 44-45 card with the tank of 1943 in place of the Chi-He
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 329.85}}
 ("squad_with5types" side(jap) name(imperial_guard_defensive_squad_hero) c(300) g(h2) c1(elite_ig1h:6) c2(jap_kanoeshidan_mg:3) c3(jap_kanoeshidan_type100_44:2) c4(jap_kanoeshidan_at:2) c5(jap_kanoeshidan_type99rifle:2) b(hero) t(all 44 45 hero) level(1) cost(3) f(0.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with6types c1 c3-c6 (c2 unset: mp/jap/3002)
 
-("unit_vehicle_members_sided" side(jap) name(type_97_mortar_hero) vehicle1(type_97_150mm) member1(vehicle_supporter:2) member2(tankman2:0) charge(360) tags(all hero 44 45 mortar) group(h4) button(hero) level(1) cost(5.0) fore(-0.5))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("unit_vehicle_members_sided" side(jap) name(type_97_mortar_hero) vehicle1(type_97_150mm) member1(vehicle_supporter:2) member2(tankman2:0) charge(360) tags(all hero 42 43 44 45 mortar) group(h4) button(hero) level(1) cost(4.0) fore(-0.5)) ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - SP x 1.25, nearest whole, halves up: was cost(4.0)
+("unit_vehicle_members_sided" side(jap) name(type_97_mortar_hero) vehicle1(type_97_150mm) member1(vehicle_supporter:2) member2(tankman2:0) charge(360) tags(all hero mortar 42 43 44 45) group(h4) button(hero) level(1) cost(5.0) fore(-0.5))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("unit_vehicle_members_sided" side(jap) name(type_97_mortar_hero) vehicle1(type_97_150mm) member1(vehicle_supporter:2) member2(tankman2:0) charge(360) tags(all hero 42 43 44 45 mortar) group(h4) button(hero) level(1) cost(4.0) fore(-0.5)) ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - SP x 1.25, nearest whole, halves up: was cost(4.0)
 
-("unit_two_vehicles_members_sided" side(jap) name(pack_artillery_detachment_hero) vehicle1(type41_mountaingun) member1(vehicle_supporter:2) member2(tankman2:0) charge(180) tags(all hero 44 45) group(h10_sp1) button(hero) level(1) cost(4.0) fore(0)) ; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("unit_two_vehicles_members_sided" side(jap) name(pack_artillery_detachment_hero) vehicle1(type41_mountaingun) member1(vehicle_supporter:2) member2(tankman2:0) charge(180) tags(all hero 42 43 44 45) group(h10) button(hero) level(1) cost(4.0) fore(0)) ; 2026-12-22 was group(h10) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
+("unit_two_vehicles_members_sided" side(jap) name(pack_artillery_detachment_hero) vehicle1(type41_mountaingun) member1(vehicle_supporter:2) member2(tankman2:0) charge(180) tags(all hero 41 42 43 44 45) group(h10_sp1) button(hero) level(1) cost(4.0) fore(0)) ; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("unit_two_vehicles_members_sided" side(jap) name(pack_artillery_detachment_hero) vehicle1(type41_mountaingun) member1(vehicle_supporter:2) member2(tankman2:0) charge(180) tags(all hero 42 43 44 45) group(h10) button(hero) level(1) cost(4.0) fore(0)) ; 2026-12-22 was group(h10) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
+
+;------------------------------Tank Company------------------------------
+{"tank_company_42_hero(jap)" {charge 600} {content "chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) ha-go ( mp/jap/tankman:2 mp/jap/tankman2:1 ) ha-go ( mp/jap/tankman:2 mp/jap/tankman2:1 )"} {tags "jap light hero 42"} {group "h_tank_company"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Seven tanks at once, more than any normal card brings.
+
+;------------------------------2x 150mm Type 96 W/ SS-Ki------------------------------
+{"dual_type_96_150mm_hero(jap)" {charge 700} {content "type96_150mm ( mp/jap/vehicle_supporter:2 ) type96_150mm ( mp/jap/vehicle_supporter:2 ) ss-ki ( mp/jap/vehicle_supporter:2 ) ss-ki ( mp/jap/vehicle_supporter:2 )"} {tags "jap artillery heavyart hero 42 43"} {group "h_dual_type_96_150mm"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two heavy howitzers with tractors about a fourth cheaper, used at Bataan, Corregidor and Guadalcanal
+
+;------------------------------2x Ho-Ni 2------------------------------
+{"dual_ho_ni_2_hero(jap)" {charge 900} {content "ho-ni2 ( mp/jap/tankman:2 mp/jap/tankman2:1 ) ho-ni2 ( mp/jap/tankman:2 mp/jap/tankman2:1 )"} {tags "jap artillery hero 43"} {group "h_dual_ho_ni_2"} {button "hero"} {level 1} {cost 12.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two self-propelled howitzers about a fifth cheaper, production began in 1943
+
+;------------------------------Siege Artillery Battery------------------------------
+{"siege_artillery_battery_hero(jap)" {charge 1000} {content "type_89 ( mp/jap/vehicle_supporter:2 ) type_89 ( mp/jap/vehicle_supporter:2 ) ss-ki ( mp/jap/vehicle_supporter:2 ) ss-ki ( mp/jap/vehicle_supporter:2 ) isuzutx40art ( mp/jap/vehicle_supporter:2 )"} {tags "jap artillery heavyart hero 42"} {group "h_siege_artillery_battery"} {button "hero"} {level 1} {cost 13.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The guns against Corregidor with tractors and ammunition in one buy
+
+;------------------------------Chi-Ha Platoon------------------------------
+{"chi_ha_platoon_hero(jap)" {charge 340} {content "chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman_t44:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman_t44:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman_t44:1 )"} {tags "jap light hero 41"} {group "h_chi_ha_platoon"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three medium tanks for the price of two and a half
+
+;------------------------------SNLF Paratrooper Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 433.4}}
+("squad_2" side(jap) name(snlf_paratrooper_platoon_hero) member1(para_r38_y41:26) member2(para_t96_y41:2) charge(340) tags(hero 41) group(h_snlf_paratrooper_platoon) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The battalion was formed on 20 September 1941 and trained drops from November, first combat drop 11 January 1942
+
+;------------------------------Banzai------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 5} {members 105.75}}
+("squad_1" side(jap) name(banzai_41_hero) member1(jap_charger_rifle:15) charge(0) tags(inf_only hero 41) group(h_banzai) button(hero) level(1) cost(5.0) fore(0)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Free waves of chargers for the rest of the match
+
+;------------------------------2x 105mm Type 91 W/ Isuzu Trucks------------------------------
+{"dual_type_91_105mm_hero(jap)" {charge 520} {content "isuzutx40_inf ( mp/jap/vehicle_supporter:2 ) t91_105m ( mp/jap/vehicle_supporter:2 ) isuzutx40_inf ( mp/jap/vehicle_supporter:2 ) t91_105m ( mp/jap/vehicle_supporter:2 )"} {tags "jap artillery hero 41"} {group "h_dual_type_91_105mm"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two howitzers with tractors, no normal card in 1941
+
+;------------------------------150mm Type 89 W/ SS-Ki------------------------------
+{"type_89_150mm_hero(jap)" {charge 580} {content "type_89 ( mp/jap/vehicle_supporter:2 ) ss-ki ( mp/jap/vehicle_supporter:2 )"} {tags "jap artillery heavyart hero 41"} {group "h_type_89_150mm"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Siege gun of the heavy artillery, reported at Hong Kong in December 1941
+
+;------------------------------Tank Company------------------------------
+{"tank_company_hero(jap)" {charge 600} {content "chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman_t44:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman_t44:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman_t44:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman_t44:1 ) chi-ha57 ( mp/jap/tankman:4 mp/jap/tankman_t44:1 ) ha-go ( mp/jap/tankman:2 mp/jap/tankman_t44:1 ) ha-go ( mp/jap/tankman:2 mp/jap/tankman_t44:1 )"} {tags "jap light hero 41"} {group "h_tank_company"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Seven tanks at once, more than any normal card brings.
 
 ("unit_vehicle_members_sided" side(jap) name(ho_ni_3_hero) vehicle1(ho-ni_3) member1(tankman:3) member2(tankman2:1) charge(240) tags(all hero 44 45) group(h3) button(hero) level(1) cost(3.0) fore(-1.625)) 		;690sec
 ("unit_vehicle_members_sided" side(jap) name(marine_tank_hero) vehicle1(chi-ha120) member1(tankman:4) member2(tankman2:1) charge(480) tags(all hero 44 45) group(h6) button(hero) level(1) cost(4.0) fore(-0.4375))		;690sec

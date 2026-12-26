@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; nz_sl: 28th (Maori) Battalion section leader; made from eng/squadleader_40, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(eng-soldier-afr) portrait(eng_soldier3) icon(squadleader) priority(2) nation(anzac))
+	("breed_armor" head(helmet2_eng))
+	{perks
+		("soldier_smg_6" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_thompson")
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(2))
+		("give" item(grenade smoke) count(1))
+		{in_hands 0}
+	}
+}

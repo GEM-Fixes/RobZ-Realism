@@ -69,6 +69,8 @@
 ("unit_tank" side(rus) name(t34_0) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 41) group(e2) button(v4) score(700) weight(0) points(15) level(1) cost(700) fore(-89.0))	;900sec
 ("unit_tank" side(rus) name(t34_41) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 41) group(e3) button(v4) score(725) weight(0) points(15) level(1) cost(725) fore(-89.0))	;900sec
 ("unit_tank" side(rus) name(t34_1) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 41) group(e5) button(v4) score(750) weight(0) points(15) level(1) cost(750) fore(-99.0))	;1000sec
+; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
+("unit_tank_info_sided" side(rus) name(mk2a) vehicle1(mk2a) crew1(3) crew2(1) charge(10) tags(medium 41) group(e15) button(v4) level(1) cost(550) fore(-77.0))
 
 ("unit_tank" side(rus) name(kv1_41) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(600) tags(heavy 41) group(e8) button(v4) score(1250) weight(0) points(20) level(1) cost(1250) fore(-1.0))	;1200sec
 
@@ -97,3 +99,47 @@
 ; written by tools/carddesc. Keep these lines after the cards they name.
 {"rifle_platoon_hero(rus)"   {info "rifle_platoon_hero_y41_42_43(rus)"}}
 {"stalins_organ_hero(rus)"   {info "stalins_organ_hero_y41_42_43(rus)"}}
+
+;------------------------------Veteran Sniper------------------------------
+{"veteran_sniper_41_hero(rus)" {charge 240} {content "m72 ( mp/rus/sniper2:2 )"} {tags "rus sniper_h_g hero 41"} {group "h_veteran_sniper"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); No normal card has a veteran sniper.
+
+;------------------------------PTR Anti Tank Detachment------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 117.75}}
+("squad_2" side(rus) name(ptr_anti_tank_detachment_41_hero) member1(at_rifle:3) member2(at_rifle_asst_41:3) charge(120) tags(hero 41) group(h_ptr_anti_tank_detachment) button(hero) level(1) cost(1.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Both rifles reached the front only in November 1941, the PTRS-41 has no normal Red Army card.
+
+;------------------------------Rifle Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 264.89}}
+("squad_4" side(rus) name(rifle_platoon_41_hero) member1(squadleader_41:3) member2(rifle_41:19) member3(mgun_41:3) member4(mgun_asst_41:3) charge(120) tags(hero 41) group(h_rifle_platoon) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three squads in one buy with a short waiting time.
+
+;------------------------------2x 45mm M1937 W/ T-20 Tractors------------------------------
+{"mechanized_45mm_battery_hero(rus)" {charge 240} {content "t20 ( mp/rus/vehicle_supporter_41:2 ) t20 ( mp/rus/vehicle_supporter_41:2 ) m37 ( mp/rus/vehicle_supporter_41:2 ) m37 ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus hero 41"} {group "h_mechanized_45mm_battery"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The T-20 tractor has no card in RobZ, and no gun of 1941 comes with a tractor.
+
+;------------------------------2x ZiS-3 (First Series)------------------------------
+{"dual_zis_3_1941_hero(rus)" {charge 300} {content "zis3_41 ( mp/rus/vehicle_supporter_41:2 ) zis3_41 ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus hero 41"} {group "h_dual_zis_3_1941"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Guns went from the factory to the front in 1941 before the adoption of February 1942, the normal card starts in 1942.
+
+;------------------------------Captured Panzer III and IV------------------------------
+{"captured_panzers_hero(rus)" {charge 420} {content "pz3f ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) pz4d ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus medium hero 41"} {group "h_captured_panzers"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured tanks have no normal card, the 8th Mechanized Corps is listed with 13 on 27 June 1941.
+
+;------------------------------BT-7 Tank Group------------------------------
+{"bt_7_tank_group_hero(rus)" {charge 420} {content "bt7_35 ( mp/rus/tankman_41:2 mp/rus/tankman2_41:1 ) bt7_35 ( mp/rus/tankman_41:2 mp/rus/tankman2_41:1 ) bt7_35k ( mp/rus/tankman_41:2 mp/rus/tankman2_41:1 ) bt7a ( mp/rus/tankman_41:2 mp/rus/tankman2_41:1 )"} {tags "rus hero 41"} {group "h_bt_7_tank_group"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Four fast tanks for the price of two, the Mod. 1935 and the command tank have no card.
+
+;------------------------------2x ZiS-30------------------------------
+{"dual_zis_30_hero(rus)" {charge 420} {content "zis_30 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) zis_30 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus medium hero 41"} {group "h_dual_zis_30"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two of the few 57mm self-propelled guns for the worth of one and a half.
+
+;------------------------------2x 85mm 52-K Anti Tank Guns------------------------------
+{"dual_85mm_52_k_hero(rus)" {charge 620} {content "np_52k ( mp/rus/vehicle_supporter_41:2 ) np_52k ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus medium hero 41"} {group "h_dual_85mm_52_k"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The strongest anti-tank guns of 1941 as a pair at a discount.
+
+;------------------------------2x T-34-57------------------------------
+{"dual_t_34_57_hero(rus)" {charge 680} {content "t34_1 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) t34_1 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus medium hero 41"} {group "h_dual_t_34_57"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Tank hunters of which only about ten were made in 1941.
+
+;------------------------------KV-1 Mod. 1939------------------------------
+("unit_vehicle_members_sided" side(rus) name(kv_1_mod_1939_hero) vehicle1(kv1_40) member1(tankman_41:3) member2(tankman2_41:1) charge(680) tags(hero 41) group(h_kv_1_mod_1939) button(hero) level(1) cost(9.0) fore(-0.838)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); First version, 141 built, no card in RobZ.
+
+;------------------------------T-34-76 Platoon------------------------------
+{"t_34_76_platoon_41_hero(rus)" {charge 850} {content "t34_0 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) t34_0 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) t34_0 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus hero 41"} {group "h_t_34_76_platoon"} {button "hero"} {level 1} {cost 12.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The platoon of the 44-45 list with the first T-34, three for the worth of two.
+
+;------------------------------2x BM-13 Katyusha------------------------------
+{"dual_bm_13_hero(rus)" {charge 950} {content "bm13 ( mp/rus/vehicle_supporter_41:2 ) bm13 ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus artillery heavyart rocket hero 41"} {group "h_dual_bm_13"} {button "hero"} {level 1} {cost 13.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A pair, like the first rocket batteries of July 1941, at a discount.
+
+;------------------------------2x KV-2------------------------------
+{"dual_kv_2_hero(rus)" {charge 1150} {content "kv2 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) kv2 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus heavy hero 41"} {group "h_dual_kv_2"} {button "hero"} {level 1} {cost 16.0} {fore -0.739}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The big prize of 1941: two breakthrough tanks at a discount.

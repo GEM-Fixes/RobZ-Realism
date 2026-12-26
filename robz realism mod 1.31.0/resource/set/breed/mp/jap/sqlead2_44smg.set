@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; sqlead2_44smg: assault leader with the 1944 model of the Type 100 SMG; made from jap/jap_squadleader2, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(jap_army_squadleader) portrait(jap_soldier3) icon(squadleader2) priority(2) nation(jap))
+	("breed_armor" head(japarmy_cap_hohei2))
+	{perks
+		("soldier_smg_4" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_smg" gun(type100_44_bayonet) ammo(type100_mag) rounds(180))
+		{item "bandage" 5}
+		("give" item(grenade type97) count(4))
+		("give" item(grenade type3at_a) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

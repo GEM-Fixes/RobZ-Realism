@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; elite3b_colt: machine gunner with a pistol, 1942; the M1919A6 stands in for the M1919A4; made from usa/elite3b, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-usa-82nd-rfl) portrait(usa_elite1) icon(elite3) priority(3) nation(usa))
+	("breed_armor" head(helmet_usa_para))
+	{perks
+		("soldier_mgun_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("mgun_browning_m19a6")
+		("pistol_colt_21")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		{in_hands 0}
+	}
+}

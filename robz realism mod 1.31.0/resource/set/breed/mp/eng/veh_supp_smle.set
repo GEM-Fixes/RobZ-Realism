@@ -1,0 +1,15 @@
+(include "/set/breed/breed_macros.inc")
+; veh_supp_smle: support crew with a Lee-Enfield, 1941; made from eng/vehicle_supporter_40, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(eng-inf-pvt) portrait(eng_soldier2) icon(rifleman) priority(1) nation(eng))
+	("breed_armor" head(rz_helmet2_eng_afr))
+	{perks
+		("support_1" body(normal_line) sight(soldier))
+	}
+	("breed_vet" table(crew) start(1))
+	{inventory
+		("rifle_em3")
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

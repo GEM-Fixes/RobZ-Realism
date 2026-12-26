@@ -91,3 +91,58 @@
 {"stug4g(ger)" "StuG IV Ausf. G"}
 ; [new] card "flammpz38(ger)" cost 500 lvl 1 | soldiers tankman2, tankman x3 | vehicles flammpz38 | tags medium 44 45 flamethrower | units/ger/vehicles_44.set:153
 {"flammpz38(ger)" "Flammpanzer 38"}
+; -- button squad1, group squad_mech_pzgren --
+; [new] card "pzgren_mech_41(ger)" cost 252 lvl 1 | soldiers vehicle_supporter, sturmovik_sl_40, sturmovik_sl_asst, sturmovik2_41 x3, sturmovik4, sturmovik6_39 x2, sturmovik6b x2 | vehicles np_sdkfz251_1 | tags infantry 41 | units/ger/squads_41.set:46
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"pzgren_mech_41(ger)" "Mechanized Schützen Squad 1941"}
+; [new] card "pzgren_mech_42(ger)" cost 272 lvl 1 | soldiers vehicle_supporter, sturmovik_sl_40, sturmovik_sl_asst, sturmovik2_41 x3, sturmovik4, sturmovik6 x2, sturmovik6b x2 | vehicles np_sdkfz251_1 | tags infantry 42 | units/ger/squads_42.set:53
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"pzgren_mech_42(ger)" "Mechanized Panzergrenadier Squad 1942"}
+; [new] card "pzgren_mech_43(ger)" cost 272 lvl 1 | soldiers vehicle_supporter, sturmovik_sl_40, sturmovik_sl_asst, sturmovik2 x3, sturmovik4, sturmovik6 x2, sturmovik6b x2 | vehicles np_sdkfz251_1 | tags infantry 43 | units/ger/squads_43.set:53
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"pzgren_mech_43(ger)" "Mechanized Panzergrenadier Squad 1943"}
+; -- button squad1, group squad_mot --
+; [new] card "krad_rifles(ger)" cost 183 lvl 1 | soldiers krad_sl, krad_smg, krad_rifle x10 | vehicles r12_34 x2, kubel x2 | tags 41 42 43 | units/ger/squads_41.set:50 | also units/ger/squads_42.set, units/ger/squads_43.set
+{"krad_rifles(ger)" "Kradschützen Squad"}
+; -- 2026-12-24 missing years and copies from other armies (BALANCE.md 0zzzzzzzzz9), written by hand --
+; [new] card "sdkfz7_2(ger)" cost 275 | sdkfz7_2 ( mp/ger/tankman:3 mp/ger/tankman2:1 ) | years 44 45
+{"sdkfz7_2(ger)" "SdKfz 7/2"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- button squad1, group squad_mot_schutzen --
+; [new] card "schutzen_truck(ger)" cost 215 lvl 1 | soldiers sturmovik_sl_40, sturmovik_sl_asst, sturmovik4 x5, sturmovik6_39 x2, sturmovik6b x2, vehicle_supporter | vehicles blitz3_6 | tags frontline_cp infantry ger 41 | units/ger/squads_41.set:50
+{"schutzen_truck(ger)" "Schützen Squad W/ Truck"}
+; -- button squad2, group soldier_heavy_machine_gun_grou --
+; [new] card "hmg_group(ger)" cost 189 lvl 1 | soldiers vehicle_supporter x2, grenadier_smg, grenadier_mg_asst x3 | vehicles mg34_lafette | tags frontline_cp infantry ger inf_only 41 | units/ger/squads_41.set:124
+{"hmg_group(ger)" "Heavy Machine Gun Group (MG 34)"}
+; -- button squad1, group squad_mech_armoured --
+; [new] card "armoured_reconnaissance(ger)" cost 308 lvl 1 | soldiers vehicle_supporter x2, sturmovik_sl_40, sturmovik4 x5, sturmovik6 x2, sturmovik6b x2 | vehicles np_sdkfz250_1, np_sdkfz250_1 | tags frontline_cp infantry ger 42 | units/ger/squads_42.set:73
+{"armoured_reconnaissance(ger)" "Armoured Reconnaissance Squad"}
+; -- button squad1, group squad_mot_motorized --
+; [new] card "motorized_panzergrenadier(ger)" cost 303 lvl 1 | soldiers sturmovik_sl_40, stm_sa41, stm_rgren, sturmovik5, sturmovik4 x3, sturmovik6 x2, sturmovik6b x2, vehicle_supporter | vehicles blitz3_6 | tags frontline_cp infantry ger 43 | units/ger/squads_43.set:61
+{"motorized_panzergrenadier(ger)" "Motorized Panzergrenadier Squad W/ Truck"}
+; -- button squad1, group squad_mot_volkswagen --
+; [new] card "volkswagen_recon(ger)" cost 219 lvl 1 | soldiers vehicle_supporter x4, sturmovik_sl_40, sturmovik4 x3, sturmovik6 x2, sturmovik6b x2 | vehicles kubel, kubel, kubel, kubel | tags frontline_cp infantry ger 43 | units/ger/squads_43.set:73
+{"volkswagen_recon(ger)" "Volkswagen Reconnaissance Squad 1943"}
+; -- button squad1, group squad_mech_armoured --
+; [new] card "armoured_pioneer(ger)" cost 327 lvl 1 | soldiers vehicle_supporter x2, ger_pzgren_pio_sl, ger_pzgren_pio_mg x2, ger_pzgren_pio_mg_asst x2, pio_charge x4, ger_pzgren_pio2 x2, ger_pzgren_pio3 x2 | vehicles np_sdkfz251_1, np_sdkfz251_1 | tags frontline_cp infantry ger 43 | units/ger/squads_43.set:85
+{"armoured_pioneer(ger)" "Armoured Pioneer Squad"}
+; -- button squad2, group soldier_heavy_machine_gun_grou --
+; [new] card "hmg_group_43(ger)" cost 219 lvl 1 | soldiers vehicle_supporter x2, grenadier_smg, grenadier_mg_asst x3 | vehicles mg42_lafette | tags frontline_cp infantry ger inf_only 43 | units/ger/squads_43.set:174
+{"hmg_group_43(ger)" "Heavy Machine Gun Group (MG 42)"}
+; -- button squad1, group squad_mech_sturm --
+; [new] card "sturmgrens_44_mech_44(ger)" cost 204 lvl 1 | soldiers vehicle_supporter x2, ger_squadleader_sg44, ger_sturmgren_sl_asst, ger_sturmgren_sg44 x6 | vehicles np_sdkfz251_1_late | tags frontline_cp infantry ger inf_only y44 | units/ger/squads_44.set:94
+{"sturmgrens_44_mech_44(ger)" "Mechanized Sturmgrenadier Squad"}
+; -- button squad1, group squad_mot_motorized --
+; [new] card "motorized_panzergrenadier_44(ger)" cost 261 lvl 1 | soldiers sturmovik_sl_40, ger_pzgren_g43, pg_rgren, pg_pzf60, ger_pzgren_rifle x3, ger_pzgren_mg42 x2, ger_pzgren_mg42assist x2, vehicle_supporter | vehicles blitz3_6 | tags frontline_cp infantry ger inf_only y44 | units/ger/squads_44.set:131
+{"motorized_panzergrenadier_44(ger)" "Motorized Panzergrenadier Squad W/ Truck 1944"}
+; -- button squad1, group squad_mech_armoured --
+; [new] card "armoured_reconnaissance_44(ger)" cost 313 lvl 1 | soldiers vehicle_supporter x2, sturmovik_sl_40, ger_pzgren_rifle x3, pg_pzf60 x2, ger_pzgren_mg42 x2, ger_pzgren_mg42assist x2 | vehicles np_sdkfz250_1, np_sdkfz250_1 | tags frontline_cp infantry ger inf_only y44 y45 | units/ger/squads_44.set:138
+{"armoured_reconnaissance_44(ger)" "Armoured Reconnaissance Squad 1944"}
+; -- button squad1, group squad_mot_volkswagen --
+; [new] card "volkswagen_recon_44(ger)" cost 169 lvl 1 | soldiers vehicle_supporter x3, ger_squadleader_mp40, ger_pzgren_g43 x2, ger_pzgren_mg42, ger_pzgren_mg42assist, ger_pzgren_rifle x3 | vehicles kubel, kubel, kubel | tags frontline_cp infantry ger inf_only y44 y45 | units/ger/squads_44.set:142
+{"volkswagen_recon_44(ger)" "Volkswagen Reconnaissance Squad 1944"}
+; -- button squad2, group soldier_heavy_machine_gun_grou --
+; [new] card "hmg_group_45(ger)" cost 219 lvl 1 | soldiers vehicle_supporter x2, ger_grenadier_smg, ger_grenadier_mg_asst x3 | vehicles mg42_lafette | tags frontline_cp infantry ger inf_only y45 | units/ger/squads_44.set:260
+{"hmg_group_45(ger)" "Heavy Machine Gun Group (MG 42)"}
+; [new] card "hmg_group_44(ger)" cost 189 lvl 1 | soldiers vehicle_supporter x2, ger_grenadier_smg, ger_grenadier_mg_asst x3 | vehicles mg42_lafette | tags frontline_cp infantry ger inf_only y44 | units/ger/squads_44.set:263
+{"hmg_group_44(ger)" "Heavy Machine Gun Group (MG 42)"}

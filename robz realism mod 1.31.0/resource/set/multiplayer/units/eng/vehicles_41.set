@@ -28,6 +28,8 @@
 ("unit_vehicle_supporters" side(eng) name(303_bren_tripod) breed(vehicle_supporter_40) crew(2) charge(10) tags(41) group(c1) button(v2) score(100) weight(2) points(5) level(1) cost(100) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(303_vickers_mkiv) breed(vehicle_supporter_40) crew(2) charge(10) tags(41) group(c2) button(v2) score(125) weight(2) points(5) level(1) cost(125) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(oerlikon) breed(vehicle_supporter_40) crew(1) charge(30) tags(41) group(c3) button(v2) score(170) weight(2) points(5) level(1) cost(170) fore(-4.0))			;150sec
+; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
+("unit_vehicle_members_info_sided" side(eng) name(bofors) vehicle1(bofors) member1(vehicle_supporter_40:1) member2(vehicle_supporter_40:1) charge(10) tags(41) group(c6) button(v2) level(1) cost(250) fore(-6.0))
 ;{price {rule squad} {members 46.55} {cost 47}}
 ("unit_light_mortar_2" side(eng) name(light_mortar_eng) charge(1) tags(all 41 mortar) group(c44) button(v2) level(1) cost(47) fore(-29.0)) ;30sec ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 49 ; 2026-12-05 was cost(170) (pricetune2, owner: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and American light mortars are fixed price") ; 2026-12-05 was cost(49) (boltprice, owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads") ; 2026-12-22 was charge(10) fore(-2.0) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 ("unit_vehicle_supporters" side(eng) name(ml_3_inch_mk_ii) breed(vehicle_supporter_40) crew(2) charge(10) tags(41 mortar) group(c4) button(v2) score(340) weight(2) points(5) level(1) cost(340) fore(-2.0))		;30sec
@@ -84,3 +86,54 @@
 ; written by tools/carddesc. Keep these lines after the cards they name.
 {"royal_engineers_hero(eng)"   {info "royal_engineers_hero_y41_42_45(eng)"}}
 {"royal_artillery_hero(eng)"   {info "royal_artillery_hero_y41_42_45(eng)"}}
+
+;------------------------------Royal Engineers------------------------------
+("unit_vehicle_members_sided" side(eng) name(royal_engineers_41_hero) vehicle1(dodge) member1(saper2_smle:3) member2(saper3_smle:3) charge(60) tags(hero 41) group(h_royal_engineers) button(hero) level(1) cost(1.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Six sappers with antitank and antipersonnel mines and a truck for 1 SP.
+
+;------------------------------Sniper Pair------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 105}}
+("squad_1" side(eng) name(sniper_pair_hero) member1(eng_sniper:2) charge(120) tags(hero 41) group(h_sniper_pair) button(hero) level(1) cost(1.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two snipers for 1 SP, one costs 79 MP.
+
+;------------------------------9th Division Squad------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 218.1}}
+("squad_7" side(eng) name(9th_division_squad_41_hero) member1(eng_anzac_sl:1) member2(eng_anzac_mg:2) member3(eng_anzac_mg_assist:2) member4(eng_anzac_rifle:3) member5(eng_anzac_at_rifle:1) member6(eng_anzac_rifle_grenadier:1) member7(eng_anzac_smg_thompson:2) charge(90) tags(hero 41) group(h_9th_division_squad) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Australian patrol squad with two Brens, a Boys rifle and a grenade rifle, stronger than the normal Australian section.
+
+;------------------------------2x Captured 20mm Breda------------------------------
+{"captured_breda_hero(eng)" {charge 120} {content "20mm_breda_1935 ( mp/eng/veh_supp_smle:2 ) 20mm_breda_1935 ( mp/eng/veh_supp_smle:2 )"} {tags "eng hero 41"} {group "h_captured_breda"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Italian 20 mm guns taken in Operation Compass and used against aircraft and light armour.
+
+;------------------------------Bush Artillery------------------------------
+{"bush_artillery_hero(eng)" {charge 240} {content "cannone7527 ( mp/eng/veh_supp_smle:2 ) cannone7527 ( mp/eng/veh_supp_smle:2 ) ammo_box_axm_art ( mp/eng/veh_supp_smle:2 )"} {tags "eng hero 41"} {group "h_bush_artillery"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured Italian field guns manned by infantry at Tobruk.
+
+;------------------------------Long Range Desert Group Patrol------------------------------
+{"lrdg_patrol_hero(eng)" {charge 300} {content "dodgewc55 ( mp/eng/eng_anzac_sl:1 mp/eng/eng_anzac_rifle:1 ) dodgewc55 ( mp/eng/eng_anzac_mg:1 mp/eng/eng_anzac_rifle:1 )"} {tags "eng hero 41"} {group "h_lrdg_patrol"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A fast raiding patrol with gun trucks behind the lines.
+
+;------------------------------Commando Troop------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 5} {members 570.33}}
+("squad_4" side(eng) name(commando_troop_hero) member1(eng_comm_cpl_th:3) member2(eng_commando_bren:6) member3(eng_commando_bren_assist:6) member4(eng_commando_carbine:15) charge(420) tags(hero 41) group(h_commando_troop) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three veteran sections in one buy, as in the raids of 1941.
+
+;------------------------------3x Stuart I 'Honey'------------------------------
+{"m3_stuart_troop_hero(eng)" {charge 450} {content "m3stuart_eng ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 ) m3stuart_eng ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 ) m3stuart_eng ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 )"} {tags "eng hero 41"} {group "h_m3_stuart_troop"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The normal card starts in 1942.
+
+;------------------------------Veteran Matilda II------------------------------
+("unit_vehicle_members_sided" side(eng) name(veteran_matilda_hero) vehicle1(mk2a) member1(tankman:3) member2(tkman2_rev:1) charge(500) tags(medium hero 41) group(h_veteran_matilda) button(hero) level(1) cost(5.0) fore(-0.8)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran crew for less than the worth of the raised tank.
+
+;------------------------------2-pounder Anti-Tank Platoon------------------------------
+{"2_pounder_anti_tank_platoon(eng)" {charge 480} {content "bedford ( mp/eng/veh_supp_smle:2 ) qf2_40 ( mp/eng/veh_supp_smle:2 ) bedford ( mp/eng/veh_supp_smle:2 ) qf2_40 ( mp/eng/veh_supp_smle:2 ) bedford ( mp/eng/veh_supp_smle:2 ) qf2_40 ( mp/eng/veh_supp_smle:2 )"} {tags "eng hero 41"} {group "h_2_pdr_platoon"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three guns with trucks in one buy.
+
+;------------------------------Jock Column------------------------------
+{"jock_column_hero(eng)" {charge 500} {content "bedford ( mp/eng/veh_supp_smle:2 mp/eng/eng_inf42_sl:1 mp/eng/eng_mgun:1 mp/eng/eng_boys_rfl:1 mp/eng/eng_rifleman:5 ) bedford ( mp/eng/veh_supp_smle:2 ) pdr25 ( mp/eng/veh_supp_smle:2 ) humber ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 )"} {tags "eng artillery hero 41"} {group "h_jock_column"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A mobile group of field gun, armoured car and motor infantry, only in this army.
+
+;------------------------------Royal Artillery------------------------------
+{"royal_artillery_41_hero(eng)" {charge 600} {content "bedford ( mp/eng/veh_supp_smle:2 ) pdr25_vet ( mp/eng/veh_supp_smle:2 ) bedford ( mp/eng/veh_supp_smle:2 ) pdr25_vet ( mp/eng/veh_supp_smle:2 )"} {tags "eng artillery hero 41"} {group "h_royal_artillery"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran guns that reload in 5.7 s, the normal ones in 9.5 s, no normal card has them.
+
+;------------------------------Crusader Squadron------------------------------
+{"crusader_squadron_hero(eng)" {charge 650} {content "crusaderi ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 ) crusaderi ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 ) crusaderi ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 ) crusaderics ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 )"} {tags "eng hero 41"} {group "h_crusader_squadron"} {button "hero"} {level 1} {cost 8.0} {fore -0.538}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Four cruiser tanks at a bulk price.
+
+;------------------------------2x BL 6-inch 26 cwt Howitzers------------------------------
+{"two_bl6_howitzers_hero(eng)" {charge 650} {content "bl6 ( mp/eng/veh_supp_smle:2 ) bl6 ( mp/eng/veh_supp_smle:2 )"} {tags "eng artillery heavy heavyart hero 41"} {group "h_two_bl6_howitzers"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two medium howitzers at a bulk price.
+
+;------------------------------Matilda Squadron------------------------------
+{"matilda_squadron_hero(eng)" {charge 1150} {content "mk2a ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 ) mk2a ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 ) mk2a ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 ) mk2a ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 ) mk2a ( mp/eng/tankman:3 mp/eng/tkman2_rev:1 )"} {tags "eng medium hero 41"} {group "h_matilda_squadron"} {button "hero"} {level 1} {cost 16.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The prize of 1941: five heavily armoured tanks in one buy.
+
+; 2026-12-26 owner: "Add the sp buy cards to the other years" - models that only cards with several units bring in this list: kill score = MP price of the model
+{"m3stuart_eng"  	("extra" t() sc(280) cw(0) cp(5))}	; m3_stuart_troop_hero(eng)

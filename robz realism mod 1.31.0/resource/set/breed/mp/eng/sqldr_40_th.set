@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; sqldr_40_th: section leader with a Thompson, 1941; made from eng/squadleader_40, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(eng-inf-cpl) portrait(eng_soldier3) icon(squadleader) priority(2) nation(eng))
+	("breed_armor" head(rz_helmet2_eng_afr))
+	{perks
+		("soldier_smg_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_thompson")
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(2))
+		("give" item(grenade n73at) count(1))
+		("give" item(grenade smoke) count(2))
+		{in_hands 0}
+	}
+}

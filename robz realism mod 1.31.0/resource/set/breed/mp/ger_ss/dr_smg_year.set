@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; dr_smg_year: Das Reich 1941-43 with the MP 40, uniform of the other dr_ _year soldiers; made from ger_ss/dr_pzgren_smg, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(waffen-reg2-smg) portrait(ger_soldier6) icon(smg) priority(3) nation(ger))
+	("breed_armor" head(waffen_helmet_camo))
+	{perks
+		("soldier_smg_5" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(standard) start(2))
+	{inventory
+		("smg_mp40")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(grenade m24x5) count(1))
+		("give" item(grenade smoke) count(1))
+		{in_hands 0}
+	}
+}

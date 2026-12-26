@@ -62,3 +62,85 @@
 {"officer(axis_minor)" "Officers"}
 ; [new] card "officers_40(axis_minor)" cost 0 lvl 1 | soldiers axm_fin_officer x4 | tags infantry all officer inf_only 39 40 41 42 43 44 45 | units/axis_minor/squads.set:94
 {"officers_40(axis_minor)" "Officers"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group squad_18 --
+; [new] card "zb_24rifle_45(axis_minor)" cost 9 lvl 1 | soldiers axm_hun_rifle | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:204
+{"zb_24rifle_45(axis_minor)" "Hungarian 35M Rifleman"}
+; -- group soldier_beretta38 --
+; [new] card "beretta38(axis_minor)" cost 18 lvl 1 | soldiers axm_ita_bersaglieri_smg | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:207
+{"beretta38(axis_minor)" "Italian Beretta 38 SMG"}
+; -- group squad_ap_miners --
+; [new] card "AP_Miners_45(axis_minor)" cost 100 lvl 1 | soldiers axm_hun_miner_ap x4 | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:222
+{"AP_Miners_45(axis_minor)" "Hungarian AP Miners"}
+; -- group squad_at_miners --
+; [new] card "AT_Miners_45(axis_minor)" cost 100 lvl 1 | soldiers axm_hun_miner_at x4 | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:225
+{"AT_Miners_45(axis_minor)" "Hungarian AT Miners"}
+; -- group squad_15 --
+; [new] card "sappers_45(axis_minor)" cost 70 lvl 1 | soldiers axm_hun_sapper x2 | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:228
+{"sappers_45(axis_minor)" "Hungarian Sappers"}
+; [new] card "sappers_sb(axis_minor)" cost 70 lvl 1 | soldiers axm_rom_minedisposal x2 | tags frontline_cp infantry axis_minor inf_only 43 y44 | units/axis_minor/squads.set:236
+{"sappers_sb(axis_minor)" "Romanian Sappers"}
+; [new] card "sappers_41(axis_minor)" cost 70 lvl 1 | soldiers axm_rom_sapper41 x2 | tags frontline_cp infantry axis_minor inf_only 41 42 | units/axis_minor/squads.set:239
+{"sappers_41(axis_minor)" "Romanian Sappers"}
+; -- group squad_27 --
+; [new] card "breda30_para_42(axis_minor)" cost 57 lvl 1 | soldiers axm_ita_paratrooper_mgun, axm_ita_para_mgas | tags frontline_cp infantry axis_minor inf_only 42 43 y44 y45 | units/axis_minor/squads.set:255
+{"breda30_para_42(axis_minor)" "Italian Paracadutisti Breda 30 Team"}
+; -- group soldier_ita_lmg_group --
+; [new] card "ita_lmg_group(axis_minor)" cost 98 lvl 1 | soldiers axm_ita_inf_squadleader, axm_ita_inf_mgun x2, axm_ita_inf_mgun_assist x2, axm_ita_inf_rifle x4 | tags frontline_cp infantry axis_minor inf_only 42 43 | units/axis_minor/squads.set:258
+{"ita_lmg_group(axis_minor)" "Italian LMG Group"}
+; -- group soldier_hun_mortar --
+; [new] card "hun_mortar(axis_minor)" cost 150 lvl 1 | soldiers axm_hun_mortar, axm_hun_mort_as x2 | tags frontline_cp infantry axis_minor inf_only 42 43 y44 y45 | units/axis_minor/squads.set:261
+{"hun_mortar(axis_minor)" "Hungarian 5cm Light Mortar Team"}
+; -- group squad_28 --
+; [new] card "Boys_AT_Rifle_41(axis_minor)" cost 52 lvl 1 | soldiers axm_fin_at_rifle, axm_fin_at_rfl | tags frontline_cp infantry axis_minor inf_only 41 42 | units/axis_minor/squads.set:264
+{"Boys_AT_Rifle_41(axis_minor)" "Finnish Boys AT Rifle Team"}
+; -- group soldier_fin_at_44 --
+; [new] card "fin_at_44(axis_minor)" cost 94 lvl 1 | soldiers axm_fin_at_rifleassist, axm_fin_rfl_pzf x4, axm_fin_rfl_char x4 | tags frontline_cp infantry axis_minor inf_only y44 | units/axis_minor/squads.set:270
+{"fin_at_44(axis_minor)" "Finnish AT Squad"}
+; -- group soldier_rom_at_pair --
+; [new] card "rom_at_pair(axis_minor)" cost 19 lvl 1 | soldiers axm_rom_rfl_sat x2 | tags frontline_cp infantry axis_minor inf_only 42 43 | units/axis_minor/squads.set:273
+{"rom_at_pair(axis_minor)" "Romanian Tank Hunter Pair"}
+; -- group soldier_fin_close_def --
+; [new] card "fin_close_def(axis_minor)" cost 60 lvl 1 | soldiers axm_fin_at_rifleassist, axm_fin_rfl_char x5 | tags frontline_cp infantry axis_minor inf_only 41 42 43 | units/axis_minor/squads.set:276
+{"fin_close_def(axis_minor)" "Finnish Close Defence Squad"}
+; -- group squad_31 --
+; [new] card "panzershreck_44(axis_minor)" cost 84 lvl 1 | soldiers axm_hun_bazooker, axm_hun_baz_as | tags frontline_cp infantry axis_minor inf_only y44 y45 | units/axis_minor/squads.set:294
+{"panzershreck_44(axis_minor)" "Hungarian Panzerschreck Team"}
+; -- group squad_32 --
+; [new] card "Radioman_45(axis_minor)" cost 200 lvl 1 | soldiers axm_hun_radioman | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:297
+{"Radioman_45(axis_minor)" "Hungarian Radioman"}
+; -- group squad_33 --
+; [new] card "flamers_45(axis_minor)" cost 51 lvl 1 | soldiers axm_hun_assualt_flamer, axm_hun_assualt_rifle | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:300
+{"flamers_45(axis_minor)" "Hungarian Flamethrower Team"}
+; -- group squad_34 --
+; [new] card "finnish_sniper_45(axis_minor)" cost 68 lvl 1 | soldiers axm_ita_alpini_sniper | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:303
+{"finnish_sniper_45(axis_minor)" "Italian Alpini Sniper"}
+; -- group soldier_fin_flame_squad --
+; [new] card "fin_flame_squad(axis_minor)" cost 100 lvl 1 | soldiers axm_fin_pio_squadleader, axm_fin_pio_flamer x2, axm_fin_pio_pist x2 | tags frontline_cp infantry axis_minor inf_only 41 | units/axis_minor/squads.set:315
+{"fin_flame_squad(axis_minor)" "Finnish Flamethrower Squad"}
+; -- group squad_14 --
+; [new] card "tankcrew_sb(axis_minor)" cost 70 lvl 1 | soldiers axm_hun_tankman_single x4, axm_hun_tankcommander_single | tags frontline_cp infantry axis_minor inf_only 42 43 y44 y45 | units/axis_minor/squads.set:321
+{"tankcrew_sb(axis_minor)" "Hungarian Tank Crew"}
+; -- group squad_15 --
+; [new] card "vet_tankcrew_45(axis_minor)" cost 100 lvl 1 | soldiers axm_hun_vet_tc | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:324
+{"vet_tankcrew_45(axis_minor)" "Hungarian Veteran Tank Crew"}
+; [new] card "vehic_supporter_45(axis_minor)" cost 25 lvl 1 | soldiers axm_hun_vehicle_supporter x2 | tags frontline_cp infantry axis_minor inf_only y45 | units/axis_minor/squads.set:327
+{"vehic_supporter_45(axis_minor)" "Hungarian Vehicle Supporters"}
+; -- group squad_16 --
+; [new] card "officer_45(axis_minor)" cost 0 lvl 1 | soldiers axm_hun_officer x4 | tags frontline_cp infantry axis_minor officer inf_only y45 | units/axis_minor/squads.set:330
+{"officer_45(axis_minor)" "Hungarian Officers"}
+; [new] card "officers_45(axis_minor)" cost 0 lvl 1 | soldiers axm_hun_officer x4 | tags frontline_cp infantry axis_minor officer inf_only y45 | units/axis_minor/squads.set:333
+{"officers_45(axis_minor)" "Hungarian Officers"}
+; -- group squad_15 --
+; [new] card "vet_tankcrew_sb(axis_minor)" cost 100 lvl 1 | soldiers axm_rom_vet_tankcommander_single | tags frontline_cp infantry axis_minor inf_only 43 y44 | units/axis_minor/squads.set:336
+{"vet_tankcrew_sb(axis_minor)" "Romanian Veteran Tank Crew"}
+; -- group squad_14 --
+; [new] card "tankcrew_41(axis_minor)" cost 70 lvl 1 | soldiers axm_hun_tankman_single x5 | tags frontline_cp infantry axis_minor inf_only 41 | units/axis_minor/squads.set:339
+{"tankcrew_41(axis_minor)" "Hungarian Tank Crew"}
+; -- group squad_15 --
+; [new] card "vet_tankcrew_41(axis_minor)" cost 100 lvl 1 | soldiers axm_rom_vet_tc41 | tags frontline_cp infantry axis_minor inf_only 41 42 | units/axis_minor/squads.set:342
+{"vet_tankcrew_41(axis_minor)" "Romanian Veteran Tank Crew"}
+; [new] card "vehic_supporter_sb(axis_minor)" cost 25 lvl 1 | soldiers axm_bul_vehicle_supporter_single x2 | tags frontline_cp infantry axis_minor inf_only 42 43 y44 | units/axis_minor/squads.set:345
+{"vehic_supporter_sb(axis_minor)" "Bulgarian Vehicle Supporters"}
+; [new] card "vehic_supporter_41(axis_minor)" cost 25 lvl 1 | soldiers axm_bul_sup_m95 x2 | tags frontline_cp infantry axis_minor inf_only 41 | units/axis_minor/squads.set:348
+{"vehic_supporter_41(axis_minor)" "Bulgarian Vehicle Supporters"}

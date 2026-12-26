@@ -7,7 +7,7 @@
 (define "custom_45"
 	{common
 		{unitset
-			{value "45"}
+			{value "45|y45"}
 		}
 		{commandPoints "*=%cp"}
 		{unitLimits "flamethrower=3;officer=2;super_officer=1;sniper_h_g=10;sniper_h_ss=20;sp=1;heavyaa=2;only-one=1;super_persh=1"};
@@ -53,7 +53,7 @@
 (define "custom_wavemode_45"
 	{common
 		{unitset
-			{value "45"}
+			{value "45|y45"}
 		}
 		{commandPoints "*=%cp"}
 		{unitLimits "flamethrower=3;officer=3;sniper_h_g=2;sniper_h_ss=4;heavyaa=2;only-one=1"}

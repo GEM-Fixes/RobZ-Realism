@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; ost_pio_flamer: same soldier for Kampfgruppe Ost; made from ger/ger_pzgren_pio_flamer, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ger-reg-rfl) portrait(ger_soldier2) icon(flamer) priority(3) nation(ger))
+	("breed_armor" head(helmet_ger_m40_fge))
+	{perks
+		("soldier_smg_4" rocket(3) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "flame_thrower_g"}
+		{item "balloon_g" filled}
+		{item "bandage" 5}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,22 @@
+(include "/set/breed/breed_macros.inc")
+; usa_abn_m18: airborne M18 gunner, 1945; high explosive and white phosphorus only, no HEAT; made from usa/usa_elite_101st_para4, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-usa-82nd-3-rfl) portrait(usa_elite1) icon(elite3) priority(3) nation(usa))
+	("breed_armor" head(helmet_usa_para))
+	{perks
+		{"telescope"}
+		("soldier_rifle_5" rocket(5) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_garand")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		("give" item(grenade smoke) count(1))
+		{item "weapon m18recoilless" filling "ammo m18recoilless fg" 1}
+		{item "ammo m18recoilless fg" 8}
+		{item "ammo m18recoilless wp" 3}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

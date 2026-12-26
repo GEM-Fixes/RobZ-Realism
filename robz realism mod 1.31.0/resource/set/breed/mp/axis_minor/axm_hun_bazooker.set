@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; axm_hun_bazooker: Panzerschreck gunner; made from axis_minor/axm_rom_bazooker, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(hun_soldier) portrait(hun_soldier2) icon(bazooker) priority(3) nation(hun))
+	("breed_armor" head(helmet1_hun))
+	{perks
+		("soldier_rifle_3" rocket(3) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "weapon panzershreck" filled}
+		("pistol_frommer_37m")
+		{item "bandage" 5}
+		{item "grenade hungarian_42m" 1}
+		{item "ammo panzershreck" 5}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

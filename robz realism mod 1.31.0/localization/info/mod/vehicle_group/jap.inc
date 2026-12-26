@@ -33,3 +33,8 @@
 ; [new] card "ha-go_seqx2(jap)" cost 240 lvl 1 | soldiers tankman x4, tankman2 x2 | vehicles ha-go x2 | tags all light 42 43 44 45 | units/jap/vehicles_all.set:64
 ; carddesc v1 1513b1e8 2026-12-10
 {"ha-go_seqx2(jap)" "Brings: 2 x Ha-Go\n Each: flame tank, light armour | Crew 3 | Riders 2\n Gun: 37mm Type 38 | range 170 m | pen 17 mm at 170 m (AP)\n Rounds: AP 68, HE 50\n MGs: hull Type 97 MG, rear Type 97 MG"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- button squad1, group squad_drop --
+; [new] card "elites_42_drop_42(jap)" cost 318 lvl 1 | soldiers te_r38_y42 x9, te_t96_y42 x2, te_smg_y42 x4 | vehicles airborne_spawner | tags frontline_cp infantry jap only-one 42 | units/jap/squads_42-43.set:94
+; carddesc v1 a0552879 2026-12-26
+{"elites_42_drop_42(jap)" "Brings: Dropzone, 15 men\n Drop-zone\n Men 15 | Skill 7\n Weapons: Type 38 Arisaka [Veteran] x9, Type 100 SMG x4, Type 96 LMG x2"}

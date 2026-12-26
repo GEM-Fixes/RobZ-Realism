@@ -31,3 +31,26 @@
 {"stug4g(ger2)" "StuG IV Ausf. G"}
 ; [new] card "pz5a(ger2)" cost 1425 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz5a | tags all 44 45 heavy | units/ger2/vehicles_all.set:130
 {"pz5a(ger2)" "PzKpfw V Panther Ausf. A"}
+; -- 2026-12-24 missing years and copies from other armies (BALANCE.md 0zzzzzzzzz9), written by hand --
+; [new] card "np_sdkfz251_1_late(ger2)" cost 140 | np_sdkfz251_1_late ( mp/ger2/vehicle_supporter:2 ) | years 44 45
+{"np_sdkfz251_1_late(ger2)" "SdKfz 251/1"}
+; [new] card "2cm_flakvierling38(ger2)" cost 250 | 2cm_flakvierling38 ( mp/ger2/vehicle_supporter:4 ) | years 44 45
+{"2cm_flakvierling38(ger2)" "20mm Flakvierling 38"}
+; [new] card "75mm_leig18(ger2)" cost 310 | 75mm_leig18 ( mp/ger2/vehicle_supporter:2 ) | years 44 45
+{"75mm_leig18(ger2)" "75mm LeIG 18"}
+; [new] card "15_cm_sig33(ger2)" cost 750 | 15_cm_sig33 ( mp/ger2/vehicle_supporter:2 ) | years 44 45
+{"15_cm_sig33(ger2)" "150mm SIG 33"}
+; [new] card "welberwind(ger2)" cost 250 | welberwind ( mp/ger2/tankman:3 mp/ger2/tankman2:1 ) | years 44 45
+{"welberwind(ger2)" "Flakpanzer IV 'Wirbelwind'"}
+; [new] card "np_sdkfz251_17(ger2)" cost 220 | np_sdkfz251_17 ( mp/ger2/vehicle_supporter:3 ) | years 44 45
+{"np_sdkfz251_17(ger2)" "SdKfz 251/17"}
+; [new] card "np_sdkfz251_9(ger2)" cost 280 | np_sdkfz251_9 ( mp/ger2/vehicle_supporter:3 ) | years 44 45
+{"np_sdkfz251_9(ger2)" "SdKfz 251/9"}
+; [new] card "jagdpanzer_iv_l48(ger2)" cost 675 | jagdpanzer_iv_l48 ( mp/ger2/tankman:3 mp/ger2/tankman2:1 ) | years 44 45
+{"jagdpanzer_iv_l48(ger2)" "Jagdpanzer IV L/48"}
+; [new] card "jagdpanzer_iv(ger2)" cost 1200 | jagdpanzer_iv ( mp/ger2/tankman:3 mp/ger2/tankman2:1 ) | years 44 45
+{"jagdpanzer_iv(ger2)" "Jagdpanzer IV L/70"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- button squad2, group squad_7 --
+; [new] card "storm_mech_ost_44(ger2)" cost 141 lvl 12 | soldiers ost_jager_sa x3, ost_jager_stg, ost_jager_smg40 x2 | vehicles sdkfz250_1 | tags frontline_cp infantry ger2 inf_only y44 y45 | units/ger2/squads.set:146
+{"storm_mech_ost_44(ger2)" "Light Half-track Reconnaissance Group"}

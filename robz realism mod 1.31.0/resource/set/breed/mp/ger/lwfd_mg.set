@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; lwfd_mg: Luftwaffe field division, splinter smock and helmet cover; made from ger/ger_grenadier_mg, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ger-smock-mgun) portrait(ger_soldier2) icon(mg) priority(2) nation(ger))
+	("breed_armor" head(helmet_lw_splitter))
+	{perks
+		("soldier_mgun_3" rocket(3) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("mgun_mg42_inf")
+		("pistol_valter")
+		{item "bandage" 5}
+		{item "sandbag_kit"}
+		{item "barrel_case"}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -299,6 +299,10 @@ The 1944-45 preset has 33 more units that fought in those years, among them the 
 the Commonwealth, Lend-Lease Shermans, the M17 and the SU-57 for the Soviets, the Panther A and StuG IV for Germany, and
 Finnish and Hungarian vehicles and guns for the axis minors. Most of them are also in the 1944 preset and some in 1945.
 
+Each year has its own buy menus now. In 1941, 1942, 1943, 1944 and 1945 a squad has the men and weapons of its real table for that
+year, with its ammunition bearers and attached weapons, and there are many more squads, teams and special points cards for every
+army. The preset 1944-45 is as it was. No menu has more cards than fit on a small screen.
+
 The Red Army and the Soviet Guards can buy the GAZ-AAA DShK, a fast six-wheel truck with a 12.7 mm heavy machine gun on an
 anti-aircraft tripod in the bed. The British Skink anti-aircraft tank has a rebuilt model with new textures.
 

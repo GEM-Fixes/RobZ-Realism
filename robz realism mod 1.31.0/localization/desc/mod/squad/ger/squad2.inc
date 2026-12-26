@@ -68,3 +68,26 @@
 ; -- group squad_4 --
 ; [new] card "elite3_42(ger)" cost 70 lvl 1 | soldiers fallschirm_fg_42, fallschirm_rifle_39 x2 | tags infantry 42 | units/ger/squads_42.set:102
 {"elite3_42(ger)" "Fallschirmjäger FG42 Team"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group soldier_rifle_grenadiers --
+; [new] card "rifle_grenadier_group(ger)" cost 75 lvl 1 | soldiers ger_grenadier_rifle_grenadier x3 | tags frontline_cp infantry ger inf_only y44 y45 | units/ger/squads_44.set:211
+{"rifle_grenadier_group(ger)" "Rifle Grenadier Group"}
+; -- group soldier_5 --
+; [new] card "tank_destroyer_panzerschreck(ger)" cost 299 lvl 1 | soldiers ger_pzgren_smg_panzerfaust, ger_panzerschreck x3, ger_panzerschreckassist x3 | tags frontline_cp infantry ger inf_only y44 y45 | units/ger/squads_44.set:223
+{"tank_destroyer_panzerschreck(ger)" "Tank Destroyer Squad (Panzerschreck)"}
+; -- group squad_7 --
+; [new] card "ap_miners_sb(ger)" cost 100 lvl 20 | soldiers ger_ap_miner x4 | tags frontline_cp infantry ger inf_only engineers mines y44 y45 | units/ger/squads_44.set:287
+{"ap_miners_sb(ger)" "Combat Engineers (AP Mines)"}
+; -- group squad_8 --
+; [new] card "at_miners_sb(ger)" cost 150 lvl 25 | soldiers ger_at_miner x4 | tags frontline_cp infantry ger inf_only engineers mines y44 y45 | units/ger/squads_44.set:290
+{"at_miners_sb(ger)" "Combat Engineers (AT Mines)"}
+; -- group squad_9 --
+; [new] card "sappers_sb(ger)" cost 70 lvl 1 | soldiers ger_saper x2 | tags frontline_cp infantry ger inf_only engineers y44 y45 | units/ger/squads_44.set:293
+{"sappers_sb(ger)" "Mine Disposal Experts"}
+; -- group soldier_3 --
+; [new] card "vehic_supporter_sb(ger)" cost 25 lvl 1 | soldiers ger_vehicle_supporter_single x2 | tags frontline_cp infantry ger inf_only y44 y45 | units/ger/squads_44.set:296
+{"vehic_supporter_sb(ger)" "Support Crew"}
+; [new] card "tankmans_sb(ger)" cost 70 lvl 1 | soldiers ger_tankman2_single, ger_tankman_single x4 | tags frontline_cp infantry ger inf_only tankmans y44 y45 | units/ger/squads_44.set:299
+{"tankmans_sb(ger)" "Tank Crew"}
+; [new] card "elite_tankmans_sb(ger)" cost 100 lvl 1 | soldiers ger_vet_tankman2_single | tags frontline_cp infantry ger inf_only tankmans y44 y45 | units/ger/squads_44.set:302
+{"elite_tankmans_sb(ger)" "Veteran Tank Crew"}

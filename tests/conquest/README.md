@@ -31,6 +31,8 @@ files: change them by hand. The check reads them, and `--fix` writes `men` and `
    `packs.json` has more formations and companies and all sections, ready as lists, with their names and sources.
    Give an army at least two sections that are not unique in every sector where it has a formation. The sections of the Pacific stand there too.
    `supply.json` has the supply units of every battalion.
+   `cards_by_year.json` says which card stands for a card name in a year (`names`), and which names have no card in a year (`left_out`).
+   Lists may use the plain name; make_conquest_lists.py writes the name of the year.
 2. `python3 make_conquest_lists.py plan.json "../../robz realism mod 1.31.0"`
 3. `python3 check_conquest_data.py "../../robz realism mod 1.31.0"` must end with "All correct."
 

@@ -40,3 +40,39 @@
 ; -- group soldier_6 --
 ; [new] card "mgs2_40(eng)" cost 40 lvl 1 | soldiers mgun_40 | tags infantry 39 40 41 | units/eng/squads_40-41.set:54
 {"mgs2_40(eng)" "Bren Gun Team"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group soldier_platoon_hq --
+; [new] card "platoon_headquarters_w_boys(eng)" cost 103 lvl 1 | soldiers eng_plt_cmd, eng_squadleader_asst, eng_boys_rfl, eng_rifleman x3, eng_light_mortar | tags frontline_cp infantry eng inf_only 41 | units/eng/squads_40-41.set:109
+{"platoon_headquarters_w_boys(eng)" "Platoon Headquarters W/ Boys Rifle"}
+; -- group soldier_5 --
+; [new] card "stormtrooper5_43(eng)" cost 104 lvl 1 | soldiers sas_piat_mk2, sas_piatas_mk2 | tags frontline_cp infantry eng inf_only 43 | units/eng/squads_42-45.set:236
+{"stormtrooper5_43(eng)" "SAS PIAT Team"}
+; [new] card "parachute_piat_group(eng)" cost 351 lvl 1 | soldiers eng_paratrooper_cpl_smg, eng_para_piat x3, eng_paratrooper_carbine x3, eng_paratrooper_smg x3 | tags frontline_cp infantry eng inf_only y44 y45 | units/eng/squads_42-45.set:242
+{"parachute_piat_group(eng)" "Parachute PIAT Group"}
+; -- group soldier_6 --
+; [new] card "desert_motor_team(eng)" cost 93 lvl 1 | soldiers eng_inf42_sl, eng_mgun, eng_rifleman x4 | tags frontline_cp infantry eng inf_only 42 43 | units/eng/squads_42-45.set:260
+{"desert_motor_team(eng)" "Desert Motor Team"}
+; -- group soldier_platoon_hq --
+; [new] card "platoon_headquarters_w_piat(eng)" cost 130 lvl 1 | soldiers eng_plt_cmd, eng_squadleader_asst, eng_piat_rifle, eng_rifleman x2, eng_light_mortar, eng_smg | tags frontline_cp infantry eng inf_only 43 y44 y45 | units/eng/squads_42-45.set:263
+{"platoon_headquarters_w_piat(eng)" "Platoon Headquarters W/ PIAT"}
+; -- group squad_5 --
+; [new] card "airlanding_scout_sniper_team_44(eng)" cost 172 lvl 1 | soldiers airl_sl, eng_paratroopr_em2 x2, airl_bren, airl_bren_asst | tags frontline_cp infantry eng inf_only y44 y45 | units/eng/squads_42-45.set:266
+{"airlanding_scout_sniper_team_44(eng)" "Airlanding Scout and Sniper Team"}
+; [new] card "airlanding_scout_sniper_team(eng)" cost 172 lvl 1 | soldiers airl_sl_mk2, eng_paratroopr_em2 x2, airl_bren, airl_bren_asst | tags frontline_cp infantry eng inf_only 43 | units/eng/squads_42-45.set:269
+{"airlanding_scout_sniper_team(eng)" "Airlanding Scout and Sniper Team"}
+; -- group squad_7 --
+; [new] card "ap_miners_sb(eng)" cost 100 lvl 20 | soldiers eng_ap_miner x4 | tags frontline_cp infantry eng inf_only engineers mines 42 43 y44 y45 | units/eng/squads_42-45.set:288
+{"ap_miners_sb(eng)" "Combat Engineers (AP Mines)"}
+; -- group squad_8 --
+; [new] card "at_miners_sb(eng)" cost 150 lvl 25 | soldiers eng_at_miner x4 | tags frontline_cp infantry eng inf_only engineers mines 42 43 y44 y45 | units/eng/squads_42-45.set:291
+{"at_miners_sb(eng)" "Combat Engineers (AT Mines)"}
+; -- group squad_9 --
+; [new] card "sappers_sb(eng)" cost 70 lvl 1 | soldiers eng_saper x2 | tags frontline_cp infantry eng inf_only engineers 42 43 y44 y45 | units/eng/squads_42-45.set:294
+{"sappers_sb(eng)" "Mine Disposal Experts"}
+; -- group soldier_3 --
+; [new] card "vehic_supporter_sb(eng)" cost 25 lvl 1 | soldiers vehicle_supporter_single x2 | tags frontline_cp infantry eng inf_only 42 43 y44 y45 | units/eng/squads_42-45.set:297
+{"vehic_supporter_sb(eng)" "Support Crew"}
+; [new] card "tankmans_sb(eng)" cost 70 lvl 1 | soldiers eng_tankman2_single, eng_tankman_single x4 | tags frontline_cp infantry eng inf_only tankmans 42 43 y44 y45 | units/eng/squads_42-45.set:300
+{"tankmans_sb(eng)" "Tank Crew"}
+; [new] card "elite_tankmans_sb(eng)" cost 100 lvl 1 | soldiers eng_vet_tankman2_single | tags frontline_cp infantry eng inf_only tankmans 42 43 y44 y45 | units/eng/squads_42-45.set:303
+{"elite_tankmans_sb(eng)" "Veteran Tank Crew"}

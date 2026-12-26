@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; axm_rom_sl_rfl: rifle squad leader 1941-42, vz. 24 rifle; made from axis_minor/axm_rom_squadleader, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rom-smg) portrait(rom_sailor1) icon(squadleader) priority(2) nation(rom))
+	("breed_armor" head(8_kaska_soldat_ruminia))
+	{perks
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(zb_24rifle) ammo(7x57) rounds(120))
+		("give" item(grenade m24) count(1))
+		("give" item(grenade m24x5) count(1))
+		{item "small_shovel" 1}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

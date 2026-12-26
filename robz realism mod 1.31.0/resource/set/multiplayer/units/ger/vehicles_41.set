@@ -108,3 +108,57 @@
 ; written by tools/carddesc. Keep these lines after the cards they name.
 {"two_flak_18_artillery_guns_hero(ger)"   {info "two_flak_18_artillery_guns_hero_y41_42_43_45(ger)"}}
 {"sturmkampfgruppe_hero(ger)"             {info "sturmkampfgruppe_hero_y41_42_43_45(ger)"}}
+
+;------------------------------Supply Column------------------------------
+{"supply_column_hero(ger)" {charge 120} {content "blitz3_6art ( mp/ger/vehicle_supporter:2 ) ammo_box_ger_special ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 41"} {group "h_supply_column"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); 400 MP of supplies for 1 SP.
+
+;------------------------------Mountain Pioneer Squad------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 215.6}}
+("squad_6" side(ger) name(mountain_pioneer_squad_hero) member1(gebirgsjager_sl_smg:1) member2(gebirgsjager_mg_41:1) member3(gebirgsjager_mg_asst:1) member4(gebirgsjager_rifle:4) member5(gebpio_mines:4) member6(gebpio_detect:1) charge(120) tags(hero 41) group(h_mountain_pioneer_squad) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Mountain troops with charges and mines, the squad found no place in the menus.
+
+;------------------------------Infantry Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 418.33}}
+("squad_7" side(ger) name(infantry_platoon_hero) member1(squadleader:3) member2(grenadier_ober:3) member3(grenadier_rifle:15) member4(grenadier_mg_39:3) member5(grenadier_mg_asst:3) member6(ger_light_mortar:1) member7(ger_light_mortar_assist:1) charge(200) tags(hero 41) group(h_infantry_platoon) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three squads and the light mortar of the platoon in one buy.
+
+;------------------------------Elite 50mm PaK 38------------------------------
+{"pak38_elite_41(ger)" {charge 200} {content "pak38_elite ( mp/ger/elite_vehicle_supporter:2 ) ammo_box_ger_art ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 41"} {group "pak38_elite"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Elite gun crew with its own ammunition, the best infantry anti-tank gun against T-34 and KV until the PaK 40 came.
+
+;------------------------------75mm PaK 40------------------------------
+{"pak40_early_hero(ger)" {charge 300} {content "np_pak40 ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 41"} {group "h_pak40_early"} {button "hero"} {level 1} {cost 3.0} {fore -0.8}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); First pre-production guns were ready in November 1941 and were tried on the Eastern Front, the normal card starts in 1942.
+
+;------------------------------Ju 87 Stuka Airstrike 'Forward Air Controller'------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 200}}
+("squad_1" side(ger) name(stuka_dive_bomber_forward_air_controller_hero) member1(ger_radio_air:1) charge(400) tags(hero 41) group(h_stuka_dive_bomber_forwar) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The Wehrmacht has no air support card, a Luftwaffe liaison officer with the spearhead was normal practice.
+
+;------------------------------Sturmkampfgruppe------------------------------
+{"sturmkampfgruppe_41_hero(ger)" {charge 500} {content "np_sdkfz251_1 ( mp/ger/squadleader:1 mp/ger/grenadier_mg_39:2 mp/ger/grenadier_mg_asst:2 mp/ger/ger_pzgren_pio_flamer:1 mp/ger/ger_pzgren_pio2:2 mp/ger/ger_pzgren_pio3:1 ) nebelwerfer41_2 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery rocket hero 41"} {group "h_sturmkampfgruppe"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Rocket launcher, half-track and assault pioneers in one group, no normal card has it.
+
+;------------------------------Captured PzKpfw T-34 747(r)------------------------------
+("unit_vehicle_members_sided" side(ger) name(captured_t_34_hero) vehicle1(t34_41) member1(tankman:3) member2(tankman2:1) charge(600) tags(medium hero 41) group(h_captured_t_34) button(hero) level(1) cost(6.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The 1st, 8th, 10th and 11th Panzer Divisions used captured T-34s from summer 1941, better than any German tank of the year.
+
+;------------------------------Paradropped Fallschirmjäger Platoon------------------------------
+{"paradropped_fallschirmjager_platoon_hero(ger)" {charge 500} {content "airborne_spawner ( mp/ger/fallschirm_sl_40:3 mp/ger/fallschirm_sl_asst_smg:3 mp/ger/fallschirm_sniper:1 mp/ger/fallschirm_mg_39:4 mp/ger/fallschirm_mg_asst_39:4 mp/ger/fallschirm_rifle_39:13 )"} {tags "ger hero 41"} {group "h_paradropped_fallschirmja"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A whole platoon lands at once, as on Crete in May 1941, the normal card drops one squad.
+
+;------------------------------3x PzKpfw 38(t) Ausf. B------------------------------
+{"triple_pzkpfw_38t_hero(ger)" {charge 633} {content "pzkpfw38t_b ( mp/ger/tankman:3 mp/ger/tankman2:1 ) pzkpfw38t_b ( mp/ger/tankman:3 mp/ger/tankman2:1 ) pzkpfw38t_b ( mp/ger/tankman:3 mp/ger/tankman2:1 )"} {tags "ger hero 41"} {group "h_triple_pzkpfw_38t"} {button "hero"} {level 1} {cost 6.0} {fore -0.501}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A light tank platoon for less than its worth of 1050 MP.
+
+;------------------------------Captured 120mm Mortar GrW 378(r)------------------------------
+{"captured_120mm_mortar_hero(ger)" {charge 600} {content "pm_38 ( mp/ger/vehicle_supporter:2 )"} {tags "ger mortar hero 41"} {group "h_captured_120mm_mortar"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured PM-38 mortars were used before the German copy, the sGrW 42, whose card starts in 1942.
+
+;------------------------------Infantry Gun Platoon------------------------------
+{"infantry_gun_platoon_hero(ger)" {charge 650} {content "75mm_leig18 ( mp/ger/vehicle_supporter:2 ) 75mm_leig18 ( mp/ger/vehicle_supporter:2 ) 15_cm_sig33 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery hero 41"} {group "h_infantry_gun_platoon"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The guns of an infantry gun company in one buy for less than 1390 MP.
+
+;------------------------------28/32cm Nebelwerfer 41------------------------------
+{"nebelwerfer_28_32_hero(ger)" {charge 900} {content "nebelwerfer42 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery heavyart rocket hero 41"} {group "h_nebelwerfer_28_32"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); In service from 1941, the normal card starts in 1942.
+
+;------------------------------Captured PzKpfw KV-2 754(r)------------------------------
+("unit_vehicle_members_sided" side(ger) name(captured_kv_2_hero) vehicle1(kv2) member1(tankman:3) member2(tankman2:1) charge(900) tags(heavy hero 41) group(h_captured_kv_2) button(hero) level(1) cost(11.0) fore(-0.778)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured heavy tank with a 152mm howitzer, the army has no heavy tank in 1941.
+
+;------------------------------Two FlaK-18 Artillery Guns------------------------------
+{"two_flak_18_artillery_guns_41_hero(ger)" {charge 1000} {content "np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) flak18a ( mp/ger/vehicle_supporter:2 ) np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) flak18a ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery hero 41"} {group "h_two_flak_18_artillery_gu"} {button "hero"} {level 1} {cost 14.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two guns with tractors for less than their worth of 2400 MP.
+
+;------------------------------2x 210mm Mörser 18 W/ SdKfz 8------------------------------
+{"dual_210mm_morser_18_w_sdkfz_8_hero(ger)" {charge 1100} {content "np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) morser18 ( mp/ger/vehicle_supporter:2 ) np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) morser18 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery heavy heavyart hero 41"} {group "h_dual_210mm_morser_18_w_s"} {button "hero"} {level 1} {cost 15.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two heavy howitzers with tractors for less than 2500 MP.
+
+; 2026-12-26 owner: "Add the sp buy cards to the other years" - models that only cards with several units bring in this list: kill score = MP price of the model
+{"nebelwerfer42"  	("extra" t() sc(1100) cw(2) cp(15))}	; nebelwerfer_28_32_hero(ger)

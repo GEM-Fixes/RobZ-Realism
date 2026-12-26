@@ -24,10 +24,10 @@
 
 ;°°°Button 2°°°
 
-("unit_vehicle_supporters" side(usa) name(30_browning_m1919a4) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44 45) group(c1) button(v2) score(110) weight(2) points(5) level(1) cost(110) fore(-2.0))			;30sec
-("unit_vehicle_supporters" side(usa) name(50_browning_m2hb) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44 45) group(c1) button(v2) score(180) weight(2) points(5) level(1) cost(180) fore(-2.0))			;30sec
-("unit_vehicle_supporters" side(usa) name(browning_30cal) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44 45) group(c1) button(v2) score(130) weight(2) points(5) level(1) cost(130) fore(-2.0))			;30sec
-("unit_vehicle_supporters" side(usa) name(browning_m2hb) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44 45) group(c1) button(v2) score(200) weight(2) points(5) level(1) cost(200) fore(-2.0))			;30sec
+("unit_vehicle_supporters" side(usa) name(30_browning_m1919a4) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44) group(c1) button(v2) score(110) weight(2) points(5) level(1) cost(110) fore(-2.0))			;30sec
+("unit_vehicle_supporters" side(usa) name(50_browning_m2hb) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44) group(c1) button(v2) score(180) weight(2) points(5) level(1) cost(180) fore(-2.0))			;30sec
+("unit_vehicle_supporters" side(usa) name(browning_30cal) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44) group(c1) button(v2) score(130) weight(2) points(5) level(1) cost(130) fore(-2.0))			;30sec
+("unit_vehicle_supporters" side(usa) name(browning_m2hb) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44) group(c1) button(v2) score(200) weight(2) points(5) level(1) cost(200) fore(-2.0))			;30sec
 ("unit_vehicle_supporters" side(usa) name(60mm_brandt_usa) breed(vehicle_supporter) crew(1) charge(10) tags(all 42 mortar) group(c14) button(v2) score(220) weight(2) points(5) level(1) cost(220) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(usa) name(81mm_brandt_usa) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 mortar) group(c3) button(v2) score(385) weight(2) points(5) level(1) cost(385) fore(-2.0))		;30sec
 
@@ -89,3 +89,55 @@
 ; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
 ; written by tools/carddesc. Keep these lines after the cards they name.
 {"paradropped_m8_howitzer_hero(usa)"   {info "paradropped_m8_howitzer_hero_y42(usa)"}}
+
+;------------------------------Ammunition Supply Column------------------------------
+{"ammunition_supply_column_hero(usa)" {charge 180} {content "gmc_art ( mp/usa/vehicle_supporter:2 ) gmc_inf ( mp/usa/vehicle_supporter:2 ) ammo_box_us_special ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero 42"} {group "h_ammunition_supply_column"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The Red Ball Express card of 1944 for a year before that route existed, so under another name.
+
+;------------------------------Marine Scout Snipers------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 108.6}}
+("squad_2" side(usa) name(marine_scout_snipers_hero) member1(marine_sniper:2) member2(marine_03:2) charge(120) tags(hero 42) group(h_marine_scout_snipers) button(hero) level(1) cost(1.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The scouting and sniping unit that Whaling formed on Guadalcanal. The normal menu has only a single marksman.
+
+;------------------------------Marine Garand Squad------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 180}}
+("squad_3" side(usa) name(marine_garand_squad_hero) member1(usa_marine_rifle:8) member2(usa_marine_bar:2) member3(usa_marine_barassist:2) charge(90) tags(hero 42) group(h_marine_garand_squad) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The 1943 Marine squad a year early. Marines used Army M1 rifles on Guadalcanal in October 1942 and had to return them.
+
+;------------------------------Bataan Bren Carrier Section------------------------------
+{"bataan_carrier_section_hero(usa)" {charge 120} {content "universal_carrier ( mp/usa/vehicle_supporter:2 ) universal_carrier ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero 42"} {group "h_bataan_carrier_section"} {button "hero"} {level 1} {cost 2.0} {fore -1.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The two tank battalions on Bataan took over 15 Bren gun carriers each in January 1942. The USA has no normal card for them.
+
+;------------------------------Paradropped M8 Howitzer------------------------------
+{"paradropped_m8_howitzer_42_hero(usa)" {charge 120} {content "airborne_spawner_m8_howitzer ( mp/usa/eliteb:2 )"} {tags "usa hero 42"} {group "h_paradropped_m8_howitzer"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The only gun that lands by parachute. Drop tests and the first parachute battery date from 1942, the first combat drop from July 1943.
+
+;------------------------------Engineer Flamethrower Squad------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 228.68}}
+("squad_6" side(usa) name(engineer_flamethrower_squad_hero) member1(usa_engineer_squadleader:1) member2(flamer:2) member3(flamer2_m1:2) member4(usa_engineer:4) member5(bazooker:1) member6(bazooker2:1) charge(120) tags(hero 42) group(h_engineer_flamethrower_sq) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Normal engineer squads get a flamethrower only in 1943. The M1 flamethrower was first used in combat in December 1942.
+
+;------------------------------2x M6 37mm GMC------------------------------
+{"dual_m6_37mm_gmc_hero(usa)" {charge 250} {content "dodgewc55 ( mp/usa/vehicle_supporter:4 ) dodgewc55 ( mp/usa/vehicle_supporter:4 )"} {tags "usa hero 42"} {group "h_dual_m6_37mm_gmc"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The first fast tank destroyer of the US Army, used in Tunisia by the 601st and 701st Battalions. No normal card.
+
+;------------------------------Marine Special Weapons Section------------------------------
+{"marine_special_weapons_section_hero(usa)" {charge 300} {content "np_t15 ( mp/usa/vehicle_supporter:4 ) m3cannon ( mp/usa/vehicle_supporter:2 ) m3cannon ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero 42"} {group "h_marine_special_weapons_s"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three anti-tank weapons of a Marine regiment for the price of two.
+
+;------------------------------3x M3 Stuart------------------------------
+{"m3_stuart_platoon_hero(usa)" {charge 400} {content "m3stuart_early ( mp/usa/tankman:3 mp/usa/tankman2_th:1 ) m3stuart_early ( mp/usa/tankman:3 mp/usa/tankman2_th:1 ) m3stuart_early ( mp/usa/tankman:3 mp/usa/tankman2_th:1 )"} {tags "usa hero 42"} {group "h_m3_stuart_platoon"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Light tanks in bulk, used in this year on Luzon, on Guadalcanal and in Tunisia.
+
+;------------------------------155mm GPF Gun------------------------------
+{"philippine_155mm_gpf_gun_hero(usa)" {charge 500} {content "155gpf ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero 42"} {group "h_philippine_155mm_gpf_gun"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The old French design that was the long-range gun on Bataan (301st Field Artillery, sixteen guns). No army of RobZ sells it.
+
+;------------------------------Marine Raider Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 6} {members 558.9}}
+("squad_4" side(usa) name(marine_raider_platoon_hero) member1(usa_raider:3) member2(usa_raider_smg:9) member3(usa_raiderbar:9) member4(usa_raiderasst:9) charge(450) tags(hero 42) group(h_marine_raider_platoon) button(hero) level(1) cost(6.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three squads of the special landing force of Tulagi and Makin at once.
+
+;------------------------------Support Weapon Platoon------------------------------
+{"support_weapon_platoon_42_hero(usa)" {charge 400} {content "81mm_brandt_usa ( mp/usa/vehicle_supporter:2 ) 81mm_brandt_usa ( mp/usa/vehicle_supporter:2 ) m3cannon ( mp/usa/vehicle_supporter:2 ) m3cannon ( mp/usa/vehicle_supporter:2 ) 30_browning_m1919a4 ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero 42"} {group "h_support_weapon_platoon"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The heavy weapons of a battalion in one buy.
+
+;------------------------------3x M3 Lee------------------------------
+{"m3_lee_platoon_hero(usa)" {charge 500} {content "grant_m3 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) grant_m3 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) grant_m3 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 )"} {tags "usa medium hero 42"} {group "h_m3_lee_platoon"} {button "hero"} {level 1} {cost 7.0} {fore -0.6}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Medium tanks in bulk, as in the 13th Armored Regiment in Tunisia in December 1942.
+
+;------------------------------2x 105mm M2A1 Howitzer W/ M3------------------------------
+{"two_105mm_howitzers_with_tractors_hero(usa)" {charge 600} {content "m2a1l ( mp/usa/vehicle_supporter:2 ) m2a1l ( mp/usa/vehicle_supporter:2 ) m3_usa ( mp/usa/vehicle_supporter:2 ) m3_usa ( mp/usa/vehicle_supporter:2 )"} {tags "usa artillery hero 42"} {group "h_two_105mm_howitzers_with"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A howitzer section with tractors. In 1942 the normal howitzers come without one.
+
+;------------------------------Sherman Battlegroup------------------------------
+{"sherman_battlegroup_42_hero(usa)" {charge 1100} {content "m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 )"} {tags "usa hero 42"} {group "h_sherman_battlegroup"} {button "hero"} {level 1} {cost 15.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A full platoon of five. Shermans of the 2nd Armored Division were attached to the 13th Armored Regiment in Tunisia in December 1942.
+
+;------------------------------Two M7 Priest Artillery Tanks------------------------------
+{"two_m7_priest_artillery_tanks_42_hero(usa)" {charge 900} {content "m7 ( mp/usa/tankman:3 mp/usa/tankman2_th:1 ) m7 ( mp/usa/tankman:3 mp/usa/tankman2_th:1 )"} {tags "usa artillery hero 42"} {group "h_two_m7_priest_artillery_"} {button "hero"} {level 1} {cost 16.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two self-propelled howitzers at once.

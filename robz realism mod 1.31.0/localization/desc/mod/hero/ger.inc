@@ -56,3 +56,124 @@
 ; -- button hero, group h7 --
 ; [new] card "radio_operator_hero(ger)" cost 4.0 | units/ger_ss/vehicles_43.set:135 | card commented out; cards hero5(ger), hero5(ger)
 {"radio_operator_hero(ger)" "Radio Operator"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group h_supply_column --
+; [new] card "supply_column_hero(ger)" cost 1.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles blitz3_6art, ammo_box_ger_special | tags ger hero 41 | units/ger/vehicles_41.set:113
+{"supply_column_hero(ger)" "Supply Column"}
+; -- group h_mountain_pioneer_squad --
+; [new] card "mountain_pioneer_squad_hero(ger)" cost 2.0 lvl 1 | soldiers gebirgsjager_sl_smg, gebirgsjager_mg_41, gebirgsjager_mg_asst, gebirgsjager_rifle x4, gebpio_mines x4, gebpio_detect | tags frontline_cp infantry ger hero 41 | units/ger/vehicles_41.set:117
+{"mountain_pioneer_squad_hero(ger)" "Mountain Pioneer Squad"}
+; -- group h_infantry_platoon --
+; [new] card "infantry_platoon_hero(ger)" cost 3.0 lvl 1 | soldiers squadleader x3, grenadier_ober x3, grenadier_rifle x15, grenadier_mg_39 x3, grenadier_mg_asst x3, ger_light_mortar, ger_light_mortar_assist | tags frontline_cp infantry ger hero 41 | units/ger/vehicles_41.set:121
+{"infantry_platoon_hero(ger)" "Infantry Platoon"}
+; -- group pak38_elite --
+; [new] card "pak38_elite_41(ger)" cost 3.0 lvl 1 | soldiers elite_vehicle_supporter x2, vehicle_supporter x2 | vehicles pak38_elite, ammo_box_ger_art | tags ger hero 41 | units/ger/vehicles_41.set:124
+{"pak38_elite_41(ger)" "Elite 50mm PaK 38"}
+; -- group h_pak40_early --
+; [new] card "pak40_early_hero(ger)" cost 3.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles np_pak40 | tags ger hero 41 | units/ger/vehicles_41.set:127
+{"pak40_early_hero(ger)" "75mm PaK 40"}
+; -- group h_stuka_dive_bomber_forwar --
+; [new] card "stuka_dive_bomber_forward_air_controller_hero(ger)" cost 4.0 lvl 1 | soldiers ger_radio_air | tags frontline_cp infantry ger hero 41 | units/ger/vehicles_41.set:131
+{"stuka_dive_bomber_forward_air_controller_hero(ger)" "Ju 87 Stuka Airstrike 'Forward Air Controller'"}
+; -- group h_sturmkampfgruppe --
+; [new] card "sturmkampfgruppe_41_hero(ger)" cost 5.0 lvl 1 | soldiers squadleader, grenadier_mg_39 x2, grenadier_mg_asst x2, ger_pzgren_pio_flamer, ger_pzgren_pio2 x2, ger_pzgren_pio3, vehicle_supporter x2 | vehicles np_sdkfz251_1, nebelwerfer41_2 | tags ger artillery rocket hero 41 | units/ger/vehicles_41.set:134
+{"sturmkampfgruppe_41_hero(ger)" "Sturmkampfgruppe"}
+; -- group h_captured_t_34 --
+; [new] card "captured_t_34_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles t34_41 | tags medium hero 41 ger | units/ger/vehicles_41.set:137
+{"captured_t_34_hero(ger)" "Captured PzKpfw T-34 747(r)"}
+; -- group h_paradropped_fallschirmja --
+; [new] card "paradropped_fallschirmjager_platoon_hero(ger)" cost 6.0 lvl 1 | soldiers fallschirm_sl_40 x3, fallschirm_sl_asst_smg x3, fallschirm_sniper, fallschirm_mg_39 x4, fallschirm_mg_asst_39 x4, fallschirm_rifle_39 x13 | vehicles airborne_spawner | tags ger hero 41 | units/ger/vehicles_41.set:140
+{"paradropped_fallschirmjager_platoon_hero(ger)" "Paradropped Fallschirmjäger Platoon"}
+; -- group h_triple_pzkpfw_38t --
+; [new] card "triple_pzkpfw_38t_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles pzkpfw38t_b, pzkpfw38t_b, pzkpfw38t_b | tags ger hero 41 | units/ger/vehicles_41.set:143
+{"triple_pzkpfw_38t_hero(ger)" "3x PzKpfw 38(t) Ausf. B"}
+; -- group h_captured_120mm_mortar --
+; [new] card "captured_120mm_mortar_hero(ger)" cost 7.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles pm_38 | tags ger mortar hero 41 | units/ger/vehicles_41.set:146
+{"captured_120mm_mortar_hero(ger)" "Captured 120mm Mortar GrW 378(r)"}
+; -- group h_infantry_gun_platoon --
+; [new] card "infantry_gun_platoon_hero(ger)" cost 8.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles 75mm_leig18, 75mm_leig18, 15_cm_sig33 | tags ger artillery hero 41 | units/ger/vehicles_41.set:149
+{"infantry_gun_platoon_hero(ger)" "Infantry Gun Platoon"}
+; -- group h_nebelwerfer_28_32 --
+; [new] card "nebelwerfer_28_32_hero(ger)" cost 9.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles nebelwerfer42 | tags ger artillery heavyart rocket hero 41 | units/ger/vehicles_41.set:152
+{"nebelwerfer_28_32_hero(ger)" "28/32cm Nebelwerfer 41"}
+; -- group h_captured_kv_2 --
+; [new] card "captured_kv_2_hero(ger)" cost 11.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles kv2 | tags heavy hero 41 ger | units/ger/vehicles_41.set:155
+{"captured_kv_2_hero(ger)" "Captured PzKpfw KV-2 754(r)"}
+; -- group h_two_flak_18_artillery_gu --
+; [new] card "two_flak_18_artillery_guns_41_hero(ger)" cost 14.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, flak18a, np_sdkfz8, flak18a | tags ger artillery hero 41 | units/ger/vehicles_41.set:158
+{"two_flak_18_artillery_guns_41_hero(ger)" "Two FlaK-18 Artillery Guns"}
+; -- group h_dual_210mm_morser_18_w_s --
+; [new] card "dual_210mm_morser_18_w_sdkfz_8_hero(ger)" cost 15.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, morser18, np_sdkfz8, morser18 | tags ger artillery heavy heavyart hero 41 | units/ger/vehicles_41.set:161
+{"dual_210mm_morser_18_w_sdkfz_8_hero(ger)" "2x 210mm Mörser 18 W/ SdKfz 8"}
+; -- group h1321 --
+; [new] card "goliath_42_hero(ger)" cost 2.0 lvl 1 | soldiers vehicle_supporter x3 | vehicles sdkfz303, sdkfz303, sdkfz303 | tags ger hero 42 | units/ger/vehicles_42.set:141
+{"goliath_42_hero(ger)" "Goliath"}
+; -- group h_mkb_42_assault_squad --
+; [new] card "mkb_42_assault_squad_hero(ger)" cost 2.0 lvl 1 | soldiers squadleader, grenadier_stg_42 x7, grenadier_mg, grenadier_mg_asst | tags frontline_cp infantry ger hero 42 | units/ger/vehicles_42.set:145
+{"mkb_42_assault_squad_hero(ger)" "MKb 42(H) Assault Squad"}
+; -- group h_sdkfz_7_2 --
+; [new] card "sdkfz_7_2_hero(ger)" cost 2.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles sdkfz7_2 | tags hero 42 ger | units/ger/vehicles_42.set:148
+{"sdkfz_7_2_hero(ger)" "SdKfz 7/2"}
+; -- group h_grossdeutschland_squad --
+; [new] card "grossdeutschland_squad_hero(ger)" cost 3.0 lvl 1 | soldiers gd_pzgren_sl_smg, gd_pzgren_sl_asst, ger_sniper_mauzer, gd_pzgren_rifle x3, gd_pzgren_mg x2, gd_pzgren_mg_asst x2 | tags frontline_cp infantry ger hero 42 | units/ger/vehicles_42.set:155
+{"grossdeutschland_squad_hero(ger)" "Elite Infantry Squad 'Grossdeutschland'"}
+; -- group h_captured_kv_1 --
+; [new] card "captured_kv_1_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles kv1_41 | tags heavy hero 42 ger | units/ger/vehicles_42.set:162
+{"captured_kv_1_hero(ger)" "Captured PzKpfw KV-1 753(r)"}
+; -- group h_stug_iii_ausf_g_early --
+; [new] card "stug_iii_ausf_g_early_hero(ger)" cost 5.0 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug3g | tags medium hero 42 ger | units/ger/vehicles_42.set:168
+{"stug_iii_ausf_g_early_hero(ger)" "StuG III Ausf. G"}
+; -- group h_sturmkampfgruppe --
+; [new] card "sturmkampfgruppe_42_hero(ger)" cost 5.0 lvl 1 | soldiers ger_pzgren_pio_sl, ger_pzgren_pio_mg x2, ger_pzgren_pio_mg_asst x2, ger_pzgren_pio_flamer, ger_pzgren_pio2 x2, ger_pzgren_pio3, vehicle_supporter x2 | vehicles sdkfz251_1, nebelwerfer41_2 | tags ger artillery rocket hero 42 | units/ger/vehicles_42.set:171
+{"sturmkampfgruppe_42_hero(ger)" "Sturmkampfgruppe"}
+; -- group h_marder_iii_ausf_m --
+; [new] card "marder_iii_ausf_m_42_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles marder_3h, marder_3h | tags ger hero 42 | units/ger/vehicles_42.set:174
+{"marder_iii_ausf_m_42_hero(ger)" "2x Marder III Ausf. H"}
+; -- group h_dual_pzkpfw_ivf2 --
+; [new] card "dual_pzkpfw_ivf2_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles pz4f, pz4f | tags ger medium hero 42 | units/ger/vehicles_42.set:177
+{"dual_pzkpfw_ivf2_hero(ger)" "2x PzKpfw IV Ausf. F2"}
+; -- group h_dual_stuig_33b --
+; [new] card "dual_stuig_33b_hero(ger)" cost 8.0 lvl 1 | soldiers tankman2 x2, tankman x8 | vehicles sig33b, sig33b | tags ger medium hero 42 | units/ger/vehicles_42.set:180
+{"dual_stuig_33b_hero(ger)" "2x StuIG 33B"}
+; -- group h_two_flak_18_artillery_gu --
+; [new] card "two_flak_18_artillery_guns_42_hero(ger)" cost 12.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, flak18a, np_sdkfz8, flak18a | tags ger artillery hero 42 | units/ger/vehicles_42.set:183
+{"two_flak_18_artillery_guns_42_hero(ger)" "Two FlaK-18 Artillery Guns"}
+; -- group h_karl_siege_battery --
+; [new] card "karl_siege_battery_hero(ger)" cost 18.0 lvl 1 | soldiers tankman x8, tankman2 x2 | vehicles karlthor, karlthor | tags ger artillery heavyart hero 42 | units/ger/vehicles_42.set:186
+{"karl_siege_battery_hero(ger)" "Karl Siege Battery"}
+; -- group h_paradropped_fg42_squad --
+; [new] card "paradropped_fg42_squad_hero(ger)" cost 3.0 lvl 1 | soldiers fallschirm_sl_40, fallschirm_sl_asst_fg_42, fallschirm_fg_42 x6 | vehicles airborne_spawner | tags ger hero 43 | units/ger/vehicles_43.set:176
+{"paradropped_fg42_squad_hero(ger)" "Paradropped FG 42 Assault Squad"}
+; -- group h_blue_division_rifle_plat --
+; [new] card "blue_division_rifle_platoon_hero(ger)" cost 3.0 lvl 1 | soldiers squadleader x3, grenadier_ober x3, grenadier_rifle x18, grenadier_mg_39 x3, grenadier_mg_asst x3 | tags frontline_cp infantry ger hero 43 | units/ger/vehicles_43.set:180
+{"blue_division_rifle_platoon_hero(ger)" "Blue Division Rifle Platoon"}
+; -- group h_mp_43_assault_platoon --
+; [new] card "mp_43_assault_platoon_hero(ger)" cost 4.0 lvl 1 | soldiers squadleader x2, 43/grenadier_stg_43 x12, grenadier_mg x2, grenadier_mg_asst x2 | tags frontline_cp infantry ger hero 43 | units/ger/vehicles_43.set:184
+{"mp_43_assault_platoon_hero(ger)" "MP 43 Assault Platoon"}
+; -- group h_panzerkampfwagen_756r --
+; [new] card "panzerkampfwagen_756r_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles pzkpfw756 | tags heavy hero 43 ger | units/ger/vehicles_43.set:191
+{"panzerkampfwagen_756r_hero(ger)" "PzKpfw KV-1 756(r)"}
+; -- group h_panzerwerfer_42 --
+; [new] card "panzerwerfer_42_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x2 | vehicles sdkfz4 | tags ger artillery heavyart rocket hero 43 | units/ger/vehicles_43.set:194
+{"panzerwerfer_42_hero(ger)" "SdKfz 4/1 Panzerwerfer 42"}
+; -- group h_stug_iv_early --
+; [new] card "stug_iv_early_hero(ger)" cost 5.0 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug4g | tags medium hero 43 ger | units/ger/vehicles_43.set:197
+{"stug_iv_early_hero(ger)" "StuG IV"}
+; -- group h_marder_iii_ausf_m --
+; [new] card "marder_iii_ausf_m_43_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles marder_3m, marder_3m | tags ger hero 43 | units/ger/vehicles_43.set:203
+{"marder_iii_ausf_m_43_hero(ger)" "2x Marder III Ausf. M"}
+; -- group h_two_flak_18_artillery_gu --
+; [new] card "two_flak_18_artillery_guns_43_hero(ger)" cost 8.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, flak18a, np_sdkfz8, flak18a | tags ger artillery hero 43 | units/ger/vehicles_43.set:209
+{"two_flak_18_artillery_guns_43_hero(ger)" "Two FlaK-18 Artillery Guns"}
+; -- group h_flak_41_w_sdkfz_8 --
+; [new] card "flak_41_w_sdkfz_8_hero(ger)" cost 8.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, flak41 | tags ger hero 43 | units/ger/vehicles_43.set:212
+{"flak_41_w_sdkfz_8_hero(ger)" "88mm FlaK 41 W/ SdKfz 8"}
+; -- group h_pak_44_w_sdkfz_8 --
+; [new] card "pak_44_w_sdkfz_8_43_hero(ger)" cost 11.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, pak43, np_sdkfz8, pak43 | tags ger hero 43 | units/ger/vehicles_43.set:215
+{"pak_44_w_sdkfz_8_43_hero(ger)" "2x 88mm PaK 43 W/ SdKfz 8"}
+; -- group h_dual_nashorn --
+; [new] card "dual_nashorn_hero(ger)" cost 18.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles nashorn, nashorn | tags ger heavy hero 43 | units/ger/vehicles_43.set:221
+{"dual_nashorn_hero(ger)" "2x Panzerjäger Hornisse"}
+; -- group kblitz --
+; [new] card "kblitz_45(ger)" cost 4.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles kblitz | tags hero 45 ger | units/ger/vehicles_45.set:162
+{"kblitz_45(ger)" "Kugelblitz"}

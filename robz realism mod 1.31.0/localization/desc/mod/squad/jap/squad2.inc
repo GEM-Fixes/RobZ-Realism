@@ -68,3 +68,78 @@
 ; -- group soldier_6 --
 ; [new] card "mg2(jap)" cost 36 lvl 1 | soldiers mgun2 | tags infantry all inf_only 39 40 41 42 43 44 45 | units/jap/squads_42-43.set:72
 {"mg2(jap)" "Type 96 Machine Gunner"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group soldier_2 --
+; [new] card "smgs2_42(jap)" cost 13 lvl 1 | soldiers smg_y42 | tags frontline_cp infantry jap inf_only 42 | units/jap/squads_42-43.set:145
+{"smgs2_42(jap)" "Type 100 SMG"}
+; -- group soldier_89 --
+; [new] card "type89mortarinf_41x2(jap)" cost 53 lvl 1 | soldiers light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:158
+{"type89mortarinf_41x2(jap)" "<c(00ff04)>Type 89 Mortar Team"}
+; [new] card "type89mortarinf_41x3(jap)" cost 45 lvl 1 | soldiers light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:161
+{"type89mortarinf_41x3(jap)" "<c(00ff04)>Type 89 Mortar Team"}
+; [new] card "type89mortarinf_41x4(jap)" cost 38 lvl 1 | soldiers light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:164
+{"type89mortarinf_41x4(jap)" "<c(00ff04)>Type 89 Mortar Team"}
+; [new] card "type89mortarinf_41x5(jap)" cost 30 lvl 1 | soldiers light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:167
+{"type89mortarinf_41x5(jap)" "<c(00ff04)>Type 89 Mortar Team"}
+; -- group soldier_jap_tank_fighters --
+; [new] card "jap_tank_fighters(jap)" cost 62 lvl 1 | soldiers ki_magmine x4, ki_smoke x2 | tags frontline_cp infantry jap inf_only 43 | units/jap/squads_42-43.set:172
+{"jap_tank_fighters(jap)" "Tank Fighter Group"}
+; -- group squad_4 --
+; [new] card "elite_ig2_41(jap)" cost 71 lvl 1 | soldiers ig_t96_y41, ig_r38_y41 x3 | tags frontline_cp infantry jap inf_only 41 | units/jap/squads_42-43.set:187
+{"elite_ig2_41(jap)" "Imperial Guard Type 96 MG Team"}
+; [new] card "elite_ig2_42(jap)" cost 71 lvl 1 | soldiers ig_t99_y42, ig_r99_y42 x3 | tags frontline_cp infantry jap inf_only 42 | units/jap/squads_42-43.set:192
+{"elite_ig2_42(jap)" "Imperial Guard Type 99 MG Team"}
+; [new] card "elite3_42(jap)" cost 79 lvl 1 | soldiers tk_t99_y42, tk_r99_y42 x3 | tags frontline_cp infantry jap inf_only 42 | units/jap/squads_42-43.set:195
+{"elite3_42(jap)" "Takasago Unit Type 99 MG Team"}
+; [new] card "stormtrooper6_41(jap)" cost 85 lvl 1 | soldiers para_t96_y41, para_r38_y41 x3 | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:206
+{"stormtrooper6_41(jap)" "SNLF Type 96 MG Team"}
+; -- group soldier_3 --
+; [new] card "tankmans_41(jap)" cost 70 lvl 1 | soldiers tankman_t44, tankman x4 | tags frontline_cp infantry jap inf_only tankmans 41 | units/jap/squads_42-43.set:242
+{"tankmans_41(jap)" "Tank Crew"}
+; -- group soldier_89 --
+; [new] card "type89mortarinf_44(jap)" cost 60 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:174
+{"type89mortarinf_44(jap)" "Type 89 Mortar Team"}
+; [new] card "type89mortarinf_44x2(jap)" cost 53 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:177
+{"type89mortarinf_44x2(jap)" "<c(00ff04)>Type 89 Mortar Team"}
+; [new] card "type89mortarinf_44x3(jap)" cost 45 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:180
+{"type89mortarinf_44x3(jap)" "<c(00ff04)>Type 89 Mortar Team"}
+; [new] card "type89mortarinf_44x4(jap)" cost 38 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:183
+{"type89mortarinf_44x4(jap)" "<c(00ff04)>Type 89 Mortar Team"}
+; [new] card "type89mortarinf_44x5(jap)" cost 30 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:186
+{"type89mortarinf_44x5(jap)" "<c(00ff04)>Type 89 Mortar Team"}
+; -- group soldier_5 --
+; [new] card "kamikaze_42(jap)" cost 18 lvl 1 | soldiers kamikaze_r99 x2 | tags frontline_cp infantry jap all inf_only y44 | units/jap/squads_44-45.set:189
+{"kamikaze_42(jap)" "Kamikaze Infantry"}
+; -- group soldier_jap_infiltration --
+; [new] card "jap_infiltration(jap)" cost 60 lvl 1 | soldiers ki_sl, ki_charge x3, ki_rifle | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:195
+{"jap_infiltration(jap)" "Infiltration Team"}
+; -- group soldier_4 --
+; [new] card "at_rifles_44(jap)" cost 83 lvl 1 | soldiers jap_atr_r38, jap_atr_asst38 x3 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:198
+{"at_rifles_44(jap)" "Type 97 Auto-Cannon Team"}
+; -- group soldier_5 --
+; [new] card "bazookers_44(jap)" cost 29 lvl 1 | soldiers jap_rifle_grenadier, jap_rifle_grenadier_asst | tags frontline_cp infantry jap inf_only y44 | units/jap/squads_44-45.set:201
+{"bazookers_44(jap)" "Type 2 AT Rifle Grenade Team"}
+; [new] card "bazookers_45(jap)" cost 99 lvl 1 | soldiers jap_type4_atassist x2, jap_type4_load x2 | tags frontline_cp infantry jap inf_only y45 | units/jap/squads_44-45.set:222
+{"bazookers_45(jap)" "Type 4 AT Launcher Team"}
+; -- group soldier_6 --
+; [new] card "mg3_44(jap)" cost 57 lvl 1 | soldiers jap_mgun3, jap_mg3_asst x3 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:239
+{"mg3_44(jap)" "Type 11 Machine Gunner"}
+; [new] card "mgs2_44(jap)" cost 57 lvl 1 | soldiers jap_mgun, jap_mg_asst x3 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:242
+{"mgs2_44(jap)" "Type 99 Machine Gunner"}
+; -- group soldier_8 --
+; [new] card "flamers_44(jap)" cost 49 lvl 1 | soldiers jap_flamer, jap_rifleb | tags frontline_cp infantry jap flamer inf_only y44 y45 | units/jap/squads_44-45.set:264
+{"flamers_44(jap)" "Flamethrower Team"}
+; -- group squad_7 --
+; [new] card "ap_miners_44(jap)" cost 100 lvl 20 | soldiers jap_ap_miner38 x6 | tags frontline_cp infantry jap inf_only engineers mines y44 y45 | units/jap/squads_44-45.set:287
+{"ap_miners_44(jap)" "Combat Engineers (AP Mines)"}
+; -- group squad_8 --
+; [new] card "at_miners_44(jap)" cost 150 lvl 25 | soldiers jap_at_miner38 x6 | tags frontline_cp infantry jap inf_only engineers mines y44 y45 | units/jap/squads_44-45.set:290
+{"at_miners_44(jap)" "Combat Engineers (AT Mines)"}
+; -- group squad_9 --
+; [new] card "sappers_44(jap)" cost 70 lvl 1 | soldiers eng_det38 x2 | tags frontline_cp infantry jap inf_only engineers y44 y45 | units/jap/squads_44-45.set:293
+{"sappers_44(jap)" "Mine Disposal Experts"}
+; -- group soldier_3 --
+; [new] card "vehic_supporter_sb(jap)" cost 25 lvl 1 | soldiers vehicle_supporter_single x2 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:296
+{"vehic_supporter_sb(jap)" "Support Crew"}
+; [new] card "tankmans_sb(jap)" cost 70 lvl 1 | soldiers jap_tankman2_single, jap_tankman_single x4 | tags frontline_cp infantry jap inf_only tankmans y44 y45 | units/jap/squads_44-45.set:299
+{"tankmans_sb(jap)" "Tank Crew"}

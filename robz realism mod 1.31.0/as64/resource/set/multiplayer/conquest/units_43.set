@@ -8,9 +8,6 @@
 	(include "/set/multiplayer/units/_macros.inc")
 
 	; Vehicles and a gun that this year's list does not set up; the figures of their cards in other years
-	{"t34_2_ger" {score 380} {cw 0} {cp 15}}
-	{"qf6_43" {score 350} {cw 2} {cp 10}}
-	{"mk4_42" {score 700} {cw 0} {cp 15}}
 
 	; British 6-pounder of 1943
 	("unit_vehicle_supporters_info_sided" side(eng) name(qf6_43_cq) vehicle1(qf6_43) crew(2) charge(20) tags(43) group(cq_c1) button(v2) level(1) cost(350) fore(-14.0))
@@ -36,7 +33,6 @@
 
 	; The formations that packs.json has since December 2026: guns, vehicles and squads that their army cannot buy in this year
 	; Vehicles and guns that this year's list does not set up; the figures of their cards in other years
-	{"grant_m3r" {score 270} {cw 0} {cp 15}}
 	{"pz4e" {score 400} {cw 0} {cp 15}}
 	{"mk4_cq(rus)" {charge 60} {tags "medium 43 rus"} {group "cq_n1"} {button "v4"} {content "mk4 ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {info "mk4"} {level 1} {cost 650} {fore -12.67}}	; rus_48_churchill
 	{"grant_m3r_cq(rus_guard)" {charge 10} {tags "medium 43 rus_guard"} {group "cq_n1"} {button "v4"} {content "grant_m3r ( mp/rus_guard/tankman:4 mp/rus_guard/tankman2:1 )"} {info "grant_m3r"} {level 1} {cost 270} {fore -67.0}}	; grd_67_rifle_m3
@@ -66,7 +62,6 @@
 	; The third batch of formations of December 2026: guns, vehicles and squads that their army cannot buy in this year
 	; Vehicles and guns that this year's list does not set up; the figures of their cards in other years
 	{"crusaderii" {score 325} {cw 0} {cp 5}}
-	{"mk6_42" {score 350} {cw 0} {cp 15}}
 	{"m37_cq(ger)" {charge 10} {tags "43 ger"} {group "cq_n101"} {button "v2"} {content "m37 ( mp/ger/vehicle_supporter:2 )"} {info "m37"} {level 1} {cost 135} {fore -2.0}}	; ger_18_artillery
 	{"m4a1_eng_cq(eng)" {charge 10} {tags "medium 43 eng"} {group "cq_n101"} {button "v4"} {content "m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {info "m4a1_eng"} {level 1} {cost 340} {fore -74.0}}	; eng_8_armoured_brigade
 	{"crusaderii_cq(eng)" {charge 10} {tags "43 eng"} {group "cq_n102"} {button "v4"} {content "crusaderii ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {info "crusaderii"} {level 1} {cost 325} {fore -49.0}}	; eng_8_armoured_brigade
@@ -74,4 +69,21 @@
 	{"m2a1l_cq(eng)" {charge 60} {tags "artillery 43 eng"} {group "cq_n104"} {button "v22"} {content "m2a1l ( mp/eng/vehicle_supporter:2 )"} {info "m2a1l"} {level 1} {cost 495} {fore -9.0}}	; eng_nickforce
 	{"how_a_cq(eng)" {charge 60} {tags "artillery heavyart 43 eng"} {group "cq_n105"} {button "v22"} {content "m114 ( mp/eng/vehicle_supporter:2 )"} {info "m114"} {level 1} {cost 720} {fore -19.0}}	; eng_nickforce
 	{"pdr25_cq(usa)" {charge 60} {tags "artillery 43 usa"} {group "cq_n101"} {button "v22"} {content "pdr25 ( mp/usa/vehicle_supporter:2 )"} {info "pdr25"} {level 1} {cost 400} {fore -1.0}}	; usa_162_roosevelt_ridge
+
+	; Squads that found no place in the normal buy menus (owner 2026-12-26: "The cut squads from the infantry build can still be used as a new list of update conquest buys")
+	{"blue_division_rifle_cq(ger)" {charge 0} {tags "frontline_cp infantry inf_only 43 ger"} {group "cq_n106"} {button "squad1"} {content "mp/ger/squadleader:1 mp/ger/grenadier_ober:1 mp/ger/grenadier_rifle:6 mp/ger/grenadier_mg_39:1 mp/ger/grenadier_mg_asst:1"} {level 1} {cost 134} {fore 1.0}}	; Blue Division Rifle Squad: German 250th Infantry Division (Spanish Blue Division), Leningrad front, October 1941 to October 1943
+	{"mountain_pioneer_42_cq(ger)" {charge 0} {tags "frontline_cp infantry inf_only 43 ger"} {group "cq_n107"} {button "squad1"} {content "mp/ger/gebirgsjager_sl_smg:1 mp/ger/gebirgsjager_mg:1 mp/ger/gebirgsjager_mg_asst:1 mp/ger/gebpio_charge:6 mp/ger/gebpio_mines:2 mp/ger/gebpio_detect:1"} {level 1} {cost 221} {fore 1.0}}	; Mountain Pioneer Squad: Pioneer companies of the mountain pioneer battalions in the mountain divisions
+	{"landesschutzen_cq(ger)" {charge 0} {tags "frontline_cp infantry inf_only 43 ger"} {group "cq_n108"} {button "squad1"} {content "mp/ger/sec_leader:1 mp/ger/sec_rifle:9"} {level 1} {cost 82} {fore 1.0}}	; Landesschützen Squad: Landesschützen battalions: guard and security duty at home, in the west and behind the front
+	{"italian_20mm_solothurn_team_cq(axis_minor)" {charge 0} {tags "frontline_cp infantry inf_only 43 axis_minor"} {group "cq_n109"} {button "squad2"} {content "solothurn_hun ( mp/axis_minor/axm_ita_bersaglieri_rifle:2 ) mp/axis_minor/axm_ita_bersaglieri_rifle:1"} {level 1} {cost 120} {fore 1.0}}	; Italian 20mm Solothurn Team: Truck-borne Bersaglieri companies 1942, Livorno, Superga and Friuli divisions
+	{"romanian_60mm_mortar_cq(axis_minor)" {charge 0} {tags "frontline_cp infantry inf_only 43 axis_minor"} {group "cq_n110"} {button "squad1"} {content "60mm_brandt_usa ( mp/axis_minor/axm_rom_sup_rfl:1 mp/axis_minor/axm_rom_rifle:1 ) mp/axis_minor/axm_rom_sl_rfl:1 mp/axis_minor/axm_rom_rifle:4"} {level 1} {cost 276} {fore 1.0}}	; Romanian 60mm Mortar Squad: Every Romanian rifle company from 1942
+	{"marine_machine_gun_43_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 43 usa"} {group "cq_n111"} {button "squad2"} {content "30_browning_m1919a4 ( mp/usa/marine_crew:2 ) mp/usa/usa_marine_rifle:1 mp/usa/usa_marine_carb:3"} {level 1} {cost 166} {fore 1.0}}	; Marine Machine Gun Squad: Weapons platoon of every Marine rifle company (machine gun platoon from 1944)
+	{"armored_60mm_mortar_w_half_cq(usa)" {charge 10} {tags "frontline_cp infantry inf_only 43 usa"} {group "cq_n112"} {button "squad1"} {content "m3_usa ( mp/usa/usa_armor_sl_c:1 mp/usa/usa_rifle3:3 mp/usa/usa_bazooker:1 mp/usa/usa_armor_rifle:1 ) 60mm_brandt_usa ( mp/usa/vehicle_supporter:1 mp/usa/usa_driver_th:1 )"} {level 1} {cost 420} {fore -23.0}}	; Armored 60mm Mortar Squad W/ Half-track: One in each rifle platoon of the armored infantry battalions
+	{"parachute_60mm_mortar_43_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 43 usa"} {group "cq_n113"} {button "squad2"} {content "60mm_brandt_usa ( mp/usa/para_crew:1 mp/usa/usa_82ndairborne_rifle:1 ) mp/usa/usa_elite_sgt:1 mp/usa/usa_82ndairborne_rifle:3"} {level 1} {cost 296} {fore 1.0}}	; Parachute 60mm Mortar Squad: One in every rifle platoon of the parachute infantry regiments
+	{"marine_60mm_mortar_43_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 43 usa"} {group "cq_n114"} {button "squad2"} {content "60mm_brandt_usa ( mp/usa/marine_crew:1 mp/usa/usa_marine_carb:1 ) mp/usa/usa_marine_rifle:1 mp/usa/usa_marine_carb:2"} {level 1} {cost 276} {fore 1.0}}	; Marine 60mm Mortar Squad: Weapons platoon of every Marine rifle company (mortar section of the company from 1944)
+	{"dismounted_cavalry_rifle_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 43 usa"} {group "cq_n115"} {button "squad1"} {content "mp/usa/usa_sl_m1:1 mp/usa/usa_rifle:7"} {level 1} {cost 105} {fore 1.0}}	; Dismounted Cavalry Rifle Squad: 1st Cavalry Division and 112th Cavalry in the South-West Pacific, 124th Cavalry in Burma
+	{"australian_independent_43_cq(eng)" {charge 0} {tags "frontline_cp infantry inf_only 43 eng"} {group "cq_n116"} {button "squad1"} {content "mp/eng/anzac_sl_owen:1 mp/eng/eng_anzac_smg:1 mp/eng/eng_anzac_mg:1 mp/eng/eng_anzac_mg_assist:1 mp/eng/eng_anzac_rifle:5"} {level 1} {cost 130} {fore 1.0}}	; Australian Independent Company Section: Australian Independent Companies (Commando Squadrons from 1943), Timor and New Guinea
+	{"motor_rifle_a_tank_brigade_43_cq(rus)" {charge 10} {tags "frontline_cp infantry inf_only 43 rus"} {group "cq_n117"} {button "squad1"} {content "zis5 ( mp/rus/rus_sl_rifle:1 mp/rus/rus_smg:2 mp/rus/rus_rifle:4 mp/rus/rus_mgun:1 mp/rus/rus_mgun_asst:1 )"} {level 1} {cost 110} {fore -11.0}}	; Motor Rifle Squad of a Tank Brigade: Motor rifle and machine gun battalion of each tank brigade, 1942 to November 1943
+	{"rifle_brigade_43_cq(rus)" {charge 0} {tags "frontline_cp infantry inf_only 43 rus"} {group "cq_n118"} {button "squad1"} {content "mp/rus/rus_sl_rifle:1 mp/rus/rus_smg:2 mp/rus/rus_rifle:7 mp/rus/rus_mgun:1 mp/rus/rus_mgun_asst:1"} {level 1} {cost 120} {fore 1.0}}	; Rifle Brigade Squad: Separate rifle brigades, naval rifle brigades among them: Volkhov, Moscow and Caucasus fronts
+	{"fortified_region_machine_gun_43_cq(rus)" {charge 0} {tags "frontline_cp infantry inf_only 43 rus"} {group "cq_n119"} {button "squad2"} {content "maxim_1910_30 ( mp/rus/crew_rifle_41:2 ) maxim_1910_30 ( mp/rus/crew_rifle_41:2 ) maxim_1910_30 ( mp/rus/crew_rifle_41:2 ) mp/rus/rus_sl_rifle:1 mp/rus/rus_mgun:1 mp/rus/rus_mgun_asst:1 mp/rus/rus_rifle:5"} {level 1} {cost 484} {fore 1.0}}	; Fortified Region Machine Gun Group: Machine gun and artillery battalions of the fortified regions
+	{"guards_anti_tank_rifle_cq(rus_guard)" {charge 0} {tags "frontline_cp infantry inf_only 43 rus_guard"} {group "cq_n120"} {button "squad2"} {content "mp/rus_guard/guard_rifle:1 mp/rus_guard/guard_at_rifle:2 mp/rus_guard/g_at_rifle_asst:2"} {level 1} {cost 243} {fore 1.0}}	; Guards Anti-Tank Rifle Squad: Anti-tank rifle company of every Guards rifle battalion
 }

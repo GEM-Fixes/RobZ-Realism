@@ -337,3 +337,161 @@
 {"elite_ig2" "<c(c3baae)>Konoe Shidan KeiKikanju-Te"}
 ; [new] 2026-11-29 name added (audit F1) | first in card "elites_ig_42(jap)" | units/jap/squads_42-43.set:24 | wording from jap_kanoeshidan_at
 {"elite_ig4" "<c(c3baae)>Konoe Shidan"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners(jap)" jap/squad2 cost 100 | units/jap/squads_42-43.set:227
+{"ap_miner38" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners(jap)" jap/squad2 cost 150 | units/jap/squads_42-43.set:230
+{"at_miner38" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "at_rifles(jap)" jap/squad2 cost 83 | units/jap/squads_42-43.set:177
+{"atr_asst_r38" "<c(c3baae)>AT-Rifle Support Infantry"}
+; [new] first in card "at_rifles(jap)" jap/squad2 cost 83 | units/jap/squads_42-43.set:177
+{"atr_r38" "<c(c3baae)>AT-Rifle Infantry"}
+; [new] first in card "jap_cavalry(jap)" jap/squad1 cost 151 | units/jap/squads_42-43.set:70
+{"cav_t44" "<c(c3baae)>Cavalryman"}
+; [new] first in card "jap_engineers(jap)" jap/squad1 cost 110 | units/jap/squads_42-43.set:74
+{"eng_det38" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "riflemans_t96_44(jap)" jap/squad1 cost 177 | units/jap/squads_44-45.set:31
+{"gren_at38" "<c(c3baae)>Hohei"}
+; [new] first in card "riflemans_t96_42(jap)" jap/squad1 cost 168 | units/jap/squads_42-43.set:39
+{"gren_he38" "<c(c3baae)>Rifleman"}
+; [new] first in card "elites_ig_41(jap)" jap/squad1 cost 213 | units/jap/squads_42-43.set:78
+{"ig_r38_y41" "<c(c3baae)>Konoe Shidan"}
+; [new] first in card "elites_ig_42_42(jap)" jap/squad1 cost 217 | units/jap/squads_42-43.set:82
+{"ig_r99_y42" "<c(c3baae)>Konoe Shidan"}
+; [new] first in card "elites_ig_42_42(jap)" jap/squad1 cost 217 | units/jap/squads_42-43.set:82
+{"ig_smg_y42" "<c(c3baae)>Konoe Shidan"}
+; [new] first in card "elites_ig_41(jap)" jap/squad1 cost 213 | units/jap/squads_42-43.set:78
+{"ig_t96_y41" "<c(c3baae)>Konoe Shidan KeiKikanju-Te"}
+; [new] first in card "elites_ig_42_42(jap)" jap/squad1 cost 217 | units/jap/squads_42-43.set:82
+{"ig_t99_y42" "<c(c3baae)>Konoe Shidan KeiKikanju-Te"}
+; [new] first in card "air_liaison_officer_hero(jap)" jap/hero cost 4.0 | units/jap/vehicles_all.set:163
+{"jap_air_radio" "<c(c3baae)>Tsushin-Hei (Air Liaison)"}
+; [new] first in card "ap_miners_44(jap)" jap/squad2 cost 100 | units/jap/squads_44-45.set:287
+{"jap_ap_miner38" "<c(c3baae)>Sento Kohei (AP Mines)"}
+; [new] first in card "at_miners_44(jap)" jap/squad2 cost 150 | units/jap/squads_44-45.set:290
+{"jap_at_miner38" "<c(c3baae)>Sento Kohei (AT Mines)"}
+; [new] first in card "at_rifles_44(jap)" jap/squad2 cost 83 | units/jap/squads_44-45.set:198
+{"jap_atr_asst38" "<c(c3baae)>Taisen-Sha Ju-Hei Asst."}
+; [new] first in card "at_rifles_44(jap)" jap/squad2 cost 83 | units/jap/squads_44-45.set:198
+{"jap_atr_r38" "<c(c3baae)>Taisen-Sha Ju-Hei"}
+; [new] first in card "bazookers_45(jap)" jap/squad2 cost 99 | units/jap/squads_44-45.set:222
+{"jap_type4_load" "<c(c3baae)>Taisen-Sha Hei Asst."}
+; [new] first in card "kamikaze(jap)" jap/squad2 cost 18 | units/jap/squads_42-43.set:169
+{"kamikaze_r99" "<c(c3baae)>Kamikaze"}
+; [new] first in card "jap_infiltration(jap)" jap/squad2 cost 60 | units/jap/squads_44-45.set:195
+{"ki_charge" "<c(c3baae)>Ki Hohei"}
+; [new] first in card "jap_tank_fighters(jap)" jap/squad2 cost 62 | units/jap/squads_42-43.set:172
+{"ki_magmine" "<c(c3baae)>Ki Hohei"}
+; [new] first in card "stormtrooper6_41(jap)" jap/squad2 cost 85 | units/jap/squads_42-43.set:206
+{"para_r38_y41" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "stormtroopers_42(jap)" jap/squad1 cost 265 | units/jap/squads_42-43.set:116
+{"para_smg_y42" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "stormtrooper6_41(jap)" jap/squad2 cost 85 | units/jap/squads_42-43.set:206
+{"para_t96_y41" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "smgs_42_42(jap)" jap/squad1 cost 146 | units/jap/squads_42-43.set:17
+{"smg2_y42" "<c(c3baae)>Assault SMG Infantry"}
+; [new] first in card "smgs2_42(jap)" jap/squad2 cost 13 | units/jap/squads_42-43.set:145
+{"smg_y42" "<c(c3baae)>SMG Infantry"}
+; [new] first in card "stormtroopers_44(jap)" jap/squad1 cost 249 | units/jap/squads_44-45.set:131
+{"snlf_gren_at" "<c(c3baae)>Rikusentai"}
+; [new] first in card "jap_snlf_rifle(jap)" jap/squad1 cost 139 | units/jap/squads_42-43.set:120
+{"snlf_r38" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "jap_snlf_rifle(jap)" jap/squad1 cost 139 | units/jap/squads_42-43.set:120
+{"snlf_t96" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "smgs_44(jap)" jap/squad1 cost 168 | units/jap/squads_44-45.set:23
+{"sqlead2_44smg" "<c(c3baae)>Totsugeki Hohei Bun Taicho"}
+; [new] first in card "smgs_42_42(jap)" jap/squad1 cost 146 | units/jap/squads_42-43.set:17
+{"sqlead2_y42" "<c(c3baae)>Assault Squad Leader"}
+; [new] first in card "tankmans_41(jap)" jap/squad2 cost 70 | units/jap/squads_42-43.set:242
+{"tankman_t44" "<c(c3baae)>Sensha-Cho"}
+; [new] first in card "elites_42_42(jap)" jap/squad1 cost 265 | units/jap/squads_42-43.set:90
+{"te_r38_y42" "<c(c3baae)>Paratrooper"}
+; [new] first in card "elites_42_42(jap)" jap/squad1 cost 265 | units/jap/squads_42-43.set:90
+{"te_smg_y42" "<c(c3baae)>Paratrooper"}
+; [new] first in card "elites_42_42(jap)" jap/squad1 cost 265 | units/jap/squads_42-43.set:90
+{"te_t96_y42" "<c(c3baae)>Paratrooper"}
+; [new] first in card "elites_42_takasago_42(jap)" jap/squad1 cost 246 | units/jap/squads_42-43.set:86
+{"tk_r99_y42" "<c(c3baae)>Takasago Giyutai"}
+; [new] first in card "elites_42_takasago_42(jap)" jap/squad1 cost 246 | units/jap/squads_42-43.set:86
+{"tk_smg_y42" "<c(c3baae)>Takasago Giyutai"}
+; [new] first in card "elites_42_takasago_42(jap)" jap/squad1 cost 246 | units/jap/squads_42-43.set:86
+{"tk_t99_y42" "<c(c3baae)>Takasago Giyutai KeiKikanju-Te"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners(jap)" jap/squad2 cost 100 | units/jap/squads_42-43.set:227
+{"ap_miner38" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners(jap)" jap/squad2 cost 150 | units/jap/squads_42-43.set:230
+{"at_miner38" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "at_rifles(jap)" jap/squad2 cost 83 | units/jap/squads_42-43.set:177
+{"atr_asst_r38" "<c(c3baae)>AT-Rifle Support Infantry"}
+; [new] first in card "at_rifles(jap)" jap/squad2 cost 83 | units/jap/squads_42-43.set:177
+{"atr_r38" "<c(c3baae)>AT-Rifle Infantry"}
+; [new] first in card "jap_cavalry(jap)" jap/squad1 cost 151 | units/jap/squads_42-43.set:70
+{"cav_t44" "<c(c3baae)>Cavalryman"}
+; [new] first in card "jap_engineers(jap)" jap/squad1 cost 110 | units/jap/squads_42-43.set:74
+{"eng_det38" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "riflemans_t96_44(jap)" jap/squad1 cost 177 | units/jap/squads_44-45.set:31
+{"gren_at38" "<c(c3baae)>Hohei"}
+; [new] first in card "riflemans_t96_42(jap)" jap/squad1 cost 168 | units/jap/squads_42-43.set:39
+{"gren_he38" "<c(c3baae)>Rifleman"}
+; [new] first in card "elites_ig_41(jap)" jap/squad1 cost 213 | units/jap/squads_42-43.set:78
+{"ig_r38_y41" "<c(c3baae)>Konoe Shidan"}
+; [new] first in card "elites_ig_42_42(jap)" jap/squad1 cost 217 | units/jap/squads_42-43.set:82
+{"ig_r99_y42" "<c(c3baae)>Konoe Shidan"}
+; [new] first in card "elites_ig_42_42(jap)" jap/squad1 cost 217 | units/jap/squads_42-43.set:82
+{"ig_smg_y42" "<c(c3baae)>Konoe Shidan"}
+; [new] first in card "elites_ig_41(jap)" jap/squad1 cost 213 | units/jap/squads_42-43.set:78
+{"ig_t96_y41" "<c(c3baae)>Konoe Shidan KeiKikanju-Te"}
+; [new] first in card "elites_ig_42_42(jap)" jap/squad1 cost 217 | units/jap/squads_42-43.set:82
+{"ig_t99_y42" "<c(c3baae)>Konoe Shidan KeiKikanju-Te"}
+; [new] first in card "air_liaison_officer_hero(jap)" jap/hero cost 4.0 | units/jap/vehicles_all.set:163
+{"jap_air_radio" "<c(c3baae)>Tsushin-Hei (Air Liaison)"}
+; [new] first in card "ap_miners_44(jap)" jap/squad2 cost 100 | units/jap/squads_44-45.set:287
+{"jap_ap_miner38" "<c(c3baae)>Sento Kohei (AP Mines)"}
+; [new] first in card "at_miners_44(jap)" jap/squad2 cost 150 | units/jap/squads_44-45.set:290
+{"jap_at_miner38" "<c(c3baae)>Sento Kohei (AT Mines)"}
+; [new] first in card "at_rifles_44(jap)" jap/squad2 cost 83 | units/jap/squads_44-45.set:198
+{"jap_atr_asst38" "<c(c3baae)>Taisen-Sha Ju-Hei Asst."}
+; [new] first in card "at_rifles_44(jap)" jap/squad2 cost 83 | units/jap/squads_44-45.set:198
+{"jap_atr_r38" "<c(c3baae)>Taisen-Sha Ju-Hei"}
+; [new] first in card "bazookers_45(jap)" jap/squad2 cost 99 | units/jap/squads_44-45.set:222
+{"jap_type4_load" "<c(c3baae)>Taisen-Sha Hei Asst."}
+; [new] first in card "kamikaze(jap)" jap/squad2 cost 18 | units/jap/squads_42-43.set:169
+{"kamikaze_r99" "<c(c3baae)>Kamikaze"}
+; [new] first in card "jap_infiltration(jap)" jap/squad2 cost 60 | units/jap/squads_44-45.set:195
+{"ki_charge" "<c(c3baae)>Ki Hohei"}
+; [new] first in card "jap_tank_fighters(jap)" jap/squad2 cost 62 | units/jap/squads_42-43.set:172
+{"ki_magmine" "<c(c3baae)>Ki Hohei"}
+; [new] first in card "stormtrooper6_41(jap)" jap/squad2 cost 85 | units/jap/squads_42-43.set:206
+{"para_r38_y41" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "stormtroopers_42(jap)" jap/squad1 cost 265 | units/jap/squads_42-43.set:116
+{"para_smg_y42" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "stormtrooper6_41(jap)" jap/squad2 cost 85 | units/jap/squads_42-43.set:206
+{"para_t96_y41" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "smgs_42_42(jap)" jap/squad1 cost 146 | units/jap/squads_42-43.set:17
+{"smg2_y42" "<c(c3baae)>Assault SMG Infantry"}
+; [new] first in card "smgs2_42(jap)" jap/squad2 cost 13 | units/jap/squads_42-43.set:145
+{"smg_y42" "<c(c3baae)>SMG Infantry"}
+; [new] first in card "stormtroopers_44(jap)" jap/squad1 cost 249 | units/jap/squads_44-45.set:131
+{"snlf_gren_at" "<c(c3baae)>Rikusentai"}
+; [new] first in card "jap_snlf_rifle(jap)" jap/squad1 cost 139 | units/jap/squads_42-43.set:120
+{"snlf_r38" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "jap_snlf_rifle(jap)" jap/squad1 cost 139 | units/jap/squads_42-43.set:120
+{"snlf_t96" "<c(c3baae)>SNLF Soldier"}
+; [new] first in card "smgs_44(jap)" jap/squad1 cost 168 | units/jap/squads_44-45.set:23
+{"sqlead2_44smg" "<c(c3baae)>Totsugeki Hohei Bun Taicho"}
+; [new] first in card "smgs_42_42(jap)" jap/squad1 cost 146 | units/jap/squads_42-43.set:17
+{"sqlead2_y42" "<c(c3baae)>Assault Squad Leader"}
+; [new] first in card "tankmans_41(jap)" jap/squad2 cost 70 | units/jap/squads_42-43.set:242
+{"tankman_t44" "<c(c3baae)>Sensha-Cho"}
+; [new] first in card "elites_42_42(jap)" jap/squad1 cost 265 | units/jap/squads_42-43.set:90
+{"te_r38_y42" "<c(c3baae)>Paratrooper"}
+; [new] first in card "elites_42_42(jap)" jap/squad1 cost 265 | units/jap/squads_42-43.set:90
+{"te_smg_y42" "<c(c3baae)>Paratrooper"}
+; [new] first in card "elites_42_42(jap)" jap/squad1 cost 265 | units/jap/squads_42-43.set:90
+{"te_t96_y42" "<c(c3baae)>Paratrooper"}
+; [new] first in card "elites_42_takasago_42(jap)" jap/squad1 cost 246 | units/jap/squads_42-43.set:86
+{"tk_r99_y42" "<c(c3baae)>Takasago Giyutai"}
+; [new] first in card "elites_42_takasago_42(jap)" jap/squad1 cost 246 | units/jap/squads_42-43.set:86
+{"tk_smg_y42" "<c(c3baae)>Takasago Giyutai"}
+; [new] first in card "elites_42_takasago_42(jap)" jap/squad1 cost 246 | units/jap/squads_42-43.set:86
+{"tk_t99_y42" "<c(c3baae)>Takasago Giyutai KeiKikanju-Te"}

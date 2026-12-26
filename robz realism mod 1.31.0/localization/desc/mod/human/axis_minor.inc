@@ -227,3 +227,266 @@
 {"axm_hun_assualt_pzf" "<c(c3baae)>Támadó Páncélgránátos"}
 ; [new] first in card "sappers(axis_minor)" axis_minor/squad1 cost 70 | units/axis_minor/squads.set:40
 {"axm_rom_minedisposal" "<c(c3baae)>Dispozitiv De Mine"}
+; -- squads of 2026-12-24 --
+; [new] first in card "ita_infantry(axis_minor)" axis_minor/squad1 cost 118 | units/axis_minor/squads.set:20
+{"axm_ita_inf_rifle" "<c(c3baae)>Fuciliero"}
+; [new] first in card "ita_infantry(axis_minor)" axis_minor/squad1 cost 118 | units/axis_minor/squads.set:20
+{"axm_ita_inf_mgun" "<c(c3baae)>Mitragliere"}
+; [new] first in card "ita_infantry(axis_minor)" axis_minor/squad1 cost 118 | units/axis_minor/squads.set:20
+{"axm_ita_inf_mgun_assist" "<c(c3baae)>Mitragliere Aiutante"}
+; [new] first in card "ita_infantry(axis_minor)" axis_minor/squad1 cost 118 | units/axis_minor/squads.set:20
+{"axm_ita_inf_squadleader" "<c(c3baae)>Caposquadra [Sergente]"}
+; [new] first in card "ita_guastatori(axis_minor)" axis_minor/squad1 cost 173 | units/axis_minor/squads.set:24
+{"axm_ita_guast_squadleader" "<c(c3baae)>Caposquadra Guastatori [Sergente]"}
+; [new] first in card "ita_guastatori(axis_minor)" axis_minor/squad1 cost 173 | units/axis_minor/squads.set:24
+{"axm_ita_guast_flamer" "<c(c3baae)>Lanciafiamme"}
+; [new] first in card "ita_guastatori(axis_minor)" axis_minor/squad1 cost 173 | units/axis_minor/squads.set:24
+{"axm_ita_guast_mgun" "<c(c3baae)>Mitragliere Guastatori"}
+; [new] first in card "ita_guastatori(axis_minor)" axis_minor/squad1 cost 173 | units/axis_minor/squads.set:24
+{"axm_ita_guast_mgun_assist" "<c(c3baae)>Mitragliere Aiutante Guastatori"}
+; [new] first in card "ita_guastatori(axis_minor)" axis_minor/squad1 cost 173 | units/axis_minor/squads.set:24
+{"axm_ita_guast_charge" "<c(c3baae)>Guastatore"}
+; [new] first in card "ita_guastatori(axis_minor)" axis_minor/squad1 cost 173 | units/axis_minor/squads.set:24
+{"axm_ita_guast_mines" "<c(c3baae)>Guastatore"}
+; [new] first in card "ita_guastatori(axis_minor)" axis_minor/squad1 cost 173 | units/axis_minor/squads.set:24
+{"axm_ita_guast_detector" "<c(c3baae)>Guastatore"}
+; [new] first in card "hungarian_rifles_41(axis_minor)" axis_minor/squad1 cost 106 | units/axis_minor/squads.set:31
+{"axm_hun_inf_squadleader_41" "<c(c3baae)>Szakaszvezető"}
+; [new] first in card "hungarian_rifles_41(axis_minor)" axis_minor/squad1 cost 106 | units/axis_minor/squads.set:31
+{"axm_hun_inf_rifle" "<c(c3baae)>Puskás"}
+; [new] first in card "hungarian_rifles_41(axis_minor)" axis_minor/squad1 cost 106 | units/axis_minor/squads.set:31
+{"axm_hun_inf_mgun" "<c(c3baae)>Géppuskás"}
+; [new] first in card "hungarian_rifles_41(axis_minor)" axis_minor/squad1 cost 106 | units/axis_minor/squads.set:31
+{"axm_hun_inf_mgun_assist" "<c(c3baae)>Géppuska Segéd"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:41
+{"axm_rom_mtn_squadleader_41" "<c(c3baae)>Sergent Vânători de Munte"}
+; [new] first in card "romanian_mountain(axis_minor)" axis_minor/squad1 cost 124 | units/axis_minor/squads.set:44
+{"axm_rom_mtn_squadleader" "<c(c3baae)>Sergent Vânători de Munte"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:41
+{"axm_rom_mtn_rifle" "<c(c3baae)>Vânător de Munte"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:41
+{"axm_rom_mtn_mgun" "<c(c3baae)>Mitralior Vânători de Munte"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:41
+{"axm_rom_mtn_mgunassist" "<c(c3baae)>Ajutor Mitralior Vânători de Munte"}
+; [new] first in card "fin_infantry_41(axis_minor)" axis_minor/squad1 cost 107 | units/axis_minor/squads.set:52
+{"axm_fin_inf_squadleader_41" "<c(c3baae)>Ryhmänjohtaja [Alikersantti]"}
+; [new] first in card "fin_infantry(axis_minor)" axis_minor/squad1 cost 119 | units/axis_minor/squads.set:55
+{"axm_fin_inf_squadleader" "<c(c3baae)>Ryhmänjohtaja [Alikersantti]"}
+; [new] first in card "fin_infantry_41(axis_minor)" axis_minor/squad1 cost 107 | units/axis_minor/squads.set:52
+{"axm_fin_inf_rifle" "<c(c3baae)>Kiväärimies"}
+; [new] first in card "fin_infantry_41(axis_minor)" axis_minor/squad1 cost 107 | units/axis_minor/squads.set:52
+{"axm_fin_inf_smg" "<c(c3baae)>Konepistoolimies"}
+; [new] first in card "fin_infantry_41(axis_minor)" axis_minor/squad1 cost 107 | units/axis_minor/squads.set:52
+{"axm_fin_inf_mgun" "<c(c3baae)>Pikakivääriampuja"}
+; [new] first in card "fin_infantry_41(axis_minor)" axis_minor/squad1 cost 107 | units/axis_minor/squads.set:52
+{"axm_fin_inf_mgun_assist" "<c(c3baae)>Pikakivääriampujan apulainen"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "Bulgarian_Infantry_41(axis_minor)" axis_minor/squad1 cost 94 | units/axis_minor/squads.set:21
+{"axm_bul_rfl_m95" "<c(c3baae)>Strelets"}
+; [new] first in card "Bulgarian_Infantry_41(axis_minor)" axis_minor/squad1 cost 94 | units/axis_minor/squads.set:21
+{"axm_bul_sl_m95" "<c(c3baae)>Vodac Na Otdelenie"}
+; [new] first in card "vehic_supporter_41(axis_minor)" axis_minor/squad2 cost 25 | units/axis_minor/squads.set:348
+{"axm_bul_sup_m95" "<c(c3baae)>Ekip Za Poddrizhka"}
+; [new] first in card "Boys_AT_Rifle_41(axis_minor)" axis_minor/squad2 cost 52 | units/axis_minor/squads.set:264
+{"axm_fin_at_rfl" "<c(c3baae)>Avustaja Panssarintorjunta Kiväärimies"}
+; [new] in a card that only Conquest sells
+{"axm_fin_baz_as" "<c(c3baae)>Panssarikauhuampujan apulainen"}
+; [new] in a card that only Conquest sells
+{"axm_fin_bazooker" "<c(c3baae)>Panssarikauhuampuja"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_mg" "<c(c3baae)>Ratsuväen pikakivääriampuja"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_mgas" "<c(c3baae)>Ratsuväen pikakivääriampujan apulainen"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_rfl" "<c(c3baae)>Rakuuna"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_sl" "<c(c3baae)>Ratsuväen ryhmänjohtaja"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_smg" "<c(c3baae)>Rakuuna konepistoolimies"}
+; [new] first in card "fin_infantry(axis_minor)" axis_minor/squad1 cost 111 | units/axis_minor/squads.set:89
+{"axm_fin_inf_dp" "<c(c3baae)>Pikakivääriampuja"}
+; [new] first in card "fin_infantry(axis_minor)" axis_minor/squad1 cost 111 | units/axis_minor/squads.set:89
+{"axm_fin_inf_dpas" "<c(c3baae)>Pikakivääriampujan apulainen"}
+; [new] first in card "fin_border(axis_minor)" axis_minor/squad1 cost 119 | units/axis_minor/squads.set:86
+{"axm_fin_jag_dp" "<c(c3baae)>Jääkäri pikakivääriampuja"}
+; [new] first in card "fin_jaeger(axis_minor)" axis_minor/squad1 cost 90 | units/axis_minor/squads.set:82
+{"axm_fin_jag_rfl" "<c(c3baae)>Jääkäri"}
+; [new] first in card "fin_jaeger(axis_minor)" axis_minor/squad1 cost 90 | units/axis_minor/squads.set:82
+{"axm_fin_jag_sl" "<c(c3baae)>Jääkäriryhmän johtaja"}
+; [new] first in card "fin_jaeger(axis_minor)" axis_minor/squad1 cost 90 | units/axis_minor/squads.set:82
+{"axm_fin_jag_smg" "<c(c3baae)>Jääkäri konepistoolimies"}
+; [new] first in card "fin_border(axis_minor)" axis_minor/squad1 cost 119 | units/axis_minor/squads.set:86
+{"axm_fin_jag_svt" "<c(c3baae)>Jääkäri"}
+; [new] first in card "fin_pioneer_41(axis_minor)" axis_minor/squad1 cost 128 | units/axis_minor/squads.set:108
+{"axm_fin_pio_mine" "<c(c3baae)>Pioneeri Miinoittaja"}
+; [new] first in card "fin_flame_squad(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:315
+{"axm_fin_pio_pist" "<c(c3baae)>Pioneeri Liekinheittimen Apulainen"}
+; [new] first in card "fin_close_def(axis_minor)" axis_minor/squad2 cost 60 | units/axis_minor/squads.set:276
+{"axm_fin_rfl_char" "<c(c3baae)>Lähitorjuntamies"}
+; [new] first in card "fin_at_44(axis_minor)" axis_minor/squad2 cost 94 | units/axis_minor/squads.set:270
+{"axm_fin_rfl_pzf" "<c(c3baae)>Panssarintorjuntamies"}
+; [new] first in card "panzershreck_44(axis_minor)" axis_minor/squad2 cost 84 | units/axis_minor/squads.set:294
+{"axm_hun_baz_as" "<c(c3baae)>Páncélrémes Segéd"}
+; [new] first in card "panzershreck_44(axis_minor)" axis_minor/squad2 cost 84 | units/axis_minor/squads.set:294
+{"axm_hun_bazooker" "<c(c3baae)>Páncélrémes"}
+; [new] first in card "AP_Miners_45(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:222
+{"axm_hun_miner_ap" "<c(c3baae)>Gyalogsági Aknász"}
+; [new] first in card "AT_Miners_45(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:225
+{"axm_hun_miner_at" "<c(c3baae)>Harckocsi Aknász"}
+; [new] first in card "hun_mortar(axis_minor)" axis_minor/squad2 cost 150 | units/axis_minor/squads.set:261
+{"axm_hun_mort_as" "<c(c3baae)>Aknavető Segéd"}
+; [new] first in card "hun_mortar(axis_minor)" axis_minor/squad2 cost 150 | units/axis_minor/squads.set:261
+{"axm_hun_mortar" "<c(c3baae)>Aknavetős"}
+; [new] first in card "officer_45(axis_minor)" axis_minor/squad2 cost 0 | units/axis_minor/squads.set:330
+{"axm_hun_officer" "<c(c3baae)>Tiszt"}
+; [new] first in card "Radioman_45(axis_minor)" axis_minor/squad2 cost 200 | units/axis_minor/squads.set:297
+{"axm_hun_radioman" "<c(c3baae)>Rádiós"}
+; [new] first in card "sappers_45(axis_minor)" axis_minor/squad2 cost 70 | units/axis_minor/squads.set:228
+{"axm_hun_sapper" "<c(c3baae)>Aknaszedő"}
+; [new] first in card "hungarian_rifles_41_41(axis_minor)" axis_minor/squad1 cost 102 | units/axis_minor/squads.set:56
+{"axm_hun_sl_35m" "<c(c3baae)>Szakaszvezető"}
+; [new] first in card "vet_tankcrew_45(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:324
+{"axm_hun_vet_tc" "<c(c3baae)>Harckocsikapitány [Veteran]"}
+; [new] first in card "Alpini_41(axis_minor)" axis_minor/squad1 cost 181 | units/axis_minor/squads.set:145
+{"axm_ita_alp_sl_c" "<c(c3baae)>Caposquadra Alpini"}
+; [new] first in card "Bersaglieri_Mot_41(axis_minor)" axis_minor/squad1 cost 177 | units/axis_minor/squads.set:159
+{"axm_ita_ber_sl" "<c(c3baae)>Caposquadra Bersaglier"}
+; [new] first in card "Bersaglieri_Mot_43(axis_minor)" axis_minor/squad1 cost 165 | units/axis_minor/squads.set:163
+{"axm_ita_ber_sl_b" "<c(c3baae)>Caposquadra Bersaglier"}
+; [new] first in card "ita_infantry_43(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:33
+{"axm_ita_inf_sl_b" "<c(c3baae)>Caposquadra [Sergente]"}
+; [new] first in card "ita_infantry_43(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:33
+{"axm_ita_inf_smg" "<c(c3baae)>Mitragliere"}
+; [new] first in card "folgore_platoon_hero(axis_minor)" axis_minor/hero cost 4.0 | units/axis_minor/vehicles.set:206
+{"axm_ita_para_mgas" "<c(c3baae)>Assistente Mitragliere Paracadutista"}
+; [new] first in card "folgore_platoon_hero(axis_minor)" axis_minor/hero cost 4.0 | units/axis_minor/vehicles.set:206
+{"axm_ita_para_rfl" "<c(c3baae)>Fucile Paracadutista"}
+; [new] first in card "rom_assault_42(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:70
+{"axm_rom_rfl_dyn" "<c(c3baae)>Pionier"}
+; [new] first in card "rom_assault_42(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:70
+{"axm_rom_rfl_sat" "<c(c3baae)>Pionier"}
+; [new] first in card "sappers_41(axis_minor)" axis_minor/squad2 cost 70 | units/axis_minor/squads.set:239
+{"axm_rom_sapper41" "<c(c3baae)>Dispozitiv De Mine"}
+; [new] first in card "rom_assault_42(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:70
+{"axm_rom_sl_ppsh" "<c(c3baae)>Lider De Echipă"}
+; [new] first in card "romanian_rifle_squad_41(axis_minor)" axis_minor/squad1 cost 160 | units/axis_minor/squads.set:60
+{"axm_rom_sl_rfl" "<c(c3baae)>Lider De Echipă"}
+; [new] in a card that only Conquest sells
+{"axm_rom_sup_rfl" "<c(c3baae)>Echipa De Suport"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:63
+{"axm_rom_vdm_mg" "<c(c3baae)>Mitralior Vânători de Munte"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:63
+{"axm_rom_vdm_mgas" "<c(c3baae)>Ajutor Mitralior Vânători de Munte"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:63
+{"axm_rom_vdm_rfl" "<c(c3baae)>Vânător de Munte"}
+; [new] first in card "romanian_mountain(axis_minor)" axis_minor/squad1 cost 124 | units/axis_minor/squads.set:66
+{"axm_rom_vdm_sl" "<c(c3baae)>Sergent Vânători de Munte"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:63
+{"axm_rom_vdm_sl41" "<c(c3baae)>Sergent Vânători de Munte"}
+; [new] first in card "vet_tankcrew_41(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:342
+{"axm_rom_vet_tc41" "<c(c3baae)>Comandant De Tanc [Veteran]"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "Bulgarian_Infantry_41(axis_minor)" axis_minor/squad1 cost 94 | units/axis_minor/squads.set:21
+{"axm_bul_rfl_m95" "<c(c3baae)>Strelets"}
+; [new] first in card "Bulgarian_Infantry_41(axis_minor)" axis_minor/squad1 cost 94 | units/axis_minor/squads.set:21
+{"axm_bul_sl_m95" "<c(c3baae)>Vodac Na Otdelenie"}
+; [new] first in card "vehic_supporter_41(axis_minor)" axis_minor/squad2 cost 25 | units/axis_minor/squads.set:348
+{"axm_bul_sup_m95" "<c(c3baae)>Ekip Za Poddrizhka"}
+; [new] first in card "Boys_AT_Rifle_41(axis_minor)" axis_minor/squad2 cost 52 | units/axis_minor/squads.set:264
+{"axm_fin_at_rfl" "<c(c3baae)>Avustaja Panssarintorjunta Kiväärimies"}
+; [new] in a card that only Conquest sells
+{"axm_fin_baz_as" "<c(c3baae)>Panssarikauhuampujan apulainen"}
+; [new] in a card that only Conquest sells
+{"axm_fin_bazooker" "<c(c3baae)>Panssarikauhuampuja"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_mg" "<c(c3baae)>Ratsuväen pikakivääriampuja"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_mgas" "<c(c3baae)>Ratsuväen pikakivääriampujan apulainen"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_rfl" "<c(c3baae)>Rakuuna"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_sl" "<c(c3baae)>Ratsuväen ryhmänjohtaja"}
+; [new] first in card "fin_cavalry(axis_minor)" axis_minor/squad1 cost 134 | units/axis_minor/squads.set:104
+{"axm_fin_cav_smg" "<c(c3baae)>Rakuuna konepistoolimies"}
+; [new] first in card "fin_infantry(axis_minor)" axis_minor/squad1 cost 111 | units/axis_minor/squads.set:89
+{"axm_fin_inf_dp" "<c(c3baae)>Pikakivääriampuja"}
+; [new] first in card "fin_infantry(axis_minor)" axis_minor/squad1 cost 111 | units/axis_minor/squads.set:89
+{"axm_fin_inf_dpas" "<c(c3baae)>Pikakivääriampujan apulainen"}
+; [new] first in card "fin_border(axis_minor)" axis_minor/squad1 cost 119 | units/axis_minor/squads.set:86
+{"axm_fin_jag_dp" "<c(c3baae)>Jääkäri pikakivääriampuja"}
+; [new] first in card "fin_jaeger(axis_minor)" axis_minor/squad1 cost 90 | units/axis_minor/squads.set:82
+{"axm_fin_jag_rfl" "<c(c3baae)>Jääkäri"}
+; [new] first in card "fin_jaeger(axis_minor)" axis_minor/squad1 cost 90 | units/axis_minor/squads.set:82
+{"axm_fin_jag_sl" "<c(c3baae)>Jääkäriryhmän johtaja"}
+; [new] first in card "fin_jaeger(axis_minor)" axis_minor/squad1 cost 90 | units/axis_minor/squads.set:82
+{"axm_fin_jag_smg" "<c(c3baae)>Jääkäri konepistoolimies"}
+; [new] first in card "fin_border(axis_minor)" axis_minor/squad1 cost 119 | units/axis_minor/squads.set:86
+{"axm_fin_jag_svt" "<c(c3baae)>Jääkäri"}
+; [new] first in card "fin_pioneer_41(axis_minor)" axis_minor/squad1 cost 128 | units/axis_minor/squads.set:108
+{"axm_fin_pio_mine" "<c(c3baae)>Pioneeri Miinoittaja"}
+; [new] first in card "fin_flame_squad(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:315
+{"axm_fin_pio_pist" "<c(c3baae)>Pioneeri Liekinheittimen Apulainen"}
+; [new] first in card "fin_close_def(axis_minor)" axis_minor/squad2 cost 60 | units/axis_minor/squads.set:276
+{"axm_fin_rfl_char" "<c(c3baae)>Lähitorjuntamies"}
+; [new] first in card "fin_at_44(axis_minor)" axis_minor/squad2 cost 94 | units/axis_minor/squads.set:270
+{"axm_fin_rfl_pzf" "<c(c3baae)>Panssarintorjuntamies"}
+; [new] first in card "panzershreck_44(axis_minor)" axis_minor/squad2 cost 84 | units/axis_minor/squads.set:294
+{"axm_hun_baz_as" "<c(c3baae)>Páncélrémes Segéd"}
+; [new] first in card "panzershreck_44(axis_minor)" axis_minor/squad2 cost 84 | units/axis_minor/squads.set:294
+{"axm_hun_bazooker" "<c(c3baae)>Páncélrémes"}
+; [new] first in card "AP_Miners_45(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:222
+{"axm_hun_miner_ap" "<c(c3baae)>Gyalogsági Aknász"}
+; [new] first in card "AT_Miners_45(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:225
+{"axm_hun_miner_at" "<c(c3baae)>Harckocsi Aknász"}
+; [new] first in card "hun_mortar(axis_minor)" axis_minor/squad2 cost 150 | units/axis_minor/squads.set:261
+{"axm_hun_mort_as" "<c(c3baae)>Aknavető Segéd"}
+; [new] first in card "hun_mortar(axis_minor)" axis_minor/squad2 cost 150 | units/axis_minor/squads.set:261
+{"axm_hun_mortar" "<c(c3baae)>Aknavetős"}
+; [new] first in card "officer_45(axis_minor)" axis_minor/squad2 cost 0 | units/axis_minor/squads.set:330
+{"axm_hun_officer" "<c(c3baae)>Tiszt"}
+; [new] first in card "Radioman_45(axis_minor)" axis_minor/squad2 cost 200 | units/axis_minor/squads.set:297
+{"axm_hun_radioman" "<c(c3baae)>Rádiós"}
+; [new] first in card "sappers_45(axis_minor)" axis_minor/squad2 cost 70 | units/axis_minor/squads.set:228
+{"axm_hun_sapper" "<c(c3baae)>Aknaszedő"}
+; [new] first in card "hungarian_rifles_41_41(axis_minor)" axis_minor/squad1 cost 102 | units/axis_minor/squads.set:56
+{"axm_hun_sl_35m" "<c(c3baae)>Szakaszvezető"}
+; [new] first in card "vet_tankcrew_45(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:324
+{"axm_hun_vet_tc" "<c(c3baae)>Harckocsikapitány [Veteran]"}
+; [new] first in card "Alpini_41(axis_minor)" axis_minor/squad1 cost 181 | units/axis_minor/squads.set:145
+{"axm_ita_alp_sl_c" "<c(c3baae)>Caposquadra Alpini"}
+; [new] first in card "Bersaglieri_Mot_41(axis_minor)" axis_minor/squad1 cost 177 | units/axis_minor/squads.set:159
+{"axm_ita_ber_sl" "<c(c3baae)>Caposquadra Bersaglier"}
+; [new] first in card "Bersaglieri_Mot_43(axis_minor)" axis_minor/squad1 cost 165 | units/axis_minor/squads.set:163
+{"axm_ita_ber_sl_b" "<c(c3baae)>Caposquadra Bersaglier"}
+; [new] first in card "ita_infantry_43(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:33
+{"axm_ita_inf_sl_b" "<c(c3baae)>Caposquadra [Sergente]"}
+; [new] first in card "ita_infantry_43(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:33
+{"axm_ita_inf_smg" "<c(c3baae)>Mitragliere"}
+; [new] first in card "folgore_platoon_hero(axis_minor)" axis_minor/hero cost 4.0 | units/axis_minor/vehicles.set:206
+{"axm_ita_para_mgas" "<c(c3baae)>Assistente Mitragliere Paracadutista"}
+; [new] first in card "folgore_platoon_hero(axis_minor)" axis_minor/hero cost 4.0 | units/axis_minor/vehicles.set:206
+{"axm_ita_para_rfl" "<c(c3baae)>Fucile Paracadutista"}
+; [new] first in card "rom_assault_42(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:70
+{"axm_rom_rfl_dyn" "<c(c3baae)>Pionier"}
+; [new] first in card "rom_assault_42(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:70
+{"axm_rom_rfl_sat" "<c(c3baae)>Pionier"}
+; [new] first in card "sappers_41(axis_minor)" axis_minor/squad2 cost 70 | units/axis_minor/squads.set:239
+{"axm_rom_sapper41" "<c(c3baae)>Dispozitiv De Mine"}
+; [new] first in card "rom_assault_42(axis_minor)" axis_minor/squad1 cost 127 | units/axis_minor/squads.set:70
+{"axm_rom_sl_ppsh" "<c(c3baae)>Lider De Echipă"}
+; [new] first in card "romanian_rifle_squad_41(axis_minor)" axis_minor/squad1 cost 160 | units/axis_minor/squads.set:60
+{"axm_rom_sl_rfl" "<c(c3baae)>Lider De Echipă"}
+; [new] in a card that only Conquest sells
+{"axm_rom_sup_rfl" "<c(c3baae)>Echipa De Suport"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:63
+{"axm_rom_vdm_mg" "<c(c3baae)>Mitralior Vânători de Munte"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:63
+{"axm_rom_vdm_mgas" "<c(c3baae)>Ajutor Mitralior Vânători de Munte"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:63
+{"axm_rom_vdm_rfl" "<c(c3baae)>Vânător de Munte"}
+; [new] first in card "romanian_mountain(axis_minor)" axis_minor/squad1 cost 124 | units/axis_minor/squads.set:66
+{"axm_rom_vdm_sl" "<c(c3baae)>Sergent Vânători de Munte"}
+; [new] first in card "romanian_mountain_41(axis_minor)" axis_minor/squad1 cost 120 | units/axis_minor/squads.set:63
+{"axm_rom_vdm_sl41" "<c(c3baae)>Sergent Vânători de Munte"}
+; [new] first in card "vet_tankcrew_41(axis_minor)" axis_minor/squad2 cost 100 | units/axis_minor/squads.set:342
+{"axm_rom_vet_tc41" "<c(c3baae)>Comandant De Tanc [Veteran]"}

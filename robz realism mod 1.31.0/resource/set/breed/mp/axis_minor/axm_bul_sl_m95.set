@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; axm_bul_sl_m95: squad leader 1941-42, Mannlicher M1895 rifle; made from axis_minor/axm_bul_squadleader, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(bul-officer) portrait(bul_squadleader) icon(squadleader) priority(2) nation(bul))
+	("breed_armor" head(helmet1_bul))
+	{perks
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(mannlicher_m1895) ammo(8x50) rounds(120))
+		{item "bandage" 5}
+		("give" item(grenade m24x5) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "knife_union"}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

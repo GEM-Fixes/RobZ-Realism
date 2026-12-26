@@ -1,0 +1,16 @@
+(include "/set/breed/breed_macros.inc")
+; partisan_demo_rifle: partisan with demolition charges; made from rus/rus_partisan_rifle, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(rus-partisan2) portrait(rus_soldier1) icon(home_guard) priority(0) nation(rus))
+	("breed_armor" head(cap_rus_partisan2))
+	{perks
+		("soldier_rifle_2" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(mosin) ammo(mosin_clip) rounds(30))
+		{item "bandage" 5}
+		("give" item(dynamite) count(3))
+		{in_hands 0}
+	}
+}

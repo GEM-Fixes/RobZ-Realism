@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; ost_volks_fp30: same soldier for Kampfgruppe Ost, Kar98k and Faustpatrone 30; made from ger/ger_volkssturm_rifle_faustpatrone, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-volkssturm) portrait(ger_soldier1) icon(home_guard) priority(0) nation(ger))
+	("breed_armor" head(fieldcap_ger))
+	{perks
+		("soldier_rifle_1" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mauzer")
+		{item "bandage" 5}
+		{item "faustpatrone_30 weapon" 0 1 filled}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

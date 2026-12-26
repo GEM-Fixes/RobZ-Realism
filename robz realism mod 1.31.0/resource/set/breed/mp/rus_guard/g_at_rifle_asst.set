@@ -1,0 +1,21 @@
+(include "/set/breed/breed_macros.inc")
+; g_at_rifle_asst: assistant of the PTRS with the Mosin rifle and spare rounds; made from rus_guard/guard_at_rifleassist, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-late-rfl-guards) portrait(rus_soldier2) icon(rifleman) priority(1) nation(rus))
+	("breed_armor_vest" vest(ammo_rus) head(rz_helmet1_rus_w_rus_ssh40_ushanka))
+	{perks
+		{"at_rifle" lvl_3}
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(3))
+	{inventory
+		("rifle_mosin_vet")
+		{item "bandage" 5}
+		("give" item(grenade f1) count(2))
+		("give" item(grenade rpg43) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "ammo ptr" 10}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

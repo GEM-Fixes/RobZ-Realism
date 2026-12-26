@@ -114,3 +114,106 @@
 ; -- button hero, group h9 --
 ; [new] card "ho_ri_1_hero(jap)" cost 12 lvl 1 | soldiers tankman x3, tankman2 | vehicles ho-ri_1 | tags all hero 44 45 sheavy | units/jap/vehicles_all.set:164 | copy of ho-ri_1 (with crew)
 {"ho_ri_1_hero(jap)" "Ho-Ri 1"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group h_ki_gata_koho --
+; [new] card "ki_gata_koho_43_hero(jap)" cost 2.0 lvl 1 | soldiers ki_sl, ki_sa, ki_smoke x4, ki_at_grenade x4, ki_rifle x5 | tags frontline_cp infantry jap hero 43 | units/jap/vehicles_all.set:105
+{"ki_gata_koho_43_hero(jap)" "Ki-Gata Koho"}
+; -- group h_mechanized_infantry_sect --
+; [new] card "mechanized_infantry_section_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter, rifle x13, mgun, rifle_grenadier_he | vehicles isuzutx40 | tags jap hero 43 | units/jap/vehicles_all.set:108
+{"mechanized_infantry_section_hero(jap)" "Motorized Infantry Section"}
+; -- group h_company_assault_squad_fl --
+; [new] card "company_assault_squad_flame_hero(jap)" cost 1.0 lvl 1 | soldiers rifleb x5, otsu_sa x6, jap_flamer | tags frontline_cp infantry jap hero 42 | units/jap/vehicles_all.set:114
+{"company_assault_squad_flame_hero(jap)" "Company Assault Squad W/ Flamethrower"}
+; -- group h_tank_fighter_section --
+; [new] card "tank_fighter_section_hero(jap)" cost 1.0 lvl 1 | soldiers kamikaze_r99 x6, ki_smoke x3 | tags frontline_cp infantry jap hero 42 | units/jap/vehicles_all.set:118
+{"tank_fighter_section_hero(jap)" "Tank Fighter Section"}
+; -- group h_captured_bofors --
+; [new] card "captured_bofors_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles bofors | tags jap medium hero 42 43 | units/jap/vehicles_all.set:121
+{"captured_bofors_hero(jap)" "Captured 40mm Bofors"}
+; -- group h_motorcycle_patrol --
+; [new] card "motorcycle_patrol_hero(jap)" cost 1.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles type97, type97 | tags jap hero 41 | units/jap/vehicles_all.set:124
+{"motorcycle_patrol_hero(jap)" "Motorcycle Patrol"}
+; -- group h_type_1_47mm --
+; [new] card "type_1_47mm_hero(jap)" cost 1.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles pak47 | tags jap hero 41 | units/jap/vehicles_all.set:127
+{"type_1_47mm_hero(jap)" "47mm Type 1"}
+; -- group h_type_99_lmg_section --
+; [new] card "type_99_lmg_section_hero(jap)" cost 2.0 lvl 1 | soldiers rifle x13, mgun x2 | tags frontline_cp infantry jap hero 41 | units/jap/vehicles_all.set:131
+{"type_99_lmg_section_hero(jap)" "Type 99 LMG Section"}
+; -- group h_ss_bo_gata_flame_tank --
+; [new] card "ss_bo_gata_flame_tank_41_hero(jap)" cost 2.0 lvl 1 | soldiers tankman x3, tankman_t44 | vehicles ss-d | tags hero 41 jap | units/jap/vehicles_all.set:134
+{"ss_bo_gata_flame_tank_41_hero(jap)" "SS-Bo-Gata Flame Tank"}
+; -- group h_captured_37mm_ra_type --
+; [new] card "captured_37mm_ra_type_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles pak36_41, pak36_41 | tags jap hero 41 | units/jap/vehicles_all.set:137
+{"captured_37mm_ra_type_hero(jap)" "2x Captured 37mm AT Guns"}
+; -- group h_type_92_hmg_section --
+; [new] card "type_92_hmg_section_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles type92_stan, type92_stan | tags jap hero 41 | units/jap/vehicles_all.set:140
+{"type_92_hmg_section_hero(jap)" "2x Type 92 HMG"}
+; -- group h_sniper_team --
+; [new] card "sniper_team_41_hero(jap)" cost 3.0 lvl 1 | soldiers jap_sniper_type97 x4 | tags frontline_cp infantry jap sniper_h_g hero 41 42 | units/jap/vehicles_all.set:144
+{"sniper_team_41_hero(jap)" "Sniper Team"}
+; -- group h_rikusentai_strongpoint --
+; [new] card "rikusentai_strongpoint_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x4, snlf_r38 x12, snlf_t96 | vehicles type92_stan, type92_stan | tags jap hero 43 | units/jap/vehicles_all.set:147
+{"rikusentai_strongpoint_hero(jap)" "SNLF Strongpoint"}
+; -- group h_captured_m3_gmc --
+; [new] card "captured_m3_gmc_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_t15 | tags jap hero 42 | units/jap/vehicles_all.set:150
+{"captured_m3_gmc_hero(jap)" "Captured M3 75mm GMC"}
+; -- group h_snlf_tank_landing --
+; [new] card "snlf_tank_landing_hero(jap)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2 x2, snlf_r38 x12, snlf_t96 | vehicles ha-go, ha-go | tags jap light hero 42 | units/jap/vehicles_all.set:153
+{"snlf_tank_landing_hero(jap)" "SNLF Tank Landing"}
+; -- group h_dual_captured_m3_stuart --
+; [new] card "dual_captured_m3_stuart_hero(jap)" cost 3.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles m3stuart_eng, m3stuart_eng | tags jap hero 43 | units/jap/vehicles_all.set:156
+{"dual_captured_m3_stuart_hero(jap)" "2x Captured M3 Stuarts"}
+; -- group h_matsuoka_detachment --
+; [new] card "matsuoka_detachment_hero(jap)" cost 4.0 lvl 1 | soldiers tankman x11, tankman2 x3 | vehicles chi-ha47, chi-ha47, m3stuart_early | tags jap light hero 42 | units/jap/vehicles_all.set:159
+{"matsuoka_detachment_hero(jap)" "Matsuoka Detachment"}
+; -- group h_air_liaison_officer --
+; [new] card "air_liaison_officer_hero(jap)" cost 4.0 lvl 1 | soldiers jap_air_radio | tags frontline_cp infantry jap hero 42 | units/jap/vehicles_all.set:163
+{"air_liaison_officer_hero(jap)" "Army Air Strike 'Air Liaison Operator'"}
+; -- group h_dual_type_90_75mm --
+; [new] card "dual_type_90_75mm_hero(jap)" cost 4.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles t90_75m, t90_75m, ho-ha3mgun, ho-ha3mgun | tags jap hero 43 | units/jap/vehicles_all.set:166
+{"dual_type_90_75mm_hero(jap)" "2x 75mm Type 90 W/ Ho-Ha"}
+; -- group h_paradropped_snlf_platoon --
+; [new] card "paradropped_snlf_platoon_hero(jap)" cost 5.0 lvl 1 | soldiers para_r38_y41 x26, para_t96_y41 x2 | vehicles airborne_spawner | tags hero 42 jap | units/jap/vehicles_all.set:169
+{"paradropped_snlf_platoon_hero(jap)" "Paradropped SNLF Platoon"}
+; -- group h_dual_ho_ni_1 --
+; [new] card "dual_ho_ni_1_hero(jap)" cost 4.0 lvl 1 | soldiers tankman x4, tankman2 x2 | vehicles ho-ni1, ho-ni1 | tags jap medium hero 43 | units/jap/vehicles_all.set:172
+{"dual_ho_ni_1_hero(jap)" "2x Ho-Ni 1"}
+; -- group h_type_94_mortar --
+; [new] card "type_94_mortar_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles type94 | tags jap hero 41 | units/jap/vehicles_all.set:256
+{"type_94_mortar_hero(jap)" "90mm Type 94 Mortar"}
+; -- group h_light_tank_platoon --
+; [new] card "light_tank_platoon_hero(jap)" cost 3.0 lvl 1 | soldiers tankman x6, tankman_t44 x3 | vehicles ha-go, ha-go, ha-go | tags jap light hero 41 | units/jap/vehicles_all.set:259
+{"light_tank_platoon_hero(jap)" "Light Tank Platoon"}
+; -- group h_medium_tank_platoon --
+; [new] card "medium_tank_platoon_43_hero(jap)" cost 5.0 lvl 1 | soldiers tankman x20, tankman2 x5 | vehicles chi-ha47, chi-ha47, chi-ha47, chi-ha47, chi-ha47 | tags jap hero 43 | units/jap/vehicles_all.set:264
+{"medium_tank_platoon_43_hero(jap)" "Medium Tank Platoon"}
+; -- group h_tank_company --
+; [new] card "tank_company_42_hero(jap)" cost 7.0 lvl 1 | soldiers tankman x24, tankman2 x7 | vehicles chi-ha57, chi-ha57, chi-ha57, chi-ha57, chi-ha57, ha-go, ha-go | tags jap light hero 42 | units/jap/vehicles_all.set:274
+{"tank_company_42_hero(jap)" "Tank Company"}
+; -- group h_dual_type_96_150mm --
+; [new] card "dual_type_96_150mm_hero(jap)" cost 9.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles type96_150mm, type96_150mm, ss-ki, ss-ki | tags jap artillery heavyart hero 42 43 | units/jap/vehicles_all.set:277
+{"dual_type_96_150mm_hero(jap)" "2x 150mm Type 96 W/ SS-Ki"}
+; -- group h_dual_ho_ni_2 --
+; [new] card "dual_ho_ni_2_hero(jap)" cost 12.0 lvl 1 | soldiers tankman x4, tankman2 x2 | vehicles ho-ni2, ho-ni2 | tags jap artillery hero 43 | units/jap/vehicles_all.set:280
+{"dual_ho_ni_2_hero(jap)" "2x Ho-Ni 2"}
+; -- group h_siege_artillery_battery --
+; [new] card "siege_artillery_battery_hero(jap)" cost 13.0 lvl 1 | soldiers vehicle_supporter x10 | vehicles type_89, type_89, ss-ki, ss-ki, isuzutx40art | tags jap artillery heavyart hero 42 | units/jap/vehicles_all.set:283
+{"siege_artillery_battery_hero(jap)" "Siege Artillery Battery"}
+; -- group h_chi_ha_platoon --
+; [new] card "chi_ha_platoon_hero(jap)" cost 4.0 lvl 1 | soldiers tankman x12, tankman_t44 x3 | vehicles chi-ha57, chi-ha57, chi-ha57 | tags jap light hero 41 | units/jap/vehicles_all.set:286
+{"chi_ha_platoon_hero(jap)" "Chi-Ha Platoon"}
+; -- group h_snlf_paratrooper_platoon --
+; [new] card "snlf_paratrooper_platoon_hero(jap)" cost 4.0 lvl 1 | soldiers para_r38_y41 x26, para_t96_y41 x2 | tags frontline_cp infantry jap hero 41 | units/jap/vehicles_all.set:290
+{"snlf_paratrooper_platoon_hero(jap)" "SNLF Paratrooper Platoon"}
+; -- group h_banzai --
+; [new] card "banzai_41_hero(jap)" cost 5.0 lvl 1 | soldiers jap_charger_rifle x15 | tags frontline_cp infantry jap inf_only hero 41 | units/jap/vehicles_all.set:294
+{"banzai_41_hero(jap)" "Banzai"}
+; -- group h_dual_type_91_105mm --
+; [new] card "dual_type_91_105mm_hero(jap)" cost 6.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles isuzutx40_inf, t91_105m, isuzutx40_inf, t91_105m | tags jap artillery hero 41 | units/jap/vehicles_all.set:297
+{"dual_type_91_105mm_hero(jap)" "2x 105mm Type 91 W/ Isuzu Trucks"}
+; -- group h_type_89_150mm --
+; [new] card "type_89_150mm_hero(jap)" cost 7.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles type_89, ss-ki | tags jap artillery heavyart hero 41 | units/jap/vehicles_all.set:300
+{"type_89_150mm_hero(jap)" "150mm Type 89 W/ SS-Ki"}
+; -- group h_tank_company --
+; [new] card "tank_company_hero(jap)" cost 7.0 lvl 1 | soldiers tankman x24, tankman_t44 x7 | vehicles chi-ha57, chi-ha57, chi-ha57, chi-ha57, chi-ha57, ha-go, ha-go | tags jap light hero 41 | units/jap/vehicles_all.set:303
+{"tank_company_hero(jap)" "Tank Company"}

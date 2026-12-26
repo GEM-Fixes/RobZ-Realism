@@ -59,3 +59,24 @@
 ; [new] card "elite_tankmans(rus_guard)" cost 100 lvl 1 | soldiers rus_guard_vet_tankman2_single | tags infantry all inf_only tankmans 39 40 41 42 43 44 45 | units/rus_guard/squads_43-45.set:48
 ; carddesc v1 db110505 2026-12-10
 {"elite_tankmans(rus_guard)" "Men 1 | Skill 5\n SMGs: PPS-43 | Grenades: F1 grenade x2\n Tools: Small shovel | Builds: shovel scrape"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group rus_guard --
+; [new] card "guards_smg_platoon(rus_guard)" cost 159 lvl 1 | soldiers guard_sl, guard_smg x4, guard_smg2 x3, guard_mg | tags frontline_cp infantry rus_guard inf_only 43 y44 y45 | units/rus_guard/squads_43-45.set:24
+; carddesc v1 27c45d10 2026-12-26
+{"guards_smg_platoon(rus_guard)" "Men 9 | Skill 5 (leader 6), start rank 3\n SMGs: PPSh-41 x5, PPS-43 x3 | MGs: DP-27\n AT: RPG-43 AT grenade ~2, RPG-40 AT grenade ~2\n Grenades: F1 grenade x16, Incendiary Mixture ~2\n Smoke: 9 | Tools: Small shovel x9, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group rus_guard1 --
+; [new] card "guards_shock_assault_43(rus_guard)" cost 214 lvl 1 | soldiers guards_shock_sl_smg, guards_shock_smg2 x4, guards_shock_smg3 x5, g_shock_flame_r3 | tags frontline_cp infantry rus_guard inf_only 43 y44 y45 | units/rus_guard/squads_43-45.set:34
+; carddesc v1 5cb1a1c0 2026-12-26
+{"guards_shock_assault_43(rus_guard)" "Men 11 | Skill 6 (leader 7), start rank 3\n SMGs: PPS-43 x6, PPSh-41 x4 | Flame: M2 Flamethrower\n AT: RPG-40 AT grenade x9\n Grenades: F1 grenade x20, Incendiary Mixture ~3\n Smoke: 11 | Tools: Small shovel x11\n Builds: shovel scrape"}
+; -- group rus_guard3 --
+; [new] card "elite_guards_44(rus_guard)" cost 194 lvl 1 | soldiers guard_elite_guard_sl, guard_elite_guard_smg2 x3, guard_elite_guard_sa x2, g_elite_dp, g_elite_dp_asst, guard_elite_guard_rifle x3 | tags frontline_cp infantry rus_guard inf_only y44 y45 | units/rus_guard/squads_43-45.set:51
+; carddesc v1 fd15b45b 2026-12-26
+{"elite_guards_44(rus_guard)" "Men 11 | Skill 6 (leader 7), start rank 5\n Rifles: SVT-40 x2, Mosin-Nagant 1891/30 [Veteran] x4\n SMGs: PPSh-41, PPS-43 x3 | MGs: DP-27\n AT: RPG-43 AT grenade ~5\n Grenades: F1 grenade x20, Incendiary Mixture ~2\n Smoke: 5 | Tools: Small shovel x11, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group rus_guard2 --
+; [new] card "elite_guards_shock_assault_43(rus_guard)" cost 236 lvl 1 | soldiers guard_elite_guards_shock_sl_smg, guard_elite_guards_shock_smg2 x4, guard_elite_guards_shock_smg3 x5, g_elite_flame_r3 | tags frontline_cp infantry rus_guard inf_only 43 y44 y45 | units/rus_guard/squads_43-45.set:55
+; carddesc v1 0c6e04c9 2026-12-26
+{"elite_guards_shock_assault_43(rus_guard)" "Men 11 | Skill 7 (leader 8), start rank 5\n SMGs: PPS-43 x6, PPSh-41 x4 | Flame: M2 Flamethrower\n AT: RPG-43 AT grenade x9\n Grenades: F1 grenade x20, Incendiary Mixture ~3\n Smoke: 11 | Tools: Small shovel x11\n Builds: shovel scrape"}
+; -- group rus_guard3 --
+; [new] card "elite_guards_shock_43(rus_guard)" cost 246 lvl 1 | soldiers guard_elite_guards_shock_sl, guard_elite_guards_shock_smg3 x2, guard_elite_guards_shock_sa x2, guard_elite_guards_shock_rifle x2, g_eshock_dp, g_eshock_dp_asst, guard_elite_guards_shock_mg2, guard_elite_guards_shock_mg2_asst | tags frontline_cp infantry rus_guard inf_only 43 y44 y45 | units/rus_guard/squads_43-45.set:59
+; carddesc v1 3688489a 2026-12-26
+{"elite_guards_shock_43(rus_guard)" "Men 11 | Skill 7 (leader 8), start rank 5\n Rifles: SVT-40 x3, Mosin-Nagant 1891/30 [Veteran] x4\n SMGs: PPS-43 x2 | MGs: DP-27, MG 34\n AT: RPG-43 AT grenade x6\n Grenades: F1 grenade x22, Incendiary Mixture ~2\n Smoke: 8 | Tools: Small shovel x11\n Builds: shovel scrape"}

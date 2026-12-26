@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; para_t96_y41: naval paratroop gunner with a Type 96 LMG and dynamite, no AT grenade, 1941; made from jap/sturmovik2, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(snlf_lmg_gear) portrait(jap_soldier5) icon(stormtrooper2) priority(4) nation(jap))
+	("breed_armor" head(helmet_japmc8))
+	{perks
+		("soldier_mgun_7" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("kit_mgun" gun(type96_mg) ammo(type96_mag) rounds(180))
+		{item "bandage" 5}
+		("give" item(grenade type97) count(2))
+		("give" item(dynamite) count(1))
+		{in_hands 0}
+	}
+}

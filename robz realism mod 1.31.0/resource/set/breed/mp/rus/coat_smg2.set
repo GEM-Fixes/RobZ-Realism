@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; coat_smg2: greatcoat, submachine gunner 1943-45, PPS-43; made from rus/rus_smg2_43, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(rus-coat-smg2) portrait(rus_soldier2) icon(smg) priority(1) nation(rus))
+	("breed_armor" head(helmet1_rus))
+	{perks
+		("soldier_smg_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_pps43")
+		{item "bandage" 5}
+		("give_1_or_2" item(grenade f1))
+		("give_chance" item(grenade molotov_coctail) chance(25))
+		("give_chance" item(grenade rpg40) chance(25))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

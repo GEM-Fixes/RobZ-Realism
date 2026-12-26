@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; axm_rom_sapper41: mine clearer 1941-42, vz. 24 rifle; made from axis_minor/axm_rom_minedisposal, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rom-inf-rec) portrait(rom_soldier1) icon(sapper) priority(0) nation(rom))
+	("breed_armor_vest" vest(soviet_pack) head(8_kaska_soldat_ruminia))
+	{perks
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(zb_24rifle) ammo(7x57) rounds(120))
+		{item "bandage" 5}
+		("give" item(dynamite) count(2))
+		{item "small_shovel" 1}
+		{item "mine_detector"}
+		{item "trench_spade" 1}
+		{in_hands 0}
+	}
+}

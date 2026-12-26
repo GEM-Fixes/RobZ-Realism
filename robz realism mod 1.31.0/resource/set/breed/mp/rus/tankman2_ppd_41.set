@@ -1,0 +1,15 @@
+(include "/set/breed/breed_macros.inc")
+; tankman2_ppd_41: tank commander of 1941 with the PPD-40; made from rus/tankman2_41, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-early-tankcom) portrait(rus_tankman) icon(tankman) priority(1) nation(rus))
+	("breed_armor" head(rw_cap))
+	{perks
+		("crew_2" body(normal_line) sight(soldier))
+	}
+	("breed_vet" table(crew) start(1))
+	{inventory
+		("kit_smg" gun(ppd40) ammo(ppd40_mag) rounds(142))
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

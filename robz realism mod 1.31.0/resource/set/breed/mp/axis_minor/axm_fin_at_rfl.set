@@ -1,0 +1,20 @@
+(include "/set/breed/breed_macros.inc")
+; axm_fin_at_rfl: AT rifle assistant 1941-42, M/27 rifle; made from axis_minor/axm_fin_at_rifleassist, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(fin-inf-rfl) portrait(fin_soldier3) icon(at_rifle) priority(1) nation(fin))
+	("breed_armor" head(helmet_fin_m16))
+	{perks
+		{"at_rifle" lvl_3}
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin_fin")
+		{item "ammo ptr" 50}
+		("give" item(grenade m24) count(2))
+		("give" item(kasapanos_2kg) count(1))
+		{item "small_shovel" 1}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

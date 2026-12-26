@@ -1,0 +1,22 @@
+(include "/set/breed/breed_macros.inc")
+; ost_pio2: same soldier for Kampfgruppe Ost; made from ger/ger_pzgren_pio2, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ger-reg-pioneer) portrait(ger_soldier2) icon(sapper) priority(3) nation(ger))
+	("breed_armor" head(helmet_ger_m40_fge))
+	{perks
+		("soldier_rifle_4" rocket(3) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mauzer")
+		{item "bandage" 5}
+		{item "hedgehog_kit" 1}
+		("give" item(dynamite_ladung) count(2))
+		{item "trench_spade"}
+		("give" item(mine antitank) count(2))
+		("give" item(grenade m24) count(2))
+		("give" item(mine antitank) count(2))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,21 @@
+(include "/set/breed/breed_macros.inc")
+; rus_pzf_smg: SMG soldier with two captured Panzerfaust 60; made from rus/rus_smg, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-late-smg) portrait(rus_soldier2) icon(bazooker) priority(3) nation(rus))
+	("breed_armor_vest" vest(ammo_rus) head(helmet1_rus))
+	{perks
+		("soldier_smg_3" rocket(3) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_ppsh")
+		{item "bandage" 5}
+		("give_1_or_2" item(grenade f1))
+		("give_chance" item(grenade molotov_coctail) chance(25))
+		("give_chance" item(grenade rpg40) chance(25))
+		{item "small_shovel" 1}
+		{item "panzerfaust_60 weapon" filled}
+		{item "panzerfaust_60 weapon" filled}
+		{in_hands 0}
+	}
+}

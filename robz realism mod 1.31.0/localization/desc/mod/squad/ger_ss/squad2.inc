@@ -50,3 +50,23 @@
 ; -- group soldier_sa --
 ; [new] card "grenadier_sa_41(ger_ss)" cost 15 lvl 1 | soldiers grenadier_sa_41 | tags infantry 41 42 | units/ger/squads_42.set:80
 {"grenadier_sa_41(ger_ss)" "G41 Grenadier"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group soldier_5 --
+; [new] card "ss_panzerschreck_troop(ger_ss)" cost 315 lvl 1 | soldiers ss_sturmgren_smg, ss_panzershreck x3, ss_panzershreckassist x3 | tags frontline_cp infantry ger_ss inf_only y44 y45 | units/ger_ss/squads_44.set:171
+{"ss_panzerschreck_troop(ger_ss)" "SS Panzerschreck Troop"}
+; -- group squad_7 --
+; [new] card "ap_miners_sb(ger_ss)" cost 100 lvl 20 | soldiers ss_ap_miner x4 | tags frontline_cp infantry ger_ss inf_only engineers mines y44 y45 | units/ger_ss/squads_44.set:204
+{"ap_miners_sb(ger_ss)" "SS Combat Engineers (AP Mines)"}
+; -- group squad_8 --
+; [new] card "at_miners_sb(ger_ss)" cost 150 lvl 25 | soldiers ss_at_miner x4 | tags frontline_cp infantry ger_ss inf_only engineers mines y44 y45 | units/ger_ss/squads_44.set:207
+{"at_miners_sb(ger_ss)" "SS Combat Engineers (AT Mines)"}
+; -- group squad_9 --
+; [new] card "sappers_sb(ger_ss)" cost 70 lvl 1 | soldiers ss_saper x2 | tags frontline_cp infantry ger_ss inf_only engineers y44 y45 | units/ger_ss/squads_44.set:210
+{"sappers_sb(ger_ss)" "SS Mine Disposal Experts"}
+; -- group soldier_3 --
+; [new] card "vehic_supporter_sb(ger_ss)" cost 25 lvl 1 | soldiers ss_vehicle_supporter x2 | tags frontline_cp infantry ger_ss inf_only y44 y45 | units/ger_ss/squads_44.set:223
+{"vehic_supporter_sb(ger_ss)" "SS Support Crew"}
+; [new] card "tankmans_sb(ger_ss)" cost 80 lvl 1 | soldiers ss_tankman2, ss_tankman x4 | tags frontline_cp infantry ger_ss inf_only tankmans y44 y45 | units/ger_ss/squads_44.set:226
+{"tankmans_sb(ger_ss)" "SS Tank Crew"}
+; [new] card "elite_tankmans_sb(ger_ss)" cost 100 lvl 1 | soldiers ss_vet_tankman2 | tags frontline_cp infantry ger_ss inf_only tankmans y44 y45 | units/ger_ss/squads_44.set:229
+{"elite_tankmans_sb(ger_ss)" "Veteran SS Tank Crew"}

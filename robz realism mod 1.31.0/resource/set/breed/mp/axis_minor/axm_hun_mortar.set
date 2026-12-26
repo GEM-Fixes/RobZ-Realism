@@ -1,0 +1,16 @@
+(include "/set/breed/breed_macros.inc")
+; axm_hun_mortar: 5 cm light mortar gunner, German 5 cm mortar as stand-in; made from ger/ger_light_mortar, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(hun_rifle) portrait(hun_soldier2) icon(rifleman) priority(1) nation(hun))
+	("breed_armor" head(helmet1_hun))
+	{perks
+		("soldier_rifle_2" rocket(2) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_mortar" gun(mortar_legrw_36) ammo(mortar50 ger fg) rounds(12))
+		{item "bandage" 5}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

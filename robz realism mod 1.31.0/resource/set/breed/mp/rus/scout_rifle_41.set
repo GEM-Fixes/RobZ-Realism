@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; scout_rifle_41: scout 1941-42 with the Mosin rifle; made from rus/scout_sa_41, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rus-sco-late-rfl) portrait(rus_elite3) icon(smg3) priority(1) nation(rus))
+	("breed_armor" head(fieldcap_rus))
+	{perks
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin")
+		{item "bandage" 5}
+		("give" item(grenade f1) count(2))
+		("give" item(grenade smoke) count(1))
+		{in_hands 0}
+	}
+}

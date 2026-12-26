@@ -18,7 +18,7 @@ const TOOLS = process.env.ARSENAL_TOOLS || 'C:/dev/as64/src/tools';
 const { read } = require(TOOLS + '/lib/sdlx.js');
 const UNITS = 'resource/set/multiplayer/units/', LUA = 'resource/script/multiplayer/';
 const FILES = ['bot.lua', 'bot.data.lua', 'flag_sectors.lua', 'gun_ratings.lua'];
-const YEARS = { 41: ['units_41', ['41']], 42: ['units_42', ['42']], 43: ['units_43', ['43']], 44: ['units_44-45', ['44']], 45: ['units_45', ['45']], '44-45': ['units_44-45', ['44', '45', 'sf']] };
+const YEARS = { 41: ['units_41', ['41']], 42: ['units_42', ['42']], 43: ['units_43', ['43']], 44: ['units_44-45', ['44', 'y44']], 45: ['units_45', ['45', 'y45']], '44-45': ['units_44-45', ['44', '45', 'sf']] };
 const ARMIES = ['eng', 'usa', 'rus', 'rus_guard', 'ger', 'ger_ss', 'ger2', 'jap', 'axis_minor'];
 const TICKS = 20;                                                          // script ticks per second (a real log shows 21)
 const text = n => n == null ? '' : n.value !== undefined ? String(n.value) : n.text;

@@ -72,3 +72,29 @@
 ; -- 2026-12-22 units added to the 1944-45 lists (BALANCE.md 0zzzzzzzzZ), written by hand --
 ; [new] card "m4a2(usa)" cost 350 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a2 | tags all 44 45 medium | units/usa/vehicles_43-45.set:100
 {"m4a2(usa)" "M4A2 Sherman"}
+; -- 2026-12-24 missing years and copies from other armies (BALANCE.md 0zzzzzzzzz9), written by hand --
+; [new] card "grant_m3(usa)" cost 270 | grant_m3 ( mp/usa/tankman:4 mp/usa/tankman2:1 ) | years 43
+{"grant_m3(usa)" "M3 Lee"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- button squad1, group squad_mot_intelligence --
+; [new] card "intelligence_reconnaissance(usa)" cost 245 lvl 1 | soldiers usa_sl_m1, usa_rifle x5, usa_rifle3 x5 | vehicles np_willysmb, np_willysmb, np_willysmb | tags frontline_cp infantry usa inf_only 42 | units/usa/squads_42.set:22
+{"intelligence_reconnaissance(usa)" "Intelligence and Reconnaissance Squad"}
+; -- button squad1, group squad_33 --
+; [new] card "mech_armor_rifles_42(usa)" cost 234 lvl 5 | soldiers usa_armor_squadleader, usa_armor_rifle x8 | vehicles m3_usa | tags frontline_cp infantry usa inf_only 42 | units/usa/squads_42.set:26
+{"mech_armor_rifles_42(usa)" "Mechanized Armored Rifle Squad"}
+; [new] card "mech_armor_rifles_43(usa)" cost 275 lvl 5 | soldiers usa_armor_squadleader, usa_armor_rifle_grenadier x2, usa_armor_mgun, usa_bazooker, usa_armor_rifle x5 | vehicles m3_usa | tags frontline_cp infantry usa inf_only 43 y44 y45 | units/usa/squads_43-45.set:55
+{"mech_armor_rifles_43(usa)" "Mechanized Armored Rifle Squad"}
+; -- button squad1, group squad_mech_mechanized --
+; [new] card "mechanized_light_machine_gun(usa)" cost 297 lvl 1 | soldiers usa_armor_sl_c, usa_armor_mg x2, usa_rifle3 x2, usa_bazooker, usa_armor_rifle x4 | vehicles m3_usa | tags frontline_cp infantry usa inf_only 43 y44 y45 | units/usa/squads_43-45.set:59
+{"mechanized_light_machine_gun(usa)" "Mechanized Light Machine Gun Squad"}
+; [new] card "mechanized_combat_engineer(usa)" cost 289 lvl 1 | soldiers usa_engineer_squadleader, usa_engineer_at, usa_engineer x4, usa_engineer2, usa_engineer3, usa_engineer4, usa_armor_rifle x2 | vehicles m3_usa | tags frontline_cp infantry usa inf_only 43 y44 y45 | units/usa/squads_43-45.set:69
+{"mechanized_combat_engineer(usa)" "Mechanized Combat Engineer Squad"}
+; -- button squad1, group squad_drop --
+; [new] card "elites_drop_43(usa)" cost 324 lvl 1 | soldiers usa_elite_sgt, usa_82ndairborne_carbine x2, usa_82ndairborne_sniper, usa_82ndairborne_rifle x5, usa_elite_grenadier, usa_82ndairborne_mg, usa_82ndairborne_mgassist | vehicles airborne_spawner | tags frontline_cp infantry usa inf_only only-one 43 | units/usa/squads_43-45.set:101
+{"elites_drop_43(usa)" "Paradropped Airborne Squad"}
+; [new] card "paramarines_drop_43(usa)" cost 305 lvl 1 | soldiers usa_paramarine_sgt, usa_paramarine2 x2, usa_paramarine3 x3, usa_paramarine x5, usa_paramarine_boys | vehicles airborne_spawner | tags frontline_cp infantry usa inf_only only-one 43 | units/usa/squads_43-45.set:109
+{"paramarines_drop_43(usa)" "Paradropped Paramarine Squad"}
+; [new] card "elites_101st_drop_45(usa)" cost 408 lvl 5 | soldiers usa_elite_101st_para_sgt, usa_elite_101st_para, usa_elite_101st_parab x2, usa_elite_101st_para_grenadier, usa_elite_101st_para3 x2, usa_elite_101st_para3_asst x2, usa_elite_101st_para3b, usa_elite_101st_para3b_asst, usa_101st_baz_m9 | vehicles airborne_spawner | tags frontline_cp infantry usa inf_only only-one y45 | units/usa/squads_43-45.set:133
+{"elites_101st_drop_45(usa)" "Paradropped 101st Airborne Squad"}
+; [new] card "elites_101st_drop_44(usa)" cost 394 lvl 5 | soldiers usa_elite_101st_para_sgt, usa_elite_101st_para, usa_elite_101st_parab x2, usa_elite_101st_para_grenadier, usa_elite_101st_para3 x2, usa_elite_101st_para3_asst x2, usa_elite_101st_para3b, usa_elite_101st_para3b_asst, usa_101st_baz | vehicles airborne_spawner | tags frontline_cp infantry usa inf_only only-one y44 | units/usa/squads_43-45.set:141
+{"elites_101st_drop_44(usa)" "Paradropped 101st Airborne Squad"}

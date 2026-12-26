@@ -130,6 +130,7 @@ class Writer:
         self.full = cq.Atlas(mod.resource)
         self.texts = {lang: {} for lang in names.LANGS}   # {key: text}, "group/name" under mp/conquest/
         self.skipped = []
+        self.year_cards = mod.year_cards["names"]     # {year: {card of all years: card of this year}}
 
     def text(self, key, make):
         for lang in names.LANGS:
@@ -190,11 +191,12 @@ class Writer:
         return "\t\t" + " ".join(out[:3]) + "\n\t\t" + " ".join(out[3:]) if len(out) > 3 else "\t\t" + " ".join(out)
 
     def line(self, army, year, one, attached=False):
-        card, reason = self.mod.shop(self.full.presets[year], self.full.sides).find(army, one["card"])
+        name = self.year_cards.get(str(year), {}).get(one["card"], one["card"])
+        card, reason = self.mod.shop(self.full.presets[year], self.full.sides).find(army, name)
         if not card:
-            raise SystemExit("%s, %d: %s" % (one["card"], year, reason))
+            raise SystemExit("%s, %d: %s" % (name, year, reason))
         units, platoon = one["units"], max(1, min(one["platoon"], one["units"], 6))
-        return '{%s "%s" %d %d %d %d%s}' % (one["role"], one["card"], units, platoon, max(card.men, 1),
+        return '{%s "%s" %d %d %d %d%s}' % (one["role"], name, units, platoon, max(card.men, 1),
                                               WORTH.get(one["card"], card.price),
                                               " attached" if attached else "")
 
@@ -241,8 +243,8 @@ def pack_blocks(writer, packs):
     def text(key):
         return writer.text(key, lambda lang: packs["texts"][key].get(lang) or packs["texts"][key]["english"])
 
-    def line(one, item):
-        return "\t\t\t" + writer.line(one["army"], one["years"][0], {"role": item[0], "card": item[1], "units": item[2], "platoon": item[3]},
+    def line(one, item, year=None):
+        return "\t\t\t" + writer.line(one["army"], year or one["years"][0], {"role": item[0], "card": item[1], "units": item[2], "platoon": item[3]},
                                       item[4:] == ["attached"])
 
     def head(one):
@@ -251,7 +253,22 @@ def pack_blocks(writer, packs):
         parts += ["{unique}"] if one.get("unique") else []
         return ["\t\t" + " ".join(parts), '\t\t{unit "%s"} {table "%s"}' % (text(one["unit"]), text(one["table"]))]
 
+    def by_year(one, items):
+        """One block for the years with the same cards: a year can have a version of its own."""
+        found = {}
+        for year in one["years"]:
+            found.setdefault(tuple(line(one, item, year) for item in items), []).append(year)
+        blocks = []
+        for years in found.values():
+            own = [s["id"] for road in writer.atlas for s in road["sectors"] if s["year"] in years]
+            sectors = [s for s in one.get("sectors") or [] if s in own] if len(found) > 1 else one.get("sectors")
+            blocks.append(dict(one, years=years, sectors=sectors or one.get("sectors")))
+        return blocks
+
     formations, companies, sections = [], [], []
+    packs = dict(packs, formations=[b for one in packs["formations"] for b in by_year(one, [i for c in COMPANIES for i in one["companies"].get(c, [])])],
+                 companies=[b for one in packs["companies"] for b in by_year(one, one["lines"])],
+                 sections=[b for one in packs["sections"] for b in by_year(one, one["lines"])])
     for one in packs["formations"]:
         formations += ['\t{battalion "%s" "%s"' % (one["army"], text("formation/" + one["id"])),
                        '\t\t{id "%s"} {type "%s"}' % (one["id"], one["type"])] + head(one)

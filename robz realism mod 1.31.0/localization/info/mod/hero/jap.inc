@@ -84,3 +84,140 @@
 ; [new] card "ho_ri_1_hero(jap)" cost 12 lvl 1 | soldiers tankman x3, tankman2 | vehicles ho-ri_1 | tags all hero 44 45 sheavy | units/jap/vehicles_all.set:164 | copy of ho-ri_1 (with crew)
 ; carddesc v1 d0b262a2 2026-12-10
 {"ho_ri_1_hero(jap)" "Brings: Ho-Ri 1\n Heavy tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 105mm Type 5 | range 250 m | pen 140 mm at 250 m (AP)\n Rounds: AP 25, HE 27\n MGs: hull Type 97 MG\n 2nd gun: 37mm Type 38 | AP 30, HE 30\n Notes: no turret"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group h_ki_gata_koho --
+; [new] card "ki_gata_koho_43_hero(jap)" cost 2.0 lvl 1 | soldiers ki_sl, ki_sa, ki_smoke x4, ki_at_grenade x4, ki_rifle x5 | tags frontline_cp infantry jap hero 43 | units/jap/vehicles_all.set:105
+; carddesc v1 5031f4dd 2026-12-26
+{"ki_gata_koho_43_hero(jap)" "Men 15 | Skill 5 (2 leaders 6)\n Rifles: Type 99 Arisaka [Veteran] x2, Type 99 Arisaka x13\n AT: Type 3 AT grenade x5\n Grenades: Type 97 grenade x50, Incendiary Mixture x2\n Smoke: 15 | Tools: Small shovel x15, Shovel and bags x9\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group h_mechanized_infantry_sect --
+; [new] card "mechanized_infantry_section_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter, rifle x13, mgun, rifle_grenadier_he | vehicles isuzutx40 | tags jap hero 43 | units/jap/vehicles_all.set:108
+; carddesc v1 5ea4114f 2026-12-26
+{"mechanized_infantry_section_hero(jap)" "Brings: Isuzu, 15 men\n Truck, unarmoured | Crew 1 | Riders 8\n Does: tows guns, resupplies ammunition nearby\n Men 15 | Skill 3\n Weapons: Type 99 Arisaka x14, Type 99 LMG, Type 99 Arisaka w/ Type 100 Grenade Discharger"}
+; -- group h_company_assault_squad_fl --
+; [new] card "company_assault_squad_flame_hero(jap)" cost 1.0 lvl 1 | soldiers rifleb x5, otsu_sa x6, jap_flamer | tags frontline_cp infantry jap hero 42 | units/jap/vehicles_all.set:114
+; carddesc v1 c6a3f6cc 2026-12-26
+{"company_assault_squad_flame_hero(jap)" "Men 12 | Skill 2-4\n Rifles: Type 38 Arisaka x5, Type 38 Arisaka w/ bayonet x6\n Flame: Flammenwerfer 35 | AT: Dynamite x12\n Grenades: Type 97 grenade x5 | Mines: AP mine x34\n Tools: Shovel and bags x17, Small shovel x7\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group h_tank_fighter_section --
+; [new] card "tank_fighter_section_hero(jap)" cost 1.0 lvl 1 | soldiers kamikaze_r99 x6, ki_smoke x3 | tags frontline_cp infantry jap hero 42 | units/jap/vehicles_all.set:118
+; carddesc v1 0b33771b 2026-12-26
+{"tank_fighter_section_hero(jap)" "Men 9 | Skill 5\n Rifles: Type 99 Arisaka x9\n Grenades: Type 99 AT grenade x6, Type 97 grenade x12\n Smoke: 9 | Tools: Shovel and bags x3, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group h_captured_bofors --
+; [new] card "captured_bofors_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles bofors | tags jap medium hero 42 43 | units/jap/vehicles_all.set:121
+; carddesc v1 c667dd5e 2026-12-26
+{"captured_bofors_hero(jap)" "Brings: 40mm Bofors\n AA gun | Crew 2\n Gun: 40mm M1 Bofors L/60 | range 170 m | pen 45 mm at 170 m (AP)\n Rounds: AP 80, HE 80\n Notes: needs a tow"}
+; -- group h_motorcycle_patrol --
+; [new] card "motorcycle_patrol_hero(jap)" cost 1.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles type97, type97 | tags jap hero 41 | units/jap/vehicles_all.set:124
+; carddesc v1 fcdda542 2026-12-26
+{"motorcycle_patrol_hero(jap)" "Brings: 2 x Type 97\n Each: motorcycle, unarmoured | Crew 2 | Riders 1\n MGs: main Type 99 LMG"}
+; -- group h_type_1_47mm --
+; [new] card "type_1_47mm_hero(jap)" cost 1.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles pak47 | tags jap hero 41 | units/jap/vehicles_all.set:127
+; carddesc v1 ab59e200 2026-12-26
+{"type_1_47mm_hero(jap)" "Brings: 47mm Type 1\n Light AT gun | Crew 2\n Gun: 47mm Type 1 | range 180 m | pen 48 mm at 180 m (AP)\n Rounds: AP 5, HE 5\n Notes: needs a tow"}
+; -- group h_type_99_lmg_section --
+; [new] card "type_99_lmg_section_hero(jap)" cost 2.0 lvl 1 | soldiers rifle x13, mgun x2 | tags frontline_cp infantry jap hero 41 | units/jap/vehicles_all.set:131
+; carddesc v1 ded2d978 2026-12-26
+{"type_99_lmg_section_hero(jap)" "Men 15 | Skill 3\n Rifles: Type 99 Arisaka x13 | MGs: Type 99 LMG x2\n Grenades: Type 97 grenade x13 | Mines: AP mine x26\n Tools: Shovel and bags x15\n Builds: foxhole (shallow, deep), breastwork"}
+; -- group h_ss_bo_gata_flame_tank --
+; [new] card "ss_bo_gata_flame_tank_41_hero(jap)" cost 2.0 lvl 1 | soldiers tankman x3, tankman_t44 | vehicles ss-d | tags hero 41 jap | units/jap/vehicles_all.set:134
+; carddesc v1 1bb01140 2026-12-26
+{"ss_bo_gata_flame_tank_41_hero(jap)" "Brings: SS-Bo-Gata\n Flame minesweeper, medium armour | Crew 4 | Riders 4\n MGs: hull Type 97 MG, right Type 97 MG\n Flamer: Tank Flamethrower x5\n Does: tows heavy guns"}
+; -- group h_captured_37mm_ra_type --
+; [new] card "captured_37mm_ra_type_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles pak36_41, pak36_41 | tags jap hero 41 | units/jap/vehicles_all.set:137
+; carddesc v1 d2db1594 2026-12-26
+{"captured_37mm_ra_type_hero(jap)" "Brings: 2 x 37mm PaK 36\n Each: light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 11, APCR 5, HE 5\n Notes: needs a tow"}
+; -- group h_type_92_hmg_section --
+; [new] card "type_92_hmg_section_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles type92_stan, type92_stan | tags jap hero 41 | units/jap/vehicles_all.set:140
+; carddesc v1 e8810e2f 2026-12-26
+{"type_92_hmg_section_hero(jap)" "Brings: 2 x Type 92 HMG\n Each: machine gun | Crew 2\n MGs: main Type 92 MG"}
+; -- group h_sniper_team --
+; [new] card "sniper_team_41_hero(jap)" cost 3.0 lvl 1 | soldiers jap_sniper_type97 x4 | tags frontline_cp infantry jap sniper_h_g hero 41 42 | units/jap/vehicles_all.set:144
+; carddesc v1 150a5bfe 2026-12-26
+{"sniper_team_41_hero(jap)" "Men 4 | Skill 5\n Snipers: Type 97 Arisaka w/ 2.5x Scope x4\n Tools: Camouflaged Platform x4, Small shovel x4\n Builds: shovel scrape"}
+; -- group h_rikusentai_strongpoint --
+; [new] card "rikusentai_strongpoint_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x4, snlf_r38 x12, snlf_t96 | vehicles type92_stan, type92_stan | tags jap hero 43 | units/jap/vehicles_all.set:147
+; carddesc v1 531d9921 2026-12-26
+{"rikusentai_strongpoint_hero(jap)" "Brings: 2 x Type 92 HMG, 13 men\n Each: machine gun | Crew 2\n MGs: main Type 92 MG\n Men 13 | Skill 3\n Weapons: Type 38 Arisaka x12, Type 96 LMG"}
+; -- group h_captured_m3_gmc --
+; [new] card "captured_m3_gmc_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_t15 | tags jap hero 42 | units/jap/vehicles_all.set:150
+; carddesc v1 a5b68593 2026-12-26
+{"captured_m3_gmc_hero(jap)" "Brings: T15 75mm GMC\n Armoured vehicle, light armour | Crew 4\n Gun: 75mm M1897A4 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 35, HE 24\n Does: tows guns\n Notes: open top"}
+; -- group h_snlf_tank_landing --
+; [new] card "snlf_tank_landing_hero(jap)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2 x2, snlf_r38 x12, snlf_t96 | vehicles ha-go, ha-go | tags jap light hero 42 | units/jap/vehicles_all.set:153
+; carddesc v1 32c56888 2026-12-26
+{"snlf_tank_landing_hero(jap)" "Brings: 2 x Ha-Go, 13 men\n Each: flame tank, light armour | Crew 3 | Riders 2\n Gun: 37mm Type 38 | range 170 m | pen 17 mm at 170 m (AP)\n Rounds: AP 68, HE 50\n MGs: hull Type 97 MG, rear Type 97 MG\n Men 13 | Skill 3\n Weapons: Type 38 Arisaka x12, Type 96 LMG"}
+; -- group h_dual_captured_m3_stuart --
+; [new] card "dual_captured_m3_stuart_hero(jap)" cost 3.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles m3stuart_eng, m3stuart_eng | tags jap hero 43 | units/jap/vehicles_all.set:156
+; carddesc v1 151405a9 2026-12-26
+{"dual_captured_m3_stuart_hero(jap)" "Brings: 2 x Stuart I\n Each: tank, medium armour | Crew 4\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 70, HE 32\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919 x2"}
+; -- group h_matsuoka_detachment --
+; [new] card "matsuoka_detachment_hero(jap)" cost 4.0 lvl 1 | soldiers tankman x11, tankman2 x3 | vehicles chi-ha47, chi-ha47, m3stuart_early | tags jap light hero 42 | units/jap/vehicles_all.set:159
+; carddesc v1 78448063 2026-12-26
+{"matsuoka_detachment_hero(jap)" "Brings: 2 x Chi-Ha Kai, M3 Stuart\n Chi-Ha Kai: Tank, medium armour, crew 5, riders 4 | 47mm Type 1, range 180 m, pen 48 mm at 180 m (AP) | AP 74, HE 45 | MGs: hull Type 97 MG, roof Type 99 LMG, rear Type 97 MG\n M3 Stuart: Tank, medium armour, crew 4 | 37mm M6, range 180 m, pen 57 mm at 180 m (AP) | AP 70, HE 32 | MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919 x2"}
+; -- group h_air_liaison_officer --
+; [new] card "air_liaison_officer_hero(jap)" cost 4.0 lvl 1 | soldiers jap_air_radio | tags frontline_cp infantry jap hero 42 | units/jap/vehicles_all.set:163
+; carddesc v1 10205d6c 2026-12-26
+{"air_liaison_officer_hero(jap)" "Men 1 | Skill 3\n SMGs: Type 100 SMG\n Arms: RP-3 Rocket Airstrike signal gun\n Tools: Small shovel | Builds: shovel scrape"}
+; -- group h_dual_type_90_75mm --
+; [new] card "dual_type_90_75mm_hero(jap)" cost 4.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles t90_75m, t90_75m, ho-ha3mgun, ho-ha3mgun | tags jap hero 43 | units/jap/vehicles_all.set:166
+; carddesc v1 2b8da420 2026-12-26
+{"dual_type_90_75mm_hero(jap)" "Brings: 2 x 75mm Type 90 towed by 2 x Ho-Ha\n 75mm Type 90: Heavy AT gun, crew 2 | 75mm Type 90, range 200 m, pen 78 mm at 200 m (AP) | AP 5, HE 5 | needs a tow\n Ho-Ha: Armoured vehicle, light armour, crew 2 | MGs: main Type 99 LMG, left Type 99 LMG, right Type 99 LMG | tows guns, resupplies ammunition nearby | open top"}
+; -- group h_paradropped_snlf_platoon --
+; [new] card "paradropped_snlf_platoon_hero(jap)" cost 5.0 lvl 1 | soldiers para_r38_y41 x26, para_t96_y41 x2 | vehicles airborne_spawner | tags hero 42 jap | units/jap/vehicles_all.set:169
+; carddesc v1 3fa325dc 2026-12-26
+{"paradropped_snlf_platoon_hero(jap)" "Brings: Dropzone, 28 men\n Drop-zone\n Men 28 | Skill 7\n Weapons: Type 38 Arisaka [Veteran] x26, Type 96 LMG x2\n AT: Dynamite x2"}
+; -- group h_dual_ho_ni_1 --
+; [new] card "dual_ho_ni_1_hero(jap)" cost 4.0 lvl 1 | soldiers tankman x4, tankman2 x2 | vehicles ho-ni1, ho-ni1 | tags jap medium hero 43 | units/jap/vehicles_all.set:172
+; carddesc v1 cdba8a26 2026-12-26
+{"dual_ho_ni_1_hero(jap)" "Brings: 2 x Ho-Ni 1\n Each: light tank destroyer, medium armour | Crew 3 | Riders 6\n Gun: 75mm Type 90 | range 200 m | pen 78 mm at 200 m (AP)\n Rounds: AP 45, HE 25\n Notes: open top, no turret, side skirts"}
+; -- group h_type_94_mortar --
+; [new] card "type_94_mortar_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles type94 | tags jap hero 41 | units/jap/vehicles_all.set:256
+; carddesc v1 38969f0a 2026-12-26
+{"type_94_mortar_hero(jap)" "Brings: Type 94 Mortar\n Heavy mortar | Crew 2\n Gun: 90mm Type 97 | range 275 m\n Rounds: HE 120\n Notes: needs a tow"}
+; -- group h_light_tank_platoon --
+; [new] card "light_tank_platoon_hero(jap)" cost 3.0 lvl 1 | soldiers tankman x6, tankman_t44 x3 | vehicles ha-go, ha-go, ha-go | tags jap light hero 41 | units/jap/vehicles_all.set:259
+; carddesc v1 05dba20e 2026-12-26
+{"light_tank_platoon_hero(jap)" "Brings: 3 x Ha-Go\n Each: flame tank, light armour | Crew 3 | Riders 2\n Gun: 37mm Type 38 | range 170 m | pen 17 mm at 170 m (AP)\n Rounds: AP 68, HE 50\n MGs: hull Type 97 MG, rear Type 97 MG"}
+; -- group h_medium_tank_platoon --
+; [new] card "medium_tank_platoon_43_hero(jap)" cost 5.0 lvl 1 | soldiers tankman x20, tankman2 x5 | vehicles chi-ha47, chi-ha47, chi-ha47, chi-ha47, chi-ha47 | tags jap hero 43 | units/jap/vehicles_all.set:264
+; carddesc v1 704cb00d 2026-12-26
+{"medium_tank_platoon_43_hero(jap)" "Brings: 5 x Chi-Ha Kai\n Each: tank, medium armour | Crew 5 | Riders 4\n Gun: 47mm Type 1 | range 180 m | pen 48 mm at 180 m (AP)\n Rounds: AP 74, HE 45\n MGs: hull Type 97 MG, roof Type 99 LMG, rear Type 97 MG"}
+; -- group h_tank_company --
+; [new] card "tank_company_42_hero(jap)" cost 7.0 lvl 1 | soldiers tankman x24, tankman2 x7 | vehicles chi-ha57, chi-ha57, chi-ha57, chi-ha57, chi-ha57, ha-go, ha-go | tags jap light hero 42 | units/jap/vehicles_all.set:274
+; carddesc v1 e36cbfda 2026-12-26
+{"tank_company_42_hero(jap)" "Brings: 5 x Chi-Ha, 2 x Ha-Go\n Chi-Ha: Tank, medium armour, crew 5, riders 4 | 57mm Type 97, range 180 m, pen 55 mm at 180 m (HEAT) | AP 25, HEAT 15, HE 60 | MGs: hull Type 97 MG, rear Type 97 MG\n Ha-Go: Flame tank, light armour, crew 3, riders 2 | 37mm Type 38, range 170 m, pen 17 mm at 170 m (AP) | AP 68, HE 50 | MGs: hull Type 97 MG, rear Type 97 MG"}
+; -- group h_dual_type_96_150mm --
+; [new] card "dual_type_96_150mm_hero(jap)" cost 9.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles type96_150mm, type96_150mm, ss-ki, ss-ki | tags jap artillery heavyart hero 42 43 | units/jap/vehicles_all.set:277
+; carddesc v1 008f7b3d 2026-12-26
+{"dual_type_96_150mm_hero(jap)" "Brings: 2 x 150mm Type 96 towed by 2 x SS-Ki\n 150mm Type 96: Heavy field howitzer, crew 2 | 150mm Type 96, range 400 m | HE 6, Smoke 3 | needs a tow\n SS-Ki: Flame prime mover, medium armour, crew 2, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns"}
+; -- group h_dual_ho_ni_2 --
+; [new] card "dual_ho_ni_2_hero(jap)" cost 12.0 lvl 1 | soldiers tankman x4, tankman2 x2 | vehicles ho-ni2, ho-ni2 | tags jap artillery hero 43 | units/jap/vehicles_all.set:280
+; carddesc v1 ea3dd296 2026-12-26
+{"dual_ho_ni_2_hero(jap)" "Brings: 2 x Ho-Ni 2\n Each: medium self-propelled howitzer, medium armour | Crew 3 | Riders 6\n Gun: 105mm Type 91 | range 360 m | direct fire to 190 m, pen 120 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 30\n Notes: open top, no turret, side skirts"}
+; -- group h_siege_artillery_battery --
+; [new] card "siege_artillery_battery_hero(jap)" cost 13.0 lvl 1 | soldiers vehicle_supporter x10 | vehicles type_89, type_89, ss-ki, ss-ki, isuzutx40art | tags jap artillery heavyart hero 42 | units/jap/vehicles_all.set:283
+; carddesc v1 544abfe6 2026-12-26
+{"siege_artillery_battery_hero(jap)" "Brings: 2 x 150mm Type 89, 2 x SS-Ki, Isuzu Heavy Ammo Truck\n 150mm Type 89: Gun, crew 2 | 150mm Type 89, range 670 m | HE 6 | needs a tow\n SS-Ki: Flame prime mover, medium armour, crew 2, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns\n Isuzu Heavy Ammo Truck: Supply truck, unarmoured, crew 2 | tows guns, resupplies ammunition nearby"}
+; -- group h_chi_ha_platoon --
+; [new] card "chi_ha_platoon_hero(jap)" cost 4.0 lvl 1 | soldiers tankman x12, tankman_t44 x3 | vehicles chi-ha57, chi-ha57, chi-ha57 | tags jap light hero 41 | units/jap/vehicles_all.set:286
+; carddesc v1 d9831e93 2026-12-26
+{"chi_ha_platoon_hero(jap)" "Brings: 3 x Chi-Ha\n Each: tank, medium armour | Crew 5 | Riders 4\n Gun: 57mm Type 97 | range 180 m | pen 55 mm at 180 m (HEAT)\n Rounds: AP 25, HEAT 15, HE 60\n MGs: hull Type 97 MG, rear Type 97 MG"}
+; -- group h_snlf_paratrooper_platoon --
+; [new] card "snlf_paratrooper_platoon_hero(jap)" cost 4.0 lvl 1 | soldiers para_r38_y41 x26, para_t96_y41 x2 | tags frontline_cp infantry jap hero 41 | units/jap/vehicles_all.set:290
+; carddesc v1 a5a05e92 2026-12-26
+{"snlf_paratrooper_platoon_hero(jap)" "Men 28 | Skill 7\n Rifles: Type 38 Arisaka [Veteran] x26\n MGs: Type 96 LMG x2 | AT: Dynamite x2\n Grenades: Type 97 grenade x108"}
+; -- group h_banzai --
+; [new] card "banzai_41_hero(jap)" cost 5.0 lvl 1 | soldiers jap_charger_rifle x15 | tags frontline_cp infantry jap inf_only hero 41 | units/jap/vehicles_all.set:294
+; carddesc v1 9b3539f0 2026-12-26
+{"banzai_41_hero(jap)" "Men 15 | Skill 1\n Rifles: Type 38 Arisaka w/ bayonet x15\n Grenades: Type 99 grenade x15 | Tools: Small shovel x15\n Builds: shovel scrape"}
+; -- group h_dual_type_91_105mm --
+; [new] card "dual_type_91_105mm_hero(jap)" cost 6.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles isuzutx40_inf, t91_105m, isuzutx40_inf, t91_105m | tags jap artillery hero 41 | units/jap/vehicles_all.set:297
+; carddesc v1 050d998d 2026-12-26
+{"dual_type_91_105mm_hero(jap)" "Brings: 2 x 105mm Type 91 towed by 2 x Isuzu Infantry Ammo Truck\n Isuzu Infantry Ammo Truck: Truck, unarmoured, crew 2, riders 10 | tows guns\n 105mm Type 91: Medium field howitzer, crew 2 | 105mm Type 91, range 360 m, direct fire to 190 m, pen 120 mm at 190 m (HEAT) | HEAT 4, HE 8 | needs a tow"}
+; -- group h_type_89_150mm --
+; [new] card "type_89_150mm_hero(jap)" cost 7.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles type_89, ss-ki | tags jap artillery heavyart hero 41 | units/jap/vehicles_all.set:300
+; carddesc v1 eed47f97 2026-12-26
+{"type_89_150mm_hero(jap)" "Brings: 150mm Type 89 towed by SS-Ki\n 150mm Type 89: Gun, crew 2 | 150mm Type 89, range 670 m | HE 6 | needs a tow\n SS-Ki: Flame prime mover, medium armour, crew 2, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns"}
+; -- group h_tank_company --
+; [new] card "tank_company_hero(jap)" cost 7.0 lvl 1 | soldiers tankman x24, tankman_t44 x7 | vehicles chi-ha57, chi-ha57, chi-ha57, chi-ha57, chi-ha57, ha-go, ha-go | tags jap light hero 41 | units/jap/vehicles_all.set:303
+; carddesc v1 e36cbfda 2026-12-26
+{"tank_company_hero(jap)" "Brings: 5 x Chi-Ha, 2 x Ha-Go\n Chi-Ha: Tank, medium armour, crew 5, riders 4 | 57mm Type 97, range 180 m, pen 55 mm at 180 m (HEAT) | AP 25, HEAT 15, HE 60 | MGs: hull Type 97 MG, rear Type 97 MG\n Ha-Go: Flame tank, light armour, crew 3, riders 2 | 37mm Type 38, range 170 m, pen 17 mm at 170 m (AP) | AP 68, HE 50 | MGs: hull Type 97 MG, rear Type 97 MG"}

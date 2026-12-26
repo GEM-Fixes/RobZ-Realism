@@ -64,3 +64,164 @@
 ; -- button hero, group h7 --
 ; [new] card "radio_operator_hero(ger)" cost 4.0 | units/ger_ss/vehicles_43.set:135 | card commented out; cards hero5(ger), hero5(ger)
 {"radio_operator_hero(ger)" "The Radio Operator calls in precise artillery strikes with signal flares, answered at once by a trained observer in the rear. He is valuable, so keep him out of harm's way."}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group h_supply_column --
+; [new] card "supply_column_hero(ger)" cost 1.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles blitz3_6art, ammo_box_ger_special | tags ger hero 41 | units/ger/vehicles_41.set:113
+; carddesc v1 82461a48 2026-12-26
+{"supply_column_hero(ger)" "Brings: Opel Blitz 3.6 Heavy Ammo Truck, Special-Shell Ammunition Crate (German)\n Opel Blitz 3.6 Heavy Ammo Truck: Supply truck, unarmoured, crew 2 | tows guns, resupplies ammunition nearby\n Special-Shell Ammunition Crate (German): Ammunition crate, crew 2 | resupplies ammunition nearby"}
+; -- group h_mountain_pioneer_squad --
+; [new] card "mountain_pioneer_squad_hero(ger)" cost 2.0 lvl 1 | soldiers gebirgsjager_sl_smg, gebirgsjager_mg_41, gebirgsjager_mg_asst, gebirgsjager_rifle x4, gebpio_mines x4, gebpio_detect | tags frontline_cp infantry ger hero 41 | units/ger/vehicles_41.set:117
+; carddesc v1 a390316e 2026-12-26
+{"mountain_pioneer_squad_hero(ger)" "Men 12 | Skill 7\n Rifles: Karabiner 98k [Veteran] x10 | SMGs: MP 40\n MGs: MG 34 | AT: Geballte Ladung 3kg x10, AT mine x20\n Grenades: M24 grenade x21, M24x5 bundle grenade x4\n Smoke: 2 | Mines: Mine Detector\n Tools: MG barrel case, Hedgehog x4, Trench shovel x4, Small shovel x5\n Builds: big foxhole, long trench, shovel scrape"}
+; -- group h_infantry_platoon --
+; [new] card "infantry_platoon_hero(ger)" cost 3.0 lvl 1 | soldiers squadleader x3, grenadier_ober x3, grenadier_rifle x15, grenadier_mg_39 x3, grenadier_mg_asst x3, ger_light_mortar, ger_light_mortar_assist | tags frontline_cp infantry ger hero 41 | units/ger/vehicles_41.set:121
+; carddesc v1 48fbae11 2026-12-26
+{"infantry_platoon_hero(ger)" "Men 29 | Skill 2-5\n Rifles: Karabiner 98k x22 | SMGs: MP 40 x3\n MGs: MG 34 x3 | Mortars: 50mm GrW 36\n Grenades: M24 grenade x44, M24x5 bundle grenade ~5\n Smoke: 9\n Tools: Shovel and bags x25, MG barrel case x3, Small shovel x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group pak38_elite --
+; [new] card "pak38_elite_41(ger)" cost 3.0 lvl 1 | soldiers elite_vehicle_supporter x2, vehicle_supporter x2 | vehicles pak38_elite, ammo_box_ger_art | tags ger hero 41 | units/ger/vehicles_41.set:124
+; carddesc v1 83adeb7c 2026-12-26
+{"pak38_elite_41(ger)" "Brings: 50mm PaK 38 [Elite], Heavy Ammunition Crate (German)\n 50mm PaK 38 [Elite]: Gun, crew 2 | 50mm PaK 38, range 210 m, pen 51 mm at 210 m (APCR) | AP 5, APCR 5, HEAT 5, HE 5 | needs a tow\n Heavy Ammunition Crate (German): Ammunition crate, crew 2 | resupplies ammunition nearby"}
+; -- group h_pak40_early --
+; [new] card "pak40_early_hero(ger)" cost 3.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles np_pak40 | tags ger hero 41 | units/ger/vehicles_41.set:127
+; carddesc v1 078c6d6a 2026-12-26
+{"pak40_early_hero(ger)" "Brings: 75mm PaK 40\n Heavy AT gun | Crew 2\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 5, APCR 4, HEAT 5, HE 5\n Notes: needs a tow"}
+; -- group h_stuka_dive_bomber_forwar --
+; [new] card "stuka_dive_bomber_forward_air_controller_hero(ger)" cost 4.0 lvl 1 | soldiers ger_radio_air | tags frontline_cp infantry ger hero 41 | units/ger/vehicles_41.set:131
+; carddesc v1 c69c0c9d 2026-12-26
+{"stuka_dive_bomber_forward_air_controller_hero(ger)" "Men 1 | Skill 4\n SMGs: MP 40 | Arms: RP-3 Rocket Airstrike signal gun"}
+; -- group h_sturmkampfgruppe --
+; [new] card "sturmkampfgruppe_41_hero(ger)" cost 5.0 lvl 1 | soldiers squadleader, grenadier_mg_39 x2, grenadier_mg_asst x2, ger_pzgren_pio_flamer, ger_pzgren_pio2 x2, ger_pzgren_pio3, vehicle_supporter x2 | vehicles np_sdkfz251_1, nebelwerfer41_2 | tags ger artillery rocket hero 41 | units/ger/vehicles_41.set:134
+; carddesc v1 8f19ef69 2026-12-26
+{"sturmkampfgruppe_41_hero(ger)" "Brings: 150mm Nebelwerfer 41 towed by SdKfz 251/1, 9 men\n SdKfz 251/1: Armoured vehicle, light armour | MGs: main MG 34 x2 | tows guns, resupplies ammunition nearby | open top\n 150mm Nebelwerfer 41: Rocket artillery, crew 2 | 150mm Nebelwerfer 41 rockets, range 310 m | HE 12, Smoke 12 | needs a tow\n Men 9 | Skill 4 (leader 5)\n Weapons: Karabiner 98k x5, MG 34 x2, MP 40, Flammenwerfer 35\n AT: AT mine x12, Geballte Ladung 3kg x6"}
+; -- group h_captured_t_34 --
+; [new] card "captured_t_34_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles t34_41 | tags medium hero 41 ger | units/ger/vehicles_41.set:137
+; carddesc v1 10cfb549 2026-12-26
+{"captured_t_34_hero(ger)" "Brings: T-34-76 Mod. 1941\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 63 mm at 190 m (AP)\n Rounds: AP 19, HE 57\n MGs: coaxial DT-29 (optic), hull DT-29"}
+; -- group h_paradropped_fallschirmja --
+; [new] card "paradropped_fallschirmjager_platoon_hero(ger)" cost 6.0 lvl 1 | soldiers fallschirm_sl_40 x3, fallschirm_sl_asst_smg x3, fallschirm_sniper, fallschirm_mg_39 x4, fallschirm_mg_asst_39 x4, fallschirm_rifle_39 x13 | vehicles airborne_spawner | tags ger hero 41 | units/ger/vehicles_41.set:140
+; carddesc v1 3755c644 2026-12-26
+{"paradropped_fallschirmjager_platoon_hero(ger)" "Brings: Dropzone, 28 men\n Drop-zone\n Men 28 | Skill 7\n Weapons: Karabiner 98k [Veteran] x17, MP 40 x6, MG 34 x4, Karabiner 98k w/ ZF-39 Scope [Veteran]"}
+; -- group h_triple_pzkpfw_38t --
+; [new] card "triple_pzkpfw_38t_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles pzkpfw38t_b, pzkpfw38t_b, pzkpfw38t_b | tags ger hero 41 | units/ger/vehicles_41.set:143
+; carddesc v1 d4af2105 2026-12-26
+{"triple_pzkpfw_38t_hero(ger)" "Brings: 3 x PzKpfw 38(t) Ausf. B\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 37mm KwK 38 (t) | range 170 m | pen 43 mm at 170 m (AP)\n Rounds: AP 35, APCR 10, HE 44\n MGs: coaxial TK vz. 37 mounted, hull TK vz. 37 mounted"}
+; -- group h_captured_120mm_mortar --
+; [new] card "captured_120mm_mortar_hero(ger)" cost 7.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles pm_38 | tags ger mortar hero 41 | units/ger/vehicles_41.set:146
+; carddesc v1 1b0e6674 2026-12-26
+{"captured_120mm_mortar_hero(ger)" "Brings: PM-38\n Heavy mortar | Crew 2\n Gun: 120-mm PM-38 | range 300 m\n Rounds: HE 6, Smoke 3, Incendiary 3\n Notes: needs a tow"}
+; -- group h_infantry_gun_platoon --
+; [new] card "infantry_gun_platoon_hero(ger)" cost 8.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles 75mm_leig18, 75mm_leig18, 15_cm_sig33 | tags ger artillery hero 41 | units/ger/vehicles_41.set:149
+; carddesc v1 04b3fda8 2026-12-26
+{"infantry_gun_platoon_hero(ger)" "Brings: 2 x 75mm LeIG 18, 150mm SIG 33\n 75mm LeIG 18: Infantry support gun, crew 2 | 75mm LeIG 18, range 180 m, pen 52 mm at 180 m (HEAT) | HEAT 5, HE 6 | needs a tow\n 150mm SIG 33: Gun, crew 2 | 150mm siG33 L/11, range 190 m, pen 185 mm at 190 m (HEAT) | HEAT 6, HE 6, Smoke 6 | needs a tow"}
+; -- group h_nebelwerfer_28_32 --
+; [new] card "nebelwerfer_28_32_hero(ger)" cost 9.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles nebelwerfer42 | tags ger artillery heavyart rocket hero 41 | units/ger/vehicles_41.set:152
+; carddesc v1 76b4f895 2026-12-26
+{"nebelwerfer_28_32_hero(ger)" "Brings: 28/32cm Nebelwerfer 41\n Rocket artillery | Crew 2\n Gun: 28/32 cm Nebelwerfer 41 rockets | range 230 m\n Rounds: HE 12, Incendiary 12\n Notes: needs a tow"}
+; -- group h_captured_kv_2 --
+; [new] card "captured_kv_2_hero(ger)" cost 11.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles kv2 | tags heavy hero 41 ger | units/ger/vehicles_41.set:155
+; carddesc v1 ee364878 2026-12-26
+{"captured_kv_2_hero(ger)" "Brings: KV-2\n Heavy self-propelled gun, heavy armour | Crew 4 | Riders 9\n Gun: 152-mm ML20 | range 200 m | pen 104 mm at 200 m (AP)\n Rounds: AP 8, HE 28\n MGs: hull DT-29, rear DT-29"}
+; -- group h_two_flak_18_artillery_gu --
+; [new] card "two_flak_18_artillery_guns_41_hero(ger)" cost 14.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, flak18a, np_sdkfz8, flak18a | tags ger artillery hero 41 | units/ger/vehicles_41.set:158
+; carddesc v1 961fa4f8 2026-12-26
+{"two_flak_18_artillery_guns_41_hero(ger)" "Brings: 2 x 88mm FlaK 18 towed by 2 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm FlaK 18: Gun, crew 2 | 88mm FlaK 18, range 230 m, pen 115 mm at 230 m (AP) | AP 5, HE 6 | needs a tow"}
+; -- group h_dual_210mm_morser_18_w_s --
+; [new] card "dual_210mm_morser_18_w_sdkfz_8_hero(ger)" cost 15.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, morser18, np_sdkfz8, morser18 | tags ger artillery heavy heavyart hero 41 | units/ger/vehicles_41.set:161
+; carddesc v1 b2313d53 2026-12-26
+{"dual_210mm_morser_18_w_sdkfz_8_hero(ger)" "Brings: 2 x 210mm Morser 18 towed by 2 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 210mm Morser 18: Gun, crew 2 | 210mm Morser 18, range 560 m, pen 400 mm at 560 m (AP) | AP 2 | needs a tow"}
+; -- group h1321 --
+; [new] card "goliath_42_hero(ger)" cost 2.0 lvl 1 | soldiers vehicle_supporter x3 | vehicles sdkfz303, sdkfz303, sdkfz303 | tags ger hero 42 | units/ger/vehicles_42.set:141
+; carddesc v1 52a857d8 2026-12-26
+{"goliath_42_hero(ger)" "Brings: 3 x SdKfz 303 'Goliath'\n Each: ? | Crew 1"}
+; -- group h_mkb_42_assault_squad --
+; [new] card "mkb_42_assault_squad_hero(ger)" cost 2.0 lvl 1 | soldiers squadleader, grenadier_stg_42 x7, grenadier_mg, grenadier_mg_asst | tags frontline_cp infantry ger hero 42 | units/ger/vehicles_42.set:145
+; carddesc v1 b44ff8bd 2026-12-26
+{"mkb_42_assault_squad_hero(ger)" "Men 10 | Skill 4 (leader 5)\n Rifles: Karabiner 98k | SMGs: MP 40, MKb 42(H) x7\n MGs: MG 42\n Grenades: M24 grenade x16, M24x5 bundle grenade ~2\n Smoke: 2 | Tools: Shovel and bags x2, MG barrel case\n Builds: foxhole (shallow, deep), breastwork"}
+; -- group h_sdkfz_7_2 --
+; [new] card "sdkfz_7_2_hero(ger)" cost 2.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles sdkfz7_2 | tags hero 42 ger | units/ger/vehicles_42.set:148
+; carddesc v1 ed638b05 2026-12-26
+{"sdkfz_7_2_hero(ger)" "Brings: SdKfz 7/2\n Armoured vehicle, light armour | Crew 4\n Gun: 37mm FlaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 142, HE 150\n Does: tows guns\n Notes: open top, side skirts"}
+; -- group h_grossdeutschland_squad --
+; [new] card "grossdeutschland_squad_hero(ger)" cost 3.0 lvl 1 | soldiers gd_pzgren_sl_smg, gd_pzgren_sl_asst, ger_sniper_mauzer, gd_pzgren_rifle x3, gd_pzgren_mg x2, gd_pzgren_mg_asst x2 | tags frontline_cp infantry ger hero 42 | units/ger/vehicles_42.set:155
+; carddesc v1 8a50e48d 2026-12-26
+{"grossdeutschland_squad_hero(ger)" "Men 10 | Skill 6-9, start rank 5\n Rifles: Karabiner 98k [Veteran] x6\n Snipers: Karabiner 98k w/ ZF-39 Scope [Veteran]\n SMGs: MP 40 | MGs: MG 42 w/ 250-round Belt x2\n Grenades: M39 grenade x14, M24x5 bundle grenade x5\n Smoke: 7\n Tools: Small shovel, Shovel and bags x7, MG barrel case x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group h_captured_kv_1 --
+; [new] card "captured_kv_1_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles kv1_41 | tags heavy hero 42 ger | units/ger/vehicles_42.set:162
+; carddesc v1 1007ac53 2026-12-26
+{"captured_kv_1_hero(ger)" "Brings: KV-1 Mod. 1940\n Tank, heavy armour | Crew 4 | Riders 6\n Gun: 76-mm F32 | range 190 m | pen 58 mm at 190 m (AP)\n Rounds: AP 30, HE 80\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29\n Notes: side skirts"}
+; -- group h_stug_iii_ausf_g_early --
+; [new] card "stug_iii_ausf_g_early_hero(ger)" cost 5.0 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug3g | tags medium hero 42 ger | units/ger/vehicles_42.set:168
+; carddesc v1 d7f84907 2026-12-26
+{"stug_iii_ausf_g_early_hero(ger)" "Brings: StuG III Ausf. G\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
+; -- group h_sturmkampfgruppe --
+; [new] card "sturmkampfgruppe_42_hero(ger)" cost 5.0 lvl 1 | soldiers ger_pzgren_pio_sl, ger_pzgren_pio_mg x2, ger_pzgren_pio_mg_asst x2, ger_pzgren_pio_flamer, ger_pzgren_pio2 x2, ger_pzgren_pio3, vehicle_supporter x2 | vehicles sdkfz251_1, nebelwerfer41_2 | tags ger artillery rocket hero 42 | units/ger/vehicles_42.set:171
+; carddesc v1 c2beaaab 2026-12-26
+{"sturmkampfgruppe_42_hero(ger)" "Brings: 150mm Nebelwerfer 41 towed by SdKfz 251/1, 9 men\n SdKfz 251/1: Armoured vehicle, light armour, riders 8 | MGs: main MG 42 | tows guns, resupplies ammunition nearby | open top\n 150mm Nebelwerfer 41: Rocket artillery, crew 2 | 150mm Nebelwerfer 41 rockets, range 310 m | HE 12, Smoke 12 | needs a tow\n Men 9 | Skill 4 (leader 5)\n Weapons: Karabiner 98k x5, MG 42 x2, MP 40, Flammenwerfer 35\n AT: AT mine x12, Geballte Ladung 3kg x6, Hafthohlladung AT grenade"}
+; -- group h_marder_iii_ausf_m --
+; [new] card "marder_iii_ausf_m_42_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles marder_3h, marder_3h | tags ger hero 42 | units/ger/vehicles_42.set:174
+; carddesc v1 3cd0bc7a 2026-12-26
+{"marder_iii_ausf_m_42_hero(ger)" "Brings: 2 x Marder III Ausf. H\n Each: light tank destroyer, medium armour | Crew 4\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 19, APCR 4, HEAT 4, HE 10\n MGs: hull TK vz. 37 mounted\n Notes: open top, no turret"}
+; -- group h_dual_pzkpfw_ivf2 --
+; [new] card "dual_pzkpfw_ivf2_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles pz4f, pz4f | tags ger medium hero 42 | units/ger/vehicles_42.set:177
+; carddesc v1 cf8e4b82 2026-12-26
+{"dual_pzkpfw_ivf2_hero(ger)" "Brings: 2 x PzKpfw IV Ausf. F2\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; -- group h_dual_stuig_33b --
+; [new] card "dual_stuig_33b_hero(ger)" cost 8.0 lvl 1 | soldiers tankman2 x2, tankman x8 | vehicles sig33b, sig33b | tags ger medium hero 42 | units/ger/vehicles_42.set:180
+; carddesc v1 07420825 2026-12-26
+{"dual_stuig_33b_hero(ger)" "Brings: 2 x StuIG 33B\n Each: medium self-propelled gun, heavy armour | Crew 5\n Gun: 150mm siG33 L/11 | range 190 m | pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 20, Smoke 4\n MGs: hull MG 34 (optic)\n Notes: no turret"}
+; -- group h_two_flak_18_artillery_gu --
+; [new] card "two_flak_18_artillery_guns_42_hero(ger)" cost 12.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, flak18a, np_sdkfz8, flak18a | tags ger artillery hero 42 | units/ger/vehicles_42.set:183
+; carddesc v1 961fa4f8 2026-12-26
+{"two_flak_18_artillery_guns_42_hero(ger)" "Brings: 2 x 88mm FlaK 18 towed by 2 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm FlaK 18: Gun, crew 2 | 88mm FlaK 18, range 230 m, pen 115 mm at 230 m (AP) | AP 5, HE 6 | needs a tow"}
+; -- group h_karl_siege_battery --
+; [new] card "karl_siege_battery_hero(ger)" cost 18.0 lvl 1 | soldiers tankman x8, tankman2 x2 | vehicles karlthor, karlthor | tags ger artillery heavyart hero 42 | units/ger/vehicles_42.set:186
+; carddesc v1 0d7d9d3c 2026-12-26
+{"karl_siege_battery_hero(ger)" "Brings: 2 x Karl Gerat 'Thor'\n Each: self-propelled siege mortar | Crew 5\n Gun: 600mm Karl Mörser | range 310 m\n Rounds: HE 2"}
+; -- group h_paradropped_fg42_squad --
+; [new] card "paradropped_fg42_squad_hero(ger)" cost 3.0 lvl 1 | soldiers fallschirm_sl_40, fallschirm_sl_asst_fg_42, fallschirm_fg_42 x6 | vehicles airborne_spawner | tags ger hero 43 | units/ger/vehicles_43.set:176
+; carddesc v1 dccee2fc 2026-12-26
+{"paradropped_fg42_squad_hero(ger)" "Brings: Dropzone, 8 men\n Drop-zone\n Men 8 | Skill 7\n Weapons: FG-42 x7, MP 40"}
+; -- group h_blue_division_rifle_plat --
+; [new] card "blue_division_rifle_platoon_hero(ger)" cost 3.0 lvl 1 | soldiers squadleader x3, grenadier_ober x3, grenadier_rifle x18, grenadier_mg_39 x3, grenadier_mg_asst x3 | tags frontline_cp infantry ger hero 43 | units/ger/vehicles_43.set:180
+; carddesc v1 f9cfb5bf 2026-12-26
+{"blue_division_rifle_platoon_hero(ger)" "Men 30 | Skill 4 (6 leaders 5)\n Rifles: Karabiner 98k x24 | SMGs: MP 40 x3\n MGs: MG 34 x3\n Grenades: M24 grenade x48, M24x5 bundle grenade ~6\n Smoke: 9 | Tools: Shovel and bags x27, MG barrel case x3\n Builds: foxhole (shallow, deep), breastwork"}
+; -- group h_mp_43_assault_platoon --
+; [new] card "mp_43_assault_platoon_hero(ger)" cost 4.0 lvl 1 | soldiers squadleader x2, 43/grenadier_stg_43 x12, grenadier_mg x2, grenadier_mg_asst x2 | tags frontline_cp infantry ger hero 43 | units/ger/vehicles_43.set:184
+; carddesc v1 0cf20753 2026-12-26
+{"mp_43_assault_platoon_hero(ger)" "Men 18 | Skill 4 (2 leaders 5)\n Rifles: Karabiner 98k x2 | SMGs: MP 40 x2, MP 43 x12\n MGs: MG 42 x2\n Grenades: M24 grenade x28, M24x5 bundle grenade ~3\n Smoke: 4 | Tools: Shovel and bags x4, MG barrel case x2\n Builds: foxhole (shallow, deep), breastwork"}
+; -- group h_panzerkampfwagen_756r --
+; [new] card "panzerkampfwagen_756r_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles pzkpfw756 | tags heavy hero 43 ger | units/ger/vehicles_43.set:191
+; carddesc v1 6fb52beb 2026-12-26
+{"panzerkampfwagen_756r_hero(ger)" "Brings: PzKpfw 756(r)\n Tank, heavy armour | Crew 4 | Riders 6\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 37, APCR 4, HE 38\n MGs: coaxial MG 34 (optic), hull DT-29, rear DT-29"}
+; -- group h_panzerwerfer_42 --
+; [new] card "panzerwerfer_42_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x2 | vehicles sdkfz4 | tags ger artillery heavyart rocket hero 43 | units/ger/vehicles_43.set:194
+; carddesc v1 30889428 2026-12-26
+{"panzerwerfer_42_hero(ger)" "Brings: Panzerwerfer\n Rocket artillery, light armour | Crew 2\n Gun: 150mm Nebelwerfer rockets | range 310 m\n Rounds: HE 10, Smoke 10\n Does: tows guns"}
+; -- group h_stug_iv_early --
+; [new] card "stug_iv_early_hero(ger)" cost 5.0 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug4g | tags medium hero 43 ger | units/ger/vehicles_43.set:197
+; carddesc v1 1264c6a3 2026-12-26
+{"stug_iv_early_hero(ger)" "Brings: StuG IV Ausf. G\n Medium tank destroyer, medium armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 29, APCR 2, HEAT 5, HE 26\n MGs: coaxial MG 34, roof MG 42\n Notes: side skirts"}
+; -- group h_marder_iii_ausf_m --
+; [new] card "marder_iii_ausf_m_43_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles marder_3m, marder_3m | tags ger hero 43 | units/ger/vehicles_43.set:203
+; carddesc v1 7e8808fd 2026-12-26
+{"marder_iii_ausf_m_43_hero(ger)" "Brings: 2 x Marder III Ausf. M\n Each: light tank destroyer, light armour | Crew 4\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 14, APCR 2, HEAT 3, HE 8\n Notes: open top, no turret"}
+; -- group h_two_flak_18_artillery_gu --
+; [new] card "two_flak_18_artillery_guns_43_hero(ger)" cost 8.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, flak18a, np_sdkfz8, flak18a | tags ger artillery hero 43 | units/ger/vehicles_43.set:209
+; carddesc v1 961fa4f8 2026-12-26
+{"two_flak_18_artillery_guns_43_hero(ger)" "Brings: 2 x 88mm FlaK 18 towed by 2 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm FlaK 18: Gun, crew 2 | 88mm FlaK 18, range 230 m, pen 115 mm at 230 m (AP) | AP 5, HE 6 | needs a tow"}
+; -- group h_flak_41_w_sdkfz_8 --
+; [new] card "flak_41_w_sdkfz_8_hero(ger)" cost 8.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, flak41 | tags ger hero 43 | units/ger/vehicles_43.set:212
+; carddesc v1 106dac84 2026-12-26
+{"flak_41_w_sdkfz_8_hero(ger)" "Brings: 88mm FlaK 41 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm FlaK 41: Heavy gun, crew 2 | 88mm FlaK 41, range 250 m, pen 146 mm at 250 m (AP) | AP 50, HE 50 | needs a tow"}
+; -- group h_pak_44_w_sdkfz_8 --
+; [new] card "pak_44_w_sdkfz_8_43_hero(ger)" cost 11.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, pak43, np_sdkfz8, pak43 | tags ger hero 43 | units/ger/vehicles_43.set:215
+; carddesc v1 22f1455f 2026-12-26
+{"pak_44_w_sdkfz_8_43_hero(ger)" "Brings: 2 x 88mm PaK 43 towed by 2 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm PaK 43: Super heavy AT gun, crew 2 | 88mm PaK 43, range 250 m, pen 176 mm at 250 m (AP) | AP 3, HE 3 | needs a tow"}
+; -- group h_dual_nashorn --
+; [new] card "dual_nashorn_hero(ger)" cost 18.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles nashorn, nashorn | tags ger heavy hero 43 | units/ger/vehicles_43.set:221
+; carddesc v1 b2f67540 2026-12-26
+{"dual_nashorn_hero(ger)" "Brings: 2 x Panzerjäger Nashorn\n Each: medium tank destroyer, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 20, APCR 4, HE 15\n Notes: open top, no turret"}
+; -- group kblitz --
+; [new] card "kblitz_45(ger)" cost 4.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles kblitz | tags hero 45 ger | units/ger/vehicles_45.set:162
+; carddesc v1 264e0440 2026-12-26
+{"kblitz_45(ger)" "Brings: Kugelblitz\n Tank, heavy armour | Crew 4\n Gun: 30mm Mk 103 x2 | range 170 m | pen 61 mm at 170 m (APCR)\n Rounds: AP 214, APCR 50, HE 836\n MGs: hull MG 34 (optic)"}

@@ -107,8 +107,8 @@
 {"riflemans_at(eng)" "Men 10 | Skill 4 (2 leaders 5)\n Rifles: Lee-Enfield No.1 Mk.III* x7\n SMGs: Sten Mk.V, Sten Mk.II | MGs: Bren\n AT: P.I.A.T. Mk.I (7 rockets), AT grenade N73 ~7\n Grenades: Mills bomb No.36 x10 | Smoke: ~6\n Tools: Small shovel x10, Shovel and bags x7\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 8452d23d 2026-12-11
 {"riflemans_scot(eng)" "Men 10 | Skill 5 (leader 6)\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran], Lee-Enfield No.1 Mk.III* x8\n MGs: Bren | AT: AT grenade N73\n Grenades: Mills bomb No.36 x10 | Smoke: 3\n Tools: Small shovel x10, Shovel and bags x9\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 30e3943e 2026-12-10
-{"elites_40(eng)" "Men 10 | Skill 6 (leader 7)\n Rifles: De Lisle Carbine x4\n SMGs: Sten Mk.V, Sten Mk.VI w/ Suppressor x3\n MGs: Bren x2 | AT: AT grenade N73 x10, AT mine x7\n Grenades: Mills bomb No.36 x20 | Smoke: ~11\n Tools: Small shovel x10, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 cad103d0 2026-12-26
+{"elites_40(eng)" "Men 10 | Skill 6 (leader 7)\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x7\n SMGs: Thompson M1A1 | MGs: Bren x2\n AT: AT grenade N73 x10, AT mine x5\n Grenades: Mills bomb No.36 x20 | Smoke: ~10\n Tools: Small shovel x10, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 ade9b90e 2026-12-10
 {"paratroopers(eng)" "Men 10 | Skill 6 (2 leaders 7)\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x2\n SMGs: Sten Mk.V x5 | MGs: Bren x3\n Mortars: 2-inch Mk.II | AT: AT grenade N73 x10\n Grenades: Mills bomb No.36 x20 | Smoke: ~10\n Tools: Small shovel x10 | Builds: shovel scrape"}
 ; carddesc v1 b354ccf0 2026-12-10
@@ -269,40 +269,40 @@
 {"guards_recon_squad_hero(rus_guard)" "Men 6 | Skill 3 (leader 4)\n Rifles: Mosin-Nagant 1891/30\n SMGs: PPS-43 x2, PPSh-41 x3\n Grenades: F1 grenade x6, Incendiary Mixture ~2\n Tools: Small shovel x6 | Builds: shovel scrape"}
 ; carddesc v1 da0df973 2026-12-10
 {"grenadier_stg_43(ger)" "Men 1 | Skill 4\n SMGs: MP 43\n Grenades: M24 grenade x2, M24x5 bundle grenade 12%"}
-; carddesc v1 b8e86ec6 2026-12-10
-{"home_guards_42(jap)" "Men 15 | Skill 1\n Rifles: Type 38 Arisaka w/ bayonet x8\n SMGs: Type 100 SMG w/ bayonet x7\n Grenades: Type 99 grenade x15"}
-; carddesc v1 f382dd82 2026-12-10
-{"smgs_42(jap)" "Men 15 | Skill 2 (leader 3)\n Rifles: Type 99 Arisaka w/ bayonet, Type 38 Arisaka w/ bayonet x3\n SMGs: Type 100 SMG w/ bayonet x11\n AT: Type 3 AT grenade x11 | Grenades: Type 97 grenade x28\n Smoke: ~4 | Tools: Shovel and bags x4\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 43e1f1ee 2026-12-10
-{"riflemans_t96_42(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 96 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 43e1f1ee 2026-12-10
-{"riflemans_t96_42_2(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 96 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 43e1f1ee 2026-12-10
-{"riflemans_t96_42_3(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 96 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 43e1f1ee 2026-12-10
-{"riflemans_t96_42_4(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 96 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 d45f6960 2026-12-26
+{"home_guards_42(jap)" "Men 15 | Skill 1\n Rifles: Type 38 Arisaka w/ bayonet x15\n Grenades: Type 99 grenade x15"}
+; carddesc v1 5af35756 2026-12-26
+{"smgs_42(jap)" "Men 15 | Skill 2 (2 leaders 3)\n Rifles: Type 38 Arisaka w/ bayonet x10\n SMGs: Type 100 SMG w/ bayonet x4 | MGs: Type 96 LMG\n AT: Type 3 AT grenade x4 | Grenades: Type 97 grenade x20\n Smoke: ~2 | Tools: Shovel and bags x11\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 a6f26199 2026-12-26
+{"riflemans_t96_42(jap)" "Men 15 | Skill 3\n Rifles: Type 38 Arisaka x14 | MGs: Type 96 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n Grenades: Type 97 grenade x14 | Mines: AP mine x26\n Tools: Shovel and bags x15, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 a6f26199 2026-12-26
+{"riflemans_t96_42_2(jap)" "Men 15 | Skill 3\n Rifles: Type 38 Arisaka x14 | MGs: Type 96 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n Grenades: Type 97 grenade x14 | Mines: AP mine x26\n Tools: Shovel and bags x15, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 a6f26199 2026-12-26
+{"riflemans_t96_42_3(jap)" "Men 15 | Skill 3\n Rifles: Type 38 Arisaka x14 | MGs: Type 96 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n Grenades: Type 97 grenade x14 | Mines: AP mine x26\n Tools: Shovel and bags x15, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 7e79ef3f 2026-12-26
+{"riflemans_t96_42_4(jap)" "Men 10 | Skill 3\n Rifles: Type 38 Arisaka, Type 44 Carbine x9\n Mortars: Type 89 grenade discharger x3\n Grenades: Type 97 grenade | Mines: AP mine x2\n Tools: Shovel and bags, Small shovel x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 43e1f1ee 2026-12-10
 {"riflemans_t96_42_5(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 96 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 96b229f0 2026-12-10
-{"riflemans_42(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 99 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 96b229f0 2026-12-10
-{"riflemans_42_2(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 99 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 96b229f0 2026-12-10
-{"riflemans_42_3(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 99 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 96b229f0 2026-12-10
-{"riflemans_42_4(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 99 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 759ac876 2026-12-26
+{"riflemans_42(jap)" "Men 15 | Skill 3\n Rifles: Type 99 Arisaka x14 | MGs: Type 99 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n Grenades: Type 97 grenade x14 | Mines: AP mine x26\n Tools: Shovel and bags x15, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 759ac876 2026-12-26
+{"riflemans_42_2(jap)" "Men 15 | Skill 3\n Rifles: Type 99 Arisaka x14 | MGs: Type 99 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n Grenades: Type 97 grenade x14 | Mines: AP mine x26\n Tools: Shovel and bags x15, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 759ac876 2026-12-26
+{"riflemans_42_3(jap)" "Men 15 | Skill 3\n Rifles: Type 99 Arisaka x14 | MGs: Type 99 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n Grenades: Type 97 grenade x14 | Mines: AP mine x26\n Tools: Shovel and bags x15, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 93553644 2026-12-26
+{"riflemans_42_4(jap)" "Men 10 | Skill 3\n Rifles: Type 99 Arisaka, Type 44 Carbine x9\n Mortars: Type 89 grenade discharger x3\n Grenades: Type 97 grenade | Mines: AP mine x2\n Tools: Shovel and bags, Small shovel x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 96b229f0 2026-12-10
 {"riflemans_42_5(jap)" "Men 15 | Skill 3 (leader 4)\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x7\n SMGs: Type 100 SMG x3 | MGs: Type 99 LMG\n Mortars: Type 99 Arisaka w/ Type 100 Grenade Discharger\n AT: Type 3 AT grenade x4\n Grenades: Type 97 grenade x17, Type 99 Grenade (HE) x6\n Smoke: ~3 | Mines: AP mine x20\n Tools: Shovel and bags x12, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 dbeab302 2026-12-10
-{"elites_ig_42(jap)" "Men 15 | Skill 5\n Rifles: Type 99 Arisaka x4, Type 38 Arisaka x6\n SMGs: Type 100 SMG x3 | MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher (5 rockets), Type 3 AT grenade x27\n Grenades: Type 97 grenade x54 | Smoke: 2\n Mines: AP mine x60 | Tools: Shovel and bags x8\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 bc67ecb3 2026-12-11
-{"elites_42_takasago(jap)" "Men 15 | Skill 6\n Rifles: Type 38 Arisaka w/ bayonet [Veteran] x4, Type 99 Arisaka w/ bayonet [Veteran] x4\n SMGs: Type 100 SMG w/ bayonet x5 | MGs: Type 99 LMG x2\n AT: Type 3 AT grenade x20, Dynamite x18\n Grenades: Type 97 grenade x48 | Smoke: 13\n Tools: Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 00133d68 2026-12-26
+{"elites_ig_42(jap)" "Men 15 | Skill 5\n Rifles: Type 99 Arisaka x11 | SMGs: Type 100 SMG x2\n MGs: Type 99 LMG x2 | AT: Type 3 AT grenade x28\n Grenades: Type 97 grenade x56 | Smoke: 2\n Mines: AP mine x65 | Tools: Shovel and bags x22\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 5527ed3c 2026-12-26
+{"elites_42_takasago(jap)" "Men 15 | Skill 6\n Rifles: Type 99 Arisaka w/ bayonet [Veteran] x11\n SMGs: Type 100 SMG w/ bayonet x2 | MGs: Type 99 LMG x2\n AT: Type 3 AT grenade x17, Dynamite x15\n Grenades: Type 97 grenade x45 | Smoke: 13\n Tools: Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 62ab5953 2026-12-11
 {"elites_42(jap)" "Men 15 | Skill 7\n Rifles: Type 2 TERA [Veteran] x9 | SMGs: Type 100 SMG x4\n MGs: Type 99 LMG x2 | AT: Type 3 AT grenade x15\n Grenades: Type 97 grenade x30 | Smoke: 13\n Mines: AP mine x35\n Tools: Camouflage kit x6, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, camouflage"}
-; carddesc v1 bc70c7e9 2026-12-11
-{"stormtroopers_42(jap)" "Men 15 | Skill 7\n Rifles: Type 99 Arisaka [Veteran] x5, Type 38 Arisaka [Veteran] x3\n SMGs: Type 100 SMG x5 | MGs: Type 99 LMG x2\n AT: Type 4 70mm AT Rocket Launcher (5 rockets), Type 3 AT grenade x18, Dynamite x3\n Grenades: Type 99 grenade x26, Type 97 grenade x18"}
-; carddesc v1 5cb54919 2026-12-10
-{"mg2(jap)" "Men 1 | Skill 3\n MGs: Type 96 LMG | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 fa9f3d04 2026-12-26
+{"stormtroopers_42(jap)" "Men 15 | Skill 7\n Rifles: Type 38 Arisaka [Veteran] x10\n SMGs: Type 100 SMG x3 | MGs: Type 96 LMG x2\n AT: Dynamite x2\n Grenades: Type 97 grenade x44, Type 99 grenade x12"}
+; carddesc v1 5d6a35e2 2026-12-26
+{"mg2(jap)" "Men 4 | Skill 3\n Rifles: Type 38 Arisaka x3 | MGs: Type 96 LMG\n Grenades: Type 97 grenade x3 | Mines: AP mine x6\n Tools: Shovel and bags x4, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 a3c46db7 2026-12-10
 {"grenadier_sa_41(ger)" "Men 1 | Skill 4\n Rifles: G41(W)\n Grenades: M24 grenade x2, M24x5 bundle grenade 12%\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 354a5597 2026-12-10
@@ -311,16 +311,16 @@
 {"elite3_42(ger)" "Men 3 | Skill 7\n Rifles: FG-42, Karabiner 98k [Veteran] x2\n Grenades: M39 grenade x6, M24x5 bundle grenade x3\n Smoke: 1 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 d25eac7e 2026-12-10
 {"grenadier_sa_41(ger_ss)" "Men 1 | Skill 5\n Rifles: G41(W)\n Grenades: M24 grenade x2, M24x5 bundle grenade 12%\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 ebe1e33e 2026-12-10
-{"home_guards_41(rus)" "Men 10 | Skill 1\n Rifles: Mosin-Nagant 1891/30 x5\n SMGs: PPSh-41 x2, MP 38 x2 | MGs: MG 34"}
+; carddesc v1 a395f0e0 2026-12-26
+{"home_guards_41(rus)" "Men 10 | Skill 1\n Rifles: Mosin-Nagant 1891/30 x7 | SMGs: MP 38 x2\n MGs: MG 34"}
 ; carddesc v1 dfd99cd5 2026-12-10
 {"home_guards_42(rus)" "Men 9 | Skill 1\n Rifles: Mosin-Nagant 1891/30 x3\n SMGs: PPSh-41 x3, MP 38 x2 | MGs: MG 34"}
 ; carddesc v1 dd7f739b 2026-12-10
 {"conscripts(rus)" "Men 10 | Skill 1\n Rifles: Mosin-Nagant 1891/30 x6 | SMGs: PPSh-41 x4\n Grenades: Incendiary Mixture ~3"}
-; carddesc v1 3828d56f 2026-12-11
-{"riflemans_41(rus)" "Men 11 | Skill 2 (leader 3)\n Rifles: Mosin-Nagant 1891/30 x8 | SMGs: PPSh-41 x2\n MGs: DP-27 | AT: RPG-40 AT grenade ~2\n Grenades: F1 grenade ~12, Incendiary Mixture ~2\n Smoke: 1 | Tools: Shovel and bags x8\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 dba55ea5 2026-12-11
-{"riflemans_42(rus)" "Men 9 | Skill 2 (leader 3)\n Rifles: Mosin-Nagant 1891/30 x5 | SMGs: PPSh-41 x3\n MGs: DP-27 | AT: RPG-40 AT grenade ~2\n Grenades: F1 grenade ~11, Incendiary Mixture ~2\n Smoke: 1 | Tools: Shovel and bags x5\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 6946ea13 2026-12-26
+{"riflemans_41(rus)" "Men 11 | Skill 2 (leader 3)\n Rifles: Mosin-Nagant 1891/30 x8 | SMGs: PPD 40 x2\n MGs: DP-27 | AT: RPG-40 AT grenade ~2\n Grenades: F1 grenade ~12, Incendiary Mixture ~2\n Smoke: 1 | Tools: Shovel and bags x8\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 7045efc4 2026-12-26
+{"riflemans_42(rus)" "Men 9 | Skill 2 (leader 3)\n Rifles: Mosin-Nagant 1891/30 x7 | SMGs: PPSh-41\n MGs: DP-27 | AT: RPG-40 AT grenade ~1\n Grenades: F1 grenade ~10, Incendiary Mixture ~2\n Smoke: 1 | Tools: Shovel and bags x7\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 06b25e7b 2026-12-10
 {"smg3(rus)" "Men 8 | Skill 4\n SMGs: PPSh-41 x7 | Flame: M2 Flamethrower\n AT: RPG-40 AT grenade ~2\n Grenades: F1 grenade ~11, Incendiary Mixture ~2\n Smoke: 7 | Special: Fuel x80"}
 ; carddesc v1 f1c8670c 2026-12-11
@@ -329,22 +329,22 @@
 {"elites_42(rus)" "Men 9 | Skill 4\n Rifles: Mosin-Nagant 1891/30 x5, SVT-40 x3 | MGs: DP-27\n Grenades: F1 grenade x18, RG42x3 bundle grenade x8\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 5fff78b2 2026-12-10
 {"vehic_supporter_41(rus)" "Men 2 | Skill 2\n SMGs: PPSh-41 x2"}
-; carddesc v1 8cf18807 2026-12-10
-{"mgs2_41(rus)" "Men 1 | Skill 2\n MGs: DP-27 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 3b09f8c6 2026-12-26
+{"mgs2_41(rus)" "Men 2 | Skill 2\n Rifles: Mosin-Nagant 1891/30 | MGs: DP-27\n Grenades: F1 grenade | Tools: Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 1195a2b8 2026-12-10
 {"elite3_40(rus)" "Men 3 | Skill 4\n Rifles: Mosin-Nagant 1891/30 x2 | MGs: DP-27\n AT: RPG-40 AT grenade x3 | Grenades: F1 grenade x6\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 91032a7e 2026-12-10
-{"smgs_40(eng)" "Men 10 | Skill 3 (leader 4)\n Rifles: Lee-Enfield No.1 Mk.III* x5 | SMGs: Sten Mk.II x4\n Mortars: Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger\n AT: AT grenade N73\n Grenades: Rifle grenade x25, Mills bomb No.36 x15\n Smoke: 6 | Tools: Shovel and bags x5\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 9621cbfe 2026-12-10
-{"riflemans_40(eng)" "Men 10 | Skill 3 (leader 4)\n Rifles: Lee-Enfield No.1 Mk.III* x9 | MGs: Bren\n AT: AT grenade N73 | Grenades: Mills bomb No.36 x10\n Smoke: 3 | Tools: Shovel and bags x9\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 6b6e85a8 2026-12-10
-{"vehic_supporter_40(eng)" "Men 2 | Skill 2\n SMGs: Sten Mk.II x2"}
+; carddesc v1 589f1eb5 2026-12-26
+{"smgs_40(eng)" "Men 10 | Skill 3 (leader 4)\n Rifles: Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger, Lee-Enfield No.1 Mk.III* x5\n SMGs: Thompson M1A1 x4 | AT: AT grenade N73\n Grenades: Rifle grenade x25, Mills bomb No.36 x15\n Smoke: 6 | Tools: Shovel and bags x5\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 ccea2010 2026-12-26
+{"riflemans_40(eng)" "Men 10 | Skill 3 (leader 4)\n Rifles: Lee-Enfield No.1 Mk.III* x8 | SMGs: Thompson M1A1\n MGs: Bren | AT: AT grenade N73\n Grenades: Mills bomb No.36 x10 | Smoke: 2\n Tools: Shovel and bags x9\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 c44b3b99 2026-12-26
+{"vehic_supporter_40(eng)" "Men 2 | Skill 4\n Rifles: Lee-Enfield No.1 Mk.III* x2"}
 ; carddesc v1 5046b5df 2026-12-10
 {"riflemans2_40(eng)" "Men 1 | Skill 3\n Rifles: Lee-Enfield No.1 Mk.III*\n Grenades: Mills bomb No.36 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 33e83c6b 2026-12-10
-{"smgs2_40(eng)" "Men 1 | Skill 3\n SMGs: Sten Mk.II | Grenades: Mills bomb No.36 x2\n Smoke: 1"}
-; carddesc v1 e74a40f5 2026-12-10
-{"mgs2_40(eng)" "Men 1 | Skill 3\n MGs: Bren | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 9cf609e0 2026-12-26
+{"smgs2_40(eng)" "Men 1 | Skill 3\n SMGs: Thompson M1A1 | Grenades: Mills bomb No.36 x2\n Smoke: 1"}
+; carddesc v1 d72cae8e 2026-12-26
+{"mgs2_40(eng)" "Men 2 | Skill 3\n Rifles: Lee-Enfield No.1 Mk.III* | MGs: Bren\n Grenades: Mills bomb No.36 | Tools: Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 236cad56 2026-12-10
 {"m3_seq(usa)" "Brings: M5A1\n Armoured vehicle, light armour | Crew 2\n MGs: main .50 cal M2HB\n Does: tows guns, resupplies ammunition nearby\n Notes: open top"}
 ; carddesc v1 103498cf 2026-12-10
@@ -828,8 +828,8 @@
 {"bl72" "Brings: BL 7.2-inch Howitzer\n Super-heavy field howitzer | Crew 2\n Gun: 183mm BL 7.2 inch | range 600 m | pen 400 mm at 600 m (AP)\n Rounds: AP 2\n Notes: needs a tow"}
 ; carddesc v1 9c50e82c 2026-12-10
 {"land_mattress" "Brings: Land Mattress\n Rocket artillery | Crew 2\n Gun: 76mm RP-3 rockets | range 315 m\n Rounds: HE 32\n Notes: needs a tow"}
-; carddesc v1 af15fef9 2026-12-23
-{"elites_43_drop(ger)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 7\n Weapons: Karabiner 98k [Veteran] x4, FG-42 x2, Karabiner 98k Gewehrgranatgerat x2\n AT: Panzerwurfmine x3, Gew.Pz.Gr.40 Gross ~2"}
+; carddesc v1 cf41d443 2026-12-26
+{"elites_43_drop(ger)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 7\n Weapons: Karabiner 98k [Veteran] x5, FG-42 x2, Karabiner 98k Gewehrgranatgerat x2, MG 42 w/ 250-round Belt x2, MP 40\n AT: Panzerwurfmine x4, Gew.Pz.Gr.40 Gross x2"}
 ; carddesc v1 d621aaee 2026-12-10
 {"np_sdkfz8_flak" "Brings: 88mm FlaK 36 Auf Zgkw 12t\n Armoured vehicle, light armour | Crew 3\n Gun: 88mm FlaK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 15, APCR 4, HEAT 5, HE 15\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 498247a0 2026-12-10
@@ -868,8 +868,8 @@
 {"m114" "Brings: M114\n Heavy field howitzer | Crew 2\n Gun: 155mm M114 | range 500 m\n Rounds: HE 9, Smoke 6\n Notes: needs a tow"}
 ; carddesc v1 e704b834 2026-12-10
 {"m115" "Brings: M115 203mm Howitzer\n Super-heavy field howitzer | Crew 2\n Gun: M115 203mm | range 560 m | pen 400 mm at 560 m (AP)\n Rounds: AP 2\n Notes: needs a tow"}
-; carddesc v1 1759b0be 2026-12-23
-{"elites_42_drop(ger)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 7\n Weapons: Karabiner 98k [Veteran] x5, Karabiner 98k Gewehrgranatgerat x2, MG 42 w/ 250-round Belt x2\n AT: Gew.Pz.Gr.40 Gross ~2, Panzerwurfmine"}
+; carddesc v1 e9a48388 2026-12-26
+{"elites_42_drop(ger)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 7\n Weapons: Karabiner 98k [Veteran] x6, MP 40 x2, Karabiner 98k Gewehrgranatgerat x2, MG 42 w/ 250-round Belt x2, Karabiner 98k w/ ZF-39 Scope [Veteran]\n AT: Gew.Pz.Gr.40 Gross x2"}
 ; carddesc v1 a6c7248f 2026-12-10
 {"pak36" "Brings: 37mm PaK 36\n Light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 6, APCR 5, HEAT 5, HE 5\n Notes: needs a tow"}
 ; carddesc v1 2799e0b9 2026-12-10
@@ -882,8 +882,8 @@
 {"pz4g_42" "Brings: PzKpfw IV Ausf. G\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; carddesc v1 ffd21293 2026-12-10
 {"stug3e" "Brings: StuG III Ausf. E\n Self-propelled gun, medium armour | Crew 4\n Gun: 75mm StuK 37 L/24 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: AP 16, HEAT 6, HE 23, Smoke 4\n Notes: no turret"}
-; carddesc v1 e0f66abd 2026-12-23
-{"elites_41_drop(ger)" "Brings: Dropzone, 11 men\n Drop-zone\n Men 11 | Skill 7\n Weapons: Karabiner 98k [Veteran] x5, MP 40 x2, MG 34 x2\n AT: Panzerwurfmine"}
+; carddesc v1 78b9bd05 2026-12-26
+{"elites_41_drop(ger)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 7\n Weapons: Karabiner 98k [Veteran] x7, MP 40 x2, MG 34 x2, Karabiner 98k w/ ZF-39 Scope [Veteran]"}
 ; carddesc v1 f94fd153 2026-12-10
 {"pz3e" "Brings: PzKpfw III Ausf. E\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 37mm KwK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 58, APCR 8, HE 58\n MGs: coaxial 2x MG 34, hull MG 34 (optic)"}
 ; carddesc v1 f93b6632 2026-12-10
@@ -908,64 +908,64 @@
 {"t34_3_seqx2(rus)" "Brings: 2 x T-34-85 1944\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 14, APCR 5, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
 ; carddesc v1 a86032b6 2026-12-10
 {"mechanized_guards_squads_hero(rus_guard)" "Brings: 2 x M5A1, 18 men\n Each: armoured vehicle, light armour | Crew 1\n MGs: main .50 cal M2HB\n Does: tows guns, resupplies ammunition nearby\n Notes: open top\n Men 18 | Skill 5 (leader 6, 1 man 6, 4 men 4), start rank 3\n Weapons: PPSh-41 x6, DP-27 x4, Mosin-Nagant 1891/30 [Veteran] x4\n AT: RPG-43 AT grenade ~3, RPG-40 AT grenade ~3"}
-; carddesc v1 a5233249 2026-12-10
-{"smgs_y42(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x6 | SMGs: Thompson M1A1 x6\n Grenades: Mk2 grenade x24 | Smoke: ~4\n Tools: Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 7dd893ec 2026-12-10
-{"riflemans_y42(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x10, M1918 B.A.R. | SMGs: Thompson M1A1\n Grenades: Mk2 grenade x22 | Smoke: ~5\n Tools: Shovel and bags x11\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 9cfcc234 2026-12-26
+{"smgs_y42(usa)" "Men 11 | Skill 3 (leader 4)\n Rifles: M1 Garand x10 | MGs: .30 cal M1919 A6\n Grenades: Mk2 grenade x20 | Smoke: ~4\n Tools: Shovel and bags x10\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 5634d9f8 2026-12-26
+{"riflemans_y42(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x10, M1903A3 Springfield, M1 Garand w/ M7 Grenade Launcher, M1918 B.A.R.\n AT: M9A1 Anti-tank grenade (HEAT)\n Grenades: Mk2 grenade x20, M2A1 Frag grenade x5\n Smoke: ~5 | Tools: Shovel and bags x11, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 919e1c87 2026-12-10
 {"riflemans_bar_y42(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x9, M1918 B.A.R. x2\n SMGs: Thompson M1A1 | Grenades: Mk2 grenade x20\n Smoke: ~4 | Tools: Shovel and bags x11\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 01542ad5 2026-12-10
-{"specialinf_y42(usa)" "Men 12 | Skill 4 (leader 5)\n Rifles: M1 Garand x10, M1918 B.A.R. | SMGs: Thompson M1A1\n AT: Dynamite x10 | Grenades: Mk2 grenade x24\n Smoke: ~22 | Tools: Shovel and bags x11\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 110c5768 2026-12-10
-{"elites_y42(usa)" "Men 12 | Skill 5 (leader 6)\n Rifles: M1A1 Carbine x4, M1 Garand x5, M1918 B.A.R.\n Snipers: M1903A4 Springfield w/ M73 Scope\n SMGs: Thompson M1A1 | MGs: .30 cal M1919 A6\n Grenades: Mk2 grenade x24, Satchel charge x9 | Smoke: ~20\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 61dcbbbf 2026-12-10
-{"paramarines_y42(usa)" "Men 12 | Skill 6\n Rifles: M1941 Johnson Rifle x3, M1 Garand x4, M1941 Johnson LMG x2, M1A1 Carbine\n SMGs: M50 Reising x2 | AT: Boys .55 Mk.I, Dynamite x7\n Grenades: Mk2 grenade x24 | Smoke: ~19\n Tools: Shovel and bags x9\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 ecfdc8a6 2026-12-10
-{"stormtroopers_y42(usa)" "Men 10 | Skill 6\n Rifles: M1 Carbine x3, M1918 B.A.R. x2, M1 Garand x5\n AT: Bazooka M9A1 (8 rockets), Dynamite x2\n Grenades: Mk2 grenade x18 | Smoke: ~14"}
+; carddesc v1 66bef2b2 2026-12-26
+{"specialinf_y42(usa)" "Men 9 | Skill 4 (leader 5)\n Rifles: M1918 B.A.R., M1903A3 Springfield x7, M1 Garand w/ M7 Grenade Launcher\n SMGs: M50 Reising | AT: M9A1 Anti-tank grenade (HEAT)\n Grenades: Mk2 grenade x16, M2A1 Frag grenade x5\n Smoke: ~14 | Tools: Shovel and bags x8, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 b06a4867 2026-12-26
+{"elites_y42(usa)" "Men 12 | Skill 5 (leader 6)\n Rifles: M1 Garand x10 | SMGs: Thompson M1A1\n MGs: .30 cal M1919 A6\n Grenades: Mk2 grenade x24, Satchel charge x11\n Smoke: ~22"}
+; carddesc v1 a3b54117 2026-12-26
+{"paramarines_y42(usa)" "Men 12 | Skill 6\n Rifles: M1941 Johnson LMG x3, Boys .55 Mk.I\n SMGs: M50 Reising x9 | Grenades: Mk2 grenade x24\n Smoke: ~17 | Tools: Shovel and bags x3\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 bcba09cf 2026-12-26
+{"stormtroopers_y42(usa)" "Men 11 | Skill 6\n Rifles: M1 Garand x9, M1918 B.A.R. x2, Boys .55 Mk.I\n AT: Dynamite x2 | Grenades: Mk2 grenade x22\n Smoke: ~17"}
 ; carddesc v1 29f81d08 2026-12-10
 {"devils_brigade_y42(usa)" "Men 12 | Skill 6 (leader 7)\n Rifles: M1 Garand x10, M1 Garand w/ M7 Grenade Launcher x2, M1941 Johnson LMG\n SMGs: Thompson M1A1\n AT: M9A1 Anti-tank grenade (HEAT) ~2, Dynamite\n Grenades: Mk2 grenade x20, Satchel charge x9, M2A1 Frag grenade ~12\n Smoke: ~13"}
-; carddesc v1 bc3194a9 2026-12-10
-{"ap_miners_y42(usa)" "Men 4 | Skill 3\n SMGs: M3 Grease Gun x4 | Mines: AP mine x60\n Tools: Barbed wire x4 | Builds: barbed wire"}
-; carddesc v1 f069f563 2026-12-10
-{"at_miners_y42(usa)" "Men 4 | Skill 3\n SMGs: M3 Grease Gun x4 | AT: AT mine x28\n Tools: Hedgehog x4 | Builds: hedgehog (AT, big AT)"}
-; carddesc v1 4016558a 2026-12-10
-{"sappers_y42(usa)" "Men 2 | Skill 3\n SMGs: M3 Grease Gun x2 | AT: Dynamite x4\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
-; carddesc v1 9780db0e 2026-12-10
-{"elite_tankmans_y42(usa)" "Men 5 | Skill 4 (leader 5)\n SMGs: M3 Grease Gun | Tools: Small shovel x5\n Builds: shovel scrape"}
+; carddesc v1 28c27f75 2026-12-26
+{"ap_miners_y42(usa)" "Men 4 | Skill 3\n Rifles: M1 Garand x4 | Mines: AP mine x60\n Tools: Barbed wire x4"}
+; carddesc v1 caab7bf0 2026-12-26
+{"at_miners_y42(usa)" "Men 4 | Skill 3\n Rifles: M1 Garand x4 | AT: AT mine x28\n Tools: Hedgehog x4"}
+; carddesc v1 f9b75056 2026-12-26
+{"sappers_y42(usa)" "Men 2 | Skill 3\n Rifles: M1 Garand x2 | AT: Dynamite x4\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
+; carddesc v1 b8a19fb7 2026-12-26
+{"elite_tankmans_y42(usa)" "Men 5 | Skill 4 (leader 5)\n SMGs: Thompson M1A1 | Tools: Small shovel x5\n Builds: shovel scrape"}
 ; carddesc v1 45afc836 2026-12-10
 {"riflemans2_y42(usa)" "Men 1 | Skill 3\n Rifles: M1 Garand | Grenades: Mk2 grenade x2\n Smoke: ~1 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 db1c2450 2026-12-10
 {"rifle3_y42(usa)" "Men 1 | Skill 3\n Rifles: M1 Carbine | Grenades: Mk2 grenade x2\n Smoke: ~1 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 be6dff2a 2026-12-10
 {"smgs2_y42(usa)" "Men 1 | Skill 3\n SMGs: Thompson M1A1 | Grenades: Mk2 grenade x2"}
-; carddesc v1 f94e9e62 2026-12-10
-{"shotguns_y42(usa)" "Men 2 | Skill 3\n Rifles: M12 Shotgun x2 | Grenades: Mk2 grenade x4\n Smoke: 2"}
+; carddesc v1 2d9a25c8 2026-12-26
+{"shotguns_y42(usa)" "Men 1 | Skill 3\n Rifles: M12 Shotgun | Grenades: Mk2 grenade x2\n Smoke: 1"}
 ; carddesc v1 98a69ff1 2026-12-10
 {"bazookers_y42(usa)" "Men 2 | Skill 3\n Rifles: M1 Garand x2 | AT: Bazooka M1A1 (12 rockets)\n Grenades: Mk2 grenade x2 | Smoke: 1"}
 ; carddesc v1 33777976 2026-12-10
 {"stormtrooper5_y42(usa)" "Men 2 | Skill 6\n Rifles: M1 Carbine x2 | AT: Bazooka M9A1 (12 rockets)\n Grenades: Mk2 grenade x2 | Smoke: 1"}
-; carddesc v1 3a26b69a 2026-12-10
-{"mgs2_y42(usa)" "Men 1 | Skill 3\n Rifles: M1918 B.A.R. | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 cb26388c 2026-12-26
+{"mgs2_y42(usa)" "Men 3 | Skill 3\n Rifles: M1918 B.A.R., M1 Garand x2\n Grenades: Mk2 grenade x2 | Smoke: ~1\n Tools: Shovel and bags x3, Small shovel\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 ef302a9c 2026-12-10
 {"mg2_y42(usa)" "Men 1 | Skill 3\n MGs: .30 cal M1919 A6 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 c32620f3 2026-12-10
 {"elite3_y42(usa)" "Men 2 | Skill 5\n Rifles: M1918 B.A.R., M1A1 Carbine\n Grenades: Mk2 grenade x4, Satchel charge | Smoke: ~2\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 10d9afa5 2026-12-10
-{"elite6_y42(usa)" "Men 2 | Skill 4\n Rifles: M1918 B.A.R., M1 Garand | AT: Dynamite\n Grenades: Mk2 grenade x4 | Smoke: 2\n Tools: Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 942e432f 2026-12-26
+{"elite6_y42(usa)" "Men 3 | Skill 4\n Rifles: M1918 B.A.R., M1903A3 Springfield x2\n Grenades: Mk2 grenade x6 | Smoke: 4\n Tools: Shovel and bags x3\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 d4e07d37 2026-12-10
 {"stormtrooper6_y42(usa)" "Men 2 | Skill 6\n Rifles: M1918 B.A.R., M1 Garand\n Grenades: Mk2 grenade x4 | Smoke: 3\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 e58cd594 2026-12-10
 {"elite3b_y42(usa)" "Men 2 | Skill 5\n Rifles: M1A1 Carbine x2 | MGs: .30 cal M1919 A6\n Grenades: Mk2 grenade x4, Satchel charge | Smoke: ~2"}
-; carddesc v1 2ddf0a89 2026-12-10
-{"paramarine3_y42(usa)" "Men 2 | Skill 6\n Rifles: M1941 Johnson LMG, M1941 Johnson Rifle\n AT: Dynamite | Grenades: Mk2 grenade x4\n Smoke: ~2 | Tools: Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 0c014bc8 2026-12-10
-{"flamers_y42(usa)" "Men 2 | Skill 3\n SMGs: M3 Grease Gun | Flame: M2 Flamethrower\n Grenades: Mk2 grenade x2 | Smoke: 1"}
+; carddesc v1 f9c8092f 2026-12-26
+{"paramarine3_y42(usa)" "Men 3 | Skill 6\n Rifles: M1941 Johnson LMG | SMGs: M50 Reising x2\n Grenades: Mk2 grenade x6 | Smoke: ~4\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 419b2c45 2026-12-26
+{"flamers_y42(usa)" "Men 2 | Skill 3\n Rifles: M1 Garand | Flame: M2 Flamethrower\n Grenades: Mk2 grenade x2 | Smoke: 1"}
 ; carddesc v1 0b72b371 2026-12-10
 {"snipers_y42(usa)" "Men 1 | Skill 4\n Snipers: M1903A4 Springfield w/ M73 Scope\n Grenades: Mk2 grenade x2"}
 ; carddesc v1 57c9c6d1 2026-12-10
 {"officers_y42(usa)" "Men 1 | Skill 5\n Arms: Colt M1911A1 | Smoke: 5\n Special: Binocular"}
-; carddesc v1 d6970adf 2026-12-10
-{"radioman_mortar_y42(usa)" "Men 1 | Skill 3\n SMGs: M3 Grease Gun | Arms: Medium Mortar signal gun"}
+; carddesc v1 772cd3bc 2026-12-26
+{"radioman_mortar_y42(usa)" "Men 1 | Skill 3\n Rifles: M1 Carbine | Arms: Medium Mortar signal gun\n Tools: Small shovel | Builds: shovel scrape"}
 ; carddesc v1 e78697c5 2026-12-10
 {"ap_miners_y41_42_43(ger)" "Men 4 | Skill 4\n SMGs: MP 40 x4 | AT: Hafthohlladung AT grenade x4\n Mines: S-mine (AP) x60 | Tools: Barbed wire x4\n Builds: barbed wire"}
 ; carddesc v1 bff821d9 2026-12-10
@@ -980,16 +980,16 @@
 {"grenadier_sa_y43(ger)" "Men 1 | Skill 4\n Rifles: G43\n Grenades: M24 grenade x2, M24x5 bundle grenade 12%\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 10bf5498 2026-12-10
 {"smgs2_40_y41_42_43(ger)" "Men 1 | Skill 4\n SMGs: MP 40\n Grenades: M24 grenade x2, M24x5 bundle grenade 12%"}
-; carddesc v1 2ffd1fb2 2026-12-10
-{"at_rifles_y41_42_43(ger)" "Men 2 | Skill 5\n SMGs: MP 40 | AT: PzB 39, Hafthohlladung AT grenade x2\n Grenades: M24 grenade x2 | Smoke: 1"}
+; carddesc v1 0d81e562 2026-12-26
+{"at_rifles_y41_42_43(ger)" "Men 2 | Skill 5\n Rifles: Karabiner 98k\n AT: PzB 39, Hafthohlladung AT grenade x2\n Grenades: M24 grenade x2 | Smoke: 1"}
 ; carddesc v1 4da9cb6b 2026-12-10
 {"bazookers_y43(ger)" "Men 2 | Skill 5\n Rifles: Karabiner 98k | Arms: Walther P38\n AT: RPzB 54 'Panzerschreck' (10 rockets), Hafthohlladung AT grenade x2\n Grenades: M24 grenade x2 | Smoke: 1"}
 ; carddesc v1 8636c42c 2026-12-10
 {"stormtrooper5_y43(ger)" "Men 2 | Skill 6\n SMGs: MP 40 | Arms: Walther P38\n AT: RPzB 54 'Panzerschreck' (10 rockets), Hafthohlladung AT grenade x2\n Grenades: M24 grenade x2"}
-; carddesc v1 cb362eee 2026-12-11
-{"mg2_y41_42_43(ger)" "Men 2 | Skill 4\n Rifles: Karabiner 98k | MGs: MG 34\n Arms: Walther P38\n Tools: Shovel and bags x2, MG barrel case\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 aef6b069 2026-12-11
-{"mgs2_y42_43(ger)" "Men 2 | Skill 4\n Rifles: Karabiner 98k | MGs: MG 42\n Arms: Walther P38\n Tools: Shovel and bags x2, MG barrel case\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 a0d54add 2026-12-26
+{"mg2_y41_42_43(ger)" "Men 3 | Skill 4\n Rifles: Karabiner 98k x2 | MGs: MG 34\n Arms: Walther P38\n Tools: Shovel and bags x3, MG barrel case, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 791ca870 2026-12-26
+{"mgs2_y42_43(ger)" "Men 3 | Skill 4\n Rifles: Karabiner 98k x2 | MGs: MG 42\n Arms: Walther P38\n Tools: Shovel and bags x3, MG barrel case, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 e265e741 2026-12-10
 {"elite3_y43(ger)" "Men 3 | Skill 7\n Rifles: FG-42, Karabiner 98k [Veteran] x2\n AT: Panzerwurfmine x3 | Grenades: M39 grenade x6\n Smoke: 1 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 e43ed84c 2026-12-10
@@ -1036,10 +1036,10 @@
 {"at_rifles_y41_42_43(ger_ss)" "Men 2 | Skill 5\n SMGs: MP 40 | AT: PzB 39, Hafthohlladung AT grenade x2\n Grenades: M24 grenade x2 | Smoke: 1"}
 ; carddesc v1 18167714 2026-12-10
 {"bazookers_y43(ger_ss)" "Men 2 | Skill 6\n Rifles: Karabiner 98k [Veteran] | Arms: Walther P38\n AT: RPzB 54 'Panzerschreck' (12 rockets), Hafthohlladung AT grenade x2\n Grenades: M39 grenade x2"}
-; carddesc v1 a6f5d188 2026-12-11
-{"mg2_y41_42_43(ger_ss)" "Men 2 | Skill 5\n Rifles: Karabiner 98k | MGs: MG 34\n Arms: Walther P38 | Grenades: M24 grenade x2\n Tools: Shovel and bags x2, MG barrel case\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 afebf6c1 2026-12-11
-{"mgs2_y42_43(ger_ss)" "Men 2 | Skill 5\n Rifles: Karabiner 98k | MGs: MG 42\n Arms: Walther P38 | Grenades: M24 grenade x2\n Tools: Shovel and bags x2, MG barrel case\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 19d9390b 2026-12-26
+{"mg2_y41_42_43(ger_ss)" "Men 3 | Skill 5\n Rifles: Karabiner 98k x2 | MGs: MG 34\n Arms: Walther P38 | Grenades: M24 grenade x4\n Tools: Shovel and bags x3, MG barrel case, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 907f7482 2026-12-26
+{"mgs2_y42_43(ger_ss)" "Men 3 | Skill 5\n Rifles: Karabiner 98k x2 | MGs: MG 42\n Arms: Walther P38 | Grenades: M24 grenade x4\n Tools: Shovel and bags x3, MG barrel case, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 25a87a20 2026-12-11
 {"tk_pzgren_mg_39_y41_42_43(ger_ss)" "Men 3 | Skill 6, start rank 2\n Rifles: Karabiner 98k [Veteran] x2 | MGs: MG 34\n Arms: Walther P38 | Grenades: M24 grenade x4\n Tools: Shovel and bags x3, MG barrel case\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 3d484ede 2026-12-11
@@ -1056,34 +1056,34 @@
 {"sniper3_y42_43(ger_ss)" "Men 1 | Skill 6\n Rifles: G43 w/ ZF-4 Scope | Tools: Camouflage kit x3\n Builds: camouflage"}
 ; carddesc v1 cd323c19 2026-12-10
 {"officers_y41_42_43(ger_ss)" "Men 1 | Skill 5\n Arms: Luger P08 | Smoke: 5\n Special: Binocular"}
-; carddesc v1 8b66a474 2026-12-10
-{"veteran_sniper_hero_y43_45(ger_ss)" "Men 1 | Skill 7\n Snipers: Karabiner 98k w/ ZF-39 Scope [Veteran]\n Tools: Camouflage kit x3 | Builds: camouflage"}
+; carddesc v1 7cf5fcfd 2026-12-26
+{"veteran_sniper_hero_y43_45(ger_ss)" "Men 1 | Skill 7\n Snipers: Karabiner 98k w/ ZF-39 Scope [Veteran]\n Tools: Small shovel | Builds: shovel scrape"}
 ; carddesc v1 8b66a474 2026-12-10
 {"veteran_sniper_hero_y41_42(ger_ss)" "Men 1 | Skill 7\n Snipers: Karabiner 98k w/ ZF-39 Scope [Veteran]\n Tools: Camouflage kit x3 | Builds: camouflage"}
 ; carddesc v1 bf9e543f 2026-12-11
 {"ss_grenadiers_with_grosse_panzergranate_61_hero_y45(ger_ss)" "Men 9 | Skill 5 (2 leaders 6)\n Rifles: Karabiner 98k x5, Karabiner 98k Gewehrgranatgerat, G43\n SMGs: MP 40, StG 44 | MGs: MG 42\n AT: Panzerfaust 60 25%, Panzerfaust 100 ~1, Gew.Pz.Gr.61 Gross ~2\n Grenades: M24 grenade x14, M24x5 bundle grenade ~2, Gew.Spr.Gr. ~6\n Smoke: 2 | Tools: Shovel and bags x7, MG barrel case\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 9621cbfe 2026-12-10
 {"riflemans_can_y41(eng)" "Men 10 | Skill 3 (leader 4)\n Rifles: Lee-Enfield No.1 Mk.III* x9 | MGs: Bren\n AT: AT grenade N73 | Grenades: Mills bomb No.36 x10\n Smoke: 3 | Tools: Shovel and bags x9\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 12880b5e 2026-12-10
-{"riflemans_scot_y41(eng)" "Men 10 | Skill 5 (leader 6)\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran], Lee-Enfield No.1 Mk.III* x8\n MGs: Bren | AT: AT grenade N73\n Grenades: Mills bomb No.36 x10 | Smoke: 3\n Tools: Shovel and bags x9\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 e8d31ad8 2026-12-10
-{"elites_40_y41(eng)" "Men 10 | Skill 6 (leader 7)\n Rifles: De Lisle Carbine x4\n SMGs: Sten Mk.V, Sten Mk.VI w/ Suppressor x3\n MGs: Bren x2 | AT: AT grenade N73 x10, AT mine x7\n Grenades: Mills bomb No.36 x20 | Smoke: ~11\n Tools: Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 86fcac02 2026-12-10
-{"paratroopers_y41(eng)" "Men 10 | Skill 6 (2 leaders 7)\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x2\n SMGs: Sten Mk.V x5 | MGs: Bren x3\n Mortars: 2-inch Mk.II | AT: AT grenade N73 x10\n Grenades: Mills bomb No.36 x20 | Smoke: ~10"}
-; carddesc v1 b5a784b3 2026-12-10
-{"stormtroopers_y41(eng)" "Men 10 | Skill 7\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x4\n SMGs: Sten Mk.V x4 | MGs: Bren x2\n AT: P.I.A.T. Mk.I (5 rockets), Boys .55 Mk.I, AT grenade N73 x7, Dynamite\n Grenades: Mills bomb No.36 x20 | Smoke: ~19\n Tools: Shovel and bags x4\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 2bec96ed 2026-12-10
-{"ap_miners_y41(eng)" "Men 4 | Skill 3\n SMGs: Sten Mk.II x4 | Mines: AP mine x60\n Tools: Barbed wire x4 | Builds: barbed wire"}
-; carddesc v1 64722b1a 2026-12-10
-{"at_miners_y41(eng)" "Men 4 | Skill 3\n SMGs: Sten Mk.II x4 | AT: AT mine x28\n Tools: Hedgehog x4 | Builds: hedgehog (AT, big AT)"}
-; carddesc v1 a9694b52 2026-12-10
-{"sappers_y41(eng)" "Men 2 | Skill 3\n SMGs: Sten Mk.II x2 | AT: Dynamite x4\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
-; carddesc v1 e2aaea86 2026-12-10
-{"tankmans_y41(eng)" "Men 5 | Skill 4\n SMGs: Sten Mk.II | Tools: Small shovel x5\n Builds: shovel scrape"}
-; carddesc v1 1fcd1193 2026-12-10
-{"elite_tankmans_y41(eng)" "Men 5 | Skill 4 (leader 5)\n SMGs: Sten Mk.II x5 | Tools: Small shovel x5\n Builds: shovel scrape"}
-; carddesc v1 f49abf24 2026-12-10
-{"at_rifles_y41(eng)" "Men 2 | Skill 2 (1 man 1)\n SMGs: Sten Mk.II x2\n AT: Boys .55 Mk.I, AT grenade N73 x2\n Grenades: Mills bomb No.36 x2 | Smoke: 1"}
+; carddesc v1 3becfc9b 2026-12-26
+{"riflemans_scot_y41(eng)" "Men 10 | Skill 5 (leader 6)\n Rifles: Lee-Enfield No.1 Mk.III* x8 | SMGs: Thompson M1A1\n MGs: Bren | AT: AT grenade N73\n Grenades: Mills bomb No.36 x10 | Smoke: 2\n Tools: Small shovel x10, Shovel and bags x9\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 cad103d0 2026-12-26
+{"elites_40_y41(eng)" "Men 10 | Skill 6 (leader 7)\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x7\n SMGs: Thompson M1A1 | MGs: Bren x2\n AT: AT grenade N73 x10, AT mine x5\n Grenades: Mills bomb No.36 x20 | Smoke: ~10\n Tools: Small shovel x10, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 8e360887 2026-12-26
+{"paratroopers_y41(eng)" "Men 10 | Skill 6 (2 leaders 7)\n Rifles: Lee-Enfield No.1 Mk.III*, Lee-Enfield No.1 Mk.III* [Veteran] x4\n SMGs: Thompson M1A1 x2 | MGs: Bren x3\n Mortars: 2-inch Mk.II | AT: AT grenade N73 x10\n Grenades: Mills bomb No.36 x20 | Smoke: ~11\n Tools: Small shovel | Builds: shovel scrape"}
+; carddesc v1 05a7ac42 2026-12-26
+{"stormtroopers_y41(eng)" "Men 10 | Skill 7\n Rifles: Boys .55 Mk.I, Lee-Enfield No.1 Mk.III* [Veteran] x5\n SMGs: Thompson M1A1 x3 | MGs: Bren x2\n AT: AT grenade N73 x8, Dynamite\n Grenades: Mills bomb No.36 x20 | Smoke: ~19\n Tools: Small shovel x2, Shovel and bags x5\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 8a0046ff 2026-12-26
+{"ap_miners_y41(eng)" "Men 4 | Skill 3\n Rifles: Lee-Enfield No.1 Mk.III* x4 | Mines: AP mine x60\n Tools: Barbed wire x4"}
+; carddesc v1 9b3c6511 2026-12-26
+{"at_miners_y41(eng)" "Men 4 | Skill 3\n Rifles: Lee-Enfield No.1 Mk.III* x4 | AT: AT mine x28\n Tools: Hedgehog x4"}
+; carddesc v1 4529c525 2026-12-26
+{"sappers_y41(eng)" "Men 2 | Skill 3\n Rifles: Lee-Enfield No.1 Mk.III* x2 | AT: Dynamite x4\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
+; carddesc v1 95f9c8b8 2026-12-26
+{"tankmans_y41(eng)" "Men 5 | Skill 4\n Tools: Small shovel x5 | Builds: shovel scrape"}
+; carddesc v1 2849b1ab 2026-12-26
+{"elite_tankmans_y41(eng)" "Men 5 | Skill 4 (leader 5)\n Tools: Small shovel x5 | Builds: shovel scrape"}
+; carddesc v1 5e181d0d 2026-12-26
+{"at_rifles_y41(eng)" "Men 2 | Skill 2\n Rifles: Boys .55 Mk.I, Lee-Enfield No.1 Mk.III* x2\n AT: AT grenade N73 x2 | Grenades: Mills bomb No.36 x2\n Smoke: 1"}
 ; carddesc v1 fa3913a7 2026-12-10
 {"elite3_y41(eng)" "Men 3 | Skill 6\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x2 | MGs: Bren\n AT: AT grenade N73 x3, AT mine x2\n Grenades: Mills bomb No.36 x6 | Smoke: ~3\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 08c5f53a 2026-12-10
@@ -1096,14 +1096,14 @@
 {"officers_y41(eng)" "Men 1 | Skill 5\n Arms: Enfield No. 2 | Smoke: 5\n Special: Binocular"}
 ; carddesc v1 33305767 2026-12-10
 {"snipers_d_y41(eng)" "Men 1 | Skill 6\n Snipers: Lee-Enfield No.1 Mk.III* (T) [Veteran]\n Tools: Camouflage kit x3 | Builds: camouflage"}
-; carddesc v1 4b8cc06a 2026-12-10
-{"paratrooper_platoon_hero_y45(eng)" "Men 34 | Skill 6 (7 leaders 7)\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x20\n SMGs: Sten Mk.V x10 | MGs: Bren x4\n Mortars: 2-inch Mk.II x3 | AT: AT grenade N73 x34\n Grenades: Mills bomb No.36 x68 | Smoke: ~48"}
-; carddesc v1 638481bd 2026-12-10
-{"ap_miners_y42_43(jap)" "Men 4 | Skill 2\n SMGs: Type 100 SMG x4 | Mines: AP mine x60\n Tools: Barbed wire x4 | Builds: barbed wire"}
-; carddesc v1 ae7195ed 2026-12-10
-{"at_miners_y42_43(jap)" "Men 4 | Skill 2\n SMGs: Type 100 SMG x4 | AT: AT mine x28\n Tools: Hedgehog x4 | Builds: hedgehog (AT, big AT)"}
-; carddesc v1 fe6829a0 2026-12-10
-{"sappers_y42_43(jap)" "Men 2 | Skill 2\n SMGs: Type 100 SMG x2 | AT: Dynamite x4\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
+; carddesc v1 a80443f9 2026-12-26
+{"paratrooper_platoon_hero_y45(eng)" "Men 34 | Skill 6 (7 leaders 7)\n Rifles: Lee-Enfield No.1 Mk.III* [Veteran] x17, Lee-Enfield No.1 Mk.III* (T) [Veteran] x3\n SMGs: Sten Mk.V x10 | MGs: Bren x4\n Mortars: 2-inch Mk.II x3 | AT: AT grenade N73 x34\n Grenades: Mills bomb No.36 x68 | Smoke: ~45\n Tools: Small shovel x34 | Builds: shovel scrape"}
+; carddesc v1 20cd0f52 2026-12-26
+{"ap_miners_y42_43(jap)" "Men 4 | Skill 2\n Rifles: Type 38 Arisaka x4 | Mines: AP mine x60\n Tools: Barbed wire x4"}
+; carddesc v1 5b0c91cd 2026-12-26
+{"at_miners_y42_43(jap)" "Men 4 | Skill 2\n Rifles: Type 38 Arisaka x4 | AT: AT mine x28\n Tools: Hedgehog x4"}
+; carddesc v1 19a1e207 2026-12-26
+{"sappers_y42_43(jap)" "Men 2 | Skill 2\n Rifles: Type 38 Arisaka x2 | AT: Dynamite x4\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
 ; carddesc v1 4730dfa5 2026-12-10
 {"riflemans2b_y42_43(jap)" "Men 1 | Skill 3\n Rifles: Type 38 Arisaka | Grenades: Type 97 grenade\n Mines: AP mine x2 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 ecc7e90f 2026-12-10
@@ -1112,24 +1112,24 @@
 {"smgs2_y42_43(jap)" "Men 1 | Skill 3\n SMGs: Type 100 SMG | AT: Type 3 AT grenade\n Grenades: Type 97 grenade x2 | Smoke: ~1"}
 ; carddesc v1 44eea221 2026-12-10
 {"smg3_y42_43(jap)" "Men 1 | Skill 2\n SMGs: Type 2 SMG | AT: Type 3 AT grenade\n Grenades: Type 97 grenade x2 | Smoke: 1"}
-; carddesc v1 20b66136 2026-12-10
-{"type89mortarinf_y42_43(jap)" "Men 1 | Skill 3\n Rifles: Type 44 Carbine\n Mortars: Type89 Grenade Discharger"}
-; carddesc v1 f9ad1f6d 2026-12-10
-{"kamikaze_y42_43(jap)" "Men 2 | Skill 5\n SMGs: Type 100 SMG x2 | AT: Type 99 AT grenade x2"}
-; carddesc v1 da6f26f9 2026-12-10
-{"at_rifles_y42_43(jap)" "Men 2 | Skill 1\n SMGs: Type 100 SMG x2\n AT: Type 97 Automatic Cannon, Type 3 AT grenade x2\n Grenades: Type 97 grenade x2"}
-; carddesc v1 7d3f7b9d 2026-12-10
-{"mg3_y42_43(jap)" "Men 1 | Skill 3\n MGs: Type 11 MG | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 af1acb32 2026-12-10
-{"mgs2_y42_43(jap)" "Men 1 | Skill 3\n MGs: Type 99 LMG | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 e912488a 2026-12-26
+{"type89mortarinf_y42_43(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger | Tools: Small shovel\n Builds: shovel scrape"}
+; carddesc v1 37e86eab 2026-12-26
+{"kamikaze_y42_43(jap)" "Men 2 | Skill 5\n Rifles: Type 99 Arisaka x2\n Grenades: Type 99 AT grenade x2"}
+; carddesc v1 4c667e35 2026-12-26
+{"at_rifles_y42_43(jap)" "Men 4 | Skill 3 (1 man 1)\n Rifles: Type 97 Automatic Cannon, Type 38 Arisaka x4\n Grenades: Type 97 grenade x3 | Mines: AP mine x6\n Tools: Shovel and bags x3\n Builds: foxhole (shallow, deep), breastwork"}
+; carddesc v1 013f4267 2026-12-26
+{"mg3_y42_43(jap)" "Men 4 | Skill 3\n Rifles: Type 38 Arisaka x3 | MGs: Type 11 MG\n Grenades: Type 97 grenade x3 | Mines: AP mine x6\n Tools: Shovel and bags x4, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 3bec3910 2026-12-26
+{"mgs2_y42_43(jap)" "Men 4 | Skill 3\n Rifles: Type 99 Arisaka x3 | MGs: Type 99 LMG\n Grenades: Type 97 grenade x3 | Mines: AP mine x6\n Tools: Shovel and bags x4, Small shovel x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; carddesc v1 63a8ab55 2026-12-10
 {"elite_ig2_y42_43(jap)" "Men 4 | Skill 5\n Rifles: Type 99 Arisaka x3 | MGs: Type 99 LMG\n AT: Type 3 AT grenade x7 | Grenades: Type 97 grenade x14\n Mines: AP mine x15 | Tools: Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 42d43771 2026-12-11
 {"elite3_y42_43(jap)" "Men 4 | Skill 6\n Rifles: Type 99 Arisaka w/ bayonet [Veteran] x3\n MGs: Type 99 LMG | AT: Type 3 AT grenade x4, Dynamite x3\n Grenades: Type 97 grenade x11 | Smoke: 3\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 5c6bad6b 2026-12-11
 {"stormtrooper6_y42_43(jap)" "Men 4 | Skill 7\n Rifles: Type 38 Arisaka [Veteran] x3 | MGs: Type 99 LMG\n AT: Dynamite, Type 3 AT grenade x3\n Grenades: Type 97 grenade x14 | Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 47d9f626 2026-12-10
-{"flamers_y42_43(jap)" "Men 2 | Skill 2\n SMGs: Type 100 SMG | Flame: Flammenwerfer 35\n AT: Type 3 AT grenade | Grenades: Type 97 grenade x2"}
+; carddesc v1 1347de14 2026-12-26
+{"flamers_y42_43(jap)" "Men 2 | Skill 2 (1 man 3)\n Rifles: Type 38 Arisaka | Flame: Flammenwerfer 35\n Grenades: Type 97 grenade | Mines: AP mine x2\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 ac25f0a7 2026-12-10
 {"snipers2_y42_43(jap)" "Men 1 | Skill 5\n Snipers: Type 97 Arisaka w/ 2.5x Scope\n Tools: Camouflage kit x3, Camouflaged Platform\n Builds: tree line, camouflage"}
 ; carddesc v1 9d2a0d70 2026-12-10
@@ -1138,12 +1138,12 @@
 {"officers_y42_43(jap)" "Men 1 | Skill 3\n Arms: Type 14 Nambu | Smoke: 5\n Special: Binocular"}
 ; carddesc v1 9d2a0d70 2026-12-10
 {"snipers_d_y42_43(jap)" "Men 1 | Skill 5\n Snipers: Type 99 Arisaka w/ 2.5x Scope\n Tools: Camouflage kit x3, Camouflaged Platform\n Builds: tree line, camouflage"}
-; carddesc v1 65ca3bb9 2026-12-10
-{"ap_miners_y41_42(rus)" "Men 4 | Skill 2\n SMGs: PPSh-41 x4 | Mines: AP mine x60\n Tools: Barbed wire x4 | Builds: barbed wire"}
-; carddesc v1 d95a33f5 2026-12-10
-{"at_miners_y41_42(rus)" "Men 4 | Skill 2\n SMGs: PPSh-41 x4 | AT: AT mine x28\n Tools: Hedgehog x4 | Builds: hedgehog (AT, big AT)"}
-; carddesc v1 646cb697 2026-12-10
-{"sappers_y41_42(rus)" "Men 2 | Skill 2\n SMGs: PPSh-41 x2 | AT: Dynamite x4\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
+; carddesc v1 22791c15 2026-12-26
+{"ap_miners_y41_42(rus)" "Men 4 | Skill 2\n Rifles: Mosin-Nagant 1891/30 x3 | SMGs: PPSh-41\n Mines: AP mine x60 | Tools: Barbed wire x4"}
+; carddesc v1 6f60c80b 2026-12-26
+{"at_miners_y41_42(rus)" "Men 4 | Skill 2\n Rifles: Mosin-Nagant 1891/30 x3 | SMGs: PPSh-41\n AT: AT mine x28 | Tools: Hedgehog x4"}
+; carddesc v1 788657ee 2026-12-26
+{"sappers_y41_42(rus)" "Men 2 | Skill 2\n Rifles: Mosin-Nagant 1891/30 | SMGs: PPSh-41\n AT: Dynamite x4 | Mines: Mine Detector x2\n Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
 ; carddesc v1 548f5924 2026-12-10
 {"tankmans_y41_42(rus)" "Men 5 | Skill 4\n SMGs: PPSh-41"}
 ; carddesc v1 eabaece5 2026-12-10
@@ -1154,13 +1154,13 @@
 {"rifle_sa_y41_42(rus)" "Men 1 | Skill 3\n Rifles: SVT-40\n Grenades: F1 grenade, Incendiary Mixture 25%\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
 ; carddesc v1 0acf3938 2026-12-10
 {"smgs2_y41_42(rus)" "Men 1 | Skill 2\n SMGs: PPSh-41 | AT: RPG-40 AT grenade 25%\n Grenades: F1 grenade ~2, Incendiary Mixture 25%"}
-; carddesc v1 d930f586 2026-12-10
-{"at_rifles_y41_42(rus)" "Men 2 | Skill 3\n SMGs: PPSh-41 | AT: PTRD-41, RPG-40 AT grenade x2\n Grenades: F1 grenade x2 | Smoke: 1"}
+; carddesc v1 be6dd72f 2026-12-26
+{"at_rifles_y41_42(rus)" "Men 2 | Skill 3\n Rifles: Mosin-Nagant 1891/30\n AT: PTRD-41, RPG-40 AT grenade x2\n Grenades: F1 grenade x2 | Smoke: 1"}
 ; carddesc v1 b00b1d18 2026-12-10
 {"bazookers_y41_42(rus)" "Men 2 | Skill 3\n SMGs: PPSh-41\n AT: Bazooka M1A1 (10 rockets), RPG-40 AT grenade x2\n Grenades: F1 grenade x2 | Smoke: 1"}
 ; carddesc v1 0e55b018 2026-12-10
 {"elite3_y41_42(rus)" "Men 3 | Skill 4\n Rifles: Mosin-Nagant 1891/30 x2 | MGs: DP-27\n Grenades: F1 grenade x6, RG42x3 bundle grenade x3\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
-; carddesc v1 fd69747d 2026-12-10
+; carddesc v1 fd69747d 2026-12-26
 {"flamers_y41_42(rus)" "Men 2 | Skill 2\n SMGs: PPSh-41 | Flame: M2 Flamethrower\n AT: RPG-40 AT grenade | Grenades: F1 grenade x2\n Smoke: 1"}
 ; carddesc v1 d5c830b6 2026-12-10
 {"snipers_y41_42(rus)" "Men 2 | Skill 5\n Snipers: Mosin-Nagant 1891/30 w/ PU Scope x2\n Tools: Camouflage kit x6 | Builds: camouflage"}
@@ -1172,38 +1172,38 @@
 {"radioman_mortar_y41_42(rus)" "Men 1 | Skill 2\n SMGs: PPSh-41 | Arms: Medium Mortar signal gun"}
 ; carddesc v1 f41cfde4 2026-12-11
 {"rifle_platoon_hero_y41_42_43(rus)" "Men 30 | Skill 3 (3 leaders 4)\n Rifles: SVT-40 x6, Mosin-Nagant 1891/30 x9\n SMGs: PPS-43 x3, PPSh-41 x9 | MGs: DP-27 x3\n AT: RPG-40 AT grenade ~5\n Grenades: F1 grenade ~35, Incendiary Mixture ~5\n Smoke: 3 | Tools: Small shovel x30, Shovel and bags x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
-; carddesc v1 cae55087 2026-12-10
-{"elites_drop_y42(usa)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 5 (leader 6)\n Weapons: M1 Garand x5, M1A1 Carbine x4, Thompson M1A1"}
-; carddesc v1 7b08150e 2026-12-10
-{"paramarines_drop_y42(usa)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 6\n Weapons: M1 Garand x4, M1941 Johnson Rifle x3, M50 Reising x2\n AT: Boys .55 Mk.I, Dynamite x7"}
+; carddesc v1 3f50d973 2026-12-26
+{"elites_drop_y42(usa)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 5 (leader 6)\n Weapons: M1 Garand x10, Thompson M1A1, .30 cal M1919 A6"}
+; carddesc v1 3a2eff31 2026-12-26
+{"paramarines_drop_y42(usa)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 6\n Weapons: M50 Reising x9, M1941 Johnson LMG x3, Boys .55 Mk.I"}
 ; carddesc v1 9ff264b3 2026-12-10
 {"paradropped_m8_howitzer_hero_y42(usa)" "Brings: M8, 2 men\n Light howitzer\n Gun: 75mm M2 | range 180 m | pen 91 mm at 180 m (HEAT)\n Rounds: HEAT 3, HE 6, Smoke 6\n Notes: needs a tow\n Men 2 | Skill 5\n Weapons: M1A1 Carbine x2"}
-; carddesc v1 6ceb8731 2026-12-10
-{"goliath_hero_y42_43_45(ger)" "Brings: SdKfz 303 'Goliath'\n Remote-controlled bomb, light armour\n Gun: Remote-controlled bomb\n Rounds: HE 1\n Notes: no turret"}
+; carddesc v1 52a857d8 2026-12-26
+{"goliath_hero_y42_43_45(ger)" "Brings: 3 x SdKfz 303 'Goliath'\n Each: ? | Crew 1"}
 ; carddesc v1 c1e74e03 2026-12-10
 {"marder_iii_ausf_m_hero_y42_43(ger)" "Brings: Marder III Ausf. H\n Light tank destroyer, medium armour | Crew 4\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 19, APCR 4, HEAT 4, HE 10\n MGs: hull TK vz. 37 mounted\n Notes: open top, no turret"}
-; carddesc v1 d4cbb56e 2026-12-10
-{"dual_pzkpfw_ivh_hero_y45(ger)" "Brings: 2 x PzKpfw IV Ausf. J\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
-; carddesc v1 c29d9c3e 2026-12-10
-{"two_flak_18_artillery_guns_hero_y41_42_43_45(ger)" "Brings: 2 x 88mm FlaK 18\n Each: gun | Crew 2\n Gun: 88mm FlaK 18 | range 230 m | pen 115 mm at 230 m (AP)\n Rounds: AP 5, HE 6\n Notes: needs a tow"}
-; carddesc v1 a3cf0166 2026-12-10
-{"pak_44_w_sdkfz_8_hero_y43_45(ger)" "Brings: 88mm PaK 43 towed by Steyr RSO\n Steyr RSO: Prime mover, unarmoured, crew 2, riders 8 | tows guns\n 88mm PaK 43: Super heavy AT gun, crew 2 | 88mm PaK 43, range 250 m, pen 176 mm at 250 m (AP) | AP 3, HE 3 | needs a tow"}
-; carddesc v1 78945f9f 2026-12-10
-{"sturmkampfgruppe_hero_y41_42_43_45(ger)" "Brings: 150mm Nebelwerfer 41\n Rocket artillery | Crew 2\n Gun: 150mm Nebelwerfer 41 rockets | range 310 m\n Rounds: HE 12, Smoke 12\n Notes: needs a tow"}
+; carddesc v1 323ebe95 2026-12-26
+{"dual_pzkpfw_ivh_hero_y45(ger)" "Brings: 2 x PzKpfw IV Ausf. H\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
+; carddesc v1 961fa4f8 2026-12-26
+{"two_flak_18_artillery_guns_hero_y41_42_43_45(ger)" "Brings: 2 x 88mm FlaK 18 towed by 2 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm FlaK 18: Gun, crew 2 | 88mm FlaK 18, range 230 m, pen 115 mm at 230 m (AP) | AP 5, HE 6 | needs a tow"}
+; carddesc v1 2e2b9b80 2026-12-26
+{"pak_44_w_sdkfz_8_hero_y43_45(ger)" "Brings: 128mm PaK 44 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 128mm PaK 44: Super-heavy AT gun, crew 2 | 128mm PaK 44, range 260 m, pen 204 mm at 260 m (AP) | AP 3, HE 4 | needs a tow"}
+; carddesc v1 a2d2b3da 2026-12-26
+{"sturmkampfgruppe_hero_y41_42_43_45(ger)" "Brings: 150mm Nebelwerfer 41 towed by SdKfz 251/1, 9 men\n SdKfz 251/1: Armoured vehicle, light armour, riders 8 | MGs: main MG 42 | tows guns, resupplies ammunition nearby | open top\n 150mm Nebelwerfer 41: Rocket artillery, crew 2 | 150mm Nebelwerfer 41 rockets, range 310 m | HE 12, Smoke 12 | needs a tow\n Men 9 | Skill 4 (leader 5)\n Weapons: Karabiner 98k x4, MG 42 x2, MP 40, Flammenwerfer 35\n AT: AT mine x8, Geballte Ladung 3kg x6, Hafthohlladung AT grenade x2"}
 ; carddesc v1 fd4eb9cd 2026-12-10
 {"mechanized_20mm_flak_38_hero_y42_43_45(ger_ss)" "Brings: 20mm FlaK 38 towed by SdKfz 251/1\n SdKfz 251/1: Armoured vehicle, light armour, crew 4, riders 8 | MGs: main MG 42 | tows guns, resupplies ammunition nearby | open top\n 20mm FlaK 38: AA gun | 20mm FlaK 38, range 160 m, pen 24 mm at 160 m (AP) | AP 90, APCR 60, HE 90 | needs a tow"}
 ; carddesc v1 f6a931c6 2026-12-10
 {"mechanized_20mm_flak_38_hero_y41(ger_ss)" "Brings: 20mm FlaK 38 towed by SdKfz 251/1\n SdKfz 251/1: Armoured vehicle, light armour, crew 4 | MGs: main MG 34 x2 | tows guns, resupplies ammunition nearby | open top\n 20mm FlaK 38: AA gun | 20mm FlaK 38, range 160 m, pen 24 mm at 160 m (AP) | AP 90, APCR 60, HE 90 | needs a tow"}
-; carddesc v1 3d8a4340 2026-12-10
-{"dual_lefh_18_howitzers_w_sdkfz_8s_hero_y41_42_43_45(ger_ss)" "Brings: 2 x 105mm leFH 18M\n Each: medium field howitzer | Crew 2\n Gun: 105mm L31 | range 350 m | direct fire to 190 m, pen 115 mm at 190 m (HEAT)\n Rounds: HEAT 3, HE 8, Smoke 4\n Notes: needs a tow"}
-; carddesc v1 b471f4d0 2026-12-10
-{"stormtroopers_drop_y41(eng)" "Brings: Dropzone, 10 men\n Drop-zone\n Men 10 | Skill 7\n Weapons: Sten Mk.V x4, Lee-Enfield No.1 Mk.III* [Veteran] x4, Bren x2\n AT: P.I.A.T. Mk.I, Boys .55 Mk.I, AT grenade N73 x7"}
-; carddesc v1 e1bbf567 2026-12-10
-{"royal_engineers_hero_y41_42_45(eng)" "Brings: Dodge WC-56, 6 men\n Car, unarmoured | Riders 4\n Does: tows guns\n Men 6 | Skill 3\n Weapons: Sten Mk.II x6 | AT: AT mine x18, Dynamite x6"}
-; carddesc v1 db079f3d 2026-12-10
-{"royal_artillery_hero_y41_42_45(eng)" "Brings: 2 x QF 25-pdr [Veteran]\n Each: gun | Crew 2\n Gun: 88mm OQF Mk. II | range 410 m | direct fire to 180 m, pen 66 mm at 180 m (AP)\n Rounds: AP 6, HE 12\n Notes: needs a tow"}
-; carddesc v1 817b23a6 2026-12-10
-{"three_heavy_infantry_tanks_hero_y45(eng)" "Brings: 2 x Churchill Mk.VII\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 30, HE 54\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A."}
+; carddesc v1 b467a028 2026-12-26
+{"dual_lefh_18_howitzers_w_sdkfz_8s_hero_y41_42_43_45(ger_ss)" "Brings: 2 x 105mm leFH 18M towed by 2 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 105mm leFH 18M: Medium field howitzer, crew 2 | 105mm L31, range 350 m, direct fire to 190 m, pen 115 mm at 190 m (HEAT) | HEAT 3, HE 8, Smoke 4 | needs a tow"}
+; carddesc v1 164ac662 2026-12-26
+{"stormtroopers_drop_y41(eng)" "Brings: Dropzone, 10 men\n Drop-zone\n Men 10 | Skill 7\n Weapons: Lee-Enfield No.1 Mk.III* [Veteran] x5, Thompson M1A1 x3, Bren x2, Boys .55 Mk.I\n AT: AT grenade N73 x8, Dynamite"}
+; carddesc v1 6cc224bc 2026-12-26
+{"royal_engineers_hero_y41_42_45(eng)" "Brings: Dodge WC-56, 6 men\n Car, unarmoured | Riders 4\n Does: tows guns\n Men 6 | Skill 3\n Weapons: Sten Mk.II x6\n AT: Dynamite x12"}
+; carddesc v1 88876f74 2026-12-26
+{"royal_artillery_hero_y41_42_45(eng)" "Brings: QF 25-pdr [Veteran] towed by M5A1\n M5A1: Half-track, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n QF 25-pdr [Veteran]: Gun, crew 2 | 88mm OQF Mk. II, range 410 m, direct fire to 180 m, pen 66 mm at 180 m (AP) | AP 6, HE 12 | needs a tow"}
+; carddesc v1 5168cfd4 2026-12-26
+{"three_heavy_infantry_tanks_hero_y45(eng)" "Brings: 2 x Churchill Mk.VII, Churchill Mk.VIII CS\n Churchill Mk.VII: Tank, heavy armour, crew 4, riders 4 | 75mm QF Mk.V, range 190 m, pen 69 mm at 190 m (AP) | AP 30, HE 54 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Churchill Mk.VIII CS: Tank, heavy armour, crew 4, riders 4 | 95mm OQF, range 190 m, pen 110 mm at 190 m (HEAT) | HEAT 6, HE 21, Smoke 20 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A."}
 ; carddesc v1 036c8ac4 2026-12-10
 {"stalins_organ_hero_y41_42_43(rus)" "Brings: 3 x BM-13-16 Katyusha\n Each: rocket artillery, unarmoured | Crew 2\n Gun: 132mm BM-13 rockets | range 330 m\n Rounds: HE 32\n Does: tows guns"}
 ; carddesc v1 c466ad33 2026-12-10
@@ -1212,3 +1212,39 @@
 {"61k_towed_rus" "Brings: 61-K towed by M5A1\n M5A1: Armoured vehicle, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n 61-K: AA gun, crew 2 | 37-mm 61K, range 170 m, pen 33 mm at 170 m (AP) | AP 160, HE 160 | needs a tow"}
 {"bofors_towed_eng" "Brings: 40mm Bofors towed by M5A1\n M5A1: Half-track, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n 40mm Bofors: AA gun, crew 2 | 40mm M1 Bofors L/60, range 170 m, pen 45 mm at 170 m (AP) | AP 80, HE 80 | needs a tow"}
 {"44m_buzoganyveto_hero(axis_minor)" "Brings: 44M Buzogányvető\n AT rocket launcher | Crew 2\n Gun: 44M Buzogányvető | range 110 m | pen 300 mm at 110 m (HEAT)\n Rounds: HEAT 6\n Notes: fires two rockets at once, high arc, inaccurate past 80 m"}
+{"sfh18_towed_fin" "Brings: 150mm sFH 18 towed by T20 'Komsomolets' Tractor\n T20 'Komsomolets' Tractor: Armoured vehicle, light armour, crew 2, riders 6 | MGs: hull DT-29 | tows guns | open top\n 150mm sFH 18: Heavy field howitzer, crew 2 | 150mm sFH 18, range 440 m | HE 6, Smoke 6 | needs a tow"}
+{"lefh18_towed_fin" "Brings: 105mm leFH 18M towed by T20 'Komsomolets' Tractor\n T20 'Komsomolets' Tractor: Armoured vehicle, light armour, crew 2, riders 6 | MGs: hull DT-29 | tows guns | open top\n 105mm leFH 18M: Medium field howitzer, crew 2 | 105mm L31, range 350 m, direct fire to 190 m, pen 115 mm at 190 m (HEAT) | HEAT 3, HE 8, Smoke 4 | needs a tow"}
+{"lefh18_towed_hun" "Brings: 105mm leFH 18M towed by Hanomag K50\n Hanomag K50: Prime mover, unarmoured, crew 1 | tows guns | open top\n 105mm leFH 18M: Medium field howitzer, crew 2 | 105mm L31, range 350 m, direct fire to 190 m, pen 115 mm at 190 m (HEAT) | HEAT 3, HE 8, Smoke 4 | needs a tow"}
+; 2026-12-26 owner: "Do the buy menus and their parts": year text keys of the corrected cards
+; carddesc v1 caec803d 2026-12-26
+{"at_rifles_y41(ger)" "Men 2 | Skill 5\n Rifles: Karabiner 98k | AT: PzB 39\n Grenades: M24 grenade x2 | Smoke: 1"}
+; carddesc v1 15672195 2026-12-26
+{"ap_miners_y41(ger)" "Men 4 | Skill 4\n SMGs: MP 40 x4 | Grenades: M24x5 bundle grenade x4\n Mines: S-mine (AP) x60 | Tools: Barbed wire x4"}
+; carddesc v1 4080b3b2 2026-12-26
+{"at_miners_y41(ger)" "Men 4 | Skill 4\n SMGs: MP 40 x4 | AT: AT mine x28\n Grenades: M24x5 bundle grenade x4 | Tools: Hedgehog x4"}
+; carddesc v1 0540a696 2026-12-26
+{"sappers_y41(ger)" "Men 2 | Skill 4\n SMGs: MP 40 x2 | AT: Geballte Ladung 3kg x4\n Grenades: M24x5 bundle grenade x2\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
+; carddesc v1 7ea3f396 2026-12-26
+{"at_rifles_y41(ger_ss)" "Men 2 | Skill 5\n SMGs: MP 40 | AT: PzB 39\n Grenades: M24x5 bundle grenade x2, M24 grenade x2\n Smoke: 1"}
+; carddesc v1 15672195 2026-12-26
+{"ap_miners_y41(ger_ss)" "Men 4 | Skill 4\n SMGs: MP 40 x4 | Grenades: M24x5 bundle grenade x4\n Mines: S-mine (AP) x60 | Tools: Barbed wire x4"}
+; carddesc v1 4080b3b2 2026-12-26
+{"at_miners_y41(ger_ss)" "Men 4 | Skill 4\n SMGs: MP 40 x4 | AT: AT mine x28\n Grenades: M24x5 bundle grenade x4 | Tools: Hedgehog x4"}
+; carddesc v1 0540a696 2026-12-26
+{"sappers_y41(ger_ss)" "Men 2 | Skill 4\n SMGs: MP 40 x2 | AT: Geballte Ladung 3kg x4\n Grenades: M24x5 bundle grenade x2\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
+; carddesc v1 08d35ce3 2026-12-26
+{"paratroopers_drop_y41(eng)" "Brings: Dropzone, 10 men\n Drop-zone\n Men 10 | Skill 6 (2 leaders 7)\n Weapons: Lee-Enfield No.1 Mk.III* [Veteran] x4, Bren x3, Thompson M1A1 x2, Lee-Enfield No.1 Mk.III*, 2-inch Mk.II\n AT: AT grenade N73 x10"}
+; carddesc v1 3be5e8f9 2026-12-26
+{"nkvd_rifles_y43_44_45(rus)" "Men 11 | Skill 3 (leader 4)\n Rifles: SVT-40 x2, Mosin-Nagant 1891/30 x4\n SMGs: PPSh-41 x4 | MGs: DP-27\n AT: RPG-40 AT grenade ~2\n Grenades: F1 grenade ~13, Incendiary Mixture ~2\n Smoke: 1 | Tools: Small shovel x11, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 db2e59b5 2026-12-26
+{"cossacks_y43_44_45(rus)" "Men 9 | Skill 4 (leader 5)\n Rifles: Mosin-Nagant 1891/30 x7 | SMGs: PPSh-41\n MGs: DP-27 | AT: RPG-40 AT grenade\n Grenades: F1 grenade x9, Incendiary Mixture ~2 | Smoke: 1\n Tools: Small shovel x9, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; carddesc v1 958a1e9b 2026-12-26
+{"radioman_105_y42(usa)" "Men 1 | Skill 3\n Rifles: M1 Carbine | Arms: 105mm Artillery signal gun\n Tools: Small shovel | Builds: shovel scrape"}
+; carddesc v1 8839a3b8 2026-12-26
+{"radioman_155_y42(usa)" "Men 1 | Skill 3\n Rifles: M1 Carbine | Arms: 155mm Artillery signal gun\n Tools: Small shovel | Builds: shovel scrape"}
+; carddesc v1 af2c49fc 2026-12-26
+{"tankmans_y42(usa)" "Men 5 | Skill 4\n SMGs: Thompson M1A1 | Tools: Small shovel x5\n Builds: shovel scrape"}
+; carddesc v1 f5a3ce12 2026-12-26
+{"mechanized_75mm_pak_40_platoon_hero_y45(ger_ss)" "Brings: 3 x 75mm PaK 40 towed by 3 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 75mm PaK 40: Heavy AT gun, crew 2 | 75mm PaK 40, range 200 m, pen 129 mm at 200 m (APCR) | AP 5, APCR 4, HEAT 5, HE 5 | needs a tow"}
+; 2026-12-26 owner: "Do the buy menus and their parts": year text keys of the corrected cards
+

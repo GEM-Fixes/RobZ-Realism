@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; ger_radio_air: calls an airstrike; carries the flare gun of the British card until a Ju 87 one exists; made from ger/radioman_mortar, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-ger-early-smg) portrait(ger_soldier3) icon(radioman) priority(5) nation(ger))
+	("breed_armor" head(radioman_hat))
+	{perks
+		("soldier_smg_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "mp40" filled}
+		{item "airstrike_rp3_flaregun" filled}
+		{item "ammo mp40_mag" 192}
+		{item "ammo airstrike_rp3_flare" 5}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

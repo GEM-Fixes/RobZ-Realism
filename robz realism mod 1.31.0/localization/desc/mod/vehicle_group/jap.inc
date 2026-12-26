@@ -26,3 +26,7 @@
 ; -- button squad1, group squad_5 --
 ; [new] card "elites_42_drop(jap)" cost 400 lvl 1 | soldiers elite x6, elite2 x3, elite3 x2, elite4 x4, a | vehicles airborne_spawner | tags infantry 42 43 only-one | units/jap/squads_42-43.set:26
 {"elites_42_drop(jap)" "Paradropped Teishin Section"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- button squad1, group squad_drop --
+; [new] card "elites_42_drop_42(jap)" cost 318 lvl 1 | soldiers te_r38_y42 x9, te_t96_y42 x2, te_smg_y42 x4 | vehicles airborne_spawner | tags frontline_cp infantry jap only-one 42 | units/jap/squads_42-43.set:94
+{"elites_42_drop_42(jap)" "Paradropped Teishin Section"}

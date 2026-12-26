@@ -422,3 +422,88 @@
 {"fallschirm_fg_42" "<c(c3baae)>SS-Fallschirmjäger"}
 ; [new] first in card "sdkfz_251_16_flammpanzerwagen_hero(ger_ss)" ger_ss/hero cost 2 | units/ger_ss/vehicles_44.set:165 | in 6 cards
 {"ss_support" "<c(c3baae)>SS-Kanonier"}
+; -- squads of 2026-12-24 --
+; [new] first in card "pioneers_41(ger_ss)" ger_ss/squad1 cost 171 | units/ger_ss/squads_41.set:37
+{"ss_pio_sl" "<c(c3baae)>SS-Pionier Gruppenführer [Unterscharführer]"}
+; [new] first in card "pioneers_41(ger_ss)" ger_ss/squad1 cost 171 | units/ger_ss/squads_41.set:37
+{"ss_pio_mg_39" "<c(c3baae)>SS-Pionier MG-Schütze"}
+; [new] first in card "pioneers_41(ger_ss)" ger_ss/squad1 cost 171 | units/ger_ss/squads_41.set:37
+{"ss_pio_charge" "<c(c3baae)>SS-Pionier"}
+; [new] first in card "dr_pzgrens_41(ger_ss)" ger_ss/squad1 cost 273 | units/ger_ss/squads_41.set:51
+{"dr_pzgren_sl_year" "<c(c3baae)>SS-Panzergrenadier Das Reich Gruppenführer [Unterscharführer]"}
+; [new] first in card "dr_pzgrens_41(ger_ss)" ger_ss/squad1 cost 273 | units/ger_ss/squads_41.set:51
+{"dr_pzgren_sl_asst_year" "<c(c3baae)>SS-Panzergrenadier Das Reich [Rottenführer]"}
+; [new] first in card "dr_pzgrens_41(ger_ss)" ger_ss/squad1 cost 273 | units/ger_ss/squads_41.set:51
+{"dr_pzgren_sa_41_year" "<c(c3baae)>SS-Panzergrenadier Das Reich"}
+; [new] first in card "dr_pzgrens_41(ger_ss)" ger_ss/squad1 cost 273 | units/ger_ss/squads_41.set:51
+{"dr_pzgren_rifle_year" "<c(c3baae)>SS-Panzergrenadier Das Reich"}
+; [new] first in card "dr_pzgrens_41(ger_ss)" ger_ss/squad1 cost 273 | units/ger_ss/squads_41.set:51
+{"dr_pzgren_mg_39_year" "<c(c3baae)>SS-Panzergrenadier Das Reich MG-Schütze"}
+; [new] first in card "dr_pzgrens_41(ger_ss)" ger_ss/squad1 cost 273 | units/ger_ss/squads_41.set:51
+{"dr_pzgren_mg_asst_year" "<c(c3baae)>SS-Panzergrenadier Das Reich MG Asst."}
+; [new] first in card "dr_pzgrens_42(ger_ss)" ger_ss/squad1 cost 293 | units/ger_ss/squads_42.set:52
+{"dr_pzgren_mg_year" "<c(c3baae)>SS-Panzergrenadier Das Reich MG-Schütze"}
+; [new] first in card "dr_pzgrens_43(ger_ss)" ger_ss/squad1 cost 293 | units/ger_ss/squads_43.set:52
+{"dr_pzgren_sa_year" "<c(c3baae)>SS-Panzergrenadier Das Reich"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners(ger_ss)" ger_ss/squad2 cost 100 | units/ger_ss/squads_41.set:104
+{"ap_miner_41" "<c(c3baae)>SS-Pionier (AP Mines)"}
+; [new] first in card "at_miners(ger_ss)" ger_ss/squad2 cost 150 | units/ger_ss/squads_41.set:107
+{"at_miner_41" "<c(c3baae)>SS-Pionier (AT Mines)"}
+; [new] first in card "at_rifles(ger_ss)" ger_ss/squad2 cost 91 | units/ger_ss/squads_41.set:84
+{"at_rifle2_41" "<c(c3baae)>SS-Panzerbüchse Schütze Asst."}
+; [new] first in card "at_rifles(ger_ss)" ger_ss/squad2 cost 91 | units/ger_ss/squads_41.set:84
+{"at_rifle_41" "<c(c3baae)>SS-Panzerbüchse Schütze"}
+; [new] first in card "dr_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 329 | units/ger_ss/squads_44.set:76
+{"dr_k98_pf60" "<c(c3baae)>SS-Panzergrenadier 'Das Reich'"}
+; [new] first in card "ss_motorcycle_assault_group_hero(ger_ss)" ger_ss/hero cost 4.0 | units/ger_ss/vehicles_41.set:134
+{"dr_smg_year" "<c(c3baae)>SS-Panzergrenadier 'Das Reich'"}
+; [new] first in card "dr_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 329 | units/ger_ss/squads_44.set:76
+{"dr_stg_pf60" "<c(c3baae)>SS-Panzergrenadier 'Das Reich'"}
+; [new] first in card "sappers(ger_ss)" ger_ss/squad2 cost 50 | units/ger_ss/squads_41.set:110
+{"saper_41" "<c(c3baae)>SS-Pionier"}
+; [new] first in card "grenadiers_44_44(ger_ss)" ger_ss/squad1 cost 191 | units/ger_ss/squads_44.set:45
+{"ss_gren_k98_pf60" "<c(c3baae)>SS-Grenadier"}
+; [new] first in card "lssah_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 399 | units/ger_ss/squads_44.set:80
+{"ss_ls_stg_pf60" "<c(c3baae)>SS-Panzergrenadier 'LSSAH'"}
+; [new] first in card "pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 227 | units/ger_ss/squads_44.set:64
+{"ss_pzg_asst_pf60" "<c(c3baae)>SS-Panzergrenadier SL Asst. [Rottenführer]"}
+; [new] first in card "mp_43_trial_squad_wiking_hero(ger_ss)" ger_ss/hero cost 2.0 | units/ger_ss/vehicles_43.set:175
+{"ss_pzgren_mp43" "<c(c3baae)>SS-Panzergrenadier"}
+; [new] first in card "mp_43_trial_squad_wiking_hero(ger_ss)" ger_ss/hero cost 2.0 | units/ger_ss/vehicles_43.set:175
+{"ss_pzgren_sl_mp43" "<c(c3baae)>SS-Panzergrenadier Gruppenführer [Unterscharführer]"}
+; [new] first in card "tk_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 329 | units/ger_ss/squads_44.set:72
+{"ss_tk_k98_pf60" "<c(c3baae)>SS-Panzergrenadier 'Totenkopf'"}
+; [new] first in card "tk_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 329 | units/ger_ss/squads_44.set:72
+{"ss_tk_stg_pf60" "<c(c3baae)>SS-Panzergrenadier 'Totenkopf'"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners(ger_ss)" ger_ss/squad2 cost 100 | units/ger_ss/squads_41.set:104
+{"ap_miner_41" "<c(c3baae)>SS-Pionier (AP Mines)"}
+; [new] first in card "at_miners(ger_ss)" ger_ss/squad2 cost 150 | units/ger_ss/squads_41.set:107
+{"at_miner_41" "<c(c3baae)>SS-Pionier (AT Mines)"}
+; [new] first in card "at_rifles(ger_ss)" ger_ss/squad2 cost 91 | units/ger_ss/squads_41.set:84
+{"at_rifle2_41" "<c(c3baae)>SS-Panzerbüchse Schütze Asst."}
+; [new] first in card "at_rifles(ger_ss)" ger_ss/squad2 cost 91 | units/ger_ss/squads_41.set:84
+{"at_rifle_41" "<c(c3baae)>SS-Panzerbüchse Schütze"}
+; [new] first in card "dr_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 329 | units/ger_ss/squads_44.set:76
+{"dr_k98_pf60" "<c(c3baae)>SS-Panzergrenadier 'Das Reich'"}
+; [new] first in card "ss_motorcycle_assault_group_hero(ger_ss)" ger_ss/hero cost 4.0 | units/ger_ss/vehicles_41.set:134
+{"dr_smg_year" "<c(c3baae)>SS-Panzergrenadier 'Das Reich'"}
+; [new] first in card "dr_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 329 | units/ger_ss/squads_44.set:76
+{"dr_stg_pf60" "<c(c3baae)>SS-Panzergrenadier 'Das Reich'"}
+; [new] first in card "sappers(ger_ss)" ger_ss/squad2 cost 50 | units/ger_ss/squads_41.set:110
+{"saper_41" "<c(c3baae)>SS-Pionier"}
+; [new] first in card "grenadiers_44_44(ger_ss)" ger_ss/squad1 cost 191 | units/ger_ss/squads_44.set:45
+{"ss_gren_k98_pf60" "<c(c3baae)>SS-Grenadier"}
+; [new] first in card "lssah_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 399 | units/ger_ss/squads_44.set:80
+{"ss_ls_stg_pf60" "<c(c3baae)>SS-Panzergrenadier 'LSSAH'"}
+; [new] first in card "pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 227 | units/ger_ss/squads_44.set:64
+{"ss_pzg_asst_pf60" "<c(c3baae)>SS-Panzergrenadier SL Asst. [Rottenführer]"}
+; [new] first in card "mp_43_trial_squad_wiking_hero(ger_ss)" ger_ss/hero cost 2.0 | units/ger_ss/vehicles_43.set:175
+{"ss_pzgren_mp43" "<c(c3baae)>SS-Panzergrenadier"}
+; [new] first in card "mp_43_trial_squad_wiking_hero(ger_ss)" ger_ss/hero cost 2.0 | units/ger_ss/vehicles_43.set:175
+{"ss_pzgren_sl_mp43" "<c(c3baae)>SS-Panzergrenadier Gruppenführer [Unterscharführer]"}
+; [new] first in card "tk_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 329 | units/ger_ss/squads_44.set:72
+{"ss_tk_k98_pf60" "<c(c3baae)>SS-Panzergrenadier 'Totenkopf'"}
+; [new] first in card "tk_pzgrens_44_44(ger_ss)" ger_ss/squad1 cost 329 | units/ger_ss/squads_44.set:72
+{"ss_tk_stg_pf60" "<c(c3baae)>SS-Panzergrenadier 'Totenkopf'"}

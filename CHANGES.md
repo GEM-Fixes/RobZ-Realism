@@ -22,6 +22,17 @@ yet: the map picture batch, still running.
 - 89 pictures of the new infantry skins are smaller, 1024 pixels at most, to use less memory.
 - New icon for semi-automatic rifles (icon_autorifle).
 
+## Buy menus of 1941 to 1945 (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Do the buy menus and their parts". Every card with its men and price: BALANCE.md, first topic.
+- 1944-45 stays as it is. 1944 and 1945 have menus of their own: the line of a card has y44 or y45 for them, sf for the preset 1944-45. A card with 44 or 45 is in both.
+- 307 cards of the years changed or came to other years, 101 new squads and single buys, 272 new special points cards for 1941 to 1945, 34 cards that only Conquest sells.
+- A card whose men differ from the preset 1944-45 has a name of its own (…_41 to …_45, _sb for a card that went to the single buys). Every card name of before is still in its list, so saves and lists that ask for it still find it.
+- Titles, help texts and pictures for all of them. A card that keeps its name but brings other men in a year has a text key of the year at the end of its list file. Twelve pictures of the Axis minors are made from two pictures of the mod: the flag of one, the weapon of the other.
+- Bots: the year versions stand in the same steps as the cards they replace, and the new squads have rows. Special points cards have none, as before.
+- Conquest: every formation, company and section asks for the card of its year (tests/conquest/cards_by_year.json), so blocks of several years are split where the names differ. The points of a seat are as before.
+- units_41.set reads jap/squads_42-43.set too; the tags name the years.
+
 ## Near bursts and direct hits of large rounds (2026-12-26, not run in the game)
 
 Owner 2026-12-26: "Is there no shrapnel classes above 203. If not we should definitely add them". Numbers: BALANCE.md, first topic.

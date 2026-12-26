@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; smg_40_th: Thompson, 1941; made from eng/smg_40, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(eng-inf-pvt) portrait(eng_soldier2) icon(smg) priority(1) nation(eng))
+	("breed_armor" head(rz_helmet2_eng_afr))
+	{perks
+		("soldier_smg_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_thompson")
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(2))
+		("give" item(grenade smoke) count(1))
+		{in_hands 0}
+	}
+}

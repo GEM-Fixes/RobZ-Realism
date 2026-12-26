@@ -34,3 +34,16 @@
 {"mk4(rus_guard)" "Churchill Mk.IV"}
 ; [new] card "t34_3_43(rus_guard)" cost 720 lvl 1 | soldiers tankman x3, tankman2 | vehicles t34_3_43 | tags all medium 44 45 | units/rus_guard/vehicles_43-45.set:88
 {"t34_3_43(rus_guard)" "T-34-85 1943"}
+; -- button v4, group e3 --
+; [new] card "t34_2_riders(rus_guard)" cost 499 lvl 1 | soldiers tankman x3, tankman2, guards_shock_smg3 x4 | vehicles t34_2_guard | tags all medium 43 44 45 | units/rus_guard/vehicles_43-45.set:90
+{"t34_2_riders(rus_guard)" "T-34-76 Mod. 1943 [Veteran] with Riders"}
+; -- button v4, group e4 --
+; [new] card "t34_3_riders(rus_guard)" cost 819 lvl 1 | soldiers tankman x3, tankman2, guards_shock_smg3 x4 | vehicles t34_3_guard | tags all medium 44 45 | units/rus_guard/vehicles_43-45.set:95
+{"t34_3_riders(rus_guard)" "T-34-85 [Veteran] with Riders"}
+; -- 2026-12-24 missing years and copies from other armies (BALANCE.md 0zzzzzzzzz9), written by hand --
+; [new] card "mk4_42(rus_guard)" cost 650 | mk4_42 ( mp/rus_guard/tankman:3 mp/rus_guard/tankman2:1 ) | years 43
+{"mk4_42(rus_guard)" "Churchill Mk.IV"}
+; [new] card "su152(rus_guard)" cost 900 | su152 ( mp/rus_guard/tankman:3 mp/rus_guard/tankman2:1 ) | years 43
+{"su152(rus_guard)" "SU-152"}
+; [new] card "universal_carrier(rus_guard)" cost 125 | universal_carrier ( mp/rus_guard/vehicle_supporter:2 ) | years 43 44 45
+{"universal_carrier(rus_guard)" "Universal Carrier"}

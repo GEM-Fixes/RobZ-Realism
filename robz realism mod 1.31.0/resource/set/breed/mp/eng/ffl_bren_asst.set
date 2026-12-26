@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; ffl_bren_asst: Free French Bren gunner assistant; made from eng/eng_mgun_asst, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(eng-soldier-afr) portrait(eng_soldier2) icon(rifleman) priority(1) nation(eng))
+	("breed_armor" head(helmet_fra_m26_ffl))
+	{perks
+		("assistant_mgun_rifle_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_em3")
+		{item "ammo bren_mag" 168}
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(1))
+		{item "sandbag_kit" 1}
+		{in_hands 0}
+	}
+}

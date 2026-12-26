@@ -1167,10 +1167,10 @@
 		; one in 1.31.0). Was: these cards took the default "infantry" list 100 90 90 80 70.
 		{sequence "jap_regular" {sides "jap"} {cards "^riflemans(_t96)?(_42)?(_[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82, as rus_rifle
 		{sequence "infantry" {percent 100 90 90 80 70}}	; [I] model default list (average 0.86) for every other infantry sequence (jap rifle sequences too)
-		{modifier "rus_partisans" {label "partisans"} {sides "rus"} {cards "^home_guards(_4[12])?$"} {scale 0.88}}	; sheet "partisans" 0.88
-		{modifier "rus_smg" {label "smg squad"} {sides "rus"} {cards "^smgs(v[2-5])?$" "^smgs_mot$"} {scale 0.88} {on_sequence "percent"}}	; sheet "smg squad" 0.88
+		{modifier "rus_partisans" {label "partisans"} {sides "rus"} {cards "^home_guards(_4[12])?$" "^partisan_demo$"} {scale 0.88}}	; sheet "partisans" 0.88
+		{modifier "rus_smg" {label "smg squad"} {sides "rus"} {cards "^smgs(v[2-5])?$" "^smgs_mot$" "^smgs_(41|coat|coat_42|lwp|cz)$"} {scale 0.88} {on_sequence "percent"}}	; sheet "smg squad" 0.88
 		{modifier "rus_sapper" {label "sapper squad"} {sides "rus"} {cards "^sapper_squad$"} {scale 1.2}}	; sheet "sapper squad" 1.2
-		{modifier "rus_rifle" {label "rifle squad"} {sides "rus"} {cards "^riflemans(v[2-5])?$" "^riflemans_4[12]$"} {scale 0.88} {on_sequence "percent"}}	; sheet "rifle squad" 0.88
+		{modifier "rus_rifle" {label "rifle squad"} {sides "rus"} {cards "^riflemans(v[2-5])?$" "^riflemans_4[12]$" "^riflemans_(coat|coat_42|lwp|cz)$"} {scale 0.88} {on_sequence "percent"}}	; sheet "rifle squad" 0.88
 		{modifier "rus_assault" {label "assualt rifle"} {sides "rus"} {cards "^riflemans_rifle(v[2-5])?$" "^riflemans_rifle_mot$"} {scale 0.88} {on_sequence "percent"}}	; sheet "assualt rifle" 0.88
 		{modifier "rus_guard_sapper" {label "sapper"} {sides "rus_guard"} {cards "^sapper_squad$"} {scale 1.2}}	; sheet "sapper" 1.2
 		; {modifier "jap_knee"} not written (sheet "knee mortar seq" 0.5): the knee mortar is an infantry sequence: its 0.5 is the jap_knee {average}

@@ -1,0 +1,23 @@
+(include "/set/breed/breed_macros.inc")
+; rus_para_rfl_42: airborne soldier of 1942 with a rifle and the RPG-40; made from rus/rus_para_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-para-rfl) portrait(rus_soldier5) icon(stormtrooper4) priority(1) nation(rus))
+	("breed_armor" head(helmet_rus_para_goggles))
+	{perks
+		("soldier_rifle_7" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("rifle_mosin_vet")
+		{item "ammo dt29_mag" 60}
+		{item "bandage" 5}
+		("give" item(grenade f1) count(2))
+		{item "grenade rpg40" 1}
+		{item "ru_roll"}
+		("give" item(grenade smoke) count(1))
+		{item "sandbag_kit" 1}
+
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

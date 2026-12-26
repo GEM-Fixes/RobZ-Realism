@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; smg2_y42: Type 100 SMG with bayonet without the AT grenade of 1943; made from jap/smg2, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(jap_armyts_gear2) portrait(jap_soldier2) icon(smg) priority(1) nation(jap))
+	("breed_armor" head(jap_army_helmet5))
+	{perks
+		("soldier_smg_2" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_type100smg_bayonet")
+		{item "bandage" 5}
+		("give" item(grenade type97) count(2))
+		("give_chance" item(grenade smoke) chance(25))
+		{in_hands 0}
+	}
+}

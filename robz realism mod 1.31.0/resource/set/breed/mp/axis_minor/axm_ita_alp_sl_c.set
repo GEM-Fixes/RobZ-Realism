@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; axm_ita_alp_sl_c: Alpini squad leader 1941-42, Carcano 91/38 rifle; made from axis_minor/axm_ita_alpini_squadleader, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ita-officer) portrait(ita_officer) icon(squadleader) priority(2) nation(ita))
+	("breed_armor" head(helmet_ita_m33_alpini))
+	{perks
+		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(m9138_carcano) ammo(7x51) rounds(160))
+		{item "bandage" 5}
+		{item "grenade oto_mod35" 2}
+		{item "grenade ccm34smoke" 2}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

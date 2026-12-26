@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; axm_ita_inf_mgun: infantry machine gunner, Breda 30; made from axis_minor/axm_ita_bersaglieri_mgun, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ita-inf-mgun) portrait(ita_soldier4) icon(mg) priority(3) nation(ita))
+	("breed_armor" head(helmet_ita_m33))
+	{perks
+		("soldier_mgun_2" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "breda_30" filled}
+		{item  "breda_mag" 160}
+		("kit_pistol" gun(beretta_m1934) ammo(9x17) rounds(35))
+		{item "bandage" 5}
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}
