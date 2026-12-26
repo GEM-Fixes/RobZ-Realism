@@ -3,6 +3,7 @@
 ; -- group e1 --
 ; [new] card "m4a2" cost 400 lvl 1 | soldiers tankman x4, tankman2 | tags all medium 43 44 45 | units/rus_guard/vehicles_43-45.set:75
 {"m4a2" "M4A2 Sherman 'Emcha'"}
+{"m4a2_sov" "M4A2 Sherman 'Emcha'"}
 ; -- group e3 --
 ; [new] card "t34_2_guard" cost 430 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 43 44 45 | units/rus_guard/vehicles_43-45.set:78
 {"t34_2_guard" "T-34-76 Mod. 1943 [Veteran]"}
