@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_D. Engineering trucks: 10 repair kits (2026-12-26)
 0zzzzzzzzz_C. Marder II, Soviet M10, Skink, GAZ-AAA DShK: general damage rules, weight and load of the Marder II (2026-12-26)
 0zzzzzzzzz_B. Buy menus of 1941 to 1945: squads, single buys and special points by the tables of each year (2026-12-26)
 0zzzzzzzzz_A. Near bursts from 75 mm up: blast zone, shrapnel chances and wear; direct hits from 183 mm up (2026-12-26)
@@ -274,6 +275,14 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_D. Engineering trucks: 10 repair kits
+
+Owner 2026-12-26: "allow engineering trucks should have 10 repair kits" (read as "all"). Not run in the game.
+
+| vehicle | value | old | new |
+|---------|-------|-----|-----|
+| bedford_eng, gmc_eng, zis5eng, isuzutx40_eng, blitz3_6eng, blitz3_6eng_ger2, fiat35_eng | repair kits in the box | 1 | 10 |
 
 ## 0zzzzzzzzz_C. Marder II, Soviet M10, Skink, GAZ-AAA DShK: general damage rules, weight and load of the Marder II
 

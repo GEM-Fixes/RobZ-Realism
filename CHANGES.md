@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Engineering trucks: 10 repair kits (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "allow engineering trucks should have 10 repair kits" (read as "all").
+- 10 repair kits in place of 1: bedford_eng, gmc_eng, zis5eng, isuzutx40_eng, blitz3_6eng, blitz3_6eng_ger2, fiat35_eng (no card sells it). The cards of the SS and the Soviet Guards buy the same trucks.
+- One stack in the same place of the box, so nothing else has to go. Prices did not change: repair kits have no price in the price model.
+
 ## Marder II, Soviet M10, Skink and GAZ-AAA DShK to the standard of the mod (2026-12-26, not run in the game)
 
 Owner 2026-12-26: "Update the marder, m10, and skink to robz standards with tags, props, and conform to script, hole their tracks if they don't have like other robz models"; "Bring dshk up to those standards as well". Values: BALANCE.md, first topic.
