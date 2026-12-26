@@ -17,6 +17,7 @@ Paths are inside `robz realism mod 1.31.0/resource/`.
 - cbyyy2013's Super Robz Realism Effect: explosions, ground hits, ricochets and their pictures (through "robz changes").
 - Skins for Robz Realism Mod: uniforms (through "robz changes").
 - Valour mod: winter uniforms and the head pictures of the inventory (through "robz changes").
+- HD Vehicles Package (Workshop 3171424636): paint of 24 American vehicles.
 
 ## 1. Get Over It - SDT
 
@@ -202,5 +203,17 @@ Paths are inside `robz realism mod 1.31.0/resource/`.
                    Four of the winter_valour pictures (ger equipment.dds, toolbox.dds, smg pouch.dds; 824 bytes) are an
                    empty placeholder that is byte for byte the Gates of Hell file model/dummy.dds; Valour holds the same.
 - Adapted:         see section 5.
+
+## 9. HD Vehicles Package
+
+- Author:          uploaded by Gundam RX-79. The item is a compilation: "All credit goes to the original makers of
+                   these mods" (Workshop page). It names no maker, but links Workshop item 1411509004 as
+                   one of its sources.
+- Workshop item:   3171424636 (title on the Workshop page: "HD compilation tank pack")
+- Integrated:      2026-12-26, pull request 14 by WobbleWobble69.
+- What it adds:    paint of 24 American vehicles, listed in CHANGES.md, "New paint for American vehicles and Soviet
+                   markings" (2026-12-26). The models did not change.
+- Files from it:   none named as byte copies: the pull request describes its 316 pictures (.dds) as made from the
+                   package, with versions for snow, green camouflage and desert, damaged and burnt.
 
 These parts remain the work of their authors. Thank you to all of them.
