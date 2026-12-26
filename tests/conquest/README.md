@@ -9,8 +9,10 @@ count when AS64 compares the files of two players, as every file of a mod does.
 | `as64/resource/set/multiplayer/conquest/atlas.set` | roads, sectors, their maps | by hand |
 | `as64/resource/set/multiplayer/conquest/battalions.set` | the battalions without an `id` (AI players, older operations), then the points of a seat, the formations and the attached companies | by hand down to the line `; made by`, the rest by the program |
 | `as64/resource/set/multiplayer/conquest/sections.set` | the sections: one to six units beside a formation and its company, at most 40 points. An AS64 without sections does not read it | by the program |
-| `as64/resource/set/multiplayer/conquest/units_<list>.set` | cards that only Conquest sells: parachute squads and guns, captured tanks. Read after the year's list `units/units_<list>.set` | by hand |
+| `as64/resource/set/multiplayer/conquest/supply.set` | the supply units of every battalion, also of those of the Pacific: trucks, half-tracks and crates with ammunition. An AS64 without the ammunition pool does not read it | by the program |
+| `as64/resource/set/multiplayer/conquest/units_<list>.set` | cards that only Conquest sells: parachute squads and guns, captured tanks, the British crate with special shells. Read after the year's list `units/units_<list>.set` | by hand |
 | `as64/localization/#robz_conquest_cards.lng` | the names of these cards, in English as those of the other cards | by hand |
+| `as64/localization/as64/#robz_conquest_cards_<language>.lng` | the names of such cards in that language: a card stands in all eight files or in none | by hand |
 | `as64/localization/#robz_conquest.lng` | the names in English | by the program; the groups of the atlas and the old battalions by hand |
 | `as64/localization/as64/#robz_conquest_<language>.lng` | the names that differ in that language | by the program |
 
@@ -27,11 +29,15 @@ files: change them by hand. The check reads them, and `--fix` writes `men` and `
 1. A formation, a line, a source: `plan.json` (one formation in a line). A name: `conquest_names.py`.
    `packs.json` has more formations and companies and all sections, ready as lists, with their names and sources.
    Give an army at least two sections that are not unique in every sector where it has a formation. The sections of the Pacific stand there too.
+   `supply.json` has the supply units of every battalion.
 2. `python3 make_conquest_lists.py plan.json "../../robz realism mod 1.31.0"`
 3. `python3 check_conquest_data.py "../../robz realism mod 1.31.0"` must end with "All correct."
 
 After a new price or crew of a card steps 2 and 3 are enough; `--fix` in step 3 does the battalions without an `id`.
 An `id` never changes: saves and running operations keep it.
+
+A line belongs to the unit that the formation names (`real_unit`, `unit/...`). `from` other than `battalion` (in packs.json and in the Pacific: `attached`) says that
+a higher unit gave it. When one card comes from both, write two lines, never one with the sum.
 
 `plan.json` has a table or a named assumption for each line (`from`, `sources`, `confidence`, `doubts`). Formations with `waits` need a sector
 that does not exist yet (1941, the Black Sea, Italy, the Pacific) and stay out; `--waiting` takes them in.
@@ -43,6 +49,57 @@ notes of the check, no problems: AS64 brings them in Conquest only.
 The cards `..._cq(<army>)` stand in `units_<list>.set`. Their parachute squads have no limit of one and wait 5 minutes, not 15. The first
 company of the 82nd and 101st Airborne (1944, 1944-45) and of the 1st Parachute Brigade lands with them. An AS64 without that file does not
 know the cards, and these lines cannot be bought there: the mode's players need the AS64 that has sections.
+
+## The supply units
+
+`supply.json` has the purchase cards of each army and one group for the formations that share a table. A formation stands in one group, and a row of the group
+counts for its years. A new formation, also one of the Pacific, needs a group: without it the program stops and names it.
+
+- Every battalion has in each of its years at least 2 heavy trucks (`..._art`, small arms ammunition and shells) and 3 crates of each kind (infantry,
+  artillery, special). The program adds them, and the check looks for them. A row says only what is more than that.
+- Every battalion also has an ammunition section: 2 more heavy trucks, the same card, in the block `{section ...}` of its list. The program writes it for
+  every list (`AMMO_SECTION`), and the check looks for exactly 2. The table below does not count it.
+- The tables count wagons, lorries and men, the mod has trucks: a lorry of 2 tons or more for ammunition is a heavy truck, a lighter one an infantry truck, 4 wagons with
+  two horses are an infantry truck, 4 of 9 cargo lorries count, at most 6 of a kind. These rules are assumptions.
+- `bearers` are teams on foot. Each one is one more infantry crate: two men move a crate, and no soldier of the mod carries ammunition for others.
+- A row without `sources` has no number in any source that could be opened.
+- What a card supplies is read from its entity. `np_sdkfz251_1_late_single` (the Wehrmacht's half-track of 1944) supplies nothing.
+
+| Group | Heavy trucks | Infantry trucks | Half-tracks | Infantry crates |
+|---|---|---|---|---|
+| German infantry and Jäger, 1942 | 2 | 2 | 0 | 3 |
+| German infantry and Jäger, 1943 to 1945 | 2 | 4 | 0 | 3 |
+| Volksgrenadiers, 1944-45 to 1945 | 2 | 5 | 0 | 3 |
+| German motorised infantry, 1941 to 1943 | 2 | 3 | 0 | 3 |
+| Panzer and Panzergrenadier divisions, 1942 to 1945 | 2 | 0 | 0 | 3 |
+| German parachute and mountain troops, 1942 to 1945 | 2 | 0 | 0 | 3 |
+| Waffen-SS, 1941 to 1945 | 2 | 0 | 0 | 3 |
+| Italy, Romania and Hungary, 1942 to 1945 | 2 | 0 | 0 | 3 |
+| Finnish Jäger, 1944 | 2 | 1 | 0 | 6 |
+| Japanese infantry, 1942 to 1945 | 2 | 0 | 0 | 9 |
+| Japanese naval, parachute and tank troops, 1942 to 1945 | 2 | 0 | 0 | 3 |
+| US infantry, 1942 | 3 | 2 | 0 | 6 |
+| US infantry, 1943 to 1945 | 3 | 1 | 0 | 6 |
+| US armored infantry, 1942 | 4 | 0 | 3 | 3 |
+| US armored infantry, 1943 to 1945 | 4 | 0 | 1 | 3 |
+| US tank battalions, 1944 to 1945 | 6 | 0 | 0 | 3 |
+| US parachute infantry, 1943 to 1944 | 2 | 0 | 0 | 3 |
+| US parachute infantry, 1944-45 to 1945 | 2 | 0 | 0 | 5 |
+| US Marines, Rangers, cavalry and special units, 1942 to 1945 | 2 | 0 | 0 | 3 |
+| Commonwealth infantry, 1941 to 1942 | 2 | 6 | 0 | 3 |
+| Commonwealth infantry, 1943 to 1945 | 2 | 6 | 0 | 3 |
+| Armoured divisions with a motor battalion, 1942 to 1945 | 6 | 6 | 0 | 3 |
+| Tank and armoured brigades, 1942 to 1945 | 6 | 0 | 0 | 3 |
+| Commonwealth airborne troops, 1943 to 1945 | 4 | 2 | 0 | 3 |
+| Commandos and Chindits, 1944 to 1945 | 2 | 0 | 0 | 3 |
+| Soviet and Polish rifle troops, 1941 | 2 | 2 | 0 | 3 |
+| Soviet and Polish rifle troops, 1942 to 1945 | 2 | 1 | 0 | 3 |
+| Soviet mechanised brigades, 1943 to 1945 | 2 | 0 | 0 | 3 |
+| Soviet tank brigades, 1942 | 2 | 6 | 0 | 3 |
+| Soviet tank brigades, 1943 to 1945 | 6 | 0 | 0 | 3 |
+| Soviet heavy tanks and assault engineers, 1942 to 1945 | 2 | 0 | 0 | 3 |
+
+Artillery and special crates: 3 each. The supply units cost a side no points, and the men and points of a battalion do not count them.
 
 ## The points of a seat
 

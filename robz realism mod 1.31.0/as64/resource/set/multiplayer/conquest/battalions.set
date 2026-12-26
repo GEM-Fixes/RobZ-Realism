@@ -1264,16 +1264,19 @@
 			{assault "stormtroopers_42(ger)" 9 3 10 222}
 			{machine_gun "mg34_lafette" 2 2 2 150}
 			{at_gun "np_pak40" 6 3 2 400}
+			{transport "blitz3_6" 3 3 2 100}
 		}
 		{second
 			{assault "stormtroopers_42(ger)" 9 3 10 222}
 			{machine_gun "mg34_lafette" 2 2 2 150}
 			{at_gun "np_pak40" 6 3 2 400}
+			{transport "blitz3_6" 3 3 2 100}
 		}
 		{third
 			{assault "stormtroopers_42(ger)" 9 3 10 222}
 			{machine_gun "mg34_lafette" 2 2 2 150}
 			{at_gun "np_pak40" 6 3 2 400}
+			{transport "blitz3_6" 3 3 2 100}
 		}
 		{support
 			{assault "stormtroopers_42(ger)" 9 3 10 222}
@@ -1281,7 +1284,7 @@
 			{at_gun "np_pak40" 6 3 2 400}
 			{infantry_gun "75mm_leig18" 2 2 2 320 attached}
 			{infantry_gun "15_cm_sig33" 2 2 2 750 attached}
-			{transport "blitz3_6" 12 3 2 100}
+			{transport "blitz3_6" 3 3 2 100}
 		}
 	}
 	{battalion "ger" "mp/conquest/formation/ger_90_light"
@@ -1292,16 +1295,19 @@
 			{assault "stormtroopers_43(ger)" 9 3 10 222}
 			{machine_gun "mg42_lafette" 2 2 2 180}
 			{at_gun "np_pak40" 6 3 2 400}
+			{transport "blitz3_6" 3 3 2 100}
 		}
 		{second
 			{assault "stormtroopers_43(ger)" 9 3 10 222}
 			{machine_gun "mg42_lafette" 2 2 2 180}
 			{at_gun "np_pak40" 6 3 2 400}
+			{transport "blitz3_6" 3 3 2 100}
 		}
 		{third
 			{assault "stormtroopers_43(ger)" 9 3 10 222}
 			{machine_gun "mg42_lafette" 2 2 2 180}
 			{at_gun "np_pak40" 6 3 2 400}
+			{transport "blitz3_6" 3 3 2 100}
 		}
 		{support
 			{assault "stormtroopers_43(ger)" 9 3 10 222}
@@ -1309,7 +1315,7 @@
 			{at_gun "np_pak40" 6 3 2 400}
 			{infantry_gun "75mm_leig18" 2 2 2 320 attached}
 			{infantry_gun "15_cm_sig33" 2 2 2 750 attached}
-			{transport "blitz3_6" 12 3 2 100}
+			{transport "blitz3_6" 3 3 2 100}
 		}
 	}
 	{battalion "ger" "mp/conquest/formation/ger_320_infantry"
@@ -1364,9 +1370,12 @@
 			{at_gun "np_pak40" 6 3 2 400}
 		}
 		{support
-			{assault "stormtroopers_43(ger)" 18 3 10 222}
-			{machine_gun "mg42_lafette" 10 2 2 180 attached}
-			{mortar "sgrw_34_ger" 10 2 2 320 attached}
+			{assault "stormtroopers_43(ger)" 9 3 10 222}
+			{assault "stormtroopers_43(ger)" 9 3 10 222 attached}
+			{machine_gun "mg42_lafette" 2 2 2 180}
+			{machine_gun "mg42_lafette" 8 2 2 180 attached}
+			{mortar "sgrw_34_ger" 2 2 2 320}
+			{mortar "sgrw_34_ger" 8 2 2 320 attached}
 			{at_gun "np_pak40" 6 3 2 400}
 			{infantry_gun "75mm_leig18" 2 2 2 320 attached}
 			{infantry_gun "15_cm_sig33" 2 2 2 750 attached}
@@ -2000,6 +2009,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 9 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{second
 			{rifle "pzgren_mech(ger)" 9 3 10 277}
@@ -2008,6 +2018,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 9 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{third
 			{rifle "pzgren_mech(ger)" 9 3 10 277}
@@ -2016,11 +2027,11 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 9 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{support
 			{light_vehicle "np_sdkfz251_9" 6 3 3 280}
 			{mortar "sgrw_42_ger" 4 2 2 838}
-			{aa_gun "2cm_flak38" 12 3 2 200}
 			{engineer "pzgren_pios(ger)" 3 3 10 273 attached}
 			{engineer "flamers(ger)" 6 3 2 54 attached}
 			{artillery "grille" 2 2 5 1300 attached}
@@ -2151,6 +2162,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 9 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{second
 			{rifle "grenadiers_elite(ger)" 9 3 9 332}
@@ -2159,6 +2171,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 9 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{third
 			{rifle "grenadiers_elite(ger)" 9 3 9 332}
@@ -2167,11 +2180,11 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 9 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{support
 			{light_vehicle "np_sdkfz251_9" 6 3 3 280}
 			{mortar "sgrw_42_ger" 4 2 2 838}
-			{aa_gun "2cm_flak38" 12 3 2 200}
 			{engineer "pzgren_pios(ger)" 3 3 10 273 attached}
 			{engineer "flamers(ger)" 6 3 2 54 attached}
 			{artillery "grille" 2 2 5 1300 attached}
@@ -2365,23 +2378,25 @@
 			{machine_gun "mg42_lafette_seq(ger)" 4 2 2 150}
 			{light_vehicle "np_sdkfz250_10" 3 1 4 200}
 			{transport "np_sdkfz250_1" 4 4 4 140}
+			{mortar "sgrw_34_ger" 2 2 2 320}
 		}
 		{second
 			{rifle "grenadiers_44(ger)" 9 3 9 163}
 			{machine_gun "mg42_lafette_seq(ger)" 4 2 2 150}
 			{light_vehicle "np_sdkfz250_10" 3 1 4 200}
 			{transport "np_sdkfz250_1" 4 4 4 140}
+			{mortar "sgrw_34_ger" 2 2 2 320}
 		}
 		{third
 			{rifle "grenadiers_44(ger)" 9 3 9 163}
 			{machine_gun "mg42_lafette_seq(ger)" 4 2 2 150}
 			{light_vehicle "np_sdkfz250_10" 3 1 4 200}
 			{transport "np_sdkfz250_1" 4 4 4 140}
+			{mortar "sgrw_34_ger" 2 2 2 320}
 		}
 		{support
 			{tank_destroyer "marder_3m" 3 3 4 425}
 			{aa_gun "2cm_flak38" 3 3 2 200}
-			{mortar "sgrw_34_ger" 6 2 2 320}
 			{artillery "grille" 2 2 5 1300 attached}
 		}
 		{armour
@@ -2435,6 +2450,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 9 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{second
 			{rifle "pzgren_mech(ger)" 9 3 10 277}
@@ -2443,6 +2459,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 9 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{third
 			{rifle "pzgren_mech(ger)" 9 3 10 277}
@@ -2451,11 +2468,11 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 9 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{support
 			{light_vehicle "np_sdkfz251_9" 6 3 3 280}
 			{mortar "sgrw_42_ger" 4 2 2 838}
-			{aa_gun "2cm_flak38" 12 3 2 200}
 			{engineer "pzgren_pios(ger)" 3 3 10 273 attached}
 			{engineer "flamers(ger)" 6 3 2 54 attached}
 			{artillery "grille" 2 2 5 1300 attached}
@@ -2477,6 +2494,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 3 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{second
 			{rifle "pzgren_mech(ger)" 9 3 10 277}
@@ -2485,6 +2503,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 3 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{third
 			{rifle "pzgren_mech(ger)" 9 3 10 277}
@@ -2493,11 +2512,11 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 3 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{support
 			{light_vehicle "np_sdkfz251_9" 6 3 3 280}
 			{mortar "sgrw_42_ger" 4 2 2 838}
-			{aa_gun "2cm_flak38" 12 3 2 200}
 			{engineer "pzgren_pios(ger)" 3 3 10 273 attached}
 			{engineer "flamers(ger)" 6 3 2 54 attached}
 			{artillery "grille" 2 2 5 1300 attached}
@@ -2593,6 +2612,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 3 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{second
 			{rifle "pzgren_mech(ger)" 9 3 10 277}
@@ -2601,6 +2621,7 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 3 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{third
 			{rifle "pzgren_mech(ger)" 9 3 10 277}
@@ -2609,11 +2630,11 @@
 			{light_vehicle "np_sdkfz251_9" 2 2 3 280}
 			{at_infantry "bazookers(ger)" 3 3 2 92}
 			{transport "np_sdkfz251_1_late_single" 4 4 2 150}
+			{aa_gun "2cm_flak38" 4 2 2 200}
 		}
 		{support
 			{light_vehicle "np_sdkfz251_9" 6 3 3 280}
 			{mortar "sgrw_42_ger" 4 2 2 838}
-			{aa_gun "2cm_flak38" 12 3 2 200}
 			{engineer "pzgren_pios(ger)" 3 3 10 273 attached}
 			{engineer "flamers(ger)" 6 3 2 54 attached}
 			{artillery "grille" 2 2 5 1300 attached}
@@ -2779,6 +2800,7 @@
 			{mortar "sgrw_34_vet" 2 2 2 420}
 			{at_infantry "bazooker3(ger2)" 9 3 2 92}
 			{transport "sdkfz250_1_single" 4 4 2 140}
+			{aa_gun "2cm_flak38_ger2" 4 2 2 200}
 		}
 		{second
 			{rifle "riflemans(ger2)" 9 3 9 195}
@@ -2786,6 +2808,7 @@
 			{mortar "sgrw_34_vet" 2 2 2 420}
 			{at_infantry "bazooker3(ger2)" 9 3 2 92}
 			{transport "sdkfz250_1_single" 4 4 2 140}
+			{aa_gun "2cm_flak38_ger2" 4 2 2 200}
 		}
 		{third
 			{rifle "riflemans(ger2)" 9 3 9 195}
@@ -2793,10 +2816,10 @@
 			{mortar "sgrw_34_vet" 2 2 2 420}
 			{at_infantry "bazooker3(ger2)" 9 3 2 92}
 			{transport "sdkfz250_1_single" 4 4 2 140}
+			{aa_gun "2cm_flak38_ger2" 4 2 2 200}
 		}
 		{support
 			{mortar "sgrw_42_vet" 4 2 2 963}
-			{aa_gun "2cm_flak38_ger2" 12 3 2 200}
 			{engineer "sappers(ger2)" 3 3 2 105 attached}
 			{engineer "flamers(ger2)" 6 3 2 54 attached}
 		}
@@ -2883,6 +2906,7 @@
 			{mortar "sgrw_34_vet" 2 2 2 420}
 			{at_infantry "bazooker3(ger2)" 9 3 2 92}
 			{transport "sdkfz250_1_single" 4 4 2 140}
+			{aa_gun "2cm_flak38_ger2" 4 2 2 200}
 		}
 		{second
 			{rifle "riflemans(ger2)" 9 3 9 195}
@@ -2890,6 +2914,7 @@
 			{mortar "sgrw_34_vet" 2 2 2 420}
 			{at_infantry "bazooker3(ger2)" 9 3 2 92}
 			{transport "sdkfz250_1_single" 4 4 2 140}
+			{aa_gun "2cm_flak38_ger2" 4 2 2 200}
 		}
 		{third
 			{rifle "riflemans(ger2)" 9 3 9 195}
@@ -2897,10 +2922,10 @@
 			{mortar "sgrw_34_vet" 2 2 2 420}
 			{at_infantry "bazooker3(ger2)" 9 3 2 92}
 			{transport "sdkfz250_1_single" 4 4 2 140}
+			{aa_gun "2cm_flak38_ger2" 4 2 2 200}
 		}
 		{support
 			{mortar "sgrw_42_vet" 4 2 2 963}
-			{aa_gun "2cm_flak38_ger2" 12 3 2 200}
 			{engineer "sappers(ger2)" 3 3 2 105 attached}
 			{engineer "flamers(ger2)" 6 3 2 54 attached}
 		}
@@ -2920,6 +2945,7 @@
 			{mortar "sgrw_34_vet" 2 2 2 420}
 			{at_infantry "bazooker3(ger2)" 3 3 2 92}
 			{transport "sdkfz250_1_single" 4 4 2 140}
+			{aa_gun "2cm_flak38_ger2" 4 2 2 200}
 		}
 		{second
 			{rifle "riflemans(ger2)" 9 3 9 195}
@@ -2927,6 +2953,7 @@
 			{mortar "sgrw_34_vet" 2 2 2 420}
 			{at_infantry "bazooker3(ger2)" 3 3 2 92}
 			{transport "sdkfz250_1_single" 4 4 2 140}
+			{aa_gun "2cm_flak38_ger2" 4 2 2 200}
 		}
 		{third
 			{rifle "riflemans(ger2)" 9 3 9 195}
@@ -2934,10 +2961,10 @@
 			{mortar "sgrw_34_vet" 2 2 2 420}
 			{at_infantry "bazooker3(ger2)" 3 3 2 92}
 			{transport "sdkfz250_1_single" 4 4 2 140}
+			{aa_gun "2cm_flak38_ger2" 4 2 2 200}
 		}
 		{support
 			{mortar "sgrw_42_vet" 4 2 2 963}
-			{aa_gun "2cm_flak38_ger2" 12 3 2 200}
 			{engineer "sappers(ger2)" 3 3 2 105 attached}
 			{engineer "flamers(ger2)" 6 3 2 54 attached}
 		}
@@ -3199,24 +3226,26 @@
 			{machine_gun "mg34_lafette_ss" 4 2 2 165}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
 			{at_infantry "at_rifles(ger_ss)" 3 3 2 91}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "pzgrens_42(ger_ss)" 9 3 10 218}
 			{machine_gun "mg34_lafette_ss" 4 2 2 165}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
 			{at_infantry "at_rifles(ger_ss)" 3 3 2 91}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "pzgrens_42(ger_ss)" 9 3 10 218}
 			{machine_gun "mg34_lafette_ss" 4 2 2 165}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
 			{at_infantry "at_rifles(ger_ss)" 3 3 2 91}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{at_gun "pak38_ss(ger_ss)" 3 3 2 200}
 			{infantry_gun "75mm_leig18_ss(ger_ss)" 2 2 2 320}
 			{engineer "flamers(ger_ss)" 3 3 2 54}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz3j_ss(ger_ss)" 17 5 4 375 attached}
@@ -3231,22 +3260,24 @@
 			{rifle "pzgrens_43(ger_ss)" 9 3 10 218}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "pzgrens_43(ger_ss)" 9 3 10 218}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "pzgrens_43(ger_ss)" 9 3 10 218}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400}
 			{infantry_gun "75mm_leig18_ss(ger_ss)" 2 2 2 320}
 			{engineer "flamers(ger_ss)" 3 3 2 54}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz3_l_ss(ger_ss)" 8 4 4 390 attached}
@@ -3261,21 +3292,26 @@
 			{rifle "pzgren_mech(ger_ss)" 9 3 11 278}
 			{machine_gun "mg42_lafette_ss" 3 2 2 160}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 470}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 2 2 3 280}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{second
 			{rifle "pzgren_mech(ger_ss)" 9 3 11 278}
 			{machine_gun "mg42_lafette_ss" 3 2 2 160}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 470}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 2 2 3 280}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{third
 			{rifle "pzgren_mech(ger_ss)" 9 3 11 278}
 			{machine_gun "mg42_lafette_ss" 3 2 2 160}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 470}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 2 2 3 280}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{support
-			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 12 2 3 280}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 6 2 3 280}
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
-			{transport "sdkfz251_1_ss(ger_ss)" 12 4 2 165}
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 		}
@@ -3291,22 +3327,24 @@
 			{rifle "pzgrens_43(ger_ss)" 9 3 10 218}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "pzgrens_43(ger_ss)" 9 3 10 218}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "pzgrens_43(ger_ss)" 9 3 10 218}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400}
 			{infantry_gun "75mm_leig18_ss(ger_ss)" 2 2 2 320}
 			{engineer "flamers(ger_ss)" 3 3 2 54}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz4h_ss(ger_ss)" 17 5 5 575 attached}
@@ -3321,16 +3359,19 @@
 			{rifle "pzgrens_44(ger_ss)" 9 3 9 228}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "pzgrens_44(ger_ss)" 9 3 9 228}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "pzgrens_44(ger_ss)" 9 3 9 228}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
@@ -3338,7 +3379,6 @@
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz4g_ss" 22 5 4 480 attached}
@@ -3353,16 +3393,19 @@
 			{rifle "pzgrens_44(ger_ss)" 9 3 9 228}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "pzgrens_44(ger_ss)" 9 3 9 228}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "pzgrens_44(ger_ss)" 9 3 9 228}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
@@ -3370,7 +3413,6 @@
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz4g_ss" 17 5 4 480 attached}
@@ -3385,23 +3427,25 @@
 			{assault "lssah_pzgrens_43(ger_ss)" 9 3 11 374}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 370}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{second
 			{assault "lssah_pzgrens_43(ger_ss)" 9 3 11 374}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 370}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{third
 			{assault "lssah_pzgrens_43(ger_ss)" 9 3 11 374}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 370}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{support
 			{infantry_gun "75mm_leig18_ss(ger_ss)" 2 2 2 320}
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400}
 			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 6 2 3 280}
 			{engineer "flamers(ger_ss)" 3 3 2 54}
-			{transport "sdkfz251_1_ss(ger_ss)" 12 4 2 165}
 		}
 		{armour
 			{medium_tank "pz4g_ss" 22 5 4 525 attached}
@@ -3416,21 +3460,26 @@
 			{assault "lssah_pzgrens_44(ger_ss)" 9 3 11 402}
 			{machine_gun "mg42_lafette_ss" 3 2 2 160}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 470}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 2 2 3 280}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{second
 			{assault "lssah_pzgrens_44(ger_ss)" 9 3 11 402}
 			{machine_gun "mg42_lafette_ss" 3 2 2 160}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 470}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 2 2 3 280}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{third
 			{assault "lssah_pzgrens_44(ger_ss)" 9 3 11 402}
 			{machine_gun "mg42_lafette_ss" 3 2 2 160}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 470}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 2 2 3 280}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{support
-			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 12 2 3 280}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 6 2 3 280}
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
-			{transport "sdkfz251_1_ss(ger_ss)" 12 4 2 165}
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 		}
@@ -3446,21 +3495,26 @@
 			{assault "lssah_pzgrens_44(ger_ss)" 9 3 11 402}
 			{machine_gun "mg42_lafette_ss" 3 2 2 160}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 470}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 2 2 3 280}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{second
 			{assault "lssah_pzgrens_44(ger_ss)" 9 3 11 402}
 			{machine_gun "mg42_lafette_ss" 3 2 2 160}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 470}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 2 2 3 280}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{third
 			{assault "lssah_pzgrens_44(ger_ss)" 9 3 11 402}
 			{machine_gun "mg42_lafette_ss" 3 2 2 160}
 			{mortar "np_sdkfz250_7_ss(ger_ss)" 2 2 4 470}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 2 2 3 280}
+			{transport "sdkfz251_1_ss(ger_ss)" 4 4 2 165}
 		}
 		{support
-			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 12 2 3 280}
+			{light_vehicle "np_sdkfz251_9_ss(ger_ss)" 6 2 3 280}
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
-			{transport "sdkfz251_1_ss(ger_ss)" 12 4 2 165}
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 		}
@@ -3504,16 +3558,19 @@
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
@@ -3521,7 +3578,6 @@
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz4g_ss" 22 5 4 480 attached}
@@ -3536,16 +3592,19 @@
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
@@ -3553,7 +3612,6 @@
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz4g_ss" 17 5 4 480 attached}
@@ -3568,16 +3626,19 @@
 			{assault "sturmgrens(ger_ss)" 3 3 9 204}
 			{rifle "grenadiers_44(ger_ss)" 6 3 9 191}
 			{at_infantry "bazookers(ger_ss)" 3 3 2 98}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{assault "sturmgrens(ger_ss)" 3 3 9 204}
 			{rifle "grenadiers_44(ger_ss)" 6 3 9 191}
 			{at_infantry "bazookers(ger_ss)" 3 3 2 98}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{assault "sturmgrens(ger_ss)" 3 3 9 204}
 			{rifle "grenadiers_44(ger_ss)" 6 3 9 191}
 			{at_infantry "bazookers(ger_ss)" 3 3 2 98}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{machine_gun "mg42_lafette_ss" 12 4 2 195}
@@ -3586,7 +3647,6 @@
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz4j_ss(ger_ss)" 14 5 5 525 attached}
@@ -3600,16 +3660,19 @@
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
@@ -3617,7 +3680,6 @@
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400}
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{assault_gun "stug4g_ss(ger_ss)" 14 3 4 575 attached}
@@ -3632,16 +3694,19 @@
 			{assault "sturmgrens(ger_ss)" 3 3 9 204}
 			{rifle "ssvts_44(ger_ss)" 6 3 9 91}
 			{at_infantry "bazookers(ger_ss)" 3 3 2 98}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{assault "sturmgrens(ger_ss)" 3 3 9 204}
 			{rifle "ssvts_44(ger_ss)" 6 3 9 91}
 			{at_infantry "bazookers(ger_ss)" 3 3 2 98}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{assault "sturmgrens(ger_ss)" 3 3 9 204}
 			{rifle "ssvts_44(ger_ss)" 6 3 9 91}
 			{at_infantry "bazookers(ger_ss)" 3 3 2 98}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{machine_gun "mg42_lafette_ss" 12 4 2 195}
@@ -3650,7 +3715,6 @@
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400}
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{assault_gun "stug4g_ss(ger_ss)" 14 3 4 575 attached}
@@ -3664,16 +3728,19 @@
 			{assault "sturmgrens(ger_ss)" 3 3 9 204}
 			{rifle "grenadiers_44(ger_ss)" 6 3 9 191}
 			{at_infantry "bazookers(ger_ss)" 3 3 2 98}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{assault "sturmgrens(ger_ss)" 3 3 9 204}
 			{rifle "grenadiers_44(ger_ss)" 6 3 9 191}
 			{at_infantry "bazookers(ger_ss)" 3 3 2 98}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{assault "sturmgrens(ger_ss)" 3 3 9 204}
 			{rifle "grenadiers_44(ger_ss)" 6 3 9 191}
 			{at_infantry "bazookers(ger_ss)" 3 3 2 98}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{machine_gun "mg42_lafette_ss" 12 4 2 195}
@@ -3682,7 +3749,6 @@
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400}
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{assault_gun "stug3g_ss(ger_ss)" 12 3 4 575 attached}
@@ -3694,23 +3760,21 @@
 		{unit "mp/conquest/unit/ss_6_mountain"} {table "TM-E 30-451 (1945)"}
 		{first
 			{rifle "gebirgs_44(ger_ss)" 9 3 9 135}
-			{at_infantry "bazookers(ger_ss)" 4 4 2 98 attached}
 		}
 		{second
 			{rifle "gebirgs_44(ger_ss)" 9 3 9 135}
-			{at_infantry "bazookers(ger_ss)" 4 4 2 98 attached}
 		}
 		{third
 			{rifle "gebirgs_44(ger_ss)" 9 3 9 135}
-			{at_infantry "bazookers(ger_ss)" 4 4 2 98 attached}
 		}
 		{support
 			{machine_gun "mg42_lafette_ss" 12 4 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 6 6 2 320}
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
-			{infantry_gun "75mm_leig18_ss(ger_ss)" 2 2 2 320 attached}
+			{infantry_gun "75mm_leig18_ss(ger_ss)" 2 2 2 320}
 			{at_gun "np_pak40_ss(ger_ss)" 1 1 2 400 attached}
 			{engineer "sturmpios(ger_ss)" 3 3 10 253 attached}
+			{at_infantry "bazookers(ger_ss)" 12 6 2 98 attached}
 		}
 	}
 	{battalion "rus" "mp/conquest/formation/rus_138_rifle"
@@ -3719,12 +3783,15 @@
 		{unit "mp/conquest/unit/rus_138_rifle"} {table "mp/conquest/table/04_301_04_601_1941_1942"}
 		{first
 			{rifle "riflemans_42(rus)" 12 4 9 78}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{second
 			{rifle "riflemans_42(rus)" 12 4 9 78}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{third
 			{rifle "riflemans_42(rus)" 12 4 9 78}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{support
 			{assault "smg3(rus)" 3 3 8 127 attached}
@@ -3736,7 +3803,6 @@
 			{at_gun "zis3_42" 2 2 2 300 attached}
 			{engineer "sappers(rus)" 4 4 2 50 attached}
 			{engineer "flamers(rus)" 2 2 2 49 attached}
-			{sniper "snipers(rus)" 9 3 2 100}
 		}
 		{armour
 			{medium_tank "t34_42" 3 3 4 500 attached}
@@ -3748,16 +3814,18 @@
 		{unit "mp/conquest/unit/rus_284_rifle"} {table "mp/conquest/table/04_301_04_601_1941_1942"}
 		{first
 			{rifle "riflemans_42(rus)" 12 4 9 78}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{second
 			{rifle "riflemans_42(rus)" 12 4 9 78}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{third
 			{rifle "elites_42(rus)" 12 4 9 120}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{support
 			{assault "smg3(rus)" 3 3 8 127 attached}
-			{sniper "snipers(rus)" 9 3 2 100}
 			{machine_gun "maxim_1910_30" 9 3 2 125}
 			{mortar "bm_37" 9 3 2 350}
 			{at_infantry "at_rifles(rus)" 9 3 2 74}
@@ -3801,22 +3869,28 @@
 		{first
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30" 1 1 2 130}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{second
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30" 1 1 2 130}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{third
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30" 1 1 2 130}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{support
 			{assault "smgs_mot(rus)" 3 3 10 122 attached}
-			{machine_gun "maxim_1910_30" 12 3 2 130}
+			{machine_gun "maxim_1910_30" 9 3 2 130}
 			{mortar "bm_37" 9 3 2 350}
 			{at_infantry "at_rifles(rus)" 9 3 2 74}
-			{at_gun "m42" 4 2 2 175}
-			{sniper "snipers(rus)" 9 3 2 100}
+			{at_gun "m42" 2 2 2 175}
+			{at_gun "m42" 2 2 2 175 attached}
 			{mortar "pm_38" 2 2 2 863 attached}
 			{at_gun "zis3" 4 2 2 255 attached}
 			{engineer "sapper_squad(rus)" 1 1 9 135 attached}
@@ -3832,22 +3906,28 @@
 		{first
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 1 1 2 120}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{second
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 1 1 2 120}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{third
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 1 1 2 120}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{support
 			{assault "smgs_mot(rus)" 3 3 10 122 attached}
-			{machine_gun "maxim_1910_30_seq(rus)" 12 3 2 120}
+			{machine_gun "maxim_1910_30_seq(rus)" 9 3 2 120}
 			{mortar "bm_37_seq(rus)" 9 3 2 350}
 			{at_infantry "at_rifles(rus)" 9 3 2 74}
-			{at_gun "m42" 4 2 2 150}
-			{sniper "snipers(rus)" 9 3 2 100}
+			{at_gun "m42" 2 2 2 150}
+			{at_gun "m42" 2 2 2 150 attached}
 			{mortar "pm_38" 2 2 2 863 attached}
 			{at_gun "zis3_seq(rus)" 4 2 2 255 attached}
 			{engineer "sapper_squad(rus)" 3 3 9 135 attached}
@@ -3863,22 +3943,28 @@
 		{first
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 1 1 2 120}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{second
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 1 1 2 120}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{third
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 1 1 2 120}
+			{sniper "snipers(rus)" 3 3 2 100}
 		}
 		{support
 			{assault "smgs_mot(rus)" 3 3 10 122 attached}
-			{machine_gun "maxim_1910_30_seq(rus)" 12 3 2 120}
+			{machine_gun "maxim_1910_30_seq(rus)" 9 3 2 120}
 			{mortar "bm_37_seq(rus)" 9 3 2 350}
 			{at_infantry "at_rifles(rus)" 9 3 2 74}
-			{at_gun "m42" 4 2 2 150}
-			{sniper "snipers(rus)" 9 3 2 100}
+			{at_gun "m42" 2 2 2 150}
+			{at_gun "m42" 2 2 2 150 attached}
 			{mortar "pm_38" 2 2 2 863 attached}
 			{at_gun "zis3_seq(rus)" 4 2 2 255 attached}
 			{engineer "sapper_squad(rus)" 3 3 9 135 attached}
@@ -3894,17 +3980,23 @@
 		{unit "mp/conquest/unit/rus_2_assault_engineer"} {table "mp/conquest/table/012_127_012_195_010_472_010_463_1943_1944"}
 		{first
 			{assault "shock_assault(rus)" 18 3 9 144}
+			{at_infantry "at_rifles(rus)" 6 3 2 74}
+			{engineer "at_miners(rus)" 2 1 4 150}
+			{sniper "snipers(rus)" 2 1 2 100}
 		}
 		{second
 			{engineer "sapper_squad(rus)" 18 3 9 135}
+			{at_infantry "at_rifles(rus)" 6 3 2 74}
+			{engineer "at_miners(rus)" 2 1 4 150}
+			{sniper "snipers(rus)" 2 1 2 100}
 		}
 		{third
 			{engineer "sapper_squad(rus)" 18 3 9 135}
+			{at_infantry "at_rifles(rus)" 6 3 2 74}
+			{engineer "at_miners(rus)" 2 1 4 150}
+			{sniper "snipers(rus)" 2 1 2 100}
 		}
 		{support
-			{sniper "snipers(rus)" 6 1 2 100}
-			{engineer "at_miners(rus)" 6 1 4 150}
-			{at_infantry "at_rifles(rus)" 18 3 2 74}
 			{engineer "flamers(rus)" 12 3 2 49 attached}
 		}
 		{armour
@@ -3918,17 +4010,23 @@
 		{unit "mp/conquest/unit/rus_2_assault_engineer"} {table "mp/conquest/table/012_127_012_195_010_472_010_463_1943_1944"}
 		{first
 			{assault "shock_assault(rus)" 18 3 9 144}
+			{at_infantry "at_rifles(rus)" 6 3 2 74}
+			{engineer "at_miners(rus)" 2 1 4 150}
+			{sniper "snipers(rus)" 2 1 2 100}
 		}
 		{second
 			{engineer "sapper_squad(rus)" 18 3 9 135}
+			{at_infantry "at_rifles(rus)" 6 3 2 74}
+			{engineer "at_miners(rus)" 2 1 4 150}
+			{sniper "snipers(rus)" 2 1 2 100}
 		}
 		{third
 			{engineer "sapper_squad(rus)" 18 3 9 135}
+			{at_infantry "at_rifles(rus)" 6 3 2 74}
+			{engineer "at_miners(rus)" 2 1 4 150}
+			{sniper "snipers(rus)" 2 1 2 100}
 		}
 		{support
-			{sniper "snipers(rus)" 6 1 2 100}
-			{engineer "at_miners(rus)" 6 1 4 150}
-			{at_infantry "at_rifles(rus)" 18 3 2 74}
 			{engineer "flamers(rus)" 12 3 2 49 attached}
 			{machine_gun "dshk_stank" 4 1 2 160 attached}
 			{at_gun "m42" 2 1 2 150 attached}
@@ -3948,22 +4046,28 @@
 		{first
 			{rifle "paras(rus)" 8 4 11 256}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{second
 			{rifle "paras(rus)" 8 4 11 256}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{third
 			{rifle "paras(rus)" 8 4 11 256}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{support
 			{assault "smgs_mot(rus)" 6 3 10 122 attached}
-			{machine_gun "maxim_1910_30_seq(rus)" 18 4 2 120}
+			{machine_gun "maxim_1910_30_seq(rus)" 12 4 2 120}
 			{mortar "bm_37_seq(rus)" 9 3 2 350}
 			{at_infantry "at_rifles(rus)" 16 4 2 74}
-			{at_gun "m42" 4 2 2 150}
-			{sniper "snipers(rus)" 12 3 2 100}
+			{at_gun "m42" 2 2 2 150}
+			{at_gun "m42" 2 2 2 150 attached}
 			{mortar "pm_38" 3 3 2 863 attached}
 			{at_gun "zis3_seq(rus)" 4 2 2 255 attached}
 			{engineer "sapper_squad(rus)" 3 3 9 135 attached}
@@ -3979,22 +4083,28 @@
 		{first
 			{rifle "paras(rus)" 8 4 11 256}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{second
 			{rifle "paras(rus)" 8 4 11 256}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{third
 			{rifle "paras(rus)" 8 4 11 256}
 			{assault "smgs(rus)" 4 4 10 123}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{support
 			{assault "smgs_mot(rus)" 6 3 10 122 attached}
-			{machine_gun "maxim_1910_30_seq(rus)" 18 4 2 120}
+			{machine_gun "maxim_1910_30_seq(rus)" 12 4 2 120}
 			{mortar "bm_37_seq(rus)" 9 3 2 350}
 			{at_infantry "at_rifles(rus)" 16 4 2 74}
-			{at_gun "m42" 4 2 2 150}
-			{sniper "snipers(rus)" 12 3 2 100}
+			{at_gun "m42" 2 2 2 150}
+			{at_gun "m42" 2 2 2 150 attached}
 			{mortar "pm_38" 3 3 2 863 attached}
 			{at_gun "zis3_seq(rus)" 4 2 2 255 attached}
 			{engineer "sapper_squad(rus)" 3 3 9 135 attached}
@@ -4010,22 +4120,28 @@
 		{first
 			{rifle "guards_shock(rus_guard)" 8 4 11 218}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{second
 			{rifle "guards_shock(rus_guard)" 8 4 11 218}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{third
 			{rifle "guards_shock(rus_guard)" 8 4 11 218}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{support
 			{assault "elite_guards_smg(rus_guard)" 6 3 10 170 attached}
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 18 4 2 160}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 12 4 2 160}
 			{mortar "bm_37_guard" 9 3 2 450}
 			{at_infantry "at_rifles(rus_guard)" 16 4 2 117}
-			{at_gun "m42_guard" 4 2 2 225}
-			{sniper "snipers(rus_guard)" 12 3 2 105}
+			{at_gun "m42_guard" 2 2 2 225}
+			{at_gun "m42_guard" 2 2 2 225 attached}
 			{mortar "pm_38_vet" 3 3 2 988 attached}
 			{at_gun "zis3_guard" 4 2 2 305 attached}
 			{engineer "sapper_squad(rus_guard)" 1 1 8 136 attached}
@@ -4041,22 +4157,28 @@
 		{first
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{second
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{third
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{support
 			{assault "elite_guards_smg(rus_guard)" 6 3 10 170 attached}
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 18 4 2 160}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 12 4 2 160}
 			{mortar "bm_37_guard" 9 3 2 450}
 			{at_infantry "at_rifles(rus_guard)" 16 4 2 117}
-			{at_gun "m42_guard" 4 2 2 225}
-			{sniper "snipers(rus_guard)" 12 3 2 105}
+			{at_gun "m42_guard" 2 2 2 225}
+			{at_gun "m42_guard" 2 2 2 225 attached}
 			{mortar "pm_38_vet" 3 3 2 988 attached}
 			{at_gun "zis3_guard" 4 2 2 305 attached}
 			{engineer "sapper_squad(rus_guard)" 3 3 8 136 attached}
@@ -4072,22 +4194,28 @@
 		{first
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{second
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{third
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{support
 			{assault "elite_guards_smg(rus_guard)" 6 3 10 170 attached}
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 18 4 2 160}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 12 4 2 160}
 			{mortar "bm_37_guard" 9 3 2 450}
 			{at_infantry "at_rifles(rus_guard)" 16 4 2 117}
-			{at_gun "m42_guard" 4 2 2 225}
-			{sniper "snipers(rus_guard)" 12 3 2 105}
+			{at_gun "m42_guard" 2 2 2 225}
+			{at_gun "m42_guard" 2 2 2 225 attached}
 			{mortar "pm_38_vet" 3 3 2 988 attached}
 			{at_gun "zis3_guard" 4 2 2 305 attached}
 			{engineer "sapper_squad(rus_guard)" 3 3 8 136 attached}
@@ -4103,22 +4231,28 @@
 		{first
 			{rifle "guards_shock(rus_guard)" 8 4 11 218}
 			{assault "elite_guards_smg(rus_guard)" 4 4 10 170}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{second
 			{rifle "guards_shock(rus_guard)" 8 4 11 218}
 			{assault "elite_guards_smg(rus_guard)" 4 4 10 170}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{third
 			{rifle "guards_shock(rus_guard)" 8 4 11 218}
 			{assault "elite_guards_smg(rus_guard)" 4 4 10 170}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{support
 			{assault "guards_shock_assault(rus_guard)" 6 3 11 214 attached}
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 18 4 2 160}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 12 4 2 160}
 			{mortar "bm_37_guard" 9 3 2 450}
 			{at_infantry "at_rifles(rus_guard)" 16 4 2 117}
-			{at_gun "m42_guard" 4 2 2 225}
-			{sniper "snipers(rus_guard)" 12 3 2 105}
+			{at_gun "m42_guard" 2 2 2 225}
+			{at_gun "m42_guard" 2 2 2 225 attached}
 			{mortar "pm_38_vet" 3 3 2 988 attached}
 			{at_gun "zis3_guard" 4 2 2 305 attached}
 			{engineer "sapper_squad(rus_guard)" 1 1 8 136 attached}
@@ -4134,22 +4268,28 @@
 		{first
 			{rifle "elite_guards(rus_guard)" 8 4 11 204}
 			{assault "elite_guards_smg(rus_guard)" 4 4 10 170}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{second
 			{rifle "elite_guards(rus_guard)" 8 4 11 204}
 			{assault "elite_guards_smg(rus_guard)" 4 4 10 170}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{third
 			{rifle "elite_guards(rus_guard)" 8 4 11 204}
 			{assault "elite_guards_smg(rus_guard)" 4 4 10 170}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{support
 			{assault "guards_shock_assault(rus_guard)" 6 3 11 214 attached}
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 18 4 2 160}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 12 4 2 160}
 			{mortar "bm_37_guard" 9 3 2 450}
 			{at_infantry "at_rifles(rus_guard)" 16 4 2 117}
-			{at_gun "m42_guard" 4 2 2 225}
-			{sniper "snipers(rus_guard)" 12 3 2 105}
+			{at_gun "m42_guard" 2 2 2 225}
+			{at_gun "m42_guard" 2 2 2 225 attached}
 			{mortar "pm_38_vet" 3 3 2 988 attached}
 			{at_gun "zis3_guard" 4 2 2 305 attached}
 			{engineer "sapper_squad(rus_guard)" 3 3 8 136 attached}
@@ -4165,22 +4305,28 @@
 		{first
 			{rifle "elite_guards(rus_guard)" 8 4 11 204}
 			{assault "elite_guards_smg(rus_guard)" 4 4 10 170}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{second
 			{rifle "elite_guards(rus_guard)" 8 4 11 204}
 			{assault "elite_guards_smg(rus_guard)" 4 4 10 170}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{third
 			{rifle "elite_guards(rus_guard)" 8 4 11 204}
 			{assault "elite_guards_smg(rus_guard)" 4 4 10 170}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
+			{sniper "snipers(rus_guard)" 4 2 2 105}
 		}
 		{support
 			{assault "guards_shock_assault(rus_guard)" 6 3 11 214 attached}
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 18 4 2 160}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 12 4 2 160}
 			{mortar "bm_37_guard" 9 3 2 450}
 			{at_infantry "at_rifles(rus_guard)" 16 4 2 117}
-			{at_gun "m42_guard" 4 2 2 225}
-			{sniper "snipers(rus_guard)" 12 3 2 105}
+			{at_gun "m42_guard" 2 2 2 225}
+			{at_gun "m42_guard" 2 2 2 225 attached}
 			{mortar "pm_38_vet" 3 3 2 988 attached}
 			{at_gun "zis3_guard" 4 2 2 305 attached}
 			{engineer "sapper_squad(rus_guard)" 9 3 8 136 attached}
@@ -4202,10 +4348,10 @@
 		}
 		{second
 			{rifle "elites_42(rus)" 9 3 9 120 attached}
-		}
-		{support
 			{at_infantry "at_rifles(rus)" 3 3 2 74 attached}
 			{machine_gun "maxim_1910_30" 2 2 2 125 attached}
+		}
+		{support
 			{mortar "bm_37" 3 3 2 350 attached}
 			{at_gun "zis3_42" 2 1 2 300 attached}
 			{aa_gun "how_aa(rus)" 2 1 2 250 attached}
@@ -4224,10 +4370,10 @@
 		}
 		{second
 			{rifle "elites_42(rus)" 9 3 9 120 attached}
-		}
-		{support
 			{at_infantry "at_rifles(rus)" 3 3 2 74 attached}
 			{machine_gun "maxim_1910_30" 2 2 2 125 attached}
+		}
+		{support
 			{mortar "bm_37" 3 3 2 350 attached}
 			{at_gun "zis3_42" 2 1 2 300 attached}
 			{aa_gun "how_aa(rus)" 1 1 2 250 attached}
@@ -4246,9 +4392,9 @@
 		}
 		{second
 			{assault "smgs(rus)" 9 3 10 123 attached}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120 attached}
 		}
 		{support
-			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120 attached}
 			{mortar "bm_37_seq(rus)" 3 3 2 350 attached}
 			{at_gun "zis3_seq(rus)" 2 1 2 255 attached}
 			{aa_gun "dshk_zenit" 3 3 2 190 attached}
@@ -4270,10 +4416,11 @@
 		}
 		{second
 			{rifle "guards_shock(rus_guard)" 9 3 11 218 attached}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160 attached}
+			{at_infantry "at_rifles(rus_guard)" 3 3 2 117 attached}
 		}
 		{support
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160 attached}
-			{at_infantry "at_rifles(rus_guard)" 12 3 2 117 attached}
+			{at_infantry "at_rifles(rus_guard)" 9 3 2 117 attached}
 			{mortar "bm_37_guard" 3 3 2 450 attached}
 			{at_gun "zis3_guard" 2 1 2 305 attached}
 			{aa_gun "dshk_zenit_guard(rus_guard)" 4 2 2 220 attached}
@@ -4294,9 +4441,9 @@
 		}
 		{second
 			{assault "specialinf_smg(rus_guard)" 9 3 10 147 attached}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160 attached}
 		}
 		{support
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160 attached}
 			{mortar "bm_37_guard" 3 3 2 450 attached}
 			{at_infantry "at_rifles(rus_guard)" 6 2 2 117 attached}
 			{at_gun "zis3_guard" 2 1 2 305 attached}
@@ -4319,9 +4466,9 @@
 		}
 		{second
 			{assault "specialinf_smg(rus_guard)" 9 3 10 147 attached}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160 attached}
 		}
 		{support
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160 attached}
 			{mortar "bm_37_guard" 3 3 2 450 attached}
 			{at_gun "zis3_guard" 2 1 2 305 attached}
 			{aa_gun "dshk_zenit_guard(rus_guard)" 3 3 2 220 attached}
@@ -4341,18 +4488,21 @@
 		{first
 			{rifle "riflemans_rifle_mot(rus)" 8 4 11 130}
 			{assault "smgs_mot(rus)" 4 4 10 122}
+			{machine_gun "maxim_1910_30" 2 2 2 130}
 		}
 		{second
 			{rifle "riflemans_rifle_mot(rus)" 8 4 11 130}
 			{assault "smgs_mot(rus)" 4 4 10 122}
+			{machine_gun "maxim_1910_30" 2 2 2 130}
 		}
 		{third
 			{rifle "riflemans_rifle_mot(rus)" 8 4 11 130}
 			{assault "smgs_mot(rus)" 4 4 10 122}
+			{machine_gun "maxim_1910_30" 2 2 2 130}
 		}
 		{support
 			{assault "smgs(rus)" 3 3 10 123}
-			{machine_gun "maxim_1910_30" 15 3 2 130}
+			{machine_gun "maxim_1910_30" 9 3 2 130}
 			{at_infantry "at_rifles(rus)" 18 3 2 74}
 			{at_gun "m42" 4 2 2 175}
 			{mortar "bm_37" 6 3 2 350}
@@ -4375,18 +4525,21 @@
 		{first
 			{rifle "riflemans_rifle_mot(rus)" 8 4 11 130}
 			{assault "smgs_mot(rus)" 4 4 10 122}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
 		}
 		{second
 			{rifle "riflemans_rifle_mot(rus)" 8 4 11 130}
 			{assault "smgs_mot(rus)" 4 4 10 122}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
 		}
 		{third
 			{rifle "riflemans_rifle_mot(rus)" 8 4 11 130}
 			{assault "smgs_mot(rus)" 4 4 10 122}
+			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
 		}
 		{support
 			{assault "smgs(rus)" 3 3 10 123}
-			{machine_gun "maxim_1910_30_seq(rus)" 15 3 2 120}
+			{machine_gun "maxim_1910_30_seq(rus)" 9 3 2 120}
 			{at_infantry "at_rifles(rus)" 18 3 2 74}
 			{at_gun "m42" 4 2 2 150}
 			{mortar "bm_37_seq(rus)" 6 3 2 350}
@@ -4409,18 +4562,21 @@
 		{first
 			{rifle "guards_shock(rus_guard)" 8 4 11 218}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
 		}
 		{second
 			{rifle "guards_shock(rus_guard)" 8 4 11 218}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
 		}
 		{third
 			{rifle "guards_shock(rus_guard)" 8 4 11 218}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
 		}
 		{support
 			{assault "elite_guards_smg(rus_guard)" 3 3 10 170}
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 15 3 2 160}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 9 3 2 160}
 			{at_infantry "at_rifles(rus_guard)" 18 3 2 117}
 			{at_gun "m42_guard" 4 2 2 225}
 			{mortar "bm_37_guard" 6 3 2 450}
@@ -4443,18 +4599,21 @@
 		{first
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
 		}
 		{second
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
 		}
 		{third
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
 		}
 		{support
 			{assault "elite_guards_smg(rus_guard)" 3 3 10 170}
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 15 3 2 160}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 9 3 2 160}
 			{at_infantry "at_rifles(rus_guard)" 18 3 2 117}
 			{at_gun "m42_guard" 4 2 2 225}
 			{mortar "bm_37_guard" 6 3 2 450}
@@ -4477,18 +4636,21 @@
 		{first
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
 		}
 		{second
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
 		}
 		{third
 			{rifle "specialinf_rifle(rus_guard)" 8 4 11 168}
 			{assault "specialinf_smg(rus_guard)" 4 4 10 147}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 2 2 2 160}
 		}
 		{support
 			{assault "elite_guards_smg(rus_guard)" 3 3 10 170}
-			{machine_gun "sg43_goryunov_guard(rus_guard)" 15 3 2 160}
+			{machine_gun "sg43_goryunov_guard(rus_guard)" 9 3 2 160}
 			{at_infantry "at_rifles(rus_guard)" 18 3 2 117}
 			{at_gun "m42_guard" 4 2 2 225}
 			{mortar "bm_37_guard" 6 3 2 450}
@@ -4611,7 +4773,8 @@
 			{machine_gun "browning_30cal" 8 2 2 110}
 			{mortar "81mm_brandt_usa" 6 2 2 385}
 			{transport "gmc" 4 2 2 50}
-			{at_gun "m1_57mm" 6 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300 attached}
 			{artillery "m2a1l" 2 2 2 495 attached}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 		}
@@ -4652,7 +4815,8 @@
 			{machine_gun "browning_30cal" 8 2 2 110}
 			{mortar "81mm_brandt_usa" 6 2 2 385}
 			{transport "gmc" 4 2 2 50}
-			{at_gun "m1_57mm" 6 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300 attached}
 			{artillery "m2a1l" 2 2 2 495 attached}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 			{artillery "m12gmc" 1 1 4 1688 attached}
@@ -4691,7 +4855,8 @@
 			{machine_gun "browning_30cal" 8 2 2 110}
 			{mortar "81mm_brandt_usa" 6 2 2 385}
 			{transport "gmc" 4 2 2 50}
-			{at_gun "m1_57mm" 6 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300 attached}
 			{artillery "m2a1l" 2 2 2 495 attached}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 		}
@@ -4729,7 +4894,8 @@
 			{machine_gun "browning_30cal" 8 2 2 110}
 			{mortar "81mm_brandt_usa" 6 2 2 385}
 			{transport "gmc" 4 2 2 50}
-			{at_gun "m1_57mm" 6 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300 attached}
 			{artillery "m2a1l" 2 2 2 495 attached}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 			{mortar "4_2_inch_mortar_m_2" 4 2 2 750 attached}
@@ -4768,7 +4934,8 @@
 			{machine_gun "browning_30cal" 8 2 2 110}
 			{mortar "81mm_brandt_usa" 6 2 2 385}
 			{transport "gmc" 4 2 2 50}
-			{at_gun "m1_57mm" 6 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300 attached}
 			{artillery "m2a1l" 2 2 2 495 attached}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 		}
@@ -5189,7 +5356,7 @@
 		{support
 			{machine_gun "browning_30cal" 4 2 2 110}
 			{mortar "m4halftrack" 3 3 5 535}
-			{medium_tank "m4a3_105" 3 3 5 600 attached}
+			{medium_tank "m4a3_105" 3 3 5 600}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 		}
 		{armour
@@ -5226,7 +5393,7 @@
 		{support
 			{machine_gun "browning_30cal" 4 2 2 110}
 			{mortar "m4halftrack" 3 3 5 535}
-			{medium_tank "m4a3_105" 3 3 5 600 attached}
+			{medium_tank "m4a3_105" 3 3 5 600}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 		}
 		{armour
@@ -5264,7 +5431,7 @@
 		{support
 			{machine_gun "browning_30cal" 4 2 2 110}
 			{mortar "m4halftrack" 3 3 5 535}
-			{medium_tank "m4a3_105" 3 3 5 600 attached}
+			{medium_tank "m4a3_105" 3 3 5 600}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 		}
 		{armour
@@ -5670,22 +5837,22 @@
 		{first
 			{rifle "mech_rifles(eng)" 3 3 10 307 attached}
 			{at_infantry "at_rifles(eng)" 3 3 2 60 attached}
+			{machine_gun "303_vickers_mkiv" 4 2 2 125 attached}
+			{at_gun "qf2_40" 4 2 2 225 attached}
+			{mortar "gun_carrier_3_inch" 1 1 4 390 attached}
+			{transport "universal_carrier" 11 3 2 125 attached}
 		}
 		{second
 			{rifle "riflemans(eng)" 9 3 10 191 attached}
 			{mortar "light_mortar_eng" 2 1 2 47 attached}
 		}
 		{support
-			{machine_gun "303_vickers_mkiv" 4 2 2 125 attached}
-			{at_gun "qf2_40" 4 2 2 225 attached}
-			{mortar "gun_carrier_3_inch" 1 1 4 390 attached}
 			{at_gun "qf6_42" 4 2 2 350 attached}
 			{artillery "how_b(eng)" 8 4 2 400 attached}
 		}
 		{armour
-			{medium_tank "m3grant" 24 3 4 400 attached}
-			{light_tank "m3stuart_eng" 20 3 4 280 attached}
-			{transport "universal_carrier" 11 3 2 125 attached}
+			{medium_tank "m3grant" 24 3 4 400}
+			{light_tank "m3stuart_eng" 20 3 4 280}
 		}
 	}
 	{battalion "eng" "mp/conquest/formation/eng_7_armoured"
@@ -5696,6 +5863,9 @@
 			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
 			{mortar "light_mortar_eng" 6 1 2 47 attached}
 			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{mortar "gun_carrier_3_inch" 2 2 4 490 attached}
+			{transport "m3_eng_single" 12 4 2 175 attached}
+			{transport "universal_carrier_seq(eng)" 11 3 2 125 attached}
 		}
 		{second
 			{rifle "riflemans(eng)" 9 3 10 191 attached}
@@ -5703,17 +5873,14 @@
 			{at_infantry "bazookers(eng)" 3 1 2 89 attached}
 		}
 		{support
-			{mortar "gun_carrier_3_inch" 2 2 4 490 attached}
 			{at_gun "qf6" 4 2 2 350 attached}
 			{machine_gun "303_vickers_mkiv" 4 2 2 100 attached}
 			{artillery "m7_eng" 8 4 4 1150 attached}
 		}
 		{armour
-			{medium_tank "cromwell_mk_iv_seq(eng)" 30 3 4 342 attached}
-			{medium_tank "m4a4_firefly" 8 1 5 900 attached}
-			{medium_tank "cromwell_mk_vi" 4 2 4 405 attached}
-			{transport "m3_eng_single" 12 4 2 175 attached}
-			{transport "universal_carrier_seq(eng)" 11 3 2 125 attached}
+			{medium_tank "cromwell_mk_iv_seq(eng)" 30 3 4 342}
+			{medium_tank "m4a4_firefly" 8 1 5 900}
+			{medium_tank "cromwell_mk_vi" 4 2 4 405}
 		}
 	}
 	{battalion "eng" "mp/conquest/formation/eng_7_armoured"
@@ -5724,6 +5891,9 @@
 			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
 			{mortar "light_mortar_eng" 6 1 2 47 attached}
 			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{mortar "gun_carrier_3_inch" 2 2 4 390 attached}
+			{transport "m3_eng" 12 4 2 200 attached}
+			{transport "universal_carrier" 11 3 2 125 attached}
 		}
 		{second
 			{rifle "riflemans(eng)" 9 3 10 191 attached}
@@ -5731,17 +5901,14 @@
 			{at_infantry "bazookers(eng)" 3 1 2 89 attached}
 		}
 		{support
-			{mortar "gun_carrier_3_inch" 2 2 4 390 attached}
 			{at_gun "qf6" 4 2 2 350 attached}
 			{machine_gun "303_vickers_mkiv" 4 2 2 125 attached}
 			{artillery "m7_eng" 8 4 4 1063 attached}
 		}
 		{armour
-			{medium_tank "cromwell_mk_iv" 30 3 4 380 attached}
-			{medium_tank "m4a4_firefly" 8 1 5 900 attached}
-			{medium_tank "cromwell_mk_vi" 4 2 4 450 attached}
-			{transport "m3_eng" 12 4 2 200 attached}
-			{transport "universal_carrier" 11 3 2 125 attached}
+			{medium_tank "cromwell_mk_iv" 30 3 4 380}
+			{medium_tank "m4a4_firefly" 8 1 5 900}
+			{medium_tank "cromwell_mk_vi" 4 2 4 450}
 		}
 	}
 	{battalion "eng" "mp/conquest/formation/eng_23_armoured"
@@ -5764,7 +5931,7 @@
 			{artillery "bishop" 8 4 4 750 attached}
 		}
 		{armour
-			{medium_tank "mk3" 36 3 4 370 attached}
+			{medium_tank "mk3" 36 3 4 370}
 			{transport "universal_carrier" 11 3 2 125 attached}
 		}
 	}
@@ -5788,7 +5955,7 @@
 			{artillery "pdr25" 8 4 2 400 attached}
 		}
 		{armour
-			{medium_tank "mk3_43" 36 3 4 220 attached}
+			{medium_tank "mk3_43" 36 3 4 220}
 			{transport "universal_carrier_seq(eng)" 11 3 2 125 attached}
 		}
 	}
@@ -5797,27 +5964,29 @@
 		{years 42} {roads "desert"} {sectors "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/eng_4_light_armoured"} {table "WE VI/559/2 (1942)"}
 		{first
-			{rifle "mech_rifles(eng)" 6 3 10 307 attached}
-			{machine_gun "303_vickers_mkiv" 4 2 2 125 attached}
-			{mortar "gun_carrier_3_inch" 1 1 4 390 attached}
+			{rifle "mech_rifles(eng)" 6 3 10 307}
+			{machine_gun "303_vickers_mkiv" 4 2 2 125}
+			{mortar "gun_carrier_3_inch" 1 1 4 390}
+			{transport "universal_carrier" 4 2 2 125}
 		}
 		{second
-			{rifle "mech_rifles(eng)" 6 3 10 307 attached}
-			{machine_gun "303_vickers_mkiv" 4 2 2 125 attached}
-			{mortar "gun_carrier_3_inch" 1 1 4 390 attached}
+			{rifle "mech_rifles(eng)" 6 3 10 307}
+			{machine_gun "303_vickers_mkiv" 4 2 2 125}
+			{mortar "gun_carrier_3_inch" 1 1 4 390}
+			{transport "universal_carrier" 4 2 2 125}
 		}
 		{third
-			{rifle "mech_rifles(eng)" 6 3 10 307 attached}
-			{machine_gun "303_vickers_mkiv" 4 2 2 125 attached}
-			{mortar "gun_carrier_3_inch" 1 1 4 390 attached}
+			{rifle "mech_rifles(eng)" 6 3 10 307}
+			{machine_gun "303_vickers_mkiv" 4 2 2 125}
+			{mortar "gun_carrier_3_inch" 1 1 4 390}
+			{transport "universal_carrier" 4 2 2 125}
 		}
 		{support
-			{at_gun "qf2_40" 16 4 2 225 attached}
+			{at_gun "qf2_40" 16 4 2 225}
 			{artillery "how_b(eng)" 8 4 2 400 attached}
 			{mortar "light_mortar_eng" 8 2 2 47}
 		}
 		{armour
-			{transport "universal_carrier" 12 3 2 125 attached}
 			{light_tank "m3stuart_eng" 16 3 4 280 attached}
 			{light_vehicle "humber" 15 3 4 240 attached}
 		}
@@ -5827,27 +5996,29 @@
 		{years 43} {roads "desert"} {sectors "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/eng_4_light_armoured"} {table "WE VI/559/2 (1942)"}
 		{first
-			{rifle "mech_rifles(eng)" 6 3 10 307 attached}
-			{machine_gun "303_vickers_mkiv" 4 2 2 100 attached}
-			{mortar "gun_carrier_3_inch" 1 1 4 490 attached}
+			{rifle "mech_rifles(eng)" 6 3 10 307}
+			{machine_gun "303_vickers_mkiv" 4 2 2 100}
+			{mortar "gun_carrier_3_inch" 1 1 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
 		}
 		{second
-			{rifle "mech_rifles(eng)" 6 3 10 307 attached}
-			{machine_gun "303_vickers_mkiv" 4 2 2 100 attached}
-			{mortar "gun_carrier_3_inch" 1 1 4 490 attached}
+			{rifle "mech_rifles(eng)" 6 3 10 307}
+			{machine_gun "303_vickers_mkiv" 4 2 2 100}
+			{mortar "gun_carrier_3_inch" 1 1 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
 		}
 		{third
-			{rifle "mech_rifles(eng)" 6 3 10 307 attached}
-			{machine_gun "303_vickers_mkiv" 4 2 2 100 attached}
-			{mortar "gun_carrier_3_inch" 1 1 4 490 attached}
+			{rifle "mech_rifles(eng)" 6 3 10 307}
+			{machine_gun "303_vickers_mkiv" 4 2 2 100}
+			{mortar "gun_carrier_3_inch" 1 1 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
 		}
 		{support
-			{at_gun "qf2" 16 4 2 150 attached}
+			{at_gun "qf2" 16 4 2 150}
 			{artillery "pdr25" 8 4 2 400 attached}
 			{mortar "light_mortar_eng" 8 2 2 47}
 		}
 		{armour
-			{transport "universal_carrier_seq(eng)" 12 3 2 125 attached}
 			{light_tank "m3stuart_eng" 16 3 4 280 attached}
 			{light_vehicle "humber" 15 3 4 210 attached}
 		}
@@ -5859,17 +6030,20 @@
 		{first
 			{assault "paratroopers(eng)" 9 3 10 232}
 			{at_infantry "at_rifles(eng)" 3 1 2 60}
+			{mortar "ml_3_inch_mk_ii" 2 2 2 340}
 		}
 		{second
 			{assault "paratroopers(eng)" 9 3 10 232}
 			{at_infantry "at_rifles(eng)" 3 1 2 60}
+			{mortar "ml_3_inch_mk_ii" 2 2 2 340}
 		}
 		{third
 			{assault "paratroopers(eng)" 9 3 10 232}
 			{at_infantry "at_rifles(eng)" 3 1 2 60}
+			{mortar "ml_3_inch_mk_ii" 2 2 2 340}
 		}
 		{support
-			{mortar "ml_3_inch_mk_ii" 10 2 2 340}
+			{mortar "ml_3_inch_mk_ii" 4 2 2 340}
 			{machine_gun "mgs2(eng)" 2 2 2 46}
 			{engineer "pioneers(eng)" 3 3 12 251 attached}
 		}
@@ -5984,29 +6158,35 @@
 		{years 44} {roads "west"} {sectors "normandy" "seine"}
 		{unit "mp/conquest/unit/eng_11_armoured"} {table "WE II/231/3, II/151/3, III/308/1 (1943-1944)"}
 		{first
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
+			{transport "m3_eng_single" 4 4 2 175}
 		}
 		{second
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
+			{transport "m3_eng_single" 4 4 2 175}
 		}
 		{third
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
+			{transport "m3_eng_single" 4 4 2 175}
 		}
 		{support
-			{mortar "gun_carrier_3_inch" 6 2 4 490 attached}
-			{at_gun "qf6" 12 4 2 350 attached}
-			{machine_gun "303_vickers_mkiv" 8 4 2 100 attached}
+			{at_gun "qf6" 12 4 2 350}
+			{machine_gun "303_vickers_mkiv" 8 4 2 100}
 			{artillery "m7_eng" 8 4 4 1150 attached}
 		}
 		{armour
-			{transport "m3_eng_single" 12 4 2 175 attached}
-			{transport "universal_carrier_seq(eng)" 12 3 2 125 attached}
 			{medium_tank "m4a4" 15 3 5 350 attached}
 			{medium_tank "m4a4_firefly" 4 1 5 900 attached}
 			{tank_destroyer "m10wolverine_eng" 4 2 5 400 attached}
@@ -6017,29 +6197,35 @@
 		{years 445} {roads "west"} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/eng_11_armoured"} {table "WE II/231/3, II/151/3, III/308/1 (1943-1944)"}
 		{first
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
+			{transport "m3_eng_single" 4 4 2 175}
 		}
 		{second
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
+			{transport "m3_eng_single" 4 4 2 175}
 		}
 		{third
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
+			{transport "m3_eng_single" 4 4 2 175}
 		}
 		{support
-			{mortar "gun_carrier_3_inch" 6 2 4 490 attached}
-			{at_gun "qf6" 12 4 2 350 attached}
-			{machine_gun "303_vickers_mkiv" 8 4 2 100 attached}
+			{at_gun "qf6" 12 4 2 350}
+			{machine_gun "303_vickers_mkiv" 8 4 2 100}
 			{artillery "m7_eng" 8 4 4 1150 attached}
 		}
 		{armour
-			{transport "m3_eng_single" 12 4 2 175 attached}
-			{transport "universal_carrier_seq(eng)" 12 3 2 125 attached}
 			{medium_tank "m4a4" 15 3 5 350 attached}
 			{medium_tank "m4a4_firefly" 4 1 5 900 attached}
 			{tank_destroyer "achilles" 4 2 5 825 attached}
@@ -6050,29 +6236,35 @@
 		{years 45} {roads "west"} {sectors "rhine"}
 		{unit "mp/conquest/unit/eng_11_armoured"} {table "WE II/231/3, II/157/1, III/308/1 (1944-1945)"}
 		{first
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 390}
+			{transport "universal_carrier" 4 2 2 125}
+			{transport "m3_eng" 4 4 2 200}
 		}
 		{second
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 390}
+			{transport "universal_carrier" 4 2 2 125}
+			{transport "m3_eng" 4 4 2 200}
 		}
 		{third
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 390}
+			{transport "universal_carrier" 4 2 2 125}
+			{transport "m3_eng" 4 4 2 200}
 		}
 		{support
-			{mortar "gun_carrier_3_inch" 6 2 4 390 attached}
-			{at_gun "qf6" 12 4 2 350 attached}
-			{machine_gun "303_vickers_mkiv" 8 4 2 125 attached}
+			{at_gun "qf6" 12 4 2 350}
+			{machine_gun "303_vickers_mkiv" 8 4 2 125}
 			{artillery "m7_eng" 8 4 4 1063 attached}
 		}
 		{armour
-			{transport "m3_eng" 12 4 2 200 attached}
-			{transport "universal_carrier" 12 3 2 125 attached}
 			{medium_tank "cometa34" 17 3 4 750 attached}
 			{medium_tank "cromwell_mk_vi" 2 2 4 450 attached}
 			{tank_destroyer "achilles" 4 2 5 825 attached}
@@ -6088,6 +6280,7 @@
 			{mortar "light_mortar_eng" 4 1 2 47}
 			{at_infantry "bazookers(eng)" 4 1 2 89}
 			{machine_gun "303_bren_tripod" 2 2 2 100}
+			{mortar "ml_3_inch_mk_ii" 2 2 2 340}
 		}
 		{second
 			{rifle "riflemans(eng)" 8 2 10 191}
@@ -6095,6 +6288,7 @@
 			{mortar "light_mortar_eng" 4 1 2 47}
 			{at_infantry "bazookers(eng)" 4 1 2 89}
 			{machine_gun "303_bren_tripod" 2 2 2 100}
+			{mortar "ml_3_inch_mk_ii" 2 2 2 340}
 		}
 		{third
 			{rifle "riflemans(eng)" 8 2 10 191}
@@ -6102,6 +6296,7 @@
 			{mortar "light_mortar_eng" 4 1 2 47}
 			{at_infantry "bazookers(eng)" 4 1 2 89}
 			{machine_gun "303_bren_tripod" 2 2 2 100}
+			{mortar "ml_3_inch_mk_ii" 2 2 2 340}
 		}
 		{support
 			{rifle "riflemans(eng)" 8 2 10 191}
@@ -6109,7 +6304,7 @@
 			{mortar "light_mortar_eng" 4 1 2 47}
 			{at_infantry "bazookers(eng)" 4 1 2 89}
 			{machine_gun "303_bren_tripod" 2 2 2 100}
-			{mortar "ml_3_inch_mk_ii" 8 2 2 340}
+			{mortar "ml_3_inch_mk_ii" 2 2 2 340}
 			{machine_gun "303_vickers_mkiv" 8 4 2 100}
 			{at_gun "qf6" 8 2 2 350}
 			{engineer "pioneers(eng)" 3 3 12 251 attached}
@@ -6245,8 +6440,8 @@
 		}
 		{armour
 			{transport "universal_carrier_seq(eng)" 12 3 2 125 attached}
-			{heavy_tank "mk4" 36 3 4 600 attached}
-			{assault_gun "churchill_mk_v_cs" 4 2 4 800 attached}
+			{heavy_tank "mk4" 36 3 4 600}
+			{assault_gun "churchill_mk_v_cs" 4 2 4 800}
 		}
 	}
 	{battalion "eng" "mp/conquest/formation/eng_6_guards_tank"
@@ -6280,8 +6475,8 @@
 		}
 		{armour
 			{transport "universal_carrier" 12 3 2 125 attached}
-			{heavy_tank "mk4" 36 3 4 600 attached}
-			{assault_gun "churchill_mk_v_cs" 4 2 4 800 attached}
+			{heavy_tank "mk4" 36 3 4 600}
+			{assault_gun "churchill_mk_v_cs" 4 2 4 800}
 		}
 	}
 	{battalion "axis_minor" "mp/conquest/formation/hun_24_infantry"
@@ -6429,12 +6624,13 @@
 		{table "mp/conquest/table/none_1944"}
 		{first
 			{rifle "romanian_rifle_squad(axis_minor)" 12 4 10 117}
+			{transport "fiat626_inf" 6 3 2 100}
 		}
 		{second
 			{rifle "romanian_rifle_squad(axis_minor)" 12 4 10 117}
+			{transport "fiat626_inf" 6 3 2 100}
 		}
 		{support
-			{transport "fiat626_inf" 12 3 2 100}
 			{machine_gun "bredasafat77_stan" 9 3 2 130}
 			{mortar "sgrw_42" 2 2 2 813}
 			{at_gun "resita_seq" 6 3 2 300 attached}
@@ -6456,14 +6652,17 @@
 		{first
 			{rifle "fin_kaukopartio(axis_minor)" 12 4 9 161}
 			{at_infantry "panzerfaust(axis_minor)" 4 2 2 36}
+			{transport "fiat626_inf" 4 4 2 100}
 		}
 		{second
 			{rifle "fin_kaukopartio(axis_minor)" 12 4 9 161}
 			{at_infantry "panzerfaust(axis_minor)" 4 2 2 36}
+			{transport "fiat626_inf" 4 4 2 100}
 		}
 		{third
 			{rifle "fin_kaukopartio(axis_minor)" 12 4 9 161}
 			{at_infantry "panzerfaust(axis_minor)" 4 2 2 36}
+			{transport "fiat626_inf" 4 4 2 100}
 		}
 		{support
 			{machine_gun "bredasafat77_stan" 12 4 2 130}
@@ -6472,7 +6671,6 @@
 			{rifle "sissi(axis_minor)" 4 4 9 169}
 			{at_gun "np_pak40(axis_minor)" 3 3 2 400 attached}
 			{engineer "fin_pioneer(axis_minor)" 4 4 10 187 attached}
-			{transport "fiat626_inf" 12 4 2 100}
 		}
 		{armour
 			{assault_gun "stug3g(axis_minor)" 7 3 4 600 attached}
@@ -6498,7 +6696,8 @@
 		{support
 			{machine_gun "bredasafat77_stan" 9 3 2 130}
 			{mortar "sgrw_34" 3 3 2 320}
-			{at_gun "37mm_bofors" 17 4 2 180 attached}
+			{at_gun "37mm_bofors" 3 3 2 180}
+			{at_gun "37mm_bofors" 14 4 2 180 attached}
 			{infantry_gun "skoda_75mm_gebirgskanone" 4 2 2 320 attached}
 			{engineer "at_miners(axis_minor)" 3 3 4 100 attached}
 		}
@@ -6587,16 +6786,19 @@
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
@@ -6604,7 +6806,6 @@
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz4g_ss" 36 5 4 480 attached}
@@ -6618,16 +6819,19 @@
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{rifle "grenadiers_44(ger_ss)" 9 3 9 191}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
@@ -6635,7 +6839,6 @@
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{heavy_tank "pz5a_ss(ger_ss)" 17 5 5 1450 attached}
@@ -6650,22 +6853,24 @@
 			{assault "tk_pzgrens_43(ger_ss)" 9 3 11 293}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{assault "tk_pzgrens_43(ger_ss)" 9 3 11 293}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{assault "tk_pzgrens_43(ger_ss)" 9 3 11 293}
 			{machine_gun "mg42_lafette_ss" 4 2 2 195}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400}
 			{infantry_gun "75mm_leig18_ss(ger_ss)" 2 2 2 320}
 			{engineer "flamers(ger_ss)" 3 3 2 54}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{medium_tank "pz3_l_ss(ger_ss)" 9 5 4 390 attached}
@@ -6682,16 +6887,19 @@
 			{assault "tk_pzgrens_44(ger_ss)" 9 3 11 331}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{second
 			{assault "tk_pzgrens_44(ger_ss)" 9 3 11 331}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{third
 			{assault "tk_pzgrens_44(ger_ss)" 9 3 11 331}
 			{machine_gun "mg42_lafette_ss" 4 2 2 160}
 			{mortar "sgrw_34_ss(ger_ss)" 2 2 2 320}
+			{transport "blitz3_6_ss(ger_ss)" 4 4 2 100}
 		}
 		{support
 			{mortar "sgrw_42_ss(ger_ss)" 4 4 2 838}
@@ -6699,7 +6907,6 @@
 			{engineer "sturmpios(ger_ss)" 4 4 10 253 attached}
 			{infantry_gun "15_cm_sig33_ss(ger_ss)" 2 2 2 750 attached}
 			{at_gun "np_pak40_ss(ger_ss)" 3 3 2 400 attached}
-			{transport "blitz3_6_ss(ger_ss)" 12 3 2 100}
 		}
 		{armour
 			{heavy_tank "pz5a_ss(ger_ss)" 20 5 5 1450 attached}
@@ -6819,7 +7026,8 @@
 			{machine_gun "browning_30cal" 8 2 2 110}
 			{mortar "81mm_brandt_usa" 6 2 2 385}
 			{transport "gmc" 4 2 2 50}
-			{at_gun "m1_57mm" 6 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300 attached}
 			{artillery "m2a1l" 2 2 2 495 attached}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 			{mortar "4_2_inch_mortar_m_2" 4 2 2 750 attached}
@@ -6858,7 +7066,8 @@
 			{machine_gun "browning_30cal" 8 2 2 110}
 			{mortar "81mm_brandt_usa" 6 2 2 385}
 			{transport "gmc" 4 2 2 50}
-			{at_gun "m1_57mm" 6 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{at_gun "m1_57mm" 3 3 2 300 attached}
 			{artillery "m2a1l" 2 2 2 495 attached}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 			{mortar "4_2_inch_mortar_m_2" 4 2 2 750 attached}
@@ -6980,27 +7189,31 @@
 		{years 44} {roads "west"} {sectors "normandy" "seine"}
 		{unit "mp/conquest/unit/eng_1_polish_armoured"} {table "WE II/231/3, II/151/3, III/308/1 (1943-1944)"}
 		{first
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
 		}
 		{second
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
 		}
 		{third
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
 		}
 		{support
-			{mortar "gun_carrier_3_inch" 6 2 4 490 attached}
-			{at_gun "qf6" 12 4 2 350 attached}
-			{machine_gun "303_vickers_mkiv" 8 4 2 100 attached}
+			{at_gun "qf6" 12 4 2 350}
+			{machine_gun "303_vickers_mkiv" 8 4 2 100}
 		}
 		{armour
-			{transport "universal_carrier_seq(eng)" 12 3 2 125 attached}
 			{medium_tank "m4a4" 15 3 5 350 attached}
 			{medium_tank "m4a4_firefly" 4 1 5 900 attached}
 			{medium_tank "cromwell_mk_iv_seq(eng)" 17 3 4 342 attached}
@@ -7013,27 +7226,31 @@
 		{years 445} {roads "west"} {sectors "low_countries"}
 		{unit "mp/conquest/unit/eng_1_polish_armoured"} {table "WE II/231/3, II/151/3, III/308/1 (1943-1944)"}
 		{first
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
 		}
 		{second
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
 		}
 		{third
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 490}
+			{transport "universal_carrier_seq(eng)" 4 2 2 125}
 		}
 		{support
-			{mortar "gun_carrier_3_inch" 6 2 4 490 attached}
-			{at_gun "qf6" 12 4 2 350 attached}
-			{machine_gun "303_vickers_mkiv" 8 4 2 100 attached}
+			{at_gun "qf6" 12 4 2 350}
+			{machine_gun "303_vickers_mkiv" 8 4 2 100}
 		}
 		{armour
-			{transport "universal_carrier_seq(eng)" 12 3 2 125 attached}
 			{medium_tank "m4a1_76w_eng" 15 3 5 450 attached}
 			{medium_tank "m4a4_firefly" 4 1 5 900 attached}
 			{medium_tank "cromwell_mk_iv_seq(eng)" 17 3 4 342 attached}
@@ -7046,27 +7263,31 @@
 		{years 45} {roads "west"} {sectors "rhine"}
 		{unit "mp/conquest/unit/eng_1_polish_armoured"} {table "WE II/231/3, II/157/1, III/308/1 (1944-1945)"}
 		{first
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 390}
+			{transport "universal_carrier" 4 2 2 125}
 		}
 		{second
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 390}
+			{transport "universal_carrier" 4 2 2 125}
 		}
 		{third
-			{rifle "mech_rifles(eng)" 9 3 10 307 attached}
-			{mortar "light_mortar_eng" 6 1 2 47 attached}
-			{at_infantry "bazookers(eng)" 8 2 2 89 attached}
+			{rifle "mech_rifles(eng)" 9 3 10 307}
+			{mortar "light_mortar_eng" 6 1 2 47}
+			{at_infantry "bazookers(eng)" 8 2 2 89}
+			{mortar "gun_carrier_3_inch" 2 2 4 390}
+			{transport "universal_carrier" 4 2 2 125}
 		}
 		{support
-			{mortar "gun_carrier_3_inch" 6 2 4 390 attached}
-			{at_gun "qf6" 12 4 2 350 attached}
-			{machine_gun "303_vickers_mkiv" 8 4 2 125 attached}
+			{at_gun "qf6" 12 4 2 350}
+			{machine_gun "303_vickers_mkiv" 8 4 2 125}
 		}
 		{armour
-			{transport "universal_carrier" 12 3 2 125 attached}
 			{medium_tank "m4a1_76w_eng" 15 3 5 575 attached}
 			{medium_tank "m4a4_firefly" 4 1 5 900 attached}
 			{medium_tank "cromwell_mk_iv" 17 3 4 380 attached}
@@ -7079,23 +7300,23 @@
 		{years 44} {roads "west"} {sectors "normandy" "seine"}
 		{unit "mp/conquest/unit/usa_2_french_armoured"} {table "T/O&E 7-25, 17-27, 17-17, 18-27 (1943-1944)"}
 		{first
-			{rifle "mech_armor_rifles(usa)" 6 2 10 261 attached}
-			{machine_gun "mg2(usa)" 6 2 3 61 attached}
-			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
-			{at_infantry "bazookers(usa)" 6 2 2 48 attached}
-			{at_gun "m1_57mm" 3 3 2 300 attached}
+			{rifle "mech_armor_rifles(usa)" 6 2 10 261}
+			{machine_gun "mg2(usa)" 6 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{at_infantry "bazookers(usa)" 6 2 2 48}
+			{at_gun "m1_57mm" 3 3 2 300}
 		}
 		{second
-			{rifle "mech_armor_rifles(usa)" 6 2 10 261 attached}
-			{machine_gun "mg2(usa)" 6 2 3 61 attached}
-			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
-			{at_infantry "bazookers(usa)" 6 2 2 48 attached}
-			{at_gun "m1_57mm" 3 3 2 300 attached}
+			{rifle "mech_armor_rifles(usa)" 6 2 10 261}
+			{machine_gun "mg2(usa)" 6 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{at_infantry "bazookers(usa)" 6 2 2 48}
+			{at_gun "m1_57mm" 3 3 2 300}
 		}
 		{support
-			{machine_gun "browning_30cal" 4 2 2 110 attached}
-			{mortar "m4halftrack" 3 3 5 535 attached}
-			{assault_gun "m8" 3 3 4 340 attached}
+			{machine_gun "browning_30cal" 4 2 2 110}
+			{mortar "m4halftrack" 3 3 5 535}
+			{assault_gun "m8" 3 3 4 340}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 		}
 		{armour
@@ -7109,23 +7330,23 @@
 		{years 45} {roads "west"} {sectors "rhine"}
 		{unit "mp/conquest/unit/usa_2_french_armoured"} {table "T/O&E 7-25, 17-27, 17-17, 18-27 (1943-1944)"}
 		{first
-			{rifle "mech_armor_rifles(usa)" 6 2 10 261 attached}
-			{machine_gun "mg2(usa)" 6 2 3 61 attached}
-			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
-			{at_infantry "bazookers(usa)" 6 2 2 48 attached}
-			{at_gun "m1_57mm" 3 3 2 300 attached}
+			{rifle "mech_armor_rifles(usa)" 6 2 10 261}
+			{machine_gun "mg2(usa)" 6 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{at_infantry "bazookers(usa)" 6 2 2 48}
+			{at_gun "m1_57mm" 3 3 2 300}
 		}
 		{second
-			{rifle "mech_armor_rifles(usa)" 6 2 10 261 attached}
-			{machine_gun "mg2(usa)" 6 2 3 61 attached}
-			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
-			{at_infantry "bazookers(usa)" 6 2 2 48 attached}
-			{at_gun "m1_57mm" 3 3 2 300 attached}
+			{rifle "mech_armor_rifles(usa)" 6 2 10 261}
+			{machine_gun "mg2(usa)" 6 2 3 61}
+			{mortar "60mm_brandt_usa" 3 1 1 220}
+			{at_infantry "bazookers(usa)" 6 2 2 48}
+			{at_gun "m1_57mm" 3 3 2 300}
 		}
 		{support
-			{machine_gun "browning_30cal" 4 2 2 110 attached}
-			{mortar "m4halftrack" 3 3 5 535 attached}
-			{assault_gun "m8" 3 3 4 340 attached}
+			{machine_gun "browning_30cal" 4 2 2 110}
+			{mortar "m4halftrack" 3 3 5 535}
+			{assault_gun "m8" 3 3 4 340}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 		}
 		{armour
@@ -7144,10 +7365,11 @@
 		}
 		{second
 			{rifle "riflemans_rifle_mot(rus)" 9 3 11 130 attached}
+			{machine_gun "maxim_1910_30" 2 2 2 130 attached}
+			{at_infantry "at_rifles(rus)" 3 3 2 74 attached}
 		}
 		{support
-			{machine_gun "maxim_1910_30" 2 2 2 130 attached}
-			{at_infantry "at_rifles(rus)" 9 3 2 74 attached}
+			{at_infantry "at_rifles(rus)" 6 3 2 74 attached}
 			{mortar "bm_37" 3 3 2 350 attached}
 			{at_gun "m42" 2 2 2 175 attached}
 			{aa_gun "dshk_zenit" 3 3 2 200 attached}
@@ -7193,7 +7415,7 @@
 		}
 		{armour
 			{transport "universal_carrier" 12 3 2 125}
-			{transport "bedford" 6 2 2 100}
+			{transport "bedford" 6 2 2 100 attached}
 		}
 	}
 	{battalion "eng" "mp/conquest/formation/eng_4_indian"
@@ -7220,7 +7442,7 @@
 			{at_gun "qf2_40" 8 2 2 225}
 			{machine_gun "303_vickers_mkiv" 4 2 2 125 attached}
 			{at_gun "qf6_42" 4 2 2 350 attached}
-			{infantry_gun "how_b(eng)" 8 4 2 400 attached}
+			{artillery "how_b(eng)" 8 4 2 400 attached}
 			{engineer "ap_miners(eng)" 8 4 4 100 attached}
 			{engineer "at_miners(eng)" 4 2 4 150 attached}
 		}
@@ -7253,7 +7475,7 @@
 			{at_gun "qf2" 8 2 2 150}
 			{machine_gun "303_vickers_mkiv" 4 2 2 100 attached}
 			{at_gun "qf6_43_cq(eng)" 6 2 2 350 attached}
-			{infantry_gun "pdr25" 12 4 2 400 attached}
+			{artillery "pdr25" 12 4 2 400 attached}
 			{mortar "4_2_inch_mk_ii" 2 2 2 775 attached}
 			{engineer "pioneers(eng)" 4 4 12 251 attached}
 		}
@@ -7267,31 +7489,31 @@
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/usa_761_tank_445"} {table "mp/conquest/table/usa_761_tank"}
 		{first
-			{rifle "riflemans_bar(usa)" 6 3 12 191}
-			{rifle "riflemans(usa)" 3 3 12 177}
-			{machine_gun "mg2(usa)" 2 2 3 61}
-			{mortar "60mm_brandt_usa" 3 1 1 220}
-			{sniper "snipers(usa)" 3 1 1 68}
+			{rifle "riflemans_bar(usa)" 6 3 12 191 attached}
+			{rifle "riflemans(usa)" 3 3 12 177 attached}
+			{machine_gun "mg2(usa)" 2 2 3 61 attached}
+			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
+			{sniper "snipers(usa)" 3 1 1 68 attached}
 		}
 		{second
-			{rifle "riflemans_bar(usa)" 6 3 12 191}
-			{rifle "riflemans(usa)" 3 3 12 177}
-			{machine_gun "mg2(usa)" 2 2 3 61}
-			{mortar "60mm_brandt_usa" 3 1 1 220}
-			{sniper "snipers(usa)" 3 1 1 68}
+			{rifle "riflemans_bar(usa)" 6 3 12 191 attached}
+			{rifle "riflemans(usa)" 3 3 12 177 attached}
+			{machine_gun "mg2(usa)" 2 2 3 61 attached}
+			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
+			{sniper "snipers(usa)" 3 1 1 68 attached}
 		}
 		{third
-			{rifle "riflemans_bar(usa)" 6 3 12 191}
-			{rifle "riflemans(usa)" 3 3 12 177}
-			{machine_gun "mg2(usa)" 2 2 3 61}
-			{mortar "60mm_brandt_usa" 3 1 1 220}
-			{sniper "snipers(usa)" 3 1 1 68}
+			{rifle "riflemans_bar(usa)" 6 3 12 191 attached}
+			{rifle "riflemans(usa)" 3 3 12 177 attached}
+			{machine_gun "mg2(usa)" 2 2 3 61 attached}
+			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
+			{sniper "snipers(usa)" 3 1 1 68 attached}
 		}
 		{support
-			{machine_gun "browning_30cal" 8 2 2 110}
-			{mortar "81mm_brandt_usa" 6 2 2 385}
-			{at_gun "m1_57mm" 3 3 2 300}
-			{infantry_gun "m2a1l" 2 2 2 495 attached}
+			{machine_gun "browning_30cal" 8 2 2 110 attached}
+			{mortar "81mm_brandt_usa" 6 2 2 385 attached}
+			{at_gun "m1_57mm" 3 3 2 300 attached}
+			{artillery "m2a1l" 2 2 2 495 attached}
 			{engineer "at_miners(usa)" 1 1 4 150 attached}
 		}
 		{armour
@@ -7306,30 +7528,30 @@
 		{years 45} {roads "west"} {sectors "rhine"}
 		{unit "mp/conquest/unit/usa_761_tank_45"} {table "mp/conquest/table/usa_761_tank"}
 		{first
-			{rifle "riflemans_bar(usa)" 6 3 12 191}
-			{rifle "riflemans(usa)" 3 3 12 177}
-			{machine_gun "mg2(usa)" 2 2 3 61}
-			{mortar "60mm_brandt_usa" 3 1 1 220}
-			{sniper "snipers(usa)" 3 1 1 68}
+			{rifle "riflemans_bar(usa)" 6 3 12 191 attached}
+			{rifle "riflemans(usa)" 3 3 12 177 attached}
+			{machine_gun "mg2(usa)" 2 2 3 61 attached}
+			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
+			{sniper "snipers(usa)" 3 1 1 68 attached}
 		}
 		{second
-			{rifle "riflemans_bar(usa)" 6 3 12 191}
-			{rifle "riflemans(usa)" 3 3 12 177}
-			{machine_gun "mg2(usa)" 2 2 3 61}
-			{mortar "60mm_brandt_usa" 3 1 1 220}
-			{sniper "snipers(usa)" 3 1 1 68}
+			{rifle "riflemans_bar(usa)" 6 3 12 191 attached}
+			{rifle "riflemans(usa)" 3 3 12 177 attached}
+			{machine_gun "mg2(usa)" 2 2 3 61 attached}
+			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
+			{sniper "snipers(usa)" 3 1 1 68 attached}
 		}
 		{third
-			{rifle "riflemans_bar(usa)" 6 3 12 191}
-			{rifle "riflemans(usa)" 3 3 12 177}
-			{machine_gun "mg2(usa)" 2 2 3 61}
-			{mortar "60mm_brandt_usa" 3 1 1 220}
-			{sniper "snipers(usa)" 3 1 1 68}
+			{rifle "riflemans_bar(usa)" 6 3 12 191 attached}
+			{rifle "riflemans(usa)" 3 3 12 177 attached}
+			{machine_gun "mg2(usa)" 2 2 3 61 attached}
+			{mortar "60mm_brandt_usa" 3 1 1 220 attached}
+			{sniper "snipers(usa)" 3 1 1 68 attached}
 		}
 		{support
-			{machine_gun "browning_30cal" 8 2 2 110}
-			{mortar "81mm_brandt_usa" 6 2 2 385}
-			{at_gun "m1_57mm" 3 3 2 300}
+			{machine_gun "browning_30cal" 8 2 2 110 attached}
+			{mortar "81mm_brandt_usa" 6 2 2 385 attached}
+			{at_gun "m1_57mm" 3 3 2 300 attached}
 			{engineer "engineers(usa)" 3 3 12 228 attached}
 			{light_vehicle "m20" 1 1 2 155 attached}
 			{light_vehicle "np_willysmb" 3 3 3 105 attached}
@@ -7350,23 +7572,26 @@
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
 			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{second
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
 			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{third
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
 			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{support
 			{machine_gun "maxim_1910_30_seq(rus)" 12 4 2 120}
 			{mortar "bm_37_seq(rus)" 9 3 2 350}
 			{at_infantry "at_rifles(rus)" 16 4 2 74}
-			{sniper "snipers(rus)" 12 2 2 100}
-			{at_gun "m42" 4 2 2 150}
+			{at_gun "m42" 2 2 2 150}
+			{at_gun "m42" 2 2 2 150 attached}
 			{assault "smgs(rus)" 6 3 10 123 attached}
 			{infantry_gun "m43" 2 2 2 350 attached}
 			{mortar "pm_38" 2 2 2 863 attached}
@@ -7386,29 +7611,32 @@
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
 			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{second
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
 			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{third
 			{rifle "riflemans_rifle(rus)" 8 4 11 132}
 			{assault "smgs(rus)" 4 4 10 123}
 			{machine_gun "maxim_1910_30_seq(rus)" 2 2 2 120}
+			{sniper "snipers(rus)" 4 2 2 100}
 		}
 		{support
 			{machine_gun "maxim_1910_30_seq(rus)" 12 4 2 120}
 			{mortar "bm_37_seq(rus)" 9 3 2 350}
 			{at_infantry "at_rifles(rus)" 16 4 2 74}
-			{sniper "snipers(rus)" 12 2 2 100}
-			{at_gun "m42" 4 2 2 150}
+			{at_gun "m42" 2 2 2 150}
+			{at_gun "m42" 2 2 2 150 attached}
 			{assault "smgs(rus)" 6 3 10 123 attached}
 			{infantry_gun "m43" 2 2 2 350 attached}
 			{mortar "pm_38" 2 2 2 863 attached}
 			{at_gun "zis3_seq(rus)" 4 4 2 255 attached}
 			{engineer "sapper_squad(rus)" 3 3 9 135 attached}
-			{infantry_gun "m30_1938" 2 2 2 500 attached}
+			{artillery "m30_1938" 2 2 2 500 attached}
 		}
 		{armour
 			{medium_tank "t34_3_seq(rus)" 5 5 4 625 attached}

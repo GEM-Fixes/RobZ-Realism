@@ -11,6 +11,42 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Conquest: every unit under its own battalion, company or higher unit (2026-12-25, not run in the game)
+
+Owner 2026-12-25: some formations have the exact table, but with units of a higher level or of another part of the battalion in the wrong place. All
+formations, attached companies and sections were compared with their tables again, line by line. Needs the AS64 that knows a card twice in one company.
+- battalions.set, battalions_pacific.set, sections.set: about 205 corrections. The number of units, the cards and the prices stay, but for 13 lists of the Pacific.
+- Units of two levels stood in one line. Now there are two: US infantry has 3 anti-tank guns of its own and 3 of the regiment, Soviet rifle battalions
+  have 2 and 2.
+- Units of the named battalion that stood under "From higher units" are its own: the tanks of the 7th Armoured Division, the 23rd Armoured Brigade and
+  the 6th Guards Tank Brigade, the infantry of the 11th Armoured, the 1st Polish Armoured and the 2nd French Armoured Division.
+- The tanks and the infantry of the 4th Australian Armoured Brigade and of the Marine tank battalions had changed places.
+- Anti-aircraft guns, trucks, half-tracks, machine guns, mortars, carriers and snipers that a table gives to the rifle companies stand there, not in the support company.
+- 12 lists of two Japanese battalions have 4 battalion guns, not 2. The 81st West African Division of 1943 has 4 mortars fewer.
+- 31 lines are in doubt and stay as they were.
+
+## Conquest: supply units for every battalion (2026-12-25, not run in the game)
+
+Owner 2026-12-25: trucks, carriers and bearers on foot, "+ the ammo crates, robz will need to adjust its lists based on what they would have",
+"but at least 2 heavy trucks and 3 of each crate". Needs the AS64 with the ammunition pool. Every other AS64 passes over the new file.
+Normal matches do not change.
+- as64/resource/set/multiplayer/conquest/supply.set: the supply units of all 188 formations and of the 9 armies' battalions without an id, in each of their
+  years. They cost no points of a seat. Every battalion has at least 2 heavy trucks and 3 infantry, 3 artillery and 3 special crates.
+- More than that where a real table gives a number: German infantry 2 to 5 infantry trucks, US infantry 3 heavy trucks, US and British tank units 6,
+  Commonwealth infantry 6 infantry trucks, Soviet tank brigades 6 heavy trucks from 1943 on, US armored infantry 1 to 3 M3 half-tracks.
+- Every battalion also has an extra ammunition section of 2 heavy trucks beside these units, in all 106 lists. Owner 2026-12-25: "Give an extra ammo section
+  with 2 heavy ammo trucks to every group". It is the block {section ...} in supply.set.
+- Bearers are infantry crates, because two men move a crate and no soldier of the mod carries ammunition for others: US infantry has 6 of them, US parachute
+  infantry 5 from August 1944 on, Japanese infantry 9, the Finnish Jäger 6.
+- No number was found for Panzer, SS, German parachute and mountain units, Marines, Rangers, commandos, Soviet engineers and heavy tanks, Japanese naval, parachute
+  and tank troops, Italians, Romanians and Hungarians: they have the least. No table gives a number of crates. Wagons and cargo lorries are
+  converted into trucks by rules that are assumptions (tests/conquest/supply.json).
+- units_42.set and the new units_41.set: the British crate with special shells, ammo_box_eng_special_cq(eng), 100 MP. The normal lists have it from 1943 on.
+- as64/localization: its name in English and eight languages. No native speaker has read them. AS64 shows card names in English until it looks for
+  "as64/<language>/desc/entity/<card>".
+- tests/conquest: supply.json has the numbers with their sources, make_conquest_lists.py writes the file, check_conquest_data.py checks it.
+  --fix wrote 0 men for the Goliath, which has no crew; it writes 1 now, as the lists have it.
+
 ## One burst per shell hit; big explosions and mortars on the loudness scale (2026-12-25, not run in the game)
 
 Owner 2026-12-25: "Fix the shell hits and the sounds. Use the scaled difference that exists now for the mortars vs real life".

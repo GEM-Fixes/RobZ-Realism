@@ -1,0 +1,8 @@
+;SDL
+; Cards that only the mode Conquest of AS64 sells, beside the list units_41.set (1941). The rules are those of units_42.set in this folder.
+{units
+	(include "/set/multiplayer/units/_macros.inc")
+
+	; The crate with special shells, which the normal list has from 1943 on; the crew of 1941, the price is that of 1942
+	{"ammo_box_eng_special_cq(eng)" {charge 300} {tags "41 eng"} {group "cq_c8"} {button "v1"} {content "ammo_box_eng_special ( mp/eng/vehicle_supporter_40:2 )"} {info "ammo_box_eng_special"} {level 1} {cost 100} {fore 0.0}}
+}

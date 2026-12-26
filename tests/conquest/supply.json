@@ -1,0 +1,100 @@
+{
+"note":[
+"The supply units of the formations, for set/multiplayer/conquest/supply.set. make_conquest_lists.py writes them; the points of a seat do not count them.",
+"cards: the purchase cards of each army; {year: card} where a card has not all years. heavy: the truck with small arms ammunition and shells. truck: the truck with small arms ammunition. carrier: a half-track. inf, art, special: the crates.",
+"groups: formations with the same table. A formation stands in one group; plain names the battalions without an id. A row counts for its years.",
+"Every list has at least 2 heavy trucks and 3 crates of each kind, whatever its row says. bearers: teams that carry ammunition on foot; each one is one more infantry crate, because two men move a crate and no soldier of the mod carries ammunition for others.",
+"Rules, all assumptions: a lorry of 2 tons or more that the table marks as ammunition is a heavy truck, a lighter one a truck; of general cargo lorries 4 of 9 count; 4 two-horse ammunition wagons are one truck; a team of bearers is a squad of 6 or 7 men; at most 6 of a kind of vehicle.",
+"No table gives a number of crates. A row without 'sources' has no number in any source that could be opened: it has the minimum."
+],
+"cards":{
+"ger": {"heavy": "blitz3_6art", "truck": "blitz3_6", "inf": "ammo_box_ger_inf", "art": "ammo_box_ger_art", "special": "ammo_box_ger_special"},
+"ger2": {"heavy": "blitz3_6art_ger2", "truck": "blitz3_6_ger2", "inf": "ammo_box_ger_inf_ger2", "art": "ammo_box_ger_art_ger2", "special": "ammo_box_ger_special_ger2"},
+"ger_ss": {"heavy": "blitz3_6art_ss(ger_ss)", "truck": "blitz3_6_ss(ger_ss)", "inf": "ammo_box_ger_inf_ss(ger_ss)", "art": "ammo_box_ger_art_ss(ger_ss)", "special": "ammo_box_ger_special_ss(ger_ss)"},
+"axis_minor": {"heavy": "fiat626_art", "truck": "fiat626_inf", "inf": "ammo_box_axm_inf", "art": "ammo_box_axm_art", "special": "ammo_box_axm_special"},
+"jap": {"heavy": "isuzutx40art", "truck": "isuzutx40", "inf": "ammo_box_jap_inf", "art": "ammo_box_jap_art", "special": "ammo_box_jap_special"},
+"usa": {"heavy": "gmc_art", "truck": "gmc", "carrier": {"42": "m3_usa", "43": "m3_seq(usa)", "44": "m3_seq(usa)", "445": "m3_seq(usa)", "45": "m3_seq(usa)"}, "inf": "ammo_box_us_inf", "art": "ammo_box_us_art", "special": "ammo_box_us_special"},
+"eng": {"heavy": "bedford_art", "truck": "bedford", "inf": "ammo_box_eng_inf", "art": "ammo_box_eng_art", "special": {"41": "ammo_box_eng_special_cq(eng)", "42": "ammo_box_eng_special_cq(eng)", "43": "ammo_box_eng_special", "44": "ammo_box_eng_special", "445": "ammo_box_eng_special", "45": "ammo_box_eng_special"}},
+"rus": {"heavy": "zis5art", "truck": "zis5", "inf": "ammo_box_rus_inf", "art": "ammo_box_rus_art", "special": "ammo_box_rus_special"},
+"rus_guard": {"heavy": "zis5art_guard(rus_guard)", "truck": "zis5_guard(rus_guard)", "inf": "ammo_box_rus_inf_guard(rus_guard)", "art": "ammo_box_rus_art_guard(rus_guard)", "special": "ammo_box_rus_special_guard(rus_guard)"}
+},
+"sources":{
+"ger_inf_42": "Gary Kennedy, KStN Inf Bn Feb42c: https://bayonetstrength.uk/GermanArmy/GerInfBn/4.%20KStN%20Inf%20Bn%20Feb42c.pdf",
+"ger_inf_44": "Gary Kennedy, KStN Gren Bn May44nA: https://bayonetstrength.uk/GermanArmy/GerInfBn/8.%20KStN%20Gren%20Bn%20May44nA.pdf",
+"ger_volks": "Gary Kennedy, KStN VolksGren Bn Sep44: https://bayonetstrength.uk/GermanArmy/GerInfBn/9.%20KStN%20VolksGren%20Bn%20Sep44.pdf",
+"ger_mot": "Gary Kennedy, Organisation of the Motorised Infantry Battalion 1938-42: https://bayonetstrength.uk/GermanArmy/MotInfBn/Org%20of%20the%20Mot%20Inf%20Bn%201938-42.pdf",
+"usa_inf_42": "Gary Kennedy, TO Inf Bn Apr1942: https://bayonetstrength.uk/USArmy/USInfBn/2.%20TO%20Inf%20Bn%20Apr1942.pdf",
+"usa_inf": "Gary Kennedy, Organisation of the US Infantry Battalion 1940-45: https://bayonetstrength.uk/USArmy/USInfBn/Org%20of%20the%20US%20Inf%20Bn%201940-45.pdf",
+"usa_armd_inf": "Gary Kennedy, Organisation of the US Armored Infantry Battalion 1942-45: https://bayonetstrength.uk/USArmy/USArmdInfBn/Org%20of%20the%20US%20Armd%20Inf%20Bn%201942-45.pdf",
+"usa_tank": "War Department, T/O&E 17-25, 18 November 1944: https://militaryresearch.org/17-25%2018Nov44.pdf",
+"usa_para": "Gary Kennedy, Organisation of the US Parachute Battalion 1942-45: https://bayonetstrength.uk/USArmy/USParaInfBn/Org%20of%20the%20US%20Para%20Bn%201942-45.pdf",
+"eng_inf": "Gary Kennedy, Organisation of the British Infantry Battalion 1938-45: https://bayonetstrength.uk/BritishArmy/BritInfBn/Org%20of%20the%20British%20Inf%20Bn%201938-45.pdf",
+"eng_inf_43": "Gary Kennedy, WE Inf Bn Apr1943: https://bayonetstrength.uk/BritishArmy/BritInfBn/6.%20WE%20Inf%20Bn%20Apr1943.pdf",
+"eng_mot": "Gary Kennedy, WE Mot Bn Jan1944: https://bayonetstrength.uk/BritishArmy/BritMotBn/7.%20WE%20Mot%20Bn%20Jan1944.pdf",
+"eng_armd": "TOE 1944, British armoured regiment (weak): https://www.miniatures.de/toe-1944-british-armoured-regiment.html",
+"eng_para": "Gary Kennedy, WE Para Bn Feb44: https://bayonetstrength.uk/BritishArmy/BritParaBn/3.%20WE%20Para%20Bn%20Feb44.pdf",
+"rus_rifle": "Gary Kennedy, Organisation of the Red Army Rifle Battalion 1941-45: https://bayonetstrength.uk/RedArmy/RedArmyRifleBn/Org%20of%20the%20Red%20Army%20Rifle%20Bn%201941-45.pdf",
+"rus_mot": "Gary Kennedy, Shtat Mot R Bn Feb43: https://bayonetstrength.uk/RedArmy/RedArmyMotRBn/3.%20Shtat%20Mot%20R%20Bn%20Feb43r.pdf",
+"rus_tank_41": "R. Marchenko, shtat 010/302: https://author.today/post/79971",
+"rus_tank_43": "tankfront.ru, shtat 010/501: https://tankfront.ru/ussr/organisation/010/500-506_tbr.html",
+"jap_inf": "War Department, TM-E 30-480: https://ibiblio.org/hyperwar/Japan/IJA/HB/HB-3.html",
+"fin_jager": "jaegerplatoon.net, Jäger battalion 1941-45: https://www.jaegerplatoon.net/FORMATIONS6.htm"
+},
+"groups":[
+{"id": "ger_infantry", "title": "German infantry and Jäger", "plain": {"ger": [42, 43, 44, 445], "ger2": [44, 445, 45]}, "formations": ["ger_305_infantry", "ger_164_light", "ger_320_infantry", "ger_78_sturm", "ger_88_infantry", "ger_352_infantry", "ger_97_jager", "ost_5_jager"], "rows": [
+ {"years": [42], "heavy": 2, "truck": 2, "table": "4 to 10 ammunition wagons", "sources": ["ger_inf_42"]},
+ {"years": [43, 44, 445, 45], "heavy": 2, "truck": 4, "table": "17 ammunition wagons, 1 lorry of 3 tons, tractors for the 12 cm mortars", "sources": ["ger_inf_44"]}]},
+{"id": "ger_volksgrenadier", "title": "Volksgrenadiers", "plain": {"ger": [45]}, "formations": ["ger_26_volksgrenadier", "ger_303_infantry", "ost_12_volksgrenadier"], "rows": [
+ {"years": [445, 45], "heavy": 2, "truck": 5, "table": "20 ammunition wagons, no lorry", "sources": ["ger_volks"]}]},
+{"id": "ger_motorised", "title": "German motorised infantry", "plain": {"ger": [41]}, "formations": ["ger_90_light", "ger_29_motorised", "ger_16_motorised"], "rows": [
+ {"years": [41, 42, 43], "heavy": 2, "truck": 3, "table": "2 lorries of each rifle company for fuel, equipment and ammunition; one of them counts", "sources": ["ger_mot"]}]},
+{"id": "ger_panzer", "title": "Panzer and Panzergrenadier divisions", "formations": ["ger_24_panzer", "ger_15_panzer", "ger_grossdeutschland", "ger_20_panzergrenadier", "ger_hermann_goring", "ger_21_panzer", "ger_2_panzer", "ger_panzer_lehr", "ger_3_panzergrenadier", "ger_muncheberg", "ost_16_panzer", "ost_10_panzergrenadier", "ost_116_panzer"], "rows": [
+ {"years": [42, 43, 44, 445, 45]}]},
+{"id": "ger_parachute", "title": "German parachute and mountain troops", "formations": ["ger_ramcke", "ger_2_parachute", "ger_3_parachute", "ger_7_parachute", "ger_6_parachute_regiment", "ost_9_parachute", "ger_3_mountain"], "rows": [
+ {"years": [42, 43, 44, 445, 45]}]},
+{"id": "ger_ss", "title": "Waffen-SS", "plain": {"ger_ss": [41, 42, 43, 44, 445, 45]}, "formations": ["ss_5_panzer", "ss_2_panzer", "ss_1_panzer", "ss_9_panzer", "ss_10_panzer", "ss_12_panzer", "ss_3_panzer", "ss_17_panzergrenadier", "ss_11_panzergrenadier", "ss_6_mountain"], "rows": [
+ {"years": [41, 42, 43, 44, 445, 45]}]},
+{"id": "axm_other", "title": "Italy, Romania and Hungary", "plain": {"axis_minor": [44, 445, 45]}, "formations": ["it_folgore", "it_bersaglieri", "ro_infantry_volga", "rom_1_armoured", "hun_24_infantry", "hun_2_armoured", "hun_1_cavalry"], "rows": [
+ {"years": [42, 43, 44, 445, 45]}]},
+{"id": "fin_jager", "title": "Finnish Jäger", "formations": ["fin_armoured"], "rows": [
+ {"years": [44], "heavy": 2, "truck": 1, "bearers": 3, "table": "ammunition squad with 2 lorries, machine gun company with 1 lorry and 18 bearers", "sources": ["fin_jager"]}]},
+{"id": "jap_infantry", "title": "Japanese infantry", "plain": {"jap": [42, 43, 44, 445, 45]}, "formations": ["jap_38_division", "jap_south_seas", "jap_20_division", "jap_36_division", "jap_43_division", "jap_1_division", "jap_109_division", "jap_62_division", "jap_23_division", "jap_ichiki", "jap_229_infantry", "jap_6_division", "jap_145_infantry", "jap_24_division", "jap_44_brigade", "jap_41_infantry", "jap_35_division", "jap_224_infantry", "jap_16_division", "jap_26_division", "jap_15_division", "jap_55_division", "jap_33_division", "jap_31_division", "jap_18_division", "jap_51_division", "jap_213_infantry", "jap_54_division", "jap_2_division"], "rows": [
+ {"years": [42, 43, 44, 445, 45], "bearers": 6, "table": "ammunition section of 60 men, most of them with the horses", "sources": ["jap_inf"]}]},
+{"id": "jap_other", "title": "Japanese naval, parachute and tank troops", "formations": ["jap_kure_6_snlf", "jap_kure_5_snlf", "jap_yokosuka_1_snlf", "jap_sasebo_7_snlf", "jap_lae_naval", "jap_okinawa_naval", "jap_manila_naval", "jap_2_raiding", "jap_9_tank_regiment", "jap_26_tank_regiment", "jap_14_tank_regiment", "jap_27_tank_regiment", "jap_2_tank"], "rows": [
+ {"years": [42, 43, 44, 445, 45]}]},
+{"id": "usa_infantry", "title": "US infantry", "plain": {"usa": [42, 43, 44, 445, 45]}, "formations": ["usa_1_infantry", "usa_30_infantry", "usa_29_infantry", "usa_americal", "usa_25_infantry", "usa_32_infantry", "usa_27_infantry", "usa_41_infantry", "usa_7_infantry", "usa_37_infantry", "usa_43_infantry", "usa_77_infantry", "usa_96_infantry", "usa_24_infantry"], "rows": [
+ {"years": [42], "heavy": 3, "truck": 2, "bearers": 3, "table": "7 cargo lorries, 2 light lorries, 21 bearers", "sources": ["usa_inf_42", "usa_inf"]},
+ {"years": [43, 44, 445, 45], "heavy": 3, "truck": 1, "bearers": 3, "table": "7 cargo lorries, 1 light lorry, 21 bearers", "sources": ["usa_inf"]}]},
+{"id": "usa_armored_infantry", "title": "US armored infantry", "formations": ["usa_1_armored", "usa_2_armored", "usa_4_armored", "usa_2_french_armoured"], "rows": [
+ {"years": [42], "heavy": 4, "carrier": 3, "table": "9 cargo lorries, ammunition section of 3 half-tracks", "sources": ["usa_armd_inf"]},
+ {"years": [43, 44, 445, 45], "heavy": 4, "carrier": 1, "table": "4 lorries and 1 half-track for ammunition", "sources": ["usa_armd_inf"]}]},
+{"id": "usa_tank", "title": "US tank battalions", "formations": ["usa_3_armored", "usa_761_tank"], "rows": [
+ {"years": [44, 445, 45], "heavy": 6, "table": "13 ammunition trailers behind lorries", "sources": ["usa_tank"]}]},
+{"id": "usa_airborne", "title": "US parachute infantry", "formations": ["usa_82_airborne", "usa_101_airborne", "usa_11_airborne", "usa_503_parachute"], "rows": [
+ {"years": [43, 44], "table": "no vehicle and no supply section before August 1944", "sources": ["usa_para"]},
+ {"years": [445, 45], "bearers": 2, "table": "12 ammunition handlers with hand carts, from August 1944", "sources": ["usa_para"]}]},
+{"id": "usa_other", "title": "US Marines, Rangers, cavalry and special units", "formations": ["usa_1_ranger", "usa_2_ranger", "usa_6_ranger", "usa_4_cavalry", "usa_1_cavalry", "usa_marauders", "usa_mars", "usmc_1_marine", "usmc_2_marine", "usmc_3_marine", "usmc_4_marine", "usmc_5_marine", "usmc_6_marine", "usmc_1_raider", "usmc_1_raider_regiment", "usmc_tank_group"], "rows": [
+ {"years": [42, 43, 44, 445, 45]}]},
+{"id": "eng_infantry", "title": "Commonwealth infantry", "plain": {"eng": [41, 42, 43, 44, 445, 45]}, "formations": ["eng_51_highland", "eng_9_australian", "eng_2_new_zealand", "eng_3_canadian", "eng_4_indian", "eng_1_free_french", "eng_2_british", "eng_7_australian", "eng_9_australian_ng", "eng_39_aus_militia", "eng_3_australian", "eng_1_burma", "eng_5_indian", "eng_7_indian", "eng_14_indian", "eng_17_indian", "eng_19_indian", "eng_20_indian", "eng_11_east_african", "eng_81_west_african"], "rows": [
+ {"years": [41, 42], "truck": 6, "table": "9 light lorries with ammunition, British table for all", "sources": ["eng_inf"]},
+ {"years": [43, 44, 445, 45], "heavy": 2, "truck": 6, "table": "2 lorries of 3 tons, 7 light lorries, British table for all", "sources": ["eng_inf_43"]}]},
+{"id": "eng_armoured", "title": "Armoured divisions with a motor battalion", "formations": ["eng_7_armoured", "eng_4_light_armoured", "eng_11_armoured", "eng_guards_armoured", "eng_1_polish_armoured"], "rows": [
+ {"years": [42, 43, 44, 445, 45], "heavy": 6, "truck": 6, "table": "6 lorries of 3 tons, 10 light lorries, table of 1944 for all years", "sources": ["eng_mot"]}]},
+{"id": "eng_tank", "title": "Tank and armoured brigades", "formations": ["eng_23_armoured", "eng_6_guards_tank", "eng_7_armoured_brigade", "eng_4_aus_armoured", "eng_254_indian_tank", "eng_255_indian_tank"], "rows": [
+ {"years": [42, 43, 44, 445, 45], "heavy": 6, "table": "16 cargo lorries, weak source, table of 1944 for all years", "sources": ["eng_armd"]}]},
+{"id": "eng_airborne", "title": "Commonwealth airborne troops", "formations": ["eng_1_parachute", "eng_6_airborne", "eng_50_indian_parachute"], "rows": [
+ {"years": [43, 44, 445, 45], "heavy": 4, "truck": 2, "table": "8 cargo lorries, 4 light lorries, table of 1944 for all years", "sources": ["eng_para"]}]},
+{"id": "eng_special", "title": "Commandos and Chindits", "formations": ["eng_1_commando", "eng_3_commando", "eng_77_chindits"], "rows": [
+ {"years": [44, 445, 45]}]},
+{"id": "rus_rifle", "title": "Soviet and Polish rifle troops", "plain": {"rus": [41, 42, 43, 44, 445, 45], "rus_guard": [43, 44, 445, 45]}, "formations": ["rus_138_rifle", "rus_284_rifle", "rus_92_naval", "rus_322_rifle", "rus_9_guards_airborne", "rus_1_polish_infantry", "grd_13_rifle", "grd_79_rifle"], "rows": [
+ {"years": [41], "truck": 2, "table": "7 ammunition wagons", "sources": ["rus_rifle"]},
+ {"years": [42, 43, 44, 445, 45], "truck": 1, "table": "4 ammunition wagons, table of July 1942 for all years", "sources": ["rus_rifle"]}]},
+{"id": "rus_mechanised", "title": "Soviet mechanised brigades", "formations": ["rus_19_mechanized", "grd_20_mechanized"], "rows": [
+ {"years": [43, 44, 445, 45], "heavy": 2, "table": "2 ammunition lorries of 2.5 tons", "sources": ["rus_mot"]}]},
+{"id": "rus_tank", "title": "Soviet tank brigades", "formations": ["rus_6_tank", "rus_5gta_tank_brigade", "rus_20_tank", "grd_1_tank"], "rows": [
+ {"years": [42], "truck": 6, "table": "13 light lorries for ammunition and spare parts", "sources": ["rus_tank_41"]},
+ {"years": [43, 44, 445, 45], "heavy": 6, "table": "6 ammunition lorries of 2.5 tons, from November 1943", "sources": ["rus_tank_43"]}]},
+{"id": "rus_other", "title": "Soviet heavy tanks and assault engineers", "formations": ["rus_133_tank", "grd_11_heavy_tank", "rus_2_assault_engineer"], "rows": [
+ {"years": [42, 43, 44, 445, 45]}]}
+]
+}

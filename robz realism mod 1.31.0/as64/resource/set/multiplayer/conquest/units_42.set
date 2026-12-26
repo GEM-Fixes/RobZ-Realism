@@ -16,6 +16,9 @@
 	{"81mm_brandt_usa_cq(eng)" {charge 10} {tags "mortar 42 eng"} {group "cq_c6"} {button "v2"} {content "81mm_brandt_usa ( mp/eng/vehicle_supporter:2 )"} {info "81mm_brandt_usa"} {level 1} {cost 385} {fore -2.0}}
 	{"60mm_brandt_usa_cq(eng)" {charge 10} {tags "mortar 42 eng"} {group "cq_c7"} {button "v2"} {content "60mm_brandt_usa ( mp/eng/vehicle_supporter:1 )"} {info "60mm_brandt_usa"} {level 1} {cost 220} {fore -2.0}}
 
+	; The crate with special shells, which the normal list has from 1943 on; the price is that of the other armies in 1942
+	("unit_vehicle_supporters_info_sided" side(eng) name(ammo_box_eng_special_cq) vehicle1(ammo_box_eng_special) crew(2) charge(300) tags(42) group(cq_c8) button(v1) level(1) cost(100) fore(0.0))
+
 	; Captured British tanks with German crews
 	("unit_tank_info_sided" side(ger) name(mk3_cq) vehicle1(mk3) crew1(3) crew2(1) charge(10) tags(medium 42) group(cq_e1) button(v4) level(1) cost(370) fore(-53.0))
 	("unit_tank_info_sided" side(ger) name(crusaderii_cq) vehicle1(crusaderii) crew1(3) crew2(1) charge(10) tags(medium 42) group(cq_e2) button(v4) level(1) cost(325) fore(-49.0))

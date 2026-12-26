@@ -4,9 +4,11 @@
     python3 make_conquest_lists.py plan.json "<mod folder>" [--all-years] [--waiting]
 
 plan.json: the formations and attached companies from the real tables (KStN, T/O&E, WE, shtat), with a source for every line. The names are
-in conquest_names.py. packs.json beside it has more of them, ready as lists, with their names, and the sections. Written, all under
+in conquest_names.py. packs.json beside it has more of them, ready as lists, with their names, and the sections. supply.json beside it has the
+trucks and crates with ammunition, by groups of formations; the battalions of the Pacific, which stand in a file by hand, get theirs too. Written, all under
 <mod folder>/as64, which AS64 alone reads:
   resource/set/multiplayer/conquest/sections.set        the sections; only an AS64 that has them opens the file
+  resource/set/multiplayer/conquest/supply.set          the supply units; only an AS64 with the ammunition pool opens the file
   resource/set/multiplayer/conquest/battalions.set      what stands before the line "; made by" stays: the battalions without an id
   localization/#robz_conquest.lng                       the names in English, and for a language without its own
   localization/as64/#robz_conquest_<language>.lng       the other eight: AS64 looks for as64/<language>/<key> first
@@ -43,6 +45,23 @@ SECTIONS = """;SDL
 ; Made by tests/conquest/make_conquest_lists.py: change packs.json instead.
 {conquest
 """
+SUPPLY = """;SDL
+; Conquest: the supply units of every battalion: trucks, half-tracks and crates with ammunition. Only AS64 with the ammunition pool reads
+; this file; an older AS64 and the original game never open it. The format: AS64's MODDING.md, "Conquest".
+;   {supply "army" {years ...} {formations "id" ...} {plain} {units {supply "card" units platoon men price} ...}
+;     {section {supply "card" units platoon men price} ...}}
+; {plain}: the army's battalion without an id. A formation has one list in each of its years; at most 24 names and 8 lines in a list.
+; They cost a side no points. Every list has 2 heavy trucks and 3 crates of each kind or more, and every battalion also has an ammunition section
+; of 2 heavy trucks beside these units ({section}, at most 2 lines). Above that the numbers follow the real tables, where
+; a source has one; teams of bearers on foot are infantry crates. The note behind the years says what the table of a battalion has.
+; Made by tests/conquest/make_conquest_lists.py: change supply.json instead.
+{conquest
+"""
+# What every formation has in every year, and the names of one list (ForceBlock::only).
+MIN_SUPPLY = {"heavy": 2, "truck": 0, "carrier": 0, "inf": 3, "art": 3, "special": 3}
+SUPPLY_VEHICLES = ("heavy", "truck", "carrier")
+MAX_SUPPLY_NAMES = 24
+AMMO_SECTION = 2    # heavy trucks in the ammunition section, which every list has beside its units
 TYPES = (("volksgrenadier", "infantry"), ("light infantry", "light_infantry"), ("motorised infantry", "motorised"),
          ("(motorised) infantry", "motorised"), ("infantry (motorised)", "motorised"), ("panzer", None), ("motorised, later panzer", "panzer"),
          ("naval", "naval"), ("mechanised", "mechanised"), ("armoured", "armoured"), ("tank", "tank"), ("airborne", "airborne"),
@@ -242,6 +261,63 @@ def pack_blocks(writer, packs):
     return formations, companies, sections
 
 
+def supply_blocks(writer, supply, battalions):
+    """The lists of supply.json for the battalions that the lists have: one for each group, army and year; years with the same list share it."""
+    groups, rows = {}, {}
+    for group in supply["groups"]:
+        for name in [("", army, year) for army, years in group.get("plain", {}).items() for year in years] + group["formations"]:
+            if name in groups:
+                raise SystemExit("supply.json: %s stands in two groups" % str(name))
+            groups[name] = group
+        for row in group["rows"]:
+            rows.update(((group["id"], year), row) for year in row["years"])
+    lists = {}      # {(group, army, year): the ids}
+    for one in battalions:
+        for year in one["years"]:
+            group = groups.get(one["id"] or ("", one["army"], year))
+            if not group or (group["id"], year) not in rows:
+                raise SystemExit("supply.json: no supply units for %s in %d" % (one["id"] or "the plain battalion of " + one["army"], year))
+            lists.setdefault((group["id"], one["army"], year), []).append(one["id"])
+
+    def line(army, year, kind, units):
+        card = supply["cards"][army].get(kind)
+        card = card[str(year)] if isinstance(card, dict) else card
+        platoon = min(units, 2) if kind in SUPPLY_VEHICLES else 1
+        return writer.line(army, year, {"role": "supply", "card": card, "units": units, "platoon": platoon})
+
+    def lines(army, year, row):
+        out = []
+        for kind, least in MIN_SUPPLY.items():
+            units = max(least, row.get(kind, 0)) + (row.get("bearers", 0) if kind == "inf" else 0)
+            if units:
+                out.append(line(army, year, kind, units))
+        return out
+
+    out = []
+    for group in supply["groups"]:
+        out += ["", "\t; " + group["title"]]
+        found = {}  # {(army, ids, lines, section, row): years}
+        for army in supply["cards"]:
+            for year in (41,) + SEAT_YEARS:
+                if ids := lists.get((group["id"], army, year)):
+                    row = rows[group["id"], year]
+                    key = (army, tuple(sorted(ids, key=lambda i: (not i, (group["formations"] + [""]).index(i)))),
+                           tuple(lines(army, year, row)), line(army, year, "heavy", AMMO_SECTION), row.get("table") or "no number found: the least that every battalion has")
+                    found.setdefault(key, []).append(year)
+        for (army, ids, own, section, table), years in found.items():
+            for first in range(0, len(ids), MAX_SUPPLY_NAMES):
+                part = ids[first:first + MAX_SUPPLY_NAMES]
+                named = [i for i in part if i]
+                out.append('\t{supply "%s" {years %s}\t; %s' % (army, " ".join(map(str, years)), table))
+                for i in range(0, len(named), 6):
+                    out.append("\t\t%s%s%s" % ("{formations " if not i else "\t", " ".join('"%s"' % n for n in named[i:i + 6]),
+                                               "}" if i + 6 >= len(named) else ""))
+                out += ["\t\t{plain}"] * ("" in part)
+                out += ["\t\t{units"] + ["\t\t\t" + text for text in own] + ["\t\t}"]
+                out += ["\t\t{section", "\t\t\t" + section, "\t\t}", "\t}"]
+    return out[1:]
+
+
 # --- The files -------------------------------------------------------------------------------------------------------
 def read_atlas(path):
     roads = []
@@ -371,6 +447,9 @@ def main():
     out += companies
     write(os.path.join(lists, "sections.set"), SECTIONS + "\n".join(sections) + "\n}\n")
     write(path, own.rstrip("\n") + "\n\n" + "\n".join(out) + "\n}\n")
+    supply = json.load(open(os.path.join(os.path.dirname(os.path.abspath(args.plan)), "supply.json"), encoding="utf-8"))
+    battalions, _ = cq.read_battalions(writer.mod.resource, writer.full.extra)
+    write(os.path.join(lists, "supply.set"), SUPPLY + "\n".join(supply_blocks(writer, supply, battalions)) + "\n}\n")
 
     english = os.path.join(as64, "localization", "#robz_conquest.lng")
     others = other_groups(english)
