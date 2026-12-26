@@ -1,0 +1,18 @@
+{from "76mm_pak36r"	; the steps from RobZ's 75mm_pak40 to 75mm_pak40_vet
+	{rechargeTime 5.6}
+	("accuracy_high_210m")
+	{range 210 210}
+	("damage_170" at20(145) at100(132) at170(118) at215(106) at250(96) max(210))
+	{parameters "apcbc"
+		("damage_170" at20(145) at100(132) at170(118) at215(106) at250(96) max(210))
+	}
+	{parameters "heatb"
+		("damage_heat" damage(87) max(210))
+	}
+	{parameters "apcr"
+		("damage_170" at20(209) at100(183) at170(155) at215(131) at250(111) max(210))
+	}
+	{parameters "fg"
+		{range 190 190}
+	}
+}
