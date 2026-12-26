@@ -4231,6 +4231,790 @@
 		}
 	}
 
+	; Formations added in December 2026, third batch
+	{battalion "eng" "mp/conquest/formation/eng_milne_force"
+		{id "eng_milne_force"} {type "infantry"} {years 42} {roads "southwest_pacific"} {sectors "buna"}
+		{unit "mp/conquest/unit/eng_milne_force"} {table "mp/conquest/table/eng_milne_force"}
+		{first
+			{rifle "riflemans_can(eng)" 9 3 10 130}
+			{mortar "light_mortar_eng" 3 1 2 47}
+		}
+		{second
+			{rifle "riflemans_can(eng)" 9 3 10 130}
+			{mortar "light_mortar_eng" 3 1 2 47}
+		}
+		{third
+			{rifle "riflemans_can(eng)" 9 3 10 130 attached}
+			{mortar "light_mortar_eng" 3 1 2 47}
+		}
+		{support
+			{rifle "riflemans_can(eng)" 9 3 10 130 attached}
+			{mortar "light_mortar_eng" 3 1 2 47 attached}
+			{mortar "ml_3_inch_mk_ii" 6 2 2 340}
+			{rifle "riflemans_cq(eng)" 6 3 12 164 attached}
+			{machine_gun "browning_m2hb_cq(eng)" 8 4 2 200 attached}
+			{at_gun "qf2_40" 4 4 2 225 attached}
+			{aa_gun "bofors_cq(eng)" 8 4 2 250 attached}
+			{aa_gun "how_aa_cq(eng)" 4 4 2 750 attached}
+			{artillery "how_b(eng)" 8 4 2 400 attached}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_urbana_force"
+		{id "usa_urbana_force"} {type "infantry"} {years 42} {roads "southwest_pacific"} {sectors "buna"}
+		{unit "mp/conquest/unit/usa_urbana_force"} {table "mp/conquest/table/usa_urbana_force"}
+		{first
+			{rifle "riflemans(usa)" 9 3 12 164}
+			{machine_gun "mg2(usa)" 2 2 1 40}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{second
+			{rifle "riflemans(usa)" 9 3 12 164}
+			{machine_gun "mg2(usa)" 2 2 1 40}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{third
+			{rifle "riflemans(usa)" 9 3 12 164}
+			{machine_gun "mg2(usa)" 2 2 1 40}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{support
+			{rifle "riflemans(usa)" 8 4 12 164 attached}
+			{machine_gun "browning_30cal" 8 4 2 130}
+			{machine_gun "browning_30cal" 4 4 2 130 attached}
+			{mortar "81mm_brandt_usa" 17 6 2 385 attached}
+			{at_gun "m3cannon" 2 1 2 175 attached}
+			{engineer "flamers(usa)" 2 1 2 53 attached}
+			{artillery "how_b(usa)" 1 1 2 495 attached}
+			{artillery "how_b_cq(usa)" 4 2 2 400 attached}
+		}
+	}
+	{battalion "eng" "mp/conquest/formation/eng_17_brigade_wau"
+		{id "eng_17_brigade_wau"} {type "light_infantry"} {years 43} {roads "southwest_pacific"} {sectors "lae"}
+		{unit "mp/conquest/unit/eng_17_brigade_wau"} {table "mp/conquest/table/eng_17_brigade_wau"}
+		{first
+			{rifle "anzac_section_cq(eng)" 9 3 12 221}
+			{mortar "light_mortar_eng" 3 1 2 47}
+		}
+		{second
+			{rifle "anzac_section_cq(eng)" 9 3 12 221}
+			{mortar "light_mortar_eng" 3 1 2 47}
+		}
+		{third
+			{assault "elites(eng)" 18 2 10 190 attached}
+			{sniper "snipers(eng)" 9 3 1 79 attached}
+		}
+		{support
+			{assault "elites(eng)" 18 2 10 190 attached}
+			{sniper "snipers(eng)" 9 3 1 79 attached}
+			{engineer "ap_miners(eng)" 7 2 4 100 attached}
+			{mortar "ml_3_inch_mk_ii" 6 2 2 340}
+			{machine_gun "303_vickers_mkiv" 12 4 2 100 attached}
+			{artillery "pdr25" 2 2 2 400 attached}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_162_roosevelt_ridge"
+		{id "usa_162_roosevelt_ridge"} {type "infantry"} {years 43} {roads "southwest_pacific"} {sectors "lae"}
+		{unit "mp/conquest/unit/usa_162_roosevelt_ridge"} {table "mp/conquest/table/usa_162_roosevelt_ridge"}
+		{first
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{second
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{third
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{support
+			{machine_gun "browning_30cal" 8 4 2 110}
+			{mortar "81mm_brandt_usa" 6 2 2 385}
+			{at_gun "m3cannon" 4 2 2 150}
+			{infantry_gun "m8_howitzer" 8 4 2 320 attached}
+			{artillery "m2a1l" 4 4 2 495 attached}
+			{artillery "pdr25_cq(usa)" 8 4 2 400 attached}
+			{aa_gun "bofors" 4 2 2 250 attached}
+			{engineer "engineers(usa)" 3 3 12 228 attached}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usmc_1_marines_gloucester"
+		{id "usmc_1_marines_gloucester"} {type "marine"} {years 43} {roads "southwest_pacific"} {sectors "lae"}
+		{unit "mp/conquest/unit/usmc_1_marines_gloucester"} {table "mp/conquest/table/usmc_1_marines_gloucester"}
+		{first
+			{rifle "specialinf(usa)" 9 3 13 216}
+			{machine_gun "mg2(usa)" 3 3 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{second
+			{rifle "specialinf(usa)" 9 3 13 216}
+			{machine_gun "mg2(usa)" 3 3 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{third
+			{rifle "specialinf(usa)" 9 3 13 216}
+			{machine_gun "mg2(usa)" 3 3 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{support
+			{machine_gun "browning_30cal" 12 4 2 110}
+			{mortar "81mm_brandt_usa" 4 2 2 385}
+			{engineer "engineers(usa)" 3 3 12 228 attached}
+			{engineer "flamers(usa)" 3 3 2 53 attached}
+			{at_gun "m3cannon" 4 4 2 150 attached}
+			{tank_destroyer "np_t15" 2 2 4 350 attached}
+			{infantry_gun "m8_howitzer" 4 4 2 320 attached}
+		}
+		{armour
+			{medium_tank "m4a2_cq(usa)" 10 5 5 350 attached}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_112_cavalry"
+		{id "usa_112_cavalry"} {type "cavalry"} {years 43} {roads "southwest_pacific"} {sectors "lae"}
+		{unit "mp/conquest/unit/usa_112_cavalry"} {table "mp/conquest/table/usa_112_cavalry"}
+		{first
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{second
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{third
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{support
+			{rifle "riflemans(usa)" 27 3 12 177 attached}
+			{machine_gun "mg2(usa)" 6 2 3 61 attached}
+			{mortar "60mm_brandt_usa" 9 3 1 220 attached}
+			{machine_gun "browning_30cal" 8 2 2 110 attached}
+			{machine_gun "browning_m2hb" 4 2 2 150 attached}
+			{mortar "81mm_brandt_usa" 6 2 2 385 attached}
+			{at_infantry "bazookers(usa)" 6 2 2 48 attached}
+			{artillery "m2a1l" 4 4 2 495 attached}
+			{engineer "engineers(usa)" 3 3 12 228 attached}
+		}
+		{armour
+			{light_tank "m5a1" 18 5 4 270 attached}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_6_infantry"
+		{id "usa_6_infantry"} {type "infantry"} {years 44} {roads "southwest_pacific"} {sectors "biak"}
+		{unit "mp/conquest/unit/usa_6_infantry"} {table "mp/conquest/table/usa_6_infantry"}
+		{first
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{second
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{third
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{support
+			{machine_gun "browning_30cal" 8 4 2 110}
+			{mortar "81mm_brandt_usa" 6 2 2 385}
+			{at_gun "m3cannon" 2 2 2 150 attached}
+			{engineer "engineers(usa)" 9 3 12 228 attached}
+			{engineer "flamers(usa)" 6 2 2 53 attached}
+			{mortar "4_2_inch_mortar_m_2" 4 4 2 750 attached}
+		}
+		{armour
+			{transport "lvt4_cq(usa)" 10 5 4 400 attached}
+			{light_tank "m5a1" 13 4 4 270 attached}
+			{medium_tank "m4a1" 4 4 5 330 attached}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_163_ibdi"
+		{id "usa_163_ibdi"} {type "infantry"} {years 44} {roads "southwest_pacific"} {sectors "biak"}
+		{unit "mp/conquest/unit/usa_163_ibdi"} {table "mp/conquest/table/usa_163_ibdi"}
+		{first
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{second
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{third
+			{rifle "riflemans(usa)" 9 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{support
+			{machine_gun "browning_30cal" 8 4 2 110}
+			{mortar "81mm_brandt_usa" 12 2 2 385 attached}
+			{at_infantry "bazookers(usa)" 6 2 2 48}
+			{engineer "flamers(usa)" 4 2 2 53 attached}
+			{engineer "engineers(usa)" 3 3 12 228 attached}
+			{infantry_gun "m8_howitzer" 6 2 2 320 attached}
+			{mortar "4_2_inch_mortar_m_2" 4 4 2 750 attached}
+			{artillery "m2a1l" 8 4 2 495 attached}
+			{artillery "m114_towed" 4 4 4 895 attached}
+		}
+		{armour
+			{medium_tank "m4a1" 4 4 5 330 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_finschhafen_garrison"
+		{id "jap_finschhafen_garrison"} {type "naval"} {years 43} {roads "southwest_pacific"} {sectors "lae"}
+		{unit "mp/conquest/unit/jap_finschhafen_garrison"} {table "mp/conquest/table/jap_finschhafen_garrison"}
+		{first
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174 attached}
+			{mortar "type89mortarinf(jap)" 9 3 1 46 attached}
+		}
+		{second
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174 attached}
+			{mortar "type89mortarinf(jap)" 9 3 1 46 attached}
+		}
+		{third
+			{rifle "snlf_rifles_cq(jap)" 12 3 13 205}
+			{mortar "type89mortarinf(jap)" 12 3 1 46}
+			{aa_gun "type2_20mm" 3 3 1 180}
+		}
+		{support
+			{machine_gun "type92_stan" 12 4 2 110 attached}
+			{infantry_gun "type41_mountaingun" 3 1 2 300 attached}
+			{infantry_gun "type41_mountaingun" 2 2 2 300 attached}
+			{engineer "ap_miners(jap)" 4 2 4 100 attached}
+			{rifle "snlf_rifles_cq(jap)" 9 3 13 205}
+			{assault "home_guards_42(jap)" 16 4 15 106}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_sumiya_gloucester"
+		{id "jap_sumiya_gloucester"} {type "infantry"} {years 43} {roads "southwest_pacific"} {sectors "lae"}
+		{unit "mp/conquest/unit/jap_sumiya_gloucester"} {table "mp/conquest/table/jap_sumiya_gloucester"}
+		{first
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{second
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{third
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{support
+			{machine_gun "type92_stan" 12 4 2 110}
+			{infantry_gun "type41_mountaingun" 6 2 2 300 attached}
+			{aa_gun "type2_20mm" 6 2 1 180 attached}
+			{artillery "t90_75m" 4 4 2 270 attached}
+			{engineer "sappers(jap)" 8 4 2 50 attached}
+			{assault "home_guards_42(jap)" 10 5 15 106 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_biak_airfields"
+		{id "jap_biak_airfields"} {type "infantry"} {years 44} {roads "southwest_pacific"} {sectors "biak"}
+		{unit "mp/conquest/unit/jap_biak_airfields"} {table "mp/conquest/table/jap_biak_airfields"}
+		{first
+			{rifle "snlf_rifles_cq(jap)" 9 3 13 205 attached}
+			{machine_gun "type92_stan" 4 2 2 110 attached}
+		}
+		{second
+			{rifle "riflemans_t96(jap)" 9 3 16 183 attached}
+			{mortar "type89mortarinf(jap)" 9 3 1 46 attached}
+		}
+		{third
+			{assault "home_guards(jap)" 16 4 15 106 attached}
+		}
+		{support
+			{assault "home_guards(jap)" 16 4 15 106 attached}
+			{machine_gun "type92_stan" 6 2 2 110 attached}
+			{mortar "type97mortar" 6 2 2 390 attached}
+			{engineer "ap_miners(jap)" 4 2 6 100 attached}
+			{aa_gun "type2_20mm" 6 2 1 180 attached}
+			{artillery "t90_75m" 4 2 2 270 attached}
+			{artillery "t91_105m" 4 2 2 450 attached}
+			{artillery "t96_150mm_towed" 1 1 4 750 attached}
+			{infantry_gun "type41_mountaingun" 4 2 2 300 attached}
+		}
+	}
+	{battalion "eng" "mp/conquest/formation/eng_200_chinese"
+		{id "eng_200_chinese"} {type "infantry"} {years 42} {roads "burma"} {sectors "rangoon"}
+		{unit "mp/conquest/unit/eng_200_chinese"} {table "mp/conquest/table/eng_200_chinese"}
+		{first
+			{rifle "riflemans_can(eng)" 18 3 10 130 attached}
+			{mortar "60mm_brandt_usa_cq(eng)" 4 2 1 220 attached}
+		}
+		{second
+			{rifle "riflemans_can(eng)" 18 3 10 130 attached}
+			{mortar "60mm_brandt_usa_cq(eng)" 4 2 1 220 attached}
+		}
+		{third
+			{rifle "riflemans_can(eng)" 18 3 10 130 attached}
+			{mortar "60mm_brandt_usa_cq(eng)" 4 2 1 220 attached}
+		}
+		{support
+			{rifle "riflemans_can(eng)" 9 3 10 130 attached}
+			{machine_gun "303_vickers_mkiv" 12 3 2 125 attached}
+			{mortar "81mm_brandt_usa_cq(eng)" 4 2 2 385 attached}
+			{at_gun "pak36_cq(eng)" 4 2 2 125 attached}
+			{engineer "ap_miners(eng)" 4 2 4 100 attached}
+			{engineer "at_miners(eng)" 2 2 4 150 attached}
+			{artillery "m8_howitzer_cq(eng)" 4 4 2 320 attached}
+		}
+	}
+	{battalion "eng" "mp/conquest/formation/eng_113_chinese"
+		{id "eng_113_chinese"} {type "infantry"} {years 42} {roads "burma"} {sectors "rangoon"}
+		{unit "mp/conquest/unit/eng_113_chinese"} {table "mp/conquest/table/eng_113_chinese"}
+		{first
+			{rifle "riflemans_can(eng)" 18 3 10 130}
+			{mortar "60mm_brandt_usa_cq(eng)" 2 2 1 220}
+		}
+		{second
+			{rifle "riflemans_can(eng)" 18 3 10 130 attached}
+			{mortar "60mm_brandt_usa_cq(eng)" 2 2 1 220 attached}
+		}
+		{third
+			{rifle "riflemans_can(eng)" 18 3 10 130 attached}
+			{mortar "60mm_brandt_usa_cq(eng)" 2 2 1 220 attached}
+		}
+		{support
+			{machine_gun "303_vickers_mkiv" 6 2 2 125 attached}
+			{artillery "how_b(eng)" 4 4 2 400 attached}
+			{artillery "how_b(eng)" 4 4 2 400 attached}
+		}
+		{armour
+			{light_tank "m3stuart_eng" 16 3 4 280 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_21_heavy_artillery"
+		{id "jap_21_heavy_artillery"} {type "infantry"} {years 42} {roads "burma"} {sectors "rangoon"}
+		{unit "mp/conquest/unit/jap_21_heavy_artillery"} {table "mp/conquest/table/jap_21_heavy_artillery"}
+		{first
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{second
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{third
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{support
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+			{machine_gun "type92_stan" 8 2 2 110}
+			{infantry_gun "type41_mountaingun" 2 2 2 300}
+			{infantry_gun "type41_mountaingun" 4 4 2 300 attached}
+			{artillery "t91_105m" 4 2 2 450 attached}
+			{artillery "t96_150mm_towed" 4 2 4 750 attached}
+			{aa_gun "t90_75m" 4 2 2 270 attached}
+			{at_gun "pak47" 4 2 2 150 attached}
+			{engineer "sappers(jap)" 4 4 2 50 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_tanahashi"
+		{id "jap_tanahashi"} {type "infantry"} {years 43} {roads "burma"} {sectors "arakan"}
+		{unit "mp/conquest/unit/jap_tanahashi"} {table "mp/conquest/table/jap_tanahashi"}
+		{first
+			{rifle "riflemans_t96_42(jap)" 18 3 15 174}
+			{mortar "type89mortarinf(jap)" 18 3 1 46}
+		}
+		{second
+			{rifle "riflemans_t96_42(jap)" 18 3 15 174}
+			{mortar "type89mortarinf(jap)" 18 3 1 46}
+		}
+		{third
+			{rifle "riflemans_t96_42(jap)" 27 3 15 174 attached}
+			{mortar "type89mortarinf(jap)" 27 3 1 46 attached}
+		}
+		{support
+			{machine_gun "type92_stan" 6 2 2 110}
+			{machine_gun "type92_stan" 8 2 2 110 attached}
+			{infantry_gun "type41_mountaingun" 3 1 2 300 attached}
+			{mortar "type97mortar" 4 2 2 390 attached}
+			{engineer "sappers(jap)" 8 4 2 50 attached}
+			{engineer "ap_miners(jap)" 4 4 4 100 attached}
+			{engineer "at_miners(jap)" 4 4 4 150 attached}
+			{engineer "flamers(jap)" 2 2 2 48 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_doi_force"
+		{id "jap_doi_force"} {type "infantry"} {years 43} {roads "burma"} {sectors "arakan"}
+		{unit "mp/conquest/unit/jap_doi_force"} {table "mp/conquest/table/jap_doi_force"}
+		{first
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{second
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{third
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{support
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+			{machine_gun "type92_stan" 12 4 2 110}
+			{infantry_gun "type41_mountaingun" 2 2 2 300}
+			{infantry_gun "type41_mountaingun" 8 4 2 300 attached}
+			{artillery "t96_150mm_towed" 6 2 4 750 attached}
+			{at_gun "pak47" 2 2 2 150 attached}
+			{engineer "sappers(jap)" 4 4 2 50 attached}
+			{engineer "at_miners(jap)" 2 2 4 150 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_24_brigade"
+		{id "jap_24_brigade"} {type "infantry"} {years 44} {roads "burma"} {sectors "imphal"}
+		{unit "mp/conquest/unit/jap_24_brigade"} {table "mp/conquest/table/jap_24_brigade"}
+		{first
+			{rifle "riflemans_t96(jap)" 18 3 16 183}
+			{mortar "type89mortarinf(jap)" 18 3 1 46}
+		}
+		{second
+			{rifle "riflemans_t96(jap)" 18 3 16 183 attached}
+			{mortar "type89mortarinf(jap)" 18 3 1 46 attached}
+		}
+		{third
+			{rifle "riflemans_t96(jap)" 18 3 16 183 attached}
+			{mortar "type89mortarinf(jap)" 18 3 1 46 attached}
+		}
+		{support
+			{engineer "sappers(jap)" 8 4 2 70 attached}
+			{engineer "ap_miners(jap)" 4 4 6 100 attached}
+			{engineer "flamers(jap)" 3 3 2 48 attached}
+			{machine_gun "type92_stan" 16 2 2 110 attached}
+			{infantry_gun "type41_mountaingun" 4 2 2 300 attached}
+			{mortar "type_97_150mm" 1 1 2 738 attached}
+			{mortar "type97mortar" 2 2 2 390 attached}
+			{artillery "t90_75m" 4 4 2 270 attached}
+		}
+		{armour
+			{light_tank "ha-go_seq(jap)" 2 2 3 160 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_myitkyina"
+		{id "jap_myitkyina"} {type "infantry"} {years 44} {roads "burma"} {sectors "imphal"}
+		{unit "mp/conquest/unit/jap_myitkyina"} {table "mp/conquest/table/jap_myitkyina"}
+		{first
+			{rifle "riflemans_t96(jap)" 9 3 16 183}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{second
+			{rifle "riflemans_t96(jap)" 9 3 16 183}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{third
+			{rifle "riflemans_t96(jap)" 18 3 16 183 attached}
+			{mortar "type89mortarinf(jap)" 18 3 1 46 attached}
+		}
+		{support
+			{rifle "riflemans_t96(jap)" 18 3 16 183 attached}
+			{mortar "type89mortarinf(jap)" 18 3 1 46 attached}
+			{assault "home_guards(jap)" 8 4 15 106 attached}
+			{machine_gun "type92_stan" 14 2 2 110 attached}
+			{infantry_gun "type41_mountaingun" 4 2 2 300 attached}
+			{mortar "type97mortar" 4 2 2 390 attached}
+			{sniper "snipers(jap)" 6 2 1 60 attached}
+			{engineer "tunnel_digger(jap)" 3 1 1 150 attached}
+			{engineer "ap_miners(jap)" 4 2 6 100 attached}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_38_chinese"
+		{id "usa_38_chinese"} {type "infantry"} {years 44} {roads "burma"} {sectors "imphal"}
+		{unit "mp/conquest/unit/usa_38_chinese_44"} {table "mp/conquest/table/usa_38_chinese"}
+		{first
+			{rifle "riflemans_chn_cq(usa)" 18 3 10 130}
+			{mortar "60mm_brandt_usa" 6 2 1 220}
+		}
+		{second
+			{rifle "riflemans_chn_cq(usa)" 18 3 10 130 attached}
+			{mortar "60mm_brandt_usa" 6 2 1 220 attached}
+		}
+		{third
+			{rifle "riflemans_chn_cq(usa)" 18 3 10 130 attached}
+			{mortar "60mm_brandt_usa" 6 2 1 220 attached}
+		}
+		{support
+			{machine_gun "browning_30cal" 8 2 2 110 attached}
+			{mortar "81mm_brandt_usa" 4 2 2 385 attached}
+			{at_infantry "bazookers(usa)" 3 3 2 48 attached}
+			{at_gun "m3cannon" 4 2 2 150 attached}
+			{artillery "m8_howitzer" 8 4 2 320 attached}
+			{artillery "m2a1l" 2 2 2 495 attached}
+			{engineer "engineers(usa)" 3 3 12 228 attached}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_38_chinese"
+		{id "usa_38_chinese"} {type "infantry"} {years 445} {roads "burma"} {sectors "irrawaddy"}
+		{unit "mp/conquest/unit/usa_38_chinese_445"} {table "mp/conquest/table/usa_38_chinese"}
+		{first
+			{rifle "riflemans_chn_cq(usa)" 18 3 10 130}
+			{mortar "60mm_brandt_usa" 6 2 1 220}
+		}
+		{second
+			{rifle "riflemans_chn_cq(usa)" 18 3 10 130 attached}
+			{mortar "60mm_brandt_usa" 6 2 1 220 attached}
+		}
+		{third
+			{rifle "riflemans_chn_cq(usa)" 18 3 10 130 attached}
+			{mortar "60mm_brandt_usa" 6 2 1 220 attached}
+		}
+		{support
+			{machine_gun "browning_30cal" 8 2 2 110 attached}
+			{mortar "81mm_brandt_usa" 4 2 2 385 attached}
+			{at_infantry "bazookers(usa)" 3 3 2 48 attached}
+			{at_gun "m3cannon" 4 2 2 150 attached}
+			{artillery "m8_howitzer" 8 4 2 320 attached}
+			{artillery "m2a1l" 4 4 2 495 attached}
+			{artillery "m114_towed" 2 2 4 895 attached}
+			{mortar "4_2_inch_mortar_m_2" 4 2 2 750 attached}
+			{engineer "engineers(usa)" 3 3 12 228 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_bhamo"
+		{id "jap_bhamo"} {type "infantry"} {years 445} {roads "burma"} {sectors "irrawaddy"}
+		{unit "mp/conquest/unit/jap_bhamo"} {table "mp/conquest/table/jap_bhamo"}
+		{first
+			{rifle "riflemans(jap)" 12 3 16 183}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{second
+			{rifle "riflemans(jap)" 12 3 16 183}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{third
+			{rifle "riflemans(jap)" 12 3 16 183}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{support
+			{machine_gun "type92_stan" 12 2 2 110}
+			{infantry_gun "type41_mountaingun" 4 2 2 300 attached}
+			{at_gun "pak47" 2 2 2 150 attached}
+			{mortar "type97mortar" 2 2 2 390 attached}
+			{engineer "ap_miners(jap)" 6 2 6 100 attached}
+			{engineer "at_miners(jap)" 4 2 6 150 attached}
+			{engineer "tunnel_digger(jap)" 3 1 1 150 attached}
+			{engineer "sappers(jap)" 4 4 2 70 attached}
+			{sniper "snipers(jap)" 6 2 1 60}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_meiktila_guns"
+		{id "jap_meiktila_guns"} {type "infantry"} {years 45} {roads "burma"} {sectors "meiktila"}
+		{unit "mp/conquest/unit/jap_meiktila_guns"} {table "mp/conquest/table/jap_meiktila_guns"}
+		{first
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+			{rifle "riflemans_t96(jap)" 9 3 16 183}
+		}
+		{second
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+			{rifle "riflemans_t96(jap)" 9 3 16 183}
+		}
+		{third
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+			{rifle "riflemans_t96(jap)" 9 3 16 183}
+		}
+		{support
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+			{machine_gun "type92_stan" 8 2 2 110}
+			{infantry_gun "type41_mountaingun" 2 2 2 300}
+			{artillery "t90_75m" 10 2 2 270 attached}
+			{artillery "t96_150mm_towed" 2 1 4 750 attached}
+			{at_gun "pak47" 8 2 2 150 attached}
+			{engineer "at_miners(jap)" 4 2 6 150 attached}
+			{at_infantry "kamikaze(jap)" 8 4 2 18}
+			{rifle "riflemans_t96(jap)" 9 3 16 183}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_sumiyoshi"
+		{id "jap_sumiyoshi"} {type "infantry"} {years 42} {roads "central_pacific"} {sectors "guadalcanal"}
+		{unit "mp/conquest/unit/jap_sumiyoshi"} {table "mp/conquest/table/jap_sumiyoshi"}
+		{first
+			{rifle "riflemans_t96_42(jap)" 18 3 15 174 attached}
+			{mortar "type89mortarinf(jap)" 18 3 1 46 attached}
+		}
+		{second
+			{rifle "riflemans_t96_42(jap)" 18 3 15 174 attached}
+			{mortar "type89mortarinf(jap)" 18 3 1 46 attached}
+		}
+		{support
+			{machine_gun "type92_stan" 12 4 2 110}
+			{infantry_gun "type41_mountaingun" 2 2 2 300}
+			{artillery "t96_150mm_towed" 4 2 4 750 attached}
+			{artillery "t91_105m" 3 3 2 450 attached}
+			{artillery "t90_75m" 4 4 2 270 attached}
+			{engineer "sappers(jap)" 4 2 2 50 attached}
+		}
+		{armour
+			{light_tank "chi-ha57" 9 3 5 200 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_oka_gifu"
+		{id "jap_oka_gifu"} {type "infantry"} {years 42} {roads "central_pacific"} {sectors "guadalcanal"}
+		{unit "mp/conquest/unit/jap_oka_gifu"} {table "mp/conquest/table/jap_oka_gifu"}
+		{first
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174}
+			{machine_gun "type92_stan" 12 4 2 110}
+			{machine_gun "mg2(jap)" 18 3 1 35}
+		}
+		{second
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174 attached}
+			{machine_gun "type92_stan" 8 4 2 110 attached}
+			{machine_gun "mg2(jap)" 18 3 1 35 attached}
+		}
+		{third
+			{rifle "riflemans_t96_42(jap)" 9 3 15 174 attached}
+		}
+		{support
+			{machine_gun "type92_stan" 4 2 2 110 attached}
+			{mortar "type97mortar" 4 2 2 390}
+			{mortar "type89mortarinf(jap)" 8 4 1 46}
+			{infantry_gun "type41_mountaingun" 2 2 2 300 attached}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usmc_9_defense"
+		{id "usmc_9_defense"} {type "marine"} {years 43} {roads "central_pacific"} {sectors "gilberts_solomons"}
+		{unit "mp/conquest/unit/usmc_9_defense"} {table "mp/conquest/table/usmc_9_defense"}
+		{first
+			{rifle "riflemans(usa)" 9 3 12 177 attached}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{second
+			{rifle "riflemans(usa)" 9 3 12 177 attached}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+		}
+		{support
+			{machine_gun "browning_30cal" 8 2 2 110}
+			{mortar "81mm_brandt_usa" 6 2 2 385}
+			{artillery "longtom_155mm_towed" 4 2 4 900 attached}
+			{rifle "specialinf(usa)" 4 2 13 216 attached}
+			{aa_gun "bofors" 8 4 2 250 attached}
+			{machine_gun "browning_m2hb" 8 4 2 150 attached}
+		}
+		{armour
+			{light_tank "m3stuart_early" 8 4 4 280 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_saipan_artillery"
+		{id "jap_saipan_artillery"} {type "infantry"} {years 44} {roads "central_pacific"} {sectors "saipan"}
+		{unit "mp/conquest/unit/jap_saipan_artillery"} {table "mp/conquest/table/jap_saipan_artillery"}
+		{first
+			{rifle "riflemans(jap)" 9 3 16 183 attached}
+			{mortar "type89mortarinf(jap)" 9 3 1 46 attached}
+		}
+		{second
+			{rifle "riflemans(jap)" 9 3 16 183 attached}
+			{mortar "type89mortarinf(jap)" 9 3 1 46 attached}
+		}
+		{third
+			{rifle "riflemans(jap)" 9 3 16 183 attached}
+			{mortar "type89mortarinf(jap)" 9 3 1 46 attached}
+		}
+		{support
+			{machine_gun "type92_stan" 8 2 2 110}
+			{infantry_gun "type41_mountaingun" 2 2 2 300}
+			{artillery "type41_mountaingun" 12 4 2 300 attached}
+			{artillery "t90_75m" 4 4 2 270 attached}
+			{artillery "t91_105m" 7 4 2 450 attached}
+			{engineer "sappers(jap)" 4 2 2 70 attached}
+			{mortar "type97mortar" 24 4 2 390 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_iwo_naval"
+		{id "jap_iwo_naval"} {type "naval"} {years 45} {roads "central_pacific"} {sectors "iwo_jima"}
+		{unit "mp/conquest/unit/jap_iwo_naval"} {table "mp/conquest/table/jap_iwo_naval"}
+		{first
+			{rifle "snlf_rifles_cq(jap)" 12 4 13 205 attached}
+			{mortar "type89mortarinf(jap)" 12 3 1 46 attached}
+		}
+		{second
+			{rifle "snlf_rifles_cq(jap)" 6 3 13 205 attached}
+			{assault "home_guards(jap)" 18 3 15 106 attached}
+		}
+		{support
+			{aa_gun "type2_20mm" 15 3 1 180 attached}
+			{artillery "t90_75m" 4 4 2 270 attached}
+			{artillery "t91_105m" 6 2 2 450 attached}
+			{engineer "at_miners(jap)" 4 2 6 150 attached}
+			{engineer "tunnel_digger(jap)" 2 1 1 150 attached}
+			{machine_gun "type92_stan" 8 4 2 110 attached}
+			{artillery "type4_200mm" 6 2 2 600 attached}
+		}
+	}
+	{battalion "jap" "mp/conquest/formation/jap_kakazu"
+		{id "jap_kakazu"} {type "infantry"} {years 45} {roads "central_pacific"} {sectors "okinawa"}
+		{unit "mp/conquest/unit/jap_kakazu"} {table "mp/conquest/table/jap_kakazu"}
+		{first
+			{rifle "riflemans(jap)" 9 3 16 183}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{second
+			{rifle "riflemans(jap)" 9 3 16 183}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{third
+			{rifle "riflemans(jap)" 9 3 16 183}
+			{mortar "type89mortarinf(jap)" 9 3 1 46}
+		}
+		{support
+			{rifle "riflemans(jap)" 6 3 16 183 attached}
+			{at_gun "pak47" 12 4 2 150 attached}
+			{mortar "type97mortar" 12 4 2 390 attached}
+			{infantry_gun "type41_mountaingun" 3 3 2 300 attached}
+			{aa_gun "type2_20mm" 2 2 1 180 attached}
+			{engineer "at_miners(jap)" 6 3 6 150 attached}
+			{machine_gun "type92_stan" 12 4 2 110}
+			{at_infantry "kamikaze(jap)" 10 5 2 18}
+		}
+	}
+	{battalion "usa" "mp/conquest/formation/usa_713_flame_tanks"
+		{id "usa_713_flame_tanks"} {type "tank"} {years 45} {roads "central_pacific"} {sectors "okinawa"}
+		{unit "mp/conquest/unit/usa_713_flame_tanks"} {table "mp/conquest/table/usa_713_flame_tanks"}
+		{first
+			{rifle "riflemans(usa)" 3 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+			{rifle "riflemans_bar(usa)" 6 3 12 191 attached}
+		}
+		{second
+			{rifle "riflemans(usa)" 3 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+			{rifle "riflemans_bar(usa)" 6 3 12 191 attached}
+		}
+		{third
+			{rifle "riflemans(usa)" 3 3 12 177}
+			{machine_gun "mg2(usa)" 2 2 3 61}
+			{mortar "60mm_brandt_usa" 3 3 1 220}
+			{rifle "riflemans_bar(usa)" 6 3 12 191 attached}
+		}
+		{support
+			{machine_gun "browning_30cal" 8 2 2 110}
+			{mortar "81mm_brandt_usa" 6 2 2 385}
+			{at_gun "m1_57mm" 3 3 2 300}
+			{engineer "flamers(usa)" 4 2 2 53 attached}
+			{engineer "engineers(usa)" 3 3 12 228 attached}
+		}
+		{armour
+			{medium_tank "m4a3_75_seq(usa)" 17 5 5 350 attached}
+			{medium_tank "m4a3_105" 1 1 5 600 attached}
+			{medium_tank "m4a3_zippo_cq(usa)" 18 6 5 600 attached}
+		}
+	}
+
 	{attached "jap_rocket_20cm" "jap" "mp/conquest/company/jap_rocket_20cm"
 		{years 45} {roads "central_pacific"} {sectors "iwo_jima"}
 		{unit "mp/conquest/unit/jap_rocket_20cm"} {table "mp/conquest/table/pac_rocket_coy"}

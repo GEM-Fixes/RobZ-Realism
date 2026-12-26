@@ -62,4 +62,16 @@
 	{"panhard_rom_cq(usa)" {charge 10} {tags "43 usa"} {group "cq_n4"} {button "v3"} {content "panhard_rom ( mp/usa/tankman:3 mp/usa/tankman2:1 )"} {info "panhard_rom"} {level 1} {cost 180} {fore -35.0}}	; usa_raff
 	{"t90_75m_cq(usa)" {charge 20} {tags "43 usa"} {group "cq_n5"} {button "v2"} {content "t90_75m ( mp/usa/vehicle_supporter:2 )"} {info "t90_75m"} {level 1} {cost 270} {fore -19.0}}	; usa_raff
 	{"m8_howitzer_cq(eng)" {charge 60} {tags "artillery 43 eng"} {group "cq_n1"} {button "v2"} {content "m8_howitzer ( mp/eng/vehicle_supporter:2 )"} {info "m8_howitzer"} {level 1} {cost 320} {fore -1.0}}	; eng_admin_box
+
+	; The third batch of formations of December 2026: guns, vehicles and squads that their army cannot buy in this year
+	; Vehicles and guns that this year's list does not set up; the figures of their cards in other years
+	{"crusaderii" {score 325} {cw 0} {cp 5}}
+	{"mk6_42" {score 350} {cw 0} {cp 15}}
+	{"m37_cq(ger)" {charge 10} {tags "43 ger"} {group "cq_n101"} {button "v2"} {content "m37 ( mp/ger/vehicle_supporter:2 )"} {info "m37"} {level 1} {cost 135} {fore -2.0}}	; ger_18_artillery
+	{"m4a1_eng_cq(eng)" {charge 10} {tags "medium 43 eng"} {group "cq_n101"} {button "v4"} {content "m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {info "m4a1_eng"} {level 1} {cost 340} {fore -74.0}}	; eng_8_armoured_brigade
+	{"crusaderii_cq(eng)" {charge 10} {tags "43 eng"} {group "cq_n102"} {button "v4"} {content "crusaderii ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {info "crusaderii"} {level 1} {cost 325} {fore -49.0}}	; eng_8_armoured_brigade
+	{"mk6_42_cq(eng)" {charge 10} {tags "43 eng"} {group "cq_n103"} {button "v4"} {content "mk6_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {info "mk6_42"} {level 1} {cost 350} {fore -55.0}}	; eng_8_armoured_brigade, eng_nickforce
+	{"m2a1l_cq(eng)" {charge 60} {tags "artillery 43 eng"} {group "cq_n104"} {button "v22"} {content "m2a1l ( mp/eng/vehicle_supporter:2 )"} {info "m2a1l"} {level 1} {cost 495} {fore -9.0}}	; eng_nickforce
+	{"how_a_cq(eng)" {charge 60} {tags "artillery heavyart 43 eng"} {group "cq_n105"} {button "v22"} {content "m114 ( mp/eng/vehicle_supporter:2 )"} {info "m114"} {level 1} {cost 720} {fore -19.0}}	; eng_nickforce
+	{"pdr25_cq(usa)" {charge 60} {tags "artillery 43 usa"} {group "cq_n101"} {button "v22"} {content "pdr25 ( mp/usa/vehicle_supporter:2 )"} {info "pdr25"} {level 1} {cost 400} {fore -1.0}}	; usa_162_roosevelt_ridge
 }

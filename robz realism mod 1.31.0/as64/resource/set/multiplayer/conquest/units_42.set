@@ -44,4 +44,14 @@
 	{"pzkpfw38t_b_rom_cq(axis_minor)" {charge 10} {tags "42 axis_minor"} {group "cq_n7"} {button "v3"} {content "pzkpfw38t_b ( mp/axis_minor/axm_rom_tankman:3 mp/axis_minor/axm_rom_tankcommander:1 )"} {info "pzkpfw38t_b"} {level 1} {cost 280} {fore -45.0}}	; rom_1_armoured_chir
 	{"pz4g_42_rom_cq(axis_minor)" {charge 10} {tags "medium 42 axis_minor"} {group "cq_n8"} {button "v4"} {content "pz4g_42 ( mp/axis_minor/axm_rom_tankman:3 mp/axis_minor/axm_rom_tankcommander:1 )"} {info "pz4g_42"} {level 1} {cost 580} {fore -89.0}}	; rom_1_armoured_chir
 	{"nebelwerfer41_ger_cq(axis_minor)" {charge 60} {tags "artillery rocket 42 axis_minor"} {group "cq_n9"} {button "v22"} {content "nebelwerfer41 ( mp/axis_minor/axm_ger_vehicle_supporter:2 )"} {info "nebelwerfer41"} {level 1} {cost 450} {fore -14.0}}	; it_alpini_don
+
+	; The third batch of formations of December 2026: guns, vehicles and squads that their army cannot buy in this year
+	; Vehicles and guns that this year's list does not set up; the figures of their cards in other years
+	{"grant_m3r" {score 270} {cw 0} {cp 15}}
+	{"grant_m3r_cq(rus)" {charge 10} {tags "medium 42 rus"} {group "cq_n101"} {button "v4"} {content "grant_m3r ( mp/rus/tankman:4 mp/rus/tankman2:1 )"} {info "grant_m3r"} {level 1} {cost 270} {fore -67.0}}	; rus_241_m3
+	{"m3stuart_eng_cq(rus)" {charge 10} {tags "42 rus"} {group "cq_n102"} {button "v3"} {content "m3stuart_eng ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {info "m3stuart_eng"} {level 1} {cost 280} {fore -45.0}}	; rus_241_m3
+	{"riflemans_cq(eng)" {charge 0} {tags "frontline_cp infantry inf_only 42 eng"} {group "cq_n101"} {button "squad1"} {content "mp/usa/squadleader:1 mp/usa/rifle:10 mp/usa/mgun:1"} {info "riflemans(usa)"} {level 1} {cost 164} {fore 1.0}}	; eng_milne_force
+	{"browning_m2hb_cq(eng)" {charge 10} {tags "42 eng"} {group "cq_n102"} {button "v2"} {content "browning_m2hb ( mp/eng/vehicle_supporter:2 )"} {info "browning_m2hb"} {level 1} {cost 200} {fore -2.0}}	; eng_milne_force
+	{"how_aa_cq(eng)" {charge 60} {tags "medium 42 eng"} {group "cq_n103"} {button "v2"} {content "vickers ( mp/eng/vehicle_supporter:2 )"} {info "vickers"} {level 1} {cost 750} {fore -17.0}}	; eng_milne_force
+	{"how_b_cq(usa)" {charge 60} {tags "artillery 42 usa"} {group "cq_n101"} {button "v22"} {content "pdr25 ( mp/usa/vehicle_supporter:2 )"} {info "pdr25"} {level 1} {cost 400} {fore -14.0}}	; usa_urbana_force
 }
