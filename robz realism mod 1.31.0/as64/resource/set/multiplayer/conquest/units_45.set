@@ -32,4 +32,7 @@
 	; Teishin squad of the Giretsu raid on Yontan: no "only-one", first drop as in the normal list, then 5 minutes
 	("squad_6_vehicle" side(jap) name(elites_drop_cq) vehicle1(airborne_spawner) member1(jap_teishin_type2rifle:2) member2(jap_teishin_type2rifle_apminer:3) member3(jap_teishin_mg:2) member4(jap_teishin_type100_44_apminer:4) member5(teishin_type97_atr:1) member6(teishin_type97_atr_asst:3) charge(300) tags(45) group(cq_drop) button(squad1) level(1) cost(355) fore(1.0))
 	{"elites_drop_cq(jap)" {info "elites_drop(jap)"}}
+
+	; The formations that packs.json has since December 2026: guns, vehicles and squads that their army cannot buy in this year
+	{"mk4_cq(usa)" {charge 10} {tags "medium 45 usa"} {group "cq_n1"} {button "v4"} {content "mk4 ( mp/usa/tankman:3 mp/usa/tankman2:1 )"} {info "mk4"} {level 1} {cost 600} {fore -65.0}}	; usa_17_airborne
 }

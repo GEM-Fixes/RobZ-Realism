@@ -36,4 +36,27 @@
 
 	; Assault guns of the 17th SS Division that fought with Parachute Regiment 6
 	("unit_tank_info_sided" side(ger) name(stug4g_cq) vehicle1(stug4g) crew1(3) crew2(1) charge(10) tags(medium 44 45) group(cq_f1) button(v5) level(1) cost(575) fore(-94.0))
+
+	; The formations that packs.json has since December 2026: guns, vehicles and squads that their army cannot buy in this year
+	; Vehicles and guns that this year's list does not set up; the figures of their cards in other years
+	{"mp/ger/squadleader" {score 14.4} {cw 1.52} {cp 1.52}}
+	{"mp/ger/grenadier_ober" {score 10.26} {cw 1.39} {cp 1.39}}
+	{"mp/ger/grenadier_sa" {score 13.21} {cw 1.13} {cp 1.13}}
+	{"mp/ger/grenadier_rifle" {score 9.21} {cw 1.01} {cp 1.01}}
+	{"mp/ger/grenadier_rifle_grenadier" {score 25} {cw 0.97} {cp 0.97}}
+	{"mp/ger/grenadier_mg" {score 55} {cw 1.81} {cp 1.81}}
+	{"mp/ger/grenadier_mg_asst" {score 9} {cw 0.97} {cp 0.97}}
+	{"grenadiers_43_cq(ger)" {charge 0} {tags "frontline_cp infantry 44 45 ger"} {group "cq_n1"} {button "squad1"} {content "mp/ger/squadleader:1 mp/ger/grenadier_ober:1 mp/ger/grenadier_sa:1 mp/ger/grenadier_rifle:4 mp/ger/grenadier_rifle_grenadier:1 mp/ger/grenadier_mg:1 mp/ger/grenadier_mg_asst:1"} {info "grenadiers_43(ger)"} {level 1} {cost 164} {fore 1.0}}	; ger_716_static, ger_boulogne_garrison
+	{"pak43_cq(ger)" {charge 60} {tags "heavy 44 45 ger"} {group "cq_n2"} {button "v2"} {content "pak43 ( mp/ger/vehicle_supporter:2 )"} {info "pak43"} {level 1} {cost 850} {fore -19.0}}	; ger_716_static
+	{"flak18a_cq(ger)" {charge 60} {tags "artillery 44 45 ger"} {group "cq_n3"} {button "v22"} {content "flak18a ( mp/ger/vehicle_supporter:2 )"} {info "flak18a"} {level 1} {cost 600} {fore -14.0}}	; ger_boulogne_garrison
+	{"np_sdkfz251_1_late_cq(ger_ss)" {charge 10} {tags "44 45 ger_ss"} {group "cq_n1"} {button "v1"} {content "np_sdkfz251_1_late ( mp/ger_ss/vehicle_supporter:2 )"} {info "np_sdkfz251_1_late"} {level 1} {cost 130} {fore -17.0}}	; ss_102_heavy_tank
+	{"np_sdkfz251_17_cq(ger)" {charge 10} {tags "44 45 ger"} {group "cq_n4"} {button "v3"} {content "np_sdkfz251_17 ( mp/ger/vehicle_supporter:3 )"} {info "np_sdkfz251_17"} {level 1} {cost 220} {fore -31.0}}	; ger_107_panzer_brigade
+	{"np_sdkfz251_17_cq(ger_ss)" {charge 10} {tags "44 45 ger_ss"} {group "cq_n2"} {button "v3"} {content "np_sdkfz251_17 ( mp/ger_ss/vehicle_supporter:3 )"} {info "np_sdkfz251_17"} {level 1} {cost 220} {fore -31.0}}	; ss_arnhem_spindler
+	{"volksgrens_cq(ger_ss)" {charge 0} {tags "frontline_cp infantry inf_only 44 45 ger_ss"} {group "cq_n3"} {button "squad1"} {content "mp/ger/ger_volksgren_sl_smg:1 mp/ger/ger_volksgren_sl_asst:1 mp/ger/ger_volksgren_mg:1 mp/ger/ger_volksgren_mg_asst:1 mp/ger/ger_volksgren_rifle:1 mp/ger/ger_volksgren_pzfst:2 mp/ger/ger_volksgren_grenadier:1"} {info "volksgrens(ger)"} {level 1} {cost 104} {fore 1.0}}	; ss_arnhem_spindler
+	{"stug3g_cq(ger_ss)" {charge 10} {tags "medium 44 45 ger_ss"} {group "cq_n4"} {button "v5"} {content "stug3g ( mp/ger_ss/tankman2:1 mp/ger_ss/tankman:3 )"} {info "stug3g"} {level 1} {cost 550} {fore -94.0}}	; ss_arnhem_spindler
+	{"sdkfz7_2_cq(ger)" {charge 10} {tags "light 44 45 ger"} {group "cq_n5"} {button "v3"} {content "sdkfz7_2 ( mp/ger/tankman:3 mp/ger/tankman2:1 )"} {info "sdkfz7_2"} {level 1} {cost 275} {fore -52}}	; ger_fuhrer_escort_brigade
+	{"staghound_mk3_cq(eng)" {charge 10} {tags "44 45 eng"} {group "cq_n1"} {button "v3"} {content "staghound_mk3 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {info "staghound_mk3"} {level 1} {cost 370} {fore -51.9}}	; eng_12_manitoba
+	{"lvt4_cq(eng)" {charge 10} {tags "medium 44 45 eng"} {group "cq_n2"} {button "v4"} {content "lvt4 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {info "lvt4"} {level 1} {cost 400} {fore -60.0}}	; eng_4_commando
+	{"riflemans_chn_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 44 45 usa"} {group "cq_n1"} {button "squad1"} {content "mp/eng/eng_squadleader_can:1 mp/eng/eng_rifleman_canada:7 mp/eng/eng_mg_canada:1 mp/eng/eng_mg_assist_canada:1"} {info "riflemans_can(eng)"} {level 1} {cost 130} {fore 1.0}}	; usa_1_provisional_tank
+	{"m4a4_cq(usa)" {charge 10} {tags "medium 44 45 usa"} {group "cq_n2"} {button "v4"} {content "m4a4 ( mp/usa/tankman:4 mp/usa/tankman2:1 )"} {info "m4a4"} {level 1} {cost 350} {fore -74.0}}	; usa_1_provisional_tank
 }

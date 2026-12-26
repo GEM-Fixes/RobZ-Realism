@@ -1134,4 +1134,33 @@
 			{engineer "ap_miners(eng)" 1 1 4 100}
 		}
 	}
+	{section "sec_ro_pak" "axis_minor" "mp/conquest/section/sec_ro_pak"
+		{years 43} {sectors "dnieper"}
+		{unit "mp/conquest/unit/sec_ro_pak"} {table "mp/conquest/table/sec_ro_pak"}
+		{units
+			{at_gun "np_pak40(axis_minor)" 6 6 2 400}
+		}
+	}
+	{section "sec_ro_mortar" "axis_minor" "mp/conquest/section/sec_ro_mortar"
+		{years 43} {sectors "dnieper"}
+		{unit "mp/conquest/unit/sec_ro_mortar"} {table "mp/conquest/table/sec_ro_mortar"}
+		{units
+			{mortar "sgrw_42" 3 3 2 813}
+		}
+	}
+	{section "sec_hu_nimrod" "axis_minor" "mp/conquest/section/sec_hu_nimrod"
+		{years 42 43} {sectors "volga" "kharkov"}
+		{unit "mp/conquest/unit/sec_hu_nimrod_42"} {table "mp/conquest/table/sec_hu_nimrod_42"}
+		{units
+			{aa_gun "nimrod" 4 4 5 320}
+		}
+	}
+	{section "sec_hu_csaba" "axis_minor" "mp/conquest/section/sec_hu_csaba"
+		{years 42 43} {sectors "volga" "kharkov"}
+		{unit "mp/conquest/unit/sec_hu_csaba_42"} {table "mp/conquest/table/sec_hu_csaba_42"}
+		{units
+			{light_vehicle "csaba39m" 3 3 4 280}
+			{light_vehicle "csaba40m" 1 1 4 220}
+		}
+	}
 }

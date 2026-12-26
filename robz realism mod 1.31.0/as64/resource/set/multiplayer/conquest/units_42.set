@@ -27,4 +27,21 @@
 	; Parachute squad of the raid on El Djem: no "only-one", first drop as in the normal list, then 5 minutes
 	("squad_6_vehicle" side(usa) name(elites_drop_cq) vehicle1(airborne_spawner) member1(elite_sgt:1) member2(elite:3) member3(elitec:1) member4(eliteb:5) member5(elite3:1) member6(elite3b:1) charge(300) tags(42) group(cq_drop) button(squad1) level(1) cost(323) fore(1.0))
 	{"elites_drop_cq(usa)" {info "elites_drop(usa)"}}
+
+	; The formations that packs.json has since December 2026: guns, vehicles and squads that their army cannot buy in this year
+	; Vehicles and guns that this year's list does not set up; the figures of their cards in other years
+	{"ot34_2" {score 520} {cw 0} {cp 10}}
+	{"mk4_42_cq(rus)" {charge 10} {tags "42 rus"} {group "cq_n1"} {button "v4"} {content "mk4_42 ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {info "mk4_42"} {level 1} {cost 700} {fore -85.0}}	; rus_48_churchill
+	{"ot34_2_cq(rus)" {charge 300} {tags "medium 42 rus"} {group "cq_n2"} {button "v4"} {content "ot34_2 ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {info "ot34_2"} {level 1} {cost 520} {fore 0.0}}	; rus_235_flame_tank
+	{"np_sdkfz231_cq(ger)" {charge 10} {tags "42 ger"} {group "cq_n1"} {button "v3"} {content "np_sdkfz231 ( mp/ger/tankman:3 mp/ger/tankman2:1 )"} {info "np_sdkfz231"} {level 1} {cost 230} {fore -39.0}}	; ger_recon_africa
+	{"how_b_cq(ger)" {charge 60} {tags "artillery 42 ger"} {group "cq_n2"} {button "v22"} {content "pdr25 ( mp/ger/vehicle_supporter:2 )"} {info "pdr25"} {level 1} {cost 400} {fore -14.0}}	; ger_recon_africa
+	{"pzkpfw38t_b_hun_cq(axis_minor)" {charge 10} {tags "42 axis_minor"} {group "cq_n1"} {button "v3"} {content "pzkpfw38t_b ( mp/axis_minor/axm_hun_tankman:3 mp/axis_minor/axm_hun_tankcommander:1 )"} {info "pzkpfw38t_b"} {level 1} {cost 280} {fore -45.0}}	; hun_1_field_armoured
+	{"pz4e_hun_cq(axis_minor)" {charge 10} {tags "medium 42 axis_minor"} {group "cq_n2"} {button "v4"} {content "pz4e ( mp/axis_minor/axm_hun_tankman:3 mp/axis_minor/axm_hun_tankcommander:1 )"} {info "pz4e"} {level 1} {cost 400} {fore -57.0}}	; hun_1_field_armoured
+	{"pak38_hun_cq(axis_minor)" {charge 10} {tags "42 axis_minor"} {group "cq_n3"} {button "v2"} {content "pak38 ( mp/axis_minor/axm_hun_vehicle_supporter:2 )"} {info "pak38"} {level 1} {cost 200} {fore -14.0}}	; hun_light_don
+	{"how_b_hun_cq(axis_minor)" {charge 60} {tags "artillery 42 axis_minor"} {group "cq_n4"} {button "v22"} {content "lefh18 ( mp/axis_minor/axm_hun_vehicle_supporter:2 )"} {info "lefh18"} {level 1} {cost 500} {fore -14.0}}	; hun_light_don
+	{"pak38_rom_cq(axis_minor)" {charge 10} {tags "42 axis_minor"} {group "cq_n5"} {button "v2"} {content "pak38 ( mp/axis_minor/axm_rom_vehicle_supporter:2 )"} {info "pak38"} {level 1} {cost 200} {fore -14.0}}	; rom_1_armoured_chir
+	{"sdkfz222_rom_cq(axis_minor)" {charge 10} {tags "42 axis_minor"} {group "cq_n6"} {button "v3"} {content "sdkfz222 ( mp/axis_minor/axm_rom_tankman:1 mp/axis_minor/axm_rom_tankcommander:1 )"} {info "sdkfz222"} {level 1} {cost 230} {fore -37.0}}	; rom_1_armoured_chir
+	{"pzkpfw38t_b_rom_cq(axis_minor)" {charge 10} {tags "42 axis_minor"} {group "cq_n7"} {button "v3"} {content "pzkpfw38t_b ( mp/axis_minor/axm_rom_tankman:3 mp/axis_minor/axm_rom_tankcommander:1 )"} {info "pzkpfw38t_b"} {level 1} {cost 280} {fore -45.0}}	; rom_1_armoured_chir
+	{"pz4g_42_rom_cq(axis_minor)" {charge 10} {tags "medium 42 axis_minor"} {group "cq_n8"} {button "v4"} {content "pz4g_42 ( mp/axis_minor/axm_rom_tankman:3 mp/axis_minor/axm_rom_tankcommander:1 )"} {info "pz4g_42"} {level 1} {cost 580} {fore -89.0}}	; rom_1_armoured_chir
+	{"nebelwerfer41_ger_cq(axis_minor)" {charge 60} {tags "artillery rocket 42 axis_minor"} {group "cq_n9"} {button "v22"} {content "nebelwerfer41 ( mp/axis_minor/axm_ger_vehicle_supporter:2 )"} {info "nebelwerfer41"} {level 1} {cost 450} {fore -14.0}}	; it_alpini_don
 }
