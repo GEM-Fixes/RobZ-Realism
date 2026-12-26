@@ -2,6 +2,7 @@
 "note":[
 "The supply units of the formations, for set/multiplayer/conquest/supply.set. make_conquest_lists.py writes them; the points of a seat do not count them.",
 "cards: the purchase cards of each army; {year: card} where a card has not all years. heavy: the truck with small arms ammunition and shells. truck: the truck with small arms ammunition. carrier: a half-track. inf, art, special: the crates.",
+"section: the names of the ammunition section, which each army has as a choice of its own in sections_supply.set: 2 more heavy trucks (AMMO_SECTION). Owner 2026-12-26: they \"were meant to be sections not added to main groups\".",
 "groups: formations with the same table. A formation stands in one group; plain names the battalions without an id. A row counts for its years.",
 "Every list has at least 2 heavy trucks and 3 crates of each kind, whatever its row says. bearers: teams that carry ammunition on foot; each one is one more infantry crate, because two men move a crate and no soldier of the mod carries ammunition for others.",
 "Rules, all assumptions: a lorry of 2 tons or more that the table marks as ammunition is a heavy truck, a lighter one a truck; of general cargo lorries 4 of 9 count; 4 two-horse ammunition wagons are one truck; a team of bearers is a squad of 6 or 7 men; at most 6 of a kind of vehicle.",
@@ -17,6 +18,12 @@
 "eng": {"heavy": "bedford_art", "truck": "bedford", "inf": "ammo_box_eng_inf", "art": "ammo_box_eng_art", "special": {"41": "ammo_box_eng_special_cq(eng)", "42": "ammo_box_eng_special_cq(eng)", "43": "ammo_box_eng_special", "44": "ammo_box_eng_special", "445": "ammo_box_eng_special", "45": "ammo_box_eng_special"}},
 "rus": {"heavy": "zis5art", "truck": "zis5", "inf": "ammo_box_rus_inf", "art": "ammo_box_rus_art", "special": "ammo_box_rus_special"},
 "rus_guard": {"heavy": "zis5art_guard(rus_guard)", "truck": "zis5_guard(rus_guard)", "inf": "ammo_box_rus_inf_guard(rus_guard)", "art": "ammo_box_rus_art_guard(rus_guard)", "special": "ammo_box_rus_special_guard(rus_guard)"}
+},
+"section":{
+"text": "ammo",
+"section": {"english": "Ammunition section", "german": "Munitionstrupp", "french": "Détachement de munitions", "italian": "Sezione munizioni", "spanish": "Destacamento de munición", "brazilian": "Seção de munição", "polish": "Sekcja amunicyjna", "czech": "Muniční odřad", "russian": "Отряд подвоза боеприпасов"},
+"unit": {"english": "Two heavy trucks with ammunition. Your stocks of ammunition are larger by half.", "german": "Zwei schwere Lastwagen mit Munition. Dein Munitionsvorrat ist um die Hälfte größer.", "french": "Deux camions lourds avec des munitions. Votre stock de munitions augmente de moitié.", "italian": "Due autocarri pesanti con munizioni. Le tue scorte di munizioni aumentano della metà.", "spanish": "Dos camiones pesados con munición. Tus reservas de munición aumentan en la mitad.", "brazilian": "Dois caminhões pesados com munição. Seu estoque de munição aumenta em metade.", "polish": "Dwie ciężkie ciężarówki z amunicją. Twój zapas amunicji jest większy o połowę.", "czech": "Dva těžké nákladní vozy s municí. Vaše zásoba munice je o polovinu větší.", "russian": "Два тяжёлых грузовика с боеприпасами. Ваш запас боеприпасов в полтора раза больше."},
+"table": {"english": "No real table: a choice of the game", "german": "Keine echte Stärkenachweisung: eine Wahl im Spiel", "french": "Pas de tableau réel : un choix du jeu", "italian": "Nessuna tabella reale: una scelta del gioco", "spanish": "Sin tabla real: una opción del juego", "brazilian": "Sem tabela real: uma opção do jogo", "polish": "Bez prawdziwej tabeli: wybór w grze", "czech": "Bez skutečné tabulky: volba ve hře", "russian": "Без реального штата: выбор в игре"}
 },
 "sources":{
 "ger_inf_42": "Gary Kennedy, KStN Inf Bn Feb42c: https://bayonetstrength.uk/GermanArmy/GerInfBn/4.%20KStN%20Inf%20Bn%20Feb42c.pdf",

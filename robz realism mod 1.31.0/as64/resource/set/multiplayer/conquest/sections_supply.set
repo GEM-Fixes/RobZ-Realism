@@ -1,0 +1,77 @@
+;SDL
+; Conquest: the ammunition section of each army, one more choice beside those of sections.set: 2 heavy trucks that cost a side no points, and a
+; larger stock of ammunition. Only AS64 with a stock for each kind of round reads this file. It stands apart because an AS64 with sections but
+; without supply units would refuse the role supply in sections.set. The format is that of sections.set.
+; Made by tests/conquest/make_conquest_lists.py: change supply.json instead.
+{conquest
+	{section "sec_ger_ammo" "ger" "mp/conquest/section/ammo"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "blitz3_6art" 2 2 2 300}
+		}
+	}
+	{section "sec_ger2_ammo" "ger2" "mp/conquest/section/ammo"
+		{years 44 445 45}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "blitz3_6art_ger2" 2 2 2 300}
+		}
+	}
+	{section "sec_ger_ss_ammo" "ger_ss" "mp/conquest/section/ammo"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "blitz3_6art_ss(ger_ss)" 2 2 2 300}
+		}
+	}
+	{section "sec_axis_minor_ammo" "axis_minor" "mp/conquest/section/ammo"
+		{years 42 43 44 445 45}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "fiat626_art" 2 2 2 300}
+		}
+	}
+	{section "sec_jap_ammo" "jap" "mp/conquest/section/ammo"
+		{years 42 43 44 445 45}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "isuzutx40art" 2 2 2 300}
+		}
+	}
+	{section "sec_usa_ammo" "usa" "mp/conquest/section/ammo"
+		{years 42}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "gmc_art" 2 2 2 270}
+		}
+	}
+	{section "sec_usa_ammo" "usa" "mp/conquest/section/ammo"
+		{years 43 44 445 45}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "gmc_art" 2 2 2 200}
+		}
+	}
+	{section "sec_eng_ammo" "eng" "mp/conquest/section/ammo"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "bedford_art" 2 2 2 300}
+		}
+	}
+	{section "sec_rus_ammo" "rus" "mp/conquest/section/ammo"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "zis5art" 2 2 2 300}
+		}
+	}
+	{section "sec_rus_guard_ammo" "rus_guard" "mp/conquest/section/ammo"
+		{years 43 44 445 45}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/ammo"}
+		{units
+			{supply "zis5art_guard(rus_guard)" 2 2 2 300}
+		}
+	}
+}

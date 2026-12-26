@@ -1,4 +1,4 @@
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,17 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Conquest: the ammunition section is a choice (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "the extra 2 trucks we added were meant to be sections not added to main groups". Needs the AS64 with a stock for each kind of round.
+- supply.set: the block {section ...} is gone from all 106 lists. Every battalion keeps its own supply units, at least 2 heavy trucks and 3 crates of each kind.
+- sections_supply.set (new): each of the 9 armies has an "Ammunition section" beside its other sections, in every year and every sector: 2 heavy trucks, no points.
+- It is a file of its own because an AS64 1.3.0 or 1.3.1 with sections but without supply units would refuse the role supply in sections.set. AS64 1.2.31 and every
+  older test build pass over the new file; they have no such section.
+- Its text says what it gives: the stocks of ammunition are larger by half.
+- Its names stand in nine languages. No native speaker has read them.
+- tests/conquest: supply.json has the names, make_conquest_lists.py writes the file, check_conquest_data.py checks it and is the same file as in AS64 again.
 
 ## Conquest: every unit under its own battalion, company or higher unit (2026-12-25, not run in the game)
 
@@ -34,8 +45,7 @@ Normal matches do not change.
   years. They cost no points of a seat. Every battalion has at least 2 heavy trucks and 3 infantry, 3 artillery and 3 special crates.
 - More than that where a real table gives a number: German infantry 2 to 5 infantry trucks, US infantry 3 heavy trucks, US and British tank units 6,
   Commonwealth infantry 6 infantry trucks, Soviet tank brigades 6 heavy trucks from 1943 on, US armored infantry 1 to 3 M3 half-tracks.
-- Every battalion also has an extra ammunition section of 2 heavy trucks beside these units, in all 106 lists. Owner 2026-12-25: "Give an extra ammo section
-  with 2 heavy ammo trucks to every group". It is the block {section ...} in supply.set.
+- Every battalion also had an extra ammunition section of 2 heavy trucks beside these units. Changed on 2026-12-26, see above: now it is a choice.
 - Bearers are infantry crates, because two men move a crate and no soldier of the mod carries ammunition for others: US infantry has 6 of them, US parachute
   infantry 5 from August 1944 on, Japanese infantry 9, the Finnish Jäger 6.
 - No number was found for Panzer, SS, German parachute and mountain units, Marines, Rangers, commandos, Soviet engineers and heavy tanks, Japanese naval, parachute

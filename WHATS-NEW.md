@@ -379,8 +379,8 @@ The Pacific is there too, with roads through the Central Pacific, the Southwest 
 companies of the USA, the Commonwealth and Japan.
 
 Every battalion also has supply units, for an AS64 with the ammunition pool: at least two heavy ammunition trucks and three crates each for
-infantry weapons, for guns and mortars, and with special shells. Many have more trucks, half-tracks or crates, as their real tables had. Every battalion
-also has an extra ammunition section of two more heavy trucks. All of these cost no points.
+infantry weapons, for guns and mortars, and with special shells. Many have more trucks, half-tracks or crates, as their real tables had. An ammunition
+section of two more heavy trucks is one of the sections that you can choose; it makes your stocks of ammunition larger by half. All of these cost no points.
 
 The formations were compared with their real tables once more. Units now stand under the company that has them, and what a regiment or division gave is
 shown apart from what the battalion itself has.

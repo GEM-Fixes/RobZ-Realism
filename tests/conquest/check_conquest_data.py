@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks a mod's lists for the conquest mode (set/multiplayer/conquest/atlas.set, battalions.set and, where the mod has
-them, atlas_pacific.set, battalions_pacific.set, sections.set, supply.set and the cards that only this mode sells, units_<list>.set
+them, atlas_pacific.set, battalions_pacific.set, sections.set, sections_supply.set, supply.set and the cards that only this mode sells, units_<list>.set
 and units_<list>_pacific.set; the format: public/MODDING.md "Conquest")
 against the mod's own cards, presets, maps and texts. Standard library only.
 
@@ -45,12 +45,10 @@ MAX_SECTION_LINES = 3   # Battalion.h, as the two below
 MAX_SECTION_UNITS = 6
 MAX_SECTION_POINTS = 40
 MAX_SUPPLY_LINES = 8    # Battalion.h
-MAX_AMMO_LINES = 2      # Battalion.h: of the ammunition section in a list of supply units
 MAX_SUPPLY_NAMES = 24   # ForceBook.h, ForceBlock::only; {plain} counts as one
 MAX_LINE_UNITS = 99     # ConquestData.cpp, MAX_DATA_UNITS
 # What every battalion has at least, by what a card supplies: small arms ammunition and shells from a truck, and the crates.
 MIN_SUPPLY = {"heavy truck": 2, "infantry crate": 3, "artillery crate": 3, "special crate": 3}
-AMMO_SECTION = 2        # heavy trucks in the ammunition section, which every battalion has beside that
 SUPPLY_MACROS = ((r"truck_ammo_\w+_art", "heavy truck"), (r"truck_ammo_\w+_inf", "truck"), (r"halftrack_ammo_\w+|kangaroo_\w+", "carrier"),
                  (r"box_ammo_[^_]+_inf", "infantry crate"), (r"box_ammo_[^_]+_art", "artillery crate"),
                  (r"box_ammo_[^_]+_special", "special crate"))
@@ -69,6 +67,7 @@ TANK_COUNT = (0, 60)
 ATTACHED_MEN = (2, 300)
 MAX_PLATOON = 6
 LISTS = "/set/multiplayer/conquest/"
+SUPPLY_SECTIONS = "sections_supply.set"  # the sections of supply units, apart from the others
 EXTRA = ("atlas_pacific.set", "battalions_pacific.set")     # both or none
 
 problems = []
@@ -542,7 +541,7 @@ def read_force(block, attached, section=False):
                 if not attached and line.tokens[-1:] == [("id", "attached")]:
                     line.tokens, line.values = line.tokens[:-1], line.values[:-1]
                 values = typed(line, ("str", "num", "num", "num", "num"))
-                if line.name not in ROLES:
+                if line.name not in ROLES and not (section and line.name == "supply"):
                     problem("%s: unknown role %s" % (line.where, line.name))
                 elif values:
                     one["lines"].append((companies[part.name], line.name, values[0]) +
@@ -589,15 +588,16 @@ def read_battalions(resource, extra, points=None):
 
 
 def read_sections(resource):
-    """The sections, when the mod has the file."""
-    name = "/set/multiplayer/conquest/sections.set"
+    """The sections, when the mod has the files. The second file has the ones of supply units (`supplied`)."""
     sections = []
-    for block in read(resource, name)[0].blocks if os.path.isfile(overlaid(resource + name)) else []:
+    files = [(name, name == SUPPLY_SECTIONS) for name in ("sections.set", SUPPLY_SECTIONS) if os.path.isfile(overlaid(resource + LISTS + name))]
+    for block, supplied in [(block, supplied) for name, supplied in files for block in read(resource, LISTS + name)[0].blocks]:
         if block.name != "section":
             problem("%s: unknown key %s" % (block.where, block.name))
             continue
         one = read_force(block, True, True)
         if one:
+            one["supplied"] = supplied
             sections.append(one)
     return sections
 
@@ -613,7 +613,7 @@ def read_supplies(resource):
         if not values:
             problem("%s: this file has {supply \"army\" ...} only" % block.where)
             continue
-        one = {"army": values[0], "years": [], "formations": [], "lines": [], "section": [], "where": block.where}
+        one = {"army": values[0], "years": [], "formations": [], "lines": [], "where": block.where}
         for part in block.blocks:
             if part.name == "years":
                 one["years"] += [int(v) for v in part.values]
@@ -621,14 +621,13 @@ def read_supplies(resource):
                 one["formations"] += names(part)
             elif part.name == "plain":
                 one["formations"].append("")
-            elif part.name in ("units", "section"):
+            elif part.name == "units":
                 for line in part.blocks:
                     values = typed(line, ("str", "num", "num", "num", "num"))
                     if line.name != "supply":
                         problem("%s: the role %s in a list of supply units" % (line.where, line.name))
                     elif values:
-                        one["lines" if part.name == "units" else "section"].append(
-                            ("support", line.name, values[0]) + tuple(int(v) for v in values[1:]) + (line.where,))
+                        one["lines"].append(("support", line.name, values[0]) + tuple(int(v) for v in values[1:]) + (line.where,))
             else:
                 problem("%s: unknown key %s" % (part.where, part.name))
         supplies.append(one)
@@ -814,7 +813,11 @@ def check_sections(mod, atlas, sections):
     for one in sections:
         where = "%s: %s" % (one["where"], one["id"])
         units = sum(line[3] for line in one["lines"])
-        points = (sum(line[3] * line[6] for line in one["lines"]) + 50) // 100
+        # Supply units cost a side no points.
+        points = (sum(line[3] * line[6] for line in one["lines"] if line[1] != "supply") + 50) // 100
+        if any((line[1] == "supply") != one["supplied"] for line in one["lines"]):
+            problem("%s: units with the role supply stand in %s, all others in sections.set. An AS64 with sections but without supply "
+                    "units would refuse the role" % (where, SUPPLY_SECTIONS))
         if one["army"] not in atlas.sides:
             problem("%s: the army has no side in atlas.set" % where)
         if not 1 <= len(one["lines"]) <= MAX_SECTION_LINES or units > MAX_SECTION_UNITS:
@@ -828,6 +831,11 @@ def check_sections(mod, atlas, sections):
             problem("%s: none of its sectors is of its years and has its army: nobody can choose it" % where)
         for year, (men, _, _, price, _, _) in check_force(mod, atlas, one, where, None).items():
             rows.append((year, one["army"], one["id"], men, units, price, points))
+            shop = mod.shop(atlas.presets[year], atlas.sides)
+            for line in one["lines"] if one["supplied"] else ():
+                card = shop.cards.get(line[2])
+                if card and mod.supply_kind(card) == "":
+                    problem("%s: %s supplies nothing" % (line[-1], line[2]))
     for row in sorted(rows, key=lambda r: YEARS.index(r[0])):
         print("%-6d %-11s %-34s %5d %6d %7d %6d" % row)
     if sections:
@@ -835,13 +843,12 @@ def check_sections(mod, atlas, sections):
 
 
 def check_supplies(mod, atlas, supplies, battalions):
-    """Each battalion has one list in each of its years, with at least MIN_SUPPLY and an ammunition section, of cards that
-    its army can buy then."""
+    """Each battalion has one list in each of its years, with at least MIN_SUPPLY, of cards that its army can buy then."""
     if supplies is None:
         note("no supply.set: the battalions have no supply units")
         return
     if supplies:
-        print("Supply units, without the ammunition section of each battalion\n\n%-6s %-11s %10s %6s %6s %8s %9s %8s %5s %6s" %
+        print("Supply units\n\n%-6s %-11s %10s %6s %6s %8s %9s %8s %5s %6s" %
               ("year", "army", "battalions", "heavy", "truck", "carrier", "infantry", "artill.", "spec.", "price"))
     known = {(one["army"], one["id"], year): one for one in battalions for year in one["years"]}
     lists, rows = {}, collections.Counter()
@@ -851,13 +858,9 @@ def check_supplies(mod, atlas, supplies, battalions):
             problem("%s: a list needs years, formations and units" % where)
         if len(one["lines"]) > MAX_SUPPLY_LINES:
             problem("%s: %d lines, at most %d" % (where, len(one["lines"]), MAX_SUPPLY_LINES))
-        if not one["section"]:
-            problem("%s: no ammunition section" % where)
-        if len(one["section"]) > MAX_AMMO_LINES:
-            problem("%s: %d lines in the ammunition section, at most %d" % (where, len(one["section"]), MAX_AMMO_LINES))
         if len(one["formations"]) > MAX_SUPPLY_NAMES:
             problem("%s: %d names, at most %d" % (where, len(one["formations"]), MAX_SUPPLY_NAMES))
-        for line in one["lines"] + one["section"]:
+        for line in one["lines"]:
             if not 1 <= line[3] <= MAX_LINE_UNITS:
                 problem("%s: %d units, 1 to %d expected" % (line[-1], line[3], MAX_LINE_UNITS))
         for year in one["years"]:
@@ -876,7 +879,7 @@ def check_supplies(mod, atlas, supplies, battalions):
             shop = mod.shop(atlas.presets[year], atlas.sides)
             for name in one["formations"]:
                 buttons = {}
-                for line in known.get((one["army"], name, year), {"lines": []})["lines"] + one["lines"] + one["section"]:
+                for line in known.get((one["army"], name, year), {"lines": []})["lines"] + one["lines"]:
                     card = shop.cards.get(line[2])
                     if card and card.number("icon"):
                         other = buttons.setdefault((card.fields.get("group"), card.number("icon")), card.name)
@@ -889,13 +892,13 @@ def check_supplies(mod, atlas, supplies, battalions):
     print()
 
 
-def count_supplies(mod, atlas, one, part, where):
-    """{year: ({kind: units}, MP, whether a card has no entity here)} of a list's units ("lines") or of its ammunition section."""
+def check_supply_cards(mod, atlas, one, where):
+    """{year: {kind: units, "price": MP}} of a list."""
     result = {}
-    for year, (_, _, _, price, _, _) in check_force(mod, atlas, dict(one, lines=one[part]), where, None).items():
+    for year, (_, _, _, price, _, _) in check_force(mod, atlas, one, where, None).items():
         shop = mod.shop(atlas.presets[year], atlas.sides)
         count, unknown = dict.fromkeys(("heavy truck", "truck", "carrier", "infantry crate", "artillery crate", "special crate"), 0), False
-        for line in one[part]:
+        for line in one["lines"]:
             card = shop.cards.get(line[2])
             kind = mod.supply_kind(card) if card else ""
             if kind:
@@ -905,22 +908,10 @@ def count_supplies(mod, atlas, one, part, where):
                 note("%s: no entity file for %s: what it supplies is not checked" % (line[-1], line[2]))
             elif card:
                 problem("%s: %s supplies nothing" % (line[-1], line[2]))
-        result[year] = count, price, unknown
-    return result
-
-
-def check_supply_cards(mod, atlas, one, where):
-    """{year: {kind: units, "price": MP}} of a list without its ammunition section."""
-    result = {}
-    for year, (count, price, unknown) in count_supplies(mod, atlas, one, "lines", where).items():
         for kind, least in MIN_SUPPLY.items():
             if count[kind] < least and not unknown:
                 problem("%s: %d of the kind %s in %d, at least %d" % (where, count[kind], kind, year, least))
         result[year] = dict(count, price=price)
-    for year, (count, _, unknown) in count_supplies(mod, atlas, one, "section", where).items() if one["section"] else ():
-        if (count["heavy truck"], sum(count.values())) != (AMMO_SECTION, AMMO_SECTION) and not unknown:
-            problem("%s: %d heavy trucks and %d other units in the ammunition section in %d, %d heavy trucks expected" %
-                    (where, count["heavy truck"], sum(count.values()) - count["heavy truck"], year, AMMO_SECTION))
     return result
 
 
@@ -1368,7 +1359,7 @@ def main():
         list_cards(mod, atlas, args.cards[0], int(args.cards[1]))
         return 0
     if args.fix:
-        for name in ("battalions.set",) + (EXTRA[1:] if atlas.extra else ()) + ("sections.set", "supply.set"):
+        for name in ("battalions.set",) + (EXTRA[1:] if atlas.extra else ()) + ("sections.set", SUPPLY_SECTIONS, "supply.set"):
             fix(mod, atlas, lists, name)
     points = {}
     battalions, attached = read_battalions(lists, atlas.extra, points)

@@ -9,6 +9,7 @@ count when AS64 compares the files of two players, as every file of a mod does.
 | `as64/resource/set/multiplayer/conquest/atlas.set` | roads, sectors, their maps | by hand |
 | `as64/resource/set/multiplayer/conquest/battalions.set` | the battalions without an `id` (AI players, older operations), then the points of a seat, the formations and the attached companies | by hand down to the line `; made by`, the rest by the program |
 | `as64/resource/set/multiplayer/conquest/sections.set` | the sections: one to six units beside a formation and its company, at most 40 points. An AS64 without sections does not read it | by the program |
+| `as64/resource/set/multiplayer/conquest/sections_supply.set` | the ammunition section of each army, one more choice beside those of `sections.set`. Only an AS64 with a stock for each kind of round reads it | by the program |
 | `as64/resource/set/multiplayer/conquest/supply.set` | the supply units of every battalion, also of those of the Pacific: trucks, half-tracks and crates with ammunition. An AS64 without the ammunition pool does not read it | by the program |
 | `as64/resource/set/multiplayer/conquest/units_<list>.set` | cards that only Conquest sells: parachute squads and guns, captured tanks, the British crate with special shells. Read after the year's list `units/units_<list>.set` | by hand |
 | `as64/localization/#robz_conquest_cards.lng` | the names of these cards, in English as those of the other cards | by hand |
@@ -57,8 +58,9 @@ counts for its years. A new formation, also one of the Pacific, needs a group: w
 
 - Every battalion has in each of its years at least 2 heavy trucks (`..._art`, small arms ammunition and shells) and 3 crates of each kind (infantry,
   artillery, special). The program adds them, and the check looks for them. A row says only what is more than that.
-- Every battalion also has an ammunition section: 2 more heavy trucks, the same card, in the block `{section ...}` of its list. The program writes it for
-  every list (`AMMO_SECTION`), and the check looks for exactly 2. The table below does not count it.
+- The ammunition section is a choice of the player, not a part of every battalion: 2 more heavy trucks (`AMMO_SECTION`) in the place of the section, for no points.
+  Each army has one, in every sector. The program writes it into `sections_supply.set`, not into `sections.set`: an AS64 with sections but without supply units
+  refuses the role `supply` there and switches the mode off. The names are in `supply.json`.
 - The tables count wagons, lorries and men, the mod has trucks: a lorry of 2 tons or more for ammunition is a heavy truck, a lighter one an infantry truck, 4 wagons with
   two horses are an infantry truck, 4 of 9 cargo lorries count, at most 6 of a kind. These rules are assumptions.
 - `bearers` are teams on foot. Each one is one more infantry crate: two men move a crate, and no soldier of the mod carries ammunition for others.
