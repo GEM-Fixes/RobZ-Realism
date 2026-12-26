@@ -67,7 +67,9 @@
 			{item "bullet75" "ger" "fg" "ammo" 2 {max 50}{value 4}}
 
 			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 50}{value 5}}
+			{item "bullet76_ger" "apcbc" "ammo" 2 {max 50}{value 5}}
 			{item "bullet75" "gerp" "fg" "ammo" 2 {max 50}{value 5}}
+			{item "bullet76_ger" "fg" "ammo" 2 {max 50}{value 5}}
 
 			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
 			{item "bullet75" "gerl" "fg" "ammo" 2 {max 50}{value 5}}
@@ -177,7 +179,9 @@
 			{item "bullet75" "ger" "fg" "ammo" 2 {max 7}{value 4}}
 
 			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 7}{value 5}}
+			{item "bullet76_ger" "apcbc" "ammo" 2 {max 7}{value 5}}
 			{item "bullet75" "gerp" "fg" "ammo" 2 {max 7}{value 5}}
+			{item "bullet76_ger" "fg" "ammo" 2 {max 7}{value 5}}
 
 			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 7}{value 5}}
 			{item "bullet75" "gerl" "fg" "ammo" 2 {max 7}{value 5}}
@@ -251,7 +255,9 @@
 			{item "bullet75" "ger" "heatc" "ammo" 1 {max 10}{value 5}}
 
 			{item "bullet75" "gerp" "apcr" "ammo" 1 {max 10}{value 6}}
+			{item "bullet76_ger" "apcr" "ammo" 1 {max 10}{value 6}}
 			{item "bullet75" "gerp" "heatb" "ammo" 1 {max 10}{value 6}}
+			{item "bullet76_ger" "heatb" "ammo" 1 {max 10}{value 6}}
 			{item "bullet75" "gerp" "heatc" "ammo" 1 {max 10}{value 6}}
 
 			{item "bullet75" "gerl" "apcr" "ammo" 1 {max 10}{value 6}}
@@ -320,7 +326,9 @@
 			{item "bullet75" "ger" "fg" "ammo" 2 {max 7}{value 4}}
 
 			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 7}{value 5}}
+			{item "bullet76_ger" "apcbc" "ammo" 2 {max 7}{value 5}}
 			{item "bullet75" "gerp" "fg" "ammo" 2 {max 7}{value 5}}
+			{item "bullet76_ger" "fg" "ammo" 2 {max 7}{value 5}}
 
 			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 7}{value 5}}
 			{item "bullet75" "gerl" "fg" "ammo" 2 {max 7}{value 5}}

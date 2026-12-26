@@ -1,0 +1,478 @@
+{Skeleton
+	{bone revolute "basis"
+		{parameters "WheelRadius=0.359;"}
+		{limits 0 0}
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "emit1"
+			{Matrix34
+				0	-1	0
+				1	0	0
+				0	0	1
+				-24	34	0.2
+			}
+		}
+		{bone "emit2"
+			{Matrix34
+				0	1	0
+				-1	0	0
+				0	0	1
+				-24	-34	0.2
+			}
+		}
+		{bone "emit3"
+			{Position -58 -5 0.2}
+		}
+		{bone "emit0"
+			{Matrix34
+				0	-1	0
+				1	0	0
+				0	0	1
+				30	31	0.2
+			}
+		}
+		{bone "wheelsl"
+			{parameters "wheelsL;"}
+			{Position 0 18.8 9}
+			{bone revolute "wheell2"
+				{parameters "ID=trackLeft;Radius=0.359;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					23.1	0	-1.23
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheell2.ply"}
+			}
+			{bone revolute "wheell3"
+				{parameters "ID=trackLeft;Radius=0.359;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					7.7	0	-1.23
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheell2.ply"}
+			}
+			{bone revolute "wheell4"
+				{parameters "ID=trackLeft;Radius=0.359;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-7.7	0	-1.23
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheell2.ply"}
+			}
+			{bone revolute "wheell5"
+				{parameters "ID=trackLeft;Radius=0.359;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-23.1	0	-1.23
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheell2.ply"}
+			}
+			{bone "trackl"
+				{parameters "CommonMesh;ID=trackLeft;"}
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					-1.7521	0	2.461
+				}
+				{VolumeView "trackl.ply"}
+			}
+			{bone "fxtracel1"
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	1	0
+					20	0	-9
+				}
+			}
+			{bone "fxtracel2"
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	1	0
+					-10	0	-9
+				}
+			}
+			{bone "fxtracel3"
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	1	0
+					-24	0	-9
+				}
+			}
+		}
+		{bone "wheelsr"
+			{parameters "wheelsR;"}
+			{Position 0 -18.8 9}
+			{bone revolute "wheelr2"
+				{parameters "ID=trackRight;Radius=0.359;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					23.1	0	-1.23
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheelr2.ply"}
+			}
+			{bone revolute "wheelr3"
+				{parameters "ID=trackRight;Radius=0.359;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					7.7	0	-1.23
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheelr2.ply"}
+			}
+			{bone revolute "wheelr4"
+				{parameters "ID=trackRight;Radius=0.359;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-7.7	0	-1.23
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheelr2.ply"}
+			}
+			{bone revolute "wheelr5"
+				{parameters "ID=trackRight;Radius=0.359;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-23.1	0	-1.23
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheelr2.ply"}
+			}
+			{bone "trackr"
+				{parameters "CommonMesh;ID=trackRight;"}
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					-1.7521	0	2.461
+				}
+				{VolumeView "trackr.ply"}
+			}
+			{bone "fxtracer1"
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	1	0
+					20	0	-9
+				}
+			}
+			{bone "fxtracer2"
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	1	0
+					-10	0	-9
+				}
+			}
+			{bone "fxtracer3"
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	1	0
+					-24	0	-9
+				}
+			}
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{animation
+				{sequence "break" {file "body_b.anm"} {speed 0.7}}
+			}
+			{Position 0 0 19}
+			{VolumeView "/entity/-vehicle/tank_light/marder_2/body.ply"}
+			{bone "look_bush_body"
+				{Position 0 0 0}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/look_bush_body.ply"}
+			}
+			{bone "look_net_body"
+				{Position 0 0 0}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/look_net_body.ply"}
+			}
+			{bone revolute "wheell1"
+				{parameters "ID=trackLeft;Radius=0.375;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					38.7	18.8	-5.9
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheell1.ply"}
+			}
+			{bone revolute "wheell6"
+				{parameters "ID=trackLeft;Radius=0.324;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-39.5	18.8	-7.2
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheell6.ply"}
+			}
+			{bone revolute "wheelr1"
+				{parameters "ID=trackRight;Radius=0.375;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					38.7	-18.8	-5.9
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheelr1.ply"}
+			}
+			{bone revolute "wheelr6"
+				{parameters "ID=trackRight;Radius=0.324;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-39.5	-18.8	-7.2
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/wheelr6.ply"}
+			}
+			{bone "cover1"
+				{Position 31.6 6.6 3.61667}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/cover1.ply"}
+			}
+			{bone "detail1"
+				{Position 28 18 6}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/detail1.ply"}
+			}
+			{bone "detail2"
+				{Position 41.5 0 -4}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/detail2.ply"}
+			}
+			{bone "detail3"
+				{Position -44 0 14}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/detail3.ply"}
+			}
+			{bone "at1"
+				{Position 9.1 -15.6 20.5}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/at1.ply"}
+			}
+			{bone "engine"
+				{parameters "ID=engine;"}
+				{animation
+					{sequence "break" {file "engine_b.anm"} {speed 0.6}}
+				}
+				{Position -37.8 0 11.6}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/engine.ply"}
+			}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{limits -25 25}
+				{speed 0.005}
+				{Matrix34
+					0.98709	0.15634	0.0349
+					-0.15754	0.9869	0.03488
+					-0.02899	-0.03993	0.99878
+					-7.4	0	11.7
+				}
+				{VolumeView "/entity/-vehicle/tank_light/marder_2/turret.ply"}
+				{bone "look_bush_turret"
+					{Position 0 0 0}
+					{VolumeView "/entity/-vehicle/tank_light/marder_2/look_bush_turret.ply"}
+				}
+				{bone "look_net_turret"
+					{Position 0 0 0}
+					{VolumeView "/entity/-vehicle/tank_light/marder_2/look_net_turret.ply"}
+				}
+				{bone revolute "gun_rot"
+					{parameters "ID=gun;"}
+					{limits -5 16}
+					{speed 0.01}
+					{Matrix34
+						0.99255	0	-0.12187
+						0.12187	0	0.99255
+						0	-1	0
+						0	0	12.4
+					}
+					{VolumeView "/entity/-vehicle/tank_light/marder_2/gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Position 2 2 0}
+						{VolumeView "/entity/-vehicle/tank_light/marder_2/gun.ply"}
+						{bone "look_bush_gun"
+							{Position 0 0 0}
+							{VolumeView "/entity/-vehicle/tank_light/marder_2/look_bush_gun.ply"}
+						}
+						{bone "look_net_gun"
+							{Position 0 0 0}
+							{VolumeView "/entity/-vehicle/tank_light/marder_2/look_net_gun.ply"}
+						}
+						{bone "foresight1"
+							{Matrix34
+								1	0	0
+								0	0	-1
+								0	1	0
+								60.8	0	0
+							}
+						}
+					}
+				}
+				{bone "visor1"
+					{Position -3 9.1 16.4}
+				}
+				{bone "gunner"
+					{Position -16.5 8.9 -10.2}
+				}
+			}
+			{bone "visor2"
+				{Position 28 8.4 6.8}
+			}
+			{bone "charger"
+				{Position -22.5 -9.6 0.8}
+			}
+			{bone "commander"
+				{Position -33.8 -7.5 11.5}
+			}
+			{bone "driver"
+				{Position 20.5 7.6 -8}
+			}
+			{bone "fxlight"
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					40.4	12.9	6.2
+				}
+			}
+			{bone "headlightl"
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					40.4	12.9	6.2
+				}
+				{bone "highlight"
+					{Position -66.4 20.8 12.9}
+				}
+			}
+			{bone "fxsmoke1"
+				{Matrix34
+					-0.72	0	0.69
+					0	1	0
+					-0.69	0	-0.72
+					-46.5	12.8	-2
+				}
+			}
+			{bone "fxfire1"
+				{Matrix34
+					0	0	1
+					0	1	0
+					-1	0	0
+					-37.5	0	12.5
+				}
+			}
+			{bone "fxfire3"
+				{Matrix34
+					0	0	1
+					0	1	0
+					-1	0	0
+					-14	0	5
+				}
+			}
+			{bone "fxshot"
+				{Matrix34
+					0	1	0
+					0	0	1
+					1	0	0
+					0	0	-12
+				}
+			}
+		}
+	}
+}
+{Volume "body1"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/body1.vol"}
+	{Bone "body"}
+	{Position 0 0 0}
+}
+{Volume "body2"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/body2.vol"}
+	{Bone "body"}
+	{Position 0 0 0}
+}
+{Volume "body3"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/body3.vol"}
+	{Bone "body"}
+	{Position 0 0 0}
+}
+{Volume "body4"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/body4.vol"}
+	{Bone "body"}
+	{Position 0 0 0}
+}
+{Volume "body5"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/body5.vol"}
+	{Bone "body"}
+	{Position 0 0 0}
+}
+{Volume "body8"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/body8.vol"}
+	{Bone "body"}
+	{Position 0 0 0}
+}
+{Volume "turret"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/turret.vol"}
+	{Bone "turret"}
+	{Position 0 0 0}
+}
+{Volume "turret1"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/turret1.vol"}
+	{Bone "turret"}
+	{Position 0 0 0}
+}
+{Volume "turret2"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/turret2.vol"}
+	{Bone "turret"}
+	{Position 0 0 0}
+}
+{Volume "trackleft"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/trackleft.vol"}
+	{Bone "wheelsl"}
+	{Position 0 0 0}
+}
+{Volume "trackright"
+	{Polyhedron "/entity/-vehicle/tank_light/marder_2/trackright.vol"}
+	{Bone "wheelsr"}
+	{Position 0 0 0}
+}
+{Volume "engine"
+	{Box 8 25 14}
+	{Bone "engine"}
+	{Position 0.3 0 -9.6}
+}
+{Volume "gun"
+	{Box 66 2.9 2.9}
+	{Bone "gun_rot"}
+	{Matrix34
+		1	0	0
+		0	0	-1
+		0	1	0
+		37	2	0
+	}
+}
+{Obstacle "wreck"
+	{Obb2
+		{Center 0 0}
+		{Extent 47.5 22.5}
+		{Axis 1 0}
+	}
+	{Rotate}
+}

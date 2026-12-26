@@ -1,0 +1,14 @@
+{from "75mm_pak40"	; 7.62 cm PaK 36(r), with its own rounds (set/stuff/shell/bullet76_ger.*, case 6340 St.)
+	{filling "bullet76_ger"}
+	; piercing: RobZ's PaK 40 values times the ratio of the two guns in one table (panzerworld.com/armor-penetration-table, 60 degrees), PaK 36(r) against PaK 40:
+	; PzGr 39 at 100/500/1000/1500/2000 m 98/90/82/73/65 mm against 99/91/82/72/63; PzGr 40 at 100/500/1000/1500 m 135/116/94/75 against 126/108/87/69
+	("speed_all" speed(740) apcr(990) fg(570) heat(450))
+	{projectileDamage 145}
+	("damage_170" at20(145) at100(132) at170(118) at215(106) at250(96) max(200))
+	{parameters "apcbc"
+		("damage_170" at20(145) at100(132) at170(118) at215(106) at250(96) max(200))
+	}
+	{parameters "apcr"
+		("damage_170" at20(209) at100(183) at170(155) at215(131) at250(111) max(200))
+	}
+}
