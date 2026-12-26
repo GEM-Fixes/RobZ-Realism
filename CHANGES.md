@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## New paint for American vehicles and Soviet markings (2026-12-26, seen only in previews, not run in the game)
+
+- 24 American vehicles have new paint, made from the HD Vehicles Package (Workshop 3171424636). Models did not change. Not painted: M3 half-tracks, M12, M19, M7, M4A3M, Fury.
+- The paint changes with the map: whitewash on snow (#1), green camouflage (#2), desert (#d). Damaged and burnt vehicles have it too.
+- Soviet M4A2 76 (m4a2_76w): white band, stripes and "14 / 3" box on the turret, no American stars.
+- Soviet M4A2 75: a vehicle of its own, m4a2_sov, with a red star on each side of the turret. The cards m4a2(rus) and m4a2 of the Guards buy it. Names, price and stats are the same. The American M4A2 did not change. A change to m4a2.def or its sounds must also be made for m4a2_sov.
+- Guards IS-1 (is1_guard): red "52" and Guards badge on the turret, in its own model and picture. The random number plate is gone. The regular IS-1 did not change.
+- T-60: white triangle with a red star on the turret hatch, for the Red Army and the Guards.
+- 89 pictures of the new infantry skins are smaller, 1024 pixels at most, to use less memory.
+- New icon for semi-automatic rifles (icon_autorifle).
+
 ## Near bursts and direct hits of large rounds (2026-12-26, not run in the game)
 
 Owner 2026-12-26: "Is there no shrapnel classes above 203. If not we should definitely add them". Numbers: BALANCE.md, first topic.

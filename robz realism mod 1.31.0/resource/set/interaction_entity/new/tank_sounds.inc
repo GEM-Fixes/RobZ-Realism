@@ -628,6 +628,17 @@
 	}
 	("burn_by_engine" args 0.3)
 }
+{"m4a2_sov tank"
+	{on "add_movement_sound" overload
+		{link_sound "move"				"vehicle/tracks/m4a2"  }
+		{link_sound "engine"			"vehicle/engine/m4a2"		}
+		{link_sound "engine_end"		"vehicle/engine/m4a2_end"	}
+		{link_sound "exhaust"			"vehicle/engine/m4a2_up"	}
+		{link_sound "rotate_turret" 	"vehicle/turret/heavy"	}
+		{link_sound "idle"			"vehicle/engine/m4a2_idle"}
+	}
+	("burn_by_engine" args 0.3)
+}
 {"m4a2_76w tank"
 	{on "add_movement_sound" overload
 		{link_sound "move"				"vehicle/tracks/m4a2"  }
