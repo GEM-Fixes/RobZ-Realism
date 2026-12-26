@@ -11,6 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## AS64 dig-in list: Deep Foxhole first (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "set the robz auto cover build from drag to be the trench (which I think was named to eg? Check the mode) then sandbag then scrape. Then add the foxhole and big circular trench so they are options if people want to change them". Read by AS64 1.3.0 in Enhanced, for the Spread order with Dig in on.
+- New order: Deep Foxhole (hedgehog, entity "eg", 120 s, sandbag kit), sandbag wall (barricade, 30 s, sandbag kit), Shovel Scrape (scrape, small shovel). Before: sandbag wall, scrape, with the Deep Foxhole off.
+- New in the list, off until the player switches them on: Shallow Foxhole (trench_low, sandbag kit) and Big Foxhole (trench_bighole, the round one, 180 s, trench spade).
+- A soldier without room for a piece, or without its item, takes the next one. The Deep and the Big Foxhole had no size for this test, so they would have been dug through trees, walls and each other. AS64 now reads their ground: the new builder eg_dig_in (1.2 x 1.1 m, so men 1.5 m apart can each dig one) and an 8 x 8 m area in spawner_trench_bighole.
+- Foxholes placed by hand, foxholes on maps, the original game and AS64 before 1.3.0 do not change. No script line is new. An order that a player has already saved in the options stays; the new pieces come last in it, switched off.
+- Tests to do: N-950.
+
 ## Fiat 35 engineering truck for the Axis minors (2026-12-26, not run in the game)
 
 Owner 2026-12-26: "Add a Fiat 35 card". Values: BALANCE.md, first topic.
