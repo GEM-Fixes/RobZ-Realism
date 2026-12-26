@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_F. Items on the ground: own limits for special weapons, charges, shells and gear (2026-12-26)
 0zzzzzzzzz_E. Fiat 35 engineering truck for the Axis minors (2026-12-26)
 0zzzzzzzzz_D. Engineering trucks: 10 repair kits (2026-12-26)
 0zzzzzzzzz_C. Marder II, Soviet M10, Skink, GAZ-AAA DShK: general damage rules, weight and load of the Marder II (2026-12-26)
@@ -276,6 +277,29 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_F. Items on the ground: own limits for special weapons, charges, shells and gear
+
+Owner 2026-12-26: "some items are still getting cut by the entity manager too early, like the bar". set/entitymanager.set. Not run in the game.
+The oldest item of a group goes 5 to 20 s after the group is over its limit.
+
+| items on the ground at once                                             | group        | now | was                                 |
+|-------------------------------------------------------------------------|--------------|-----|-------------------------------------|
+| BAR, FG 42, Johnson light machine gun                                   | guns_auto    | 100 | 25 with all rifles, SMGs, pistols   |
+| snipers' rifles                                                         | guns_sniper  | 100 | same 25                             |
+| StG 44, MP 43, MKb 42                                                   | guns_assault | 60  | same 25                             |
+| flare pistols for artillery, mortars, air strikes; Kampfpistole         | guns_flare   | 50  | same 25                             |
+| submachine guns                                                         | guns_smg     | 50  | same 25                             |
+| other rifles and pistols                                                | guns         | 40  | same 25                             |
+| 5 cm leGrW 36, 2-inch Mk VII, Brixia M35, Type 89 knee mortar           | guns4        | 100, with the AT rifles | same 25         |
+| satchels, dynamite, AT grenades, Molotov cocktails, magnetic mines      | charges      | 60  | 30 with all shells and grenades     |
+| rounds of guns and mortars, rifle grenades (a stack is one item)        | shells       | 60  | same 30                             |
+| hand grenades, smoke grenades                                           | stuff        | 40  | same 30                             |
+| binoculars, packs, body armour                                          | gear         | 40  | 10 with all helmets                 |
+| helmets, caps, pouches                                                  | equip        | 10  | 10, with the gear                   |
+
+As before: AT rifles 100, machine guns 100, rocket launchers and their rounds 100, small spades 20, dead soldiers 60, wrecks 20.
+No limit, as before: magazines and belts, flamethrowers, mines, ammunition boxes.
 
 ## 0zzzzzzzzz_E. Fiat 35 engineering truck for the Axis minors
 
