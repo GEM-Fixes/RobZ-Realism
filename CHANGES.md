@@ -16,7 +16,8 @@ yet: the map picture batch, still running.
 Owner 2026-12-26: "some items are still getting cut by the entity manager too early, like the bar". Limits: BALANCE.md, first topic.
 - Cause: the BAR of the soldiers (rifle/bar_rifle) has the tag rifle, so set/entitymanager.set counted it in group guns: 25 for all rifles, submachine guns and pistols together. The limit of 100 for machine guns holds only for items with the tag mgun.
 - The same fault: FG 42, Johnson light machine gun, StG 44, snipers' rifles, submachine guns, flare pistols, 5 cm mortars and knee mortars (all in guns); satchels, dynamite, AT grenades, Molotov cocktails and mortar rounds (one limit of 30 with every shell and grenade); binoculars, packs and body armour (10, with every helmet).
-- New groups before the general ones: guns_auto, guns_sniper, guns_assault, guns_flare, guns_smg, charges, shells, gear. The four small mortars and grenade launchers are in guns4 now. The new groups fade out; the general ones go at once, as before.
+- New groups before the general ones: guns_auto, guns_sniper, guns_assault, guns_flare, guns_smg, charges, shells, binoculars, gear. The four small mortars and grenade launchers are in guns4 now. The new groups fade out; the general ones go at once, as before.
+- Binoculars have a group of their own, limit 20 (owner 2026-12-26: "Binoculars need their own limit of 20").
 - Every item file of the mod was sorted by script with the engine's rule (first group whose tags the item has): no item lost its group, none that had no group has one now.
 - No tag of an item changed, so weapons, sounds and orders are as before. One file for AS64 1.2.31, 1.3.0 and the original game. The limits are not in saves: an older save uses the new ones after loading.
 - Not changed: 60 dead soldiers, 20 wrecks. What a dead soldier has in his pockets goes with his body.

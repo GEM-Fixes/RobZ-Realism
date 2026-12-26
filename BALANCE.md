@@ -295,7 +295,8 @@ The oldest item of a group goes 5 to 20 s after the group is over its limit.
 | satchels, dynamite, AT grenades, Molotov cocktails, magnetic mines      | charges      | 60  | 30 with all shells and grenades     |
 | rounds of guns and mortars, rifle grenades (a stack is one item)        | shells       | 60  | same 30                             |
 | hand grenades, smoke grenades                                           | stuff        | 40  | same 30                             |
-| binoculars, packs, body armour                                          | gear         | 40  | 10 with all helmets                 |
+| binoculars (owner: "Binoculars need their own limit of 20")             | binoculars   | 20  | 10 with all helmets                 |
+| packs, body armour                                                      | gear         | 40  | 10 with all helmets                 |
 | helmets, caps, pouches                                                  | equip        | 10  | 10, with the gear                   |
 
 As before: AT rifles 100, machine guns 100, rocket launchers and their rounds 100, small spades 20, dead soldiers 60, wrecks 20.

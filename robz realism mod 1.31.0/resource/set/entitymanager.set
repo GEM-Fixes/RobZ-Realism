@@ -181,10 +181,14 @@
 		{tag "trench_spade"}
 	}
 	; 2026-12-26: useful gear, was in "equip": 10 together with every helmet that falls off.
-	{group "gear" stuff	; binoculars, packs, body armour
-		{limit 40}
+	{group "binoculars" stuff
+		{limit 20}	; 2026-12-26 owner: "Binoculars need their own limit of 20". Was: 40 with packs and body armour (same day), 10 with the helmets before
 		{remove dissolve}
 		{tag "field_glass"}
+	}
+	{group "gear" stuff	; packs, body armour
+		{limit 40}
+		{remove dissolve}
 		; 2026-12-04 gearcheck (owner: "the helmets and gears only need to be all setup under a group in the entity manager"): carried packs (set/stuff/packs: ita_pack1, ita_pack2, med_backpack, mg_backpack) by their pattern tags
 		{tag "capacity keepEntity"}
 		{tag "body_armor"}
