@@ -1,6 +1,6 @@
 ;SDL
 ; Conquest: the supply units of every battalion: trucks, half-tracks and crates with ammunition. Only AS64 with the ammunition pool reads
-; this file; an older AS64 and the original game never open it. The format: AS64's MODDING.md, "Conquest".
+; this file; the original game never opens it. The format: AS64's MODDING.md, "Conquest".
 ;   {supply "army" {years ...} {formations "id" ...} {plain} {units {supply "card" units platoon men price} ...}}
 ; {plain}: the army's battalion without an id. A formation has one list in each of its years; at most 24 names and 8 lines in a list.
 ; They cost a side no points. Every list has 2 heavy trucks and 3 crates of each kind or more. Above that the numbers follow the real tables, where

@@ -11029,7 +11029,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Not from the repair spots: the log from before them has the same lines. To check: can the body of these guns still
                   be hit?
 
-            N-880 BUILT 2026-12-22 the working copy does not load on an AS64 build made from the main branch: it stops at mod start with
+            N-880 CLOSED 2026-12-27 (the lists built here are out again, N-930) 2026-12-22 the working copy does not load on an AS64 build made from the main branch: it stops at mod start with
                   "unknown feature 'vehicleDriveModel'" (as64/resource/set/features.set). The installed 1.3.0 build knows the word and
                   loads fine. Matters only for a build without the drive model.
                   2026-12-24, packed 1.31.6 on the public AS64 1.2.31, hidden copy: Enhanced stops at mod start with this error. With
@@ -11281,11 +11281,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   First match against bots, game.log lines with [AISPAWN]: GUN_CREWS push=true barrage=true at the start; GUN and BARRAGEGUN are
                   the purchases, GUN_FLAG is the flag a gun goes to. Look at: does the gun leave the spawn, does it get past houses and other
                   units there, does it stand at the front flag facing the enemy, does it follow when the front moves on, do howitzers fire
-                  barrages from the rear flag. In Classic and AS64 1.2.31: push=false and no gun is bought.
+                  barrages from the rear flag. In Classic: push=false and no gun is bought.
                   Known: (1) the bot cannot see a gun whose crew is dead; such a gun counts for 10 minutes. (2) After a saved match is loaded the
                   bot script starts anew and knows none of its old squads, so old guns are sent to any flag like the tanks and MGs, and the
-                  limits start at zero. (3) gun_crews.lua reads AS64's own features.set; when AS64 1.3.0 is the stable release (N-930) that
-                  look can go and the file can say yes. (4) The robz_load.inc script lets a bot's
+                  limits start at zero. (3) gun_crews.lua reads AS64's own features.set; the look stays, because
+                  the crews of the test release 1.3.0 cannot do either (the names stand there from 1.3.1 on). (4) The robz_load.inc script lets a bot's
                   tractor drop its gun once, 4 s after a stop, also when it stops on the way; the crew then pushes the rest.
                   Later the same day, owner: "Nothing should be left out for the bot": all gun cards are in. Look also at: does a tractor bring the gun to
                   the flag, let it go and drive back; do heavy howitzers at the spawn stand in the way of new units; does the saving for a
@@ -11429,12 +11429,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   2v2 skirmish on Bastogne, 3 bots, about 4.5 min: no crash, but 3.8 GB of the 4 GB address space from the first minute on,
                   then level. Other fights had been loaded in the same start, so a fresh start may need less. A longer or larger
                   match may run out of memory [I].
-            N-930 OPEN 2026-12-24 remove the lists (mod "as64_enhanced" ...) of N-880 after AS64 1.3.0 or later is published as the stable
-                  release, not before: until then AS64 1.2.31 ends on the keys. Owner: "remove this short use code when 1.3+ goes to stable".
-                  (1) as64/resource/set/features.set: the list goes, {vehicleDriveModel 1} stays. (2) The as64-keys places of the 447 other
-                  as64 copies: the AS64+ text stays, the list round it and the (mod not "as64_enhanced" ...) list go; robz_late.inc in the as64 folder gets empty. (3) as64twin.js: --gate
-                  and its part of --sync and --check. Then as64twin.js --check --full. The note on the AS64 side, shown by its release script:
-                  as2 todo/launcher-and-release/robz-condition-goes-when-1-3-0-is-stable.md; delete it when this is done.
+            N-930 DONE 2026-12-27 owner: "We will also be deploying the new as64 to main so we can drop the as2 pre 1.3 back support for robz and
+                  it's note made earlier", then "Stable I mean". The lists (mod "as64_enhanced" ...) of N-880 are out (CHANGES 2026-12-27): AS64 before
+                  1.3.0 ends on the mod in Enhanced. Release order: this version goes to the Workshop after AS64 1.3 or newer is the stable release.
+                  The note on the AS64 side (as2 todo/launcher-and-release/robz-condition-goes-when-1-3-0-is-stable.md) goes with a pull request there.
+                  AS64 keeps the word as64_enhanced: 1.31.6 and older versions of the mod use it.
             N-929 TEST 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt". Words "artillery" (62 units)
                   and "heavy_mg" (every machine gun mount) for the target rules of AS64 1.3.0 (CHANGES 2026-12-24). Check [T]: a unit with the rule
                   "Artillery and mortars" picks a 5 cm GrW 36, a Long Tom and a Panzerwerfer 42 before infantry beside it; "MGs and

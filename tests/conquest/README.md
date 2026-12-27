@@ -1,8 +1,7 @@
 # The lists of AS64's Conquest mode
 
-The mode (AS64 1.3.0) reads these lists and their names. All of it stands under the mod's `as64/` folder, which the original game never opens
-and AS64 1.2.31 mounts: it reads the names with the other texts and does not use them, and it has no code for the lists. All of them
-count when AS64 compares the files of two players, as every file of a mod does.
+The mode (AS64 1.3.0) reads these lists and their names. All of it stands under the mod's `as64/` folder, which the original game never opens.
+All of them count when AS64 compares the files of two players, as every file of a mod does.
 
 | File | What | Made |
 |---|---|---|

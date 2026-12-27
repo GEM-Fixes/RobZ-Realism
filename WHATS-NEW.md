@@ -5,6 +5,8 @@ one short section per reworked system.
 Honest note: these changes are in the development files of the mod, are not in the packed release yet, and most of them
 have not been tested in a match.
 
+The mod runs in the original game and in AS64 1.3 or newer. AS64 versions before 1.3 cannot start it in Enhanced mode.
+
 ## Contents
 
 - [Tank armour as real plates](#tank-armour-as-real-plates)
@@ -182,7 +184,7 @@ now protect only where the real item did, so berets, cloth caps and cork helmets
 
 In AS64 versions with a burst mode of their own, its button replaces the RobZ one in Enhanced. It also covers coaxial
 machine guns, and a gun keeps its target and its aim between two bursts. Every unit starts in burst mode, as before.
-Older AS64 versions, Classic and the original game keep the RobZ button. Not yet tested in a match.
+AS64 1.3.0 and 1.3.1, Classic and the original game keep the RobZ button. Not yet tested in a match.
 
 Anti-aircraft guns with two or four barrels, like the Flakvierling, the M16 and the M19, fire longer bursts. The AB 41 fires bursts
 too, and the 20 mm of the Toldi I fires two rounds at a time. Not yet tested in a match.
@@ -393,7 +395,7 @@ kept asking for 1944 cards that were not on sale. It gets no extra income on har
 
 ## Conquest in AS64
 
-Only for AS64 1.3.0 and later: the mod brings the lists of its Conquest mode. You lead a battalion of a real division through several battles:
+Only in AS64: the mod brings the lists of its Conquest mode. You lead a battalion of a real division through several battles:
 99 formations from the real tables of their armies and 88 companies that you can attach, with the cards you know. Beside them you can take one
 of 65 sections, such as a Karl mortar, armoured cars, code talkers or captured Panthers. Every army has some on every front. Paratroopers of the airborne formations and companies land by parachute
 anywhere on the map. Normal matches do not change.

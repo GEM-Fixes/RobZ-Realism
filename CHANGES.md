@@ -5,11 +5,23 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 # RobZ Realism 1.31.0: changes
 
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
+Needs AS64 1.3.0 or newer, or the original game. Entries from before 2026-12-27 that name AS64 1.2.31 or older are history.
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## No support for AS64 before 1.3 any more (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "we can drop the as2 pre 1.3 back support for robz and it's note made earlier". Closes N-930.
+- The mod needs AS64 1.3.0 or newer, or the original game. The mod's description and README.md say so.
+- Out: the lists (mod "as64_enhanced" ...) around the drive keys in 457 files of the as64 folder and in features.set, the original text beside them, and the two tow scripts for AS64 1.2.31 in robz_late.inc.
+- AS64 1.3.0 and newer read the same as before: every file was compared before and after, as Enhanced reads it. The original game and Classic do not read these files.
+- No script line moved: running timers and saves of 1.31.7 stay. Players of one match need the same version of the mod, as always.
+- AS64 before 1.3.0 ends in Enhanced at the start with "unknown feature 'vehicleDriveModel'".
+- Tools: as64twin.js has no option --gate; its --check reports such a list. check_script_numbers.py no longer reads the mod as AS64 1.2.31 does.
+- Stays: root files for the original game and Classic, the scripts and the button of RobZ's burst mode, the separate files and lists that AS64 1.3.0 and 1.3.1 (test releases) need (robz_late.inc for the burst mode, supply.set, sections_supply.set, gun_crews.lua).
 
 ## Matches of 1944 and 1945 start again (2026-12-26, not run in the game)
 

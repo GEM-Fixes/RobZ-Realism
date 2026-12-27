@@ -1,27 +1,10 @@
 ; robz_late.inc, AS64's copy: script lines that only one version of AS64 reads. Included last by entity.set, nothing may follow.
 ; 2026-12-24 owner: "They should be remembered by a save" (the running timers of the scripts). Was: no file.
-; A save names a running timer by the number of its line, counted over all scripts. A line that AS64 1.2.31 reads and 1.3.0 skips moves every
-;   timer behind it when a save of 1.2.31 is loaded in 1.3.0. So such lines stand here, and none of them starts a timer.
-; Replaces the file of the same name in the mod's root, which holds no line. The original game and Classic read these lines in dummy.inc and
-;   cannon.inc, at the places marked as "keys 1". as64twin.js --check compares both.
-; Goes when AS64 1.3.0 or later is the stable release (N-930): then this file and its root copy are empty.
-(mod not "as64_enhanced"
-{"tractor"
-	{on accelerate on
-		{if tagged "heavy_tow"
-			else
-			{spawn "tow_checker" "link2"}
-		}
-	}
-}
-{"bs3"
-	{on contact
-		{if effector "tow_checker"
-			{unlink_trailer}
-		}
-	}
-}
-)
+; A save names a running timer by the number of its line, counted over all scripts. A line that one AS64 reads and another skips moves every
+;   timer behind it when a save goes from one to the other. So such lines stand here, and none of them starts a timer.
+; Replaces the file of the same name in the mod's root, which holds no line.
+; 2026-12-27 owner: "we can drop the as2 pre 1.3 back support for robz": the two tow scripts for AS64 1.2.31 are out (N-930). The original game
+;   and Classic have them in dummy.inc and cannon.inc.
 
 ; ---- AS64's own burst mode in place of the scripts ----
 ; 2026-12-24 owner: "this is for a replacement for robz system because the robz system is jank so it needs live inside as64". AS64 with the

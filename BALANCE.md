@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_L. No support for AS64 before 1.3 any more: no balance value changed (2026-12-27)
 0zzzzzzzzz_K. Quotes in the unit macros: no balance value changed (2026-12-26)
 0zzzzzzzzz_J. Uniforms of the Afrika Korps and missing textures: no balance value changed (2026-12-26)
 0zzzzzzzzz_I. Cards of Conquest in the years that use them, 1942, 1943 and 1945 (2026-12-26)
@@ -282,6 +283,10 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_L. No support for AS64 before 1.3 any more: no balance value changed (2026-12-27)
+
+Owner 2026-12-27: "we can drop the as2 pre 1.3 back support for robz". Not run in the game. AS64 1.3.0 and newer, Classic and the original game read the same values as before: see CHANGES.md.
 
 ## 0zzzzzzzzz_K. Quotes in the unit macros: no balance value changed (2026-12-26)
 

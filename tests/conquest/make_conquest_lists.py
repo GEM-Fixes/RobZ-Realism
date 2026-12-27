@@ -38,7 +38,7 @@ WORTH = {"sturmtiger_hero(ger)": 1500, "goliath_hero(ger)": 100, "strafbataillon
 MADE = "; made by tests/conquest/make_conquest_lists.py from here to the end: change plan.json or conquest_names.py instead"
 SECTIONS = """;SDL
 ; Conquest: the sections, the small third choice beside a formation and an attached company. Only AS64 with sections reads this
-; file; an older AS64 and the original game never open it. The format: AS64's MODDING.md, "Conquest".
+; file; the original game never opens it. The format: AS64's MODDING.md, "Conquest".
 ;   {section "id" "army" "title" {years ...} {sectors ...} {unique} {unit "text"} {table "text"} {units {role "card" units platoon men price} ...}}
 ; A section has 1 to 6 units of at most 3 cards and costs at most 40 points (100 MP = 1 point). Its losses never come back.
 ; {unique}: one for a whole side. Several blocks of one id are its lists for different years.
@@ -47,7 +47,7 @@ SECTIONS = """;SDL
 """
 SUPPLY = """;SDL
 ; Conquest: the supply units of every battalion: trucks, half-tracks and crates with ammunition. Only AS64 with the ammunition pool reads
-; this file; an older AS64 and the original game never open it. The format: AS64's MODDING.md, "Conquest".
+; this file; the original game never opens it. The format: AS64's MODDING.md, "Conquest".
 ;   {supply "army" {years ...} {formations "id" ...} {plain} {units {supply "card" units platoon men price} ...}}
 ; {plain}: the army's battalion without an id. A formation has one list in each of its years; at most 24 names and 8 lines in a list.
 ; They cost a side no points. Every list has 2 heavy trucks and 3 crates of each kind or more. Above that the numbers follow the real tables, where
