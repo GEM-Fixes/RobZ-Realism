@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_I. Cards of Conquest in the years that use them, 1942, 1943 and 1945 (2026-12-26)
 0zzzzzzzzz_H. Burst lengths of cannons and AA guns (2026-12-27)
 0zzzzzzzzz_G. 75 more special points cards for 1941 to 1945 (2026-12-27)
 0zzzzzzzzz_F. Items on the ground: own limits for special weapons, charges, shells and gear (2026-12-26)
@@ -279,6 +280,21 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_I. Cards of Conquest in the years that use them, 1942, 1943 and 1945 (2026-12-26)
+
+Owner 2026-12-26: "Just add them to the proper years in robz". Not run in the game. Conquest took these units in years whose menus did not sell them. A unit that no list of the year loads ended the start of the battle ("Loading raw entity outside quant") when the rule "Stock of ammunition" was on. Only the years change; prices, waits and places in the menu stay. The normal menus of these years sell the cards too.
+
+| Army | Card | Years added |
+|---|---|---|
+| Minor Axis | bredasafat77_stan | 42, 43 |
+| Minor Axis | sgrw_42, resita_seq, resita_seqx2, np_pak40, m1139_seq, m1139_seqx2 | 42, 43 |
+| Minor Axis | obice14940, csaba39m, csaba40m, nimrod, toldi1 | 43 |
+| Red Army | is2_44 | 45 |
+| Soviet Guards | is2_guard_44, isu122_guard_44 | 45 |
+| USA | 50_browning_m2hb_seq, 50_browning_m2hb_seqx2 | 45 |
+
+Conquest, section sec_ro_tanks (1942): pz4g_42_rom_cq (580 MP, crew 4) in place of pz4h (550 MP, crew 5). Its texts name the Panzer IV Ausf. G; the Ausf. H came in 1943.
 
 ## 0zzzzzzzzz_H. Burst lengths of cannons and AA guns (2026-12-27)
 

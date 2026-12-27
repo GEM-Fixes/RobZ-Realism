@@ -11,6 +11,13 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Cards of Conquest in the years that use them (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Just add them to the proper years in robz". Every card: BALANCE.md, first topic.
+- A Conquest battle could end the game at its start when a formation had a unit that no menu of that year sells ("Loading raw entity outside quant").
+- 17 cards are sold in more years now, in Conquest and in the normal menus: 12 of the minor Axis in 1942 and 1943, and in 1945 the IS-2, the IS-2 and ISU-122 of the Guards and the .50 cal of the USA with its second-buy card.
+- The Romanian tank company of 1942 has the Panzer IV Ausf. G that its name says, not the Ausf. H.
+
 ## Burst lengths of cannons and AA guns (2026-12-27, not run in the game)
 
 Owner 2026-12-27: "Do the cannons and as guns leave the mg34/42". Values: BALANCE.md, first topic.
