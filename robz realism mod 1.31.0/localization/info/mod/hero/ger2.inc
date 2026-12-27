@@ -52,3 +52,8 @@
 ; [new] card "panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" cost 20 lvl 1 | soldiers tankman x3, tankman2 | vehicles jagdtiger_ger2 | tags all 44 45 hero sheavy | units/ger2/vehicles_all.set:145 | copy of jagdtiger_ger2 (with crew)
 ; carddesc v1 66947613 2026-12-10
 {"panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" "Brings: Panzerjäger Tiger Ausf. B 'Jagdtiger' [Veteran]\n Self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 128mm PaK 44 | range 260 m | pen 204 mm at 260 m (AP)\n Rounds: AP 25, HE 14\n MGs: hull MG 34 (optic)\n Notes: no turret, side skirts"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_borgward_wanze --
+; [new] card "borgward_wanze_hero(ger2)" cost 2.0 lvl 1 | soldiers tankman2, tankman | vehicles sdkfz301wanze | tags medium hero y45 ger2 | units/ger2/vehicles_all.set:159
+; carddesc v1 f17d3410 2026-12-27
+{"borgward_wanze_hero(ger2)" "Brings: Borgward B IV 'Wanze'\n Rocket carrier, light armour | Crew 2\n Gun: 6 x RPzB 54 'Panzerschreck' | range 75 m | pen 160 mm at 75 m (HEAT)\n Rounds: HEAT 24\n Notes: open top, no turret"}

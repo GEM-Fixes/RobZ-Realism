@@ -176,6 +176,12 @@
 ;------------------------------2x PzKpfw IV Ausf. F2------------------------------
 {"dual_pzkpfw_ivf2_hero(ger)" {charge 633} {content "pz4f ( mp/ger/tankman:3 mp/ger/tankman2:1 ) pz4f ( mp/ger/tankman:3 mp/ger/tankman2:1 )"} {tags "ger medium hero 42"} {group "h_dual_pzkpfw_ivf2"} {button "hero"} {level 1} {cost 6.0} {fore -0.501}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The 44-45 pair with the tank of the year, less than 1080 MP.
 
+;------------------------------Astrakhan Long-Range Patrol------------------------------
+{"astrakhan_long_range_patrol_hero(ger)" {charge 633} {content "np_sdkfz231 ( mp/ger/tankman:3 mp/ger/tankman2:1 ) np_sdkfz231 ( mp/ger/tankman:3 mp/ger/tankman2:1 ) r12_34 ( mp/ger/krad_sl:1 mp/ger/krad_rifle:2 ) r12_34 ( mp/ger/krad_rifle:3 ) kubel ( mp/ger/krad_rifle:3 ) kubel ( mp/ger/krad_rifle:3 ) r12_34 ( mp/ger/krad_sl:1 mp/ger/krad_rifle:2 ) r12_34 ( mp/ger/krad_rifle:3 ) kubel ( mp/ger/krad_rifle:3 ) kubel ( mp/ger/krad_rifle:3 ) pak38 ( mp/ger/vehicle_supporter:2 ) pak38 ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 42"} {group "h_astrakhan_long_range_pat"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 16th Motorised Infantry Division, Kalmyk steppe, September 1942.
+
+;------------------------------150mm sIG 33 (Sf)------------------------------
+("unit_vehicle_members_sided" side(ger) name(sig_33_sf_africa_hero) vehicle1(grille) member1(tankman:4) member2(tankman2:1) charge(600) tags(artillery hero 42) group(h_sig_33_sf_africa) button(hero) level(1) cost(7.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Companies 707 and 708, Gazala, May 1942. The Grille stands in for the gun on the Panzer II.
+
 ;------------------------------2x StuIG 33B------------------------------
 {"dual_stuig_33b_hero(ger)" {charge 800} {content "sig33b ( mp/ger/tankman2:1 mp/ger/tankman:4 ) sig33b ( mp/ger/tankman2:1 mp/ger/tankman:4 )"} {tags "ger medium hero 42"} {group "h_dual_stuig_33b"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A pair of the 24 built, as used at Stalingrad, for less than 1450 MP.
 
@@ -187,3 +193,6 @@
 
 ; 2026-12-26 owner: "Add the sp buy cards to the other years" - models that only cards with several units bring in this list: kill score = MP price of the model
 {"stuh42"  	("extra" t() sc(600) cw(0) cp(20))}	; stuh_42_hero(ger)
+
+; 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out" - models that only special points cards bring in this list: kill score = MP price of the model
+{"grille"  	("extra" t() sc(1063) cw(0) cp(19))}	; sig_33_sf_africa_hero(ger)

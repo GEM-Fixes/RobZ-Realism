@@ -217,3 +217,16 @@
 ; -- group h_tank_company --
 ; [new] card "tank_company_hero(jap)" cost 7.0 lvl 1 | soldiers tankman x24, tankman_t44 x7 | vehicles chi-ha57, chi-ha57, chi-ha57, chi-ha57, chi-ha57, ha-go, ha-go | tags jap light hero 41 | units/jap/vehicles_all.set:303
 {"tank_company_hero(jap)" "Tank Company"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_iwo_jima_last_attack --
+; [new] card "iwo_jima_last_attack_hero(jap)" cost 2.0 lvl 1 | soldiers jap_us_carbine x4, jap_us_bar, jap_us_smg x2, jap_rifle x5, jap_squadleader2 x3, jap_charger_throwgun x7 | tags frontline_cp infantry jap hero y45 | units/jap/vehicles_all.set:178
+{"iwo_jima_last_attack_hero(jap)" "Iwo Jima Last Attack"}
+; -- group h_buri_airstrip_raiders --
+; [new] card "buri_airstrip_raiders_hero(jap)" cost 4.0 lvl 1 | soldiers vehicle_supporter x4, jap_us_carbine x6, jap_us_bar, jap_rifle x5 | vehicles 50_browning_m2hb, 50_browning_m2hb | tags jap hero y44 | units/jap/vehicles_all.set:187
+{"buri_airstrip_raiders_hero(jap)" "Buri Airstrip Raiders"}
+; -- group h_oroku_aircraft_guns --
+; [new] card "oroku_aircraft_guns_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles type2_20mm, type2_20mm, browning_m2hb | tags jap hero y45 | units/jap/vehicles_all.set:181
+{"oroku_aircraft_guns_hero(jap)" "Oroku Aircraft Guns"}
+; -- group h_captured_american_half_t --
+; [new] card "captured_american_half_tracks_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_t15, m2halftrack | tags jap hero y45 | units/jap/vehicles_all.set:184
+{"captured_american_half_tracks_hero(jap)" "Captured American Half-tracks"}

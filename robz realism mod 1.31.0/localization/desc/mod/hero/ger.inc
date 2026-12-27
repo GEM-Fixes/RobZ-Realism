@@ -177,3 +177,46 @@
 ; -- group kblitz --
 ; [new] card "kblitz_45(ger)" cost 4.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles kblitz | tags hero 45 ger | units/ger/vehicles_45.set:162
 {"kblitz_45(ger)" "Kugelblitz"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_dual_captured_matilda_ii --
+; [new] card "dual_captured_matilda_ii_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles mk2a, mk2a | tags ger medium hero 41 | units/ger/vehicles_41.set:149
+{"dual_captured_matilda_ii_hero(ger)" "2x Captured Matilda II"}
+; -- group h_stielau_jeep_commandos --
+; [new] card "stielau_jeep_commandos_hero(ger)" cost 2.0 lvl 1 | soldiers usa/usa_squadleader x2, usa/usa_smg x2, usa/usa_rifle, usa/usa_engineer x3 | vehicles np_willysmb, np_willysmb, np_willysmb | tags ger hero y44 | units/ger/vehicles_44.set:183
+{"stielau_jeep_commandos_hero(ger)" "Stielau Jeep Commandos"}
+; -- group h_u_boat_crew_tank_hunters --
+; [new] card "u_boat_crew_tank_hunters_hero(ger)" cost 2.0 lvl 1 | soldiers mar_sl, mar_mg_39, mar_mg_asst, mar_rifle x4, mar_pzf60 x10 | tags frontline_cp infantry ger hero 45 | units/ger/vehicles_45.set:156
+{"u_boat_crew_tank_hunters_hero(ger)" "U-boat Crew Tank Hunters"}
+; -- group h_flammpanzer_iii_and_panz --
+; [new] card "flammpanzer_iii_and_panzer_iv_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x7, tankman2 x2 | vehicles pz3_m_flamer, pz4h | tags ger medium flamethrower hero 43 | units/ger/vehicles_43.set:206
+{"flammpanzer_iii_and_panzer_iv_hero(ger)" "Flammpanzer III and Panzer IV"}
+; -- group h_volkswagen_tank_hunters --
+; [new] card "volkswagen_tank_hunters_hero(ger)" cost 2.0 lvl 1 | soldiers ger_panzerschreck x3, ger_panzerschreckassist x3 | vehicles kubel, kubel, kubel | tags ger hero 45 | units/ger/vehicles_45.set:159
+{"volkswagen_tank_hunters_hero(ger)" "3x Volkswagen Tank Hunters"}
+; -- group h_cassino_ruin_garrison --
+; [new] card "cassino_ruin_garrison_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x3, tankman2, ger_fallschirm_sl, ger_fallschirm_sl_asst_fg_44, ger_fallschirm_sniper, ger_fallschirm_grenadier x2, ger_fallschirm_pzfst_stg, ger_fallschirm_mg x2, ger_fallschirm_mg_asst x2 | vehicles stug3f | tags ger medium hero y44 | units/ger/vehicles_44.set:205
+{"cassino_ruin_garrison_hero(ger)" "Cassino Ruin Garrison"}
+; -- group h_astrakhan_long_range_pat --
+; [new] card "astrakhan_long_range_patrol_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2, krad_sl x2, krad_rifle x22, vehicle_supporter x4 | vehicles np_sdkfz231, np_sdkfz231, r12_34, r12_34, kubel, kubel, r12_34, r12_34, kubel, kubel, pak38, pak38 | tags ger hero 42 | units/ger/vehicles_42.set:180
+{"astrakhan_long_range_patrol_hero(ger)" "Astrakhan Long-Range Patrol"}
+; -- group h_brandenburgers_in_captur --
+; [new] card "brandenburgers_in_captured_lorries_hero(ger)" cost 4.0 lvl 1 | soldiers rus/sl_sa_41 x3, rus/rifle_sa x18, rus/smg_ppd_41 x6, rus/mgun_41 x3 | vehicles zis5, zis5 | tags ger hero 41 | units/ger/vehicles_41.set:134
+{"brandenburgers_in_captured_lorries_hero(ger)" "Brandenburgers in Captured Lorries"}
+; -- group h_school_marksmen_group --
+; [new] card "school_marksmen_group_hero(ger)" cost 4.0 lvl 1 | soldiers ger_sniper_mauzer x4, ger_squadleader_mp40, ger_grenadier_ober_44, ger_grenadier_sa_44, ger_grenadier_smg, ger_grenadier_rifle_grenadier, ger_grenadier_pzfst x2, ger_grenadier_mg, ger_grenadier_mg_asst | tags frontline_cp infantry ger sniper_h_g hero 45 | units/ger/vehicles_45.set:174
+{"school_marksmen_group_hero(ger)" "School Marksmen Group"}
+; -- group h_rommels_bodyguard --
+; [new] card "rommels_bodyguard_hero(ger)" cost 4.0 lvl 1 | soldiers vehicle_supporter x2, sturmovik_sl_40 x2, stm_sa41 x2, sturmovik4 x8, sturmovik6 x4, sturmovik6b x4 | vehicles mg42_lafette | tags ger hero 43 | units/ger/vehicles_43.set:191
+{"rommels_bodyguard_hero(ger)" "Rommel's Bodyguard"}
+; -- group h_captured_sahariana_patro --
+; [new] card "captured_sahariana_patrol_hero(ger)" cost 2.0 lvl 1 | soldiers ger_fallschirm_mg_asst_39 x12 | vehicles as423, as423, as423 | tags ger hero y44 | units/ger/vehicles_44.set:186
+{"captured_sahariana_patrol_hero(ger)" "3x Captured AS.42 Sahariana"}
+; -- group h_sig_33_sf_africa --
+; [new] card "sig_33_sf_africa_hero(ger)" cost 7.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles grille | tags artillery hero 42 ger | units/ger/vehicles_42.set:183
+{"sig_33_sf_africa_hero(ger)" "150mm sIG 33 (Sf)"}
+; -- group h_captured_howitzer_pair --
+; [new] card "captured_howitzer_pair_hero(ger)" cost 6.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles m30_1938, t20, 155mm_mle1917 | tags ger artillery hero 45 | units/ger/vehicles_45.set:181
+{"captured_howitzer_pair_hero(ger)" "Captured Howitzer Pair"}
+; -- group h_captured_semovente_plato --
+; [new] card "captured_semovente_platoon_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x6, tankman2 x3 | vehicles m7518, m7518, m7518 | tags ger medium hero y44 | units/ger/vehicles_44.set:208
+{"captured_semovente_platoon_hero(ger)" "3x Captured Semovente 75/18"}

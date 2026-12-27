@@ -41,3 +41,7 @@
 ; -- button hero, group h14 --
 ; [new] card "panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" cost 20 lvl 1 | soldiers tankman x3, tankman2 | vehicles jagdtiger_ger2 | tags all 44 45 hero sheavy | units/ger2/vehicles_all.set:145 | copy of jagdtiger_ger2 (with crew)
 {"panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" "Veteran Panzerjäger Tiger Ausf. B 'Jagdtiger'"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_borgward_wanze --
+; [new] card "borgward_wanze_hero(ger2)" cost 2.0 lvl 1 | soldiers tankman2, tankman | vehicles sdkfz301wanze | tags medium hero y45 ger2 | units/ger2/vehicles_all.set:159
+{"borgward_wanze_hero(ger2)" "Borgward B IV 'Wanze'"}

@@ -186,3 +186,16 @@
 ; [new] card "sdkfz_234_4_hero(ger_ss)" cost 4.0 lvl 1 | soldiers tankman x2, tankman2 | vehicles np_sdkfz234_4 | tags hero 45 ger_ss | units/ger_ss/vehicles_45.set:159
 ; carddesc v1 2847ec04 2026-12-26
 {"sdkfz_234_4_hero(ger_ss)" "Brings: SdKfz 234/4\n Armoured vehicle, medium armour | Crew 3\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 20, APCR 3, HEAT 5, HE 7\n Does: tows guns\n Notes: open top"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_captured_m4a3_sherman --
+; [new] card "captured_m4a3_sherman_hero(ger_ss)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a3_75 | tags medium hero y44 ger_ss | units/ger_ss/vehicles_44.set:194
+; carddesc v1 a15a249d 2026-12-27
+{"captured_m4a3_sherman_hero(ger_ss)" "Brings: M4A3 Sherman\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 38, HE 55, Smoke 10\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
+; -- group h_flak_assault_group --
+; [new] card "flak_assault_group_hero(ger_ss)" cost 5.0 lvl 1 | soldiers vehicle_supporter x9, ss_pzgren_sl_stg, ss_pzg_asst_pf60, ss_pzgren_stg, ss_pzgren_pzfst_sa, ss_pzgren_pzfst, ss_pzgren_mg x2, ss_pzgren_mg_asst x2 | vehicles np_sdkfz251_17, np_sdkfz251_17, np_sdkfz251_17 | tags ger_ss hero y44 | units/ger_ss/vehicles_44.set:199
+; carddesc v1 58ada4eb 2026-12-27
+{"flak_assault_group_hero(ger_ss)" "Brings: 3 x SdKfz 251/17, 9 men\n Each: armoured vehicle, light armour | Crew 3\n Gun: 20mm FlaK 38 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 248, APCR 80, HE 242\n Does: tows guns\n Notes: open top\n Men 9 | Skill 5 (2 leaders 6)\n Weapons: Karabiner 98k x4, StG 44 x2, MG 42 x2, G43\n AT: Panzerfaust 60 x3"}
+; -- group h_operation_landfried_scou --
+; [new] card "operation_landfried_scouts_hero(ger_ss)" cost 5.0 lvl 1 | soldiers ss_fallschirm_sl x2, ss_fallschirm_sl_asst_smg x2, ss_fallschirm_smg x4, ss_fallschirm_rifle x8, ss_fallschirm_mg x4, ss_fallschirm_mg_asst x4, ss_saper x2 | tags frontline_cp infantry ger_ss hero y44 | units/ger_ss/vehicles_44.set:203
+; carddesc v1 ca2e400d 2026-12-27
+{"operation_landfried_scouts_hero(ger_ss)" "Men 26 | Skill 3-7\n Rifles: Karabiner 98k x12 | SMGs: MP 40 x10\n MGs: MG 34 x4\n AT: Panzerfaust 30 x2, Panzerwurfmine x14, Geballte Ladung 3kg x4, Hafthohlladung AT grenade x2\n Grenades: M39 grenade x32, M24x5 bundle grenade x2\n Smoke: 8 | Mines: Mine Detector x2\n Tools: Small shovel x26, Shovel and bags x4, MG barrel case x4, Trench shovel x2\n Builds: foxhole (shallow, deep, big), long trench, breastwork, shovel scrape"}

@@ -221,3 +221,20 @@
 ; [new] card "tank_company_hero(jap)" cost 7.0 lvl 1 | soldiers tankman x24, tankman_t44 x7 | vehicles chi-ha57, chi-ha57, chi-ha57, chi-ha57, chi-ha57, ha-go, ha-go | tags jap light hero 41 | units/jap/vehicles_all.set:303
 ; carddesc v1 e36cbfda 2026-12-26
 {"tank_company_hero(jap)" "Brings: 5 x Chi-Ha, 2 x Ha-Go\n Chi-Ha: Tank, medium armour, crew 5, riders 4 | 57mm Type 97, range 180 m, pen 55 mm at 180 m (HEAT) | AP 25, HEAT 15, HE 60 | MGs: hull Type 97 MG, rear Type 97 MG\n Ha-Go: Flame tank, light armour, crew 3, riders 2 | 37mm Type 38, range 170 m, pen 17 mm at 170 m (AP) | AP 68, HE 50 | MGs: hull Type 97 MG, rear Type 97 MG"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_iwo_jima_last_attack --
+; [new] card "iwo_jima_last_attack_hero(jap)" cost 2.0 lvl 1 | soldiers jap_us_carbine x4, jap_us_bar, jap_us_smg x2, jap_rifle x5, jap_squadleader2 x3, jap_charger_throwgun x7 | tags frontline_cp infantry jap hero y45 | units/jap/vehicles_all.set:178
+; carddesc v1 d05d9f10 2026-12-27
+{"iwo_jima_last_attack_hero(jap)" "Men 22 | Skill 1-4\n Rifles: M1 Carbine x4, M1918 B.A.R., Type 99 Arisaka x5, Type 99 Rifle w/ Bayonet (Melee) x7\n SMGs: Thompson M1A1 x2, Type 100 SMG w/ bayonet x3\n AT: Type 3 AT grenade x3\n Grenades: Mk2 grenade x14, Type 97 grenade x17, Grenade x7\n Smoke: 3 | Mines: AP mine x10\n Tools: Shovel and bags x12, Small shovel x22\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group h_buri_airstrip_raiders --
+; [new] card "buri_airstrip_raiders_hero(jap)" cost 4.0 lvl 1 | soldiers vehicle_supporter x4, jap_us_carbine x6, jap_us_bar, jap_rifle x5 | vehicles 50_browning_m2hb, 50_browning_m2hb | tags jap hero y44 | units/jap/vehicles_all.set:187
+; carddesc v1 0156f291 2026-12-27
+{"buri_airstrip_raiders_hero(jap)" "Brings: 2 x .50 cal M2HB Browning M2 Tripod, 12 men\n Each: machine gun | Crew 2\n MGs: .50 cal M2HB\n Men 12 | Skill 3\n Weapons: M1 Carbine x6, Type 99 Arisaka x5, M1918 B.A.R."}
+; -- group h_oroku_aircraft_guns --
+; [new] card "oroku_aircraft_guns_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles type2_20mm, type2_20mm, browning_m2hb | tags jap hero y45 | units/jap/vehicles_all.set:181
+; carddesc v1 b948ebdd 2026-12-27
+{"oroku_aircraft_guns_hero(jap)" "Brings: 2 x 20mm Type 2, .50 cal M2HB Browning 1917 Tripod\n 20mm Type 2: AA gun, crew 1 | 20mm Type 2, range 160 m, pen 24 mm at 160 m (AP) | AP 90, HE 90 | needs a tow\n .50 cal M2HB Browning 1917 Tripod: Machine gun, crew 2 | MGs: .50 cal M2HB"}
+; -- group h_captured_american_half_t --
+; [new] card "captured_american_half_tracks_hero(jap)" cost 3.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_t15, m2halftrack | tags jap hero y45 | units/jap/vehicles_all.set:184
+; carddesc v1 78c60243 2026-12-27
+{"captured_american_half_tracks_hero(jap)" "Brings: T15 75mm GMC, M2 Half-Track\n T15 75mm GMC: Armoured vehicle, light armour, crew 4 | 75mm M1897A4, range 190 m, pen 70 mm at 190 m (AP) | AP 35, HE 24 | tows guns | open top\n M2 Half-Track: Armoured vehicle, light armour, crew 4 | MGs: main .50 cal M2HB, main .30 cal M1919 x2 | tows guns, resupplies ammunition nearby | open top"}

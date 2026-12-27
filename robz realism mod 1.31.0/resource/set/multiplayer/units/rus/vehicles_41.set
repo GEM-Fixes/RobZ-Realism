@@ -117,6 +117,10 @@
 ;------------------------------2x ZiS-3 (First Series)------------------------------
 {"dual_zis_3_1941_hero(rus)" {charge 300} {content "zis3_41 ( mp/rus/vehicle_supporter_41:2 ) zis3_41 ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus hero 41"} {group "h_dual_zis_3_1941"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Guns went from the factory to the front in 1941 before the adoption of February 1942, the normal card starts in 1942.
 
+;------------------------------Naval Infantry Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 415.8}}
+("squad_4" side(rus) name(naval_infantry_platoon_hero) member1(elite_40:18) member2(elite2_40:9) member3(elite3_40:3) member4(elite_mg_asst:3) charge(300) tags(hero 41) group(h_naval_infantry_platoon) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 3rd Naval Infantry Regiment, Grigorievka, Odessa, September 1941.
+
 ;------------------------------Captured Panzer III and IV------------------------------
 {"captured_panzers_hero(rus)" {charge 420} {content "pz3f ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) pz4d ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus medium hero 41"} {group "h_captured_panzers"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured tanks have no normal card, the 8th Mechanized Corps is listed with 13 on 27 June 1941.
 
@@ -140,6 +144,9 @@
 
 ;------------------------------2x BM-13 Katyusha------------------------------
 {"dual_bm_13_hero(rus)" {charge 950} {content "bm13 ( mp/rus/vehicle_supporter_41:2 ) bm13 ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus artillery heavyart rocket hero 41"} {group "h_dual_bm_13"} {button "hero"} {level 1} {cost 13.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A pair, like the first rocket batteries of July 1941, at a discount.
+
+;------------------------------2x KV-1 Mod. 1940------------------------------
+{"dual_kv_1_mod_1940_hero(rus)" {charge 1100} {content "kv1_41 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) kv1_41 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus heavy hero 41"} {group "h_dual_kv_1_mod_1940"} {button "hero"} {level 1} {cost 15.0} {fore -0.75}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Kolobanov's company, Krasnogvardeysk, August 1941.
 
 ;------------------------------2x KV-2------------------------------
 {"dual_kv_2_hero(rus)" {charge 1150} {content "kv2 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) kv2 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus heavy hero 41"} {group "h_dual_kv_2"} {button "hero"} {level 1} {cost 16.0} {fore -0.739}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The big prize of 1941: two breakthrough tanks at a discount.

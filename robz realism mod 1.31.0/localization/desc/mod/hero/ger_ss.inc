@@ -148,3 +148,13 @@
 ; -- group h_sdkfz_234_4 --
 ; [new] card "sdkfz_234_4_hero(ger_ss)" cost 4.0 lvl 1 | soldiers tankman x2, tankman2 | vehicles np_sdkfz234_4 | tags hero 45 ger_ss | units/ger_ss/vehicles_45.set:159
 {"sdkfz_234_4_hero(ger_ss)" "SdKfz 234/4 (First Series)"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_captured_m4a3_sherman --
+; [new] card "captured_m4a3_sherman_hero(ger_ss)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a3_75 | tags medium hero y44 ger_ss | units/ger_ss/vehicles_44.set:194
+{"captured_m4a3_sherman_hero(ger_ss)" "Captured M4A3 Sherman"}
+; -- group h_flak_assault_group --
+; [new] card "flak_assault_group_hero(ger_ss)" cost 5.0 lvl 1 | soldiers vehicle_supporter x9, ss_pzgren_sl_stg, ss_pzg_asst_pf60, ss_pzgren_stg, ss_pzgren_pzfst_sa, ss_pzgren_pzfst, ss_pzgren_mg x2, ss_pzgren_mg_asst x2 | vehicles np_sdkfz251_17, np_sdkfz251_17, np_sdkfz251_17 | tags ger_ss hero y44 | units/ger_ss/vehicles_44.set:199
+{"flak_assault_group_hero(ger_ss)" "Flak Assault Group"}
+; -- group h_operation_landfried_scou --
+; [new] card "operation_landfried_scouts_hero(ger_ss)" cost 5.0 lvl 1 | soldiers ss_fallschirm_sl x2, ss_fallschirm_sl_asst_smg x2, ss_fallschirm_smg x4, ss_fallschirm_rifle x8, ss_fallschirm_mg x4, ss_fallschirm_mg_asst x4, ss_saper x2 | tags frontline_cp infantry ger_ss hero y44 | units/ger_ss/vehicles_44.set:203
+{"operation_landfried_scouts_hero(ger_ss)" "Operation Landfried Scouts"}

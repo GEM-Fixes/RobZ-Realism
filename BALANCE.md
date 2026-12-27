@@ -1,4 +1,4 @@
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_G. 75 more special points cards for 1941 to 1945 (2026-12-27)
 0zzzzzzzzz_F. Items on the ground: own limits for special weapons, charges, shells and gear (2026-12-26)
 0zzzzzzzzz_E. Fiat 35 engineering truck for the Axis minors (2026-12-26)
 0zzzzzzzzz_D. Engineering trucks: 10 repair kits (2026-12-26)
@@ -277,6 +278,108 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_G. 75 more special points cards for 1941 to 1945 (2026-12-27)
+
+Owner 2026-12-27: "Add these to the individual years, not 44-45. Add rest to notes.", "Add them all where they make sense to replace another/ can fill out I meant", "Obviously drop things that need a new vehicle/model". Not run in the game.
+
+- Units that really fought, from the improvised units of the Conquest lists. Each card names its unit, place and date in its line of the unit lists. The presets 1941 to 1945 have them; the preset 1944-45 sells what it sold before. No menu has more than 24 cards.
+- Points: one vehicle or gun about 130 MP for a point, several together about 170, squads about 100, as before. Hughesiliers costs 3 in place of the 2 of the list, as the Hill Levies with the same strength do.
+- Three new soldiers: Japanese infantry with an M1 carbine (12.1 MP), a B.A.R. (20.1 MP) and a Thompson (12.1 MP), two American hand grenades each.
+- Kill score of models that a list did not know: Grille 1063 in 1942, M8 howitzer 320 in 1941, PzKpfw 38(t) 350 and Marder III Ausf. H 550 in 1944, Wanze 300. Those are the figures that Conquest used already.
+- Stand-ins: Grille for the 15 cm sIG 33 on the PzKpfw II, SdKfz 251/17 for the flak tank, 85 mm 52-K for a 76 mm gun, PzKpfw 38(t) for the R-2, BA-11 for the BA-10, BM-8-48 for the Marine rocket truck, M8 howitzer for the short 25-pounder and for the captured howitzer, Japanese 47 mm gun for the Italian one, Schweres Wurfgeraet 41 for the M-31 frame, .50 cal M2HB for the 13.2 mm gun, Soviet partisans for the Italian ones.
+
+### New cards
+
+| Army | Card | Title | Years | Points | Real unit |
+|---|---|---|---|---|---|
+| Wehrmacht | brandenburgers_in_captured_lorries_hero(ger) | Brandenburgers in Captured Lorries | 1941 | 4 | Brandenburg Regiment, Daugavpils bridges, June 1941 |
+| Wehrmacht | dual_captured_matilda_ii_hero(ger) | 2x Captured Matilda II | 1941 | 6 | 33rd Panzer Pioneer Battalion, Libyan frontier, August 1941 |
+| Wehrmacht | astrakhan_long_range_patrol_hero(ger) | Astrakhan Long-Range Patrol | 1942 | 6 | 16th Motorised Infantry Division, Kalmyk steppe, September 1942 |
+| Wehrmacht | sig_33_sf_africa_hero(ger) | 150mm sIG 33 (Sf) | 1942 | 7 | Companies 707 and 708, Gazala, May 1942 |
+| Wehrmacht | rommels_bodyguard_hero(ger) | Rommel's Bodyguard | 1943 | 4 | Rommel's former guard, Hill 322 at Maknassy, Tunisia, March 1943 |
+| Wehrmacht | flammpanzer_iii_and_panzer_iv_hero(ger) | Flammpanzer III and Panzer IV | 1943 | 5 | tank group, Mozzagrogna on the Sangro, Italy, November 1943 |
+| Wehrmacht | captured_sahariana_patrol_hero(ger) | 3x Captured AS.42 Sahariana | 1944 | 2 | German paratroopers, Eastern Front and France, 1944 |
+| Wehrmacht | stielau_jeep_commandos_hero(ger) | Stielau Jeep Commandos | 1944 | 2 | Commando Company Stielau, Ardennes, December 1944 |
+| Wehrmacht | captured_semovente_platoon_hero(ger) | 3x Captured Semovente 75/18 | 1944 | 5 | German divisions, Gothic Line, Italy, autumn 1944 |
+| Wehrmacht | cassino_ruin_garrison_hero(ger) | Cassino Ruin Garrison | 1944 | 5 | paratroopers in the Continental Hotel, Cassino, March 1944 |
+| Wehrmacht | u_boat_crew_tank_hunters_hero(ger) | U-boat Crew Tank Hunters | 1945 | 2 | 1st Naval Tank Hunter Regiment, Harburg, April 1945 |
+| Wehrmacht | volkswagen_tank_hunters_hero(ger) | 3x Volkswagen Tank Hunters | 1945 | 2 | tank demolition battalion, defence of Berlin, spring 1945 |
+| Wehrmacht | school_marksmen_group_hero(ger) | School Marksmen Group | 1945 | 4 | Hanover infantry school, Ibbenbüren, April 1945 |
+| Wehrmacht | captured_howitzer_pair_hero(ger) | Captured Howitzer Pair | 1945 | 6 | fortress batteries, Breslau, February 1945 |
+| Waffen-SS | captured_m4a3_sherman_hero(ger_ss) | Captured M4A3 Sherman | 1944 | 3 | 2nd SS Panzer Division, Manhay, Ardennes, December 1944 |
+| Waffen-SS | flak_assault_group_hero(ger_ss) | Flak Assault Group | 1944 | 5 | SS Panzergrenadier Regiment 37, Dornot, September 1944 |
+| Waffen-SS | operation_landfried_scouts_hero(ger_ss) | Operation Landfried Scouts | 1944 | 5 | 502nd SS Jäger Battalion, Transylvania, August 1944 |
+| Kampfgruppe Ost | borgward_wanze_hero(ger2) | Borgward B IV 'Wanze' | 1945 | 2 | rebuilt B IV carriers, Berlin, April 1945 |
+| Axis minors | dual_captured_ba_10_hero(axis_minor) | 2x Captured BA-10 | 1941 | 2 | 1st Division, East Karelia, summer 1941 |
+| Axis minors | romanian_r_2_platoon_hero(axis_minor) | 3x Romanian R-2 | 1941 | 5 | Detachment Eftimiu, Odessa, October 1941 |
+| Axis minors | tobruk_scratch_platoon_hero(axis_minor) | Tobruk Scratch Platoon | 1942 | 4 | Italian and German alarm company, Tobruk, September 1942 |
+| Axis minors | dual_captured_ml_20_hero(axis_minor) | 2x Captured 152mm ML-20 | 1942 | 9 | Detachment Korne, Anapa, Kuban, August 1942 |
+| Axis minors | captured_t_26_platoon_hero(axis_minor) | 4x Captured T-26 | 1944 | 3 | 1st Tank Company, Tornio, Lapland, October 1944 |
+| Axis minors | romanian_paratroopers_hero(axis_minor) | Romanian Paratroopers | 1944 | 3 | 4th Parachute Battalion, Baneasa, Bucharest, August 1944 |
+| Axis minors | island_garrison_guns_hero(axis_minor) | Island Garrison Guns | 1944 | 4 | Coastal Artillery Regiment 12, Suursaari, September 1944 |
+| Axis minors | finnish_isu_152_hero(axis_minor) | Finnish Captured ISU-152 | 1944 | 7 | captured ISU-152, Tali, Karelian Isthmus, June 1944 |
+| Axis minors | marika_platoon_hero(axis_minor) | Marika Platoon | 1944, 1945 | 4 | 1st Armoured Division, Budapest, December 1944 to February 1945 |
+| USA | m3_stuart_igorot_riders_hero(usa) | 2x M3 Stuart W/ Igorot Riders | 1942 | 4 | 192nd Tank Battalion, Bataan, February 1942 |
+| USA | naval_battalion_platoon_hero(usa) | Naval Battalion Platoon | 1942 | 4 | Naval Battalion, Longoskawayan Point, Bataan, January 1942 |
+| USA | tommy_gun_volunteers_hero(usa) | Tommy Gun Volunteers | 1944 | 1 | 482nd Antiaircraft Battalion, Luxembourg, December 1944 |
+| USA | thionville_raiders_hero(usa) | Thionville Raiders | 1944 | 2 | 3rd Cavalry Squadron, Thionville, September 1944 |
+| USA | abbey_roadblock_hero(usa) | Abbey Roadblock | 1944 | 3 | 823rd TD Battalion, Mortain, August 1944 |
+| USA | captured_stug_iii_hero(usa) | Captured StuG III | 1944 | 4 | 104th Infantry Division, Roer, December 1944 |
+| USA | hedgerow_team_hero(usa) | Hedgerow Team | 1944 | 4 | 29th Infantry Division, Saint-Lo, July 1944 |
+| USA | rangers_with_captured_mg_42_hero(usa) | Rangers with Captured MG 42 | 1944 | 4 | 2nd Ranger Battalion, Pointe du Hoc, June 1944 |
+| USA | captured_flak_36_w_sdkfz_8_hero(usa) | Captured 88mm FlaK 36 W/ SdKfz 8 | 1944 | 5 | XX Corps artillery, Metz, October 1944 |
+| USA | castle_hill_hero(usa) | Castle Hill | 1944 | 5 | 2nd Ranger Battalion, Hill 400, Bergstein, December 1944 |
+| USA | parkers_crossroads_hero(usa) | Parker's Crossroads | 1944 | 5 | 589th Field Artillery, Baraque de Fraiture, December 1944 |
+| USA | thomas_gun_platoon_hero(usa) | Thomas's Gun Platoon | 1944 | 5 | 614th Tank Destroyer Battalion, Climbach, December 1944 |
+| USA | british_crocodile_hero(usa) | British Crocodile | 1944 | 6 | 141st Regiment RAC, Brest, September 1944 |
+| USA | omaha_boat_section_hero(usa) | Omaha Boat Section | 1944 | 6 | 116th Infantry, Omaha Beach, June 1944 |
+| USA | m4a3_105_platoon_hero(usa) | 3x M4A3(105) Sherman | 1944 | 9 | 707th Tank Battalion, Hoscheid, Luxembourg, December 1944 |
+| USA | marine_rocket_truck_hero(usa) | Marine Rocket Truck | 1944, 1945 | 6 | Marine rocket detachments, Saipan, June 1944, Iwo Jima, February 1945 |
+| USA | dual_captured_type_91_105mm_hero(usa) | 2x Captured 105mm Type 91 | 1945 | 5 | Filipino guerrillas (USAFIP NL), Bessang Pass, Luzon, May 1945 |
+| USA | volunteer_fifth_platoon_hero(usa) | Volunteer Fifth Platoon | 1945 | 7 | Company K, 394th Infantry, Remagen, March 1945 |
+| Commonwealth | falluja_column_hero(eng) | Falluja Column | 1941 | 3 | Assyrian Levies, Falluja, Iraq, May 1941 |
+| Commonwealth | hughesiliers_hero(eng) | Hughesiliers | 1941 | 3 | Hong Kong volunteers, North Point power station, December 1941 |
+| Commonwealth | captured_m11_39_troop_hero(eng) | 3x Captured M11/39 | 1941 | 4 | 6th Australian Division Cavalry, Tobruk, January 1941 |
+| Commonwealth | catalina_gun_crews_hero(eng) | Catalina Gun Crews | 1942 | 2 | 2/21st Battalion, Laha airfield, Ambon, February 1942 |
+| Commonwealth | dual_captured_47mm_at_gun_hero(eng) | 2x Captured 47mm AT Guns | 1942 | 2 | 6th South African Anti-Tank Battery, Tobruk, June 1942 |
+| Commonwealth | dalforce_volunteers_hero(eng) | Dalforce Volunteers | 1942 | 3 | Dalforce, Kranji, Singapore, February 1942 |
+| Commonwealth | salamaua_raiders_hero(eng) | Salamaua Raiders | 1942 | 3 | 2/5th Independent Company, Salamaua, New Guinea, June 1942 |
+| Commonwealth | andersons_column_hero(eng) | Anderson's Column | 1942 | 4 | 2/19th Battalion, Parit Sulong, Malaya, January 1942 |
+| Commonwealth | south_pacific_scouts_hero(eng) | South Pacific Scouts | 1943 | 2 | 1st Commando, Fiji Guerrillas, New Georgia, July 1943 |
+| Commonwealth | paradropped_field_gun_hero(eng) | Paradropped Field Gun | 1943 | 3 | 2/4th Field Regiment, Nadzab, New Guinea, September 1943 |
+| Commonwealth | kasserine_rearguard_hero(eng) | Kasserine Rearguard | 1943 | 4 | Gore Force, Kasserine Pass, Tunisia, February 1943 |
+| Commonwealth | bridge_demolition_half_troop_hero(eng) | Bridge Demolition Half-Troop | 1944 | 3 | Inns of Court Regiment, Juno Beach, June 1944 |
+| Commonwealth | tennis_court_tank_hero(eng) | Tennis Court Tank | 1944 | 3 | 149th Regiment RAC and 2nd Dorsets, Kohima, May 1944 |
+| Commonwealth | nijmegen_assault_group_hero(eng) | Nijmegen Assault Group | 1944 | 5 | Grenadier Guards, Nijmegen, September 1944 |
+| Commonwealth | hill_levies_hero(eng) | Hill Levies | 1944, 1945 | 3 | Lushai Brigade, Gangaw, Burma, December 1944 to January 1945 |
+| Commonwealth | commandos_and_sherman_hero(eng) | Commandos and Sherman | 1945 | 3 | No. 1 Commando, Hill 170, Kangaw, Burma, January 1945 |
+| Commonwealth | operation_tombola_hero(eng) | Operation Tombola | 1945 | 5 | 2nd SAS, Albinea, Italy, March 1945 |
+| Red Army | naval_infantry_platoon_hero(rus) | Naval Infantry Platoon | 1941 | 4 | 3rd Naval Infantry Regiment, Grigorievka, Odessa, September 1941 |
+| Red Army | dual_kv_1_mod_1940_hero(rus) | 2x KV-1 Mod. 1940 | 1941 | 15 | Kolobanov's company, Krasnogvardeysk, August 1941 |
+| Red Army | mobile_obstacle_detachment_hero(rus) | Mobile Obstacle Detachment | 1943 | 4 | 13th Army engineers, Ponyri, Kursk, July 1943 |
+| Red Army | slovak_insurgent_armor_hero(rus) | Slovak Insurgent Armor | 1944 | 6 | Chapayev Brigade, Presov, Slovakia, September 1944 |
+| Red Army | hungarian_volunteer_platoon_hero(rus) | Hungarian Volunteer Platoon | 1945 | 2 | Volunteer Regiment of Buda, Budapest, February 1945 |
+| Red Army | assault_sappers_w_panzerfausts_hero(rus) | Assault Sappers W/ Panzerfausts | 1945 | 3 | 3rd Assault Engineer Brigade, Danzig, March 1945 |
+| Red Army | m_31_rocket_frame_hero(rus) | M-31 Rocket Frame | 1945 | 8 | 598th Rifle Regiment, Berlin, April 1945 |
+| Red Army | captured_nashorn_hero(rus) | Captured Nashorn (SU-88) | 1945 | 11 | 27th Army, Sarszentagota, Hungary, March 1945 |
+| Soviet Guards | captured_hungarian_armor_hero(rus_guard) | Captured Hungarian Armor | 1944 | 6 | 5th Guards Tank Brigade, September 1944 |
+| Japan | buri_airstrip_raiders_hero(jap) | Buri Airstrip Raiders | 1944 | 4 | 16th Division, Buri, Leyte, December 1944 |
+| Japan | iwo_jima_last_attack_hero(jap) | Iwo Jima Last Attack | 1945 | 2 | island garrison, Iwo Jima, March 1945 |
+| Japan | captured_american_half_tracks_hero(jap) | Captured American Half-tracks | 1945 | 3 | captured half-tracks, Luzon, 1945 |
+| Japan | oroku_aircraft_guns_hero(jap) | Oroku Aircraft Guns | 1945 | 3 | naval base force, Oroku, Okinawa, June 1945 |
+
+### Cards that left the menu of 1944 (USA)
+
+| Card | Title | Points | In its place | Why | Still sold in |
+|---|---|---|---|---|---|
+| marine_nightfighters_hero(usa) | Marine Nightfighters | 2 | Thionville Raiders | The infrared scope first saw battle on Okinawa in April 1945, so it stays in the menu of 1945 | 1945 and 1944-45 |
+| heavy_rifle_squad_hero(usa) | Heavy Rifle Squad | 2 | Abbey Roadblock | The same men as the Rifle Squad W/ 2x BARs of the normal menu, but for one rifle grenade more and one rifle less | 1945 and 1944-45 |
+| m4a3r2_croc_hero(usa) | M4A3R2 Croc | 4 | British Crocodile | The same tank as the M4A3R2 card of the normal menu; its flamethrower was used from Iwo Jima on, February 1945 | 1945 and 1944-45 |
+| m4a3e8_76_w_fury_hero(usa) | M4A3E8(76)W Fury | 8 | 3x M4A3(105) Sherman | The M4A3E8 came to the front at the end of December 1944 and the crew of the film fights in April 1945 | 1945 and 1944-45 |
+| dual_m18_hellcat_hero(usa) | 2x Hellcats | 5 | Captured StuG III | Two units of the normal M18 card at less, with no special function | No menu now |
+
+Their lines stay in usa/vehicles_43-45.set, so saves and lists that ask for them still find them.
 
 ## 0zzzzzzzzz_F. Items on the ground: own limits for special weapons, charges, shells and gear
 

@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; jap_us_smg: captured Thompson and American hand grenades, 1944 and 1945; made from jap/jap_smg, owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"
+{breed
+	("breed_look" skin(jap_army_smg1) portrait(jap_soldier2) icon(smg) priority(1) nation(jap))
+	("breed_armor" head(jap_army_helmet5))
+	{perks
+		("soldier_smg_3" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_thompson")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

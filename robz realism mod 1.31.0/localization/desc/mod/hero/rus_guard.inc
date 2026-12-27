@@ -72,3 +72,7 @@
 ; -- group h_is_2_mod_1943 --
 ; [new] card "is_2_mod_1943_hero(rus_guard)" cost 17.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles is122_guard | tags heavy hero 43 rus_guard | units/rus_guard/vehicles_43-45.set:181
 {"is_2_mod_1943_hero(rus_guard)" "IS-2 Mod. 1943"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_captured_hungarian_armor --
+; [new] card "captured_hungarian_armor_hero(rus_guard)" cost 6.0 lvl 1 | soldiers tankman x7, tankman2 x2 | vehicles zrinyi2, turan2 | tags rus_guard medium hero y44 | units/rus_guard/vehicles_43-45.set:159
+{"captured_hungarian_armor_hero(rus_guard)" "Captured Hungarian Armor"}

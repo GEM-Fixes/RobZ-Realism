@@ -495,3 +495,10 @@
 {"tk_smg_y42" "<c(c3baae)>Takasago Giyutai"}
 ; [new] first in card "elites_42_takasago_42(jap)" jap/squad1 cost 246 | units/jap/squads_42-43.set:86
 {"tk_t99_y42" "<c(c3baae)>Takasago Giyutai KeiKikanju-Te"}
+; -- special points cards of 2026-12-27 --
+; [new] first in card "iwo_jima_last_attack_hero(jap)" jap/hero cost 2.0 | units/jap/vehicles_all.set:178
+{"jap_us_carbine" "<c(c3baae)>Hohei"}
+; [new] first in card "iwo_jima_last_attack_hero(jap)" jap/hero cost 2.0 | units/jap/vehicles_all.set:178
+{"jap_us_bar" "<c(c3baae)>Hohei KeiKikanju-Te"}
+; [new] first in card "iwo_jima_last_attack_hero(jap)" jap/hero cost 2.0 | units/jap/vehicles_all.set:178
+{"jap_us_smg" "<c(c3baae)>Hohei"}

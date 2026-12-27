@@ -187,6 +187,9 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 4} {members 200}}
 ("squad_1" side(ger) name(stuka_dive_bomber_forward_air_controller_hero) member1(ger_radio_air:1) charge(400) tags(hero 43) group(h_stuka_dive_bomber_forwar) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The Wehrmacht has no air support card, a Luftwaffe liaison officer with the spearhead was normal practice.
 
+;------------------------------Rommel's Bodyguard------------------------------
+{"rommels_bodyguard_hero(ger)" {charge 345} {content "mp/ger/sturmovik_sl_40:2 mp/ger/stm_sa41:2 mp/ger/sturmovik4:8 mp/ger/sturmovik6:4 mp/ger/sturmovik6b:4 mg42_lafette ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 43"} {group "h_rommels_bodyguard"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Rommel's former guard, Hill 322 at Maknassy, Tunisia, March 1943.
+
 ;------------------------------PzKpfw KV-1 756(r)------------------------------
 ("unit_vehicle_members_sided" side(ger) name(panzerkampfwagen_756r_hero) vehicle1(pzkpfw756) member1(tankman:3) member2(tankman2:1) charge(600) tags(heavy hero 43) group(h_panzerkampfwagen_756r) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured KV-1 rebuilt with the long 75mm gun by the 22nd Panzer Division and sent towards Kursk.
 
@@ -198,6 +201,9 @@
 
 ;------------------------------Sturmkampfgruppe------------------------------
 {"sturmkampfgruppe_42_hero(ger)" {charge 500} {content "sdkfz251_1 ( mp/ger/ger_pzgren_pio_sl:1 mp/ger/ger_pzgren_pio_mg:2 mp/ger/ger_pzgren_pio_mg_asst:2 mp/ger/ger_pzgren_pio_flamer:1 mp/ger/ger_pzgren_pio2:2 mp/ger/ger_pzgren_pio3:1 ) nebelwerfer41_2 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery rocket hero 43"} {group "h_sturmkampfgruppe"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Rocket launcher, half-track and assault pioneers in one group, no normal card has it.
+
+;------------------------------Flammpanzer III and Panzer IV------------------------------
+{"flammpanzer_iii_and_panzer_iv_hero(ger)" {charge 600} {content "pz3_m_flamer ( mp/ger/tankman:3 mp/ger/tankman2:1 ) pz4h ( mp/ger/tankman:4 mp/ger/tankman2:1 )"} {tags "ger medium flamethrower hero 43"} {group "h_flammpanzer_iii_and_panz"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: tank group, Mozzagrogna on the Sangro, Italy, November 1943.
 
 ;------------------------------2x Marder III Ausf. M------------------------------
 {"marder_iii_ausf_m_43_hero(ger)" {charge 633} {content "marder_3m ( mp/ger/tankman:3 mp/ger/tankman2:1 ) marder_3m ( mp/ger/tankman:3 mp/ger/tankman2:1 )"} {tags "ger hero 43"} {group "h_marder_iii_ausf_m"} {button "hero"} {level 1} {cost 6.0} {fore -0.501}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two tank destroyers for less than 1000 MP.

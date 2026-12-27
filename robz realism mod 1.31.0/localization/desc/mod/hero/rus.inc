@@ -159,3 +159,28 @@
 ; -- group h_captured_tiger --
 ; [new] card "captured_tiger_hero(rus)" cost 10.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz6e | tags heavy hero y44 rus | units/rus/vehicles_44-45.set:185
 {"captured_tiger_hero(rus)" "Captured Tiger"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_slovak_insurgent_armor --
+; [new] card "slovak_insurgent_armor_hero(rus)" cost 6.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles pzkpfw38t_b, pzkpfw38t_b, marder_3h | tags rus medium hero y44 | units/rus/vehicles_44-45.set:186
+{"slovak_insurgent_armor_hero(rus)" "Slovak Insurgent Armor"}
+; -- group h_mobile_obstacle_detachme --
+; [new] card "mobile_obstacle_detachment_hero(rus)" cost 4.0 lvl 1 | soldiers rus_at_miner x12 | tags frontline_cp infantry rus hero 43 | units/rus/vehicles_43.set:161
+{"mobile_obstacle_detachment_hero(rus)" "Mobile Obstacle Detachment"}
+; -- group h_captured_nashorn --
+; [new] card "captured_nashorn_hero(rus)" cost 11.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles nashorn | tags heavy hero y45 rus | units/rus/vehicles_44-45.set:205
+{"captured_nashorn_hero(rus)" "Captured Nashorn (SU-88)"}
+; -- group h_assault_sappers_w_panzer --
+; [new] card "assault_sappers_w_panzerfausts_hero(rus)" cost 3.0 lvl 1 | soldiers rus_squadleader_smg, flamer_roks3 x4, rus_flamerassist x2, rus_squadleader2_43, rus_smg2_43, rus_smg2 x8, rus_pzf_smg x2, rus_pzf_rifle x2 | tags frontline_cp infantry rus hero y45 | units/rus/vehicles_44-45.set:170
+{"assault_sappers_w_panzerfausts_hero(rus)" "Assault Sappers W/ Panzerfausts"}
+; -- group h_m_31_rocket_frame --
+; [new] card "m_31_rocket_frame_hero(rus)" cost 8.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles swg41 | tags rus artillery heavyart rocket hero y45 | units/rus/vehicles_44-45.set:189
+{"m_31_rocket_frame_hero(rus)" "M-31 Rocket Frame"}
+; -- group h_naval_infantry_platoon --
+; [new] card "naval_infantry_platoon_hero(rus)" cost 4.0 lvl 1 | soldiers elite_40 x18, elite2_40 x9, elite3_40 x3, elite_mg_asst x3 | tags frontline_cp infantry rus hero 41 | units/rus/vehicles_41.set:122
+{"naval_infantry_platoon_hero(rus)" "Naval Infantry Platoon"}
+; -- group h_dual_kv_1_mod_1940 --
+; [new] card "dual_kv_1_mod_1940_hero(rus)" cost 15.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles kv1_41, kv1_41 | tags rus heavy hero 41 | units/rus/vehicles_41.set:149
+{"dual_kv_1_mod_1940_hero(rus)" "2x KV-1 Mod. 1940"}
+; -- group h_hungarian_volunteer_plat --
+; [new] card "hungarian_volunteer_platoon_hero(rus)" cost 2.0 lvl 1 | soldiers axis_minor/axm_hun_squadleader_smg x2, axis_minor/axm_hun_inf_mgun x2, axis_minor/axm_hun_inf_mgun_assist x2, axis_minor/axm_hun_inf_rifle x8, axis_minor/axm_hun_rifle3 x6, axis_minor/axm_hun_smg_danuvia x2 | tags frontline_cp infantry rus hero y45 | units/rus/vehicles_44-45.set:163
+{"hungarian_volunteer_platoon_hero(rus)" "Hungarian Volunteer Platoon"}

@@ -307,6 +307,9 @@ Each year has its own buy menus now. In 1941, 1942, 1943, 1944 and 1945 a squad 
 year, with its ammunition bearers and attached weapons, and there are many more squads, teams and special points cards for every
 army. The preset 1944-45 is as it was. No menu has more cards than fit on a small screen.
 
+75 more special points cards are in the menus of 1941 to 1945. All of them are units that really fought, among them the Stielau commandos
+in American jeeps, the Finnish ISU-152, the boat section of Omaha Beach, the 'Wanze' rocket carrier of Berlin and the last attack on Iwo Jima.
+
 The Red Army and the Soviet Guards can buy the GAZ-AAA DShK, a fast six-wheel truck with a 12.7 mm heavy machine gun on an
 anti-aircraft tripod in the bed. The British Skink anti-aircraft tank has a rebuilt model with new textures.
 

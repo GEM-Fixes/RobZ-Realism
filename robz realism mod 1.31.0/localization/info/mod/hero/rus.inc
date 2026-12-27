@@ -202,3 +202,36 @@
 ; [new] card "captured_tiger_hero(rus)" cost 10.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz6e | tags heavy hero y44 rus | units/rus/vehicles_44-45.set:185
 ; carddesc v1 17f3f804 2026-12-26
 {"captured_tiger_hero(rus)" "Brings: PzKpfw VI Tiger Ausf. E\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 43, APCR 2, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_slovak_insurgent_armor --
+; [new] card "slovak_insurgent_armor_hero(rus)" cost 6.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles pzkpfw38t_b, pzkpfw38t_b, marder_3h | tags rus medium hero y44 | units/rus/vehicles_44-45.set:186
+; carddesc v1 7059a2b2 2026-12-27
+{"slovak_insurgent_armor_hero(rus)" "Brings: 2 x PzKpfw 38(t) Ausf. B, Marder III Ausf. H\n PzKpfw 38(t) Ausf. B: Tank, medium armour, crew 4, riders 4 | 37mm KwK 38 (t), range 170 m, pen 43 mm at 170 m (AP) | AP 35, APCR 10, HE 44 | MGs: coaxial TK vz. 37 mounted, hull TK vz. 37 mounted\n Marder III Ausf. H: Light tank destroyer, medium armour, crew 4 | 75mm PaK 40, range 200 m, pen 129 mm at 200 m (APCR) | AP 19, APCR 4, HEAT 4, HE 10 | MGs: hull TK vz. 37 mounted | open top, no turret"}
+; -- group h_mobile_obstacle_detachme --
+; [new] card "mobile_obstacle_detachment_hero(rus)" cost 4.0 lvl 1 | soldiers rus_at_miner x12 | tags frontline_cp infantry rus hero 43 | units/rus/vehicles_43.set:161
+; carddesc v1 48486cf5 2026-12-27
+{"mobile_obstacle_detachment_hero(rus)" "Men 12 | Skill 2\n SMGs: PPSh-41 x12 | AT: AT mine x96\n Tools: Hedgehog x12, Small shovel x12\n Builds: shovel scrape"}
+; -- group h_captured_nashorn --
+; [new] card "captured_nashorn_hero(rus)" cost 11.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles nashorn | tags heavy hero y45 rus | units/rus/vehicles_44-45.set:205
+; carddesc v1 f8a6a32d 2026-12-27
+{"captured_nashorn_hero(rus)" "Brings: Panzerjäger Nashorn\n Medium tank destroyer, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 20, APCR 4, HE 15\n Notes: open top, no turret"}
+; -- group h_assault_sappers_w_panzer --
+; [new] card "assault_sappers_w_panzerfausts_hero(rus)" cost 3.0 lvl 1 | soldiers rus_squadleader_smg, flamer_roks3 x4, rus_flamerassist x2, rus_squadleader2_43, rus_smg2_43, rus_smg2 x8, rus_pzf_smg x2, rus_pzf_rifle x2 | tags frontline_cp infantry rus hero y45 | units/rus/vehicles_44-45.set:170
+; carddesc v1 7470e541 2026-12-27
+{"assault_sappers_w_panzerfausts_hero(rus)" "Men 21 | Skill 2-4\n Rifles: Mosin-Nagant 1891/30 x2\n SMGs: PPS-43 x3, PPSh-41 x12 | Flame: M2 Flamethrower x4\n AT: Panzerfaust 60 x8, RPG-40 AT grenade ~7\n Grenades: F1 grenade ~27, Incendiary Mixture ~3\n Smoke: 5 | Tools: Small shovel x21\n Builds: shovel scrape"}
+; -- group h_m_31_rocket_frame --
+; [new] card "m_31_rocket_frame_hero(rus)" cost 8.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles swg41 | tags rus artillery heavyart rocket hero y45 | units/rus/vehicles_44-45.set:189
+; carddesc v1 bb4d6257 2026-12-27
+{"m_31_rocket_frame_hero(rus)" "Brings: Schweres Wurfgerät 41\n Rocket launcher | Crew 2\n Gun: 280/320mm Schweres Wurfgerät 41 rockets | range 250 m\n Rounds: HE 6, Incendiary 6\n Notes: needs a tow"}
+; -- group h_naval_infantry_platoon --
+; [new] card "naval_infantry_platoon_hero(rus)" cost 4.0 lvl 1 | soldiers elite_40 x18, elite2_40 x9, elite3_40 x3, elite_mg_asst x3 | tags frontline_cp infantry rus hero 41 | units/rus/vehicles_41.set:122
+; carddesc v1 a39289b4 2026-12-27
+{"naval_infantry_platoon_hero(rus)" "Men 33 | Skill 4\n Rifles: Mosin-Nagant 1891/30 x21, SVT-40 x9\n MGs: DP-27 x3 | AT: RPG-40 AT grenade x30\n Grenades: F1 grenade x66 | Tools: Shovel and bags x3\n Builds: foxhole (shallow, deep), breastwork"}
+; -- group h_dual_kv_1_mod_1940 --
+; [new] card "dual_kv_1_mod_1940_hero(rus)" cost 15.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles kv1_41, kv1_41 | tags rus heavy hero 41 | units/rus/vehicles_41.set:149
+; carddesc v1 64a37dd9 2026-12-27
+{"dual_kv_1_mod_1940_hero(rus)" "Brings: 2 x KV-1 Mod. 1940\n Each: tank, heavy armour | Crew 4 | Riders 6\n Gun: 76-mm F32 | range 190 m | pen 58 mm at 190 m (AP)\n Rounds: AP 30, HE 80\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29\n Notes: side skirts"}
+; -- group h_hungarian_volunteer_plat --
+; [new] card "hungarian_volunteer_platoon_hero(rus)" cost 2.0 lvl 1 | soldiers axis_minor/axm_hun_squadleader_smg x2, axis_minor/axm_hun_inf_mgun x2, axis_minor/axm_hun_inf_mgun_assist x2, axis_minor/axm_hun_inf_rifle x8, axis_minor/axm_hun_rifle3 x6, axis_minor/axm_hun_smg_danuvia x2 | tags frontline_cp infantry rus hero y45 | units/rus/vehicles_44-45.set:163
+; carddesc v1 ebfa1554 2026-12-27
+{"hungarian_volunteer_platoon_hero(rus)" "Men 22 | Skill 2 (2 leaders 3)\n Rifles: FEG 35M x10, FEG 43M x6\n SMGs: Danuvia 43M x2, Danuvia 39M x2\n MGs: Solothurn 31M x2\n Grenades: Kezigranat 42m x12, Kezigranat 36m x16, Incendiary Mixture x8\n Smoke: 6 | Tools: Small shovel x22, Shovel and bags x10\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}

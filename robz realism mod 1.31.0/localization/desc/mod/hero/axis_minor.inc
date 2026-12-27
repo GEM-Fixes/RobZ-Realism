@@ -138,3 +138,31 @@
 ; -- group h_finnish_heavy_tank_compa --
 ; [new] card "finnish_heavy_tank_company_hero(axis_minor)" cost 14.0 lvl 1 | soldiers axm_fin_tankman x12, axm_fin_tank_commander x4 | vehicles kv1_41, kv1_41, t34_41, t34_41 | tags axis_minor heavy medium hero 42 | units/axis_minor/vehicles.set:309
 {"finnish_heavy_tank_company_hero(axis_minor)" "Finnish Heavy Tank Company"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_finnish_isu_152 --
+; [new] card "finnish_isu_152_hero(axis_minor)" cost 7.0 lvl 1 | soldiers axm_fin_tankman x4, axm_fin_tank_commander | vehicles isu152 | tags artillery heavy hero y44 axis_minor | units/axis_minor/vehicles.set:307
+{"finnish_isu_152_hero(axis_minor)" "Finnish Captured ISU-152"}
+; -- group h_dual_captured_ml_20 --
+; [new] card "dual_captured_ml_20_hero(axis_minor)" cost 9.0 lvl 1 | soldiers axm_rom_vehicle_supporter x4 | vehicles np_ml20, np_ml20 | tags axis_minor artillery heavyart heavy hero 42 | units/axis_minor/vehicles.set:335
+{"dual_captured_ml_20_hero(axis_minor)" "2x Captured 152mm ML-20"}
+; -- group h_marika_platoon --
+; [new] card "marika_platoon_hero(axis_minor)" cost 4.0 lvl 1 | soldiers axm_hun_tankman x8, axm_hun_tankcommander x2, axm_hun_squadleader_smg, axm_hun_smg_ppsh x4, axm_hun_smg_danuvia x4 | vehicles nimrod, nimrod | tags axis_minor medium hero y44 y45 | units/axis_minor/vehicles.set:230
+{"marika_platoon_hero(axis_minor)" "Marika Platoon"}
+; -- group h_captured_t_26_platoon --
+; [new] card "captured_t_26_platoon_hero(axis_minor)" cost 3.0 lvl 1 | soldiers axm_fin_tankman x8, axm_fin_tank_commander x4 | vehicles t26, t26, t26, t26 | tags axis_minor hero y44 | units/axis_minor/vehicles.set:220
+{"captured_t_26_platoon_hero(axis_minor)" "4x Captured T-26"}
+; -- group h_tobruk_scratch_platoon --
+; [new] card "tobruk_scratch_platoon_hero(axis_minor)" cost 4.0 lvl 1 | soldiers axm_ita_inf_squadleader x2, axm_ita_inf_mgun x2, axm_ita_inf_mgun_assist x2, axm_ita_inf_rifle x20, ger/dak_squadleader, ger/dak_ober, ger/dak_rifle x3, ger/dak_rifle_grenadier, ger/dak_mg_39 x2, ger/dak_mg_asst x2 | tags frontline_cp infantry axis_minor hero 42 | units/axis_minor/vehicles.set:270
+{"tobruk_scratch_platoon_hero(axis_minor)" "Tobruk Scratch Platoon"}
+; -- group h_romanian_paratroopers --
+; [new] card "romanian_paratroopers_hero(axis_minor)" cost 3.0 lvl 1 | soldiers axm_rom_squadleader x2, axm_rom_smg x8, axm_rom_rifle x2, axm_rom_mgun x4, axm_rom_mgunassist x4 | tags frontline_cp infantry axis_minor hero y44 | units/axis_minor/vehicles.set:224
+{"romanian_paratroopers_hero(axis_minor)" "Romanian Paratroopers"}
+; -- group h_island_garrison_guns --
+; [new] card "island_garrison_guns_hero(axis_minor)" cost 4.0 lvl 1 | soldiers axm_fin_vehicle_supporter x6 | vehicles 37mm_bofors, 37mm_bofors, np_52k_43 | tags axis_minor medium hero y44 | units/axis_minor/vehicles.set:233
+{"island_garrison_guns_hero(axis_minor)" "Island Garrison Guns"}
+; -- group h_romanian_r_2_platoon --
+; [new] card "romanian_r_2_platoon_hero(axis_minor)" cost 5.0 lvl 1 | soldiers axm_rom_tankman x9, axm_rom_tankcommander x3 | vehicles pzkpfw38t_b, pzkpfw38t_b, pzkpfw38t_b | tags axis_minor hero 41 | units/axis_minor/vehicles.set:291
+{"romanian_r_2_platoon_hero(axis_minor)" "3x Romanian R-2"}
+; -- group h_dual_captured_ba_10 --
+; [new] card "dual_captured_ba_10_hero(axis_minor)" cost 2.0 lvl 1 | soldiers axm_fin_tankman x6, axm_fin_tank_commander x2 | vehicles ba11, ba11 | tags axis_minor hero 41 | units/axis_minor/vehicles.set:185
+{"dual_captured_ba_10_hero(axis_minor)" "2x Captured BA-10"}

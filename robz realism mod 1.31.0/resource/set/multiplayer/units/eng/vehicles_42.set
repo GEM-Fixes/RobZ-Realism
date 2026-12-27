@@ -116,6 +116,12 @@
 ;------------------------------2x Captured 20mm Breda------------------------------
 {"captured_breda_42_hero(eng)" {charge 120} {content "20mm_breda_1935 ( mp/eng/vehicle_supporter:2 ) 20mm_breda_1935 ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_captured_breda"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured Italian guns against aircraft and light armour.
 
+;------------------------------Catalina Gun Crews------------------------------
+{"catalina_gun_crews_hero(eng)" {charge 120} {content "browning_m2hb ( mp/eng/vehicle_supporter:2 ) browning_m2hb ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_catalina_gun_crews"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 2/21st Battalion, Laha airfield, Ambon, February 1942.
+
+;------------------------------2x Captured 47mm AT Guns------------------------------
+{"dual_captured_47mm_at_gun_hero(eng)" {charge 120} {content "pak47 ( mp/eng/vehicle_supporter:2 ) pak47 ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_dual_captured_47mm_at_gu"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 6th South African Anti-Tank Battery, Tobruk, June 1942. The Japanese 47 mm gun stands in for the Italian one.
+
 ;------------------------------Smoke Barrage------------------------------
 {"smoke_seq1" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 3} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
 {"smoke_seq2" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 0} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
@@ -124,8 +130,19 @@
 {"smoke_seq5" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 0} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
 {"smoke_seq6" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 0} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
 
+;------------------------------Salamaua Raiders------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 280}}
+("squad_5" side(eng) name(salamaua_raiders_hero) member1(eng_anzac_sl:2) member2(eng_anzac_smg_thompson:4) member3(eng_anzac_mg:2) member4(eng_anzac_rifle:6) member5(eng_pioneer_1trench:4) charge(300) tags(hero 42) group(h_salamaua_raiders) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 2/5th Independent Company, Salamaua, New Guinea, June 1942.
+
+;------------------------------Dalforce Volunteers------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 403.76}}
+{"dalforce_volunteers_hero(eng)" {charge 300} {content "mp/usa/shotgun:24 mp/rus/rus_partisan_rifle:16"} {tags "frontline_cp infantry eng hero 42"} {group "h_dalforce_volunteers"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Dalforce, Kranji, Singapore, February 1942. Six shotguns and four old rifles in each squad.
+
 ;------------------------------SAS Jeep Raiders------------------------------
 {"sas_jeep_raiders_hero(eng)" {charge 350} {content "np_willysmb_en ( mp/eng/sas_cpl_th:1 mp/eng/eng_sas_rifle1:1 ) np_willysmb_en ( mp/eng/sas_2ic_th:1 mp/eng/eng_sas_rifle1:1 ) np_willysmb_en ( mp/eng/eng_sas_rifle1:2 )"} {tags "eng hero 42"} {group "h_sas_jeep_raiders"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Armed jeeps with demolition men, used only by this army.
+
+;------------------------------Anderson's Column------------------------------
+{"andersons_column_hero(eng)" {charge 350} {content "mp/eng/aus_sl:3 mp/eng/aus_2ic:3 mp/eng/aus_rifle:18 mp/eng/aus_bren:3 mp/eng/aus_bren_asst:3 universal_carrier ( mp/eng/vehicle_supporter:2 ) qf2_40 ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_andersons_column"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 2/19th Battalion, Parit Sulong, Malaya, January 1942.
 
 ;------------------------------Highland Rifle Platoon------------------------------
 ;{price {rule hero_squad} {paid "sp"} {cost 5} {members 527.5}}

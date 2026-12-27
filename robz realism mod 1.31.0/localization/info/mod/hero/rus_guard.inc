@@ -49,3 +49,8 @@
 ; [new] card "is_2_mod_1943_hero(rus_guard)" cost 17.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles is122_guard | tags heavy hero 43 rus_guard | units/rus_guard/vehicles_43-45.set:181
 ; carddesc v1 f4af0c8e 2026-12-26
 {"is_2_mod_1943_hero(rus_guard)" "Brings: IS-2 Mod. 1943 [Veteran]\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 122-mm D25 | range 250 m | pen 125 mm at 250 m (AP)\n Rounds: AP 9, HE 18\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_captured_hungarian_armor --
+; [new] card "captured_hungarian_armor_hero(rus_guard)" cost 6.0 lvl 1 | soldiers tankman x7, tankman2 x2 | vehicles zrinyi2, turan2 | tags rus_guard medium hero y44 | units/rus_guard/vehicles_43-45.set:159
+; carddesc v1 d1daff9b 2026-12-27
+{"captured_hungarian_armor_hero(rus_guard)" "Brings: Zrinyi II 43M, Turán II\n Zrinyi II 43M: Self-propelled gun, heavy armour, crew 4 | 105 mm Obuseiro MDVAG 40/43M L/20.5, range 190 m, pen 110 mm at 190 m (HEAT) | HEAT 6, HE 45 | no turret, side skirts\n Turán II: Tank, medium armour, crew 5 | 75mm 41M, range 190 m, pen 43 mm at 190 m (AP) | AP 25, HE 26 | MGs: coaxial 34/40M Gebauer optic, hull 34/40M Gebauer | side skirts"}

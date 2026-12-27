@@ -145,3 +145,58 @@
 ; -- group h_two_m7_priest_artillery_ --
 ; [new] card "two_m7_priest_artillery_tanks_43_hero(usa)" cost 18.0 lvl 1 | soldiers tankman x6, tankman2_th x2 | vehicles m7, m7 | tags usa artillery hero 43 | units/usa/vehicles_43-45.set:209
 {"two_m7_priest_artillery_tanks_43_hero(usa)" "Two M7 Priest Artillery Tanks"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_omaha_boat_section --
+; [new] card "omaha_boat_section_hero(usa)" cost 6.0 lvl 1 | soldiers vehicle_supporter, usa_rifle x12, usa_sl_m1, usa_mgun x2, usa_mgun_asst x2, usa_bazooker x2, usa_bazookerassist x2, usa_flamer, usa_flamerassist, usa_engineer x5 | vehicles 60mm_brandt_usa | tags usa hero y44 | units/usa/vehicles_43-45.set:234
+{"omaha_boat_section_hero(usa)" "Omaha Boat Section"}
+; -- group h_rangers_with_captured_mg --
+; [new] card "rangers_with_captured_mg_42_hero(usa)" cost 4.0 lvl 1 | soldiers vehicle_supporter x2, usa_ranger_sgt, usa_ranger_bar, usa_ranger_garand x7, usa_ranger_grenadier, usa_ranger_mg, usa_ranger_mgassist | vehicles mg42_lafette | tags usa hero y44 | units/usa/vehicles_43-45.set:209
+{"rangers_with_captured_mg_42_hero(usa)" "Rangers with Captured MG 42"}
+; -- group h_castle_hill --
+; [new] card "castle_hill_hero(usa)" cost 5.0 lvl 1 | soldiers usa_ranger_sgt, usa_ranger_bar, usa_ranger_garand x7, usa_ranger_grenadier, usa_ranger_mg, usa_ranger_mgassist, usa_radioman_155 | tags frontline_cp infantry usa hero y44 | units/usa/vehicles_43-45.set:219
+{"castle_hill_hero(usa)" "Castle Hill"}
+; -- group h_captured_flak_36_w_sdkfz --
+; [new] card "captured_flak_36_w_sdkfz_8_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, flak36a | tags usa medium artillery hero y44 | units/usa/vehicles_43-45.set:222
+{"captured_flak_36_w_sdkfz_8_hero(usa)" "Captured 88mm FlaK 36 W/ SdKfz 8"}
+; -- group h_hedgerow_team --
+; [new] card "hedgerow_team_hero(usa)" cost 4.0 lvl 1 | soldiers tankman x4, tankman2, usa_squadleader, usa_rifle x5, usa_rifle_grenadier x3, usa_mgun, usa_mgun_asst, usa_rifle_at, usa_engineer_squadleader, usa_engineer_grenadier x2, usa_engineer_at, usa_engineer_flamer, usa_engineer x4, usa_engineer2, usa_engineer3, usa_engineer4 | vehicles m4a1 | tags usa medium hero y44 | units/usa/vehicles_43-45.set:212
+{"hedgerow_team_hero(usa)" "Hedgerow Team"}
+; -- group h_m3_stuart_igorot_riders --
+; [new] card "m3_stuart_igorot_riders_hero(usa)" cost 4.0 lvl 1 | soldiers tankman x6, tankman2_th x2, marine_03 x9, mgun | vehicles m3stuart_early, m3stuart_early | tags usa hero 42 | units/usa/vehicles_42.set:121
+{"m3_stuart_igorot_riders_hero(usa)" "2x M3 Stuart W/ Igorot Riders"}
+; -- group h_parkers_crossroads --
+; [new] card "parkers_crossroads_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x5 | vehicles m2a1l, m16 | tags usa artillery hero y44 | units/usa/vehicles_43-45.set:225
+{"parkers_crossroads_hero(usa)" "Parker's Crossroads"}
+; -- group h_marine_rocket_truck --
+; [new] card "marine_rocket_truck_hero(usa)" cost 6.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm8-48 | tags usa artillery heavyart rocket hero y44 y45 | units/usa/vehicles_43-45.set:237
+{"marine_rocket_truck_hero(usa)" "Marine Rocket Truck"}
+; -- group h_tommy_gun_volunteers --
+; [new] card "tommy_gun_volunteers_hero(usa)" cost 1.0 lvl 1 | soldiers usa_squadleader x7 | tags frontline_cp infantry usa hero y44 | units/usa/vehicles_43-45.set:157
+{"tommy_gun_volunteers_hero(usa)" "Tommy Gun Volunteers"}
+; -- group h_thomas_gun_platoon --
+; [new] card "thomas_gun_platoon_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles m3_usa, np_m5cannon, m3_usa, np_m5cannon | tags usa medium hero y44 | units/usa/vehicles_43-45.set:228
+{"thomas_gun_platoon_hero(usa)" "Thomas's Gun Platoon"}
+; -- group h_volunteer_fifth_platoon --
+; [new] card "volunteer_fifth_platoon_hero(usa)" cost 7.0 lvl 1 | soldiers usa_squadleader x5, usa_rifle x35, usa_rifle_grenadier x5, usa_mgun x5, usa_mgun_asst x5, usa_rifle_at x5 | tags frontline_cp infantry usa hero y45 | units/usa/vehicles_43-45.set:244
+{"volunteer_fifth_platoon_hero(usa)" "Volunteer Fifth Platoon"}
+; -- group h_m4a3_105_platoon --
+; [new] card "m4a3_105_platoon_hero(usa)" cost 9.0 lvl 1 | soldiers tankman x12, tankman2 x3 | vehicles m4a3_105, m4a3_105, m4a3_105 | tags usa medium hero y44 | units/usa/vehicles_43-45.set:269
+{"m4a3_105_platoon_hero(usa)" "3x M4A3(105) Sherman"}
+; -- group h_british_crocodile --
+; [new] card "british_crocodile_hero(usa)" cost 6.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles churchill_crocodile | tags heavy flamethrower hero y44 usa | units/usa/vehicles_43-45.set:240
+{"british_crocodile_hero(usa)" "British Crocodile"}
+; -- group h_dual_captured_type_91_10 --
+; [new] card "dual_captured_type_91_105mm_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles t91_105m, t91_105m | tags usa artillery hero y45 | units/usa/vehicles_43-45.set:231
+{"dual_captured_type_91_105mm_hero(usa)" "2x Captured 105mm Type 91"}
+; -- group h_abbey_roadblock --
+; [new] card "abbey_roadblock_hero(usa)" cost 3.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles np_m5cannon, browning_30cal, browning_30cal | tags usa medium hero y44 | units/usa/vehicles_43-45.set:199
+{"abbey_roadblock_hero(usa)" "Abbey Roadblock"}
+; -- group h_thionville_raiders --
+; [new] card "thionville_raiders_hero(usa)" cost 2.0 lvl 1 | soldiers tankman x2, tankman2, vehicle_supporter x6 | vehicles m8grayhound, np_willysmb, np_willysmb | tags usa hero y44 | units/usa/vehicles_43-45.set:191
+{"thionville_raiders_hero(usa)" "Thionville Raiders"}
+; -- group h_naval_battalion_platoon --
+; [new] card "naval_battalion_platoon_hero(usa)" cost 4.0 lvl 1 | soldiers vehicle_supporter x2, marine_03 x27, mgun x3 | vehicles 30_browning_m1919a4 | tags usa hero 42 | units/usa/vehicles_42.set:124
+{"naval_battalion_platoon_hero(usa)" "Naval Battalion Platoon"}
+; -- group h_captured_stug_iii --
+; [new] card "captured_stug_iii_hero(usa)" cost 4.0 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug3g | tags medium hero y44 usa | units/usa/vehicles_43-45.set:215
+{"captured_stug_iii_hero(usa)" "Captured StuG III"}

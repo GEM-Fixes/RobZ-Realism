@@ -107,6 +107,16 @@
 ;------------------------------Long Range Desert Group Patrol------------------------------
 {"lrdg_patrol_hero(eng)" {charge 300} {content "dodgewc55 ( mp/eng/eng_anzac_sl:1 mp/eng/eng_anzac_rifle:1 ) dodgewc55 ( mp/eng/eng_anzac_mg:1 mp/eng/eng_anzac_rifle:1 )"} {tags "eng hero 41"} {group "h_lrdg_patrol"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A fast raiding patrol with gun trucks behind the lines.
 
+;------------------------------Falluja Column------------------------------
+{"falluja_column_hero(eng)" {charge 240} {content "mp/eng/sqldr_40_th:2 mp/eng/rifle_40:16 mp/eng/mgun_40:2 m8_howitzer ( mp/eng/veh_supp_smle:2 )"} {tags "eng artillery hero 41"} {group "h_falluja_column"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Assyrian Levies, Falluja, Iraq, May 1941. The 75 mm howitzer stands in for the captured one.
+
+;------------------------------Hughesiliers------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 306}}
+("squad_2" side(eng) name(hughesiliers_hero) member1(veh_supp_smle:27) member2(mgun_40:3) charge(240) tags(hero 41) group(h_hughesiliers) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Hong Kong volunteers, North Point power station, December 1941. Nine rifles and a Lewis gun each; the Bren stands in for the Lewis gun.
+
+;------------------------------3x Captured M11/39------------------------------
+{"captured_m11_39_troop_hero(eng)" {charge 350} {content "m1139 ( mp/eng/tankman:2 mp/eng/tkman2_rev:1 ) m1139 ( mp/eng/tankman:2 mp/eng/tkman2_rev:1 ) m1139 ( mp/eng/tankman:2 mp/eng/tkman2_rev:1 )"} {tags "eng medium hero 41"} {group "h_captured_m11_39_troop"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 6th Australian Division Cavalry, Tobruk, January 1941.
+
 ;------------------------------Commando Troop------------------------------
 ;{price {rule hero_squad} {paid "sp"} {cost 5} {members 570.33}}
 ("squad_4" side(eng) name(commando_troop_hero) member1(eng_comm_cpl_th:3) member2(eng_commando_bren:6) member3(eng_commando_bren_assist:6) member4(eng_commando_carbine:15) charge(420) tags(hero 41) group(h_commando_troop) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three veteran sections in one buy, as in the raids of 1941.
@@ -137,3 +147,6 @@
 
 ; 2026-12-26 owner: "Add the sp buy cards to the other years" - models that only cards with several units bring in this list: kill score = MP price of the model
 {"m3stuart_eng"  	("extra" t() sc(280) cw(0) cp(5))}	; m3_stuart_troop_hero(eng)
+
+; 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out" - models that only special points cards bring in this list: kill score = MP price of the model
+{"m8_howitzer"  	("extra" t() sc(320) cw(2) cp(5))}	; falluja_column_hero(eng)

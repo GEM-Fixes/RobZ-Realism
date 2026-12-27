@@ -228,3 +228,72 @@
 ; [new] card "captured_panther_cuckoo_hero(eng)" cost 12.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz5g | tags heavy hero 45 eng | units/eng/vehicles_45.set:185
 ; carddesc v1 bb7a9260 2026-12-26
 {"captured_panther_cuckoo_hero(eng)" "Brings: PzKpfw V Panther Ausf. G\n Medium tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 42 L/70 | range 230 m | pen 159 mm at 230 m (APCR)\n Rounds: AP 36, APCR 4, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_operation_tombola --
+; [new] card "operation_tombola_hero(eng)" cost 5.0 lvl 1 | soldiers eng_sas_cpl, eng_sas_2ic, eng_sas_bran_assist, eng_sas_at_rifle, eng_sas_bren2 x2, eng_sas_bren2_assist x2, eng_sas_rifle1, eng_sas_at_rifle_assist, eng_paratrooper_carbine x2, rus/rus_partisan_rifle x9, rus/rus_partisan_smg x12, rus/rus_partisan_mp38 x6, rus/rus_partisan_at x3, rus/rus_partisan_mg x3 | vehicles airborne_spawner, airborne_spawner_m8_howitzer | tags eng hero 45 | units/eng/vehicles_45.set:184
+; carddesc v1 2216ee1c 2026-12-27
+{"operation_tombola_hero(eng)" "Brings: Dropzone, Dropzone with M8 howitzer, 45 men\n Dropzone: Drop-zone\n Dropzone with M8 howitzer: Drop-zone | Drops: M8 howitzer\n Men 45 | Skill 1 (10 men 7, 2 men 6)\n Weapons: PPSh-41 x12, Mosin-Nagant 1891/30 x9, MP 38 x6, Lee-Enfield No.1 Mk.III* [Veteran] x6, Sten Mk.V x4\n AT: AT grenade N73 x8, Panzerfaust 30 x3, Dynamite x2"}
+; -- group h_captured_m11_39_troop --
+; [new] card "captured_m11_39_troop_hero(eng)" cost 4.0 lvl 1 | soldiers tankman x6, tkman2_rev x3 | vehicles m1139, m1139, m1139 | tags eng medium hero 41 | units/eng/vehicles_41.set:118
+; carddesc v1 2d46fe61 2026-12-27
+{"captured_m11_39_troop_hero(eng)" "Brings: 3 x Carro Armato M11/39\n Each: tank, medium armour | Crew 3\n Gun: 3.7cm Vickers-Terni L/40 | range 180 m | pen 34 mm at 180 m (AP)\n Rounds: AP 41, HE 42\n MGs: main 2 x Breda modello 38"}
+; -- group h_nijmegen_assault_group --
+; [new] card "nijmegen_assault_group_hero(eng)" cost 5.0 lvl 1 | soldiers tankman x4, tankman2, usa/usa_elite_sgt x2, usa/usa_82ndairborne_carbine x4, usa/usa_82ndairborne_sniper x2, usa/usa_82ndairborne_rifle x6, usa/usa_elite_grenadier x2, usa/usa_82ndairborne_bar x2, usa/usa_82ndairborne_barassist x2, usa/usa_82ndairborne_mg x2, usa/usa_82ndairborne_mgassist x2 | vehicles m4a4 | tags eng medium hero y44 | units/eng/vehicles_43-44.set:252
+; carddesc v1 1661cea2 2026-12-27
+{"nijmegen_assault_group_hero(eng)" "Brings: Sherman V, 24 men\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 38, HE 58\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts\n Men 24 | Skill 5 (2 leaders 6)\n Weapons: M1 Garand x10, M1A1 Carbine x8, Thompson M1A1 x2, M1903A4 Springfield w/ M73 Scope x2, M1 Garand w/ M7 Grenade Launcher x2\n AT: M9A1 Anti-tank grenade (HEAT) x2"}
+; -- group h_salamaua_raiders --
+; [new] card "salamaua_raiders_hero(eng)" cost 3.0 lvl 1 | soldiers eng_anzac_sl x2, eng_anzac_smg_thompson x4, eng_anzac_mg x2, eng_anzac_rifle x6, eng_pioneer_1trench x4 | tags frontline_cp infantry eng hero 42 | units/eng/vehicles_42.set:135
+; carddesc v1 2467f4dc 2026-12-27
+{"salamaua_raiders_hero(eng)" "Men 18 | Skill 4 (2 leaders 5)\n Rifles: Lee-Enfield No.1 Mk.III* x10\n SMGs: Thompson M1A1 w/ 50-round drum x6 | MGs: Bren x2\n AT: AT grenade N73 x18, AT mine x20\n Grenades: Mills bomb No.36 x48, Satchel charge x8\n Smoke: 26\n Tools: Small shovel x18, Shovel and bags x16, Trench shovel x4\n Builds: foxhole (shallow, deep, big), long trench, breastwork, shovel scrape"}
+; -- group h_paradropped_field_gun --
+; [new] card "paradropped_field_gun_hero(eng)" cost 3.0 lvl 1 | soldiers eng_paratrooper_carbine x2 | vehicles airborne_spawner_m8_howitzer | tags eng hero 43 | units/eng/vehicles_43-44.set:201
+; carddesc v1 34eb29c8 2026-12-27
+{"paradropped_field_gun_hero(eng)" "Brings: Dropzone with M8 howitzer, 2 men\n Drop-zone\n Drops: M8 howitzer\n Men 2 | Skill 6\n Weapons: Lee-Enfield No.1 Mk.III* [Veteran] x2\n AT: AT grenade N73 x2"}
+; -- group h_bridge_demolition_half_t --
+; [new] card "bridge_demolition_half_troop_hero(eng)" cost 3.0 lvl 1 | soldiers tankman x2, tankman2, vehicle_supporter x5, eng_at_miner x4 | vehicles mk2daimler_43, m3_eng_single, willysmb_eng | tags eng hero y44 | units/eng/vehicles_43-44.set:233
+; carddesc v1 630dab67 2026-12-27
+{"bridge_demolition_half_troop_hero(eng)" "Brings: Daimler AC Mk.I, M5A1, Willys MB, 4 men\n Daimler AC Mk.I: Armoured car, light armour, crew 3 | 40mm QF 2pdr, range 170 m, pen 57 mm at 170 m (AP) | AP 34, HE 18 | MGs: coaxial B.E.S.A. (optic) | tows guns\n M5A1: Armoured vehicle, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n Willys MB: Car, unarmoured, crew 3 | MGs: main .30 cal M1919 | tows guns\n Men 4 | Skill 3\n Weapons: Sten Mk.II x4\n AT: AT mine x36"}
+; -- group h_south_pacific_scouts --
+; [new] card "south_pacific_scouts_hero(eng)" cost 2.0 lvl 1 | soldiers eng_anzac_sl x2, eng_anzac_smg x4, eng_anzac_rifle x10, eng_anzac_mg x2 | tags frontline_cp infantry eng hero 43 | units/eng/vehicles_43-44.set:185
+; carddesc v1 fa49bcb9 2026-12-27
+{"south_pacific_scouts_hero(eng)" "Men 18 | Skill 4 (2 leaders 5)\n Rifles: Lee-Enfield No.1 Mk.III* x10\n SMGs: Thompson M1A1 w/ 50-round drum x2, Owen Gun x4\n MGs: Bren x2 | AT: AT grenade N73 x22, AT mine x16\n Grenades: Mills bomb No.36 x48 | Smoke: 34\n Tools: Small shovel x18, Shovel and bags x12\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group h_tennis_court_tank --
+; [new] card "tennis_court_tank_hero(eng)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2, eng_squadleader, eng_squadleader_asst, eng_rifleman_smoke x4, eng_rifle_grenadier, eng_mgun, eng_mgun_asst, eng_piat_rifle | vehicles grant_m3 | tags eng medium hero y44 | units/eng/vehicles_43-44.set:236
+; carddesc v1 c42a927c 2026-12-27
+{"tennis_court_tank_hero(eng)" "Brings: M3 Lee, 10 men\n Self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret\n Men 10 | Skill 4 (2 leaders 5)\n Weapons: Lee-Enfield No.1 Mk.III* x8, Sten Mk.V, Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger, Bren\n AT: AT grenade N73 ~6, P.I.A.T. Mk.I"}
+; -- group h_catalina_gun_crews --
+; [new] card "catalina_gun_crews_hero(eng)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles browning_m2hb, browning_m2hb | tags eng hero 42 | units/eng/vehicles_42.set:120
+; carddesc v1 1ba1f9e1 2026-12-27
+{"catalina_gun_crews_hero(eng)" "Brings: 2 x .50 cal M2HB Browning 1917 Tripod\n Each: machine gun | Crew 2\n MGs: .50 cal M2HB"}
+; -- group h_dalforce_volunteers --
+; [new] card "dalforce_volunteers_hero(eng)" cost 3.0 lvl 1 | soldiers usa/shotgun x24, rus/rus_partisan_rifle x16 | tags frontline_cp infantry eng hero 42 | units/eng/vehicles_42.set:139
+; carddesc v1 1835bfa7 2026-12-27
+{"dalforce_volunteers_hero(eng)" "Men 40 | Skill 3 (16 men 1)\n Rifles: M12 Shotgun x24, Mosin-Nagant 1891/30 x16\n Grenades: Mk2 grenade x48, Incendiary Mixture ~4\n Smoke: 24 | Tools: Small shovel x16\n Builds: shovel scrape"}
+; -- group h_andersons_column --
+; [new] card "andersons_column_hero(eng)" cost 4.0 lvl 1 | soldiers vehicle_supporter x4, aus_sl x3, aus_2ic x3, aus_rifle x18, aus_bren x3, aus_bren_asst x3 | vehicles universal_carrier, qf2_40 | tags eng hero 42 | units/eng/vehicles_42.set:145
+; carddesc v1 0228c6b1 2026-12-27
+{"andersons_column_hero(eng)" "Brings: QF 2-pdr towed by Universal Carrier, 30 men\n Universal Carrier: Troop carrier, light armour, crew 2, riders 2 | MGs: hull Bren | tows guns | open top\n QF 2-pdr: Gun, crew 2 | 40mm QF 2pdr, range 170 m, pen 46 mm at 170 m (AP) | AP 5 | needs a tow\n Men 30 | Skill 4 (3 leaders 5)\n Weapons: Lee-Enfield No.1 Mk.III* x24, Thompson M1A1 x3, Bren x3"}
+; -- group h_kasserine_rearguard --
+; [new] card "kasserine_rearguard_hero(eng)" cost 4.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles mk3_43, mk3_43, mk6_42 | tags eng hero 43 | units/eng/vehicles_43-44.set:204
+; carddesc v1 3407f2ff 2026-12-27
+{"kasserine_rearguard_hero(eng)" "Brings: 2 x Valentine Mk.III, Crusader Mk.III\n Valentine Mk.III: Tank, heavy armour, crew 4, riders 4 | 40mm QF 2pdr, range 170 m, pen 57 mm at 170 m (AP) | AP 61 | MGs: coaxial B.E.S.A. (optic)\n Crusader Mk.III: Tank, medium armour, crew 4, riders 4 | 57mm QF 6pdr, range 190 m, pen 81 mm at 190 m (AP) | AP 37, HE 28 | MGs: coaxial B.E.S.A. (optic) | side skirts"}
+; -- group h_falluja_column --
+; [new] card "falluja_column_hero(eng)" cost 3.0 lvl 1 | soldiers veh_supp_smle x2, sqldr_40_th x2, rifle_40 x16, mgun_40 x2 | vehicles m8_howitzer | tags eng artillery hero 41 | units/eng/vehicles_41.set:111
+; carddesc v1 50a37cb2 2026-12-27
+{"falluja_column_hero(eng)" "Brings: M8, 20 men\n Light howitzer | Crew 2\n Gun: 75mm M2 | range 180 m | pen 91 mm at 180 m (HEAT)\n Rounds: HEAT 3, HE 6, Smoke 6\n Notes: needs a tow\n Men 20 | Skill 3 (2 leaders 4)\n Weapons: Lee-Enfield No.1 Mk.III* x16, Thompson M1A1 x2, Bren x2\n AT: AT grenade N73 x2"}
+; -- group h_commandos_and_sherman --
+; [new] card "commandos_and_sherman_hero(eng)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2, eng_commando_cpl_smg, eng_commando_sl, eng_commando_smg x2, eng_commando_carbine x2, eng_commando_bren x2, eng_commando_bren_assist x2 | vehicles m4a4 | tags eng medium hero 45 | units/eng/vehicles_45.set:172
+; carddesc v1 ad5907d7 2026-12-27
+{"commandos_and_sherman_hero(eng)" "Brings: Sherman V, 10 men\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 38, HE 58\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts\n Men 10 | Skill 6 (2 leaders 7)\n Weapons: Sten Mk.V x4, Lee-Enfield No.1 Mk.III* [Veteran] x4, Bren x2\n AT: AT grenade N73 x10, AT mine x4"}
+; -- group h_dual_captured_47mm_at_gu --
+; [new] card "dual_captured_47mm_at_gun_hero(eng)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles pak47, pak47 | tags eng hero 42 | units/eng/vehicles_42.set:123
+; carddesc v1 a1154095 2026-12-27
+{"dual_captured_47mm_at_gun_hero(eng)" "Brings: 2 x 47mm Type 1\n Each: light AT gun | Crew 2\n Gun: 47mm Type 1 | range 180 m | pen 48 mm at 180 m (AP)\n Rounds: AP 5, HE 5\n Notes: needs a tow"}
+; -- group h_hughesiliers --
+; [new] card "hughesiliers_hero(eng)" cost 3.0 lvl 1 | soldiers veh_supp_smle x27, mgun_40 x3 | tags frontline_cp infantry eng hero 41 | units/eng/vehicles_41.set:115
+; carddesc v1 48dbade0 2026-12-27
+{"hughesiliers_hero(eng)" "Men 30 | Skill 4 (3 men 3)\n Rifles: Lee-Enfield No.1 Mk.III* x27 | MGs: Bren x3\n Tools: Shovel and bags x3\n Builds: foxhole (shallow, deep), breastwork"}
+; -- group h_hill_levies --
+; [new] card "hill_levies_hero(eng)" cost 3.0 lvl 1 | soldiers gurk_2ic x3, veh_supp_smle x21, ind_bren x3 | tags frontline_cp infantry eng hero y44 | units/eng/vehicles_43-44.set:240
+; carddesc v1 1e323a5b 2026-12-27
+{"hill_levies_hero(eng)" "Men 27 | Skill 4 (3 leaders 5)\n Rifles: Lee-Enfield No.1 Mk.III* x24 | MGs: Bren x3\n Grenades: Mills bomb No.36 x6 | Smoke: 3\n Tools: Shovel and bags x3\n Builds: foxhole (shallow, deep), breastwork"}

@@ -158,8 +158,16 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 164.25}}
 ("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle_vet3:2) member2(rus_at_rifleassist:3) member3(rus_at_rifle_ptrs:1) charge(120) tags(all hero 44 45) group(h9_sp1) button(hero) level(1) cost(1.0) fore(-1.5)) ; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) (no breed file) ; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": PTRD men use their own breed rus_at_rifle_vet3 (rus_at_rifle at vet start 3), PTRS man breed set to vet start 3; assistants unchanged. Was: member1(rus_at_rifle:2) ; 2026-12-22 was group(h9) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
+;------------------------------Hungarian Volunteer Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 217.5}}
+{"hungarian_volunteer_platoon_hero(rus)" {charge 120} {content "mp/axis_minor/axm_hun_squadleader_smg:2 mp/axis_minor/axm_hun_inf_mgun:2 mp/axis_minor/axm_hun_inf_mgun_assist:2 mp/axis_minor/axm_hun_inf_rifle:8 mp/axis_minor/axm_hun_rifle3:6 mp/axis_minor/axm_hun_smg_danuvia:2"} {tags "frontline_cp infantry rus hero y45"} {group "h_hungarian_volunteer_plat"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Volunteer Regiment of Buda, Budapest, February 1945.
+
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 398.37}}
 ("unit_infantry_sided_members6" side(rus) name(rifle_platoon_hero) member1(rus_squadleader_smg:3) member2(rus_rifle_sa:6) member3(rus_rifle:6) member4(rus_smg:9) member5(rus_mgun_asst:3) member6(rus_mgun:3) charge(120) tags(all hero 44 45) group(h2) button(hero) level(1) cost(3.0) fore(-0.5))
+
+;------------------------------Assault Sappers W/ Panzerfausts------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 373.07}}
+("squad_8" side(rus) name(assault_sappers_w_panzerfausts_hero) member1(rus_squadleader_smg:1) member2(flamer_roks3:4) member3(rus_flamerassist:2) member4(rus_squadleader2_43:1) member5(rus_smg2_43:1) member6(rus_smg2:8) member7(rus_pzf_smg:2) member8(rus_pzf_rifle:2) charge(240) tags(hero y45) group(h_assault_sappers_w_panzer) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 3rd Assault Engineer Brigade, Danzig, March 1945.
 
 ("unit_vehicle_pair_sided_vehicles2_members2" side(rus) name(stalins_gamble_hero) vehicle1(t60) vehicle2(t70) member1(tankman:1) member2(tankman2:1) charge(360) tags(all hero 44 45) group(h1416) button(hero) level(1) cost(4.0) fore(0.0)) ;360 sec
 
@@ -174,6 +182,12 @@
 ;------------------------------OT-34-85------------------------------
 ("unit_vehicle_members_sided" side(rus) name(ot_34_85_hero) vehicle1(ot_t34_3) member1(tankman:3) member2(tankman2:1) charge(480) tags(hero y45) group(h_ot_34_85) button(hero) level(1) cost(6.0) fore(-0.771)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); 85mm gun and flamethrower in one tank, 210 were built by the end of the war and RobZ has the model but no card.
 
+;------------------------------Slovak Insurgent Armor------------------------------
+{"slovak_insurgent_armor_hero(rus)" {charge 400} {content "pzkpfw38t_b ( mp/rus/tankman:3 mp/rus/tankman2:1 ) pzkpfw38t_b ( mp/rus/tankman:3 mp/rus/tankman2:1 ) marder_3h ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {tags "rus medium hero y44"} {group "h_slovak_insurgent_armor"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Chapayev Brigade, Presov, Slovakia, September 1944.
+
+;------------------------------M-31 Rocket Frame------------------------------
+{"m_31_rocket_frame_hero(rus)" {charge 620} {content "swg41 ( mp/rus/vehicle_supporter:2 )"} {tags "rus artillery heavyart rocket hero y45"} {group "h_m_31_rocket_frame"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 598th Rifle Regiment, Berlin, April 1945. The German frame stands in for the Soviet one.
+
 ("unit_vehicle_members_sided" side(rus) name(stalins_organ_hero) vehicle1(bm13) member1(vehicle_supporter:2) member2(vehicle_supporter:0) charge(600) tags(all hero artillery rocket 44 45) group(h10) button(hero) level(1) cost(9.0) fore(-1.2)) ;1200 sec ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - SP x 1.25, nearest whole, halves up: was cost(7.0)
 
 ("unit_vehicle_pair_sided" side(rus) name(bs_3_w_t34m_hero) vehicle1(t34m) vehicle2(bs3) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(all hero 44 45) group(h4) button(hero) level(1) cost(7.0) fore(-0.5))
@@ -186,6 +200,9 @@
 
 ("unit_vehicle_members_sided" side(rus) name(isu_122_hero) vehicle1(isu122) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 45 sheavy) group(h5) button(hero) level(1) cost(8.0) fore(-1.5)) ;2000 sec	; 1945 only, BR-471B; 1944 card is isu_122_hero_44 (rounds audit X10) 2026-11-29
 ; 2026-12-11 owner: "Take out the split cards with the lesser shells for now": 1944 half of the year split, taken out. Was: ("unit_vehicle_members_sided" side(rus) name(isu_122_hero_44) vehicle1(isu122_44) member1(tankman:3) member2(tankman2:1) charge(800) tags(hero 44 sheavy) group(h5) button(hero) level(1) cost(7.0) fore(-1.5)) ;2000 sec	; 1944 card: BR-471 in place of BR-471B, cost 8.0 -> 7.0 (rounds audit X10, owner) 2026-11-29
+
+;------------------------------Captured Nashorn (SU-88)------------------------------
+("unit_vehicle_members_sided" side(rus) name(captured_nashorn_hero) vehicle1(nashorn) member1(tankman:3) member2(tankman2:1) charge(800) tags(heavy hero y45) group(h_captured_nashorn) button(hero) level(1) cost(11.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 27th Army, Sarszentagota, Hungary, March 1945.
 
 ("unit_vehicles2_members1_sided" side(rus) name(dual_d_1_152mm_artillery_w_t34ms_hero) vehicle1(d1) vehicle2(t34m) member1(vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h8) button(hero) level(1) cost(12.0) fore(-0.5))
 

@@ -320,3 +320,21 @@
 | **25 mm anti-aircraft gun 72-K** | Red Army, 42-45 | 4 / 7 | 322nd Rifle Division, 20th Tank Brigade | none found; searched: 72k, 72-k, 25mm (only a Japanese 25 mm). Nearest: k61.def | Small gun on the 61-K pattern | Adopted in 1940; far fewer than the 37 mm 61-K. (General knowledge, no page read for this entry.) |
 | **160 mm mortar MT-13** | Red Army, 44-45 | 4 / 8 | A breakthrough artillery brigade (none in the list yet) | none found; searched: mt-13, 160mm | New model, towed by a truck | Used by heavy mortar brigades of the reserve from 1944. (General knowledge, no page read for this entry.) |
 | **BA-20 light armoured car** | Red Army, 41-42 | 4 / 8 | 4th Tank Brigade | none found; searched: ba20, ba-20. Nearest: ba64.def | New model; before that a BA-64 as stand-in in 41 | research notes: the 4th Tank Brigade had light armoured cars; about 2,000 BA-20 were built. (General knowledge, no page read for this entry.) |
+
+## Special points cards: what found no place
+
+27 December 2026. Owner: "Add these to the individual years, not 44-45. Add rest to notes.", "Add them all where they make sense to replace another/ can fill out I meant".
+
+**Special points buys without a place: none.** All 75 that need no new vehicle are in the menus of 1941 to 1945. List of them: BALANCE.md, topic 0zzzzzzzzz_G.
+
+### Cards that made room
+
+Army USA, menu of 1944. The menu had 15 cards and has 24 now, which is the most that a tab shows. The line of each card stands in `usa/vehicles_43-45.set`. To bring a card back, put its year tag into its line again and take out another card of 1944.
+
+| Card | Title | Points | Place in the menu before | What it brings | Now in its place | Why it left | Year tag to put back |
+|---|---|---|---|---|---|---|---|
+| marine_nightfighters_hero(usa) | Marine Nightfighters | 2 | 3 of 15, after Heavy Rifle Squad | 9 men with M2 carbines and night scopes | Thionville Raiders | The infrared scope first saw battle on Okinawa in April 1945, so it stays in the menu of 1945 | 44 |
+| heavy_rifle_squad_hero(usa) | Heavy Rifle Squad | 2 | 2 of 15, after Red Ball Express | 12 men: 2 B.A.R., 3 rifle grenade launchers, 1 bazooka | Abbey Roadblock | The same men as the Rifle Squad W/ 2x BARs of the normal menu, but for one rifle grenade more and one rifle less | 44 |
+| m4a3r2_croc_hero(usa) | M4A3R2 Croc | 4 | 6 of 15, after Paradropped M1 57mm AT Gun | 1 M4A3R2 flame tank | British Crocodile | The same tank as the M4A3R2 card of the normal menu; its flamethrower was used from Iwo Jima on, February 1945 | 44 |
+| m4a3e8_76_w_fury_hero(usa) | M4A3E8(76)W Fury | 8 | 12 of 15, after Sherman Battlegroup | 1 M4A3E8 with the elite crew | 3x M4A3(105) Sherman | The M4A3E8 came to the front at the end of December 1944 and the crew of the film fights in April 1945 | 44 |
+| dual_m18_hellcat_hero(usa) | 2x Hellcats | 5 | 8 of 15, after USAAF Thunderbolt Airstrike 'Air Liaison Officer' | 2 M18 Hellcat | Captured StuG III | Two units of the normal M18 card at less, with no special function | y44 |

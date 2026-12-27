@@ -181,6 +181,9 @@
 ;------------------------------2x Captured T-26------------------------------
 {"captured_t_26_pair_hero(axis_minor)" {charge 120} {content "t26 ( mp/axis_minor/axm_fin_tankman:2 mp/axis_minor/axm_fin_tank_commander:1 ) t26 ( mp/axis_minor/axm_fin_tankman:2 mp/axis_minor/axm_fin_tank_commander:1 )"} {tags "axis_minor hero 41"} {group "h_captured_t_26_pair"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured tanks, the main tank of the Finnish Tank Battalion in 1941, Finland has no normal tank card in this year.
 
+;------------------------------2x Captured BA-10------------------------------
+{"dual_captured_ba_10_hero(axis_minor)" {charge 120} {content "ba11 ( mp/axis_minor/axm_fin_tankman:3 mp/axis_minor/axm_fin_tank_commander:1 ) ba11 ( mp/axis_minor/axm_fin_tankman:3 mp/axis_minor/axm_fin_tank_commander:1 )"} {tags "axis_minor hero 41"} {group "h_dual_captured_ba_10"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 1st Division, East Karelia, summer 1941. The BA-11 stands in for the BA-10.
+
 ;------------------------------Romanian Rifle Platoon------------------------------
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 321}}
 ("squad_3" side(axis_minor) name(romanian_rifle_platoon_hero) member1(axm_rom_rifle:26) member2(axm_rom_mgun:2) member3(axm_rom_mgunassist:2) charge(240) tags(hero 41) group(h_romanian_rifle_platoon) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A platoon of 30 in one buy.
@@ -213,8 +216,21 @@
 ;------------------------------3x L3/35 Tankettes------------------------------
 {"l3_35_tankette_platoon_hero(axis_minor)" {charge 330} {content "l335 ( mp/axis_minor/axm_ita_tankman:1 mp/axis_minor/axm_ita_tankcommander:1 ) l335 ( mp/axis_minor/axm_ita_tankman:1 mp/axis_minor/axm_ita_tankcommander:1 ) l335 ( mp/axis_minor/axm_ita_tankman:1 mp/axis_minor/axm_ita_tankcommander:1 )"} {tags "axis_minor hero 41"} {group "h_l3_35_tankette_platoon"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three tankettes in bulk, the mod has the model but no card.
 
+;------------------------------4x Captured T-26------------------------------
+{"captured_t_26_platoon_hero(axis_minor)" {charge 320} {content "t26 ( mp/axis_minor/axm_fin_tankman:2 mp/axis_minor/axm_fin_tank_commander:1 ) t26 ( mp/axis_minor/axm_fin_tankman:2 mp/axis_minor/axm_fin_tank_commander:1 ) t26 ( mp/axis_minor/axm_fin_tankman:2 mp/axis_minor/axm_fin_tank_commander:1 ) t26 ( mp/axis_minor/axm_fin_tankman:2 mp/axis_minor/axm_fin_tank_commander:1 )"} {tags "axis_minor hero y44"} {group "h_captured_t_26_platoon"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 1st Tank Company, Tornio, Lapland, October 1944.
+
+;------------------------------Romanian Paratroopers------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 299}}
+("squad_5" side(axis_minor) name(romanian_paratroopers_hero) member1(axm_rom_squadleader:2) member2(axm_rom_smg:8) member3(axm_rom_rifle:2) member4(axm_rom_mgun:4) member5(axm_rom_mgunassist:4) charge(240) tags(hero y44) group(h_romanian_paratroopers) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 4th Parachute Battalion, Baneasa, Bucharest, August 1944.
+
 ;------------------------------Bulgarian Mountain Battery------------------------------
 {"bulgarian_mountain_battery_hero(axis_minor)" {charge 330} {content "skoda_75mm_gebirgskanone ( mp/axis_minor/axm_bul_vehicle_supporter:2 ) skoda_75mm_gebirgskanone ( mp/axis_minor/axm_bul_vehicle_supporter:2 )"} {tags "axis_minor mortar hero 41 42 43 y44"} {group "h_bulgarian_mountain_batte"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two mountain guns with Bulgarian crews for less than two normal cards.
+
+;------------------------------Marika Platoon------------------------------
+{"marika_platoon_hero(axis_minor)" {charge 330} {content "nimrod ( mp/axis_minor/axm_hun_tankman:4 mp/axis_minor/axm_hun_tankcommander:1 ) nimrod ( mp/axis_minor/axm_hun_tankman:4 mp/axis_minor/axm_hun_tankcommander:1 ) mp/axis_minor/axm_hun_squadleader_smg:1 mp/axis_minor/axm_hun_smg_ppsh:4 mp/axis_minor/axm_hun_smg_danuvia:4"} {tags "axis_minor medium hero y44 y45"} {group "h_marika_platoon"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 1st Armoured Division, Budapest, December 1944 to February 1945.
+
+;------------------------------Island Garrison Guns------------------------------
+{"island_garrison_guns_hero(axis_minor)" {charge 330} {content "37mm_bofors ( mp/axis_minor/axm_fin_vehicle_supporter:2 ) 37mm_bofors ( mp/axis_minor/axm_fin_vehicle_supporter:2 ) np_52k_43 ( mp/axis_minor/axm_fin_vehicle_supporter:2 )"} {tags "axis_minor medium hero y44"} {group "h_island_garrison_guns"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Coastal Artillery Regiment 12, Suursaari, September 1944. The 85 mm gun stands in for a 76 mm gun.
 
 ;------------------------------Veteran Finnish StuG III------------------------------
 ("unit_vehicle_members_sided" side(axis_minor) name(veteran_finnish_stug_hero) vehicle1(stug3g_vet) member1(axm_fin_tank_commander:1) member2(axm_fin_tankman:3) charge(500) tags(medium hero y44) group(h_veteran_finnish_stug) button(hero) level(1) cost(6.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Finnish StuG crews were credited with 87 Soviet tanks and assault guns in summer 1944.
@@ -249,6 +265,10 @@
 ;------------------------------M Division Tank Group------------------------------
 {"m_division_tank_group_hero(axis_minor)" {charge 1000} {content "pz4g ( mp/axis_minor/axm_ita_tankman:3 mp/axis_minor/axm_ita_tankcommander:1 ) pz4g ( mp/axis_minor/axm_ita_tankman:3 mp/axis_minor/axm_ita_tankcommander:1 ) pz3n ( mp/axis_minor/axm_ita_tankman:3 mp/axis_minor/axm_ita_tankcommander:1 ) stug3g ( mp/axis_minor/axm_ita_tankcommander:1 mp/axis_minor/axm_ita_tankman:3 )"} {tags "axis_minor medium hero 43"} {group "h_m_division_tank_group"} {button "hero"} {level 1} {cost 13.0} {fore -0.7}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The Italian M Division received 12 of each of these German vehicles in 1943.
 
+;------------------------------Tobruk Scratch Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 421.99}}
+{"tobruk_scratch_platoon_hero(axis_minor)" {charge 330} {content "mp/axis_minor/axm_ita_inf_squadleader:2 mp/axis_minor/axm_ita_inf_mgun:2 mp/axis_minor/axm_ita_inf_mgun_assist:2 mp/axis_minor/axm_ita_inf_rifle:20 mp/ger/dak_squadleader:1 mp/ger/dak_ober:1 mp/ger/dak_rifle:3 mp/ger/dak_rifle_grenadier:1 mp/ger/dak_mg_39:2 mp/ger/dak_mg_asst:2"} {tags "frontline_cp infantry axis_minor hero 42"} {group "h_tobruk_scratch_platoon"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Italian and German alarm company, Tobruk, September 1942.
+
 ;------------------------------3x PzKpfw 38(t)------------------------------
 {"hungarian_pz_38t_platoon_hero(axis_minor)" {charge 450} {content "pzkpfw38t_b ( mp/axis_minor/axm_hun_tankman:3 mp/axis_minor/axm_hun_tankcommander:1 ) pzkpfw38t_b ( mp/axis_minor/axm_hun_tankman:3 mp/axis_minor/axm_hun_tankcommander:1 ) pzkpfw38t_b ( mp/axis_minor/axm_hun_tankman:3 mp/axis_minor/axm_hun_tankcommander:1 )"} {tags "axis_minor hero 42"} {group "h_hungarian_pz_38t_platoon"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Main tank of the Hungarian 1st Armoured Field Division, three in one buy, no normal card in this army.
 
@@ -267,6 +287,9 @@
 ;------------------------------3x Semovente M40 Da 75/18------------------------------
 {"semovente_7518_battery_hero(axis_minor)" {charge 450} {content "m7518 ( mp/axis_minor/axm_ita_tankman:2 mp/axis_minor/axm_ita_tankcommander:1 ) m7518 ( mp/axis_minor/axm_ita_tankman:2 mp/axis_minor/axm_ita_tankcommander:1 ) m7518 ( mp/axis_minor/axm_ita_tankman:2 mp/axis_minor/axm_ita_tankcommander:1 )"} {tags "axis_minor medium hero 41"} {group "h_semovente_7518_battery"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); First production series was with training units in autumn 1941, the normal card starts in 1942.
 
+;------------------------------3x Romanian R-2------------------------------
+{"romanian_r_2_platoon_hero(axis_minor)" {charge 450} {content "pzkpfw38t_b ( mp/axis_minor/axm_rom_tankman:3 mp/axis_minor/axm_rom_tankcommander:1 ) pzkpfw38t_b ( mp/axis_minor/axm_rom_tankman:3 mp/axis_minor/axm_rom_tankcommander:1 ) pzkpfw38t_b ( mp/axis_minor/axm_rom_tankman:3 mp/axis_minor/axm_rom_tankcommander:1 )"} {tags "axis_minor hero 41"} {group "h_romanian_r_2_platoon"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Detachment Eftimiu, Odessa, October 1941. The Panzer 38(t) stands in for the R-2.
+
 ;------------------------------Autocannone Da 90/53------------------------------
 {"autocannone_90_53_hero(axis_minor)" {charge 500} {content "3ro ( mp/axis_minor/axm_ita_vehicle_supporter:4 )"} {tags "axis_minor hero 41"} {group "h_autocannone_90_53"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Prototype of February 1941 and first trucks of that year, the normal card starts in 1942.
 
@@ -279,6 +302,9 @@
 ;------------------------------2x Obice Da 210/22------------------------------
 {"dual_obice_210_hero(axis_minor)" {charge 850} {content "obice210 ( mp/axis_minor/axm_ita_vehicle_supporter:2 ) obice210 ( mp/axis_minor/axm_ita_vehicle_supporter:2 )"} {tags "axis_minor hero 41"} {group "h_dual_obice_210"} {button "hero"} {level 1} {cost 11.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); 30 guns were delivered in 1941, the normal card starts in 1942.
 
+
+;------------------------------Finnish Captured ISU-152------------------------------
+("unit_vehicle_members_sided" side(axis_minor) name(finnish_isu_152_hero) vehicle1(isu152) member1(axm_fin_tankman:4) member2(axm_fin_tank_commander:1) charge(550) tags(artillery heavy hero y44) group(h_finnish_isu_152) button(hero) level(1) cost(7.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: captured ISU-152, Tali, Karelian Isthmus, June 1944.
 
 ;{price {rule hero_squad} {paid "sp"} {cost 12} {add "truck+truck"} {add_price 32} {members 380.1} {note "vehicle not in the sum: turan3 x2"}}
 ("unit_vehicles2_members6_sided" side(axis_minor) name(hungarian_mobile_unit_hero) vehicle1(turan3) vehicle2(botond) member1(axm_hun_tankman:4) member2(axm_hun_tankcommander:1) member3(axm_hun_assualt_rifle:4) member4(axm_hun_assualt_pzf:3) member5(axm_hun_assualt_squadleader:1) member6(axm_hun_assualt_mgun:2) charge(180) tags(all hero 44 45) group(h15_sp2) button(hero) level(1) cost(12.0) fore(-3.65)) ;540 ; 2026-12-22 was group(h15) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
@@ -304,6 +330,9 @@
 
 ("unit_vehicle_members_sided" side(axis_minor) name(hungarian_tiger_ace_hero) vehicle1(pz6e_ace) member1(axm_hun_elite_tankman:4) member2(axm_hun_elite_tankcommander:1) charge(950) tags(all hero 44 45) group(h14) button(hero) level(1) cost(16.0) fore(-0.99)) ;2000sec
 
+
+;------------------------------2x Captured 152mm ML-20------------------------------
+{"dual_captured_ml_20_hero(axis_minor)" {charge 700} {content "np_ml20 ( mp/axis_minor/axm_rom_vehicle_supporter:2 ) np_ml20 ( mp/axis_minor/axm_rom_vehicle_supporter:2 )"} {tags "axis_minor artillery heavyart heavy hero 42"} {group "h_dual_captured_ml_20"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Detachment Korne, Anapa, Kuban, August 1942. The gun type is assumed.
 
 ("unit_vehicle_members_sided" side(axis_minor) name(karlthor_hero) vehicle1(karlthor) member1(axm_ger_vehicle_supporter:5) member2(axm_ita_tankcommander:0) charge(540) tags(sheavy hero 42 44 45) group(h15) button(hero) level(1) cost(12.0) fore(-1.22)) ;1200	; 2026-12-22 own name, it overwrote the German card karlthor in 1941-43 and 1945; was "unit_vehicle_members" name(karlthor) tags(sheavy hero 44)
 

@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Squads of their own for the improvised units of Conquest, and 189 more units (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "Yes, make unique squads", "Ship what you have now for robz conquest and note what needs done yet for the future".
+- 224 of the 405 improvised units have squads of their own: tank crews on foot, gunners and airmen as infantry, remnants, trainees, captured weapons. Only Conquest sells them.
+- 189 more units: battle groups, task forces and Soviet forward detachments as whole formations, Italy, British units in Europe, the Pacific.
+- Lists that were there before December 27 do not change. Left for later: notes/robz-conquest-improvised-units.md.
+
+## 75 more special points cards for 1941 to 1945 (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "Add these to the individual years, not 44-45. Add rest to notes.", "Add them all where they make sense to replace another/ can fill out I meant". Every card: BALANCE.md, first topic.
+- 75 cards of units that really fought, 72 in one year and 3 in 1944 and 1945. They fill free places. In the menu of the USA for 1944 five cards made room: Marine Nightfighters, Heavy Rifle Squad, M4A3R2 Croc, M4A3E8(76)W Fury and 2x Hellcats. The first four are still in 1945 and 1944-45. How to bring them back: notes/robz-missing-units.md, last part.
+- The preset 1944-45 sells the same cards at the same prices in the same order.
+- A card that brings soldiers of another army has them in their own dress: American uniforms for the Stielau commandos, Soviet ones for the Brandenburgers, American paratroopers at Nijmegen.
+- Names, help texts and pictures as for the other special points cards; the pictures are present ones. Bots have no rows for special points cards, as before.
+- The Conquest lists no longer set up the Grille (1942), the PzKpfw 38(t) and the Marder III Ausf. H (1944) and the Wanze (1945) themselves: the lists of the year do it now, with the same figures.
+
 ## AS64's burst mode in place of the scripts (2026-12-27, not run in the game)
 
 Owner 2026-12-24: "this is for a replacement for robz system because the robz system is jank so it needs live inside as64". Read by AS64 versions with the feature burstMode, in Enhanced (AS64 main since 2026-12-26).

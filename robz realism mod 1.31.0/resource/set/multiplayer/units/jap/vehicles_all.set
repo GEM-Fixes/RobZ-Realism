@@ -172,6 +172,20 @@
 {"dual_ho_ni_1_hero(jap)" {charge 340} {content "ho-ni1 ( mp/jap/tankman:2 mp/jap/tankman2:1 ) ho-ni1 ( mp/jap/tankman:2 mp/jap/tankman2:1 )"} {tags "jap medium hero 43"} {group "h_dual_ho_ni_1"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two at once, about a seventh cheaper, all 26 were built in 1942
 
 ;banzai sequence
+
+;------------------------------Iwo Jima Last Attack------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 213.7}}
+("squad_6" side(jap) name(iwo_jima_last_attack_hero) member1(jap_us_carbine:4) member2(jap_us_bar:1) member3(jap_us_smg:2) member4(jap_rifle:5) member5(jap_squadleader2:3) member6(jap_charger_throwgun:7) charge(120) tags(hero y45) group(h_iwo_jima_last_attack) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: island garrison, Iwo Jima, March 1945.
+
+;------------------------------Oroku Aircraft Guns------------------------------
+{"oroku_aircraft_guns_hero(jap)" {charge 240} {content "type2_20mm ( mp/jap/vehicle_supporter:1 ) type2_20mm ( mp/jap/vehicle_supporter:1 ) browning_m2hb ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero y45"} {group "h_oroku_aircraft_guns"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: naval base force, Oroku, Okinawa, June 1945. The .50 cal gun stands in for the 13.2 mm one.
+
+;------------------------------Captured American Half-tracks------------------------------
+{"captured_american_half_tracks_hero(jap)" {charge 240} {content "np_t15 ( mp/jap/vehicle_supporter:4 ) m2halftrack ( mp/jap/vehicle_supporter:4 )"} {tags "jap hero y45"} {group "h_captured_american_half_t"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: captured half-tracks, Luzon, 1945.
+
+;------------------------------Buri Airstrip Raiders------------------------------
+{"buri_airstrip_raiders_hero(jap)" {charge 340} {content "mp/jap/jap_us_carbine:6 mp/jap/jap_us_bar:1 mp/jap/jap_rifle:5 50_browning_m2hb ( mp/jap/vehicle_supporter:2 ) 50_browning_m2hb ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero y44"} {group "h_buri_airstrip_raiders"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 16th Division, Buri, Leyte, December 1944.
+
 ;{price {rule hero_squad} {paid "sp"} {cost 5} {members 105.75}}
 ("i_seq_with1types" side(jap) name(banzai_hero) c(30) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 42 43 44 45) level(1) cost(5) f(0.0))	;30 sec (its based on cooldown only for seq, for startup cooldown) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 

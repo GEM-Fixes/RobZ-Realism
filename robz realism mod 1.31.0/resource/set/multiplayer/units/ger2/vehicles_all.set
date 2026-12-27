@@ -155,6 +155,9 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 214.62}}
 ("unit_infantry_sided_members3" side(ger2) name(strafbataillon_hero) member1(ost_straf_ppsh:6) member2(ost_straf_mauzer:18) member3(ost_straf_mp28:6) charge(240) tags(all 44 45 hero) group(h3_sp1) button(hero) level(1) cost(2.0) fore(-0.5)) ; 2026-12-22 was group(h3) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
+;------------------------------Borgward B IV 'Wanze'------------------------------
+("unit_vehicle_members_sided" side(ger2) name(borgward_wanze_hero) vehicle1(sdkfz301wanze) member1(tankman2:1) member2(tankman:1) charge(120) tags(medium hero y45) group(h_borgward_wanze) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: rebuilt B IV carriers, Berlin, April 1945.
+
 ;{price {rule hero_squad} {paid "sp"} {cost 12} {members 6000}}
 {"veteran_officer_hero(ger2)"		("i1" c(600)					t(all 44 45 hero officer super_officer) s(ger2) n1(ost_officer2:4) g(h3_sp2) b(hero)) {level 1} {cost 12.0} {fore 0.0}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i2 (n2 unset: mp/ger2/%n2) ; 2026-12-22 was g(h3) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 

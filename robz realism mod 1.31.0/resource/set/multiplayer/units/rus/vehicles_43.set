@@ -156,6 +156,10 @@
 ;------------------------------Lend-Lease M4A2 Shermans------------------------------
 {"lend_lease_m4a2_shermans_hero(rus)" {charge 300} {content "m4a2 ( mp/rus/tankman:4 mp/rus/tankman2:1 ) m4a2 ( mp/rus/tankman:4 mp/rus/tankman2:1 )"} {tags "rus medium hero 43"} {group "h_lend_lease_m4a2_shermans"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The 229th Separate Tank Regiment had 31 in April 1943 and fought at Kursk, the normal Red Army card starts in 1944.
 
+;------------------------------Mobile Obstacle Detachment------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 108}}
+("squad_1" side(rus) name(mobile_obstacle_detachment_hero) member1(rus_at_miner:12) charge(300) tags(hero 43) group(h_mobile_obstacle_detachme) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 13th Army engineers, Ponyri, Kursk, July 1943.
+
 ;------------------------------2x SU-57------------------------------
 {"dual_su_57_hero(rus)" {charge 420} {content "np_t48 ( mp/rus/vehicle_supporter:4 ) np_t48 ( mp/rus/vehicle_supporter:4 )"} {tags "rus hero 43"} {group "h_dual_su_57"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); 241 were delivered in 1943, the normal card starts in 1944.
 

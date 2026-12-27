@@ -178,6 +178,13 @@
 ;   Button Hero
 
 {"veteran_mg42_lafette_hero(ger)"        ("v0" c(120) c1(mg42_lafette_vet)		t(all hero 44) s(ger) n1(vet_vehicle_supporter:2) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was v1 (n2 unset: mp/ger/%n2)
+
+;------------------------------Stielau Jeep Commandos------------------------------
+{"stielau_jeep_commandos_hero(ger)" {charge 120} {content "np_willysmb ( mp/usa/usa_squadleader:1 mp/usa/usa_smg:1 mp/usa/usa_rifle:1 ) np_willysmb ( mp/usa/usa_squadleader:1 mp/usa/usa_smg:1 mp/usa/usa_engineer:1 ) np_willysmb ( mp/usa/usa_engineer:2 )"} {tags "ger hero y44"} {group "h_stielau_jeep_commandos"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Commando Company Stielau, Ardennes, December 1944.
+
+;------------------------------3x Captured AS.42 Sahariana------------------------------
+{"captured_sahariana_patrol_hero(ger)" {charge 120} {content "as423 ( mp/ger/ger_fallschirm_mg_asst_39:4 ) as423 ( mp/ger/ger_fallschirm_mg_asst_39:4 ) as423 ( mp/ger/ger_fallschirm_mg_asst_39:4 )"} {tags "ger hero y44"} {group "h_captured_sahariana_patro"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: German paratroopers, Eastern Front and France, 1944.
+
 ("unit_vehicle_pair" side(ger) name(pak38_elite) vehicle1(pak38_elite) vehicle2(ammo_box_ger_art) member1(elite_vehicle_supporter:2) member2(vehicle_supporter:2) charge(200) tags(all hero 41 42 43 44) group(pak38_elite) button(hero) level(1) cost(3.0) fore(-0.5)) ;300sec
 ("unit_vehicles1_members1_sided" side(ger) name(goliath_hero) vehicle1(sdkfz303) member(vehicle_supporter:1) charge(120) tags(all hero 44) group(h1321) button(hero) level(1) cost(2.0) fore(-0.5))
 
@@ -193,6 +200,13 @@
 ("unit_vehicle_members_sided" side(ger) name(marder_iii_ausf_m_hero) vehicle1(marder_3m) member1(tankman:3) member2(tankman2:1) charge(345) tags(all hero 44) group(h2) button(hero) level(1) cost(4.0) fore(-0.65)) ;690sec
 
 ("unit_vehicle_members_sided" side(ger) name(stuh_42_hero) vehicle1(stuh42) member1(tankman:4) member2(tankman2:1) charge(880) tags(all hero 44) group(h5) button(hero) level(1) cost(5.0) fore(0.0)) ;880sec
+
+;------------------------------Cassino Ruin Garrison------------------------------
+{"cassino_ruin_garrison_hero(ger)" {charge 600} {content "stug3f ( mp/ger/tankman:3 mp/ger/tankman2:1 ) mp/ger/ger_fallschirm_sl:1 mp/ger/ger_fallschirm_sl_asst_fg_44:1 mp/ger/ger_fallschirm_sniper:1 mp/ger/ger_fallschirm_grenadier:2 mp/ger/ger_fallschirm_pzfst_stg:1 mp/ger/ger_fallschirm_mg:2 mp/ger/ger_fallschirm_mg_asst:2"} {tags "ger medium hero y44"} {group "h_cassino_ruin_garrison"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: paratroopers in the Continental Hotel, Cassino, March 1944.
+
+;------------------------------3x Captured Semovente 75/18------------------------------
+{"captured_semovente_platoon_hero(ger)" {charge 600} {content "m7518 ( mp/ger/tankman:2 mp/ger/tankman2:1 ) m7518 ( mp/ger/tankman:2 mp/ger/tankman2:1 ) m7518 ( mp/ger/tankman:2 mp/ger/tankman2:1 )"} {tags "ger medium hero y44"} {group "h_captured_semovente_plato"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: German divisions, Gothic Line, Italy, autumn 1944.
+
 ("unit_two_vehicles_members_sided" side(ger) name(dual_pzkpfw_ivh_hero) vehicle1(pz4h) member1(tankman:4) member2(tankman2:1) charge(633) tags(all hero 44) group(h6) button(hero) level(1) cost(6.0) fore(-0.5)) ;950sec
 
 ("unit_vehicles2_members1_sided" side(ger) name(two_flak_18_artillery_guns_hero) vehicle1(np_sdkfz8) vehicle2(flak18a) member1(vehicle_supporter:2) charge(600) tags(all hero artillery 44) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
@@ -208,3 +222,7 @@
 
 ; 2026-11-29 audit F4: set-up entry only (no card) for the half-track of mechanized_20mm_flak_38_hero(ger_ss); figures of the sdkfz251_1 card in ger/vehicles_43.set
 {"sdkfz251_1"            ("extra" t() sc(150) cw(0) cp(0))}	; twin sdkfz251_1 card (ger/vehicles_43.set:14)
+
+; 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out" - models that only special points cards bring in this list: kill score = MP price of the model
+{"pzkpfw38t_b"  	("extra" t() sc(350) cw(0) cp(5))}	; slovak_insurgent_armor_hero(rus)
+{"marder_3h"  	("extra" t() sc(550) cw(0) cp(12))}	; slovak_insurgent_armor_hero(rus)

@@ -185,3 +185,40 @@
 ; [new] card "finnish_heavy_tank_company_hero(axis_minor)" cost 14.0 lvl 1 | soldiers axm_fin_tankman x12, axm_fin_tank_commander x4 | vehicles kv1_41, kv1_41, t34_41, t34_41 | tags axis_minor heavy medium hero 42 | units/axis_minor/vehicles.set:309
 ; carddesc v1 e7eaa049 2026-12-26
 {"finnish_heavy_tank_company_hero(axis_minor)" "Brings: 2 x KV-1 Mod. 1940, 2 x T-34-76 Mod. 1941\n KV-1 Mod. 1940: Tank, heavy armour, crew 4, riders 6 | 76-mm F32, range 190 m, pen 58 mm at 190 m (AP) | AP 30, HE 80 | MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29 | side skirts\n T-34-76 Mod. 1941: Tank, medium armour, crew 4, riders 4 | 76-mm F34, range 190 m, pen 63 mm at 190 m (AP) | AP 19, HE 57 | MGs: coaxial DT-29 (optic), hull DT-29"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_finnish_isu_152 --
+; [new] card "finnish_isu_152_hero(axis_minor)" cost 7.0 lvl 1 | soldiers axm_fin_tankman x4, axm_fin_tank_commander | vehicles isu152 | tags artillery heavy hero y44 axis_minor | units/axis_minor/vehicles.set:307
+; carddesc v1 c466ad33 2026-12-27
+{"finnish_isu_152_hero(axis_minor)" "Brings: ISU-152\n Heavy self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 152-mm ML20 | range 210 m | pen 102 mm at 210 m (AP)\n Rounds: AP 5, HE 14\n MGs: roof DShK\n Notes: no turret"}
+; -- group h_dual_captured_ml_20 --
+; [new] card "dual_captured_ml_20_hero(axis_minor)" cost 9.0 lvl 1 | soldiers axm_rom_vehicle_supporter x4 | vehicles np_ml20, np_ml20 | tags axis_minor artillery heavyart heavy hero 42 | units/axis_minor/vehicles.set:335
+; carddesc v1 2cb87fcb 2026-12-27
+{"dual_captured_ml_20_hero(axis_minor)" "Brings: 2 x ML20 M1937\n Each: heavy field howitzer | Crew 2\n Gun: 152-mm ML20 | range 580 m\n Rounds: HE 6\n Notes: needs a tow"}
+; -- group h_marika_platoon --
+; [new] card "marika_platoon_hero(axis_minor)" cost 4.0 lvl 1 | soldiers axm_hun_tankman x8, axm_hun_tankcommander x2, axm_hun_squadleader_smg, axm_hun_smg_ppsh x4, axm_hun_smg_danuvia x4 | vehicles nimrod, nimrod | tags axis_minor medium hero y44 y45 | units/axis_minor/vehicles.set:230
+; carddesc v1 e64b629c 2026-12-27
+{"marika_platoon_hero(axis_minor)" "Brings: 2 x 40M Nimrod, 9 men\n Each: AA tank, light armour | Crew 5\n Gun: 40mm Bofors 36m | range 170 m | pen 47 mm at 170 m (AP)\n Rounds: AP 316, HE 320\n Notes: open top\n Men 9 | Skill 2 (leader 3)\n Weapons: PPSh-41 x4, Danuvia 39M x4, Danuvia 43M"}
+; -- group h_captured_t_26_platoon --
+; [new] card "captured_t_26_platoon_hero(axis_minor)" cost 3.0 lvl 1 | soldiers axm_fin_tankman x8, axm_fin_tank_commander x4 | vehicles t26, t26, t26, t26 | tags axis_minor hero y44 | units/axis_minor/vehicles.set:220
+; carddesc v1 c542b091 2026-12-27
+{"captured_t_26_platoon_hero(axis_minor)" "Brings: 4 x T-26\n Each: tankette, light armour | Crew 3 | Riders 2\n Gun: 45-mm 20K | range 170 m | pen 35 mm at 170 m (AP)\n Rounds: AP 35, HE 30\n MGs: coaxial DT-29 (optic), rear DT-29"}
+; -- group h_tobruk_scratch_platoon --
+; [new] card "tobruk_scratch_platoon_hero(axis_minor)" cost 4.0 lvl 1 | soldiers axm_ita_inf_squadleader x2, axm_ita_inf_mgun x2, axm_ita_inf_mgun_assist x2, axm_ita_inf_rifle x20, ger/dak_squadleader, ger/dak_ober, ger/dak_rifle x3, ger/dak_rifle_grenadier, ger/dak_mg_39 x2, ger/dak_mg_asst x2 | tags frontline_cp infantry axis_minor hero 42 | units/axis_minor/vehicles.set:270
+; carddesc v1 96fba6d4 2026-12-27
+{"tobruk_scratch_platoon_hero(axis_minor)" "Men 36 | Skill 2-5\n Rifles: Carcano Modello 1891 x24, Karabiner 98k x7, Karabiner 98k Gewehrgranatgerat\n SMGs: MP 40 | MGs: Breda modello 30 x2, MG 34 x2\n AT: Gew.Pz.Gr.40 Gross\n Grenades: Breda Mod.35 x26, M24 grenade x10, M24x5 bundle grenade ~2, Gew.Spr.Gr. x7\n Smoke: 5\n Tools: Small shovel x26, Shovel and bags x31, MG barrel case x2"}
+; -- group h_romanian_paratroopers --
+; [new] card "romanian_paratroopers_hero(axis_minor)" cost 3.0 lvl 1 | soldiers axm_rom_squadleader x2, axm_rom_smg x8, axm_rom_rifle x2, axm_rom_mgun x4, axm_rom_mgunassist x4 | tags frontline_cp infantry axis_minor hero y44 | units/axis_minor/vehicles.set:224
+; carddesc v1 0b6b866f 2026-12-27
+{"romanian_paratroopers_hero(axis_minor)" "Men 20 | Skill 3 (2 leaders 4)\n Rifles: ZB vs. 24 x6 | SMGs: Orita x10\n MGs: zb 30lmg x4\n Grenades: M24 grenade x30, M24x5 bundle grenade x20\n Tools: Small shovel x20, Shovel and bags x8\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group h_island_garrison_guns --
+; [new] card "island_garrison_guns_hero(axis_minor)" cost 4.0 lvl 1 | soldiers axm_fin_vehicle_supporter x6 | vehicles 37mm_bofors, 37mm_bofors, np_52k_43 | tags axis_minor medium hero y44 | units/axis_minor/vehicles.set:233
+; carddesc v1 b204d7a0 2026-12-27
+{"island_garrison_guns_hero(axis_minor)" "Brings: 2 x Bofors, 52-K\n Bofors: Gun, crew 2 | 37mm Bofors, range 180 m, pen 33 mm at 180 m (AP) | AP 16, HE 5 | needs a tow\n 52-K: AA gun, crew 2 | 85mm 52-K, range 210 m, pen 94 mm at 210 m (AP) | AP 5, HE 5 | needs a tow"}
+; -- group h_romanian_r_2_platoon --
+; [new] card "romanian_r_2_platoon_hero(axis_minor)" cost 5.0 lvl 1 | soldiers axm_rom_tankman x9, axm_rom_tankcommander x3 | vehicles pzkpfw38t_b, pzkpfw38t_b, pzkpfw38t_b | tags axis_minor hero 41 | units/axis_minor/vehicles.set:291
+; carddesc v1 d4af2105 2026-12-27
+{"romanian_r_2_platoon_hero(axis_minor)" "Brings: 3 x PzKpfw 38(t) Ausf. B\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 37mm KwK 38 (t) | range 170 m | pen 43 mm at 170 m (AP)\n Rounds: AP 35, APCR 10, HE 44\n MGs: coaxial TK vz. 37 mounted, hull TK vz. 37 mounted"}
+; -- group h_dual_captured_ba_10 --
+; [new] card "dual_captured_ba_10_hero(axis_minor)" cost 2.0 lvl 1 | soldiers axm_fin_tankman x6, axm_fin_tank_commander x2 | vehicles ba11, ba11 | tags axis_minor hero 41 | units/axis_minor/vehicles.set:185
+; carddesc v1 b42cd4ae 2026-12-27
+{"dual_captured_ba_10_hero(axis_minor)" "Brings: 2 x BA-11\n Each: armoured vehicle, light armour | Crew 4\n Gun: 45-mm 20K | range 170 m | pen 35 mm at 170 m (AP)\n Rounds: AP 27, HE 50\n MGs: coaxial DT-29 (optic), hull DT-29\n Does: tows guns\n Notes: side skirts"}

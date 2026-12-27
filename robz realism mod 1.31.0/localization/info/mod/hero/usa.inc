@@ -194,3 +194,76 @@
 ; [new] card "two_m7_priest_artillery_tanks_43_hero(usa)" cost 18.0 lvl 1 | soldiers tankman x6, tankman2_th x2 | vehicles m7, m7 | tags usa artillery hero 43 | units/usa/vehicles_43-45.set:209
 ; carddesc v1 8efda2e9 2026-12-26
 {"two_m7_priest_artillery_tanks_43_hero(usa)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 4\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_omaha_boat_section --
+; [new] card "omaha_boat_section_hero(usa)" cost 6.0 lvl 1 | soldiers vehicle_supporter, usa_rifle x12, usa_sl_m1, usa_mgun x2, usa_mgun_asst x2, usa_bazooker x2, usa_bazookerassist x2, usa_flamer, usa_flamerassist, usa_engineer x5 | vehicles 60mm_brandt_usa | tags usa hero y44 | units/usa/vehicles_43-45.set:234
+; carddesc v1 75b09186 2026-12-27
+{"omaha_boat_section_hero(usa)" "Brings: M2 60mm Mortar, 28 men\n Light mortar | Crew 1\n Gun: M2 60mm mortar | range 245 m\n Rounds: HE 6, Smoke 6\n Notes: needs a tow\n Men 28 | Skill 3 (leader 4)\n Weapons: M1 Garand x24, M1918 B.A.R. x2, M2 Flamethrower, M3 Grease Gun\n AT: AT mine x5, Bazooka M1A1 x2"}
+; -- group h_rangers_with_captured_mg --
+; [new] card "rangers_with_captured_mg_42_hero(usa)" cost 4.0 lvl 1 | soldiers vehicle_supporter x2, usa_ranger_sgt, usa_ranger_bar, usa_ranger_garand x7, usa_ranger_grenadier, usa_ranger_mg, usa_ranger_mgassist | vehicles mg42_lafette | tags usa hero y44 | units/usa/vehicles_43-45.set:209
+; carddesc v1 1fcd54b4 2026-12-27
+{"rangers_with_captured_mg_42_hero(usa)" "Brings: MG 42 Lafette, 12 men\n Machine gun | Crew 2\n MGs: main MG 42 mounted (optic)\n Men 12 | Skill 6\n Weapons: M1 Garand x9, M1 Carbine, M1918 B.A.R., M1 Garand w/ M7 Grenade Launcher, .30 cal M1919 A6\n AT: Dynamite, M9A1 Anti-tank grenade (HEAT)"}
+; -- group h_castle_hill --
+; [new] card "castle_hill_hero(usa)" cost 5.0 lvl 1 | soldiers usa_ranger_sgt, usa_ranger_bar, usa_ranger_garand x7, usa_ranger_grenadier, usa_ranger_mg, usa_ranger_mgassist, usa_radioman_155 | tags frontline_cp infantry usa hero y44 | units/usa/vehicles_43-45.set:219
+; carddesc v1 afce78e3 2026-12-27
+{"castle_hill_hero(usa)" "Men 13 | Skill 6 (1 man 3)\n Rifles: M1 Carbine, M1918 B.A.R., M1 Garand x9, M1 Garand w/ M7 Grenade Launcher\n SMGs: M3 Grease Gun | MGs: .30 cal M1919 A6\n Arms: 155mm Artillery signal gun\n AT: Dynamite, M9A1 Anti-tank grenade (HEAT)\n Grenades: Mk2 grenade x22, M2A1 Frag grenade x5\n Smoke: ~20 | Tools: Small shovel x13, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group h_captured_flak_36_w_sdkfz --
+; [new] card "captured_flak_36_w_sdkfz_8_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, flak36a | tags usa medium artillery hero y44 | units/usa/vehicles_43-45.set:222
+; carddesc v1 af14de9e 2026-12-27
+{"captured_flak_36_w_sdkfz_8_hero(usa)" "Brings: 88mm FlaK 36 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm FlaK 36: Heavy AA/AT gun, crew 2 | 88mm FlaK 36, range 230 m, pen 153 mm at 230 m (APCR) | AP 5, APCR 4, HEAT 5, HE 6 | needs a tow"}
+; -- group h_hedgerow_team --
+; [new] card "hedgerow_team_hero(usa)" cost 4.0 lvl 1 | soldiers tankman x4, tankman2, usa_squadleader, usa_rifle x5, usa_rifle_grenadier x3, usa_mgun, usa_mgun_asst, usa_rifle_at, usa_engineer_squadleader, usa_engineer_grenadier x2, usa_engineer_at, usa_engineer_flamer, usa_engineer x4, usa_engineer2, usa_engineer3, usa_engineer4 | vehicles m4a1 | tags usa medium hero y44 | units/usa/vehicles_43-45.set:212
+; carddesc v1 116c9144 2026-12-27
+{"hedgerow_team_hero(usa)" "Brings: M4A1 Sherman, 24 men\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 37, HE 44, Smoke 6\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts\n Men 24 | Skill 3 (2 leaders 4)\n Weapons: M1 Garand x21, M1 Garand w/ M7 Grenade Launcher x5, Thompson M1A1, M1918 B.A.R., M2 Flamethrower\n AT: AT mine x9, M9A1 Anti-tank grenade (HEAT) ~6, Bazooka M1A1 ~1"}
+; -- group h_m3_stuart_igorot_riders --
+; [new] card "m3_stuart_igorot_riders_hero(usa)" cost 4.0 lvl 1 | soldiers tankman x6, tankman2_th x2, marine_03 x9, mgun | vehicles m3stuart_early, m3stuart_early | tags usa hero 42 | units/usa/vehicles_42.set:121
+; carddesc v1 cdee8aa0 2026-12-27
+{"m3_stuart_igorot_riders_hero(usa)" "Brings: 2 x M3 Stuart, 10 men\n Each: tank, medium armour | Crew 4\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 70, HE 32\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919 x2\n Men 10 | Skill 4 (1 man 3)\n Weapons: M1903A3 Springfield x9, M1918 B.A.R."}
+; -- group h_parkers_crossroads --
+; [new] card "parkers_crossroads_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x5 | vehicles m2a1l, m16 | tags usa artillery hero y44 | units/usa/vehicles_43-45.set:225
+; carddesc v1 b2f5f0d1 2026-12-27
+{"parkers_crossroads_hero(usa)" "Brings: M2A1 L towed by M16 MGMC\n M2A1 L: Medium field howitzer, crew 2 | 105mm M2A1, range 380 m, pen 115 mm at 380 m (HEAT) | HEAT 4, HE 8, Smoke 8 | needs a tow\n M16 MGMC: Armoured vehicle, light armour, crew 3 | MGs: roof 4x .50 cal | tows guns | open top"}
+; -- group h_marine_rocket_truck --
+; [new] card "marine_rocket_truck_hero(usa)" cost 6.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm8-48 | tags usa artillery heavyart rocket hero y44 y45 | units/usa/vehicles_43-45.set:237
+; carddesc v1 12fa87e9 2026-12-27
+{"marine_rocket_truck_hero(usa)" "Brings: BM-8-48\n Rocket artillery, unarmoured | Crew 2\n Gun: 82mm BM-8 rockets | range 295 m\n Rounds: HE 96\n Does: tows guns"}
+; -- group h_tommy_gun_volunteers --
+; [new] card "tommy_gun_volunteers_hero(usa)" cost 1.0 lvl 1 | soldiers usa_squadleader x7 | tags frontline_cp infantry usa hero y44 | units/usa/vehicles_43-45.set:157
+; carddesc v1 0330ba35 2026-12-27
+{"tommy_gun_volunteers_hero(usa)" "Men 7 | Skill 4\n SMGs: Thompson M1A1 x7 | Grenades: Mk2 grenade x14\n Smoke: ~14 | Tools: Small shovel x7\n Builds: shovel scrape"}
+; -- group h_thomas_gun_platoon --
+; [new] card "thomas_gun_platoon_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles m3_usa, np_m5cannon, m3_usa, np_m5cannon | tags usa medium hero y44 | units/usa/vehicles_43-45.set:228
+; carddesc v1 0ba674f5 2026-12-27
+{"thomas_gun_platoon_hero(usa)" "Brings: 2 x M5 AT Gun towed by 2 x M3A1\n M3A1: Armoured vehicle, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n M5 AT Gun: Heavy AT gun, crew 2 | 76mm M5, range 200 m, pen 156 mm at 200 m (APCR) | AP 9, APCR 4, HE 5 | needs a tow"}
+; -- group h_volunteer_fifth_platoon --
+; [new] card "volunteer_fifth_platoon_hero(usa)" cost 7.0 lvl 1 | soldiers usa_squadleader x5, usa_rifle x35, usa_rifle_grenadier x5, usa_mgun x5, usa_mgun_asst x5, usa_rifle_at x5 | tags frontline_cp infantry usa hero y45 | units/usa/vehicles_43-45.set:244
+; carddesc v1 934f3231 2026-12-27
+{"volunteer_fifth_platoon_hero(usa)" "Men 60 | Skill 3 (5 leaders 4)\n Rifles: M1 Garand x50, M1 Garand w/ M7 Grenade Launcher x5, M1918 B.A.R. x5\n SMGs: Thompson M1A1 x5\n AT: Bazooka M1A1 ~2 (40 rockets), M9A1 Anti-tank grenade (HEAT) x5\n Grenades: Mk2 grenade x80, M2A1 Frag grenade x25\n Smoke: ~21 | Tools: Small shovel x60, Shovel and bags x50\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group h_m4a3_105_platoon --
+; [new] card "m4a3_105_platoon_hero(usa)" cost 9.0 lvl 1 | soldiers tankman x12, tankman2 x3 | vehicles m4a3_105, m4a3_105, m4a3_105 | tags usa medium hero y44 | units/usa/vehicles_43-45.set:269
+; carddesc v1 7d0be6f6 2026-12-27
+{"m4a3_105_platoon_hero(usa)" "Brings: 3 x M4A3(105) Sherman\n Each: medium self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 105mm M4 | range 190 m | pen 115 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 50, Smoke 10\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
+; -- group h_british_crocodile --
+; [new] card "british_crocodile_hero(usa)" cost 6.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles churchill_crocodile | tags heavy flamethrower hero y44 usa | units/usa/vehicles_43-45.set:240
+; carddesc v1 1538601c 2026-12-27
+{"british_crocodile_hero(usa)" "Brings: Churchill Crocodile\n Flame tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 30, HE 54\n MGs: coaxial B.E.S.A. (optic)\n Flamer: Tank Flamethrower\n Notes: side skirts"}
+; -- group h_dual_captured_type_91_10 --
+; [new] card "dual_captured_type_91_105mm_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles t91_105m, t91_105m | tags usa artillery hero y45 | units/usa/vehicles_43-45.set:231
+; carddesc v1 2f491133 2026-12-27
+{"dual_captured_type_91_105mm_hero(usa)" "Brings: 2 x 105mm Type 91\n Each: medium field howitzer | Crew 2\n Gun: 105mm Type 91 | range 360 m | direct fire to 190 m, pen 120 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 8\n Notes: needs a tow"}
+; -- group h_abbey_roadblock --
+; [new] card "abbey_roadblock_hero(usa)" cost 3.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles np_m5cannon, browning_30cal, browning_30cal | tags usa medium hero y44 | units/usa/vehicles_43-45.set:199
+; carddesc v1 7073031a 2026-12-27
+{"abbey_roadblock_hero(usa)" "Brings: M5 AT Gun, 2 x .30 cal M1919 Browning 1917 Tripod\n M5 AT Gun: Heavy AT gun, crew 2 | 76mm M5, range 200 m, pen 156 mm at 200 m (APCR) | AP 9, APCR 4, HE 5 | needs a tow\n .30 cal M1919 Browning 1917 Tripod: Machine gun, crew 2 | MGs: .30 cal M1919 mounted"}
+; -- group h_thionville_raiders --
+; [new] card "thionville_raiders_hero(usa)" cost 2.0 lvl 1 | soldiers tankman x2, tankman2, vehicle_supporter x6 | vehicles m8grayhound, np_willysmb, np_willysmb | tags usa hero y44 | units/usa/vehicles_43-45.set:191
+; carddesc v1 95a0d136 2026-12-27
+{"thionville_raiders_hero(usa)" "Brings: M8 Greyhound, 2 x Willys MB .30 cal M1919\n M8 Greyhound: Armoured vehicle, light armour, crew 3 | 37mm M6, range 180 m, pen 57 mm at 180 m (AP) | AP 40, HE 40 | MGs: coaxial .30 cal M1919 (optic), roof .50 cal M2HB | tows guns | open top, side skirts\n Willys MB .30 cal M1919: Car, unarmoured, crew 3 | MGs: main .30 cal M1919 | tows guns"}
+; -- group h_naval_battalion_platoon --
+; [new] card "naval_battalion_platoon_hero(usa)" cost 4.0 lvl 1 | soldiers vehicle_supporter x2, marine_03 x27, mgun x3 | vehicles 30_browning_m1919a4 | tags usa hero 42 | units/usa/vehicles_42.set:124
+; carddesc v1 8c5a5092 2026-12-27
+{"naval_battalion_platoon_hero(usa)" "Brings: .30 cal M1919A4 Browning M2 Tripod, 30 men\n Machine gun | Crew 2\n MGs: .30 cal M1919A4 mounted\n Men 30 | Skill 4 (3 men 3)\n Weapons: M1903A3 Springfield x27, M1918 B.A.R. x3"}
+; -- group h_captured_stug_iii --
+; [new] card "captured_stug_iii_hero(usa)" cost 4.0 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug3g | tags medium hero y44 usa | units/usa/vehicles_43-45.set:215
+; carddesc v1 d7f84907 2026-12-27
+{"captured_stug_iii_hero(usa)" "Brings: StuG III Ausf. G\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}

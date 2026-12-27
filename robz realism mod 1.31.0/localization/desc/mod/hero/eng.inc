@@ -186,3 +186,55 @@
 ; -- group h_captured_panther_cuckoo --
 ; [new] card "captured_panther_cuckoo_hero(eng)" cost 12.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz5g | tags heavy hero 45 eng | units/eng/vehicles_45.set:185
 {"captured_panther_cuckoo_hero(eng)" "Captured Panther 'Cuckoo'"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_operation_tombola --
+; [new] card "operation_tombola_hero(eng)" cost 5.0 lvl 1 | soldiers eng_sas_cpl, eng_sas_2ic, eng_sas_bran_assist, eng_sas_at_rifle, eng_sas_bren2 x2, eng_sas_bren2_assist x2, eng_sas_rifle1, eng_sas_at_rifle_assist, eng_paratrooper_carbine x2, rus/rus_partisan_rifle x9, rus/rus_partisan_smg x12, rus/rus_partisan_mp38 x6, rus/rus_partisan_at x3, rus/rus_partisan_mg x3 | vehicles airborne_spawner, airborne_spawner_m8_howitzer | tags eng hero 45 | units/eng/vehicles_45.set:184
+{"operation_tombola_hero(eng)" "Operation Tombola"}
+; -- group h_captured_m11_39_troop --
+; [new] card "captured_m11_39_troop_hero(eng)" cost 4.0 lvl 1 | soldiers tankman x6, tkman2_rev x3 | vehicles m1139, m1139, m1139 | tags eng medium hero 41 | units/eng/vehicles_41.set:118
+{"captured_m11_39_troop_hero(eng)" "3x Captured M11/39"}
+; -- group h_nijmegen_assault_group --
+; [new] card "nijmegen_assault_group_hero(eng)" cost 5.0 lvl 1 | soldiers tankman x4, tankman2, usa/usa_elite_sgt x2, usa/usa_82ndairborne_carbine x4, usa/usa_82ndairborne_sniper x2, usa/usa_82ndairborne_rifle x6, usa/usa_elite_grenadier x2, usa/usa_82ndairborne_bar x2, usa/usa_82ndairborne_barassist x2, usa/usa_82ndairborne_mg x2, usa/usa_82ndairborne_mgassist x2 | vehicles m4a4 | tags eng medium hero y44 | units/eng/vehicles_43-44.set:252
+{"nijmegen_assault_group_hero(eng)" "Nijmegen Assault Group"}
+; -- group h_salamaua_raiders --
+; [new] card "salamaua_raiders_hero(eng)" cost 3.0 lvl 1 | soldiers eng_anzac_sl x2, eng_anzac_smg_thompson x4, eng_anzac_mg x2, eng_anzac_rifle x6, eng_pioneer_1trench x4 | tags frontline_cp infantry eng hero 42 | units/eng/vehicles_42.set:135
+{"salamaua_raiders_hero(eng)" "Salamaua Raiders"}
+; -- group h_paradropped_field_gun --
+; [new] card "paradropped_field_gun_hero(eng)" cost 3.0 lvl 1 | soldiers eng_paratrooper_carbine x2 | vehicles airborne_spawner_m8_howitzer | tags eng hero 43 | units/eng/vehicles_43-44.set:201
+{"paradropped_field_gun_hero(eng)" "Paradropped Field Gun"}
+; -- group h_bridge_demolition_half_t --
+; [new] card "bridge_demolition_half_troop_hero(eng)" cost 3.0 lvl 1 | soldiers tankman x2, tankman2, vehicle_supporter x5, eng_at_miner x4 | vehicles mk2daimler_43, m3_eng_single, willysmb_eng | tags eng hero y44 | units/eng/vehicles_43-44.set:233
+{"bridge_demolition_half_troop_hero(eng)" "Bridge Demolition Half-Troop"}
+; -- group h_south_pacific_scouts --
+; [new] card "south_pacific_scouts_hero(eng)" cost 2.0 lvl 1 | soldiers eng_anzac_sl x2, eng_anzac_smg x4, eng_anzac_rifle x10, eng_anzac_mg x2 | tags frontline_cp infantry eng hero 43 | units/eng/vehicles_43-44.set:185
+{"south_pacific_scouts_hero(eng)" "South Pacific Scouts"}
+; -- group h_tennis_court_tank --
+; [new] card "tennis_court_tank_hero(eng)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2, eng_squadleader, eng_squadleader_asst, eng_rifleman_smoke x4, eng_rifle_grenadier, eng_mgun, eng_mgun_asst, eng_piat_rifle | vehicles grant_m3 | tags eng medium hero y44 | units/eng/vehicles_43-44.set:236
+{"tennis_court_tank_hero(eng)" "Tennis Court Tank"}
+; -- group h_catalina_gun_crews --
+; [new] card "catalina_gun_crews_hero(eng)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles browning_m2hb, browning_m2hb | tags eng hero 42 | units/eng/vehicles_42.set:120
+{"catalina_gun_crews_hero(eng)" "Catalina Gun Crews"}
+; -- group h_dalforce_volunteers --
+; [new] card "dalforce_volunteers_hero(eng)" cost 3.0 lvl 1 | soldiers usa/shotgun x24, rus/rus_partisan_rifle x16 | tags frontline_cp infantry eng hero 42 | units/eng/vehicles_42.set:139
+{"dalforce_volunteers_hero(eng)" "Dalforce Volunteers"}
+; -- group h_andersons_column --
+; [new] card "andersons_column_hero(eng)" cost 4.0 lvl 1 | soldiers vehicle_supporter x4, aus_sl x3, aus_2ic x3, aus_rifle x18, aus_bren x3, aus_bren_asst x3 | vehicles universal_carrier, qf2_40 | tags eng hero 42 | units/eng/vehicles_42.set:145
+{"andersons_column_hero(eng)" "Anderson's Column"}
+; -- group h_kasserine_rearguard --
+; [new] card "kasserine_rearguard_hero(eng)" cost 4.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles mk3_43, mk3_43, mk6_42 | tags eng hero 43 | units/eng/vehicles_43-44.set:204
+{"kasserine_rearguard_hero(eng)" "Kasserine Rearguard"}
+; -- group h_falluja_column --
+; [new] card "falluja_column_hero(eng)" cost 3.0 lvl 1 | soldiers veh_supp_smle x2, sqldr_40_th x2, rifle_40 x16, mgun_40 x2 | vehicles m8_howitzer | tags eng artillery hero 41 | units/eng/vehicles_41.set:111
+{"falluja_column_hero(eng)" "Falluja Column"}
+; -- group h_commandos_and_sherman --
+; [new] card "commandos_and_sherman_hero(eng)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2, eng_commando_cpl_smg, eng_commando_sl, eng_commando_smg x2, eng_commando_carbine x2, eng_commando_bren x2, eng_commando_bren_assist x2 | vehicles m4a4 | tags eng medium hero 45 | units/eng/vehicles_45.set:172
+{"commandos_and_sherman_hero(eng)" "Commandos and Sherman"}
+; -- group h_dual_captured_47mm_at_gu --
+; [new] card "dual_captured_47mm_at_gun_hero(eng)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles pak47, pak47 | tags eng hero 42 | units/eng/vehicles_42.set:123
+{"dual_captured_47mm_at_gun_hero(eng)" "2x Captured 47mm AT Guns"}
+; -- group h_hughesiliers --
+; [new] card "hughesiliers_hero(eng)" cost 3.0 lvl 1 | soldiers veh_supp_smle x27, mgun_40 x3 | tags frontline_cp infantry eng hero 41 | units/eng/vehicles_41.set:115
+{"hughesiliers_hero(eng)" "Hughesiliers"}
+; -- group h_hill_levies --
+; [new] card "hill_levies_hero(eng)" cost 3.0 lvl 1 | soldiers gurk_2ic x3, veh_supp_smle x21, ind_bren x3 | tags frontline_cp infantry eng hero y44 | units/eng/vehicles_43-44.set:240
+{"hill_levies_hero(eng)" "Hill Levies"}
