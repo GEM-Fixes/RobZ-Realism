@@ -29,6 +29,7 @@ files: change them by hand. The check reads them, and `--fix` writes `men` and `
 1. A formation, a line, a source: `plan.json` (one formation in a line). A name: `conquest_names.py`.
    `packs.json` has more formations and companies and all sections, ready as lists, with their names and sources.
    Give an army at least two sections that are not unique in every sector where it has a formation. The sections of the Pacific stand there too.
+   The last ones, `sec_<army>_engineering`, have no `sectors`: each army has its engineering section in all its years and every sector. `title` gives them one name together.
    `supply.json` has the supply units of every battalion.
    `cards_by_year.json` says which card stands for a card name in a year (`names`), and which names have no card in a year (`left_out`).
    Lists may use the plain name; make_conquest_lists.py writes the name of the year.

@@ -12,6 +12,11 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Conquest: an engineering section for every army (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "Every army in every scenario should have a basic engineering section with 2 2 man squad of mine disposals that have their trench shovels."
+- sections.set: each of the 9 armies has an "Engineering section" in all its years and every sector: 2 squads of 2 men, each man with a mine detector and a trench shovel, at the prices of the buy menu (1 point, Ostfront Veterans 2). New card for it, sold in Conquest only: Guards Mine Disposal Experts, 70 MP. Names in nine languages; no native speaker has read them.
+
 ## No support for AS64 before 1.3 any more (2026-12-27, not run in the game)
 
 Owner 2026-12-27: "we can drop the as2 pre 1.3 back support for robz and it's note made earlier". Closes N-930.

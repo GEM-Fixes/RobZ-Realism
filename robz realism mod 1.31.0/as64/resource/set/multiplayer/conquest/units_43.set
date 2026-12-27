@@ -187,4 +187,7 @@
 	{"riflemen_signallers_cq(rus)" {charge 0} {tags "frontline_cp infantry inf_only 43 rus"} {group "cq_n240"} {button "squad1"} {content "mp/rus/rus_sl_rifle:1 mp/rus/rus_smg:2 mp/rus/rus_rifle:3 mp/rus/vehicle_supporter_single:3"} {info "riflemans_riflev4(rus)"} {level 1} {cost 88} {fore 1.0}}	; rus_turkish_wall
 	{"dismounted_tank_crew_cq(rus)" {charge 0} {tags "frontline_cp infantry inf_only tankmans 43 rus"} {group "cq_n241"} {button "squad2"} {content "mp/rus/rus_vet_tankman2_single:1 mp/rus/rus_tankman2_single:4 mp/rus/rus_tankman_single:2"} {info "tankmans_sb(rus)"} {level 1} {cost 62} {fore -1.0}}	; rus_turkish_wall
 	{"river_assault_smg_cq(rus)" {charge 0} {tags "frontline_cp infantry inf_only 43 rus"} {group "cq_n242"} {button "squad1"} {content "mp/rus/rus_squadleader2_43:1 mp/rus/rus_smg2:7"} {info "smgs(rus)"} {level 1} {cost 98} {fore 1.0}}	; rus_desna_group
+
+	; Engineering section of the Guards: no list sells them mine disposal experts. The men are of their sapper squad, the price is that of the Red Army card
+	{"sappers_cq(rus_guard)" {charge 0} {tags "frontline_cp infantry inf_only engineers 43 rus_guard"} {group "cq_n243"} {button "squad2"} {content "mp/rus_guard/guard_sapper_rifle3:2"} {level 1} {cost 70} {fore 0}}	; sec_rus_guard_engineering
 }

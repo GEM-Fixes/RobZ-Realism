@@ -359,4 +359,7 @@
 	{"bridge_engineer_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 44 45 usa"} {group "cq_n409"} {button "squad1"} {content "mp/usa/usa_engineer_squadleader:1 mp/usa/usa_smg_m3:1 mp/usa/usa_engineer4:2 mp/usa/usa_saper:2 mp/usa/usa_rifle:4"} {info "engineers(usa)"} {level 1} {cost 134} {fore 1.0}}	; usa_task_force_weaver
 	{"french_resistance_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 44 45 usa"} {group "cq_n410"} {button "squad1"} {content "mp/rus/rus_partisan_mp38:3 mp/rus/rus_partisan_rifle:6 mp/rus/rus_partisan_mg:1"} {info "riflemans(usa)"} {level 1} {cost 83} {fore 1.0}}	; usa_task_force_a_brittany
 	{"dismounted_tank_crew_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 44 45 usa"} {group "cq_n411"} {button "squad1"} {content "mp/usa/usa_smg_m3:1 mp/usa/usa_tankman2_single:4 mp/usa/usa_rifle3:3"} {info "riflemans(usa)"} {level 1} {cost 96} {fore 1.0}}	; usa_task_force_hogan
+
+	; Engineering section of the Guards: no list sells them mine disposal experts. The men are of their sapper squad, the price is that of the Red Army card
+	{"sappers_cq(rus_guard)" {charge 0} {tags "frontline_cp infantry inf_only engineers 44 45 rus_guard"} {group "cq_n412"} {button "squad2"} {content "mp/rus_guard/guard_sapper_rifle3:2"} {level 1} {cost 70} {fore 0}}	; sec_rus_guard_engineering
 }

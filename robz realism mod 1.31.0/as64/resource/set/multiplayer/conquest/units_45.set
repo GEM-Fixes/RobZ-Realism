@@ -213,4 +213,7 @@
 	{"rifle_tank_riders_cq(rus)" {charge 0} {tags "frontline_cp infantry inf_only 45 rus"} {group "cq_n304"} {button "squad1"} {content "mp/rus/rus_squadleader_smg:1 mp/rus/rus_smg:3 mp/rus/rus_rifle:4 mp/rus/rus_mgun:1 mp/rus/rus_mgun_asst:1"} {info "riflemans_riflev4(rus)"} {level 1} {cost 125} {fore 1.0}}	; rus_golzow_riders
 	{"mountain_rifle_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 45 usa"} {group "cq_n305"} {button "squad1"} {content "mp/usa/usa_sl_m1:1 mp/usa/usa_rifle:7 mp/usa/usa_rifle_grenadier:1 mp/usa/usa_mgun:1 mp/usa/usa_mgun_asst:1 mp/usa/usa_sniper:1"} {info "riflemans(usa)"} {level 1} {cost 203} {fore 1.0}}	; usa_task_force_darby
 	{"tank_rider_rifle_cq(usa)" {charge 0} {tags "frontline_cp infantry inf_only 45 usa"} {group "cq_n306"} {button "squad1"} {content "mp/usa/usa_sl_m1:1 mp/usa/usa_smg_m3:1 mp/usa/usa_rifle:6 mp/usa/usa_mgun:1 mp/usa/usa_bazooker:1"} {info "riflemans(usa)"} {level 1} {cost 144} {fore 1.0}}	; usa_task_force_byrne
+
+	; Engineering section of the Guards: no list sells them mine disposal experts. The men are of their sapper squad, the price is that of the Red Army card
+	{"sappers_cq(rus_guard)" {charge 0} {tags "frontline_cp infantry inf_only engineers 45 rus_guard"} {group "cq_n307"} {button "squad2"} {content "mp/rus_guard/guard_sapper_rifle3:2"} {level 1} {cost 70} {fore 0}}	; sec_rus_guard_engineering
 }

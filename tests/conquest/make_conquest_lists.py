@@ -278,7 +278,7 @@ def pack_blocks(writer, packs):
         formations.append("\t}")
     for kind, word, group, out in (("companies", "attached", "company", companies), ("sections", "section", "section", sections)):
         for one in packs[kind]:
-            out += ['\t{%s "%s" "%s" "%s"' % (word, one["id"], one["army"], text(group + "/" + one["id"]))] + head(one)
+            out += ['\t{%s "%s" "%s" "%s"' % (word, one["id"], one["army"], text(one.get("title", group + "/" + one["id"])))] + head(one)
             out += ["\t\t{units"] + [line(one, item) for item in one["lines"]] + ["\t\t}", "\t}"]
     return formations, companies, sections
 
