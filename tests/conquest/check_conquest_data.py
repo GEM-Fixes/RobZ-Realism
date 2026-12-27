@@ -921,7 +921,9 @@ def check_supply_cards(mod, atlas, one, where):
 
 
 def check_pictures(mod, blocks):
-    """A card of Conquest's own shows its picture, or that of the unit it is a version of (CardPictures.cpp)."""
+    """A card of Conquest's own shows its picture, or that of the unit it is a version of (CardPictures.cpp).
+
+    Its {info} does not count: the menus load no cards and know only the name, so it helps in a battle alone."""
     folder = os.path.join("interface", "scene", "unit_icon")
     files = set()
     for root in (os.path.dirname(os.path.dirname(mod.maps)), mod.resource, os.path.join(mod.folder, "as64", "resource")):
@@ -936,7 +938,7 @@ def check_pictures(mod, blocks):
     used = {line[2].lower() for one in blocks for line in one["lines"]}
     for name in sorted(used & set(own)):
         unit, bracket, army = name.partition("(")
-        asked = [name, unit, own[name].fields.get("info", "").lower()]
+        asked = [name, unit]
         for ending in ("_cq", "_drop"):
             unit = unit[:-len(ending)] if unit.endswith(ending) else unit
             asked += [unit + bracket + army, unit]
