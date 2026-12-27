@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Uniforms of the Afrika Korps and missing textures (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "some guys like the afrika corp infantry have broken skins" and "make sure anything uses those names are repointed".
+- The Afrika Korps wore field grey instead of tan. A material must not name a texture with "#": the game removes everything from the "#" on when the soldier appears and loads the plain texture.
+- The desert uniform and gear have names without "#" now. The squad leader uses the rifleman's uniform texture; his own had a dark shadow painted on the chest for another model.
+- The same change for the Afrika Korps helmet, the winter helmet helmet_ger_w1 and three skins that no soldier uses (ger-rifleman-ss1, rus-mgunner_w, rus_sailor_hp).
+- Bulgarian and Italian officers (boots), usa-mgun, usa-sgt and us_bazooker (web gear) named a texture that is not in their folder. They use the shared one now.
+
 ## Cards of Conquest in the years that use them (2026-12-26, not run in the game)
 
 Owner 2026-12-26: "Just add them to the proper years in robz". Every card: BALANCE.md, first topic.
