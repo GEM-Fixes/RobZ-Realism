@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Matches of 1944 and 1945 start again (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Also got this trying to start 1943 usa" and "fix the quotes".
+- No match started with the unit lists of 1944, 1944-45 and 1945 ("string or ident expected"). Three cards of elite Germany, 2cm_flakvierling38, 75mm_leig18 and 15_cm_sig33, have names that begin with a number, and their macro passed the name to {info} without quotes.
+- All 33 macro lines that did this have quotes now (_macros.inc 9, vehicles.set 23, years_compat.set 1).
+
 ## Uniforms of the Afrika Korps and missing textures (2026-12-26, not run in the game)
 
 Owner 2026-12-26: "some guys like the afrika corp infantry have broken skins" and "make sure anything uses those names are repointed".

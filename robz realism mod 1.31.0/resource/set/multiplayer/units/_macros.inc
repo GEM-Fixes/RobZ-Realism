@@ -138,7 +138,7 @@
 		{group "%group"}
 		{button "%button"}
 		{content "%vehicle1 ( mp/%side/vehicle_supporter:%crew )"}
-		{info %vehicle1}
+		{info "%vehicle1"}
 		{level %level}
 		{cost %cost}
 		{fore %fore}
@@ -183,7 +183,7 @@
 		{group "%group"}
 		{button "%button"}
 		{content "%vehicle1 ( mp/%side/%member1 mp/%side/%member2 )"}
-		{info %vehicle1}
+		{info "%vehicle1"}
 		{level %level}
 		{cost %cost}
 		{fore %fore}
@@ -211,7 +211,7 @@
 		{group "%group"}
 		{button "%button"}
 		{content "%vehicle1 ( mp/%side/tankman:%crew1 mp/%side/tankman2:%crew2 )"}
-		{info %vehicle1}
+		{info "%vehicle1"}
 		{level %level}
 		{cost %cost}
 		{fore %fore}
@@ -268,7 +268,7 @@
 		{level %level}
 		{cost %cost}
 		{fore %fore}
-		{info %vehicle2}
+		{info "%vehicle2"}
 	}
 )
 
@@ -323,7 +323,7 @@
 		{group "%group"}
 		{button "%button"}
 		{content "%vehicle1 ( mp/%side/tankman:%crew1 mp/%side/tankman2:%crew2 )"}
-		{info %vehicle1}
+		{info "%vehicle1"}
 		{level %level}
 		{cost %cost}
 		{fore %fore}
@@ -577,7 +577,7 @@
 		{group "%group"}
 		{button "%button"}
 		{content "%vehicle1 ( mp/%side/vehicle_supporter:%crew )"}
-		{info %vehicle1}
+		{info "%vehicle1"}
 		{level %level}
 		{cost %cost}
 		{fore %fore}
@@ -1170,7 +1170,7 @@
 		{group "%group"}
 		{button "%button"}
 		{content "%vehicle1 ( mp/%side/tankman2:%crew2 mp/%side/tankman:%crew1 )"}
-		{info %vehicle1}
+		{info "%vehicle1"}
 		{level %level}
 		{cost %cost}
 		{fore %fore}
@@ -1481,7 +1481,7 @@
 		{group "%group"}
 		{button "%button"}
 		{content "%vehicle1 ( mp/rus_guard/tankman:%crew1 mp/rus_guard/tankman2:%crew2 )"}
-		{info %vehicle1}
+		{info "%vehicle1"}
 		{level %level}
 		{cost %cost}
 		{fore %fore}
@@ -1509,7 +1509,7 @@
 		{group "%group"}
 		{button "%button"}
 		{content "%vehicle1 ( mp/%side/tankman2:%crew2 mp/%side/tankman:%crew1 )"}
-		{info %vehicle1}
+		{info "%vehicle1"}
 		{level %level}
 		{cost %cost}
 		{fore %fore}
