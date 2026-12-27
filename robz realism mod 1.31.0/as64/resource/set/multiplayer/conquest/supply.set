@@ -9,7 +9,7 @@
 {conquest
 	; German infantry and Jäger
 	{supply "ger" {years 42}	; 4 to 10 ammunition wagons
-		{formations "ger_305_infantry" "ger_164_light" "ger_pioneers_barrikady"}
+		{formations "ger_305_infantry" "ger_164_light" "ger_pioneers_barrikady" "ger_halfaya_bach"}
 		{plain}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
@@ -20,7 +20,7 @@
 		}
 	}
 	{supply "ger" {years 43}	; 17 ammunition wagons, 1 lorry of 3 tons, tractors for the 12 cm mortars
-		{formations "ger_164_light" "ger_320_infantry" "ger_78_sturm" "ger_97_jager" "ger_18_artillery"}
+		{formations "ger_164_light" "ger_320_infantry" "ger_78_sturm" "ger_97_jager" "ger_18_artillery" "ger_group_djedeida"}
 		{plain}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
@@ -130,7 +130,8 @@
 		}
 	}
 	{supply "ger" {years 42}	; 2 lorries of each rifle company for fuel, equipment and ammunition; one of them counts
-		{formations "ger_90_light" "ger_29_motorised" "ger_16_motorised" "ger_sv_288" "ger_recon_africa" "ger_flak_group"}
+		{formations "ger_90_light" "ger_29_motorised" "ger_16_motorised" "ger_sv_288" "ger_recon_africa" "ger_flak_group"
+			"ger_desert_column"}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
 			{supply "blitz3_6" 3 2 2 100}
@@ -140,7 +141,7 @@
 		}
 	}
 	{supply "ger" {years 43}	; 2 lorries of each rifle company for fuel, equipment and ammunition; one of them counts
-		{formations "ger_90_light" "ger_recon_africa" "ger_flak_group"}
+		{formations "ger_90_light" "ger_recon_africa" "ger_flak_group" "ger_dak_kasserine"}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
 			{supply "blitz3_6" 3 2 2 100}
@@ -162,7 +163,7 @@
 	}
 	{supply "ger" {years 43}	; no number found: the least that every battalion has
 		{formations "ger_24_panzer" "ger_15_panzer" "ger_grossdeutschland" "ger_20_panzergrenadier" "ger_653_ferdinand" "ger_kg_lang"
-			"ger_560_hornisse"}
+			"ger_560_hornisse" "ger_group_hudel"}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
 			{supply "ammo_box_ger_inf" 3 1 2 25}
@@ -172,7 +173,7 @@
 	}
 	{supply "ger" {years 44}	; no number found: the least that every battalion has
 		{formations "ger_24_panzer" "ger_grossdeutschland" "ger_20_panzergrenadier" "ger_hermann_goring" "ger_21_panzer" "ger_2_panzer"
-			"ger_panzer_lehr" "ger_653_ferdinand"}
+			"ger_panzer_lehr" "ger_653_ferdinand" "ger_strachwitz_narva" "ger_heavy_regiment_baeke" "ger_panzer_formation_friebe"}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
 			{supply "ammo_box_ger_inf" 3 1 2 30}
@@ -192,7 +193,7 @@
 	}
 	{supply "ger" {years 45}	; no number found: the least that every battalion has
 		{formations "ger_20_panzergrenadier" "ger_hermann_goring" "ger_21_panzer" "ger_2_panzer" "ger_panzer_lehr" "ger_3_panzergrenadier"
-			"ger_muncheberg" "ger_kurmark"}
+			"ger_muncheberg" "ger_kurmark" "ger_gruppe_grafenwoehr" "ger_panzer_brigade_kurland"}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
 			{supply "ammo_box_ger_inf" 3 1 2 25}
@@ -239,7 +240,7 @@
 		}
 	}
 	{supply "ger" {years 43}	; no number found: the least that every battalion has
-		{formations "ger_2_parachute" "ger_3_mountain" "ger_koch"}
+		{formations "ger_2_parachute" "ger_3_mountain" "ger_koch" "ger_leros_kuehne"}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
 			{supply "ammo_box_ger_inf" 3 1 2 25}
@@ -295,7 +296,7 @@
 		}
 	}
 	{supply "ger_ss" {years 42}	; no number found: the least that every battalion has
-		{formations "ss_5_panzer"}
+		{formations "ss_5_panzer" "gerss_kumm_rzhev"}
 		{plain}
 		{units
 			{supply "blitz3_6art_ss(ger_ss)" 2 2 2 300}
@@ -349,7 +350,7 @@
 	; Italy, Romania and Hungary
 	{supply "axis_minor" {years 42}	; no number found: the least that every battalion has
 		{formations "it_folgore" "it_bersaglieri" "ro_infantry_volga" "hun_1_field_armoured" "hun_light_don" "rom_1_armoured_chir"
-			"it_alpini_don" "it_132_tank" "it_sabratha"}
+			"it_alpini_don" "it_132_tank" "it_sabratha" "cro_italian_legion"}
 		{units
 			{supply "fiat626_art" 2 2 2 300}
 			{supply "ammo_box_axm_inf" 3 1 2 50}
@@ -412,7 +413,8 @@
 	; Japanese infantry
 	{supply "jap" {years 42}	; ammunition section of 60 men, most of them with the horses
 		{formations "jap_38_division" "jap_south_seas" "jap_ichiki" "jap_41_infantry" "jap_55_division" "jap_33_division"
-			"jap_2_division" "jap_buna_garrison" "jap_21_heavy_artillery" "jap_sumiyoshi" "jap_oka_gifu"}
+			"jap_2_division" "jap_buna_garrison" "jap_21_heavy_artillery" "jap_sumiyoshi" "jap_oka_gifu" "jap_big_pocket"
+			"jap_sanananda_junction"}
 		{plain}
 		{units
 			{supply "isuzutx40art" 2 2 2 300}
@@ -434,7 +436,8 @@
 	}
 	{supply "jap" {years 44}	; ammunition section of 60 men, most of them with the horses
 		{formations "jap_36_division" "jap_43_division" "jap_35_division" "jap_224_infantry" "jap_15_division" "jap_33_division"
-			"jap_31_division" "jap_18_division" "jap_50_infantry" "jap_24_brigade" "jap_myitkyina" "jap_saipan_artillery"}
+			"jap_31_division" "jap_18_division" "jap_50_infantry" "jap_24_brigade" "jap_myitkyina" "jap_saipan_artillery"
+			"jap_parry"}
 		{plain}
 		{units
 			{supply "isuzutx40art" 2 2 2 300}
@@ -457,7 +460,7 @@
 	{supply "jap" {years 45}	; ammunition section of 60 men, most of them with the horses
 		{formations "jap_109_division" "jap_62_division" "jap_23_division" "jap_145_infantry" "jap_24_division" "jap_44_brigade"
 			"jap_33_division" "jap_31_division" "jap_18_division" "jap_2_division" "jap_meiktila_garrison" "jap_meiktila_guns"
-			"jap_kakazu"}
+			"jap_kakazu" "jap_zigzag" "jap_sea_raiding_foot"}
 		{plain}
 		{units
 			{supply "isuzutx40art" 2 2 2 300}
@@ -706,7 +709,7 @@
 	}
 	{supply "usa" {years 44}	; no number found: the least that every battalion has
 		{formations "usa_2_ranger" "usa_4_cavalry" "usa_marauders" "usmc_2_marine" "usmc_3_marine" "usmc_4_marine"
-			"usmc_tank_group" "usmc_2_armored_amphibian"}
+			"usmc_tank_group" "usmc_2_armored_amphibian" "usa_task_force_butler" "usa_brest_guns"}
 		{units
 			{supply "gmc_art" 2 2 2 200}
 			{supply "ammo_box_us_inf" 3 1 2 30}
@@ -725,7 +728,7 @@
 	}
 	{supply "usa" {years 45}	; no number found: the least that every battalion has
 		{formations "usa_2_ranger" "usa_6_ranger" "usa_4_cavalry" "usa_1_cavalry" "usmc_1_marine" "usmc_3_marine"
-			"usmc_4_marine" "usmc_5_marine" "usmc_6_marine" "usmc_tank_group" "usmc_2_armored_amphibian"}
+			"usmc_4_marine" "usmc_5_marine" "usmc_6_marine" "usmc_tank_group" "usmc_2_armored_amphibian" "usa_task_force_hudelson"}
 		{units
 			{supply "gmc_art" 2 2 2 200}
 			{supply "ammo_box_us_inf" 3 1 2 30}
@@ -852,7 +855,7 @@
 
 	; Tank and armoured brigades
 	{supply "eng" {years 42}	; 16 cargo lorries, weak source, table of 1944 for all years
-		{formations "eng_23_armoured" "eng_7_armoured_brigade"}
+		{formations "eng_23_armoured" "eng_7_armoured_brigade" "eng_knil_mobile" "eng_stopcol"}
 		{units
 			{supply "bedford_art" 6 2 2 300}
 			{supply "ammo_box_eng_inf" 3 1 2 25}
@@ -1086,7 +1089,7 @@
 
 	; Soviet tank brigades
 	{supply "rus" {years 42}	; 13 light lorries for ammunition and spare parts
-		{formations "rus_6_tank" "rus_235_flame_tank" "rus_241_m3"}
+		{formations "rus_6_tank" "rus_235_flame_tank" "rus_241_m3" "rus_52nd_tank_brigade"}
 		{units
 			{supply "zis5art" 2 2 2 300}
 			{supply "zis5" 6 2 2 100}
