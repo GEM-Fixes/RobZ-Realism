@@ -13,4 +13,8 @@
 	{projectileDamage 38}
 	("damage" a(36) b(23) c(13) d(8) e(5))	; 2026-12-05 owner: "Fix the Axis minor guns": was a(38) b(22) c(16) d(8) e(3); 20 mm Breda / Scotti AP 36 mm at 0 to 100 m [H miniatures.de Breda]; fall shape of Gates of Hell 20mm_itk35 31/20/11/7/4 [G] converted, 36/23/13/8/5 at 10/500/1000/1500/2000 m [E]
 	("accuracy_zenite_medium")
+	{burst	; 2026-12-27 owner: "Do the cannons and as guns leave the mg34/42" (burst lengths): as the other 20 mm guns. Was none: single shots for units on their own, no burst mode
+		{short 2.5 1}
+		{long 7 2}
+	}
 }

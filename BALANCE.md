@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_H. Burst lengths of cannons and AA guns (2026-12-27)
 0zzzzzzzzz_G. 75 more special points cards for 1941 to 1945 (2026-12-27)
 0zzzzzzzzz_F. Items on the ground: own limits for special weapons, charges, shells and gear (2026-12-26)
 0zzzzzzzzz_E. Fiat 35 engineering truck for the Axis minors (2026-12-26)
@@ -278,6 +279,22 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_H. Burst lengths of cannons and AA guns (2026-12-27)
+
+Owner 2026-12-27: "Do the cannons and as guns leave the mg34/42". Not run in the game. Long: targets up to a third of the range; short: farther ones. Rounds of all barrels together.
+
+| Weapon | Was | Now |
+|---|---|---|
+| 20 mm Breda of the AB 41 (20mm_m35) | none | short 2.5 ± 1, long 7 ± 2 |
+| Flakvierling 38, Wirbelwind (20mm_flak38_x4), Skink (20mm_polsten_x4) | short 2.5 ± 1, long 7 ± 2 | short 10 ± 2, long 28 ± 8 |
+| M15 Contraereo (20mm_scotti_x4), M19 (40mm_m19), Kugelblitz (30mm_mk103x2) | short 2.5 ± 1, long 7 ± 2 | short 5 ± 1, long 14 ± 4 |
+| Quad Maxim of the GAZ-AAA (maxim_quad) | short 5 ± 0.1, long 10 ± 1 | short 20, long 40 ± 4 |
+| M16, Maxson (browning_x4_aa) | the base game's | short 20, long 40 ± 4 |
+| M15A1 .50 cal twin (browning_x2_aa) | the base game's | short 10, long 20 ± 2 |
+| Toldi I, Csaba, L3/35 with 20 mm (20mm_solothurn) | short 2, long 10 | short 2, long 2 |
+
+Rate of fire, reload, accuracy, damage and range did not change.
 
 ## 0zzzzzzzzz_G. 75 more special points cards for 1941 to 1945 (2026-12-27)
 

@@ -184,6 +184,9 @@ In AS64 versions with a burst mode of their own, its button replaces the RobZ on
 machine guns, and a gun keeps its target and its aim between two bursts. Every unit starts in burst mode, as before.
 Older AS64 versions, Classic and the original game keep the RobZ button. Not yet tested in a match.
 
+Anti-aircraft guns with two or four barrels, like the Flakvierling, the M16 and the M19, fire longer bursts. The AB 41 fires bursts
+too, and the 20 mm of the Toldi I fires two rounds at a time. Not yet tested in a match.
+
 ## Tyres and wheels
 
 A bullet, fragment or 20 mm round that hits a tyre now makes a hole instead of breaking the wheel at once, and an

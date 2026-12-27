@@ -11,6 +11,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Burst lengths of cannons and AA guns (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "Do the cannons and as guns leave the mg34/42". Values: BALANCE.md, first topic.
+- Guns with two or four barrels fire longer bursts: the engine counts the rounds of all barrels together, so a Flakvierling fired two rounds or fewer from each barrel. Changed: Flakvierling 38, Wirbelwind, Skink, M15 Contraereo, quad Maxim, M16, Maxson, M15A1 (.50 cal), M19, Kugelblitz.
+- The AB 41 had no burst lengths. It fires bursts now and has the burst mode of AS64.
+- The 20 mm Solothurn of the Toldi I, the Csaba and the L3/35 fires 2 rounds at a time: the real gun was semi-automatic and the magazine holds 4.
+- The .50 cal of the M16, Maxson and M15A1 is a gun of the base game. Two new files (browning_x4_aa, browning_x2_aa) take everything from it but the burst. Single .50 cal guns did not change.
+- The lengths also hold for units that choose their targets in full auto, in every version of AS64 and in the original game.
+- Not changed: MG 34, MG 42, the twin MG 13 and the twin Breda 38 (owner 2026-12-27: "are not aa mounts in these cases").
+
 ## Squads of their own for the improvised units of Conquest, and 189 more units (2026-12-27, not run in the game)
 
 Owner 2026-12-27: "Yes, make unique squads", "Ship what you have now for robz conquest and note what needs done yet for the future".
