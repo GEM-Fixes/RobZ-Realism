@@ -1,4 +1,4 @@
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,16 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## AS64's burst mode in place of the scripts (2026-12-27, not run in the game)
+
+Owner 2026-12-24: "this is for a replacement for robz system because the robz system is jank so it needs live inside as64". Read by AS64 versions with the feature burstMode, in Enhanced (AS64 main since 2026-12-26).
+- The burst mode button of AS64 takes the place of the RobZ button, in the same cell. It serves machine guns and automatic cannons of vehicles, guns and stands, the coaxial machine guns too.
+- Units start in burst mode, as before, and now with their coaxial machine guns. A unit with the tag full_auto_mode starts in full auto.
+- The gun keeps its target and its aim during the pause. Before, the script switched the weapon off for the pause and dropped both.
+- AS64 1.2.31, 1.3.0 and 1.3.1, Classic and the original game skip the new lines and keep the button and the scripts of RobZ.
+- Saves: no script line moved, so running timers stay. A unit of an older save starts in burst mode, or in full auto if it was set to it.
+- Files: as64/ robz_late.inc (end) and panel_control/right_attack.set.
 
 ## Items on the ground stay longer, the BAR too (2026-12-26, not run in the game)
 

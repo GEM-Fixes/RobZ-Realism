@@ -24,10 +24,13 @@
 		{position 2 1}
 		{condition "disabled"}
 	}
-	{burst_mode
-		{position 3 1}
-		{condition "vehicle single"}
-	}
+	; 2026-12-24 owner: AS64 has a burst mode of its own (feature burstMode, as64/ robz_late.inc): its button comes to this cell by itself.
+	(mod not "as64_burst_mode"
+		{burst_mode
+			{position 3 1}
+			{condition "vehicle single"}
+		}
+	)
 	{smoke_launcher
 		{position 3 0}
 		{condition "vehicle single"}
