@@ -26,6 +26,7 @@ yet: the map picture batch, still running.
 - M24: the turret has a detailed picture. It was one flat color.
 - Unit cards: a small sandbag icon for soldiers who start with a shovel and bags, a small shovel icon for those with a trench shovel. They are painted into copies of the badge (names with _sandbag, _spade), and the portrait line of the breeds names the copy.
 - Partisans wear the old caps again; their new clothes stay. The American armored rifleman grenadier has the skin of the armored rifleman.
+- M24 Chaffee: new engine sounds (idle and rev-up).
 - Skink AA: the new snow pictures have the smaller size of the change of 2026-12-26.
 
 ## Conquest: an engineering section for every army (2026-12-27, not run in the game)
