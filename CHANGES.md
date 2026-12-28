@@ -12,6 +12,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## The smoke buttons take the Italian smoke grenade (2026-12-28, not run in the game)
+
+Owner 2026-12-28: "some smoke grenades like the italians don't show for the smoke throw action" and "The 77 and 15 should be the ap grenades button."
+- The infantry smoke buttons look for an item with the tags "smoke" and "grenade". The Italian CCM 34 (ccm34smoke), the only smoke grenade of the Italian soldiers, had no "smoke" tag, so the buttons neither showed nor counted it. It has the tag now.
+- The British No. 77 and the American M15 are white phosphorus and keep the tags "wp" and "fg": they belong to the button for anti-personnel grenades, burn where they land and stay off the smoke buttons.
+
 ## Anti-tank grenades, charges and fire bottles have a spread (2026-12-28, calculated, not run in the game)
 
 Owner 2026-12-28: "give all of them that spread."
