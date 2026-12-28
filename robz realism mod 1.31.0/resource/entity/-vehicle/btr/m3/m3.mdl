@@ -22,14 +22,14 @@
 				{sequence "repair" {file "body_r.anm"} {speed 0.9}}
 			}
 			{Position 0.43025	0.0522079	14.6536}
-			{VolumeView "body.ply"}
+			{VolumeView "sov_body.ply"}
 			{bone "doorright"
 				{Position 16.0143	-16.1199	13.7607}
-				{VolumeView "doorright.ply"}
+				{VolumeView "sov_doorright.ply"}
 			}
 			{bone "doorleft"
 				{Position 16.0114	16.0912	10.4221}
-				{VolumeView "doorleft.ply"}
+				{VolumeView "sov_doorleft.ply"}
 			}
 			{bone "engine"
 				{parameters "ID=engine;"}
@@ -37,7 +37,7 @@
 					{sequence "repair" {file "engine_r.anm"}}
 				}
 				{Position 38.375	-0.0151081	4.91996}
-				{VolumeView "engine.ply"}
+				{VolumeView "sov_engine.ply"}
 				{bone "fxfire1"
 					{Position 0.0	0.0	0.0}
 				}
@@ -50,7 +50,7 @@
 					0	1	0
 					-5.64577	16.8218	-2.03333
 				}
-				{VolumeView "wheell2.ply"}
+				{VolumeView "sov_wheell2.ply"}
 			}
 			{bone revolute "wheelr2"
 				{parameters "ID=trackRight;Radius=0.46;"}
@@ -60,7 +60,7 @@
 					0	1	0
 					-5.64577	-16.866	-2.03333
 				}
-				{VolumeView "wheelr2.ply"}
+				{VolumeView "sov_wheelr2.ply"}
 			}
 			{bone revolute "wheelr7"
 				{parameters "ID=trackRight;Radius=0.46;"}
@@ -70,27 +70,27 @@
 					0	1	0
 					-46.2533	-16.7648	-2.3991
 				}
-				{VolumeView "wheelr7.ply"}
+				{VolumeView "sov_wheelr7.ply"}
 			}
 			{bone "detail1"
 				{Position 18.1102	17.433	11.5645}
-				{VolumeView "detail1.ply"}
+				{VolumeView "sov_detail1.ply"}
 			}
 			{bone "detail3"
 				{Position 16.2368	16.8793	-0.129601}
-				{VolumeView "detail3.ply"}
+				{VolumeView "sov_detail3.ply"}
 			}
 			{bone "detail2"
 				{Position 13.5986	16.8177	2.91144}
-				{VolumeView "detail2.ply"}
+				{VolumeView "sov_detail2.ply"}
 			}
 			{bone "detail4"
 				{Position 14.7279	-16.63	0.5811}
-				{VolumeView "detail4.ply"}
+				{VolumeView "sov_detail4.ply"}
 			}
 			{bone "doorback"
 				{Position -55.628	-6.75625	13.061}
-				{VolumeView "doorback.ply"}
+				{VolumeView "sov_doorback.ply"}
 			}
 			{bone revolute "wheell8"
 				{parameters "ID=trackleft;Radius=0.46;"}
@@ -100,7 +100,7 @@
 					0	1	0
 					-25.7988	16.644	1.18135
 				}
-				{VolumeView "wheell8.ply"}
+				{VolumeView "sov_wheell8.ply"}
 			}
 			{bone revolute "wheelr8"
 				{parameters "ID=trackRight;Radius=0.46;"}
@@ -110,7 +110,7 @@
 					0	1	0
 					-25.7988	-16.6882	1.18135
 				}
-				{VolumeView "wheelr8.ply"}
+				{VolumeView "sov_wheelr8.ply"}
 			}
 			{bone revolute "wheell7"
 				{parameters "ID=trackleft;Radius=0.46;"}
@@ -120,7 +120,7 @@
 					0	1	0
 					-46.2533	18.5457	-2.3991
 				}
-				{VolumeView "wheell7.ply"}
+				{VolumeView "sov_wheell7.ply"}
 			}
 			{bone "fxstop2"
 				{Matrix34
@@ -189,7 +189,7 @@
 			{bone revolute "mgun_rot"
 				{speed 0.03}
 				{Position 2.3273	-8.03266	28.3036}
-				{VolumeView "mgun_rot.ply"}
+				{VolumeView "sov_mgun_rot.ply"}
 				{bone revolute "mgun"
 					{limits -20 40}
 					{speed 0.03}
@@ -211,15 +211,15 @@
 					0	0	1
 					-47.0862	-21.2035	11.1997
 				}
-				{VolumeView "detail5.ply"}
+				{VolumeView "sov_detail5.ply"}
 			}
 			{bone "detail7"
 				{Position -11.5294	21.1054	9.59399}
-				{VolumeView "detail7.ply"}
+				{VolumeView "sov_detail7.ply"}
 			}
 			{bone "detail6"
 				{Position -45.6424	21.1056	11.1997}
-				{VolumeView "detail6.ply"}
+				{VolumeView "sov_detail6.ply"}
 			}
 			{bone revolute "steer_b001"
 				{Matrix34
@@ -235,7 +235,7 @@
 						0.656059	0	-0.75471
 						-0.055584	0.00496674	-1.10063
 					}
-					{VolumeView "handwhee.ply"}
+					{VolumeView "sov_handwhee.ply"}
 				}
 			}
 			{bone "enumerator"
@@ -352,7 +352,7 @@
 						0	1	0
 						0.000244141	2.02294	-1.64415
 					}
-					{VolumeView "wheell1.ply"}
+					{VolumeView "sov_wheell1.ply"}
 				}
 				{bone "rl"
 					{Matrix34
@@ -361,7 +361,7 @@
 						0	0	-1
 						0.137241	0.372641	-1.4069
 					}
-					{VolumeView "rl.ply"}
+					{VolumeView "sov_rl.ply"}
 				}
 			}
 			{bone revolute "steer_r1"
@@ -387,7 +387,7 @@
 						0	1	0
 						0.000240326	-1.86488	-1.64416
 					}
-					{VolumeView "wheelr1.ply"}
+					{VolumeView "sov_wheelr1.ply"}
 				}
 				{bone "rr"
 					{Matrix34
@@ -396,7 +396,7 @@
 						0	0	-1
 						0.137238	-0.213842	-1.4069
 					}
-					{VolumeView "rr.ply"}
+					{VolumeView "sov_rr.ply"}
 				}
 			}
 		}
@@ -483,11 +483,11 @@
 		{bone "wheelsr"
 			{parameters "wheelsR;"}
 			{Position -25.4167	-13.635	4.4556}
-			{VolumeView "wheelsr.ply"}
+			{VolumeView "sov_wheelsr.ply"}
 			{bone "trackr"
 				{parameters "ID=trackright;"}
 				{Position 0.197353	-2.98033	5.07565}
-				{VolumeView "trackr.ply"}
+				{VolumeView "sov_trackr.ply"}
 			}
 			{bone revolute "wheelr6"
 				{parameters "ID=trackRight;Radius=0.46;"}
@@ -497,7 +497,7 @@
 					0	1	0
 					-11.7025	-3.12115	0.0468998
 				}
-				{VolumeView "wheelr6.ply"}
+				{VolumeView "sov_wheelr6.ply"}
 			}
 			{bone revolute "wheelr5"
 				{parameters "ID=trackRight;Radius=0.46;"}
@@ -507,7 +507,7 @@
 					0	1	0
 					-4.43612	-3.12115	0.0468998
 				}
-				{VolumeView "wheelr6.ply"}
+				{VolumeView "sov_wheelr6.ply"}
 			}
 			{bone revolute "wheelr4"
 				{parameters "ID=trackRight;Radius=0.46;"}
@@ -517,7 +517,7 @@
 					0	1	0
 					4.446	-3.12115	0.0468998
 				}
-				{VolumeView "wheelr6.ply"}
+				{VolumeView "sov_wheelr6.ply"}
 			}
 			{bone revolute "wheelr3"
 				{parameters "ID=trackRight;Radius=0.46;"}
@@ -527,7 +527,7 @@
 					0	1	0
 					11.7013	-3.12115	0.0468998
 				}
-				{VolumeView "wheelr6.ply"}
+				{VolumeView "sov_wheelr6.ply"}
 			}
 			{bone "fxtracer3"
 				{Matrix34
@@ -549,11 +549,11 @@
 		{bone "wheelsl"
 			{parameters "wheelsL;"}
 			{Position -25.4167	13.6953	4.4556}
-			{VolumeView "wheelsl.ply"}
+			{VolumeView "sov_wheelsl.ply"}
 			{bone "trackl"
 				{parameters "ID=trackLeft;"}
 				{Position 0.197353	2.98672	5.07565}
-				{VolumeView "trackl.ply"}
+				{VolumeView "sov_trackl.ply"}
 			}
 			{bone revolute "wheell6"
 				{parameters "ID=trackleft;Radius=0.46;"}
@@ -563,7 +563,7 @@
 					0	1	0
 					-11.7025	3.12115	0.0469027
 				}
-				{VolumeView "wheell6.ply"}
+				{VolumeView "sov_wheell6.ply"}
 			}
 			{bone revolute "wheell5"
 				{parameters "ID=trackleft;Radius=0.46;"}
@@ -573,7 +573,7 @@
 					0	1	0
 					-4.43612	3.12115	0.0469027
 				}
-				{VolumeView "wheell6.ply"}
+				{VolumeView "sov_wheell6.ply"}
 			}
 			{bone revolute "wheell4"
 				{parameters "ID=trackleft;Radius=0.46;"}
@@ -583,7 +583,7 @@
 					0	1	0
 					4.446	3.12115	0.0469027
 				}
-				{VolumeView "wheell6.ply"}
+				{VolumeView "sov_wheell6.ply"}
 			}
 			{bone revolute "wheell3"
 				{parameters "ID=trackleft;Radius=0.46;"}
@@ -593,7 +593,7 @@
 					0	1	0
 					11.7013	3.12115	0.0469027
 				}
-				{VolumeView "wheell6.ply"}
+				{VolumeView "sov_wheell6.ply"}
 			}
 			{bone "fxtracel3"
 				{Matrix34
