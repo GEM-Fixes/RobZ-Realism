@@ -1,0 +1,150 @@
+; Foreign ammunition load for sdkfz222. Keep model, equipment and combat properties in sync.
+{game_enitity
+	(include "/properties/armoredcar.ext")
+	{volume "transmission" {Position -17 0 -0.8}}
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2444) sy(0.4571) ox(-1.2))
+	{props "vehicle" "armored_car" "tank" "zenite" "turret" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_zenite" "switch_mgun" "opened"}
+	{volume "body1" {tags "open_top"}}
+	{targetClass "armoredcar" "ap bullet"}
+	{targetSelector "tank"}
+	{PatherId "vehicle.small"}
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+	{extension "crew.ext"}
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 9
+			{top	6}
+			{rear	6}
+			{front	15}
+			{bottom	0.1}
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 9
+			{top	0.1}
+			{rear	6}
+			{front	15}
+			{bottom	4}
+		}
+	}
+	{Volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 8}
+	}
+	{Volume "body4"
+		{tags "body"}
+		{component "body"}
+		{thickness 9
+			{top	6}
+			{rear	4}
+			{front	0.1}
+			{bottom	4}
+		}
+	}
+	{volume "mesh_cap" {able clear {contact} {blast} {nowounddecal}} {tags "op_mesh_cap"} {thickness 0.1}}
+	{volume "turret"
+		{tags "op_mesh_top"}
+		{thickness 10
+			{bottom	0.1}
+			{top	0.1}
+			{front	10}
+		}
+	}
+	{Volume "gun"
+		{tags "no_target"}
+		{able {Visible 0} {Obstacle 0} {Contact 0}}
+		{thickness 10}
+	}
+	{volume "engine"
+		{thickness 10}
+	}
+	{Volume "box"
+		{component "box"}
+		{thickness 6}
+	}
+	("armor_medium" args 1.2)
+	{extender "inventory"
+		{box
+			{item "ammo mg_mauser belt" 500}
+			{item "ammo mg_mauser belt ap" 400}
+			{item "ammo bullet20 ger zenite ap" 100}
+			{item "ammo bullet20 ger zenite fg" 70}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "20mm_kwk30" filling "ammo bullet20 ger zenite" 10}
+			{charger "gunner"}
+			("abm_zenite")
+		}
+		{place "mgun"
+			{type "mgun_coaxial"}
+			{weapon "mg34_optic" filled}
+			{LinkBone "mgun"}
+			{charger "gunner"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	{sensor
+		{visor "main"
+			{bone "gun"}
+		}
+	}
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	{mass 4800}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 53.33}
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 59}
+			{BrakeTime	1.5}
+			{StopTime	3}
+			{TurnRadius	5}
+			{Gears 0.131 0.229 0.444 0.799 1}
+			{RearGears 0.201}
+			{MaxSlope 26}
+		}
+		{FuelBag
+			{volume 110}
+			{rate	10}
+			{remain 110 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 53.33} {Fast 53.33}}
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	{Extension "sdkfz222.mdl"}
+	{bone "turret"
+		{speed 0.005}
+	}
+	{bone "gun_rot"
+		{speed 0.003}
+	}
+	{tag "sgf_16 sgr_5 sgs_10 sgtf_10 sgts_10 sgtr_10"}
+	{tag "robz_ckv robz_pm_sdkfz222 robz_prk_7 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg"}
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(mantlet) x(-4) y(0) z(10) l(8) w(14) h(2))
+	("ger_2-5x_sight")
+	{sensor
+		{visor "main" {bone "gun"}}
+		{visor "driver" {bone "visor2"} {vision "tank_driver"}}
+		{visor "lookout" {bone "gun"} {vision "vehicle_main"}}
+	}
+	{placer
+		{place "commander" {visor "lookout"}}
+		{place "driver" {visor "driver"}}
+	}
+}

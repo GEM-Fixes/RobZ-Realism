@@ -40,7 +40,7 @@
 ; -- group h_captured_panther --
 ; [new] card "captured_panther_hero(rus_guard)" cost 11.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz5a | tags heavy hero y44 rus_guard | units/rus_guard/vehicles_43-45.set:173
 ; carddesc v1 aac0e232 2026-12-26
-{"captured_panther_hero(rus_guard)" "Brings: PzKpfw V Panther Ausf. A\n Medium tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 42 L/70 | range 230 m | pen 159 mm at 230 m (APCR)\n Rounds: AP 34, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
+{"captured_panther_hero(rus_guard)" "Brings: PzKpfw V Panther Ausf. A\n Medium tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 42 L/70 | range 230 m\n Rounds: AP 38, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; -- group h_dual_bm_8_48 --
 ; [new] card "dual_bm_8_48_hero(rus_guard)" cost 10.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles bm8-48, bm8-48 | tags rus_guard artillery heavyart rocket hero 43 | units/rus_guard/vehicles_43-45.set:176
 ; carddesc v1 10503534 2026-12-26

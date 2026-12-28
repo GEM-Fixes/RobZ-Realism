@@ -8,6 +8,7 @@
 ; [new] card "marder_3m" cost 425 lvl 1 | soldiers tankman x3, tankman2 | tags medium 44 45 43 | units/ger/vehicles_44.set:129
 ; carddesc v1 7616a091 2026-12-10
 {"marder_3m" "Light tank destroyer, light armour | Crew 4\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 14, APCR 2, HEAT 3, HE 8\n Notes: open top, no turret"}
+{"marder_3m_foreign" "Light tank destroyer, light armour | Crew 4\n Gun: 75mm PaK 40 | range 200 m\n Rounds: AP 16, HEAT 3, HE 8\n Notes: open top, no turret"}
 ; -- group f12 --
 ; [new] card "jagdpanzer_iv_l48" cost 500 lvl 1 | soldiers tankman x3, tankman2 | tags medium 44 45 | units/ger/vehicles_44.set:136
 ; carddesc v1 0414de5c 2026-12-10
@@ -16,6 +17,7 @@
 ; [changed] card "stug3g" cost 550 lvl 1 | soldiers tankman2, tankman x3 | tags medium 44 45 43 | units/vehicles_x.set:41 | also under ger_ss/v5; cards stug3g, stug3g_ss(ger_ss)
 ; carddesc v1 1d0f92cb 2026-12-10
 {"stug3g" "Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
+{"stug3g_foreign" "Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m\n Rounds: AP 26, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
 ; -- group f5 --
 ; [new] card "stug3f_8" cost 600 lvl 1 | soldiers tankman x3, tankman2 | tags medium 43 42 | units/ger/vehicles_43.set:114 | also under ger_ss/v5; cards stug3f_8, stug3f_8_ss(ger_ss)
 ; carddesc v1 1d318efb 2026-12-10

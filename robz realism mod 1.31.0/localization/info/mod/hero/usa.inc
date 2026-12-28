@@ -210,7 +210,7 @@
 ; -- group h_captured_flak_36_w_sdkfz --
 ; [new] card "captured_flak_36_w_sdkfz_8_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, flak36a | tags usa medium artillery hero y44 | units/usa/vehicles_43-45.set:222
 ; carddesc v1 af14de9e 2026-12-27
-{"captured_flak_36_w_sdkfz_8_hero(usa)" "Brings: 88mm FlaK 36 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm FlaK 36: Heavy AA/AT gun, crew 2 | 88mm FlaK 36, range 230 m, pen 153 mm at 230 m (APCR) | AP 5, APCR 4, HEAT 5, HE 6 | needs a tow"}
+{"captured_flak_36_w_sdkfz_8_hero(usa)" "Brings: 88mm FlaK 36 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm FlaK 36: Heavy AA/AT gun, crew 2 | 88mm FlaK 36, range 230 m | AP 9, HEAT 5, HE 6 | needs a tow"}
 ; -- group h_hedgerow_team --
 ; [new] card "hedgerow_team_hero(usa)" cost 4.0 lvl 1 | soldiers tankman x4, tankman2, usa_squadleader, usa_rifle x5, usa_rifle_grenadier x3, usa_mgun, usa_mgun_asst, usa_rifle_at, usa_engineer_squadleader, usa_engineer_grenadier x2, usa_engineer_at, usa_engineer_flamer, usa_engineer x4, usa_engineer2, usa_engineer3, usa_engineer4 | vehicles m4a1 | tags usa medium hero y44 | units/usa/vehicles_43-45.set:212
 ; carddesc v1 116c9144 2026-12-27
@@ -266,4 +266,4 @@
 ; -- group h_captured_stug_iii --
 ; [new] card "captured_stug_iii_hero(usa)" cost 4.0 lvl 1 | soldiers tankman2, tankman x3 | vehicles stug3g | tags medium hero y44 usa | units/usa/vehicles_43-45.set:215
 ; carddesc v1 d7f84907 2026-12-27
-{"captured_stug_iii_hero(usa)" "Brings: StuG III Ausf. G\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
+{"captured_stug_iii_hero(usa)" "Brings: StuG III Ausf. G\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m\n Rounds: AP 26, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}

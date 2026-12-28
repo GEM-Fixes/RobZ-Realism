@@ -4,6 +4,7 @@
 ; [new] card "ml_3_inch_mk_ii" cost 340 lvl 1 | soldiers vehicle_supporter x2 | tags all 43 44 45 mortar 42 41 | units/eng/vehicles_43-44.set:43 | also under eng/v2
 ; carddesc v1 854cc6c7 2026-12-10
 {"ml_3_inch_mk_ii" "Medium mortar | Crew 2\n Gun: 3-inch Mk.II | range 260 m\n Rounds: HE 6, Smoke 12\n Notes: needs a tow"}
+{"ml_3_inch_mk_ii_foreign" "Medium mortar | Crew 2\n Gun: 3-inch Mk.II | range 260 m\n Rounds: HE 12, Smoke 6\n Notes: needs a tow"}
 ; -- group c16 --
 ; [new] card "gun_carrier_3_inch" cost 490 lvl 1 | soldiers vehicle_supporter x4 | tags all 43 44 45 mortar 42 41 | units/eng/vehicles_43-44.set:46
 ; carddesc v1 69da6511 2026-12-10

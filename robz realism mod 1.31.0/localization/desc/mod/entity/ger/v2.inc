@@ -9,6 +9,7 @@
 ; -- group c9 --
 ; [changed] card "pak38" cost 180 lvl 1 | soldiers vehicle_supporter x2 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:40 | also under ger_ss/v2; cards pak38, pak38_ss(ger_ss)
 {"pak38" "50mm PaK 38"}
+{"pak38_foreign" "50mm PaK 38"}
 ; -- group c133 --
 ; [new] card "15_cm_sig33" cost 750 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 44 45 43 42 41 | units/ger/vehicles_44.set:53 | also under ger_ss/v2; cards 15_cm_sig33, 15_cm_sig33_towed, 15_cm_sig33_ss(ger_ss), 15_cm_sig33_towed_ss
 {"15_cm_sig33" "150mm SIG 33"}
@@ -27,11 +28,14 @@
 ; -- group c12 --
 ; [new] card "how_aa(ger)" cost 700 lvl 1 | soldiers vehicle_supporter x2 | vehicles flak36a | tags medium 45 43 | units/ger/vehicles_45.set:55 | {info flak36a}; also under ger_ss/v2; cards how_aa(ger), how_aa(ger_ss), how_aa_2(ger), flak36a_towed +1; copy of flak36a (with crew)
 {"flak36a" "88mm FlaK 36"}
+{"flak36a_foreign" "88mm FlaK 36"}
 ; -- group c19 --
 ; [new] card "np_sdkfz8_flak" cost 750 lvl 1 | soldiers vehicle_supporter x3 | tags 43 42 41 | units/ger/vehicles_43.set:55 | also under ger_ss/v2; cards np_sdkfz8_flak, np_sdkfz8_flak_ss(ger_ss)
 {"np_sdkfz8_flak" "88mm FlaK 36 Auf Zgkw 12t"}
 ; -- group c8 --
 ; [changed] card "pak36" cost 125 lvl 1 | soldiers vehicle_supporter x2 | tags 42 41 | units/ger/vehicles_42.set:40 | also under ger_ss/v2; cards pak36, pak36_ss(ger_ss)
 {"pak36" "37mm PaK 36"}
+{"pak36_foreign" "37mm PaK 36"}
 ; [new] card "pak36_41" cost 125 lvl 1 | soldiers vehicle_supporter x2 | tags 41 | units/ger/vehicles_41.set:34 | also vehicle of ger_ss pak36_ss in ger_ss/vehicles_41.set; copy of pak36 without Stielgranate 41 (rounds-axis X7, 2026-11-29)
 {"pak36_41" "37mm PaK 36"}
+{"pak36_41_foreign" "37mm PaK 36"}

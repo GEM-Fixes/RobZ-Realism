@@ -39,3 +39,4 @@
 ; -- group d13 --
 ; [new] card "pzkpfw38t_b" cost 280 lvl 1 | soldiers tankman x3, tankman2 | tags 43 42 41 | units/ger/vehicles_43.set:88 | also under ger_ss/v3; cards pzkpfw38t_b, pzkpfw38t_b_ss(ger_ss)
 {"pzkpfw38t_b" "PzKpfw 38(t) Ausf. B"}
+{"pzkpfw38t_b_foreign" "PzKpfw 38(t) Ausf. B"}

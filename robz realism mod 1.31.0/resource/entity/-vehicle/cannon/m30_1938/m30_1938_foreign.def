@@ -1,0 +1,105 @@
+; Foreign ammunition load for m30_1938. Keep model, equipment and combat properties in sync.
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/cannon.ext")
+	{component "shield" {RepairTime 20}}
+	{component "standl" {RepairTime 20}}
+	{component "standr" {RepairTime 20}}
+	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_large_nodust" "gun_mode_change_art"}
+	{props "robz_gun_g3"}
+	{PatherId "cannon.large"}
+	("armor_medium")
+	{armor
+		{setting "shield" {thickness 10}}
+		{setting "gun" {thickness 0}}
+		{setting "wheel" {thickness 4}}
+	}
+	{volume "gun" {thickness 39}}
+	{volume "gun2" {thickness 7}}
+	("vol_gun_part" name(gun2))
+	{Volume "body"
+	}
+	("vol_gun_part" name(gun))
+	{Volume "turret"
+	}
+	{Volume "wheelleft"
+	}
+	{Volume "wheelright"
+	}
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_m5_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_m5_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+	{extender "inventory"
+		{box
+			{item "bullet122 rus fg" 12}
+			{item "bullet122 rus heat" 4}
+			{item "sandbag_kit2"}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "122mm_m30" filling "ammo bullet122 rus fg" 4}
+			{Rotate}
+			{StationaryFiring}
+			("abm_howitzer")
+		}
+		{place "gun1_2"
+			{type "gun_change_direct"}
+			{weapon "122mm_m30_2"}
+			{basic}
+			{rotate}
+			{charger "gunner"}
+			("abm_field_gun")
+		}
+	}
+	{mass 2450}
+	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}
+	{Extension "m30_1938.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.4373) sy(0.4349) ox(-27))
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_zis3_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "cannon_zis3_charger_fire 0.1"}
+			{reload  "" "Cannon_zis3_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel03") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_big")
+	}
+	{bone "turret"
+		{limits -10 10}
+		{speed 0.0005}
+	}
+	{bone "gun_rot"
+		{limits -10 50}
+		{speed 0.0005}
+	}
+	{tag "robz_he_load"}
+	{tag "robz_nxt_27 robz_nxr_5"}
+}

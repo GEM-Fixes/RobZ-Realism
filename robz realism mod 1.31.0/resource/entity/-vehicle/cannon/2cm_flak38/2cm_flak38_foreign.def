@@ -1,0 +1,116 @@
+; Foreign ammunition load for 2cm_flak38. Keep model, equipment and combat properties in sync.
+{game_entity
+	(include "/properties/cannon.ext")
+	{component "shield" {RepairTime 20}}
+	{volume "shield10" {component "shield"}}
+	{volume "shield11" {component "shield"}}
+	{volume "shield12" {component "shield"}}
+	{volume "shield13" {component "shield"}}
+	{volume "shield1" {component "shield"}}
+	{volume "shield2" {component "shield"}}
+	{volume "shield3" {component "shield"}}
+	{volume "shield4" {component "shield"}}
+	{volume "shield5" {component "shield"}}
+	{volume "shield6" {component "shield"}}
+	{volume "shield7" {component "shield"}}
+	{volume "shield8" {component "shield"}}
+	{volume "shield9" {component "shield"}}
+	{props "vehicle" "cannon" "cannon_small" "flak" "barrel1" "wheeled" "vision_cannon_low" "muzzle_zenite" "medium_weapons"}
+	{props "robz_gun_g2"}
+	{placer	{place "gunner" {UseVision 0}}}
+	{collider "cannon_small"}
+	{armor
+		{setting "turret"
+			{thickness 7}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 10}
+			{threshold  {blast {value 4.8}}}
+			{durability {blast {value 12}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 4.5}
+			{durability
+				{blast {value 21}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}
+			{durability {pierce {koef 10}}}
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+	("wheel" args "wheelr")
+	("wheel" args "wheell")
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_flak38-1_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_m42_gunlayer" 10}}
+		}
+		{anm "driver1"
+			{forward {end "mgun_browning_driver_r" 10}}
+		}
+		{anm "driver2"
+			{forward {end "mgun_browning_driver_l" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_flak38-1_gunlayer" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_flak38-1_charger" 10}}
+		}
+	}
+	("ger_3x8_sight")
+	{extender "inventory"
+		{box
+			{item "bullet20 ger zenite ap" 150}
+			{item "bullet20 ger zenite fg" 90}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "20mm_flak38" filling "bullet20 ger zenite ap" 30}
+			("abm_zenite")
+		}
+	}
+	{mass 748}
+	{armor {setting "lafet" {thickness 7} {volumes "lafet*"}}}
+	{volume "turret2" {tags "turret"} {component "turret"}}
+	{Extension "2cm_flak38.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2286) sy(0.5389) ox(-7.6))
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "mgun_browning_driver_r" "mgun_browning_driver_l"}
+			{aim "cannon_flak38-1_gunlayer" ""}
+			{reload "" "squat_reload_gun end pose_m42_gunlayer"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel02a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_medium")
+	}
+	{component "trail" {RepairTime 20}}
+	{volume "lafet1" {component "trail"}}
+	{volume "lafet2" {component "trail"}}
+	{volume "lafet3" {component "trail"}}
+	{volume "lafet4" {component "body"}}
+	{volume "lafet5" {component "body"}}
+}

@@ -26,6 +26,7 @@
 ; -- group e9 --
 ; [changed] card "mk4" cost 600 lvl 1 | soldiers tankman x3, tankman2 | tags all medium arcade 44 45 | units/eng/vehicles_43-44.set:109
 {"mk4" "Churchill Mk.IV"}
+{"mk4_foreign" "Churchill Mk.IV"}
 ; -- group e12 --
 ; [new] card "churchill_mk_ix" cost 650 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 | units/eng/vehicles_43-44.set:110
 {"churchill_mk_ix" "Churchill Mk.IX"}

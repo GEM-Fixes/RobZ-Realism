@@ -1,0 +1,93 @@
+; Foreign ammunition load for np_pak40. Keep model, equipment and combat properties in sync.
+{entity
+	(include "/properties/cannon.ext")
+	{component "standl" {RepairTime 20}}
+	{component "standr" {RepairTime 20}}
+	{component "shield" {RepairTime 20}}
+	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_medium_sides" "big_weapons"}
+	{props "robz_gun_g2"}
+	{Volume "shield1"
+		{component "shield"}
+	}
+	("armor_medium")
+	{armor {setting "shield" {thickness 4}}}
+	{Volume "shieldb" {tags "shield"} {component "shield"} {thickness 4}}
+	{armor {setting "gun" {thickness 33}}}
+	{armor {setting "wheel" {thickness 4}}}
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_pak40_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_pak40_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+	{extender "inventory"
+		{box
+			{item "bullet75 gerp apcbc" 8}
+			{item "bullet75 gerp fg" 5}
+			{item "bullet75 gerp apcr" 1}
+			{item "bullet75 gerp heatb" 5}
+			{item "sandbag_kit2"}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "75mm_pak40" filling "bullet75 gerp apcbc" 1}
+			{RestoreIKAfterAim}
+			{Rotate}
+			("abm_field_gun")
+		}
+	}
+	{mass 1500}
+	{volume "standl" {thickness 7}}
+	{volume "standr" {thickness 7}}
+	{Extension "pak40.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3516) sy(0.4111) ox(-21))
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_pak40_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "Cannon_zis3_charger_fire 0.2"}
+			{reload  "" "cannon_pak40_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_medium")
+	}
+	{bone "turret"
+		{limits -32 32}
+		{speed 0.0007}
+	}
+	{bone "gun_rot"
+		{speed 0.0005}
+	}
+	{bone "basis"
+		{limits}
+		{speed 0.007}
+	}
+	{tag "robz_he_load"}
+	{tag "robz_nxt_22 robz_nxr_10"}
+	("robz_repair_spot_on" part(body) n(1) bone(body) x(28) y(0.4) z(-2.485) l(28) w(8) h(2))
+	("ger_3x8_sight")
+}

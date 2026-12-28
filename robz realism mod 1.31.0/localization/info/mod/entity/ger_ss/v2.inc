@@ -8,3 +8,5 @@
 ; [new] card "np_pak40_ss(ger_ss)" cost 400 lvl 1 | soldiers vehicle_supporter x2 | vehicles np_pak40 | tags all medium 42 43 44 45 | units/ger_ss/vehicles_44.set:39 | {info np_pak40}; also under ger/v2; cards np_pak40_ss(ger_ss), np_pak40; copy of np_pak40 (with crew)
 ; carddesc v1 1ca8955f 2026-12-10
 {"np_pak40" "Heavy AT gun | Crew 2\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 5, APCR 4, HEAT 5, HE 5\n Notes: needs a tow"}
+{"np_pak40_foreign" "Heavy AT gun | Crew 2\n Gun: 75mm PaK 40 | range 200 m\n Rounds: AP 9, HEAT 5, HE 5\n Notes: needs a tow"}
+{"np_pak40_issue" "Heavy AT gun | Crew 2\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 8, APCR 1, HEAT 5, HE 5\n Notes: needs a tow"}

@@ -86,7 +86,7 @@
 	{"m4a2" {charge 10} {score 400} {tags "all medium 43 44 45 rus_guard"} {group "e1"} {button "v4"} {cw 0} {cp 15} {content "m4a2_sov ( mp/rus_guard/tankman:4 mp/rus_guard/tankman2:1 )"} {info "m4a2"} {level 1} {cost 400} {fore -74.0} }	;750sec
 ("unit_tank" side(rus_guard) name(m4a2_76w) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(all medium 44 45) group(e2) button(v4) score(480) weight(0) points(15) level(1) cost(480) fore(-17.5))	;1120sec
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
-("unit_tank_info_sided" side(rus_guard) name(mk4) vehicle1(mk4) crew1(3) crew2(1) charge(60) tags(all medium 44) group(e5) button(v4) level(1) cost(650) fore(-12.67))
+("unit_tank_info_sided" side(rus_guard) name(mk4) vehicle1(mk4_foreign) crew1(3) crew2(1) charge(60) tags(all medium 44) group(e5) button(v4) level(1) cost(650) fore(-12.67))
 ; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
 ("unit_tank_info_sided" side(rus_guard) name(mk4_42) vehicle1(mk4_42) crew1(3) crew2(1) charge(60) tags(all medium 43) group(e5) button(v4) level(1) cost(650) fore(-12.67))
 ("unit_tank" side(rus_guard) name(is122_guard) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(910) tags(all heavy y44) group(e10) button(v4) score(2000) weight(0) points(30) level(1) cost(2000) fore(-1.37))
@@ -173,7 +173,7 @@
 ("unit_vehicle_members_sided" side(rus_guard) name(captured_hummel_hero) vehicle1(hummel) member1(tankman:3) member2(tankman2:1) charge(850) tags(artillery heavy heavyart hero y45) group(h_captured_hummel) button(hero) level(1) cost(12.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); No normal card has captured artillery, the 366th Guards Self-Propelled Artillery Regiment had 7 at Lake Balaton in March 1945.
 
 ;------------------------------Captured Panther------------------------------
-("unit_vehicle_members_sided" side(rus_guard) name(captured_panther_hero) vehicle1(pz5a) member1(tankman:4) member2(tankman2:1) charge(800) tags(heavy hero y44) group(h_captured_panther) button(hero) level(1) cost(11.0) fore(-0.875)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); No normal card has a captured tank, the 62nd Guards Heavy Tank Regiment had 3 Panthers on 18 August 1944.
+("unit_vehicle_members_sided" side(rus_guard) name(captured_panther_hero) vehicle1(pz5a_foreign) member1(tankman:4) member2(tankman2:1) charge(800) tags(heavy hero y44) group(h_captured_panther) button(hero) level(1) cost(11.0) fore(-0.875)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); No normal card has a captured tank, the 62nd Guards Heavy Tank Regiment had 3 Panthers on 18 August 1944.
 
 ;------------------------------2x BM-8-48 Rocket Artillery------------------------------
 {"dual_bm_8_48_hero(rus_guard)" {charge 750} {content "bm8-48 ( mp/rus_guard/vehicle_supporter:2 ) bm8-48 ( mp/rus_guard/vehicle_supporter:2 )"} {tags "rus_guard artillery heavyart rocket hero 43"} {group "h_dual_bm_8_48"} {button "hero"} {level 1} {cost 10.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); All rocket launcher units were Guards mortar units, two at a discount.

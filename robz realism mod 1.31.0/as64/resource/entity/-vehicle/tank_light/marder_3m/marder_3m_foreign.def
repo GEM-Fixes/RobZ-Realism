@@ -1,0 +1,181 @@
+; Foreign ammunition load for marder_3m. Keep model, equipment and combat properties in sync.
+{game_entity
+(include "/properties/robz/volumes.inc")
+(include "/properties/tank.ext")
+(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.5167) ox(3.2) oy(1.4))
+{props "light" "-turret" "opened" "vision_vehicle_medium" "muzzle_medium_sides"}
+{extension "crew.ext"}
+{volume "body1"
+	{tags "body"}
+	{component "body"}
+	{thickness 15
+		{front	8}
+		{left	10}
+		{right	6}
+		{top	0.1}
+	}
+}
+{volume "body2"
+	{tags "body"}
+	{component "body"}
+	{thickness 10
+		{right	10}
+		{bottom	0.1}
+	}
+}
+{volume "body3"
+	{tags "body"}
+	{component "body"}
+	{thickness 10
+		{rear	10}
+		{right	0.1}
+	}
+}
+{volume "body4"
+	{tags "body"}
+	{component "body"}
+	{thickness 10
+		{rear	0.1}
+		{right	10}
+	}
+}
+{volume "body5"
+	{tags "body"}
+	{component "body"}
+	{thickness 10
+		{front	10}
+		{rear	0.1}
+	}
+}
+{volume "body6"
+	{tags "body"}
+	{component "body"}
+	{thickness 10
+		{front	10}
+		{rear	0.1}
+	}
+}
+{volume "body7"
+	{tags "body"}
+	{component "body"}
+	{thickness 4
+	}
+}
+{volume "body8"
+	{tags "body"}
+	{component "body"}
+	{thickness 4
+	}
+}
+{volume "body9"
+	{tags "body"}
+	{component "body"}
+	{thickness 15
+		{front	0.1}
+		{rear	10}
+		{top	6}
+		{bottom	8}
+	}
+}
+{volume "body10"
+	{tags "body"}
+	{component "body"}
+	{thickness 15
+		{front	15}
+		{rear	0.1}
+		{top	10}
+		{bottom	8}
+	}
+}
+{volume "body1_vol01"
+	{tags "body"}
+	{component "body"}
+	{thickness 15
+		{front	6}
+		{top	8}
+		{rear	0.1}
+		{bottom	0.1}
+	}
+}
+(define "robz_breech_box" {Box 10 7 7})
+("armor_medium_custom" turret(11 11 0 0) body(0 0 0 0))
+{volume "gun_breech" {Bone "gun_rot"} {Position -24.4 -0.29 -0.05}}
+{armor {setting "track" {thickness 15}}}
+("armor_engine"  t(10))
+("ger_5x8_sight")
+{sensor
+	{visor "main"
+		{bone "visor1"}
+	}
+}
+{extender "inventory"
+	{box
+		{item "ammo bullet75 gerp apcbc" 16}
+		{item "ammo bullet75 gerp fg" 8}
+		{item "ammo bullet75 gerp heatc" 3}
+		{item "mg42_inf" filled}
+		{item "ammo mg_mauser belt" 400}
+		{item "ammo mg_mauser belt ap" 200}
+	}
+}
+{Weaponry
+	("restore_ik_time")
+	{place "gun"
+		{RestoreIKAfterAim}
+		{weapon "75mm_pak40" filling "ammo bullet75 gerp apcbc" 1}
+		("abm_medium")
+	}
+}
+("tracks")
+("vol_body_hole_only" name(hole_open))
+{volume "body9" {able {holed}} {tags "op_bay" "open_top"}}
+{volume "body1" {able {holed}} {tags "op_bay" "open_top"}}
+{volume "body1_vol01" {able {holed}} {tags "op_bay" "open_top"}}
+{volume "inventory" {tags "op_in"}}
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
+{Extension "marder_2.mdl"}
+{mass 10500}
+{Chassis
+	("tank_trace" fx("tracks_mid") step(0.56) len(0.3))
+	{Locomotion ("locomotion")
+		{MaxSpeed 28}
+		{maxSpeedAtMaxTurn 5}
+		{StartTime 21.9}
+		{TurnStart  1.7}
+		{TurnTime   15}
+		{TurnRadius 10}
+		{TurnStop   0.9}
+		{BrakeTime  1}
+		{StopTime 2}
+		{Gears 0.119 0.219 0.381 0.619 1}
+		{RearGears 0.179}
+		{MaxSlope 30}
+		{Power 150} {RollingResistance 0.05} {DriveBrakeTime 2.27}
+	}
+	{FuelBag
+		{volume 220 }
+		{rate	14 }
+		{remain 220 }
+		{fuel "fuel"}
+	}
+	{speed {Normal 28} {Fast 28}}
+	{DisableMoveWhileFiring}
+}
+{bone "turret"
+	{speed 0.002}
+}
+{bone "gun_rot"
+	{speed 0.002}
+}
+	{armor {setting "gun" {thickness 33}}}
+	{tag "sgf_16 sgr_10 sgs_10"}
+	{tag "robz_nxt_39 robz_nxr_12 robz_ckv robz_pm_marder_3m robz_prk_68 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_gerp_apcbc robz_ckd_1"}
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(-10.2) y(0.3) z(10) l(8) w(14) h(2))
+	("robz_repair_spot" part(mantlet) x(-10.2) y(0.3) z(10) l(8) w(14) h(2))
+	("ger_3x8_sight_visor1")
+	{sensor
+		{visor "main" {bone "visor2"}}
+		{visor "driver" {bone "visor1"}}
+	}
+}

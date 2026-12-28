@@ -3,6 +3,7 @@
 ; -- group c5 --
 ; [new] card "ml_3_inch_mk_ii" cost 340 lvl 1 | soldiers vehicle_supporter x2 | tags all 43 44 45 mortar 42 41 | units/eng/vehicles_43-44.set:43 | also under eng/v2
 {"ml_3_inch_mk_ii" "ML 3-inch Mortar Mk.II"}
+{"ml_3_inch_mk_ii_foreign" "ML 3-inch Mortar Mk.II"}
 ; -- group c6 --
 ; [new] card "4_2_inch_mk_ii" cost 620 lvl 1 | soldiers vehicle_supporter x2 | tags all 43 44 45 mortar 42 | units/eng/vehicles_43-44.set:44 | also under eng/v2
 {"4_2_inch_mk_ii" "4.2-inch Mortar Mk.II"}

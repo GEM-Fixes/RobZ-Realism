@@ -12,6 +12,7 @@
 ; -- group f9 --
 ; [changed] card "nashorn" cost 1300 lvl 1 | soldiers tankman x3, tankman2 | tags heavy 44 45 43 | units/ger/vehicles_44.set:139
 {"nashorn" "Panzerjäger Nashorn"}
+{"nashorn_foreign" "Panzerjäger Nashorn"}
 ; -- group f14 --
 ; [changed] card "jagdpanther" cost 1750 lvl 1 | soldiers tankman x3, tankman2 | tags heavy 44 45 | units/ger/vehicles_44.set:141
 {"jagdpanther" "Jagdpanzer V Jagdpanther"}
@@ -24,6 +25,7 @@
 ; -- group f6 --
 ; [changed] card "stug3g" cost 550 lvl 1 | soldiers tankman2, tankman x3 | tags medium 44 45 43 | units/vehicles_x.set:41 | also under ger_ss/v5; cards stug3g, stug3g_ss(ger_ss), stug3g_seq(ger), stug3g_seqx2(ger)
 {"stug3g" "StuG III Ausf. G"}
+{"stug3g_foreign" "StuG III Ausf. G"}
 ; -- group f5 --
 ; [new] card "stug3f_8" cost 600 lvl 1 | soldiers tankman x3, tankman2 | tags medium 43 42 | units/ger/vehicles_43.set:114 | also under ger_ss/v5; cards stug3f_8, stug3f_8_ss(ger_ss)
 {"stug3f_8" "StuG III Ausf. F/8"}

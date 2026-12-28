@@ -85,7 +85,7 @@
 ; -- group h_captured_120mm_mortar --
 ; [new] card "captured_120mm_mortar_hero(ger_ss)" cost 7.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles pm_38 | tags ger_ss mortar hero 41 | units/ger_ss/vehicles_41.set:146
 ; carddesc v1 1b0e6674 2026-12-26
-{"captured_120mm_mortar_hero(ger_ss)" "Brings: PM-38\n Heavy mortar | Crew 2\n Gun: 120-mm PM-38 | range 300 m\n Rounds: HE 6, Smoke 3, Incendiary 3\n Notes: needs a tow"}
+{"captured_120mm_mortar_hero(ger_ss)" "Brings: PM-38\n Heavy mortar | Crew 2\n Gun: 120-mm PM-38 | range 300 m\n Rounds: HE 9, Incendiary 3\n Notes: needs a tow"}
 ; -- group h_reconnaissance_group_lss --
 ; [new] card "reconnaissance_group_lssah_hero(ger_ss)" cost 11.0 lvl 1 | soldiers vehicle_supporter x4, tankman x4, tankman2 x3 | vehicles np_sdkfz8, flak18a, sdkfz222, sdkfz222, np_sdkfz231 | tags ger_ss artillery hero 41 | units/ger_ss/vehicles_41.set:149
 ; carddesc v1 748b5d8c 2026-12-26
@@ -190,7 +190,7 @@
 ; -- group h_captured_m4a3_sherman --
 ; [new] card "captured_m4a3_sherman_hero(ger_ss)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a3_75 | tags medium hero y44 ger_ss | units/ger_ss/vehicles_44.set:194
 ; carddesc v1 a15a249d 2026-12-27
-{"captured_m4a3_sherman_hero(ger_ss)" "Brings: M4A3 Sherman\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 38, HE 55, Smoke 10\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
+{"captured_m4a3_sherman_hero(ger_ss)" "Brings: M4A3 Sherman\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 38, HE 65\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; -- group h_flak_assault_group --
 ; [new] card "flak_assault_group_hero(ger_ss)" cost 5.0 lvl 1 | soldiers vehicle_supporter x9, ss_pzgren_sl_stg, ss_pzg_asst_pf60, ss_pzgren_stg, ss_pzgren_pzfst_sa, ss_pzgren_pzfst, ss_pzgren_mg x2, ss_pzgren_mg_asst x2 | vehicles np_sdkfz251_17, np_sdkfz251_17, np_sdkfz251_17 | tags ger_ss hero y44 | units/ger_ss/vehicles_44.set:199
 ; carddesc v1 58ada4eb 2026-12-27

@@ -108,7 +108,7 @@
 ; -- group h_captured_120mm_mortar --
 ; [new] card "captured_120mm_mortar_hero(ger)" cost 7.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles pm_38 | tags ger mortar hero 41 | units/ger/vehicles_41.set:146
 ; carddesc v1 1b0e6674 2026-12-26
-{"captured_120mm_mortar_hero(ger)" "Brings: PM-38\n Heavy mortar | Crew 2\n Gun: 120-mm PM-38 | range 300 m\n Rounds: HE 6, Smoke 3, Incendiary 3\n Notes: needs a tow"}
+{"captured_120mm_mortar_hero(ger)" "Brings: PM-38\n Heavy mortar | Crew 2\n Gun: 120-mm PM-38 | range 300 m\n Rounds: HE 9, Incendiary 3\n Notes: needs a tow"}
 ; -- group h_infantry_gun_platoon --
 ; [new] card "infantry_gun_platoon_hero(ger)" cost 8.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles 75mm_leig18, 75mm_leig18, 15_cm_sig33 | tags ger artillery hero 41 | units/ger/vehicles_41.set:149
 ; carddesc v1 04b3fda8 2026-12-26
@@ -277,7 +277,7 @@
 ; -- group h_captured_howitzer_pair --
 ; [new] card "captured_howitzer_pair_hero(ger)" cost 6.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles m30_1938, t20, 155mm_mle1917 | tags ger artillery hero 45 | units/ger/vehicles_45.set:181
 ; carddesc v1 6cc87640 2026-12-27
-{"captured_howitzer_pair_hero(ger)" "Brings: M-30, T20 'Komsomolets' Tractor, 155mm Mle 1917\n M-30: Medium field howitzer, crew 2 | 122-mm M30, range 390 m, direct fire to 200 m, pen 120 mm at 200 m (HEAT) | HEAT 4, HE 8, Smoke 4 | needs a tow\n T20 'Komsomolets' Tractor: Armoured vehicle, light armour, crew 2, riders 6 | MGs: hull DT-29 | tows guns | open top\n 155mm Mle 1917: Gun, crew 2 | 155mm c17s, range 400 m | HE 12 | needs a tow"}
+{"captured_howitzer_pair_hero(ger)" "Brings: M-30, T20 'Komsomolets' Tractor, 155mm Mle 1917\n M-30: Medium field howitzer, crew 2 | 122-mm M30, range 390 m, direct fire to 200 m, pen 120 mm at 200 m (HEAT) | HEAT 4, HE 12 | needs a tow\n T20 'Komsomolets' Tractor: Armoured vehicle, light armour, crew 2, riders 6 | MGs: hull DT-29 | tows guns | open top\n 155mm Mle 1917: Gun, crew 2 | 155mm c17s, range 400 m | HE 12 | needs a tow"}
 ; -- group h_captured_semovente_plato --
 ; [new] card "captured_semovente_platoon_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x6, tankman2 x3 | vehicles m7518, m7518, m7518 | tags ger medium hero y44 | units/ger/vehicles_44.set:208
 ; carddesc v1 5ca04d60 2026-12-27

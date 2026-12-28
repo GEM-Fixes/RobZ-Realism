@@ -1,0 +1,151 @@
+; Foreign ammunition load for hetzer. Keep model, equipment and combat properties in sync.
+{game_entity
+	(include "/properties/robz/volumes.inc")
+(include "/properties/tank.ext")
+(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2754) sy(0.4619) ox(-1.2))
+{props "medium" "-turret" "vision_vehicle_medium" "muzzle_medium" "vehicle_camo_2var3"}
+{extender "enumerator"
+	{digit_folder "ger"}
+}
+{volume "body2" {component "body"} {tags "body"}
+	{thickness 16.4
+		{front	60}
+		{top	6}
+		{rear	20}
+		{bottom	8.0}
+	}
+}
+(define "robz_breech_box" {Box 10 7 7})
+("armor_spa_light"  armor(0 0 0 0))
+{armor {setting "track" {thickness 15}}}
+{volume "body"
+	{thickness 16.4
+		{front	60}
+		{top	6.4}
+		{rear	8}
+		{bottom	6}
+	}
+}
+{volume "body3"
+	{thickness 53.0
+		{rear	15}
+	}
+}
+("armor_mantlet" t(53.0))
+{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+{volume "plate_mantlet" {tags "mantlet_plate" "body"} {component "body"} {thickness 0.1} {able {blast 0}}}
+("shield" args 5)
+("ger_5x8_sight")
+{extender "shield"
+	{on}
+}
+{component "shieldl1" {tags "shield"}}
+{component "shieldl2" {tags "shield"}}
+{component "shieldl3" {tags "shield"}}
+{component "shieldr1" {tags "shield"}}
+{component "shieldr2" {tags "shield"}}
+{component "shieldr3" {tags "shield"}}
+{volume "detail5"	{thickness 10}}
+{Volume "mantlet"
+	{tags "gun"}
+	{component "gun"}
+	{thickness 53.0}
+}
+("crew_3_human")
+{boarder
+	{anm "left"
+		{forward	{begin	"board_hetzer"} {end "seat_armor"}}
+		{reverse 	{end	"emit_tank_1"}}
+	}
+	{anm "right"
+		{forward	{begin	"board_hetzer"} {end "seat_gunner_stand"}}
+		{reverse 	{end	"emit_tank_2_hold"}}
+	}
+}
+("crew_human" place(gunner3) door1(emit1) door2(emit2) visor(top))
+{sensor
+	{visor "top"
+		{vision "vehicle_top_turret"}
+		{bone "foresight3"}
+	}
+}
+{extender "inventory"
+	{weapon "mgun"
+		{mask "weapon mgun"}
+	}
+	{box
+		{item "bullet75 ger apcbc" 22}
+		{item "bullet75 ger fg" 13}
+		{item "bullet75 ger heatc" 5}
+		{item "mg42" filled {user "mgun"}}
+		{item "ammo mg_mauser belt" 700}
+		{item "ammo mg_mauser belt ap" 500}
+	}
+}
+{Weaponry
+	("restore_ik_time")
+	{place "gun"
+		{RestoreIKAfterAim}
+		{weapon "75mm_pak39" filling "ammo bullet75 ger apcbc" 1}
+		("abm_medium")
+	}
+	{place "mgun"
+		{type "mgun_aa"}
+		{gunner "gunner3"}
+		{charger "gunner3"}
+		{LinkBone "mgun"}
+		{LinkAnimation "off"}
+		("abm_mgun")
+		{basic}
+	}
+}
+{mass 15750}
+{Chassis
+	("tank_trace" fx("tracks_mid") step(0.52) len(1.80))
+	{Locomotion ("locomotion")
+		{MaxSpeed 28}
+		{maxSpeedAtMaxTurn 4}
+		{StartTime 34.6}
+		{TurnStart  1.2}
+		{TurnTime   24}
+		{TurnRadius 10}
+		{TurnStop   0.6}
+		{BrakeTime  2}
+		{StopTime 3}
+		{Gears 0.105 0.214 0.381 0.631 1}
+		{RearGears 0.143}
+		{MaxSlope 25}
+	}
+	{FuelBag
+		{volume 320}
+		{rate	29}
+		{remain 320}
+		{fuel "fuel"}
+	}
+	{speed {Normal 28} {Fast 28}}
+}
+{Extension "hetzer.mdl"}
+{bone "gun_rot1"
+	{limits -7 7}
+	{speed 0.002}
+}
+{bone "gun_rot"
+	{speed 0.002}
+	{limits -8 11}
+}
+{bone "mgun_turret"
+	{speed 0.002}
+}
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 -0.17 0}}
+	("armor_engine" t(10 10 10 10))
+	{armor {setting "gun" {thickness 33}}}
+	{tag "sgf_60 sgr_20 sgs_16 sgtf_50"}
+	{tag "robz_nxt_39 robz_nxr_12 robz_ckv robz_pm_hetzer robz_prk_100 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_apcbc robz_ckd_1"}
+	{volume "body3" {component "body"} {tags "body"}}
+	{tag "fuel_petrol"}
+	{volume "mantlet" {component "mantlet"}}
+	("robz_repair_spot" part(turret) x(35.3) y(6.9) z(10) l(8) w(20) h(2))
+	{sensor
+		{visor "top" {bone "mgun"}}
+	}
+}

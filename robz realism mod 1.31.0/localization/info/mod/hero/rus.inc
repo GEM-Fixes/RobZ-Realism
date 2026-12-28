@@ -69,7 +69,7 @@
 ; -- group h_captured_panzers --
 ; [new] card "captured_panzers_hero(rus)" cost 5.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles pz3f, pz4d | tags rus medium hero 41 | units/rus/vehicles_41.set:121
 ; carddesc v1 2df1e2c1 2026-12-26
-{"captured_panzers_hero(rus)" "Brings: PzKpfw III Ausf. F, PzKpfw IV Ausf. D\n PzKpfw III Ausf. F: Tank, medium armour, crew 4, riders 4 | 50mm KwK 38, range 180 m, pen 58 mm at 180 m (APCR) | AP 46, APCR 5, HE 47 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. D: Tank, medium armour, crew 4, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 52 mm at 180 m (HEAT) | AP 31, HEAT 8, HE 36, Smoke 4 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+{"captured_panzers_hero(rus)" "Brings: PzKpfw III Ausf. F, PzKpfw IV Ausf. D\n PzKpfw III Ausf. F: Tank, medium armour, crew 4, riders 4 | 50mm KwK 38, range 180 m, pen 58 mm at 180 m (APCR) | AP 50, APCR 1, HE 47 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. D: Tank, medium armour, crew 4, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 52 mm at 180 m (HEAT) | AP 31, HEAT 8, HE 36, Smoke 4 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; -- group h_bt_7_tank_group --
 ; [new] card "bt_7_tank_group_hero(rus)" cost 5.0 lvl 1 | soldiers tankman_41 x8, tankman2_41 x4 | vehicles bt7_35, bt7_35, bt7_35k, bt7a | tags rus hero 41 | units/rus/vehicles_41.set:124
 ; carddesc v1 01e441e9 2026-12-26
@@ -137,7 +137,7 @@
 ; -- group h_captured_panzers --
 ; [new] card "captured_panzers_42_hero(rus)" cost 7.0 lvl 1 | soldiers tankman_41 x9, tankman2_41 x3 | vehicles stug3e, pz3j, pz4e | tags rus medium hero 42 | units/rus/vehicles_42.set:151
 ; carddesc v1 bff9d0fa 2026-12-26
-{"captured_panzers_42_hero(rus)" "Brings: StuG III Ausf. E, PzKpfw III Ausf. J, PzKpfw IV Ausf. F1\n StuG III Ausf. E: Self-propelled gun, medium armour, crew 4 | 75mm StuK 37 L/24, range 180 m, pen 52 mm at 180 m (HEAT) | AP 16, HEAT 6, HE 23, Smoke 4 | no turret\n PzKpfw III Ausf. J: Tank, medium armour, crew 4, riders 4 | 50mm KwK 38, range 180 m, pen 58 mm at 180 m (APCR) | AP 46, APCR 4, HE 48 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. F1: Tank, medium armour, crew 4, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 81 mm at 180 m (HEAT) | AP 31, HEAT 8, HE 36, Smoke 4 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+{"captured_panzers_42_hero(rus)" "Brings: StuG III Ausf. E, PzKpfw III Ausf. J, PzKpfw IV Ausf. F1\n StuG III Ausf. E: Self-propelled gun, medium armour, crew 4 | 75mm StuK 37 L/24, range 180 m, pen 52 mm at 180 m (HEAT) | AP 16, HEAT 6, HE 23, Smoke 4 | no turret\n PzKpfw III Ausf. J: Tank, medium armour, crew 4, riders 4 | 50mm KwK 38, range 180 m, pen 58 mm at 180 m (APCR) | AP 49, APCR 1, HE 48 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. F1: Tank, medium armour, crew 4, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 81 mm at 180 m (HEAT) | AP 31, HEAT 8, HE 36, Smoke 4 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; -- group h_dual_kv_1 --
 ; [new] card "dual_kv_1_hero(rus)" cost 8.0 lvl 1 | soldiers tankman_41 x8, tankman2_41 x2 | vehicles kv1_42, kv1_42 | tags rus heavy hero 42 | units/rus/vehicles_42.set:154
 ; carddesc v1 8343ae69 2026-12-26
@@ -177,7 +177,7 @@
 ; -- group h_captured_panzers --
 ; [new] card "captured_panzers_43_hero(rus)" cost 7.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles pz3_m, pz3_m, pz4g | tags rus medium hero 43 | units/rus/vehicles_43.set:169
 ; carddesc v1 b2d2fd6e 2026-12-26
-{"captured_panzers_43_hero(rus)" "Brings: 2 x PzKpfw III Ausf. M, PzKpfw IV Ausf. G\n PzKpfw III Ausf. M: Tank, medium armour, crew 4, riders 4 | 50mm KwK 39, range 190 m, pen 61 mm at 190 m (APCR) | AP 39, APCR 4, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. G: Tank, heavy armour, crew 4, riders 4 | 75mm KwK 40 L/43, range 200 m, pen 100 mm at 200 m (HEAT) | AP 39, APCR 2, HEAT 5, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+{"captured_panzers_43_hero(rus)" "Brings: 2 x PzKpfw III Ausf. M, PzKpfw IV Ausf. G\n PzKpfw III Ausf. M: Tank, medium armour, crew 4, riders 4 | 50mm KwK 39, range 190 m, pen 61 mm at 190 m (APCR) | AP 42, APCR 1, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. G: Tank, heavy armour, crew 4, riders 4 | 75mm KwK 40 L/43, range 200 m, pen 100 mm at 200 m (HEAT) | AP 41, HEAT 5, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; -- group h_dual_su_152 --
 ; [new] card "dual_su_152_hero(rus)" cost 11.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles su152, su152 | tags rus artillery heavy hero 43 | units/rus/vehicles_43.set:172
 ; carddesc v1 607400f8 2026-12-26
@@ -201,12 +201,12 @@
 ; -- group h_captured_tiger --
 ; [new] card "captured_tiger_hero(rus)" cost 10.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz6e | tags heavy hero y44 rus | units/rus/vehicles_44-45.set:185
 ; carddesc v1 17f3f804 2026-12-26
-{"captured_tiger_hero(rus)" "Brings: PzKpfw VI Tiger Ausf. E\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 43, APCR 2, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
+{"captured_tiger_hero(rus)" "Brings: PzKpfw VI Tiger Ausf. E\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 230 m\n Rounds: AP 45, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
 ; -- group h_slovak_insurgent_armor --
 ; [new] card "slovak_insurgent_armor_hero(rus)" cost 6.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles pzkpfw38t_b, pzkpfw38t_b, marder_3h | tags rus medium hero y44 | units/rus/vehicles_44-45.set:186
 ; carddesc v1 7059a2b2 2026-12-27
-{"slovak_insurgent_armor_hero(rus)" "Brings: 2 x PzKpfw 38(t) Ausf. B, Marder III Ausf. H\n PzKpfw 38(t) Ausf. B: Tank, medium armour, crew 4, riders 4 | 37mm KwK 38 (t), range 170 m, pen 43 mm at 170 m (AP) | AP 35, APCR 10, HE 44 | MGs: coaxial TK vz. 37 mounted, hull TK vz. 37 mounted\n Marder III Ausf. H: Light tank destroyer, medium armour, crew 4 | 75mm PaK 40, range 200 m, pen 129 mm at 200 m (APCR) | AP 19, APCR 4, HEAT 4, HE 10 | MGs: hull TK vz. 37 mounted | open top, no turret"}
+{"slovak_insurgent_armor_hero(rus)" "Brings: 2 x PzKpfw 38(t) Ausf. B, Marder III Ausf. H\n PzKpfw 38(t) Ausf. B: Tank, medium armour, crew 4, riders 4 | 37mm KwK 38 (t), range 170 m, pen 43 mm at 170 m (AP) | AP 44, APCR 1, HE 44 | MGs: coaxial TK vz. 37 mounted, hull TK vz. 37 mounted\n Marder III Ausf. H: Light tank destroyer, medium armour, crew 4 | 75mm PaK 40, range 200 m | AP 23, HEAT 4, HE 10 | MGs: hull TK vz. 37 mounted | open top, no turret"}
 ; -- group h_mobile_obstacle_detachme --
 ; [new] card "mobile_obstacle_detachment_hero(rus)" cost 4.0 lvl 1 | soldiers rus_at_miner x12 | tags frontline_cp infantry rus hero 43 | units/rus/vehicles_43.set:161
 ; carddesc v1 48486cf5 2026-12-27
@@ -214,7 +214,7 @@
 ; -- group h_captured_nashorn --
 ; [new] card "captured_nashorn_hero(rus)" cost 11.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles nashorn | tags heavy hero y45 rus | units/rus/vehicles_44-45.set:205
 ; carddesc v1 f8a6a32d 2026-12-27
-{"captured_nashorn_hero(rus)" "Brings: Panzerjäger Nashorn\n Medium tank destroyer, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 20, APCR 4, HE 15\n Notes: open top, no turret"}
+{"captured_nashorn_hero(rus)" "Brings: Panzerjäger Nashorn\n Medium tank destroyer, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m\n Rounds: AP 24, HE 15\n Notes: open top, no turret"}
 ; -- group h_assault_sappers_w_panzer --
 ; [new] card "assault_sappers_w_panzerfausts_hero(rus)" cost 3.0 lvl 1 | soldiers rus_squadleader_smg, flamer_roks3 x4, rus_flamerassist x2, rus_squadleader2_43, rus_smg2_43, rus_smg2 x8, rus_pzf_smg x2, rus_pzf_rifle x2 | tags frontline_cp infantry rus hero y45 | units/rus/vehicles_44-45.set:170
 ; carddesc v1 7470e541 2026-12-27

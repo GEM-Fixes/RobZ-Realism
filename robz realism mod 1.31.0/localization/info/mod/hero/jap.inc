@@ -124,7 +124,7 @@
 ; -- group h_captured_37mm_ra_type --
 ; [new] card "captured_37mm_ra_type_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles pak36_41, pak36_41 | tags jap hero 41 | units/jap/vehicles_all.set:137
 ; carddesc v1 d2db1594 2026-12-26
-{"captured_37mm_ra_type_hero(jap)" "Brings: 2 x 37mm PaK 36\n Each: light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 11, APCR 5, HE 5\n Notes: needs a tow"}
+{"captured_37mm_ra_type_hero(jap)" "Brings: 2 x 37mm PaK 36\n Each: light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 16, HE 5\n Notes: needs a tow"}
 ; -- group h_type_92_hmg_section --
 ; [new] card "type_92_hmg_section_hero(jap)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles type92_stan, type92_stan | tags jap hero 41 | units/jap/vehicles_all.set:140
 ; carddesc v1 e8810e2f 2026-12-26

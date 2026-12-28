@@ -6,6 +6,7 @@
 ; -- group g1 --
 ; [new] card "stug3g_vet" cost 750 lvl 1 | soldiers vet_tankman2, vet_tankman x3 | tags all medium 43 44 45 | units/ger_ss/vehicles_44.set:150 | also under ger2/v5; cards stug3g_vet, stug3g_ger2
 {"stug3g_vet" "StuG III Ausf. G [Veteran]"}
+{"stug3g_vet_issue" "StuG III Ausf. G [Veteran]"}
 ; -- group g2 --
 ; [new] card "jagdpanzer_iv_vet" cost 1300 lvl 1 | soldiers vet_tankman x3, vet_tankman2 | tags all heavy 44 45 | units/ger_ss/vehicles_44.set:152
 {"jagdpanzer_iv_vet" "Jagdpanzer IV L/70 [Veteran]"}

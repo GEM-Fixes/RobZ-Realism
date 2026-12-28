@@ -1,0 +1,100 @@
+; Foreign ammunition load for zis3. Keep model, equipment and combat properties in sync.
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/cannon.ext")
+	{component "standl" {RepairTime 20}}
+	{component "standr" {RepairTime 20}}
+	{component "shield" {RepairTime 20}}
+	{volume "shield1" {component "shield"}}
+	{props "vehicle" "cannon" "wheeled" "vision_cannon_medium" "muzzle_medium_sides" "gun_mode_change" "medium_weapons"}
+	{props "robz_gun_g2"}
+	("armor_medium")
+	{armor
+		{setting "shield" {thickness 8}}
+		{setting "gun" {thickness 26}}
+		{setting "wheel" {thickness 4}}
+	}
+	("vol_body_part_lower" name(body))
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_pak40_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_pak40_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+	("rus_2-5x_sight_no_visor1")
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+	{extender "inventory"
+		{box
+			{item "bullet76 rus br350b" 11}
+			{item "bullet76 rus fg" 12}
+			{item "bullet76 rus heat" 5}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "76mm_zis3" filling "bullet76 rus br350b" 1}
+			{RestoreIKAfterAim}
+			{Rotate}
+			("abm_field_gun")
+		}
+		{place "gun1_2"
+			{type "gun_change_arty"}
+			{weapon "76mm_zis3_2"}
+			{basic}
+			{charger "gunner"}
+			{StationaryFiring}
+			{Rotate}
+			("abm_howitzer")
+		}
+	}
+	{mass 1116}
+	{volume "standl" {thickness 7}}
+	{volume "standr" {thickness 7}}
+	{Extension "zis3.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w3.ebm") sx(0.3667) sy(0.3333) ox(-22.8))
+	{bone "basis"
+		{limits}
+		{speed 0.007}
+	}
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_zis3_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "cannon_zis3_charger_fire 0.13"}
+			{reload  "" "Cannon_zis3_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel03") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_medium")
+	}
+	{bone "turret"
+		{limits -27 27}
+		{speed 0.0012}
+	}
+	{bone "gun_rot"
+		{speed 0.0008}
+	}
+	{tag "robz_he_load"}
+	{tag "robz_nxt_22 robz_nxr_12"}
+}

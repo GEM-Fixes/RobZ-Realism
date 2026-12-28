@@ -11,6 +11,49 @@
 (define "truck_ammo_ger_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bredam38_belt" "ap" "ammo" 48 {max 48}{value 20}}
+			{item "bullet152" "rus" "ap" "ammo" 1 {max 8}{value 150}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet47_ita" "ap" "ammo" 3 {max 32}{value 20}}
+			{item "bullet75" "us" "ap" "ammo" 2 {max 10}{value 40}}
+			{item "bullet75_ita" "ap" "ammo" 2 {max 13}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 75}{value 30}}
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 28}{value 40}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 30}}
+			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "bullet76" "rus" "br350a" "ammo" 2 {max 25}{value 40}}
+			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 5}{value 40}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 100}}
+			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
+			{item "bullet152" "rus" "fg" "ammo" 1 {max 28}{value 150}}
+			{item "bullet155" "us" "fg" "ammo" 1 {max 6}{value 150}}
+			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47_ita" "fg" "ammo" 3 {max 35}{value 20}}
+			{item "bullet75" "us" "fg" "ammo" 2 {max 65}{value 40}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 25}{value 20}}
+			{item "bullet88" "eng" "fg" "ammo" 2 {max 12}{value 50}}
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 12}{value 30}}
+			{item "mortar120" "rus" "fg" "ammo" 1 {max 6}{value 90}}
+			{item "mortar120" "rus" "hefg" "ammo" 1 {max 3}{value 90}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
 			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "g43_mag" "mauser" "ammo" 20 {max 80}}
@@ -148,6 +191,49 @@
 (define "halftrack_ammo_ger_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bredam38_belt" "ap" "ammo" 48 {max 48}{value 20}}
+			{item "bullet152" "rus" "ap" "ammo" 1 {max 8}{value 150}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet47_ita" "ap" "ammo" 3 {max 32}{value 20}}
+			{item "bullet75" "us" "ap" "ammo" 2 {max 10}{value 40}}
+			{item "bullet75_ita" "ap" "ammo" 2 {max 13}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 75}{value 30}}
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 28}{value 40}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 30}}
+			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "bullet76" "rus" "br350a" "ammo" 2 {max 25}{value 40}}
+			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 5}{value 40}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 100}}
+			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
+			{item "bullet152" "rus" "fg" "ammo" 1 {max 28}{value 150}}
+			{item "bullet155" "us" "fg" "ammo" 1 {max 6}{value 150}}
+			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47_ita" "fg" "ammo" 3 {max 35}{value 20}}
+			{item "bullet75" "us" "fg" "ammo" 2 {max 65}{value 40}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 25}{value 20}}
+			{item "bullet88" "eng" "fg" "ammo" 2 {max 12}{value 50}}
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 12}{value 30}}
+			{item "mortar120" "rus" "fg" "ammo" 1 {max 6}{value 90}}
+			{item "mortar120" "rus" "hefg" "ammo" 1 {max 3}{value 90}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 30}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 30}{value 3}}
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
@@ -228,6 +314,12 @@
 (define "box_ammo_ger_special"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet122" "rus" "heat" "ammo" 1 {max 4}{value 100}}
+			{item "bullet47_ita" "cu" "ammo" 1 {max 2}{value 50}}
+			{item "bullet75_ita" "cu" "ammo" 1 {max 5}{value 50}}
+			{item "bullet76" "rus" "heat" "ammo" 1 {max 5}{value 60}}
+			{item "mortar120" "rus" "inc" "ammo" 1 {max 3}{value 150}}
 			;
 			{item "bullet20" "ger" "zenite" "apcr" "ammo" 20 {max 80}{value 2}}
 			{item "bullet28" "apcr" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, was in truck_ammo_ger_art, box_ammo_ger_art; numbers as the like row bullet37 ger apcr of this crate
@@ -295,6 +387,49 @@
 (define "box_ammo_ger_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bredam38_belt" "ap" "ammo" 48 {max 48}{value 20}}
+			{item "bullet152" "rus" "ap" "ammo" 1 {max 8}{value 150}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet47_ita" "ap" "ammo" 3 {max 32}{value 20}}
+			{item "bullet75" "us" "ap" "ammo" 2 {max 10}{value 40}}
+			{item "bullet75_ita" "ap" "ammo" 2 {max 13}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 75}{value 30}}
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 28}{value 40}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 30}}
+			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "bullet76" "rus" "br350a" "ammo" 2 {max 25}{value 40}}
+			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 5}{value 40}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 100}}
+			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
+			{item "bullet152" "rus" "fg" "ammo" 1 {max 28}{value 150}}
+			{item "bullet155" "us" "fg" "ammo" 1 {max 6}{value 150}}
+			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47_ita" "fg" "ammo" 3 {max 35}{value 20}}
+			{item "bullet75" "us" "fg" "ammo" 2 {max 65}{value 40}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 25}{value 20}}
+			{item "bullet88" "eng" "fg" "ammo" 2 {max 12}{value 50}}
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 12}{value 30}}
+			{item "mortar120" "rus" "fg" "ammo" 1 {max 6}{value 90}}
+			{item "mortar120" "rus" "hefg" "ammo" 1 {max 3}{value 90}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 30}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 30}{value 3}}
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
@@ -612,6 +747,23 @@
 (define "truck_ammo_jap_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 16}{value 30}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet75" "us" "ap" "ammo" 2 {max 17}{value 40}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 18}{value 40}}
+			{item "british303_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 32}{value 30}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet75" "us" "fg" "ammo" 2 {max 24}{value 40}}
+			{item "mortar81" "eng" "fg" "ammo" 2 {max 12}{value 30}}
+			{item "mortar81" "eng" "sm" "ammo" 2 {max 6}{value 20}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
 			{item "arisaka6-5_clip" "ammo" 20 {max 60}}
 			{item "arisaka7-7_clip" "ammo" 20 {max 60}}
 			{item "nambu_mag" "ammo" 32 {max 32}}
@@ -705,6 +857,8 @@
 (define "box_ammo_jap_special"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet37" "ger" "heat" "ammo" 1 {max 5}{value 20}}
 			{item "bullet57" "jap" "heat" "ammo" 1 {max 10}{value 3}}
 
 			{item "bullet75" "japs" "heat" "ammo" 1 {max 10}{value 5}}
@@ -736,6 +890,23 @@
 (define "box_ammo_jap_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 16}{value 30}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet75" "us" "ap" "ammo" 2 {max 17}{value 40}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 18}{value 40}}
+			{item "british303_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 32}{value 30}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet75" "us" "fg" "ammo" 2 {max 24}{value 40}}
+			{item "mortar81" "eng" "fg" "ammo" 2 {max 12}{value 30}}
+			{item "mortar81" "eng" "sm" "ammo" 2 {max 6}{value 20}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
 			{item "mortar90" "fg" "ammo" 2 {max 30}{value 3}}
 			{item "mortar150" "fg" "ammo" 1 {max 10}{value 11}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 7
@@ -989,6 +1160,46 @@
 (define "truck_ammo_us_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 20}}
+			{item "dt29_mag" "ap" "ammo" 1 {max 60}{value 20}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "bullet57" "us-eng" "eng" "apcbc" "ammo" 3 {max 48}{value 30}}
+			{item "bullet75" "us" "eng" "apcbc" "ammo" 2 {max 38}{value 40}}
+			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 41}{value 40}}
+			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 9}{value 50}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "bullet76" "rus" "br350b" "ammo" 2 {max 11}{value 40}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "bullet105" "ger" "fg" "ammo" 1 {max 8}{value 60}}
+			{item "bullet105" "jap" "fg" "ammo" 1 {max 8}{value 60}}
+			{item "bullet105" "ger" "sm" "ammo" 1 {max 4}{value 30}}
+			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 100}}
+			{item "bullet150" "ger" "fg" "ammo" 1 {max 6}{value 150}}
+			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 80}}
+			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet57" "us-eng" "eng" "fg" "ammo" 3 {max 36}{value 30}}
+			{item "bullet75" "ger" "fg" "ammo" 2 {max 40}{value 40}}
+			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 40}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 20}}
+			{item "bullet76" "rus" "fg" "ammo" 2 {max 12}{value 40}}
+			{item "bullet88" "eng" "fg" "ammo" 2 {max 12}{value 50}}
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 12}{value 30}}
+			{item "bullet88" "ger" "fg" "ammo" 2 {max 6}{value 50}}
+			{item "dt29_mag" "ammo" 1 {max 250}{value 10}}
+			{item "mortar81" "ger" "fg" "ammo" 2 {max 6}{value 30}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 6}{value 20}}
+			{item "mgun" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
 			{item "garand_clip" "ammo" 20 {max 80}}
 			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 2}}
 			{item "springfield_clip" "ammo" 20 {max 60}}
@@ -1107,6 +1318,13 @@
 (define "box_ammo_us_special"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet105" "ger" "heat" "ammo" 1 {max 3}{value 80}}
+			{item "bullet105" "jap" "heat" "ammo" 1 {max 4}{value 80}}
+			{item "bullet122" "rus" "heat" "ammo" 1 {max 4}{value 100}}
+			{item "bullet75" "ger" "heatc" "ammo" 1 {max 5}{value 50}}
+			{item "bullet76" "rus" "heat" "ammo" 1 {max 5}{value 60}}
+			{item "bullet88" "ger" "heat" "ammo" 1 {max 5}{value 60}}
 			{item "m1garand_grenade" "wp" 1 {max 3}{value 4}}
 			{item "m18recoilless" "wp" "ammo" 1 {max 3}}
 			{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
@@ -1157,6 +1375,46 @@
 (define "box_ammo_us_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 20}}
+			{item "dt29_mag" "ap" "ammo" 1 {max 60}{value 20}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "bullet57" "us-eng" "eng" "apcbc" "ammo" 3 {max 48}{value 30}}
+			{item "bullet75" "us" "eng" "apcbc" "ammo" 2 {max 38}{value 40}}
+			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 41}{value 40}}
+			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 9}{value 50}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "bullet76" "rus" "br350b" "ammo" 2 {max 11}{value 40}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "bullet105" "ger" "fg" "ammo" 1 {max 8}{value 60}}
+			{item "bullet105" "jap" "fg" "ammo" 1 {max 8}{value 60}}
+			{item "bullet105" "ger" "sm" "ammo" 1 {max 4}{value 30}}
+			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 100}}
+			{item "bullet150" "ger" "fg" "ammo" 1 {max 6}{value 150}}
+			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 80}}
+			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet57" "us-eng" "eng" "fg" "ammo" 3 {max 36}{value 30}}
+			{item "bullet75" "ger" "fg" "ammo" 2 {max 40}{value 40}}
+			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 40}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 20}}
+			{item "bullet76" "rus" "fg" "ammo" 2 {max 12}{value 40}}
+			{item "bullet88" "eng" "fg" "ammo" 2 {max 12}{value 50}}
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 12}{value 30}}
+			{item "bullet88" "ger" "fg" "ammo" 2 {max 6}{value 50}}
+			{item "dt29_mag" "ammo" 1 {max 250}{value 10}}
+			{item "mortar81" "ger" "fg" "ammo" 2 {max 6}{value 30}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 6}{value 20}}
+			{item "mgun" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 30}{value 2}}
 			;{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 30}{value 3}}
@@ -1540,6 +1798,40 @@
 (define "truck_ammo_eng_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
+			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 50}}
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 50}}
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 38}{value 40}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet105" "us" "sm" "ammo" 1 {max 4}{value 50}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 50}}
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 50}}
+			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 40}}
+			{item "bullet75" "usm8" "fg" "ammo" 2 {max 30}{value 30}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 20}}
+			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 3}{value 40}}
+			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 3}{value 30}}
+			{item "mortar60" "us" "fg" "ammo" 2 {max 6}{value 20}}
+			{item "mgun" "ammo" 100 {max 250}{value 10}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 6}{value 20}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
 			{item "thompson_drum" "ammo" 75 {max 150}}
 			{item "thompson_m1a1_mag" "ammo" 75 {max 150}}
 			{item "m50reising_mag" "ammo" 75 {max 150}}
@@ -1665,6 +1957,15 @@
 (define "box_ammo_eng_special"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet105" "us" "heat" "ammo" 1 {max 4}{value 80}}
+			{item "bullet37" "ger" "heat" "ammo" 1 {max 5}{value 20}}
+			{item "bullet75" "gerp" "heatc" "ammo" 1 {max 3}{value 60}}
+			{item "bullet75" "usm8" "heat" "ammo" 1 {max 5}{value 50}}
+			{item "bullet75" "us" "wp" "ammo" 1 {max 6}{value 70}}
+			{item "bullet75" "usm8" "wp" "ammo" 1 {max 10}{value 60}}
+			{item "mortar60" "us" "wp" "ammo" 1 {max 6}{value 40}}
+			{item "mortar81" "us" "wp" "ammo" 1 {max 6}{value 60}}
 			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
 			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 6}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
 			{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 12}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 8
@@ -1701,6 +2002,40 @@
 (define "box_ammo_eng_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
+			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 50}}
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 50}}
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 38}{value 40}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet105" "us" "sm" "ammo" 1 {max 4}{value 50}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 50}}
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 50}}
+			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 40}}
+			{item "bullet75" "usm8" "fg" "ammo" 2 {max 30}{value 30}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 20}}
+			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 3}{value 40}}
+			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 3}{value 30}}
+			{item "mortar60" "us" "fg" "ammo" 2 {max 6}{value 20}}
+			{item "mgun" "ammo" 100 {max 250}{value 10}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 6}{value 20}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 30}{value 2}}
 			{item "mortar50" "eng" "sm" "ammo" 2 {max 30}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
 			;{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
@@ -2072,6 +2407,62 @@
 (define "truck_ammo_rus_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 150}{value 20}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40_hun" "ap" "ammo" 3 {max 51}{value 20}}
+			{item "bullet57" "us-eng" "eng" "ap" "ammo" 3 {max 48}{value 30}}
+			{item "bullet57" "us-eng" "us" "ap" "ammo" 3 {max 40}{value 30}}
+			{item "bullet75_hun" "ap" "ammo" 2 {max 25}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet50" "ger" "apc" "ammo" 3 {max 50}{value 30}}
+			{item "bullet50" "gerl" "apc" "ammo" 3 {max 42}{value 30}}
+			{item "bullet75" "gers" "apc" "ammo" 2 {max 31}{value 20}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 30}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 61}{value 30}}
+			{item "bullet57" "us-eng" "eng" "apcbc" "ammo" 3 {max 52}{value 30}}
+			{item "bullet57" "us-eng" "us" "apcbc" "ammo" 3 {max 49}{value 30}}
+			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 41}{value 40}}
+			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 50}}
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 23}{value 50}}
+			{item "bullet76" "us3inch" "apcbc" "ammo" 2 {max 40}{value 40}}
+			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 45}{value 50}}
+			{item "bullet88" "gerl" "apcbc" "ammo" 2 {max 24}{value 50}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "bullet105" "ger" "fg" "ammo" 1 {max 25}{value 60}}
+			{item "bullet105" "ger" "sm" "ammo" 1 {max 7}{value 30}}
+			{item "bullet105_hun" "fg" "ammo" 1 {max 45}{value 50}}
+			{item "bullet150" "ger" "fg" "ammo" 1 {max 9}{value 150}}
+			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 80}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 90}{value 20}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 30}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40_hun" "fg" "ammo" 3 {max 49}{value 20}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 320}{value 20}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 316}{value 20}}
+			{item "bullet50" "ger" "fg" "ammo" 3 {max 48}{value 30}}
+			{item "bullet50" "gerl" "fg" "ammo" 3 {max 40}{value 30}}
+			{item "bullet57" "us-eng" "eng" "fg" "ammo" 3 {max 36}{value 30}}
+			{item "bullet57" "us-eng" "us" "fg" "ammo" 3 {max 10}{value 30}}
+			{item "bullet75" "ger" "fg" "ammo" 2 {max 40}{value 40}}
+			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 50}}
+			{item "bullet75" "gerlg" "fg" "ammo" 2 {max 6}{value 30}}
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 10}{value 50}}
+			{item "bullet75" "gers" "fg" "ammo" 2 {max 36}{value 20}}
+			{item "bullet75" "gers" "sm" "ammo" 1 {max 4}{value 20}}
+			{item "bullet75_hun" "fg" "ammo" 2 {max 26}{value 20}}
+			{item "bullet76" "us3inch" "fg" "ammo" 2 {max 13}{value 40}}
+			{item "bullet88" "ger" "fg" "ammo" 2 {max 41}{value 50}}
+			{item "bullet88" "gerl" "fg" "ammo" 2 {max 15}{value 50}}
+			{item "mortar81" "ger" "fg" "ammo" 2 {max 6}{value 30}}
+			{item "gabauer_belt" "ammo" 100 {max 250}{value 10}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 6}{value 20}}
+			{item "mgun" "ammo" 100 {max 250}{value 10}}
 			{item "mosin_clip" "ammo" 20 {max 40}}
 			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "dp27_mag" "ammo" 94 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1504, capped at 250 (machine gun resupply)
@@ -2194,6 +2585,20 @@
 (define "box_ammo_rus_special"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet37" "ger" "apcr" "ammo" 1 {max 1}{value 20}}
+			{item "bullet50" "ger" "apcr" "ammo" 1 {max 1}{value 30}}
+			{item "bullet50" "gerl" "apcr" "ammo" 1 {max 1}{value 30}}
+			{item "bullet105" "ger" "heat" "ammo" 1 {max 4}{value 80}}
+			{item "bullet105_hun" "heat" "ammo" 1 {max 6}{value 50}}
+			{item "bullet75" "ger" "heatb" "ammo" 1 {max 5}{value 50}}
+			{item "bullet75" "ger" "heatc" "ammo" 1 {max 5}{value 50}}
+			{item "bullet75" "gerlg" "heat" "ammo" 1 {max 5}{value 40}}
+			{item "bullet75" "gerp" "heatb" "ammo" 1 {max 5}{value 60}}
+			{item "bullet75" "gers" "heat" "ammo" 1 {max 8}{value 40}}
+			{item "bullet75" "gers" "heata" "ammo" 1 {max 8}{value 40}}
+			{item "bullet88" "ger" "heat" "ammo" 1 {max 5}{value 60}}
+			{item "hmgun" "inc" "ammo" 30 {max 250}{value 20}}
 			{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
 			{item "mortar120" "rus" "wp" "ammo" 1 {max 10}{value 15}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 10
 			{item "mortar120" "rus" "inc" "ammo" 1 {max 10}{value 15}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 10
@@ -2232,6 +2637,62 @@
 (define "box_ammo_rus_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 150}{value 20}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40_hun" "ap" "ammo" 3 {max 51}{value 20}}
+			{item "bullet57" "us-eng" "eng" "ap" "ammo" 3 {max 48}{value 30}}
+			{item "bullet57" "us-eng" "us" "ap" "ammo" 3 {max 40}{value 30}}
+			{item "bullet75_hun" "ap" "ammo" 2 {max 25}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet50" "ger" "apc" "ammo" 3 {max 50}{value 30}}
+			{item "bullet50" "gerl" "apc" "ammo" 3 {max 42}{value 30}}
+			{item "bullet75" "gers" "apc" "ammo" 2 {max 31}{value 20}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 30}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 61}{value 30}}
+			{item "bullet57" "us-eng" "eng" "apcbc" "ammo" 3 {max 52}{value 30}}
+			{item "bullet57" "us-eng" "us" "apcbc" "ammo" 3 {max 49}{value 30}}
+			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 41}{value 40}}
+			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 50}}
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 23}{value 50}}
+			{item "bullet76" "us3inch" "apcbc" "ammo" 2 {max 40}{value 40}}
+			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 45}{value 50}}
+			{item "bullet88" "gerl" "apcbc" "ammo" 2 {max 24}{value 50}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "bullet105" "ger" "fg" "ammo" 1 {max 25}{value 60}}
+			{item "bullet105" "ger" "sm" "ammo" 1 {max 7}{value 30}}
+			{item "bullet105_hun" "fg" "ammo" 1 {max 45}{value 50}}
+			{item "bullet150" "ger" "fg" "ammo" 1 {max 9}{value 150}}
+			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 80}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 90}{value 20}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 30}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40_hun" "fg" "ammo" 3 {max 49}{value 20}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 320}{value 20}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 316}{value 20}}
+			{item "bullet50" "ger" "fg" "ammo" 3 {max 48}{value 30}}
+			{item "bullet50" "gerl" "fg" "ammo" 3 {max 40}{value 30}}
+			{item "bullet57" "us-eng" "eng" "fg" "ammo" 3 {max 36}{value 30}}
+			{item "bullet57" "us-eng" "us" "fg" "ammo" 3 {max 10}{value 30}}
+			{item "bullet75" "ger" "fg" "ammo" 2 {max 40}{value 40}}
+			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 50}}
+			{item "bullet75" "gerlg" "fg" "ammo" 2 {max 6}{value 30}}
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 10}{value 50}}
+			{item "bullet75" "gers" "fg" "ammo" 2 {max 36}{value 20}}
+			{item "bullet75" "gers" "sm" "ammo" 1 {max 4}{value 20}}
+			{item "bullet75_hun" "fg" "ammo" 2 {max 26}{value 20}}
+			{item "bullet76" "us3inch" "fg" "ammo" 2 {max 13}{value 40}}
+			{item "bullet88" "ger" "fg" "ammo" 2 {max 41}{value 50}}
+			{item "bullet88" "gerl" "fg" "ammo" 2 {max 15}{value 50}}
+			{item "mortar81" "ger" "fg" "ammo" 2 {max 6}{value 30}}
+			{item "gabauer_belt" "ammo" 100 {max 250}{value 10}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 6}{value 20}}
+			{item "mgun" "ammo" 100 {max 250}{value 10}}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
 			;{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
 			{item "mortar120" "rus" "fg" "ammo" 1 {max 10}{value 9}}	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 6
@@ -2538,6 +2999,33 @@
 (define "truck_ammo_axm_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "bullet50" "gerl" "apc" "ammo" 3 {max 9}{value 3}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 3}}
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 23}{value 5}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet85" "rus" "aphe" "ammo" 2 {max 2}{value 50}}
+			{item "bullet152" "rusl" "aphebc" "ammo" 1 {max 5}{value 150}}
+			{item "bullet105" "ger" "fg" "ammo" 1 {max 8}{value 6}}
+			{item "bullet105" "ger" "sm" "ammo" 1 {max 4}{value 3}}
+			{item "bullet150" "ger" "fg" "ammo" 1 {max 6}{value 15}}
+			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 8}}
+			{item "bullet152" "rusl" "fg" "ammo" 1 {max 14}{value 150}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 70}{value 2}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 3}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet50" "gerl" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 10}{value 5}}
+			{item "bullet75" "gers" "sm" "ammo" 1 {max 4}{value 2}}
+			{item "bullet88" "eng" "fg" "ammo" 2 {max 12}{value 50}}
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 12}{value 30}}
+			{item "dshk_belt" "ammo" 30 {max 100}{value 20}}
+			{item "mortar60" "us" "fg" "ammo" 2 {max 12}{value 20}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
@@ -2663,6 +3151,33 @@
 (define "box_ammo_axm_art"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "bullet50" "gerl" "apc" "ammo" 3 {max 9}{value 3}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 3}}
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 23}{value 5}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet85" "rus" "aphe" "ammo" 2 {max 2}{value 50}}
+			{item "bullet152" "rusl" "aphebc" "ammo" 1 {max 5}{value 150}}
+			{item "bullet105" "ger" "fg" "ammo" 1 {max 8}{value 6}}
+			{item "bullet105" "ger" "sm" "ammo" 1 {max 4}{value 3}}
+			{item "bullet150" "ger" "fg" "ammo" 1 {max 6}{value 15}}
+			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 8}}
+			{item "bullet152" "rusl" "fg" "ammo" 1 {max 14}{value 150}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 70}{value 2}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 3}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet50" "gerl" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 10}{value 5}}
+			{item "bullet75" "gers" "sm" "ammo" 1 {max 4}{value 2}}
+			{item "bullet88" "eng" "fg" "ammo" 2 {max 12}{value 50}}
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 12}{value 30}}
+			{item "dshk_belt" "ammo" 30 {max 100}{value 20}}
+			{item "mortar60" "us" "fg" "ammo" 2 {max 12}{value 20}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
 
 
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
@@ -2949,6 +3464,20 @@
 (define "box_ammo_axm_special"
 	{extender "supply_zone"
 		{resupply
+			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
+			{item "bullet37" "ger" "apcr" "ammo" 1 {max 1}{value 2}}
+			{item "bullet50" "gerl" "apcr" "ammo" 1 {max 1}{value 3}}
+			{item "bullet75" "gerp" "apcr" "ammo" 1 {max 1}{value 6}}
+			{item "bullet105" "ger" "heat" "ammo" 1 {max 3}{value 8}}
+			{item "bullet37" "ger" "heat" "ammo" 1 {max 5}{value 2}}
+			{item "bullet50" "gerl" "heat" "ammo" 1 {max 5}{value 3}}
+			{item "bullet75" "ger" "heatb" "ammo" 1 {max 5}{value 5}}
+			{item "bullet75" "ger" "heatc" "ammo" 1 {max 5}{value 5}}
+			{item "bullet75" "gerp" "heatb" "ammo" 1 {max 5}{value 6}}
+			{item "bullet75" "gers" "heata" "ammo" 1 {max 8}{value 4}}
+			{item "bullet75" "gers" "heatb" "ammo" 1 {max 8}{value 4}}
+			{item "bullet75" "gers" "heatc" "ammo" 1 {max 8}{value 4}}
+			{item "bullet76" "rus" "heat" "ammo" 1 {max 5}{value 60}}
 
 
 			{item "bullet105_hun" "heat" "ammo" 1 {max 10}{value 5}}

@@ -9,6 +9,7 @@
 ; -- group c99 --
 ; [new] card "m42" cost 150 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 43 42 | units/rus/vehicles_44-45.set:34
 {"m42" "M-42"}
+{"m42_foreign" "M-42"}
 ; -- group c999 --
 ; [new] card "m43" cost 350 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 44 45 43 | units/rus/vehicles_44-45.set:35 | also under rus_guard/v2; cards m43, m43_guard(rus_guard)
 {"m43" "M-43"}
@@ -27,6 +28,7 @@
 ; -- group c10 --
 ; [new] card "zis3_42" cost 300 lvl 1 | soldiers vehicle_supporter_41 x2 | tags artillery 42 | units/rus/vehicles_42.set:33
 {"zis3_42" "ZiS-3"}
+{"zis3_42_foreign" "ZiS-3"}
 ; -- group c12 --
 ; [new] card "np_52k" cost 600 lvl 1 | soldiers vehicle_supporter_41 x2 | tags medium 42 41 | units/rus/vehicles_42.set:36
 {"np_52k" "52-K"}

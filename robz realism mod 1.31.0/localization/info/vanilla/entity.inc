@@ -28,18 +28,22 @@
 ; [vanilla] card "sdkfz222" cost 220 lvl 1 | soldiers tankman x2, tankman2 | tags 44 43 42 41 | units/ger/vehicles_44.set:96 | also under ger_ss/v3; cards sdkfz222, sdkfz222_ss
 ; carddesc v1 1c1e8f70 2026-12-10
 {"sdkfz222" "Armoured vehicle, light armour | Crew 3\n Gun: 20mm KwK 30 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 60, APCR 40, HE 70\n MGs: coaxial MG 34 (optic)\n Does: tows guns\n Notes: open top"}
+{"sdkfz222_foreign" "Armoured vehicle, light armour | Crew 3\n Gun: 20mm KwK 30 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 100, HE 70\n MGs: coaxial MG 34 (optic)\n Does: tows guns\n Notes: open top"}
 ; [vanilla] card "welberwind" cost 250 lvl 1 | soldiers tankman x3, tankman2 | tags 44 45 | units/ger/vehicles_44.set:105
 ; carddesc v1 b308d7d7 2026-12-10
 {"welberwind" "AA tank, heavy armour | Crew 4\n Gun: 20mm FlaK 38 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 1600, HE 1600\n MGs: hull MG 34 (optic)\n Notes: open top"}
 ; [vanilla] card "pz6e" cost 1300 lvl 1 | soldiers tankman x4, tankman2 | tags 44 heavy 45 43 | units/ger/vehicles_44.set:121 | also under ger_ss/v4; cards pz6e, pz6e_ss(ger_ss)
 ; carddesc v1 da5d0d99 2026-12-10
 {"pz6e" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 43, APCR 2, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
+{"pz6e_foreign" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 230 m\n Rounds: AP 45, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; [vanilla] card "hetzer" cost 600 lvl 1 | soldiers tankman2, tankman x3 | tags medium 44 45 | units/ger/vehicles_44.set:131
 ; carddesc v1 b856f07a 2026-12-10
 {"hetzer" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 18, APCR 4, HEAT 5, HE 13\n MGs: roof MG 42\n Notes: no turret"}
+{"hetzer_foreign" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm PaK 39 L/48 | range 200 m\n Rounds: AP 22, HEAT 5, HE 13\n MGs: roof MG 42\n Notes: no turret"}
 ; [vanilla] card "nashorn" cost 1300 lvl 1 | soldiers tankman x3, tankman2 | tags heavy 44 45 43 | units/ger/vehicles_44.set:139
 ; carddesc v1 64594bd2 2026-12-10
 {"nashorn" "Medium tank destroyer, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 20, APCR 4, HE 15\n Notes: open top, no turret"}
+{"nashorn_foreign" "Medium tank destroyer, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m\n Rounds: AP 24, HE 15\n Notes: open top, no turret"}
 ; [vanilla] card "jagdpanzer_iv" cost 1100 lvl 1 | soldiers tankman x3, tankman2 | tags heavy 44 45 | units/ger/vehicles_44.set:137
 ; carddesc v1 6ce6f131 2026-12-10
 {"jagdpanzer_iv" "Medium tank destroyer, heavy armour | Crew 4\n Gun: 75mm StuK 42 | range 230 m | pen 159 mm at 230 m (APCR)\n Rounds: AP 27, APCR 5, HE 22\n MGs: hull MG 42\n Notes: no turret, side skirts"}
@@ -283,6 +287,7 @@
 ; [vanilla] card "kv1" cost 525 lvl 1 | soldiers tankman x4, tankman2 | tags all heavy 44 45 43 42 | units/rus/vehicles_44-45.set:102
 ; carddesc v1 c7975f3e 2026-12-10
 {"kv1" "Tank, heavy armour | Crew 5 | Riders 6\n Gun: 76-mm ZIS-5 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 23, APCR 4, HEAT 5, HE 81\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
+{"kv1_foreign" "Tank, heavy armour | Crew 5 | Riders 6\n Gun: 76-mm ZIS-5 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 27, HEAT 5, HE 81\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
 ; [vanilla] card "kv2" cost 650 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 43 42 41 | units/rus/vehicles_44-45.set:48
 ; carddesc v1 b8668ae7 2026-12-10
 {"kv2" "Heavy self-propelled gun, heavy armour | Crew 4 | Riders 9\n Gun: 152-mm ML20 | range 200 m | pen 104 mm at 200 m (AP)\n Rounds: AP 8, HE 28\n MGs: hull DT-29, rear DT-29"}
@@ -305,9 +310,11 @@
 ; [vanilla] card "m30_1938" cost 500 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 43 44 45 | units/rus/vehicles_44-45.set:59 | also under rus_guard/v22; cards m30_1938, m30_1938_guard(rus_guard), how_b(rus)
 ; carddesc v1 18d78ec9 2026-12-10
 {"m30_1938" "Medium field howitzer | Crew 2\n Gun: 122-mm M30 | range 390 m | direct fire to 200 m, pen 120 mm at 200 m (HEAT)\n Rounds: HEAT 4, HE 8, Smoke 4\n Notes: needs a tow"}
+{"m30_1938_foreign" "Medium field howitzer | Crew 2\n Gun: 122-mm M30 | range 390 m | direct fire to 200 m, pen 120 mm at 200 m (HEAT)\n Rounds: HEAT 4, HE 12\n Notes: needs a tow"}
 ; [vanilla] card "m37" cost 135 lvl 1 | soldiers vehicle_supporter x2 | tags 43 42 41 inf_only | units/rus/vehicles_43.set:33
 ; carddesc v1 6702c6f0 2026-12-10
 {"m37" "Light AT gun | Crew 2\n Gun: 45-mm 20K | range 170 m | pen 40 mm at 170 m (APCR)\n Rounds: AP 5, APCR 5, HE 5\n Notes: needs a tow"}
+{"m37_foreign" "Light AT gun | Crew 2\n Gun: 45-mm 20K | range 170 m\n Rounds: AP 10, HE 5\n Notes: needs a tow"}
 ; [vanilla] card "m3cannon" cost 150 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 inf_only | units/usa/vehicles_43-45.set:39
 ; carddesc v1 f15f5936 2026-12-10
 {"m3cannon" "Light AT gun | Crew 2\n Gun: 37mm M3 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 6, HE 5\n Notes: needs a tow"}
@@ -320,6 +327,7 @@
 {"m4a3vc" "Refitted with a British 17-pounder gun, the Sherman VC entered production in 1944 and was widely used by the Allies during the last months of the war. The high velocity of the new, long-barrelled, anti-tank gun allowed it to penetrate armor as thick as 100mm. The tank's own armor was also enhanced. The Firefly performed well on the battlefield and a mounted large-calibre AA machine gun added to its efficiency."}
 ; [vanilla] no buy-list card names this key | only on card "m4a3_75" without a buy button (units/vehicles_x.set:10), not in any buy list
 {"m4a3_75" "The Sherman entered mass production in 1942. Despite being the strongest US tank at the time, it could not compete with the German tanks -- its high profile and weak armor, along with the poor performance of its main gun, contributed to the overall vulnerability of the tank. Nevertheless, thanks to its relatively low production cost, the Sherman functioned as the main battle tank of the Allies."}
+{"m4a3_75_foreign" "The Sherman entered mass production in 1942. Despite being the strongest US tank at the time, it could not compete with the German tanks -- its high profile and weak armor, along with the poor performance of its main gun, contributed to the overall vulnerability of the tank. Nevertheless, thanks to its relatively low production cost, the Sherman functioned as the main battle tank of the Allies."}
 ; [vanilla] card "m4a4" cost 400 lvl 1 | soldiers tankman x4, tankman2 | tags all medium 43 44 45 42 | units/eng/vehicles_45.set:99
 ; carddesc v1 addf38a6 2026-12-10
 {"m4a4" "Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 38, HE 58\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
@@ -345,6 +353,7 @@
 ; [vanilla] card "mk4" cost 600 lvl 1 | soldiers tankman x3, tankman2 | tags all medium arcade 44 45 | units/eng/vehicles_43-44.set:109
 ; carddesc v1 8f238bd6 2026-12-10
 {"mk4" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 140 mm at 190 m (APCR)\n Rounds: AP 48, APCR 4, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+{"mk4_foreign" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m\n Rounds: AP 52, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; [vanilla] card "mk6" cost 280 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 44 45 | units/eng/vehicles_43-44.set:90
 ; carddesc v1 6da36325 2026-12-10
 {"mk6" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 140 mm at 190 m (APCR)\n Rounds: AP 37, APCR 4, HE 28\n MGs: coaxial B.E.S.A. (optic)\n Notes: side skirts"}
@@ -359,9 +368,11 @@
 ; [vanilla] card "pak36" cost 125 lvl 1 | soldiers vehicle_supporter x2 | tags 42 41 | units/ger/vehicles_42.set:40 | also under ger_ss/v2; cards pak36, pak36_ss(ger_ss)
 ; carddesc v1 bae3f337 2026-12-10
 {"pak36" "Light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 6, APCR 5, HEAT 5, HE 5\n Notes: needs a tow"}
+{"pak36_foreign" "Light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 11, HEAT 5, HE 5\n Notes: needs a tow"}
 ; [vanilla] card "pak38" cost 180 lvl 1 | soldiers vehicle_supporter x2 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:40 | also under ger_ss/v2; cards pak38, pak38_ss(ger_ss)
 ; carddesc v1 8002ce45 2026-12-10
 {"pak38" "Medium AT gun | Crew 2\n Gun: 50mm PaK 38 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 5, APCR 5, HEAT 5, HE 5\n Notes: needs a tow"}
+{"pak38_foreign" "Medium AT gun | Crew 2\n Gun: 50mm PaK 38 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 9, APCR 1, HEAT 5, HE 5\n Notes: needs a tow"}
 ; [vanilla] no buy-list card names this key
 {"pak40" "The first guns of this type appeared during the spring of 1942, on the Eastern Front. The PaK 40 was designed to take on tanks and armored vehicles, however, its fairly large calibre and the availability of high-explosive rounds allowed it to be used to suppress weapon emplacements, demolish light fortifications and eliminate enemy personnel. Its accuracy and effective range exceed that of the Soviet ZIS-3 field artillery gun."}
 ; [vanilla] card "pak47" cost 150 lvl 1 | soldiers vehicle_supporter x2 | tags all cannon 42 43 44 45 inf_only | units/jap/vehicles_all.set:31
@@ -381,6 +392,7 @@
 ; [vanilla] card "pz3f" cost 450 lvl 1 | soldiers tankman x3, tankman2 | tags medium 41 | units/ger/vehicles_41.set:76 | also under ger_ss/v4; cards pz3f, pz3f_ss(ger_ss)
 ; carddesc v1 28be4e9d 2026-12-10
 {"pz3f" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 50mm KwK 38 | range 180 m | pen 58 mm at 180 m (APCR)\n Rounds: AP 46, APCR 5, HE 47\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+{"pz3f_foreign" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 50mm KwK 38 | range 180 m | pen 58 mm at 180 m (APCR)\n Rounds: AP 50, APCR 1, HE 47\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; [vanilla] no buy-list card names this key
 {"pz3m" "In order to clear minefields, German engineers developed a special mine roller. When mounted upon the chassis of a Pz.Kpfw.III tank, it allowed the vehicle to drive through minefields unharmed. The resulting corridors were then used by infantry and ordinary tanks. It was armed with only a machine-gun."}
 ; [vanilla] card "sdkfz234" cost 300 lvl 1 | soldiers tankman x2, tankman2 | tags 44 45 | units/ger/vehicles_44.set:100 | also under ger_ss/v3; cards sdkfz234, sdkfz234_ss(ger_ss)
@@ -471,6 +483,7 @@
 ; [vanilla] card "zis3" cost 255 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 43 | units/vehicles_x.set:33
 ; carddesc v1 da2897cd 2026-12-10
 {"zis3" "Medium AT gun | Crew 2\n Gun: 76-mm ZIS-3 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 6, APCR 5, HEAT 5, HE 6, Smoke 6\n Notes: needs a tow"}
+{"zis3_foreign" "Medium AT gun | Crew 2\n Gun: 76-mm ZIS-3 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 11, HEAT 5, HE 12\n Notes: needs a tow"}
 ; [vanilla] card "zis5" cost 100 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 43 42 41 | units/rus/vehicles_44-45.set:11 | also under rus_guard/v1; cards zis5, zis5_guard(rus_guard)
 ; carddesc v1 0032f61f 2026-12-10
 {"zis5" "Truck, unarmoured | Crew 2 | Riders 10\n Does: tows guns, resupplies ammunition nearby"}

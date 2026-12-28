@@ -1,0 +1,217 @@
+; Foreign ammunition load for pz6e_ace. Keep model, equipment and combat properties in sync.
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3643) sy(0.5587) ox(2))
+	{collider "tank.heavy"}
+	{props "heavy" "turret_rotator" "vision_vehicle_maximum" "muzzle_large_sides"}
+	{extender "enumerator"
+		{off}
+	}
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 62
+			{rear	82}
+			{right	82}
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 82
+			{front	102}
+			{rear	0.1}
+			{top	26}
+			{bottom	25}
+		}
+	}
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 82
+			{front	0.1}
+			{rear	0.1}
+		}
+	}
+	{volume "body4"
+		{tags "body"}
+		{component "body"}
+		{thickness 82
+			{front	10}
+			{rear	82}
+			{top	26}
+			{bottom	25}
+		}
+	}
+	{volume "turret"
+		{tags "turret"}
+		{component "turret"}
+		{able {holed}}
+		{thickness 82
+			{front	100}
+			{rear	82}
+			{top	40}
+			{bottom	25}
+			{right	40}
+		}
+	}
+	("vol_turret_hole_only" name(hole_man))
+	{volume "mantlet"
+	}
+	{volume "engine"
+	}
+	{volume "zip1"
+		{component "zip1"}
+		{thickness 5}
+	}
+	("vol_gun_part" name(gun))
+	{Volume "trackleft"
+	}
+	{Volume "trackright"
+	}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_heavy_advanced" turret(0 0 82 0) body_mm(102 0 82 25) body2(0 0 0 0) body3(0 0 0 25))
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 0.08 0.91}}
+	{volume "mgun" {thickness 6}}
+	{armor {setting "gun" {thickness 0}}}
+	{volume "gun" {thickness 39}}
+	{volume "gun_breech" {thickness 30}}
+	("armor_engine"  t(10))
+	("armor_mantlet" t(129.3))
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "turret_drive"	{thickness 0}}
+	("ger_2-5x_sight")
+	("ger_5x_sight")
+	{volume "cupola" {tags "turret"} {thickness 73.2 {top 34.0}}}
+	("shield" args 4)
+	{extender "shield"
+		{on}
+	}
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldl3" {tags "shield"}}
+	{component "shieldl4" {tags "shield"}}
+	{component "shieldl5" {tags "shield"}}
+	{component "shieldl6" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+	{component "shieldr3" {tags "shield"}}
+	{component "shieldr4" {tags "shield"}}
+	{component "shieldr5" {tags "shield"}}
+	{component "shieldr6" {tags "shield"}}
+	{component "shieldr7" {tags "shield"}}
+	{component "shieldr8" {tags "shield"}}
+	{component "shieldl8" {tags "shield"}}
+	{component "shieldl7" {tags "shield"}}
+	{component "shieldr9" {tags "shield"}}
+	{component "shieldl9" {tags "shield"}}
+	("crew_4_human")
+	("gunner_visible")
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_Kv"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {end "pose_mgun_pz6"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} {end "seat_armor"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+	{extender "inventory"
+		{box
+			{item "bullet88 ger apcbc" 46}
+			{item "bullet88 ger fg" 40}
+			{item "bullet88 ger heat" 5}
+			{item "ammo mg_mauser belt" 2600}
+			{item "ammo mg_mauser belt ap" 1900}
+			{item "mg42" filled {user "mgun"}}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "88mm_kwk36_ace" filling "ammo bullet88 ger apcbc" 1}
+			("abm_ace")
+		}
+		{place "mgun"
+			{type "mgun_aa"}
+			{gunner "gunner2"}
+			{charger "gunner2"}
+			{LinkBone "mgun_rot"}
+			{LinkAnimation "off"}
+			("abm_mgun")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "mg34_optic" filled}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "mg34_optic" filled}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	{mass 57000}
+	{Chassis
+		("tank_trace" fx("tracks_big") step(0.47) len(1.25))
+		{Locomotion ("locomotion")
+			{MaxSpeed 25.33}
+			{maxSpeedAtMaxTurn 4}
+			{StartTime 17.6}
+			{TurnTime	22.4}
+			{TurnStart  2}
+			{BrakeTime  2}
+			{StopTime   3.5}
+			{TurnRadius 11}
+			{TurnStop   1}
+			{Gears 0.062 0.137 0.203 0.46 1}
+			{RearGears 0.086 0.132 0.192 0.284}
+			{MaxSlope 35}
+			{Power 700} {RollingResistance 0.05} {DriveGears 0.074 0.113 0.163 0.242 0.371 0.55 0.803 1.195} {DriveBrakeTime 2.05}
+		}
+		{FuelBag
+			{volume 570 }
+			{rate	67 }
+			{remain 570 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 25.33} {Fast 25.33}}
+	}
+	{Extension "pz6e.mdl"}
+	{bone "turret_mgun"
+		{limits -20 40}
+		{speed 0.03}
+		{terminator}
+	}
+	{bone "turret"
+		{speed 0.00225}
+	}
+	{bone "gun_rot"
+		{speed 0.0009}
+	}
+	{tag "sgf_100 sgr_80 sgs_80 sgtf_120 sgts_80 sgtr_80"}
+	{tag "robz_nxt_100 robz_nxr_15 robz_ckv robz_pm_pz6e_ace robz_prk_330 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet88_ger_apcbc robz_ckd_1"}
+	{volume "cupola" {component "turret"}}
+	{tag "fuel_petrol"}
+}

@@ -6,8 +6,10 @@
 ; [new] card "pak36_41" cost 125 lvl 1 | soldiers vehicle_supporter x2 | tags 41 | units/ger/vehicles_41.set:34 | copy of pak36 (rounds-axis X7, 2026-11-29)
 ; carddesc v1 671dfd2e 2026-12-10
 {"pak36_41" "Light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 11, APCR 5, HE 5\n Notes: needs a tow"}
+{"pak36_41_foreign" "Light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 16, HE 5\n Notes: needs a tow"}
 ; carddesc v1 04d659b5 2026-12-10
 {"2cm_flak38" "AA gun | Crew 2\n Gun: 20mm FlaK 38 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 90, APCR 60, HE 90\n Notes: needs a tow"}
+{"2cm_flak38_foreign" "AA gun | Crew 2\n Gun: 20mm FlaK 38 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 150, HE 90\n Notes: needs a tow"}
 ; -- group c4 --
 ; [new] card "2cm_flakvierling38" cost 250 lvl 1 | soldiers vehicle_supporter x4 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:34
 ; carddesc v1 b2307cea 2026-12-10
@@ -50,3 +52,4 @@
 ; -- group c12 --
 ; [new] card "how_aa(ger)" cost 700 lvl 1 | soldiers vehicle_supporter x2 | vehicles flak36a | tags medium 45 43 | units/ger/vehicles_45.set:55 | {info flak36a}; also under ger_ss/v2; cards how_aa(ger), how_aa(ger_ss), how_aa_2(ger); copy of flak36a (with crew)
 {"flak36a" "The 88mm FlaK 36 is an all-round anti-aircraft gun whose high muzzle velocity and large calibre also make it an excellent long-range anti-tank gun. It has APCBC, HE, APCR and HEAT ammo."}
+{"flak36a_foreign" "The 88mm FlaK 36 is an all-round anti-aircraft gun whose high muzzle velocity and large calibre also make it an excellent long-range anti-tank gun. It has APCBC, HE, APCR and HEAT ammo."}

@@ -4,10 +4,12 @@
 {"m3_usa" "M3A1"}
 ; [vanilla] card "sherman_battlegroup_hero(usa)" cost 7 lvl 1 | soldiers tankman x20, tankman2 x5 | vehicles m4a3_75 x3, m4a3e8 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:139 | in {content} of card "sherman_battlegroup_hero(usa)"; also under usa/v4; cards m4a3_75_seq(usa), m4a3_75_seqx2(usa), hero7(usa)
 {"m4a3_75" "M4A3 Sherman"}
+{"m4a3_75_foreign" "M4A3 Sherman"}
 ; [vanilla] card "sherman_battlegroup_hero(usa)" cost 7 lvl 1 | soldiers tankman x20, tankman2 x5 | vehicles m4a3_75 x3, m4a3e8 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:139 | in {content} of card "sherman_battlegroup_hero(usa)"; also under usa/v4; cards m4a3e8_seq(usa), m4a3e8_seqx2(usa), hero7(usa)
 {"m4a3e8" "M4A3E8(76)W Sherman"}
 ; [vanilla] card "zis3" cost 255 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 43 | units/vehicles_x.set:33 | cards zis3, zis3_seq(rus), zis3_seqx2(rus), zis3_towed
 {"zis3" "ZiS-3"}
+{"zis3_foreign" "ZiS-3"}
 ; [vanilla] card "ha-go_seq(jap)" cost 160 lvl 1 | soldiers tankman x2, tankman2 | vehicles ha-go | tags all light 42 43 44 45 | units/jap/vehicles_all.set:63 | in {content} of card "ha-go_seq(jap)"; cards ha-go_seq(jap), ha-go_seqx2(jap); copy of ha-go (with crew)
 {"ha-go" "Ha-Go"}
 ; [vanilla] card "blitz3_6_ger2" cost 100 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 supply | units/ger2/vehicles_all.set:14
@@ -218,6 +220,7 @@
 {"kubel" "Kubel VW82"}
 ; [vanilla] card "kv1" cost 525 lvl 1 | soldiers tankman x4, tankman2 | tags all heavy 44 45 43 42 | units/rus/vehicles_44-45.set:102
 {"kv1" "KV-1"}
+{"kv1_foreign" "KV-1"}
 ; [vanilla] card "kv2" cost 650 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 43 42 41 | units/rus/vehicles_44-45.set:48
 {"kv2" "KV-2"}
 ; [vanilla] card "kv85" cost 750 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 43 | units/rus/vehicles_44-45.set:106
@@ -232,6 +235,7 @@
 {"lvt4" "LVT(A)-4"}
 ; [vanilla] card "marder_3h" cost 525 lvl 1 | soldiers tankman x3, tankman2 | tags medium 43 42 | units/ger/vehicles_43.set:110 | also under ger_ss/v5; cards marder_3h, marder_3h_ss(ger_ss)
 {"marder_3h" "Marder III Ausf. H"}
+{"marder_3h_foreign" "Marder III Ausf. H"}
 ; [vanilla] card "how_a(usa)" cost 720 lvl 1 | soldiers vehicle_supporter x2 | vehicles m114 | tags all 42 artillery heavyart | units/usa/vehicles_42.set:42 | {info m114}; cards how_a(usa), m114_towed; copy of m114 (with crew)
 {"m114" "M114"}
 ; [vanilla] no buy-list card names this key
@@ -248,8 +252,10 @@
 {"m3_eng" "M5A1"}
 ; [vanilla] card "m30_1938" cost 500 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 43 44 45 | units/rus/vehicles_44-45.set:59 | also under rus_guard/v22; cards m30_1938, m30_1938_guard(rus_guard), how_b(rus), m30_1938_towed +1
 {"m30_1938" "M-30"}
+{"m30_1938_foreign" "M-30"}
 ; [vanilla] card "m37" cost 135 lvl 1 | soldiers vehicle_supporter x2 | tags 43 42 41 inf_only | units/rus/vehicles_43.set:33
 {"m37" "M-37"}
+{"m37_foreign" "M-37"}
 ; [vanilla] card "m4a3c" cost 900 lvl 1 | soldiers tankman x3, tankman2 | tags all 43 44 45 artillery heavyart rocket | units/usa/vehicles_43-45.set:75
 {"m4a3c" "M4A3 Calliope"}
 ; [vanilla] card "m4a3e2_jumbo" cost 700 lvl 1 | soldiers tankman x4, tankman2 | tags all 44 45 heavy | units/usa/vehicles_43-45.set:103
@@ -326,6 +332,7 @@
 {"s100_k" "Ship"}
 ; [vanilla] card "sdkfz222" cost 220 lvl 1 | soldiers tankman x2, tankman2 | tags 44 43 42 41 | units/ger/vehicles_44.set:96 | also under ger_ss/v3; cards sdkfz222, sdkfz222_ss
 {"sdkfz222" "SdKfz 222"}
+{"sdkfz222_foreign" "SdKfz 222"}
 ; [vanilla] card "sdkfz223" cost 150 lvl 1 | soldiers tankman, tankman2 | tags 44 43 42 41 | units/ger/vehicles_44.set:95 | also under ger_ss/v3; cards sdkfz223, sdkfz223_ss
 {"sdkfz223" "SdKfz 223"}
 ; [vanilla] no buy-list card names this key

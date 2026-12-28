@@ -227,7 +227,7 @@
 ; -- group h_captured_panther_cuckoo --
 ; [new] card "captured_panther_cuckoo_hero(eng)" cost 12.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz5g | tags heavy hero 45 eng | units/eng/vehicles_45.set:185
 ; carddesc v1 bb7a9260 2026-12-26
-{"captured_panther_cuckoo_hero(eng)" "Brings: PzKpfw V Panther Ausf. G\n Medium tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 42 L/70 | range 230 m | pen 159 mm at 230 m (APCR)\n Rounds: AP 36, APCR 4, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
+{"captured_panther_cuckoo_hero(eng)" "Brings: PzKpfw V Panther Ausf. G\n Medium tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 42 L/70 | range 230 m\n Rounds: AP 40, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
 ; -- group h_operation_tombola --
 ; [new] card "operation_tombola_hero(eng)" cost 5.0 lvl 1 | soldiers eng_sas_cpl, eng_sas_2ic, eng_sas_bran_assist, eng_sas_at_rifle, eng_sas_bren2 x2, eng_sas_bren2_assist x2, eng_sas_rifle1, eng_sas_at_rifle_assist, eng_paratrooper_carbine x2, rus/rus_partisan_rifle x9, rus/rus_partisan_smg x12, rus/rus_partisan_mp38 x6, rus/rus_partisan_at x3, rus/rus_partisan_mg x3 | vehicles airborne_spawner, airborne_spawner_m8_howitzer | tags eng hero 45 | units/eng/vehicles_45.set:184

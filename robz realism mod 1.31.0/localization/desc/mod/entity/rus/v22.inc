@@ -3,6 +3,7 @@
 ; -- group c8 --
 ; [new] card "pm_38" cost 690 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 mortar 43 42 41 | units/rus/vehicles_44-45.set:57 | also under rus/v2
 {"pm_38" "PM-38"}
+{"pm_38_foreign" "PM-38"}
 ; -- group c17 --
 ; [new] card "280br5" cost 1600 lvl 1 | soldiers vehicle_supporter x2 | tags all artillery heavyart heavy 44 45 43 42 41 | units/rus/vehicles_44-45.set:66
 {"280br5" "280-mm BR-5"}

@@ -4,6 +4,7 @@
 ; [new] card "60mm_brandt_usa" cost 220 lvl 1 | soldiers vehicle_supporter | tags all 42 43 44 45 mortar | units/usa/vehicles_43-45.set:49 | also under usa/v2
 ; carddesc v1 a1b4f171 2026-12-10
 {"60mm_brandt_usa" "Light mortar | Crew 1\n Gun: M2 60mm mortar | range 245 m\n Rounds: HE 6, Smoke 6\n Notes: needs a tow"}
+{"60mm_brandt_usa_foreign" "Light mortar | Crew 1\n Gun: M2 60mm mortar | range 245 m\n Rounds: HE 12\n Notes: needs a tow"}
 ; -- group c3 --
 ; [new] card "81mm_brandt_usa" cost 385 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 mortar | units/usa/vehicles_43-45.set:50 | also under usa/v2
 ; carddesc v1 53caf734 2026-12-10

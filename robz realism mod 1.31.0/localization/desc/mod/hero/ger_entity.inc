@@ -14,9 +14,11 @@
 ; -- button hero, group h2 --
 ; [new] card "marder_iii_ausf_m_hero(ger)" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles marder_3m | tags all hero 44 45 43 42 | units/ger/vehicles_44.set:162 | in {content} of card "marder_iii_ausf_m_hero(ger)"; also under ger/v5; cards marder_3m, heronew2(ger); copy of marder_3m (with crew)
 {"marder_3m" "Marder III Ausf. M"}
+{"marder_3m_foreign" "Marder III Ausf. M"}
 ; -- button hero, group h6 --
 ; [changed] card "dual_pzkpfw_ivh_hero(ger)" cost 6 lvl 1 | soldiers tankman x8, tankman2 x2 | vehicles pz4h x2 | tags all hero 44 45 | units/ger/vehicles_44.set:165 | in {content} of card "dual_pzkpfw_ivh_hero(ger)"; also under ger/v4, ger_ss/v4; cards pz4h, pz4h_ss(ger_ss), pz4h_seq(ger), pz4h_seqx2(ger) +1
 {"pz4h" "PzKpfw IV Ausf. H"}
+{"pz4h_foreign" "PzKpfw IV Ausf. H"}
 ; -- button hero, group h8 --
 ; [new] card "two_flak_18_artillery_guns_hero(ger)" cost 7 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8 x2, flak18a x2 | tags all hero artillery 44 45 43 42 41 | units/ger/vehicles_44.set:167 | in {content} of card "two_flak_18_artillery_guns_hero(ger)"; also under ger/v22, ger_ss/v22; cards flak18a, flak18a_ss(ger_ss), hero_flak18_hero(ger), flak18a_towed_ss
 {"flak18a" "88mm FlaK 18"}
