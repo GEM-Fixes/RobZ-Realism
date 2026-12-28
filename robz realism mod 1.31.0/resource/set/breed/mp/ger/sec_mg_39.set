@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; sec_mg_39: MG 34, low skill; made from ger/grenadier_mg_39, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-ger-early-mgun) portrait(ger_soldier2) icon(mg) priority(2) nation(ger))
+	("breed_armor" head(rz_h_ger_m40_dak))
+	{perks
+		("soldier_mgun_2" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("mgun_mg34")
+		("pistol_valter")
+		{item "bandage" 5}
+		{item "sandbag_kit"}
+		{item "barrel_case"}
+		{in_hands 0}
+	}
+}

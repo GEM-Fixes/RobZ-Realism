@@ -1,0 +1,21 @@
+(include "/set/breed/breed_macros.inc")
+; eng_paraeng_ap: airborne engineer with antipersonnel mines, 1944 on; made from eng/eng_paratrooper_carbine, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-eng-para-rfl) portrait(eng_soldier5) icon(stormtrooper4c) priority(4) nation(eng))
+	("breed_armor" head(helmet_eng_para_camo))
+	{perks
+		("soldier_rifle_6" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("rifle_em3_vet")
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(2))
+		("give" item(grenade n73at) count(1))
+		("give_chance" item(grenade n77_smoke) chance(37))
+		("give" item(grenade smoke) count(1))
+		{item "small_shovel" 1}
+		("give" item(mine antipersonnel) count(31))
+		{in_hands 0}
+	}
+}

@@ -596,3 +596,12 @@
 		{link_sound "flame"		"fire/big"}
 	}
 }
+
+; ---- near bursts from 75 mm up: blast zone, shrapnel chances and wear of trucks, guns and light vehicles ----
+; 2026-12-26 owner: "Shrapnel zones are fare to weak, especially with wear to cannons and trucks"; "The new ones are to be just blast energy then moves over to shrapnel system overall". At the end so that no older line
+;   changes its number in saves. Was: none
+(include "robz_nearwear.inc")
+
+; ---- Marder II and Soviet M10: net, bushes or plain, engine sounds of the Marder II ----
+; 2026-12-26 owner: "Update the marder, m10, and skink to robz standards with tags, props, and conform to script". Was: marder_2.inc and m10wolverine_rus.inc in the middle of entity.set
+(include "robz_vehicle_look.inc")

@@ -1,4 +1,4 @@
-Last updated: 2026-12-24
+Last updated: 2026-12-27
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,20 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_L. No support for AS64 before 1.3 any more: no balance value changed (2026-12-27)
+0zzzzzzzzz_K. Quotes in the unit macros: no balance value changed (2026-12-26)
+0zzzzzzzzz_J. Uniforms of the Afrika Korps and missing textures: no balance value changed (2026-12-26)
+0zzzzzzzzz_I. Cards of Conquest in the years that use them, 1942, 1943 and 1945 (2026-12-26)
+0zzzzzzzzz_H. Burst lengths of cannons and AA guns (2026-12-27)
+0zzzzzzzzz_G. 75 more special points cards for 1941 to 1945 (2026-12-27)
+0zzzzzzzzz_F. Items on the ground: own limits for special weapons, charges, shells and gear (2026-12-26)
+0zzzzzzzzz_E. Fiat 35 engineering truck for the Axis minors (2026-12-26)
+0zzzzzzzzz_D. Engineering trucks: 10 repair kits (2026-12-26)
+0zzzzzzzzz_C. Marder II, Soviet M10, Skink, GAZ-AAA DShK: general damage rules, weight and load of the Marder II (2026-12-26)
+0zzzzzzzzz_B. Buy menus of 1941 to 1945: squads, single buys and special points by the tables of each year (2026-12-26)
+0zzzzzzzzz_A. Near bursts from 75 mm up: blast zone, shrapnel chances and wear; direct hits from 183 mm up (2026-12-26)
+0zzzzzzzzz0. ISU-122 hero card: 25 CP and 1300 kill score again (2026-12-25)
+0zzzzzzzzz2. KV-1 and KV-1S cheaper from 1943 on, by the T-34 (2026-12-25)
 0zzzzzzzzz9. Sounds, effects and uniforms of "robz changes": no balance value changed (2026-12-24)
 0zzzzzzzzz8. Smoke as the last round, WP lower except against open tops (2026-12-24)
 0zzzzzzzzz6. Guns and artillery start on fire at will (2026-12-24)
@@ -269,6 +283,1091 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_L. No support for AS64 before 1.3 any more: no balance value changed (2026-12-27)
+
+Owner 2026-12-27: "we can drop the as2 pre 1.3 back support for robz". Not run in the game. AS64 1.3.0 and newer, Classic and the original game read the same values as before: see CHANGES.md.
+
+## 0zzzzzzzzz_K. Quotes in the unit macros: no balance value changed (2026-12-26)
+
+Owner 2026-12-26: "Also got this trying to start 1943 usa" and "fix the quotes". Not run in the game. The unit lists of 1944-45 and 1945 load again: see CHANGES.md.
+
+## 0zzzzzzzzz_J. Uniforms of the Afrika Korps and missing textures: no balance value changed (2026-12-26)
+
+Owner 2026-12-26: "some guys like the afrika corp infantry have broken skins" and "make sure anything uses those names are repointed". Not run in the game. Only 19 materials and 7 texture copies changed: see CHANGES.md.
+
+## 0zzzzzzzzz_I. Cards of Conquest in the years that use them, 1942, 1943 and 1945 (2026-12-26)
+
+Owner 2026-12-26: "Just add them to the proper years in robz". Not run in the game. Conquest took these units in years whose menus did not sell them. A unit that no list of the year loads ended the start of the battle ("Loading raw entity outside quant") when the rule "Stock of ammunition" was on. Only the years change; prices, waits and places in the menu stay. The normal menus of these years sell the cards too.
+
+| Army | Card | Years added |
+|---|---|---|
+| Minor Axis | bredasafat77_stan | 42, 43 |
+| Minor Axis | sgrw_42, resita_seq, resita_seqx2, np_pak40, m1139_seq, m1139_seqx2 | 42, 43 |
+| Minor Axis | obice14940, csaba39m, csaba40m, nimrod, toldi1 | 43 |
+| Red Army | is2_44 | 45 |
+| Soviet Guards | is2_guard_44, isu122_guard_44 | 45 |
+| USA | 50_browning_m2hb_seq, 50_browning_m2hb_seqx2 | 45 |
+
+Conquest, section sec_ro_tanks (1942): pz4g_42_rom_cq (580 MP, crew 4) in place of pz4h (550 MP, crew 5). Its texts name the Panzer IV Ausf. G; the Ausf. H came in 1943.
+
+## 0zzzzzzzzz_H. Burst lengths of cannons and AA guns (2026-12-27)
+
+Owner 2026-12-27: "Do the cannons and as guns leave the mg34/42". Not run in the game. Long: targets up to a third of the range; short: farther ones. Rounds of all barrels together.
+
+| Weapon | Was | Now |
+|---|---|---|
+| 20 mm Breda of the AB 41 (20mm_m35) | none | short 2.5 ± 1, long 7 ± 2 |
+| Flakvierling 38, Wirbelwind (20mm_flak38_x4), Skink (20mm_polsten_x4) | short 2.5 ± 1, long 7 ± 2 | short 10 ± 2, long 28 ± 8 |
+| M15 Contraereo (20mm_scotti_x4), M19 (40mm_m19), Kugelblitz (30mm_mk103x2) | short 2.5 ± 1, long 7 ± 2 | short 5 ± 1, long 14 ± 4 |
+| Quad Maxim of the GAZ-AAA (maxim_quad) | short 5 ± 0.1, long 10 ± 1 | short 20, long 40 ± 4 |
+| M16, Maxson (browning_x4_aa) | the base game's | short 20, long 40 ± 4 |
+| M15A1 .50 cal twin (browning_x2_aa) | the base game's | short 10, long 20 ± 2 |
+| Toldi I, Csaba, L3/35 with 20 mm (20mm_solothurn) | short 2, long 10 | short 2, long 2 |
+
+Rate of fire, reload, accuracy, damage and range did not change.
+
+## 0zzzzzzzzz_G. 75 more special points cards for 1941 to 1945 (2026-12-27)
+
+Owner 2026-12-27: "Add these to the individual years, not 44-45. Add rest to notes.", "Add them all where they make sense to replace another/ can fill out I meant", "Obviously drop things that need a new vehicle/model". Not run in the game.
+
+- Units that really fought, from the improvised units of the Conquest lists. Each card names its unit, place and date in its line of the unit lists. The presets 1941 to 1945 have them; the preset 1944-45 sells what it sold before. No menu has more than 24 cards.
+- Points: one vehicle or gun about 130 MP for a point, several together about 170, squads about 100, as before. Hughesiliers costs 3 in place of the 2 of the list, as the Hill Levies with the same strength do.
+- Three new soldiers: Japanese infantry with an M1 carbine (12.1 MP), a B.A.R. (20.1 MP) and a Thompson (12.1 MP), two American hand grenades each.
+- Kill score of models that a list did not know: Grille 1063 in 1942, M8 howitzer 320 in 1941, PzKpfw 38(t) 350 and Marder III Ausf. H 550 in 1944, Wanze 300. Those are the figures that Conquest used already.
+- Stand-ins: Grille for the 15 cm sIG 33 on the PzKpfw II, SdKfz 251/17 for the flak tank, 85 mm 52-K for a 76 mm gun, PzKpfw 38(t) for the R-2, BA-11 for the BA-10, BM-8-48 for the Marine rocket truck, M8 howitzer for the short 25-pounder and for the captured howitzer, Japanese 47 mm gun for the Italian one, Schweres Wurfgeraet 41 for the M-31 frame, .50 cal M2HB for the 13.2 mm gun, Soviet partisans for the Italian ones.
+
+### New cards
+
+| Army | Card | Title | Years | Points | Real unit |
+|---|---|---|---|---|---|
+| Wehrmacht | brandenburgers_in_captured_lorries_hero(ger) | Brandenburgers in Captured Lorries | 1941 | 4 | Brandenburg Regiment, Daugavpils bridges, June 1941 |
+| Wehrmacht | dual_captured_matilda_ii_hero(ger) | 2x Captured Matilda II | 1941 | 6 | 33rd Panzer Pioneer Battalion, Libyan frontier, August 1941 |
+| Wehrmacht | astrakhan_long_range_patrol_hero(ger) | Astrakhan Long-Range Patrol | 1942 | 6 | 16th Motorised Infantry Division, Kalmyk steppe, September 1942 |
+| Wehrmacht | sig_33_sf_africa_hero(ger) | 150mm sIG 33 (Sf) | 1942 | 7 | Companies 707 and 708, Gazala, May 1942 |
+| Wehrmacht | rommels_bodyguard_hero(ger) | Rommel's Bodyguard | 1943 | 4 | Rommel's former guard, Hill 322 at Maknassy, Tunisia, March 1943 |
+| Wehrmacht | flammpanzer_iii_and_panzer_iv_hero(ger) | Flammpanzer III and Panzer IV | 1943 | 5 | tank group, Mozzagrogna on the Sangro, Italy, November 1943 |
+| Wehrmacht | captured_sahariana_patrol_hero(ger) | 3x Captured AS.42 Sahariana | 1944 | 2 | German paratroopers, Eastern Front and France, 1944 |
+| Wehrmacht | stielau_jeep_commandos_hero(ger) | Stielau Jeep Commandos | 1944 | 2 | Commando Company Stielau, Ardennes, December 1944 |
+| Wehrmacht | captured_semovente_platoon_hero(ger) | 3x Captured Semovente 75/18 | 1944 | 5 | German divisions, Gothic Line, Italy, autumn 1944 |
+| Wehrmacht | cassino_ruin_garrison_hero(ger) | Cassino Ruin Garrison | 1944 | 5 | paratroopers in the Continental Hotel, Cassino, March 1944 |
+| Wehrmacht | u_boat_crew_tank_hunters_hero(ger) | U-boat Crew Tank Hunters | 1945 | 2 | 1st Naval Tank Hunter Regiment, Harburg, April 1945 |
+| Wehrmacht | volkswagen_tank_hunters_hero(ger) | 3x Volkswagen Tank Hunters | 1945 | 2 | tank demolition battalion, defence of Berlin, spring 1945 |
+| Wehrmacht | school_marksmen_group_hero(ger) | School Marksmen Group | 1945 | 4 | Hanover infantry school, Ibbenbüren, April 1945 |
+| Wehrmacht | captured_howitzer_pair_hero(ger) | Captured Howitzer Pair | 1945 | 6 | fortress batteries, Breslau, February 1945 |
+| Waffen-SS | captured_m4a3_sherman_hero(ger_ss) | Captured M4A3 Sherman | 1944 | 3 | 2nd SS Panzer Division, Manhay, Ardennes, December 1944 |
+| Waffen-SS | flak_assault_group_hero(ger_ss) | Flak Assault Group | 1944 | 5 | SS Panzergrenadier Regiment 37, Dornot, September 1944 |
+| Waffen-SS | operation_landfried_scouts_hero(ger_ss) | Operation Landfried Scouts | 1944 | 5 | 502nd SS Jäger Battalion, Transylvania, August 1944 |
+| Kampfgruppe Ost | borgward_wanze_hero(ger2) | Borgward B IV 'Wanze' | 1945 | 2 | rebuilt B IV carriers, Berlin, April 1945 |
+| Axis minors | dual_captured_ba_10_hero(axis_minor) | 2x Captured BA-10 | 1941 | 2 | 1st Division, East Karelia, summer 1941 |
+| Axis minors | romanian_r_2_platoon_hero(axis_minor) | 3x Romanian R-2 | 1941 | 5 | Detachment Eftimiu, Odessa, October 1941 |
+| Axis minors | tobruk_scratch_platoon_hero(axis_minor) | Tobruk Scratch Platoon | 1942 | 4 | Italian and German alarm company, Tobruk, September 1942 |
+| Axis minors | dual_captured_ml_20_hero(axis_minor) | 2x Captured 152mm ML-20 | 1942 | 9 | Detachment Korne, Anapa, Kuban, August 1942 |
+| Axis minors | captured_t_26_platoon_hero(axis_minor) | 4x Captured T-26 | 1944 | 3 | 1st Tank Company, Tornio, Lapland, October 1944 |
+| Axis minors | romanian_paratroopers_hero(axis_minor) | Romanian Paratroopers | 1944 | 3 | 4th Parachute Battalion, Baneasa, Bucharest, August 1944 |
+| Axis minors | island_garrison_guns_hero(axis_minor) | Island Garrison Guns | 1944 | 4 | Coastal Artillery Regiment 12, Suursaari, September 1944 |
+| Axis minors | finnish_isu_152_hero(axis_minor) | Finnish Captured ISU-152 | 1944 | 7 | captured ISU-152, Tali, Karelian Isthmus, June 1944 |
+| Axis minors | marika_platoon_hero(axis_minor) | Marika Platoon | 1944, 1945 | 4 | 1st Armoured Division, Budapest, December 1944 to February 1945 |
+| USA | m3_stuart_igorot_riders_hero(usa) | 2x M3 Stuart W/ Igorot Riders | 1942 | 4 | 192nd Tank Battalion, Bataan, February 1942 |
+| USA | naval_battalion_platoon_hero(usa) | Naval Battalion Platoon | 1942 | 4 | Naval Battalion, Longoskawayan Point, Bataan, January 1942 |
+| USA | tommy_gun_volunteers_hero(usa) | Tommy Gun Volunteers | 1944 | 1 | 482nd Antiaircraft Battalion, Luxembourg, December 1944 |
+| USA | thionville_raiders_hero(usa) | Thionville Raiders | 1944 | 2 | 3rd Cavalry Squadron, Thionville, September 1944 |
+| USA | abbey_roadblock_hero(usa) | Abbey Roadblock | 1944 | 3 | 823rd TD Battalion, Mortain, August 1944 |
+| USA | captured_stug_iii_hero(usa) | Captured StuG III | 1944 | 4 | 104th Infantry Division, Roer, December 1944 |
+| USA | hedgerow_team_hero(usa) | Hedgerow Team | 1944 | 4 | 29th Infantry Division, Saint-Lo, July 1944 |
+| USA | rangers_with_captured_mg_42_hero(usa) | Rangers with Captured MG 42 | 1944 | 4 | 2nd Ranger Battalion, Pointe du Hoc, June 1944 |
+| USA | captured_flak_36_w_sdkfz_8_hero(usa) | Captured 88mm FlaK 36 W/ SdKfz 8 | 1944 | 5 | XX Corps artillery, Metz, October 1944 |
+| USA | castle_hill_hero(usa) | Castle Hill | 1944 | 5 | 2nd Ranger Battalion, Hill 400, Bergstein, December 1944 |
+| USA | parkers_crossroads_hero(usa) | Parker's Crossroads | 1944 | 5 | 589th Field Artillery, Baraque de Fraiture, December 1944 |
+| USA | thomas_gun_platoon_hero(usa) | Thomas's Gun Platoon | 1944 | 5 | 614th Tank Destroyer Battalion, Climbach, December 1944 |
+| USA | british_crocodile_hero(usa) | British Crocodile | 1944 | 6 | 141st Regiment RAC, Brest, September 1944 |
+| USA | omaha_boat_section_hero(usa) | Omaha Boat Section | 1944 | 6 | 116th Infantry, Omaha Beach, June 1944 |
+| USA | m4a3_105_platoon_hero(usa) | 3x M4A3(105) Sherman | 1944 | 9 | 707th Tank Battalion, Hoscheid, Luxembourg, December 1944 |
+| USA | marine_rocket_truck_hero(usa) | Marine Rocket Truck | 1944, 1945 | 6 | Marine rocket detachments, Saipan, June 1944, Iwo Jima, February 1945 |
+| USA | dual_captured_type_91_105mm_hero(usa) | 2x Captured 105mm Type 91 | 1945 | 5 | Filipino guerrillas (USAFIP NL), Bessang Pass, Luzon, May 1945 |
+| USA | volunteer_fifth_platoon_hero(usa) | Volunteer Fifth Platoon | 1945 | 7 | Company K, 394th Infantry, Remagen, March 1945 |
+| Commonwealth | falluja_column_hero(eng) | Falluja Column | 1941 | 3 | Assyrian Levies, Falluja, Iraq, May 1941 |
+| Commonwealth | hughesiliers_hero(eng) | Hughesiliers | 1941 | 3 | Hong Kong volunteers, North Point power station, December 1941 |
+| Commonwealth | captured_m11_39_troop_hero(eng) | 3x Captured M11/39 | 1941 | 4 | 6th Australian Division Cavalry, Tobruk, January 1941 |
+| Commonwealth | catalina_gun_crews_hero(eng) | Catalina Gun Crews | 1942 | 2 | 2/21st Battalion, Laha airfield, Ambon, February 1942 |
+| Commonwealth | dual_captured_47mm_at_gun_hero(eng) | 2x Captured 47mm AT Guns | 1942 | 2 | 6th South African Anti-Tank Battery, Tobruk, June 1942 |
+| Commonwealth | dalforce_volunteers_hero(eng) | Dalforce Volunteers | 1942 | 3 | Dalforce, Kranji, Singapore, February 1942 |
+| Commonwealth | salamaua_raiders_hero(eng) | Salamaua Raiders | 1942 | 3 | 2/5th Independent Company, Salamaua, New Guinea, June 1942 |
+| Commonwealth | andersons_column_hero(eng) | Anderson's Column | 1942 | 4 | 2/19th Battalion, Parit Sulong, Malaya, January 1942 |
+| Commonwealth | south_pacific_scouts_hero(eng) | South Pacific Scouts | 1943 | 2 | 1st Commando, Fiji Guerrillas, New Georgia, July 1943 |
+| Commonwealth | paradropped_field_gun_hero(eng) | Paradropped Field Gun | 1943 | 3 | 2/4th Field Regiment, Nadzab, New Guinea, September 1943 |
+| Commonwealth | kasserine_rearguard_hero(eng) | Kasserine Rearguard | 1943 | 4 | Gore Force, Kasserine Pass, Tunisia, February 1943 |
+| Commonwealth | bridge_demolition_half_troop_hero(eng) | Bridge Demolition Half-Troop | 1944 | 3 | Inns of Court Regiment, Juno Beach, June 1944 |
+| Commonwealth | tennis_court_tank_hero(eng) | Tennis Court Tank | 1944 | 3 | 149th Regiment RAC and 2nd Dorsets, Kohima, May 1944 |
+| Commonwealth | nijmegen_assault_group_hero(eng) | Nijmegen Assault Group | 1944 | 5 | Grenadier Guards, Nijmegen, September 1944 |
+| Commonwealth | hill_levies_hero(eng) | Hill Levies | 1944, 1945 | 3 | Lushai Brigade, Gangaw, Burma, December 1944 to January 1945 |
+| Commonwealth | commandos_and_sherman_hero(eng) | Commandos and Sherman | 1945 | 3 | No. 1 Commando, Hill 170, Kangaw, Burma, January 1945 |
+| Commonwealth | operation_tombola_hero(eng) | Operation Tombola | 1945 | 5 | 2nd SAS, Albinea, Italy, March 1945 |
+| Red Army | naval_infantry_platoon_hero(rus) | Naval Infantry Platoon | 1941 | 4 | 3rd Naval Infantry Regiment, Grigorievka, Odessa, September 1941 |
+| Red Army | dual_kv_1_mod_1940_hero(rus) | 2x KV-1 Mod. 1940 | 1941 | 15 | Kolobanov's company, Krasnogvardeysk, August 1941 |
+| Red Army | mobile_obstacle_detachment_hero(rus) | Mobile Obstacle Detachment | 1943 | 4 | 13th Army engineers, Ponyri, Kursk, July 1943 |
+| Red Army | slovak_insurgent_armor_hero(rus) | Slovak Insurgent Armor | 1944 | 6 | Chapayev Brigade, Presov, Slovakia, September 1944 |
+| Red Army | hungarian_volunteer_platoon_hero(rus) | Hungarian Volunteer Platoon | 1945 | 2 | Volunteer Regiment of Buda, Budapest, February 1945 |
+| Red Army | assault_sappers_w_panzerfausts_hero(rus) | Assault Sappers W/ Panzerfausts | 1945 | 3 | 3rd Assault Engineer Brigade, Danzig, March 1945 |
+| Red Army | m_31_rocket_frame_hero(rus) | M-31 Rocket Frame | 1945 | 8 | 598th Rifle Regiment, Berlin, April 1945 |
+| Red Army | captured_nashorn_hero(rus) | Captured Nashorn (SU-88) | 1945 | 11 | 27th Army, Sarszentagota, Hungary, March 1945 |
+| Soviet Guards | captured_hungarian_armor_hero(rus_guard) | Captured Hungarian Armor | 1944 | 6 | 5th Guards Tank Brigade, September 1944 |
+| Japan | buri_airstrip_raiders_hero(jap) | Buri Airstrip Raiders | 1944 | 4 | 16th Division, Buri, Leyte, December 1944 |
+| Japan | iwo_jima_last_attack_hero(jap) | Iwo Jima Last Attack | 1945 | 2 | island garrison, Iwo Jima, March 1945 |
+| Japan | captured_american_half_tracks_hero(jap) | Captured American Half-tracks | 1945 | 3 | captured half-tracks, Luzon, 1945 |
+| Japan | oroku_aircraft_guns_hero(jap) | Oroku Aircraft Guns | 1945 | 3 | naval base force, Oroku, Okinawa, June 1945 |
+
+### Cards that left the menu of 1944 (USA)
+
+| Card | Title | Points | In its place | Why | Still sold in |
+|---|---|---|---|---|---|
+| marine_nightfighters_hero(usa) | Marine Nightfighters | 2 | Thionville Raiders | The infrared scope first saw battle on Okinawa in April 1945, so it stays in the menu of 1945 | 1945 and 1944-45 |
+| heavy_rifle_squad_hero(usa) | Heavy Rifle Squad | 2 | Abbey Roadblock | The same men as the Rifle Squad W/ 2x BARs of the normal menu, but for one rifle grenade more and one rifle less | 1945 and 1944-45 |
+| m4a3r2_croc_hero(usa) | M4A3R2 Croc | 4 | British Crocodile | The same tank as the M4A3R2 card of the normal menu; its flamethrower was used from Iwo Jima on, February 1945 | 1945 and 1944-45 |
+| m4a3e8_76_w_fury_hero(usa) | M4A3E8(76)W Fury | 8 | 3x M4A3(105) Sherman | The M4A3E8 came to the front at the end of December 1944 and the crew of the film fights in April 1945 | 1945 and 1944-45 |
+| dual_m18_hellcat_hero(usa) | 2x Hellcats | 5 | Captured StuG III | Two units of the normal M18 card at less, with no special function | No menu now |
+
+Their lines stay in usa/vehicles_43-45.set, so saves and lists that ask for them still find them.
+
+## 0zzzzzzzzz_F. Items on the ground: own limits for special weapons, charges, shells and gear
+
+Owner 2026-12-26: "some items are still getting cut by the entity manager too early, like the bar". set/entitymanager.set. Not run in the game.
+The oldest item of a group goes 5 to 20 s after the group is over its limit.
+
+| items on the ground at once                                             | group        | now | was                                 |
+|-------------------------------------------------------------------------|--------------|-----|-------------------------------------|
+| BAR, FG 42, Johnson light machine gun                                   | guns_auto    | 100 | 25 with all rifles, SMGs, pistols   |
+| snipers' rifles                                                         | guns_sniper  | 100 | same 25                             |
+| StG 44, MP 43, MKb 42                                                   | guns_assault | 60  | same 25                             |
+| flare pistols for artillery, mortars, air strikes; Kampfpistole         | guns_flare   | 50  | same 25                             |
+| submachine guns                                                         | guns_smg     | 50  | same 25                             |
+| other rifles and pistols                                                | guns         | 40  | same 25                             |
+| 5 cm leGrW 36, 2-inch Mk VII, Brixia M35, Type 89 knee mortar           | guns4        | 100, with the AT rifles | same 25         |
+| satchels, dynamite, AT grenades, Molotov cocktails, magnetic mines      | charges      | 60  | 30 with all shells and grenades     |
+| rounds of guns and mortars, rifle grenades (a stack is one item)        | shells       | 60  | same 30                             |
+| hand grenades, smoke grenades                                           | stuff        | 40  | same 30                             |
+| binoculars (owner: "Binoculars need their own limit of 20")             | binoculars   | 20  | 10 with all helmets                 |
+| packs, body armour                                                      | gear         | 40  | 10 with all helmets                 |
+| helmets, caps, pouches                                                  | equip        | 10  | 10, with the gear                   |
+
+As before: AT rifles 100, machine guns 100, rocket launchers and their rounds 100, small spades 20, dead soldiers 60, wrecks 20.
+No limit, as before: magazines and belts, flamethrowers, mines, ammunition boxes.
+
+## 0zzzzzzzzz_E. Fiat 35 engineering truck for the Axis minors
+
+Owner 2026-12-26: "Add a Fiat 35 card". Not run in the game.
+
+| card | army | years | MP | CP | SP | wait | first buy |
+|------|------|-------|----|----|----|------|-----------|
+| fiat35_eng | axis_minor | 41, 42, 43, 44, 44-45, 45 | 250 | 0 | 0 | 0 s | 0:00 |
+
+| load of fiat35_eng | old | new, as the other engineering trucks |
+|--------------------|-----|------|
+| tank traps, sandbags, barbed wire, shovels | 14, 24, 24, 0 | 2, 40, 2, 10 |
+| AP mines, AT mines, dynamite | 60, 40, 5 | 60, 20, 5 |
+| fuel drums, mine detector, cord wood | 0, 1, 4 | 2, 0, 0 |
+
+## 0zzzzzzzzz_D. Engineering trucks: 10 repair kits
+
+Owner 2026-12-26: "allow engineering trucks should have 10 repair kits" (read as "all"). Not run in the game.
+
+| vehicle | value | old | new |
+|---------|-------|-----|-----|
+| bedford_eng, gmc_eng, zis5eng, isuzutx40_eng, blitz3_6eng, blitz3_6eng_ger2, fiat35_eng | repair kits in the box | 1 | 10 |
+
+## 0zzzzzzzzz_C. Marder II, Soviet M10, Skink, GAZ-AAA DShK: general damage rules, weight and load of the Marder II
+
+Owner 2026-12-26: "Update the marder, m10, and skink to robz standards with tags, props, and conform to script"; "Bring dshk up to those standards as well". Not run in the game. Prices did not change.
+
+| vehicle | value | old | new |
+|---------|-------|-----|-----|
+| marder_2, marder_2_ger2, m10wolverine_rus, skink | shell on a track | always broken | chance of the shell class (tank.inc) |
+| gaz_aaa_dshk | shell on a wheel | always broken | tyre and wheel rules of car.inc |
+| marder_2, marder_2_ger2, m10wolverine_rus, skink | turret after an ammunition explosion | always thrown | general rule |
+| marder_2, marder_2_ger2 | mass | 10,800 kg | 11,500 kg (real) |
+| marder_2, marder_2_ger2 | load tags | robz_nxt_39, robz_prk_82 (Marder III H) | robz_nxt_47, robz_prk_68: 30 rounds, propellant 73.8 kg |
+| marder_2, marder_2_ger2, m10wolverine_rus | track volume | solid | gaps from the mesh, 15 % and 25 % of the side open |
+| marder_2, marder_2_ger2 | gun rating for bots | none | 146, as marder_3m |
+
+## 0zzzzzzzzz_B. Buy menus of 1941 to 1945: squads, single buys and special points by the tables of each year (2026-12-26)
+
+Owner 2026-12-26: "Do the buy menus and their parts", "Add the sp buy cards to the other years. Also make sure all these new cards match the existing style and right weapon groups and factions", "For 44 45 the sections include ammo bearers and other assets that would be part of that sub section", "Update the year cards with this change though". Not run in the game.
+
+- The preset 1944-45 is as it was: same cards, same men, same prices, same order. The presets 1944 and 1945 have menus of their own now (tags y44 and y45, presets_44.inc and presets_45.inc). 1941 to 1943 are changed too.
+- A squad follows the table of organization of its year. Ammunition bearers, loaders and attached weapons of a section stay with it. A card with 7 men or more is a squad, else it is a single buy; the weapon groups of 7 to 10 men stay with the single buys. No menu has more than 24 cards.
+- MP: the sum of the prices of the men, by the price tool; a single soldier x1.15, an AT gunner with his weapon x1.45, an AT rifle x1.75, a parachute drop x1.2. Infantry on foot has no waiting time.
+- Special points lists for 1941, 1942 and 1943 and for 1944 and 1945: 11 to 18 cards for each army, by three rules: a rare or special function of the army, a weapon a bit early, or several units at a bit less. Each card has a cooldown group of its own.
+- 318 new soldier files, price rows at the end of soldiers.set. The seven Soviet soldiers with the PPD-40 have the price of the PPSh-41, because the price tool has no row for the PPD-40.
+- Stand-ins: M1919A6 for the M1919A4, M1A1 Thompson for the M1928A1, PU for the PEM scope, PPS-43 for the PPS-42, M2 flamethrower for the M1 and M1A1, the RP-3 strike for every airstrike observer, the US 60 mm mortar for the Romanian one, the Hungarian Solothurn for the Italian one, the Dodge WC-55 for the Chevrolet of the LRDG, the M16 for the Soviet M17.
+
+### Cards that changed: men and MP before -> after
+
+| Army | Menu | Card | Title | Years | Men | MP |
+|---|---|---|---|---|---|---|
+| Wehrmacht | squads | elites_41(ger) | Fallschirmjäger Squad 1941 | 1941 | 11 -> 12 | 286 -> 294 |
+| Wehrmacht | squads | elites_41_drop(ger) | Paradropped Fallschirmjäger Squad 1941 | 1941 | 11 -> 12 | 343 -> 353 |
+| Wehrmacht | squads | gebirgsjager_41(ger) | Gebirgsjäger Squad 1941 | 1941 | 11 -> 11 | 211 -> 198 |
+| Wehrmacht | squads | stormtroopers_41(ger) | Schützen Squad 1941 | 1941 | 10 -> 12 | 202 -> 209 |
+| Wehrmacht | squads | elites_42(ger) | Fallschirmjäger Squad 1942 | 1942 | 11 -> 12 | 381 -> 372 |
+| Wehrmacht | squads | elites_42_drop(ger) | Paradropped Fallschirmjäger Squad 1942 | 1942 | 11 -> 12 | 457 -> 447 |
+| Wehrmacht | squads | fusiliers_42(ger) | Fusilier Squad 1942 | 1942 | 10 -> 10 | 168 -> 183 |
+| Wehrmacht | squads | gebirgsjager_42(ger) | Gebirgsjäger Squad 1942 | 1942 | 11 -> 11 | 221 -> 212 |
+| Wehrmacht | squads | grenadiers_42(ger) | Grenadier Squad 1942 | 1942 | 10 -> 10 | 164 -> 160 |
+| Wehrmacht | squads | jagers_42(ger) | Jäger Squad 1942 | 1942 | 11 -> 11 | 183 -> 174 |
+| Wehrmacht | squads | stormtroopers_42(ger) | Panzergrenadier Squad 1942 | 1942 | 10 -> 12 | 222 -> 229 |
+| Wehrmacht | squads | elites_43(ger) | Fallschirmjäger Squad 1943 | 1943 | 11 -> 12 | 407 -> 421 |
+| Wehrmacht | squads | elites_43_drop(ger) | Paradropped Fallschirmjäger Squad 1943 | 1943 | 11 -> 12 | 489 -> 505 |
+| Wehrmacht | squads | fusiliers_43(ger) | Fusilier Squad 1943 | 1943 | 10 -> 10 | 172 -> 187 |
+| Wehrmacht | squads | gebirgsjager_43(ger) | Gebirgsjäger Squad 1943 | 1943 | 11 -> 11 | 232 -> 232 |
+| Wehrmacht | squads | grenadiers_43(ger) | Grenadier Squad 1943 | 1943 | 10 -> 10 | 164 -> 164 |
+| Wehrmacht | squads | grenadiers_elite_43(ger) | Elite Panzergrenadier Squad 'Grossdeutschland' | 1943 | 10 -> 10 | 312 -> 312 |
+| Wehrmacht | squads | jagers_43(ger) | Jäger Squad 1943 | 1943 | 11 -> 11 | 191 -> 191 |
+| Wehrmacht | squads | stormtroopers_43(ger) | Panzergrenadier Squad 1943 | 1943 | 10 -> 10 | 222 -> 212 |
+| Wehrmacht | squads | gebirgsjager_44_44(ger) | Gebirgsjäger Squad 1944 | 1944 | 10 -> 10 | 252 -> 251 |
+| Wehrmacht | squads | grenadiers_44_44(ger) | Grenadier Squad 1944 | 1944 | 9 -> 9 | 163 -> 163 |
+| Wehrmacht | squads | grenadiers_elite_44(ger) | Elite Panzergrenadier Squad 'Grossdeutschland' | 1944 | 9 -> 9 | 332 -> 331 |
+| Wehrmacht | squads | home_guards_44(ger) | Volkssturm Squad 1944 | 1944 | 10 -> 10 | 78 -> 72 |
+| Wehrmacht | squads | sturmgrens_44_44(ger) | Sturmgrenadier Squad | 1944 | 8 -> 8 | 155 -> 154 |
+| Wehrmacht | squads | sturmgrens_44_mech_44(ger) | Mechanized Sturmgrenadier Squad | 1944 | 10 -> 10 | 205 -> 204 |
+| Wehrmacht | squads | volksgrens_44(ger) | Volksgrenadier Squad | 1944 | 8 -> 8 | 104 -> 104 |
+| Wehrmacht | squads | volksgrens_heavy_44(ger) | Volksgrenadier Heavy Sturm Squad | 1944 | 9 -> 9 | 158 -> 158 |
+| Wehrmacht | squads | volksgrens_sturm_44(ger) | Volksgrenadier Sturm Squad | 1944 | 9 -> 9 | 114 -> 114 |
+| Wehrmacht | squads | fusiliers_44_44(ger) | Fusilier Squad 1944 | 1944, 1945 | 9 -> 9 | 183 -> 193 |
+| Wehrmacht | squads | grenadiers_45(ger) | Grenadier Squad 1945 | 1945 | 9 -> 9 | 163 -> 165 |
+| Wehrmacht | squads | volksgrens_sturm_45(ger) | Volksgrenadier Sturm Squad | 1945 | 9 -> 9 | 114 -> 115 |
+| Wehrmacht | single buys | ap_miners(ger) | Combat Engineers (AP Mines) | 1941, 1942, 1943 | 4 -> 4 | 100 -> 100 |
+| Wehrmacht | single buys | at_miners(ger) | Combat Engineers (AT Mines) | 1941, 1942, 1943 | 4 -> 4 | 150 -> 150 |
+| Wehrmacht | single buys | at_rifles(ger) | PzB 39 AT-Rifle Team | 1941, 1942, 1943 | 2 -> 2 | 91 -> 84 |
+| Wehrmacht | single buys | mg2(ger) | Grenadier MG34 Team | 1941, 1942, 1943 | 2 -> 3 | 54 -> 63 |
+| Wehrmacht | single buys | sappers(ger) | Mine Disposal Experts | 1941, 1942, 1943 | 2 -> 2 | 50 -> 50 |
+| Wehrmacht | single buys | mgs2(ger) | Grenadier MG42 Team | 1942, 1943 | 2 -> 3 | 64 -> 73 |
+| Waffen-SS | squads | grenadiers_41(ger_ss) | SS Infantry Squad 1941 | 1941 | 10 -> 10 | 154 -> 149 |
+| Waffen-SS | squads | lssah_pzgrens_41(ger_ss) | Elite SS-Schützen Squad 'LSSAH' 1941 | 1941 | 11 -> 11 | 308 -> 298 |
+| Waffen-SS | squads | pzgrens_41(ger_ss) | SS-Schützen Squad 1941 | 1941 | 10 -> 12 | 193 -> 209 |
+| Waffen-SS | squads | tk_pzgrens_41(ger_ss) | Veteran SS-Schützen Squad 'Totenkopf' 1941 | 1941 | 11 -> 11 | 273 -> 265 |
+| Waffen-SS | squads | pzgrens_42(ger_ss) | SS-Panzergrenadier Squad 1942 | 1942 | 10 -> 12 | 218 -> 229 |
+| Waffen-SS | squads | grenadiers_43(ger_ss) | SS-Grenadier Squad 1943 | 1943 | 10 -> 10 | 188 -> 188 |
+| Waffen-SS | squads | lssah_pzgrens_43(ger_ss) | Elite SS-Panzergrenadier Squad 'LSSAH' 1943 | 1943 | 11 -> 11 | 374 -> 374 |
+| Waffen-SS | squads | pzgrens_43(ger_ss) | SS-Panzergrenadier Squad 1943 | 1943 | 10 -> 11 | 218 -> 224 |
+| Waffen-SS | squads | tk_pzgrens_43(ger_ss) | Veteran SS-Panzergrenadier Squad 'Totenkopf' 1943 | 1943 | 11 -> 11 | 293 -> 293 |
+| Waffen-SS | squads | grenadiers_44_44(ger_ss) | SS-Grenadier Squad 1944 | 1944 | 9 -> 9 | 191 -> 191 |
+| Waffen-SS | squads | lssah_mech_44(ger_ss) | Mechanized Elite SS-Panzergrenadier Squad 'LSSAH' | 1944 | 12 -> 12 | 452 -> 449 |
+| Waffen-SS | squads | lssah_pzgrens_44_44(ger_ss) | Elite SS-Panzergrenadier Squad 'LSSAH' 1944 | 1944 | 11 -> 11 | 402 -> 399 |
+| Waffen-SS | squads | pzgren_mech_44(ger_ss) | Mechanized Panzergrenadier Squad | 1944 | 11 -> 11 | 278 -> 278 |
+| Waffen-SS | squads | pzgrens_44_44(ger_ss) | SS-Panzergrenadier Squad 1944 | 1944 | 9 -> 9 | 228 -> 227 |
+| Waffen-SS | squads | tk_pzgrens_44_44(ger_ss) | Veteran SS-Panzergrenadier Squad 'Totenkopf' 1944 | 1944 | 11 -> 11 | 331 -> 329 |
+| Waffen-SS | squads | ssvts_44_44(ger_ss) | Waffen-SS Reserve Squad | 1944, 1945 | 9 -> 9 | 91 -> 94 |
+| Waffen-SS | squads | sturmgrens_44(ger_ss) | SS-Sturmgrenadier Squad | 1944, 1945 | 9 -> 9 | 204 -> 190 |
+| Waffen-SS | single buys | at_rifles(ger_ss) | SS PzB 39 AT-Rifle Team | 1941 | 2 -> 2 | 91 -> 91 |
+| Waffen-SS | single buys | ap_miners(ger_ss) | SS Combat Engineers (AP Mines) | 1941, 1942, 1943 | 4 -> 4 | 100 -> 100 |
+| Waffen-SS | single buys | at_miners(ger_ss) | SS Combat Engineers (AT Mines) | 1941, 1942, 1943 | 4 -> 4 | 150 -> 150 |
+| Waffen-SS | single buys | mg2(ger_ss) | SS-Grenadier MG34 Team | 1941, 1942, 1943 | 2 -> 3 | 60 -> 70 |
+| Waffen-SS | single buys | sappers(ger_ss) | SS Mine Disposal Experts | 1941, 1942, 1943 | 2 -> 2 | 50 -> 50 |
+| Waffen-SS | single buys | mgs2(ger_ss) | SS-Grenadier MG42 Team | 1942, 1943 | 2 -> 3 | 70 -> 80 |
+| Kampfgruppe Ost | squads | elites_44(ger2) | Crack Jäger Squad | 1944 | 10 -> 10 | 182 -> 182 |
+| Kampfgruppe Ost | squads | elites_para_44(ger2) | Elite Fallschirmjäger Squad | 1944 | 10 -> 10 | 391 -> 391 |
+| Kampfgruppe Ost | squads | riflemans_44(ger2) | Veteran Jäger Squad | 1944 | 9 -> 9 | 195 -> 194 |
+| Kampfgruppe Ost | squads | smgs_44(ger2) | Veteran Sturmjäger Squad | 1944 | 9 -> 9 | 187 -> 187 |
+| Kampfgruppe Ost | squads | stormtroopers_44(ger2) | Elite Jäger Squad | 1944 | 10 -> 10 | 237 -> 232 |
+| Kampfgruppe Ost | squads | elites_45(ger2) | Crack Jäger Squad | 1945 | 10 -> 10 | 182 -> 182 |
+| Kampfgruppe Ost | squads | smgs_45(ger2) | Veteran Sturmjäger Squad | 1945 | 9 -> 9 | 187 -> 187 |
+| Kampfgruppe Ost | squads | stormtroopers_45(ger2) | Elite Jäger Squad | 1945 | 10 -> 10 | 237 -> 237 |
+| Kampfgruppe Ost | single buys | home_guards2_44(ger2) | Schwere Aufklärung | 1944 | 6 -> 6 | 132 -> 131 |
+| Kampfgruppe Ost | single buys | home_guards_44(ger2) | Leichte Aufklärung | 1944 | 3 -> 3 | 62 -> 62 |
+| Kampfgruppe Ost | single buys | stormtroopers2_44(ger2) | Elite Jäger Pzfst Team | 1944 | 2 -> 2 | 48 -> 43 |
+| Kampfgruppe Ost | single buys | storm_mech_ost_44(ger2) | Light Half-track Reconnaissance Group | 1944, 1945 | 6 -> 6 | 141 -> 141 |
+| Axis minors | squads | romanian_rifle_squad_41(axis_minor) | Romanian Rifle Squad | 1941 | 10 -> 15 | 117 -> 160 |
+| Axis minors | squads | Alpini_41(axis_minor) | Italian Alpini | 1941, 1942 | 13 -> 13 | 195 -> 181 |
+| Axis minors | squads | Bersaglieri_Mot_41(axis_minor) | Italian Motorized Bersaglieri | 1941, 1942 | 12 -> 12 | 198 -> 177 |
+| Axis minors | squads | Bulgarian_Infantry_41(axis_minor) | Bulgarian Infantry | 1941, 1942 | 8 -> 8 | 76 -> 94 |
+| Axis minors | squads | fin_pioneer_41(axis_minor) | Finnish Pioneers | 1941, 1942, 1943 | 10 -> 9 | 187 -> 128 |
+| Axis minors | squads | fin_kaukopartio_41(axis_minor) | Finnish Kaukopartio Squad | 1941, 1942, 1943, 1944 | 9 -> 9 | 161 -> 176 |
+| Axis minors | squads | romanian_rifle_squad_42(axis_minor) | Romanian Rifle Squad | 1942 | 10 -> 10 | 117 -> 114 |
+| Axis minors | squads | Bersaglieri_42(axis_minor) | Italian Bersaglieri | 1942, 1943 | 11 -> 13 | 152 -> 161 |
+| Axis minors | squads | Motorized_Hungarian_Rifles_42(axis_minor) | Motorized Hungarian Rifles | 1942, 1943 | 10 -> 10 | 111 -> 117 |
+| Axis minors | squads | Paracadutisti_42(axis_minor) | Italian Paracadutisti | 1942, 1943 | 12 -> 10 | 274 -> 196 |
+| Axis minors | squads | bersaglieri_motorcycle_42(axis_minor) | Italian Motorcycle Bersaglieri | 1942, 1943, 1944, 1945 | 11 -> 11 | 162 -> 162 |
+| Axis minors | squads | Bersaglieri_Mot_43(axis_minor) | Italian Motorized Bersaglieri | 1943 | 12 -> 12 | 198 -> 165 |
+| Axis minors | squads | Bulgarian_Infantry_43(axis_minor) | Bulgarian Infantry | 1943, 1944 | 8 -> 8 | 76 -> 97 |
+| Axis minors | squads | Motorized_Hungarian_Rifles_44(axis_minor) | Motorized Hungarian Rifles | 1944, 1945 | 10 -> 10 | 111 -> 119 |
+| Axis minors | squads | Paracadutisti_44(axis_minor) | Italian Paracadutisti | 1944, 1945 | 12 -> 12 | 274 -> 235 |
+| Axis minors | single buys | tankcrew_41(axis_minor) | Hungarian Tank Crew | 1941 | 5 -> 5 | 70 -> 70 |
+| Axis minors | single buys | vehic_supporter_41(axis_minor) | Bulgarian Vehicle Supporters | 1941 | 2 -> 2 | 25 -> 25 |
+| Axis minors | single buys | Boys_AT_Rifle_41(axis_minor) | Finnish Boys AT Rifle Team | 1941, 1942 | 2 -> 2 | 59 -> 52 |
+| Axis minors | single buys | sappers_41(axis_minor) | Romanian Sappers | 1941, 1942 | 2 -> 2 | 70 -> 70 |
+| Axis minors | single buys | vet_tankcrew_41(axis_minor) | Romanian Veteran Tank Crew | 1941, 1942 | 1 -> 1 | 100 -> 100 |
+| Axis minors | single buys | breda30_para_42(axis_minor) | Italian Paracadutisti Breda 30 Team | 1942, 1943, 1944, 1945 | 2 -> 2 | 63 -> 57 |
+| Axis minors | single buys | panzershreck_44(axis_minor) | Hungarian Panzerschreck Team | 1944, 1945 | 2 -> 2 | 83 -> 84 |
+| Axis minors | single buys | AP_Miners_45(axis_minor) | Hungarian AP Miners | 1945 | 4 -> 4 | 100 -> 100 |
+| Axis minors | single buys | AT_Miners_45(axis_minor) | Hungarian AT Miners | 1945 | 4 -> 4 | 100 -> 100 |
+| Axis minors | single buys | Radioman_45(axis_minor) | Hungarian Radioman | 1945 | 1 -> 1 | 200 -> 200 |
+| Axis minors | single buys | finnish_sniper_45(axis_minor) | Italian Alpini Sniper | 1945 | 1 -> 1 | 75 -> 68 |
+| Axis minors | single buys | flamers_45(axis_minor) | Hungarian Flamethrower Team | 1945 | 2 -> 2 | 57 -> 51 |
+| Axis minors | single buys | officer_45(axis_minor) | Hungarian Officers | 1945 | 4 -> 4 | 0 -> 0 |
+| Axis minors | single buys | officers_45(axis_minor) | Hungarian Officers | 1945 | 4 -> 4 | 0 -> 0 |
+| Axis minors | single buys | sappers_45(axis_minor) | Hungarian Sappers | 1945 | 2 -> 2 | 70 -> 70 |
+| Axis minors | single buys | vehic_supporter_45(axis_minor) | Hungarian Vehicle Supporters | 1945 | 2 -> 2 | 25 -> 25 |
+| Axis minors | single buys | vet_tankcrew_45(axis_minor) | Hungarian Veteran Tank Crew | 1945 | 1 -> 1 | 100 -> 100 |
+| Axis minors | single buys | zb_24rifle_45(axis_minor) | Hungarian 35M Rifleman | 1945 | 1 -> 1 | 11 -> 9 |
+| USA | squads | elites(usa) | Airborne Squad | 1942 | 12 -> 12 | 269 -> 216 |
+| USA | squads | elites_drop(usa) | Paradropped Airborne Squad | 1942 | 12 -> 12 | 323 -> 259 |
+| USA | squads | engineers_42(usa) | Combat Engineer Squad | 1942 | 12 -> 11 | 228 -> 180 |
+| USA | squads | mech_armor_rifles_42(usa) | Mechanized Armored Rifle Squad | 1942 | 10 -> 9 | 261 -> 234 |
+| USA | squads | paramarines(usa) | Paramarine Squad | 1942 | 12 -> 12 | 238 -> 254 |
+| USA | squads | paramarines_drop(usa) | Paradropped Paramarine Squad | 1942 | 12 -> 12 | 286 -> 305 |
+| USA | squads | riflemans(usa) | Rifle Squad | 1942 | 12 -> 12 | 164 -> 171 |
+| USA | squads | smgs(usa) | Armored Rifle Squad | 1942 | 12 -> 11 | 152 -> 166 |
+| USA | squads | specialinf(usa) | US Marine Squad | 1942 | 12 -> 9 | 170 -> 119 |
+| USA | squads | stormtroopers(usa) | Ranger Squad | 1942 | 10 -> 11 | 222 -> 222 |
+| USA | squads | elites_43(usa) | Airborne Squad | 1943 | 12 -> 12 | 283 -> 270 |
+| USA | squads | elites_drop_43(usa) | Paradropped Airborne Squad | 1943 | 12 -> 12 | 340 -> 324 |
+| USA | squads | paramarines_43(usa) | Paramarine Squad | 1943 | 12 -> 12 | 257 -> 254 |
+| USA | squads | paramarines_drop_43(usa) | Paradropped Paramarine Squad | 1943 | 11 -> 12 | 289 -> 305 |
+| USA | squads | riflemans_43(usa) | Rifle Squad | 1943 | 12 -> 12 | 177 -> 178 |
+| USA | squads | smgs_43(usa) | Armored Rifle Squad | 1943 | 12 -> 12 | 164 -> 199 |
+| USA | squads | specialinf_43(usa) | US Marine Squad | 1943 | 13 -> 12 | 216 -> 180 |
+| USA | squads | stormtroopers_43(usa) | Ranger Squad | 1943 | 12 -> 12 | 265 -> 253 |
+| USA | squads | stormtroopers_heavy_43(usa) | Ranger Heavy Squad | 1943 | 12 -> 12 | 331 -> 307 |
+| USA | squads | mech_armor_rifles_43(usa) | Mechanized Armored Rifle Squad | 1943, 1944, 1945 | 10 -> 10 | 261 -> 275 |
+| USA | squads | stormtroopers_assault_43(usa) | Ranger Assault Squad | 1943, 1944, 1945 | 12 -> 12 | 276 -> 268 |
+| USA | squads | elites_101st_44(usa) | 101st Airborne Squad | 1944 | 12 -> 12 | 340 -> 328 |
+| USA | squads | elites_101st_drop_44(usa) | Paradropped 101st Airborne Squad | 1944 | 12 -> 12 | 408 -> 394 |
+| USA | squads | smgs_44(usa) | Armored Rifle Squad | 1944, 1945 | 12 -> 12 | 164 -> 199 |
+| USA | squads | specialinf_44(usa) | US Marine Squad | 1944, 1945 | 13 -> 13 | 216 -> 231 |
+| USA | squads | elites_101st_45(usa) | 101st Airborne Squad | 1945 | 12 -> 12 | 340 -> 340 |
+| USA | squads | elites_101st_drop_45(usa) | Paradropped 101st Airborne Squad | 1945 | 12 -> 12 | 408 -> 408 |
+| USA | single buys | ap_miners(usa) | Combat Engineers (AP Mines) | 1942 | 4 -> 4 | 100 -> 100 |
+| USA | single buys | at_miners(usa) | Combat Engineers (AT Mines) | 1942 | 4 -> 4 | 150 -> 150 |
+| USA | single buys | elite3b_42(usa) | Airborne M1919A4 MG Fire Team | 1942 | 2 -> 3 | 67 -> 80 |
+| USA | single buys | elite6(usa) | U.S. Marine BAR Fire Team | 1942 | 2 -> 3 | 37 -> 43 |
+| USA | single buys | elite_tankmans(usa) | Veteran Tank Crew | 1942 | 5 -> 5 | 120 -> 120 |
+| USA | single buys | flamers(usa) | Flamethrower Team | 1942 | 2 -> 2 | 53 -> 54 |
+| USA | single buys | mg2_42(usa) | 30.cal M1919A4 Browning Machine Gun Team | 1942 | 1 -> 3 | 40 -> 61 |
+| USA | single buys | mgs2(usa) | B.A.R. Team | 1942 | 1 -> 3 | 23 -> 46 |
+| USA | single buys | paramarine3(usa) | Paramarine Johnson LMG Fire Team | 1942 | 2 -> 3 | 48 -> 65 |
+| USA | single buys | radioman_105(usa) | Radioman 105mm Artillery Call-In | 1942 | 1 -> 1 | 450 -> 450 |
+| USA | single buys | radioman_155(usa) | Radioman 155mm Artillery Call-In | 1942 | 1 -> 1 | 550 -> 550 |
+| USA | single buys | radioman_mortar(usa) | Radioman Mortar Call-In | 1942 | 1 -> 1 | 300 -> 300 |
+| USA | single buys | sappers(usa) | Mine Disposal Experts | 1942 | 2 -> 2 | 50 -> 50 |
+| USA | single buys | shotguns(usa) | Marine Shotgunner | 1942 | 2 -> 1 | 24 -> 14 |
+| USA | single buys | snipers_42(usa) | Marine M1903 Marksman | 1942 | 1 -> 1 | 68 -> 68 |
+| USA | single buys | stormtrooper5_42(usa) | Ranger Boys AT Rifle Team | 1942 | 2 -> 2 | 84 -> 78 |
+| USA | single buys | tankmans(usa) | Tank Crew | 1942 | 5 -> 5 | 70 -> 70 |
+| USA | single buys | ap_miners_43(usa) | Combat Engineers (AP Mines) | 1943 | 4 -> 4 | 100 -> 100 |
+| USA | single buys | at_miners_43(usa) | Combat Engineers (AT Mines) | 1943 | 4 -> 4 | 150 -> 150 |
+| USA | single buys | elite_tankmans_43(usa) | Veteran Tank Crew | 1943 | 1 -> 1 | 100 -> 100 |
+| USA | single buys | flamers_43(usa) | Flamethrower Team | 1943 | 2 -> 2 | 53 -> 54 |
+| USA | single buys | radioman_105_42(usa) | Radioman 105mm Artillery Call-In | 1943 | 1 -> 1 | 450 -> 450 |
+| USA | single buys | radioman_155_42(usa) | Radioman 155mm Artillery Call-In | 1943 | 1 -> 1 | 550 -> 550 |
+| USA | single buys | radioman_mortar_43(usa) | Radioman Mortar Call-In | 1943 | 1 -> 1 | 200 -> 200 |
+| USA | single buys | sappers_43(usa) | Mine Disposal Experts | 1943 | 2 -> 2 | 70 -> 70 |
+| USA | single buys | stormtrooper5_43(usa) | Ranger Bazooka Team | 1943 | 2 -> 2 | 84 -> 67 |
+| USA | single buys | tankmans_43(usa) | Tank Crew | 1943 | 5 -> 5 | 70 -> 70 |
+| USA | single buys | stormtrooper6_43(usa) | Ranger BAR Fire Team | 1943, 1944 | 4 -> 4 | 89 -> 81 |
+| USA | single buys | bazookers_45(usa) | Bazooka Team | 1945 | 2 -> 2 | 48 -> 63 |
+| USA | single buys | stormtrooper_at_45(usa) | Airborne M18 Recoilless Rifle Team | 1945 | 1 -> 2 | 58 -> 78 |
+| Commonwealth | squads | paratroopers(eng) | Paratrooper Section | 1941 | 10 -> 10 | 232 -> 242 |
+| Commonwealth | squads | paratroopers_drop(eng) | Paradropped Paratrooper Section | 1941 | 10 -> 10 | 278 -> 290 |
+| Commonwealth | squads | riflemans_40(eng) | Rifle Section | 1941 | 10 -> 10 | 130 -> 131 |
+| Commonwealth | squads | riflemans_scot(eng) | Highlanders Rifle Section | 1941 | 10 -> 10 | 153 -> 157 |
+| Commonwealth | squads | smgs_40(eng) | Assault Section W/ Thompsons | 1941 | 10 -> 10 | 125 -> 129 |
+| Commonwealth | squads | stormtroopers(eng) | SAS Section | 1941 | 10 -> 10 | 261 -> 225 |
+| Commonwealth | squads | stormtroopers_drop(eng) | Paradropped SAS Section | 1941 | 10 -> 10 | 313 -> 270 |
+| Commonwealth | squads | elites_40(eng) | Commando Section | 1941, 1942 | 10 -> 10 | 195 -> 190 |
+| Commonwealth | squads | pioneers_41(eng) | Royal Engineers Field Section | 1941, 1942 | 12 -> 12 | 251 -> 194 |
+| Commonwealth | squads | mech_rifles_41(eng) | Motor Section | 1941, 1942, 1943 | 10 -> 8 | 307 -> 144 |
+| Commonwealth | squads | riflemans_42b(eng) | Rifle Section | 1942 | 10 -> 10 | 191 -> 153 |
+| Commonwealth | squads | stormtroopers_42(eng) | SAS Section | 1942 | 10 -> 10 | 261 -> 225 |
+| Commonwealth | squads | paratroopers_42(eng) | Paratrooper Section | 1942, 1943 | 10 -> 10 | 232 -> 234 |
+| Commonwealth | squads | paratroopers_drop_42(eng) | Paradropped Paratrooper Section | 1942, 1943 | 10 -> 10 | 278 -> 280 |
+| Commonwealth | squads | riflemans_scot_41(eng) | Highlanders Rifle Section | 1942, 1943 | 10 -> 10 | 153 -> 157 |
+| Commonwealth | squads | smgs_42(eng) | Assault Section | 1942, 1943 | 10 -> 10 | 138 -> 138 |
+| Commonwealth | squads | riflemans_can_42(eng) | Canadian Rifle Section | 1942, 1943, 1944, 1945 | 10 -> 10 | 130 -> 130 |
+| Commonwealth | squads | elites_43(eng) | Commando Section | 1943 | 10 -> 10 | 190 -> 204 |
+| Commonwealth | squads | pioneers_43(eng) | Pioneer Section | 1943 | 12 -> 12 | 251 -> 222 |
+| Commonwealth | squads | riflemans_43(eng) | Rifle Section | 1943 | 10 -> 10 | 191 -> 191 |
+| Commonwealth | squads | riflemans_at_43(eng) | Rifle Section W/ PIAT | 1943 | 10 -> 10 | 178 -> 178 |
+| Commonwealth | squads | stormtroopers_43(eng) | SAS Section | 1943 | 10 -> 10 | 261 -> 261 |
+| Commonwealth | squads | stormtroopers_drop_43(eng) | Paradropped SAS Section | 1943 | 10 -> 10 | 313 -> 313 |
+| Commonwealth | squads | mech_rifles_44(eng) | Mechanized Rifle Section | 1944, 1945 | 10 -> 10 | 307 -> 307 |
+| Commonwealth | squads | pioneers_44(eng) | Pioneer Section | 1944, 1945 | 12 -> 12 | 251 -> 250 |
+| Commonwealth | squads | riflemans_44(eng) | Rifle Section | 1944, 1945 | 10 -> 10 | 191 -> 191 |
+| Commonwealth | squads | riflemans_scot_44(eng) | Highlanders Rifle Section | 1944, 1945 | 10 -> 10 | 153 -> 154 |
+| Commonwealth | single buys | ap_miners(eng) | Combat Engineers (AP Mines) | 1941 | 4 -> 4 | 100 -> 100 |
+| Commonwealth | single buys | at_miners(eng) | Combat Engineers (AT Mines) | 1941 | 4 -> 4 | 150 -> 150 |
+| Commonwealth | single buys | at_rifles(eng) | Boys AT-Rifle Team | 1941 | 2 -> 2 | 45 -> 48 |
+| Commonwealth | single buys | elite_tankmans(eng) | Veteran Tank Crew | 1941 | 5 -> 5 | 120 -> 120 |
+| Commonwealth | single buys | mgs2_40(eng) | Bren Gun Team | 1941 | 1 -> 2 | 35 -> 41 |
+| Commonwealth | single buys | sappers(eng) | Mine Disposal Experts | 1941 | 2 -> 2 | 50 -> 50 |
+| Commonwealth | single buys | smgs2_40(eng) | Thompson SMG | 1941 | 1 -> 1 | 13 -> 14 |
+| Commonwealth | single buys | tankmans(eng) | Tank Crew | 1941 | 5 -> 5 | 70 -> 70 |
+| Commonwealth | single buys | vehic_supporter_40(eng) | Support Crew | 1941 | 2 -> 2 | 40 -> 40 |
+| Commonwealth | single buys | stormtrooper5_43(eng) | SAS PIAT Team | 1943 | 2 -> 2 | 104 -> 104 |
+| Red Army | squads | conscripts_41(rus) | Reservists | 1941 | 10 -> 10 | 70 -> 70 |
+| Red Army | squads | home_guards_41(rus) | Partisan 1941 | 1941 | 10 -> 10 | 73 -> 73 |
+| Red Army | squads | riflemans_41(rus) | Rifle Squad 1941 | 1941 | 11 -> 11 | 91 -> 91 |
+| Red Army | squads | riflemans_42(rus) | Rifle Squad 1942 | 1942 | 9 -> 9 | 78 -> 76 |
+| Red Army | squads | home_guards_43(rus) | Partisan Regular Squad | 1943 | 11 -> 11 | 80 -> 79 |
+| Red Army | squads | paras_43(rus) | Paratrooper Squad | 1943 | 11 -> 11 | 256 -> 202 |
+| Red Army | squads | paras_drop_43(rus) | Paradropped Paratrooper Squad | 1943 | 11 -> 11 | 308 -> 242 |
+| Red Army | squads | shock_assault_43(rus) | Shock Assault Squad | 1943, 1944, 1945 | 9 -> 9 | 144 -> 144 |
+| Red Army | squads | shock_assault_mech_43(rus) | Mechanized Shock SMG | 1943, 1944, 1945 | 9 -> 9 | 260 -> 260 |
+| Red Army | squads | paras_44(rus) | Paratrooper Squad | 1944, 1945 | 11 -> 11 | 256 -> 236 |
+| Red Army | squads | paras_drop_44(rus) | Paradropped Paratrooper Squad | 1944, 1945 | 11 -> 11 | 308 -> 284 |
+| Red Army | squads | riflemans_rifle_mot_44(rus) | Motorized Rifle Squad | 1944, 1945 | 11 -> 11 | 130 -> 133 |
+| Red Army | single buys | ap_miners_41(rus) | Combat Engineers (AP Mines) | 1941 | 4 -> 4 | 100 -> 100 |
+| Red Army | single buys | at_miners_41(rus) | Combat Engineers (AT Mines) | 1941 | 4 -> 4 | 150 -> 150 |
+| Red Army | single buys | elite_tankmans_41(rus) | Veteran Tank Crew | 1941 | 5 -> 5 | 120 -> 120 |
+| Red Army | single buys | flamers_41(rus) | Flamethrower Team | 1941 | 2 -> 2 | 49 -> 48 |
+| Red Army | single buys | radioman_mortar_41(rus) | Radioman Mortar Call-In | 1941 | 1 -> 1 | 250 -> 250 |
+| Red Army | single buys | sappers_41(rus) | Mine Disposal Experts | 1941 | 2 -> 2 | 50 -> 50 |
+| Red Army | single buys | smgs2_41(rus) | PPD-40 SMG | 1941 | 1 -> 1 | 10 -> 10 |
+| Red Army | single buys | tankmans_41(rus) | Tank Crew | 1941 | 5 -> 5 | 70 -> 70 |
+| Red Army | single buys | vehic_supporter_41_41(rus) | Support Crew | 1941 | 2 -> 2 | 40 -> 40 |
+| Red Army | single buys | at_rifles(rus) | PTRD AT-Rifle Team | 1941, 1942 | 2 -> 2 | 74 -> 69 |
+| Red Army | single buys | mgs2_41(rus) | DP-27 Machine Gun Team | 1941, 1942 | 1 -> 2 | 23 -> 28 |
+| Red Army | single buys | ap_miners(rus) | Combat Engineers (AP Mines) | 1942 | 4 -> 4 | 100 -> 100 |
+| Red Army | single buys | at_miners(rus) | Combat Engineers (AT Mines) | 1942 | 4 -> 4 | 150 -> 150 |
+| Red Army | single buys | flamers(rus) | Flamethrower Team | 1942 | 2 -> 2 | 49 -> 49 |
+| Red Army | single buys | sappers(rus) | Mine Disposal Experts | 1942 | 2 -> 2 | 50 -> 50 |
+| Red Army | single buys | at_rifles_43(rus) | PTRD AT-Rifle Team | 1943, 1944, 1945 | 2 -> 2 | 74 -> 69 |
+| Red Army | single buys | at_riflesv2_43(rus) | PTRD AT-Rifle Team | 1943, 1944, 1945 | 2 -> 2 | 65 -> 60 |
+| Red Army | single buys | at_riflesv3_43(rus) | PTRD AT-Rifle Team | 1943, 1944, 1945 | 2 -> 2 | 55 -> 51 |
+| Red Army | single buys | at_riflesv4_43(rus) | PTRD AT-Rifle Team | 1943, 1944, 1945 | 2 -> 2 | 46 -> 43 |
+| Red Army | single buys | at_riflesv5_43(rus) | PTRD AT-Rifle Team | 1943, 1944, 1945 | 2 -> 2 | 37 -> 34 |
+| Red Army | single buys | flamers_43(rus) | Flamethrower Team | 1943, 1944, 1945 | 2 -> 2 | 49 -> 49 |
+| Red Army | single buys | bazookers_44(rus) | Captured Panzerschreck Team | 1944, 1945 | 2 -> 2 | 47 -> 79 |
+| Soviet Guards | squads | elite_guards_shock_43(rus_guard) | Elite Guards Shock Rifle Squad | 1943, 1944, 1945 | 11 -> 11 | 256 -> 246 |
+| Soviet Guards | squads | elite_guards_shock_assault_43(rus_guard) | Elite Guards Shock SMG Squad | 1943, 1944, 1945 | 11 -> 11 | 236 -> 236 |
+| Soviet Guards | squads | guards_shock_assault_43(rus_guard) | Guards Shock SMG Squad | 1943, 1944, 1945 | 11 -> 11 | 214 -> 214 |
+| Soviet Guards | squads | elite_guards_44(rus_guard) | Elite Guards Rifle Squad | 1944, 1945 | 11 -> 11 | 204 -> 194 |
+| Soviet Guards | single buys | at_rifles_43(rus_guard) | Guards PTRS AT-Rifle | 1943, 1944, 1945 | 2 -> 2 | 117 -> 112 |
+| Soviet Guards | single buys | bazookers_44(rus_guard) | Guards Captured Panzerschreck Team | 1944, 1945 | 2 -> 2 | 58 -> 93 |
+| Japan | squads | elites_ig_41(jap) | Imperial Guard Section | 1941 | 15 -> 15 | 246 -> 213 |
+| Japan | squads | riflemans_t96_41(jap) | Regular Infantry Section W/ Type 96 LMG | 1941 | 15 -> 15 | 174 -> 157 |
+| Japan | squads | riflemans_t96_42_2_41(jap) | Regular Infantry Section W/ Type 96 LMG | 1941 | 15 -> 15 | 153 -> 138 |
+| Japan | squads | riflemans_t96_42_3_41(jap) | Regular Infantry Section W/ Type 96 LMG | 1941 | 15 -> 15 | 153 -> 138 |
+| Japan | squads | home_guards_42(jap) | Banzai Chargers | 1941, 1942, 1943 | 15 -> 15 | 106 -> 106 |
+| Japan | squads | riflemans_t96_42_4(jap) | Regular Infantry Section W/ Type 89 Dischargers | 1941, 1942, 1943 | 15 -> 10 | 143 -> 100 |
+| Japan | squads | elites_42_42(jap) | Teishin Paratrooper Section | 1942 | 15 -> 15 | 266 -> 265 |
+| Japan | squads | elites_42_drop_42(jap) | Paradropped Teishin Section | 1942 | 15 -> 15 | 319 -> 318 |
+| Japan | squads | elites_42_takasago_42(jap) | Takasago Section | 1942 | 15 -> 15 | 250 -> 246 |
+| Japan | squads | elites_ig_42_42(jap) | Imperial Guard Section | 1942 | 15 -> 15 | 246 -> 217 |
+| Japan | squads | smgs_42_42(jap) | Assault Section | 1942 | 15 -> 15 | 125 -> 146 |
+| Japan | squads | riflemans_42(jap) | Regular Infantry Section W/ Type 99 LMG | 1942, 1943 | 15 -> 15 | 174 -> 168 |
+| Japan | squads | riflemans_42_2(jap) | Regular Infantry Section W/ Type 99 LMG | 1942, 1943 | 15 -> 15 | 153 -> 148 |
+| Japan | squads | riflemans_42_3(jap) | Regular Infantry Section W/ Type 99 LMG | 1942, 1943 | 15 -> 15 | 153 -> 148 |
+| Japan | squads | riflemans_42_4(jap) | Regular Infantry Section W/ Type 89 Dischargers | 1942, 1943 | 15 -> 10 | 143 -> 100 |
+| Japan | squads | riflemans_t96_42(jap) | Regular Infantry Section W/ Type 96 LMG | 1942, 1943 | 15 -> 15 | 174 -> 168 |
+| Japan | squads | riflemans_t96_42_2(jap) | Regular Infantry Section W/ Type 96 LMG | 1942, 1943 | 15 -> 15 | 153 -> 148 |
+| Japan | squads | riflemans_t96_42_3(jap) | Regular Infantry Section W/ Type 96 LMG | 1942, 1943 | 15 -> 15 | 153 -> 148 |
+| Japan | squads | stormtroopers_42(jap) | SNLF Paratroopers Section | 1942, 1943 | 15 -> 15 | 296 -> 265 |
+| Japan | squads | elites_42_takasago(jap) | Takasago Section | 1943 | 15 -> 15 | 250 -> 246 |
+| Japan | squads | elites_ig_42(jap) | Imperial Guard Section | 1943 | 15 -> 15 | 246 -> 217 |
+| Japan | squads | smgs_42(jap) | Assault Section | 1943 | 15 -> 15 | 125 -> 146 |
+| Japan | squads | elites_ig_44(jap) | Imperial Guard Section | 1944 | 15 -> 15 | 246 -> 227 |
+| Japan | squads | stormtroopers_44(jap) | SNLF Section | 1944 | 11 -> 13 | 269 -> 249 |
+| Japan | squads | elites_takasago_44(jap) | Takasago Section | 1944, 1945 | 15 -> 15 | 250 -> 250 |
+| Japan | squads | home_guards_44(jap) | Gun Banzai Chargers | 1944, 1945 | 15 -> 15 | 106 -> 106 |
+| Japan | squads | riflemans_2_44(jap) | Regular Infantry Section W/ Type 99 LMG | 1944, 1945 | 16 -> 16 | 161 -> 156 |
+| Japan | squads | riflemans_3_44(jap) | Regular Infantry Section W/ Type 99 LMG | 1944, 1945 | 16 -> 16 | 161 -> 156 |
+| Japan | squads | riflemans_44(jap) | Regular Infantry Section W/ Type 99 LMG | 1944, 1945 | 16 -> 16 | 183 -> 177 |
+| Japan | squads | riflemans_4_44(jap) | Regular Infantry Section W/ Type 89 Dischargers | 1944, 1945 | 10 -> 10 | 100 -> 100 |
+| Japan | squads | riflemans_t96_2_44(jap) | Regular Infantry Section W/ Type 96 LMG | 1944, 1945 | 16 -> 16 | 161 -> 156 |
+| Japan | squads | riflemans_t96_3_44(jap) | Regular Infantry Section W/ Type 96 LMG | 1944, 1945 | 16 -> 16 | 161 -> 156 |
+| Japan | squads | riflemans_t96_44(jap) | Regular Infantry Section W/ Type 96 LMG | 1944, 1945 | 16 -> 16 | 183 -> 177 |
+| Japan | squads | riflemans_t96_4_44(jap) | Regular Infantry Section W/ Type 89 Dischargers | 1944, 1945 | 10 -> 10 | 100 -> 100 |
+| Japan | squads | smgs_44(jap) | Assault Section | 1944, 1945 | 15 -> 15 | 159 -> 168 |
+| Japan | squads | stormtroopers_45(jap) | SNLF Section | 1945 | 11 -> 13 | 269 -> 294 |
+| Japan | single buys | elite_ig2_41(jap) | Imperial Guard Type 96 MG Team | 1941 | 4 -> 4 | 71 -> 71 |
+| Japan | single buys | tankmans_41(jap) | Tank Crew | 1941 | 5 -> 5 | 70 -> 70 |
+| Japan | single buys | ap_miners(jap) | Combat Engineers (AP Mines) | 1941, 1942, 1943 | 6 -> 4 | 100 -> 100 |
+| Japan | single buys | at_miners(jap) | Combat Engineers (AT Mines) | 1941, 1942, 1943 | 6 -> 4 | 150 -> 150 |
+| Japan | single buys | at_rifles(jap) | Type 97 Auto-Cannon Team | 1941, 1942, 1943 | 2 -> 4 | 48 -> 83 |
+| Japan | single buys | flamers(jap) | Flamethrower Team | 1941, 1942, 1943 | 2 -> 2 | 48 -> 49 |
+| Japan | single buys | mg2(jap) | Type 96 Machine Gunner | 1941, 1942, 1943 | 1 -> 4 | 35 -> 57 |
+| Japan | single buys | mg3(jap) | Type 11 Machine Gunner | 1941, 1942, 1943 | 2 -> 4 | 39 -> 57 |
+| Japan | single buys | sappers(jap) | Mine Disposal Experts | 1941, 1942, 1943 | 2 -> 2 | 70 -> 50 |
+| Japan | single buys | stormtrooper6_41(jap) | SNLF Type 96 MG Team | 1941, 1942, 1943 | 4 -> 4 | 85 -> 85 |
+| Japan | single buys | type89mortarinf(jap) | Type 89 Mortar Team | 1941, 1942, 1943 | 1 -> 2 | 46 -> 60 |
+| Japan | single buys | vehic_supporter(jap) | Support Crew | 1941, 1942, 1943 | 2 -> 2 | 25 -> 40 |
+| Japan | single buys | elite3_42(jap) | Takasago Unit Type 99 MG Team | 1942 | 4 -> 4 | 79 -> 79 |
+| Japan | single buys | elite_ig2_42(jap) | Imperial Guard Type 99 MG Team | 1942 | 4 -> 4 | 71 -> 71 |
+| Japan | single buys | smgs2_42(jap) | Type 100 SMG | 1942 | 1 -> 1 | 13 -> 13 |
+| Japan | single buys | kamikaze(jap) | Kamikaze Infantry | 1942, 1943 | 2 -> 2 | 18 -> 18 |
+| Japan | single buys | mgs2(jap) | Type 99 Machine Gunner | 1942, 1943 | 1 -> 4 | 35 -> 57 |
+| Japan | single buys | bazookers_44(jap) | Type 2 AT Rifle Grenade Team | 1944 | 2 -> 2 | 73 -> 29 |
+| Japan | single buys | kamikaze_42(jap) | Kamikaze Infantry | 1944 | 2 -> 2 | 18 -> 18 |
+| Japan | single buys | ap_miners_44(jap) | Combat Engineers (AP Mines) | 1944, 1945 | 6 -> 6 | 100 -> 100 |
+| Japan | single buys | at_miners_44(jap) | Combat Engineers (AT Mines) | 1944, 1945 | 6 -> 6 | 150 -> 150 |
+| Japan | single buys | at_rifles_44(jap) | Type 97 Auto-Cannon Team | 1944, 1945 | 2 -> 4 | 48 -> 83 |
+| Japan | single buys | flamers_44(jap) | Flamethrower Team | 1944, 1945 | 2 -> 2 | 48 -> 49 |
+| Japan | single buys | mg3_44(jap) | Type 11 Machine Gunner | 1944, 1945 | 2 -> 4 | 39 -> 57 |
+| Japan | single buys | mgs2_44(jap) | Type 99 Machine Gunner | 1944, 1945 | 2 -> 4 | 39 -> 57 |
+| Japan | single buys | sappers_44(jap) | Mine Disposal Experts | 1944, 1945 | 2 -> 2 | 70 -> 70 |
+| Japan | single buys | type89mortarinf_44(jap) | Type 89 Mortar Team | 1944, 1945 | 1 -> 2 | 46 -> 60 |
+| Japan | single buys | type89mortarinf_44x2(jap) | Type 89 Mortar Team | 1944, 1945 | 1 -> 2 | 40 -> 53 |
+| Japan | single buys | type89mortarinf_44x3(jap) | Type 89 Mortar Team | 1944, 1945 | 1 -> 2 | 35 -> 45 |
+| Japan | single buys | type89mortarinf_44x4(jap) | Type 89 Mortar Team | 1944, 1945 | 1 -> 2 | 29 -> 38 |
+| Japan | single buys | type89mortarinf_44x5(jap) | Type 89 Mortar Team | 1944, 1945 | 1 -> 2 | 23 -> 30 |
+| Japan | single buys | bazookers_45(jap) | Type 4 AT Launcher Team | 1945 | 2 -> 4 | 73 -> 99 |
+
+### New squads and single buys
+
+| Army | Menu | Card | Title | Years | Men | MP |
+|---|---|---|---|---|---|---|
+| Wehrmacht | squads | fallschirm_pioneer(ger) | Fallschirm Pioneer Squad 1941 | 1941 | 12 | 216 |
+| Wehrmacht | squads | schutzen_truck(ger) | Schützen Squad W/ Truck | 1941, 1942 | 12 | 215 |
+| Wehrmacht | squads | security_division(ger) | Security Division Squad | 1941, 1942 | 10 | 99 |
+| Wehrmacht | squads | armoured_reconnaissance(ger) | Armoured Reconnaissance Squad | 1942, 1943 | 12 | 308 |
+| Wehrmacht | squads | fallschirm_pioneer_42(ger) | Fallschirm Pioneer Squad | 1942, 1943 | 12 | 226 |
+| Wehrmacht | squads | eastern_battalion(ger) | Eastern Battalion Squad | 1942, 1943, 1944 | 10 | 85 |
+| Wehrmacht | squads | armoured_pioneer(ger) | Armoured Pioneer Squad | 1943 | 15 | 327 |
+| Wehrmacht | squads | motorized_panzergrenadier(ger) | Motorized Panzergrenadier Squad W/ Truck | 1943 | 12 | 303 |
+| Wehrmacht | squads | volkswagen_recon(ger) | Volkswagen Reconnaissance Squad 1943 | 1943 | 12 | 219 |
+| Wehrmacht | squads | security_division_captured(ger) | Security Division Squad (Captured Weapons) | 1943, 1944 | 10 | 95 |
+| Wehrmacht | squads | motorized_panzergrenadier_44(ger) | Motorized Panzergrenadier Squad W/ Truck 1944 | 1944 | 12 | 261 |
+| Wehrmacht | squads | armoured_reconnaissance_44(ger) | Armoured Reconnaissance Squad 1944 | 1944, 1945 | 12 | 313 |
+| Wehrmacht | squads | fallschirm_pioneer_44(ger) | Fallschirm Pioneer Squad 1944 | 1944, 1945 | 10 | 204 |
+| Wehrmacht | squads | volksgrenadier_support(ger) | Volksgrenadier Support Squad | 1944, 1945 | 9 | 132 |
+| Wehrmacht | squads | volkswagen_recon_44(ger) | Volkswagen Reconnaissance Squad 1944 | 1944, 1945 | 11 | 169 |
+| Wehrmacht | squads | landesschutzen(ger) | Landesschützen Squad | 1945 | 10 | 82 |
+| Wehrmacht | squads | naval_infantry(ger) | Naval Infantry Squad | 1945 | 9 | 118 |
+| Wehrmacht | single buys | hmg_group(ger) | Heavy Machine Gun Group (MG 34) | 1941, 1942 | 6 | 189 |
+| Wehrmacht | single buys | hmg_group_43(ger) | Heavy Machine Gun Group (MG 42) | 1943 | 6 | 219 |
+| Wehrmacht | single buys | hmg_group_44(ger) | Heavy Machine Gun Group (MG 42) | 1944 | 6 | 189 |
+| Wehrmacht | single buys | rifle_grenadier_group(ger) | Rifle Grenadier Group | 1944, 1945 | 3 | 75 |
+| Wehrmacht | single buys | tank_destroyer_panzerschreck(ger) | Tank Destroyer Squad (Panzerschreck) | 1944, 1945 | 7 | 299 |
+| Wehrmacht | single buys | hmg_group_45(ger) | Heavy Machine Gun Group (MG 42) | 1945 | 6 | 219 |
+| Waffen-SS | squads | ss_reconnaissance(ger_ss) | SS Reconnaissance Squad in Schwimmwagen | 1942, 1943 | 12 | 387 |
+| Waffen-SS | squads | ss_reconnaissance_sdkfz_250(ger_ss) | SS Reconnaissance Squad in SdKfz 250/1 | 1942, 1943 | 12 | 309 |
+| Waffen-SS | squads | ss_reconnaissance_44(ger_ss) | SS Reconnaissance Squad in Schwimmwagen | 1944 | 12 | 387 |
+| Waffen-SS | squads | ss_reconnaissance_sdkfz_250_44(ger_ss) | SS Reconnaissance Squad in SdKfz 250/1 | 1944 | 12 | 309 |
+| Waffen-SS | single buys | ss_panzerschreck_troop(ger_ss) | SS Panzerschreck Troop | 1944, 1945 | 7 | 315 |
+| Kampfgruppe Ost | squads | kosaken_44(ger2) | Kosaken Squad | 1944 | 9 | 94 |
+| Kampfgruppe Ost | squads | ost_battalion(ger2) | Eastern Battalion Squad | 1944 | 10 | 84 |
+| Kampfgruppe Ost | squads | volksgrenadier_fusilier(ger2) | Volksgrenadier Fusilier Squad | 1944, 1945 | 9 | 132 |
+| Kampfgruppe Ost | squads | volkssturm(ger2) | Volkssturm Squad | 1944, 1945 | 10 | 72 |
+| Kampfgruppe Ost | single buys | panzerschreck_half(ger2) | Panzerschreck Half-Squad | 1944, 1945 | 7 | 291 |
+| Kampfgruppe Ost | single buys | rifle_grenadier_team(ger2) | Rifle Grenadier Team | 1944, 1945 | 3 | 90 |
+| Kampfgruppe Ost | single buys | volkssturm_anti_tank_team(ger2) | Volkssturm Anti-Tank Team | 1944, 1945 | 5 | 43 |
+| Axis minors | squads | fin_border(axis_minor) | Finnish Border Jäger Squad | 1941, 1942 | 9 | 119 |
+| Axis minors | squads | fin_jaeger(axis_minor) | Finnish Jäger Squad | 1941, 1942 | 9 | 90 |
+| Axis minors | squads | fin_cavalry(axis_minor) | Finnish Cavalry Squad on Foot | 1941, 1942, 1943, 1944 | 12 | 134 |
+| Axis minors | squads | rom_assault_42(axis_minor) | Romanian Assault Group | 1942, 1943 | 11 | 127 |
+| Axis minors | squads | fin_jaeger_43(axis_minor) | Finnish Jäger Squad | 1943, 1944 | 9 | 94 |
+| Axis minors | single buys | fin_flame_squad(axis_minor) | Finnish Flamethrower Squad | 1941 | 5 | 100 |
+| Axis minors | single buys | fin_close_def(axis_minor) | Finnish Close Defence Squad | 1941, 1942, 1943 | 6 | 60 |
+| Axis minors | single buys | hun_20mm(axis_minor) | Hungarian 36M 20mm AT-Rifle Team | 1941, 1942, 1943, 1944 | 3 | 120 |
+| Axis minors | single buys | ita_lmg_group(axis_minor) | Italian LMG Group | 1942, 1943 | 9 | 98 |
+| Axis minors | single buys | rom_at_pair(axis_minor) | Romanian Tank Hunter Pair | 1942, 1943 | 2 | 19 |
+| Axis minors | single buys | hun_mortar(axis_minor) | Hungarian 5cm Light Mortar Team | 1942, 1943, 1944, 1945 | 3 | 150 |
+| Axis minors | single buys | fin_at_44(axis_minor) | Finnish AT Squad | 1944 | 9 | 94 |
+| Axis minors | single buys | beretta38(axis_minor) | Italian Beretta 38 SMG | 1945 | 1 | 18 |
+| USA | squads | us_marine_bar(usa) | US Marine BAR Squad | 1942 | 8 | 108 |
+| USA | squads | marine_raider(usa) | Marine Raider Squad | 1942, 1943 | 10 | 186 |
+| USA | squads | intelligence_reconnaissance(usa) | Intelligence and Reconnaissance Squad | 1942, 1943, 1944, 1945 | 11 | 245 |
+| USA | squads | airborne_engineer(usa) | Airborne Engineer Squad | 1943 | 10 | 205 |
+| USA | squads | mechanized_combat_engineer(usa) | Mechanized Combat Engineer Squad | 1943, 1944, 1945 | 11 | 289 |
+| USA | squads | mechanized_light_machine_gun(usa) | Mechanized Light Machine Gun Squad | 1943, 1944, 1945 | 10 | 297 |
+| USA | squads | airborne_engineer_44(usa) | Airborne Engineer Squad | 1944, 1945 | 10 | 205 |
+| USA | squads | us_marine_assault(usa) | US Marine Assault Squad | 1944, 1945 | 7 | 132 |
+| Commonwealth | squads | carrier_section(eng) | Carrier Section on Foot | 1941 | 9 | 192 |
+| Commonwealth | squads | battalion_pioneer(eng) | Battalion Pioneer Section | 1941, 1942 | 10 | 132 |
+| Commonwealth | squads | desert_carrier_section(eng) | Desert Carrier Section on Foot | 1942, 1943 | 9 | 210 |
+| Commonwealth | squads | desert_rifle(eng) | Desert Rifle Section | 1942, 1943 | 9 | 141 |
+| Commonwealth | squads | assault_pioneers(eng) | Assault Pioneer Section | 1943, 1944, 1945 | 10 | 129 |
+| Commonwealth | squads | australian_jungle_rifle(eng) | Australian Jungle Rifle Section | 1943, 1944, 1945 | 11 | 153 |
+| Commonwealth | squads | carrier_section_43(eng) | Carrier Section on Foot | 1943, 1944, 1945 | 12 | 269 |
+| Commonwealth | squads | airborne_engineer(eng) | Airborne Engineer Section | 1944, 1945 | 12 | 222 |
+| Commonwealth | squads | reconnaissance_assault(eng) | Reconnaissance Assault Section | 1944, 1945 | 8 | 116 |
+| Commonwealth | single buys | platoon_headquarters_w_boys(eng) | Platoon Headquarters W/ Boys Rifle | 1941, 1942 | 7 | 103 |
+| Commonwealth | single buys | desert_motor_team(eng) | Desert Motor Team | 1942, 1943 | 6 | 93 |
+| Commonwealth | single buys | airlanding_scout_sniper_team(eng) | Airlanding Scout and Sniper Team | 1943 | 5 | 172 |
+| Commonwealth | single buys | platoon_headquarters_w_piat(eng) | Platoon Headquarters W/ PIAT | 1943, 1944, 1945 | 7 | 130 |
+| Commonwealth | single buys | airlanding_scout_sniper_team_44(eng) | Airlanding Scout and Sniper Team | 1944, 1945 | 5 | 172 |
+| Commonwealth | single buys | parachute_piat_group(eng) | Parachute PIAT Group | 1944, 1945 | 10 | 351 |
+| Red Army | squads | rifle_svt_40(rus) | Rifle Squad 1941 W/ SVT-40 | 1941 | 11 | 126 |
+| Red Army | squads | sapper(rus) | Sapper Squad 1941 | 1941 | 9 | 120 |
+| Red Army | squads | motorized_rifle_svt_40(rus) | Motorized Rifle Squad 1942 W/ SVT-40 | 1942 | 8 | 109 |
+| Red Army | squads | rifle_march(rus) | Rifle Squad Early 1942 | 1942 | 12 | 98 |
+| Red Army | squads | sapper_42(rus) | Sapper Squad 1942 | 1942 | 9 | 120 |
+| Red Army | squads | heavy_rifle(rus) | Heavy Rifle Squad | 1943, 1944 | 9 | 115 |
+| Red Army | squads | assault_sapper(rus) | Assault Sapper Squad | 1943, 1944, 1945 | 10 | 148 |
+| Red Army | squads | smg_platoon_squad(rus) | SMG Platoon Squad | 1943, 1944, 1945 | 9 | 114 |
+| Red Army | squads | understrength_rifle(rus) | Understrength Rifle Squad | 1943, 1944, 1945 | 7 | 78 |
+| Red Army | squads | flamethrower_squad(rus) | Flamethrower Squad | 1944, 1945 | 7 | 192 |
+| Red Army | single buys | ptrd_at_rifle(rus) | PTRD AT-Rifle Squad | 1942 | 7 | 222 |
+| Red Army | single buys | ptrd_at_rifle_43(rus) | PTRD AT-Rifle Squad | 1943, 1944, 1945 | 7 | 222 |
+| Red Army | single buys | captured_panzerfaust_team(rus) | Captured Panzerfaust Team | 1944, 1945 | 2 | 29 |
+| Soviet Guards | squads | guards_smg_platoon(rus_guard) | Guards SMG Platoon Squad | 1943, 1944, 1945 | 9 | 159 |
+| Soviet Guards | single buys | guards_captured_panzerfaust(rus_guard) | Guards Captured Panzerfaust Team | 1944, 1945 | 2 | 35 |
+| Soviet Guards | single buys | guards_rifle(rus_guard) | Guards Rifle Squad 1945 | 1945 | 6 | 105 |
+| Japan | squads | jap_rifle_t11(jap) | Regular Infantry Section W/ Type 11 LMG | 1941, 1942, 1943 | 15 | 157 |
+| Japan | squads | jap_rifle_t11x2(jap) | Regular Infantry Section W/ Type 11 LMG | 1941, 1942, 1943 | 15 | 138 |
+| Japan | squads | jap_rifle_t11x3(jap) | Regular Infantry Section W/ Type 11 LMG | 1941, 1942, 1943 | 15 | 138 |
+| Japan | squads | jap_rifle_t11x4(jap) | Regular Infantry Section W/ Type 89 Dischargers | 1941, 1942, 1943 | 10 | 100 |
+| Japan | squads | jap_snlf_rifle(jap) | SNLF Rifle Section | 1941, 1942, 1943 | 13 | 139 |
+| Japan | squads | jap_cavalry(jap) | Cavalry Section | 1941, 1942, 1943, 1944, 1945 | 11 | 151 |
+| Japan | squads | jap_engineers(jap) | Combat Engineer Section | 1941, 1942, 1943, 1944, 1945 | 12 | 110 |
+| Japan | squads | jap_assault_flame(jap) | Company Assault Squad W/ Flamethrower | 1943, 1944 | 12 | 139 |
+| Japan | single buys | type89mortarinf_41x2(jap) | Type 89 Mortar Team | 1941, 1942, 1943 | 2 | 53 |
+| Japan | single buys | type89mortarinf_41x3(jap) | Type 89 Mortar Team | 1941, 1942, 1943 | 2 | 45 |
+| Japan | single buys | type89mortarinf_41x4(jap) | Type 89 Mortar Team | 1941, 1942, 1943 | 2 | 38 |
+| Japan | single buys | type89mortarinf_41x5(jap) | Type 89 Mortar Team | 1941, 1942, 1943 | 2 | 30 |
+| Japan | single buys | jap_tank_fighters(jap) | Tank Fighter Group | 1943, 1944, 1945 | 6 | 62 |
+| Japan | single buys | jap_infiltration(jap) | Infiltration Team | 1944, 1945 | 5 | 60 |
+
+### New special points cards
+
+| Army | Card | Title | Years | Points |
+|---|---|---|---|---|
+| Wehrmacht | captured_120mm_mortar_hero(ger) | Captured 120mm Mortar GrW 378(r) | 1941 | 7 |
+| Wehrmacht | captured_kv_2_hero(ger) | Captured PzKpfw KV-2 754(r) | 1941 | 11 |
+| Wehrmacht | captured_t_34_hero(ger) | Captured PzKpfw T-34 747(r) | 1941 | 6 |
+| Wehrmacht | dual_210mm_morser_18_w_sdkfz_8_hero(ger) | 2x 210mm Mörser 18 W/ SdKfz 8 | 1941 | 15 |
+| Wehrmacht | infantry_gun_platoon_hero(ger) | Infantry Gun Platoon | 1941 | 8 |
+| Wehrmacht | infantry_platoon_hero(ger) | Infantry Platoon | 1941 | 3 |
+| Wehrmacht | mountain_pioneer_squad_hero(ger) | Mountain Pioneer Squad | 1941 | 2 |
+| Wehrmacht | nebelwerfer_28_32_hero(ger) | 28/32cm Nebelwerfer 41 | 1941 | 9 |
+| Wehrmacht | pak40_early_hero(ger) | 75mm PaK 40 | 1941 | 3 |
+| Wehrmacht | paradropped_fallschirmjager_platoon_hero(ger) | Paradropped Fallschirmjäger Platoon | 1941 | 6 |
+| Wehrmacht | sturmkampfgruppe_41_hero(ger) | Sturmkampfgruppe | 1941 | 5 |
+| Wehrmacht | supply_column_hero(ger) | Supply Column | 1941 | 1 |
+| Wehrmacht | triple_pzkpfw_38t_hero(ger) | 3x PzKpfw 38(t) Ausf. B | 1941 | 6 |
+| Wehrmacht | two_flak_18_artillery_guns_41_hero(ger) | Two FlaK-18 Artillery Guns | 1941 | 14 |
+| Wehrmacht | stuka_dive_bomber_forward_air_controller_hero(ger) | Ju 87 Stuka Airstrike 'Forward Air Controller' | 1941, 1942, 1943 | 4 |
+| Wehrmacht | pak38_elite_41(ger) | Elite 50mm PaK 38 | 1941, 1942, 1945 | 3 |
+| Wehrmacht | captured_kv_1_hero(ger) | Captured PzKpfw KV-1 753(r) | 1942 | 5 |
+| Wehrmacht | dual_pzkpfw_ivf2_hero(ger) | 2x PzKpfw IV Ausf. F2 | 1942 | 6 |
+| Wehrmacht | dual_stuig_33b_hero(ger) | 2x StuIG 33B | 1942 | 8 |
+| Wehrmacht | grossdeutschland_squad_hero(ger) | Elite Infantry Squad 'Grossdeutschland' | 1942 | 3 |
+| Wehrmacht | karl_siege_battery_hero(ger) | Karl Siege Battery | 1942 | 18 |
+| Wehrmacht | marder_iii_ausf_m_42_hero(ger) | 2x Marder III Ausf. H | 1942 | 6 |
+| Wehrmacht | mkb_42_assault_squad_hero(ger) | MKb 42(H) Assault Squad | 1942 | 2 |
+| Wehrmacht | sdkfz_7_2_hero(ger) | SdKfz 7/2 | 1942 | 2 |
+| Wehrmacht | stug_iii_ausf_g_early_hero(ger) | StuG III Ausf. G | 1942 | 5 |
+| Wehrmacht | two_flak_18_artillery_guns_42_hero(ger) | Two FlaK-18 Artillery Guns | 1942 | 12 |
+| Wehrmacht | goliath_42_hero(ger) | Goliath | 1942, 1943 | 2 |
+| Wehrmacht | sturmkampfgruppe_42_hero(ger) | Sturmkampfgruppe | 1942, 1943 | 5 |
+| Wehrmacht | blue_division_rifle_platoon_hero(ger) | Blue Division Rifle Platoon | 1943 | 3 |
+| Wehrmacht | dual_nashorn_hero(ger) | 2x Panzerjäger Hornisse | 1943 | 18 |
+| Wehrmacht | flak_41_w_sdkfz_8_hero(ger) | 88mm FlaK 41 W/ SdKfz 8 | 1943 | 8 |
+| Wehrmacht | marder_iii_ausf_m_43_hero(ger) | 2x Marder III Ausf. M | 1943 | 6 |
+| Wehrmacht | mp_43_assault_platoon_hero(ger) | MP 43 Assault Platoon | 1943 | 4 |
+| Wehrmacht | pak_44_w_sdkfz_8_43_hero(ger) | 2x 88mm PaK 43 W/ SdKfz 8 | 1943 | 11 |
+| Wehrmacht | panzerkampfwagen_756r_hero(ger) | PzKpfw KV-1 756(r) | 1943 | 5 |
+| Wehrmacht | panzerwerfer_42_hero(ger) | SdKfz 4/1 Panzerwerfer 42 | 1943 | 5 |
+| Wehrmacht | paradropped_fg42_squad_hero(ger) | Paradropped FG 42 Assault Squad | 1943 | 3 |
+| Wehrmacht | stug_iv_early_hero(ger) | StuG IV | 1943 | 5 |
+| Wehrmacht | two_flak_18_artillery_guns_43_hero(ger) | Two FlaK-18 Artillery Guns | 1943 | 8 |
+| Wehrmacht | kblitz_45(ger) | Kugelblitz | 1945 | 4 |
+| Waffen-SS | captured_120mm_mortar_hero(ger_ss) | Captured 120mm PM-38 Mortar | 1941 | 7 |
+| Waffen-SS | dual_stug_iii_ausf_e_hero(ger_ss) | 2x StuG III Ausf. E | 1941 | 6 |
+| Waffen-SS | mechanized_20mm_flak_38_41_hero(ger_ss) | Mechanized 20mm FlaK 38 | 1941 | 2 |
+| Waffen-SS | mg_37t_section_hero(ger_ss) | 3x ZB 53 Heavy Machine Guns | 1941 | 2 |
+| Waffen-SS | reconnaissance_group_lssah_hero(ger_ss) | Reconnaissance Group 'LSSAH' | 1941 | 11 |
+| Waffen-SS | ss_flamethrower_assault_squad_hero(ger_ss) | SS Flamethrower Assault Squad | 1941 | 2 |
+| Waffen-SS | ss_motorcycle_assault_group_hero(ger_ss) | Motorcycle Assault Group 'Reich' | 1941 | 4 |
+| Waffen-SS | ss_rifle_platoon_hero(ger_ss) | SS Infantry Platoon | 1941 | 4 |
+| Waffen-SS | sdkfz_250_11_hero(ger_ss) | SdKfz 250/11 W/ 28mm sPzB 41 | 1941, 1942 | 4 |
+| Waffen-SS | veteran_sniper_41_hero(ger_ss) | Veteran Sniper | 1941, 1942 | 1 |
+| Waffen-SS | dual_lefh_18_howitzers_w_sdkfz_8s_41_hero(ger_ss) | 2x LeFH 18 Howitzers W/ SdKfz 8s | 1941, 1942, 1943 | 6 |
+| Waffen-SS | sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_41_hero(ger_ss) | SdKfz 251/1 Wurfrahmen 40 'Stuka Zu Fuss' | 1941, 1942, 1943 | 13 |
+| Waffen-SS | dual_beutepanzer_t_34_hero(ger_ss) | 2x Beutepanzer T-34 | 1942 | 6 |
+| Waffen-SS | dual_nebelwerfer_41_hero(ger_ss) | 2x 150mm Nebelwerfer 41 W/ SdKfz 251s | 1942 | 7 |
+| Waffen-SS | dual_pzkpfw_iv_ausf_g_hero(ger_ss) | 2x PzKpfw IV Ausf. G | 1942 | 7 |
+| Waffen-SS | early_stug_iii_ausf_g_hero(ger_ss) | StuG III Ausf. G (First Series) | 1942 | 5 |
+| Waffen-SS | early_tiger_h1_hero(ger_ss) | PzKpfw VI Tiger Ausf. H1 (First Delivery) | 1942 | 16 |
+| Waffen-SS | mechanized_75mm_pak_40_platoon_42_hero(ger_ss) | Mechanized 75mm PaK 40 Platoon | 1942 | 8 |
+| Waffen-SS | prinz_eugen_mountain_gun_hero(ger_ss) | 75mm Mountain Gun 'Prinz Eugen' | 1942 | 3 |
+| Waffen-SS | ss_flamethrower_assault_squad_42_hero(ger_ss) | SS Flamethrower Assault Squad | 1942 | 2 |
+| Waffen-SS | ss_rifle_platoon_42_hero(ger_ss) | SS-Grenadier Platoon | 1942 | 5 |
+| Waffen-SS | mechanized_20mm_flak_38_42_hero(ger_ss) | Mechanized 20mm FlaK 38 | 1942, 1943 | 2 |
+| Waffen-SS | beutepanzer_t_34_platoon_hero(ger_ss) | 3x Beutepanzer T-34 'Das Reich' | 1943 | 7 |
+| Waffen-SS | dual_tiger_kursk_hero(ger_ss) | 2x PzKpfw VI Tiger Ausf. H1 | 1943 | 17 |
+| Waffen-SS | early_panzerwerfer_42_hero(ger_ss) | SdKfz 4/1 Panzerwerfer 42 (First Series) | 1943 | 5 |
+| Waffen-SS | early_puma_hero(ger_ss) | SdKfz 234/2 'Puma' (First Series) | 1943 | 3 |
+| Waffen-SS | mechanized_75mm_pak_40_platoon_43_hero(ger_ss) | Mechanized 75mm PaK 40 Platoon | 1943 | 8 |
+| Waffen-SS | mechanized_veteran_panzergrenadiers_das_reich_43_hero(ger_ss) | Mechanized Veteran Panzergrenadiers 'Das Reich' | 1943 | 3 |
+| Waffen-SS | mp_43_trial_squad_wiking_hero(ger_ss) | SS MP 43 Trial Squad 'Wiking' | 1943 | 2 |
+| Waffen-SS | paradropped_friedenthal_commandos_hero(ger_ss) | Paradropped SS Commandos | 1943 | 2 |
+| Waffen-SS | sturmpanzer_iv_stupa_early_43_hero(ger_ss) | Sturmpanzer IV 'Stupa' (Early) | 1943 | 7 |
+| Waffen-SS | veteran_sniper_43_hero(ger_ss) | Veteran Sniper | 1943 | 1 |
+| Waffen-SS | 17cm_kanone_counter_battery_gun_sdkfz_8_43_hero(ger_ss) | 17cm Kanone Counter Battery Gun SdKfz 8 | 1943, 1945 | 10 |
+| Waffen-SS | sdkfz_234_4_hero(ger_ss) | SdKfz 234/4 (First Series) | 1945 | 4 |
+| Waffen-SS | ss_grenadiers_with_grosse_panzergranate_61_45_hero(ger_ss) | SS-Grenadiers W/ Grosse Panzergranate 61 | 1945 | 2 |
+| Axis minors | autocannone_90_53_hero(axis_minor) | Autocannone Da 90/53 | 1941 | 6 |
+| Axis minors | captured_t_26_pair_hero(axis_minor) | 2x Captured T-26 | 1941 | 2 |
+| Axis minors | captured_t_34_hero(axis_minor) | Captured T-34 | 1941 | 6 |
+| Axis minors | dual_155mm_h_17_hero(axis_minor) | 2x 155mm Mle 1917 W/ T-20 Tractors | 1941 | 8 |
+| Axis minors | dual_obice_210_hero(axis_minor) | 2x Obice Da 210/22 | 1941 | 11 |
+| Axis minors | l3_35_tankette_platoon_hero(axis_minor) | 3x L3/35 Tankettes | 1941 | 4 |
+| Axis minors | romanian_rifle_platoon_hero(axis_minor) | Romanian Rifle Platoon | 1941 | 3 |
+| Axis minors | semovente_7518_battery_hero(axis_minor) | 3x Semovente M40 Da 75/18 | 1941 | 5 |
+| Axis minors | toldi_platoon_hero(axis_minor) | 3x Toldi I | 1941 | 4 |
+| Axis minors | italian_supply_column_hero(axis_minor) | Italian Supply Column | 1941, 1942, 1943 | 1 |
+| Axis minors | bulgarian_mountain_battery_hero(axis_minor) | Bulgarian Mountain Battery | 1941, 1942, 1943, 1944 | 4 |
+| Axis minors | bt_42_early_hero(axis_minor) | BT-42 | 1942 | 3 |
+| Axis minors | dual_cannone_9053_hero(axis_minor) | 2x Cannone Da 90/53 | 1942 | 9 |
+| Axis minors | finnish_heavy_tank_company_hero(axis_minor) | Finnish Heavy Tank Company | 1942 | 14 |
+| Axis minors | folgore_platoon_hero(axis_minor) | Folgore Platoon | 1942 | 4 |
+| Axis minors | hungarian_pz_38t_platoon_hero(axis_minor) | 3x PzKpfw 38(t) | 1942 | 5 |
+| Axis minors | italian_flak_88_hero(axis_minor) | 88mm FlaK 36 | 1942 | 7 |
+| Axis minors | l3_cc_pair_hero(axis_minor) | 2x L3 CC | 1942 | 3 |
+| Axis minors | romanian_panzer_section_hero(axis_minor) | Romanian Panzer Section | 1942 | 7 |
+| Axis minors | semovente_9053_early_hero(axis_minor) | Semovente M41 Da 90/53 | 1942 | 7 |
+| Axis minors | alpini_platoon_hero(axis_minor) | Alpini Platoon | 1943 | 3 |
+| Axis minors | bulgarian_pz_iv_hero(axis_minor) | Bulgarian PzKpfw IV Ausf. H | 1943 | 5 |
+| Axis minors | dual_bt_42_hero(axis_minor) | 2x BT-42 | 1943 | 4 |
+| Axis minors | dual_captured_25_pounder_hero(axis_minor) | 2x Captured 25-pounder | 1943 | 5 |
+| Axis minors | dual_tacam_t_60_hero(axis_minor) | 2x TACAM T-60 | 1943 | 4 |
+| Axis minors | dual_turan_i_early_hero(axis_minor) | 2x Turán I | 1943 | 5 |
+| Axis minors | finnish_captured_heavy_tanks_hero(axis_minor) | Finnish Captured Heavy Tanks | 1943 | 8 |
+| Axis minors | finnish_stug_iii_hero(axis_minor) | Finnish StuG III Ausf. G | 1943 | 5 |
+| Axis minors | m_division_tank_group_hero(axis_minor) | M Division Tank Group | 1943 | 13 |
+| Axis minors | romanian_t_38_platoon_hero(axis_minor) | 3x PzKpfw 38(t) | 1943 | 5 |
+| Axis minors | sahariana_patrol_hero(axis_minor) | Sahariana Patrol | 1943 | 3 |
+| Axis minors | semovente_149_early_hero(axis_minor) | Semovente Da 149/40 | 1943 | 9 |
+| Axis minors | dual_zrinyi_ii_hero(axis_minor) | 2x Zrínyi II | 1944 | 7 |
+| Axis minors | veteran_finnish_stug_hero(axis_minor) | Veteran Finnish StuG III | 1944 | 6 |
+| Axis minors | dual_hungarian_hetzer_hero(axis_minor) | 2x Hetzers | 1945 | 7 |
+| Axis minors | hungarian_assault_platoon_hero(axis_minor) | Hungarian Assault Platoon | 1945 | 3 |
+| Axis minors | italian_p40_hero(axis_minor) | Carro Armato P40 | 1945 | 4 |
+| USA | bataan_carrier_section_hero(usa) | Bataan Bren Carrier Section | 1942 | 2 |
+| USA | dual_m6_37mm_gmc_hero(usa) | 2x M6 37mm GMC | 1942 | 3 |
+| USA | engineer_flamethrower_squad_hero(usa) | Engineer Flamethrower Squad | 1942 | 2 |
+| USA | m3_lee_platoon_hero(usa) | 3x M3 Lee | 1942 | 7 |
+| USA | m3_stuart_platoon_hero(usa) | 3x M3 Stuart | 1942 | 5 |
+| USA | marine_garand_squad_hero(usa) | Marine Garand Squad | 1942 | 2 |
+| USA | marine_raider_platoon_hero(usa) | Marine Raider Platoon | 1942 | 6 |
+| USA | marine_scout_snipers_hero(usa) | Marine Scout Snipers | 1942 | 1 |
+| USA | marine_special_weapons_section_hero(usa) | Marine Special Weapons Section | 1942 | 4 |
+| USA | paradropped_m8_howitzer_42_hero(usa) | Paradropped M8 Howitzer | 1942 | 2 |
+| USA | philippine_155mm_gpf_gun_hero(usa) | 155mm GPF Gun | 1942 | 6 |
+| USA | sherman_battlegroup_42_hero(usa) | Sherman Battlegroup | 1942 | 15 |
+| USA | support_weapon_platoon_42_hero(usa) | Support Weapon Platoon | 1942 | 7 |
+| USA | two_105mm_howitzers_with_tractors_hero(usa) | 2x 105mm M2A1 Howitzer W/ M3 | 1942 | 8 |
+| USA | two_m7_priest_artillery_tanks_42_hero(usa) | Two M7 Priest Artillery Tanks | 1942 | 16 |
+| USA | ammunition_supply_column_hero(usa) | Ammunition Supply Column | 1942, 1943 | 1 |
+| USA | captured_italian_field_guns_hero(usa) | Captured Italian Field Guns | 1943 | 3 |
+| USA | dual_m10_wolverine_hero(usa) | 2x M10 Wolverine | 1943 | 5 |
+| USA | dual_m4a2_sherman_hero(usa) | 2x Marine M4A2 Sherman | 1943 | 4 |
+| USA | early_3_inch_gun_m5_hero(usa) | 3-inch Gun M5 W/ GMC | 1943 | 4 |
+| USA | m3_lee_platoon_43_hero(usa) | 3x M3 Lee | 1943 | 5 |
+| USA | marine_pillbox_assault_squad_hero(usa) | Marine Pillbox Assault Squad | 1943 | 3 |
+| USA | marine_raider_platoon_43_hero(usa) | Marine Raider Assault Platoon | 1943 | 5 |
+| USA | ranger_cannon_company_hero(usa) | Ranger Cannon Company | 1943 | 4 |
+| USA | sherman_battlegroup_43_hero(usa) | Sherman Battlegroup | 1943 | 9 |
+| USA | two_4_2_inch_mortars_hero(usa) | 2x 4.2-inch Mortar W/ GMC | 1943 | 9 |
+| USA | two_long_tom_guns_hero(usa) | Two 155mm Long Tom Guns | 1943 | 11 |
+| USA | two_m7_priest_artillery_tanks_43_hero(usa) | Two M7 Priest Artillery Tanks | 1943 | 18 |
+| USA | veteran_ranger_snipers_hero(usa) | Veteran Ranger Snipers | 1943 | 1 |
+| USA | dual_m18_hellcat_hero(usa) | 2x Hellcats | 1944 | 5 |
+| USA | usaaf_thunderbolt_airstrike_hero(usa) | USAAF Thunderbolt Airstrike 'Air Liaison Officer' | 1944, 1945 | 4 |
+| USA | m18_section_hero(usa) | M18 Recoilless Rifle Section | 1945 | 2 |
+| Commonwealth | 2_pounder_anti_tank_platoon(eng) | 2-pounder Anti-Tank Platoon | 1941 | 6 |
+| Commonwealth | bush_artillery_hero(eng) | Bush Artillery | 1941 | 3 |
+| Commonwealth | captured_breda_hero(eng) | 2x Captured 20mm Breda | 1941 | 2 |
+| Commonwealth | commando_troop_hero(eng) | Commando Troop | 1941 | 5 |
+| Commonwealth | crusader_squadron_hero(eng) | Crusader Squadron | 1941 | 8 |
+| Commonwealth | jock_column_hero(eng) | Jock Column | 1941 | 6 |
+| Commonwealth | lrdg_patrol_hero(eng) | Long Range Desert Group Patrol | 1941 | 3 |
+| Commonwealth | m3_stuart_troop_hero(eng) | 3x Stuart I 'Honey' | 1941 | 5 |
+| Commonwealth | matilda_squadron_hero(eng) | Matilda Squadron | 1941 | 16 |
+| Commonwealth | royal_artillery_41_hero(eng) | Royal Artillery | 1941 | 7 |
+| Commonwealth | royal_engineers_41_hero(eng) | Royal Engineers | 1941 | 1 |
+| Commonwealth | sniper_pair_hero(eng) | Sniper Pair | 1941 | 1 |
+| Commonwealth | two_bl6_howitzers_hero(eng) | 2x BL 6-inch 26 cwt Howitzers | 1941 | 8 |
+| Commonwealth | veteran_matilda_hero(eng) | Veteran Matilda II | 1941 | 5 |
+| Commonwealth | 9th_division_squad_41_hero(eng) | 9th Division Squad | 1941, 1942 | 2 |
+| Commonwealth | captured_breda_42_hero(eng) | 2x Captured 20mm Breda | 1942 | 2 |
+| Commonwealth | crusader_iii_squadron_hero(eng) | Crusader Mk.III Squadron | 1942 | 10 |
+| Commonwealth | desert_supply_column_hero(eng) | Desert Supply Column | 1942 | 1 |
+| Commonwealth | highland_rifle_platoon_hero(eng) | Highland Rifle Platoon | 1942 | 5 |
+| Commonwealth | kingforce_churchills_hero(eng) | 2x Churchill 'Kingforce' | 1942 | 8 |
+| Commonwealth | m3_lee_pair_hero(eng) | 2x M3 Lee | 1942 | 5 |
+| Commonwealth | medium_battery_hero(eng) | Medium Artillery Battery | 1942 | 15 |
+| Commonwealth | royal_artillery_42_hero(eng) | Royal Artillery | 1942 | 7 |
+| Commonwealth | royal_engineers_42_hero(eng) | Royal Engineers | 1942 | 1 |
+| Commonwealth | sas_jeep_raiders_hero(eng) | SAS Jeep Raiders | 1942 | 4 |
+| Commonwealth | sherman_ii_troop_hero(eng) | 3x Sherman II | 1942 | 9 |
+| Commonwealth | two_6_pounders_hero(eng) | 2x QF 6-pdr W/ Trucks | 1942 | 5 |
+| Commonwealth | two_m7_priest_hero(eng) | 2x M7 Priest | 1942 | 16 |
+| Commonwealth | veteran_sherman_ii_hero(eng) | Veteran Sherman II | 1942 | 5 |
+| Commonwealth | airlanding_6_pdr_hero(eng) | Airlanding QF 6-pdr W/ Jeep | 1943 | 3 |
+| Commonwealth | bl_7_2_inch_hero(eng) | BL 7.2-inch Howitzer W/ M4A3M | 1943 | 10 |
+| Commonwealth | churchill_avre_43_hero(eng) | Churchill AVRE | 1943 | 5 |
+| Commonwealth | paratrooper_platoon_43_hero(eng) | Paratrooper Platoon | 1943 | 7 |
+| Commonwealth | raf_hawker_typhoon_airstrike_forward_air_controller_43_hero(eng) | RAF Hawker Typhoon Airstrike 'Forward Air Controller' | 1943 | 6 |
+| Commonwealth | sherman_battlegroup_hero(eng) | Sherman Battlegroup | 1943 | 9 |
+| Commonwealth | sniper_jeep_hero(eng) | Sniper Pair W/ Willys | 1943 | 1 |
+| Commonwealth | three_churchill_mk_iv_hero(eng) | 3x Churchill Mk.IV | 1943 | 10 |
+| Commonwealth | two_17_pounders_hero(eng) | 2x QF 17-pdr W/ Half-tracks | 1943 | 9 |
+| Commonwealth | two_75mm_pack_howitzers_hero(eng) | 2x 75mm Pack Howitzers W/ Jeeps | 1943 | 5 |
+| Commonwealth | two_long_toms_hero(eng) | 2x 155mm Long Tom W/ M4A3M | 1943 | 14 |
+| Commonwealth | two_m7_priest_43_hero(eng) | 2x M7 Priest | 1943 | 18 |
+| Commonwealth | universal_carrier_wasp_43_hero(eng) | Universal Carrier 'Wasp' | 1943 | 3 |
+| Commonwealth | captured_panther_cuckoo_hero(eng) | Captured Panther 'Cuckoo' | 1945 | 12 |
+| Commonwealth | staghound_mk_iii_45_hero(eng) | Staghound W/ Rockets | 1945 | 3 |
+| Red Army | bt_7_tank_group_hero(rus) | BT-7 Tank Group | 1941 | 5 |
+| Red Army | captured_panzers_hero(rus) | Captured Panzer III and IV | 1941 | 5 |
+| Red Army | dual_85mm_52_k_hero(rus) | 2x 85mm 52-K Anti Tank Guns | 1941 | 8 |
+| Red Army | dual_kv_2_hero(rus) | 2x KV-2 | 1941 | 16 |
+| Red Army | dual_t_34_57_hero(rus) | 2x T-34-57 | 1941 | 9 |
+| Red Army | dual_zis_30_hero(rus) | 2x ZiS-30 | 1941 | 5 |
+| Red Army | dual_zis_3_1941_hero(rus) | 2x ZiS-3 (First Series) | 1941 | 4 |
+| Red Army | kv_1_mod_1939_hero(rus) | KV-1 Mod. 1939 | 1941 | 9 |
+| Red Army | mechanized_45mm_battery_hero(rus) | 2x 45mm M1937 W/ T-20 Tractors | 1941 | 3 |
+| Red Army | ptr_anti_tank_detachment_41_hero(rus) | PTR Anti Tank Detachment | 1941 | 1 |
+| Red Army | rifle_platoon_41_hero(rus) | Rifle Platoon | 1941 | 2 |
+| Red Army | t_34_76_platoon_41_hero(rus) | T-34-76 Platoon | 1941 | 12 |
+| Red Army | dual_bm_13_hero(rus) | 2x BM-13 Katyusha | 1941, 1942 | 13 |
+| Red Army | veteran_sniper_41_hero(rus) | Veteran Sniper | 1941, 1942 | 1 |
+| Red Army | captured_panzers_42_hero(rus) | Captured Panzer Group | 1942 | 7 |
+| Red Army | dual_kv_1_hero(rus) | 2x KV-1 | 1942 | 8 |
+| Red Army | dual_ml_20_hero(rus) | 2x ML-20 152mm Artillery | 1942 | 10 |
+| Red Army | dual_ot_34s_hero(rus) | 2x OT-34s | 1942 | 6 |
+| Red Army | dual_t_34_76_stz_hero(rus) | 2x T-34-76 STZ | 1942 | 6 |
+| Red Army | paradropped_airborne_squad_hero(rus) | Paradropped Airborne Squad | 1942 | 2 |
+| Red Army | pps_smg_section_hero(rus) | Leningrad PPS SMG Section | 1942 | 2 |
+| Red Army | ptr_anti_tank_detachment_42_hero(rus) | PTR Anti Tank Detachment | 1942 | 1 |
+| Red Army | rifle_platoon_42_hero(rus) | Rifle Platoon | 1942 | 2 |
+| Red Army | stalins_gamble_42_hero(rus) | Stalin's Gamble | 1942 | 5 |
+| Red Army | stalins_sledgehammers_42_hero(rus) | Stalin's Sledgehammers | 1942 | 16 |
+| Red Army | zis_3_battery_hero(rus) | 3x ZiS-3 | 1942 | 5 |
+| Red Army | captured_panzers_43_hero(rus) | Captured Panzer Platoon | 1943 | 7 |
+| Red Army | dual_bm_13_43_hero(rus) | 2x BM-13 Katyusha | 1943 | 13 |
+| Red Army | dual_d_1_152mm_artillery_w_t34ms_43_hero(rus) | 2x D-1 152mm Artillery W/ T34Ms | 1943 | 12 |
+| Red Army | dual_ot_34s_w_tank_riders_43_hero(rus) | 2x OT-34s W/ Tank Riders | 1943 | 6 |
+| Red Army | dual_su_152_hero(rus) | 2x SU-152 | 1943 | 11 |
+| Red Army | dual_su_57_hero(rus) | 2x SU-57 | 1943 | 5 |
+| Red Army | lend_lease_m4a2_shermans_hero(rus) | Lend-Lease M4A2 Shermans | 1943 | 4 |
+| Red Army | ptr_anti_tank_detachment_43_hero(rus) | PTR Anti Tank Detachment | 1943 | 1 |
+| Red Army | rifle_platoon_43_hero(rus) | Rifle Platoon | 1943 | 3 |
+| Red Army | stalins_sledgehammers_43_hero(rus) | Stalin's Sledgehammers | 1943 | 16 |
+| Red Army | il_2_airstrike_ground_controller_hero(rus) | Il-2 Airstrike 'Forward Air Controller' | 1943, 1944, 1945 | 4 |
+| Red Army | captured_tiger_hero(rus) | Captured Tiger | 1944 | 10 |
+| Red Army | ot_34_85_hero(rus) | OT-34-85 | 1945 | 6 |
+| Soviet Guards | captured_sdkfz_251_smg_squad_hero(rus_guard) | Captured SdKfz 251 W/ Guards SMG Squad | 1943 | 2 |
+| Soviet Guards | dual_bm_8_48_hero(rus_guard) | 2x BM-8-48 Rocket Artillery | 1943 | 10 |
+| Soviet Guards | dual_churchill_mk_iv_hero(rus_guard) | 2x Churchill Mk. IV | 1943 | 8 |
+| Soviet Guards | dual_su_85_hero(rus_guard) | 2x SU-85 | 1943 | 9 |
+| Soviet Guards | is_2_mod_1943_hero(rus_guard) | IS-2 Mod. 1943 | 1943 | 17 |
+| Soviet Guards | mechanized_guards_recon_squad_hero(rus_guard) | Guards Recon Squad W/ M3A1 Scout Car | 1943 | 2 |
+| Soviet Guards | mechanized_guards_squads_43_hero(rus_guard) | Mechanized Guards Squads | 1943 | 5 |
+| Soviet Guards | paradropped_guards_airborne_squad_hero(rus_guard) | Paradropped Guards Airborne Squad | 1943 | 2 |
+| Soviet Guards | captured_panther_hero(rus_guard) | Captured Panther | 1944 | 11 |
+| Soviet Guards | lend_lease_m17_hero(rus_guard) | M17 MGMC | 1944, 1945 | 2 |
+| Soviet Guards | captured_hummel_hero(rus_guard) | Captured Hummel (SU-150) | 1945 | 12 |
+| Japan | banzai_41_hero(jap) | Banzai | 1941 | 5 |
+| Japan | captured_37mm_ra_type_hero(jap) | 2x Captured 37mm AT Guns | 1941 | 2 |
+| Japan | chi_ha_platoon_hero(jap) | Chi-Ha Platoon | 1941 | 4 |
+| Japan | dual_type_91_105mm_hero(jap) | 2x 105mm Type 91 W/ Isuzu Trucks | 1941 | 6 |
+| Japan | light_tank_platoon_hero(jap) | Light Tank Platoon | 1941 | 3 |
+| Japan | motorcycle_patrol_hero(jap) | Motorcycle Patrol | 1941 | 1 |
+| Japan | snlf_paratrooper_platoon_hero(jap) | SNLF Paratrooper Platoon | 1941 | 4 |
+| Japan | ss_bo_gata_flame_tank_41_hero(jap) | SS-Bo-Gata Flame Tank | 1941 | 2 |
+| Japan | tank_company_hero(jap) | Tank Company | 1941 | 7 |
+| Japan | type_1_47mm_hero(jap) | 47mm Type 1 | 1941 | 1 |
+| Japan | type_89_150mm_hero(jap) | 150mm Type 89 W/ SS-Ki | 1941 | 7 |
+| Japan | type_92_hmg_section_hero(jap) | 2x Type 92 HMG | 1941 | 2 |
+| Japan | type_94_mortar_hero(jap) | 90mm Type 94 Mortar | 1941 | 3 |
+| Japan | type_99_lmg_section_hero(jap) | Type 99 LMG Section | 1941 | 2 |
+| Japan | sniper_team_41_hero(jap) | Sniper Team | 1941, 1942 | 3 |
+| Japan | air_liaison_officer_hero(jap) | Army Air Strike 'Air Liaison Operator' | 1942 | 4 |
+| Japan | captured_m3_gmc_hero(jap) | Captured M3 75mm GMC | 1942 | 3 |
+| Japan | company_assault_squad_flame_hero(jap) | Company Assault Squad W/ Flamethrower | 1942 | 1 |
+| Japan | matsuoka_detachment_hero(jap) | Matsuoka Detachment | 1942 | 4 |
+| Japan | paradropped_snlf_platoon_hero(jap) | Paradropped SNLF Platoon | 1942 | 5 |
+| Japan | siege_artillery_battery_hero(jap) | Siege Artillery Battery | 1942 | 13 |
+| Japan | snlf_tank_landing_hero(jap) | SNLF Tank Landing | 1942 | 3 |
+| Japan | tank_company_42_hero(jap) | Tank Company | 1942 | 7 |
+| Japan | tank_fighter_section_hero(jap) | Tank Fighter Section | 1942 | 1 |
+| Japan | captured_bofors_hero(jap) | Captured 40mm Bofors | 1942, 1943 | 2 |
+| Japan | dual_type_96_150mm_hero(jap) | 2x 150mm Type 96 W/ SS-Ki | 1942, 1943 | 9 |
+| Japan | dual_captured_m3_stuart_hero(jap) | 2x Captured M3 Stuarts | 1943 | 3 |
+| Japan | dual_ho_ni_1_hero(jap) | 2x Ho-Ni 1 | 1943 | 4 |
+| Japan | dual_ho_ni_2_hero(jap) | 2x Ho-Ni 2 | 1943 | 12 |
+| Japan | dual_type_90_75mm_hero(jap) | 2x 75mm Type 90 W/ Ho-Ha | 1943 | 4 |
+| Japan | ki_gata_koho_43_hero(jap) | Ki-Gata Koho | 1943 | 2 |
+| Japan | mechanized_infantry_section_hero(jap) | Motorized Infantry Section | 1943 | 2 |
+| Japan | medium_tank_platoon_43_hero(jap) | Medium Tank Platoon | 1943 | 5 |
+| Japan | rikusentai_strongpoint_hero(jap) | SNLF Strongpoint | 1943 | 3 |
+
+### Cards that only Conquest sells
+
+| Army | Card | Title | Years | MP |
+|---|---|---|---|---|
+| Wehrmacht | blue_division_rifle_cq(ger) | Blue Division Rifle Squad | 1942, 1943 | 134 |
+| Wehrmacht | landesschutzen_cq(ger) | Landesschützen Squad | 1941, 1942, 1943 | 82 |
+| Wehrmacht | motorized_infantry_truck_cq(ger) | Motorized Infantry Squad W/ Truck | 1941, 1942 | 150 |
+| Wehrmacht | mountain_pioneer_42_cq(ger) | Mountain Pioneer Squad | 1942, 1943 | 221 |
+| Wehrmacht | mountain_pioneer_cq(ger) | Mountain Pioneer Squad | 1941 | 211 |
+| Wehrmacht | volkswagen_reconnaissance_cq(ger) | Volkswagen Reconnaissance Squad 1942 | 1942 | 199 |
+| Axis minors | finnish_at_rifle_cq(axis_minor) | Finnish AT-Rifle Squad | 1941, 1942 | 232 |
+| Axis minors | finnish_panzerschreck_cq(axis_minor) | Finnish Panzerschreck Squad | 1944 | 293 |
+| Axis minors | italian_20mm_solothurn_team_cq(axis_minor) | Italian 20mm Solothurn Team | 1942, 1943 | 120 |
+| Axis minors | romanian_60mm_mortar_cq(axis_minor) | Romanian 60mm Mortar Squad | 1942, 1943, 1944 | 276 |
+| USA | armored_60mm_mortar_w_half_44_cq(usa) | Armored 60mm Mortar Squad W/ Half-track | 1944, 1945 | 420 |
+| USA | armored_60mm_mortar_w_half_cq(usa) | Armored 60mm Mortar Squad W/ Half-track | 1943 | 420 |
+| USA | dismounted_cavalry_rifle_cq(usa) | Dismounted Cavalry Rifle Squad | 1943, 1944, 1945 | 105 |
+| USA | marine_60mm_mortar_43_cq(usa) | Marine 60mm Mortar Squad | 1943 | 276 |
+| USA | marine_60mm_mortar_44_cq(usa) | Marine 60mm Mortar Squad | 1944, 1945 | 293 |
+| USA | marine_60mm_mortar_cq(usa) | Marine 60mm Mortar Squad | 1942 | 262 |
+| USA | marine_machine_gun_43_cq(usa) | Marine Machine Gun Squad | 1943 | 166 |
+| USA | marine_machine_gun_44_cq(usa) | Marine Machine Gun Squad | 1944, 1945 | 169 |
+| USA | marine_machine_gun_cq(usa) | Marine Machine Gun Squad | 1942 | 152 |
+| USA | parachute_60mm_mortar_43_cq(usa) | Parachute 60mm Mortar Squad | 1943, 1944, 1945 | 296 |
+| USA | parachute_60mm_mortar_cq(usa) | Parachute 60mm Mortar Squad | 1942 | 296 |
+| Commonwealth | australian_independent_43_cq(eng) | Australian Independent Company Section | 1943 | 130 |
+| Commonwealth | australian_independent_cq(eng) | Australian Independent Company Section | 1942 | 132 |
+| Commonwealth | carrier_foot_cq(eng) | Carrier Section on Foot | 1942 | 209 |
+| Red Army | fortified_region_machine_gun_43_cq(rus) | Fortified Region Machine Gun Group | 1943 | 484 |
+| Red Army | fortified_region_machine_gun_cq(rus) | Fortified Region Machine Gun Group | 1942 | 453 |
+| Red Army | motor_rifle_a_tank_brigade_43_cq(rus) | Motor Rifle Squad of a Tank Brigade | 1943 | 110 |
+| Red Army | motor_rifle_a_tank_brigade_cq(rus) | Motor Rifle Squad of a Tank Brigade | 1942 | 91 |
+| Red Army | penal_company_cq(rus) | Penal Company Squad | 1944, 1945 | 60 |
+| Red Army | rifle_brigade_43_cq(rus) | Rifle Brigade Squad | 1943 | 120 |
+| Red Army | rifle_brigade_cq(rus) | Rifle Brigade Squad | 1942 | 98 |
+| Soviet Guards | guards_anti_tank_rifle_cq(rus_guard) | Guards Anti-Tank Rifle Squad | 1943, 1944 | 243 |
+| Japan | close_quarter_fire_point_cq(jap) | Close-quarter Fire Point Group | 1945 | 164 |
+| Japan | elite3_cq(jap) | Takasago Unit Type 99 MG Team | 1944, 1945 | 79 |
+
+## 0zzzzzzzzz_A. Near bursts from 75 mm up: blast zone, shrapnel chances and wear; direct hits from 183 mm up (2026-12-26)
+
+Owner 2026-12-26: "Shrapnel zones are fare to weak, especially with wear to cannons and trucks"; "A first near miss can destroy cannons and unarmored vehicles";
+"Those very large blasts should destroy tanks too. It also depends on their blast systems"; "I'd rather you be on the high side of damage to trucks and cannons and portable weapons";
+"A direct hull 203 should also kill every time". This ends two older rules for trucks, guns and portable weapons: a first near burst never knocks out (2026-12-22),
+and small HE needs a direct hit to destroy a gun (2026-12-11). Both stay for tanks.
+
+- Blast zone: 0.95 m x kg^(1/3) of explosive [E]. Trucks, guns, portable weapons, half-tracks, armored cars and light open tops are destroyed by the first burst from 183 mm up, every tank from 280 mm up.
+- Outside it: first a chance to be destroyed, else wear, out to the edge of the blast. Wear pool of 6 points, near burst up to 3, far burst 1. In a salvo, bursts of one class within 0.05 s share a roll.
+- Half-tracks, armored cars and light open tops ("Do R3, R4, R9"): a first near burst of 105 mm up can destroy them, much less often than a truck: 105 mm 4 to 15 percent, 150 mm 8 to 30, 203 mm 8 to 35. No chance in the far zone.
+- Portable weapons: machine guns on stands, mortars, rocket stands. Their chances are the truck's or higher.
+- Open crews: each of the five named seats rolls by itself. On a medium hull only from 280 mm up, 0.6 of the chance. Passengers do not roll.
+- Script: robz_nearwear.inc, made by notes/robz-near-wear/make_script.py from rules.py. Weapon tags gc_he075, gc_hw200, gc_he280, gc_rk280, gc_rk300, gc_rk380, gc_he600.
+- Direct hits (safety_bighe.inc): 280 mm and up kill on every face, was 0.8 on the front of a heavy tank and 0.5 on that of a super heavy. 183 to 210 mm kill on every hull face, was 0.5 on the front of a heavy tank
+  and 0 (front) or 0.5 on a super heavy. Its turret stays: 0.5, else 6 of 10 steps.
+- 183 to 210 mm that meets a track or wheel first ("Do R3, R4, R9"): 0.75 on a medium tank, 0.35 on a heavy, 0.25 on a super heavy, else 6 of 10 steps and the track is gone for good. Was: as a hull hit. Light tanks, armored cars, B-4 and Br-5: always.
+- 149 to 170 mm on a heavy tank: 0.40 at once on every hull and turret plate, else the steps as before. This replaces "heavy front 150 out at 4 / 4 / 5 hits" of 2026-12-10. The rounds are those with stuff fg and shell_maximum: HE shells of 149 to 170 mm and the 132 mm M-13 rocket. No AP or HEAT; there is no concrete-piercing shell in this class. Plates up to 65 mm keep the higher 0.65. A track met first and super heavy tanks: as before.
+
+Distances in m, before -> now where it changed:
+
+| round | blast zone, thin targets | blast zone, tanks | wear, trucks | wear, guns |
+|---|---:|---:|---:|---:|
+| 75 mm | - | - | 5.1 -> 9.4 | - -> 9.4 |
+| 88 mm | - | - | 6.3 -> 13 | - -> 13 |
+| 105 mm | - | - | 4.6 -> 15 | 9.4 -> 15 |
+| 122 mm | - | - | 4.6 -> 16 | 10 -> 16 |
+| 155 mm | - | - | 5.7 -> 25 | 5.7 -> 25 |
+| 203 mm | 2.3 | - | 11 -> 35 | 11 -> 35 |
+| 280 mm Br-5 | 2.4 | 2.4 | 20 -> 56 | 20 -> 56 |
+| 600 mm Karl | 7.0 | 6.3 | 26 -> 72 | 26 -> 72 |
+| 82 mm mortar | - | - | 4.7 -> 8.7 | - -> 8.7 |
+| 120 mm mortar | - | - | 0.5 -> 15 | 9.6 -> 15 |
+| BM-13 | - | - | 5.5 -> 22 | 5.5 -> 22 |
+| 15 cm Nebelwerfer | - | - | 2.6 -> 18 | 2.6 -> 18 |
+| BM-31 | 2.9 | 2.5 | 12 -> 28 | 12 -> 28 |
+| 28 cm rocket | 3.5 | 3.1 | 14 -> 31 | 14 -> 31 |
+| Sturmtiger 380 mm | 4.8 | 4.1 | 20 -> 42 | 20 -> 42 |
+| 500 lb bomb | 4.7 | 4.0 | 19 -> 41 | 16 -> 41 |
+
+Destroyed by the first burst, trucks and guns, percent (was 0 everywhere, but for a 500 lb bomb at 16 to 19 m from a truck). out = blast zone. [I]
+
+| round | 1 m | 2 m | 3 m | 5 m | 10 m | 15 m | 20 m | 30 m |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 75 mm | 35 | 35 | 35 | 20 | 0 | 0 | 0 | 0 |
+| 88 mm | 60 | 35 | 35 | 35 | 2 | 0 | 0 | 0 |
+| 105 mm | 80 | 80 | 60 | 45 | 12 | 0 | 0 | 0 |
+| 122 mm | 80 | 80 | 60 | 45 | 18 | 3 | 0 | 0 |
+| 155 mm | 95 | 80 | 80 | 80 | 45 | 20 | 8 | 0 |
+| 203 mm | 100 | 100 | 90 | 90 | 60 | 45 | 20 | 6 |
+| 280 mm Br-5 | 100 | 100 | 90 | 90 | 90 | 70 | 50 | 28 |
+| 600 mm Karl | 100 | 100 | 100 | 100 | 92 | 92 | 72 | 35 |
+| 82 mm mortar | 35 | 35 | 35 | 8 | 0 | 0 | 0 | 0 |
+| 120 mm mortar | 45 | 45 | 45 | 45 | 12 | 3 | 0 | 0 |
+| BM-13 | 80 | 80 | 80 | 80 | 20 | 8 | 4 | 0 |
+| 15 cm Nebelwerfer | 80 | 80 | 20 | 20 | 12 | 8 | 0 | 0 |
+| BM-31 | 100 | 100 | 95 | 90 | 55 | 30 | 30 | 0 |
+| 28 cm rocket | 100 | 100 | 100 | 95 | 60 | 30 | 30 | 8 |
+| Sturmtiger 380 mm | 100 | 100 | 100 | 95 | 90 | 62 | 30 | 30 |
+| 500 lb bomb | 100 | 100 | 100 | 95 | 90 | 62 | 30 | 30 |
+
+Destroyed by the first burst, half-tracks, armored cars and light open tops, percent (was 0). out = blast zone. [I]
+
+| round | 1 m | 2 m | 3 m | 5 m | 10 m | 15 m | 20 m | 30 m |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 75 mm | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 88 mm | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 105 mm | 15 | 15 | 8 | 4 | 0 | 0 | 0 | 0 |
+| 122 mm | 15 | 15 | 8 | 4 | 0 | 0 | 0 | 0 |
+| 155 mm | 30 | 20 | 20 | 20 | 8 | 0 | 0 | 0 |
+| 203 mm | 100 | 100 | 35 | 35 | 20 | 8 | 0 | 0 |
+| 280 mm Br-5 | 100 | 100 | 40 | 40 | 40 | 35 | 15 | 5 |
+| 600 mm Karl | 100 | 100 | 100 | 100 | 55 | 55 | 40 | 18 |
+| 82 mm mortar | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120 mm mortar | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 |
+| BM-13 | 20 | 20 | 20 | 20 | 0 | 0 | 0 | 0 |
+| 15 cm Nebelwerfer | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| BM-31 | 100 | 100 | 45 | 40 | 25 | 8 | 8 | 0 |
+| 28 cm rocket | 100 | 100 | 100 | 45 | 35 | 8 | 8 | 0 |
+| Sturmtiger 380 mm | 100 | 100 | 100 | 55 | 42 | 35 | 15 | 15 |
+| 500 lb bomb | 100 | 100 | 100 | 55 | 42 | 35 | 15 | 15 |
+
+Each named crew man of a half-track, armored car or light open top killed, percent [I]
+
+| round | 1 m | 2 m | 3 m | 5 m | 10 m | 15 m | 20 m | 30 m |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 75 mm | 1 | 1 | 1 | 0.1 | 0 | 0 | 0 | 0 |
+| 88 mm | 25 | 1 | 1 | 1 | 0.1 | 0 | 0 | 0 |
+| 105 mm | 45 | 45 | 25 | 4 | 0.2 | 0 | 0 | 0 |
+| 122 mm | 45 | 45 | 25 | 4 | 2 | 0.2 | 0 | 0 |
+| 155 mm | 70 | 30 | 30 | 30 | 4 | 3 | 0.5 | 0 |
+| 203 mm | out | out | 40 | 40 | 8 | 5 | 3 | 0.3 |
+| 280 mm Br-5 | out | out | 42 | 42 | 42 | 10 | 6 | 5 |
+| 600 mm Karl | out | out | out | out | 55 | 55 | 25 | 5 |
+| 82 mm mortar | 1 | 1 | 1 | 0.1 | 0 | 0 | 0 | 0 |
+| 120 mm mortar | 4 | 4 | 4 | 4 | 0.2 | 0.2 | 0 | 0 |
+| BM-13 | 30 | 30 | 30 | 30 | 3 | 0.5 | 0.2 | 0 |
+| 15 cm Nebelwerfer | 30 | 30 | 3 | 3 | 0.5 | 0.5 | 0 | 0 |
+| BM-31 | out | out | 62 | 42 | 6 | 5 | 5 | 0.3 |
+| 28 cm rocket | out | out | out | 62 | 40 | 5 | 5 | 0.8 |
+| Sturmtiger 380 mm | out | out | out | 70 | 42 | 12 | 5 | 5 |
+| 500 lb bomb | out | out | out | 70 | 42 | 12 | 5 | 5 |
+
+- Known limits: where a blast layer is flat, the chance is flat too. A 500 lb bomb no longer destroys every truck in a ring at 16 to 19 m. The scripts cannot see whether a gun is dug in; an earth wall already blocks the ray of the blast.
+- All chances [I]. Checked off-game by running the scripts (957 cases). Not run in the game [T].
+
+## 0zzzzzzzzz0. ISU-122 hero card: 25 CP and 1300 kill score again (2026-12-25)
+
+Owner 2026-12-25: "Sp isu122 is missing CP and score". The values are those of the ordinary ISU-122 card (isu122, isu122_44), which has 1300 MP.
+
+| unit | card | CP before | CP now | kill score before | kill score now | capture weight before | capture weight now |
+|---|---|---:|---:|---:|---:|---:|---:|
+| isu122 | isu_122_hero (Red Army, 1945, 8 SP) | 0 | 25 | 0 | 1300 | 1 | 0 |
+
+- Capture weight 0 is that of every tank: before, this ISU-122 took and held flags. Price (8 SP), cooldown and crew stay. Not run in the game [T].
+
+## 0zzzzzzzzz2. KV-1 and KV-1S cheaper from 1943 on, by the T-34 (2026-12-25)
+
+Owner 2026-12-25: "Also kv1 and variants in robz are considered too weak because of the armor fix, especially in 44 -45 what price shift would
+you suggest. Use t34 as a reference"; then "Do the kv1 prices". Kill score follows the price. CP, cooldown and first buy time stay.
+
+| card | army | years | MP before | MP now | T-34 of the same years |
+|---|---|---|---:|---:|---:|
+| kv1 | Red Army | 1943 | 625 | 500 | 370 |
+| kv1 | Red Army | 1944, 1945 | 525 | 425 | 350 |
+| kv1s | Red Army | 1943 | 625 | 475 | 370 |
+| kv1s | Red Army | 1944 | 560 | 425 | 350 |
+| kv1s_guard | Soviet Guards | 1943 to 1945 | 600 | 525 | 430 |
+
+- Reason: same gun as the T-34-76, turret half as fast, KV-1 18.7 against 36 km/h. Against the German guns of 1941 and 1942 the old prices fit;
+  against the long 75 mm of 1943 to 1945 the armour is worth less. HE now wears a KV-1 out (it never did), still 2 to 3 times later than a T-34.
+- Price = T-34 price x root of (share of hits through the T-34 / through the KV x 1.17 for the milder heavy tank rows), less 4 to 8 percent for
+  speed and turret [E]. The weights of the German guns and of the angles are estimates [E]. Slope rule: notes/robz-slope-and-ricochet.md.
+- Unchanged: KV-85 (750, guard 850: level with the T-34-85), KV-1 and KV-1S of 1941 and 1942, KV-8, KV-2, captured KV-1 (no T-34 to compare).
+- Conquest 1943: four lines of as64 conquest/battalions.set follow the cards. Not run in the game [T].
 
 ## 0zzzzzzzzz9. Sounds, effects and uniforms of "robz changes": no balance value changed (2026-12-24)
 

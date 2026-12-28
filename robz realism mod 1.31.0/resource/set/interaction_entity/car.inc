@@ -232,7 +232,7 @@
 		; 2026-12-10 owner: "AT mines should still destroy tanks or at least cripple tanks based on actual historic 1st hand tests":
 		;   a mine goes to robz_mine.inc robz_mine_car (wheel = driver roll, engine = engine black, else knock-out 0.5). Was: blast_body over 2
 		{if stuff "mine" ("robz_mine_car")
-			else min_energy 2
+			else tagged "nw_g" else min_energy 2	; 2026-12-26: a shell from 75 mm up: robz_nearwear.inc rolls. Was: over 0.5 the body always broke, but not nearer
 			{call "blast_body"}
 			else min_energy 0.5
 			{components "body" break}
@@ -329,7 +329,7 @@
 		;   a near miss (tag rz_nm, robz_nearmiss.inc) never blows up or wrecks a car here; its damage and wear come at
 		;   the window end (robz_nearmiss_cap.inc robz_nm_apply). Was: the explosion gate and the quiet wreck for every blast.
 		{if tagged "rz_nm"
-			else
+			else tagged "nw_g" else	; 2026-12-26: as in blast_hit
 		("robz_nx_check")
 		{if tagged "nx_ok"
 			{call "explosion"}

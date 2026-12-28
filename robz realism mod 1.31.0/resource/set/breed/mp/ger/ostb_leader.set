@@ -1,0 +1,16 @@
+(include "/set/breed/breed_macros.inc")
+; ostb_leader: German leader of an eastern battalion squad; made from ger/grenadier_smg, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-ger-early-sl) portrait(ger_soldier3) icon(squadleader) priority(2) nation(ger))
+	("breed_armor" head(rz_f_ger_heer_dak))
+	{perks
+		("soldier_smg_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_mp40")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		{in_hands 0}
+	}
+}

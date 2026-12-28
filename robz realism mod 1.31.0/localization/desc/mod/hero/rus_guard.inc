@@ -38,3 +38,41 @@
 {"elite_is_2_hero(rus_guard)" "Elite IS-2"}
 ; [new] card "elite_is_2_hero_44(rus_guard)" cost 19 lvl 1 | soldiers elite_tankman x4, elite_tankman2 | vehicles is2_elite_44 | tags hero 44 sheavy | units/rus_guard/vehicles_43-45.set | 1944 copy (BR-471), rounds audit 2026-11-29
 {"elite_is_2_hero_44(rus_guard)" "Elite IS-2"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group h_lend_lease_m17 --
+; [new] card "lend_lease_m17_hero(rus_guard)" cost 2.0 lvl 1 | soldiers vehicle_supporter x3 | vehicles m16 | tags rus_guard hero y44 y45 | units/rus_guard/vehicles_43-45.set:133
+{"lend_lease_m17_hero(rus_guard)" "M17 MGMC"}
+; -- group h_mechanized_guards_recon_ --
+; [new] card "mechanized_guards_recon_squad_hero(rus_guard)" cost 2.0 lvl 1 | soldiers guard_recon_sl, guard_recon_smg2, guard_recon_smg x3, guard_recon_rifle | vehicles m3a1scout | tags rus_guard hero 43 | units/rus_guard/vehicles_43-45.set:136
+{"mechanized_guards_recon_squad_hero(rus_guard)" "Guards Recon Squad W/ M3A1 Scout Car"}
+; -- group h_paradropped_guards_airbo --
+; [new] card "paradropped_guards_airborne_squad_hero(rus_guard)" cost 2.0 lvl 1 | soldiers guard_elite_guard_sl, guard_elite_guard_smg2 x3, guard_elite_guard_rifle x5, guard_elite_guard_mg, guard_elite_guard_mg_asst | vehicles airborne_spawner | tags rus_guard hero 43 | units/rus_guard/vehicles_43-45.set:139
+{"paradropped_guards_airborne_squad_hero(rus_guard)" "Paradropped Guards Airborne Squad"}
+; -- group h_captured_sdkfz_251_smg_s --
+; [new] card "captured_sdkfz_251_smg_squad_hero(rus_guard)" cost 2.0 lvl 1 | soldiers guard_sl, guard_smg x7 | vehicles sdkfz251_1 | tags hero 43 rus_guard | units/rus_guard/vehicles_43-45.set:142
+{"captured_sdkfz_251_smg_squad_hero(rus_guard)" "Captured SdKfz 251 W/ Guards SMG Squad"}
+; -- group h_mechanized_guards_squads --
+; [new] card "mechanized_guards_squads_43_hero(rus_guard)" cost 5.0 lvl 1 | soldiers guard_sl x2, guard_smg x4, guard_smg2 x2, guard_sa x2, guard_mg x4, guard_mg_asst x4 | vehicles m3_rus, m3_rus | tags rus_guard hero 43 | units/rus_guard/vehicles_43-45.set:150
+{"mechanized_guards_squads_43_hero(rus_guard)" "Mechanized Guards Squads"}
+; -- group h_dual_churchill_mk_iv --
+; [new] card "dual_churchill_mk_iv_hero(rus_guard)" cost 8.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles mk4_42, mk4_42 | tags rus_guard medium hero 43 | units/rus_guard/vehicles_43-45.set:153
+{"dual_churchill_mk_iv_hero(rus_guard)" "2x Churchill Mk. IV"}
+; -- group h_dual_su_85 --
+; [new] card "dual_su_85_hero(rus_guard)" cost 9.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles su85_guard, su85_guard | tags rus_guard medium hero 43 | units/rus_guard/vehicles_43-45.set:165
+{"dual_su_85_hero(rus_guard)" "2x SU-85"}
+; -- group h_captured_hummel --
+; [new] card "captured_hummel_hero(rus_guard)" cost 12.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles hummel | tags artillery heavy heavyart hero y45 rus_guard | units/rus_guard/vehicles_43-45.set:170
+{"captured_hummel_hero(rus_guard)" "Captured Hummel (SU-150)"}
+; -- group h_captured_panther --
+; [new] card "captured_panther_hero(rus_guard)" cost 11.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz5a | tags heavy hero y44 rus_guard | units/rus_guard/vehicles_43-45.set:173
+{"captured_panther_hero(rus_guard)" "Captured Panther"}
+; -- group h_dual_bm_8_48 --
+; [new] card "dual_bm_8_48_hero(rus_guard)" cost 10.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles bm8-48, bm8-48 | tags rus_guard artillery heavyart rocket hero 43 | units/rus_guard/vehicles_43-45.set:176
+{"dual_bm_8_48_hero(rus_guard)" "2x BM-8-48 Rocket Artillery"}
+; -- group h_is_2_mod_1943 --
+; [new] card "is_2_mod_1943_hero(rus_guard)" cost 17.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles is122_guard | tags heavy hero 43 rus_guard | units/rus_guard/vehicles_43-45.set:181
+{"is_2_mod_1943_hero(rus_guard)" "IS-2 Mod. 1943"}
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
+; -- group h_captured_hungarian_armor --
+; [new] card "captured_hungarian_armor_hero(rus_guard)" cost 6.0 lvl 1 | soldiers tankman x7, tankman2 x2 | vehicles zrinyi2, turan2 | tags rus_guard medium hero y44 | units/rus_guard/vehicles_43-45.set:159
+{"captured_hungarian_armor_hero(rus_guard)" "Captured Hungarian Armor"}

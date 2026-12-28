@@ -226,7 +226,7 @@
 							0	1	0
 							1.35418	1.74302	13.3851
 						}
-						{VolumeView "gun2.ply"}
+						{VolumeView "/entity/-vehicle/tank_medium/skink/gun1.ply"}
 						{bone "shooter01"
 							{Matrix34
 								1	0	0
@@ -262,7 +262,7 @@
 							0	1	0
 							5.22325	-3.83426	8.47037
 						}
-						{VolumeView "gun4.ply"}
+						{VolumeView "/entity/-vehicle/tank_medium/skink/gun3.ply"}
 						{bone "shooter03"
 							{Matrix34
 								1	0	0
@@ -440,7 +440,7 @@
 					0	1	0
 					22.2907	-0.422991	-6.17408
 				}
-				{VolumeView "wheell4.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheell3.ply"}
 			}
 			{bone revolute "wheell5"
 				{parameters "ID=trackleft;Radius=0.25;"}
@@ -450,7 +450,7 @@
 					0	1	0
 					10.3391	-0.422991	-6.17408
 				}
-				{VolumeView "wheell5.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheell3.ply"}
 			}
 			{bone revolute "wheell6"
 				{parameters "ID=trackleft;Radius=0.25;"}
@@ -460,7 +460,7 @@
 					0	1	0
 					-6.18956	-0.422991	-6.17408
 				}
-				{VolumeView "wheell6.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheell3.ply"}
 			}
 			{bone revolute "wheell7"
 				{parameters "ID=trackleft;Radius=0.25;"}
@@ -470,7 +470,7 @@
 					0	1	0
 					-18.2824	-0.422991	-6.17408
 				}
-				{VolumeView "wheell7.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheell3.ply"}
 			}
 			{bone revolute "wheell8"
 				{parameters "ID=trackleft;Radius=0.25;"}
@@ -480,7 +480,7 @@
 					0	1	0
 					-34.811	-0.422991	-6.17408
 				}
-				{VolumeView "wheell8.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheell3.ply"}
 			}
 		}
 		{bone "wheelsR"
@@ -544,7 +544,7 @@
 					0	1	0
 					22.2907	0.50617	-5.99804
 				}
-				{VolumeView "wheelr4.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheelr3.ply"}
 			}
 			{bone revolute "wheelr5"
 				{parameters "ID=trackright;Radius=0.25;"}
@@ -554,7 +554,7 @@
 					0	1	0
 					10.3391	0.50617	-5.99804
 				}
-				{VolumeView "wheelr5.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheelr3.ply"}
 			}
 			{bone revolute "wheelr6"
 				{parameters "ID=trackright;Radius=0.25;"}
@@ -564,7 +564,7 @@
 					0	1	0
 					-6.18956	0.50617	-5.99804
 				}
-				{VolumeView "wheelr6.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheelr3.ply"}
 			}
 			{bone revolute "wheelr7"
 				{parameters "ID=trackright;Radius=0.25;"}
@@ -574,7 +574,7 @@
 					0	1	0
 					-18.2824	0.50617	-5.99804
 				}
-				{VolumeView "wheelr7.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheelr3.ply"}
 			}
 			{bone revolute "wheelr8"
 				{parameters "ID=trackright;Radius=0.25;"}
@@ -584,7 +584,7 @@
 					0	1	0
 					-34.811	0.50617	-5.99804
 				}
-				{VolumeView "wheelr8.ply"}
+				{VolumeView "/entity/-vehicle/tank_medium/skink/wheelr3.ply"}
 			}
 		}
 	}
@@ -639,9 +639,6 @@
 		30.1041	0.0457309	-11.7115
 	}
 }
-; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackl.ply),
-;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Polyhedron "trackleft.vol"}
-;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackleft"
 	{Polyhedron "skink__trackl.vol"}
 	{Bone "wheelsL"}
@@ -652,9 +649,6 @@
 		-1.08659	-4.18392	-1.70641
 	}
 }
-; 2026-12-22 owner: "Should be using the mesh as a reference to where the actual track wheels and stuff are": solid = the drawn track (trackr.ply),
-;   its wheels, rollers, sprocket, idler and bogies; open = the real gaps between them (first a plain hollow band, same day). Was: {Polyhedron "trackright.vol"}
-;   2026-12-22 owner: "Look at real technical diagrams to place the track components right": parts the model does not draw or draws wrong are set from real drawings
 {Volume "trackright"
 	{Polyhedron "skink__trackr.vol"}
 	{Bone "wheelsR"}
@@ -715,8 +709,6 @@
 		10.1109	0	0
 	}
 }
-; 2026-12-11 Skink added to 1.31: the three hull volumes the 1.31 M4A1 model carries (same hull, same bones),
-;   copied from tank_medium/m4a1/m4a1.mdl: turret ring band, hull MG barrel, ram box.
 {Volume "ring"
 	{Cylinder 17.5 3.6}
 	{Bone "body"}

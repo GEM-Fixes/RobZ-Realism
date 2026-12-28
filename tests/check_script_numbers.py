@@ -6,11 +6,9 @@ older save then loses its timer or runs another one. New script lines belong at 
 with the same props adds its {on ...} to the first one.
 
 Compares the names of all actions, in their order, with tests/script_numbers.json, the list of the last packed version,
-for the three ways the mod is read:
+for the two ways the mod is read:
     root   the original game and AS64 Classic (resource/)
-    as64   AS64 1.3.0 in Enhanced (as64/resource/ over resource/)
-    older  AS64 before 1.3.0 in Enhanced: skips the lists (mod "as64_enhanced" ...)
-and "as64" with "older": a save of AS64 1.2.31 is loaded in 1.3.0.
+    as64   AS64 in Enhanced (as64/resource/ over resource/), 1.3.0 or newer
 
     python tests/check_script_numbers.py [mod folder]            exit 1 when a number moved
     python tests/check_script_numbers.py [mod folder] --write    makes the list anew: only when a version is packed
@@ -33,8 +31,6 @@ CHUNK = 256
 # The actions whose blocks are actions again; the blocks of every other action are data (AS64, eComplexAction).
 COMPLEX = {"delay", "delay_ex", "spawn", "tear", "take_off", "spawn_human", "for_each_link", "for_each_volume",
            "with_linked_entity", "with_effector", "if"}
-# The actions that a save can name: those that wait.
-TIMERS = {"delay", "delay_ex", "hide", "scale", "tex_morph", "for_each_volume", "tear"}
 TOKEN = re.compile(r'"[^"\n]*"|;[^\n]*|\{#[\w#-]*|[(){}]|[^\s(){};"=]+')
 
 
@@ -203,7 +199,7 @@ def main():
     arguments = [a for a in sys.argv[1:] if a != "--write"]
     mod = pathlib.Path(arguments[0]) if arguments else ROOT / "robz realism mod 1.31.0"
     root, own = mod / "resource", mod / "as64" / "resource"
-    ways = {"root": actions([root], False), "as64": actions([root, own], True), "older": actions([root, own], False)}
+    ways = {"root": actions([root], False), "as64": actions([root, own], True)}
     problems = 0
     if "--write" in sys.argv:
         info = (mod / "mod.info").read_text(encoding="latin-1")
@@ -225,16 +221,6 @@ def main():
                   % (way, data["version"]))
             for place in dict.fromkeys(a[1:] for a in near):
                 print("    {%s {on %s" % place)
-    new, older = ways["as64"], ways["older"]
-    same = min(len(new), len(older))
-    first = next((i for i in range(same) if new[i] != older[i]), None)
-    if first is not None:
-        problems += 1
-        print("AS64 1.3.0 and older versions count differently from {%s {on %s: such lines belong in robz_late.inc"
-              % older[first][1:])
-    elif any(a[0] in TIMERS for a in new[same:] + older[same:]):
-        problems += 1
-        print("robz_late.inc starts a timer that only one version of AS64 has")
     print("%s actions, compared with version %s, %d problems"
           % (" / ".join(str(len(f)) for f in ways.values()), data["version"], problems))
     return 1 if problems else 0

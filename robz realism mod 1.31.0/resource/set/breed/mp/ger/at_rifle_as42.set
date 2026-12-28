@@ -1,0 +1,20 @@
+(include "/set/breed/breed_macros.inc")
+; at_rifle_as42: second man with Karabiner 98k and ammunition for the PzB 39, 1942 and 1943; made from ger/at_rifle2, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-ger-early-rfl) portrait(ger_soldier2) icon(rifleman) priority(1) nation(ger))
+	("breed_armor" head(rz_h_ger_m40_dak))
+	{perks
+		{"at_rifle" lvl_5}
+		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mauzer")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(grenade hohlladung) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "ammo ptr" 10}
+		{in_hands 0}
+	}
+}

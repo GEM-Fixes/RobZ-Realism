@@ -1,0 +1,20 @@
+(include "/set/breed/breed_macros.inc")
+; dak_ober: Afrika Korps, tropical uniform; made from ger/grenadier_ober, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ger-dak-rfl) portrait(ger_soldier2) icon(rifleman) priority(1) nation(ger))
+	("breed_armor" head(helmet_ger_afr))
+	{perks
+		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mauzer")
+		{item "ammo mg_mauser drum" 50}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give_chance" item(grenade m24x5) chance(12))
+		("give" item(grenade smoke) count(1))
+		{item "sandbag_kit"}
+		{in_hands 0}
+	}
+}

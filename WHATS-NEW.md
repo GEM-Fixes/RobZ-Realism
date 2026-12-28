@@ -5,6 +5,8 @@ one short section per reworked system.
 Honest note: these changes are in the development files of the mod, are not in the packed release yet, and most of them
 have not been tested in a match.
 
+The mod runs in the original game and in AS64 1.3 or newer. AS64 versions before 1.3 cannot start it in Enhanced mode.
+
 ## Contents
 
 - [Tank armour as real plates](#tank-armour-as-real-plates)
@@ -137,8 +139,17 @@ through is knocked out, its crew bails out and it is destroyed. The size of that
 rear armour of each vehicle instead of one figure for its whole class. Only the core of a medium or large burst wears a
 tank, so near misses no longer grind it down, and wear can break fittings, the turret ring, the gun barrel, the sight,
 the transmission, the torsion bars or the engine. Some of these, such as a bent turret ring or barrel, cannot be fixed
-by a repair truck. Blast power now follows the real filler of each shell and rocket, and every shell of 183 mm and up
-hits a vehicle as hard as a 15 cm shell, so heavy artillery is a real threat to armour.
+by a repair truck. Blast power now follows the real filler of each shell and rocket, so heavy artillery is a real threat
+to armour.
+
+A near burst from 75 mm up can now destroy a truck, a towed gun, a mortar or a machine gun on a stand without a direct
+hit. If it does not, it wears them down, out to the edge of the blast. From 105 mm up it can destroy half-tracks and
+armoured cars too, less often than a truck. Very close to a shell of 183 mm and up nothing with thin armour survives, and
+very close to one of 280 mm and up no tank does. Crews of open vehicles lose many more men within 5 m.
+
+A direct hit of 183 mm and up on the hull destroys any tank. On a track, a 203 mm shell destroys about one heavy tank in
+three, and the others lose the track for good. A 150 mm high explosive shell destroys a heavy tank with the first hit in
+40 percent of cases.
 
 ## Fire and ammunition fire
 
@@ -170,6 +181,13 @@ can be repaired and no longer starts a fire, while incendiary bullets add a one 
 tank burns one time in ten from normal and armour-piercing bullets, where it burned half the time before. Rifle-calibre
 fire no longer wears down truck and car bodies, so the target to aim for is the engine, the tyres and the crew. Helmets
 now protect only where the real item did, so berets, cloth caps and cork helmets give no armour while steel helmets do.
+
+In AS64 versions with a burst mode of their own, its button replaces the RobZ one in Enhanced. It also covers coaxial
+machine guns, and a gun keeps its target and its aim between two bursts. Every unit starts in burst mode, as before.
+AS64 1.3.0 and 1.3.1, Classic and the original game keep the RobZ button. Not yet tested in a match.
+
+Anti-aircraft guns with two or four barrels, like the Flakvierling, the M16 and the M19, fire longer bursts. The AB 41 fires bursts
+too, and the 20 mm of the Toldi I fires two rounds at a time. Not yet tested in a match.
 
 ## Tyres and wheels
 
@@ -294,6 +312,13 @@ The 1944-45 preset has 33 more units that fought in those years, among them the 
 the Commonwealth, Lend-Lease Shermans, the M17 and the SU-57 for the Soviets, the Panther A and StuG IV for Germany, and
 Finnish and Hungarian vehicles and guns for the axis minors. Most of them are also in the 1944 preset and some in 1945.
 
+Each year has its own buy menus now. In 1941, 1942, 1943, 1944 and 1945 a squad has the men and weapons of its real table for that
+year, with its ammunition bearers and attached weapons, and there are many more squads, teams and special points cards for every
+army. The preset 1944-45 is as it was. No menu has more cards than fit on a small screen.
+
+75 more special points cards are in the menus of 1941 to 1945. All of them are units that really fought, among them the Stielau commandos
+in American jeeps, the Finnish ISU-152, the boat section of Omaha Beach, the 'Wanze' rocket carrier of Berlin and the last attack on Iwo Jima.
+
 The Red Army and the Soviet Guards can buy the GAZ-AAA DShK, a fast six-wheel truck with a 12.7 mm heavy machine gun on an
 anti-aircraft tripod in the bed. The British Skink anti-aircraft tank has a rebuilt model with new textures.
 
@@ -374,13 +399,21 @@ kept asking for 1944 cards that were not on sale. It gets no extra income on har
 
 ## Conquest in AS64
 
-Only for AS64 1.3.0 and later: the mod brings the lists of its Conquest mode. You lead a battalion of a real division through several battles:
+Only in AS64: the mod brings the lists of its Conquest mode. You lead a battalion of a real division through several battles:
 99 formations from the real tables of their armies and 88 companies that you can attach, with the cards you know. Beside them you can take one
-of 65 sections, such as a Karl mortar, armoured cars, code talkers or captured Panthers. Every army has some on every front. Paratroopers of the airborne formations and companies land by parachute
+of 65 sections, such as a Karl mortar, armoured cars, code talkers or captured Panthers. Every army has some on every front, and always an
+engineering section: two mine disposal teams of two men, with mine detectors and trench shovels. Paratroopers of the airborne formations and companies land by parachute
 anywhere on the map. Normal matches do not change.
 
 The Pacific is there too, with roads through the Central Pacific, the Southwest Pacific and Burma: 15 sectors, 89 more formations and 55 more
 companies of the USA, the Commonwealth and Japan.
+
+Every battalion also has supply units, for an AS64 with the ammunition pool: at least two heavy ammunition trucks and three crates each for
+infantry weapons, for guns and mortars, and with special shells. Many have more trucks, half-tracks or crates, as their real tables had. An ammunition
+section of two more heavy trucks is one of the sections that you can choose; it makes your stocks of ammunition larger by half. All of these cost no points.
+
+The formations were compared with their real tables once more. Units now stand under the company that has them, and what a regiment or division gave is
+shown apart from what the battalion itself has.
 
 ## Soldier animations: climbing, cover and leaning
 

@@ -9,3 +9,107 @@
 ; [changed] card "officers(jap)" cost 0 lvl 1 | soldiers jap_officer x4 | tags infantry all officer inf_only 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:109
 ; carddesc v1 6496a36e 2026-12-10
 {"officers(jap)" "Men 4 | Skill 3\n Arms: Type 14 Nambu x4 | Tools: Small shovel x4\n Builds: shovel scrape | Special: Binocular x4"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group soldier_2 --
+; [new] card "smgs2_42(jap)" cost 13 lvl 1 | soldiers smg_y42 | tags frontline_cp infantry jap inf_only 42 | units/jap/squads_42-43.set:145
+; carddesc v1 62f6e7b3 2026-12-26
+{"smgs2_42(jap)" "Men 1 | Skill 3\n SMGs: Type 100 SMG | Grenades: Type 97 grenade x2\n Smoke: ~1"}
+; -- group soldier_89 --
+; [new] card "type89mortarinf_41x2(jap)" cost 53 lvl 1 | soldiers light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:158
+; carddesc v1 e912488a 2026-12-26
+{"type89mortarinf_41x2(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger | Tools: Small shovel\n Builds: shovel scrape"}
+; [new] card "type89mortarinf_41x3(jap)" cost 45 lvl 1 | soldiers light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:161
+; carddesc v1 e912488a 2026-12-26
+{"type89mortarinf_41x3(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger | Tools: Small shovel\n Builds: shovel scrape"}
+; [new] card "type89mortarinf_41x4(jap)" cost 38 lvl 1 | soldiers light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:164
+; carddesc v1 e912488a 2026-12-26
+{"type89mortarinf_41x4(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger | Tools: Small shovel\n Builds: shovel scrape"}
+; [new] card "type89mortarinf_41x5(jap)" cost 30 lvl 1 | soldiers light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:167
+; carddesc v1 e912488a 2026-12-26
+{"type89mortarinf_41x5(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger | Tools: Small shovel\n Builds: shovel scrape"}
+; -- group soldier_jap_tank_fighters --
+; [new] card "jap_tank_fighters(jap)" cost 62 lvl 1 | soldiers ki_magmine x4, ki_smoke x2 | tags frontline_cp infantry jap inf_only 43 | units/jap/squads_42-43.set:172
+; carddesc v1 65fd5172 2026-12-26
+{"jap_tank_fighters(jap)" "Men 6 | Skill 5\n Rifles: Type 99 Arisaka x6\n Grenades: Type 97 grenade x16, Type 99 AT grenade x4\n Smoke: 6 | Tools: Small shovel x6, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group squad_4 --
+; [new] card "elite_ig2_41(jap)" cost 71 lvl 1 | soldiers ig_t96_y41, ig_r38_y41 x3 | tags frontline_cp infantry jap inf_only 41 | units/jap/squads_42-43.set:187
+; carddesc v1 8d2e8d17 2026-12-26
+{"elite_ig2_41(jap)" "Men 4 | Skill 5\n Rifles: Type 38 Arisaka x3 | MGs: Type 96 LMG\n Grenades: Type 97 grenade x14 | Mines: AP mine x15"}
+; [new] card "elite_ig2_42(jap)" cost 71 lvl 1 | soldiers ig_t99_y42, ig_r99_y42 x3 | tags frontline_cp infantry jap inf_only 42 | units/jap/squads_42-43.set:192
+; carddesc v1 d5386f76 2026-12-26
+{"elite_ig2_42(jap)" "Men 4 | Skill 5\n Rifles: Type 99 Arisaka x3 | MGs: Type 99 LMG\n Grenades: Type 97 grenade x14 | Mines: AP mine x15\n Tools: Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork"}
+; [new] card "elite3_42(jap)" cost 79 lvl 1 | soldiers tk_t99_y42, tk_r99_y42 x3 | tags frontline_cp infantry jap inf_only 42 | units/jap/squads_42-43.set:195
+; carddesc v1 e2a81dc4 2026-12-26
+{"elite3_42(jap)" "Men 4 | Skill 6\n Rifles: Type 99 Arisaka w/ bayonet [Veteran] x3\n MGs: Type 99 LMG | AT: Dynamite x3\n Grenades: Type 97 grenade x11 | Smoke: 3\n Tools: Shovel and bags\n Builds: foxhole (shallow, deep), breastwork"}
+; [new] card "stormtrooper6_41(jap)" cost 85 lvl 1 | soldiers para_t96_y41, para_r38_y41 x3 | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:206
+; carddesc v1 e9f9817c 2026-12-26
+{"stormtrooper6_41(jap)" "Men 4 | Skill 7\n Rifles: Type 38 Arisaka [Veteran] x3 | MGs: Type 96 LMG\n AT: Dynamite | Grenades: Type 97 grenade x14"}
+; -- group soldier_3 --
+; [new] card "tankmans_41(jap)" cost 70 lvl 1 | soldiers tankman_t44, tankman x4 | tags frontline_cp infantry jap inf_only tankmans 41 | units/jap/squads_42-43.set:242
+; carddesc v1 7de3a23d 2026-12-26
+{"tankmans_41(jap)" "Men 5 | Skill 4\n Rifles: Type 44 Carbine | Tools: Small shovel x5\n Builds: shovel scrape"}
+; -- group soldier_89 --
+; [new] card "type89mortarinf_44(jap)" cost 60 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:174
+; carddesc v1 69556e4c 2026-12-26
+{"type89mortarinf_44(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger\n Tools: Small shovel x2 | Builds: shovel scrape"}
+; [new] card "type89mortarinf_44x2(jap)" cost 53 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:177
+; carddesc v1 69556e4c 2026-12-26
+{"type89mortarinf_44x2(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger\n Tools: Small shovel x2 | Builds: shovel scrape"}
+; [new] card "type89mortarinf_44x3(jap)" cost 45 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:180
+; carddesc v1 69556e4c 2026-12-26
+{"type89mortarinf_44x3(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger\n Tools: Small shovel x2 | Builds: shovel scrape"}
+; [new] card "type89mortarinf_44x4(jap)" cost 38 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:183
+; carddesc v1 69556e4c 2026-12-26
+{"type89mortarinf_44x4(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger\n Tools: Small shovel x2 | Builds: shovel scrape"}
+; [new] card "type89mortarinf_44x5(jap)" cost 30 lvl 1 | soldiers jap_light_mortar, light_mortar_asst | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:186
+; carddesc v1 69556e4c 2026-12-26
+{"type89mortarinf_44x5(jap)" "Men 2 | Skill 3\n Rifles: Type 44 Carbine x2\n Mortars: Type 89 grenade discharger\n Tools: Small shovel x2 | Builds: shovel scrape"}
+; -- group soldier_5 --
+; [new] card "kamikaze_42(jap)" cost 18 lvl 1 | soldiers kamikaze_r99 x2 | tags frontline_cp infantry jap all inf_only y44 | units/jap/squads_44-45.set:189
+; carddesc v1 37e86eab 2026-12-26
+{"kamikaze_42(jap)" "Men 2 | Skill 5\n Rifles: Type 99 Arisaka x2\n Grenades: Type 99 AT grenade x2"}
+; -- group soldier_jap_infiltration --
+; [new] card "jap_infiltration(jap)" cost 60 lvl 1 | soldiers ki_sl, ki_charge x3, ki_rifle | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:195
+; carddesc v1 bd2c5ca9 2026-12-26
+{"jap_infiltration(jap)" "Men 5 | Skill 6 (1 man 5)\n Rifles: Type 99 Arisaka [Veteran] x4, Type 99 Arisaka\n AT: Type 3 AT grenade, Dynamite x6\n Grenades: Type 97 grenade x18 | Smoke: 7\n Tools: Small shovel x5, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group soldier_4 --
+; [new] card "at_rifles_44(jap)" cost 83 lvl 1 | soldiers jap_atr_r38, jap_atr_asst38 x3 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:198
+; carddesc v1 84f92d01 2026-12-26
+{"at_rifles_44(jap)" "Men 4 | Skill 3 (1 man 1)\n Rifles: Type 97 Automatic Cannon, Type 38 Arisaka x4\n AT: Type 3 AT grenade | Grenades: Type 97 grenade x3\n Mines: AP mine x6\n Tools: Small shovel x4, Shovel and bags x3\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group soldier_5 --
+; [new] card "bazookers_44(jap)" cost 29 lvl 1 | soldiers jap_rifle_grenadier, jap_rifle_grenadier_asst | tags frontline_cp infantry jap inf_only y44 | units/jap/squads_44-45.set:201
+; carddesc v1 7cc207b1 2026-12-26
+{"bazookers_44(jap)" "Men 2 | Skill 3\n Rifles: Type 99 Arisaka x2, Type 2 Rifle Grenade Launcher\n AT: AT-Rifle grenade x12 | Grenades: Type 97 grenade x2\n Mines: AP mine x2\n Tools: Shovel and bags x2, Small shovel x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; [new] card "bazookers_45(jap)" cost 99 lvl 1 | soldiers jap_type4_atassist x2, jap_type4_load x2 | tags frontline_cp infantry jap inf_only y45 | units/jap/squads_44-45.set:222
+; carddesc v1 b9fb74d3 2026-12-26
+{"bazookers_45(jap)" "Men 4 | Skill 2 (2 men 3)\n Rifles: Type 99 Arisaka x2 | SMGs: Type 100 SMG x2\n AT: Type 4 70mm AT Rocket Launcher x2, Type 3 AT grenade x2\n Grenades: Type 97 grenade x2 | Mines: AP mine x4\n Tools: Small shovel x4, Shovel and bags x2\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group soldier_6 --
+; [new] card "mg3_44(jap)" cost 57 lvl 1 | soldiers jap_mgun3, jap_mg3_asst x3 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:239
+; carddesc v1 745c2117 2026-12-26
+{"mg3_44(jap)" "Men 4 | Skill 3\n Rifles: Type 38 Arisaka x3 | MGs: Type 11 MG\n Grenades: Type 97 grenade x3 | Mines: AP mine x6\n Tools: Shovel and bags x4, Small shovel x4\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; [new] card "mgs2_44(jap)" cost 57 lvl 1 | soldiers jap_mgun, jap_mg_asst x3 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:242
+; carddesc v1 4e39afe2 2026-12-26
+{"mgs2_44(jap)" "Men 4 | Skill 3\n Rifles: Type 99 Arisaka x3 | MGs: Type 99 LMG\n Grenades: Type 97 grenade x3 | Mines: AP mine x6\n Tools: Shovel and bags x4, Small shovel x4\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group soldier_8 --
+; [new] card "flamers_44(jap)" cost 49 lvl 1 | soldiers jap_flamer, jap_rifleb | tags frontline_cp infantry jap flamer inf_only y44 y45 | units/jap/squads_44-45.set:264
+; carddesc v1 8a63dc50 2026-12-26
+{"flamers_44(jap)" "Men 2 | Skill 2 (1 man 3)\n Rifles: Type 38 Arisaka | Flame: Flammenwerfer 35\n Grenades: Type 97 grenade | Mines: AP mine x2\n Tools: Small shovel x2, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+; -- group squad_7 --
+; [new] card "ap_miners_44(jap)" cost 100 lvl 20 | soldiers jap_ap_miner38 x6 | tags frontline_cp infantry jap inf_only engineers mines y44 y45 | units/jap/squads_44-45.set:287
+; carddesc v1 18acc6e2 2026-12-26
+{"ap_miners_44(jap)" "Men 6 | Skill 2\n Rifles: Type 38 Arisaka x6 | Mines: AP mine x192\n Tools: Barbed wire x6, Small shovel x6\n Builds: shovel scrape"}
+; -- group squad_8 --
+; [new] card "at_miners_44(jap)" cost 150 lvl 25 | soldiers jap_at_miner38 x6 | tags frontline_cp infantry jap inf_only engineers mines y44 y45 | units/jap/squads_44-45.set:290
+; carddesc v1 c2773d11 2026-12-26
+{"at_miners_44(jap)" "Men 6 | Skill 2\n Rifles: Type 38 Arisaka x6 | AT: AT mine x48\n Tools: Hedgehog x6, Small shovel x6\n Builds: shovel scrape"}
+; -- group squad_9 --
+; [new] card "sappers_44(jap)" cost 70 lvl 1 | soldiers eng_det38 x2 | tags frontline_cp infantry jap inf_only engineers y44 y45 | units/jap/squads_44-45.set:293
+; carddesc v1 19a1e207 2026-12-26
+{"sappers_44(jap)" "Men 2 | Skill 2\n Rifles: Type 38 Arisaka x2 | AT: Dynamite x4\n Mines: Mine Detector x2 | Tools: Trench shovel x2\n Builds: big foxhole, long trench"}
+; -- group soldier_3 --
+; [new] card "vehic_supporter_sb(jap)" cost 25 lvl 1 | soldiers vehicle_supporter_single x2 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:296
+; carddesc v1 d63e85ea 2026-12-26
+{"vehic_supporter_sb(jap)" "Men 2 | Skill 4\n Rifles: Type 44 Carbine x2 | Tools: Small shovel x2\n Builds: shovel scrape"}
+; [new] card "tankmans_sb(jap)" cost 70 lvl 1 | soldiers jap_tankman2_single, jap_tankman_single x4 | tags frontline_cp infantry jap inf_only tankmans y44 y45 | units/jap/squads_44-45.set:299
+; carddesc v1 688774c4 2026-12-26
+{"tankmans_sb(jap)" "Men 5 | Skill 4\n SMGs: Type 100 SMG | Tools: Small shovel x5\n Builds: shovel scrape"}

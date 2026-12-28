@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; vet_tankman_nag: veteran tankman of 1941 with the Nagant revolver; made from rus/vet_tankman, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-early-tankman) portrait(rus_tankman) icon(tankman) priority(0) nation(rus))
+	("breed_armor" head(tankhelmet_rus))
+	{perks
+		("crew_2" body(vet_line) sight(soldier))
+	}
+	("breed_vet" table(crew) start(1))
+	{inventory
+		("pistol_nagan")
+		{item "bandage" 5}
+		("give" item(grenade f1) count(2))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

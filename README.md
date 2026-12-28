@@ -9,6 +9,7 @@ Play 1944-1945 in multiplayer for the best balanced experience.
 This mod is a mix between realism and balance.
 
 Latest version : 1.30.10
+Works in the original game and in AS64 1.3 or newer. AS64 versions before 1.3 cannot start it in Enhanced mode.
 This is a Multiplayer mod (vanilla skirmish missions can have issues)
 
 How to install:

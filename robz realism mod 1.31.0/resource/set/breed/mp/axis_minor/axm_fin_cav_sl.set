@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; axm_fin_cav_sl: cavalry squad leader on foot, M/27 rifle; made from axis_minor/axm_fin_inf_squadleader_41, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(fin-cav-rfl) portrait(fin_soldier2) icon(squadleader) priority(0) nation(fin))
+	("breed_armor" head(helmet_fin_m16))
+	{perks
+		("soldier_rifle_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin_fin")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(grenade smoke) count(1))
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

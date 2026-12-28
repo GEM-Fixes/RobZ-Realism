@@ -95,6 +95,8 @@
 ("unit_tank" side(ger) name(sdkfz223) breed1(tankman) breed2(tankman2) crew1(1) crew2(1) charge(10) tags(43) group(d8) button(v3) score(180) weight(0) points(5) level(1) cost(180) fore(-31.0))	;320sec
 ("unit_tank" side(ger) name(pz1) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(43) group(d9) button(v3) score(220) weight(0) points(5) level(1) cost(220) fore(-35.0))	;360sec
 ("unit_tank" side(ger) name(sdkfz222) breed1(tankman) breed2(tankman2) crew1(1) crew2(1) charge(10) tags(43) group(d10) button(v3) score(230) weight(0) points(5) level(1) cost(230) fore(-37.0))	;380sec
+; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
+("unit_tank" side(ger) name(np_sdkfz231) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(43) group(d14) button(v3) score(230) weight(0) points(5) level(1) cost(230) fore(-39.0))
 ("unit_tank" side(ger) name(pz2f) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(43) group(d11) button(v3) score(250) weight(0) points(5) level(1) cost(250) fore(-41.0))	;420sec
 ("unit_tank" side(ger) name(pz2l) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(43) group(d12) button(v3) score(250) weight(0) points(5) level(1) cost(250) fore(-41.0))	;420sec
 ("unit_tank" side(ger) name(pzkpfw38t_b) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(43) group(d13) button(v3) score(280) weight(0) points(5) level(1) cost(280) fore(-45.0))	;460sec
@@ -119,6 +121,7 @@
 
 ;°°°Button 5°°°
 
+("unit_tank" side(ger) name(marder_2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 43) group(f0_marder2) button(v5) score(450) weight(0) points(12) level(1) cost(450) fore(-59.0))
 ("unit_tank" side(ger) name(marder_3h) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 43) group(f0) button(v5) score(525) weight(0) points(12) level(1) cost(525) fore(-59.0)) 	;600sec
 ("unit_tank" side(ger) name(marder_3m) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 43) group(f0) button(v5) score(500) weight(0) points(12) level(1) cost(500) fore(-59.0)) 	;600sec
 
@@ -162,3 +165,66 @@
 {"two_flak_18_artillery_guns_hero(ger)"   {info "two_flak_18_artillery_guns_hero_y41_42_43_45(ger)"}}
 {"pak_44_w_sdkfz_8_hero(ger)"             {info "pak_44_w_sdkfz_8_hero_y43_45(ger)"}}
 {"sturmkampfgruppe_hero(ger)"             {info "sturmkampfgruppe_hero_y41_42_43_45(ger)"}}
+
+;------------------------------Veteran MG42 Lafette------------------------------
+{"veteran_mg42_lafette_hero(ger)" {charge 120} {content "mg42_lafette_vet ( mp/ger/vet_vehicle_supporter:2 )"} {tags "ger hero 43"} {group "h1"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran crew and 188 MP for 1 SP.
+
+;------------------------------Goliath------------------------------
+{"goliath_42_hero(ger)" {charge 120} {content "sdkfz303 ( mp/ger/vehicle_supporter:1 ) sdkfz303 ( mp/ger/vehicle_supporter:1 ) sdkfz303 ( mp/ger/vehicle_supporter:1 )"} {tags "ger hero 43"} {group "h1321"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Remote controlled demolition vehicle, no normal card has it.
+
+;------------------------------Paradropped FG 42 Assault Squad------------------------------
+{"paradropped_fg42_squad_hero(ger)" {charge 300} {content "airborne_spawner ( mp/ger/fallschirm_sl_40:1 mp/ger/fallschirm_sl_asst_fg_42:1 mp/ger/fallschirm_fg_42:6 )"} {tags "ger hero 43"} {group "h_paradropped_fg42_squad"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A whole squad with the automatic rifle first used in September 1943, the normal card has 3 men.
+
+;------------------------------Blue Division Rifle Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 401.76}}
+("squad_5" side(ger) name(blue_division_rifle_platoon_hero) member1(squadleader:3) member2(grenadier_ober:3) member3(grenadier_rifle:18) member4(grenadier_mg_39:3) member5(grenadier_mg_asst:3) charge(200) tags(hero 43) group(h_blue_division_rifle_plat) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Spanish volunteers of the 250th Infantry Division, at Krasny Bor in February 1943, no menu card has them.
+
+;------------------------------MP 43 Assault Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 375.32}}
+("squad_4" side(ger) name(mp_43_assault_platoon_hero) member1(squadleader:2) member2(43/grenadier_stg_43:12) member3(grenadier_mg:2) member4(grenadier_mg_asst:2) charge(300) tags(hero 43) group(h_mp_43_assault_platoon) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The 1st Infantry Division tested the new rifle as main weapon, full assault rifle squads start in 1944 in the menus.
+
+;------------------------------Ju 87 Stuka Airstrike 'Forward Air Controller'------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 200}}
+("squad_1" side(ger) name(stuka_dive_bomber_forward_air_controller_hero) member1(ger_radio_air:1) charge(400) tags(hero 43) group(h_stuka_dive_bomber_forwar) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The Wehrmacht has no air support card, a Luftwaffe liaison officer with the spearhead was normal practice.
+
+;------------------------------Rommel's Bodyguard------------------------------
+{"rommels_bodyguard_hero(ger)" {charge 345} {content "mp/ger/sturmovik_sl_40:2 mp/ger/stm_sa41:2 mp/ger/sturmovik4:8 mp/ger/sturmovik6:4 mp/ger/sturmovik6b:4 mg42_lafette ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 43"} {group "h_rommels_bodyguard"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Rommel's former guard, Hill 322 at Maknassy, Tunisia, March 1943.
+
+;------------------------------PzKpfw KV-1 756(r)------------------------------
+("unit_vehicle_members_sided" side(ger) name(panzerkampfwagen_756r_hero) vehicle1(pzkpfw756) member1(tankman:3) member2(tankman2:1) charge(600) tags(heavy hero 43) group(h_panzerkampfwagen_756r) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured KV-1 rebuilt with the long 75mm gun by the 22nd Panzer Division and sent towards Kursk.
+
+;------------------------------SdKfz 4/1 Panzerwerfer 42------------------------------
+{"panzerwerfer_42_hero(ger)" {charge 600} {content "sdkfz4 ( mp/ger/tankman:2 )"} {tags "ger artillery heavyart rocket hero 43"} {group "h_panzerwerfer_42"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); In production from April 1943, first tests on the Eastern Front in autumn 1943, the normal card starts in 1944.
+
+;------------------------------StuG IV------------------------------
+("unit_vehicle_members_sided" side(ger) name(stug_iv_early_hero) vehicle1(stug4g) member1(tankman2:1) member2(tankman:3) charge(600) tags(medium hero 43) group(h_stug_iv_early) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The first 30 were built in December 1943, the normal card starts in 1944.
+
+;------------------------------Sturmkampfgruppe------------------------------
+{"sturmkampfgruppe_42_hero(ger)" {charge 500} {content "sdkfz251_1 ( mp/ger/ger_pzgren_pio_sl:1 mp/ger/ger_pzgren_pio_mg:2 mp/ger/ger_pzgren_pio_mg_asst:2 mp/ger/ger_pzgren_pio_flamer:1 mp/ger/ger_pzgren_pio2:2 mp/ger/ger_pzgren_pio3:1 ) nebelwerfer41_2 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery rocket hero 43"} {group "h_sturmkampfgruppe"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Rocket launcher, half-track and assault pioneers in one group, no normal card has it.
+
+;------------------------------Flammpanzer III and Panzer IV------------------------------
+{"flammpanzer_iii_and_panzer_iv_hero(ger)" {charge 600} {content "pz3_m_flamer ( mp/ger/tankman:3 mp/ger/tankman2:1 ) pz4h ( mp/ger/tankman:4 mp/ger/tankman2:1 )"} {tags "ger medium flamethrower hero 43"} {group "h_flammpanzer_iii_and_panz"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: tank group, Mozzagrogna on the Sangro, Italy, November 1943.
+
+;------------------------------2x Marder III Ausf. M------------------------------
+{"marder_iii_ausf_m_43_hero(ger)" {charge 633} {content "marder_3m ( mp/ger/tankman:3 mp/ger/tankman2:1 ) marder_3m ( mp/ger/tankman:3 mp/ger/tankman2:1 )"} {tags "ger hero 43"} {group "h_marder_iii_ausf_m"} {button "hero"} {level 1} {cost 6.0} {fore -0.501}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two tank destroyers for less than 1000 MP.
+
+;------------------------------2x PzKpfw IV Ausf. H------------------------------
+{"dual_pzkpfw_ivh_hero(ger)" {charge 633} {content "pz4h ( mp/ger/tankman:4 mp/ger/tankman2:1 ) pz4h ( mp/ger/tankman:4 mp/ger/tankman2:1 )"} {tags "ger hero 43"} {group "h6"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The 44-45 card, two tanks for less than 1100 MP.
+
+;------------------------------Two FlaK-18 Artillery Guns------------------------------
+{"two_flak_18_artillery_guns_43_hero(ger)" {charge 650} {content "np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) flak18a ( mp/ger/vehicle_supporter:2 ) np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) flak18a ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery hero 43"} {group "h_two_flak_18_artillery_gu"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two guns with tractors for less than their worth of 1400 MP.
+
+;------------------------------88mm FlaK 41 W/ SdKfz 8------------------------------
+{"flak_41_w_sdkfz_8_hero(ger)" {charge 800} {content "np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) flak41 ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 43"} {group "h_flak_41_w_sdkfz_8"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Long 88mm gun of the first small series, met in Tunisia in 1943, no card has it.
+
+;------------------------------2x 88mm PaK 43 W/ SdKfz 8------------------------------
+{"pak_44_w_sdkfz_8_43_hero(ger)" {charge 900} {content "np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) pak43 ( mp/ger/vehicle_supporter:2 ) np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) pak43 ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 43"} {group "h_pak_44_w_sdkfz_8"} {button "hero"} {level 1} {cost 11.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two guns with tractors for less than 1900 MP.
+
+;------------------------------Veteran Tiger------------------------------
+("unit_vehicle_members_sided" side(ger) name(veteran_tiger_hero) vehicle1(veteran_tiger) member1(vet_tankman:4) member2(vet_tankman2:1) charge(950) tags(hero 43) group(h_veteran_tiger) button(hero) level(1) cost(13.0) fore(-0.989)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran crew in the best tank of the year.
+
+;------------------------------2x Panzerjäger Hornisse------------------------------
+{"dual_nashorn_hero(ger)" {charge 1400} {content "nashorn ( mp/ger/tankman:3 mp/ger/tankman2:1 ) nashorn ( mp/ger/tankman:3 mp/ger/tankman2:1 )"} {tags "ger heavy hero 43"} {group "h_dual_nashorn"} {button "hero"} {level 1} {cost 18.0} {fore -0.536}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two heavy tank destroyers for less than 3000 MP.
+
+; 2026-12-26 owner: "Add the sp buy cards to the other years" - models that only cards with several units bring in this list: kill score = MP price of the model
+{"pzkpfw756"  	("extra" t() sc(675) cw(0) cp(20))}	; panzerkampfwagen_756r_hero(ger)

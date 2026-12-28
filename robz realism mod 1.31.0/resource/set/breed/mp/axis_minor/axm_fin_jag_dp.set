@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; axm_fin_jag_dp: Border Jaeger machine gunner, captured DP-27; made from axis_minor/axm_fin_inf_mgun, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(fin-jag-svt) portrait(fin_soldier2) icon(mg) priority(0) nation(fin))
+	("breed_armor" head(helmet_fin_m38))
+	{perks
+		("soldier_mgun_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_loaded" gun(dp) ammo(ammo dp27_mag) loaded(47) spare(235))
+		("kit_pistol" gun(luger) ammo(walther_mag) rounds(40))
+		{item "bandage" 5}
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

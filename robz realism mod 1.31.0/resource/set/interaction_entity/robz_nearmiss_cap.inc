@@ -176,7 +176,7 @@
 )
 ; robz_nm_hull_soft: hull roll success of group soft (strain, or the knock-out on a later near miss).
 (define "robz_nm_hull_soft"
-	{if tagged "nm_hull"
+	{if tagged "nw_win" else tagged "nm_hull"	; 2026-12-26: robz_nearwear.inc wears this unit instead. Was: tagged "nm_hull"
 		{if tagged "rz_nm_1"
 			{damage_report "body" "<c(FF1F00)>Near Miss: Knocked Out<c(FFFFFF)>"}
 			{if able "exploded" else {tags add "energy_overload"} {call "destroy_energy_overload"}}
@@ -188,7 +188,7 @@
 )
 ; robz_nm_hull_gun: hull roll success of group gun (strain, or the knock-out on a later near miss).
 (define "robz_nm_hull_gun"
-	{if tagged "nm_hull"
+	{if tagged "nw_win" else tagged "nm_hull"	; 2026-12-26: robz_nearwear.inc wears this unit instead. Was: tagged "nm_hull"
 		{if tagged "rz_nm_1"
 			{damage_report "body" "<c(FF1F00)>Near Miss: Knocked Out<c(FFFFFF)>"}
 			{call "explosion"}	; guard above: a later near miss turns it into the quiet wreck (robz_nx_burnout)
@@ -200,7 +200,7 @@
 )
 ; robz_nm_hull_lt: hull roll success of group lt (strain, or the knock-out on a later near miss).
 (define "robz_nm_hull_lt"
-	{if tagged "nm_hull"
+	{if tagged "nw_win" else tagged "nm_hull"	; 2026-12-26: robz_nearwear.inc wears this unit instead. Was: tagged "nm_hull"
 		{if tagged "rz_nm_1"
 			{damage_report "body" "<c(FF1F00)>Near Miss: Knocked Out<c(FFFFFF)>"}
 			{call "robz_pool_ko"}
@@ -212,7 +212,7 @@
 )
 ; robz_nm_hull_md: hull roll success of group md (strain, or the knock-out on a later near miss).
 (define "robz_nm_hull_md"
-	{if tagged "nm_hull"
+	{if tagged "nw_win" else tagged "nm_hull"	; 2026-12-26: robz_nearwear.inc wears this unit instead. Was: tagged "nm_hull"
 		{if tagged "rz_nm_1"
 			{damage_report "body" "<c(FF1F00)>Near Miss: Knocked Out<c(FFFFFF)>"}
 			{call "robz_pool_ko"}
@@ -224,7 +224,7 @@
 )
 ; robz_nm_hull_hv: hull roll success of group hv (strain, or the knock-out on a later near miss).
 (define "robz_nm_hull_hv"
-	{if tagged "nm_hull"
+	{if tagged "nw_win" else tagged "nm_hull"	; 2026-12-26: robz_nearwear.inc wears this unit instead. Was: tagged "nm_hull"
 		{if tagged "rz_nm_1"
 			{damage_report "body" "<c(FF1F00)>Near Miss: Knocked Out<c(FFFFFF)>"}
 			{call "robz_pool_ko"}

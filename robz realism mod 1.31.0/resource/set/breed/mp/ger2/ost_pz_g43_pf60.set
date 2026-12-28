@@ -1,0 +1,21 @@
+(include "/set/breed/breed_macros.inc")
+; ost_pz_g43_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100, two of them; made from ger2/ost_pzgren_pzfaust_g43, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-geb-rfl) portrait(ger2_soldier5) icon(stormtrooper5) priority(4) nation(ger2))
+	("breed_armor" head(rz_h_heer_camo_dak))
+	{perks
+		("soldier_rifle_7" rocket(7) body(line) sight(soldier))
+	}
+	("breed_vet" table(elite) start(2))
+	{inventory
+		("kit_loaded" gun(g43) ammo(ammo g43_mag) loaded(10) spare(20))
+		{item "ammo mauser_clip" 60}
+		{item "ammo mg_mauser drum" 50}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		{item "panzerfaust_60 weapon" filled}
+		{item "panzerfaust_60 weapon" filled}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; ost_kos_smg: Cossack of the army with the PPSh-41, 1944; made from ger_ss/ss_kosaken_smg, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-cav2-smg) portrait(ger2_soldier2) icon(smg) priority(1) nation(ger))
+	("breed_armor" head(rz_h_ger_m40_dak))
+	{perks
+		("soldier_smg_2" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_smg" gun(ppsh41) ammo(ppsh41_mag) rounds(140))
+		{item "bandage" 5}
+		("give" item(grenade m24) count(1))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

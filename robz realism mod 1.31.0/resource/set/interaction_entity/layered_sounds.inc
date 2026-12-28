@@ -7293,6 +7293,67 @@
 		}
 	}
 }
+{"m4a2_sov"	; gun 75mm_m3 = 50to76_cal_75mm_m3_s, gun1_2 75mm_m3_2 = 50to76_cal_75mm_m3_s, mgun2 browning_m19_optic = 1919_burst_b, mgun1 browning_m19 = 1919_burst_b, mgun browning = browning_burst_c
+	{on spawn
+		{link_sound "ls_gun_50to76_cal_75mm_m3_s_mid" "weapon/shot/layered/cannons/50to76_cal_75mm_m3_s/mid/"}
+		{link_sound "ls_gun_50to76_cal_75mm_m3_s_far" "weapon/shot/layered/cannons/50to76_cal_75mm_m3_s/far/"}
+		{link_sound "ls_gun1_2_50to76_cal_75mm_m3_s_mid" "weapon/shot/layered/cannons/50to76_cal_75mm_m3_s/mid/"}
+		{link_sound "ls_gun1_2_50to76_cal_75mm_m3_s_far" "weapon/shot/layered/cannons/50to76_cal_75mm_m3_s/far/"}
+		{link_sound "ls_mgun_browning_burst_c_mid" "weapon/shot/layered/mguns/browning_burst_c/mid/"}
+		{link_sound "ls_mgun_browning_burst_c_far" "weapon/shot/layered/mguns/browning_burst_c/far/"}
+		{link_sound "ls_mgun_browning_burst_c_tail" "weapon/shot/layered/mguns/browning_burst_c/tail/"}
+		{link_sound "ls_mgun_browning_burst_c_mid_tail" "weapon/shot/layered/mguns/browning_burst_c/mid_tail/"}
+		{link_sound "ls_mgun_browning_burst_c_far_tail" "weapon/shot/layered/mguns/browning_burst_c/far_tail/"}
+		{link_sound "ls_mgun1_1919_burst_b_mid" "weapon/shot/layered/mguns/1919_burst_b/mid/"}
+		{link_sound "ls_mgun1_1919_burst_b_far" "weapon/shot/layered/mguns/1919_burst_b/far/"}
+		{link_sound "ls_mgun1_1919_burst_b_tail" "weapon/shot/layered/mguns/1919_burst_b/tail/"}
+		{link_sound "ls_mgun1_1919_burst_b_mid_tail" "weapon/shot/layered/mguns/1919_burst_b/mid_tail/"}
+		{link_sound "ls_mgun1_1919_burst_b_far_tail" "weapon/shot/layered/mguns/1919_burst_b/far_tail/"}
+		{link_sound "ls_mgun2_1919_burst_b_mid" "weapon/shot/layered/mguns/1919_burst_b/mid/"}
+		{link_sound "ls_mgun2_1919_burst_b_far" "weapon/shot/layered/mguns/1919_burst_b/far/"}
+		{link_sound "ls_mgun2_1919_burst_b_tail" "weapon/shot/layered/mguns/1919_burst_b/tail/"}
+		{link_sound "ls_mgun2_1919_burst_b_mid_tail" "weapon/shot/layered/mguns/1919_burst_b/mid_tail/"}
+		{link_sound "ls_mgun2_1919_burst_b_far_tail" "weapon/shot/layered/mguns/1919_burst_b/far_tail/"}
+	}
+	{on fire "gun"
+		{play_sound "ls_gun_50to76_cal_75mm_m3_s_mid"}
+		{play_sound "ls_gun_50to76_cal_75mm_m3_s_far"}
+	}
+	{on fire "gun1_2"
+		{play_sound "ls_gun1_2_50to76_cal_75mm_m3_s_mid"}
+		{play_sound "ls_gun1_2_50to76_cal_75mm_m3_s_far"}
+	}
+	{on fire "mgun"
+		{play_sound "ls_mgun_browning_burst_c_mid"}
+		{play_sound "ls_mgun_browning_burst_c_far"}
+		{kill_delay "layered_tail_mgun"}
+		{delay 0.222 "layered_tail_mgun"
+			{play_sound "ls_mgun_browning_burst_c_tail"}
+			{play_sound "ls_mgun_browning_burst_c_mid_tail"}
+			{play_sound "ls_mgun_browning_burst_c_far_tail"}
+		}
+	}
+	{on fire "mgun1"
+		{play_sound "ls_mgun1_1919_burst_b_mid"}
+		{play_sound "ls_mgun1_1919_burst_b_far"}
+		{kill_delay "layered_tail_mgun1"}
+		{delay 0.19 "layered_tail_mgun1"
+			{play_sound "ls_mgun1_1919_burst_b_tail"}
+			{play_sound "ls_mgun1_1919_burst_b_mid_tail"}
+			{play_sound "ls_mgun1_1919_burst_b_far_tail"}
+		}
+	}
+	{on fire "mgun2"
+		{play_sound "ls_mgun2_1919_burst_b_mid"}
+		{play_sound "ls_mgun2_1919_burst_b_far"}
+		{kill_delay "layered_tail_mgun2"}
+		{delay 0.19 "layered_tail_mgun2"
+			{play_sound "ls_mgun2_1919_burst_b_tail"}
+			{play_sound "ls_mgun2_1919_burst_b_mid_tail"}
+			{play_sound "ls_mgun2_1919_burst_b_far_tail"}
+		}
+	}
+}
 {"m4a2_76w"	; gun 76mm_m1a2 = 50to76_cal_76mm_mk4_s, gun1_2 76mm_m1a2_2 = 50to76_cal_76mm_mk4_s, mgun1 browning_m19 = 1919_burst_b, mgun2 browning_m19_optic = 1919_burst_b, mgun browning = browning_burst_c
 	{on spawn
 		{link_sound "ls_gun_50to76_cal_76mm_mk4_s_mid" "weapon/shot/layered/cannons/50to76_cal_76mm_mk4_s/mid/"}
@@ -8413,6 +8474,16 @@
 	{on fire "gun"
 		{play_sound "ls_gun_85to100_cal_88mm_flak41_s_mid"}
 		{play_sound "ls_gun_85to100_cal_88mm_flak41_s_far"}
+	}
+}
+{"marder_2"	; gun 76mm_pak36r = 50to76_cal_75mm_pak40_s (marder_2_ger2 has the prop marder_2)
+	{on spawn
+		{link_sound "ls_gun_50to76_cal_75mm_pak40_s_mid" "weapon/shot/layered/cannons/50to76_cal_75mm_pak40_s/mid/"}
+		{link_sound "ls_gun_50to76_cal_75mm_pak40_s_far" "weapon/shot/layered/cannons/50to76_cal_75mm_pak40_s/far/"}
+	}
+	{on fire "gun"
+		{play_sound "ls_gun_50to76_cal_75mm_pak40_s_mid"}
+		{play_sound "ls_gun_50to76_cal_75mm_pak40_s_far"}
 	}
 }
 {"marder_3h"	; gun 75mm_pak40 = 50to76_cal_75mm_pak40_s, mgun1 zb53 = besa_burst_b

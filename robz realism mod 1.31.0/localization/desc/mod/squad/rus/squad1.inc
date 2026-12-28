@@ -94,3 +94,82 @@
 {"at_miners(rus)" "Combat Engineers (AT Mines)"}
 ; [changed] card "sappers(rus)" cost 70 lvl 1 | soldiers rus_saper x2 | tags infantry all inf_only engineers 39 40 41 42 43 44 45 | units/rus/squads_43-45.set:60
 {"sappers(rus)" "Mine Disposal Experts"}
+; -- group squad_2 --
+; [new] card "smgs_41(rus)" cost 83 lvl 1 | soldiers rus_smg_sl_41, smg_41 x9 | tags infantry 41 42 | units/rus/squads_41-42.set:39
+{"smgs_41(rus)" "SMG Squad"}
+; -- group squad_3 --
+; [new] card "riflemans_coat_42(rus)" cost 84 lvl 1 | soldiers coat_sl_42, coat_rifle_42 x5, coat_smg_42 x2, coat_mgun_42, coat_mgun_asst_42 | tags infantry 41 42 | units/rus/squads_41-42.set:43
+{"riflemans_coat_42(rus)" "Rifle Squad in Greatcoats"}
+; [new] card "smgs_coat_42(rus)" cost 83 lvl 1 | soldiers coat_smg_sl_42, coat_smg_42 x9 | tags infantry 41 42 | units/rus/squads_41-42.set:46
+{"smgs_coat_42(rus)" "SMG Squad in Greatcoats"}
+; -- group squad_31 --
+; [new] card "riflemans_coat(rus)" cost 116 lvl 1 | soldiers coat_sl, coat_smg, coat_sa, coat_rifle x6, coat_mgun, coat_mgun_asst | tags infantry all inf_only 43 44 45 | units/rus/squads_43-45.set:69
+{"riflemans_coat(rus)" "Rifle Squad in Greatcoats"}
+; [new] card "smgs_coat(rus)" cost 108 lvl 1 | soldiers coat_sl, coat_smg2, coat_smg x8 | tags infantry all inf_only 43 44 45 | units/rus/squads_43-45.set:72
+{"smgs_coat(rus)" "SMG Squad in Greatcoats"}
+; -- group squad_1 --
+; [new] card "recons_41(rus)" cost 75 lvl 1 | soldiers scout_sl_41, scout_smg_41 x3, scout_sa_41 x2 | tags infantry 41 42 | units/rus/squads_41-42.set:25
+{"recons_41(rus)" "Scout Squad"}
+; [new] card "recons(rus)" cost 78 lvl 1 | soldiers scout_sl, scout_smg x3, scout_sa x2 | tags infantry all inf_only 43 44 45 | units/rus/squads_43-45.set:20
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"recons(rus)" "Scout Group"}
+; -- group squad_12 --
+; [new] card "nkvd_rifles(rus)" cost 141 lvl 1 | soldiers nkvd_sl, nkvd_smg x3, nkvd_sa x2, nkvd_rifle x3, nkvd_mgun, nkvd_mgun_asst | tags infantry all inf_only 41 42 43 44 45 | units/rus/squads_41-42.set:62 | also units/rus/squads_43-45.set
+{"nkvd_rifles(rus)" "NKVD Rifle Squad"}
+; -- group squad_13 --
+; [new] card "cossacks(rus)" cost 119 lvl 1 | soldiers cossack_sl, cossack_smg x2, cossack_rifle x4, cossack_mgun, cossack_mgun_asst | tags infantry all inf_only 41 42 43 44 45 | units/rus/squads_41-42.set:66 | also units/rus/squads_43-45.set
+{"cossacks(rus)" "Cossack Squad on Foot"}
+; -- group squad_14 --
+; [new] card "riflemans_lwp(rus)" cost 115 lvl 1 | soldiers lwp_sl, lwp_smg x2, lwp_rifle x6, lwp_mgun, lwp_mgun_asst | tags infantry all inf_only 43 44 45 | units/rus/squads_43-45.set:76
+{"riflemans_lwp(rus)" "Polish Rifle Squad"}
+; [new] card "smgs_lwp(rus)" cost 107 lvl 1 | soldiers lwp_sl, lwp_smg x9 | tags infantry all inf_only 43 44 45 | units/rus/squads_43-45.set:79
+{"smgs_lwp(rus)" "Polish SMG Squad"}
+; -- group squad_15 --
+; [new] card "riflemans_cz(rus)" cost 115 lvl 1 | soldiers czs_sl, czs_smg x2, czs_rifle x6, czs_mgun, czs_mgun_asst | tags infantry all inf_only 43 44 45 | units/rus/squads_43-45.set:83
+{"riflemans_cz(rus)" "Czechoslovak Rifle Squad"}
+; [new] card "smgs_cz(rus)" cost 107 lvl 1 | soldiers czs_sl, czs_smg x9 | tags infantry all inf_only 43 44 45 | units/rus/squads_43-45.set:86
+{"smgs_cz(rus)" "Czechoslovak SMG Squad"}
+; -- group partisan --
+; [new] card "partisan_demo(rus)" cost 29 lvl 1 | soldiers partisan_demo_sl, partisan_demo_rifle x2, partisan_demo_mines | tags infantry all inf_only 42 43 44 | units/rus/squads_41-42.set:19 | also units/rus/squads_43-45.set
+{"partisan_demo(rus)" "Partisan Demolition Team"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group squad_1 --
+; [new] card "conscripts_41(rus)" cost 70 lvl 1 | soldiers conscript_rifle x10 | tags frontline_cp infantry rus inf_only 41 | units/rus/squads_41-42.set:17
+{"conscripts_41(rus)" "Reservists"}
+; [new] card "recons_41_41(rus)" cost 123 lvl 1 | soldiers scout_sl_ppd_41, scout_sa_41 x2, scout_rifle_41 x6, scout_mgun_41 | tags frontline_cp infantry rus 41 | units/rus/squads_41-42.set:21
+{"recons_41_41(rus)" "Scout Squad"}
+; -- group squad_3 --
+; [new] card "rifle_svt_40(rus)" cost 126 lvl 1 | soldiers sl_sa_41, rifle_sa x7, smg_ppd_41 x2, mgun_41 | tags frontline_cp infantry rus inf_only 41 | units/rus/squads_41-42.set:43
+{"rifle_svt_40(rus)" "Rifle Squad 1941 W/ SVT-40"}
+; [new] card "rifle_march(rus)" cost 98 lvl 1 | soldiers squadleader_41, rifle_41 x8, smg_41, mgun_41, mgun_asst_41 | tags frontline_cp infantry rus inf_only 42 | units/rus/squads_41-42.set:49
+{"rifle_march(rus)" "Rifle Squad Early 1942"}
+; [new] card "smgs_coat_41(rus)" cost 83 lvl 1 | soldiers coat_ppd_sl_41, coat_ppd_41 x9 | tags frontline_cp infantry rus 41 | units/rus/squads_41-42.set:65
+{"smgs_coat_41(rus)" "SMG Squad in Greatcoats"}
+; -- group squad_2 --
+; [new] card "sapper(rus)" cost 120 lvl 1 | soldiers squadleader_41, sapper_rifle1_41 x2, sapper_rifle2_41 x2, sapper_rifle3_41, sapper_rifle4_41 x2, sapper_rifle5_41 | tags frontline_cp infantry rus inf_only 41 | units/rus/squads_41-42.set:69
+{"sapper(rus)" "Sapper Squad 1941"}
+; [new] card "sapper_42(rus)" cost 120 lvl 1 | soldiers squadleader_41, sapper_rifle1_41 x2, sapper_rifle2_41 x2, sapper_rifle3_41, sapper_rifle4_41 x2, sapper_rifle5_41 | tags frontline_cp infantry rus inf_only 42 | units/rus/squads_41-42.set:76
+{"sapper_42(rus)" "Sapper Squad 1942"}
+; -- group partisan --
+; [new] card "home_guards_43(rus)" cost 79 lvl 1 | soldiers rus_partisan_rifle x4, rus_partisan_smg x4, rus_partisan_mp38 x2, rus_partisan_mg | tags frontline_cp infantry rus inf_only 43 | units/rus/squads_43-45.set:17
+{"home_guards_43(rus)" "Partisan Regular Squad"}
+; -- group squad_2 --
+; [new] card "smg_platoon_squad(rus)" cost 114 lvl 1 | soldiers rus_squadleader2_43, rus_smg2 x5, rus_smg2_43 x2, rus_mgun | tags frontline_cp infantry rus inf_only 43 y44 y45 | units/rus/squads_43-45.set:42
+{"smg_platoon_squad(rus)" "SMG Platoon Squad"}
+; [new] card "heavy_rifle(rus)" cost 115 lvl 1 | soldiers rus_squadleader_smg, rus_smg, rus_rifle x3, rus_mgun x2, rus_mgun_asst x2 | tags frontline_cp infantry rus inf_only 43 y44 | units/rus/squads_43-45.set:77
+{"heavy_rifle(rus)" "Heavy Rifle Squad"}
+; [new] card "understrength_rifle(rus)" cost 78 lvl 1 | soldiers rus_squadleader_smg, rus_rifle x4, rus_mgun, rus_mgun_asst | tags frontline_cp infantry rus inf_only 43 y44 y45 | units/rus/squads_43-45.set:81
+{"understrength_rifle(rus)" "Understrength Rifle Squad"}
+; -- group squad_3 --
+; [new] card "shock_assault_43(rus)" cost 144 lvl 1 | soldiers rus_shock_sl_smg, rus_shock_smg x3, rus_shock_smg2 x2, rus_shock_smg3 x2, shock_flame_r3 | tags frontline_cp infantry rus inf_only 43 y44 y45 | units/rus/squads_43-45.set:107
+{"shock_assault_43(rus)" "Shock Assault Squad"}
+; [new] card "assault_sapper(rus)" cost 148 lvl 1 | soldiers rus_shock_sl_smg, rus_shock_satch x8, rus_shock_mg | tags frontline_cp infantry rus inf_only 43 y44 y45 | units/rus/squads_43-45.set:111
+{"assault_sapper(rus)" "Assault Sapper Squad"}
+; -- group squad_flamethrower --
+; [new] card "flamethrower_squad(rus)" cost 192 lvl 1 | soldiers rus_squadleader_smg, flamer_roks3 x4, rus_flamerassist x2 | tags frontline_cp infantry rus inf_only y44 y45 | units/rus/squads_43-45.set:115
+{"flamethrower_squad(rus)" "Flamethrower Squad"}
+; -- group squad_5 --
+; [new] card "paras_44(rus)" cost 236 lvl 1 | soldiers rus_para_sl, rus_para_smg3 x2, rus_para_sa x2, rus_para_rifle x2, rus_para_dp x2, rus_para_dp_asst x2 | tags frontline_cp infantry rus inf_only y44 y45 | units/rus/squads_43-45.set:156
+{"paras_44(rus)" "Paratrooper Squad"}
+; [new] card "paras_43(rus)" cost 202 lvl 1 | soldiers rus_para_sl, rus_para_smg3 x3, rus_para_rifle x5, rus_para_dp, rus_para_dp_asst | tags frontline_cp infantry rus inf_only 43 | units/rus/squads_43-45.set:164
+{"paras_43(rus)" "Paratrooper Squad"}

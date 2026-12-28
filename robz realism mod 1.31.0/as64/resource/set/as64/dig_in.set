@@ -1,8 +1,20 @@
 ; AS64 Dig in (the Spread order's rule wheel, AS64's SPREAD.md "Dig in"): what a RobZ soldier on open ground builds
-; before he takes his place, in order of preference. The player puts the entries in his own order and switches them
-; on and off in the game options ("Spread: dig-in order"). Replaces AS64+'s list whole.
+; before he takes his place, in order of preference. A soldier takes the first entry that he has the item for and that has
+; room. The player puts the entries in his own order and switches them on and off in the game options ("Spread: dig-in
+; order"). Replaces AS64+'s list whole.
+; 2026-12-26 owner: "set the robz auto cover build from drag to be the trench (which I think was named to eg?) then
+; sandbag then scrape. Then add the foxhole and big circular trench so they are options". "eg" is the entity of hedgehog.set,
+; the Deep Foxhole button (key trench_deep).
 {dig_in
-	; Sandbag wall: 30 s in RobZ, a sandbag kit in the inventory. He lies behind it.
+	; Deep Foxhole: 120 s, a sandbag kit. One man, the earth bank toward the enemy; he crouches in it.
+	{entry "hedgehog"
+		{offset 1}
+		{lay across}
+		{end in}
+		{stance crouch}
+		{maxSeconds 120}
+	}
+	; Sandbag wall: 30 s, a sandbag kit. He lies behind it.
 	{entry "barricade"
 		{offset 1.2}
 		{lay across}
@@ -18,13 +30,21 @@
 		{stance lie}
 		{maxSeconds 60}
 	}
-	; One-man foxhole: 120 s, a sandbag kit. Too long for a quick order, so off until the player switches it on.
-	{entry "hedgehog"
+	; Shallow Foxhole: the same cover as the scrape, dug with a sandbag kit. Off until the player switches it on.
+	{entry "trench_low"
+		{offset 0}
+		{end here}
+		{stance lie}
+		{maxSeconds 60}
+		{off}
+	}
+	; Big Foxhole, the round trench for several men: 180 s, a trench spade (engineers). Off until the player switches it on.
+	{entry "trench_bighole"
 		{offset 1}
 		{lay across}
 		{end in}
 		{stance crouch}
-		{maxSeconds 120}
+		{maxSeconds 180}
 		{off}
 	}
 }

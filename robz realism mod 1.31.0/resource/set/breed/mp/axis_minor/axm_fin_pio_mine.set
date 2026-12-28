@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; axm_fin_pio_mine: pioneer with AT mines, M/27 rifle; made from axis_minor/axm_fin_pio_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(fin-sum-inf-rfl) portrait(fin_soldier2) icon(sapper) priority(0) nation(fin))
+	("breed_armor" head(helmet_fin_m16))
+	{perks
+		("soldier_rifle_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin_fin")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(1))
+		("give" item(mine antitank) count(4))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

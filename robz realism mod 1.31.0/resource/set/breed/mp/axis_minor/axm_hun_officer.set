@@ -1,0 +1,20 @@
+(include "/set/breed/breed_macros.inc")
+; axm_hun_officer: officer, 37M pistol; made from axis_minor/axm_fin_officer, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(hun_officer) portrait(hun_squadleader) icon(oficer) priority(2) nation(hun))
+	("breed_armor" head(fieldcap_hun))
+	{tags "officer"}
+	{perks
+		("soldier_pistol_5" rocket(1) body(line) sight(officer))
+		("perks_officer")
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("pistol_frommer_37m")
+		{item "knife_ger"}
+		{item "binocular"}
+		{item "small_shovel" 1}
+		{item "bandage" 5}
+		{in_hands 3}
+	}
+}

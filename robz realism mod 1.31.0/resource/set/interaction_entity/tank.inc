@@ -1950,7 +1950,7 @@
 		;   only rocks the vehicle. Was: a mine under a wheel or the belly (energy 40) ran the first row, sure knock-out.
 		{if stuff "mine"
 			{if min_energy 1 {impulse up 0.1 0.1 dir 0.4 0.2}}
-			else min_energy 8
+			else tagged "nw_g" else min_energy 8	; 2026-12-26: a shell from 75 mm up: robz_nearwear.inc rolls. Was: min_energy 8
 			("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
 			{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 				{call "explosion"}
@@ -2081,7 +2081,7 @@
 		;   only rocks the vehicle. Was: a mine under the belly (energy 40) ran the first row, sure knock-out.
 		{if stuff "mine"
 			{if min_energy 1 {impulse dir 0.7 0.2}}
-			else min_energy 30
+			else tagged "nw_g" else min_energy 30	; 2026-12-26: a shell from 75 mm up on an open top: robz_nearwear.inc rolls. Was: min_energy 30
 			("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
 			{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 				{call "explosion"}

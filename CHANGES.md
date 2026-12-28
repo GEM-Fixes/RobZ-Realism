@@ -1,15 +1,233 @@
-Last updated: 2026-12-25
+Last updated: 2026-12-27
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
 # RobZ Realism 1.31.0: changes
 
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
+Needs AS64 1.3.0 or newer, or the original game. Entries from before 2026-12-27 that name AS64 1.2.31 or older are history.
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Winter and desert skins for the vehicles, icons for sandbags and shovels (2026-12-28, seen only in previews, not run in the game)
+
+- PACKING, read first: resource/entity now holds more than 65,535 files and comes to more than 4 GB, so it no longer fits in one entity.pak. In our own test copy about 1,500 vehicle pictures (.dds) are in texture.pak instead, with the same path (entity/...). The game finds them there. The same path must not be in both paks. The files here are all under resource/entity as usual; only the packing has to change.
+- Snow maps (#1): tanks, assault guns, self-propelled guns, armored cars, half-tracks, cars, trucks and cannons of all nations have worn whitewash in place of the flat white, and most wrecks match. Several had no snow paint before. Whitewash also runs over crosses, stars and badges.
+- Snow on the tracks: the track materials name a picture of their own (..._w.dds, with ..._w#1.dds for snow). On other maps the tracks look as before.
+- Desert maps (#d): vehicles and cannons that fought in North Africa have camouflage after real schemes (British Caunter stripes and two-tone schemes, German yellow-brown and grey-green, later sand and grey, American mud patches, Italian sand with green or brown). Early Panzer 3 and 4 and early half-tracks too.
+- No longer locked to one paint, so they change with the map: King Tiger ace, SS Panther ace, Hungarian Panther, Guards IS-2, IS-2 ace, M72 and R12 motorcycles, Br-5, Ha-Go, Chi-Nu, Chi-To, British Jeep and British M3 half-track. Most have a model of their own for this (names with _own); their normal paint is the same.
+- T-34-85 Guards and T-34-85 ace: the "guard" paint is their normal paint now, in models of their own. The textmod #guard is gone. The regular T-34-85 did not change.
+- IS-2 ace of the Guards: turret markings of Gates of Hell's 1945 IS-2.
+- M3 half-tracks (American, Soviet, British): paint from the HD Vehicles Package.
+- Soviet M3 Lee (grant_m3r): model and paint of its own, after a tank of the 241st Tank Brigade, 1942. The American M3 Lee did not change. A change to grant_m3_body.inc must also be made in grant_m3r_body.inc, and one to moto.inc in moto_ger.inc and moto_sov.inc.
+- M24: the turret has a detailed picture. It was one flat color.
+- Unit cards: a small sandbag icon for soldiers who start with a shovel and bags, a small shovel icon for those with a trench shovel. They are painted into copies of the badge (names with _sandbag, _spade), and the portrait line of the breeds names the copy.
+- Partisans wear the old caps again; their new clothes stay. The American armored rifleman grenadier has the skin of the armored rifleman.
+- M24 Chaffee: new engine sounds (idle and rev-up).
+- Skink AA: the new snow pictures have the smaller size of the change of 2026-12-26.
+
+## Conquest: an engineering section for every army (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "Every army in every scenario should have a basic engineering section with 2 2 man squad of mine disposals that have their trench shovels."
+- sections.set: each of the 9 armies has an "Engineering section" in all its years and every sector: 2 squads of 2 men, each man with a mine detector and a trench shovel, at the prices of the buy menu (1 point, Ostfront Veterans 2). New card for it, sold in Conquest only: Guards Mine Disposal Experts, 70 MP. Names in nine languages; no native speaker has read them.
+
+## No support for AS64 before 1.3 any more (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "we can drop the as2 pre 1.3 back support for robz and it's note made earlier". Closes N-930.
+- The mod needs AS64 1.3.0 or newer, or the original game. The mod's description and README.md say so.
+- Out: the lists (mod "as64_enhanced" ...) around the drive keys in 457 files of the as64 folder and in features.set, the original text beside them, and the two tow scripts for AS64 1.2.31 in robz_late.inc.
+- AS64 1.3.0 and newer read the same as before: every file was compared before and after, as Enhanced reads it. The original game and Classic do not read these files.
+- No script line moved: running timers and saves of 1.31.7 stay. Players of one match need the same version of the mod, as always.
+- AS64 before 1.3.0 ends in Enhanced at the start with "unknown feature 'vehicleDriveModel'".
+- Tools: as64twin.js has no option --gate; its --check reports such a list. check_script_numbers.py no longer reads the mod as AS64 1.2.31 does.
+- Stays: root files for the original game and Classic, the scripts and the button of RobZ's burst mode, the separate files and lists that AS64 1.3.0 and 1.3.1 (test releases) need (robz_late.inc for the burst mode, supply.set, sections_supply.set, gun_crews.lua).
+
+## Matches of 1944 and 1945 start again (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Also got this trying to start 1943 usa" and "fix the quotes".
+- No match started with the unit lists of 1944, 1944-45 and 1945 ("string or ident expected"). Three cards of elite Germany, 2cm_flakvierling38, 75mm_leig18 and 15_cm_sig33, have names that begin with a number, and their macro passed the name to {info} without quotes.
+- All 33 macro lines that did this have quotes now (_macros.inc 9, vehicles.set 23, years_compat.set 1).
+
+## Uniforms of the Afrika Korps and missing textures (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "some guys like the afrika corp infantry have broken skins" and "make sure anything uses those names are repointed".
+- The Afrika Korps wore field grey instead of tan. A material must not name a texture with "#": the game removes everything from the "#" on when the soldier appears and loads the plain texture.
+- The desert uniform and gear have names without "#" now. The squad leader uses the rifleman's uniform texture; his own had a dark shadow painted on the chest for another model.
+- The same change for the Afrika Korps helmet, the winter helmet helmet_ger_w1 and three skins that no soldier uses (ger-rifleman-ss1, rus-mgunner_w, rus_sailor_hp).
+- Bulgarian and Italian officers (boots), usa-mgun, usa-sgt and us_bazooker (web gear) named a texture that is not in their folder. They use the shared one now.
+
+## Cards of Conquest in the years that use them (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Just add them to the proper years in robz". Every card: BALANCE.md, first topic.
+- A Conquest battle could end the game at its start when a formation had a unit that no menu of that year sells ("Loading raw entity outside quant").
+- 17 cards are sold in more years now, in Conquest and in the normal menus: 12 of the minor Axis in 1942 and 1943, and in 1945 the IS-2, the IS-2 and ISU-122 of the Guards and the .50 cal of the USA with its second-buy card.
+- The Romanian tank company of 1942 has the Panzer IV Ausf. G that its name says, not the Ausf. H.
+
+## Burst lengths of cannons and AA guns (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "Do the cannons and as guns leave the mg34/42". Values: BALANCE.md, first topic.
+- Guns with two or four barrels fire longer bursts: the engine counts the rounds of all barrels together, so a Flakvierling fired two rounds or fewer from each barrel. Changed: Flakvierling 38, Wirbelwind, Skink, M15 Contraereo, quad Maxim, M16, Maxson, M15A1 (.50 cal), M19, Kugelblitz.
+- The AB 41 had no burst lengths. It fires bursts now and has the burst mode of AS64.
+- The 20 mm Solothurn of the Toldi I, the Csaba and the L3/35 fires 2 rounds at a time: the real gun was semi-automatic and the magazine holds 4.
+- The .50 cal of the M16, Maxson and M15A1 is a gun of the base game. Two new files (browning_x4_aa, browning_x2_aa) take everything from it but the burst. Single .50 cal guns did not change.
+- The lengths also hold for units that choose their targets in full auto, in every version of AS64 and in the original game.
+- Not changed: MG 34, MG 42, the twin MG 13 and the twin Breda 38 (owner 2026-12-27: "are not aa mounts in these cases").
+
+## Squads of their own for the improvised units of Conquest, and 189 more units (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "Yes, make unique squads", "Ship what you have now for robz conquest and note what needs done yet for the future".
+- 224 of the 405 improvised units have squads of their own: tank crews on foot, gunners and airmen as infantry, remnants, trainees, captured weapons. Only Conquest sells them.
+- 189 more units: battle groups, task forces and Soviet forward detachments as whole formations, Italy, British units in Europe, the Pacific.
+- Lists that were there before December 27 do not change. Left for later: notes/robz-conquest-improvised-units.md.
+
+## 75 more special points cards for 1941 to 1945 (2026-12-27, not run in the game)
+
+Owner 2026-12-27: "Add these to the individual years, not 44-45. Add rest to notes.", "Add them all where they make sense to replace another/ can fill out I meant". Every card: BALANCE.md, first topic.
+- 75 cards of units that really fought, 72 in one year and 3 in 1944 and 1945. They fill free places. In the menu of the USA for 1944 five cards made room: Marine Nightfighters, Heavy Rifle Squad, M4A3R2 Croc, M4A3E8(76)W Fury and 2x Hellcats. The first four are still in 1945 and 1944-45. How to bring them back: notes/robz-missing-units.md, last part.
+- The preset 1944-45 sells the same cards at the same prices in the same order.
+- A card that brings soldiers of another army has them in their own dress: American uniforms for the Stielau commandos, Soviet ones for the Brandenburgers, American paratroopers at Nijmegen.
+- Names, help texts and pictures as for the other special points cards; the pictures are present ones. Bots have no rows for special points cards, as before.
+- The Conquest lists no longer set up the Grille (1942), the PzKpfw 38(t) and the Marder III Ausf. H (1944) and the Wanze (1945) themselves: the lists of the year do it now, with the same figures.
+
+## AS64's burst mode in place of the scripts (2026-12-27, not run in the game)
+
+Owner 2026-12-24: "this is for a replacement for robz system because the robz system is jank so it needs live inside as64". Read by AS64 versions with the feature burstMode, in Enhanced (AS64 main since 2026-12-26).
+- The burst mode button of AS64 takes the place of the RobZ button, in the same cell. It serves machine guns and automatic cannons of vehicles, guns and stands, the coaxial machine guns too.
+- Units start in burst mode, as before, and now with their coaxial machine guns. A unit with the tag full_auto_mode starts in full auto.
+- The gun keeps its target and its aim during the pause. Before, the script switched the weapon off for the pause and dropped both.
+- AS64 1.2.31, 1.3.0 and 1.3.1, Classic and the original game skip the new lines and keep the button and the scripts of RobZ.
+- Saves: no script line moved, so running timers stay. A unit of an older save starts in burst mode, or in full auto if it was set to it.
+- Files: as64/ robz_late.inc (end) and panel_control/right_attack.set.
+
+## Items on the ground stay longer, the BAR too (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "some items are still getting cut by the entity manager too early, like the bar". Limits: BALANCE.md, first topic.
+- Cause: the BAR of the soldiers (rifle/bar_rifle) has the tag rifle, so set/entitymanager.set counted it in group guns: 25 for all rifles, submachine guns and pistols together. The limit of 100 for machine guns holds only for items with the tag mgun.
+- The same fault: FG 42, Johnson light machine gun, StG 44, snipers' rifles, submachine guns, flare pistols, 5 cm mortars and knee mortars (all in guns); satchels, dynamite, AT grenades, Molotov cocktails and mortar rounds (one limit of 30 with every shell and grenade); binoculars, packs and body armour (10, with every helmet).
+- New groups before the general ones: guns_auto, guns_sniper, guns_assault, guns_flare, guns_smg, charges, shells, binoculars, gear. The four small mortars and grenade launchers are in guns4 now. The new groups fade out; the general ones go at once, as before.
+- Binoculars have a group of their own, limit 20 (owner 2026-12-26: "Binoculars need their own limit of 20").
+- Every item file of the mod was sorted by script with the engine's rule (first group whose tags the item has): no item lost its group, none that had no group has one now.
+- No tag of an item changed, so weapons, sounds and orders are as before. One file for AS64 1.2.31, 1.3.0 and the original game. The limits are not in saves: an older save uses the new ones after loading.
+- Not changed: 60 dead soldiers, 20 wrecks. What a dead soldier has in his pockets goes with his body.
+
+## AS64 dig-in list: Deep Foxhole first (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "set the robz auto cover build from drag to be the trench (which I think was named to eg? Check the mode) then sandbag then scrape. Then add the foxhole and big circular trench so they are options if people want to change them". Read by AS64 1.3.0 in Enhanced, for the Spread order with Dig in on.
+- New order: Deep Foxhole (hedgehog, entity "eg", 120 s, sandbag kit), sandbag wall (barricade, 30 s, sandbag kit), Shovel Scrape (scrape, small shovel). Before: sandbag wall, scrape, with the Deep Foxhole off.
+- New in the list, off until the player switches them on: Shallow Foxhole (trench_low, sandbag kit) and Big Foxhole (trench_bighole, the round one, 180 s, trench spade).
+- A soldier without room for a piece, or without its item, takes the next one. The Deep and the Big Foxhole had no size for this test, so they would have been dug through trees, walls and each other. AS64 now reads their ground: the new builder eg_dig_in (1.2 x 1.1 m, so men 1.5 m apart can each dig one) and an 8 x 8 m area in spawner_trench_bighole.
+- Foxholes placed by hand, foxholes on maps, the original game and AS64 before 1.3.0 do not change. No script line is new. An order that a player has already saved in the options stays; the new pieces come last in it, switched off.
+- Tests to do: N-950.
+
+## Fiat 35 engineering truck for the Axis minors (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Add a Fiat 35 card". Values: BALANCE.md, first topic.
+- New card fiat35_eng in the vehicle menu of the Axis minors, in every year from 1941 to 1945 and in the preset 1944-45: 250 MP, two Italian crewmen, no wait, as the engineering trucks of the other armies.
+- The truck has the load of the other engineering trucks now, with the ammunition fire values that go with it. Before: 14 tank traps and 24 rolls of barbed wire, but no shovels and no fuel.
+- It has the engine and wheel sounds of the Fiat 35. Before: the general car sound.
+- Name, help texts and pictures; the pictures are made from the small Fiat 35 pictures of the mod.
+- Bots and Conquest have no engineering trucks for any army, so not this one either.
+
+## Engineering trucks: 10 repair kits (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "allow engineering trucks should have 10 repair kits" (read as "all").
+- 10 repair kits in place of 1: bedford_eng, gmc_eng, zis5eng, isuzutx40_eng, blitz3_6eng, blitz3_6eng_ger2, fiat35_eng (no card sells it). The cards of the SS and the Soviet Guards buy the same trucks.
+- One stack in the same place of the box, so nothing else has to go. Prices did not change: repair kits have no price in the price model.
+
+## Marder II, Soviet M10, Skink and GAZ-AAA DShK to the standard of the mod (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Update the marder, m10, and skink to robz standards with tags, props, and conform to script, hole their tracks if they don't have like other robz models"; "Bring dshk up to those standards as well". Values: BALANCE.md, first topic.
+- Tracks and wheels: a shell breaks the track (Marder II, M10, Skink) or the wheel (GAZ-AAA DShK) by the chances of its class, as on every other vehicle. Before, each hit broke it.
+- Turrets: an ammunition explosion throws the turret by the general rules. Before, scripts of their own always threw it.
+- Track volumes of the Marder II and the M10 are made from the mesh, with real gaps between track, wheels and hull. The Skink had such volumes, and its update did not change them.
+- Marder II: tags for ammunition fire and propellant for its own load and weight, 11.5 t. Before: the tags and the weight of the Marder III H. The far sound of a 105 mm howitzer no longer plays with its gun. Its second summer paint is used now. Bots buy it, for the Wehrmacht and the Ostfront Veterans.
+- Soviet M10: tags for ammunition fire of its own. Paint, net and bushes stay as they were.
+- Net, bushes or neither: the choice stays after a save is loaded.
+- Files: robz_vehicle_look.inc (new, at the end of robz_load.inc) replaces marder_2.inc and m10wolverine_rus.inc; skink.inc and gaz_aaa_dshk.inc are gone; four new .vol files. The defs of the Marder II and the M10 are pairs in build/as64twin/files.txt.
+
+## New paint for American vehicles and Soviet markings (2026-12-26, seen only in previews, not run in the game)
+
+- 24 American vehicles have new paint, made from the HD Vehicles Package (Workshop 3171424636). Models did not change. Not painted: M3 half-tracks, M12, M19, M7, M4A3M, Fury.
+- The paint changes with the map: whitewash on snow (#1), green camouflage (#2), desert (#d). Damaged and burnt vehicles have it too.
+- Soviet M4A2 76 (m4a2_76w): white band, stripes and "14 / 3" box on the turret, no American stars.
+- Soviet M4A2 75: a vehicle of its own, m4a2_sov, with a red star on each side of the turret. The cards m4a2(rus) and m4a2 of the Guards buy it. Names, price and stats are the same. The American M4A2 did not change. A change to m4a2.def or its sounds must also be made for m4a2_sov.
+- Guards IS-1 (is1_guard): red "52" and Guards badge on the turret, in its own model and picture. The random number plate is gone. The regular IS-1 did not change.
+- T-60: white triangle with a red star on the turret hatch, for the Red Army and the Guards.
+- 89 pictures of the new infantry skins are smaller, 1024 pixels at most, to use less memory.
+- New icon for semi-automatic rifles (icon_autorifle).
+
+## Buy menus of 1941 to 1945 (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Do the buy menus and their parts". Every card with its men and price: BALANCE.md, first topic.
+- 1944-45 stays as it is. 1944 and 1945 have menus of their own: the line of a card has y44 or y45 for them, sf for the preset 1944-45. A card with 44 or 45 is in both.
+- 307 cards of the years changed or came to other years, 101 new squads and single buys, 272 new special points cards for 1941 to 1945, 34 cards that only Conquest sells.
+- A card whose men differ from the preset 1944-45 has a name of its own (…_41 to …_45, _sb for a card that went to the single buys). Every card name of before is still in its list, so saves and lists that ask for it still find it.
+- Titles, help texts and pictures for all of them. A card that keeps its name but brings other men in a year has a text key of the year at the end of its list file. Twelve pictures of the Axis minors are made from two pictures of the mod: the flag of one, the weapon of the other.
+- Bots: the year versions stand in the same steps as the cards they replace, and the new squads have rows. Special points cards have none, as before.
+- Conquest: every formation, company and section asks for the card of its year (tests/conquest/cards_by_year.json), so blocks of several years are split where the names differ. The points of a seat are as before.
+- units_41.set reads jap/squads_42-43.set too; the tags name the years.
+
+## Near bursts and direct hits of large rounds (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "Is there no shrapnel classes above 203. If not we should definitely add them". Numbers: BALANCE.md, first topic.
+- A near burst from 75 mm up can destroy trucks, towed guns, mortars, machine guns on stands and rocket stands. Before, it never did. If it does not, it wears them, out to the edge of the blast.
+- Rounds from 183 mm up have a blast zone in which all of these, half-tracks, armored cars and light open tops are destroyed. From 280 mm up tanks too.
+- New classes: 280 mm, 28 and 30 cm rockets, BM-31, 38 cm rocket and aircraft bombs, 600 mm. Before, all of them counted as 203 mm.
+- Crews of open vehicles lose many more men within 5 m.
+- A near burst from 105 mm up can destroy half-tracks and armored cars, less often than a truck.
+- A direct hit from 280 mm up, and one on the hull from 183 mm up, always destroys a tank. On a track, a 203 mm shell destroys a heavy tank in about one case of three; else the track is gone.
+- A direct hit of 150 mm HE destroys a heavy tank at once in 40 percent of cases, on any plate. Before, the first hit on 66 mm and more never did.
+- The B-4 and Br-5 take the rows of the towed guns, before those of a closed tank. The Nebelwerfer 42 is in the class of the 28 cm rockets.
+- Files: robz_nearwear.inc (new, at the end of robz_load.inc), small guards in car, tank, robz_nearmiss, robz_nearmiss_cap and safety_bighe, 152 weapon files (one tag).
+
+## Conquest: the ammunition section is a choice (2026-12-26, not run in the game)
+
+Owner 2026-12-26: "the extra 2 trucks we added were meant to be sections not added to main groups". Needs the AS64 with a stock for each kind of round.
+- supply.set: the block {section ...} is gone from all 106 lists. Every battalion keeps its own supply units, at least 2 heavy trucks and 3 crates of each kind.
+- sections_supply.set (new): each of the 9 armies has an "Ammunition section" beside its other sections, in every year and every sector: 2 heavy trucks, no points.
+- It is a file of its own because an AS64 1.3.0 or 1.3.1 with sections but without supply units would refuse the role supply in sections.set. AS64 1.2.31 and every
+  older test build pass over the new file; they have no such section.
+- Its text says what it gives: the stocks of ammunition are larger by half.
+- Its names stand in nine languages. No native speaker has read them.
+- tests/conquest: supply.json has the names, make_conquest_lists.py writes the file, check_conquest_data.py checks it and is the same file as in AS64 again.
+
+## Conquest: every unit under its own battalion, company or higher unit (2026-12-25, not run in the game)
+
+Owner 2026-12-25: some formations have the exact table, but with units of a higher level or of another part of the battalion in the wrong place. All
+formations, attached companies and sections were compared with their tables again, line by line. Needs the AS64 that knows a card twice in one company.
+- battalions.set, battalions_pacific.set, sections.set: about 205 corrections. The number of units, the cards and the prices stay, but for 13 lists of the Pacific.
+- Units of two levels stood in one line. Now there are two: US infantry has 3 anti-tank guns of its own and 3 of the regiment, Soviet rifle battalions
+  have 2 and 2.
+- Units of the named battalion that stood under "From higher units" are its own: the tanks of the 7th Armoured Division, the 23rd Armoured Brigade and
+  the 6th Guards Tank Brigade, the infantry of the 11th Armoured, the 1st Polish Armoured and the 2nd French Armoured Division.
+- The tanks and the infantry of the 4th Australian Armoured Brigade and of the Marine tank battalions had changed places.
+- Anti-aircraft guns, trucks, half-tracks, machine guns, mortars, carriers and snipers that a table gives to the rifle companies stand there, not in the support company.
+- 12 lists of two Japanese battalions have 4 battalion guns, not 2. The 81st West African Division of 1943 has 4 mortars fewer.
+- 31 lines are in doubt and stay as they were.
+
+## Conquest: supply units for every battalion (2026-12-25, not run in the game)
+
+Owner 2026-12-25: trucks, carriers and bearers on foot, "+ the ammo crates, robz will need to adjust its lists based on what they would have",
+"but at least 2 heavy trucks and 3 of each crate". Needs the AS64 with the ammunition pool. Every other AS64 passes over the new file.
+Normal matches do not change.
+- as64/resource/set/multiplayer/conquest/supply.set: the supply units of all 188 formations and of the 9 armies' battalions without an id, in each of their
+  years. They cost no points of a seat. Every battalion has at least 2 heavy trucks and 3 infantry, 3 artillery and 3 special crates.
+- More than that where a real table gives a number: German infantry 2 to 5 infantry trucks, US infantry 3 heavy trucks, US and British tank units 6,
+  Commonwealth infantry 6 infantry trucks, Soviet tank brigades 6 heavy trucks from 1943 on, US armored infantry 1 to 3 M3 half-tracks.
+- Every battalion also had an extra ammunition section of 2 heavy trucks beside these units. Changed on 2026-12-26, see above: now it is a choice.
+- Bearers are infantry crates, because two men move a crate and no soldier of the mod carries ammunition for others: US infantry has 6 of them, US parachute
+  infantry 5 from August 1944 on, Japanese infantry 9, the Finnish Jäger 6.
+- No number was found for Panzer, SS, German parachute and mountain units, Marines, Rangers, commandos, Soviet engineers and heavy tanks, Japanese naval, parachute
+  and tank troops, Italians, Romanians and Hungarians: they have the least. No table gives a number of crates. Wagons and cargo lorries are
+  converted into trucks by rules that are assumptions (tests/conquest/supply.json).
+- units_42.set and the new units_41.set: the British crate with special shells, ammo_box_eng_special_cq(eng), 100 MP. The normal lists have it from 1943 on.
+- as64/localization: its name in English and eight languages. No native speaker has read them. AS64 shows card names in English until it looks for
+  "as64/<language>/desc/entity/<card>".
+- tests/conquest: supply.json has the numbers with their sources, make_conquest_lists.py writes the file, check_conquest_data.py checks it.
+  --fix wrote 0 men for the Goliath, which has no crew; it writes 1 now, as the lists have it.
 
 ## Heavy guns turn by themselves for the AS64 barrage (2026-12-25, not run in the game)
 
@@ -73,6 +291,19 @@ Mortars
 - 107 to 150 mm and 30 cm: class "shoot loud" 60 m, files 4.7 dB louder; far layer of a 105 mm gun for 107-120 mm and of a 120 mm gun for 15 cm.
 - Result at 60 and 100 m: up to 9 cm within 1.5 dB of the scale; 107 mm and up still 2 to 4 dB under it near the gun (the files are at their limit).
 - Generated script layered_sounds.inc follows; no line moved. Highest event count 249, on AS64 Enhanced 250, as before. Test: N-949.
+
+## ISU-122 hero card: command points and kill score back (2026-12-25, not run in the game)
+
+Owner 2026-12-25: "Sp isu122 is missing CP and score". Values: BALANCE.md 0zzzzzzzzz0.
+- A hero card takes its CP from the units it buys, and a unit's CP, kill score and capture weight stand in the entry named as the unit. The ISU-122 of 1945
+  had only its ordinary card, switched off on 2026-12-11. Now it has an entry without a card (rus/vehicles_44-45.set); the ordinary card stays off.
+- All hero cards of all armies and year lists compared: no other hero card that is on sale buys a unit without an entry.
+
+## KV-1 and KV-1S cheaper from 1943 on (2026-12-25, not run in the game)
+
+Owner 2026-12-25: "Do the kv1 prices", on the proposal with the T-34 as the reference. Values and reasons: BALANCE.md 0zzzzzzzzz2.
+- KV-1: 1943 625 -> 500 MP, 1944 and 1945 525 -> 425. KV-1S: 1943 625 -> 475, 1944 560 -> 425. Guards KV-1S, 1943 to 1945: 600 -> 525.
+- Kill scores follow. Four lines of the Conquest lists of 1943 follow (battalions.set). The other KVs keep their prices.
 
 ## Missing sounds and effects (2026-12-25, not run in the game)
 

@@ -1,8 +1,10 @@
 ; How the game sorts an entity into a group: the group's kind (actor dead, gameentity, stuff, or none for plain
 ; entities such as decals) must be exactly the entity's, then a stuff group matches the item's tags ({tag}) and
-; every other group the entity's name ({entity}). {tag} does nothing in a group that is not stuff, {entity} nothing
-; in a stuff group. The first group that matches takes the entity: a later group with the same entities or tags
-; never gets any.
+; every other group the entity's name ({entity}). {tag} does nothing in a group that is not stuff, except in AS64 1.3.0
+; Enhanced (feature entityManagerTags); {entity} does nothing in a stuff group. The first group that matches takes the
+; entity: a later group with the same entities or tags never gets any, so a group for special items must stand before
+; the group for all items of that kind. Items in no group are never removed: magazines, mines, flamethrowers,
+; ammunition boxes, and by their tags [I] the repair kits and bandages of the base game.
 {entitymanager
 	{group "dead" actor dead
 		{limit 60}
@@ -99,12 +101,45 @@
 		{limit 100}	; 2026-12-22 owner: "The dropped weapons listed should have their limits go up to 100 each." AT rifles on the ground at once. Was: 15, then 40
 		{remove dissolve}
 		{tag "at_rifle"}
+		; mortars and grenade launchers that a soldier carries: their weapon files have the tag rifle
+		{tag "brixia45_m35"}
+		{tag "mortar_legrw_36"}
+		{tag "mortar_mkvii"}
+		{tag "type89_grenadelauncher"}
 	}
-	{group "guns" stuff
-		{limit 25}
+	; 2026-12-26 owner: "some items are still getting cut by the entity manager too early, like the bar". The BAR (rifle/bar_rifle)
+	;   has the tag rifle, so it was in "guns": 25 for all rifles, submachine guns and pistols together, removed at once. The next
+	;   five groups take the special weapons out of "guns" and stand before it.
+	{group "guns_auto" stuff	; BAR, FG 42, Johnson light machine gun
+		{limit 100}
+		{remove dissolve}
+		{tag "rifle assaultrifle"}
+	}
+	{group "guns_sniper" stuff
+		{limit 100}
+		{remove dissolve}
+		{tag "sniper"}
+	}
+	{group "guns_assault" stuff	; StG 44, MP 43, MKb 42. Own group: whole squads carry them, they must not push the BAR out
+		{limit 60}
+		{remove dissolve}
+		{tag "smg assaultrifle"}
+	}
+	{group "guns_flare" stuff	; flare pistols that call artillery, mortars and air strikes; Kampfpistole
+		{limit 50}
+		{remove dissolve}
+		{tag "pistol prepare"}
+		{tag "kampfpistole_z"}
+	}
+	{group "guns_smg" stuff
+		{limit 50}
+		{remove dissolve}
+		{tag "smg"}
+	}
+	{group "guns" stuff	; all other rifles and pistols
+		{limit 40}	; 2026-12-26, was: 25, with the submachine guns and the weapons of the five groups above
 		{remove instant}
 		{tag "rifle"}
-		{tag "smg"}
 		{tag "pistol"}
 	}
 	{group "guns2" stuff
@@ -117,10 +152,25 @@
 		{remove dissolve}
 		{tag "rocketlauncher"}
 	}
-	{group "stuff" stuff
-		{limit 30}
-		{remove instant}
+	; 2026-12-26 owner: "some items are still getting cut by the entity manager too early, like the bar". "stuff" had one limit
+	;   of 30 for shells, grenades and charges together, removed at once. Dynamite and satchels also have the tag grenade, so they never
+	;   came to "stuff2". A charge that a soldier has planted is an item on the ground too, until it explodes.
+	;   Now: charges and AT grenades, then shells, then the other grenades.
+	{group "charges" stuff	; satchels, dynamite, AT grenades, Molotov cocktails, magnetic mines
+		{limit 60}
+		{remove dissolve}
+		{tag "dynamite"}
+		{tag "throwable grenade ap"}
+	}
+	{group "shells" stuff	; rounds of guns and mortars, rifle grenades: one stack is one item
+		{limit 60}
+		{remove dissolve}
 		{tag "shell"}
+		{tag "ammo grenade"}	; mortar rounds without the tag shell
+	}
+	{group "stuff" stuff
+		{limit 40}	; 2026-12-26, was: 30, with the items of the two groups above
+		{remove instant}
 		{tag "grenade"}
 		{tag "missile"}
 		{tag "sharp_edge"}
@@ -128,20 +178,31 @@
 	{group "stuff2" stuff
 		{limit 20}
 		{remove dissolve}
-		{tag "dynamite"}
 		{tag "trench_spade"}
+	}
+	; 2026-12-26: useful gear, was in "equip": 10 together with every helmet that falls off.
+	{group "binoculars" stuff
+		{limit 20}	; 2026-12-26 owner: "Binoculars need their own limit of 20". Was: 40 with packs and body armour (same day), 10 with the helmets before
+		{remove dissolve}
+		{tag "field_glass"}
+	}
+	{group "gear" stuff	; packs, body armour
+		{limit 40}
+		{remove dissolve}
+		; 2026-12-04 gearcheck (owner: "the helmets and gears only need to be all setup under a group in the entity manager"): carried packs (set/stuff/packs: ita_pack1, ita_pack2, med_backpack, mg_backpack) by their pattern tags
+		{tag "capacity keepEntity"}
+		{tag "body_armor"}
+		{tag "body_armor_br"}
+		{tag "body_armor_fj"}
 	}
 
 	{group "equip" stuff
 		{limit 10}
 		{remove dissolve}
-		{tag "field_glass"}
 		{tag "head"}
 		{tag "body"}
 		; 2026-12-04 gearcheck (owner: "the helmets and gears only need to be all setup under a group in the entity manager"): gear items without the body tag (body/garpun, body/jelet_mac_gop_dark) join this group by their item tags
 		{tag "itemin1hand armor"}
-		; 2026-12-04 gearcheck (owner: "the helmets and gears only need to be all setup under a group in the entity manager"): carried packs (set/stuff/packs: ita_pack1, ita_pack2, med_backpack, mg_backpack) join this group by their pattern tags
-		{tag "capacity keepEntity"}
 	}
 
 	{group "shellhole" gameentity
@@ -156,7 +217,7 @@
 		{remove instant}
 		{entity "burn_grass1"}
 	}
-	; These two match by tag, which the game does only for stuff: they never get a member.
+	; These two match by tag, which the game does only for stuff: they get a member only in AS64 1.3.0 Enhanced (feature entityManagerTags).
 	{group "burning" gameentity
 		{limit 20}
 		{remove dissolve}

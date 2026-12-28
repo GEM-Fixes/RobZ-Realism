@@ -283,3 +283,126 @@
 {"fallschirm_fg_42" "<c(c3baae)>Fallschirmjäger [Elite]"}
 ; [new] first in card "schweres_wurfgerat_41_hero(ger2)" ger2/hero cost 13 | units/ger2/vehicles_all.set:143
 {"ost_support" "<c(c3baae)>Jäger Kanonier"}
+; -- squads of 2026-12-24 --
+; [new] first in card "pioneers(ger2)" ger2/squad1 cost 217 | units/ger2/squads.set:26
+{"ost_pio_sl" "<c(c3baae)>Panzergrenadier Pionier Gruppenführer [Unteroffizier]"}
+; [new] first in card "pioneers(ger2)" ger2/squad1 cost 217 | units/ger2/squads.set:26
+{"ost_pio1" "<c(c3baae)>Panzergrenadier Pionier"}
+; [new] first in card "pioneers(ger2)" ger2/squad1 cost 217 | units/ger2/squads.set:26
+{"ost_pio2" "<c(c3baae)>Panzergrenadier Pionier"}
+; [new] first in card "pioneers(ger2)" ger2/squad1 cost 217 | units/ger2/squads.set:26
+{"ost_pio3" "<c(c3baae)>Panzergrenadier Pionier"}
+; [new] first in card "pioneers(ger2)" ger2/squad1 cost 217 | units/ger2/squads.set:26
+{"ost_pio_flamer" "<c(c3baae)>Panzergrenadier Flammenwerfer Schütze"}
+; [new] first in card "pioneers(ger2)" ger2/squad1 cost 217 | units/ger2/squads.set:26
+{"ost_pio_mg" "<c(c3baae)>Panzergrenadier Pionier MG-Schütze"}
+; [new] first in card "pioneers(ger2)" ger2/squad1 cost 217 | units/ger2/squads.set:26
+{"ost_pio_mg_asst" "<c(c3baae)>Panzergrenadier Pionier MG Asst."}
+; [new] first in card "pioneers(ger2)" ger2/squad1 cost 217 | units/ger2/squads.set:26
+{"ost_pio_at" "<c(c3baae)>Panzergrenadier Pionier Panzerschreck Schütze"}
+; [new] first in card "volksgrens(ger2)" ger2/squad1 cost 104 | units/ger2/squads.set:30
+{"ost_volksgren_sl_smg" "<c(c3baae)>Volksgrenadier Gruppenführer [Unteroffizier]"}
+; [new] first in card "volksgrens(ger2)" ger2/squad1 cost 104 | units/ger2/squads.set:30
+{"ost_volksgren_sl_asst" "<c(c3baae)>Volksgrenadier SL Asst. [Obergefreiter]"}
+; [new] first in card "volksgrens(ger2)" ger2/squad1 cost 104 | units/ger2/squads.set:30
+{"ost_volksgren_mg" "<c(c3baae)>Volksgrenadier MG-Schütze"}
+; [new] first in card "volksgrens(ger2)" ger2/squad1 cost 104 | units/ger2/squads.set:30
+{"ost_volksgren_mg_asst" "<c(c3baae)>Volksgrenadier MG Asst."}
+; [new] first in card "volksgrens(ger2)" ger2/squad1 cost 104 | units/ger2/squads.set:30
+{"ost_volksgren_rifle" "<c(c3baae)>Volksgrenadier"}
+; [new] first in card "volksgrens(ger2)" ger2/squad1 cost 104 | units/ger2/squads.set:30
+{"ost_volksgren_pzfst" "<c(c3baae)>Volksgrenadier"}
+; [new] first in card "volksgrens(ger2)" ger2/squad1 cost 104 | units/ger2/squads.set:30
+{"ost_volksgren_grenadier" "<c(c3baae)>Volksgrenadier Gewehrgranat-Schütze"}
+; [new] first in card "volksgrens_sturm(ger2)" ger2/squad1 cost 114 | units/ger2/squads.set:33
+{"ost_volksgren_sl_stg" "<c(c3baae)>Volksgrenadier Gruppenführer [Unteroffizier]"}
+; [new] first in card "volksgrens_sturm(ger2)" ger2/squad1 cost 114 | units/ger2/squads.set:33
+{"ost_volksgren_stg44" "<c(c3baae)>Volksgrenadier"}
+; [new] first in card "volksgrens_sturm(ger2)" ger2/squad1 cost 114 | units/ger2/squads.set:33
+{"ost_volksgren_pzfst2" "<c(c3baae)>Volksgrenadier"}
+; [new] first in card "volksgrens_sturm(ger2)" ger2/squad1 cost 114 | units/ger2/squads.set:33
+{"ost_volksgren_smg" "<c(c3baae)>Volksgrenadier"}
+; [new] first in card "volksgrens_sturm(ger2)" ger2/squad1 cost 114 | units/ger2/squads.set:33
+{"ost_volksgren_sa" "<c(c3baae)>Volksgrenadier"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "elites_para_44(ger2)" ger2/squad1 cost 391 | units/ger2/squads.set:74
+{"ost_fj_asst_pf60" "<c(c3baae)>Fallschirmjäger SL Asst. [Obergefreiter] [Elite]"}
+; [new] first in card "elites_para_44(ger2)" ger2/squad1 cost 391 | units/ger2/squads.set:74
+{"ost_fj_fg_pf60" "<c(c3baae)>Fallschirmjäger [Elite]"}
+; [new] first in card "elites_44(ger2)" ger2/squad1 cost 182 | units/ger2/squads.set:66
+{"ost_jager_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "elites_44(ger2)" ger2/squad1 cost 182 | units/ger2/squads.set:66
+{"ost_jager_smg40" "<c(c3baae)>Jäger"}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_mg" "<c(c3baae)>Kosaken MG-Schütze [Oberschütze]"}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_mg_asst" "<c(c3baae)>Kosaken MG Asst."}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_rifle" "<c(c3baae)>Kosaken"}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_sl" "<c(c3baae)>Kosaken Gruppenführer [Unteroffizier]"}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_smg" "<c(c3baae)>Kosaken"}
+; [new] first in card "stormtroopers_44(ger2)" ger2/squad1 cost 232 | units/ger2/squads.set:70
+{"ost_pz_asst_pf60" "<c(c3baae)>Jäger SL Asst. [Obergefreiter]"}
+; [new] first in card "stormtroopers2_44(ger2)" ger2/squad2 cost 43 | units/ger2/squads.set:168
+{"ost_pz_g43_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "stormtroopers_44(ger2)" ger2/squad1 cost 232 | units/ger2/squads.set:70
+{"ost_pz_k98_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "stormtroopers_44(ger2)" ger2/squad1 cost 232 | units/ger2/squads.set:70
+{"ost_pz_smg40" "<c(c3baae)>Jäger"}
+; [new] first in card "stormtroopers_44(ger2)" ger2/squad1 cost 232 | units/ger2/squads.set:70
+{"ost_pz_stg_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "home_guards_44(ger2)" ger2/squad2 cost 62 | units/ger2/squads.set:140
+{"ost_recon_pf60" "<c(c3baae)>Leichter Aufklärer"}
+; [new] first in card "smgs_44(ger2)" ger2/squad1 cost 187 | units/ger2/squads.set:43
+{"ost_rifle_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "volksgrens_44(ger2)" ger2/squad1 cost 104 | units/ger2/squads.set:54
+{"ost_vg_pf60" "<c(c3baae)>Volksgrenadier"}
+; [new] first in card "volkssturm_anti_tank_team(ger2)" ger2/squad2 cost 43 | units/ger2/squads.set:157
+{"ost_volks_2pf30" "<c(c3baae)>Volkssturm Panzerfaust Schütze"}
+; [new] first in card "volkssturm(ger2)" ger2/squad1 cost 72 | units/ger2/squads.set:24
+{"ost_volks_fp30" "<c(c3baae)>Volkssturm"}
+; [new] first in card "volkssturm(ger2)" ger2/squad1 cost 72 | units/ger2/squads.set:24
+{"ost_volks_pf30" "<c(c3baae)>Volkssturm"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "elites_para_44(ger2)" ger2/squad1 cost 391 | units/ger2/squads.set:74
+{"ost_fj_asst_pf60" "<c(c3baae)>Fallschirmjäger SL Asst. [Obergefreiter] [Elite]"}
+; [new] first in card "elites_para_44(ger2)" ger2/squad1 cost 391 | units/ger2/squads.set:74
+{"ost_fj_fg_pf60" "<c(c3baae)>Fallschirmjäger [Elite]"}
+; [new] first in card "elites_44(ger2)" ger2/squad1 cost 182 | units/ger2/squads.set:66
+{"ost_jager_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "elites_44(ger2)" ger2/squad1 cost 182 | units/ger2/squads.set:66
+{"ost_jager_smg40" "<c(c3baae)>Jäger"}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_mg" "<c(c3baae)>Kosaken MG-Schütze [Oberschütze]"}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_mg_asst" "<c(c3baae)>Kosaken MG Asst."}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_rifle" "<c(c3baae)>Kosaken"}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_sl" "<c(c3baae)>Kosaken Gruppenführer [Unteroffizier]"}
+; [new] first in card "kosaken_44(ger2)" ger2/squad1 cost 94 | units/ger2/squads.set:39
+{"ost_kos_smg" "<c(c3baae)>Kosaken"}
+; [new] first in card "stormtroopers_44(ger2)" ger2/squad1 cost 232 | units/ger2/squads.set:70
+{"ost_pz_asst_pf60" "<c(c3baae)>Jäger SL Asst. [Obergefreiter]"}
+; [new] first in card "stormtroopers2_44(ger2)" ger2/squad2 cost 43 | units/ger2/squads.set:168
+{"ost_pz_g43_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "stormtroopers_44(ger2)" ger2/squad1 cost 232 | units/ger2/squads.set:70
+{"ost_pz_k98_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "stormtroopers_44(ger2)" ger2/squad1 cost 232 | units/ger2/squads.set:70
+{"ost_pz_smg40" "<c(c3baae)>Jäger"}
+; [new] first in card "stormtroopers_44(ger2)" ger2/squad1 cost 232 | units/ger2/squads.set:70
+{"ost_pz_stg_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "home_guards_44(ger2)" ger2/squad2 cost 62 | units/ger2/squads.set:140
+{"ost_recon_pf60" "<c(c3baae)>Leichter Aufklärer"}
+; [new] first in card "smgs_44(ger2)" ger2/squad1 cost 187 | units/ger2/squads.set:43
+{"ost_rifle_pf60" "<c(c3baae)>Jäger"}
+; [new] first in card "volksgrens_44(ger2)" ger2/squad1 cost 104 | units/ger2/squads.set:54
+{"ost_vg_pf60" "<c(c3baae)>Volksgrenadier"}
+; [new] first in card "volkssturm_anti_tank_team(ger2)" ger2/squad2 cost 43 | units/ger2/squads.set:157
+{"ost_volks_2pf30" "<c(c3baae)>Volkssturm Panzerfaust Schütze"}
+; [new] first in card "volkssturm(ger2)" ger2/squad1 cost 72 | units/ger2/squads.set:24
+{"ost_volks_fp30" "<c(c3baae)>Volkssturm"}
+; [new] first in card "volkssturm(ger2)" ger2/squad1 cost 72 | units/ger2/squads.set:24
+{"ost_volks_pf30" "<c(c3baae)>Volkssturm"}

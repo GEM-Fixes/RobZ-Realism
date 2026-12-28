@@ -1,0 +1,15 @@
+(include "/set/breed/breed_macros.inc")
+; crew_rifle_41: gun and support crew with the Mosin rifle; made from rus/vehicle_supporter_41, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-early2-rfl) portrait(rus_soldier2) icon(rifleman) priority(1) nation(rus))
+	("breed_armor" head(helmet1_rus))
+	{perks
+		("support_1" body(normal_line) sight(soldier))
+	}
+	("breed_vet" table(crew) start(1))
+	{inventory
+		("rifle_mosin")
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

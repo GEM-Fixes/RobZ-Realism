@@ -1,0 +1,21 @@
+(include "/set/breed/breed_macros.inc")
+; eng_piat_rifle: PIAT man with a rifle, always with his PIAT (eng_rifle_piat has it one time in five), 1943 on; made from eng/eng_rifle_piat, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-eng-53rd-rfl) portrait(eng_soldier2) icon(bazooker) priority(3) nation(eng))
+	("breed_armor" head(rz_helmet2_eng_afr))
+	{perks
+		("soldier_rifle_4" rocket(4) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_em3")
+		{item "ammo bren_mag" 56}
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(1))
+		("give" item(grenade n73at) count(1))
+		{item "weapon piatrocket" filled}
+		{item "ammo piatrocket" 5}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; coat_ppd_sl_41: SMG squad leader of 1941 in greatcoat, PPD-40; made from rus/coat_smg_sl_42, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rus-coat-officer) portrait(rus_soldier2) icon(squadleader) priority(2) nation(rus))
+	("breed_armor" head(cap_rus_ushanka))
+	{perks
+		("soldier_smg_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_smg" gun(ppd40) ammo(ppd40_mag) rounds(142))
+		{item "bandage" 5}
+		("give" item(grenade f1) count(2))
+		("give" item(grenade smoke) count(1))
+		{in_hands 0}
+	}
+}

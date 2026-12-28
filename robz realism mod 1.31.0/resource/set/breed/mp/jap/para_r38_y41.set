@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; para_r38_y41: naval paratrooper with a Type 38 rifle, magazines for the Type 96 LMG, no AT grenade, 1941; made from jap/sturmovik6b, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(snlf_rifle_gear2) portrait(jap_soldier5) icon(stormtrooper6b) priority(4) nation(jap))
+	("breed_armor" head(helmet_japmc9))
+	{perks
+		("soldier_rifle_7" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("kit_rifle" gun(type38rifle_vet) ammo(arisaka6-5_clip) rounds(60))
+		{item "ammo type96_mag" 90}
+		{item "bandage" 5}
+		("give" item(grenade type97) count(4))
+		{in_hands 0}
+	}
+}

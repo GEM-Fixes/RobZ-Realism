@@ -1,0 +1,22 @@
+(include "/set/breed/breed_macros.inc")
+; rus_shock_satch: assault engineer with the PPSh-41 and a satchel charge; made from rus/rus_shock_smg, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-sco-smg2) portrait(rus_elite3) icon(smg3) priority(1) nation(rus))
+	("breed_armor_vest" vest(body_armor) head(rz_h_rus_cover_camo_w_white))
+	{perks
+		("soldier_smg_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_ppsh41_210")
+		{item "bandage" 5}
+		("give" item(grenade f1) count(2))
+		("give_chance" item(grenade molotov_coctail) chance(25))
+		("give" item(grenade rpg40) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "ru_backpack_meshok2"}
+		{item "small_shovel" 1}
+		("give" item(grenade satchel) count(1))
+		{in_hands 0}
+	}
+}

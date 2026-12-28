@@ -1167,10 +1167,10 @@
 		; one in 1.31.0). Was: these cards took the default "infantry" list 100 90 90 80 70.
 		{sequence "jap_regular" {sides "jap"} {cards "^riflemans(_t96)?(_42)?(_[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82, as rus_rifle
 		{sequence "infantry" {percent 100 90 90 80 70}}	; [I] model default list (average 0.86) for every other infantry sequence (jap rifle sequences too)
-		{modifier "rus_partisans" {label "partisans"} {sides "rus"} {cards "^home_guards(_4[12])?$"} {scale 0.88}}	; sheet "partisans" 0.88
-		{modifier "rus_smg" {label "smg squad"} {sides "rus"} {cards "^smgs(v[2-5])?$" "^smgs_mot$"} {scale 0.88} {on_sequence "percent"}}	; sheet "smg squad" 0.88
+		{modifier "rus_partisans" {label "partisans"} {sides "rus"} {cards "^home_guards(_4[12])?$" "^partisan_demo$"} {scale 0.88}}	; sheet "partisans" 0.88
+		{modifier "rus_smg" {label "smg squad"} {sides "rus"} {cards "^smgs(v[2-5])?$" "^smgs_mot$" "^smgs_(41|coat|coat_42|lwp|cz)$"} {scale 0.88} {on_sequence "percent"}}	; sheet "smg squad" 0.88
 		{modifier "rus_sapper" {label "sapper squad"} {sides "rus"} {cards "^sapper_squad$"} {scale 1.2}}	; sheet "sapper squad" 1.2
-		{modifier "rus_rifle" {label "rifle squad"} {sides "rus"} {cards "^riflemans(v[2-5])?$" "^riflemans_4[12]$"} {scale 0.88} {on_sequence "percent"}}	; sheet "rifle squad" 0.88
+		{modifier "rus_rifle" {label "rifle squad"} {sides "rus"} {cards "^riflemans(v[2-5])?$" "^riflemans_4[12]$" "^riflemans_(coat|coat_42|lwp|cz)$"} {scale 0.88} {on_sequence "percent"}}	; sheet "rifle squad" 0.88
 		{modifier "rus_assault" {label "assualt rifle"} {sides "rus"} {cards "^riflemans_rifle(v[2-5])?$" "^riflemans_rifle_mot$"} {scale 0.88} {on_sequence "percent"}}	; sheet "assualt rifle" 0.88
 		{modifier "rus_guard_sapper" {label "sapper"} {sides "rus_guard"} {cards "^sapper_squad$"} {scale 1.2}}	; sheet "sapper" 1.2
 		; {modifier "jap_knee"} not written (sheet "knee mortar seq" 0.5): the knee mortar is an infantry sequence: its 0.5 is the jap_knee {average}
@@ -1199,7 +1199,7 @@
 		; 1.5 x the price the other sides pay for the same card kind in the same years (the most common one), worked out by the
 		; calculator ({side_factor}). New class engineer_truck ({vehicles 1}: vehicle cards); was: no such class, every
 		; engineering truck a plain hand priced vehicle card at 250, ger2 sappers 100.
-		{hand_priced "engineer_truck" {label "engineering truck"} {cards "^blitz3_6eng" "^bedford_eng$" "^zis5eng" "^gmc_eng$" "^isuzutx40_eng$"} {vehicles 1} {why "owner 2026-12-05: engineering trucks, hand priced vehicle cards; class named for the ger2 side factor"}}
+		{hand_priced "engineer_truck" {label "engineering truck"} {cards "^blitz3_6eng" "^bedford_eng$" "^zis5eng" "^gmc_eng$" "^isuzutx40_eng$" "^fiat35_eng$"} {vehicles 1} {why "owner 2026-12-05: engineering trucks, hand priced vehicle cards; class named for the ger2 side factor"}}
 		{side_factor "ger2_ostfront_engineers" {sides "ger2"} {classes "engineer_truck" "mine_disposal"} {factor 1.5} {why "owner 2026-12-05: ostfront is ger2; its engineering truck and mine disposal experts should be 150% of other factions prices"}}
 		; 2026-12-05 job pricetune, owner 2026-12-05: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys."
 		; {single_buy}: these cards take the single buy multiplier of the {single} rules even as a sequence buy or a 2-man team (the man whose

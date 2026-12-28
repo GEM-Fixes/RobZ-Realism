@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; usa_glider_bar: glider infantry, 82nd and 101st Airborne; made from usa/usa_mgun, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(usa-82nd-bar) portrait(usa_soldier2) icon(mg) priority(2) nation(usa))
+	("breed_armor" head(helmet4_usa))
+	{perks
+		("soldier_rifle_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_bar_rifle")
+		{item "bandage" 5}
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

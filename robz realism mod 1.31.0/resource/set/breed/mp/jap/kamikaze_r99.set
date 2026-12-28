@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; kamikaze_r99: Type 99 rifle and Type 99 magnetic mine; made from jap/kamikaze, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(jap_army_kamikaze) portrait(jap_elite2) icon(kamikaze) priority(0) nation(jap))
+	("breed_armor_vest" vest(kamikaze_bomb) head(hachimaki_1))
+	{tags "stealth"}
+	{perks
+		("soldier_charge_5" speed(1.1))
+		{"stealth"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_type99rifle")
+		{item "grenade type99at" 1}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

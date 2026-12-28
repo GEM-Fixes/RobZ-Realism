@@ -1,0 +1,16 @@
+(include "/set/breed/breed_macros.inc")
+; aus_bren: Australian Bren gunner; made from eng/mgun_40, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(eng-soldier-afr) portrait(eng_soldier2) icon(mg) priority(2) nation(anzac))
+	("breed_armor" head(cap_eng_slouch))
+	{perks
+		("soldier_mgun_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("mgun_bren")
+		{item "bandage" 5}
+		{item "sandbag_kit" 1}
+		{in_hands 0}
+	}
+}

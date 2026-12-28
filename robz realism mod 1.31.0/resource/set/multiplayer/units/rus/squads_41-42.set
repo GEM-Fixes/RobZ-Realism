@@ -10,11 +10,25 @@
 ;------------------------------home guards | vet 1--------------------------------------------------------------
 
 ;{price {rule squad} {members 83} {scale 0.88} {modifier "rus_partisans"} {cost 73}}
-("squad_4" side(rus) name(home_guards_41) member1(home_guard:5) member2(home_guard2:2) member3(home_guard3:2) member4(home_guard_mg:1) charge(0) tags(41) group(partisan) button(squad1) level(1) cost(73) fore(1.0)) ; 2026-12-04 was cost(85) ; 2026-12-05 was cost(73) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(99) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(60) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+("squad_3" side(rus) name(home_guards_41) member1(home_guard:7) member2(home_guard3:2) member3(home_guard_mg:1) charge(0) tags(41) group(partisan) button(squad1) level(1) cost(73) fore(1.0)) ; 2026-12-04 was cost(85) ; 2026-12-05 was cost(73) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(99) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(60) (cooldown, owner: "All mp infantry on foot should have no cooldown") ; 2026-12-26 was home_guard:5 home_guard2:2 home_guard3:2 home_guard_mg:1 (owner 2026-12-26: "Do the buy menus and their parts"); Two men carried the PPSh-41, which had barely reached the army in 1941: they get the Mosin rifle.
+
+;------------------------------Reservists------------------------------
+;{price {rule squad} {members 70.1} {cost 70}}
+("squad_1" side(rus) name(conscripts_41) member1(conscript_rifle:10) charge(0) tags(inf_only 41) group(squad_1) button(squad1) level(1) cost(70) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Four men carried the PPSh-41 in 1941: now ten rifles and no machine gun, as half of the squads of the July 1941 table.
+
+;------------------------------Scout Squad------------------------------
+;{price {rule squad} {members 123.35} {cost 123}}
+("squad_4" side(rus) name(recons_41_41) member1(scout_sl_ppd_41:1) member2(scout_sa_41:2) member3(scout_rifle_41:6) member4(scout_mgun_41:1) charge(0) tags(41) group(squad_1) button(squad1) level(1) cost(123) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Six men with four SMGs were too few and too well armed: now ten scouts, mostly rifles, with one machine gun and the PPD-40 for the leader.
 ;{price {rule squad} {members 76} {scale 0.88} {modifier "rus_partisans"} {cost 67}}
 ("squad_4" side(rus) name(home_guards_42) member1(home_guard:3) member2(home_guard2:3) member3(home_guard3:2) member4(home_guard_mg:1) charge(0) tags(42) group(partisan) button(squad1) level(1) cost(67) fore(1.0)) ; 2026-12-04 was cost(80) ; 2026-12-05 was cost(67) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(91) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(60) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+
+;------------------------------partisan demolition team || vet 2------------------------------
 ;{price {rule squad} {members 70.1} {cost 70}}
-("squad_2" side(rus) name(conscripts) member1(conscript_rifle:6) member2(conscript_smg:4) charge(0) tags(all inf_only 41 42) group(squad_1) button(squad1) level(1) cost(70) fore(1.0)) ; 2026-12-05 was cost(70) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(95) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(15) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+("squad_2" side(rus) name(conscripts) member1(conscript_rifle:6) member2(conscript_smg:4) charge(0) tags(all inf_only 42) group(squad_1) button(squad1) level(1) cost(70) fore(1.0)) ; 2026-12-05 was cost(70) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(95) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(15) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+
+;------------------------------scouts || vet 3------------------------------
+;{price {rule squad} {members 123.35} {cost 123}}
+("squad_4" side(rus) name(recons_41) member1(scout_sl_41:1) member2(scout_sa_41:2) member3(scout_rifle_41:6) member4(scout_mgun_41:1) charge(0) tags(42) group(squad_1) button(squad1) level(1) cost(123) fore(1.0)) ; new 2026-12-24 (owner 2026-12-24: "Begin building those out as a separate task"); reconnaissance section of 6 to 10 men, half submachine guns, half self-loading rifles ; 2026-12-26 was cost(75), scout_sl_41:1 scout_smg_41:3 scout_sa_41:2 (owner 2026-12-26: "Do the buy menus and their parts"); Six men with four SMGs were too few and too well armed: now ten scouts, mostly rifles, with one machine gun.
 
 ;------------------------------regular squad || vet 2/3-----------------------------------------------------------
 
@@ -22,14 +36,49 @@
 ;("squad_with2types" side(rus) name(riflemans_only_42) c(0) g(squad_3) c1(squadleader_41:1) c2(rifle_41:8) b(squad1) t(42) level(1) cost(75) f(1.0))
 
 ;{price {rule squad} {members 103.81} {scale 0.88} {modifier "rus_rifle"} {cost 91}}
-("squad_5" side(rus) name(riflemans_41) member1(squadleader_41:1) member2(rifle_41:6) member3(smg_41:2) member4(mgun_41:1) member5(mgun_asst_41:1) charge(0) tags(41) group(squad_3) button(squad1) level(1) cost(91) fore(1.0)) ; 2026-12-04 was cost(123) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(123) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-11 was cost(90) (assistants, owner: "All assistants can have their main weapon skill up including their assist"; owner: "Adjust the prices needed between teh above and the at rifles")
-;{price {rule squad} {members 88.73} {scale 0.88} {modifier "rus_rifle"} {cost 78}}
-("squad_5" side(rus) name(riflemans_42) member1(squadleader_41:1) member2(rifle_41:3) member3(smg_41:3) member4(mgun_41:1) member5(mgun_asst_41:1) charge(0) tags(42) group(squad_3) button(squad1) level(1) cost(78) fore(1.0)) ; 2026-12-04 was cost(109) ; 2026-12-05 was cost(77) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(105) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-11 was cost(77) (assistants, owner: "All assistants can have their main weapon skill up including their assist"; owner: "Adjust the prices needed between teh above and the at rifles")
+("squad_5" side(rus) name(riflemans_41) member1(squadleader_41:1) member2(rifle_41:6) member3(smg_ppd_41:2) member4(mgun_41:1) member5(mgun_asst_41:1) charge(0) tags(41) group(squad_3) button(squad1) level(1) cost(91) fore(1.0)) ; 2026-12-04 was cost(123) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(123) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-11 was cost(90) (assistants, owner: "All assistants can have their main weapon skill up including their assist"; owner: "Adjust the prices needed between teh above and the at rifles") ; 2026-12-26 was squadleader_41:1 rifle_41:6 smg_41:2 mgun_41:1 mgun_asst_41:1 (owner 2026-12-26: "Do the buy menus and their parts"); The two SMGs are the PPD-40 of the 1941 table, not the PPSh-41. The Mosin stays: many squads had it in place of the SVT-40.
+
+;------------------------------Rifle Squad 1941 W/ SVT-40------------------------------
+;{price {rule squad} {members 142.82} {scale 0.88} {modifier "rus_assault"} {cost 126}}
+("squad_4" side(rus) name(rifle_svt_40) member1(sl_sa_41:1) member2(rifle_sa:7) member3(smg_ppd_41:2) member4(mgun_41:1) charge(0) tags(inf_only 41) group(squad_3) button(squad1) level(1) cost(126) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); New: the full April 1941 table with eight self-loading rifles, two PPD-40 and one machine gun.
+;{price {rule squad} {members 86.65} {scale 0.88} {modifier "rus_rifle"} {cost 76}}
+("squad_5" side(rus) name(riflemans_42) member1(squadleader_41:1) member2(rifle_41:5) member3(smg_41:1) member4(mgun_41:1) member5(mgun_asst_41:1) charge(0) tags(42) group(squad_3) button(squad1) level(1) cost(76) fore(1.0)) ; 2026-12-04 was cost(109) ; 2026-12-05 was cost(77) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(105) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-11 was cost(77) (assistants, owner: "All assistants can have their main weapon skill up including their assist"; owner: "Adjust the prices needed between teh above and the at rifles") ; 2026-12-26 was cost(78), squadleader_41:1 rifle_41:3 smg_41:3 mgun_41:1 mgun_asst_41:1 (owner 2026-12-26: "Do the buy menus and their parts"); The squad had three SMGs, the table has one: two men get the Mosin rifle.
+
+;------------------------------Rifle Squad Early 1942------------------------------
+;{price {rule squad} {members 110.83} {scale 0.88} {modifier "rus_assault"} {cost 98}}
+("squad_5" side(rus) name(rifle_march) member1(squadleader_41:1) member2(rifle_41:8) member3(smg_41:1) member4(mgun_41:1) member5(mgun_asst_41:1) charge(0) tags(inf_only 42) group(squad_3) button(squad1) level(1) cost(98) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); New: the twelve man squad of spring 1942, the largest squad of the Red Army.
+
+;------------------------------SMG squad 1941-42 || vet 2------------------------------
+;{price {rule squad} {members 94.1} {scale 0.88} {modifier "rus_smg"} {cost 83}}
+("squad_2" side(rus) name(smgs_41) member1(rus_smg_sl_41:1) member2(smg_41:9) charge(0) tags(42) group(squad_2) button(squad1) level(1) cost(83) fore(1.0)) ; new 2026-12-24 (owner 2026-12-24: "Begin building those out as a separate task"); SMG company of the rifle regiment, orders of October 1941 and March 1942: section of 8 to 10 men
+
+;------------------------------greatcoats || vet 2------------------------------
+;{price {rule squad} {members 101.73} {scale 0.88} {modifier "rus_rifle"} {cost 90}}
+("squad_4" side(rus) name(riflemans_coat_42) member1(coat_sl_42:1) member2(coat_rifle_42:8) member3(coat_mgun_42:1) member4(coat_mgun_asst_42:1) charge(0) tags(41 42) group(squad_3) button(squad1) level(1) cost(90) fore(1.0)) ; new 2026-12-24 (owner 2026-12-24: "Begin building those out as a separate task"); same squad as the summer card, greatcoats and winter caps ; 2026-12-26 was cost(84), coat_sl_42:1 coat_rifle_42:5 coat_smg_42:2 coat_mgun_42:1 coat_mgun_asst_42:1 (owner 2026-12-26: "Do the buy menus and their parts"); The waiting card had two PPSh-41 and one man too few: it now has the squad of the December 1941 table, eleven men, one machine gun, no SMG.
+
+;------------------------------Motorized Rifle Squad 1942 W/ SVT-40------------------------------
+;{price {rule hand} {members 107.6} {add_price 1.4} {cost 109}} ; the men and zis5
+{"motorized_rifle_svt_40(rus)" {charge 10} {content "zis5 ( mp/rus/sl_sa_41:1 mp/rus/rifle_sa:5 mp/rus/smg_41:1 mp/rus/mgun_41:1 )"} {tags "frontline_cp infantry rus inf_only 42"} {group "squad_mot_motorized"} {button "squad1"} {level 1} {cost 109} {fore -11.0}} ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); New: eight men with six self-loading rifles and a truck, the first motorized squad before 1943.
+
+;------------------------------SMG Squad in Greatcoats------------------------------
+;{price {rule squad} {members 94.05} {scale 0.88} {modifier "rus_smg"} {cost 83}}
+("squad_2" side(rus) name(smgs_coat_41) member1(coat_ppd_sl_41:1) member2(coat_ppd_41:9) charge(0) tags(41) group(squad_3) button(squad1) level(1) cost(83) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); SMG companies were ordered on 12 October 1941, so 1941 gets the winter dress only, with the PPD-40 in place of the PPSh-41.
+
+;------------------------------Sapper Squad 1941------------------------------
+;{price {rule squad} {members 100.1} {scale 1.2} {modifier "rus_sapper"} {cost 120}}
+("squad_6" side(rus) name(sapper) member1(squadleader_41:1) member2(sapper_rifle1_41:2) member3(sapper_rifle2_41:2) member4(sapper_rifle3_41:1) member5(sapper_rifle4_41:2) member6(sapper_rifle5_41:1) charge(0) tags(inf_only 41) group(squad_2) button(squad1) level(1) cost(120) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); New: sapper squad with rifles for the years in which RobZ sells only mine teams. The 1943 Sapper Squad has four SMGs.
+
+;{price {rule squad} {members 94.05} {scale 0.88} {modifier "rus_smg"} {cost 83}}
+("squad_2" side(rus) name(smgs_coat_42) member1(coat_smg_sl_42:1) member2(coat_smg_42:9) charge(0) tags(42) group(squad_3) button(squad1) level(1) cost(83) fore(1.0)) ; new 2026-12-24 (owner 2026-12-24: "Begin building those out as a separate task"); same squad as the summer card, greatcoats and winter caps
+
+;------------------------------Sapper Squad 1942------------------------------
+;{price {rule squad} {members 100.1} {scale 1.2} {modifier "rus_sapper"} {cost 120}}
+("squad_6" side(rus) name(sapper_42) member1(squadleader_41:1) member2(sapper_rifle1_41:2) member3(sapper_rifle2_41:2) member4(sapper_rifle3_41:1) member5(sapper_rifle4_41:2) member6(sapper_rifle5_41:1) charge(0) tags(inf_only 42) group(squad_2) button(squad1) level(1) cost(120) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); New: sapper squad with rifles for the years in which RobZ sells only mine teams. The 1943 Sapper Squad has four SMGs.
 
 ;------------------------------shock troops ||| vet 3-----------------------------------------------------------
 
 ;{price {rule squad} {members 127.05} {cost 127}}
-("squad_2" side(rus) name(smg3) member1(smg3:7) member2(flamer3:1) charge(0) tags(all inf_only 42 43 44 45) group(squad_3) button(squad1) level(1) cost(127) fore(1.0)) ; 2026-12-04 was cost(150) ; 2026-12-05 was cost(125) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(170) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(125) (pricetune, owner: "flame gains 1 mp per skill level.")
+("squad_2" side(rus) name(smg3) member1(smg3:7) member2(flamer3:1) charge(0) tags(all inf_only 43 44) group(squad_3) button(squad1) level(1) cost(127) fore(1.0)) ; 2026-12-04 was cost(150) ; 2026-12-05 was cost(125) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(170) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(125) (pricetune, owner: "flame gains 1 mp per skill level.")
 
 ;------------------------------elite squads ||| vet 3/4-----------------------------------------------------------
 
@@ -37,6 +86,14 @@
 ("squad_4" side(rus) name(elites_40) member1(elite_40:6) member2(elite2_40:3) member3(elite3_40:1) member4(elite_mg_asst:1) charge(0) tags(40 41) group(squad_5) button(squad1) level(1) cost(139) fore(1.0)) ; 2026-12-04 was cost(166) ; 2026-12-05 was cost(139) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(188) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(180) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 ;{price {rule squad} {members 120.3} {cost 120}}
 ("squad_4" side(rus) name(elites_42) member1(elite:4) member2(elite2:3) member3(elite3:1) member4(elite_mg_asst:1) charge(0) tags(42) group(squad_5) button(squad1) level(1) cost(120) fore(1.0)) ; 2026-12-04 was cost(142) ; 2026-12-05 was cost(120) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(164) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(180) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+
+;------------------------------NKVD troops || vet 3------------------------------
+;{price {rule squad} {members 128.73} {cost 129}}
+("squad_5" side(rus) name(nkvd_rifles) member1(nkvd_sl_41:1) member2(nkvd_sa:2) member3(nkvd_rifle:6) member4(nkvd_mgun:1) member5(nkvd_mgun_asst:1) charge(0) tags(all inf_only 43 41 42) group(squad_12) button(squad1) level(1) cost(129) fore(1.0)) ; new 2026-12-24 (owner 2026-12-24: "Begin building those out as a separate task"); NKVD rifle regiments: no weapon table found; more automatic weapons than an army squad assumed ; 2026-12-26 was cost(141), nkvd_sl:1 nkvd_smg:3 nkvd_sa:2 nkvd_rifle:3 nkvd_mgun:1 nkvd_mgun_asst:1 (owner 2026-12-26: "Do the buy menus and their parts"); Four PPSh-41 were wrong for 1941 and 1942: now eight Mosin and two SVT-40 rifles with one machine gun and no SMG.
+
+;------------------------------Cossacks || vet 4------------------------------
+;{price {rule squad} {members 108.61} {cost 109}}
+("squad_4" side(rus) name(cossacks) member1(cossack_sl_41:1) member2(cossack_rifle:6) member3(cossack_mgun:1) member4(cossack_mgun_asst:1) charge(0) tags(all inf_only 43 41 42) group(squad_13) button(squad1) level(1) cost(109) fore(1.0)) ; new 2026-12-24 (owner 2026-12-24: "Begin building those out as a separate task"); cavalry sabre section: 8 men and the LMG crew on foot (balagan.info after Zaloga and Ness) ; 2026-12-26 was cost(119), cossack_sl:1 cossack_smg:2 cossack_rifle:4 cossack_mgun:1 cossack_mgun_asst:1 (owner 2026-12-26: "Do the buy menus and their parts"); Three PPSh-41 were too early: SMGs came to the cavalry in 1943. Now rifles and one machine gun.
 
 ;------------------------------guards rifle |||| vet 5----------------------------------------------------------
 
@@ -54,59 +111,59 @@
 
 ;------------------------------AP and AT miners, sappers || vet 2-----------------------------------------------
 
-;{price {rule squad} {hand "miners"} {cost 100}}
-("squad_1" side(rus) name(ap_miners) member1(ap_miner:4) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_7) button(squad1) level(20) cost(100) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 36
 
-;{price {rule squad} {hand "miners"} {cost 150}}
-("squad_1" side(rus) name(at_miners) member1(at_miner:4) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_8) button(squad1) level(25) cost(150) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 36
 
-;{price {rule squad} {hand "mine_disposal"} {cost 50}}
-("squad_1" side(rus) name(sappers) member1(saper:2) charge(0) tags(all inf_only engineers 39 40 41 42 43 44 45) group(squad_9) button(squad1) level(1) cost(50) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 34
 
 ;------------------------------tank and support crews || vet 2--------------------------------------------------
 
-;{price {rule squad} {hand "vehicle_crew"} {cost 40}}
-("squad_1" side(rus) name(vehic_supporter_41) member1(vehicle_supporter_41:2) charge(0) tags(39 40 41 42) group(soldier_3) button(squad1) level(1) cost(40) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 18
 
-;{price {rule squad} {hand "tank_crew"} {cost 70}}
-("squad_2" side(rus) name(tankmans) member1(tankman2_41:1) member2(tankman_41:4) charge(0) tags(all inf_only tankmans 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(70) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 12
 
-;{price {rule squad} {hand "tank_crew"} {cost 120}}
-("squad_2" side(rus) name(elite_tankmans) member1(vet_tankman2:1) member2(vet_tankman:4) charge(0) tags(all inf_only tankmans 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(120) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 62
 
 ;°°°Single Soldiers°°°
 
 ;------------------------------rifleman and smg || vet 2--------------------------------------------------------
 
 ;{price {rule single} {members 8.06} {mult 1.15} {cost 9}}
-("squad_1" side(rus) name(riflemans2) member1(rifle_41:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_1) button(squad2) level(1) cost(9) fore(1.0)) ; 2026-12-04 was cost(8) ; 2026-12-05 was cost(9) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(13) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+("squad_1" side(rus) name(riflemans2) member1(rifle_41:1) charge(0) tags(all inf_only 39 40 41 42 43 44) group(soldier_1) button(squad2) level(1) cost(9) fore(1.0)) ; 2026-12-04 was cost(8) ; 2026-12-05 was cost(9) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(13) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;{price {rule single} {members 13.06} {mult 1.15} {cost 15}}
-("squad_1" side(rus) name(rifle_sa) member1(rifle_sa:1) charge(0) tags(all inf_only 40 41 42 43 44 45) group(soldier_sa) button(squad2) level(1) cost(15) fore(1.0)) ; 2026-12-04 was cost(10) ; 2026-12-05 was cost(15) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(20) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(30) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+("squad_1" side(rus) name(rifle_sa) member1(rifle_sa:1) charge(0) tags(all inf_only 40 41 42 43 44) group(soldier_sa) button(squad2) level(1) cost(15) fore(1.0)) ; 2026-12-04 was cost(10) ; 2026-12-05 was cost(15) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(20) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(30) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 
 ;{price {rule single} {members 9.1} {mult 1.15} {cost 10}}
-("squad_1" side(rus) name(smgs2) member1(smg_41:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(10) fore(1.0)) ; 2026-12-05 was cost(10) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(14) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+("squad_1" side(rus) name(smgs2_41) member1(smg_ppd_41:1) charge(0) tags(inf_only 41) group(soldier_2) button(squad2) level(1) cost(10) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); The SMG of 1941 is the PPD-40, the PPSh-41 came in the last weeks of the year.
+
+;{price {rule single} {members 9.1} {mult 1.15} {cost 10}}
+("squad_1" side(rus) name(smgs2) member1(smg_41:1) charge(0) tags(all inf_only 42 43 44) group(soldier_2) button(squad2) level(1) cost(10) fore(1.0)) ; 2026-12-05 was cost(10) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(14) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+
+;{price {rule squad} {members 33.05} {scale 0.88} {modifier "rus_partisans"} {cost 29}}
+("squad_3" side(rus) name(partisan_demo) member1(partisan_demo_sl:1) member2(partisan_demo_rifle:2) member3(partisan_demo_mines:1) charge(0) tags(all inf_only 43 42) group(partisan) button(squad2) level(1) cost(29) fore(1.0)) ; new 2026-12-24 (owner 2026-12-24: "Begin building those out as a separate task"); no table: team of 4 assumed ; 2026-12-26 was button(squad1) (owner 2026-12-26: "Do the buy menus and their parts"); Four partisans with charges and mines, a team, so in the single buys.
 
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 
-;{price {rule squad} {members 42.25} {single_buy "soviet_at_rifle"} {mult 1.75} {cost 74}}
-("squad_2" side(rus) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(74) fore(1.0)) ; 2026-12-04 was cost(120) ; 2026-12-05 was cost(47) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(64) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(47) (pricetune, owner: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys.") ; 2026-12-11 was cost(56) (at rifles, owner: "Adjust the prices needed between teh above and the at rifles")
+;{price {rule squad} {members 39.25} {single_buy "soviet_at_rifle"} {mult 1.75} {cost 69}}
+("squad_2" side(rus) name(at_rifles) member1(at_rifle:1) member2(at_rifle_asst_41:1) charge(0) tags(all inf_only 43 41 42) group(soldier_4) button(squad2) level(1) cost(69) fore(1.0)) ; 2026-12-04 was cost(120) ; 2026-12-05 was cost(47) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(64) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(47) (pricetune, owner: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys.") ; 2026-12-11 was cost(56) (at rifles, owner: "Adjust the prices needed between teh above and the at rifles") ; 2026-12-26 was cost(74), at_rifle:1 at_rifle2:1 (owner 2026-12-26: "Do the buy menus and their parts"); The second man carries a rifle, not an SMG.
+
+;{price {rule squad} {members 126.95} {single_buy "soviet_at_rifle"} {mult 1.75} {cost 222}}
+("squad_3" side(rus) name(ptrd_at_rifle) member1(squadleader_41:1) member2(at_rifle:3) member3(at_rifle_asst_41:3) charge(0) tags(inf_only 42) group(soldier_4) button(squad2) level(1) cost(222) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); New: leader and three PTRD teams under one order.
 
 ;{price {rule squad} {members 32.25} {single_buy "at_team_rus"} {mult 1.45} {cost 47}}
-("squad_2" side(rus) name(bazookers) member1(bazooker:1) member2(bazooker2:1) charge(300) tags(all inf_only 42 43 44 45) group(soldier_5) button(squad2) level(1) cost(47) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(32) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(44) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+("squad_2" side(rus) name(bazookers) member1(bazooker:1) member2(bazooker2:1) charge(300) tags(all inf_only 43 44) group(soldier_5) button(squad2) level(1) cost(47) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(32) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(44) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;("squad_with2types" side(rus) name(stormtrooper5) c1(sturmovik5_42:1) c2(sturmovik5b_42:1) c(0) g(soldier_5) b(squad2) t(all inf_only 42 43 44 45) level(1) cost(130) f(1.0))
 
 ;------------------------------MG infantry || vet 2-------------------------------------------------------------
 
-;{price {rule single} {members 20} {mult 1.15} {cost 23}}
-("squad_1" side(rus) name(mgs2_41) member1(mgun_41:1) charge(0) tags(39 40 41 42) group(soldier_6) button(squad2) level(1) cost(23) fore(1.0)) ; 2026-12-04 was cost(36) ; 2026-12-05 was cost(23) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(31) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(90) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+;{price {rule squad} {members 28.05} {cost 28}}
+("squad_2" side(rus) name(mgs2_41) member1(mgun_41:1) member2(mgun_asst_41:1) charge(0) tags(39 40 39 40 41 42) group(soldier_6) button(squad2) level(1) cost(28) fore(1.0)) ; 2026-12-04 was cost(36) ; 2026-12-05 was cost(23) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(31) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(90) (cooldown, owner: "All mp infantry on foot should have no cooldown") ; 2026-12-26 was cost(23), mgun_41:1 (owner 2026-12-26: "Do the buy menus and their parts"); The team was one man: it gets the assistant with a rifle.
 
 ;------------------------------elite3
 ;{price {rule squad} {members 53.45} {cost 53}}
 ("squad_2" side(rus) name(elite3_40) member1(elite3_40:1) member2(elite_40:2) charge(0) tags(40 41) group(squad_4) button(squad2) level(1) cost(53) fore(1.0)) ; 2026-12-04 was cost(67) ; 2026-12-05 was cost(53) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(73) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(200) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+
+;{price {rule squad} {members 48.06} {cost 48}}
+("squad_2" side(rus) name(flamers_41) member1(flamer_roks2:1) member2(rifle_41:1) charge(1) tags(flamethrower inf_only 41) group(soldier_8) button(squad2) level(1) cost(48) fore(-149.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); The American M2 becomes the ROKS-2, and the second man has a rifle in place of the PPSh-41.
 ;{price {rule squad} {members 53.45} {cost 53}}
-("squad_2" side(rus) name(elite3) member1(elite3:1) member2(elite:2) charge(0) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(53) fore(1.0)) ; 2026-12-04 was cost(67) ; 2026-12-05 was cost(53) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(73) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(200) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+("squad_2" side(rus) name(elite3) member1(elite3:1) member2(elite:2) charge(0) tags(all inf_only 42 43 44) group(squad_4) button(squad2) level(1) cost(53) fore(1.0)) ; 2026-12-04 was cost(67) ; 2026-12-05 was cost(53) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(73) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(200) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 
 ;("squad_with2types" side(rus) name(elite6) c(230) g(squad_4) c1(guard_mg:1) c2(guard_mg_asst:2) b(squad2) t(all inf_only 41 42 43 44 45) level(1) cost(78) f(1.0))
 
@@ -121,21 +178,60 @@
 ;------------------------------flamer, sniper and officer || vet2/3/4----------------------------------------------
 
 ;{price {rule squad} {members 49.2} {cost 49}}
-("squad_2" side(rus) name(flamers) member1(flamer:1) member2(flamer2:1) charge(1) tags(all flamethrower inf_only 39 40 41 42 43 44 45) group(soldier_8) button(squad2) level(1) cost(49) fore(-149.0)) ; 2026-12-04 was cost(75) ; 2026-12-05 was cost(49) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(67) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(150) fore(0) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+("squad_2" side(rus) name(flamers) member1(flamer_roks2:1) member2(flamer2:1) charge(1) tags(all flamethrower inf_only 39 40 39 40 43 42) group(soldier_8) button(squad2) level(1) cost(49) fore(-149.0)) ; 2026-12-04 was cost(75) ; 2026-12-05 was cost(49) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(67) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-22 was charge(150) fore(0) (cooldown, owner: "All mp infantry on foot should have no cooldown") ; 2026-12-26 was flamer:1 flamer2:1 (owner 2026-12-26: "Do the buy menus and their parts"); The American M2 becomes the ROKS-2, which RobZ has as an item.
 
 ;{price {rule squad} {members 100} {cost 100}}
-("squad_1" side(rus) name(snipers) member1(sniper:2) charge(1) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(100) fore(-149.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(120) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(163) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(120) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.") ; 2026-12-22 was charge(150) fore(0) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+("squad_1" side(rus) name(snipers) member1(sniper:2) charge(1) tags(all sniper inf_only 39 40 41 42 43 44) group(soldier_9) button(squad2) level(1) cost(100) fore(-149.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(120) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(163) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(120) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.") ; 2026-12-22 was charge(150) fore(0) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 ;{price {rule squad} {members 100} {cost 100}}
-("squad_1" side(rus) name(snipers3) member1(sniper3:2) charge(1) tags(all sniper inf_only 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(100) fore(-149.0)) ; 2026-12-04 was cost(140) ; 2026-12-05 was cost(120) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(163) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(120) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.") ; 2026-12-22 was charge(150) fore(0) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+("squad_1" side(rus) name(snipers3) member1(sniper3:2) charge(1) tags(all sniper inf_only 40 41 42 43 44) group(soldier_9) button(squad2) level(1) cost(100) fore(-149.0)) ; 2026-12-04 was cost(140) ; 2026-12-05 was cost(120) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(163) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(120) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.") ; 2026-12-22 was charge(150) fore(0) (cooldown, owner: "All mp infantry on foot should have no cooldown")
 
 ;{price {rule single} {members 0} {mult 1.15} {cost 0}}
-("squad_1" side(rus) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(0) fore(0))
+("squad_1" side(rus) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44) group(soldier_10) button(squad2) level(1) cost(0) fore(0))
+
+;{price {rule single} {hand "radioman"} {cost 250}}
+("squad_1" side(rus) name(radioman_mortar_41) member1(radio_mortar_ppd:1) charge(0) tags(mortar 41) group(radio_1) button(squad2) level(1) cost(250) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); PPD-40 in place of the PPSh-41 in 1941. Price kept.
+
+;{price {rule squad} {hand "miners"} {cost 100}}
+("squad_1" side(rus) name(ap_miners_41) member1(ap_miner_rfl_41:4) charge(0) tags(inf_only engineers mines 41) group(squad_7) button(squad2) level(20) cost(100) fore(0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Rifles in place of the PPSh-41 with a magazine of 1942. Moved to the single buys. Price kept.
+
+;{price {rule squad} {hand "miners"} {cost 150}}
+("squad_1" side(rus) name(at_miners_41) member1(at_miner_rfl_41:4) charge(0) tags(inf_only engineers mines 41) group(squad_8) button(squad2) level(25) cost(150) fore(0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Rifles in place of the PPSh-41 with a magazine of 1942. Moved to the single buys. Price kept.
+
+;{price {rule squad} {hand "mine_disposal"} {cost 50}}
+("squad_1" side(rus) name(sappers_41) member1(saper_rifle_41:2) charge(0) tags(inf_only engineers 41) group(squad_9) button(squad2) level(1) cost(50) fore(0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Rifles in place of the PPSh-41. Moved to the single buys. Price kept.
+
+;{price {rule squad} {hand "vehicle_crew"} {cost 40}}
+("squad_1" side(rus) name(vehic_supporter_41_41) member1(crew_rifle_41:2) charge(0) tags(41) group(soldier_3) button(squad2) level(1) cost(40) fore(-1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Rifles in place of the PPSh-41 in 1941. Moved to the single buys. Price kept.
+
+;{price {rule squad} {hand "tank_crew"} {cost 70}}
+("squad_2" side(rus) name(tankmans_41) member1(tankman2_ppd_41:1) member2(tankman_41:4) charge(0) tags(inf_only tankmans 41) group(soldier_3) button(squad2) level(1) cost(70) fore(-1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); PPD-40 for the commander in place of the PPSh-41 with a magazine of 1942. Moved to the single buys. Price kept.
+
+;{price {rule squad} {hand "tank_crew"} {cost 120}}
+("squad_2" side(rus) name(elite_tankmans_41) member1(vet_tankman2_ppd:1) member2(vet_tankman_nag:4) charge(0) tags(inf_only tankmans 41) group(soldier_3) button(squad2) level(1) cost(120) fore(-1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Five PPSh-41 were wrong for 1941: PPD-40 for the commander and pistols for the crew. Moved to the single buys. Price kept.
 
 ;{price {rule single} {members 50} {mult 1.5} {cost 75}}
 ("squad_1" side(rus) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(75) fore(0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(122) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(90) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.")
 
 ;{price {rule single} {hand "radioman"} {cost 250}}
-("squad_1" side(rus) name(radioman_mortar) member1(radioman_mortar:1) charge(0) tags(all mortar 39 40 41 42 43 44 45) group(radio_1) button(squad2) level(1) cost(250) fore(1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 230 ; 2026-12-22 was charge(300) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+("squad_1" side(rus) name(radioman_mortar) member1(radioman_mortar:1) charge(0) tags(all mortar 39 40 42 43 44) group(radio_1) button(squad2) level(1) cost(250) fore(1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 230 ; 2026-12-22 was charge(300) (cooldown, owner: "All mp infantry on foot should have no cooldown")
+
+;{price {rule squad} {hand "miners"} {cost 100}}
+("squad_2" side(rus) name(ap_miners) member1(ap_miner:1) member2(ap_miner_rfl_41:3) charge(0) tags(all inf_only engineers mines 39 40 39 40 43 42) group(squad_7) button(squad2) level(20) cost(100) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 36 ; 2026-12-26 was ap_miner:4, button(squad1) (owner 2026-12-26: "Do the buy menus and their parts"); Three of the four men get rifles. Moved to the single buys. Price kept.
+
+;{price {rule squad} {hand "miners"} {cost 150}}
+("squad_2" side(rus) name(at_miners) member1(at_miner:1) member2(at_miner_rfl_41:3) charge(0) tags(all inf_only engineers mines 39 40 39 40 43 42) group(squad_8) button(squad2) level(25) cost(150) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 36 ; 2026-12-26 was at_miner:4, button(squad1) (owner 2026-12-26: "Do the buy menus and their parts"); Three of the four men get rifles. Moved to the single buys. Price kept.
+
+;{price {rule squad} {hand "mine_disposal"} {cost 50}}
+("squad_2" side(rus) name(sappers) member1(saper:1) member2(saper_rifle_41:1) charge(0) tags(all inf_only engineers 39 40 39 40 43 42) group(squad_9) button(squad2) level(1) cost(50) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 34 ; 2026-12-26 was saper:2, button(squad1) (owner 2026-12-26: "Do the buy menus and their parts"); One of the two men gets a rifle. Moved to the single buys. Price kept.
+
+;{price {rule squad} {hand "vehicle_crew"} {cost 40}}
+("squad_1" side(rus) name(vehic_supporter_41) member1(vehicle_supporter_41:2) charge(0) tags(39 40 39 40 42) group(soldier_3) button(squad2) level(1) cost(40) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 18 ; 2026-12-26 was button(squad1) (owner 2026-12-26: "Do the buy menus and their parts"); Moved to the single buys: not a full squad.
+
+;{price {rule squad} {hand "tank_crew"} {cost 70}}
+("squad_2" side(rus) name(tankmans) member1(tankman2_41:1) member2(tankman_41:4) charge(0) tags(all inf_only tankmans 39 40 39 40 43 42) group(soldier_3) button(squad2) level(1) cost(70) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 12 ; 2026-12-26 was button(squad1) (owner 2026-12-26: "Do the buy menus and their parts"); Moved to the single buys: not a full squad.
+
+;{price {rule squad} {hand "tank_crew"} {cost 120}}
+("squad_2" side(rus) name(elite_tankmans) member1(vet_tankman2:1) member2(vet_tankman:4) charge(0) tags(all inf_only tankmans 39 40 39 40 43 42) group(soldier_3) button(squad2) level(1) cost(120) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 62 ; 2026-12-26 was button(squad1) (owner 2026-12-26: "Do the buy menus and their parts"); Moved to the single buys: not a full squad.
 
 ; ---------------------------------------------------------------------------------------------------------------
 ; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)

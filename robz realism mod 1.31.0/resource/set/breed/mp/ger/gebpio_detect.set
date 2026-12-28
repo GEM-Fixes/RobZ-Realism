@@ -1,0 +1,20 @@
+(include "/set/breed/breed_macros.inc")
+; gebpio_detect: pioneer with mine detector, charges and anti-tank mines; made from ger/gebirgsjager_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-geb-rfl) portrait(ger_soldier4) icon(sapper) priority(3) nation(ger))
+	("breed_armor_vest" vest(ammo_ger3) head(rz_f_ger_geb_dak))
+	{perks
+		("soldier_rifle_7" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("rifle_mauzer_vet")
+		{item "bandage" 5}
+		("give" item(mine antitank) count(4))
+		("give" item(grenade m24) count(2))
+		{item "mine_detector"}
+		("give" item(dynamite_ladung) count(2))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

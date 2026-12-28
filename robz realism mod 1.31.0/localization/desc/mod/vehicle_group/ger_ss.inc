@@ -69,3 +69,29 @@
 ; -- button v22, group cc6 --
 ; [new] card "nebelwerfer42_towed_ss" cost 1375 lvl 1 | soldiers vehicle_supporter x4 | vehicles sdkfz251_1_late, nebelwerfer42 | tags artillery heavyart rocket 44 | units/ger_ss/vehicles_44.set:85
 {"nebelwerfer42_towed_ss" "28/32cm Nebelwerfer 41 W/ SdKfz 251"}
+; -- 2026-12-24 missing years and copies from other armies (BALANCE.md 0zzzzzzzzz9), written by hand --
+; [new] card "grille(ger_ss)" cost 1300/1063 | grille ( mp/ger_ss/tankman:4 mp/ger_ss/tankman2:1 ) | years 44 45
+{"grille(ger_ss)" "Grille Ausf. M"}
+; [new] card "welberwind(ger_ss)" cost 250/300 | welberwind ( mp/ger_ss/tankman:3 mp/ger_ss/tankman2:1 ) | years 44 45
+{"welberwind(ger_ss)" "Flakpanzer IV 'Wirbelwind'"}
+; [new] card "ostwind(ger_ss)" cost 350 | ostwind ( mp/ger_ss/tankman:3 mp/ger_ss/tankman2:1 ) | years 45
+{"ostwind(ger_ss)" "Flakpanzer IV 'Ostwind'"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- button squad1, group squad_mech_ss --
+; [new] card "ss_reconnaissance_sdkfz_250(ger_ss)" cost 309 lvl 1 | soldiers vehicle_supporter x2, grenadier_sl, grenadier_sl_asst, grenadier_mg x2, grenadier_mg_asst x2, grenadier_rifle x4 | vehicles np_sdkfz250_1, np_sdkfz250_1 | tags frontline_cp infantry ger_ss 42 | units/ger_ss/squads_42.set:61
+{"ss_reconnaissance_sdkfz_250(ger_ss)" "SS Reconnaissance Squad in SdKfz 250/1"}
+; -- button squad1, group squad_mot_ss --
+; [new] card "ss_reconnaissance(ger_ss)" cost 387 lvl 1 | soldiers vehicle_supporter x4, grenadier_sl, grenadier_mg x2, grenadier_mg_asst x2, grenadier_rifle x3 | vehicles schwimmwagen, schwimmwagen, schwimmwagen, schwimmwagen | tags frontline_cp infantry ger_ss 42 | units/ger_ss/squads_42.set:65
+{"ss_reconnaissance(ger_ss)" "SS Reconnaissance Squad in Schwimmwagen"}
+; -- button squad1, group squad_mech_pzgren --
+; [new] card "pzgren_mech_44(ger_ss)" cost 278 lvl 1 | soldiers vehicle_supporter x2, ss_pzgren_sl_stg, ss_pzg_asst_pf60, ss_pzgren_stg, ss_pzgren_pzfst_sa, ss_pzgren_pzfst, ss_pzgren_mg x2, ss_pzgren_mg_asst x2 | vehicles np_sdkfz251_1_late | tags frontline_cp infantry ger_ss inf_only y44 | units/ger_ss/squads_44.set:68
+{"pzgren_mech_44(ger_ss)" "Mechanized Panzergrenadier Squad"}
+; -- button squad1, group squad_mech_lssah --
+; [new] card "lssah_mech_44(ger_ss)" cost 449 lvl 1 | soldiers vehicle_supporter, ss_lssah_pzgren_sl_asst_sa, ss_lssah_pzgren_sl_stg, ss_ls_stg_pf60, ss_lssah_pzgren_pzfst60_sa x2, ss_lssah_pzgren_mg x2, ss_lssah_pzgren_mg_asst x2, ss_lssah_pzgren_at, ss_lssah_pzgren_at2 | vehicles np_sdkfz251_1_late | tags frontline_cp infantry ger_ss inf_only y44 | units/ger_ss/squads_44.set:84
+{"lssah_mech_44(ger_ss)" "Mechanized Elite SS-Panzergrenadier Squad 'LSSAH'"}
+; -- button squad1, group squad_mech_ss --
+; [new] card "ss_reconnaissance_sdkfz_250_44(ger_ss)" cost 309 lvl 1 | soldiers vehicle_supporter x2, ss_grenadier_sl, ss_grenadier_sl_asst_44, ss_grenadier_mg x2, ss_grenadier_mg_asst x2, ss_grenadier_rifle x4 | vehicles np_sdkfz250_1, np_sdkfz250_1 | tags frontline_cp infantry ger_ss inf_only y44 | units/ger_ss/squads_44.set:88
+{"ss_reconnaissance_sdkfz_250_44(ger_ss)" "SS Reconnaissance Squad in SdKfz 250/1"}
+; -- button squad1, group squad_mot_ss --
+; [new] card "ss_reconnaissance_44(ger_ss)" cost 387 lvl 1 | soldiers vehicle_supporter x4, ss_grenadier_sl, ss_grenadier_mg x2, ss_grenadier_mg_asst x2, ss_grenadier_rifle x3 | vehicles schwimmwagen, schwimmwagen, schwimmwagen, schwimmwagen | tags frontline_cp infantry ger_ss inf_only y44 | units/ger_ss/squads_44.set:92
+{"ss_reconnaissance_44(ger_ss)" "SS Reconnaissance Squad in Schwimmwagen"}

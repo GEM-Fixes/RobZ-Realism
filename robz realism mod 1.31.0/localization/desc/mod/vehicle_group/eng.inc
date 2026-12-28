@@ -63,3 +63,19 @@
 {"bofors_towed_eng" "40mm M1 Bofors L/60 W/ M3"}
 ; [new] card "m8_howitzer(eng)" cost 320 lvl 1 | soldiers vehicle_supporter x2 | vehicles m8_howitzer | tags artillery all 44 45 | units/eng/vehicles_43-44.set:47
 {"m8_howitzer(eng)" "75mm Pack Howitzer M8"}
+; -- 2026-12-24 missing years and copies from other armies (BALANCE.md 0zzzzzzzzz9), written by hand --
+; [new] card "m4a2(eng)" cost 350/400 | m4a2 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) | years 43 44 45
+{"m4a2(eng)" "Sherman III"}
+; [new] card "m4sherman(eng)" cost 340/380 | m4sherman ( mp/eng/tankman:4 mp/eng/tankman2:1 ) | years 44 45
+{"m4sherman(eng)" "Sherman I"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- button squad1, group squad_33 --
+; [new] card "mech_rifles_41(eng)" cost 144 lvl 5 | soldiers eng_inf42_sl, eng_mgun, eng_boys_rfl, eng_rifleman x5 | vehicles bedford | tags frontline_cp infantry eng inf_only 41 | units/eng/squads_40-41.set:46
+{"mech_rifles_41(eng)" "Motor Section"}
+; [new] card "mech_rifles_44(eng)" cost 307 lvl 5 | soldiers eng_squadleader, eng_squadleader_asst, eng_rifleman_smoke x4, eng_rifle_grenadier, eng_mgun, eng_mgun_asst, eng_piat_rifle | vehicles m3_eng | tags frontline_cp infantry eng inf_only y44 y45 | units/eng/squads_42-45.set:110
+{"mech_rifles_44(eng)" "Mechanized Rifle Section"}
+; -- button squad1, group squad_drop --
+; [new] card "paratroopers_drop_42(eng)" cost 280 lvl 1 | soldiers eng_para_cpl_mk2, eng_para_sic_mk2, eng_paratrooper_bren x3, eng_para_mor_r, eng_paratrooper_carbine x4 | vehicles airborne_spawner | tags frontline_cp infantry eng inf_only 42 43 | units/eng/squads_42-45.set:163
+{"paratroopers_drop_42(eng)" "Paradropped Paratrooper Section"}
+; [new] card "stormtroopers_drop_43(eng)" cost 313 lvl 1 | soldiers sas_cpl_mk2, sas_2ic_mk2, sas_piat_mk2, sas_boys_mk2, eng_sas_bren2 x2, eng_sas_bren2_assist x2, eng_sas_rifle1, eng_sas_at_rifle_assist | vehicles airborne_spawner | tags frontline_cp infantry eng inf_only 43 | units/eng/squads_42-45.set:167
+{"stormtroopers_drop_43(eng)" "Paradropped SAS Section"}

@@ -19,6 +19,8 @@
 ("unit_vehicle_supporters" side(ger2) name(r12_ger2) breed(vehicle_supporter) crew(2) charge(0) tags(all 44 45) group(b3) button(v1) score(105) weight(0) points(2) level(1) cost(105) fore(0.0))		;0sec
 ("unit_vehicle_supporters" side(ger2) name(kfz15_gun) breed(vehicle_supporter) crew(3) charge(30) tags(all 44 45) group(b2) button(v1) score(125) weight(0) points(5) level(1) cost(125) fore(0.0))		;30sec
 ("unit_vehicle_supporters" side(ger2) name(sdkfz250_1_single) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(b1) button(v1) score(140) weight(0) points(5) level(1) cost(140) fore(-17.0)) 	;180sec
+; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
+("unit_vehicle_supporters_info_sided" side(ger2) name(np_sdkfz251_1_late) vehicle1(np_sdkfz251_1_late) crew(2) charge(10) tags(all y44 y45) group(b10) button(v1) level(1) cost(140) fore(-17.0))
 
 ("unit_vehicle_supporters_info" side(ger2) name(np_sdkfz8_ger2) vehicle1(np_sdkfz8) crew(2) charge(0) tags(44) group(b6_sdkfz8) button(v1) level(1) cost(180) fore(0.0)) ;0sec ; 2026-12-22 was group(b6) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 
@@ -40,6 +42,10 @@
 ("unit_vehicle_supporters_noinfo" side(ger2) name(2cm_flak38_ger2) vehicle1(2cm_flak38) crew(2) charge(30) tags(all 44 45) group(c3) button(v2) level(1) cost(200) fore(-2.0))	;30sec
 
 ("unit_vehicle_supporters_noinfo" side(ger2) name(37mm_flak_36_ger2) vehicle1(37mm_flak_36) crew(2) charge(30) tags(all 44 45) group(c4) button(v2) level(1) cost(250) fore(-5.0))	;180sec
+; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
+("unit_vehicle_supporters_info_sided" side(ger2) name(2cm_flakvierling38) vehicle1(2cm_flakvierling38) crew(4) charge(30) tags(all y44 y45) group(c31) button(v2) level(1) cost(250) fore(-4.0))
+("unit_vehicle_supporters_info_sided" side(ger2) name(75mm_leig18) vehicle1(75mm_leig18) crew(2) charge(60) tags(artillery all y44 y45) group(c18) button(v2) level(1) cost(310) fore(-1.0))
+("unit_vehicle_supporters_info_sided" side(ger2) name(15_cm_sig33) vehicle1(15_cm_sig33) crew(2) charge(60) tags(artillery all y44 y45) group(c133) button(v2) level(1) cost(750) fore(-9.0))
 ("unit_howitzer_tractor" side(ger2) name(37mm_flak_36_towed_ger2) vehicle1(sdkfz251_1_late) vehicle2(37mm_flak_36) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(30) tags(44) group(c4) button(v2) level(1) cost(325) fore(-5.0))	;180sec
 
 ("unit_vehicle_supporters" side(ger2) name(pak36_ger2) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44 45) group(c8) button(v2) score(150) weight(0) points(10) level(1) cost(150) fore(0.0))			;0sec
@@ -87,6 +93,10 @@
 
 ("unit_tank" side(ger2) name(sdkfz7_2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 44 45 light) group(d6) button(v3) score(275) weight(0) points(5) level(1) cost(275) fore(-52))		;530sec
 ("unit_tank" side(ger2) name(ostwind_ger2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(30) tags(all 44 45 medium) group(d7) button(v3) score(300) weight(0) points(10) level(1) cost(300) fore(-18.33)) 	;560sec
+; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
+("unit_tank_info_sided" side(ger2) name(welberwind) vehicle1(welberwind) crew1(3) crew2(1) charge(30) tags(all medium y44 y45) group(d10) button(v3) level(1) cost(250) fore(-13))
+("unit_vehicle_supporters_info_sided" side(ger2) name(np_sdkfz251_17) vehicle1(np_sdkfz251_17) crew(3) charge(10) tags(all light y44 y45) group(d8) button(v3) level(1) cost(220) fore(-36.0))
+("unit_vehicle_supporters_info_sided" side(ger2) name(np_sdkfz251_9) vehicle1(np_sdkfz251_9) crew(3) charge(10) tags(all light y44 y45) group(d9) button(v3) level(1) cost(280) fore(-36.0))
 
 
 
@@ -104,11 +114,15 @@
 
 ;   Button 5
 
+("unit_tank" side(ger2) name(marder_2_ger2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium all 44 45) group(f0_marder2) button(v5) score(625) weight(0) points(15) level(1) cost(625) fore(-74.0))
 ("unit_tank_info_commander_first" side(ger2) name(stug3g_ger2) vehicle1(stug3g_vet) crew1(3) crew2(1) charge(10) tags(medium all 43 44 45) group(f2) button(v5) level(1) cost(750) fore(-94.0))	;950sec  ;vetted
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
 ("unit_tank_info_commander_first_sided" side(ger2) name(stug4g) vehicle1(stug4g) crew1(3) crew2(1) charge(10) tags(medium all 44 45) group(f3) button(v5) level(1) cost(750) fore(-94.0))
 ; 2026-12-04 commented German card stug3f_8 written with s(ger) moved to ger/vehicles_44.set, owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
 ("unit_tank" side(ger2) name(hetzer_ger2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 44 45 medium) group(f1) button(v5) score(750) weight(0) points(15) level(1) cost(750) fore(-83.0))	;870sec ;vetted
+; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
+("unit_tank_info_sided" side(ger2) name(jagdpanzer_iv_l48) vehicle1(jagdpanzer_iv_l48) crew1(3) crew2(1) charge(10) tags(medium all y44 y45) group(f12) button(v5) level(1) cost(675) fore(-94.0))
+("unit_tank_info_sided" side(ger2) name(jagdpanzer_iv) vehicle1(jagdpanzer_iv) crew1(3) crew2(1) charge(60) tags(heavy all y44 y45) group(f13) button(v5) level(1) cost(1200) fore(-24.0))
 
 
 ("unit_tank" side(ger2) name(nashorn_ger2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all 44 45 heavy) group(f4) button(v5) score(1450) weight(0) points(30) level(1) cost(1450) fore(-31.67))	;1900sec ;vetted
@@ -141,6 +155,9 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 214.62}}
 ("unit_infantry_sided_members3" side(ger2) name(strafbataillon_hero) member1(ost_straf_ppsh:6) member2(ost_straf_mauzer:18) member3(ost_straf_mp28:6) charge(240) tags(all 44 45 hero) group(h3_sp1) button(hero) level(1) cost(2.0) fore(-0.5)) ; 2026-12-22 was group(h3) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
+;------------------------------Borgward B IV 'Wanze'------------------------------
+("unit_vehicle_members_sided" side(ger2) name(borgward_wanze_hero) vehicle1(sdkfz301wanze) member1(tankman2:1) member2(tankman:1) charge(120) tags(medium hero y45) group(h_borgward_wanze) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: rebuilt B IV carriers, Berlin, April 1945.
+
 ;{price {rule hero_squad} {paid "sp"} {cost 12} {members 6000}}
 {"veteran_officer_hero(ger2)"		("i1" c(600)					t(all 44 45 hero officer super_officer) s(ger2) n1(ost_officer2:4) g(h3_sp2) b(hero)) {level 1} {cost 12.0} {fore 0.0}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i2 (n2 unset: mp/ger2/%n2) ; 2026-12-22 was g(h3) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
@@ -151,7 +168,7 @@
 
 ("unit_vehicle_members_sided" side(ger2) name(sdkfz_234_3_hero) vehicle1(sdkfz234_3) member1(tankman:2) member2(tankman2:1) charge(280) tags(all 44 45 hero) group(h5) button(hero) level(1) cost(3.0) fore(-0.71)) ;480sec
 
-("unit_vehicle_members_sided" side(ger2) name(sdkfz_234_4_hero) vehicle1(sdkfz234_4) member1(tankman:2) member2(tankman2:1) charge(360) tags(all 45 hero) group(h7) button(hero) level(1) cost(5.0) fore(-0.875)) ;675sec
+("unit_vehicle_members_sided" side(ger2) name(sdkfz_234_4_hero) vehicle1(sdkfz234_4) member1(tankman:2) member2(tankman2:1) charge(360) tags(all hero 44 45) group(h7) button(hero) level(1) cost(5.0) fore(-0.875)) ;675sec
 
 ;{price {rule hero_squad} {paid "sp"} {cost 4} {members 12} {note "no breed file, not in the sum: ger2/ost_rifle; vehicle not in the sum: t34_3_ger2"}}
 ("unit_vehicle_members_sided" side(ger2) name(beutepanzer_t_34_85_hero) vehicle1(t34_3_ger2) member1(tankman:3) member2(tankman2:1) charge(600) tags(all 44 45 hero) group(h9) button(hero) level(1) cost(4.0) fore(-1.0))	;1200sec ; 2026-11-29 cardfix pass2, owner: "they should be tank crew" - was unit_vehicles1_members3_sided_2 ... member3(ost_rifle:4) (no breed file)

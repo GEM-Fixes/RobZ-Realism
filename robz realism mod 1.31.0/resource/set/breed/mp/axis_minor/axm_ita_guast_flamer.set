@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; axm_ita_guast_flamer: assault engineer with a flamethrower (American model, RobZ has no Italian one); made from axis_minor/axm_ita_bersaglieri_smg, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ita-inf-smg) portrait(ita_soldier3) icon(flamer) priority(0) nation(ita))
+	("breed_armor" head(helmet_ita_m33))
+	{perks
+		("soldier_smg_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "flame_thrower"}
+		{item "balloon" filling "fuel" 40}
+		{item "bandage" 5}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

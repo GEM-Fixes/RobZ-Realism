@@ -96,3 +96,81 @@
 {"at_miners(jap)" "Combat Engineers (AT Mines)"}
 ; [changed] card "sappers(jap)" cost 70 lvl 1 | soldiers jap_saper x2 | tags infantry all inf_only engineers 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:52
 {"sappers(jap)" "Mine Disposal Experts"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group squad_2 --
+; [new] card "smgs_42_42(jap)" cost 146 lvl 1 | soldiers sqlead2_y42, smg2_y42 x3, rifle2b x10, mgun2 | tags frontline_cp infantry jap 42 | units/jap/squads_42-43.set:17
+{"smgs_42_42(jap)" "Assault Section"}
+; -- group squad_3 --
+; [new] card "riflemans_t96_41(jap)" cost 157 lvl 1 | soldiers rifleb x14, mgun2 | tags frontline_cp infantry jap 41 | units/jap/squads_42-43.set:21
+{"riflemans_t96_41(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] card "riflemans_t96_42_2_41(jap)" cost 138 lvl 1 | soldiers rifleb x14, mgun2 | tags frontline_cp infantry jap 41 | units/jap/squads_42-43.set:23
+{"riflemans_t96_42_2_41(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] card "riflemans_t96_42_3_41(jap)" cost 138 lvl 1 | soldiers rifleb x14, mgun2 | tags frontline_cp infantry jap 41 | units/jap/squads_42-43.set:25
+{"riflemans_t96_42_3_41(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; -- group squad_jap_assault_flame --
+; [new] card "jap_assault_flame(jap)" cost 139 lvl 1 | soldiers rifleb x5, otsu_sa x6, jap_flamer | tags frontline_cp infantry jap inf_only 43 | units/jap/squads_42-43.set:34
+{"jap_assault_flame(jap)" "Company Assault Squad W/ Flamethrower"}
+; -- group squad_jap_rifle_t11 --
+; [new] card "jap_rifle_t11(jap)" cost 157 lvl 1 | soldiers rifleb x14, mgun3 | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:60
+{"jap_rifle_t11(jap)" "Regular Infantry Section W/ Type 11 LMG"}
+; [new] card "jap_rifle_t11x2(jap)" cost 138 lvl 1 | soldiers rifleb x14, mgun3 | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:62
+{"jap_rifle_t11x2(jap)" "Regular Infantry Section W/ Type 11 LMG"}
+; [new] card "jap_rifle_t11x3(jap)" cost 138 lvl 1 | soldiers rifleb x14, mgun3 | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:64
+{"jap_rifle_t11x3(jap)" "Regular Infantry Section W/ Type 11 LMG"}
+; [new] card "jap_rifle_t11x4(jap)" cost 100 lvl 1 | soldiers rifleb, light_mortar x3, light_mortar_asst x6 | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:66
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"jap_rifle_t11x4(jap)" "Regular Infantry Section W/ Type 11 LMG"}
+; -- group squad_jap_cavalry --
+; [new] card "jap_cavalry(jap)" cost 151 lvl 1 | soldiers cav_t44 x10, mgun2 | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:70
+{"jap_cavalry(jap)" "Cavalry Section"}
+; -- group squad_jap_engineers --
+; [new] card "jap_engineers(jap)" cost 110 lvl 1 | soldiers rifleb x8, otsu_sa x3, eng_det38 | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:74
+{"jap_engineers(jap)" "Combat Engineer Section"}
+; -- group squad_55 --
+; [new] card "elites_ig_41(jap)" cost 213 lvl 1 | soldiers ig_r38_y41 x13, ig_t96_y41 x2 | tags frontline_cp infantry jap 41 | units/jap/squads_42-43.set:78
+{"elites_ig_41(jap)" "Imperial Guard Section"}
+; [new] card "elites_ig_42_42(jap)" cost 217 lvl 1 | soldiers ig_r99_y42 x11, ig_t99_y42 x2, ig_smg_y42 x2 | tags frontline_cp infantry jap 42 | units/jap/squads_42-43.set:82
+{"elites_ig_42_42(jap)" "Imperial Guard Section"}
+; -- group squad_5 --
+; [new] card "elites_42_takasago_42(jap)" cost 246 lvl 1 | soldiers tk_r99_y42 x11, tk_smg_y42 x2, tk_t99_y42 x2 | tags frontline_cp infantry jap 42 | units/jap/squads_42-43.set:86
+{"elites_42_takasago_42(jap)" "Takasago Section"}
+; [new] card "elites_42_42(jap)" cost 265 lvl 1 | soldiers te_r38_y42 x9, te_t96_y42 x2, te_smg_y42 x4 | tags frontline_cp infantry jap 42 | units/jap/squads_42-43.set:90
+{"elites_42_42(jap)" "Teishin Paratrooper Section"}
+; -- group squad_jap_snlf_rifle --
+; [new] card "jap_snlf_rifle(jap)" cost 139 lvl 1 | soldiers snlf_r38 x12, snlf_t96 | tags frontline_cp infantry jap inf_only 41 42 43 | units/jap/squads_42-43.set:120
+{"jap_snlf_rifle(jap)" "SNLF Rifle Section"}
+; -- group squad_1 --
+; [new] card "home_guards_44(jap)" cost 106 lvl 1 | soldiers jap_charger_rifle x15 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:17
+{"home_guards_44(jap)" "Gun Banzai Chargers"}
+; -- group squad_2 --
+; [new] card "smgs_44(jap)" cost 168 lvl 1 | soldiers sqlead2_44smg, jap_smg2b x4, jap_rifle2 x9, jap_mgun | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:23
+{"smgs_44(jap)" "Assault Section"}
+; -- group squad_3 --
+; [new] card "riflemans_t96_44(jap)" cost 177 lvl 1 | soldiers jap_rifleb x10, jap_mgun2, mgun2_asst, mgun2_ammo x3, gren_at38 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:31
+{"riflemans_t96_44(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] card "riflemans_t96_2_44(jap)" cost 156 lvl 1 | soldiers jap_rifleb x10, jap_mgun2, mgun2_asst, mgun2_ammo x3, gren_at38 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:33
+{"riflemans_t96_2_44(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] card "riflemans_t96_3_44(jap)" cost 156 lvl 1 | soldiers jap_rifleb x10, jap_mgun2, mgun2_asst, mgun2_ammo x3, gren_at38 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:35
+{"riflemans_t96_3_44(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] card "riflemans_t96_4_44(jap)" cost 100 lvl 1 | soldiers jap_rifleb, jap_light_mortar x3, light_mortar_asst x6 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:37
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"riflemans_t96_4_44(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] card "riflemans_44(jap)" cost 177 lvl 1 | soldiers jap_rifle x10, jap_mgun, mgun_asst, mgun_ammo x3, jap_rifle_grenadier | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:41
+{"riflemans_44(jap)" "Regular Infantry Section W/ Type 99 LMG"}
+; [new] card "riflemans_2_44(jap)" cost 156 lvl 1 | soldiers jap_rifle x10, jap_mgun, mgun_asst, mgun_ammo x3, jap_rifle_grenadier | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:43
+{"riflemans_2_44(jap)" "Regular Infantry Section W/ Type 99 LMG"}
+; [new] card "riflemans_3_44(jap)" cost 156 lvl 1 | soldiers jap_rifle x10, jap_mgun, mgun_asst, mgun_ammo x3, jap_rifle_grenadier | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:45
+{"riflemans_3_44(jap)" "Regular Infantry Section W/ Type 99 LMG"}
+; [new] card "riflemans_4_44(jap)" cost 100 lvl 1 | soldiers jap_rifle, jap_light_mortar x3, light_mortar_asst x6 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:47
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"riflemans_4_44(jap)" "Regular Infantry Section W/ Type 99 LMG"}
+; -- group squad_55 --
+; [new] card "elites_ig_44(jap)" cost 227 lvl 1 | soldiers jap_kanoeshidan_rifle_apminer x10, jap_kanoeshidan_mg x2, jap_kanoeshidan_type100_44 x2, jap_rifle_grenadier | tags frontline_cp infantry jap inf_only y44 | units/jap/squads_44-45.set:59
+{"elites_ig_44(jap)" "Imperial Guard Section"}
+; -- group squad_5 --
+; [new] card "elites_takasago_44(jap)" cost 250 lvl 1 | soldiers jap_elite_takasago_rifle2 x8, jap_elite_takasago_smg2 x5, jap_elite_takasago_lmg x2 | tags frontline_cp infantry jap inf_only y44 y45 | units/jap/squads_44-45.set:112
+{"elites_takasago_44(jap)" "Takasago Section"}
+; [new] card "stormtroopers_45(jap)" cost 294 lvl 1 | soldiers jap_snlf_rifle_type99 x8, jap_snlf_mg_type99 x2, jap_snlf_at x2, jap_snlf_type100_44 | tags frontline_cp infantry jap inf_only y45 | units/jap/squads_44-45.set:127
+{"stormtroopers_45(jap)" "SNLF Section"}
+; [new] card "stormtroopers_44(jap)" cost 249 lvl 1 | soldiers jap_snlf_rifle_type99 x8, jap_snlf_mg_type99 x2, snlf_gren_at x2, jap_snlf_type100_44 | tags frontline_cp infantry jap inf_only y44 | units/jap/squads_44-45.set:131
+{"stormtroopers_44(jap)" "SNLF Section"}

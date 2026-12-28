@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; squadleader_m1: rifle squad leader with an M1 rifle, 1942; made from usa/squadleader, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-usa-inf-rfl) portrait(usa_soldier3) icon(squadleader) priority(2) nation(usa))
+	("breed_armor" head(helmet2_usa))
+	{perks
+		("soldier_rifle_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_garand")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		("give_1_or_2" item(grenade smoke))
+		("give_chance" item(grenade m15_smoke) chance(50))
+		{in_hands 0}
+	}
+}

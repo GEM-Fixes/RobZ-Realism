@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; axm_fin_baz_as: Panzerschreck assistant 1944, M/27 rifle and rockets; made from axis_minor/axm_fin_inf_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(fin-sum-inf-rfl) portrait(fin_soldier3) icon(bazooker) priority(3) nation(fin))
+	("breed_armor" head(helmet_fin_m16))
+	{perks
+		("soldier_rifle_3" rocket(3) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin_fin")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(1))
+		{item "ammo panzershreck" 5}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

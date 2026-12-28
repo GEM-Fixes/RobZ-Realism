@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; eng_para_piat: parachute PIAT man with a Sten Mk.V, 1944 on; made from eng/eng_bazooker, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-eng-para-inf) portrait(eng_soldier5) icon(bazooker) priority(3) nation(eng))
+	("breed_armor" head(helmet_eng_para_camo))
+	{perks
+		("soldier_smg_4" rocket(4) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "weapon piatrocket" filled}
+		("smg_sten_v")
+		{item "bandage" 5}
+		("give" item(grenade n73at) count(1))
+		{item "ammo piatrocket" 7}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -166,6 +166,7 @@
 {"staghound_mk3"                       ("robz_cw_armoured_car")}
 {"steyr_rso"                           ("robz_cw_armoured_car")}
 {"t20"                                 ("robz_cw_armoured_car")}
+{"t20_fin"                             ("robz_cw_armoured_car")}
 {"type93scout"                         ("robz_cw_armoured_car")}
 {"universal_carrier"                   ("robz_cw_armoured_car")}
 {"universal_carrier_ptrs"              ("robz_cw_armoured_car")}
@@ -191,6 +192,7 @@
 {"dodge"                               ("robz_cw_car")}
 {"dodgewc55"                           ("robz_cw_car")}
 {"fiat35"                              ("robz_cw_car")}
+{"fiat35_eng"                          ("robz_cw_car")}
 {"fiat626_art"                         ("robz_cw_car")}
 {"fiat626_inf"                         ("robz_cw_car")}
 {"fiataa35"                            ("robz_cw_car")}
@@ -203,6 +205,7 @@
 {"gmc_eng"                             ("robz_cw_car")}
 {"gmc_inf"                             ("robz_cw_car")}
 {"isuzutx40"                           ("robz_cw_car")}
+{"isuzutx40_inf"                       ("robz_cw_car")}
 {"isuzutx40_aa"                        ("robz_cw_car")}
 {"isuzutx40_eng"                       ("robz_cw_car")}
 {"isuzutx40_mort"                      ("robz_cw_car")}
@@ -210,12 +213,14 @@
 {"kfz15_gun"                           ("robz_cw_car")}
 {"kubel_mgun"                          ("robz_cw_car")}
 {"kubel_mgun_34"                       ("robz_cw_car")}
+{"kubel"                               ("robz_cw_car")}
 {"np_sdkfz251_1_late_single"           ("robz_cw_car")}
 {"np_sdkfz8"                           ("robz_cw_car")}
 {"np_sdkfz8_single"                    ("robz_cw_car")}
 {"np_willys50"                         ("robz_cw_car")}
 {"np_willysat"                         ("robz_cw_car")}
 {"np_willysmb"                         ("robz_cw_car")}
+{"np_willysmb_en"                      ("robz_cw_car")}
 {"np_willysmb_50"                      ("robz_cw_car")}
 {"schwimmwagen"                        ("robz_cw_car")}
 {"willysmb_eng"                        ("robz_cw_car")}

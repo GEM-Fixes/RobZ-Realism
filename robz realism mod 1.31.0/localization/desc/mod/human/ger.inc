@@ -531,3 +531,220 @@
 	{"grenadier_stg_43" "<c(c3baae)>Grenadier"}
 	{"jager_rifle" "<c(c3baae)>Jäger"}
 }
+; -- squads of 2026-12-24 --
+; [new] first in card "pioneers_41(ger)" ger/squad1 cost 171 | units/ger/squads_41.set:54
+{"pio_sl" "<c(c3baae)>Pionier Gruppenführer [Unteroffizier]"}
+; [new] first in card "pioneers_41(ger)" ger/squad1 cost 171 | units/ger/squads_41.set:54
+{"pio_mg_39" "<c(c3baae)>Pionier MG-Schütze"}
+; [new] first in card "pioneers_41(ger)" ger/squad1 cost 171 | units/ger/squads_41.set:54
+{"pio_charge" "<c(c3baae)>Pionier"}
+; [new] first in card "krad_rifles(ger)" ger/squad1 cost 183 | units/ger/squads_41.set:50
+{"krad_sl" "<c(c3baae)>Kradschützen Gruppenführer [Unteroffizier]"}
+; [new] first in card "krad_rifles(ger)" ger/squad1 cost 183 | units/ger/squads_41.set:50
+{"krad_rifle" "<c(c3baae)>Kradschütze"}
+; [new] first in card "krad_rifles(ger)" ger/squad1 cost 183 | units/ger/squads_41.set:50
+{"krad_smg" "<c(c3baae)>Kradschütze"}
+; [new] first in card "dak_rifles_41(ger)" ger/squad1 cost 134 | units/ger/squads_41.set:34
+{"dak_squadleader" "<c(c3baae)>Afrikakorps Gruppenführer [Unteroffizier]"}
+; [new] first in card "dak_rifles_41(ger)" ger/squad1 cost 134 | units/ger/squads_41.set:34
+{"dak_ober" "<c(c3baae)>Afrikakorps Obergrenadier"}
+; [new] first in card "dak_rifles_41(ger)" ger/squad1 cost 134 | units/ger/squads_41.set:34
+{"dak_rifle" "<c(c3baae)>Afrikakorps Schütze"}
+; [new] first in card "dak_rifles_41(ger)" ger/squad1 cost 134 | units/ger/squads_41.set:34
+{"dak_mg_39" "<c(c3baae)>Afrikakorps MG-Schütze"}
+; [new] first in card "dak_rifles_41(ger)" ger/squad1 cost 134 | units/ger/squads_41.set:34
+{"dak_mg_asst" "<c(c3baae)>Afrikakorps MG Asst."}
+; [new] first in card "dak_rifles_42(ger)" ger/squad1 cost 164 | units/ger/squads_42.set:34
+{"dak_sa_41" "<c(c3baae)>Afrikakorps Schütze"}
+; [new] first in card "dak_rifles_42(ger)" ger/squad1 cost 164 | units/ger/squads_42.set:34
+{"dak_rifle_grenadier" "<c(c3baae)>Afrikakorps Schütze"}
+; [new] first in card "dak_rifles_42(ger)" ger/squad1 cost 164 | units/ger/squads_42.set:34
+{"dak_mg" "<c(c3baae)>Afrikakorps MG-Schütze"}
+; [new] first in card "dak_rifles_43(ger)" ger/squad1 cost 164 | units/ger/squads_43.set:34
+{"dak_sa" "<c(c3baae)>Afrikakorps Schütze"}
+; [new] first in card "lw_field_44(ger)" ger/squad1 cost 135 | units/ger/squads_44.set:53
+{"lwfd_sl" "<c(c3baae)>Luftwaffen-Feld Gruppenführer [Unteroffizier]"}
+; [new] first in card "lw_field_42(ger)" ger/squad1 cost 126 | units/ger/squads_42.set:38
+{"lwfd_sl_42" "<c(c3baae)>Luftwaffen-Feld Gruppenführer [Unteroffizier]"}
+; [new] first in card "lw_field_42(ger)" ger/squad1 cost 126 | units/ger/squads_42.set:38
+{"lwfd_mg_42" "<c(c3baae)>Luftwaffen-Feld MG-Schütze"}
+; [new] first in card "lw_field_42(ger)" ger/squad1 cost 126 | units/ger/squads_42.set:38
+{"lwfd_mg_asst_42" "<c(c3baae)>Luftwaffen-Feld MG Asst."}
+; [new] first in card "lw_field_42(ger)" ger/squad1 cost 126 | units/ger/squads_42.set:38
+{"lwfd_rifle_42" "<c(c3baae)>Luftwaffen-Feld Jäger"}
+; [new] first in card "lw_field_44(ger)" ger/squad1 cost 135 | units/ger/squads_44.set:53
+{"lwfd_mg" "<c(c3baae)>Luftwaffen-Feld MG-Schütze"}
+; [new] first in card "lw_field_44(ger)" ger/squad1 cost 135 | units/ger/squads_44.set:53
+{"lwfd_mg_asst" "<c(c3baae)>Luftwaffen-Feld MG Asst."}
+; [new] first in card "lw_field_44(ger)" ger/squad1 cost 135 | units/ger/squads_44.set:53
+{"lwfd_rifle" "<c(c3baae)>Luftwaffen-Feld Jäger"}
+; [new] first in card "lw_field_44(ger)" ger/squad1 cost 135 | units/ger/squads_44.set:53
+{"lwfd_pzfst" "<c(c3baae)>Luftwaffen-Feld Jäger"}
+; [new] first in card "lw_field_44(ger)" ger/squad1 cost 135 | units/ger/squads_44.set:53
+{"lwfd_smg" "<c(c3baae)>Luftwaffen-Feld Jäger"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners(ger)" ger/squad2 cost 100 | units/ger/squads_41.set:144
+{"ap_miner_41" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners(ger)" ger/squad2 cost 150 | units/ger/squads_41.set:147
+{"at_miner_41" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "at_rifles(ger)" ger/squad2 cost 84 | units/ger/squads_41.set:109
+{"at_rifle_41" "<c(c3baae)>AT-Rifle Rifleman"}
+; [new] first in card "at_rifles(ger)" ger/squad2 cost 84 | units/ger/squads_41.set:109
+{"at_rifle_as41" "<c(c3baae)>AT-Rifle Support Infantry"}
+; [new] first in card "at_rifles(ger)" ger/squad2 cost 84 | units/ger/squads_42.set:126
+{"at_rifle_as42" "<c(c3baae)>AT-Rifle Support Infantry"}
+; [new] first in card "fallschirm_pioneer(ger)" ger/squad1 cost 216 | units/ger/squads_41.set:77
+{"fj_pio_charge" "<c(c3baae)>Fallschirmjäger Pionier"}
+; [new] first in card "fallschirm_pioneer(ger)" ger/squad1 cost 216 | units/ger/squads_41.set:77
+{"fj_pio_detect" "<c(c3baae)>Fallschirmjäger Pionier"}
+; [new] first in card "fallschirm_pioneer(ger)" ger/squad1 cost 216 | units/ger/squads_41.set:77
+{"fj_pio_mines" "<c(c3baae)>Fallschirmjäger Pionier"}
+; [new] first in card "fallschirm_pioneer_44(ger)" ger/squad1 cost 204 | units/ger/squads_44.set:170
+{"fj_pio_pzf60" "<c(c3baae)>Fallschirmjäger Pionier"}
+; [new] first in card "elites_42(ger)" ger/squad1 cost 372 | units/ger/squads_42.set:85
+{"fj_sa41" "<c(c3baae)>Fallschirmjäger"}
+; [new] first in card "fusiliers_42(ger)" ger/squad1 cost 183 | units/ger/squads_42.set:49
+{"fus_rgren" "<c(c3baae)>Fusilier Gewehrgranat-Schütze"}
+; [new] first in card "grenadiers_elite_43(ger)" ger/squad1 cost 312 | units/ger/squads_43.set:90
+{"gd_sa41" "<c(c3baae)>Panzergrenadier 'Grossdeutschland'"}
+; [new] first in card "grenadiers_elite_44(ger)" ger/squad1 cost 331 | units/ger/squads_44.set:146
+{"gd_sla_pzf60" "<c(c3baae)>Panzergrenadier SL Asst. [Obergefreiter] 'Grossdeutschland'"}
+; [new] first in card "grenadiers_elite_43(ger)" ger/squad1 cost 312 | units/ger/squads_43.set:90
+{"gd_sniper98k" "<c(c3baae)>Panzergrenadier Scharfschütze 'Grossdeutschland'"}
+; [new] first in card "gebirgsjager_44_44(ger)" ger/squad1 cost 251 | units/ger/squads_44.set:150
+{"geb_pzf60" "<c(c3baae)>Gebirgsjäger"}
+; [new] in a card that only Conquest sells
+{"gebpio_charge" "<c(c3baae)>Gebirgsjäger Pionier"}
+; [new] first in card "mountain_pioneer_squad_hero(ger)" ger/hero cost 2.0 | units/ger/vehicles_41.set:117
+{"gebpio_detect" "<c(c3baae)>Gebirgsjäger Pionier"}
+; [new] first in card "mountain_pioneer_squad_hero(ger)" ger/hero cost 2.0 | units/ger/vehicles_41.set:117
+{"gebpio_mines" "<c(c3baae)>Gebirgsjäger Pionier"}
+; [new] first in card "stuka_dive_bomber_forward_air_controller_hero(ger)" ger/hero cost 4.0 | units/ger/vehicles_41.set:131
+{"ger_radio_air" "<c(c3baae)>Luftwaffe Forward Air Controller"}
+; [new] first in card "grenadiers_44_44(ger)" ger/squad1 cost 163 | units/ger/squads_44.set:98
+{"gr_pzf60" "<c(c3baae)>Grenadier"}
+; [new] first in card "lw_field_44(ger)" ger/squad1 cost 124 | units/ger/squads_44.set:101
+{"lwfd_pzf60" "<c(c3baae)>Luftwaffen-Feld Jäger"}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_mg_39" "<c(c3baae)>Marine-Grenadier MG-Schütze"}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_mg_asst" "<c(c3baae)>Marine-Grenadier MG Asst."}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_pzf60" "<c(c3baae)>Marine-Grenadier"}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_rifle" "<c(c3baae)>Marine-Grenadier"}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_sl" "<c(c3baae)>Marine-Grenadier Gruppenführer [Unteroffizier]"}
+; [new] first in card "eastern_battalion(ger)" ger/squad1 cost 85 | units/ger/squads_42.set:46
+{"ostb_leader" "<c(c3baae)>Ost-Bataillon Gruppenführer [Unteroffizier]"}
+; [new] first in card "eastern_battalion(ger)" ger/squad1 cost 85 | units/ger/squads_42.set:46
+{"ostb_rifle" "<c(c3baae)>Ost-Freiwilliger"}
+; [new] first in card "motorized_panzergrenadier_44(ger)" ger/squad1 cost 261 | units/ger/squads_44.set:131
+{"pg_pzf60" "<c(c3baae)>Panzergrenadier"}
+; [new] first in card "motorized_panzergrenadier_44(ger)" ger/squad1 cost 261 | units/ger/squads_44.set:131
+{"pg_rgren" "<c(c3baae)>Panzergrenadier Gewehrgranat-Schütze"}
+; [new] first in card "sappers(ger)" ger/squad2 cost 50 | units/ger/squads_41.set:150
+{"saper_41" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "security_division(ger)" ger/squad1 cost 99 | units/ger/squads_41.set:38
+{"sec_leader" "<c(c3baae)>Landesschützen Gruppenführer [Unteroffizier]"}
+; [new] first in card "security_division(ger)" ger/squad1 cost 99 | units/ger/squads_41.set:38
+{"sec_mg_39" "<c(c3baae)>Landesschützen MG-Schütze"}
+; [new] first in card "security_division(ger)" ger/squad1 cost 99 | units/ger/squads_41.set:38
+{"sec_mg_asst" "<c(c3baae)>Landesschützen MG Asst."}
+; [new] first in card "security_division_captured(ger)" ger/squad1 cost 95 | units/ger/squads_43.set:42
+{"sec_mg_dp" "<c(c3baae)>Landesschützen MG-Schütze"}
+; [new] first in card "security_division_captured(ger)" ger/squad1 cost 95 | units/ger/squads_43.set:42
+{"sec_mosin" "<c(c3baae)>Landesschütze"}
+; [new] first in card "security_division_captured(ger)" ger/squad1 cost 95 | units/ger/squads_43.set:42
+{"sec_ppsh" "<c(c3baae)>Landesschütze"}
+; [new] first in card "security_division(ger)" ger/squad1 cost 99 | units/ger/squads_41.set:38
+{"sec_rifle" "<c(c3baae)>Landesschütze"}
+; [new] first in card "motorized_panzergrenadier(ger)" ger/squad1 cost 303 | units/ger/squads_43.set:61
+{"stm_rgren" "<c(c3baae)>Panzergrenadier Gewehrgranat-Schütze"}
+; [new] first in card "stormtroopers_43(ger)" ger/squad1 cost 212 | units/ger/squads_43.set:57
+{"stm_sa41" "<c(c3baae)>Panzergrenadier"}
+; [new] first in card "volksgrens_44(ger)" ger/squad1 cost 104 | units/ger/squads_44.set:48
+{"vg_pzf60" "<c(c3baae)>Volksgrenadier"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners(ger)" ger/squad2 cost 100 | units/ger/squads_41.set:144
+{"ap_miner_41" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners(ger)" ger/squad2 cost 150 | units/ger/squads_41.set:147
+{"at_miner_41" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "at_rifles(ger)" ger/squad2 cost 84 | units/ger/squads_41.set:109
+{"at_rifle_41" "<c(c3baae)>AT-Rifle Rifleman"}
+; [new] first in card "at_rifles(ger)" ger/squad2 cost 84 | units/ger/squads_41.set:109
+{"at_rifle_as41" "<c(c3baae)>AT-Rifle Support Infantry"}
+; [new] first in card "at_rifles(ger)" ger/squad2 cost 84 | units/ger/squads_42.set:126
+{"at_rifle_as42" "<c(c3baae)>AT-Rifle Support Infantry"}
+; [new] first in card "fallschirm_pioneer(ger)" ger/squad1 cost 216 | units/ger/squads_41.set:77
+{"fj_pio_charge" "<c(c3baae)>Fallschirmjäger Pionier"}
+; [new] first in card "fallschirm_pioneer(ger)" ger/squad1 cost 216 | units/ger/squads_41.set:77
+{"fj_pio_detect" "<c(c3baae)>Fallschirmjäger Pionier"}
+; [new] first in card "fallschirm_pioneer(ger)" ger/squad1 cost 216 | units/ger/squads_41.set:77
+{"fj_pio_mines" "<c(c3baae)>Fallschirmjäger Pionier"}
+; [new] first in card "fallschirm_pioneer_44(ger)" ger/squad1 cost 204 | units/ger/squads_44.set:170
+{"fj_pio_pzf60" "<c(c3baae)>Fallschirmjäger Pionier"}
+; [new] first in card "elites_42(ger)" ger/squad1 cost 372 | units/ger/squads_42.set:85
+{"fj_sa41" "<c(c3baae)>Fallschirmjäger"}
+; [new] first in card "fusiliers_42(ger)" ger/squad1 cost 183 | units/ger/squads_42.set:49
+{"fus_rgren" "<c(c3baae)>Fusilier Gewehrgranat-Schütze"}
+; [new] first in card "grenadiers_elite_43(ger)" ger/squad1 cost 312 | units/ger/squads_43.set:90
+{"gd_sa41" "<c(c3baae)>Panzergrenadier 'Grossdeutschland'"}
+; [new] first in card "grenadiers_elite_44(ger)" ger/squad1 cost 331 | units/ger/squads_44.set:146
+{"gd_sla_pzf60" "<c(c3baae)>Panzergrenadier SL Asst. [Obergefreiter] 'Grossdeutschland'"}
+; [new] first in card "grenadiers_elite_43(ger)" ger/squad1 cost 312 | units/ger/squads_43.set:90
+{"gd_sniper98k" "<c(c3baae)>Panzergrenadier Scharfschütze 'Grossdeutschland'"}
+; [new] first in card "gebirgsjager_44_44(ger)" ger/squad1 cost 251 | units/ger/squads_44.set:150
+{"geb_pzf60" "<c(c3baae)>Gebirgsjäger"}
+; [new] in a card that only Conquest sells
+{"gebpio_charge" "<c(c3baae)>Gebirgsjäger Pionier"}
+; [new] first in card "mountain_pioneer_squad_hero(ger)" ger/hero cost 2.0 | units/ger/vehicles_41.set:117
+{"gebpio_detect" "<c(c3baae)>Gebirgsjäger Pionier"}
+; [new] first in card "mountain_pioneer_squad_hero(ger)" ger/hero cost 2.0 | units/ger/vehicles_41.set:117
+{"gebpio_mines" "<c(c3baae)>Gebirgsjäger Pionier"}
+; [new] first in card "stuka_dive_bomber_forward_air_controller_hero(ger)" ger/hero cost 4.0 | units/ger/vehicles_41.set:131
+{"ger_radio_air" "<c(c3baae)>Luftwaffe Forward Air Controller"}
+; [new] first in card "grenadiers_44_44(ger)" ger/squad1 cost 163 | units/ger/squads_44.set:98
+{"gr_pzf60" "<c(c3baae)>Grenadier"}
+; [new] first in card "lw_field_44(ger)" ger/squad1 cost 124 | units/ger/squads_44.set:101
+{"lwfd_pzf60" "<c(c3baae)>Luftwaffen-Feld Jäger"}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_mg_39" "<c(c3baae)>Marine-Grenadier MG-Schütze"}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_mg_asst" "<c(c3baae)>Marine-Grenadier MG Asst."}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_pzf60" "<c(c3baae)>Marine-Grenadier"}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_rifle" "<c(c3baae)>Marine-Grenadier"}
+; [new] first in card "naval_infantry(ger)" ger/squad1 cost 118 | units/ger/squads_44.set:80
+{"mar_sl" "<c(c3baae)>Marine-Grenadier Gruppenführer [Unteroffizier]"}
+; [new] first in card "eastern_battalion(ger)" ger/squad1 cost 85 | units/ger/squads_42.set:46
+{"ostb_leader" "<c(c3baae)>Ost-Bataillon Gruppenführer [Unteroffizier]"}
+; [new] first in card "eastern_battalion(ger)" ger/squad1 cost 85 | units/ger/squads_42.set:46
+{"ostb_rifle" "<c(c3baae)>Ost-Freiwilliger"}
+; [new] first in card "motorized_panzergrenadier_44(ger)" ger/squad1 cost 261 | units/ger/squads_44.set:131
+{"pg_pzf60" "<c(c3baae)>Panzergrenadier"}
+; [new] first in card "motorized_panzergrenadier_44(ger)" ger/squad1 cost 261 | units/ger/squads_44.set:131
+{"pg_rgren" "<c(c3baae)>Panzergrenadier Gewehrgranat-Schütze"}
+; [new] first in card "sappers(ger)" ger/squad2 cost 50 | units/ger/squads_41.set:150
+{"saper_41" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "security_division(ger)" ger/squad1 cost 99 | units/ger/squads_41.set:38
+{"sec_leader" "<c(c3baae)>Landesschützen Gruppenführer [Unteroffizier]"}
+; [new] first in card "security_division(ger)" ger/squad1 cost 99 | units/ger/squads_41.set:38
+{"sec_mg_39" "<c(c3baae)>Landesschützen MG-Schütze"}
+; [new] first in card "security_division(ger)" ger/squad1 cost 99 | units/ger/squads_41.set:38
+{"sec_mg_asst" "<c(c3baae)>Landesschützen MG Asst."}
+; [new] first in card "security_division_captured(ger)" ger/squad1 cost 95 | units/ger/squads_43.set:42
+{"sec_mg_dp" "<c(c3baae)>Landesschützen MG-Schütze"}
+; [new] first in card "security_division_captured(ger)" ger/squad1 cost 95 | units/ger/squads_43.set:42
+{"sec_mosin" "<c(c3baae)>Landesschütze"}
+; [new] first in card "security_division_captured(ger)" ger/squad1 cost 95 | units/ger/squads_43.set:42
+{"sec_ppsh" "<c(c3baae)>Landesschütze"}
+; [new] first in card "security_division(ger)" ger/squad1 cost 99 | units/ger/squads_41.set:38
+{"sec_rifle" "<c(c3baae)>Landesschütze"}
+; [new] first in card "motorized_panzergrenadier(ger)" ger/squad1 cost 303 | units/ger/squads_43.set:61
+{"stm_rgren" "<c(c3baae)>Panzergrenadier Gewehrgranat-Schütze"}
+; [new] first in card "stormtroopers_43(ger)" ger/squad1 cost 212 | units/ger/squads_43.set:57
+{"stm_sa41" "<c(c3baae)>Panzergrenadier"}
+; [new] first in card "volksgrens_44(ger)" ger/squad1 cost 104 | units/ger/squads_44.set:48
+{"vg_pzf60" "<c(c3baae)>Volksgrenadier"}

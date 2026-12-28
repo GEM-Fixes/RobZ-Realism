@@ -73,3 +73,35 @@
 {"mk3_43(rus)" "Valentine Mk.III"}
 ; [new] card "m10wolverine(rus)" cost 450 lvl 1 | soldiers tankman x4, tankman2 | vehicles m10wolverine | tags all medium 44 45 | units/rus/vehicles_44-45.set:133
 {"m10wolverine(rus)" "76mm GMC M10"}
+; -- button v4, group e4 --
+; [new] card "t34_2_riders(rus)" cost 419 lvl 1 | soldiers tankman x3, tankman2, rus_shock_smg x4 | vehicles t34_2 | tags medium 43 | units/rus/vehicles_43.set:84
+{"t34_2_riders(rus)" "T-34-76 1943 with Riders"}
+; -- button v4, group e6 --
+; [new] card "t34_3_riders(rus)" cost 674 lvl 1 | soldiers tankman x3, tankman2, rus_shock_smg x4 | vehicles t34_3 | tags all medium 44 45 | units/rus/vehicles_44-45.set:119
+{"t34_3_riders(rus)" "T-34-85 1944 with Riders"}
+; -- 2026-12-24 missing years and copies from other armies (BALANCE.md 0zzzzzzzzz9), written by hand --
+; [new] card "mk2a(rus)" cost 550/400/280 | mk2a ( mp/rus/tankman:3 mp/rus/tankman2:1 ) | years 41 42 43
+{"mk2a(rus)" "Matilda Mk.IIA"}
+; [new] card "mk3(rus)" cost 370 | mk3 ( mp/rus/tankman:3 mp/rus/tankman2:1 ) | years 42
+{"mk3(rus)" "Valentine Mk.III"}
+; [new] card "m3stuart_early(rus)" cost 280/250 | m3stuart_early ( mp/rus/tankman:3 mp/rus/tankman2:1 ) | years 42 43
+{"m3stuart_early(rus)" "M3 Stuart"}
+; [new] card "universal_carrier(rus)" cost 125 | universal_carrier ( mp/rus/vehicle_supporter:2 ) | years 42 43 44 45
+{"universal_carrier(rus)" "Universal Carrier"}
+; [new] card "bofors(rus)" cost 250 | bofors ( mp/rus/vehicle_supporter:2 ) | years 44 45
+{"bofors(rus)" "40mm Bofors"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- button squad1, group squad_mot_motorized --
+; [new] card "motorized_rifle_svt_40(rus)" cost 109 lvl 1 | soldiers sl_sa_41, rifle_sa x5, smg_41, mgun_41 | vehicles zis5 | tags frontline_cp infantry rus inf_only 42 | units/rus/squads_41-42.set:61
+{"motorized_rifle_svt_40(rus)" "Motorized Rifle Squad 1942 W/ SVT-40"}
+; -- button squad1, group squad_mot --
+; [new] card "riflemans_rifle_mot_44(rus)" cost 133 lvl 1 | soldiers rus_squadleader_smg, rus_smg x2, rus_rifle_sa, rus_rifle x5, rus_mgun, rus_mgun_asst | vehicles zis5 | tags frontline_cp infantry rus inf_only y44 y45 | units/rus/squads_43-45.set:89
+{"riflemans_rifle_mot_44(rus)" "Motorized Rifle Squad"}
+; -- button squad1, group squad_mech_shock --
+; [new] card "shock_assault_mech_43(rus)" cost 260 lvl 1 | soldiers rus_shock_sl_smg, rus_shock_smg x3, rus_shock_smg2 x2, rus_shock_smg3 x2, shock_flame_r3 | vehicles m3 | tags frontline_cp infantry rus inf_only 43 y44 y45 | units/rus/squads_43-45.set:125
+{"shock_assault_mech_43(rus)" "Mechanized Shock SMG"}
+; -- button squad1, group squad_55 --
+; [new] card "paras_drop_44(rus)" cost 284 lvl 1 | soldiers rus_para_sl, rus_para_smg3 x2, rus_para_sa x2, rus_para_rifle x2, rus_para_dp x2, rus_para_dp_asst x2 | vehicles airborne_spawner | tags frontline_cp infantry rus inf_only only-one y44 y45 | units/rus/squads_43-45.set:160
+{"paras_drop_44(rus)" "Paradropped Paratrooper Squad"}
+; [new] card "paras_drop_43(rus)" cost 242 lvl 1 | soldiers rus_para_sl, rus_para_smg3 x3, rus_para_rifle x5, rus_para_dp, rus_para_dp_asst | vehicles airborne_spawner | tags frontline_cp infantry rus inf_only only-one 43 | units/rus/squads_43-45.set:168
+{"paras_drop_43(rus)" "Paradropped Paratrooper Squad"}

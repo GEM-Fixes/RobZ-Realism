@@ -1,0 +1,21 @@
+(include "/set/breed/breed_macros.inc")
+; jap_atr_r38: Type 97 automatic cannon gunner with a Type 38 rifle, 1944; made from jap/jap_at_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(jap_army_lmg1) portrait(jap_soldier2) icon(at_rifle) priority(3) nation(jap))
+	("breed_armor" head(jap_army_helmet8))
+	{perks
+		{"at_rifle" lvl_1}
+		("soldier_rifle_1" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "type_97_antitank" filled}
+		("rifle_type38rifle")
+		{item "bandage" 5}
+		("give" item(grenade type3at_a) count(1))
+		{item "ammo ptr" 15}
+		{item "ammo ptr_fg" 20}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

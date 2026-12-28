@@ -1,0 +1,23 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/service/trench_spawn/spawner_trench_bighole.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{game_entity
+	{extension "/properties/piece.ext"}
+	{obstacleId "nothing"}
+	{Skeleton
+		{bone "basis"
+			{parameters "CommonMesh;"}
+			{Orientation
+				0	-1	0
+				1 	0	0
+				0	0	1
+			}
+			{bone "trench1"
+				{Orientation
+					0	1	0
+					1	0	0
+					0	0	1
+				}
+			}
+		}
+	}
+	{Volume "footprint" {Box 160 160 20} {Bone "basis"} {Position -20 0 0} {density 0} {able clear}}	; as64-keys 1: 2026-12-26 AS64+ only: the ground the hole takes (8 x 8 m, the "cut" area of trench_big.mdl), for dig_in.set. It stops and blocks nothing
+}

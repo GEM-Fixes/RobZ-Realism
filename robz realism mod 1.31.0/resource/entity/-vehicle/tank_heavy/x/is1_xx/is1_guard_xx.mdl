@@ -1,0 +1,383 @@
+; ----------------------------------------------------------------------------------------------
+; IS-1 wreck (_xx), used by is1 and is1_guard. The IS-2 1943 has its own model: is2_43_xx.mdl.
+; 2026-12-22 owner: "I know the IS1 engine still has issues when the engine goes damaged":
+;   the game hangs these parts on the bones of the LIVING model. The old file was made of IS-2 1943
+;   parts with other bones, so the engine stood 0.3 m (box side up to 1.5 m) off, turret, gun and hatches too.
+; Now: the base game IS-1 _xx model, made for this living model. Names is1_* are copies of base game
+;   files whose plain name holds an IS-2 1943 file in this folder; the other names are base game files.
+; is1_wheell9.ply: the living left return roller; the base game file used the right side one, 22 cm too far in.
+; Was: bones and meshes of the IS-2 1943 (body.ply, turret.ply, gun.ply, engine.ply ...), 2025 file.
+; No volumes here, as before: the living armour volumes stay on the wreck. The base game file had 11.
+; ----------------------------------------------------------------------------------------------
+;Exported by: garry
+;Date:        Fri May 23 17:50:08 2008
+;File:        D:\-Projects-\-3DWork-\Model\Танки\IS-1\is1_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "wheelsr"
+			{parameters "ID=trackright;"}
+			{Matrix34
+				1	0	0
+				0	0	1
+				0	-1	0
+				10.8904	-18.2941	8.32615
+			}
+			{VolumeView "wheelsr.ply"}
+			{bone revolute "wheelr2"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	1
+					37.5329	-1.74529	4.20472
+				}
+				{VolumeView "is1_wheelr2.ply"}
+			}
+			{bone revolute "wheelr3"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	1
+					18.878	-1.74529	4.20472
+				}
+				{VolumeView "is1_wheelr2.ply"}
+			}
+			{bone revolute "wheelr4"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	1
+					1.66631	-1.74529	4.20471
+				}
+				{VolumeView "is1_wheelr2.ply"}
+			}
+			{bone revolute "wheelr5"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	1
+					-15.7466	-1.74529	4.2047
+				}
+				{VolumeView "is1_wheelr2.ply"}
+			}
+			{bone revolute "wheelr6"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	1
+					-33.9155	-1.74529	4.2047
+				}
+				{VolumeView "is1_wheelr2.ply"}
+			}
+			{bone revolute "wheelr7"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	1
+					-49.4561	-1.74529	4.20469
+				}
+				{VolumeView "is1_wheelr2.ply"}
+			}
+		}
+		{bone "wheelsl"
+			{parameters "ID=trackleft;"}
+			{Matrix34
+				1	0	0
+				0	0	1
+				0	1	0
+				10.8904	18.0742	8.32615
+			}
+			{VolumeView "wheelsl.ply"}
+			{bone revolute "wheell7"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					-49.4173	-1.76815	4.47074
+				}
+				{VolumeView "is1_wheell7.ply"}
+			}
+			{bone revolute "wheell6"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					-33.9062	-1.76815	4.47074
+				}
+				{VolumeView "is1_wheell7.ply"}
+			}
+			{bone revolute "wheell5"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					-15.6419	-1.70857	4.47075
+				}
+				{VolumeView "is1_wheell7.ply"}
+			}
+			{bone revolute "wheell4"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					1.69299	-1.70857	4.47075
+				}
+				{VolumeView "is1_wheell7.ply"}
+			}
+			{bone revolute "wheell3"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					19.022	-1.70857	4.47075
+				}
+				{VolumeView "is1_wheell7.ply"}
+			}
+			{bone revolute "wheell2"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					37.5317	-1.70857	4.47075
+				}
+				{VolumeView "is1_wheell7.ply"}
+			}
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Matrix34
+				0.999472	0.00159165	0.0324489
+				0	-0.998799	0.0490016
+				-0.0324879	0.0489757	0.998271
+				0.33401	0	3.70615
+			}
+			{VolumeView "gdw_is1_body.ply"}
+			{bone revolute "wheelr11"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	0	-1
+					0	-1	0
+					-33.982	22.8512	10.0989
+				}
+				{VolumeView "is1_wheelr11.ply"}
+			}
+			{bone revolute "wheelr10"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	0	-1
+					0	-1	0
+					0.839114	22.8512	9.93122
+				}
+				{VolumeView "is1_wheelr11.ply"}
+			}
+			{bone revolute "wheelr9"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	0	-1
+					0	-1	0
+					36.5107	22.8512	9.94516
+				}
+				{VolumeView "is1_wheelr11.ply"}
+			}
+			{bone revolute "wheelr8"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	1	0
+					-54.4486	22.9918	6.67129
+				}
+				{VolumeView "is1_wheelr8.ply"}
+			}
+			{bone revolute "wheelr1"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	1	0
+					58.8002	22.4989	7.23327
+				}
+				{VolumeView "is1_wheelr2.ply"}
+			}
+			{bone revolute "wheell8"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	1	0
+					-54.6796	-22.7657	6.67128
+				}
+				{VolumeView "is1_wheell8.ply"}
+			}
+			{bone revolute "wheell1"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	1	0
+					58.8001	-22.545	7.23325
+				}
+				{VolumeView "is1_wheell7.ply"}
+			}
+			{bone revolute "wheell11"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					-33.982	-23.8877	10.0989
+				}
+				{VolumeView "is1_wheell9.ply"}
+			}
+			{bone revolute "wheell10"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					0.839096	-23.8877	9.9312
+				}
+				{VolumeView "is1_wheell9.ply"}
+			}
+			{bone revolute "wheell9"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					36.5107	-23.8877	9.94514
+				}
+				{VolumeView "is1_wheell9.ply"}
+			}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{Matrix34
+					0.997021	0.0725981	-0.0260502
+					-0.0696774	0.992599	0.0994606
+					0.033078	-0.0973492	0.9947
+					12.2231	-2.52606	25.0665
+				}
+				{VolumeView "is1_turret_guard.ply"}
+				{bone revolute "gun_rot"
+					{parameters "ID=gun;"}
+					{Matrix34
+						0.99179	0	-0.127877
+						-0.123493	0.259614	-0.957784
+						0.0331987	0.965712	0.257483
+						27.8638	-0.385654	7.33223
+					}
+					{VolumeView "is1_gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34
+							1	0	0
+							0	0	1
+							0	-1	0
+							9.84266	-0.0464126	0.13142
+						}
+						{VolumeView "is1_gun.ply"}
+					}
+				}
+				{bone "enumerator"
+					{Matrix34
+						0.999453	0.0330629	0
+						0	0	1
+						-0.0330629	0.999453	0
+						-7.74501	28.2298	6.56605
+					}
+				}
+				{bone socket "mgun"
+					{parameters "ID=turret;"}
+					{limits 40}
+					{speed2 80}
+					{Matrix34
+						0	-1	0
+						0	0	-1
+						-1	0	0
+						-29.0839	-9.74164	7.87907
+					}
+					{VolumeView "is1_mgun.ply"}
+				}
+				{bone "cover1"
+					{parameters "ID=body;"}
+					{Position -5.50263	-7.33314	21.5542}
+					{VolumeView "is1_cover1.ply"}
+				}
+				{bone "cover2"
+					{parameters "ID=body;"}
+					{Position -18.5961	-7.33314	21.6288}
+					{VolumeView "is1_cover2.ply"}
+				}
+			}
+			{bone "engine"
+				{parameters "ID=Engine;"}
+				{Matrix34
+					1	0	0
+					0	-1	0
+					0	0	1
+					-34.49	-0.00800141	19.3766
+				}
+				{VolumeView "is1_engine.ply"}
+			}
+			{bone "detail1"
+				{parameters "ID=body;"}
+				{VolumeView "is1_detail1.ply"}
+			}
+			{bone "detail2"
+				{VolumeView "gdw_is1_detail2.ply"}
+			}
+			{bone "part2"
+				; 2026-12-22 owner: "none of the x or xx models break things": the engine lays the wreck body level on the living body, so this track piece leaned 3 degrees and stood too high; now it lies as the base game built it.
+				;   Was: -0.999472 0 0.0324879 / 0.0324489 0.0490011 0.998272 / 0.00159194 -0.998799 0.0489753 / 10.8208 -22.609 13.7593
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	-1	0
+					9.4405	-23.27294	9.59023
+				}
+				{VolumeView "gdw_is1_part2.ply"}
+			}
+			{bone "part3"
+				; 2026-12-22 owner: "none of the x or xx models break things": the engine lays the wreck body level on the living body, so this track piece leaned 3 degrees and stood too high; now it lies as the base game built it.
+				;   Was: -0.999472 0 0.0324879 / 0.0324489 0.0490022 0.998271 / -0.00159159 0.998799 -0.0489764 / 10.7458 24.4747 11.4506
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	1	0
+					9.44054	23.8674	9.59026
+				}
+				{VolumeView "gdw_is1_part3.ply"}
+			}
+			{bone "part1"
+				; 2026-12-22 owner: "none of the x or xx models break things": the engine lays the wreck body level on the living body, so this track piece leaned 3 degrees and stood too high; now it lies as the base game built it.
+				;   Was: -0.999472 0 0.0324878 / 0.0324488 0.0490012 0.998272 / 0.00159203 -0.998799 0.0489753 / 10.8208 -22.609 13.7593
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	-1	0
+					9.4405	-23.27294	9.59023
+				}
+				{VolumeView "gdw_is1_part1.ply"}
+			}
+		}
+	}
+}

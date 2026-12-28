@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; rus_ptrs_42: PTRS-41 soldier of 1942 in the early uniform; made from rus/rus_at_rifle_ptrs, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-early2-rfl) portrait(rus_soldier2) icon(at_rifle) priority(3) nation(rus))
+	("breed_armor_vest" vest(ammo_rus) head(helmet1_rus))
+	{perks
+		{"at_rifle" lvl_3}
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "ptrs" filled}
+		{item "bandage" 5}
+		("give" item(grenade rpg40) count(1))
+		{item "ammo ptr" 25}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

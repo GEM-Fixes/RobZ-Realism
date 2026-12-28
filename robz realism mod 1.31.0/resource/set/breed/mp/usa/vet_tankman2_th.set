@@ -1,0 +1,16 @@
+(include "/set/breed/breed_macros.inc")
+; vet_tankman2_th: veteran tank commander with a Thompson, 1942; made from usa/vet_tankman2, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-usa-tj-tankcom) portrait(usa_tankman) icon(tankman) priority(1) nation(usa))
+	("breed_armor" head(tankhelmet_usa))
+	{perks
+		("crew_3" body(vet_line) sight(soldier))
+	}
+	("breed_vet" table(crew) start(1))
+	{inventory
+		("kit_smg" gun(thompson) ammo(thompson_m1a1_mag) rounds(90))
+		{item "bandage" 5}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

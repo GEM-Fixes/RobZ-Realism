@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; cossack_smg: Cossack cavalry fighting on foot, greatcoat and fur cap; made from rus/rus_smg, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(rus-coat-smg) portrait(rus_soldier2) icon(smg) priority(1) nation(rus))
+	("breed_armor" head(cap_rus_ushanka))
+	{perks
+		("soldier_smg_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_ppsh")
+		{item "bandage" 5}
+		("give_1_or_2" item(grenade f1))
+		("give_chance" item(grenade molotov_coctail) chance(25))
+		("give_chance" item(grenade rpg40) chance(25))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

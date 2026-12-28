@@ -10,16 +10,16 @@
 
 ;°°°Button 1°°°
 
-("unit_vehicle_supporters" side(eng) name(willysmb_eng) breed(vehicle_supporter) crew(3) charge(30) tags(all 42 43 44 45 inf_only) group(b1) button(v1) score(125) weight(0) points(0) level(1) cost(125) fore(0.0))		;30sec
-("unit_vehicle_supporters" side(eng) name(dodgewc55) breed(vehicle_supporter) crew(4) charge(30) tags(all 41 42 43 44 45) group(b2) button(v1) score(220) weight(0) points(0) level(1) cost(220) fore(-3.0))		;120sec
-("unit_vehicle_supporters" side(eng) name(m3_eng) breed(vehicle_supporter) crew(2) charge(60) tags(all 42 43 44 45) group(b3) button(v1) score(200) weight(0) points(0) level(1) cost(200) fore(-3.0))			;240sec
-("unit_vehicle_supporters" side(eng) name(universal_carrier) breed(vehicle_supporter) crew(2) charge(10) tags(all 40 41 42 43 44 45) group(b4) button(v1) score(125) weight(0) points(0) level(1) cost(125) fore(-17.0))	;180sec
+("unit_vehicle_supporters" side(eng) name(willysmb_eng) breed(vehicle_supporter) crew(3) charge(30) tags(all inf_only 42 43 44) group(b1) button(v1) score(125) weight(0) points(0) level(1) cost(125) fore(0.0))		;30sec
+("unit_vehicle_supporters" side(eng) name(dodgewc55) breed(vehicle_supporter) crew(4) charge(30) tags(all 41 42 43 44) group(b2) button(v1) score(220) weight(0) points(0) level(1) cost(220) fore(-3.0))		;120sec
+("unit_vehicle_supporters" side(eng) name(m3_eng) breed(vehicle_supporter) crew(2) charge(60) tags(all 42 43 44) group(b3) button(v1) score(200) weight(0) points(0) level(1) cost(200) fore(-3.0))			;240sec
+("unit_vehicle_supporters" side(eng) name(universal_carrier) breed(vehicle_supporter) crew(2) charge(10) tags(all 40 41 42 43 44) group(b4) button(v1) score(125) weight(0) points(0) level(1) cost(125) fore(-17.0))	;180sec
 
-("unit_vehicle_supporters" side(eng) name(bedford) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44 45) group(b6) button(v1) score(100) weight(0) points(0) level(1) cost(100) fore(0.0))			;0sec
-("unit_vehicle_supporters" side(eng) name(bedford_art) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44 45) group(b7) button(v1) score(300) weight(0) points(0) level(1) cost(300) fore(0.0))	;0sec
-("unit_vehicle_supporters" side(eng) name(bedford_eng) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44 45) group(b8) button(v1) score(250) weight(0) points(0) level(1) cost(250) fore(0.0))	;0sec
-("unit_vehicle_supporters" side(eng) name(ammo_box_eng_inf) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44 45) group(b9) button(v1) score(25) weight(0) points(0) level(1) cost(25) fore(0.0))		;0sec
-("unit_vehicle_supporters" side(eng) name(ammo_box_eng_art) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44 45) group(b10) button(v1) score(75) weight(0) points(0) level(1) cost(75) fore(0.0))		;0sec
+("unit_vehicle_supporters" side(eng) name(bedford) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44) group(b6) button(v1) score(100) weight(0) points(0) level(1) cost(100) fore(0.0))			;0sec
+("unit_vehicle_supporters" side(eng) name(bedford_art) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44) group(b7) button(v1) score(300) weight(0) points(0) level(1) cost(300) fore(0.0))	;0sec
+("unit_vehicle_supporters" side(eng) name(bedford_eng) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44) group(b8) button(v1) score(250) weight(0) points(0) level(1) cost(250) fore(0.0))	;0sec
+("unit_vehicle_supporters" side(eng) name(ammo_box_eng_inf) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44) group(b9) button(v1) score(25) weight(0) points(0) level(1) cost(25) fore(0.0))		;0sec
+("unit_vehicle_supporters" side(eng) name(ammo_box_eng_art) breed(vehicle_supporter) crew(2) charge(0) tags(all 40 41 42 43 44) group(b10) button(v1) score(75) weight(0) points(0) level(1) cost(75) fore(0.0))		;0sec
 
 
 
@@ -28,6 +28,8 @@
 ("unit_vehicle_supporters" side(eng) name(303_bren_tripod) breed(vehicle_supporter) crew(2) charge(10) tags(all 42) group(c1) button(v2) score(100) weight(2) points(5) level(1) cost(100) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(303_vickers_mkiv) breed(vehicle_supporter) crew(2) charge(10) tags(all 42) group(c2) button(v2) score(125) weight(2) points(5) level(1) cost(125) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(oerlikon) breed(vehicle_supporter) crew(1) charge(30) tags(all 42) group(c3) button(v2) score(170) weight(2) points(5) level(1) cost(170) fore(-4.0))			;150sec
+; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
+("unit_vehicle_supporters_info_sided" side(eng) name(bofors) vehicle1(bofors) crew(2) charge(10) tags(all 42) group(c13) button(v2) level(1) cost(250) fore(-6.0))
 ;{price {rule squad} {members 46.55} {cost 47}}
 ("unit_light_mortar_2" side(eng) name(light_mortar_eng) charge(1) tags(all 42 mortar) group(c4_mortar) button(v2) level(1) cost(47) fore(-29.0)) ;30sec ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 49 ; 2026-12-05 was cost(170) (pricetune2, owner: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and American light mortars are fixed price") ; 2026-12-05 was cost(49) (boltprice, owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads") ; 2026-12-22 was charge(10) fore(-2.0) (cooldown, owner: "All mp infantry on foot should have no cooldown") ; 2026-12-22 was group(c4) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 ("unit_vehicle_supporters" side(eng) name(ml_3_inch_mk_ii) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 mortar) group(c5) button(v2) score(340) weight(2) points(5) level(1) cost(340) fore(-2.0))		;30sec
@@ -100,3 +102,75 @@
 ; written by tools/carddesc. Keep these lines after the cards they name.
 {"royal_engineers_hero(eng)"   {info "royal_engineers_hero_y41_42_45(eng)"}}
 {"royal_artillery_hero(eng)"   {info "royal_artillery_hero_y41_42_45(eng)"}}
+
+;------------------------------Royal Engineers------------------------------
+("unit_vehicle_members_sided" side(eng) name(royal_engineers_42_hero) vehicle1(dodge) member1(saper2:3) member2(saper3:3) charge(60) tags(hero 42) group(h_royal_engineers) button(hero) level(1) cost(1.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Six sappers with antitank and antipersonnel mines and a truck for 1 SP.
+
+;------------------------------Desert Supply Column------------------------------
+{"desert_supply_column_hero(eng)" {charge 120} {content "bedford_art ( mp/eng/vehicle_supporter:2 ) bedford_inf ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_desert_supply_column"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two ammunition trucks for 1 SP, like the Red Ball Express.
+
+;------------------------------9th Division Squad------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 218.1}}
+("squad_7" side(eng) name(9th_division_squad_41_hero) member1(eng_anzac_sl:1) member2(eng_anzac_mg:2) member3(eng_anzac_mg_assist:2) member4(eng_anzac_rifle:3) member5(eng_anzac_at_rifle:1) member6(eng_anzac_rifle_grenadier:1) member7(eng_anzac_smg_thompson:2) charge(90) tags(hero 42) group(h_9th_division_squad) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Australian patrol squad with two Brens, a Boys rifle and a grenade rifle, stronger than the normal Australian section.
+
+;------------------------------2x Captured 20mm Breda------------------------------
+{"captured_breda_42_hero(eng)" {charge 120} {content "20mm_breda_1935 ( mp/eng/vehicle_supporter:2 ) 20mm_breda_1935 ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_captured_breda"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured Italian guns against aircraft and light armour.
+
+;------------------------------Catalina Gun Crews------------------------------
+{"catalina_gun_crews_hero(eng)" {charge 120} {content "browning_m2hb ( mp/eng/vehicle_supporter:2 ) browning_m2hb ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_catalina_gun_crews"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 2/21st Battalion, Laha airfield, Ambon, February 1942.
+
+;------------------------------2x Captured 47mm AT Guns------------------------------
+{"dual_captured_47mm_at_gun_hero(eng)" {charge 120} {content "pak47 ( mp/eng/vehicle_supporter:2 ) pak47 ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_dual_captured_47mm_at_gu"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 6th South African Anti-Tank Battery, Tobruk, June 1942. The Japanese 47 mm gun stands in for the Italian one.
+
+;------------------------------Smoke Barrage------------------------------
+{"smoke_seq1" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 3} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
+{"smoke_seq2" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 0} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
+{"smoke_seq3" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 0} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
+{"smoke_seq4" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 0} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
+{"smoke_seq5" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 0} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
+{"smoke_seq6" {charge 300} {content "84_smoke_off_map ( mp/eng/tankman:0 mp/eng/tankman2:0 )"} {tags "eng medium 42"} {group "gjgh"} {icon 90} {button "hero"} {level 1} {cost 0} {fore -0.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Off-map smoke, the only one the army has.
+
+;------------------------------Salamaua Raiders------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 280}}
+("squad_5" side(eng) name(salamaua_raiders_hero) member1(eng_anzac_sl:2) member2(eng_anzac_smg_thompson:4) member3(eng_anzac_mg:2) member4(eng_anzac_rifle:6) member5(eng_pioneer_1trench:4) charge(300) tags(hero 42) group(h_salamaua_raiders) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 2/5th Independent Company, Salamaua, New Guinea, June 1942.
+
+;------------------------------Dalforce Volunteers------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 403.76}}
+{"dalforce_volunteers_hero(eng)" {charge 300} {content "mp/usa/shotgun:24 mp/rus/rus_partisan_rifle:16"} {tags "frontline_cp infantry eng hero 42"} {group "h_dalforce_volunteers"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Dalforce, Kranji, Singapore, February 1942. Six shotguns and four old rifles in each squad.
+
+;------------------------------SAS Jeep Raiders------------------------------
+{"sas_jeep_raiders_hero(eng)" {charge 350} {content "np_willysmb_en ( mp/eng/sas_cpl_th:1 mp/eng/eng_sas_rifle1:1 ) np_willysmb_en ( mp/eng/sas_2ic_th:1 mp/eng/eng_sas_rifle1:1 ) np_willysmb_en ( mp/eng/eng_sas_rifle1:2 )"} {tags "eng hero 42"} {group "h_sas_jeep_raiders"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Armed jeeps with demolition men, used only by this army.
+
+;------------------------------Anderson's Column------------------------------
+{"andersons_column_hero(eng)" {charge 350} {content "mp/eng/aus_sl:3 mp/eng/aus_2ic:3 mp/eng/aus_rifle:18 mp/eng/aus_bren:3 mp/eng/aus_bren_asst:3 universal_carrier ( mp/eng/vehicle_supporter:2 ) qf2_40 ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_andersons_column"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 2/19th Battalion, Parit Sulong, Malaya, January 1942.
+
+;------------------------------Highland Rifle Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 5} {members 527.5}}
+("squad_6" side(eng) name(highland_rifle_platoon_hero) member1(eng_sl_scot_th:3) member2(eng_rifle_scot:21) member3(eng_mgun_scot:3) member4(eng_mgun_assist_scot:3) member5(eng_boys_rfl:1) member6(eng_light_mortar:1) charge(400) tags(hero 42) group(h_highland_rifle_platoon) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A whole platoon in one buy.
+
+;------------------------------2x QF 6-pdr W/ Trucks------------------------------
+{"two_6_pounders_hero(eng)" {charge 420} {content "bedford ( mp/eng/vehicle_supporter:2 ) qf6_42 ( mp/eng/vehicle_supporter:2 ) bedford ( mp/eng/vehicle_supporter:2 ) qf6_42 ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_two_6_pounders"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two guns with trucks at a bulk price.
+
+;------------------------------2x M3 Lee------------------------------
+{"m3_lee_pair_hero(eng)" {charge 450} {content "grant_m3 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) grant_m3 ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {tags "eng medium hero 42"} {group "h_m3_lee_pair"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The normal Commonwealth card starts in 1943.
+
+;------------------------------Veteran Sherman II------------------------------
+("unit_vehicle_members_sided" side(eng) name(veteran_sherman_ii_hero) vehicle1(m4a1_eng) member1(tankman:4) member2(tankman2:1) charge(500) tags(medium hero 42) group(h_veteran_sherman_ii) button(hero) level(1) cost(5.0) fore(-0.8)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran crew for less than the worth of the raised tank.
+
+;------------------------------Royal Artillery------------------------------
+{"royal_artillery_42_hero(eng)" {charge 600} {content "bedford ( mp/eng/vehicle_supporter:2 ) pdr25_vet ( mp/eng/vehicle_supporter:2 ) bedford ( mp/eng/vehicle_supporter:2 ) pdr25_vet ( mp/eng/vehicle_supporter:2 )"} {tags "eng artillery hero 42"} {group "h_royal_artillery"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran guns that reload in 5.7 s, the normal ones in 9.5 s, no normal card has them.
+
+;------------------------------2x Churchill 'Kingforce'------------------------------
+{"kingforce_churchills_hero(eng)" {charge 650} {content "mk4_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk4_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {tags "eng hero 42"} {group "h_kingforce_churchills"} {button "hero"} {level 1} {cost 8.0} {fore -0.692}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The special trial squadron of six Churchills at El Alamein.
+
+;------------------------------3x Sherman II------------------------------
+{"sherman_ii_troop_hero(eng)" {charge 720} {content "m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {tags "eng medium hero 42"} {group "h_sherman_ii_troop"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A full troop at a bulk price.
+
+;------------------------------Crusader Mk.III Squadron------------------------------
+{"crusader_iii_squadron_hero(eng)" {charge 750} {content "mk6_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk6_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk6_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) crusaderics ( mp/eng/tankman:3 mp/eng/tankman2:1 ) crusaderics ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {tags "eng hero 42"} {group "h_crusader_iii_squadron"} {button "hero"} {level 1} {cost 10.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Five fast tanks at a bulk price.
+
+;------------------------------Medium Artillery Battery------------------------------
+{"medium_battery_hero(eng)" {charge 1100} {content "bl45 ( mp/eng/vehicle_supporter:2 ) bl45 ( mp/eng/vehicle_supporter:2 ) bl6 ( mp/eng/vehicle_supporter:2 ) bl6 ( mp/eng/vehicle_supporter:2 )"} {tags "eng artillery heavy heavyart hero 42"} {group "h_medium_battery"} {button "hero"} {level 1} {cost 15.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The prize of 1942: four medium guns in one buy.
+
+;------------------------------2x M7 Priest------------------------------
+{"two_m7_priest_hero(eng)" {charge 900} {content "m7_eng ( mp/eng/tankman:3 mp/eng/tankman2:1 ) m7_eng ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {tags "eng artillery hero 42"} {group "h_two_m7_priest"} {button "hero"} {level 1} {cost 16.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two self-propelled howitzers at a bulk price.

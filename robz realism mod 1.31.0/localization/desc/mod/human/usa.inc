@@ -368,3 +368,230 @@
 {"paramarine_boys" "<c(c3baae)>Paramarine AT Infantry"}
 ; 2026-12-04 paraboys (owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."): first in card "paramarines(usa)" | units/usa/squads_42.set | wording from usa_paramarine_boys_asst
 {"paramarine_boys_asst" "<c(c3baae)>Paramarine AT Rifle Asst."}
+; -- squads of 2026-12-24 --
+; [new] first in card "glider_rifles(usa)" usa/squad1 cost 181 | units/usa/squads_43-45.set:27
+{"usa_glider_sl" "<c(c3baae)>Glider Infantry Squad Leader [Sgt]"}
+; [new] first in card "glider_rifles(usa)" usa/squad1 cost 181 | units/usa/squads_43-45.set:27
+{"usa_glider_rifle" "<c(c3baae)>Glider Infantry Rifleman"}
+; [new] first in card "glider_rifles(usa)" usa/squad1 cost 181 | units/usa/squads_43-45.set:27
+{"usa_glider_gren" "<c(c3baae)>Glider Infantry Rifle Grenadier"}
+; [new] first in card "glider_rifles(usa)" usa/squad1 cost 181 | units/usa/squads_43-45.set:27
+{"usa_glider_bar" "<c(c3baae)>Glider Infantry BAR Gunner"}
+; [new] first in card "glider_rifles(usa)" usa/squad1 cost 181 | units/usa/squads_43-45.set:27
+{"usa_glider_bar_asst" "<c(c3baae)>Glider Infantry BAR Asst."}
+; [new] first in card "riflemans_fra(usa)" usa/squad1 cost 129 | units/usa/squads_43-45.set:35
+{"usa_fra_sl" "<c(c3baae)>Chef de groupe [Sergent]"}
+; [new] first in card "riflemans_fra(usa)" usa/squad1 cost 129 | units/usa/squads_43-45.set:35
+{"usa_fra_rifle" "<c(c3baae)>Voltigeur"}
+; [new] first in card "riflemans_fra(usa)" usa/squad1 cost 129 | units/usa/squads_43-45.set:35
+{"usa_fra_carbine" "<c(c3baae)>Voltigeur"}
+; [new] first in card "riflemans_fra(usa)" usa/squad1 cost 129 | units/usa/squads_43-45.set:35
+{"usa_fra_mgun" "<c(c3baae)>Fusilier-mitrailleur"}
+; [new] first in card "riflemans_fra(usa)" usa/squad1 cost 129 | units/usa/squads_43-45.set:35
+{"usa_fra_mgun_asst" "<c(c3baae)>Pourvoyeur"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners(usa)" usa/squad2 cost 100 | units/usa/squads_42.set:153
+{"ap_miner_m1" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners(usa)" usa/squad2 cost 150 | units/usa/squads_42.set:156
+{"at_miner_m1" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "elites(usa)" usa/squad1 cost 216 | units/usa/squads_42.set:50
+{"elite3b_colt" "<c(c3baae)>Airborne Machine Gunner"}
+; [new] first in card "engineers_42(usa)" usa/squad1 cost 180 | units/usa/squads_42.set:30
+{"eng_gren_03" "<c(c3baae)>Combat Engineer Grenadier"}
+; [new] first in card "flamers(usa)" usa/squad2 cost 54 | units/usa/squads_42.set:150
+{"flamer2_m1" "<c(c3baae)>Flamer Asst."}
+; [new] first in card "specialinf(usa)" usa/squad1 cost 119 | units/usa/squads_42.set:37
+{"marine_03" "<c(c3baae)>U.S. Marine"}
+; [new] in a card that only Conquest sells
+{"marine_crew" "<c(c3baae)>U.S. Marine Support Crew"}
+; [new] in a card that only Conquest sells
+{"marine_crew_03" "<c(c3baae)>U.S. Marine Support Crew"}
+; [new] first in card "specialinf(usa)" usa/squad1 cost 119 | units/usa/squads_42.set:37
+{"marine_gren_03" "<c(c3baae)>U.S. Marine Grenadier"}
+; [new] first in card "specialinf(usa)" usa/squad1 cost 119 | units/usa/squads_42.set:37
+{"marine_sgt_m50" "<c(c3baae)>U.S. Marine Squad Leader [Sgt]"}
+; [new] first in card "snipers_42(usa)" usa/squad2 cost 68 | units/usa/squads_42.set:162
+{"marine_sniper" "<c(c3baae)>U.S. Marine Marksman"}
+; [new] in a card that only Conquest sells
+{"para_crew" "<c(c3baae)>Airborne Support Crew"}
+; [new] first in card "paramarines(usa)" usa/squad1 cost 254 | units/usa/squads_42.set:58
+{"paramar_boys_m50" "<c(c3baae)>Paramarine AT Infantry"}
+; [new] first in card "stormtroopers(usa)" usa/squad1 cost 222 | units/usa/squads_42.set:66
+{"ranger_boys" "<c(c3baae)>Ranger AT Infantry"}
+; [new] first in card "riflemans(usa)" usa/squad1 cost 171 | units/usa/squads_42.set:18
+{"rifle_gren_03" "<c(c3baae)>Rifle Grenadier"}
+; [new] first in card "sappers(usa)" usa/squad2 cost 50 | units/usa/squads_42.set:159
+{"saper_m1" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "smgs(usa)" usa/squad1 cost 166 | units/usa/squads_42.set:13
+{"squadleader_m1" "<c(c3baae)>Squad Leader [Sgt]"}
+; [new] first in card "tankmans(usa)" usa/squad2 cost 70 | units/usa/squads_42.set:185
+{"tankman2_th" "<c(c3baae)>Tank Commander [Sgt]"}
+; [new] first in card "elites_101st_44(usa)" usa/squad1 cost 328 | units/usa/squads_43-45.set:137
+{"usa_101st_baz" "<c(c3baae)>101st Airborne AT Infantry"}
+; [new] first in card "elites_101st_45(usa)" usa/squad1 cost 340 | units/usa/squads_43-45.set:129
+{"usa_101st_baz_m9" "<c(c3baae)>101st Airborne AT Infantry"}
+; [new] first in card "airborne_engineer(usa)" usa/squad1 cost 205 | units/usa/squads_43-45.set:85
+{"usa_abn_bazooka" "<c(c3baae)>Airborne Engineer AT Infantry"}
+; [new] first in card "airborne_engineer(usa)" usa/squad1 cost 205 | units/usa/squads_43-45.set:85
+{"usa_abn_flamer" "<c(c3baae)>Airborne Engineer Flamer"}
+; [new] first in card "stormtrooper_at_45(usa)" usa/squad2 cost 78 | units/usa/squads_43-45.set:233
+{"usa_abn_m18" "<c(c3baae)>Airborne Recoilless Rifleman"}
+; [new] first in card "stormtrooper_at_45(usa)" usa/squad2 cost 78 | units/usa/squads_43-45.set:233
+{"usa_abn_m18_ldr" "<c(c3baae)>Airborne Recoilless Rifle Asst."}
+; [new] first in card "airborne_engineer(usa)" usa/squad1 cost 205 | units/usa/squads_43-45.set:85
+{"usa_abn_mines" "<c(c3baae)>Airborne Engineer"}
+; [new] first in card "ap_miners_43(usa)" usa/squad2 cost 100 | units/usa/squads_43-45.set:279
+{"usa_ap_miner_m1" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "mechanized_light_machine_gun(usa)" usa/squad1 cost 297 | units/usa/squads_43-45.set:59
+{"usa_armor_mg" "<c(c3baae)>Armored Machine Gunner"}
+; [new] first in card "mechanized_light_machine_gun(usa)" usa/squad1 cost 297 | units/usa/squads_43-45.set:59
+{"usa_armor_sl_c" "<c(c3baae)>Armored Squad Leader [Sgt]"}
+; [new] first in card "at_miners_43(usa)" usa/squad2 cost 150 | units/usa/squads_43-45.set:282
+{"usa_at_miner_m1" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "bazookers_45(usa)" usa/squad2 cost 63 | units/usa/squads_43-45.set:230
+{"usa_bazooker_m9" "<c(c3baae)>Bazooka Infantry"}
+; [new] in a card that only Conquest sells
+{"usa_driver_m3" "<c(c3baae)>Armored Driver"}
+; [new] in a card that only Conquest sells
+{"usa_driver_th" "<c(c3baae)>Armored Driver"}
+; [new] first in card "m18_section_hero(usa)" usa/hero cost 2.0 | units/usa/vehicles_43-45.set:150
+{"usa_m18" "<c(c3baae)>Recoilless Rifleman"}
+; [new] first in card "m18_section_hero(usa)" usa/hero cost 2.0 | units/usa/vehicles_43-45.set:150
+{"usa_m18_ldr" "<c(c3baae)>Recoilless Rifle Asst."}
+; [new] first in card "us_marine_assault(usa)" usa/squad1 cost 132 | units/usa/squads_43-45.set:81
+{"usa_marine_baz" "<c(c3baae)>U.S. Marine Bazooka Infantry"}
+; [new] in a card that only Conquest sells
+{"usa_marine_carb" "<c(c3baae)>U.S. Marine"}
+; [new] first in card "us_marine_assault(usa)" usa/squad1 cost 132 | units/usa/squads_43-45.set:81
+{"usa_marine_demo" "<c(c3baae)>U.S. Marine Demolition"}
+; [new] first in card "marine_pillbox_assault_squad_hero(usa)" usa/hero cost 3.0 | units/usa/vehicles_43-45.set:160
+{"usa_marine_flam" "<c(c3baae)>U.S. Marine Flamer"}
+; [new] first in card "specialinf_44(usa)" usa/squad1 cost 231 | units/usa/squads_43-45.set:77
+{"usa_marine_sgt_c" "<c(c3baae)>U.S. Marine Squad Leader [Sgt]"}
+; [new] first in card "radioman_105(usa)" usa/squad2 cost 450 | units/usa/squads_42.set:177
+{"usa_radio_105_c" "<c(c3baae)>Radio Operator"}
+; [new] first in card "radioman_155(usa)" usa/squad2 cost 550 | units/usa/squads_42.set:179
+{"usa_radio_155_c" "<c(c3baae)>Radio Operator"}
+; [new] first in card "usaaf_thunderbolt_airstrike_hero(usa)" usa/hero cost 4.0 | units/usa/vehicles_43-45.set:192
+{"usa_radio_air" "<c(c3baae)>Air Liaison Officer"}
+; [new] first in card "radioman_mortar(usa)" usa/squad2 cost 300 | units/usa/squads_42.set:175
+{"usa_radio_mort_c" "<c(c3baae)>Radio Operator"}
+; [new] first in card "marine_pillbox_assault_squad_hero(usa)" usa/hero cost 3.0 | units/usa/vehicles_43-45.set:160
+{"usa_raider_dem_t" "<c(c3baae)>U.S. Marine Raider Demolition"}
+; [new] first in card "marine_raider(usa)" usa/squad1 cost 186 | units/usa/squads_42.set:45
+{"usa_raider_smg" "<c(c3baae)>U.S. Marine Raider"}
+; [new] first in card "stormtroopers_43(usa)" usa/squad1 cost 253 | units/usa/squads_43-45.set:113
+{"usa_ranger_baz1" "<c(c3baae)>Ranger AT Infantry"}
+; [new] first in card "intelligence_reconnaissance(usa)" usa/squad1 cost 245 | units/usa/squads_42.set:22
+{"usa_sl_m1" "<c(c3baae)>Squad Leader [Sgt]"}
+; [new] first in card "smgs_44(usa)" usa/squad1 cost 199 | units/usa/squads_43-45.set:19
+{"usa_smg_m3" "<c(c3baae)>Armored Driver"}
+; [new] first in card "tankmans_43(usa)" usa/squad2 cost 70 | units/usa/squads_43-45.set:335
+{"usa_tankman2_ts" "<c(c3baae)>Tank Commander [Sgt]"}
+; [new] first in card "elite_tankmans_43(usa)" usa/squad2 cost 100 | units/usa/squads_43-45.set:338
+{"usa_vet_tank2_ts" "<c(c3baae)>Tank Commander [Sgt] [Veteran]"}
+; [new] first in card "elite_tankmans(usa)" usa/squad2 cost 120 | units/usa/squads_42.set:188
+{"vet_tankman2_th" "<c(c3baae)>Tank Commander [Sgt] [Veteran]"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "ap_miners(usa)" usa/squad2 cost 100 | units/usa/squads_42.set:153
+{"ap_miner_m1" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners(usa)" usa/squad2 cost 150 | units/usa/squads_42.set:156
+{"at_miner_m1" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "elites(usa)" usa/squad1 cost 216 | units/usa/squads_42.set:50
+{"elite3b_colt" "<c(c3baae)>Airborne Machine Gunner"}
+; [new] first in card "engineers_42(usa)" usa/squad1 cost 180 | units/usa/squads_42.set:30
+{"eng_gren_03" "<c(c3baae)>Combat Engineer Grenadier"}
+; [new] first in card "flamers(usa)" usa/squad2 cost 54 | units/usa/squads_42.set:150
+{"flamer2_m1" "<c(c3baae)>Flamer Asst."}
+; [new] first in card "specialinf(usa)" usa/squad1 cost 119 | units/usa/squads_42.set:37
+{"marine_03" "<c(c3baae)>U.S. Marine"}
+; [new] in a card that only Conquest sells
+{"marine_crew" "<c(c3baae)>U.S. Marine Support Crew"}
+; [new] in a card that only Conquest sells
+{"marine_crew_03" "<c(c3baae)>U.S. Marine Support Crew"}
+; [new] first in card "specialinf(usa)" usa/squad1 cost 119 | units/usa/squads_42.set:37
+{"marine_gren_03" "<c(c3baae)>U.S. Marine Grenadier"}
+; [new] first in card "specialinf(usa)" usa/squad1 cost 119 | units/usa/squads_42.set:37
+{"marine_sgt_m50" "<c(c3baae)>U.S. Marine Squad Leader [Sgt]"}
+; [new] first in card "snipers_42(usa)" usa/squad2 cost 68 | units/usa/squads_42.set:162
+{"marine_sniper" "<c(c3baae)>U.S. Marine Marksman"}
+; [new] in a card that only Conquest sells
+{"para_crew" "<c(c3baae)>Airborne Support Crew"}
+; [new] first in card "paramarines(usa)" usa/squad1 cost 254 | units/usa/squads_42.set:58
+{"paramar_boys_m50" "<c(c3baae)>Paramarine AT Infantry"}
+; [new] first in card "stormtroopers(usa)" usa/squad1 cost 222 | units/usa/squads_42.set:66
+{"ranger_boys" "<c(c3baae)>Ranger AT Infantry"}
+; [new] first in card "riflemans(usa)" usa/squad1 cost 171 | units/usa/squads_42.set:18
+{"rifle_gren_03" "<c(c3baae)>Rifle Grenadier"}
+; [new] first in card "sappers(usa)" usa/squad2 cost 50 | units/usa/squads_42.set:159
+{"saper_m1" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "smgs(usa)" usa/squad1 cost 166 | units/usa/squads_42.set:13
+{"squadleader_m1" "<c(c3baae)>Squad Leader [Sgt]"}
+; [new] first in card "tankmans(usa)" usa/squad2 cost 70 | units/usa/squads_42.set:185
+{"tankman2_th" "<c(c3baae)>Tank Commander [Sgt]"}
+; [new] first in card "elites_101st_44(usa)" usa/squad1 cost 328 | units/usa/squads_43-45.set:137
+{"usa_101st_baz" "<c(c3baae)>101st Airborne AT Infantry"}
+; [new] first in card "elites_101st_45(usa)" usa/squad1 cost 340 | units/usa/squads_43-45.set:129
+{"usa_101st_baz_m9" "<c(c3baae)>101st Airborne AT Infantry"}
+; [new] first in card "airborne_engineer(usa)" usa/squad1 cost 205 | units/usa/squads_43-45.set:85
+{"usa_abn_bazooka" "<c(c3baae)>Airborne Engineer AT Infantry"}
+; [new] first in card "airborne_engineer(usa)" usa/squad1 cost 205 | units/usa/squads_43-45.set:85
+{"usa_abn_flamer" "<c(c3baae)>Airborne Engineer Flamer"}
+; [new] first in card "stormtrooper_at_45(usa)" usa/squad2 cost 78 | units/usa/squads_43-45.set:233
+{"usa_abn_m18" "<c(c3baae)>Airborne Recoilless Rifleman"}
+; [new] first in card "stormtrooper_at_45(usa)" usa/squad2 cost 78 | units/usa/squads_43-45.set:233
+{"usa_abn_m18_ldr" "<c(c3baae)>Airborne Recoilless Rifle Asst."}
+; [new] first in card "airborne_engineer(usa)" usa/squad1 cost 205 | units/usa/squads_43-45.set:85
+{"usa_abn_mines" "<c(c3baae)>Airborne Engineer"}
+; [new] first in card "ap_miners_43(usa)" usa/squad2 cost 100 | units/usa/squads_43-45.set:279
+{"usa_ap_miner_m1" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "mechanized_light_machine_gun(usa)" usa/squad1 cost 297 | units/usa/squads_43-45.set:59
+{"usa_armor_mg" "<c(c3baae)>Armored Machine Gunner"}
+; [new] first in card "mechanized_light_machine_gun(usa)" usa/squad1 cost 297 | units/usa/squads_43-45.set:59
+{"usa_armor_sl_c" "<c(c3baae)>Armored Squad Leader [Sgt]"}
+; [new] first in card "at_miners_43(usa)" usa/squad2 cost 150 | units/usa/squads_43-45.set:282
+{"usa_at_miner_m1" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "bazookers_45(usa)" usa/squad2 cost 63 | units/usa/squads_43-45.set:230
+{"usa_bazooker_m9" "<c(c3baae)>Bazooka Infantry"}
+; [new] in a card that only Conquest sells
+{"usa_driver_m3" "<c(c3baae)>Armored Driver"}
+; [new] in a card that only Conquest sells
+{"usa_driver_th" "<c(c3baae)>Armored Driver"}
+; [new] first in card "m18_section_hero(usa)" usa/hero cost 2.0 | units/usa/vehicles_43-45.set:150
+{"usa_m18" "<c(c3baae)>Recoilless Rifleman"}
+; [new] first in card "m18_section_hero(usa)" usa/hero cost 2.0 | units/usa/vehicles_43-45.set:150
+{"usa_m18_ldr" "<c(c3baae)>Recoilless Rifle Asst."}
+; [new] first in card "us_marine_assault(usa)" usa/squad1 cost 132 | units/usa/squads_43-45.set:81
+{"usa_marine_baz" "<c(c3baae)>U.S. Marine Bazooka Infantry"}
+; [new] in a card that only Conquest sells
+{"usa_marine_carb" "<c(c3baae)>U.S. Marine"}
+; [new] first in card "us_marine_assault(usa)" usa/squad1 cost 132 | units/usa/squads_43-45.set:81
+{"usa_marine_demo" "<c(c3baae)>U.S. Marine Demolition"}
+; [new] first in card "marine_pillbox_assault_squad_hero(usa)" usa/hero cost 3.0 | units/usa/vehicles_43-45.set:160
+{"usa_marine_flam" "<c(c3baae)>U.S. Marine Flamer"}
+; [new] first in card "specialinf_44(usa)" usa/squad1 cost 231 | units/usa/squads_43-45.set:77
+{"usa_marine_sgt_c" "<c(c3baae)>U.S. Marine Squad Leader [Sgt]"}
+; [new] first in card "radioman_105(usa)" usa/squad2 cost 450 | units/usa/squads_42.set:177
+{"usa_radio_105_c" "<c(c3baae)>Radio Operator"}
+; [new] first in card "radioman_155(usa)" usa/squad2 cost 550 | units/usa/squads_42.set:179
+{"usa_radio_155_c" "<c(c3baae)>Radio Operator"}
+; [new] first in card "usaaf_thunderbolt_airstrike_hero(usa)" usa/hero cost 4.0 | units/usa/vehicles_43-45.set:192
+{"usa_radio_air" "<c(c3baae)>Air Liaison Officer"}
+; [new] first in card "radioman_mortar(usa)" usa/squad2 cost 300 | units/usa/squads_42.set:175
+{"usa_radio_mort_c" "<c(c3baae)>Radio Operator"}
+; [new] first in card "marine_pillbox_assault_squad_hero(usa)" usa/hero cost 3.0 | units/usa/vehicles_43-45.set:160
+{"usa_raider_dem_t" "<c(c3baae)>U.S. Marine Raider Demolition"}
+; [new] first in card "marine_raider(usa)" usa/squad1 cost 186 | units/usa/squads_42.set:45
+{"usa_raider_smg" "<c(c3baae)>U.S. Marine Raider"}
+; [new] first in card "stormtroopers_43(usa)" usa/squad1 cost 253 | units/usa/squads_43-45.set:113
+{"usa_ranger_baz1" "<c(c3baae)>Ranger AT Infantry"}
+; [new] first in card "intelligence_reconnaissance(usa)" usa/squad1 cost 245 | units/usa/squads_42.set:22
+{"usa_sl_m1" "<c(c3baae)>Squad Leader [Sgt]"}
+; [new] first in card "smgs_44(usa)" usa/squad1 cost 199 | units/usa/squads_43-45.set:19
+{"usa_smg_m3" "<c(c3baae)>Armored Driver"}
+; [new] first in card "tankmans_43(usa)" usa/squad2 cost 70 | units/usa/squads_43-45.set:335
+{"usa_tankman2_ts" "<c(c3baae)>Tank Commander [Sgt]"}
+; [new] first in card "elite_tankmans_43(usa)" usa/squad2 cost 100 | units/usa/squads_43-45.set:338
+{"usa_vet_tank2_ts" "<c(c3baae)>Tank Commander [Sgt] [Veteran]"}
+; [new] first in card "elite_tankmans(usa)" usa/squad2 cost 120 | units/usa/squads_42.set:188
+{"vet_tankman2_th" "<c(c3baae)>Tank Commander [Sgt] [Veteran]"}

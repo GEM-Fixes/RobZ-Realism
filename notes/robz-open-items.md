@@ -11029,7 +11029,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Not from the repair spots: the log from before them has the same lines. To check: can the body of these guns still
                   be hit?
 
-            N-880 BUILT 2026-12-22 the working copy does not load on an AS64 build made from the main branch: it stops at mod start with
+            N-880 CLOSED 2026-12-27 (the lists built here are out again, N-930) 2026-12-22 the working copy does not load on an AS64 build made from the main branch: it stops at mod start with
                   "unknown feature 'vehicleDriveModel'" (as64/resource/set/features.set). The installed 1.3.0 build knows the word and
                   loads fine. Matters only for a build without the drive model.
                   2026-12-24, packed 1.31.6 on the public AS64 1.2.31, hidden copy: Enhanced stops at mod start with this error. With
@@ -11281,11 +11281,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   First match against bots, game.log lines with [AISPAWN]: GUN_CREWS push=true barrage=true at the start; GUN and BARRAGEGUN are
                   the purchases, GUN_FLAG is the flag a gun goes to. Look at: does the gun leave the spawn, does it get past houses and other
                   units there, does it stand at the front flag facing the enemy, does it follow when the front moves on, do howitzers fire
-                  barrages from the rear flag. In Classic and AS64 1.2.31: push=false and no gun is bought.
+                  barrages from the rear flag. In Classic: push=false and no gun is bought.
                   Known: (1) the bot cannot see a gun whose crew is dead; such a gun counts for 10 minutes. (2) After a saved match is loaded the
                   bot script starts anew and knows none of its old squads, so old guns are sent to any flag like the tanks and MGs, and the
-                  limits start at zero. (3) gun_crews.lua reads AS64's own features.set; when AS64 1.3.0 is the stable release (N-930) that
-                  look can go and the file can say yes. (4) The robz_load.inc script lets a bot's
+                  limits start at zero. (3) gun_crews.lua reads AS64's own features.set; the look stays, because
+                  the crews of the test release 1.3.0 cannot do either (the names stand there from 1.3.1 on). (4) The robz_load.inc script lets a bot's
                   tractor drop its gun once, 4 s after a stop, also when it stops on the way; the crew then pushes the rest.
                   Later the same day, owner: "Nothing should be left out for the bot": all gun cards are in. Look also at: does a tractor bring the gun to
                   the flag, let it go and drive back; do heavy howitzers at the spawn stand in the way of new units; does the saving for a
@@ -11339,7 +11339,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   until the gun bears. Not M15A1, 7/2, Sd.Kfz. 8 and Isuzu AA: they turn nearly all round. The original game and Classic: still no turn.
                   (c) Left on purpose: K18, 120 mm L/50; flamer2 to flamer5 of the SS-D and SS-Ki (they point to the sides and the rear). Owner's choice:
                   flamethrowers and second guns in the hull of tanks with a turret (Churchill Crocodile, OT-34, OT-34-85, Chi-Ri, Ho-Ri).
-            N-950 TEST 2026-12-25 barrage guns that did not turn by themselves (owner: "they dont work in 180", "hold is not the issue"; CHANGES 2026-12-25).
+            N-952 TEST 2026-12-25 barrage guns that did not turn by themselves (owner: "they dont work in 180", "hold is not the issue"; CHANGES 2026-12-25).
                   In game (AS64+, guns off Hold): (1) Long Tom, M115, BL 7.2, Obice 210, ML-20, 25-pounder, BL 4.5 with a target at 90 and 180
                   degrees: the crew packs up, turns, sets up, fires; (2) the carriage does not swing under the aim in single player; (3) a save made
                   during the turn, loaded: the gun ends its turn; (4) an old save with one of these guns loads (the first bone is a joint now) [T].
@@ -11350,6 +11350,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (same change). A half turn takes 75 to 90 s, estimated; on soft ground it may still be too short [T].
                   (c) T19 and every other wheeled fixed gun: no change in the mod, the next AS64 build drives them round (N-951 d). (d) K18 and
                   120 mm L/50 have the same plain bone, no army buys them: left.
+
+            N-950 TEST 2026-12-26 dig-in list of the Spread order: Deep Foxhole first (CHANGES 2026-12-26). In game, AS64 1.3.0 Enhanced, Dig in on: (1) drag a
+                  squad with sandbag kits over open ground: men about 1.5 m apart dig one foxhole each, the bank toward the enemy, and crouch in it;
+                  (2) the same beside trees and a wall: no foxhole in them, a sandbag wall or a scrape where there is room; (3) men without a kit
+                  scrape; (4) game options, "Spread: dig-in order": five names, the last two off; (5) engineers with the Big Foxhole on: one hole
+                  each, none across another; (6) a foxhole by hand and a map with foxholes of its own (1v1_gazala): as before; (7) save while they
+                  dig, load; (8) game.log: "Spread dig in: ... 5 entries", no "Missing placement bounds".
+
             N-949 TEST 2026-12-25 one burst per hit, loudness of big explosions and mortars (CHANGES 2026-12-25). In game: (1) game.log has no error of generic.inc;
                   (2) HE, a rifle grenade and white phosphorus low and high on wood, concrete, sand, ice, a tank, a soldier, a boat, and at a shore: one burst;
                   (3) 203 mm, bomb, 15 cm and satchel at 60 and 300 m; (4) all mortars at 60 to 200 m, the hand-carried ones too.
@@ -11456,12 +11464,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   2v2 skirmish on Bastogne, 3 bots, about 4.5 min: no crash, but 3.8 GB of the 4 GB address space from the first minute on,
                   then level. Other fights had been loaded in the same start, so a fresh start may need less. A longer or larger
                   match may run out of memory [I].
-            N-930 OPEN 2026-12-24 remove the lists (mod "as64_enhanced" ...) of N-880 after AS64 1.3.0 or later is published as the stable
-                  release, not before: until then AS64 1.2.31 ends on the keys. Owner: "remove this short use code when 1.3+ goes to stable".
-                  (1) as64/resource/set/features.set: the list goes, {vehicleDriveModel 1} stays. (2) The as64-keys places of the 447 other
-                  as64 copies: the AS64+ text stays, the list round it and the (mod not "as64_enhanced" ...) list go; robz_late.inc in the as64 folder gets empty. (3) as64twin.js: --gate
-                  and its part of --sync and --check. Then as64twin.js --check --full. The note on the AS64 side, shown by its release script:
-                  as2 todo/launcher-and-release/robz-condition-goes-when-1-3-0-is-stable.md; delete it when this is done.
+            N-930 DONE 2026-12-27 owner: "We will also be deploying the new as64 to main so we can drop the as2 pre 1.3 back support for robz and
+                  it's note made earlier", then "Stable I mean". The lists (mod "as64_enhanced" ...) of N-880 are out (CHANGES 2026-12-27): AS64 before
+                  1.3.0 ends on the mod in Enhanced. Release order: this version goes to the Workshop after AS64 1.3 or newer is the stable release.
+                  The note on the AS64 side (as2 todo/launcher-and-release/robz-condition-goes-when-1-3-0-is-stable.md) goes with a pull request there.
+                  AS64 keeps the word as64_enhanced: 1.31.6 and older versions of the mod use it.
             N-929 TEST 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt". Words "artillery" (62 units)
                   and "heavy_mg" (every machine gun mount) for the target rules of AS64 1.3.0 (CHANGES 2026-12-24). Check [T]: a unit with the rule
                   "Artillery and mortars" picks a 5 cm GrW 36, a Long Tom and a Panzerwerfer 42 before infantry beside it; "MGs and

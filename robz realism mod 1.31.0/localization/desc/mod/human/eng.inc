@@ -349,3 +349,278 @@
 {"elite_cpl" "<c(c3baae)>Commando Section Leader [Cpl]"}
 ; [new] 2026-11-29 name added (audit F1) | first in card "elites_40(eng)" | units/eng/squads_40-41.set:20 | wording from eng_commando_silence_carbine
 {"elite2_40" "<c(c3baae)>Commando"}
+; -- squads of 2026-12-24 --
+; [new] first in card "riflemans_42(eng)" eng/squad1 cost 139 | units/eng/squads_42-45.set:22
+{"eng_inf42_sl" "<c(c3baae)>Section Leader [Cpl]"}
+; [new] first in card "riflemans_42(eng)" eng/squad1 cost 139 | units/eng/squads_42-45.set:22
+{"eng_inf42_2ic" "<c(c3baae)>Section 2IC [LCpl]"}
+; [new] first in card "riflemans_aus(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:34
+{"aus_sl" "<c(c3baae)>Section Leader [Cpl]"}
+; [new] first in card "riflemans_aus(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:34
+{"aus_2ic" "<c(c3baae)>Section 2IC [LCpl]"}
+; [new] first in card "riflemans_aus(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:34
+{"aus_rifle" "<c(c3baae)>Rifleman"}
+; [new] first in card "riflemans_aus(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:34
+{"aus_bren" "<c(c3baae)>Bren Gunner"}
+; [new] first in card "riflemans_aus(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:34
+{"aus_bren_asst" "<c(c3baae)>Bren Gunner Asst."}
+; [new] first in card "riflemans_nz(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:31
+{"nz_sl" "<c(c3baae)>Maori Section Leader [Cpl]"}
+; [new] first in card "riflemans_nz(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:31
+{"nz_2ic" "<c(c3baae)>Maori Section 2IC [LCpl]"}
+; [new] first in card "riflemans_nz(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:31
+{"nz_rifle" "<c(c3baae)>Maori Rifleman"}
+; [new] first in card "riflemans_nz(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:31
+{"nz_bren" "<c(c3baae)>Maori Bren Gunner"}
+; [new] first in card "riflemans_nz(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:31
+{"nz_bren_asst" "<c(c3baae)>Maori Bren Gunner Asst."}
+; [new] first in card "riflemans_ind(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:28
+{"ind_sl" "<c(c3baae)>Naik"}
+; [new] first in card "riflemans_ind(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:28
+{"ind_2ic" "<c(c3baae)>Lance Naik"}
+; [new] first in card "riflemans_ind(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:28
+{"ind_rifle" "<c(c3baae)>Sepoy"}
+; [new] first in card "riflemans_ind(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:28
+{"ind_bren" "<c(c3baae)>Sepoy Bren Gunner"}
+; [new] first in card "riflemans_ind(eng)" eng/squad1 cost 138 | units/eng/squads_40-41.set:28
+{"ind_bren_asst" "<c(c3baae)>Sepoy Bren Gunner Asst."}
+; [new] first in card "riflemans_gurkha(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:25
+{"gurk_sl" "<c(c3baae)>Gurkha Naik"}
+; [new] first in card "riflemans_gurkha(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:25
+{"gurk_2ic" "<c(c3baae)>Gurkha Lance Naik"}
+; [new] first in card "riflemans_gurkha(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:25
+{"gurk_rifle" "<c(c3baae)>Gurkha Rifleman"}
+; [new] first in card "riflemans_gurkha(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:25
+{"gurk_bren" "<c(c3baae)>Gurkha Bren Gunner"}
+; [new] first in card "riflemans_gurkha(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:25
+{"gurk_bren_asst" "<c(c3baae)>Gurkha Bren Gunner Asst."}
+; [new] first in card "riflemans_ffl(eng)" eng/squad1 cost 138 | units/eng/squads_42-45.set:32
+{"ffl_sl" "<c(c3baae)>Chef de groupe [Sergent]"}
+; [new] first in card "riflemans_ffl(eng)" eng/squad1 cost 138 | units/eng/squads_42-45.set:32
+{"ffl_2ic" "<c(c3baae)>Caporal"}
+; [new] first in card "riflemans_ffl(eng)" eng/squad1 cost 138 | units/eng/squads_42-45.set:32
+{"ffl_rifle" "<c(c3baae)>Voltigeur"}
+; [new] first in card "riflemans_ffl(eng)" eng/squad1 cost 138 | units/eng/squads_42-45.set:32
+{"ffl_bren" "<c(c3baae)>Fusilier-mitrailleur"}
+; [new] first in card "riflemans_ffl(eng)" eng/squad1 cost 138 | units/eng/squads_42-45.set:32
+{"ffl_bren_asst" "<c(c3baae)>Pourvoyeur"}
+; [new] first in card "airlanding(eng)" eng/squad1 cost 131 | units/eng/squads_42-45.set:64
+{"airl_sl" "<c(c3baae)>Airlanding Section Leader [Cpl]"}
+; [new] first in card "airlanding(eng)" eng/squad1 cost 131 | units/eng/squads_42-45.set:64
+{"airl_2ic" "<c(c3baae)>Airlanding Section 2IC [LCpl]"}
+; [new] first in card "airlanding(eng)" eng/squad1 cost 131 | units/eng/squads_42-45.set:64
+{"airl_rifle" "<c(c3baae)>Airlanding Rifleman"}
+; [new] first in card "airlanding(eng)" eng/squad1 cost 131 | units/eng/squads_42-45.set:64
+{"airl_bren" "<c(c3baae)>Airlanding Bren Gunner"}
+; [new] first in card "airlanding(eng)" eng/squad1 cost 131 | units/eng/squads_42-45.set:64
+{"airl_bren_asst" "<c(c3baae)>Airlanding Bren Gunner Asst."}
+; [new] first in card "riflemans_pol(eng)" eng/squad1 cost 136 | units/eng/squads_42-45.set:35
+{"pol_sl" "<c(c3baae)>Dowódca Drużyny [Kapral]"}
+; [new] first in card "riflemans_pol(eng)" eng/squad1 cost 136 | units/eng/squads_42-45.set:35
+{"pol_2ic" "<c(c3baae)>Starszy Strzelec"}
+; [new] first in card "riflemans_pol(eng)" eng/squad1 cost 136 | units/eng/squads_42-45.set:35
+{"pol_rifle" "<c(c3baae)>Strzelec"}
+; [new] first in card "riflemans_pol(eng)" eng/squad1 cost 136 | units/eng/squads_42-45.set:35
+{"pol_bren" "<c(c3baae)>Celowniczy Brena"}
+; [new] first in card "riflemans_pol(eng)" eng/squad1 cost 136 | units/eng/squads_42-45.set:35
+{"pol_bren_asst" "<c(c3baae)>Amunicyjny Brena"}
+; [new] first in card "paratroopers_pol(eng)" eng/squad1 cost 190 | units/eng/squads_42-45.set:70
+{"polpara_sl" "<c(c3baae)>Dowódca Drużyny Spadochronowej [Kapral]"}
+; [new] first in card "paratroopers_pol(eng)" eng/squad1 cost 190 | units/eng/squads_42-45.set:70
+{"polpara_sic" "<c(c3baae)>Zastępca Dowódcy Drużyny"}
+; [new] first in card "paratroopers_pol(eng)" eng/squad1 cost 190 | units/eng/squads_42-45.set:70
+{"polpara_rifle" "<c(c3baae)>Spadochroniarz"}
+; [new] first in card "paratroopers_pol(eng)" eng/squad1 cost 190 | units/eng/squads_42-45.set:70
+{"polpara_smg" "<c(c3baae)>Spadochroniarz"}
+; [new] first in card "paratroopers_pol(eng)" eng/squad1 cost 190 | units/eng/squads_42-45.set:70
+{"polpara_bren" "<c(c3baae)>Spadochroniarz Celowniczy Brena"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "airlanding_43(eng)" eng/squad1 cost 131 | units/eng/squads_42-45.set:139
+{"airl_2ic_mk2" "<c(c3baae)>Airlanding Section 2IC [LCpl]"}
+; [new] first in card "airlanding_43(eng)" eng/squad1 cost 131 | units/eng/squads_42-45.set:139
+{"airl_sl_mk2" "<c(c3baae)>Airlanding Section Leader [Cpl]"}
+; [new] first in card "australian_jungle_rifle(eng)" eng/squad1 cost 153 | units/eng/squads_42-45.set:91
+{"anzac_sl_owen" "<c(c3baae)>Australian Section Leader [Cpl]"}
+; [new] first in card "ap_miners(eng)" eng/squad2 cost 100 | units/eng/squads_40-41.set:123
+{"ap_miner_smle" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners(eng)" eng/squad2 cost 150 | units/eng/squads_40-41.set:126
+{"at_miner_smle" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "at_rifles(eng)" eng/squad2 cost 48 | units/eng/squads_40-41.set:91
+{"at_rifle2_smle" "<c(c3baae)>AT-Rifle Support Infantry"}
+; [new] first in card "at_rifles(eng)" eng/squad2 cost 48 | units/eng/squads_40-41.set:91
+{"at_rifle_smle" "<c(c3baae)>AT-Rifle Infantry"}
+; [new] first in card "pioneers_41(eng)" eng/squad1 cost 194 | units/eng/squads_40-41.set:17
+{"eng_boys_rfl" "<c(c3baae)>AT-Rifle Infantry"}
+; [new] first in card "elites_40(eng)" eng/squad1 cost 190 | units/eng/squads_40-41.set:55
+{"eng_comm_cpl_th" "<c(c3baae)>Commando Section Leader [Cpl]"}
+; [new] first in card "elites_43(eng)" eng/squad1 cost 204 | units/eng/squads_42-45.set:135
+{"eng_comm_sl_th" "<c(c3baae)>Commando Section 2IC [LCpl]"}
+; [new] first in card "elites_43(eng)" eng/squad1 cost 204 | units/eng/squads_42-45.set:135
+{"eng_comm_smg_th" "<c(c3baae)>Commando"}
+; [new] first in card "paratroopers_42(eng)" eng/squad1 cost 234 | units/eng/squads_42-45.set:151
+{"eng_para_cpl_mk2" "<c(c3baae)>Paratrooper Section Leader [Sgt]"}
+; [new] first in card "paratrooper_platoon_43_hero(eng)" eng/hero cost 7.0 | units/eng/vehicles_43-44.set:208
+{"eng_para_mor_mk2" "<c(c3baae)>Paratrooper 2-inch Mortarman"}
+; [new] first in card "paratroopers(eng)" eng/squad1 cost 242 | units/eng/squads_40-41.set:60
+{"eng_para_mor_r" "<c(c3baae)>Paratrooper 2-inch Mortarman"}
+; [new] first in card "parachute_piat_group(eng)" eng/squad2 cost 351 | units/eng/squads_42-45.set:242
+{"eng_para_piat" "<c(c3baae)>Paratrooper PIAT Infantry"}
+; [new] first in card "paratroopers_42(eng)" eng/squad1 cost 234 | units/eng/squads_42-45.set:151
+{"eng_para_sic_mk2" "<c(c3baae)>Paratrooper Section 2IC [Cpl]"}
+; [new] first in card "airborne_engineer(eng)" eng/squad1 cost 222 | units/eng/squads_42-45.set:32
+{"eng_paraeng_ap" "<c(c3baae)>Airborne Engineer"}
+; [new] first in card "airborne_engineer(eng)" eng/squad1 cost 222 | units/eng/squads_42-45.set:32
+{"eng_paraeng_chg" "<c(c3baae)>Airborne Engineer"}
+; [new] first in card "airborne_engineer(eng)" eng/squad1 cost 222 | units/eng/squads_42-45.set:32
+{"eng_paraeng_det" "<c(c3baae)>Airborne Engineer"}
+; [new] first in card "riflemans_43(eng)" eng/squad1 cost 191 | units/eng/squads_42-45.set:75
+{"eng_piat_rifle" "<c(c3baae)>Rifleman {AT}"}
+; [new] first in card "pioneers_43(eng)" eng/squad1 cost 222 | units/eng/squads_42-45.set:24
+{"eng_pio_sl_mk2" "<c(c3baae)>Pioneer Section Leader [Cpl]"}
+; [new] first in card "pioneers_41(eng)" eng/squad1 cost 194 | units/eng/squads_40-41.set:17
+{"eng_pio_sl_th" "<c(c3baae)>Engineer Section Leader [Cpl]"}
+; [new] first in card "platoon_headquarters_w_boys(eng)" eng/squad2 cost 103 | units/eng/squads_40-41.set:109
+{"eng_plt_cmd" "<c(c3baae)>Platoon Commander [Lt]"}
+; [new] first in card "riflemans_can_42(eng)" eng/squad1 cost 130 | units/eng/squads_42-45.set:44
+{"eng_sl_can_mk2" "<c(c3baae)>Canadian Section Leader [Cpl]"}
+; [new] first in card "smgs_42(eng)" eng/squad1 cost 138 | units/eng/squads_42-45.set:20
+{"eng_sl_mk2" "<c(c3baae)>Section Leader [Cpl]"}
+; [new] first in card "riflemans_scot_44(eng)" eng/squad1 cost 154 | units/eng/squads_42-45.set:67
+{"eng_sl_scot_mk2" "<c(c3baae)>Scottish Highlander Section Leader [Cpl]"}
+; [new] first in card "riflemans_scot(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:30
+{"eng_sl_scot_th" "<c(c3baae)>Scottish Highlander Section Leader [Cpl]"}
+; [new] first in card "paratroopers(eng)" eng/squad1 cost 242 | units/eng/squads_40-41.set:60
+{"para_2ic_th" "<c(c3baae)>Paratrooper Section 2IC [Cpl]"}
+; [new] first in card "paratroopers(eng)" eng/squad1 cost 242 | units/eng/squads_40-41.set:60
+{"para_cpl_th" "<c(c3baae)>Paratrooper Section Leader [Sgt]"}
+; [new] first in card "royal_engineers_41_hero(eng)" eng/hero cost 1.0 | units/eng/vehicles_41.set:91
+{"saper2_smle" "<c(c3baae)>Royal Engineer"}
+; [new] first in card "royal_engineers_41_hero(eng)" eng/hero cost 1.0 | units/eng/vehicles_41.set:91
+{"saper3_smle" "<c(c3baae)>Royal Engineer"}
+; [new] first in card "sappers(eng)" eng/squad2 cost 50 | units/eng/squads_40-41.set:129
+{"saper_smle" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "stormtroopers_43(eng)" eng/squad1 cost 261 | units/eng/squads_42-45.set:155
+{"sas_2ic_mk2" "<c(c3baae)>SAS Section 2IC [Cpl]"}
+; [new] first in card "stormtroopers_42(eng)" eng/squad1 cost 225 | units/eng/squads_42-45.set:159
+{"sas_2ic_th" "<c(c3baae)>SAS Section 2IC [Cpl]"}
+; [new] first in card "stormtroopers_43(eng)" eng/squad1 cost 261 | units/eng/squads_42-45.set:155
+{"sas_boys_mk2" "<c(c3baae)>SAS Commando"}
+; [new] first in card "stormtroopers(eng)" eng/squad1 cost 225 | units/eng/squads_40-41.set:62
+{"sas_boys_th" "<c(c3baae)>SAS Commando"}
+; [new] first in card "stormtroopers_43(eng)" eng/squad1 cost 261 | units/eng/squads_42-45.set:155
+{"sas_cpl_mk2" "<c(c3baae)>SAS Section Leader [Sgt]"}
+; [new] first in card "stormtroopers(eng)" eng/squad1 cost 225 | units/eng/squads_40-41.set:62
+{"sas_cpl_th" "<c(c3baae)>SAS Section Leader [Sgt]"}
+; [new] first in card "stormtroopers_43(eng)" eng/squad1 cost 261 | units/eng/squads_42-45.set:155
+{"sas_piat_mk2" "<c(c3baae)>SAS Commando PIAT Infantry"}
+; [new] first in card "stormtrooper5_43(eng)" eng/squad2 cost 104 | units/eng/squads_42-45.set:236
+{"sas_piatas_mk2" "<c(c3baae)>SAS Commando PIAT Asst."}
+; [new] first in card "stormtroopers(eng)" eng/squad1 cost 225 | units/eng/squads_40-41.set:62
+{"sas_smg_th" "<c(c3baae)>SAS Soldier"}
+; [new] first in card "smgs_40(eng)" eng/squad1 cost 129 | units/eng/squads_40-41.set:13
+{"smg_40_th" "<c(c3baae)>Rifleman"}
+; [new] first in card "riflemans_40(eng)" eng/squad1 cost 131 | units/eng/squads_40-41.set:26
+{"sqldr_40_th" "<c(c3baae)>Section Leader [Cpl]"}
+; [new] first in card "m3_stuart_troop_hero(eng)" eng/hero cost 5.0 | units/eng/vehicles_41.set:115
+{"tkman2_rev" "<c(c3baae)>Tank Commander"}
+; [new] first in card "vehic_supporter_40(eng)" eng/squad2 cost 40 | units/eng/squads_40-41.set:132
+{"veh_supp_smle" "<c(c3baae)>Support Crew"}
+; [new] first in card "elite_tankmans(eng)" eng/squad2 cost 120 | units/eng/squads_40-41.set:138
+{"vet_tkman2_rev" "<c(c3baae)>Tank Commander [Veteran]"}
+; [new] first in card "elite_tankmans(eng)" eng/squad2 cost 120 | units/eng/squads_40-41.set:138
+{"vet_tkman_rev" "<c(c3baae)>Tank Crew [Veteran]"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "airlanding_43(eng)" eng/squad1 cost 131 | units/eng/squads_42-45.set:139
+{"airl_2ic_mk2" "<c(c3baae)>Airlanding Section 2IC [LCpl]"}
+; [new] first in card "airlanding_43(eng)" eng/squad1 cost 131 | units/eng/squads_42-45.set:139
+{"airl_sl_mk2" "<c(c3baae)>Airlanding Section Leader [Cpl]"}
+; [new] first in card "australian_jungle_rifle(eng)" eng/squad1 cost 153 | units/eng/squads_42-45.set:91
+{"anzac_sl_owen" "<c(c3baae)>Australian Section Leader [Cpl]"}
+; [new] first in card "ap_miners(eng)" eng/squad2 cost 100 | units/eng/squads_40-41.set:123
+{"ap_miner_smle" "<c(c3baae)>Combat Engineer (AP Mines)"}
+; [new] first in card "at_miners(eng)" eng/squad2 cost 150 | units/eng/squads_40-41.set:126
+{"at_miner_smle" "<c(c3baae)>Combat Engineer (AT Mines)"}
+; [new] first in card "at_rifles(eng)" eng/squad2 cost 48 | units/eng/squads_40-41.set:91
+{"at_rifle2_smle" "<c(c3baae)>AT-Rifle Support Infantry"}
+; [new] first in card "at_rifles(eng)" eng/squad2 cost 48 | units/eng/squads_40-41.set:91
+{"at_rifle_smle" "<c(c3baae)>AT-Rifle Infantry"}
+; [new] first in card "pioneers_41(eng)" eng/squad1 cost 194 | units/eng/squads_40-41.set:17
+{"eng_boys_rfl" "<c(c3baae)>AT-Rifle Infantry"}
+; [new] first in card "elites_40(eng)" eng/squad1 cost 190 | units/eng/squads_40-41.set:55
+{"eng_comm_cpl_th" "<c(c3baae)>Commando Section Leader [Cpl]"}
+; [new] first in card "elites_43(eng)" eng/squad1 cost 204 | units/eng/squads_42-45.set:135
+{"eng_comm_sl_th" "<c(c3baae)>Commando Section 2IC [LCpl]"}
+; [new] first in card "elites_43(eng)" eng/squad1 cost 204 | units/eng/squads_42-45.set:135
+{"eng_comm_smg_th" "<c(c3baae)>Commando"}
+; [new] first in card "paratroopers_42(eng)" eng/squad1 cost 234 | units/eng/squads_42-45.set:151
+{"eng_para_cpl_mk2" "<c(c3baae)>Paratrooper Section Leader [Sgt]"}
+; [new] first in card "paratrooper_platoon_43_hero(eng)" eng/hero cost 7.0 | units/eng/vehicles_43-44.set:208
+{"eng_para_mor_mk2" "<c(c3baae)>Paratrooper 2-inch Mortarman"}
+; [new] first in card "paratroopers(eng)" eng/squad1 cost 242 | units/eng/squads_40-41.set:60
+{"eng_para_mor_r" "<c(c3baae)>Paratrooper 2-inch Mortarman"}
+; [new] first in card "parachute_piat_group(eng)" eng/squad2 cost 351 | units/eng/squads_42-45.set:242
+{"eng_para_piat" "<c(c3baae)>Paratrooper PIAT Infantry"}
+; [new] first in card "paratroopers_42(eng)" eng/squad1 cost 234 | units/eng/squads_42-45.set:151
+{"eng_para_sic_mk2" "<c(c3baae)>Paratrooper Section 2IC [Cpl]"}
+; [new] first in card "airborne_engineer(eng)" eng/squad1 cost 222 | units/eng/squads_42-45.set:32
+{"eng_paraeng_ap" "<c(c3baae)>Airborne Engineer"}
+; [new] first in card "airborne_engineer(eng)" eng/squad1 cost 222 | units/eng/squads_42-45.set:32
+{"eng_paraeng_chg" "<c(c3baae)>Airborne Engineer"}
+; [new] first in card "airborne_engineer(eng)" eng/squad1 cost 222 | units/eng/squads_42-45.set:32
+{"eng_paraeng_det" "<c(c3baae)>Airborne Engineer"}
+; [new] first in card "riflemans_43(eng)" eng/squad1 cost 191 | units/eng/squads_42-45.set:75
+{"eng_piat_rifle" "<c(c3baae)>Rifleman {AT}"}
+; [new] first in card "pioneers_43(eng)" eng/squad1 cost 222 | units/eng/squads_42-45.set:24
+{"eng_pio_sl_mk2" "<c(c3baae)>Pioneer Section Leader [Cpl]"}
+; [new] first in card "pioneers_41(eng)" eng/squad1 cost 194 | units/eng/squads_40-41.set:17
+{"eng_pio_sl_th" "<c(c3baae)>Engineer Section Leader [Cpl]"}
+; [new] first in card "platoon_headquarters_w_boys(eng)" eng/squad2 cost 103 | units/eng/squads_40-41.set:109
+{"eng_plt_cmd" "<c(c3baae)>Platoon Commander [Lt]"}
+; [new] first in card "riflemans_can_42(eng)" eng/squad1 cost 130 | units/eng/squads_42-45.set:44
+{"eng_sl_can_mk2" "<c(c3baae)>Canadian Section Leader [Cpl]"}
+; [new] first in card "smgs_42(eng)" eng/squad1 cost 138 | units/eng/squads_42-45.set:20
+{"eng_sl_mk2" "<c(c3baae)>Section Leader [Cpl]"}
+; [new] first in card "riflemans_scot_44(eng)" eng/squad1 cost 154 | units/eng/squads_42-45.set:67
+{"eng_sl_scot_mk2" "<c(c3baae)>Scottish Highlander Section Leader [Cpl]"}
+; [new] first in card "riflemans_scot(eng)" eng/squad1 cost 157 | units/eng/squads_40-41.set:30
+{"eng_sl_scot_th" "<c(c3baae)>Scottish Highlander Section Leader [Cpl]"}
+; [new] first in card "paratroopers(eng)" eng/squad1 cost 242 | units/eng/squads_40-41.set:60
+{"para_2ic_th" "<c(c3baae)>Paratrooper Section 2IC [Cpl]"}
+; [new] first in card "paratroopers(eng)" eng/squad1 cost 242 | units/eng/squads_40-41.set:60
+{"para_cpl_th" "<c(c3baae)>Paratrooper Section Leader [Sgt]"}
+; [new] first in card "royal_engineers_41_hero(eng)" eng/hero cost 1.0 | units/eng/vehicles_41.set:91
+{"saper2_smle" "<c(c3baae)>Royal Engineer"}
+; [new] first in card "royal_engineers_41_hero(eng)" eng/hero cost 1.0 | units/eng/vehicles_41.set:91
+{"saper3_smle" "<c(c3baae)>Royal Engineer"}
+; [new] first in card "sappers(eng)" eng/squad2 cost 50 | units/eng/squads_40-41.set:129
+{"saper_smle" "<c(c3baae)>Mine Disposal Expert"}
+; [new] first in card "stormtroopers_43(eng)" eng/squad1 cost 261 | units/eng/squads_42-45.set:155
+{"sas_2ic_mk2" "<c(c3baae)>SAS Section 2IC [Cpl]"}
+; [new] first in card "stormtroopers_42(eng)" eng/squad1 cost 225 | units/eng/squads_42-45.set:159
+{"sas_2ic_th" "<c(c3baae)>SAS Section 2IC [Cpl]"}
+; [new] first in card "stormtroopers_43(eng)" eng/squad1 cost 261 | units/eng/squads_42-45.set:155
+{"sas_boys_mk2" "<c(c3baae)>SAS Commando"}
+; [new] first in card "stormtroopers(eng)" eng/squad1 cost 225 | units/eng/squads_40-41.set:62
+{"sas_boys_th" "<c(c3baae)>SAS Commando"}
+; [new] first in card "stormtroopers_43(eng)" eng/squad1 cost 261 | units/eng/squads_42-45.set:155
+{"sas_cpl_mk2" "<c(c3baae)>SAS Section Leader [Sgt]"}
+; [new] first in card "stormtroopers(eng)" eng/squad1 cost 225 | units/eng/squads_40-41.set:62
+{"sas_cpl_th" "<c(c3baae)>SAS Section Leader [Sgt]"}
+; [new] first in card "stormtroopers_43(eng)" eng/squad1 cost 261 | units/eng/squads_42-45.set:155
+{"sas_piat_mk2" "<c(c3baae)>SAS Commando PIAT Infantry"}
+; [new] first in card "stormtrooper5_43(eng)" eng/squad2 cost 104 | units/eng/squads_42-45.set:236
+{"sas_piatas_mk2" "<c(c3baae)>SAS Commando PIAT Asst."}
+; [new] first in card "stormtroopers(eng)" eng/squad1 cost 225 | units/eng/squads_40-41.set:62
+{"sas_smg_th" "<c(c3baae)>SAS Soldier"}
+; [new] first in card "smgs_40(eng)" eng/squad1 cost 129 | units/eng/squads_40-41.set:13
+{"smg_40_th" "<c(c3baae)>Rifleman"}
+; [new] first in card "riflemans_40(eng)" eng/squad1 cost 131 | units/eng/squads_40-41.set:26
+{"sqldr_40_th" "<c(c3baae)>Section Leader [Cpl]"}
+; [new] first in card "m3_stuart_troop_hero(eng)" eng/hero cost 5.0 | units/eng/vehicles_41.set:115
+{"tkman2_rev" "<c(c3baae)>Tank Commander"}
+; [new] first in card "vehic_supporter_40(eng)" eng/squad2 cost 40 | units/eng/squads_40-41.set:132
+{"veh_supp_smle" "<c(c3baae)>Support Crew"}
+; [new] first in card "elite_tankmans(eng)" eng/squad2 cost 120 | units/eng/squads_40-41.set:138
+{"vet_tkman2_rev" "<c(c3baae)>Tank Commander [Veteran]"}
+; [new] first in card "elite_tankmans(eng)" eng/squad2 cost 120 | units/eng/squads_40-41.set:138
+{"vet_tkman_rev" "<c(c3baae)>Tank Crew [Veteran]"}

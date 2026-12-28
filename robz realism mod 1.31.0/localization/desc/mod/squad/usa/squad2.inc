@@ -57,3 +57,65 @@
 {"radioman_155(usa)" "Radioman 155mm Artillery Call-In"}
 ; [new] card "radioman_240(usa)" cost 700 lvl 1 | soldiers usa_radioman_240 | tags infantry all artillery 44 45 | units/usa/squads_43-45.set:121
 {"radioman_240(usa)" "Radioman 240mm Artillery Call-In"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group soldier_5 --
+; [new] card "stormtrooper5_42(usa)" cost 78 lvl 1 | soldiers ranger_boys, sturmovik6b | tags frontline_cp infantry usa inf_only 42 | units/usa/squads_42.set:109
+{"stormtrooper5_42(usa)" "Ranger Boys AT Rifle Team"}
+; -- group soldier_6 --
+; [new] card "mg2_42(usa)" cost 61 lvl 1 | soldiers usa_mgun2, usa_mgun2_asst, usa_rifle | tags frontline_cp infantry usa inf_only 42 | units/usa/squads_42.set:120
+{"mg2_42(usa)" "30.cal M1919A4 Browning Machine Gun Team"}
+; -- group squad_4 --
+; [new] card "elite3b_42(usa)" cost 80 lvl 1 | soldiers elite3b_colt, eliteb x2 | tags frontline_cp infantry usa inf_only 42 | units/usa/squads_42.set:130
+{"elite3b_42(usa)" "Airborne M1919A4 MG Fire Team"}
+; -- group soldier_9 --
+; [new] card "snipers_42(usa)" cost 68 lvl 1 | soldiers marine_sniper | tags frontline_cp infantry usa sniper inf_only 42 | units/usa/squads_42.set:162
+{"snipers_42(usa)" "Marine M1903 Marksman"}
+; -- group soldier_5 --
+; [new] card "bazookers_45(usa)" cost 63 lvl 1 | soldiers usa_bazooker_m9, usa_bazookerassist | tags frontline_cp infantry usa inf_only y45 | units/usa/squads_43-45.set:230
+{"bazookers_45(usa)" "Bazooka Team"}
+; [new] card "stormtrooper_at_45(usa)" cost 78 lvl 1 | soldiers usa_abn_m18, usa_abn_m18_ldr | tags frontline_cp infantry usa inf_only y45 | units/usa/squads_43-45.set:233
+{"stormtrooper_at_45(usa)" "Airborne M18 Recoilless Rifle Team"}
+; [new] card "stormtrooper5_43(usa)" cost 67 lvl 1 | soldiers usa_ranger_baz1, usa_ranger_bazookaassist | tags frontline_cp infantry usa inf_only 43 | units/usa/squads_43-45.set:239
+{"stormtrooper5_43(usa)" "Ranger Bazooka Team"}
+; -- group squad_4 --
+; [new] card "stormtrooper6_43(usa)" cost 81 lvl 1 | soldiers usa_ranger_bar2, usa_ranger_barassist, usa_ranger_garand x2 | tags frontline_cp infantry usa inf_only 43 y44 | units/usa/squads_43-45.set:261
+{"stormtrooper6_43(usa)" "Ranger BAR Fire Team"}
+; -- group soldier_8 --
+; [new] card "flamers_43(usa)" cost 54 lvl 1 | soldiers usa_flamer, flamer2_m1 | tags frontline_cp infantry usa flamer inf_only 43 | units/usa/squads_43-45.set:276
+{"flamers_43(usa)" "Flamethrower Team"}
+; -- group squad_7 --
+; [new] card "ap_miners_43(usa)" cost 100 lvl 20 | soldiers usa_ap_miner_m1 x4 | tags frontline_cp infantry usa inf_only engineers mines 43 | units/usa/squads_43-45.set:279
+{"ap_miners_43(usa)" "Combat Engineers (AP Mines)"}
+; -- group squad_8 --
+; [new] card "at_miners_43(usa)" cost 150 lvl 25 | soldiers usa_at_miner_m1 x4 | tags frontline_cp infantry usa inf_only engineers mines 43 | units/usa/squads_43-45.set:282
+{"at_miners_43(usa)" "Combat Engineers (AT Mines)"}
+; -- group squad_9 --
+; [new] card "sappers_43(usa)" cost 70 lvl 1 | soldiers saper_m1 x2 | tags frontline_cp infantry usa inf_only engineers 43 | units/usa/squads_43-45.set:285
+{"sappers_43(usa)" "Mine Disposal Experts"}
+; -- group squad_7 --
+; [new] card "ap_miners_sb(usa)" cost 100 lvl 20 | soldiers usa_ap_miner x4 | tags frontline_cp infantry usa inf_only engineers mines y44 y45 | units/usa/squads_43-45.set:296
+{"ap_miners_sb(usa)" "Combat Engineers (AP Mines)"}
+; -- group squad_8 --
+; [new] card "at_miners_sb(usa)" cost 150 lvl 25 | soldiers usa_at_miner x4 | tags frontline_cp infantry usa inf_only engineers mines y44 y45 | units/usa/squads_43-45.set:299
+{"at_miners_sb(usa)" "Combat Engineers (AT Mines)"}
+; -- group squad_9 --
+; [new] card "sappers_sb(usa)" cost 70 lvl 1 | soldiers usa_saper x2 | tags frontline_cp infantry usa inf_only engineers y44 y45 | units/usa/squads_43-45.set:302
+{"sappers_sb(usa)" "Mine Disposal Experts"}
+; -- group radio_1 --
+; [new] card "radioman_mortar_43(usa)" cost 200 lvl 1 | soldiers usa_radio_mort_c | tags frontline_cp infantry usa mortar 43 | units/usa/squads_43-45.set:313
+{"radioman_mortar_43(usa)" "Radioman Mortar Call-In"}
+; [new] card "radioman_105_42(usa)" cost 450 lvl 1 | soldiers usa_radio_105_c | tags frontline_cp infantry usa all mortar 39 40 43 | units/usa/squads_43-45.set:316
+{"radioman_105_42(usa)" "Radioman 105mm Artillery Call-In"}
+; [new] card "radioman_155_42(usa)" cost 550 lvl 1 | soldiers usa_radio_155_c | tags frontline_cp infantry usa all mortar 39 40 43 | units/usa/squads_43-45.set:319
+{"radioman_155_42(usa)" "Radioman 155mm Artillery Call-In"}
+; -- group soldier_3 --
+; [new] card "vehic_supporter_sb(usa)" cost 25 lvl 1 | soldiers vehicle_supporter_single x2 | tags frontline_cp infantry usa inf_only 43 y44 y45 | units/usa/squads_43-45.set:332
+{"vehic_supporter_sb(usa)" "Support Crew"}
+; [new] card "tankmans_43(usa)" cost 70 lvl 1 | soldiers usa_tankman2_ts, usa_tankman_single x4 | tags frontline_cp infantry usa inf_only tankmans 43 | units/usa/squads_43-45.set:335
+{"tankmans_43(usa)" "Tank Crew"}
+; [new] card "elite_tankmans_43(usa)" cost 100 lvl 1 | soldiers usa_vet_tank2_ts | tags frontline_cp infantry usa inf_only tankmans 43 | units/usa/squads_43-45.set:338
+{"elite_tankmans_43(usa)" "Veteran Tank Crew"}
+; [new] card "tankmans_sb(usa)" cost 70 lvl 1 | soldiers usa_tankman2_single, usa_tankman_single x4 | tags frontline_cp infantry usa inf_only tankmans y44 y45 | units/usa/squads_43-45.set:341
+{"tankmans_sb(usa)" "Tank Crew"}
+; [new] card "elite_tankmans_sb(usa)" cost 100 lvl 1 | soldiers usa_vet_tankman2_single | tags frontline_cp infantry usa inf_only tankmans y44 y45 | units/usa/squads_43-45.set:344
+{"elite_tankmans_sb(usa)" "Veteran Tank Crew"}

@@ -94,14 +94,55 @@
 ; -- group squad_3 --
 ; [new] card "grenadiers_41(ger_ss)" cost 183 lvl 1 | soldiers grenadier_sl, grenadier_sl_asst, grenadier_sa_41, grenadier_rifle x5, grenadier_mg_39, grenadier_mg_asst | tags infantry 41 | units/ger/squads_41.set:16
 ; ToE:
-{"grenadiers_41(ger_ss)" "SS-Grenadier Squad 1941"}
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"grenadiers_41(ger_ss)" "SS Infantry Squad 1941"}
 ; -- group squad_5 --
 ; [new] card "pzgrens_41(ger_ss)" cost 215 lvl 1 | soldiers pzgren_sl_smg, pzgren_sl_asst, pzgren_sa_41, pzgren_rifle x3, pzgren_mg_39 x2, pzgren_mg_asst x2 | tags infantry 41 | units/ger/squads_41.set:26
 ; ToE:
-{"pzgrens_41(ger_ss)" "SS-Panzergrenadier Squad 1941"}
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"pzgrens_41(ger_ss)" "SS-Schützen Squad 1941"}
 ; [new] card "tk_pzgrens_41(ger_ss)" cost 279 lvl 1 | soldiers tk_pzgren_sl, tk_pzgren_sl_asst, tk_pzgren_sa_41 x2, tk_pzgren_rifle x3, tk_pzgren_mg_39 x2, tk_pzgren_mg_asst x2 | tags infantry 41 | units/ger/squads_41.set:30
 ; ToE:
-{"tk_pzgrens_41(ger_ss)" "Veteran SS-Panzergrenadier Squad 'Totenkopf' 1941"}
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"tk_pzgrens_41(ger_ss)" "Veteran SS-Schützen Squad 'Totenkopf' 1941"}
 ; [new] card "lssah_pzgrens_41(ger_ss)" cost 313 lvl 1 | soldiers lssah_pzgren_sl_smg, lssah_pzgren_sl_asst, lssah_pzgren_sa_41 x2, lssah_pzgren_rifle x3, lssah_pzgren_mg_39 x2, lssah_pzgren_mg_asst x2 | tags infantry 41 | units/ger/squads_41.set:34
 ; ToE:
-{"lssah_pzgrens_41(ger_ss)" "Elite SS-Panzergrenadier Squad 'LSSAH' 1941"}
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"lssah_pzgrens_41(ger_ss)" "Elite SS-Schützen Squad 'LSSAH' 1941"}
+; -- group squad_3 --
+; [new] card "pioneers_41(ger_ss)" cost 171 lvl 1 | soldiers ss_pio_sl, ss_pio_mg_39, ss_sturmpio_mg_asst, ss_sturmpio_flamer, ss_pio_charge x4, ss_sturmpio2, ss_sturmpio3 | tags infantry 41 | units/ger_ss/squads_41.set:37
+{"pioneers_41(ger_ss)" "SS Pioneer Squad"}
+; [new] card "pioneers_42(ger_ss)" cost 181 lvl 1 | soldiers ss_pio_sl, ss_sturmpio_mg, ss_sturmpio_mg_asst, ss_sturmpio_flamer, ss_pio_charge x4, ss_sturmpio2, ss_sturmpio3 | tags infantry 42 43 | units/ger_ss/squads_42.set:35 | also units/ger_ss/squads_43.set
+{"pioneers_42(ger_ss)" "SS Pioneer Squad"}
+; -- group squad_5 --
+; [new] card "dr_pzgrens_41(ger_ss)" cost 273 lvl 1 | soldiers dr_pzgren_sl_year, dr_pzgren_sl_asst_year, dr_pzgren_sa_41_year x2, dr_pzgren_rifle_year x3, dr_pzgren_mg_39_year x2, dr_pzgren_mg_asst_year x2 | tags infantry 41 | units/ger_ss/squads_41.set:51
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"dr_pzgrens_41(ger_ss)" "Veteran SS-Schützen Squad 'Reich' 1941"}
+; [new] card "dr_pzgrens_42(ger_ss)" cost 293 lvl 1 | soldiers dr_pzgren_sl_year, dr_pzgren_sl_asst_year, dr_pzgren_sa_41_year x2, dr_pzgren_rifle_year x3, dr_pzgren_mg_year x2, dr_pzgren_mg_asst_year x2 | tags infantry 42 | units/ger_ss/squads_42.set:52
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"dr_pzgrens_42(ger_ss)" "Veteran SS-Panzergrenadier Squad 'Das Reich' 1942"}
+; [new] card "dr_pzgrens_43(ger_ss)" cost 293 lvl 1 | soldiers dr_pzgren_sl_year, dr_pzgren_sl_asst_year, dr_pzgren_sa_year x2, dr_pzgren_rifle_year x3, dr_pzgren_mg_year x2, dr_pzgren_mg_asst_year x2 | tags infantry 43 | units/ger_ss/squads_43.set:52
+; 2026-12-26 owner: "Do the buy menus and their parts": title of the corrected card
+{"dr_pzgrens_43(ger_ss)" "Veteran SS-Panzergrenadier Squad 'Das Reich' 1943"}
+; [new] card "dr_pzgrens_44(ger_ss)" cost 331 lvl 1 | soldiers dr_pzgren_sl, dr_pzgren_sl_asst, dr_pzgren_pzfst_stg, dr_pzgren_sa, dr_pzgren_pzfst60_sa, dr_pzgren_pzfst, dr_pzgren_rifle, dr_pzgren_mg x2, dr_pzgren_mg_asst x2 | tags infantry all inf_only 44 45 | units/ger_ss/squads_44.set:65
+{"dr_pzgrens_44(ger_ss)" "2nd SS 'Das Reich' Panzergrenadiers"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group squad_1 --
+; [new] card "ssvts_44_44(ger_ss)" cost 94 lvl 1 | soldiers ss_ssvt_sl x2, ss_ssvt_rifle x5, ss_ssvt_mg, ss_ssvt_mg_asst | tags frontline_cp infantry ger_ss inf_only y44 y45 | units/ger_ss/squads_44.set:30
+{"ssvts_44_44(ger_ss)" "Waffen-SS Reserve Squad"}
+; -- group squad_3 --
+; [new] card "grenadiers_44_44(ger_ss)" cost 191 lvl 1 | soldiers ss_grenadier_sl, ss_grenadier_sl_asst_44, ss_grenadier_stg, ss_grenadier_sa_44 x2, ss_gren_k98_pf60, ss_grenadier_mg, ss_grenadier_mg_asst, ss_grenadier_rifle_grenadier3 | tags frontline_cp infantry ger_ss inf_only y44 | units/ger_ss/squads_44.set:45
+{"grenadiers_44_44(ger_ss)" "SS-Grenadier Squad 1944"}
+; -- group squad_sturm --
+; [new] card "sturmgrens_44(ger_ss)" cost 190 lvl 1 | soldiers ss_sturmgren_sl, ss_sturmgren_sl_asst, ss_ss_sturmgren_stg x6, ss_sturmgren_stg_pzf | tags frontline_cp infantry ger_ss inf_only y44 y45 | units/ger_ss/squads_44.set:49
+{"sturmgrens_44(ger_ss)" "SS-Sturmgrenadier Squad"}
+; -- group squad_55 --
+; [new] card "pzgrens_44_44(ger_ss)" cost 227 lvl 1 | soldiers ss_pzgren_sl_stg, ss_pzg_asst_pf60, ss_pzgren_stg, ss_pzgren_pzfst_sa, ss_pzgren_pzfst, ss_pzgren_mg x2, ss_pzgren_mg_asst x2 | tags frontline_cp infantry ger_ss inf_only y44 | units/ger_ss/squads_44.set:64
+{"pzgrens_44_44(ger_ss)" "SS-Panzergrenadier Squad 1944"}
+; -- group squad_5 --
+; [new] card "tk_pzgrens_44_44(ger_ss)" cost 329 lvl 1 | soldiers ss_tk_pzgren_sl, ss_tk_pzgren_sl_asst, ss_tk_stg_pf60, ss_tk_pzgren_sa, ss_tk_pzgren_pzfst60_sa, ss_tk_k98_pf60, ss_tk_pzgren_rifle, ss_tk_pzgren_mg x2, ss_tk_pzgren_mg_asst x2 | tags frontline_cp infantry ger_ss inf_only y44 | units/ger_ss/squads_44.set:72
+{"tk_pzgrens_44_44(ger_ss)" "Veteran SS-Panzergrenadier Squad 'Totenkopf' 1944"}
+; [new] card "dr_pzgrens_44_44(ger_ss)" cost 329 lvl 1 | soldiers dr_pzgren_sl, dr_pzgren_sl_asst, dr_stg_pf60, dr_pzgren_sa, dr_pzgren_pzfst60_sa, dr_k98_pf60, dr_pzgren_rifle, dr_pzgren_mg x2, dr_pzgren_mg_asst x2 | tags frontline_cp infantry ger_ss inf_only y44 | units/ger_ss/squads_44.set:76
+{"dr_pzgrens_44_44(ger_ss)" "Veteran SS-Panzergrenadier Squad 'Das Reich' 1944"}
+; [new] card "lssah_pzgrens_44_44(ger_ss)" cost 399 lvl 1 | soldiers ss_lssah_pzgren_sl_stg, ss_lssah_pzgren_sl_asst_sa, ss_ls_stg_pf60, ss_lssah_pzgren_pzfst60_sa x2, ss_lssah_pzgren_mg x2, ss_lssah_pzgren_mg_asst x2, ss_lssah_pzgren_at, ss_lssah_pzgren_at2 | tags frontline_cp infantry ger_ss inf_only y44 | units/ger_ss/squads_44.set:80
+{"lssah_pzgrens_44_44(ger_ss)" "Elite SS-Panzergrenadier Squad 'LSSAH' 1944"}

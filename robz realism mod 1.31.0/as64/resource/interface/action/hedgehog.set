@@ -1,0 +1,28 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/interface/action/hedgehog.set. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{action
+	{target ground}
+	{cursor "trench"}
+	{fx "flashred"}
+	{item "sandbag_kit"}
+	{item_in_box}
+	{entity "eg"}
+	{spacing 8.0}
+	{button "trench_deep"}
+	{ShowCount}
+	{able_enqueue}
+	{abledrag}
+	{instructions
+		{bind range 1}
+		{disable_action_restart}
+		{take_item}
+		{reserve_hands}
+		{animations "stand_dig_trench" loop totaltime 120}
+		{fsm_request "ground-drop"}
+		{unreserve_hands}
+		; as64-keys 1 begin: 2026-12-26 "eg_dig_in" builds the same foxhole as "eg" and has the ground it takes, for dig_in.set
+		{install "eg_dig_in" 0 exact_placement}
+		; as64-keys 1 end
+		{fsm_request nocheck "hold-nothing"}
+	}
+}
+;deep single fox

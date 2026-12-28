@@ -238,6 +238,7 @@
 {"t70_guard" "Tank, medium armour | Crew 2 | Riders 2\n Gun: 45-mm 20K | range 180 m | pen 36 mm at 180 m (APCR)\n Rounds: AP 42, APCR 10, HE 45\n MGs: coaxial DT-29 (optic)"}
 ; carddesc v1 9d1582d7 2026-12-10
 {"m4a2" "Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 52, HE 45\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
+{"m4a2_sov" "Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 52, HE 45\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; carddesc v1 a8b3de69 2026-12-10
 {"m4a2_76w" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 76mm M1A2 | range 200 m | pen 101 mm at 200 m (AP)\n Rounds: AP 28, HE 39\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; carddesc v1 b4705618 2026-12-10
@@ -318,6 +319,7 @@
 {"kv1s" "Tank, heavy armour | Crew 4 | Riders 6\n Gun: 76-mm ZIS-5 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 23, APCR 4, HEAT 5, HE 81\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
 ; carddesc v1 085299c9 2026-12-10
 {"is122" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 122-mm D25 | range 250 m | pen 125 mm at 250 m (AP)\n Rounds: AP 9, HE 18\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
+{"is122_guard" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 122-mm D25 | range 250 m | pen 125 mm at 250 m (AP)\n Rounds: AP 9, HE 18\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
 ; carddesc v1 b6980a38 2026-12-10
 {"m10wolverine_42" "Medium tank destroyer, medium armour | Crew 5 | Riders 4\n Gun: 76mm M7 | range 200 m | pen 97 mm at 200 m (AP)\n Rounds: AP 40, HE 13\n MGs: roof .50 cal M2HB\n Notes: open top"}
 ; carddesc v1 8820b0b0 2026-12-10

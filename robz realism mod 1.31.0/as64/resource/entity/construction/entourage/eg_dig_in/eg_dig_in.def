@@ -1,0 +1,27 @@
+; The invisible builder of the Deep Foxhole (hedgehog.set) in AS64+: "eg" plus the ground the foxhole takes. "eg" has no size,
+; so the Spread order's dig-in (set/as64/dig_in.set) could not see that a tree, a wall or another foxhole is in the way. Its own
+; entity, because maps place "eg" and the line drawn by hand takes its step from it. The tag "eg" runs the script of dummy.inc.
+{game_entity
+	{extension "/properties/piece.ext"}
+	{props "eg"}
+	{obstacleId "nothing"}
+	{Skeleton
+		{bone "basis"
+			{parameters "CommonMesh;"}
+			{Orientation
+				0	-1	0
+				1	0	0
+				0	0	1
+			}
+			{bone "trench1"
+				{Orientation
+					-1	0	0
+					0	1	0
+					0	0	1
+				}
+			}
+		}
+	}
+	; 1.2 x 1.1 m: the pit and its front bank (trench_sit_2.mdl). Not larger, so that soldiers 1.5 m apart can each dig one.
+	{Volume "footprint" {Box 24 22 20} {Bone "basis"} {Position 4 0 0} {density 0} {able clear}}
+}

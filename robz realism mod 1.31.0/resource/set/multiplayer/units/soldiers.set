@@ -8321,3 +8321,2146 @@
 ;{price {class "rifle_grenades"} {tier "medium"} {item "em3_mark1"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 20} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 20.4} {cp 0.66} {cw 0.66}}
 {"mp/eng/squadleader2" ("level_201" side(eng))}
 ; ==== end of job pricefill block
+; ==== 2026-12-24 new squads, owner 2026-12-24: "Begin building those out as a separate task": price rows of the new soldiers, model prices (notes/robz-price-models-mp-cp.md)
+; pio_sl: pioneer squad leader 1941-43, MP 40, no Hafthohlladung
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 14.4} {cp 1.52} {cw 1.52}}
+{"mp/ger/pio_sl" ("level_389" side(ger))}
+; pio_mg_39: pioneer machine gunner with the MG 34
+;{price {class "mg"} {tier "medium"} {item "mg34"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 45} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 45} {cp 1.72} {cw 1.72}}
+{"mp/ger/pio_mg_39" ("level_76" side(ger))}
+(define "level_710"
+	{tags   "level_710 %side soldier"}
+	{cp     1.04}
+	{score  9.35}
+	{basic}
+	{breed}
+	{cw 1.04}
+)
+; pio_charge: pioneer rifleman with charges, no Panzerfaust
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 9.35} {cp 1.04} {cw 1.04}}
+{"mp/ger/pio_charge" ("level_710" side(ger))}
+; ss_pio_sl: pioneer squad leader 1941-43, MP 40, no Hafthohlladung
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 14.4} {cp 1.52} {cw 1.52}}
+{"mp/ger_ss/ss_pio_sl" ("level_389" side(ger_ss))}
+; ss_pio_mg_39: pioneer machine gunner with the MG 34
+;{price {class "mg"} {tier "medium"} {item "mg34"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 45} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 45} {cp 1.72} {cw 1.72}}
+{"mp/ger_ss/ss_pio_mg_39" ("level_76" side(ger_ss))}
+; ss_pio_charge: pioneer rifleman with charges, no Panzerfaust
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 9.35} {cp 1.04} {cw 1.04}}
+{"mp/ger_ss/ss_pio_charge" ("level_710" side(ger_ss))}
+; axm_ita_inf_rifle: infantry rifleman, Carcano Mod. 91
+;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.1} {cp 0.42} {cw 0.42}}
+{"mp/axis_minor/axm_ita_inf_rifle" ("level_654" side(axis_minor))}
+; axm_ita_inf_mgun: infantry machine gunner, Breda 30
+;{price {class "mg"} {tier "low"} {item "breda_30"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 20} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 20} {cp 0.7} {cw 0.7}}
+{"mp/axis_minor/axm_ita_inf_mgun" ("level_36" side(axis_minor))}
+; axm_ita_inf_mgun_assist: infantry machine gunner assistant
+;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.1} {cp 0.42} {cw 0.42}}
+{"mp/axis_minor/axm_ita_inf_mgun_assist" ("level_654" side(axis_minor))}
+; axm_ita_inf_squadleader: infantry squad leader with a Carcano, submachine guns went to other troops
+;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 9.25} {cp 0.65} {cw 0.65}}
+{"mp/axis_minor/axm_ita_inf_squadleader" ("level_318" side(axis_minor))}
+; axm_ita_guast_squadleader: assault engineer squad leader, Beretta 38
+;{price {class "smg"} {tier "high"} {item "mab_38a"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 17} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 17.4} {cp 2.01} {cw 2.01}}
+{"mp/axis_minor/axm_ita_guast_squadleader" ("level_595" side(axis_minor))}
+; axm_ita_guast_flamer: assault engineer with a flamethrower (American model, RobZ has no Italian one)
+;{price {class "flame"} {tier "medium"} {item "flame_thrower"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 42} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 42} {cp 1.44} {cw 1.44}}
+{"mp/axis_minor/axm_ita_guast_flamer" ("level_207" side(axis_minor))}
+; axm_ita_guast_mgun: assault engineer machine gunner, Breda 30
+;{price {class "mg"} {tier "low"} {item "breda_30"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 40} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 40} {cp 2.05} {cw 2.05}}
+{"mp/axis_minor/axm_ita_guast_mgun" ("level_346" side(axis_minor))}
+; axm_ita_guast_mgun_assist: assault engineer machine gunner assistant
+;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 10.1} {cp 1.36} {cw 1.36}}
+{"mp/axis_minor/axm_ita_guast_mgun_assist" ("level_374" side(axis_minor))}
+(define "level_711"
+	{tags   "level_711 %side soldier"}
+	{cp     1.39}
+	{score  10.25}
+	{basic}
+	{breed}
+	{cw 1.39}
+)
+; axm_ita_guast_charge: assault engineer with charges
+;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 10.25} {cp 1.39} {cw 1.39}}
+{"mp/axis_minor/axm_ita_guast_charge" ("level_711" side(axis_minor))}
+; axm_ita_guast_mines: assault engineer with mines
+;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 10.1} {cp 1.36} {cw 1.36}}
+{"mp/axis_minor/axm_ita_guast_mines" ("level_374" side(axis_minor))}
+(define "level_712"
+	{tags   "level_712 %side soldier"}
+	{cp     1.36}
+	{score  12.6}
+	{basic}
+	{breed}
+	{cw 1.36}
+)
+; axm_ita_guast_detector: assault engineer with a mine detector
+;{price {class "rifles"} {tier "low"} {item "carcano_m91"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 2.5} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.6} {cp 1.36} {cw 1.36}}
+{"mp/axis_minor/axm_ita_guast_detector" ("level_712" side(axis_minor))}
+; axm_hun_inf_squadleader_41: infantry squad leader 1941-43, Danuvia 39M
+;{price {class "smg"} {tier "high"} {item "danuvia_39m"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.5} {throwable_cp 0.1} {mp 13.5} {cp 0.68} {cw 0.68}}
+{"mp/axis_minor/axm_hun_inf_squadleader_41" ("level_245" side(axis_minor))}
+; axm_hun_inf_rifle: infantry rifleman with a helmet, 35M rifle
+;{price {class "rifles"} {tier "low"} {item "feg_35m"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.1} {cp 0.42} {cw 0.42}}
+{"mp/axis_minor/axm_hun_inf_rifle" ("level_654" side(axis_minor))}
+; axm_hun_inf_mgun: infantry machine gunner, 31M
+;{price {class "mg"} {tier "low"} {item "solothurn_31m"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 20} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 20} {cp 0.7} {cw 0.7}}
+{"mp/axis_minor/axm_hun_inf_mgun" ("level_36" side(axis_minor))}
+; axm_hun_inf_mgun_assist: infantry machine gunner assistant
+;{price {class "rifles"} {tier "low"} {item "feg_35m"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.1} {cp 0.42} {cw 0.42}}
+{"mp/axis_minor/axm_hun_inf_mgun_assist" ("level_654" side(axis_minor))}
+; eng_inf42_sl: section leader 1942, Thompson
+;{price {class "smg"} {tier "medium"} {item "thompson"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2562} {throwable_cp 0.0513} {mp 14.26} {cp 1.49} {cw 1.49}}
+{"mp/eng/eng_inf42_sl" ("level_593" side(eng))}
+(define "level_713"
+	{tags   "level_713 %side soldier"}
+	{cp     1.4}
+	{score  12.8}
+	{basic}
+	{breed}
+	{cw 1.4}
+)
+; eng_inf42_2ic: second in command 1942
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 12.8} {cp 1.4} {cw 1.4}}
+{"mp/eng/eng_inf42_2ic" ("level_713" side(eng))}
+; rus_smg_sl_41: SMG squad leader 1941-42
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 12.2} {cp 0.62} {cw 0.62}}
+{"mp/rus/rus_smg_sl_41" ("level_658" side(rus))}
+; krad_sl: motorcycle rifle squad leader
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.325} {throwable_cp 0.065} {mp 16.33} {cp 1.99} {cw 1.99}}
+{"mp/ger/krad_sl" ("level_399" side(ger))}
+; krad_rifle: motorcycle rifleman
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 10.23} {cp 1.39} {cw 1.39}}
+{"mp/ger/krad_rifle" ("level_363" side(ger))}
+; krad_smg: motorcycle rifleman with an MP 40
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 14.21} {cp 1.48} {cw 1.48}}
+{"mp/ger/krad_smg" ("level_309" side(ger))}
+; dak_squadleader: Afrika Korps, tropical uniform
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 14.4} {cp 1.52} {cw 1.52}}
+{"mp/ger/dak_squadleader" ("level_389" side(ger))}
+(define "level_714"
+	{tags   "level_714 %side soldier"}
+	{cp     1.39}
+	{score  10.26}
+	{basic}
+	{breed}
+	{cw 1.39}
+)
+; dak_ober: Afrika Korps, tropical uniform
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2625} {throwable_cp 0.0525} {mp 10.26} {cp 1.39} {cw 1.39}}
+{"mp/ger/dak_ober" ("level_714" side(ger))}
+; dak_rifle: Afrika Korps, tropical uniform
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 9.21} {cp 1.01} {cw 1.01}}
+{"mp/ger/dak_rifle" ("level_331" side(ger))}
+; dak_mg_39: Afrika Korps, tropical uniform
+;{price {class "mg"} {tier "medium"} {item "mg34"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 45} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 45} {cp 1.72} {cw 1.72}}
+{"mp/ger/dak_mg_39" ("level_76" side(ger))}
+; dak_mg_asst: Afrika Korps, tropical uniform
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 9} {cp 0.97} {cw 0.97}}
+{"mp/ger/dak_mg_asst" ("level_281" side(ger))}
+; dak_sa_41: Afrika Korps, tropical uniform
+;{price {class "rifles"} {tier "high"} {item "g41"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 13.21} {cp 1.13} {cw 1.13}}
+{"mp/ger/dak_sa_41" ("level_352" side(ger))}
+(define "level_715"
+	{tags   "level_715 %side soldier"}
+	{cp     0.97}
+	{score  25}
+	{basic}
+	{breed}
+	{cw 0.97}
+)
+; dak_rifle_grenadier: Afrika Korps, tropical uniform
+;{price {class "rifle_grenades"} {tier "medium"} {item "k98_gewehrgranat"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 25} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 25} {cp 0.97} {cw 0.97}}
+{"mp/ger/dak_rifle_grenadier" ("level_715" side(ger))}
+; dak_mg: Afrika Korps, tropical uniform
+;{price {class "mg"} {tier "high"} {item "mg42_inf"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 55} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 55} {cp 1.81} {cw 1.81}}
+{"mp/ger/dak_mg" ("level_422" side(ger))}
+; dak_sa: Afrika Korps, tropical uniform
+;{price {class "rifles"} {tier "high"} {item "g43"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 13.21} {cp 1.13} {cw 1.13}}
+{"mp/ger/dak_sa" ("level_352" side(ger))}
+(define "level_716"
+	{tags   "level_716 %side soldier"}
+	{cp     1.05}
+	{score  12.4}
+	{basic}
+	{breed}
+	{cw 1.05}
+)
+; lwfd_sl: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 12.4} {cp 1.05} {cw 1.05}}
+{"mp/ger/lwfd_sl" ("level_716" side(ger))}
+; lwfd_sl_42: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 12.4} {cp 1.05} {cw 1.05}}
+{"mp/ger/lwfd_sl_42" ("level_716" side(ger))}
+; lwfd_mg_42: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "mg"} {tier "high"} {item "mg42_inf"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 40} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 40} {cp 1.32} {cw 1.32}}
+{"mp/ger/lwfd_mg_42" ("level_359" side(ger))}
+; lwfd_mg_asst_42: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 9} {cp 0.6} {cw 0.6}}
+{"mp/ger/lwfd_mg_asst_42" ("level_659" side(ger))}
+(define "level_717"
+	{tags   "level_717 %side soldier"}
+	{cp     0.64}
+	{score  9.21}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+; lwfd_rifle_42: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 9.21} {cp 0.64} {cw 0.64}}
+{"mp/ger/lwfd_rifle_42" ("level_717" side(ger))}
+; lwfd_mg: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "mg"} {tier "high"} {item "mg42_inf"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 40} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 40} {cp 1.32} {cw 1.32}}
+{"mp/ger/lwfd_mg" ("level_359" side(ger))}
+; lwfd_mg_asst: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 9} {cp 0.6} {cw 0.6}}
+{"mp/ger/lwfd_mg_asst" ("level_659" side(ger))}
+(define "level_718"
+	{tags   "level_718 %side soldier"}
+	{cp     0.64}
+	{score  9.78}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+; lwfd_rifle: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0.5625} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 9.78} {cp 0.64} {cw 0.64}}
+{"mp/ger/lwfd_rifle" ("level_718" side(ger))}
+(define "level_719"
+	{tags   "level_719 %side soldier"}
+	{cp     0.64}
+	{score  12.46}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+; lwfd_pzfst: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 3.25} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 12.46} {cp 0.64} {cw 0.64}}
+{"mp/ger/lwfd_pzfst" ("level_719" side(ger))}
+(define "level_720"
+	{tags   "level_720 %side soldier"}
+	{cp     0.62}
+	{score  12.21}
+	{basic}
+	{breed}
+	{cw 0.62}
+)
+; lwfd_smg: Luftwaffe field division, splinter smock and helmet cover
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2125} {throwable_cp 0.0425} {mp 12.21} {cp 0.62} {cw 0.62}}
+{"mp/ger/lwfd_smg" ("level_720" side(ger))}
+(define "level_721"
+	{tags   "level_721 %side soldier"}
+	{cp     2.52}
+	{score  18.4}
+	{basic}
+	{breed}
+	{cw 2.52}
+)
+; dr_pzgren_sl_year: Das Reich 1941-43
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 6} {vet_start 2} {skill_eff 7} {weapon 18} {addon 0} {kit 0} {extras 0} {throwable_mp 0.4} {throwable_cp 0.08} {mp 18.4} {cp 2.52} {cw 2.52}}
+{"mp/ger_ss/dr_pzgren_sl_year" ("level_721" side(ger_ss))}
+; dr_pzgren_sl_asst_year: Das Reich 1941-43
+;{price {class "snipers"} {tier "medium"} {item "mauzer_s_vet"} {skill 6} {vet_start 2} {skill_eff 7} {weapon 55} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 55.3} {cp 3.4} {cw 3.4}}
+{"mp/ger_ss/dr_pzgren_sl_asst_year" ("level_599" side(ger_ss))}
+(define "level_722"
+	{tags   "level_722 %side soldier"}
+	{cp     2.07}
+	{score  16.35}
+	{basic}
+	{breed}
+	{cw 2.07}
+)
+; dr_pzgren_sa_41_year: Das Reich 1941-43
+;{price {class "rifles"} {tier "high"} {item "g41"} {skill 5} {vet_start 2} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 16.35} {cp 2.07} {cw 2.07}}
+{"mp/ger_ss/dr_pzgren_sa_41_year" ("level_722" side(ger_ss))}
+; dr_pzgren_rifle_year: Das Reich 1941-43
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 5} {vet_start 2} {skill_eff 6} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 12.3} {cp 2.06} {cw 2.06}}
+{"mp/ger_ss/dr_pzgren_rifle_year" ("level_639" side(ger_ss))}
+; dr_pzgren_mg_39_year: Das Reich 1941-43
+;{price {class "mg"} {tier "medium"} {item "mg34"} {skill 5} {vet_start 2} {skill_eff 6} {weapon 52.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 52.5} {cp 2.77} {cw 2.77}}
+{"mp/ger_ss/dr_pzgren_mg_39_year" ("level_243" side(ger_ss))}
+; dr_pzgren_mg_asst_year: Das Reich 1941-43
+;{price {class "rifles"} {tier "vet"} {item "mauzer_vet"} {skill 5} {vet_start 2} {skill_eff 6} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 12.2} {cp 2.04} {cw 2.04}}
+{"mp/ger_ss/dr_pzgren_mg_asst_year" ("level_376" side(ger_ss))}
+; dr_pzgren_mg_year: Das Reich 1941-43
+;{price {class "mg"} {tier "high"} {item "mg42_inf_250"} {skill 5} {vet_start 2} {skill_eff 6} {weapon 62.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 62.5} {cp 2.91} {cw 2.91}}
+{"mp/ger_ss/dr_pzgren_mg_year" ("level_548" side(ger_ss))}
+; dr_pzgren_sa_year: Das Reich 1941-43
+;{price {class "rifles"} {tier "high"} {item "g43"} {skill 5} {vet_start 2} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.35} {throwable_cp 0.07} {mp 16.35} {cp 2.07} {cw 2.07}}
+{"mp/ger_ss/dr_pzgren_sa_year" ("level_722" side(ger_ss))}
+; ost_pio_sl: same soldier for Kampfgruppe Ost
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.6} {throwable_cp 0.12} {mp 14.6} {cp 1.56} {cw 1.56}}
+{"mp/ger2/ost_pio_sl" ("level_387" side(ger2))}
+; ost_pio1: same soldier for Kampfgruppe Ost
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 2.25} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 11.5} {cp 1.02} {cw 1.02}}
+{"mp/ger2/ost_pio1" ("level_325" side(ger2))}
+; ost_pio2: same soldier for Kampfgruppe Ost
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 2.5} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 11.7} {cp 1.01} {cw 1.01}}
+{"mp/ger2/ost_pio2" ("level_326" side(ger2))}
+; ost_pio3: same soldier for Kampfgruppe Ost
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 1.01} {cw 1.01}}
+{"mp/ger2/ost_pio3" ("level_327" side(ger2))}
+; ost_pio_flamer: same soldier for Kampfgruppe Ost
+;{price {class "flame"} {tier "medium"} {item "flame_thrower_g"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 42} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 42} {cp 1.44} {cw 1.44}}
+{"mp/ger2/ost_pio_flamer" ("level_207" side(ger2))}
+; ost_pio_mg: same soldier for Kampfgruppe Ost
+;{price {class "mg"} {tier "high"} {item "mg42_inf"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 55} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 55} {cp 1.81} {cw 1.81}}
+{"mp/ger2/ost_pio_mg" ("level_422" side(ger2))}
+; ost_pio_mg_asst: same soldier for Kampfgruppe Ost
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 2.5} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 11.75} {cp 1.02} {cw 1.02}}
+{"mp/ger2/ost_pio_mg_asst" ("level_667" side(ger2))}
+; ost_pio_at: same soldier for Kampfgruppe Ost
+;{price {class "at"} {tier "high"} {item "weapon panzershreck"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 50} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 50.2} {cp 1.13} {cw 1.13}}
+{"mp/ger2/ost_pio_at" ("level_354" side(ger2))}
+; ost_volksgren_sl_smg: same soldier for Kampfgruppe Ost
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 12.3} {cp 0.64} {cw 0.64}}
+{"mp/ger2/ost_volksgren_sl_smg" ("level_206" side(ger2))}
+; ost_volksgren_sl_asst: same soldier for Kampfgruppe Ost
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0.5} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 12.8} {cp 0.64} {cw 0.64}}
+{"mp/ger2/ost_volksgren_sl_asst" ("level_578" side(ger2))}
+; ost_volksgren_mg: same soldier for Kampfgruppe Ost
+;{price {class "mg"} {tier "high"} {item "mg42_inf"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 35} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 35} {cp 0.87} {cw 0.87}}
+{"mp/ger2/ost_volksgren_mg" ("level_301" side(ger2))}
+; ost_volksgren_mg_asst: same soldier for Kampfgruppe Ost
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.1} {cp 0.42} {cw 0.42}}
+{"mp/ger2/ost_volksgren_mg_asst" ("level_654" side(ger2))}
+; ost_volksgren_rifle: same soldier for Kampfgruppe Ost
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0.375} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.48} {cp 0.42} {cw 0.42}}
+{"mp/ger2/ost_volksgren_rifle" ("level_223" side(ger2))}
+; ost_volksgren_pzfst: same soldier for Kampfgruppe Ost
+;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0.5625} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 8.66} {cp 0.42} {cw 0.42}}
+{"mp/ger2/ost_volksgren_pzfst" ("level_222" side(ger2))}
+; ost_volksgren_grenadier: same soldier for Kampfgruppe Ost
+;{price {class "rifle_grenades"} {tier "medium"} {item "k98_gewehrgranat"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 10} {cp 0.4} {cw 0.4}}
+{"mp/ger2/ost_volksgren_grenadier" ("level_214" side(ger2))}
+; ost_volksgren_sl_stg: same soldier for Kampfgruppe Ost
+;{price {class "carbines"} {tier "high"} {item "sg44"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 16.3} {cp 1.17} {cw 1.17}}
+{"mp/ger2/ost_volksgren_sl_stg" ("level_358" side(ger2))}
+; ost_volksgren_stg44: same soldier for Kampfgruppe Ost
+;{price {class "carbines"} {tier "high"} {item "sg44"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 12} {addon 0.4375} {kit 0} {extras 0} {throwable_mp 0.1875} {throwable_cp 0.0375} {mp 12.63} {cp 0.74} {cw 0.74}}
+{"mp/ger2/ost_volksgren_stg44" ("level_297" side(ger2))}
+; ost_volksgren_pzfst2: same soldier for Kampfgruppe Ost
+;{price {class "carbines"} {tier "high"} {item "sg44"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 12} {addon 0.5625} {kit 0} {extras 0} {throwable_mp 0.175} {throwable_cp 0.035} {mp 12.74} {cp 0.74} {cw 0.74}}
+{"mp/ger2/ost_volksgren_pzfst2" ("level_298" side(ger2))}
+; ost_volksgren_smg: same soldier for Kampfgruppe Ost
+;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0.375} {kit 0} {extras 0} {throwable_mp 0.1875} {throwable_cp 0.0375} {mp 9.56} {cp 0.44} {cw 0.44}}
+{"mp/ger2/ost_volksgren_smg" ("level_579" side(ger2))}
+; ost_volksgren_sa: same soldier for Kampfgruppe Ost
+;{price {class "rifles"} {tier "high"} {item "g43"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 11.5} {addon 0.4375} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.04} {cp 0.42} {cw 0.42}}
+{"mp/ger2/ost_volksgren_sa" ("level_228" side(ger2))}
+; axm_rom_mtn_squadleader_41: mountain rifle squad leader 1941-42 with a rifle
+;{price {class "rifles"} {tier "low"} {item "zb_24rifle"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 10.3} {cp 1.4} {cw 1.4}}
+{"mp/axis_minor/axm_rom_mtn_squadleader_41" ("level_636" side(axis_minor))}
+; axm_rom_mtn_squadleader: mountain rifle squad leader, Orita
+;{price {class "smg"} {tier "medium"} {item "orita"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 14.2} {cp 1.48} {cw 1.48}}
+{"mp/axis_minor/axm_rom_mtn_squadleader" ("level_669" side(axis_minor))}
+(define "level_723"
+	{tags   "level_723 %side soldier"}
+	{cp     1.03}
+	{score  9.3}
+	{basic}
+	{breed}
+	{cw 1.03}
+)
+; axm_rom_mtn_rifle: mountain rifleman
+;{price {class "rifles"} {tier "low"} {item "zb_24rifle"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 9.3} {cp 1.03} {cw 1.03}}
+{"mp/axis_minor/axm_rom_mtn_rifle" ("level_723" side(axis_minor))}
+(define "level_724"
+	{tags   "level_724 %side soldier"}
+	{cp     1.62}
+	{score  35.3}
+	{basic}
+	{breed}
+	{cw 1.62}
+)
+; axm_rom_mtn_mgun: mountain machine gunner
+;{price {class "mg"} {tier "low"} {item "zb_30lmg"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 35} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 35.3} {cp 1.62} {cw 1.62}}
+{"mp/axis_minor/axm_rom_mtn_mgun" ("level_724" side(axis_minor))}
+; axm_rom_mtn_mgunassist: mountain machine gunner assistant
+;{price {class "rifles"} {tier "low"} {item "zb_24rifle"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 9.3} {cp 1.03} {cw 1.03}}
+{"mp/axis_minor/axm_rom_mtn_mgunassist" ("level_723" side(axis_minor))}
+; axm_fin_inf_squadleader_41: infantry squad leader 1941-43 with a rifle
+;{price {class "rifles"} {tier "low"} {item "mosin_fin"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 9.25} {cp 1.02} {cw 1.02}}
+{"mp/axis_minor/axm_fin_inf_squadleader_41" ("level_665" side(axis_minor))}
+; axm_fin_inf_squadleader: infantry squad leader 1944, Suomi
+;{price {class "smg"} {tier "high"} {item "suomi_m31"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 13.25} {cp 1.02} {cw 1.02}}
+{"mp/axis_minor/axm_fin_inf_squadleader" ("level_343" side(axis_minor))}
+; axm_fin_inf_rifle: infantry rifleman, M/27
+;{price {class "rifles"} {tier "low"} {item "mosin_fin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.62} {cw 0.62}}
+{"mp/axis_minor/axm_fin_inf_rifle" ("level_265" side(axis_minor))}
+(define "level_725"
+	{tags   "level_725 %side soldier"}
+	{cp     0.63}
+	{score  13.25}
+	{basic}
+	{breed}
+	{cw 0.63}
+)
+; axm_fin_inf_smg: infantry submachine gunner, Suomi
+;{price {class "smg"} {tier "high"} {item "suomi_m31"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 13.25} {cp 0.63} {cw 0.63}}
+{"mp/axis_minor/axm_fin_inf_smg" ("level_725" side(axis_minor))}
+; axm_fin_inf_mgun: infantry machine gunner, LS-26
+;{price {class "mg"} {tier "low"} {item "lsm26"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 30} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 30} {cp 1.11} {cw 1.11}}
+{"mp/axis_minor/axm_fin_inf_mgun" ("level_299" side(axis_minor))}
+; axm_fin_inf_mgun_assist: infantry machine gunner assistant
+;{price {class "rifles"} {tier "low"} {item "mosin_fin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.62} {cw 0.62}}
+{"mp/axis_minor/axm_fin_inf_mgun_assist" ("level_265" side(axis_minor))}
+(define "level_726"
+	{tags   "level_726 %side soldier"}
+	{cp     1.47}
+	{score  14.15}
+	{basic}
+	{breed}
+	{cw 1.47}
+)
+; aus_sl: Australian section leader
+;{price {class "smg"} {tier "medium"} {item "thompson"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 14.15} {cp 1.47} {cw 1.47}}
+{"mp/eng/aus_sl" ("level_726" side(eng))}
+; aus_2ic: Australian second in command
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 11.15} {cp 1} {cw 1}}
+{"mp/eng/aus_2ic" ("level_586" side(eng))}
+; aus_rifle: Australian rifleman
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.98} {cw 0.98}}
+{"mp/eng/aus_rifle" ("level_668" side(eng))}
+; aus_bren: Australian Bren gunner
+;{price {class "mg"} {tier "low"} {item "bren"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 35} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 35} {cp 1.56} {cw 1.56}}
+{"mp/eng/aus_bren" ("level_71" side(eng))}
+; aus_bren_asst: Australian Bren gunner assistant
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.98} {cw 0.98}}
+{"mp/eng/aus_bren_asst" ("level_668" side(eng))}
+(define "level_727"
+	{tags   "level_727 %side soldier"}
+	{cp     1.96}
+	{score  16.15}
+	{basic}
+	{breed}
+	{cw 1.96}
+)
+; nz_sl: 28th (Maori) Battalion section leader
+;{price {class "smg"} {tier "medium"} {item "thompson"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 16.15} {cp 1.96} {cw 1.96}}
+{"mp/eng/nz_sl" ("level_727" side(eng))}
+(define "level_728"
+	{tags   "level_728 %side soldier"}
+	{cp     1.37}
+	{score  12.65}
+	{basic}
+	{breed}
+	{cw 1.37}
+)
+; nz_2ic: 28th (Maori) Battalion second in command
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 12.65} {cp 1.37} {cw 1.37}}
+{"mp/eng/nz_2ic" ("level_728" side(eng))}
+; nz_rifle: 28th (Maori) Battalion rifleman
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 12.55} {cp 1.35} {cw 1.35}}
+{"mp/eng/nz_rifle" ("level_278" side(eng))}
+; nz_bren: 28th (Maori) Battalion Bren gunner
+;{price {class "mg"} {tier "low"} {item "bren"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 40} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 40} {cp 2.05} {cw 2.05}}
+{"mp/eng/nz_bren" ("level_346" side(eng))}
+; nz_bren_asst: 28th (Maori) Battalion Bren gunner assistant
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 12.55} {cp 1.35} {cw 1.35}}
+{"mp/eng/nz_bren_asst" ("level_278" side(eng))}
+; ind_sl: Indian Army section leader
+;{price {class "smg"} {tier "medium"} {item "thompson"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 14.15} {cp 1.47} {cw 1.47}}
+{"mp/eng/ind_sl" ("level_726" side(eng))}
+; ind_2ic: Indian Army second in command
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 11.15} {cp 1} {cw 1}}
+{"mp/eng/ind_2ic" ("level_586" side(eng))}
+; ind_rifle: Indian Army rifleman
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.98} {cw 0.98}}
+{"mp/eng/ind_rifle" ("level_668" side(eng))}
+; ind_bren: Indian Army Bren gunner
+;{price {class "mg"} {tier "low"} {item "bren"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 35} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 35} {cp 1.56} {cw 1.56}}
+{"mp/eng/ind_bren" ("level_71" side(eng))}
+; ind_bren_asst: Indian Army Bren gunner assistant
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.98} {cw 0.98}}
+{"mp/eng/ind_bren_asst" ("level_668" side(eng))}
+; gurk_sl: Gurkha Rifles section leader
+;{price {class "smg"} {tier "medium"} {item "thompson"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 16} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 16.15} {cp 1.96} {cw 1.96}}
+{"mp/eng/gurk_sl" ("level_727" side(eng))}
+; gurk_2ic: Gurkha Rifles second in command
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 12.65} {cp 1.37} {cw 1.37}}
+{"mp/eng/gurk_2ic" ("level_728" side(eng))}
+; gurk_rifle: Gurkha Rifles rifleman
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 12.55} {cp 1.35} {cw 1.35}}
+{"mp/eng/gurk_rifle" ("level_278" side(eng))}
+; gurk_bren: Gurkha Rifles Bren gunner
+;{price {class "mg"} {tier "low"} {item "bren"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 40} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 40} {cp 2.05} {cw 2.05}}
+{"mp/eng/gurk_bren" ("level_346" side(eng))}
+; gurk_bren_asst: Gurkha Rifles Bren gunner assistant
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 12.55} {cp 1.35} {cw 1.35}}
+{"mp/eng/gurk_bren_asst" ("level_278" side(eng))}
+; ffl_sl: Free French section leader
+;{price {class "smg"} {tier "medium"} {item "thompson"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 14.15} {cp 1.47} {cw 1.47}}
+{"mp/eng/ffl_sl" ("level_726" side(eng))}
+; ffl_2ic: Free French second in command
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 11.15} {cp 1} {cw 1}}
+{"mp/eng/ffl_2ic" ("level_586" side(eng))}
+; ffl_rifle: Free French rifleman
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.98} {cw 0.98}}
+{"mp/eng/ffl_rifle" ("level_668" side(eng))}
+; ffl_bren: Free French Bren gunner
+;{price {class "mg"} {tier "low"} {item "bren"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 35} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 35} {cp 1.56} {cw 1.56}}
+{"mp/eng/ffl_bren" ("level_71" side(eng))}
+; ffl_bren_asst: Free French Bren gunner assistant
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.98} {cw 0.98}}
+{"mp/eng/ffl_bren_asst" ("level_668" side(eng))}
+(define "level_729"
+	{tags   "level_729 %side soldier"}
+	{cp     2.01}
+	{score  13.39}
+	{basic}
+	{breed}
+	{cw 2.01}
+)
+; airl_sl: airlanding section, glider troops
+;{price {class "smg"} {tier "low"} {item "sten_v"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3875} {throwable_cp 0.0775} {mp 13.39} {cp 2.01} {cw 2.01}}
+{"mp/eng/airl_sl" ("level_729" side(eng))}
+(define "level_730"
+	{tags   "level_730 %side soldier"}
+	{cp     2.02}
+	{score  13.45}
+	{basic}
+	{breed}
+	{cw 2.02}
+)
+; airl_2ic: airlanding section, glider troops
+;{price {class "smg"} {tier "low"} {item "sten_v"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 13.45} {cp 2.02} {cw 2.02}}
+{"mp/eng/airl_2ic" ("level_730" side(eng))}
+(define "level_731"
+	{tags   "level_731 %side soldier"}
+	{cp     1.41}
+	{score  12.84}
+	{basic}
+	{breed}
+	{cw 1.41}
+)
+; airl_rifle: airlanding section, glider troops
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3375} {throwable_cp 0.0675} {mp 12.84} {cp 1.41} {cw 1.41}}
+{"mp/eng/airl_rifle" ("level_731" side(eng))}
+(define "level_732"
+	{tags   "level_732 %side soldier"}
+	{cp     2.11}
+	{score  40.29}
+	{basic}
+	{breed}
+	{cw 2.11}
+)
+; airl_bren: airlanding section, glider troops
+;{price {class "mg"} {tier "low"} {item "bren"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 40} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2875} {throwable_cp 0.0575} {mp 40.29} {cp 2.11} {cw 2.11}}
+{"mp/eng/airl_bren" ("level_732" side(eng))}
+; airl_bren_asst: airlanding section, glider troops
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 12.55} {cp 1.35} {cw 1.35}}
+{"mp/eng/airl_bren_asst" ("level_278" side(eng))}
+(define "level_733"
+	{tags   "level_733 %side soldier"}
+	{cp     1.5}
+	{score  12.3}
+	{basic}
+	{breed}
+	{cw 1.5}
+)
+; pol_sl: Polish section leader
+;{price {class "smg"} {tier "low"} {item "sten_v"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 12.3} {cp 1.5} {cw 1.5}}
+{"mp/eng/pol_sl" ("level_733" side(eng))}
+; pol_2ic: Polish second in command
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 11.3} {cp 1.03} {cw 1.03}}
+{"mp/eng/pol_2ic" ("level_633" side(eng))}
+; pol_rifle: Polish rifleman
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.98} {cw 0.98}}
+{"mp/eng/pol_rifle" ("level_668" side(eng))}
+; pol_bren: Polish Bren gunner
+;{price {class "mg"} {tier "low"} {item "bren"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 35} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 35} {cp 1.56} {cw 1.56}}
+{"mp/eng/pol_bren" ("level_71" side(eng))}
+; pol_bren_asst: Polish Bren gunner assistant
+;{price {class "rifles"} {tier "medium"} {item "em3"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 11.05} {cp 0.98} {cw 0.98}}
+{"mp/eng/pol_bren_asst" ("level_668" side(eng))}
+; polpara_sl: 1st Polish Independent Parachute Brigade
+;{price {class "smg"} {tier "low"} {item "sten_v"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3875} {throwable_cp 0.0775} {mp 14.39} {cp 2.52} {cw 2.52}}
+{"mp/eng/polpara_sl" ("level_518" side(eng))}
+; polpara_sic: 1st Polish Independent Parachute Brigade
+;{price {class "smg"} {tier "low"} {item "sten_v"} {skill 7} {vet_start 1} {skill_eff 7} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.45} {throwable_cp 0.09} {mp 14.45} {cp 2.53} {cw 2.53}}
+{"mp/eng/polpara_sic" ("level_519" side(eng))}
+; polpara_rifle: 1st Polish Independent Parachute Brigade
+;{price {class "rifles"} {tier "vet"} {item "em3_vet"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3375} {throwable_cp 0.0675} {mp 12.34} {cp 2.07} {cw 2.07}}
+{"mp/eng/polpara_rifle" ("level_440" side(eng))}
+; polpara_smg: 1st Polish Independent Parachute Brigade
+;{price {class "smg"} {tier "low"} {item "sten_v"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2875} {throwable_cp 0.0575} {mp 13.29} {cp 1.99} {cw 1.99}}
+{"mp/eng/polpara_smg" ("level_449" side(eng))}
+; polpara_bren: 1st Polish Independent Parachute Brigade
+;{price {class "mg"} {tier "low"} {item "bren"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 42.5} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2875} {throwable_cp 0.0575} {mp 42.79} {cp 2.62} {cw 2.62}}
+{"mp/eng/polpara_bren" ("level_540" side(eng))}
+; usa_glider_sl: glider infantry, 82nd and 101st Airborne
+;{price {class "smg"} {tier "medium"} {item "thompson"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 14.23} {cp 1.48} {cw 1.48}}
+{"mp/usa/usa_glider_sl" ("level_395" side(usa))}
+(define "level_734"
+	{tags   "level_734 %side soldier"}
+	{cp     1.12}
+	{score  13.13}
+	{basic}
+	{breed}
+	{cw 1.12}
+)
+; usa_glider_rifle: glider infantry, 82nd and 101st Airborne
+;{price {class "rifles"} {tier "high"} {item "garand"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.125} {throwable_cp 0.025} {mp 13.13} {cp 1.12} {cw 1.12}}
+{"mp/usa/usa_glider_rifle" ("level_734" side(usa))}
+; usa_glider_gren: glider infantry, 82nd and 101st Airborne
+;{price {class "rifle_grenades"} {tier "high"} {item "garand_grenade"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 25} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 25} {cp 0.97} {cw 0.97}}
+{"mp/usa/usa_glider_gren" ("level_715" side(usa))}
+; usa_glider_bar: glider infantry, 82nd and 101st Airborne
+;{price {class "auto_rifle"} {tier "medium"} {item "bar_rifle"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 24} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 24} {cp 1.56} {cw 1.56}}
+{"mp/usa/usa_glider_bar" ("level_74" side(usa))}
+; usa_glider_bar_asst: glider infantry, 82nd and 101st Airborne
+;{price {class "rifles"} {tier "high"} {item "garand"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 13} {cp 1.09} {cw 1.09}}
+{"mp/usa/usa_glider_bar_asst" ("level_48" side(usa))}
+; usa_fra_sl: French Expeditionary Corps and 1st French Army, American uniform
+;{price {class "smg"} {tier "medium"} {item "thompson"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.225} {throwable_cp 0.045} {mp 12.23} {cp 1.01} {cw 1.01}}
+{"mp/usa/usa_fra_sl" ("level_312" side(usa))}
+(define "level_735"
+	{tags   "level_735 %side soldier"}
+	{cp     0.63}
+	{score  9.13}
+	{basic}
+	{breed}
+	{cw 0.63}
+)
+; usa_fra_rifle: French soldier in American uniform, M1903 rifle
+;{price {class "rifles"} {tier "low"} {item "m1903"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.125} {throwable_cp 0.025} {mp 9.13} {cp 0.63} {cw 0.63}}
+{"mp/usa/usa_fra_rifle" ("level_735" side(usa))}
+; usa_fra_carbine: French soldier in American uniform, M1 carbine
+;{price {class "carbines"} {tier "low"} {item "m1_carbine"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.125} {throwable_cp 0.025} {mp 12.13} {cp 0.71} {cw 0.71}}
+{"mp/usa/usa_fra_carbine" ("level_288" side(usa))}
+(define "level_736"
+	{tags   "level_736 %side soldier"}
+	{cp     1.11}
+	{score  20}
+	{basic}
+	{breed}
+	{cw 1.11}
+)
+; usa_fra_mgun: French automatic rifleman, BAR
+;{price {class "auto_rifle"} {tier "medium"} {item "bar_rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 20} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 20} {cp 1.11} {cw 1.11}}
+{"mp/usa/usa_fra_mgun" ("level_736" side(usa))}
+; usa_fra_mgun_asst: French automatic rifleman assistant
+;{price {class "rifles"} {tier "low"} {item "m1903"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 9} {cp 0.6} {cw 0.6}}
+{"mp/usa/usa_fra_mgun_asst" ("level_659" side(usa))}
+; coat_sl_42: greatcoat, squad leader 1941-42
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 9.2} {cp 0.64} {cw 0.64}}
+{"mp/rus/coat_sl_42" ("level_656" side(rus))}
+(define "level_737"
+	{tags   "level_737 %side soldier"}
+	{cp     0.41}
+	{score  8.06}
+	{basic}
+	{breed}
+	{cw 0.41}
+)
+; coat_rifle_42: greatcoat, rifleman 1941-42
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.0625} {throwable_cp 0.0125} {mp 8.06} {cp 0.41} {cw 0.41}}
+{"mp/rus/coat_rifle_42" ("level_737" side(rus))}
+; coat_smg_42: greatcoat, submachine gunner 1941-42
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 9.1} {cp 0.42} {cw 0.42}}
+{"mp/rus/coat_smg_42" ("level_203" side(rus))}
+; coat_mgun_42: greatcoat, machine gunner 1941-42
+;{price {class "mg"} {tier "low"} {item "dp"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 20} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 20} {cp 0.7} {cw 0.7}}
+{"mp/rus/coat_mgun_42" ("level_36" side(rus))}
+; coat_mgun_asst_42: greatcoat, machine gunner assistant 1941-42
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 8.05} {cp 0.41} {cw 0.41}}
+{"mp/rus/coat_mgun_asst_42" ("level_226" side(rus))}
+; coat_smg_sl_42: greatcoat, SMG squad leader 1941-42
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 12.15} {cp 0.61} {cw 0.61}}
+{"mp/rus/coat_smg_sl_42" ("level_260" side(rus))}
+; coat_sl: greatcoat, squad leader 1943-45
+;{price {class "smg"} {tier "high"} {item "pps43"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 13.2} {cp 1.01} {cw 1.01}}
+{"mp/rus/coat_sl" ("level_247" side(rus))}
+; coat_rifle: greatcoat, rifleman 1943-45
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.0625} {throwable_cp 0.0125} {mp 9.06} {cp 0.61} {cw 0.61}}
+{"mp/rus/coat_rifle" ("level_273" side(rus))}
+; coat_sa: greatcoat, rifleman with the SVT-40
+;{price {class "rifles"} {tier "high"} {item "svt40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.0625} {throwable_cp 0.0125} {mp 13.06} {cp 0.69} {cw 0.69}}
+{"mp/rus/coat_sa" ("level_292" side(rus))}
+; coat_smg: greatcoat, submachine gunner 1943-45
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 0.6} {cw 0.6}}
+{"mp/rus/coat_smg" ("level_653" side(rus))}
+; coat_smg2: greatcoat, submachine gunner 1943-45, PPS-43
+;{price {class "smg"} {tier "high"} {item "pps43"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 13.1} {cp 0.6} {cw 0.6}}
+{"mp/rus/coat_smg2" ("level_250" side(rus))}
+; coat_mgun: greatcoat, machine gunner 1943-45
+;{price {class "mg"} {tier "low"} {item "dp"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 30} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 30} {cp 1.11} {cw 1.11}}
+{"mp/rus/coat_mgun" ("level_299" side(rus))}
+; coat_mgun_asst: greatcoat, machine gunner assistant 1943-45
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/rus/coat_mgun_asst" ("level_657" side(rus))}
+(define "level_738"
+	{tags   "level_738 %side soldier"}
+	{cp     1.47}
+	{score  15.15}
+	{basic}
+	{breed}
+	{cw 1.47}
+)
+; scout_sl: scout 1943-45, camouflage suit
+;{price {class "smg"} {tier "high"} {item "pps43"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 15.15} {cp 1.47} {cw 1.47}}
+{"mp/rus/scout_sl" ("level_738" side(rus))}
+(define "level_739"
+	{tags   "level_739 %side soldier"}
+	{cp     1}
+	{score  12.15}
+	{basic}
+	{breed}
+	{cw 1}
+)
+; scout_sl_41: scout 1941-42, camouflage suit
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 12.15} {cp 1} {cw 1}}
+{"mp/rus/scout_sl_41" ("level_739" side(rus))}
+; scout_smg: scout 1943-45, camouflage suit
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 12.15} {cp 1} {cw 1}}
+{"mp/rus/scout_smg" ("level_739" side(rus))}
+; scout_smg_41: scout 1941-42, camouflage suit
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 12.15} {cp 0.61} {cw 0.61}}
+{"mp/rus/scout_smg_41" ("level_260" side(rus))}
+; scout_sa: scout 1943-45, camouflage suit
+;{price {class "rifles"} {tier "high"} {item "svt40"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 13.15} {cp 1.12} {cw 1.12}}
+{"mp/rus/scout_sa" ("level_351" side(rus))}
+; scout_sa_41: scout 1941-42, camouflage suit
+;{price {class "rifles"} {tier "high"} {item "svt40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 13.15} {cp 0.71} {cw 0.71}}
+{"mp/rus/scout_sa_41" ("level_293" side(rus))}
+; nkvd_sl: NKVD troops squad leader
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 12.2} {cp 1.01} {cw 1.01}}
+{"mp/rus/nkvd_sl" ("level_306" side(rus))}
+; nkvd_smg: NKVD troops
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 0.6} {cw 0.6}}
+{"mp/rus/nkvd_smg" ("level_653" side(rus))}
+; nkvd_sa: NKVD troops
+;{price {class "rifles"} {tier "high"} {item "svt40"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.0625} {throwable_cp 0.0125} {mp 13.06} {cp 0.69} {cw 0.69}}
+{"mp/rus/nkvd_sa" ("level_292" side(rus))}
+; nkvd_rifle: NKVD troops
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.0625} {throwable_cp 0.0125} {mp 9.06} {cp 0.61} {cw 0.61}}
+{"mp/rus/nkvd_rifle" ("level_273" side(rus))}
+; nkvd_mgun: NKVD troops
+;{price {class "mg"} {tier "low"} {item "dp"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 30} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 30} {cp 1.11} {cw 1.11}}
+{"mp/rus/nkvd_mgun" ("level_299" side(rus))}
+; nkvd_mgun_asst: NKVD troops
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/rus/nkvd_mgun_asst" ("level_657" side(rus))}
+; cossack_sl: Cossack squad leader, dismounted
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 14.2} {cp 1.48} {cw 1.48}}
+{"mp/rus/cossack_sl" ("level_669" side(rus))}
+(define "level_740"
+	{tags   "level_740 %side soldier"}
+	{cp     0.98}
+	{score  9.06}
+	{basic}
+	{breed}
+	{cw 0.98}
+)
+; cossack_rifle: Cossack cavalry fighting on foot, greatcoat and fur cap
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.0625} {throwable_cp 0.0125} {mp 9.06} {cp 0.98} {cw 0.98}}
+{"mp/rus/cossack_rifle" ("level_740" side(rus))}
+(define "level_741"
+	{tags   "level_741 %side soldier"}
+	{cp     0.99}
+	{score  12.1}
+	{basic}
+	{breed}
+	{cw 0.99}
+)
+; cossack_smg: Cossack cavalry fighting on foot, greatcoat and fur cap
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 0.99} {cw 0.99}}
+{"mp/rus/cossack_smg" ("level_741" side(rus))}
+; cossack_mgun: Cossack cavalry fighting on foot, greatcoat and fur cap
+;{price {class "mg"} {tier "low"} {item "dp"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 35} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 35} {cp 1.56} {cw 1.56}}
+{"mp/rus/cossack_mgun" ("level_71" side(rus))}
+(define "level_742"
+	{tags   "level_742 %side soldier"}
+	{cp     0.98}
+	{score  9.05}
+	{basic}
+	{breed}
+	{cw 0.98}
+)
+; cossack_mgun_asst: Cossack cavalry fighting on foot, greatcoat and fur cap
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.98} {cw 0.98}}
+{"mp/rus/cossack_mgun_asst" ("level_742" side(rus))}
+; lwp_sl: 1st Polish Army
+;{price {class "smg"} {tier "high"} {item "pps43"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 13.2} {cp 1.01} {cw 1.01}}
+{"mp/rus/lwp_sl" ("level_247" side(rus))}
+; lwp_smg: 1st Polish Army
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 0.6} {cw 0.6}}
+{"mp/rus/lwp_smg" ("level_653" side(rus))}
+; lwp_rifle: 1st Polish Army
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.0625} {throwable_cp 0.0125} {mp 9.06} {cp 0.61} {cw 0.61}}
+{"mp/rus/lwp_rifle" ("level_273" side(rus))}
+; lwp_mgun: 1st Polish Army
+;{price {class "mg"} {tier "low"} {item "dp"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 30} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 30} {cp 1.11} {cw 1.11}}
+{"mp/rus/lwp_mgun" ("level_299" side(rus))}
+; lwp_mgun_asst: 1st Polish Army
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/rus/lwp_mgun_asst" ("level_657" side(rus))}
+; czs_sl: Czechoslovak units in the Soviet Union, British battledress
+;{price {class "smg"} {tier "high"} {item "pps43"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.2} {throwable_cp 0.04} {mp 13.2} {cp 1.01} {cw 1.01}}
+{"mp/rus/czs_sl" ("level_247" side(rus))}
+; czs_smg: Czechoslovak units in the Soviet Union, British battledress
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 0.6} {cw 0.6}}
+{"mp/rus/czs_smg" ("level_653" side(rus))}
+; czs_rifle: Czechoslovak units in the Soviet Union, British battledress
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.0625} {throwable_cp 0.0125} {mp 9.06} {cp 0.61} {cw 0.61}}
+{"mp/rus/czs_rifle" ("level_273" side(rus))}
+; czs_mgun: Czechoslovak units in the Soviet Union, British battledress
+;{price {class "mg"} {tier "low"} {item "dp"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 30} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 30} {cp 1.11} {cw 1.11}}
+{"mp/rus/czs_mgun" ("level_299" side(rus))}
+; czs_mgun_asst: Czechoslovak units in the Soviet Union, British battledress
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
+{"mp/rus/czs_mgun_asst" ("level_657" side(rus))}
+(define "level_743"
+	{tags   "level_743 %side soldier"}
+	{cp     0.41}
+	{score  9.05}
+	{basic}
+	{breed}
+	{cw 0.41}
+)
+; partisan_demo_sl: partisan demolition team leader
+;{price {class "smg"} {tier "medium"} {item "ppsh"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.41} {cw 0.41}}
+{"mp/rus/partisan_demo_sl" ("level_743" side(rus))}
+; partisan_demo_rifle: partisan with demolition charges
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 8} {cp 0.4} {cw 0.4}}
+{"mp/rus/partisan_demo_rifle" ("level_264" side(rus))}
+; partisan_demo_mines: partisan with mines
+;{price {class "rifles"} {tier "low"} {item "mosin"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 8} {addon 0} {kit 0} {extras 0} {throwable_mp 0} {throwable_cp 0} {mp 8} {cp 0.4} {cw 0.4}}
+{"mp/rus/partisan_demo_mines" ("level_264" side(rus))}
+; ==== end of the new squads
+; ==== 2026-12-26 owner: "Do the buy menus and their parts": price rows of the new soldiers, model prices (notes/robz-price-models-mp-cp.md)
+(define "level_744"
+	{tags   "level_744 %side soldier"}
+	{cp     0.02}
+	{score  12.1}
+	{basic}
+	{breed}
+	{cw 0.02}
+)
+; ap_miner_41: bundle grenade in place of the Hafthohlladung, 1941; made from ger/ap_miner
+{"mp/ger/ap_miner_41" ("level_744" side(ger))}
+; at_miner_41: bundle grenade in place of the Hafthohlladung, 1941; made from ger/at_miner
+{"mp/ger/at_miner_41" ("level_744" side(ger))}
+(define "level_745"
+	{tags   "level_745 %side soldier"}
+	{cp     1.44}
+	{score  37.5}
+	{basic}
+	{breed}
+	{cw 1.44}
+)
+; at_rifle_41: PzB 39 without Hafthohlladung, 1941; made from ger/at_rifle
+{"mp/ger/at_rifle_41" ("level_745" side(ger))}
+; at_rifle_as41: second man with Karabiner 98k, no Hafthohlladung, 1941; made from ger/at_rifle2
+{"mp/ger/at_rifle_as41" ("level_711" side(ger))}
+; at_rifle_as42: second man with Karabiner 98k and ammunition for the PzB 39, 1942 and 1943; made from ger/at_rifle2
+{"mp/ger/at_rifle_as42" ("level_386" side(ger))}
+(define "level_746"
+	{tags   "level_746 %side soldier"}
+	{cp     2.56}
+	{score  13.35}
+	{basic}
+	{breed}
+	{cw 2.56}
+)
+; fj_pio_charge: pioneer with charges; made from ger/fallschirm_rifle_39
+{"mp/ger/fj_pio_charge" ("level_746" side(ger))}
+; fj_pio_detect: pioneer with mine detector, charges and anti-tank mines; made from ger/fallschirm_rifle_39
+{"mp/ger/fj_pio_detect" ("level_704" side(ger))}
+(define "level_747"
+	{tags   "level_747 %side soldier"}
+	{cp     2.53}
+	{score  15.7}
+	{basic}
+	{breed}
+	{cw 2.53}
+)
+; fj_pio_mines: pioneer with charges and anti-tank mines; made from ger/fallschirm_rifle_39
+{"mp/ger/fj_pio_mines" ("level_747" side(ger))}
+(define "level_748"
+	{tags   "level_748 %side soldier"}
+	{cp     2.56}
+	{score  15.85}
+	{basic}
+	{breed}
+	{cw 2.56}
+)
+; fj_pio_pzf60: pioneer with charges and Panzerfaust 60, 1944; made from ger/fallschirm_rifle_39
+{"mp/ger/fj_pio_pzf60" ("level_748" side(ger))}
+; fj_sa41: G41, bundle grenade in place of the Panzerwurfmine (made from May 1943), 1942; made from ger/fallschirm_sa_41
+{"mp/ger/fj_sa41" ("level_679" side(ger))}
+; fus_rgren: Fusilier with rifle grenade launcher, 1942 to 1945; made from ger/fusilier_rifle
+{"mp/ger/fus_rgren" ("level_333" side(ger))}
+(define "level_749"
+	{tags   "level_749 %side soldier"}
+	{cp     3.06}
+	{score  19.35}
+	{basic}
+	{breed}
+	{cw 3.06}
+)
+; gd_sa41: G41 in place of the G43, 1943; made from ger/gd_pzgren_sa
+{"mp/ger/gd_sa41" ("level_749" side(ger))}
+(define "level_750"
+	{tags   "level_750 %side soldier"}
+	{cp     4.3}
+	{score  30.9}
+	{basic}
+	{breed}
+	{cw 4.3}
+)
+; gd_sla_pzf60: Panzerfaust 60 in place of the Panzerfaust 100, 1944; made from ger/ger_gd_pzgren_sl_asst_stg
+{"mp/ger/gd_sla_pzf60" ("level_750" side(ger))}
+; gd_sniper98k: Karabiner 98k with ZF 39 scope in place of the G43, 1943; made from ger/gd_pzgren_sa_scope
+{"mp/ger/gd_sniper98k" ("level_550" side(ger))}
+(define "level_751"
+	{tags   "level_751 %side soldier"}
+	{cp     2.54}
+	{score  20.25}
+	{basic}
+	{breed}
+	{cw 2.54}
+)
+; geb_pzf60: Panzerfaust 60 in place of the Panzerfaust 100, 1944; made from ger/ger_gebirgsjager_pzfst_sa
+{"mp/ger/geb_pzf60" ("level_751" side(ger))}
+; gebpio_charge: pioneer with charges; made from ger/gebirgsjager_rifle
+{"mp/ger/gebpio_charge" ("level_746" side(ger))}
+; gebpio_detect: pioneer with mine detector, charges and anti-tank mines; made from ger/gebirgsjager_rifle
+{"mp/ger/gebpio_detect" ("level_704" side(ger))}
+; gebpio_mines: pioneer with charges and anti-tank mines; made from ger/gebirgsjager_rifle
+{"mp/ger/gebpio_mines" ("level_747" side(ger))}
+; ger_radio_air: calls an airstrike; carries the flare gun of the British card until a Ju 87 one exists; made from ger/radioman_mortar
+{"mp/ger/ger_radio_air" ("level_239" side(ger))}
+(define "level_752"
+	{tags   "level_752 %side soldier"}
+	{cp     1.01}
+	{score  11.46}
+	{basic}
+	{breed}
+	{cw 1.01}
+)
+; gr_pzf60: Panzerfaust 60 in place of the Panzerfaust 100, 1944; made from ger/ger_grenadier_pzfst
+{"mp/ger/gr_pzf60" ("level_752" side(ger))}
+(define "level_753"
+	{tags   "level_753 %side soldier"}
+	{cp     0.64}
+	{score  11.46}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+; lwfd_pzf60: Panzerfaust 60 in place of the Panzerfaust 100, 1944; made from ger/lwfd_pzfst
+{"mp/ger/lwfd_pzf60" ("level_753" side(ger))}
+; mar_mg_39: naval infantry 1945, army uniform; made from ger/ger_grenadier_mg_39
+{"mp/ger/mar_mg_39" ("level_360" side(ger))}
+; mar_mg_asst: naval infantry 1945, army uniform; made from ger/ger_grenadier_mg_asst
+{"mp/ger/mar_mg_asst" ("level_659" side(ger))}
+; mar_pzf60: naval infantry 1945, army uniform, Panzerfaust 60; made from ger/ger_grenadier_pzfst
+{"mp/ger/mar_pzf60" ("level_753" side(ger))}
+; mar_rifle: naval infantry 1945, army uniform; made from ger/ger_grenadier_rifle_44
+{"mp/ger/mar_rifle" ("level_718" side(ger))}
+; mar_sl: naval infantry 1945, army uniform; made from ger/ger_squadleader_mp40
+{"mp/ger/mar_sl" ("level_716" side(ger))}
+; ostb_leader: German leader of an eastern battalion squad; made from ger/grenadier_smg
+{"mp/ger/ostb_leader" ("level_658" side(ger))}
+; ostb_rifle: volunteer of an eastern battalion, captured Mosin-Nagant; made from ger/grenadier_rifle
+{"mp/ger/ostb_rifle" ("level_654" side(ger))}
+; pg_pzf60: Karabiner 98k and Panzerfaust 60, 1944; made from ger/ger_pzgren_rifle
+{"mp/ger/pg_pzf60" ("level_362" side(ger))}
+; pg_rgren: Panzergrenadier with rifle grenade launcher, 1944; made from ger/ger_pzgren_rifle
+{"mp/ger/pg_rgren" ("level_333" side(ger))}
+(define "level_754"
+	{tags   "level_754 %side soldier"}
+	{cp     0.99}
+	{score  14.6}
+	{basic}
+	{breed}
+	{cw 0.99}
+)
+; saper_41: bundle grenade in place of the Hafthohlladung, 1941; made from ger/saper
+{"mp/ger/saper_41" ("level_754" side(ger))}
+; sec_leader: squad leader of the security troops, Karabiner 98k; made from ger/grenadier_rifle
+{"mp/ger/sec_leader" ("level_656" side(ger))}
+(define "level_755"
+	{tags   "level_755 %side soldier"}
+	{cp     0.82}
+	{score  25}
+	{basic}
+	{breed}
+	{cw 0.82}
+)
+; sec_mg_39: MG 34, low skill; made from ger/grenadier_mg_39
+{"mp/ger/sec_mg_39" ("level_755" side(ger))}
+; sec_mg_asst: second man of the machine gun, low skill; made from ger/grenadier_mg_asst
+{"mp/ger/sec_mg_asst" ("level_264" side(ger))}
+; sec_mg_dp: captured DP-27, from 1943; made from ger/grenadier_mg_39
+{"mp/ger/sec_mg_dp" ("level_36" side(ger))}
+; sec_mosin: captured Mosin-Nagant and a DP-27 magazine, from 1943; made from ger/grenadier_rifle
+{"mp/ger/sec_mosin" ("level_654" side(ger))}
+; sec_ppsh: captured PPSh-41, from 1943; made from ger/grenadier_smg
+{"mp/ger/sec_ppsh" ("level_203" side(ger))}
+; sec_rifle: older man of the security troops; made from ger/grenadier_rifle
+{"mp/ger/sec_rifle" ("level_654" side(ger))}
+; stm_rgren: Panzergrenadier with rifle grenade launcher, 1943; made from ger/sturmovik4
+{"mp/ger/stm_rgren" ("level_333" side(ger))}
+; stm_sa41: G41 without the dynamite charge, 1943; made from ger/sturmovik2_41
+{"mp/ger/stm_sa41" ("level_401" side(ger))}
+(define "level_756"
+	{tags   "level_756 %side soldier"}
+	{cp     0.42}
+	{score  8.54}
+	{basic}
+	{breed}
+	{cw 0.42}
+)
+; vg_pzf60: Panzerfaust 60 in place of the Panzerfaust 100, 1944; made from ger/ger_volksgren_pzfst
+{"mp/ger/vg_pzf60" ("level_756" side(ger))}
+; ap_miner_41: engineer with S-mines of 1941 with a bundle grenade, no Hafthohlladung; made from ger_ss/ap_miner
+{"mp/ger_ss/ap_miner_41" ("level_744" side(ger_ss))}
+; at_miner_41: engineer with AT mines of 1941 with a bundle grenade, no Hafthohlladung; made from ger_ss/at_miner
+{"mp/ger_ss/at_miner_41" ("level_744" side(ger_ss))}
+; at_rifle2_41: PzB 39 loader of 1941 with a bundle grenade, no Hafthohlladung; made from ger_ss/at_rifle2
+{"mp/ger_ss/at_rifle2_41" ("level_641" side(ger_ss))}
+; at_rifle_41: PzB 39 gunner of 1941 with a bundle grenade, no Hafthohlladung; made from ger_ss/at_rifle
+{"mp/ger_ss/at_rifle_41" ("level_244" side(ger_ss))}
+(define "level_757"
+	{tags   "level_757 %side soldier"}
+	{cp     2.55}
+	{score  15.8}
+	{basic}
+	{breed}
+	{cw 2.55}
+)
+; dr_k98_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger_ss/dr_pzgren_pzfst
+{"mp/ger_ss/dr_k98_pf60" ("level_757" side(ger_ss))}
+(define "level_758"
+	{tags   "level_758 %side soldier"}
+	{cp     2}
+	{score  16.35}
+	{basic}
+	{breed}
+	{cw 2}
+)
+; dr_smg_year: Das Reich 1941-43 with the MP 40, uniform of the other dr_ _year soldiers; made from ger_ss/dr_pzgren_smg
+{"mp/ger_ss/dr_smg_year" ("level_758" side(ger_ss))}
+(define "level_759"
+	{tags   "level_759 %side soldier"}
+	{cp     3.16}
+	{score  26.85}
+	{basic}
+	{breed}
+	{cw 3.16}
+)
+; dr_stg_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger_ss/dr_pzgren_pzfst_stg
+{"mp/ger_ss/dr_stg_pf60" ("level_759" side(ger_ss))}
+; saper_41: mine disposal expert of 1941 with a bundle grenade, no Hafthohlladung; made from ger_ss/saper
+{"mp/ger_ss/saper_41" ("level_754" side(ger_ss))}
+(define "level_760"
+	{tags   "level_760 %side soldier"}
+	{cp     1.38}
+	{score  10.84}
+	{basic}
+	{breed}
+	{cw 1.38}
+)
+; ss_gren_k98_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger_ss/ss_grenadier_pzfst
+{"mp/ger_ss/ss_gren_k98_pf60" ("level_760" side(ger_ss))}
+(define "level_761"
+	{tags   "level_761 %side soldier"}
+	{cp     3.71}
+	{score  28.85}
+	{basic}
+	{breed}
+	{cw 3.71}
+)
+; ss_ls_stg_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger_ss/ss_lssah_pzgren_pzfst_stg
+{"mp/ger_ss/ss_ls_stg_pf60" ("level_761" side(ger_ss))}
+(define "level_762"
+	{tags   "level_762 %side soldier"}
+	{cp     1.77}
+	{score  13.7}
+	{basic}
+	{breed}
+	{cw 1.77}
+)
+; ss_pzg_asst_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger_ss/ss_pzgren_sl_asst_pzfst
+{"mp/ger_ss/ss_pzg_asst_pf60" ("level_762" side(ger_ss))}
+; ss_pzgren_mp43: soldier of 1943 with the MP 43; made from ger_ss/ss_pzgren_stg
+{"mp/ger_ss/ss_pzgren_mp43" ("level_482" side(ger_ss))}
+; ss_pzgren_sl_mp43: squad leader of 1943 with the MP 43; made from ger_ss/ss_pzgren_sl_stg
+{"mp/ger_ss/ss_pzgren_sl_mp43" ("level_484" side(ger_ss))}
+; ss_tk_k98_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger_ss/ss_tk_pzgren_pzfst
+{"mp/ger_ss/ss_tk_k98_pf60" ("level_757" side(ger_ss))}
+; ss_tk_stg_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger_ss/ss_tk_pzgren_pzfst_stg
+{"mp/ger_ss/ss_tk_stg_pf60" ("level_759" side(ger_ss))}
+(define "level_763"
+	{tags   "level_763 %side soldier"}
+	{cp     5.83}
+	{score  52.63}
+	{basic}
+	{breed}
+	{cw 5.83}
+)
+; ost_fj_asst_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger2/ost_fallschirm_sl_asst_fg_44
+{"mp/ger2/ost_fj_asst_pf60" ("level_763" side(ger2))}
+(define "level_764"
+	{tags   "level_764 %side soldier"}
+	{cp     5.82}
+	{score  52.58}
+	{basic}
+	{breed}
+	{cw 5.82}
+)
+; ost_fj_fg_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger2/ost_fallschirm_pzfst_fg
+{"mp/ger2/ost_fj_fg_pf60" ("level_764" side(ger2))}
+(define "level_765"
+	{tags   "level_765 %side soldier"}
+	{cp     2.05}
+	{score  12.85}
+	{basic}
+	{breed}
+	{cw 2.05}
+)
+; ost_jager_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger2/ost_jager_pzfst
+{"mp/ger2/ost_jager_pf60" ("level_765" side(ger2))}
+; ost_jager_smg40: MP 40 in place of the MP 41; made from ger2/ost_jager_smg
+{"mp/ger2/ost_jager_smg40" ("level_476" side(ger2))}
+; ost_kos_mg: Cossack of the army with the DP-27, 1944; made from ger_ss/ss_kosaken_mg
+{"mp/ger2/ost_kos_mg" ("level_36" side(ger2))}
+; ost_kos_mg_asst: Cossack loader of the army with the Mosin-Nagant, 1944; made from ger_ss/ss_kosaken_mg_asst
+{"mp/ger2/ost_kos_mg_asst" ("level_654" side(ger2))}
+; ost_kos_rifle: Cossack of the army with the Mosin-Nagant, 1944; made from ger_ss/ss_kosaken_rifle
+{"mp/ger2/ost_kos_rifle" ("level_654" side(ger2))}
+; ost_kos_sl: Cossack leader of the army with the PPSh-41, 1944; made from ger_ss/ss_kosaken_sl
+{"mp/ger2/ost_kos_sl" ("level_658" side(ger2))}
+; ost_kos_smg: Cossack of the army with the PPSh-41, 1944; made from ger_ss/ss_kosaken_smg
+{"mp/ger2/ost_kos_smg" ("level_203" side(ger2))}
+(define "level_766"
+	{tags   "level_766 %side soldier"}
+	{cp     3.7}
+	{score  26.93}
+	{basic}
+	{breed}
+	{cw 3.7}
+)
+; ost_pz_asst_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger2/ost_pzgren_slassist
+{"mp/ger2/ost_pz_asst_pf60" ("level_766" side(ger2))}
+(define "level_767"
+	{tags   "level_767 %side soldier"}
+	{cp     3.03}
+	{score  24.2}
+	{basic}
+	{breed}
+	{cw 3.03}
+)
+; ost_pz_g43_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100, two of them; made from ger2/ost_pzgren_pzfaust_g43
+{"mp/ger2/ost_pz_g43_pf60" ("level_767" side(ger2))}
+(define "level_768"
+	{tags   "level_768 %side soldier"}
+	{cp     3.03}
+	{score  19.2}
+	{basic}
+	{breed}
+	{cw 3.03}
+)
+; ost_pz_k98_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100, two of them; made from ger2/ost_pzgren_pzfaust_rifle
+{"mp/ger2/ost_pz_k98_pf60" ("level_768" side(ger2))}
+; ost_pz_smg40: MP 40 in place of the MP 41; made from ger2/ost_pzgren_smg_pzfaust
+{"mp/ger2/ost_pz_smg40" ("level_608" side(ger2))}
+(define "level_769"
+	{tags   "level_769 %side soldier"}
+	{cp     3.71}
+	{score  26.98}
+	{basic}
+	{breed}
+	{cw 3.71}
+)
+; ost_pz_stg_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger2/ost_pzgren_sg44_pzfuast
+{"mp/ger2/ost_pz_stg_pf60" ("level_769" side(ger2))}
+(define "level_770"
+	{tags   "level_770 %side soldier"}
+	{cp     0.64}
+	{score  9.7}
+	{basic}
+	{breed}
+	{cw 0.64}
+)
+; ost_recon_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger2/ost_recon_pzfst
+{"mp/ger2/ost_recon_pf60" ("level_770" side(ger2))}
+(define "level_771"
+	{tags   "level_771 %side soldier"}
+	{cp     1.59}
+	{score  11.85}
+	{basic}
+	{breed}
+	{cw 1.59}
+)
+; ost_rifle_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger2/ost_rifle_pzfst
+{"mp/ger2/ost_rifle_pf60" ("level_771" side(ger2))}
+; ost_vg_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100; made from ger2/ost_volksgren_pzfst
+{"mp/ger2/ost_vg_pf60" ("level_756" side(ger2))}
+(define "level_772"
+	{tags   "level_772 %side soldier"}
+	{cp     0.4}
+	{score  8.5}
+	{basic}
+	{breed}
+	{cw 0.4}
+)
+; ost_volks_2pf30: always two Panzerfaust 30, for the anti-tank team; made from ger/ger_volkssturm_rifle_panzerfaust
+{"mp/ger2/ost_volks_2pf30" ("level_772" side(ger2))}
+; ost_volks_fp30: same soldier for Kampfgruppe Ost, Kar98k and Faustpatrone 30; made from ger/ger_volkssturm_rifle_faustpatrone
+{"mp/ger2/ost_volks_fp30" ("level_216" side(ger2))}
+; ost_volks_pf30: same soldier for Kampfgruppe Ost, Kar98k and Panzerfaust 30; made from ger/ger_volkssturm_rifle_panzerfaust
+{"mp/ger2/ost_volks_pf30" ("level_216" side(ger2))}
+; axm_bul_rfl_m95: rifleman, Mannlicher M1895 rifle; made from axis_minor/axm_bul_rifle
+{"mp/axis_minor/axm_bul_rfl_m95" ("level_265" side(axis_minor))}
+(define "level_773"
+	{tags   "level_773 %side soldier"}
+	{cp     0.63}
+	{score  9.15}
+	{basic}
+	{breed}
+	{cw 0.63}
+)
+; axm_bul_sl_m95: squad leader 1941-42, Mannlicher M1895 rifle; made from axis_minor/axm_bul_squadleader
+{"mp/axis_minor/axm_bul_sl_m95" ("level_773" side(axis_minor))}
+; axm_bul_sup_m95: vehicle supporter 1941, Mannlicher M1895 rifle; made from axis_minor/axm_bul_vehicle_supporter_single
+{"mp/axis_minor/axm_bul_sup_m95" ("level_264" side(axis_minor))}
+(define "level_774"
+	{tags   "level_774 %side soldier"}
+	{cp     0.66}
+	{score  9.4}
+	{basic}
+	{breed}
+	{cw 0.66}
+)
+; axm_fin_at_rfl: AT rifle assistant 1941-42, M/27 rifle; made from axis_minor/axm_fin_at_rifleassist
+{"mp/axis_minor/axm_fin_at_rfl" ("level_774" side(axis_minor))}
+; axm_fin_baz_as: Panzerschreck assistant 1944, M/27 rifle and rockets; made from axis_minor/axm_fin_inf_rifle
+{"mp/axis_minor/axm_fin_baz_as" ("level_265" side(axis_minor))}
+; axm_fin_bazooker: Panzerschreck gunner 1944; made from axis_minor/axm_rom_bazooker
+{"mp/axis_minor/axm_fin_bazooker" ("level_290" side(axis_minor))}
+; axm_fin_cav_mg: cavalry machine gunner on foot, LS-26; made from axis_minor/axm_fin_inf_mgun
+{"mp/axis_minor/axm_fin_cav_mg" ("level_299" side(axis_minor))}
+; axm_fin_cav_mgas: cavalry machine gunner assistant on foot; made from axis_minor/axm_fin_inf_mgun_assist
+{"mp/axis_minor/axm_fin_cav_mgas" ("level_265" side(axis_minor))}
+; axm_fin_cav_rfl: cavalry rifleman on foot, M/27 rifle; made from axis_minor/axm_fin_inf_rifle
+{"mp/axis_minor/axm_fin_cav_rfl" ("level_265" side(axis_minor))}
+; axm_fin_cav_sl: cavalry squad leader on foot, M/27 rifle; made from axis_minor/axm_fin_inf_squadleader_41
+{"mp/axis_minor/axm_fin_cav_sl" ("level_665" side(axis_minor))}
+; axm_fin_cav_smg: cavalry submachine gunner on foot, Suomi; made from axis_minor/axm_fin_inf_smg
+{"mp/axis_minor/axm_fin_cav_smg" ("level_725" side(axis_minor))}
+; axm_fin_inf_dp: infantry machine gunner, captured DP-27; made from axis_minor/axm_fin_inf_mgun
+{"mp/axis_minor/axm_fin_inf_dp" ("level_299" side(axis_minor))}
+; axm_fin_inf_dpas: infantry machine gunner assistant, DP-27 magazines; made from axis_minor/axm_fin_inf_mgun_assist
+{"mp/axis_minor/axm_fin_inf_dpas" ("level_265" side(axis_minor))}
+; axm_fin_jag_dp: Border Jaeger machine gunner, captured DP-27; made from axis_minor/axm_fin_inf_mgun
+{"mp/axis_minor/axm_fin_jag_dp" ("level_299" side(axis_minor))}
+; axm_fin_jag_rfl: Jaeger rifleman, M/27 rifle; made from axis_minor/axm_fin_inf_rifle
+{"mp/axis_minor/axm_fin_jag_rfl" ("level_265" side(axis_minor))}
+; axm_fin_jag_sl: Jaeger squad leader, M/27 rifle; made from axis_minor/axm_fin_inf_squadleader_41
+{"mp/axis_minor/axm_fin_jag_sl" ("level_665" side(axis_minor))}
+; axm_fin_jag_smg: Jaeger submachine gunner, Suomi; made from axis_minor/axm_fin_inf_smg
+{"mp/axis_minor/axm_fin_jag_smg" ("level_725" side(axis_minor))}
+; axm_fin_jag_svt: Border Jaeger with a captured SVT-40; made from axis_minor/axm_fin_inf_rifle
+{"mp/axis_minor/axm_fin_jag_svt" ("level_295" side(axis_minor))}
+; axm_fin_pio_mine: pioneer with AT mines, M/27 rifle; made from axis_minor/axm_fin_pio_rifle
+{"mp/axis_minor/axm_fin_pio_mine" ("level_666" side(axis_minor))}
+(define "level_775"
+	{tags   "level_775 %side soldier"}
+	{cp     0.04}
+	{score  0.2}
+	{basic}
+	{breed}
+	{cw 0.04}
+)
+; axm_fin_pio_pist: flamethrower assistant, Luger pistol; made from axis_minor/axm_fin_pio_rifle
+{"mp/axis_minor/axm_fin_pio_pist" ("level_775" side(axis_minor))}
+; axm_fin_rfl_char: close defence soldier, M/27 rifle and a 2 kg satchel charge; made from axis_minor/axm_fin_inf_rifle
+{"mp/axis_minor/axm_fin_rfl_char" ("level_318" side(axis_minor))}
+(define "level_776"
+	{tags   "level_776 %side soldier"}
+	{cp     0.62}
+	{score  10.85}
+	{basic}
+	{breed}
+	{cw 0.62}
+)
+; axm_fin_rfl_pzf: AT squad soldier 1944, M/27 rifle and Panzerfaust 30; made from axis_minor/axm_fin_inf_rifle
+{"mp/axis_minor/axm_fin_rfl_pzf" ("level_776" side(axis_minor))}
+; axm_hun_baz_as: Panzerschreck assistant, Danuvia 39M and rockets; made from axis_minor/axm_rom_bazooker_assist
+{"mp/axis_minor/axm_hun_baz_as" ("level_250" side(axis_minor))}
+; axm_hun_bazooker: Panzerschreck gunner; made from axis_minor/axm_rom_bazooker
+{"mp/axis_minor/axm_hun_bazooker" ("level_290" side(axis_minor))}
+; axm_hun_miner_ap: AP miner, 35M rifle; made from axis_minor/axm_bul_miner_ap
+{"mp/axis_minor/axm_hun_miner_ap" ("level_229" side(axis_minor))}
+; axm_hun_miner_at: AT miner, 35M rifle; made from axis_minor/axm_bul_miner_at
+{"mp/axis_minor/axm_hun_miner_at" ("level_229" side(axis_minor))}
+; axm_hun_mort_as: 5 cm light mortar assistant, 35M rifle and mortar rounds; made from axis_minor/axm_hun_inf_rifle
+{"mp/axis_minor/axm_hun_mort_as" ("level_654" side(axis_minor))}
+(define "level_777"
+	{tags   "level_777 %side soldier"}
+	{cp     0.4}
+	{score  34}
+	{basic}
+	{breed}
+	{cw 0.4}
+)
+; axm_hun_mortar: 5 cm light mortar gunner, German 5 cm mortar as stand-in; made from ger/ger_light_mortar
+{"mp/axis_minor/axm_hun_mortar" ("level_777" side(axis_minor))}
+(define "level_778"
+	{tags   "level_778 %side soldier"}
+	{cp     0}
+	{score  0}
+	{basic}
+	{breed}
+	{cw 0}
+)
+; axm_hun_officer: officer, 37M pistol; made from axis_minor/axm_fin_officer
+{"mp/axis_minor/axm_hun_officer" ("level_778" side(axis_minor))}
+; axm_hun_radioman: radioman with the mortar signal gun, Danuvia 43M; made from axis_minor/axm_bul_radioman
+{"mp/axis_minor/axm_hun_radioman" ("level_239" side(axis_minor))}
+(define "level_779"
+	{tags   "level_779 %side soldier"}
+	{cp     0.58}
+	{score  15.5}
+	{basic}
+	{breed}
+	{cw 0.58}
+)
+; axm_hun_sapper: mine clearer, Danuvia 39M, mine detector and dynamite; made from axis_minor/axm_rom_minedisposal
+{"mp/axis_minor/axm_hun_sapper" ("level_779" side(axis_minor))}
+; axm_hun_sl_35m: infantry squad leader 1941, 35M rifle; made from axis_minor/axm_hun_inf_squadleader_41
+{"mp/axis_minor/axm_hun_sl_35m" ("level_660" side(axis_minor))}
+(define "level_780"
+	{tags   "level_780 %side soldier"}
+	{cp     2}
+	{score  15}
+	{basic}
+	{breed}
+	{cw 1}
+)
+; axm_hun_vet_tc: veteran tank commander for the single buy, Danuvia 39M; made from axis_minor/axm_hun_vet_tankcommander
+{"mp/axis_minor/axm_hun_vet_tc" ("level_780" side(axis_minor))}
+; axm_ita_alp_sl_c: Alpini squad leader 1941-42, Carcano 91/38 rifle; made from axis_minor/axm_ita_alpini_squadleader
+{"mp/axis_minor/axm_ita_alp_sl_c" ("level_636" side(axis_minor))}
+; axm_ita_ber_sl: Bersaglieri squad leader, Carcano M91 rifle; made from axis_minor/axm_ita_bersaglieri_rifle
+{"mp/axis_minor/axm_ita_ber_sl" ("level_636" side(axis_minor))}
+; axm_ita_ber_sl_b: Bersaglieri squad leader 1943, Beretta 38; made from axis_minor/axm_ita_guast_squadleader
+{"mp/axis_minor/axm_ita_ber_sl_b" ("level_595" side(axis_minor))}
+; axm_ita_inf_sl_b: infantry squad leader 1943, Beretta 38; made from axis_minor/axm_ita_guast_squadleader
+{"mp/axis_minor/axm_ita_inf_sl_b" ("level_664" side(axis_minor))}
+(define "level_781"
+	{tags   "level_781 %side soldier"}
+	{cp     0.45}
+	{score  10.25}
+	{basic}
+	{breed}
+	{cw 0.45}
+)
+; axm_ita_inf_smg: infantry submachine gunner 1943, Beretta 38; made from axis_minor/axm_ita_bersaglieri_smg
+{"mp/axis_minor/axm_ita_inf_smg" ("level_781" side(axis_minor))}
+(define "level_782"
+	{tags   "level_782 %side soldier"}
+	{cp     2.2}
+	{score  12.3}
+	{basic}
+	{breed}
+	{cw 2.2}
+)
+; axm_ita_para_mgas: paratrooper machine gunner assistant, Carcano 91/38 carbine and dynamite; made from axis_minor/axm_ita_paratrooper_mgun_assist
+{"mp/axis_minor/axm_ita_para_mgas" ("level_782" side(axis_minor))}
+; axm_ita_para_rfl: paratrooper, Carcano 91/38 carbine and dynamite; made from axis_minor/axm_ita_paratrooper_rifle
+{"mp/axis_minor/axm_ita_para_rfl" ("level_782" side(axis_minor))}
+; axm_rom_rfl_dyn: assault group soldier, vz. 24 rifle and dynamite; made from axis_minor/axm_rom_rifle
+{"mp/axis_minor/axm_rom_rfl_dyn" ("level_660" side(axis_minor))}
+(define "level_783"
+	{tags   "level_783 %side soldier"}
+	{cp     0.69}
+	{score  9.45}
+	{basic}
+	{breed}
+	{cw 0.69}
+)
+; axm_rom_rfl_sat: soldier for close attack, vz. 24 rifle and a satchel charge; made from axis_minor/axm_rom_rifle
+{"mp/axis_minor/axm_rom_rfl_sat" ("level_783" side(axis_minor))}
+(define "level_784"
+	{tags   "level_784 %side soldier"}
+	{cp     0.58}
+	{score  11.5}
+	{basic}
+	{breed}
+	{cw 0.58}
+)
+; axm_rom_sapper41: mine clearer 1941-42, vz. 24 rifle; made from axis_minor/axm_rom_minedisposal
+{"mp/axis_minor/axm_rom_sapper41" ("level_784" side(axis_minor))}
+; axm_rom_sl_ppsh: assault group leader 1942-43, captured PPSh-41; made from axis_minor/axm_rom_squadleader
+{"mp/axis_minor/axm_rom_sl_ppsh" ("level_306" side(axis_minor))}
+; axm_rom_sl_rfl: rifle squad leader 1941-42, vz. 24 rifle; made from axis_minor/axm_rom_squadleader
+{"mp/axis_minor/axm_rom_sl_rfl" ("level_656" side(axis_minor))}
+; axm_rom_sup_rfl: mortar gunner, vz. 24 rifle; made from axis_minor/axm_rom_vehicle_supporter
+{"mp/axis_minor/axm_rom_sup_rfl" ("level_618" side(axis_minor))}
+; axm_rom_vdm_mg: mountain machine gunner, ZB-30, beret; made from axis_minor/axm_rom_mtn_mgun
+{"mp/axis_minor/axm_rom_vdm_mg" ("level_724" side(axis_minor))}
+; axm_rom_vdm_mgas: mountain machine gunner assistant, beret; made from axis_minor/axm_rom_mtn_mgunassist
+{"mp/axis_minor/axm_rom_vdm_mgas" ("level_723" side(axis_minor))}
+; axm_rom_vdm_rfl: mountain rifleman, beret; made from axis_minor/axm_rom_mtn_rifle
+{"mp/axis_minor/axm_rom_vdm_rfl" ("level_723" side(axis_minor))}
+; axm_rom_vdm_sl: mountain rifle squad leader, Orita, beret; made from axis_minor/axm_rom_mtn_squadleader
+{"mp/axis_minor/axm_rom_vdm_sl" ("level_669" side(axis_minor))}
+; axm_rom_vdm_sl41: mountain rifle squad leader 1941-42, rifle, beret; made from axis_minor/axm_rom_mtn_squadleader_41
+{"mp/axis_minor/axm_rom_vdm_sl41" ("level_636" side(axis_minor))}
+; axm_rom_vet_tc41: veteran tank commander for the single buy 1941-42, Steyr pistol; made from axis_minor/axm_rom_vet_tankcommander_single
+{"mp/axis_minor/axm_rom_vet_tc41" ("level_778" side(axis_minor))}
+(define "level_785"
+	{tags   "level_785 %side soldier"}
+	{cp     0}
+	{score  13}
+	{basic}
+	{breed}
+	{cw 1}
+)
+; ap_miner_m1: AP mine layer with an M1 rifle, 1942; made from usa/ap_miner
+{"mp/usa/ap_miner_m1" ("level_785" side(usa))}
+; at_miner_m1: AT mine layer with an M1 rifle, 1942; made from usa/at_miner
+{"mp/usa/at_miner_m1" ("level_785" side(usa))}
+; elite3b_colt: machine gunner with a pistol, 1942; the M1919A6 stands in for the M1919A4; made from usa/elite3b
+{"mp/usa/elite3b_colt" ("level_348" side(usa))}
+(define "level_786"
+	{tags   "level_786 %side soldier"}
+	{cp     0.58}
+	{score  20}
+	{basic}
+	{breed}
+	{cw 0.58}
+)
+; eng_gren_03: engineer grenadier with an M1903, 1942; made from usa/usa_engineer_grenadier
+{"mp/usa/eng_gren_03" ("level_786" side(usa))}
+; flamer2_m1: flamethrower assistant with an M1 rifle, 1942 and 1943; made from usa/flamer2
+{"mp/usa/flamer2_m1" ("level_293" side(usa))}
+; marine_03: Marine with an M1903, 1942; made from usa/elite5
+{"mp/usa/marine_03" ("level_327" side(usa))}
+; marine_crew: Marine gun crew with an M1 carbine; made from usa/vehicle_supporter
+{"mp/usa/marine_crew" ("level_611" side(usa))}
+; marine_crew_03: Marine mortar crew with an M1903, 1942; made from usa/vehicle_supporter
+{"mp/usa/marine_crew_03" ("level_611" side(usa))}
+; marine_gren_03: Marine grenadier with an M1903, 1942; made from usa/usa_marine_grenadier
+{"mp/usa/marine_gren_03" ("level_715" side(usa))}
+; marine_sgt_m50: Marine squad leader with a Reising, 1942; made from usa/elite4_sgt
+{"mp/usa/marine_sgt_m50" ("level_395" side(usa))}
+; marine_sniper: Marine marksman, 1942; the M1903A4 stands in for the M1903 with Winchester A5 scope; made from usa/sniper
+{"mp/usa/marine_sniper" ("level_347" side(usa))}
+; para_crew: parachute mortar crew with an M1 rifle; made from usa/vehicle_supporter
+{"mp/usa/para_crew" ("level_611" side(usa))}
+; paramar_boys_m50: paramarine with Boys rifle and Reising, 1942; made from usa/paramarine_boys
+{"mp/usa/paramar_boys_m50" ("level_702" side(usa))}
+; ranger_boys: Ranger with Boys rifle and M1 rifle, 1942; made from usa/sturmovik4
+{"mp/usa/ranger_boys" ("level_702" side(usa))}
+; rifle_gren_03: rifle grenadier with an M1903, 1942; made from usa/usa_rifle_grenadier
+{"mp/usa/rifle_gren_03" ("level_786" side(usa))}
+(define "level_787"
+	{tags   "level_787 %side soldier"}
+	{cp     0.68}
+	{score  15.5}
+	{basic}
+	{breed}
+	{cw 0.68}
+)
+; saper_m1: mine disposal with an M1 rifle, 1942 and 1943; made from usa/saper
+{"mp/usa/saper_m1" ("level_787" side(usa))}
+; squadleader_m1: rifle squad leader with an M1 rifle, 1942; made from usa/squadleader
+{"mp/usa/squadleader_m1" ("level_344" side(usa))}
+; tankman2_th: tank commander with a Thompson, 1942; made from usa/tankman2
+{"mp/usa/tankman2_th" ("level_612" side(usa))}
+(define "level_788"
+	{tags   "level_788 %side soldier"}
+	{cp     2.17}
+	{score  30.65}
+	{basic}
+	{breed}
+	{cw 2.17}
+)
+; usa_101st_baz: 101st Airborne with a bazooka M1A1, 1944; made from usa/usa_elite_101st_para4
+{"mp/usa/usa_101st_baz" ("level_788" side(usa))}
+; usa_101st_baz_m9: 101st Airborne with a bazooka M9A1, 1945; made from usa/usa_elite_101st_para4
+{"mp/usa/usa_101st_baz_m9" ("level_583" side(usa))}
+; usa_abn_bazooka: airborne engineer with a bazooka M1A1; made from usa/usa_bazooker
+{"mp/usa/usa_abn_bazooka" ("level_58" side(usa))}
+; usa_abn_flamer: airborne engineer with a flamethrower; made from usa/usa_engineer_flamer
+{"mp/usa/usa_abn_flamer" ("level_207" side(usa))}
+(define "level_789"
+	{tags   "level_789 %side soldier"}
+	{cp     1.36}
+	{score  37.65}
+	{basic}
+	{breed}
+	{cw 1.36}
+)
+; usa_abn_m18: airborne M18 gunner, 1945; high explosive and white phosphorus only, no HEAT; made from usa/usa_elite_101st_para4
+{"mp/usa/usa_abn_m18" ("level_789" side(usa))}
+; usa_abn_m18_ldr: airborne M18 loader, 1945; high explosive and white phosphorus only; made from usa/usa_82ndairborne_mgassist
+{"mp/usa/usa_abn_m18_ldr" ("level_371" side(usa))}
+; usa_abn_mines: airborne engineer with a mine detector; made from usa/usa_82ndairborne_rifle
+{"mp/usa/usa_abn_mines" ("level_637" side(usa))}
+(define "level_790"
+	{tags   "level_790 %side soldier"}
+	{cp     0}
+	{score  13}
+	{basic}
+	{breed}
+	{cw 0.5}
+)
+; usa_ap_miner_m1: AP mine layer with an M1 rifle, 1943; made from usa/usa_ap_miner
+{"mp/usa/usa_ap_miner_m1" ("level_790" side(usa))}
+; usa_armor_mg: machine gunner with an M1 carbine; the M1919A6 stands in for the M1919A4; made from usa/usa_mgun2
+{"mp/usa/usa_armor_mg" ("level_360" side(usa))}
+(define "level_791"
+	{tags   "level_791 %side soldier"}
+	{cp     1.14}
+	{score  14.23}
+	{basic}
+	{breed}
+	{cw 1.14}
+)
+; usa_armor_sl_c: leader of armored infantry with an M1 carbine; made from usa/usa_armor_squadleader
+{"mp/usa/usa_armor_sl_c" ("level_791" side(usa))}
+; usa_at_miner_m1: AT mine layer with an M1 rifle, 1943; made from usa/usa_at_miner
+{"mp/usa/usa_at_miner_m1" ("level_790" side(usa))}
+(define "level_792"
+	{tags   "level_792 %side soldier"}
+	{cp     0.6}
+	{score  30}
+	{basic}
+	{breed}
+	{cw 0.6}
+)
+; usa_bazooker_m9: rifleman with a bazooka M9A1, 1945; made from usa/usa_bazooker
+{"mp/usa/usa_bazooker_m9" ("level_792" side(usa))}
+; usa_driver_m3: half-track driver with an M3 submachine gun, from 1944; made from usa/vehicle_supporter
+{"mp/usa/usa_driver_m3" ("level_611" side(usa))}
+; usa_driver_th: half-track driver with a Thompson, 1943; made from usa/vehicle_supporter
+{"mp/usa/usa_driver_th" ("level_611" side(usa))}
+; usa_m18: army M18 gunner, 1945; high explosive and white phosphorus only, no HEAT; made from usa/usa_bazooker
+{"mp/usa/usa_m18" ("level_792" side(usa))}
+; usa_m18_ldr: army M18 loader, 1945; high explosive and white phosphorus only; made from usa/usa_bazookerassist
+{"mp/usa/usa_m18_ldr" ("level_293" side(usa))}
+(define "level_793"
+	{tags   "level_793 %side soldier"}
+	{cp     0.97}
+	{score  23}
+	{basic}
+	{breed}
+	{cw 0.97}
+)
+; usa_marine_baz: Marine with a bazooka M1A1; made from usa/usa_bazooker
+{"mp/usa/usa_marine_baz" ("level_793" side(usa))}
+(define "level_794"
+	{tags   "level_794 %side soldier"}
+	{cp     1.13}
+	{score  14.2}
+	{basic}
+	{breed}
+	{cw 1.13}
+)
+; usa_marine_carb: Marine of a weapons squad with an M1 carbine, from 1943; made from usa/usa_marine_rifle
+{"mp/usa/usa_marine_carb" ("level_794" side(usa))}
+(define "level_795"
+	{tags   "level_795 %side soldier"}
+	{cp     1.2}
+	{score  13.55}
+	{basic}
+	{breed}
+	{cw 1.2}
+)
+; usa_marine_demo: Marine with satchel charges; made from usa/usa_marine_rifle
+{"mp/usa/usa_marine_demo" ("level_795" side(usa))}
+; usa_marine_flam: Marine with a flamethrower; made from usa/usa_flamer
+{"mp/usa/usa_marine_flam" ("level_207" side(usa))}
+(define "level_796"
+	{tags   "level_796 %side soldier"}
+	{cp     1.59}
+	{score  16.23}
+	{basic}
+	{breed}
+	{cw 1.59}
+)
+; usa_marine_sgt_c: Marine squad leader with an M1 carbine, from 1944; made from usa/usa_marine_sgt
+{"mp/usa/usa_marine_sgt_c" ("level_796" side(usa))}
+; usa_radio_105_c: 105mm call-in with an M1 carbine; made from usa/usa_radioman_105
+{"mp/usa/usa_radio_105_c" ("level_131" side(usa))}
+; usa_radio_155_c: 155mm call-in with an M1 carbine; made from usa/usa_radioman_155
+{"mp/usa/usa_radio_155_c" ("level_132" side(usa))}
+; usa_radio_air: airstrike call-in with an M1 carbine; made from usa/usa_radioman_mortar
+{"mp/usa/usa_radio_air" ("level_239" side(usa))}
+; usa_radio_mort_c: mortar call-in with an M1 carbine; made from usa/usa_radioman_mortar
+{"mp/usa/usa_radio_mort_c" ("level_239" side(usa))}
+; usa_raider_dem_t: Raider demolition man with a Thompson, 1943; made from usa/usa_raiderdemo
+{"mp/usa/usa_raider_dem_t" ("level_395" side(usa))}
+; usa_raider_smg: Raider with a Thompson without drum; made from usa/usa_raiderdemo
+{"mp/usa/usa_raider_smg" ("level_395" side(usa))}
+(define "level_797"
+	{tags   "level_797 %side soldier"}
+	{cp     1.73}
+	{score  28}
+	{basic}
+	{breed}
+	{cw 1.73}
+)
+; usa_ranger_baz1: Ranger with a bazooka M1A1, 1943; made from usa/usa_ranger_bazooka
+{"mp/usa/usa_ranger_baz1" ("level_797" side(usa))}
+; usa_sl_m1: rifle squad leader with an M1 rifle, from 1943; made from usa/usa_squadleader
+{"mp/usa/usa_sl_m1" ("level_344" side(usa))}
+; usa_smg_m3: driver of armored infantry with an M3 submachine gun, from 1944; made from usa/usa_smg
+{"mp/usa/usa_smg_m3" ("level_653" side(usa))}
+(define "level_798"
+	{tags   "level_798 %side soldier"}
+	{cp     0}
+	{score  12}
+	{basic}
+	{breed}
+	{cw 0}
+)
+; usa_tankman2_ts: tank commander with a Thompson, 1943; made from usa/usa_tankman2_single
+{"mp/usa/usa_tankman2_ts" ("level_798" side(usa))}
+; usa_vet_tank2_ts: veteran tank commander with a Thompson, 1943; made from usa/usa_vet_tankman2_single
+{"mp/usa/usa_vet_tank2_ts" ("level_60" side(usa))}
+; vet_tankman2_th: veteran tank commander with a Thompson, 1942; made from usa/vet_tankman2
+{"mp/usa/vet_tankman2_th" ("level_613" side(usa))}
+; airl_2ic_mk2: airlanding second in command with a Sten Mk.II, 1943; made from eng/airl_2ic
+{"mp/eng/airl_2ic_mk2" ("level_730" side(eng))}
+; airl_sl_mk2: airlanding section leader with a Sten Mk.II, 1943; made from eng/airl_sl
+{"mp/eng/airl_sl_mk2" ("level_729" side(eng))}
+; anzac_sl_owen: Australian section leader with an Owen gun, 1943 on; made from eng/eng_anzac_sl
+{"mp/eng/anzac_sl_owen" ("level_387" side(eng))}
+(define "level_799"
+	{tags   "level_799 %side soldier"}
+	{cp     0}
+	{score  11.05}
+	{basic}
+	{breed}
+	{cw 1}
+)
+; ap_miner_smle: antipersonnel mines and a Lee-Enfield, 1941; made from eng/ap_miner
+{"mp/eng/ap_miner_smle" ("level_799" side(eng))}
+; at_miner_smle: antitank mines and a Lee-Enfield, 1941; made from eng/at_miner
+{"mp/eng/at_miner_smle" ("level_799" side(eng))}
+; at_rifle2_smle: Boys rifle assistant with a Lee-Enfield, 1941; made from eng/at_rifle2
+{"mp/eng/at_rifle2_smle" ("level_204" side(eng))}
+(define "level_800"
+	{tags   "level_800 %side soldier"}
+	{cp     0.43}
+	{score  17.15}
+	{basic}
+	{breed}
+	{cw 0.43}
+)
+; at_rifle_smle: Boys rifle and Lee-Enfield, 1941; made from eng/at_rifle
+{"mp/eng/at_rifle_smle" ("level_800" side(eng))}
+; eng_boys_rfl: soldier with a Lee-Enfield and the Boys rifle of the section; made from eng/eng_anzac_at_rifle
+{"mp/eng/eng_boys_rfl" ("level_700" side(eng))}
+; eng_comm_cpl_th: commando leader with a Thompson, 1941 to 1943; made from eng/eng_commando_cpl_smg
+{"mp/eng/eng_comm_cpl_th" ("level_513" side(eng))}
+; eng_comm_sl_th: commando second in command with a Thompson, 1943; made from eng/eng_commando_sl
+{"mp/eng/eng_comm_sl_th" ("level_721" side(eng))}
+; eng_comm_smg_th: commando with a Thompson, 1943; made from eng/eng_commando_smg
+{"mp/eng/eng_comm_smg_th" ("level_399" side(eng))}
+; eng_para_cpl_mk2: parachute section leader with a Sten Mk.II, 1942 and 1943; made from eng/eng_paratrooper_cpl_smg
+{"mp/eng/eng_para_cpl_mk2" ("level_504" side(eng))}
+; eng_para_mor_mk2: parachute 2-inch mortarman with a Sten Mk.II, 1943; made from eng/eng_paratrooper_lightmortar
+{"mp/eng/eng_para_mor_mk2" ("level_453" side(eng))}
+(define "level_801"
+	{tags   "level_801 %side soldier"}
+	{cp     1.78}
+	{score  25.25}
+	{basic}
+	{breed}
+	{cw 1.78}
+)
+; eng_para_mor_r: parachute 2-inch mortarman with a rifle, 1942 and 1943; made from eng/eng_paratrooper_lightmortar
+{"mp/eng/eng_para_mor_r" ("level_801" side(eng))}
+; eng_para_piat: parachute PIAT man with a Sten Mk.V, 1944 on; made from eng/eng_bazooker
+{"mp/eng/eng_para_piat" ("level_355" side(eng))}
+; eng_para_sic_mk2: parachute second in command with a Sten Mk.II, 1942 and 1943; made from eng/eng_paratrooper_sic
+{"mp/eng/eng_para_sic_mk2" ("level_504" side(eng))}
+; eng_paraeng_ap: airborne engineer with antipersonnel mines, 1944 on; made from eng/eng_paratrooper_carbine
+{"mp/eng/eng_paraeng_ap" ("level_440" side(eng))}
+(define "level_802"
+	{tags   "level_802 %side soldier"}
+	{cp     2.13}
+	{score  12.64}
+	{basic}
+	{breed}
+	{cw 2.13}
+)
+; eng_paraeng_chg: airborne engineer with satchel charges, 1944 on; made from eng/eng_paratrooper_carbine
+{"mp/eng/eng_paraeng_chg" ("level_802" side(eng))}
+; eng_paraeng_det: airborne engineer with a mine detector, 1944 on; made from eng/eng_paratrooper_carbine
+{"mp/eng/eng_paraeng_det" ("level_440" side(eng))}
+; eng_piat_rifle: PIAT man with a rifle, always with his PIAT (eng_rifle_piat has it one time in five), 1943 on; made from eng/eng_rifle_piat
+{"mp/eng/eng_piat_rifle" ("level_354" side(eng))}
+(define "level_803"
+	{tags   "level_803 %side soldier"}
+	{cp     1.53}
+	{score  12.45}
+	{basic}
+	{breed}
+	{cw 1.53}
+)
+; eng_pio_sl_mk2: pioneer section leader with a Sten Mk.II, 1943 on; made from eng/eng_pioneer_sl
+{"mp/eng/eng_pio_sl_mk2" ("level_803" side(eng))}
+; eng_pio_sl_th: engineer section leader with a Thompson, 1941 and 1942; made from eng/eng_pioneer_sl
+{"mp/eng/eng_pio_sl_th" ("level_641" side(eng))}
+; eng_plt_cmd: platoon commander with a revolver, a plain leader without the officer tag, field glass and officer price; made from eng/eng_officer
+{"mp/eng/eng_plt_cmd" ("level_778" side(eng))}
+; eng_sl_can_mk2: Canadian section leader with a Sten Mk.II, 1942 on; made from eng/eng_squadleader_can
+{"mp/eng/eng_sl_can_mk2" ("level_620" side(eng))}
+(define "level_804"
+	{tags   "level_804 %side soldier"}
+	{cp     1.49}
+	{score  12.26}
+	{basic}
+	{breed}
+	{cw 1.49}
+)
+; eng_sl_mk2: section leader with a Sten Mk.II, 1942 on; made from eng/eng_squadleader
+{"mp/eng/eng_sl_mk2" ("level_804" side(eng))}
+; eng_sl_scot_mk2: Highland section leader with a Sten Mk.II, 1944 on; made from eng/eng_squadleader_scot
+{"mp/eng/eng_sl_scot_mk2" ("level_730" side(eng))}
+; eng_sl_scot_th: Highland section leader with a Thompson, 1941 to 1943; made from eng/eng_squadleader_scot
+{"mp/eng/eng_sl_scot_th" ("level_758" side(eng))}
+(define "level_805"
+	{tags   "level_805 %side soldier"}
+	{cp     2.51}
+	{score  18.35}
+	{basic}
+	{breed}
+	{cw 2.51}
+)
+; para_2ic_th: parachute second in command with a Thompson, 1941; made from eng/para_2ic
+{"mp/eng/para_2ic_th" ("level_805" side(eng))}
+; para_cpl_th: parachute section leader with a Thompson, 1941; made from eng/para_cpl
+{"mp/eng/para_cpl_th" ("level_805" side(eng))}
+; saper2_smle: antitank mines, dynamite and a Lee-Enfield, 1941; made from eng/saper2
+{"mp/eng/saper2_smle" ("level_236" side(eng))}
+; saper3_smle: antipersonnel mines, dynamite and a Lee-Enfield, 1941; made from eng/saper3
+{"mp/eng/saper3_smle" ("level_236" side(eng))}
+; saper_smle: mine detector, dynamite and a Lee-Enfield, 1941; made from eng/saper
+{"mp/eng/saper_smle" ("level_236" side(eng))}
+; sas_2ic_mk2: SAS second in command with a Sten Mk.II, 1943; made from eng/eng_sas_2ic
+{"mp/eng/sas_2ic_mk2" ("level_519" side(eng))}
+; sas_2ic_th: SAS second in command with a Thompson, 1942; made from eng/eng_sas_2ic
+{"mp/eng/sas_2ic_th" ("level_805" side(eng))}
+; sas_boys_mk2: SAS man with Boys rifle and Sten Mk.II, 1943; made from eng/eng_sas_at_rifle
+{"mp/eng/sas_boys_mk2" ("level_706" side(eng))}
+(define "level_806"
+	{tags   "level_806 %side soldier"}
+	{cp     2.46}
+	{score  30.6}
+	{basic}
+	{breed}
+	{cw 2.46}
+)
+; sas_boys_th: SAS man with Boys rifle and Thompson, 1941 and 1942; made from eng/eng_sas_at_rifle
+{"mp/eng/sas_boys_th" ("level_806" side(eng))}
+; sas_cpl_mk2: SAS leader with a Sten Mk.II, 1943; made from eng/eng_sas_cpl
+{"mp/eng/sas_cpl_mk2" ("level_519" side(eng))}
+; sas_cpl_th: SAS leader with a Thompson, 1941 and 1942; made from eng/eng_sas_cpl
+{"mp/eng/sas_cpl_th" ("level_805" side(eng))}
+; sas_piat_mk2: SAS PIAT man with a Sten Mk.II, 1943; made from eng/eng_sas_piat
+{"mp/eng/sas_piat_mk2" ("level_535" side(eng))}
+; sas_piatas_mk2: SAS PIAT assistant with a Sten Mk.II, 1943; made from eng/eng_sas_piat_assist
+{"mp/eng/sas_piatas_mk2" ("level_504" side(eng))}
+; sas_smg_th: SAS man with a Thompson, 1941; made from eng/sturmovik
+{"mp/eng/sas_smg_th" ("level_513" side(eng))}
+; smg_40_th: Thompson, 1941; made from eng/smg_40
+{"mp/eng/smg_40_th" ("level_260" side(eng))}
+; sqldr_40_th: section leader with a Thompson, 1941; made from eng/squadleader_40
+{"mp/eng/sqldr_40_th" ("level_307" side(eng))}
+(define "level_807"
+	{tags   "level_807 %side soldier"}
+	{cp     0}
+	{score  11}
+	{basic}
+	{breed}
+	{cw 1}
+)
+; tkman2_rev: tank commander with a revolver, 1941; made from eng/tankman2
+{"mp/eng/tkman2_rev" ("level_807" side(eng))}
+(define "level_808"
+	{tags   "level_808 %side soldier"}
+	{cp     0}
+	{score  8}
+	{basic}
+	{breed}
+	{cw 0.25}
+)
+; veh_supp_smle: support crew with a Lee-Enfield, 1941; made from eng/vehicle_supporter_40
+{"mp/eng/veh_supp_smle" ("level_808" side(eng))}
+; vet_tkman2_rev: veteran tank commander with a revolver, 1941; made from eng/vet_tankman2
+{"mp/eng/vet_tkman2_rev" ("level_611" side(eng))}
+; vet_tkman_rev: veteran tank crew with a revolver, 1941; made from eng/vet_tankman
+{"mp/eng/vet_tkman_rev" ("level_611" side(eng))}
+; ap_miner_rfl_41: AP mine layer 1941-42 with the Mosin rifle; made from rus/ap_miner
+{"mp/rus/ap_miner_rfl_41" ("level_618" side(rus))}
+; at_miner_rfl_41: AT mine layer 1941-42 with the Mosin rifle; made from rus/at_miner
+{"mp/rus/at_miner_rfl_41" ("level_618" side(rus))}
+; at_rifle_asst_41: assistant of the PTRD 1941-42 with the Mosin rifle and spare rounds; made from rus/rus_at_rifleassist
+{"mp/rus/at_rifle_asst_41" ("level_656" side(rus))}
+; coat_ppd_41: SMG soldier of 1941 in greatcoat, PPD-40; made from rus/coat_smg_42
+{"mp/rus/coat_ppd_41" ("level_203" side(rus))}
+; coat_ppd_sl_41: SMG squad leader of 1941 in greatcoat, PPD-40; made from rus/coat_smg_sl_42
+{"mp/rus/coat_ppd_sl_41" ("level_260" side(rus))}
+; cossack_sl_41: Cossack squad leader 1941-42 with the Mosin rifle; made from rus/cossack_sl
+{"mp/rus/cossack_sl_41" ("level_277" side(rus))}
+; crew_rifle_41: gun and support crew with the Mosin rifle; made from rus/vehicle_supporter_41
+{"mp/rus/crew_rifle_41" ("level_808" side(rus))}
+; flamer_roks2: flamethrower soldier 1941-42 with the ROKS-2; made from rus/flamer
+{"mp/rus/flamer_roks2" ("level_212" side(rus))}
+; flamer_roks3: flamethrower soldier 1943-45 with the ROKS-3; made from rus/rus_flamer
+{"mp/rus/flamer_roks3" ("level_212" side(rus))}
+; nkvd_sl_41: NKVD squad leader 1941-42 with the Mosin rifle; made from rus/nkvd_sl
+{"mp/rus/nkvd_sl_41" ("level_656" side(rus))}
+; radio_mortar_ppd: radio operator of 1941 with the PPD-40 and the mortar signal gun; made from rus/radioman_mortar
+{"mp/rus/radio_mortar_ppd" ("level_239" side(rus))}
+; rus_at_rfl_asst: assistant of the PTRD 1943-45 with the Mosin rifle and spare rounds; made from rus/rus_at_rifleassist
+{"mp/rus/rus_at_rfl_asst" ("level_656" side(rus))}
+(define "level_809"
+	{tags   "level_809 %side soldier"}
+	{cp     3.09}
+	{score  45.1}
+	{basic}
+	{breed}
+	{cw 3.09}
+)
+; rus_para_dp: paratrooper with the DP-27; made from rus/rus_para_mg
+{"mp/rus/rus_para_dp" ("level_809" side(rus))}
+; rus_para_dp_asst: assistant of the DP-27 of the paratroopers, with its magazines; made from rus/rus_para_mg_asst
+{"mp/rus/rus_para_dp_asst" ("level_676" side(rus))}
+; rus_para_rfl_42: airborne soldier of 1942 with a rifle and the RPG-40; made from rus/rus_para_rifle
+{"mp/rus/rus_para_rfl_42" ("level_704" side(rus))}
+(define "level_810"
+	{tags   "level_810 %side soldier"}
+	{cp     2.53}
+	{score  17.7}
+	{basic}
+	{breed}
+	{cw 2.53}
+)
+; rus_para_sa_42: airborne soldier of 1942 with the SVT-40 and the RPG-40; made from rus/rus_para_sa
+{"mp/rus/rus_para_sa_42" ("level_810" side(rus))}
+; rus_pps_sl_42: squad leader of 1942 with the PPS; made from rus/rus_squadleader2_43
+{"mp/rus/rus_pps_sl_42" ("level_343" side(rus))}
+; rus_pps_smg_42: SMG soldier of 1942 with the PPS; made from rus/rus_smg2_43
+{"mp/rus/rus_pps_smg_42" ("level_250" side(rus))}
+; rus_ptrs_42: PTRS-41 soldier of 1942 in the early uniform; made from rus/rus_at_rifle_ptrs
+{"mp/rus/rus_ptrs_42" ("level_256" side(rus))}
+(define "level_811"
+	{tags   "level_811 %side soldier"}
+	{cp     0.61}
+	{score  13.06}
+	{basic}
+	{breed}
+	{cw 0.61}
+)
+; rus_pzf_rifle: rifleman with two captured Panzerfaust 60; made from rus/rus_rifle
+{"mp/rus/rus_pzf_rifle" ("level_811" side(rus))}
+(define "level_812"
+	{tags   "level_812 %side soldier"}
+	{cp     0.6}
+	{score  16.1}
+	{basic}
+	{breed}
+	{cw 0.6}
+)
+; rus_pzf_smg: SMG soldier with two captured Panzerfaust 60; made from rus/rus_smg
+{"mp/rus/rus_pzf_smg" ("level_812" side(rus))}
+(define "level_813"
+	{tags   "level_813 %side soldier"}
+	{cp     0.69}
+	{score  45.05}
+	{basic}
+	{breed}
+	{cw 0.69}
+)
+; rus_pzschreck: soldier with a captured Panzerschreck; made from rus/rus_bazooker
+{"mp/rus/rus_pzschreck" ("level_813" side(rus))}
+; rus_pzschreck_as: assistant of a captured Panzerschreck with the Mosin rifle and three rockets; made from rus/rus_bazookerassist
+{"mp/rus/rus_pzschreck_as" ("level_656" side(rus))}
+; rus_radio_air: radio operator who calls five rocket strikes of the Il-2; made from rus/rus_radioman_mortar
+{"mp/rus/rus_radio_air" ("level_239" side(rus))}
+(define "level_814"
+	{tags   "level_814 %side soldier"}
+	{cp     1.04}
+	{score  12.36}
+	{basic}
+	{breed}
+	{cw 1.04}
+)
+; rus_shock_satch: assault engineer with the PPSh-41 and a satchel charge; made from rus/rus_shock_smg
+{"mp/rus/rus_shock_satch" ("level_814" side(rus))}
+; rus_sl_rifle: squad leader 1943-45 with the Mosin rifle; made from rus/rus_squadleader_smg
+{"mp/rus/rus_sl_rifle" ("level_656" side(rus))}
+; saper_rifle_41: mine clearer 1941-42 with the Mosin rifle; made from rus/saper
+{"mp/rus/saper_rifle_41" ("level_234" side(rus))}
+; sapper_rifle1_41: sapper 1941-42 with the Mosin rifle and AT mines; made from rus/rus_sapper_rifle1
+{"mp/rus/sapper_rifle1_41" ("level_265" side(rus))}
+; sapper_rifle2_41: sapper 1941-42 with the Mosin rifle and AP mines; made from rus/rus_sapper_rifle2
+{"mp/rus/sapper_rifle2_41" ("level_275" side(rus))}
+; sapper_rifle3_41: sapper 1941-42 with the Mosin rifle and the mine detector and the hedgehog kit; made from rus/rus_sapper_rifle3
+{"mp/rus/sapper_rifle3_41" ("level_275" side(rus))}
+; sapper_rifle4_41: sapper 1941-42 with the Mosin rifle and sandbags and spades; made from rus/rus_sapper_rifle4
+{"mp/rus/sapper_rifle4_41" ("level_274" side(rus))}
+(define "level_815"
+	{tags   "level_815 %side soldier"}
+	{cp     0.74}
+	{score  9.7}
+	{basic}
+	{breed}
+	{cw 0.74}
+)
+; sapper_rifle5_41: sapper 1941-42 with the Mosin rifle, satchel charges and AT mines; made from rus_guard/guard_sapper_rifle5
+{"mp/rus/sapper_rifle5_41" ("level_815" side(rus))}
+; scout_mgun_41: scout 1941-42 with the DP-27; made from rus/scout_sa_41
+{"mp/rus/scout_mgun_41" ("level_299" side(rus))}
+; scout_rifle_41: scout 1941-42 with the Mosin rifle; made from rus/scout_sa_41
+{"mp/rus/scout_rifle_41" ("level_773" side(rus))}
+; scout_sl_ppd_41: scout squad leader of 1941 with the PPD-40; made from rus/scout_sl_41
+{"mp/rus/scout_sl_ppd_41" ("level_739" side(rus))}
+; shock_flame_r3: assault engineer with the ROKS-3; made from rus/rus_shock_flame
+{"mp/rus/shock_flame_r3" ("level_207" side(rus))}
+(define "level_816"
+	{tags   "level_816 %side soldier"}
+	{cp     0.72}
+	{score  13.2}
+	{basic}
+	{breed}
+	{cw 0.72}
+)
+; sl_sa_41: squad leader of 1941 with the SVT-40; made from rus/squadleader_41
+{"mp/rus/sl_sa_41" ("level_816" side(rus))}
+; smg_ppd_41: rifleman of 1941 with the PPD-40; made from rus/smg_41
+{"mp/rus/smg_ppd_41" ("level_203" side(rus))}
+; tankman2_ppd_41: tank commander of 1941 with the PPD-40; made from rus/tankman2_41
+{"mp/rus/tankman2_ppd_41" ("level_235" side(rus))}
+; vet_tankman2_ppd: veteran tank commander of 1941 with the PPD-40; made from rus/vet_tankman2
+{"mp/rus/vet_tankman2_ppd" ("level_613" side(rus))}
+(define "level_817"
+	{tags   "level_817 %side soldier"}
+	{cp     0.02}
+	{score  0.1}
+	{basic}
+	{breed}
+	{cw 0.02}
+)
+; vet_tankman_nag: veteran tankman of 1941 with the Nagant revolver; made from rus/vet_tankman
+{"mp/rus/vet_tankman_nag" ("level_817" side(rus))}
+(define "level_818"
+	{tags   "level_818 %side soldier"}
+	{cp     1.6}
+	{score  11.3}
+	{basic}
+	{breed}
+	{cw 1.6}
+)
+; g_at_rifle_asst: assistant of the PTRS with the Mosin rifle and spare rounds; made from rus_guard/guard_at_rifleassist
+{"mp/rus_guard/g_at_rifle_asst" ("level_818" side(rus_guard))}
+; g_elite_dp: veteran Guards soldier with the DP-27; made from rus_guard/guard_elite_guard_mg
+{"mp/rus_guard/g_elite_dp" ("level_112" side(rus_guard))}
+; g_elite_dp_asst: assistant of the DP-27, with its magazines; made from rus_guard/guard_elite_guard_mg_asst
+{"mp/rus_guard/g_elite_dp_asst" ("level_674" side(rus_guard))}
+; g_elite_flame_r3: elite Guards assault engineer with the ROKS-3; made from rus_guard/guard_elite_guards_shock_flame
+{"mp/rus_guard/g_elite_flame_r3" ("level_213" side(rus_guard))}
+; g_eshock_dp: elite Guards assault soldier with the DP-27; made from rus_guard/guard_elite_guards_shock_mg
+{"mp/rus_guard/g_eshock_dp" ("level_809" side(rus_guard))}
+; g_eshock_dp_asst: assistant of the DP-27, with its magazines; made from rus_guard/guard_elite_guards_shock_mg_asst
+{"mp/rus_guard/g_eshock_dp_asst" ("level_676" side(rus_guard))}
+(define "level_819"
+	{tags   "level_819 %side soldier"}
+	{cp     1.57}
+	{score  16.16}
+	{basic}
+	{breed}
+	{cw 1.57}
+)
+; g_pzf_rifle: Guards rifleman with two captured Panzerfaust 60; made from rus_guard/guard_rifle
+{"mp/rus_guard/g_pzf_rifle" ("level_819" side(rus_guard))}
+(define "level_820"
+	{tags   "level_820 %side soldier"}
+	{cp     1.48}
+	{score  19.21}
+	{basic}
+	{breed}
+	{cw 1.48}
+)
+; g_pzf_smg: Guards SMG soldier with two captured Panzerfaust 60; made from rus_guard/guard_smg
+{"mp/rus_guard/g_pzf_smg" ("level_820" side(rus_guard))}
+; g_pzschreck: Guards soldier with a captured Panzerschreck; made from rus_guard/guard_bazooker
+{"mp/rus_guard/g_pzschreck" ("level_419" side(rus_guard))}
+; g_pzschreck_asst: assistant of a captured Panzerschreck with the Mosin rifle and three rockets; made from rus_guard/guard_bazookerassist
+{"mp/rus_guard/g_pzschreck_asst" ("level_818" side(rus_guard))}
+; g_shock_flame_r3: Guards assault engineer with the ROKS-3; made from rus_guard/guards_shock_flame
+{"mp/rus_guard/g_shock_flame_r3" ("level_208" side(rus_guard))}
+(define "level_821"
+	{tags   "level_821 %side soldier"}
+	{cp     1.98}
+	{score  17.26}
+	{basic}
+	{breed}
+	{cw 1.98}
+)
+; guard_sl_pps: Guards squad leader with the PPS-43; made from rus_guard/guard_sl
+{"mp/rus_guard/guard_sl_pps" ("level_821" side(rus_guard))}
+; ap_miner38: AP mine layer with a Type 38 rifle; made from jap/ap_miner
+{"mp/jap/ap_miner38" ("level_618" side(jap))}
+; at_miner38: AT mine layer with a Type 38 rifle; made from jap/at_miner
+{"mp/jap/at_miner38" ("level_618" side(jap))}
+; atr_asst_r38: helper at the Type 97 automatic cannon: Type 38 rifle and rounds for the gun; made from jap/rifleb
+{"mp/jap/atr_asst_r38" ("level_657" side(jap))}
+; atr_r38: Type 97 automatic cannon gunner with a Type 38 rifle, no AT grenade, 1941; made from jap/at_rifle
+{"mp/jap/atr_r38" ("level_254" side(jap))}
+(define "level_822"
+	{tags   "level_822 %side soldier"}
+	{cp     0.69}
+	{score  12.05}
+	{basic}
+	{breed}
+	{cw 0.69}
+)
+; cav_t44: cavalry trooper with a Type 44 carbine; made from jap/rifleb
+{"mp/jap/cav_t44" ("level_822" side(jap))}
+; eng_det38: engineer with a Type 38 rifle, mine detector and dynamite; made from jap/saper
+{"mp/jap/eng_det38" ("level_234" side(jap))}
+; gren_at38: AT rifle grenadier with a Type 38 rifle, 1944; made from jap/jap_rifle_grenadier
+{"mp/jap/gren_at38" ("level_240" side(jap))}
+; gren_he38: HE rifle grenadier with a Type 38 rifle, 1942; made from jap/rifle_grenadier_he
+{"mp/jap/gren_he38" ("level_240" side(jap))}
+; ig_r38_y41: Guards rifleman with a Type 38 rifle, no AT grenade, 1941; made from jap/elite_ig1b
+{"mp/jap/ig_r38_y41" ("level_277" side(jap))}
+; ig_r99_y42: Guards rifleman with a Type 99 rifle, no AT grenade, 1942; made from jap/elite_ig1
+{"mp/jap/ig_r99_y42" ("level_277" side(jap))}
+; ig_smg_y42: Guards SMG man, no AT grenade, 1942; made from jap/elite_ig3
+{"mp/jap/ig_smg_y42" ("level_406" side(jap))}
+; ig_t96_y41: Guards gunner with a Type 96 LMG, no AT grenade, 1941; made from jap/elite_ig2
+{"mp/jap/ig_t96_y41" ("level_490" side(jap))}
+; ig_t99_y42: Guards gunner with a Type 99 LMG, no AT grenade, 1942; made from jap/elite_ig2
+{"mp/jap/ig_t99_y42" ("level_490" side(jap))}
+; jap_air_radio: radio operator with a Type 100 SMG and the flare gun that calls ground attack aircraft; gear of eng/eng_radioman_airstrike; made from jap/smg
+{"mp/jap/jap_air_radio" ("level_239" side(jap))}
+; jap_ap_miner38: AP mine layer of 1944 with a Type 38 rifle; made from jap/jap_ap_miner
+{"mp/jap/jap_ap_miner38" ("level_233" side(jap))}
+; jap_at_miner38: AT mine layer of 1944 with a Type 38 rifle; made from jap/jap_at_miner
+{"mp/jap/jap_at_miner38" ("level_233" side(jap))}
+; jap_atr_asst38: helper at the Type 97 automatic cannon, 1944: Type 38 rifle, AP and HE rounds for the gun; made from jap/jap_rifleb
+{"mp/jap/jap_atr_asst38" ("level_657" side(jap))}
+; jap_atr_r38: Type 97 automatic cannon gunner with a Type 38 rifle, 1944; made from jap/jap_at_rifle
+{"mp/jap/jap_atr_r38" ("level_254" side(jap))}
+; jap_type4_load: loader of the Type 4 rocket launcher: Type 99 rifle and 3 rockets; made from jap/jap_rifle
+{"mp/jap/jap_type4_load" ("level_657" side(jap))}
+(define "level_823"
+	{tags   "level_823 %side soldier"}
+	{cp     1.35}
+	{score  10.05}
+	{basic}
+	{breed}
+	{cw 1.35}
+)
+; kamikaze_r99: Type 99 rifle and Type 99 magnetic mine; made from jap/kamikaze
+{"mp/jap/kamikaze_r99" ("level_823" side(jap))}
+; ki_charge: raider with a Type 99 rifle, 2 charges and smoke candles; made from jap/ki_sa
+{"mp/jap/ki_charge" ("level_391" side(jap))}
+; ki_magmine: tank fighter with a Type 99 rifle and a Type 99 magnetic mine; made from jap/ki_at_grenade
+{"mp/jap/ki_magmine" ("level_638" side(jap))}
+; para_r38_y41: naval paratrooper with a Type 38 rifle, magazines for the Type 96 LMG, no AT grenade, 1941; made from jap/sturmovik6b
+{"mp/jap/para_r38_y41" ("level_704" side(jap))}
+; para_smg_y42: naval paratrooper with a Type 100 SMG, no AT grenade, 1942; made from jap/sturmovik
+{"mp/jap/para_smg_y42" ("level_521" side(jap))}
+; para_t96_y41: naval paratroop gunner with a Type 96 LMG and dynamite, no AT grenade, 1941; made from jap/sturmovik2
+{"mp/jap/para_t96_y41" ("level_556" side(jap))}
+(define "level_824"
+	{tags   "level_824 %side soldier"}
+	{cp     0.42}
+	{score  8.11}
+	{basic}
+	{breed}
+	{cw 0.42}
+)
+; smg2_y42: Type 100 SMG with bayonet without the AT grenade of 1943; made from jap/smg2
+{"mp/jap/smg2_y42" ("level_824" side(jap))}
+; smg_y42: Type 100 SMG without the AT grenade of 1943; made from jap/smg
+{"mp/jap/smg_y42" ("level_258" side(jap))}
+; snlf_gren_at: AT rifle grenadier in navy dress, Type 99 rifle, 1944; made from jap/jap_rifle_grenadier
+{"mp/jap/snlf_gren_at" ("level_240" side(jap))}
+; snlf_r38: ordinary naval landing infantry with a Type 38 rifle; made from jap/rifleb
+{"mp/jap/snlf_r38" ("level_657" side(jap))}
+; snlf_t96: ordinary naval landing gunner with a Type 96 LMG; made from jap/mgun2
+{"mp/jap/snlf_t96" ("level_299" side(jap))}
+; sqlead2_44smg: assault leader with the 1944 model of the Type 100 SMG; made from jap/jap_squadleader2
+{"mp/jap/sqlead2_44smg" ("level_262" side(jap))}
+(define "level_825"
+	{tags   "level_825 %side soldier"}
+	{cp     0.63}
+	{score  11.25}
+	{basic}
+	{breed}
+	{cw 0.63}
+)
+; sqlead2_y42: assault leader without the AT grenade of 1943; made from jap/squadleader2
+{"mp/jap/sqlead2_y42" ("level_825" side(jap))}
+; tankman_t44: tank crew leader with a Type 44 carbine, 1941; made from jap/tankman2
+{"mp/jap/tankman_t44" ("level_807" side(jap))}
+; te_r38_y42: Teishin rifleman with a Type 38 rifle, no AT grenade, 1942; made from jap/elite
+{"mp/jap/te_r38_y42" ("level_499" side(jap))}
+; te_smg_y42: Teishin SMG man, no AT grenade, 1942; made from jap/elite4
+{"mp/jap/te_smg_y42" ("level_649" side(jap))}
+; te_t96_y42: Teishin gunner with a Type 96 LMG, no AT grenade, 1942; made from jap/elite3
+{"mp/jap/te_t96_y42" ("level_556" side(jap))}
+; tk_r99_y42: Type 99 rifle with bayonet, no AT grenade, 1942; made from jap/elite_takasago_rifle2
+{"mp/jap/tk_r99_y42" ("level_376" side(jap))}
+; tk_smg_y42: Type 100 SMG with bayonet, no AT grenade, 1942; made from jap/elite_takasago_smg
+{"mp/jap/tk_smg_y42" ("level_451" side(jap))}
+; tk_t99_y42: Type 99 LMG, no AT grenade, 1942; made from jap/elite_takasago_lmg
+{"mp/jap/tk_t99_y42" ("level_541" side(jap))}
+; soldiers of the 1941 to 1943 lists that cards of 1944 and 1945 use now, same values
+{"mp/ger/fallschirm_mg" ("level_555" side(ger))}
+{"mp/ger/fallschirm_mg_asst" ("level_677" side(ger))}
+{"mp/ger/fallschirm_sl_40" ("level_721" side(ger))}
+{"mp/ger/fallschirm_sl_asst_smg" ("level_721" side(ger))}
+{"mp/ger/flamer" ("level_207" side(ger))}
+{"mp/ger/sturmovik_sl_40" ("level_399" side(ger))}
+{"mp/ger_ss/vehicle_supporter" ("level_808" side(ger_ss))}
+{"mp/jap/mgun" ("level_299" side(jap))}
+{"mp/jap/mgun2" ("level_299" side(jap))}
+{"mp/jap/rifle" ("level_657" side(jap))}
+{"mp/jap/rifle_grenadier_he" ("level_240" side(jap))}
+{"mp/jap/rifleb" ("level_657" side(jap))}
+{"mp/rus/conscript_rifle" ("level_215" side(rus))}
+{"mp/rus/conscript_smg" ("level_215" side(rus))}
+; ==== end of the buy menu soldiers
+; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": Japanese soldiers with captured American weapons, model prices (notes/robz-price-models-mp-cp.md)
+(define "level_826"
+	{tags   "level_826 %side soldier"}
+	{cp     0.71}
+	{score  12.1}
+	{basic}
+	{breed}
+	{cw 0.71}
+)
+; jap_us_carbine: captured M1 carbine and American hand grenades, 1944 and 1945; made from jap/jap_rifleb
+;{price {class "carbines"} {tier "low"} {item "m1_carbine"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 0.71} {cw 0.71}}
+{"mp/jap/jap_us_carbine" ("level_826" side(jap))}
+(define "level_827"
+	{tags   "level_827 %side soldier"}
+	{cp     1.13}
+	{score  20.1}
+	{basic}
+	{breed}
+	{cw 1.13}
+)
+; jap_us_bar: captured M1918 B.A.R. and American hand grenades, 1944 and 1945; made from jap/jap_mgun
+;{price {class "auto_rifle"} {tier "medium"} {item "bar_rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 20} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 20.1} {cp 1.13} {cw 1.13}}
+{"mp/jap/jap_us_bar" ("level_827" side(jap))}
+; jap_us_smg: captured Thompson and American hand grenades, 1944 and 1945; made from jap/jap_smg
+;{price {class "smg"} {tier "medium"} {item "thompson"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 12} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 12.1} {cp 0.6} {cw 0.6}}
+{"mp/jap/jap_us_smg" ("level_249" side(jap))}

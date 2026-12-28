@@ -1,0 +1,15 @@
+(include "/set/breed/breed_macros.inc")
+; scout_mgun_41: scout 1941-42 with the DP-27; made from rus/scout_sa_41, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rus-sco-late-mgun) portrait(rus_elite3) icon(mg) priority(2) nation(rus))
+	("breed_armor" head(fieldcap_rus))
+	{perks
+		("soldier_mgun_3" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_loaded" gun(dp) ammo(ammo dp27_mag) loaded(47) spare(235))
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

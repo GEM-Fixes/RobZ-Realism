@@ -14,7 +14,7 @@
 				0	0	1
 				-5	0	13.8
 			}
-			{VolumeView "body.ply"}
+			{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/body.ply"}
 			{bone "body_gun"
 				{parameters "ID=body;"}
 				{Matrix34
@@ -23,7 +23,7 @@
 					0	0	1
 					-34.93	0	6.7
 				}
-				{VolumeView "body_gun.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/body_gun.ply"}
 				{bone "fxfire1"
 					{Matrix34
 						1	0	0
@@ -41,7 +41,7 @@
 						0	0	1
 						0	0	20.58
 					}
-					{VolumeView "dshk_turret.ply"}
+					{VolumeView "/entity/-vehicle/cannon/dshk_zenit/turret.ply"}
 					{bone revolute "gun_rot"
 						{parameters "ID=gun;"}
 						{limits -68 5}
@@ -75,7 +75,7 @@
 									-0.0164755	-0.999859	0.00328882
 									0	0.0634718	-2.45062
 								}
-								{VolumeView "dshk_cradle.ply"}
+								{VolumeView "/entity/-vehicle/cannon/dshk_zenit/gun_rot.ply"}
 							}
 							{bone "barrel"
 								{Matrix34
@@ -84,7 +84,7 @@
 									-0.0164912	0.00831498	0.99983
 									-0.957735	0.0639786	0.0801259
 								}
-								{VolumeView "dshk_barrel.ply"}
+								{VolumeView "/entity/-vehicle/cannon/dshk_zenit/barrel.ply"}
 							}
 							{bone "fxshell1"
 								{Matrix34
@@ -130,7 +130,7 @@
 					0	0	1
 					-27	0	6.7
 				}
-				{VolumeView "bodyback.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/bodyback.ply"}
 			}
 			{bone "cabin"
 				{parameters "ID=cabin;"}
@@ -140,7 +140,7 @@
 					0	0	1
 					9.5	0	12.2
 				}
-				{VolumeView "cabin.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/cabin.ply"}
 				{bone "doorl"
 					{parameters "ID=cabin;"}
 					{Matrix34
@@ -149,7 +149,7 @@
 						0	0	1
 						8.4	11.659	-1
 					}
-					{VolumeView "doorl.ply"}
+					{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/doorl.ply"}
 					{bone "glass1"
 						{parameters "ID=glass;"}
 						{Matrix34
@@ -158,7 +158,7 @@
 							0	0	1
 							-7.7	1.10034	6.2
 						}
-						{VolumeView "glass1.ply"}
+						{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/glass1.ply"}
 					}
 				}
 				{bone "doorr"
@@ -169,7 +169,7 @@
 						0	0	1
 						8.4	-11.659	-1
 					}
-					{VolumeView "doorr.ply"}
+					{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/doorr.ply"}
 					{bone "glass2"
 						{parameters "ID=glass;"}
 						{Matrix34
@@ -178,7 +178,7 @@
 							0	0	1
 							-7.7	-1.10034	6.2
 						}
-						{VolumeView "glass2.ply"}
+						{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/glass2.ply"}
 					}
 				}
 				{bone "glass"
@@ -189,7 +189,7 @@
 						0	0	1
 						0.5	0	5.2
 					}
-					{VolumeView "glass.ply"}
+					{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/glass.ply"}
 				}
 				{bone "visor"
 					{Matrix34
@@ -208,7 +208,7 @@
 					0	0	1
 					32.4	0	6.2
 				}
-				{VolumeView "engine.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/engine.ply"}
 				{bone "fxfire1"
 					{Matrix34
 						1	0	0
@@ -283,7 +283,7 @@
 				0	0	1
 				-30.1	0	8.59
 			}
-			{VolumeView "pivot_back.ply"}
+			{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/pivot_back.ply"}
 			{bone "fxtracel2"
 				{Matrix34
 					1	0	0
@@ -308,7 +308,7 @@
 					0	1	0
 					9.43	15.9	0
 				}
-				{VolumeView "wheell2.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/riml2.ply"}
 			}
 			{bone revolute "wheell3"
 				{parameters "ID=wheelleft2;"}
@@ -318,7 +318,7 @@
 					0	1	0
 					-9.46	15.9	0
 				}
-				{VolumeView "wheell3.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/riml3.ply"}
 			}
 			{bone revolute "wheelr2"
 				{parameters "ID=wheelright2;"}
@@ -328,7 +328,7 @@
 					0	1	0
 					9.43	-15.9	0
 				}
-				{VolumeView "wheelr2.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/rimr2.ply"}
 			}
 			{bone revolute "wheelr3"
 				{parameters "ID=wheelright2;"}
@@ -338,7 +338,7 @@
 					0	1	0
 					-9.46	-15.9	0
 				}
-				{VolumeView "wheelr3.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/rimr3.ply"}
 			}
 		}
 		{bone "pivot_front"
@@ -349,7 +349,7 @@
 				0	0	1
 				35.77	0	8.59
 			}
-			{VolumeView "pivot_front.ply"}
+			{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/pivot_front.ply"}
 			{bone revolute "steer_l1"
 				{parameters "ID=body;"}
 				{Matrix34
@@ -358,7 +358,7 @@
 					0	0	-1
 					0	12.8	0
 				}
-				{VolumeView "steer_l1.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/steer_l1.ply"}
 				{bone "fxtracel1"
 					{Matrix34
 						1	0	0
@@ -375,7 +375,7 @@
 						0	-1	0
 						0	-1.45	2.921e-07
 					}
-					{VolumeView "wheell1.ply"}
+					{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/riml1.ply"}
 				}
 			}
 			{bone revolute "steer_r1"
@@ -386,7 +386,7 @@
 					0	0	-1
 					0	-12.8	0
 				}
-				{VolumeView "steer_r1.ply"}
+				{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/steer_r1.ply"}
 				{bone "fxtracer1"
 					{Matrix34
 						1	0	0
@@ -403,14 +403,14 @@
 						0	-1	0
 						0	1.45	-2.921e-07
 					}
-					{VolumeView "wheelr1.ply"}
+					{VolumeView "/entity/-vehicle/car/gaz_aaa_dshk/rimr1.ply"}
 				}
 			}
 		}
 	}
 }
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/body.vol"}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
@@ -420,7 +420,7 @@
 	}
 }
 {Volume "bodyback"
-	{Polyhedron "bodyback.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/bodyback.vol"}
 	{Bone "bodyback"}
 	{Matrix34
 		1	0	0
@@ -430,7 +430,7 @@
 	}
 }
 {Volume "inventory"
-	{Polyhedron "inventory.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/bodyback.vol"}
 	{Bone "bodyback"}
 	{Matrix34
 		1	0	0
@@ -440,7 +440,7 @@
 	}
 }
 {Volume "cabin"
-	{Polyhedron "cabin.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/cabin.vol"}
 	{Bone "cabin"}
 	{Matrix34
 		1	0	0
@@ -450,7 +450,7 @@
 	}
 }
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/engine.vol"}
 	{Bone "engine"}
 	{Matrix34
 		1	0	0
@@ -460,7 +460,7 @@
 	}
 }
 {Volume "glass"
-	{Polyhedron "glass.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/glass.vol"}
 	{Bone "glass"}
 	{Matrix34
 		1	0	0
@@ -470,7 +470,7 @@
 	}
 }
 {Volume "wheelleft1"
-	{Polyhedron "wheelleft1.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/wheelleft1.vol"}
 	{Bone "wheell1"}
 	{Matrix34
 		1	0	0
@@ -480,7 +480,7 @@
 	}
 }
 {Volume "wheelleft2"
-	{Polyhedron "wheelleft2.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/wheelleft2.vol"}
 	{Bone "wheell2"}
 	{Matrix34
 		1	0	0
@@ -490,7 +490,7 @@
 	}
 }
 {Volume "wheelleft3"
-	{Polyhedron "wheelleft3.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/wheelleft3.vol"}
 	{Bone "wheell3"}
 	{Matrix34
 		1	0	0
@@ -500,7 +500,7 @@
 	}
 }
 {Volume "wheelright1"
-	{Polyhedron "wheelright1.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/wheelright1.vol"}
 	{Bone "wheelr1"}
 	{Matrix34
 		1	0	0
@@ -510,7 +510,7 @@
 	}
 }
 {Volume "wheelright2"
-	{Polyhedron "wheelright2.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/wheelright2.vol"}
 	{Bone "wheelr2"}
 	{Matrix34
 		1	0	0
@@ -520,7 +520,7 @@
 	}
 }
 {Volume "wheelright3"
-	{Polyhedron "wheelright3.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/wheelright3.vol"}
 	{Bone "wheelr3"}
 	{Matrix34
 		1	0	0
@@ -530,7 +530,7 @@
 	}
 }
 {Volume "body_gun"
-	{Polyhedron "body_gun.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/body_gun.vol"}
 	{Bone "body_gun"}
 	{Matrix34
 		1	0	0
@@ -540,7 +540,7 @@
 	}
 }
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/turret.vol"}
 	{Bone "turret"}
 	{Matrix34
 		1	0	0
@@ -550,7 +550,7 @@
 	}
 }
 {Volume "gun"
-	{Polyhedron "gun.vol"}
+	{Polyhedron "/entity/-vehicle/car/gaz_aaa_dshk/gun.vol"}
 	{Bone "gun1"}
 	{Matrix34
 		1	0	0

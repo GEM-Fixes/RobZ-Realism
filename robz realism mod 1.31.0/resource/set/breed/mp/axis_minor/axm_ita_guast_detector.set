@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; axm_ita_guast_detector: assault engineer with a mine detector; made from axis_minor/axm_ita_bersaglieri_rifle, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ita-inf-rfl) portrait(ita_soldier2) icon(sapper) priority(0) nation(ita))
+	("breed_armor" head(helmet_ita_m33))
+	{perks
+		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(carcano_m91) ammo(6x52) rounds(160))
+		{item "bandage" 5}
+		{item "mine_detector"}
+		{item "trench_spade"}
+		{item "breda35" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

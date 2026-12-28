@@ -1,0 +1,21 @@
+(include "/set/breed/breed_macros.inc")
+; usa_raider_dem_t: Raider demolition man with a Thompson, 1943; made from usa/usa_raiderdemo, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(usa-camo-carbine) portrait(usa_elite2) icon(elite) priority(3) nation(usa))
+	("breed_armor_vest" vest(us_marine_haversack) head(helmet_marine_usa))
+	{perks
+		{"tankgun" lvl_4}
+		("soldier_smg_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_thompson")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		("give_1_or_2" item(grenade smoke))
+		("give_chance" item(grenade m15_smoke) chance(50))
+		("give" item(dynamite) count(3))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

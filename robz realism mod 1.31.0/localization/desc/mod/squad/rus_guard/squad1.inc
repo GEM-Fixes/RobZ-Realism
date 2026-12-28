@@ -46,3 +46,19 @@
 ; -- group squad_9 --
 ; [new] card "sappers(rus_guard)" cost 100 | units/rus_guard/squads_43-45.set:40 | card commented out
 {"sappers(rus_guard)" "Mine Disposal Experts"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group rus_guard --
+; [new] card "guards_smg_platoon(rus_guard)" cost 159 lvl 1 | soldiers guard_sl, guard_smg x4, guard_smg2 x3, guard_mg | tags frontline_cp infantry rus_guard inf_only 43 y44 y45 | units/rus_guard/squads_43-45.set:24
+{"guards_smg_platoon(rus_guard)" "Guards SMG Platoon Squad"}
+; -- group rus_guard1 --
+; [new] card "guards_shock_assault_43(rus_guard)" cost 214 lvl 1 | soldiers guards_shock_sl_smg, guards_shock_smg2 x4, guards_shock_smg3 x5, g_shock_flame_r3 | tags frontline_cp infantry rus_guard inf_only 43 y44 y45 | units/rus_guard/squads_43-45.set:34
+{"guards_shock_assault_43(rus_guard)" "Guards Shock SMG Squad"}
+; -- group rus_guard3 --
+; [new] card "elite_guards_44(rus_guard)" cost 194 lvl 1 | soldiers guard_elite_guard_sl, guard_elite_guard_smg2 x3, guard_elite_guard_sa x2, g_elite_dp, g_elite_dp_asst, guard_elite_guard_rifle x3 | tags frontline_cp infantry rus_guard inf_only y44 y45 | units/rus_guard/squads_43-45.set:51
+{"elite_guards_44(rus_guard)" "Elite Guards Rifle Squad"}
+; -- group rus_guard2 --
+; [new] card "elite_guards_shock_assault_43(rus_guard)" cost 236 lvl 1 | soldiers guard_elite_guards_shock_sl_smg, guard_elite_guards_shock_smg2 x4, guard_elite_guards_shock_smg3 x5, g_elite_flame_r3 | tags frontline_cp infantry rus_guard inf_only 43 y44 y45 | units/rus_guard/squads_43-45.set:55
+{"elite_guards_shock_assault_43(rus_guard)" "Elite Guards Shock SMG Squad"}
+; -- group rus_guard3 --
+; [new] card "elite_guards_shock_43(rus_guard)" cost 246 lvl 1 | soldiers guard_elite_guards_shock_sl, guard_elite_guards_shock_smg3 x2, guard_elite_guards_shock_sa x2, guard_elite_guards_shock_rifle x2, g_eshock_dp, g_eshock_dp_asst, guard_elite_guards_shock_mg2, guard_elite_guards_shock_mg2_asst | tags frontline_cp infantry rus_guard inf_only 43 y44 y45 | units/rus_guard/squads_43-45.set:59
+{"elite_guards_shock_43(rus_guard)" "Elite Guards Shock Rifle Squad"}

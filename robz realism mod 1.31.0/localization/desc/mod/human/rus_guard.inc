@@ -169,3 +169,53 @@
 {"saper" "<c(c3baae)>Saper"}
 ; [new] not in any buy-list card
 {"scout" "<c(c3baae)>Osnaz"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "at_rifles_43(rus_guard)" rus_guard/squad2 cost 112 | units/rus_guard/squads_43-45.set:119
+{"g_at_rifle_asst" "<c(c3baae)>Gvardeets Broneboyshik Asst."}
+; [new] first in card "elite_guards_44(rus_guard)" rus_guard/squad1 cost 194 | units/rus_guard/squads_43-45.set:51
+{"g_elite_dp" "<c(c3baae)>Frontovik Gvardeets Pulemetchik"}
+; [new] first in card "elite_guards_44(rus_guard)" rus_guard/squad1 cost 194 | units/rus_guard/squads_43-45.set:51
+{"g_elite_dp_asst" "<c(c3baae)>Frontovik Gvardeets Pulemetchik Asst."}
+; [new] first in card "elite_guards_shock_assault_43(rus_guard)" rus_guard/squad1 cost 236 | units/rus_guard/squads_43-45.set:55
+{"g_elite_flame_r3" "<c(c3baae)>Elitnyy Gvardeets Shturmovik Ognemetchik"}
+; [new] first in card "elite_guards_shock_43(rus_guard)" rus_guard/squad1 cost 246 | units/rus_guard/squads_43-45.set:59
+{"g_eshock_dp" "<c(c3baae)>Elitnyy Gvardeets Shturmovik Pulemetchik"}
+; [new] first in card "elite_guards_shock_43(rus_guard)" rus_guard/squad1 cost 246 | units/rus_guard/squads_43-45.set:59
+{"g_eshock_dp_asst" "<c(c3baae)>Elitnyy Gvardeets Shturmovik Pulemetchik Asst."}
+; [new] first in card "guards_captured_panzerfaust(rus_guard)" rus_guard/squad2 cost 35 | units/rus_guard/squads_43-45.set:125
+{"g_pzf_rifle" "<c(c3baae)>Gvardeets (Panzerfaust 60)"}
+; [new] first in card "guards_captured_panzerfaust(rus_guard)" rus_guard/squad2 cost 35 | units/rus_guard/squads_43-45.set:125
+{"g_pzf_smg" "<c(c3baae)>Gvardeets (Panzerfaust 60)"}
+; [new] first in card "bazookers_44(rus_guard)" rus_guard/squad2 cost 93 | units/rus_guard/squads_43-45.set:122
+{"g_pzschreck" "<c(c3baae)>Gvardeets Broneboyshik (Panzerschreck)"}
+; [new] first in card "bazookers_44(rus_guard)" rus_guard/squad2 cost 93 | units/rus_guard/squads_43-45.set:122
+{"g_pzschreck_asst" "<c(c3baae)>Gvardeets Broneboyshik Asst. (Panzerschreck)"}
+; [new] first in card "guards_shock_assault_43(rus_guard)" rus_guard/squad1 cost 214 | units/rus_guard/squads_43-45.set:34
+{"g_shock_flame_r3" "<c(c3baae)>Gvardeets Shturmovik Ognemetchik"}
+; [new] first in card "guards_rifle(rus_guard)" rus_guard/squad2 cost 105 | units/rus_guard/squads_43-45.set:116
+{"guard_sl_pps" "<c(c3baae)>Gvardeets Komandir Otdeleniya [Junior Sergeant]"}
+; -- buy menus of 2026-12-26 --
+; [new] first in card "at_rifles_43(rus_guard)" rus_guard/squad2 cost 112 | units/rus_guard/squads_43-45.set:119
+{"g_at_rifle_asst" "<c(c3baae)>Gvardeets Broneboyshik Asst."}
+; [new] first in card "elite_guards_44(rus_guard)" rus_guard/squad1 cost 194 | units/rus_guard/squads_43-45.set:51
+{"g_elite_dp" "<c(c3baae)>Frontovik Gvardeets Pulemetchik"}
+; [new] first in card "elite_guards_44(rus_guard)" rus_guard/squad1 cost 194 | units/rus_guard/squads_43-45.set:51
+{"g_elite_dp_asst" "<c(c3baae)>Frontovik Gvardeets Pulemetchik Asst."}
+; [new] first in card "elite_guards_shock_assault_43(rus_guard)" rus_guard/squad1 cost 236 | units/rus_guard/squads_43-45.set:55
+{"g_elite_flame_r3" "<c(c3baae)>Elitnyy Gvardeets Shturmovik Ognemetchik"}
+; [new] first in card "elite_guards_shock_43(rus_guard)" rus_guard/squad1 cost 246 | units/rus_guard/squads_43-45.set:59
+{"g_eshock_dp" "<c(c3baae)>Elitnyy Gvardeets Shturmovik Pulemetchik"}
+; [new] first in card "elite_guards_shock_43(rus_guard)" rus_guard/squad1 cost 246 | units/rus_guard/squads_43-45.set:59
+{"g_eshock_dp_asst" "<c(c3baae)>Elitnyy Gvardeets Shturmovik Pulemetchik Asst."}
+; [new] first in card "guards_captured_panzerfaust(rus_guard)" rus_guard/squad2 cost 35 | units/rus_guard/squads_43-45.set:125
+{"g_pzf_rifle" "<c(c3baae)>Gvardeets (Panzerfaust 60)"}
+; [new] first in card "guards_captured_panzerfaust(rus_guard)" rus_guard/squad2 cost 35 | units/rus_guard/squads_43-45.set:125
+{"g_pzf_smg" "<c(c3baae)>Gvardeets (Panzerfaust 60)"}
+; [new] first in card "bazookers_44(rus_guard)" rus_guard/squad2 cost 93 | units/rus_guard/squads_43-45.set:122
+{"g_pzschreck" "<c(c3baae)>Gvardeets Broneboyshik (Panzerschreck)"}
+; [new] first in card "bazookers_44(rus_guard)" rus_guard/squad2 cost 93 | units/rus_guard/squads_43-45.set:122
+{"g_pzschreck_asst" "<c(c3baae)>Gvardeets Broneboyshik Asst. (Panzerschreck)"}
+; [new] first in card "guards_shock_assault_43(rus_guard)" rus_guard/squad1 cost 214 | units/rus_guard/squads_43-45.set:34
+{"g_shock_flame_r3" "<c(c3baae)>Gvardeets Shturmovik Ognemetchik"}
+; [new] first in card "guards_rifle(rus_guard)" rus_guard/squad2 cost 105 | units/rus_guard/squads_43-45.set:116
+{"guard_sl_pps" "<c(c3baae)>Gvardeets Komandir Otdeleniya [Junior Sergeant]"}

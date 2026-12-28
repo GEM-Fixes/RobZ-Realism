@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; ost_volksgren_mg: same soldier for Kampfgruppe Ost; made from ger/ger_volksgren_mg, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ger-smock2mix-mgun) portrait(ger_soldier2) icon(mg) priority(2) nation(ger))
+	("breed_armor" head(helmet_heer_camo))
+	{perks
+		("soldier_mgun_2" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("mgun_mg42_inf")
+		{item "valter" filled}
+		{item "small_shovel" 1}
+		{item "ammo walther_mag" 16}
+		{item "bandage" 5}
+		{item "barrel_case"}
+		{in_hands 0}
+	}
+}

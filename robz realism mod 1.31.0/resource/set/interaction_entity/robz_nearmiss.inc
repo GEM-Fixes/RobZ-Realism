@@ -445,7 +445,7 @@
 	{if not tagged "rf_on" {tags remove "rf_t0 rf_g0 rf_c1 rf_c2 rf_c3"}}	; no fragment roll pending: its burst scratch would leak into the next burst
 	{tags remove "rz_nm rz_nm_kb nm_on nm_ok nm_dh nm_d0 nm_d1 nm_c2 nm_c3 nm_l1 nm_l2 nm_e15 nm_e11 nm_e10 nm_e9 nm_e5"}
 	{tags remove "nm_k1 nm_k2 nm_k3 nm_cl"}
-	{tags remove "nm_xen nm_ren nm_rtr nm_rtu nm_rdr nm_rgu nm_rcr nm_rib nm_rit nm_tl nm_tr nm_t2 nm_tw nm_s2 nm_sl nm_sr nm_th"}
+	{tags remove "nm_xen nm_ren nm_rtr nm_rtu nm_rdr nm_rgu nm_rcr nm_rib nm_rit nm_tl nm_tr nm_t2 nm_tw nm_s2 nm_sl nm_sr nm_th nw_win nw_cr"}	; 2026-12-26: nw_win nw_cr of robz_nearwear.inc
 )
 
 ; robz_nm_held: a death call inside the window is held (w = what was held). Used by the guards.
@@ -456,11 +456,11 @@
 
 ; robz_nm_crew: each crew seat dies at chance k.
 (define "robz_nm_crew"
-	{if rand %k {kill_crew "driver"}}
-	{if rand %k {kill_crew "gunner"}}
-	{if rand %k {kill_crew "commander"}}
-	{if rand %k {kill_crew "charger"}}
-	{if rand %k {kill_crew "gunner2"}}
+	{if tagged "nw_cr" else rand %k {kill_crew "driver"}}	; 2026-12-26: nw_cr = robz_nearwear.inc rolled this crew. Was: rand %k alone
+	{if tagged "nw_cr" else rand %k {kill_crew "gunner"}}
+	{if tagged "nw_cr" else rand %k {kill_crew "commander"}}
+	{if tagged "nw_cr" else rand %k {kill_crew "charger"}}
+	{if tagged "nw_cr" else rand %k {kill_crew "gunner2"}}
 )
 
 ; robz_nm_break: part p red when it works, black when it is red already (robz_redblack.inc rule). n = report name.

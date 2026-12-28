@@ -38,3 +38,34 @@
 ; -- group soldier_10 --
 ; [new] card "officers_40(ger2)" cost 0 lvl 1 | soldiers ost_officer x4 | tags infantry all officer inf_only 39 40 41 42 43 44 45 | units/ger2/squads.set:62
 {"officers_40(ger2)" "Officer"}
+; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
+; -- group squad_1 --
+; [new] card "home_guards_sb(ger2)" cost 62 lvl 1 | soldiers ost_recon_sl, ost_recon_pzfst, ost_recon_mg | tags frontline_cp infantry ger2 inf_only y45 | units/ger2/squads.set:134
+{"home_guards_sb(ger2)" "Leichte Aufklärung"}
+; [new] card "home_guards2_sb(ger2)" cost 132 lvl 1 | soldiers ost_recon_sl_stg, ost_recon_sa, ost_recon_pzfst, ost_recon_rifle, ost_recon_mg x2 | tags frontline_cp infantry ger2 inf_only y45 | units/ger2/squads.set:137
+{"home_guards2_sb(ger2)" "Schwere Aufklärung"}
+; [new] card "home_guards_44(ger2)" cost 62 lvl 1 | soldiers ost_recon_sl, ost_recon_pf60, ost_recon_mg | tags frontline_cp infantry ger2 inf_only y44 | units/ger2/squads.set:140
+{"home_guards_44(ger2)" "Leichte Aufklärung"}
+; [new] card "home_guards2_44(ger2)" cost 131 lvl 1 | soldiers ost_recon_sl_stg, ost_recon_sa, ost_recon_pf60, ost_recon_rifle, ost_recon_mg x2 | tags frontline_cp infantry ger2 inf_only y44 | units/ger2/squads.set:143
+{"home_guards2_44(ger2)" "Schwere Aufklärung"}
+; -- group soldier_5 --
+; [new] card "volkssturm_anti_tank_team(ger2)" cost 43 lvl 1 | soldiers ost_volks_2pf30 x5 | tags frontline_cp infantry ger2 inf_only y44 y45 | units/ger2/squads.set:157
+{"volkssturm_anti_tank_team(ger2)" "Volkssturm Anti-Tank Team"}
+; -- group soldier_55 --
+; [new] card "panzerschreck_half(ger2)" cost 291 lvl 1 | soldiers ost_rifle_single, ost_panzershreck x3, ost_panzershreckassist x3 | tags frontline_cp infantry ger2 inf_only y44 y45 | units/ger2/squads.set:162
+{"panzerschreck_half(ger2)" "Panzerschreck Half-Squad"}
+; -- group soldier_5 --
+; [new] card "stormtroopers2_44(ger2)" cost 43 lvl 14 | soldiers ost_pz_g43_pf60, ost_pz_k98_pf60 | tags frontline_cp infantry ger2 inf_only y44 | units/ger2/squads.set:168
+{"stormtroopers2_44(ger2)" "Elite Jäger Pzfst Team"}
+; -- group soldier_rifle_grenadier_team --
+; [new] card "rifle_grenadier_team(ger2)" cost 90 lvl 1 | soldiers ost_rifle_grenadier x3 | tags frontline_cp infantry ger2 inf_only y44 y45 | units/ger2/squads.set:179
+{"rifle_grenadier_team(ger2)" "Rifle Grenadier Team"}
+; -- group squad_8 --
+; [new] card "ap_miners_sb(ger2)" cost 150 lvl 11 | soldiers ost_ap_miner x4 | tags frontline_cp infantry ger2 inf_only engineers mines y44 y45 | units/ger2/squads.set:185
+{"ap_miners_sb(ger2)" "Combat Engineers (AP Mines)"}
+; -- group squad_9 --
+; [new] card "at_miners_sb(ger2)" cost 200 lvl 14 | soldiers ost_at_miner x4 | tags frontline_cp infantry ger2 inf_only engineers mines y44 y45 | units/ger2/squads.set:188
+{"at_miners_sb(ger2)" "Combat Engineers (AT Mines)"}
+; -- group squad_10 --
+; [new] card "sappers_sb(ger2)" cost 105 lvl 1 | soldiers ost_saper x2 | tags frontline_cp infantry ger2 inf_only engineers y44 y45 | units/ger2/squads.set:191
+{"sappers_sb(ger2)" "Mine Disposal Experts"}

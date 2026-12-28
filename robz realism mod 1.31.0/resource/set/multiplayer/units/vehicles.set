@@ -473,7 +473,7 @@
 (define "v_rus"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/rus/tankman:%n1 mp/rus/tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; v_rus_guard: {content "%v1 ( mp/rus/vet_tankman:%n1 mp/rus/vet_tankman2:%n2 )"} {info}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -488,7 +488,7 @@
 (define "v_rus_guard"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/rus/vet_tankman:%n1 mp/rus/vet_tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; vs_rus: {content "%v1 ( mp/rus/vehicle_supporter:%n )"} {info}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -502,7 +502,7 @@
 (define "vs_rus"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/rus/vehicle_supporter:%n )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; vs_rus_noinfo: {content "%v1 ( mp/rus/vehicle_supporter:%n )"}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -529,7 +529,7 @@
 (define "vs_rus_guard"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/rus/guard_vehicle_supporter:%n )"}
-	{info %v1}
+	{info "%v1"}
 )
 
 ;------------- RUS Guard --------------
@@ -546,7 +546,7 @@
 (define "v_rus_g"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/rus_guard/tankman:%n1 mp/rus_guard/tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; vs_rus_g: {content "%v1 ( mp/rus_guard/vehicle_supporter:%n )"} {info}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -560,7 +560,7 @@
 (define "vs_rus_g"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/rus_guard/vehicle_supporter:%n )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; vs_rus_g_noinfo: {content "%v1 ( mp/rus_guard/vehicle_supporter:%n )"}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -590,7 +590,7 @@
 (define "v_usa"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/usa/tankman:%n1 mp/usa/tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; v_usa_5x: {content "%v1 ( mp/usa/tankman:%n1 mp/usa/tankman2:%n2 ) %v2 ( mp/usa/tankman:%n1 mp/usa/tankman2:%n2 ) %v3 ( mp/usa/tankman:%n1 mp/usa/tankman2:%n2 ) %v4 ( mp/usa/tankman:%n1 mp/usa/tankman2:%n2 ) %v5 ( mp/usa/tankman:%n1 mp/usa/tankman2:%n2 )"}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -623,7 +623,7 @@
 (define "v_usa_vet"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/usa/vet_tankman:%n1 mp/usa/vet_tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; v_usa_elite: {content "%v1 ( mp/usa/elite_tankman:%n1 mp/usa/elite_tankman2:%n2 )"} {info}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -638,7 +638,7 @@
 (define "v_usa_elite"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/usa/elite_tankman:%n1 mp/usa/elite_tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; vs_usa: {content "%v1 ( mp/usa/vehicle_supporter:%n )"} {info}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -652,7 +652,7 @@
 (define "vs_usa"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/usa/vehicle_supporter:%n )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; vs_usa_noinfo: {content "%v1 ( mp/usa/vehicle_supporter:%n )"}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -679,7 +679,7 @@
 (define "vs_usa_para"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/usa/elite_101st_para:%n )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; vs_usa_para_noinfo: {content "%v1 ( mp/usa/elite_101st_para:%n )"}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -707,7 +707,7 @@
 (define "vs_usa_tow"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/usa/vehicle_supporter:%n ) %v2 ( mp/usa/vehicle_supporter:2 )"}
-	{info %v2}
+	{info "%v2"}
 )
 
 
@@ -918,7 +918,7 @@
 (define "v_ger"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/ger/tankman:%n1 mp/ger/tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; v_ger_2x: {content "%v1 ( mp/ger/tankman:%n1 mp/ger/tankman2:%n2 ) %v1 ( mp/ger/tankman:%n1 mp/ger/tankman2:%n2 )"} {info}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -933,7 +933,7 @@
 (define "v_ger_2x"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/ger/tankman:%n1 mp/ger/tankman2:%n2 ) %v1 ( mp/ger/tankman:%n1 mp/ger/tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; 1 vehicle with veteran tankmen for wehrmacht, doctrines
 ; v_ger_vet: {content "%v1 ( mp/ger/vet_tankman:%n1 mp/ger/vet_tankman2:%n2 )"} {info}, calls "generic_h"
@@ -949,7 +949,7 @@
 (define "v_ger_vet"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/ger/vet_tankman:%n1 mp/ger/vet_tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; 1 vehicle with supporters for wehrmacht, doctrines
 ; vs_ger: {content "%v1 ( mp/ger/vehicle_supporter:%n )"} {info}, calls "generic_h"
@@ -964,7 +964,7 @@
 (define "vs_ger"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/ger/vehicle_supporter:%n )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; vs_ger_luft: {content "%v1 ( mp/ger/fallschirm_rifle:%n )"} {info}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -978,7 +978,7 @@
 (define "vs_ger_luft"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/ger/fallschirm_rifle:%n )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; vs_ger_luft_noinfo: {content "%v1 ( mp/ger/fallschirm_rifle:%n )"}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -1020,7 +1020,7 @@
 (define "vs_ger_tow"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/ger/vehicle_supporter:%n ) %v2 ( mp/ger/vehicle_supporter:2 )"}
-	{info %v2}
+	{info "%v2"}
 )
 ; vs_ger_tow_noinfo: {content "%v1 ( mp/ger/vehicle_supporter:%n ) %v2 ( mp/ger/vehicle_supporter:2 )"}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -1052,7 +1052,7 @@
 (define "v_ss"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/%s/tankman:%n1 mp/%s/tankman2:%n2 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; v_ss_helmetbois: {content "%v1 ( mp/%s/vehicle_supporter:%n"} {info}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -1066,7 +1066,7 @@
 (define "v_ss_helmetbois"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/%s/vehicle_supporter:%n"}
-	{info %v1}
+	{info "%v1"}
 )
 ; v_ss_com: {content "%v1 ( mp/%s/tankman2:%n2 mp/%s/tankman:%n1 )"} {info}, calls "generic_h"
 ;   c - {charge}, [?] via "generic_h"
@@ -1081,7 +1081,7 @@
 (define "v_ss_com"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/%s/tankman2:%n2 mp/%s/tankman:%n1 )"}
-	{info %v1}
+	{info "%v1"}
 )
 ; 1 vehicle with supporters, russian 1941-1942 define for gun crews
 ; vs_rus41: {content "* ( mp/%s/vehicle_supporter_41:%n )"}, calls "generic_v"
@@ -1163,7 +1163,7 @@
 (define "vs_ss"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/%s/vehicle_supporter:%n )"}
-	{info %v1}
+	{info "%v1"}
 
 )
 
@@ -1181,7 +1181,7 @@
 (define "vs_ger_m"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
 	{content "%v1 ( mp/%s/vehicle_supporter:%n )"}
-	{info %v1}
+	{info "%v1"}
 )
 
 

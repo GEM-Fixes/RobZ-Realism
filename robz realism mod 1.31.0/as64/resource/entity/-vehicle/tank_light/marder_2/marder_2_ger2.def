@@ -1,0 +1,133 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/entity/-vehicle/tank_light/marder_2/marder_2_ger2.def. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+; Marder II of the Ostfront Veterans: marder_2.def with an experienced crew (gun file with range 210 and faster reload, steadier aim on the move, quicker turning and laying)
+; Marder II (Sd.Kfz. 132, 7.62 cm PaK 36(r) on Panzer II Ausf. D/E). New model and textures; the values follow the way RobZ 1.31.6 works out its own Marder III, ZiS-30 and Luchs
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2437) sy(0.4563) ox(0))
+	{props "light" "turret" "opened" "vision_vehicle_medium" "muzzle_medium_sides" "vehicle_camo_2var2" "marder_2"}	; "turret": gun, mount and shield are one part that an ammunition explosion can throw off (as on the ZiS-30); engine sounds, net and bushes: set/interaction_entity/robz_vehicle_look.inc. 2026-12-26 owner: "Update the marder, m10, and skink to robz standards with tags, props". Was: also "wespe", "marder2_toss", "marder2_look"
+
+	("vol_sticky_grenade_target" name(sticky))
+	{component "sticky_body"}
+	{volume "body1" {tags "body"} {component "body"} {able {holed}} {thickness 14.5 {front 30} {top 0.1} {bottom 5}}}	; lower hull: front 30, sides and rear 14.5, bottom 5
+	{volume "body2" {tags "body"} {component "body"} {thickness 14.5 {front 30} {top 10} {rear 0.1} {bottom 0.1}}}	; nose and glacis with the two hatches
+	{volume "body3" {tags "body"} {component "body"} {thickness 14.5 {front 30} {top 10} {rear 0.1} {bottom 0.1}}}	; driver's front 30
+	{volume "body4" {tags "body"} {component "body"} {thickness 0.1 {top 10}}}	; engine deck 10, inside the armour
+	{volume "body5" {tags "body"} {component "body"} {able {holed}} {thickness 10 {front 14.5} {top 0.1} {bottom 0.1}}}	; the big box: front 14.5, sides and rear 10, open on top
+	{volume "body8" {tags "body"} {component "body"} {able {holed}} {thickness 14.5 {front 0.1} {top 0.1} {bottom 0.1}}}	; lower hull above the track line
+	("vol_body_hole_only" name(hole_bod1))
+	("vol_body_hole_only" name(hole_bod2))
+	("vol_body_hole_only" name(hole_bod3))
+
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_light_custom" turret(0) body(0))
+	{volume "turret" {thickness 10 {front 14.5} {rear 0.1} {top 0.1} {bottom 0.1}}}	; gun shield: front 14.5, corner plates 10
+	{volume "turret1" {tags "turret"} {component "turret"} {thickness 10 {front 0.1} {rear 0.1} {right 0.1} {top 0.1} {bottom 0.1}}}	; its side plates 10
+	{volume "turret2" {tags "turret"} {component "turret"} {thickness 10 {front 0.1} {rear 0.1} {left 0.1} {top 0.1} {bottom 0.1}}}
+	{volume "gun_breech" {Bone "gun_rot"} {Position -10 2 0}}
+	{armor {setting "gun" {thickness 30}}}
+	{armor {setting "track" {thickness 15}}}
+	("armor_engine" t(10))
+	("ger_3x8_sight_visor1")
+
+	("crew_4_human")
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_t34_driver"} {end "seat_gunner_stand"} {base "open_driver"}}
+			{reverse 	{end	"emit_t34_hold"} {base "close_driver"}}
+		}
+		{anm "charger"
+			{forward	{begin	"board_su76"} {end "pose_pak40_charger"}}
+			{reverse 	{end	"board_su76" -1}}
+		}
+		{anm "gunner"
+			{forward	{begin	"board_su76"} {end "pose_pak40_gunlayer"}}
+			{reverse 	{end	"board_su76" -1}}
+		}
+		{anm "commander"
+			{forward	{begin	"board_su76"} {end "pose_squat_watch_binocular"}}
+			{reverse 	{end	"board_su76" -1}}
+		}
+	}
+	(include "/properties/robz/crew.inc")
+	{placer
+		{place "driver" {group "crew"} {visor "driver"}}
+	}
+	{placer
+		{place "gunner" {visor "main"}}
+	}
+	{boarder
+		{door "emit0"}
+		{door "emit1"}
+		{link "emit0" "driver" {anm "driver"} {forward putoff} {reverse puton}}
+	}
+	("crew_human_two_doors" place(gunner)	door1(emit1) door2(emit2))	; open fighting compartment: the three men are seen at their posts
+	("crew_human_two_doors" place(charger)	door1(emit1) door2(emit2))
+	("crew_human_two_doors" place(commander)	door1(emit1) door2(emit2))
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet76_ger apcbc" 16}	; 30 rounds in all, the PaK 36(r)'s own
+			{item "ammo bullet76_ger fg" 8}
+			{item "ammo bullet76_ger apcr" 3}
+			{item "ammo bullet76_ger heatb" 3}
+			{item "ammo mg_mauser belt" 450}	; the MG 34 the crew carried had 900 rounds
+			{item "ammo mg_mauser belt ap" 450}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "76mm_pak36r_vet" filling "ammo bullet76_ger apcbc" 1}
+			("abm_veteran")
+		}
+	}
+
+	{mass 11500}	; 11.5 t, the real weight, as every vehicle of this mod. 2026-12-26, was 10800 (Marder III H)
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.56) len(0.711))
+		{Locomotion ("locomotion")
+			{MaxSpeed 36.67}	; two thirds of the real 55 km/h, as RobZ does
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 49}	; 140 hp, 11.5 t: pull in top gear 0.55 m/s2 less rolling 0.34 (the share RobZ takes for his Luchs)
+			{TurnStart  1.2}
+			{TurnTime 13.5}
+			{TurnRadius 7}
+			{TurnStop   0.6}
+			{BrakeTime  1}
+			{StopTime   2}
+			{Gears 0.1 0.17 0.28 0.68 1}
+			{RearGears 0.15}
+			{MaxSlope 30}
+			{Power 140} {RollingResistance 0.042} {DriveGears 0.1 0.17 0.28 0.45 0.68 1} {DriveBrakeTime 2.97}	; as64-keys 1: 2026-12-26 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...)
+		}
+		{FuelBag
+			{volume 200 }
+			{rate	11 }
+			{remain 200 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 36.67} {Fast 36.67}}
+		{DisableMoveWhileFiring}
+	}
+
+	{volume "body5" {tags "op_bay" "open_top"}}
+	{volume "body1" {tags "op_bay" "open_top"}}
+	{volume "body8" {tags "op_bay" "open_top"}}
+	{volume "incasemate" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
+	{volume "inventory1" {tags "op_in"}}
+	{Extension "marder_2.mdl"}
+	{bone "turret"
+		{speed 0.0024}
+	}
+	{bone "gun_rot"
+		{speed 0.0024}
+	}
+	{tag "sgf_30 sgr_10 sgs_16 sgtf_16 sgts_10"}
+	{tag "robz_nxt_47 robz_nxr_12 robz_ckv robz_pm_marder_2_ger2 robz_prk_68 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_gerp_apcbc robz_ckd_1"}
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(-12) y(0) z(10) l(8) w(14) h(2))
+	("robz_repair_spot" part(mantlet) x(-12) y(0) z(10) l(8) w(14) h(2))
+}

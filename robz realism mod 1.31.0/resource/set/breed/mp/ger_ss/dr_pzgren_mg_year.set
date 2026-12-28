@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; dr_pzgren_mg_year: Das Reich 1941-43; made from ger_ss/tk_pzgren_mg, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(waffen-reg2-mgun) portrait(ger_soldier6) icon(mg) priority(3) nation(ger))
+	("breed_armor" head(waffen_helmet_camo))
+	{perks
+		("soldier_mgun_5" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(standard) start(2))
+	{inventory
+		("kit_mgun" gun(mg42_inf_250) ammo(mg_mauser belt) rounds(200))
+		{item "ammo mg_mauser belt ap" 100}
+		("pistol_valter")
+		{item "bandage" 5}
+		{item "sandbag_kit"}
+		{item "barrel_case"}
+		{in_hands 0}
+	}
+}

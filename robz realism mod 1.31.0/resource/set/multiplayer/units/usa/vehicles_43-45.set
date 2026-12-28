@@ -27,8 +27,8 @@
 ("unit_vehicle_supporters_sequence_sided" side(usa) name(30_browning_m1919a4_seq) vehicle1(30_browning_m1919a4) crew(2) charge(10) tags(44) group(c1) button(v2) icon(20) score(110) weight(2) points(5) level(1) cost(110) fore(-2.0))			;30sec
 ("unit_vehicles_supporters_sequence_sided" side(usa) name(30_browning_m1919a4_seqx2) vehicle1(30_browning_m1919a4) vehicle2(30_browning_m1919a4) crew(2) charge(10) tags(44) group(c1) button(v2) icon(20) score(165) weight(2) points(5) level(1) cost(165) fore(-2.0))
 
-("unit_vehicle_supporters_sequence_sided" side(usa) name(50_browning_m2hb_seq) vehicle1(50_browning_m2hb) crew(2) charge(10) tags(44) group(c1) button(v2) icon(31) score(150) weight(2) points(5) level(1) cost(150) fore(-2.0))			;30sec
-("unit_vehicles_supporters_sequence_sided" side(usa) name(50_browning_m2hb_seqx2) vehicle1(50_browning_m2hb) vehicle2(50_browning_m2hb) crew(2) charge(10) tags(44) group(c1) button(v2) icon(31) score(225) weight(2) points(5) level(1) cost(225) fore(-2.0))
+("unit_vehicle_supporters_sequence_sided" side(usa) name(50_browning_m2hb_seq) vehicle1(50_browning_m2hb) crew(2) charge(10) tags(44 45) group(c1) button(v2) icon(31) score(150) weight(2) points(5) level(1) cost(150) fore(-2.0))			;30sec	; 2026-12-26 owner: "Just add them to the proper years in robz": was tags(44)
+("unit_vehicles_supporters_sequence_sided" side(usa) name(50_browning_m2hb_seqx2) vehicle1(50_browning_m2hb) vehicle2(50_browning_m2hb) crew(2) charge(10) tags(44 45) group(c1) button(v2) icon(31) score(225) weight(2) points(5) level(1) cost(225) fore(-2.0))	; 2026-12-26 owner: "Just add them to the proper years in robz": was tags(44)
 
 ("unit_vehicle_supporters" side(usa) name(browning_30cal) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44 45) group(c1) button(v2) score(110) weight(2) points(5) level(1) cost(110) fore(-2.0))			;30sec
 ("unit_vehicle_supporters" side(usa) name(browning_m2hb) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44 45) group(c1) button(v2) score(150) weight(2) points(5) level(1) cost(150) fore(-2.0))			;30sec
@@ -87,6 +87,8 @@
 ("unit_tank" side(usa) name(m8grayhound) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 43 44 45) group(d6) button(v3) score(220) weight(0) points(5) level(1) cost(220) fore(-41.0))	;420sec
 
 ("unit_tank" side(usa) name(m5a1) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 42 43 44 45) group(d8) button(v3) score(270) weight(0) points(5) level(1) cost(270) fore(-45.0))	;460sec
+; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
+("unit_tank" side(usa) name(m3stuart_early) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 43) group(d7) button(v3) score(250) weight(0) points(5) level(1) cost(250) fore(-45.0))
 
 ("unit_tank" side(usa) name(m8) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 42 43 44 45 medium) group(e2_m8) button(v3) score(340) weight(0) points(10) level(1) cost(340) fore(-52.0)) ;530sec ; 2026-12-22 was group(e2) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 
@@ -96,7 +98,10 @@
 ("unit_tank_sequence_sided" side(usa) name(m4a3_75_seq) vehicle1(m4a3_75) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(e3) button(v4) icon(1) score(350) weight(0) points(15) level(1) cost(350) fore(-74.0))	;750sec
 ("unit_tanks_sequence_sided" side(usa) name(m4a3_75_seqx2) vehicle1(m4a3_75) vehicle2(m4a3_75) crew1(4) crew2(1) charge(10) tags(all medium 44 45) group(e3) button(v4) icon(1) score(500) weight(0) points(15) level(1) cost(500) fore(-74.0))	;750sec
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
-("unit_tank" side(usa) name(m4a1) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(e1) button(v4) score(330) weight(0) points(15) level(1) cost(330) fore(-74.0))
+("unit_tank" side(usa) name(m4a1) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 43 44 45 medium) group(e1) button(v4) score(330) weight(0) points(15) level(1) cost(330) fore(-74.0))	; 2026-12-24 owner: "Okay add the ones that only need more years": was tags(all 44 45 medium)
+; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
+("unit_tank" side(usa) name(m4sherman) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all medium 43 y44 y45) group(e1) button(v4) score(330) weight(0) points(15) level(1) cost(330) fore(-74.0))
+("unit_tank_info_sided" side(usa) name(grant_m3) vehicle1(grant_m3) crew1(4) crew2(1) charge(10) tags(all 43 medium) group(e0) button(v4) level(1) cost(270) fore(-67.0))
 ("unit_tank_info_sided" side(usa) name(m4a2) vehicle1(m4a2) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(e2) button(v4) level(1) cost(350) fore(-74.0))
 
 ("unit_tank" side(usa) name(m4a3_105) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(e3) button(v4) score(600) weight(0) points(15) level(1) cost(600) fore(-94.0));950sec
@@ -119,6 +124,8 @@
 
 ("unit_tank" side(usa) name(m18) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(f1) button(v5) score(450) weight(0) points(10) level(1) cost(450) fore(-81.0))	;820sec
 ("unit_tank" side(usa) name(m10wolverine) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(f2) button(v5) score(450) weight(0) points(15) level(1) cost(450) fore(-81.0))	;820sec
+; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
+("unit_tank" side(usa) name(m10wolverine_42) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 43 medium) group(f2) button(v5) score(450) weight(0) points(15) level(1) cost(450) fore(-81.0))
 ("unit_tank" side(usa) name(m36) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(240) tags(all 44 45 medium) group(f3) button(v5) score(950) weight(0) points(15) level(1) cost(950) fore(-5.25))	;1500sec
 ("unit_tank" side(usa) name(m36b1) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(240) tags(all 44 45 medium) group(f3) button(v5) score(1000) weight(0) points(15) level(1) cost(1000) fore(-5.875))	;1650sec
 
@@ -128,30 +135,139 @@
 
 ("unit_vehicles3_members1_sided_3" side(usa) name(red_ball_express_hero) vehicle1(gmc_art) vehicle2(gmc_inf) vehicle3(ammo_box_us_special) member1(vehicle_supporter:2) charge(180) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("unit_vehicles3_members1_sided_3" side(usa) name(red_ball_express_hero) vehicle1(gmc_art) vehicle2(gmc_inf) vehicle3(ammo_box_us_special) member1(vehicle_supporter:2) charge(180) tags(all 42 43 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 
+
+;------------------------------Ammunition Supply Column------------------------------
+{"ammunition_supply_column_hero(usa)" {charge 180} {content "gmc_art ( mp/usa/vehicle_supporter:2 ) gmc_inf ( mp/usa/vehicle_supporter:2 ) ammo_box_us_special ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero 43"} {group "h_ammunition_supply_column"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The Red Ball Express card of 1944 for a year before that route existed, so under another name.
+
+;------------------------------Veteran Ranger Snipers------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 121.43}}
+("squad_2" side(usa) name(veteran_ranger_snipers_hero) member1(usa_ranger_sniper:2) member2(usa_ranger_garand:1) charge(120) tags(hero 43) group(h_veteran_ranger_snipers) button(hero) level(1) cost(1.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran snipers. The normal menu sells only a regular marksman.
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 197.62} {note "item in no price group: ammo garand_clip ap (usa_rifle), ammo garand_clip ap (usa_rifle_grenadier), ammo bar_mag ap (usa_mgun), ammo bar_mag ap (usa_mgun_asst), ammo garand_clip ap (usa_mgun_asst), ammo garand_clip ap (usa_bazooker)"}}
-("squad_6" side(usa) name(heavy_rifle_squad_hero) member1(usa_squadleader:1) member2(usa_rifle:3) member3(usa_rifle_grenadier:3) member4(usa_mgun:2) member5(usa_mgun_asst:2) member6(usa_bazooker:1) charge(90) tags(all inf_only 39 40 44 45) group(h2) button(hero) level(1) cost(2) fore(-0.5))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("squad_6" side(usa) name(heavy_rifle_squad_hero) member1(usa_squadleader:1) member2(usa_rifle:3) member3(usa_rifle_grenadier:3) member4(usa_mgun:2) member5(usa_mgun_asst:2) member6(usa_bazooker:1) charge(90) tags(all inf_only 39 40 41 42 43 44 45) group(h2) button(hero) level(1) cost(2) fore(-0.5))
+("squad_6" side(usa) name(heavy_rifle_squad_hero) member1(usa_squadleader:1) member2(usa_rifle:3) member3(usa_rifle_grenadier:3) member4(usa_mgun:2) member5(usa_mgun_asst:2) member6(usa_bazooker:1) charge(90) tags(all inf_only 39 40 43 45) group(h2) button(hero) level(1) cost(2) fore(-0.5))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("squad_6" side(usa) name(heavy_rifle_squad_hero) member1(usa_squadleader:1) member2(usa_rifle:3) member3(usa_rifle_grenadier:3) member4(usa_mgun:2) member5(usa_mgun_asst:2) member6(usa_bazooker:1) charge(90) tags(all inf_only 39 40 41 42 43 44 45) group(h2) button(hero) level(1) cost(2) fore(-0.5)) ; 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out" - out of the menu of 1944, Abbey Roadblock has its place: year tag 44 taken off
+
+;------------------------------M18 Recoilless Rifle Section------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 111.66}}
+("squad_4" side(usa) name(m18_section_hero) member1(usa_squadleader:1) member2(usa_m18:2) member3(usa_m18_ldr:2) member4(usa_rifle:1) charge(120) tags(hero y45) group(h_m18_section) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two 57mm M18 recoilless rifles with high explosive and white phosphorus rounds, no HEAT, as issued in 1945.
 
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 205.35}}
-("squad_2" side(usa) name(marine_nightfighters_hero) member1(usa_nightfighter_leader:3) member2(usa_nightfighter_carbine:6) charge(720) tags(all inf_only 39 40 44 45) group(h2561) button(hero) level(1) cost(2) fore(0.0))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("squad_2" side(usa) name(marine_nightfighters_hero) member1(usa_nightfighter_leader:3) member2(usa_nightfighter_carbine:6) charge(720) tags(all inf_only 39 40 41 42 43 44 45) group(h2561) button(hero) level(1) cost(2) fore(0.0))
+("squad_2" side(usa) name(marine_nightfighters_hero) member1(usa_nightfighter_leader:3) member2(usa_nightfighter_carbine:6) charge(720) tags(all inf_only 39 40 45) group(h2561) button(hero) level(1) cost(2) fore(0.0))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("squad_2" side(usa) name(marine_nightfighters_hero) member1(usa_nightfighter_leader:3) member2(usa_nightfighter_carbine:6) charge(720) tags(all inf_only 39 40 41 42 43 44 45) group(h2561) button(hero) level(1) cost(2) fore(0.0)) ; 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out" - out of the menu of 1944, Thionville Raiders has its place: year tag 44 taken off
+
+;------------------------------Tommy Gun Volunteers------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 85.61}}
+("squad_1" side(usa) name(tommy_gun_volunteers_hero) member1(usa_squadleader:7) charge(120) tags(hero y44) group(h_tommy_gun_volunteers) button(hero) level(1) cost(1.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 482nd Antiaircraft Battalion, Luxembourg, December 1944.
 
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {add "para"} {add_price 0} {members 32.76}}
-{"paradropped_m8_howitzer_hero(usa)"        ("v0" c(120) c1(airborne_spawner_m8_howitzer) 	t(all 44 45 hero) s(usa) n1(usa_82ndairborne_carbine:2) g(h1654) b(hero)) {level 1} {cost 2.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was v1 (n2 unset: mp/usa/%n2)	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: {"paradropped_m8_howitzer_hero(usa)"        ("v0" c(120) c1(airborne_spawner_m8_howitzer) 	t(all 42 43 44 45 hero) s(usa) n1(usa_82ndairborne_carbine:2) g(h1654) b(hero)) {level 1} {cost 2.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was v1 (n2 unset: mp/usa/%n2)
+{"paradropped_m8_howitzer_hero(usa)"        ("v0" c(120) c1(airborne_spawner_m8_howitzer) 	t(all hero 43 44 45) s(usa) n1(usa_82ndairborne_carbine:2) g(h1654) b(hero)) {level 1} {cost 2.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was v1 (n2 unset: mp/usa/%n2)	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: {"paradropped_m8_howitzer_hero(usa)"        ("v0" c(120) c1(airborne_spawner_m8_howitzer) 	t(all 42 43 44 45 hero) s(usa) n1(usa_82ndairborne_carbine:2) g(h1654) b(hero)) {level 1} {cost 2.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was v1 (n2 unset: mp/usa/%n2)
+
+;------------------------------Marine Pillbox Assault Squad------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 313.21}}
+("squad_6" side(usa) name(marine_pillbox_assault_squad_hero) member1(usa_marine_rifle:1) member2(usa_marine_flam:3) member3(usa_raider_smg:3) member4(usa_raider_dem_t:4) member5(usa_marine_bar:2) member6(usa_marine_barassist:2) charge(240) tags(hero 43) group(h_marine_pillbox_assault_s) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Flame and demolition specialists against bunkers, as planned for Tarawa in November 1943. No normal squad has more than one flamethrower.
+
+;------------------------------Captured Italian Field Guns------------------------------
+{"captured_italian_field_guns_hero(usa)" {charge 300} {content "cannone7527 ( mp/usa/usa_ranger_garand:2 ) cannone7527 ( mp/usa/usa_ranger_garand:2 )"} {tags "usa hero 43"} {group "h_captured_italian_field_g"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Rangers took three Italian field guns at Gela in July 1943 and fired them at the attacking tanks.
+
+;------------------------------2x Marine M4A2 Sherman------------------------------
+{"dual_m4a2_sherman_hero(usa)" {charge 350} {content "m4a2 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a2 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 )"} {tags "usa medium hero 43"} {group "h_dual_m4a2_sherman"} {button "hero"} {level 1} {cost 4.0} {fore -0.714}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The normal card starts in 1944. The first Marine Shermans were M4A2s, at Tarawa on 20 November 1943.
+
+;------------------------------3-inch Gun M5 W/ GMC------------------------------
+{"early_3_inch_gun_m5_hero(usa)" {charge 350} {content "gmc ( mp/usa/vehicle_supporter:2 ) np_m5cannon_43 ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero 43"} {group "h_early_3_inch_gun_m5"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The normal card starts in 1944. The 805th Battalion was the first to have the towed gun, in Italy from October 1943.
+
+;------------------------------Ranger Cannon Company------------------------------
+{"ranger_cannon_company_hero(usa)" {charge 350} {content "np_t15 ( mp/usa/vehicle_supporter:4 ) np_t15 ( mp/usa/vehicle_supporter:4 )"} {tags "usa hero 43"} {group "h_ranger_cannon_company"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Half of the four 75mm half-tracks that Darby gave his Rangers in September 1943.
+
+;------------------------------2x M10 Wolverine------------------------------
+{"dual_m10_wolverine_hero(usa)" {charge 450} {content "m10wolverine_42 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m10wolverine_42 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 )"} {tags "usa medium hero 43"} {group "h_dual_m10_wolverine"} {button "hero"} {level 1} {cost 5.0} {fore -0.556}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Tank destroyers in bulk.
+
+;------------------------------3x M3 Lee------------------------------
+{"m3_lee_platoon_43_hero(usa)" {charge 450} {content "grant_m3 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) grant_m3 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) grant_m3 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 )"} {tags "usa medium hero 43"} {group "h_m3_lee_platoon"} {button "hero"} {level 1} {cost 5.0} {fore -0.556}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Old medium tanks in bulk, last used in Tunisia.
+
+;------------------------------Marine Raider Assault Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 5} {members 469.06}}
+("squad_6" side(usa) name(marine_raider_platoon_43_hero) member1(usa_raiderchad:2) member2(usa_raider:6) member3(usa_raidergren:2) member4(usa_raiderbar:6) member5(usa_raiderasst:6) member6(usa_raider_dem_t:2) charge(450) tags(hero 43) group(h_marine_raider_platoon) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The two assault squads of the 1944 card on foot, for New Georgia and Bougainville.
 
 ;{"m8drop_hero(usa)"        ("v1" c(0) c1(airborne_spawner_m8_howitzer) 	t(all 42 43 44 45 hero) s(usa) n1(usa_elite_101st_para:2) g(h133) b(hero)) {level 1} {cost 2.0} {fore -0.5}}
+
+;------------------------------Thionville Raiders------------------------------
+{"thionville_raiders_hero(usa)" {charge 120} {content "m8grayhound ( mp/usa/tankman:2 mp/usa/tankman2:1 ) np_willysmb ( mp/usa/vehicle_supporter:3 ) np_willysmb ( mp/usa/vehicle_supporter:3 )"} {tags "usa hero y44"} {group "h_thionville_raiders"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 3rd Cavalry Squadron, Thionville, September 1944.
+
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {add "para"} {add_price 0} {members 32.76}}
 {"paradropped_m1_57mm_at_gun_hero(usa)"        ("v0" c(360) c1(airborne_spawner_m1_57mm) 	t(all 44 45 hero) s(usa) n1(usa_82ndairborne_carbine:2) g(h1222) b(hero)) {level 1} {cost 3.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was v1 (n2 unset: mp/usa/%n2)	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: {"paradropped_m1_57mm_at_gun_hero(usa)"        ("v0" c(360) c1(airborne_spawner_m1_57mm) 	t(all 42 43 44 45 hero) s(usa) n1(usa_82ndairborne_carbine:2) g(h1222) b(hero)) {level 1} {cost 3.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was v1 (n2 unset: mp/usa/%n2)
 
-("unit_vehicle_members_sided" side(usa) name(m4a3r2_croc_hero) vehicle1(m4a3_zippo) member1(tankman:4) member2(tankman2:1) charge(450) tags(all 44 45 hero flamethrower) group(h3) button(hero) level(1) cost(4.0) fore(-0.84)) ;830sec
+("unit_vehicle_members_sided" side(usa) name(m4a3r2_croc_hero) vehicle1(m4a3_zippo) member1(tankman:4) member2(tankman2:1) charge(450) tags(all 45 hero flamethrower) group(h3) button(hero) level(1) cost(4.0) fore(-0.84)) ;830sec ; 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out" - out of the menu of 1944, British Crocodile has its place: year tag 44 taken off
 
-("unit_vehicles3_members1_sided" side(usa) name(support_weapon_platoon_hero) vehicle1(81mm_brandt_usa) vehicle2(m1_57mm) vehicle3(30_browning_m1919a4) member1(vehicle_supporter:2) charge(380) tags(all 44 45 hero) group(h7) button(hero) level(1) cost(8.0) fore(-0.5))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("unit_vehicles3_members1_sided" side(usa) name(support_weapon_platoon_hero) vehicle1(81mm_brandt_usa) vehicle2(m1_57mm) vehicle3(30_browning_m1919a4) member1(vehicle_supporter:2) charge(380) tags(all 42 43 44 45 hero) group(h7) button(hero) level(1) cost(8.0) fore(-0.5))
+;------------------------------Abbey Roadblock------------------------------
+{"abbey_roadblock_hero(usa)" {charge 300} {content "np_m5cannon ( mp/usa/vehicle_supporter:2 ) browning_30cal ( mp/usa/vehicle_supporter:2 ) browning_30cal ( mp/usa/vehicle_supporter:2 )"} {tags "usa medium hero y44"} {group "h_abbey_roadblock"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 823rd TD Battalion, Mortain, August 1944.
+
+;------------------------------USAAF Thunderbolt Airstrike 'Air Liaison Officer'------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 200}}
+("squad_1" side(usa) name(usaaf_thunderbolt_airstrike_hero) member1(usa_radio_air:1) charge(400) tags(hero y44 y45) group(h_usaaf_thunderbolt_airstr) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Air support from tank columns was a mark of the US Army from July 1944. The USA has no air strike in RobZ, only the Commonwealth has one.
+
+;------------------------------2x Hellcats------------------------------
+{"dual_m18_hellcat_hero(usa)" {charge 500} {content "m18 ( mp/usa/tankman:4 mp/usa/tankman2:1 ) m18 ( mp/usa/tankman:4 mp/usa/tankman2:1 )"} {tags "usa medium hero"} {group "h_dual_m18_hellcat"} {button "hero"} {level 1} {cost 5.0} {fore -0.6}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Fast tank destroyers in bulk, as the 2x Hetzers card does for another army. ; 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out" - out of the menu of 1944, Captured StuG III has its place: year tag y44 taken off
+
+;------------------------------Rangers with Captured MG 42------------------------------
+{"rangers_with_captured_mg_42_hero(usa)" {charge 350} {content "mp/usa/usa_ranger_sgt:1 mp/usa/usa_ranger_bar:1 mp/usa/usa_ranger_garand:7 mp/usa/usa_ranger_grenadier:1 mp/usa/usa_ranger_mg:1 mp/usa/usa_ranger_mgassist:1 mg42_lafette ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero y44"} {group "h_rangers_with_captured_mg"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 2nd Ranger Battalion, Pointe du Hoc, June 1944.
+
+;------------------------------Hedgerow Team------------------------------
+{"hedgerow_team_hero(usa)" {charge 350} {content "m4a1 ( mp/usa/tankman:4 mp/usa/tankman2:1 ) mp/usa/usa_squadleader:1 mp/usa/usa_rifle:5 mp/usa/usa_rifle_grenadier:3 mp/usa/usa_mgun:1 mp/usa/usa_mgun_asst:1 mp/usa/usa_rifle_at:1 mp/usa/usa_engineer_squadleader:1 mp/usa/usa_engineer_grenadier:2 mp/usa/usa_engineer_at:1 mp/usa/usa_engineer_flamer:1 mp/usa/usa_engineer:4 mp/usa/usa_engineer2:1 mp/usa/usa_engineer3:1 mp/usa/usa_engineer4:1"} {tags "usa medium hero y44"} {group "h_hedgerow_team"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 29th Infantry Division, Saint-Lo, July 1944.
+
+;------------------------------Captured StuG III------------------------------
+("unit_vehicle_members_sided" side(usa) name(captured_stug_iii_hero) vehicle1(stug3g) member1(tankman2:1) member2(tankman:3) charge(350) tags(medium hero y44) group(h_captured_stug_iii) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 104th Infantry Division, Roer, December 1944.
+
+;------------------------------Castle Hill------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 5} {members 817.84}}
+("squad_7" side(usa) name(castle_hill_hero) member1(usa_ranger_sgt:1) member2(usa_ranger_bar:1) member3(usa_ranger_garand:7) member4(usa_ranger_grenadier:1) member5(usa_ranger_mg:1) member6(usa_ranger_mgassist:1) member7(usa_radioman_155:1) charge(450) tags(hero y44) group(h_castle_hill) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 2nd Ranger Battalion, Hill 400, Bergstein, December 1944.
+
+;------------------------------Captured 88mm FlaK 36 W/ SdKfz 8------------------------------
+{"captured_flak_36_w_sdkfz_8_hero(usa)" {charge 500} {content "np_sdkfz8 ( mp/usa/vehicle_supporter:2 ) flak36a ( mp/usa/vehicle_supporter:2 )"} {tags "usa medium artillery hero y44"} {group "h_captured_flak_36_w_sdkfz"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: XX Corps artillery, Metz, October 1944.
+
+;------------------------------Parker's Crossroads------------------------------
+{"parkers_crossroads_hero(usa)" {charge 500} {content "m2a1l ( mp/usa/vehicle_supporter:2 ) m16 ( mp/usa/vehicle_supporter:3 )"} {tags "usa artillery hero y44"} {group "h_parkers_crossroads"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 589th Field Artillery, Baraque de Fraiture, December 1944.
+
+;------------------------------Thomas's Gun Platoon------------------------------
+{"thomas_gun_platoon_hero(usa)" {charge 500} {content "m3_usa ( mp/usa/vehicle_supporter:2 ) np_m5cannon ( mp/usa/vehicle_supporter:2 ) m3_usa ( mp/usa/vehicle_supporter:2 ) np_m5cannon ( mp/usa/vehicle_supporter:2 )"} {tags "usa medium hero y44"} {group "h_thomas_gun_platoon"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 614th Tank Destroyer Battalion, Climbach, December 1944.
+
+;------------------------------2x Captured 105mm Type 91------------------------------
+{"dual_captured_type_91_105mm_hero(usa)" {charge 500} {content "t91_105m ( mp/usa/vehicle_supporter:2 ) t91_105m ( mp/usa/vehicle_supporter:2 )"} {tags "usa artillery hero y45"} {group "h_dual_captured_type_91_10"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Filipino guerrillas (USAFIP NL), Bessang Pass, Luzon, May 1945. The gun type is assumed.
+
+;------------------------------Omaha Boat Section------------------------------
+{"omaha_boat_section_hero(usa)" {charge 500} {content "mp/usa/usa_sl_m1:1 mp/usa/usa_rifle:11 mp/usa/usa_mgun:2 mp/usa/usa_mgun_asst:2 mp/usa/usa_bazooker:2 mp/usa/usa_bazookerassist:2 mp/usa/usa_flamer:1 mp/usa/usa_flamerassist:1 mp/usa/usa_engineer:5 60mm_brandt_usa ( mp/usa/vehicle_supporter:1 mp/usa/usa_rifle:1 )"} {tags "usa hero y44"} {group "h_omaha_boat_section"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 116th Infantry, Omaha Beach, June 1944.
+
+;------------------------------Marine Rocket Truck------------------------------
+{"marine_rocket_truck_hero(usa)" {charge 500} {content "bm8-48 ( mp/usa/vehicle_supporter:2 )"} {tags "usa artillery heavyart rocket hero y44 y45"} {group "h_marine_rocket_truck"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Marine rocket detachments, Saipan, June 1944, Iwo Jima, February 1945. The BM-8-48 stands in for the truck with 4.5-inch rockets.
+
+;------------------------------British Crocodile------------------------------
+("unit_vehicle_members_sided" side(usa) name(british_crocodile_hero) vehicle1(churchill_crocodile) member1(tankman:3) member2(tankman2:1) charge(500) tags(heavy flamethrower hero y44) group(h_british_crocodile) button(hero) level(1) cost(6.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 141st Regiment RAC, Brest, September 1944.
+
+;------------------------------Volunteer Fifth Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 7} {members 885.7}}
+("squad_6" side(usa) name(volunteer_fifth_platoon_hero) member1(usa_squadleader:5) member2(usa_rifle:35) member3(usa_rifle_grenadier:5) member4(usa_mgun:5) member5(usa_mgun_asst:5) member6(usa_rifle_at:5) charge(400) tags(hero y45) group(h_volunteer_fifth_platoon) button(hero) level(1) cost(7.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Company K, 394th Infantry, Remagen, March 1945.
+
+("unit_vehicles3_members1_sided" side(usa) name(support_weapon_platoon_hero) vehicle1(81mm_brandt_usa) vehicle2(m1_57mm) vehicle3(30_browning_m1919a4) member1(vehicle_supporter:2) charge(380) tags(all hero 43 44 45) group(h7) button(hero) level(1) cost(8.0) fore(-0.5))	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("unit_vehicles3_members1_sided" side(usa) name(support_weapon_platoon_hero) vehicle1(81mm_brandt_usa) vehicle2(m1_57mm) vehicle3(30_browning_m1919a4) member1(vehicle_supporter:2) charge(380) tags(all 42 43 44 45 hero) group(h7) button(hero) level(1) cost(8.0) fore(-0.5))
+
+;------------------------------Sherman Battlegroup------------------------------
+{"sherman_battlegroup_43_hero(usa)" {charge 700} {content "m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m5a1 ( mp/usa/tankman:3 mp/usa/tankman2_th:1 ) m5a1 ( mp/usa/tankman:3 mp/usa/tankman2_th:1 )"} {tags "usa hero 43"} {group "h_sherman_battlegroup"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Five tanks for about a quarter less than their price.
+
+;------------------------------2x 4.2-inch Mortar W/ GMC------------------------------
+{"two_4_2_inch_mortars_hero(usa)" {charge 700} {content "4_2_inch_mortar_m_2 ( mp/usa/vehicle_supporter:2 ) 4_2_inch_mortar_m_2 ( mp/usa/vehicle_supporter:2 ) gmc ( mp/usa/vehicle_supporter:2 ) gmc ( mp/usa/vehicle_supporter:2 )"} {tags "usa mortar hero 43"} {group "h_two_4_2_inch_mortars"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Chemical mortars in a pair with trucks. A platoon of them supported the Rangers at Gela.
+
+;------------------------------Two 155mm Long Tom Guns------------------------------
+{"two_long_tom_guns_hero(usa)" {charge 850} {content "longtom_155mm ( mp/usa/vehicle_supporter:2 ) longtom_155mm ( mp/usa/vehicle_supporter:2 ) m4a3m ( mp/usa/vehicle_supporter:2 ) m4a3m ( mp/usa/vehicle_supporter:2 )"} {tags "usa artillery heavyart hero 43"} {group "h_two_long_tom_guns"} {button "hero"} {level 1} {cost 11.0} {fore -0.529}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two long-range guns against enemy artillery.
+
+;------------------------------Two M7 Priest Artillery Tanks------------------------------
+{"two_m7_priest_artillery_tanks_43_hero(usa)" {charge 900} {content "m7 ( mp/usa/tankman:3 mp/usa/tankman2_th:1 ) m7 ( mp/usa/tankman:3 mp/usa/tankman2_th:1 )"} {tags "usa artillery hero 43"} {group "h_two_m7_priest_artillery_"} {button "hero"} {level 1} {cost 18.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two self-propelled howitzers at once.
 
 ;{price {rule hero_squad} {paid "sp"} {cost 7} {members 493.06} {note "item in no price group: ammo garand_clip ap (usa_raider), ammo garand_clip ap (usa_raidergren), ammo bar_mag ap (usa_raiderbar), ammo garand_clip ap (usa_raiderasst), ammo bar_mag ap (usa_raiderasst); vehicle not in the sum: lvt4 x2"}}
 ("unit_vehicles1_members8_sided" side(usa) name(mechanized_marine_raiders_hero) vehicle1(lvt4) member1(tankman:3) member2(tankman2:1) member3(usa_raiderchad:1) member4(usa_raider:3) member5(usa_raidergren:1) member6(usa_raiderbar:3) member7(usa_raiderasst:3) member8(usa_raiderdemo:1) charge(700) tags(all 44 45 hero) group(h5516) button(hero) level(1) cost(7.0) fore(0.0)) ;580sec
 
 ("unit_vehicles2_crews2_sided" side(usa) name(sherman_battlegroup_hero) vehicle1(m4a3_75) vehicle2(m4a3e8) crew1(4) crew2(1) charge(900) tags(all 44 45 hero) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
-("unit_vehicle_members_sided" side(usa) name(m4a3e8_76_w_fury_hero) vehicle1(m4a3e8_fury) member1(elite_tankman:4) member2(elite_tankman2:1) charge(900) tags(all 44 45 hero) group(h88) button(hero) level(1) cost(8.0) fore(-0.37)) ;1350sec
+("unit_vehicle_members_sided" side(usa) name(m4a3e8_76_w_fury_hero) vehicle1(m4a3e8_fury) member1(elite_tankman:4) member2(elite_tankman2:1) charge(900) tags(all 45 hero) group(h88) button(hero) level(1) cost(8.0) fore(-0.37)) ;1350sec ; 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out" - out of the menu of 1944, 3x M4A3(105) Sherman has its place: year tag 44 taken off
 ;{price {rule hero_squad} {paid "sp"} {cost 10} {members 91.6} {note "item in no price group: ammo garand_clip ap (usa_elite_101st_para3_asst), ammo bar_mag ap (usa_elite_101st_para3_asst); vehicle not in the sum: m4a3e2_jumbo_76_vet, np_willys50 x2, np_willysat; member count 0: vehicle_supporter"}}
 ("unit_vehicles4_members12_sided" side(usa) name(veteran_m4a3e2_76_w_jumbo_hero) vehicle1(m4a3e2_jumbo_76_vet) vehicle2(np_willys50) vehicle3(np_willys50) vehicle4(np_willysat) member01(vet_tankman2:1) member02(usa_elite_101st_para3_asst:1) member03(vet_tankman:4) member04(vehicle_supporter:2) member05(vehicle_supporter:0) member06(vehicle_supporter:0) member07(vehicle_supporter:2) member08(vehicle_supporter:0) member09(vehicle_supporter:0) member10(vehicle_supporter:2) member11(vehicle_supporter:0) member12(vehicle_supporter:0) charge(750) tags(all 45 hero) group(h10) button(hero) level(1) cost(10.0) fore(-1.0)) ;1500sec ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was elite_101st_para3_asst (no breed file)
+
+;------------------------------3x M4A3(105) Sherman------------------------------
+{"m4a3_105_platoon_hero(usa)" {charge 700} {content "m4a3_105 ( mp/usa/tankman:4 mp/usa/tankman2:1 ) m4a3_105 ( mp/usa/tankman:4 mp/usa/tankman2:1 ) m4a3_105 ( mp/usa/tankman:4 mp/usa/tankman2:1 )"} {tags "usa medium hero y44"} {group "h_m4a3_105_platoon"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 707th Tank Battalion, Hoscheid, Luxembourg, December 1944.
+
 ("unit_vehicle_members_sided" side(usa) name(veteran_90mm_gmc_m36_slugger_hero) vehicle1(m36_vet) member1(vet_tankman:4) member2(vet_tankman2:1) charge(825) tags(all 44 45 hero) group(h111) button(hero) level(1) cost(12.0) fore(-1.0)) ;1650sec
 
 ("unit_two_vehicles_members_sided" side(usa) name(two_m7_priest_artillery_tanks_hero) vehicle1(m7) member1(tankman:4) member2(tankman2:0) charge(900) tags(all artillery 44 45 hero) group(h9) button(hero) level(1) cost(18.0) fore(-0.5))	; 2026-12-05 owner: "it also includes US veterans" (with "Increase self propelled artillery guns mp and CP cost by 25 percent.") - hero point cost x 1.25 = 17.5, nearest whole 18: was cost(14.0)	; 2026-12-11 owner: "Also remove hero cards from non 44 to 45" - year tags 41 42 43 off this hero card. Was: ("unit_two_vehicles_members_sided" side(usa) name(two_m7_priest_artillery_tanks_hero) vehicle1(m7) member1(tankman:4) member2(tankman2:0) charge(900) tags(all artillery 42 43 44 45 hero) group(h9) button(hero) level(1) cost(18.0) fore(-0.5))	; 2026-12-05 owner: "it also includes US veterans" (with "Increase self propelled artillery guns mp and CP cost by 25 percent.") - hero point cost x 1.25 = 17.5, nearest whole 18: was cost(14.0)

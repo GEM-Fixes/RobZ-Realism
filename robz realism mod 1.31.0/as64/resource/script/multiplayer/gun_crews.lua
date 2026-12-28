@@ -2,8 +2,8 @@
 -- bots as you think is logical", "Well I mean the AI should know how to push them forward now. They could not in the base game".
 -- Asked by bot.lua (CrewsPushGuns): can the crews of the AI push a cannon to a flag, and barrage by themselves?
 -- Only AS64 in Enhanced reads this folder, so the original game and Classic do not find the file and the answer is no.
--- AS64 1.2.31 reads it too, but its crews cannot do either. AS64 lists what it has turned on in its own features.set; the
--- two names stand there from 1.3.0 on.
+-- AS64 lists what it has turned on in its own features.set. The two names stand there from 1.3.1 on: the crews of 1.3.0 cannot
+-- do either, so this look stays.
 local text = ""
 local file = io and io.open and io.open("as64/plus/resource/set/features.set", "r")
 if file then

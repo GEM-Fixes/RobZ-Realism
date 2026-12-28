@@ -8,6 +8,8 @@
 ("unit_vehicle_supporters" side(rus) name(m72) breed(vehicle_supporter) crew(2) charge(0) tags(all 44 45) group(b1) button(v1) score(95) weight(0) points(0) level(1) cost(95) fore(0.0))		;0sec
 ("unit_vehicle_supporters" side(rus) name(gaz67b) breed(vehicle_supporter) crew(3) charge(30) tags(all 44 45) group(b2) button(v1) score(105) weight(0) points(0) level(1) cost(105) fore(0.0))		;30sec
 ("unit_vehicle_supporters" side(rus) name(m3a1scout) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(b3) button(v1) score(160) weight(0) points(5) level(1) cost(160) fore(-23.0))	;240sec
+; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
+("unit_vehicle_supporters_info_sided" side(rus) name(universal_carrier) vehicle1(universal_carrier) crew(2) charge(10) tags(all y44 y45) group(b4) button(v1) level(1) cost(125) fore(-17.0))
 ("unit_vehicle_supporters" side(rus) name(m3_rus_single) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(b3) button(v1) score(184) weight(0) points(5) level(1) cost(184) fore(-23.0))	;240sec
 
 ("unit_vehicle_supporters" side(rus) name(zis5) breed(vehicle_supporter) crew(2) charge(0) tags(all 44 45) group(b5) button(v1) score(100) weight(0) points(0) level(1) cost(100) fore(0.0))		;0sec
@@ -29,9 +31,13 @@
 
 ("unit_vehicle_supporters_sequence_sided" side(rus) name(maxim_1910_30_seq) vehicle1(maxim_1910_30) crew(2) charge(10) tags(all 44 45) group(c3) button(v2) icon(5) score(120) weight(2) points(5) level(1) cost(120) fore(-2.0))		;30sec
 ("unit_vehicles_supporters_sequence_sided" side(rus) name(maxim_1910_30_seqx2) vehicle1(maxim_1910_30) vehicle2(maxim_1910_30) crew(2) charge(10) tags(all 44 45) group(c3) button(v2) icon(5) score(180) weight(2) points(5) level(1) cost(180) fore(-2.0))	;30sec
+; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
+("unit_vehicle_supporters" side(rus) name(sg43_goryunov) breed(vehicle_supporter) crew(2) charge(10) tags(all y44 y45) group(c4) button(v2) score(120) weight(2) points(5) level(1) cost(120) fore(-2.0))
 
 ("unit_vehicle_supporters" side(rus) name(dshk_stank) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(c5) button(v2) score(160) weight(2) points(5) level(1) cost(160) fore(-8.0))		;30sec
 ("unit_vehicle_supporters" side(rus) name(dshk_zenit) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(c6_dshk) button(v2) score(190) weight(2) points(5) level(1) cost(190) fore(-8.0)) ;30sec ; 2026-12-22 was group(c6) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
+; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
+("unit_vehicle_supporters_info_sided" side(rus) name(bofors) vehicle1(bofors) crew(2) charge(10) tags(all y44 y45) group(c6) button(v2) level(1) cost(250) fore(-6.0))
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
 ("unit_vehicle_supporters_info_sided" side(rus) name(k61) vehicle1(k61) crew(2) charge(30) tags(all medium 44 45) group(c6) button(v2) level(1) cost(250) fore(-6.0))
 ("unit_howitzer_tractor" side(rus) name(61k_towed_rus) vehicle1(m3_rus) vehicle2(k61) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(30) tags(all medium 44 45) group(c6) button(v2) level(1) cost(347) fore(-6.0))
@@ -88,7 +94,7 @@
 ("unit_tank" side(rus) name(bt7_37_1) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 45) group(d8) button(v3) score(220) weight(0) points(5) level(1) cost(220) fore(-43))
 ("unit_vehicle_supporters_info_sided" side(rus) name(np_t48) vehicle1(np_t48) crew(4) charge(10) tags(all 44 45) group(d3) button(v3) level(1) cost(375) fore(-40.0))
 ; 2026-12-22 owner: "Also add the m17 to red army." The M16 def stands for the M17 (same quad .50 mount). BALANCE.md 0zzzzzzzzZ
-("unit_vehicle_supporters_info_sided" side(rus) name(m16) vehicle1(m16) crew(3) charge(10) tags(all 45) group(d4) button(v3) level(1) cost(250) fore(-35.0))
+("unit_vehicle_supporters_info_sided" side(rus) name(m16) vehicle1(m16) crew(3) charge(10) tags(all 44 45) group(d4) button(v3) level(1) cost(250) fore(-35.0))	; 2026-12-24 owner: "Okay add the ones that only need more years": was tags(all 45)
 
 ("unit_tank" side(rus) name(bt5) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 44 45) group(d6) button(v3) score(190) weight(0) points(5) level(1) cost(190) fore(-43))	;440sec
 
@@ -101,7 +107,7 @@
 
 ("unit_tank" side(rus) name(grant_m3r) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(e1) button(v4) score(270) weight(0) points(15) level(1) cost(270) fore(-67.0))	;680sec
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
-("unit_tank_info_sided" side(rus) name(m4a2) vehicle1(m4a2) crew1(4) crew2(1) charge(10) tags(all medium 44 45) group(e2) button(v4) level(1) cost(350) fore(-74.0))
+	{"m4a2(rus)" {charge 10} {tags "all medium 44 45 rus"} {group "e2"} {button "v4"} {content "m4a2_sov ( mp/rus/tankman:4 mp/rus/tankman2:1 )"} {info "m4a2"} {level 1} {cost 350} {fore -74.0} }
 ("unit_tank_info_sided" side(rus) name(m4a2_76w) vehicle1(m4a2_76w) crew1(4) crew2(1) charge(60) tags(all medium 44 45) group(e2) button(v4) level(1) cost(450) fore(-17.5))
 ("unit_tank_info_sided" side(rus) name(mk3_43) vehicle1(mk3_43) crew1(3) crew2(1) charge(10) tags(all 44 45) group(e3) button(v4) level(1) cost(220) fore(-47.0))
 
@@ -114,25 +120,28 @@
 
 ("unit_tank_sequence_sided" side(rus) name(t34_3_seq) vehicle1(t34_3) crew1(3) crew2(1) charge(60) tags(all medium 44 45) group(e6) button(v4) icon(4) score(625) weight(0) points(10) level(1) cost(625) fore(-18.5))	;1170sec
 ("unit_tanks_sequence_sided" side(rus) name(t34_3_seqx2) vehicle1(t34_3) vehicle2(t34_3) crew1(3) crew2(1) charge(60) tags(all medium 44 45) group(e6) button(v4) icon(4) score(937) weight(0) points(10) level(1) cost(937) fore(-18.5))	;1170sec
+
+;{price {rule hand} {members 48.84} {add_price 625} {cost 674}} ; the tank card and its 4 riders
+("unit_vehicles1_members3_sided_2" side(rus) name(t34_3_riders) vehicle1(t34_3) member1(tankman:3) member2(tankman2:1) member3(rus_shock_smg:4) charge(60) tags(all medium y44 y45) group(e6) button(v4) level(1) cost(674) fore(-18.5)) ; new 2026-12-24 (owner 2026-12-24: "Begin building those out as a separate task"); tank riders: 4 submachine gunners on one T-34 (its 4 rider seats)
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
 ("unit_tank" side(rus) name(t34_3_43) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all medium 44 45) group(e6) button(v4) score(600) weight(0) points(10) level(1) cost(600) fore(-18.5))
 
-("unit_tank" side(rus) name(kv1) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(all heavy 44 45) group(e9) button(v4) score(525) weight(0) points(15) level(1) cost(525) fore(-11.5))	;750sec
+("unit_tank" side(rus) name(kv1) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(all heavy 44 45) group(e9) button(v4) score(425) weight(0) points(15) level(1) cost(425) fore(-11.5))	;750sec ; 2026-12-25 was cost(525) score(525), BALANCE.md 0zzzzzzzzz2
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
-("unit_tank" side(rus) name(kv1s) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all heavy 44) group(e10) button(v4) score(560) weight(0) points(20) level(1) cost(560) fore(-12.67))
+("unit_tank" side(rus) name(kv1s) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all heavy 44) group(e10) button(v4) score(425) weight(0) points(20) level(1) cost(425) fore(-12.67)) ; 2026-12-25 was cost(560) score(560), BALANCE.md 0zzzzzzzzz2
 
 ("unit_tank" side(rus) name(kv8_41) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(900) tags(all heavy 44 45 flamethrower) group(flame) button(v4) score(550) weight(0) points(15) level(1) cost(550) fore(0.0)) ;900sec ; 2026-12-22 was group(e11) (timer groups, owner: "Flame tanks should be grouped with only themselves and all grouped")
 
 ("unit_tank" side(rus) name(kv85) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(300) tags(all heavy 44 45) group(e12) button(v4) score(750) weight(0) points(25) level(1) cost(750) fore(-3.13))	;1240sec
 ("unit_tank" side(rus) name(is1) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(540) tags(all heavy 44 45) group(e13) button(v4) score(900) weight(0) points(25) level(1) cost(900) fore(-1.77))	;1500sec
 ;("unit_tank" side(rus) name(is2) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(850) tags(all sheavy 45) group(e14) button(v4) score(1800) weight(0) points(25) level(1) cost(1800) fore(-1.54))	;2160sec	; 1945 only; 1944 card is is2_44 (BR-471B from 1945, rounds audit X10) 2026-11-29
-("unit_tank" side(rus) name(is2_44) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(850) tags(sheavy 44) group(e14) button(v4) score(1800) weight(0) points(25) level(1) cost(1800) fore(-1.54))	;2160sec	; 1944 card: BR-471 in place of BR-471B (rounds audit X10) 2026-11-29
+("unit_tank" side(rus) name(is2_44) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(850) tags(sheavy 44 45) group(e14) button(v4) score(1800) weight(0) points(25) level(1) cost(1800) fore(-1.54))	;2160sec	; 1944 card: BR-471 in place of BR-471B (rounds audit X10) 2026-11-29	; 2026-12-26 owner: "Just add them to the proper years in robz": was tags(sheavy 44)
 
 ;   Button 5
 
 ("unit_tank" side(rus) name(su76) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 44 45) group(f1) button(v5) score(280) weight(0) points(5) level(1) cost(280) fore(-57.0))	;580		;750
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
-("unit_tank_info_sided" side(rus) name(m10wolverine) vehicle1(m10wolverine) crew1(4) crew2(1) charge(10) tags(all medium 44 45) group(f2) button(v5) level(1) cost(450) fore(-81.0))
+("unit_tank_info_sided" side(rus) name(m10wolverine) vehicle1(m10wolverine_rus) crew1(4) crew2(1) charge(10) tags(all medium 44 45) group(f2) button(v5) level(1) cost(450) fore(-81.0))
 ("unit_tank" side(rus) name(su85) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all medium 44 45) group(f3) button(v5) score(500) weight(0) points(10) level(1) cost(500) fore(-15.33))	;980
 
 ;("unit_tank" side(rus) name(isu122) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(800) tags(all heavy 45) group(f4) button(v5) score(1300) weight(0) points(25) level(1) cost(1300) fore(-1.5))	;2000	; 1945 only; 1944 card is isu122_44 (BR-471B from 1945, rounds audit X10) 2026-11-29
@@ -149,14 +158,35 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 164.25}}
 ("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle_vet3:2) member2(rus_at_rifleassist:3) member3(rus_at_rifle_ptrs:1) charge(120) tags(all hero 44 45) group(h9_sp1) button(hero) level(1) cost(1.0) fore(-1.5)) ; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) (no breed file) ; 2026-12-11 owner: "The AT rifle men in the ptr attachment hero buy are supposed to be vet 3": PTRD men use their own breed rus_at_rifle_vet3 (rus_at_rifle at vet start 3), PTRS man breed set to vet start 3; assistants unchanged. Was: member1(rus_at_rifle:2) ; 2026-12-22 was group(h9) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
+;------------------------------Hungarian Volunteer Platoon------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 217.5}}
+{"hungarian_volunteer_platoon_hero(rus)" {charge 120} {content "mp/axis_minor/axm_hun_squadleader_smg:2 mp/axis_minor/axm_hun_inf_mgun:2 mp/axis_minor/axm_hun_inf_mgun_assist:2 mp/axis_minor/axm_hun_inf_rifle:8 mp/axis_minor/axm_hun_rifle3:6 mp/axis_minor/axm_hun_smg_danuvia:2"} {tags "frontline_cp infantry rus hero y45"} {group "h_hungarian_volunteer_plat"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Volunteer Regiment of Buda, Budapest, February 1945.
+
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 398.37}}
 ("unit_infantry_sided_members6" side(rus) name(rifle_platoon_hero) member1(rus_squadleader_smg:3) member2(rus_rifle_sa:6) member3(rus_rifle:6) member4(rus_smg:9) member5(rus_mgun_asst:3) member6(rus_mgun:3) charge(120) tags(all hero 44 45) group(h2) button(hero) level(1) cost(3.0) fore(-0.5))
 
+;------------------------------Assault Sappers W/ Panzerfausts------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 373.07}}
+("squad_8" side(rus) name(assault_sappers_w_panzerfausts_hero) member1(rus_squadleader_smg:1) member2(flamer_roks3:4) member3(rus_flamerassist:2) member4(rus_squadleader2_43:1) member5(rus_smg2_43:1) member6(rus_smg2:8) member7(rus_pzf_smg:2) member8(rus_pzf_rifle:2) charge(240) tags(hero y45) group(h_assault_sappers_w_panzer) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 3rd Assault Engineer Brigade, Danzig, March 1945.
+
 ("unit_vehicle_pair_sided_vehicles2_members2" side(rus) name(stalins_gamble_hero) vehicle1(t60) vehicle2(t70) member1(tankman:1) member2(tankman2:1) charge(360) tags(all hero 44 45) group(h1416) button(hero) level(1) cost(4.0) fore(0.0)) ;360 sec
+
+;------------------------------Il-2 Airstrike 'Forward Air Controller'------------------------------
+;{price {rule hero_squad} {paid "sp"} {cost 4} {members 200}}
+("squad_1" side(rus) name(il_2_airstrike_ground_controller_hero) member1(rus_radio_air:1) charge(400) tags(hero y44 y45) group(h_il_2_airstrike_ground_co) button(hero) level(1) cost(4.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The Red Army has no other air support, same place in the list as the Typhoon controller of the Commonwealth.
 
 ("unit_vehicles1_members2_sided" side(rus) name(t_34_76_platoon_hero) vehicle1(t34_2) member1(tankman:3) member2(tankman2:1) charge(400) tags(all hero 44 45) group(h6) button(hero) level(1) cost(6.0) fore(-0.875)) ;750 sec
 
 ("unit_vehicle_members_sided" side(rus) name(t_34_85_hero) vehicle1(t34_3) member1(tankman:3) member2(tankman2:1) charge(750) tags(all hero 44 45) group(h3) button(hero) level(1) cost(4.0) fore(-0.4)) ;1050sec
+
+;------------------------------OT-34-85------------------------------
+("unit_vehicle_members_sided" side(rus) name(ot_34_85_hero) vehicle1(ot_t34_3) member1(tankman:3) member2(tankman2:1) charge(480) tags(hero y45) group(h_ot_34_85) button(hero) level(1) cost(6.0) fore(-0.771)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); 85mm gun and flamethrower in one tank, 210 were built by the end of the war and RobZ has the model but no card.
+
+;------------------------------Slovak Insurgent Armor------------------------------
+{"slovak_insurgent_armor_hero(rus)" {charge 400} {content "pzkpfw38t_b ( mp/rus/tankman:3 mp/rus/tankman2:1 ) pzkpfw38t_b ( mp/rus/tankman:3 mp/rus/tankman2:1 ) marder_3h ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {tags "rus medium hero y44"} {group "h_slovak_insurgent_armor"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Chapayev Brigade, Presov, Slovakia, September 1944.
+
+;------------------------------M-31 Rocket Frame------------------------------
+{"m_31_rocket_frame_hero(rus)" {charge 620} {content "swg41 ( mp/rus/vehicle_supporter:2 )"} {tags "rus artillery heavyart rocket hero y45"} {group "h_m_31_rocket_frame"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 598th Rifle Regiment, Berlin, April 1945. The German frame stands in for the Soviet one.
 
 ("unit_vehicle_members_sided" side(rus) name(stalins_organ_hero) vehicle1(bm13) member1(vehicle_supporter:2) member2(vehicle_supporter:0) charge(600) tags(all hero artillery rocket 44 45) group(h10) button(hero) level(1) cost(9.0) fore(-1.2)) ;1200 sec ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - SP x 1.25, nearest whole, halves up: was cost(7.0)
 
@@ -165,8 +195,14 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 5} {members 115.68} {note "vehicle not in the sum: ot34_2 x2"}}
 ("unit_vehicles1_members3_sided" side(rus) name(dual_ot_34s_w_tank_riders_hero) vehicle1(ot34_2) member1(tankman:3) member2(tankman:1) member3(rus_tank_rider_pzf60:4) charge(750) tags(all hero 44 45 flamethrower) group(h7) button(hero) level(1) cost(5.0) fore(0))	; 2026-12-11 owner: "The guys on the ot t34 hero buy are supposed to be a special breed each with a panzerfaust 60": tank riders get their own breed rus_tank_rider_pzf60 (rus_shock_smg + one Panzerfaust 60), count 4 kept. Was: member3(rus_shock_smg:4)
 
+;------------------------------Captured Tiger------------------------------
+("unit_vehicle_members_sided" side(rus) name(captured_tiger_hero) vehicle1(pz6e) member1(tankman:4) member2(tankman2:1) charge(750) tags(heavy hero y44) group(h_captured_tiger) button(hero) level(1) cost(10.0) fore(-1.0)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); No normal card has a captured tank, the 51st Separate Motorcycle Regiment had 5 Tigers in July 1944.
+
 ("unit_vehicle_members_sided" side(rus) name(isu_122_hero) vehicle1(isu122) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 45 sheavy) group(h5) button(hero) level(1) cost(8.0) fore(-1.5)) ;2000 sec	; 1945 only, BR-471B; 1944 card is isu_122_hero_44 (rounds audit X10) 2026-11-29
 ; 2026-12-11 owner: "Take out the split cards with the lesser shells for now": 1944 half of the year split, taken out. Was: ("unit_vehicle_members_sided" side(rus) name(isu_122_hero_44) vehicle1(isu122_44) member1(tankman:3) member2(tankman2:1) charge(800) tags(hero 44 sheavy) group(h5) button(hero) level(1) cost(7.0) fore(-1.5)) ;2000 sec	; 1944 card: BR-471 in place of BR-471B, cost 8.0 -> 7.0 (rounds audit X10, owner) 2026-11-29
+
+;------------------------------Captured Nashorn (SU-88)------------------------------
+("unit_vehicle_members_sided" side(rus) name(captured_nashorn_hero) vehicle1(nashorn) member1(tankman:3) member2(tankman2:1) charge(800) tags(heavy hero y45) group(h_captured_nashorn) button(hero) level(1) cost(11.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 27th Army, Sarszentagota, Hungary, March 1945.
 
 ("unit_vehicles2_members1_sided" side(rus) name(dual_d_1_152mm_artillery_w_t34ms_hero) vehicle1(d1) vehicle2(t34m) member1(vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h8) button(hero) level(1) cost(12.0) fore(-0.5))
 
@@ -176,3 +212,7 @@
 
 ; 2026-11-29 audit F4: set-up entry only (no card) for a vehicle that cards of this list spawn; figures of the same vehicle's card in rus/vehicles_43.set
 {"m3"                    ("extra" t() sc(200) cw(0) cp(0))}	; twin m3 card (rus/vehicles_43.set:10)
+
+; 2026-12-25 owner: "Sp isu122 is missing CP and score": set-up entry only (no card) for the ISU-122 that isu_122_hero buys; its own card is switched off
+;   above since 2026-12-11. Figures of that card. Without it: no CP, no kill score, capture weight 1. If the card comes back, take this line out.
+{"isu122"                ("extra" t() sc(1300) cw(0) cp(25))}	; as the isu122_44 card

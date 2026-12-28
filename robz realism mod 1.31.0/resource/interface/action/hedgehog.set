@@ -18,7 +18,7 @@
 		{animations "stand_dig_trench" loop totaltime 120}
 		{fsm_request "ground-drop"}
 		{unreserve_hands}
-		{install "eg" 0 exact_placement}
+		{install "eg" 0 exact_placement}	; as64-keys 1: 2026-12-26 AS64+ installs "eg_dig_in", the same foxhole with the ground it takes (as64/resource/set/as64/dig_in.set)
 		{fsm_request nocheck "hold-nothing"}
 	}
 }

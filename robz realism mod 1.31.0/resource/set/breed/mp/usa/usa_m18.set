@@ -1,0 +1,19 @@
+(include "/set/breed/breed_macros.inc")
+; usa_m18: army M18 gunner, 1945; high explosive and white phosphorus only, no HEAT; made from usa/usa_bazooker, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-usa-late-carbine) portrait(usa_soldier2) icon(bazooker) priority(3) nation(usa))
+	("breed_armor" head(helmet4_usa))
+	{perks
+		("soldier_rifle_3" rocket(3) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "weapon m18recoilless" filling "ammo m18recoilless fg" 1}
+		("rifle_m1_carbine")
+		{item "bandage" 5}
+		{item "ammo m18recoilless fg" 8}
+		{item "ammo m18recoilless wp" 3}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

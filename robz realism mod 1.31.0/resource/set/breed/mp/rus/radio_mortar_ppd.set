@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; radio_mortar_ppd: radio operator of 1941 with the PPD-40 and the mortar signal gun; made from rus/radioman_mortar, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-early2-smg) portrait(rus_soldier3) icon(radioman) priority(5) nation(rus))
+	("breed_armor" head(radioman_hat))
+	{perks
+		("soldier_smg_2" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "ppd40" filled}
+		{item "mortar_flaergun" filled}
+		{item "ammo ppd40_mag" 142}
+		{item "ammo mortar_flaer" 5}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}
