@@ -12,6 +12,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Winter and desert skins for the vehicles, icons for sandbags and shovels (2026-12-28, seen only in previews, not run in the game)
+
+- PACKING, read first: resource/entity now holds more than 65,535 files and comes to more than 4 GB, so it no longer fits in one entity.pak. In our own test copy about 1,500 vehicle pictures (.dds) are in texture.pak instead, with the same path (entity/...). The game finds them there. The same path must not be in both paks. The files here are all under resource/entity as usual; only the packing has to change.
+- Snow maps (#1): tanks, assault guns, self-propelled guns, armored cars, half-tracks, cars, trucks and cannons of all nations have worn whitewash in place of the flat white, and most wrecks match. Several had no snow paint before. Whitewash also runs over crosses, stars and badges.
+- Snow on the tracks: the track materials name a picture of their own (..._w.dds, with ..._w#1.dds for snow). On other maps the tracks look as before.
+- Desert maps (#d): vehicles and cannons that fought in North Africa have camouflage after real schemes (British Caunter stripes and two-tone schemes, German yellow-brown and grey-green, later sand and grey, American mud patches, Italian sand with green or brown). Early Panzer 3 and 4 and early half-tracks too.
+- No longer locked to one paint, so they change with the map: King Tiger ace, SS Panther ace, Hungarian Panther, Guards IS-2, IS-2 ace, M72 and R12 motorcycles, Br-5, Ha-Go, Chi-Nu, Chi-To, British Jeep and British M3 half-track. Most have a model of their own for this (names with _own); their normal paint is the same.
+- T-34-85 Guards and T-34-85 ace: the "guard" paint is their normal paint now, in models of their own. The textmod #guard is gone. The regular T-34-85 did not change.
+- IS-2 ace of the Guards: turret markings of Gates of Hell's 1945 IS-2.
+- M3 half-tracks (American, Soviet, British): paint from the HD Vehicles Package.
+- Soviet M3 Lee (grant_m3r): model and paint of its own, after a tank of the 241st Tank Brigade, 1942. The American M3 Lee did not change. A change to grant_m3_body.inc must also be made in grant_m3r_body.inc, and one to moto.inc in moto_ger.inc and moto_sov.inc.
+- M24: the turret has a detailed picture. It was one flat color.
+- Unit cards: a small sandbag icon for soldiers who start with a shovel and bags, a small shovel icon for those with a trench shovel. They are painted into copies of the badge (names with _sandbag, _spade), and the portrait line of the breeds names the copy.
+- Partisans wear the old caps again; their new clothes stay. The American armored rifleman grenadier has the skin of the armored rifleman.
+- Skink AA: the new snow pictures have the smaller size of the change of 2026-12-26.
+
 ## Conquest: an engineering section for every army (2026-12-27, not run in the game)
 
 Owner 2026-12-27: "Every army in every scenario should have a basic engineering section with 2 2 man squad of mine disposals that have their trench shovels."
