@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_O. Resupply: infantry trucks, crates and small crates hold every round below 50 mm (2026-12-28)
 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
 0zzzzzzzzz_L. No support for AS64 before 1.3 any more: no balance value changed (2026-12-27)
 0zzzzzzzzz_K. Quotes in the unit macros: no balance value changed (2026-12-26)
@@ -284,6 +285,29 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_O. Resupply: infantry trucks, crates and small crates hold every round below 50 mm (2026-12-28)
+
+Owner 2026-12-28: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates where it it applicable to that faction".
+Undo: git only. Calculated outside the game, not run in the game. resource/properties/resupply_generic.inc, lists truck_ammo_*_inf, box_ammo_*_inf and box_ammo_small_*.
+Limits did not change: truck 300, crate 75, small crate 30 points.
+
+| Rounds | Points for one hand-out | One full small crate gives |
+| --- | --- | --- |
+| 20, 30, 37 and 40 mm autocannon and AA rounds of the army | 2 for 10 rounds | 150 rounds |
+| 28 to 47 mm tank and anti-tank rounds of the army | 3 for 3 rounds (Axis minors 2) | 30 rounds (Axis minors 45) |
+| Type 97 anti-tank rifle, armor-piercing | 1 for 5 rounds | 150 rounds |
+| Rifle and machine gun rounds of foreign weapons | 10, armor-piercing mostly 20 | 3 or 1 hand-outs |
+| 20 to 40 mm rounds of foreign autocannons | 20 for 10 rounds | 10 rounds |
+| 25 to 47 mm rounds of foreign guns | 20 or 30 for 3 rounds | 3 rounds |
+
+- Foreign rounds cost 10 times the home value (owner, 2026-11-30), but at most 30 points, because a small crate cannot give a round that costs more than its limit.
+- Axis minors pay home values for the rounds they share (German, Soviet guns of the Finns), as in their artillery lists.
+- {max} is the value of the artillery list of the army where it has the round, else the largest load of a unit.
+- New consumers: AA guns, armored cars, light tanks and half-tracks now take points from infantry trucks and crates.
+- A gunner or assistant of the Type 97 is topped up to 25 armor-piercing and 20 explosive rounds, also when his kit had only one kind.
+- Captured weapons follow the lists as before: they reload where the list of the army has their round, now in more cases.
+- Left out: "mg_mauser belt" for the British (their three German vehicles; Churchill, Cromwell and other Besa vehicles would take it too), the MG 34 drum outside the German and Soviet lists, the red belts for the Germans and the US. A Besa, MG 34 and MG 42 load each other's belts, so one row is enough.
 
 ## 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
 

@@ -258,6 +258,8 @@ names now work. Snipers and anti-tank riflemen get their special rounds back fro
 to a long fight. Rounds for the 107 to 150 mm mortars and for rocket launchers with more than 10 rockets cost half as
 much again.
 Armour-piercing belts, magazines and clips come back from supply too, up to 100 rounds for a belt.
+Infantry ammunition trucks, crates and small crates also refill anti-aircraft guns, light tank guns and anti-tank guns
+below 50 mm, and foreign weapons that your side buys. The Japanese 20 mm anti-tank rifle reloads again.
 
 ## Bleeding and bandages
 

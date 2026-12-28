@@ -352,3 +352,27 @@ Game check [T]: an 81 mm mortar team at truck_ammo_us_art refills heavy HE and t
 round (was 2).
 Closed 2026-12-05 (job answers193), owner: "188 sure": the heavy HE stays at 3 per round (+50 %, same as the
 light HE). N-237.
+
+# Every round below 50 mm in the infantry supplies
+
+2026-12-28. Owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates where it it applicable to that faction". [T]: not run in game.
+File: resource/properties/resupply_generic.inc. Values: BALANCE.md 0zzzzzzzzz_O.
+
+- How the gaps were found: every card of the nine sides in 1941 to 1945 and the Conquest lists, expanded with their crews,
+  passengers and guns; each weapon with each round it carries; compared with each list by the two rules below.
+- Rule 1 [V code, HoldsResupplyItem, IsVehicleSupplied]: a row feeds a weapon only when the words of the round's FILE NAME
+  contain all words of the weapon's filling. Words of a {tag} line load the weapon, but do not count for a supply row.
+- Rule 2 [V code, TakeSupply]: a row whose value is above the points left gives nothing. A row above 30 never works in a small crate.
+- A new round or a renamed round: put all words of the weapon's filling into the file name, then add rows in the
+  artillery list, the infantry truck, the infantry crate and the small crate of each army that carries it.
+- Known gap: sniper_clip.mauser_fg and sniper_clip.mosin_fg (rows exist, rule 1 fails). In the file name, "mauser" and
+  "mosin_rifle" would give explosive rounds to every rifleman, because a soldier's {max} does not look at his kit.
+- Seen, not changed: "mg_mauser belt red" in the German artillery lists (value 10) also goes to every German MG 34, MG 42
+  and ZB 53, up to 250 rounds and 30 points for each gun.
+- Seen, not changed: rows "7,5x55", "9x19b" and "flaer" name no item and give nothing.
+
+Game checks [T]:
+1. A Type 97 gunner with an empty rifle next to a Japanese infantry truck and crate: both rounds come back.
+2. A 20 mm AA gun and a 37 mm anti-tank gun of each army next to an infantry crate and a small crate.
+3. The small crate of a Fiat 35 supplies Italian rifles.
+4. A Garand on a British card at a British crate: 10 points for each hand-out.

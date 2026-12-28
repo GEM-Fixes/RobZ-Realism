@@ -570,6 +570,52 @@
 			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; captured: value 10 x 1
 			{item "dt29_mag" "ammo" 120 {max 250}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1080; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2460, capped at 250 (machine gun resupply)
 			{item "dt29_mag" "ap" "ammo" 60 {max 60}{value 10}}
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet37" "ger" "zenite" "aphe" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet37" "ger" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet28" "fg" "ammo" 3 {max 100}{value 3}}
+			{item "bullet30" "ger" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet30" "ger" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "ppd40_mag" "ammo" 71 {max 142}{value 10}}
+			{item "svt40_mag" "ammo" 20 {max 20}{value 10}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 75}{value 30}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "7x57" "ammo" 20 {max 120}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 160}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 30}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 48}{value 20}}
+			{item "7x51" "ammo" 20 {max 200}{value 10}}
+			{item "13x96" "ammo" 20 {max 200}{value 10}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "thompson_m1a1_mag" "ammo" 75 {max 150}{value 10}}
+			{item "garand_clip" "ammo" 20 {max 64}{value 10}}
+			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 20}}
+			{item "bullet47_ita" "ap" "ammo" 3 {max 32}{value 20}}
+			{item "bullet47_ita" "fg" "ammo" 3 {max 35}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -664,6 +710,63 @@
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 10}{value 3}}
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet37" "ger" "zenite" "aphe" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "ger" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet28" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "k98_grenade" "ap2" "ammo" 1 {max 5}{value 2}}
+			{item "bullet30" "ger" "zenite" "ap" "ammo" 10 {max 200}{value 2}}
+			{item "bullet30" "ger" "zenite" "fg" "ammo" 10 {max 800}{value 2}}
+			{item "k98_grenade" "ap3" "ammo" 1 {max 5}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "ppd40_mag" "ammo" 71 {max 142}{value 10}}
+			{item "svt40_mag" "ammo" 20 {max 20}{value 10}}
+			{item "mosin_clip" "ammo" 20 {max 60}{value 10}}
+			{item "dp27_mag" "ammo" 94 {max 235}{value 10}}
+			{item "dt29_mag" "ammo" 120 {max 250}{value 10}}
+			{item "dt29_mag" "ap" "ammo" 60 {max 60}{value 10}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 75}{value 30}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "7x57" "ammo" 20 {max 120}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 160}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 30}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 48}{value 20}}
+			{item "7x51" "ammo" 20 {max 200}{value 10}}
+			{item "13x96" "ammo" 20 {max 200}{value 10}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "thompson_m1a1_mag" "ammo" 75 {max 150}{value 10}}
+			{item "garand_clip" "ammo" 20 {max 64}{value 10}}
+			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 20}}
+			{item "bullet47_ita" "ap" "ammo" 3 {max 32}{value 20}}
+			{item "bullet47_ita" "fg" "ammo" 3 {max 35}{value 20}}
+			{item "ppsh41_mag" "ammo" 70 {max 140}{value 10}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -725,6 +828,52 @@
 			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; captured: value 10 x 1
 			{item "dt29_mag" "ammo" 60 {max 250}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 240; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2460, capped at 250 (machine gun resupply)
 			{item "dt29_mag" "ap" "ammo" 60 {max 60}{value 10}}
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet37" "ger" "zenite" "aphe" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "ger" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet28" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet30" "ger" "zenite" "ap" "ammo" 10 {max 200}{value 2}}
+			{item "bullet30" "ger" "zenite" "fg" "ammo" 10 {max 800}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "ppd40_mag" "ammo" 71 {max 142}{value 10}}
+			{item "svt40_mag" "ammo" 20 {max 20}{value 10}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 75}{value 30}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "7x57" "ammo" 20 {max 120}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 160}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 30}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 48}{value 20}}
+			{item "7x51" "ammo" 20 {max 200}{value 10}}
+			{item "13x96" "ammo" 20 {max 200}{value 10}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "thompson_m1a1_mag" "ammo" 75 {max 150}{value 10}}
+			{item "garand_clip" "ammo" 20 {max 64}{value 10}}
+			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 20}}
+			{item "bullet47_ita" "ap" "ammo" 3 {max 32}{value 20}}
+			{item "bullet47_ita" "fg" "ammo" 3 {max 35}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -781,6 +930,7 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
 			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
@@ -993,6 +1143,7 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
 			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
@@ -1005,6 +1156,30 @@
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
 			{item "type99_grenade" "fg" "ammo" 1 {max 5}{value 2}}
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet20" "jap" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet20" "jap" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 100}{value 3}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 100}{value 3}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 16}{value 30}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 32}{value 30}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "thompson_m1a1_mag" "ammo" 75 {max 150}{value 10}}
+			{item "m1carbine_mag" "ammo" 30 {max 90}{value 10}}
+			{item "bar_mag" "ammo" 40 {max 200}{value 10}}
+			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 20}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "british303_clip" "ammo" 20 {max 50}{value 10}}
+			{item "bren_mag" "ammo" 112 {max 224}{value 10}}
+			{item "british303_belt" "ammo" 100 {max 250}{value 10}}
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1041,6 +1216,7 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
 			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
@@ -1084,11 +1260,39 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
 			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 5}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
 			{item "mortar90" "fg" "ammo" 2 {max 10}{value 3}}
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "type99_grenade" "fg" "ammo" 1 {max 5}{value 2}}
+			{item "bullet20" "jap" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "jap" "zenite" "fg" "ammo" 10 {max 200}{value 2}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 10}{value 3}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "jap" "aphe" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "jap" "fg" "ammo" 3 {max 10}{value 3}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 16}{value 30}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 32}{value 30}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "thompson_m1a1_mag" "ammo" 75 {max 150}{value 10}}
+			{item "m1carbine_mag" "ammo" 30 {max 90}{value 10}}
+			{item "bar_mag" "ammo" 40 {max 200}{value 10}}
+			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 20}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "british303_clip" "ammo" 20 {max 50}{value 10}}
+			{item "bren_mag" "ammo" 56 {max 224}{value 10}}
+			{item "british303_belt" "ammo" 100 {max 250}{value 10}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1125,6 +1329,7 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
 			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 5}}
@@ -1137,6 +1342,30 @@
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
 			{item "type99_grenade" "fg" "ammo" 1 {max 5}{value 5}}
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet20" "jap" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "jap" "zenite" "fg" "ammo" 10 {max 200}{value 2}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 10}{value 3}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 10}{value 3}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 16}{value 30}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 32}{value 30}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "thompson_m1a1_mag" "ammo" 75 {max 150}{value 10}}
+			{item "m1carbine_mag" "ammo" 30 {max 90}{value 10}}
+			{item "bar_mag" "ammo" 40 {max 200}{value 10}}
+			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 20}}
+			{item "hmgun" "ammo" 30 {max 200}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "british303_clip" "ammo" 20 {max 50}{value 10}}
+			{item "bren_mag" "ammo" 56 {max 224}{value 10}}
+			{item "british303_belt" "ammo" 100 {max 250}{value 10}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1545,6 +1774,37 @@
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet37" "us_aa" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet37" "us_aa" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "vickersk_mag" "ammo" 96 {max 250}{value 10}}
+			{item "british303_clip" "ammo" 20 {max 60}{value 10}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "sten_mag" "ammo" 64 {max 128}{value 10}}
+			{item "rifle_grenade" "ammo" 1 {max 6}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "mab_38a_mag" "ammo" 120 {max 160}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 160}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "7x51" "ammo" 20 {max 200}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "dt29_mag" "ammo" 60 {max 250}{value 10}}
+			{item "dt29_mag" "ap" "ammo" 60 {max 60}{value 20}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
+			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1662,6 +1922,40 @@
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
 			;{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_us_special only; this row was here: count 30, max 250, value 2
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet37" "us" "ap" "ammo" 3 {max 79}{value 3}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 55}{value 3}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "us_aa" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "us_aa" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "ptr" "ammo" 5 {max 15}{value 10}}
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "vickersk_mag" "ammo" 96 {max 250}{value 10}}
+			{item "british303_clip" "ammo" 20 {max 60}{value 10}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "sten_mag" "ammo" 64 {max 128}{value 10}}
+			{item "rifle_grenade" "ammo" 1 {max 6}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "mab_38a_mag" "ammo" 120 {max 160}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 160}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "7x51" "ammo" 20 {max 200}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "dt29_mag" "ammo" 60 {max 250}{value 10}}
+			{item "dt29_mag" "ap" "ammo" 60 {max 60}{value 20}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
+			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1775,6 +2069,37 @@
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "us_aa" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "us_aa" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "vickersk_mag" "ammo" 96 {max 250}{value 10}}
+			{item "british303_clip" "ammo" 20 {max 60}{value 10}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "sten_mag" "ammo" 64 {max 128}{value 10}}
+			{item "rifle_grenade" "ammo" 1 {max 6}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 250}{value 10}}
+			{item "mab_38a_mag" "ammo" 120 {max 160}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 160}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "7x51" "ammo" 20 {max 200}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "dt29_mag" "ammo" 60 {max 250}{value 10}}
+			{item "dt29_mag" "ap" "ammo" 60 {max 60}{value 20}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
+			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2173,6 +2498,48 @@
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet37" "us" "ap" "ammo" 3 {max 100}{value 3}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 100}{value 3}}
+			{item "bullet20" "eng" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet20" "eng" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "garand_clip" "ammo" 20 {max 64}{value 10}}
+			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 20}}
+			{item "bar_mag" "ammo" 40 {max 200}{value 10}}
+			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 20}}
+			{item "m1carbine_mag" "ammo" 30 {max 90}{value 10}}
+			{item "springfield_clip" "ammo" 20 {max 60}{value 10}}
+			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 20}}
+			{item "m1garand_grenade" "fg" 1 {max 5}{value 20}}
+			{item "m1garand_grenade" "ap" 1 {max 1}{value 20}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
+			{item "mab_38a_mag" "ammo" 120 {max 200}{value 10}}
+			{item "7x51" "ammo" 20 {max 180}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 200}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "ppsh_mag" "ammo" 71 {max 71}{value 10}}
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2327,6 +2694,51 @@
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 10}{value 3}}
 			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			;{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 3
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet20" "eng" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "eng" "zenite" "fg" "ammo" 10 {max 500}{value 2}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 10}{value 3}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "garand_clip" "ammo" 20 {max 64}{value 10}}
+			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 20}}
+			{item "bar_mag" "ammo" 40 {max 200}{value 10}}
+			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 20}}
+			{item "m1carbine_mag" "ammo" 30 {max 90}{value 10}}
+			{item "springfield_clip" "ammo" 20 {max 60}{value 10}}
+			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 20}}
+			{item "m1garand_grenade" "fg" 1 {max 5}{value 20}}
+			{item "m1garand_grenade" "ap" 1 {max 1}{value 20}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
+			{item "mab_38a_mag" "ammo" 120 {max 200}{value 10}}
+			{item "7x51" "ammo" 20 {max 180}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 200}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "ppsh_mag" "ammo" 71 {max 71}{value 10}}
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2385,6 +2797,48 @@
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet20" "eng" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "eng" "zenite" "fg" "ammo" 10 {max 500}{value 2}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
+			{item "garand_clip" "ammo" 20 {max 64}{value 10}}
+			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 20}}
+			{item "bar_mag" "ammo" 40 {max 200}{value 10}}
+			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 20}}
+			{item "m1carbine_mag" "ammo" 30 {max 90}{value 10}}
+			{item "springfield_clip" "ammo" 20 {max 60}{value 10}}
+			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 20}}
+			{item "m1garand_grenade" "fg" 1 {max 5}{value 20}}
+			{item "m1garand_grenade" "ap" 1 {max 1}{value 20}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
+			{item "mab_38a_mag" "ammo" 120 {max 200}{value 10}}
+			{item "7x51" "ammo" 20 {max 180}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 200}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "ppsh_mag" "ammo" 71 {max 71}{value 10}}
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2824,6 +3278,43 @@
 			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1000; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2650, capped at 250 (machine gun resupply)
 			{item "springfield_belt" "ap" "ammo" 100 {max 100}{value 10}}
 			{item "piatrocket" "ammo" 1 {max 7}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 6
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet37" "rus" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet37" "rus" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet20" "rus" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet20" "rus" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 31}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 28}{value 30}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 30}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 30}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 61}{value 30}}
+			{item "gabauer_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 150}{value 20}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 90}{value 20}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "9x25" "ammo" 25 {max 160}{value 10}}
+			{item "8x56" "ammo" 20 {max 200}{value 10}}
+			{item "7x57" "ammo" 20 {max 200}{value 10}}
+			{item "solothurn31m_mag" "ammo" 30 {max 200}{value 10}}
+			{item "zb_vz26_mag" "ammo" 20 {max 120}{value 10}}
+			{item "walther_mag" "ammo" 32 {max 32}{value 10}}
+			{item "bullet40_hun" "ap" "ammo" 3 {max 51}{value 20}}
+			{item "bullet40_hun" "fg" "ammo" 3 {max 49}{value 20}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 316}{value 20}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 320}{value 20}}
+			{item "mab_38a_mag" "ammo" 120 {max 160}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 160}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2917,6 +3408,50 @@
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "rus" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "rus" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "rus" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "rus" "zenite" "fg" "ammo" 10 {max 200}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}{value 10}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 31}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 28}{value 30}}
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}
+			{item "springfield_belt" "ap" "ammo" 100 {max 100}{value 10}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 30}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 30}}
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 61}{value 30}}
+			{item "gabauer_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 150}{value 20}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 90}{value 20}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "9x25" "ammo" 25 {max 160}{value 10}}
+			{item "8x56" "ammo" 20 {max 200}{value 10}}
+			{item "7x57" "ammo" 20 {max 200}{value 10}}
+			{item "solothurn31m_mag" "ammo" 30 {max 200}{value 10}}
+			{item "zb_vz26_mag" "ammo" 20 {max 120}{value 10}}
+			{item "walther_mag" "ammo" 32 {max 32}{value 10}}
+			{item "bullet40_hun" "ap" "ammo" 3 {max 51}{value 20}}
+			{item "bullet40_hun" "fg" "ammo" 3 {max 49}{value 20}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 316}{value 20}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 320}{value 20}}
+			{item "mab_38a_mag" "ammo" 120 {max 160}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 160}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2975,6 +3510,43 @@
 			{item "springfield_belt" "ammo" 50 {max 250}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 250; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2650, capped at 250 (machine gun resupply)
 			{item "springfield_belt" "ap" "ammo" 50 {max 100}{value 10}}
 			{item "piatrocket" "ammo" 1 {max 7}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 6
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet37" "rus" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "rus" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "rus" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "rus" "zenite" "fg" "ammo" 10 {max 200}{value 2}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
+			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 31}{value 30}}
+			{item "bullet37" "us" "fg" "ammo" 3 {max 28}{value 30}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 30}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 30}}
+			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 61}{value 30}}
+			{item "gabauer_belt" "ammo" 100 {max 250}{value 10}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 150}{value 20}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 90}{value 20}}
+			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 80}{value 20}}
+			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
+			{item "9x25" "ammo" 25 {max 160}{value 10}}
+			{item "8x56" "ammo" 20 {max 200}{value 10}}
+			{item "7x57" "ammo" 20 {max 200}{value 10}}
+			{item "solothurn31m_mag" "ammo" 30 {max 200}{value 10}}
+			{item "zb_vz26_mag" "ammo" 20 {max 120}{value 10}}
+			{item "walther_mag" "ammo" 32 {max 32}{value 10}}
+			{item "bullet40_hun" "ap" "ammo" 3 {max 51}{value 20}}
+			{item "bullet40_hun" "fg" "ammo" 3 {max 49}{value 20}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 316}{value 20}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 320}{value 20}}
+			{item "mab_38a_mag" "ammo" 120 {max 160}{value 10}}
+			{item "breda_mag" "ammo" 20 {max 160}{value 10}}
+			{item "9x17" "ammo" 20 {max 35}{value 10}}
+			{item "6x52" "ammo" 20 {max 200}{value 10}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -3358,6 +3930,48 @@
 
 
 
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet47_ita" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet47_ita" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "5cm_grenade_brixia" "fg" "ammo" 4 {max 8}{value 2}}
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 1720}{value 2}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet20_hun" "zenite" "ap" "ammo" 10 {max 1354}{value 2}}
+			{item "bullet20_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 200}{value 2}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 3}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 3}}
+			{item "k98_grenade" "fg" 1 {max 6}{value 2}}
+			{item "k98_grenade" "ap" 1 {max 1}{value 2}}
+			{item "dp27_mag" "ammo" 94 {max 235}}
+			{item "svt40_mag" "ammo" 20 {max 20}}
+			{item "mosin_clip" "ammo" 20 {max 40}}
+			{item "bullet20x105b_hun" "ap" "ammo" 2 {max 40}{value 5}}
+			{item "bullet20x105b_hun" "fg" "ammo" 2 {max 40}{value 5}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 70}{value 2}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 401}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 101}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 100}{value 10}}
+			{item "dshk_belt" "ammo" 30 {max 100}{value 20}}
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -3442,11 +4056,167 @@
 
 
 
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet47_ita" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet47_ita" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "5cm_grenade_brixia" "fg" "ammo" 4 {max 8}{value 2}}
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 1720}{value 2}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet20_hun" "zenite" "ap" "ammo" 10 {max 1354}{value 2}}
+			{item "bullet20_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 200}{value 2}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 3}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 3}}
+			{item "k98_grenade" "fg" 1 {max 6}{value 2}}
+			{item "k98_grenade" "ap" 1 {max 1}{value 2}}
+			{item "dp27_mag" "ammo" 47 {max 141}}
+			{item "svt40_mag" "ammo" 20 {max 20}}
+			{item "mosin_clip" "ammo" 20 {max 40}}
+			{item "bullet20x105b_hun" "ap" "ammo" 2 {max 40}{value 5}}
+			{item "bullet20x105b_hun" "fg" "ammo" 2 {max 40}{value 5}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 70}{value 2}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 401}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 101}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 100}{value 10}}
+			{item "dshk_belt" "ammo" 30 {max 100}{value 20}}
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
 		{regenerationPeriod 0}		;regeneration period in seconds, +1 supply every x seconds (0 = no regeneration)
 		{limit 				75}		;max number of resupplies (0 = unlimited)
+	}
+	{DecalView supply_zone
+		{Sprite "supply_zone.ebm"
+			{Visibility 0.3}
+		}
+		{Layer grounddynamic}
+		{Visible 0}
+	}
+)
+
+; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates" - new list: the Axis minors' small crate placed a US crate; rows of box_ammo_axm_inf, 30 points like the other small crates
+(define "box_ammo_small_axm"
+	{extender "supply_zone"
+		{resupply
+			{item "7x53" "ammo" 20 {max 200}}
+			{item "9x25" "ammo" 25 {max 200}}
+			{item "10x20" "ammo" 20 {max 200}}
+			{item "9x17" "ammo" 20 {max 200}}
+			{item "7x57" "ammo" 20 {max 200}}
+			{item "7x51" "ammo" 20 {max 200}}
+			{item "7,5x55" "ammo" 20 {max 200}}
+			{item "9x19" "ammo" 40 {max 200}}
+			{item "9x19b" "ammo" 20 {max 200}}
+			{item "6x52" "ammo" 20 {max 200}}
+			{item "8x56" "ammo" 20 {max 200}}
+			{item "8x50" "ammo" 20 {max 200}}
+			{item "8x59" "ammo" 20 {max 200}}
+			{item "8x59" "ap" "ammo" 20 {max 100}{value 2}}
+			{item "13x96" "ammo" 20 {max 200}}
+
+
+			{item "rifle" "ammo" 20 {max 60}}
+			{item "pistol" "ammo" 96 {max 192}}
+			{item "stg" "ammo" 90 {max 180}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "bandage"	1 {max 3}}
+			{item "ptr" "ammo" 5 {max 20}}
+			{item "panzershreck" "ammo" 1 {max 6}}
+			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
+			{item "ppsh_mag" "ammo" 71 {max 213}}
+			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
+
+			{item "mp40_mag" "ammo" 32 {max 200}}
+			{item "solothurn31m_mag" "ammo" 30 {max 200}}
+			{item "zb_vz26_mag" "ammo" 20 {max 200}}
+			{item "breda_mag" "ammo" 20 {max 200}}
+			{item "LSM26_mag" "ammo" 20 {max 200}}
+			{item "zb30_mag" "ammo" 40 {max 200}}
+			{item "gabauer_belt" "ammo" 100 {max 200}}
+			{item "bredam38_belt" "ammo" 100 {max 200}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 48}{value 2}}
+			{item "ravelli_belt" "ammo" 100 {max 200}}
+
+			{item "mab_38a_mag" "ammo" 40 {max 200}}
+
+			{item "dt29_mag" "ammo" 1 {max 200}}
+			{item "dt29_mag" "ap" "ammo" 1 {max 60}{value 2}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "walther_mag" "ammo" 32 {max 32}}
+			{item "mg_mauser" "belt" "ammo" 50 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "mg_mauser" "belt" "ap" "ammo" 50 {max 100}{value 2}}
+			{item "9x19c" "ammo" 40 {max 200}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "no the safat and type 92 keep the same total ammo as the laffetes have but their magazine size was to go to 250" (job mgcap2): Italian cap raised to the German MG belt cap (mg_mauser belt max 250, owner "Adjust mg ammo resupplies to 250 max"); was max 200
+
+			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
+			{item "bullet47_ita" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet47_ita" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "5cm_grenade_brixia" "fg" "ammo" 4 {max 8}{value 2}}
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 1720}{value 2}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet20_hun" "zenite" "ap" "ammo" 10 {max 1354}{value 2}}
+			{item "bullet20_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 200}{value 2}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 44}{value 3}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 3}}
+			{item "k98_grenade" "fg" 1 {max 6}{value 2}}
+			{item "k98_grenade" "ap" 1 {max 1}{value 2}}
+			{item "dp27_mag" "ammo" 47 {max 141}}
+			{item "svt40_mag" "ammo" 20 {max 20}}
+			{item "mosin_clip" "ammo" 20 {max 40}}
+			{item "bullet20x105b_hun" "ap" "ammo" 2 {max 40}{value 5}}
+			{item "bullet20x105b_hun" "fg" "ammo" 2 {max 40}{value 5}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 70}{value 2}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
+			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
+			{item "rus_mg_belt" "ap" "ammo" 100 {max 100}{value 20}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 401}{value 20}}
+			{item "bullet25_fra" "fg" "ammo" 3 {max 101}{value 20}}
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
+			{item "reibel_belt" "ap" "ammo" 100 {max 100}{value 10}}
+			{item "dshk_belt" "ammo" 30 {max 100}{value 20}}
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 20}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+		}
+		{radius 			6}		;resupply radius in meter
+		{resupplyPeriod 	5}		;resupply period in seconds
+		{regenerationPeriod 0}		;regeneration period in seconds, +1 supply every x seconds (0 = no regeneration)
+		{limit 				30}		;max number of resupplies (0 = unlimited)
 	}
 	{DecalView supply_zone
 		{Sprite "supply_zone.ebm"

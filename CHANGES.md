@@ -12,6 +12,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Infantry supplies reload every round below 50 mm; the Type 97 reloads (2026-12-28, calculated, not run in the game)
+
+Owner 2026-12-28: "Can the Japan 20 mm at rifle? reload from resupply." and "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates where it it applicable to that faction".
+- Infantry ammunition trucks, crates and small crates of each army now hold a row for every round below 50 mm that a unit of that army carries, in any year and in Conquest: autocannon and AA rounds of 20 to 40 mm, tank and anti-tank rounds of 20 to 47 mm, the 45 mm Brixia mortar, and the rounds of foreign weapons on cards of the army. About 600 new rows; values in BALANCE.md (0zzzzzzzzz_O).
+- Type 97 anti-tank rifle: no list could supply it since 2026-11-30. A supply row works only when all words of the weapon's filling ("ammo ptr20") are in the file name of the round, and ptr.ammo and ptr_fg.ammo have no "ptr20". ptr20.ammo is ptr20.apt.ammo now and ptr_fg.ammo is ptr20.fg.ptr_fg.ammo; the Japanese gunners and assistants carry the ptr20 round. Five Japanese lists have a row for it.
+- Old saves, maps and kits that name "ptr_fg" or "ptr20" still find the rounds, because the old words are in the new names.
+- Axis minors: the small crate of the Fiat 35 placed a US crate. It has its own crate and list now (ammo_box_small_axm, box_ammo_small_axm).
+- Special rounds (APCR, HEAT, hollow charge, incendiary, phosphorus) stay in the special crates (owner, 2026-12-05). Flares for calls and the 215 mm rocket stay out too. Infantry half-tracks and the Kangaroo have no new rows except the Type 97 row of the Japanese half-track.
+- Japan still has no small crate: its list is up to date, but no truck carries one.
+- Explosive sniper rounds (Mauser, Mosin, 9 breeds) have rows in all lists and still reload in no supply zone of the original game, for the same reason as the Type 97. AS64 needs a change for them; a new file name would give them to every rifleman.
+
 ## The smoke buttons take the Italian smoke grenade (2026-12-28, not run in the game)
 
 Owner 2026-12-28: "some smoke grenades like the italians don't show for the smoke throw action" and "The 77 and 15 should be the ap grenades button."

@@ -685,7 +685,8 @@
 	{group "ammo_ptr" {label "AT rifle ammunition"} {price 0}
 		{items
 			"ammo ptr"	; [I] stuff ammo/ptr.ammo
-			"ammo ptr_fg"	; [I] stuff ammo/ptr_fg.ammo ; 2026-11-30 owner: "50.1 a" - was "ammo ptr fg", price unchanged
+			"ammo ptr20 apt"	; [I] stuff ammo/ptr20.apt.ammo ; 2026-12-28 new line, the Type 97 kits had "ammo ptr", price unchanged
+			"ammo ptr_fg"	; [I] stuff ammo/ptr20.fg.ptr_fg.ammo ; 2026-11-30 owner: "50.1 a" - was "ammo ptr fg", price unchanged
 		}
 	}
 	{group "ammo_small_arms" {label "small-arms ammunition (magazines, clips, belts)"} {price 0}
