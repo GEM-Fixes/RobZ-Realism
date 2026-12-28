@@ -1,0 +1,24 @@
+; What digging AS64's own trenches takes in RobZ. Replaces AS64+'s list whole; only level_points differs from it, for RobZ's rank table.
+; Compare RobZ's own: Long Trench (12 m) and Big Foxhole 1 trench shovel, 180 s; Breastwork 1 Shovel and bags, 30 s.
+; seconds  = the work of ONE man; two men need half of it, and so on.
+; shovels  = "Trench shovel" used up, bags = "Shovel and bags" used up.
+; sections = how many 2 m sections of trench those last for.
+{field_work
+	{level_speed 0.1}			; how much faster each veteran level works: 0.1 = 10 percent
+	{level_points 4}			; what one use of a shovel in digging earns towards the next level, shared by the men at it
+	{men 4}						; the most that work on one job
+	{shovel "trench_spade"}
+	{uses 6} {worn "fw3_spade"}		; how often one can be used, for 2 m each time (deep twice), and the item a begun one becomes
+	{diggers "fw3_"}			; only soldiers whose breed file begins like this may dig; without this line everyone with a trench shovel
+	{bags "sandbag_kit"}
+	{tool "small_shovel"}		; dug with when the trench shovels are used up
+	{dig {seconds 30} {shovels 1} {sections 6}}		; 2 m of trench: 12 m = 3 min, 1 trench shovel
+	{deep {seconds 60} {shovels 1} {sections 3}}	; 2 m of deep trench: 12 m = 6 min, 2 trench shovels
+	{post {seconds 180} {shovels 1}}				; rifle bay, MG, mortar or gun position
+	{bunker {seconds 300} {shovels 1} {bags 4}}		; sniper slit or MG post with a roof
+	{ramp {seconds 30}}								; the way out behind a position
+	{wall {seconds 30} {bags 1}}					; planks or sandbags on 2 m
+	{repair {seconds 15}}							; 2 m
+	{rebuild {seconds 30} {shovels 1} {sections 6}}	; 2 m that have caved in, dug anew with Repair: 1 of the 6 uses of a trench shovel
+	{remove {seconds 15}}							; 2 m
+}

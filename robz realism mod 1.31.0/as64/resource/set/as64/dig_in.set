@@ -39,12 +39,15 @@
 		{off}
 	}
 	; Big Foxhole, the round trench for several men: 180 s, a trench spade (engineers). Off until the player switches it on.
-	{entry "trench_bighole"
-		{offset 1}
-		{lay across}
-		{end in}
-		{stance crouch}
-		{maxSeconds 180}
-		{off}
-	}
+	; Not where AS64 has its own trenches (2026-12-28): there only Trench Engineers dig one.
+	(mod not "as64_trenches"
+		{entry "trench_bighole"
+			{offset 1}
+			{lay across}
+			{end in}
+			{stance crouch}
+			{maxSeconds 180}
+			{off}
+		}
+	)
 }

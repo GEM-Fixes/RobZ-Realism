@@ -237,3 +237,7 @@
 {"r12_ger2"                            ("robz_cw_motorcycle")}
 {"type97"                              ("robz_cw_motorcycle")}
 
+; 2026-12-28 AS64's own trenches: the Trench Engineers of every army, and the Royal Engineers who dig (2 special points)
+(mod "as64_trenches"
+	(include "/set/multiplayer/units/fw3_diggers.inc")
+)

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_N. AS64's own trenches: Trench Engineers, digging times, Royal Engineers 2 SP (2026-12-28)
 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
 0zzzzzzzzz_L. No support for AS64 before 1.3 any more: no balance value changed (2026-12-27)
 0zzzzzzzzz_K. Quotes in the unit macros: no balance value changed (2026-12-26)
@@ -284,6 +285,22 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_N. AS64's own trenches: Trench Engineers, digging times, Royal Engineers 2 SP (2026-12-28)
+
+Only in Enhanced with an AS64 that has the trenches ("as64_trenches"); everything else reads the values as before. What changed: see CHANGES.md.
+
+| | Value |
+|---|---|
+| Trench Engineers, every army and year | 100 MP, 2 men, no charge time; cp, score and cw of the Mine Disposal Experts beside them |
+| Each man | 1 trench shovel, 8 Shovel and bags, 1 small shovel; no mine detector, no explosives |
+| Their ranks | start at level 1; 36, 84, 144 and 216 points for level 2 to 5 |
+| Royal Engineers | 1 -> 2 special points; level 3 from the start; 1 trench shovel and 8 Shovel and bags each |
+| A trench shovel | 6 uses: 2 m of trench 1, 2 m of deep trench 2, a position 6 |
+| Time for one man of level 0 | 2 m: 30 s, deep 60 s; position 180 s, with a roof 300 s and 4 bags; wall 30 s and 1 bag for 2 m; repair or removal 15 s for 2 m |
+| More men | up to 4 at one trench share the work; each level is 10% faster |
+| Levels by digging | 4 points for each use of a shovel, shared by the men at it |
+| For comparison, out where the trenches are | Long Trench (12 m) and Big Foxhole: 1 trench shovel, 180 s |
 
 ## 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
 
