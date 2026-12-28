@@ -11,7 +11,10 @@
 	{throw
 		{range 12}
 		{startAngle 40}
-		{spreading 0.1}
+		{spreading 0.5}	; 2026-12-28 owner: "give all of them that spread": lands anywhere in the 0.75 m aim circle of direct control. Was: 0.1
+		{spreading
+			{radiusFunction 0 0 0.2 1 1 1}
+		}
 	}
 	{damage blastwave
 		{energy 12.5}	; 2026-12-22 owner: "Satchel charge can be changed, was mostly an issue about not damaging vehicles properly": full strength only against the plate or track it lies on. Was: 20

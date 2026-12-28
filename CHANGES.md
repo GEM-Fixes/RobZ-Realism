@@ -1,4 +1,4 @@
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -11,6 +11,13 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Anti-tank grenades, charges and fire bottles have a spread (2026-12-28, calculated, not run in the game)
+
+Owner 2026-12-28: "give all of them that spread."
+- 18 thrown items land anywhere in a circle of 0.75 m around the aim, the white landing circle that direct control in AS64 draws for them: anti-tank grenades, Hohlladung, Geballte Ladung, RG-42 bundle, satchel, Kasapanos charges, dynamite, demolition charge, Molotov cocktail and OTO 42. Before, 8 of them landed exactly on the aim and 10 had a spread of 0.1 to 0.4 m.
+- The 4 kg Kasapanos charge had 2 m in multiplayer and 0.4 m in single player. It has the same spread in both now.
+- Hand grenades and smoke grenades did not change. Values in BALANCE.md (0zzzzzzzzz_M).
 
 ## Winter and desert skins for the vehicles, icons for sandbags and shovels (2026-12-28, seen only in previews, not run in the game)
 

@@ -1,4 +1,4 @@
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
 0zzzzzzzzz_L. No support for AS64 before 1.3 any more: no balance value changed (2026-12-27)
 0zzzzzzzzz_K. Quotes in the unit macros: no balance value changed (2026-12-26)
 0zzzzzzzzz_J. Uniforms of the Afrika Korps and missing textures: no balance value changed (2026-12-26)
@@ -283,6 +284,30 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
+
+Owner 2026-12-28: "Add the small circle and give all of them that spread." The circle is 0.75 m, drawn by AS64 in direct control.
+Undo: git only. Calculated outside the game, not run in the game. `{throw {spreading}}` in set/stuff, meters at full range:
+
+| Item                                                  | Was                    | Now  | Curve |
+| ----------------------------------------------------- | ---------------------- | ---- | ----- |
+| rpg40, rpg43, n73at, pwm1, breda42at (grenade_at.pattern) | 0.2                | 0.5  | slow  |
+| type99at, kasapanos, kasapanos_2kg                    | 0.2                    | 0.5  | slow  |
+| kasapanos_4kg                                         | 0.4, 2 in multiplayer  | 0.5  | slow  |
+| m24x5, rg42x3                                         | none                   | 0.5  | slow  |
+| satchel                                               | 0.1                    | 0.5  | high  |
+| hohlladung, type3at, molotov_coctail, oto42flam       | none                   | 0.5  | high  |
+| dynamite, dynamite_ladung                             | none                   | 0.45 | high  |
+
+- "high" (thrown in an arc of 30 to 50 degrees): `radiusFunction 0 0 0.2 1 1 1`, the full spread from a fifth of the range on.
+- "slow" (constantSpeed 10.5 or 6): `radiusFunction 0 0 0.1 0.4 0.3 0.4 0.5 0.55 0.7 0.85 0.8 1 1 1`. A near throw of these is flat and
+  lands further before and behind the aim than to the side, so it has less spread there.
+- "none": throwable.pattern gives these a radiusTable only, which the game does not use for throws.
+- Furthest landing from the aim: 0.75 m, standing, crouched and prone, from 5 % of the range on; the average is about 0.3 m.
+- Thrown at the middle of a car (3.4 x 1.6 m) or a tank (5.5 x 2.8 m): all throws still hit it.
+- No reason for the 2 m of the 4 kg Kasapanos in multiplayer was found in the notes.
+- Hand grenades (3.5 m) and smoke grenades (9 m) did not change.
 
 ## 0zzzzzzzzz_L. No support for AS64 before 1.3 any more: no balance value changed (2026-12-27)
 

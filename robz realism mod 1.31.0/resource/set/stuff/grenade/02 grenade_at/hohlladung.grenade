@@ -13,7 +13,10 @@
 	{throw
 		{range 8}
 		{startAngle 40}
-	;{spreading 1.0}
+		{spreading 0.5}	; 2026-12-28 owner: "give all of them that spread": lands anywhere in the 0.75 m aim circle of direct control. Was: none
+		{spreading
+			{radiusFunction 0 0 0.2 1 1 1}
+		}
 	;{constantSpeed 10.5}
 	}
 	{damage cumulative

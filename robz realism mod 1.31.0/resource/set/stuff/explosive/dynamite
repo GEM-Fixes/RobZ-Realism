@@ -8,6 +8,10 @@
 	{throw
 		{range 5.9}
 		{startAngle 50}
+		{spreading 0.45}	; 2026-12-28 owner: "give all of them that spread": lands anywhere in the 0.75 m aim circle of direct control. Was: none
+		{spreading
+			{radiusFunction 0 0 0.2 1 1 1}
+		}
 	}
 	{entity "dynamite"}
 	{inventory
