@@ -9,8 +9,10 @@
         {sequence "open" {resume}}
         {sequence "hit"}
     }
-    {bone "basis"
+    {bone revolute "basis"
         {parameters "WheelRadius=0.5;"}
+        {limits 0 0}
+        {speed 0.002}
         {Orientation
             1.0000 0.0000 0.0000
             0.0000 -1.0000 0.0000

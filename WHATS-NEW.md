@@ -201,7 +201,11 @@ the real gun on its mount, so some of them reach their full range only with the 
 multiplayer, towed cannons and rocket launchers no longer turn on the spot by themselves but hold a fixed arc like the
 real gun. Seven guns got a new turning part so only the barrel or the launch frame moves while the carriage stays put,
 and light mortars still turn all the way round. Face your guns toward the expected attack, because swinging them round
-now takes time.
+now takes time. On AS64+ the crews of the 155 mm Long Tom, M115, BL 7.2 inch, BL 4.5 inch, 25-pounder, ML-20 and Obice 210
+also pack up and turn by themselves when the automatic barrage has a target outside their arc.
+The same goes for the mortars. The crews of machine guns on stands, the 44M Buzoganyveto and the 2 cm Type 2 can turn them to an enemy
+outside their arc too, by themselves if they are off Hold and no enemy soldier is near. Self-propelled guns such as the M7 Priest,
+Wespe, Hummel and ISU-152 now turn to their target in both fire modes, and so do the BM-8-24 and the flamethrower tanks with a fixed nozzle.
 
 ## Gun sights and crew views
 

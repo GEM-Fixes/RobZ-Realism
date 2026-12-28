@@ -139,6 +139,7 @@
 	{place "flamer1"
 		{type "secondary_flamer"}
 		{weapon "flame_thrower_ssd" filled}
+		{Rotate}	; 2026-12-25 owner: "Fix those guns": flamethrower that points ahead: past its arc the crew turns the vehicle; the line was missing. The others point to the sides and stay without it
 		{foresight "foresight9"}
 		{gunner "commander"}
 		{charger "commander"}

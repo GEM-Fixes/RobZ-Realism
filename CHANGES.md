@@ -11,6 +11,44 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Heavy guns turn by themselves for the AS64 barrage (2026-12-25, not run in the game)
+
+Owner 2026-12-25: "they wont pickup and turn automatically until they have been rotated to somewhat the right direction", "they dont work in 180".
+Cause: the crew packs a gun up and turns it only when the first bone of the model is a joint and the weapon place has {Rotate}. Arcs, ranges,
+turn times and prices are not touched.
+- First bone "basis" is now a joint held at 0 degrees: 155 mm Long Tom, M115, BL 7.2 inch, Obice 210, ML-20, 25-pounder (6 models). Was: a plain bone.
+- {Rotate} added on the place "gun": ML-20, 25-pounder, 25-pounder veteran, BL 4.5 inch.
+- {rotate_ik_Limit 0} in every mode, was multiplayer only: Long Tom, M115, BL 7.2 inch (veterans too), Obice 210, ML-20. The carriage stays fixed in
+  single player and coop as it did with the plain bone.
+- tests/check_barrage_list.py now fails when a towed gun of the barrage list lacks either one (13 faults before, 0 now).
+- The self-propelled guns (M7 Priest) need no change here: the engine turns them from the next AS64 build on.
+  The T19 and the other wheeled fixed guns too: they back and fill until the gun bears (N-951). The other tracked and towed guns: next section.
+
+## Fixed guns that could not turn to their target (2026-12-25, not run in the game)
+
+Owner 2026-12-25: "Also are any other fixed gun units in robz missing their ability to turn to pivot", "Fix those guns", "Fix the stands".
+Cause: as above, no {Rotate} on the weapon place or no joint as the first bone. No arc, range, turn time or price is touched.
+- Tracked guns, second fire mode (place gun1_2), {Rotate} added. Artillery mode: ISU-152 and guard, SU-152, Jagdtiger (ger, ger2), SU-76 and guard,
+  SU-122, Sturmtiger. Direct mode: M7 Priest (usa, eng), Wespe (ger, ger2), Hummel, Grille, Sd.Kfz. 138/1, M12 and M12 veteran.
+- Flamethrowers that point ahead, {Rotate} added: Flammpanzer 38, L3/35, Wasp, SS-D and SS-Ki (flamer1 only: the others point to the sides and the
+  rear, and turning the front to the target never brings them to bear).
+- Towed and carried guns, {Rotate} added: 2 cm Type 2, wheeled Flak 38, 44M Buzoganyveto, 60 mm Brandt, 5 cm Gr.W. 36, DShK on its stand, Breda M31 and
+  Breda-Safat stands. Sd.Kfz. 301 Wanze too.
+- First bone "basis" is now a joint held at 0 degrees (17 models, was a plain bone): BM-8-24, L3/35 flamethrower, Wanze, the mortars Gr.W. 34, Gr.W. 36,
+  BM-37, PM-38 with Gr.W. 42, ML 3 inch, 4.2 inch Mk II, 4.2 inch M2, 81 mm and 60 mm Brandt, 15 cm Type 97, and the stands of the DShK, Browning with
+  Vickers, Degtyarev, MG 42 with Type 1.
+- {rotate_ik_Limit 0} in every mode for the mortars of 81 mm and up and the DShK stand (new), and for the 15 cm Type 97 (was multiplayer only): the base
+  stays fixed, the mortars keep their 25 degrees to each side in every mode.
+- The as64 copies of the 24 changed vehicle files are synced (build/as64twin).
+- tests/check_barrage_list.py reads mortars written {weapon "weapon 8cm_sgrw34"} too and checks the second fire mode (46 faults before both sections, 0 now).
+- The 22 machine gun stands in mg_tripods: {Rotate} added for the Bren tripod, both stands of the Browning M1917A1 folder, M1919A4, M2HB tripod, DS-39,
+  Maxim, SG-43, Type 92 (3 defs), ZB-53 and Besa; the first bone is a joint now for the Vickers (2 defs), M1919A4, M2HB tripod, DS-39, MG 34 and MG 42
+  Lafette (7 defs) and Type 92.
+- When a crew turns by itself (AS64 1.3.0 Enhanced, feature crewsTurnGuns): off Hold, nobody to hit inside the arc, the enemy in view for 3 seconds, and
+  no enemy soldier in view within 40 m. Being shot at does not stop it. Classic and the original game: only on an attack order or an order to face.
+- Classic, AS64 before 1.3.0 and the original game: a stand or mortar at fire at will may now hold an enemy just outside its arc and wait at the edge of
+  the arc, as the game's own stands and AT guns do. An order turns it.
+
 ## One burst per shell hit; big explosions and mortars on the loudness scale (2026-12-25, not run in the game)
 
 Owner 2026-12-25: "Fix the shell hits and the sounds. Use the scaled difference that exists now for the mortars vs real life".

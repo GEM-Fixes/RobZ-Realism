@@ -5,9 +5,11 @@
 	{animation
 		{sequence "close" {speed 0.6}}
 	}
-	{bone "basis"
+	{bone revolute "basis"
 		;{limits -180 180}
 		;{speed 0.001}
+		{limits 0 0}
+		{speed 0.003}
 		{Orientation
 			1	0	0
 			0	-1	0

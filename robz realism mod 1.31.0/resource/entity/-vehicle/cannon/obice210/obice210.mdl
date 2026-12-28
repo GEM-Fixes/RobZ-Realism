@@ -6,7 +6,9 @@
 		{sequence "recoil" {speed 0.5}}
 		{sequence "close" {speed 0.3}}
 	}
-	{bone "basis"
+	{bone revolute "basis"
+		{limits 0 0}
+		{speed 0.003}
 		{parameters "WheelRadius=0.5;"}
 		{Orientation
 			1	0	0

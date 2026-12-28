@@ -19,7 +19,7 @@ Read as: in fire mode the carriage (wheels, trail, base) never turns under the a
 
 - Field guns, AT guns, howitzers: `basis` + a `turret` with limits, and `(mod "mp" {rotate_ik_Limit 0})`: carriage locked in multiplayer, free in single player and coop. Same in the stock game (stock sfh18.def has the same line). Howitzers use turret +-10 deg, the heavy BL 7.2 inch and Long Tom +-8 deg.
 - Small guns whose model has only `basis`: 7.5 cm leIG 18 and Skoda 75 mm mountain gun `(mod "mp" {rotate_ik_Limit 12})`, Type 41 mountain gun 15 deg: the basis itself is the arc.
-- Mortars (folder `-vehicle/mortars`): `basis` is a plain bone, the `turret` holds +-25 deg in every mode. AA guns and MG stands: plain `basis`, turret 360 deg or MG +-60 deg (`{rotate_ik_Limit 0}` in every mode on the MG stands).
+- Mortars (folder `-vehicle/mortars`): `basis` is a plain bone (a joint held at 0 deg since 2026-12-25), the `turret` holds +-25 deg in every mode. AA guns: plain `basis`, MG stands: a joint held at 0 deg (some plain before 2026-12-25), turret 360 deg or MG +-60 deg (`{rotate_ik_Limit 0}` in every mode on the MG stands).
 
 ## Changed: 20 defs
 
@@ -41,7 +41,11 @@ All changes are def lines in the cannon extender (and three `{Rotate}` lines); n
 
 ## How the player turns a gun past its arc
 
-As on every other gun of the mod: order the crew to move the gun (move mode, the crew takes the push seats), turn it with the move / rotate order, and let it deploy again. With `{Rotate}` on the place and a revolute first bone the crew also does it by itself on an attack or look-at order (aim state 7, see above) [V code, T in game]. The 25-pdr has a plain first bone (as the BL 7.2 inch, Long Tom, ML-20 and the other turret-only guns), so it does not re-lay by itself; the player re-lays it.
+As on every other gun of the mod: order the crew to move the gun (move mode, the crew takes the push seats), turn it with the move / rotate order, and let it deploy again. With `{Rotate}` on the place and a revolute first bone the crew also does it by itself on an attack or look-at order (aim state 7, see above) [V code, T in game]. A gun with a plain first bone does not re-lay by itself; the player re-lays it.
+
+2026-12-25: Long Tom, M115, BL 7.2, Obice 210, ML-20 and 25-pounder had a plain first bone, and ML-20, 25-pounder and BL 4.5 no `{Rotate}`; both are fixed (CHANGES 2026-12-25). Rows below that say `locked(plain)` for them are older.
+
+2026-12-25, second part ("Fix those guns"): the same fix for the mortars, 15 cm Type 97, 2 cm Type 2, wheeled Flak 38, 44M Buzoganyveto, the DShK stand and the 7 machine gun stands of the folder `cannon`. Where a plain first bone became a joint, the def holds it with `{rotate_ik_Limit 0}` in every mode: without it the engine frees that bone in fire mode and the whole piece would swing. Tracked guns: `{Rotate}` on both fire modes. A weapon that does not point ahead (SS-D flamer2 to flamer5) must not get `{Rotate}`: the turn order points the front of the vehicle at the target. The 22 stands of `mg_tripods` got the same fix ("Fix the stands"). A crew turns by itself only on AS64 1.3.0 Enhanced (`crewsTurnGuns`; conditions in CHANGES). In the older versions a gun with both parts may hold an enemy just outside its arc without turning until it gets an order, as the stock guns do [I, from the 1.3.0 code].
 
 ## Survey of every crewed cannon def (after the change)
 

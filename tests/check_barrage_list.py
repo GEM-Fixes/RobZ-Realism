@@ -2,7 +2,10 @@
 
 Fails when the list names a weapon that has no file, names one twice, or when a vehicle or gun has a weapon that looks
 like artillery (range over 250 m, {aimtype curved} or {burst ... {noaiming}}) and that the list does not name, neither
-as a weapon nor under "never". Reads the mod only, never the game's own files.
+as a weapon nor under "never". It also fails when a towed gun of the list cannot be turned by its crew for a target
+outside its arc: the first bone of its model has to be a joint ({bone revolute ...}), and its indirect weapon place
+"gun" needs {Rotate}. The same goes for the second fire mode, place "gun1_2", of a tracked gun without a turret.
+Reads the mod only, never the game's own files.
 
     python tests/check_barrage_list.py [mod folder]
 """
@@ -11,6 +14,8 @@ import re
 import sys
 
 RANGE_M = 250
+# Guns that no army can buy; left as they are.
+NOT_TURNED = {"k18.def", "120mm_l50.def", "120mm_l50_single.def"}
 
 
 def text(path):
@@ -67,6 +72,38 @@ class Stuff:
         return source
 
 
+def turn_faults(path, artillery):
+    """What keeps the crew of the towed gun `path` from turning it for one of the `artillery` weapons."""
+    source = text(path)
+    place = re.search(r'\{place "gun"', source)
+    model = re.search(r'\{extension "([^"]+\.mdl)"', source, re.I)
+    if not re.search(r'\{extender "cannon"', source) or not place or not model or path.name in NOT_TURNED:
+        return []
+    block = source[place.start():close(source, place.start())]
+    # A mortar is written {weapon "weapon 8cm_sgrw34"}: the word "weapon" is no part of the name on the list.
+    weapon = re.search(r'\{weapon\s+"(?:weapon\s+)?([^"]+)"', block)
+    if not weapon or weapon.group(1).lower() not in artillery:
+        return []
+    faults = []
+    if not re.search(r"\{rotate\}", block, re.I):
+        faults.append(f'{path.name}: place "gun" has no {{Rotate}}, so its crew never turns it for the barrage')
+    skeleton = text(path.parent / model.group(1))
+    if not re.search(r"\{bone\s+(\w*)", skeleton).group(1).lower() == "revolute":
+        faults.append(f"{path.name}: the first bone of {model.group(1)} is no joint, so its crew never turns it")
+    return faults
+
+
+def second_mode_faults(path):
+    """Whether the crew of the tracked gun `path` turns the vehicle in one fire mode only."""
+    source = text(path)
+    place = re.search(r'\{place "gun1_2"', source)
+    if not place or not re.search(r'\{props[^{}]*"-turret"', source) or not re.search(r'/properties/tank\.ext"', source):
+        return []
+    if re.search(r"\{rotate\}", source[place.start():close(source, place.start())], re.I):
+        return []
+    return [f'{path.name}: place "gun1_2" has no {{Rotate}}, so its crew never turns the vehicle in that fire mode']
+
+
 def looks_like_artillery(source):
     aim = re.findall(r"\{aimtype\s+(\w+)", source, re.I)
     # {range <best> <furthest>}: the first number is the range the crew fires at.
@@ -103,6 +140,10 @@ def main(argv):
             checked += 1
             if path not in known and looks_like_artillery(stuff.resolve(path)):
                 problems.append(f"{name} ({where}): looks like artillery, but the list does not name it")
+    artillery = {name.lower() for name, kind in listed.items() if kind != "never"}
+    for path in sorted((mod / "resource/entity/-vehicle").rglob("*.def")):
+        problems.extend(turn_faults(path, artillery))
+        problems.extend(second_mode_faults(path))
     for problem in problems:
         print(problem)
     print(f"{len(listed)} listed, {checked} vehicle weapons checked, {len(problems)} problems")

@@ -8,8 +8,10 @@
 		{sequence "fire" {speed 0.8}}
 		{sequence "hit" {speed 0.8}}
 	}
-	{bone "basis"
+	{bone revolute "basis"
 		{parameters "WheelRadius=0.4;"}
+		{limits 0 0}
+		{speed 0.002}
 		{Orientation
 			1	0	0
 			0	-1	0

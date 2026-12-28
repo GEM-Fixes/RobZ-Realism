@@ -6,7 +6,9 @@
 		{sequence "fire" {file "cartridge_belt.anm"} {speed 0.5}}
 		{sequence "close" {speed 0.5}}
 	}
-	{bone "basis"
+	{bone revolute "basis"
+		{limits 0 0}
+		{speed 0.003}
 		{Orientation
 			1	0	0
 			0	-1	0

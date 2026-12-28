@@ -60,6 +60,7 @@
 		}
 		{move {obstacle "close"}}
 		{attack {obstacle "open"}}
+		{rotate_ik_Limit 0}	; 2026-12-25 owner: "Fix those guns": the first bone of the model is a joint now; held at 0 deg in every mode, so the crew turns the piece and the base never swings under the aim (arc unchanged)
 	}
 
 	{Chassis "human_carrier"

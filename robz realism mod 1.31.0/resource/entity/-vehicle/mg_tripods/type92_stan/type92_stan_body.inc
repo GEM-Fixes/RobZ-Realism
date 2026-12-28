@@ -8,6 +8,7 @@
 		{type "mgun_main"}
 		;{LinkBone ""}
 		{weapon "type92_hmg" filled}
+		{Rotate}	; 2026-12-25 owner: "Fix the stands": past its arc the crew turns the gun; the line was missing
 	}
 }
 {extender "inventory"

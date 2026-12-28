@@ -11317,6 +11317,39 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and 4 s after the smoke starts, loaded: the cloud goes on and ends at its time. Open [I]: the zones rest on the base
                   game's /properties/piece.ext, which is not in this repository.
                   The script lines stand at the end of robz_load.inc (N-932).
+            N-951 TEST + OPEN 2026-12-25 fixed guns that could not turn to their target (owner: "are any other fixed gun units in robz missing their
+                  ability to turn to pivot", "Fix those guns", "Fix the stands"; CHANGES 2026-12-25). Read from the files, none run in the game.
+                  TEST, in game, target at 90 and 180 degrees, off Hold: (1) M7 Priest, Wespe, ISU-152, SU-76: the vehicle turns and fires in BOTH fire
+                  modes; (2) BM-8-24 and L3/35 flamethrower turn, the hull does not twist on its tracks (first bone is a joint now); (3) Flammpanzer 38, SS-D
+                  and SS-Ki turn the front to a target in range; (4) Gr.W. 34, PM-38, 4.2 inch, 60 mm Brandt, 15 cm Type 97: the crew picks the mortar up,
+                  turns, sets it up, fires; the base plate does not swing in single player; (5) 2 cm Type 2, 44M Buzoganyveto, DShK, Breda M31 and Breda-Safat
+                  stands: the same; the crew may now get up under fire to turn, see if that is wanted; (6) an old save with a mortar and a BM-8-24 loads.
+                  (7) The machine gun stands of mg_tripods (22 defs: Bren, Vickers, Browning M1917A1 and M1919A4, both M2HB, DS-39, Maxim, MG 34 and MG 42
+                  Lafette, SG-43, Type 92 and Type 1, ZB-53, Besa), owner "Fix the stands": an enemy behind the stand: the crew packs up, turns, sets up, fires;
+                  inside the arc nothing changes. Try it with one crew man left, on Hold, and with two enemies on opposite sides (no turning to and fro).
+                  A crew turns by itself only on AS64 1.3.0 Enhanced: off Hold, nobody to hit in the arc, enemy in view 3 s, no enemy soldier in view
+                  within 40 m. (8) Classic or the original game: a stand with one enemy inside and one just outside its arc: does it still fire at the
+                  one inside? It may hold the one outside, as the stock guns do.
+                  Review 2026-12-25 (3 readers, code only): no fault in the stands. BM-8-24 needs no {Rotate} of its own, it comes from the game's tank.ext.
+                  BL 4.5 inch still turns in place in single player and coop: the owner's "Multiplayer only".
+                  OPEN (a) none left of the towed, carried and tracked guns, but for (c).
+                  (b) Wheeled: all 30 with a limited arc, in the original game as well: T19, T48, T15, M15A1, M4 81 mm half-track, 250/7 mortar, 251/9, 251/10,
+                  251/1 Wurfrahmen, 250/10, 250/11, 251 Stuka zu Fuss, 7/2, Sd.Kfz. 8 Flak, 234/3, 234/4, Zgkw. 303(f), BM-13, BM-8-48, BM-31, Dodge WC55, Isuzu AA,
+                  Willys AT. No change in the mod: the next AS64 build (branch 1.3.0, feature wheeledTurnsForGun, Enhanced) lets them back and fill
+                  until the gun bears. Not M15A1, 7/2, Sd.Kfz. 8 and Isuzu AA: they turn nearly all round. The original game and Classic: still no turn.
+                  (c) Left on purpose: K18, 120 mm L/50; flamer2 to flamer5 of the SS-D and SS-Ki (they point to the sides and the rear). Owner's choice:
+                  flamethrowers and second guns in the hull of tanks with a turret (Churchill Crocodile, OT-34, OT-34-85, Chi-Ri, Ho-Ri).
+            N-950 TEST 2026-12-25 barrage guns that did not turn by themselves (owner: "they dont work in 180", "hold is not the issue"; CHANGES 2026-12-25).
+                  In game (AS64+, guns off Hold): (1) Long Tom, M115, BL 7.2, Obice 210, ML-20, 25-pounder, BL 4.5 with a target at 90 and 180
+                  degrees: the crew packs up, turns, sets up, fires; (2) the carriage does not swing under the aim in single player; (3) a save made
+                  during the turn, loaded: the gun ends its turn; (4) an old save with one of these guns loads (the first bone is a joint now) [T].
+                  (a) M7 Priest and the other tracked self-propelled guns: changed in the engine, not in the mod (as2 branch 1.3.0, 2026-12-25, not
+                  committed, not built, not run). A player's vehicle starts on hold position and the barrage refused every place it had to turn for;
+                  now it turns its hull on hold position too. Needs the next AS64 build. If a Priest still waits: `dbg_guns 1` in the console names
+                  the reason in game.log. (b) Long Tom and BL 7.2 turn a full circle in 120 s: the engine's limit for one barrage is now 120 s, was 60 s
+                  (same change). A half turn takes 75 to 90 s, estimated; on soft ground it may still be too short [T].
+                  (c) T19 and every other wheeled fixed gun: no change in the mod, the next AS64 build drives them round (N-951 d). (d) K18 and
+                  120 mm L/50 have the same plain bone, no army buys them: left.
             N-949 TEST 2026-12-25 one burst per hit, loudness of big explosions and mortars (CHANGES 2026-12-25). In game: (1) game.log has no error of generic.inc;
                   (2) HE, a rifle grenade and white phosphorus low and high on wood, concrete, sand, ice, a tank, a soldier, a boat, and at a shore: one burst;
                   (3) 203 mm, bomb, 15 cm and satchel at 60 and 300 m; (4) all mortars at 60 to 200 m, the hand-carried ones too.
