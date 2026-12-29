@@ -1,5 +1,6 @@
 """Optional historical support. Counts are playable detachments, not whole parent units."""
 from collections import namedtuple
+import specialists
 
 Offer = namedtuple('Offer', 'kind army year sectors card role count platoon profile phase title unit source')
 offers = {
@@ -59,6 +60,7 @@ def build(shops, variant, save):
         labels[o.kind][key] = o.title
         labels['unit'][key] = o.unit
         labels['table'][key] = f'Game detachment of {o.count} vehicles, {o.platoon} per call'
+    specialists.append(shops, variant, blocks, labels)
     text = ['{tags', '\t{"mp"', '\t\t{"conquest"']
     for group, entries in labels.items():
         text.append('\t\t\t{"%s"' % group)

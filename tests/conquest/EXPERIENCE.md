@@ -75,3 +75,24 @@ The audit compared armour in named battalions, attachments and sections across a
 The 1943 Kharkov setting already includes the July Kursk fighting. The Dnieper includes late 1943 and the KV-85s of the 34th Guards Heavy Tank Regiment. The SU-76 was available in the generic Soviet list but missing from the named Dnieper choices. The Guards shop has an early T-34-85 named t34_3_43, but its purchase tags are 44 and 45. [Early T-34-85 fielding](https://battlefield.ru/content/view/85/lang%2Cen/) and [KV-85 fielding](https://www.tankarchives.com/2019/12/kotins-bobtail.html) support keeping this boundary.
 
 [Reinforcement sources and settings](reinforcements.py) add three company-slot detachments and five sections. They are optional, using the preset MP and existing experience rules. Vehicle counts are gameplay estimates. The new options add six cards, bringing the English card total to 6,594. The comparison test checks these separately from the baseline and the ten sector splits.
+
+## Optional specialists and mixed equipment
+
+The [specialist roster](specialists.txt) adds 46 company-slot choices and five sections across the 30 sectors. The existing battalions, companies and sections keep their composition, manpower, quantities, platoon sizes and prices. No formation condition or strength tiers are introduced. Each line in the catalogue identifies the army, year, sectors, experience profile, display text and purchases for a separate attachment.
+
+The titles describe tactical roles. Each group is a representative game detachment. The composition and counts are design estimates using equipment available to the army and period. A crossing party fights on foot, and a bunker detachment brings the defenders and weapons. Neither adds map structures or new crossing mechanics. No horse team was available in the loaded presets. The catalogue uses foot columns, trucks, carriers and existing towed units.
+
+The mixed Guards group pairs three T-34-76s with four T-34-85s and distinguishes tank crews from the SMG riders. The mixed Sherman section adds a choice of one rocket-equipped Tulip, two standard Shermans and a Firefly, alongside the existing three-Tulip section. Other examples include rear-area security squads with captured guns, an American patrol with captured transport and a combined infantry and AVRE breach team.
+
+The new cards use the experience generator's RobZ infantry calculation and preserve fixed equipment prices. The five special ammunition loads trade existing rounds one for one. The ZiS-3 and PaK 40 gain armour-piercing rounds. The leIG 18, Type 41 and M4A3 (75 mm) gain high explosive. These use the standard gun and preserve the starting chamber. The checker compares each new definition with its source and verifies total ammunition counts.
+
+The English card total is now 6,718. Run both checks above after rebuilding. The specialist checks include all 30 sector/year and army combinations represented by the catalogue, crew manifests, offer IDs, referenced equipment families and ammunition loads.
+
+### Selected historical references
+
+* [German motorized reconnaissance battalions in North Africa](https://www.generalstaff.org/NAF/Pt_I_1941-1942/942gimc.pdf#page=1)
+* [Soviet tank formations and equipment](https://cgsc.contentdm.oclc.org/digital/api/collection/p15040coll6/id/5358/download#page=13)
+* [Terrain Factors in the Russian Campaign](https://history.army.mil/Portals/143/Images/Publications/Publication%20By%20Title%20Images/T%20PDF/CMH_Pub_104-5.pdf#page=31)
+* [Sherman with RP-3 rockets in Germany, IWM BU 3158](https://commons.wikimedia.org/wiki/File%3ASherman_tank_with_RP-3_rockets_Germany_06-04-1945_IWM_BU_3158.jpg)
+* [Australian War Memorial, 2/3rd Independent Company](https://collection.awm.gov.au/U56148)
+* [US Marine Corps, Victory and Occupation](https://www.marines.mil/portals/1/Publications/History%20of%20U.S.%20Marine%20Corps%20Operations%20in%20WWII%20Vol%20V_Victory%20and%20Occupation%20%20PCN%2019000262800.pdf#page=63)

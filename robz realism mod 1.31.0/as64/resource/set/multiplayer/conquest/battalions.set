@@ -19426,4 +19426,469 @@
 			{medium_tank "t34_3_guard_vet_2_cq" 10 3 4 750}
 		}
 	}
+	{attached "rus_factory_storm" "rus" "mp/conquest/company/rus_factory_storm"
+		{years 42} {sectors "volga"}
+		{unit "mp/conquest/unit/rus_factory_storm"} {table "mp/conquest/table/rus_factory_storm"}
+		{units
+			{assault "smgs_41_2_cq(rus)" 4 3 10 128}
+			{engineer "sapper_42_2_cq(rus)" 2 2 9 133}
+			{engineer "flamers_cq_cq(rus)" 2 2 2 56}
+			{machine_gun "maxim_1910_30_2_cq_cq" 2 2 2 125}
+		}
+	}
+	{attached "ger_factory_pioneers" "ger" "mp/conquest/company/ger_factory_pioneers"
+		{years 42} {sectors "volga"}
+		{unit "mp/conquest/unit/ger_factory_pioneers"} {table "mp/conquest/table/ger_factory_pioneers"}
+		{units
+			{engineer "pioneers_42_2_cq(ger)" 4 2 10 180}
+			{engineer "flamers_cq_2_cq(ger)" 2 2 2 57}
+			{infantry_gun "75mm_leig18_cq_vet_2_cq" 2 2 2 320}
+			{mortar "sgrw_34_ger_2_cq" 2 2 2 320}
+		}
+	}
+	{attached "rus_kursk_belt" "rus" "mp/conquest/company/rus_kursk_belt"
+		{years 43} {sectors "kharkov"}
+		{unit "mp/conquest/unit/rus_kursk_belt"} {table "mp/conquest/table/rus_kursk_belt"}
+		{units
+			{at_gun "m42_vet_vet_2_cq" 2 2 2 175}
+			{at_gun "zis3_cq_cq" 2 2 2 255}
+			{at_infantry "at_rifles_43_cq(rus)" 4 2 2 82}
+			{engineer "at_miners_sb_2_vet_cq(rus)" 2 2 4 150}
+			{machine_gun "maxim_1910_30_vet_cq" 2 2 2 130}
+		}
+	}
+	{attached "ger_panzer_screen" "ger" "mp/conquest/company/ger_panzer_screen"
+		{years 43} {sectors "kharkov" "dnieper"}
+		{unit "mp/conquest/unit/ger_panzer_screen"} {table "mp/conquest/table/ger_panzer_screen"}
+		{units
+			{light_vehicle "sdkfz222_cq_vet_cq" 3 2 2 230}
+			{light_vehicle "sdkfz223_cq_2_cq" 1 1 2 180}
+			{light_vehicle "np_sdkfz251_9_2_vet_vet_cq" 2 2 3 280}
+			{mortar "np_sdkfz250_7_vet_2_2_cq" 2 2 4 370}
+		}
+	}
+	{attached "rus_crossing_wave" "rus" "mp/conquest/company/rus_crossing_wave"
+		{years 43} {sectors "dnieper"}
+		{unit "mp/conquest/unit/rus_crossing_wave"} {table "mp/conquest/table/rus_crossing_wave"}
+		{units
+			{assault "river_assault_smg_cq_2_cq(rus)" 4 3 8 118}
+			{rifle "beachhead_rifles_43_cq_cq_cq(rus)" 3 3 9 146}
+			{engineer "sapper_squad_2_cq_cq(rus)" 2 2 9 153}
+			{mortar "bm_37_cq_cq_cq" 2 2 2 350}
+		}
+	}
+	{attached "rus_bridgehead_salvage" "rus" "mp/conquest/company/rus_bridgehead_salvage"
+		{years 43} {sectors "dnieper"}
+		{unit "mp/conquest/unit/rus_bridgehead_salvage"} {table "mp/conquest/table/rus_bridgehead_salvage"}
+		{units
+			{at_gun "np_pak40_cq_vet_cq(rus)" 2 2 2 400}
+			{infantry_gun "75mm_leig18_cq_2_cq(rus)" 2 2 2 320}
+			{machine_gun "maxim_1910_30_vet_2_cq" 2 2 2 130}
+			{rifle "riflemans_vet_vet_cq(rus)" 2 2 11 165}
+		}
+	}
+	{attached "grd_breakthrough_fire" "rus_guard" "mp/conquest/company/grd_breakthrough_fire"
+		{years 44} {sectors "vistula"}
+		{unit "mp/conquest/unit/grd_breakthrough_fire"} {table "mp/conquest/table/grd_breakthrough_fire"}
+		{units
+			{artillery "203b4_guard_2_2_cq(rus_guard)" 2 2 2 1300}
+			{artillery "zis3_towed_guard_vet_cq" 4 2 4 402}
+			{mortar "pm_38_vet_cq_2_cq" 3 2 2 988}
+		}
+	}
+	{attached "grd_mixed_desant" "rus_guard" "mp/conquest/company/grd_mixed_desant"
+		{years 44} {sectors "vistula"}
+		{unit "mp/conquest/unit/grd_mixed_desant"} {table "mp/conquest/table/grd_mixed_desant"}
+		{units
+			{medium_tank "t34_2_riders_cq(rus_guard)" 3 2 8 499}
+			{medium_tank "t34_3_riders_cq(rus_guard)" 4 2 8 819}
+			{assault "elite_guards_smg_cq_2_2_cq(rus_guard)" 2 2 10 158}
+			{engineer "sapper_squad_2_vet_cq(rus_guard)" 1 1 8 151}
+		}
+	}
+	{attached "rus_mobile_flank" "rus" "mp/conquest/company/rus_mobile_flank"
+		{years 44} {sectors "vistula"}
+		{unit "mp/conquest/unit/rus_mobile_flank"} {table "mp/conquest/table/rus_mobile_flank"}
+		{units
+			{rifle "motorcycle_infantry_cq_vet_cq(rus)" 4 3 9 147}
+			{at_gun "m42_vet_cq_2_cq" 2 2 2 150}
+			{mortar "bm_37_seq_2_cq_cq(rus)" 2 2 2 350}
+			{light_vehicle "m72_2_cq" 3 2 2 95}
+		}
+	}
+	{attached "rus_block_assault" "rus" "mp/conquest/company/rus_block_assault"
+		{years 45} {sectors "oder"}
+		{unit "mp/conquest/unit/rus_block_assault"} {table "mp/conquest/table/rus_block_assault"}
+		{units
+			{engineer "assault_sapper_vet_cq(rus)" 3 2 10 179}
+			{engineer "assault_demolition_cq_2_cq(rus)" 2 2 6 95}
+			{assault "flamethrower_squad_2_cq(rus)" 2 2 7 227}
+			{assault "shock_assault_43_2_2_cq(rus)" 3 3 9 174}
+			{assault_gun "isu152_2_2_cq" 2 2 5 900}
+			{infantry_gun "m43_cq_cq" 2 2 2 350}
+		}
+	}
+	{attached "ger_oder_hunters" "ger" "mp/conquest/company/ger_oder_hunters"
+		{years 45} {sectors "oder"}
+		{unit "mp/conquest/unit/ger_oder_hunters"} {table "mp/conquest/table/ger_oder_hunters"}
+		{units
+			{at_infantry "panzerfaust_hunters_cq_2_cq(ger)" 5 2 5 73}
+			{at_infantry "bazookers_cq_2_cq(ger)" 3 2 2 90}
+			{at_gun "np_pak40_vet_vet_2_cq" 2 2 2 400}
+			{engineer "at_miners_sb_vet_vet_cq(ger)" 2 2 4 150}
+			{rifle "home_guards_cq_2_cq(ger)" 3 3 10 116}
+		}
+	}
+	{attached "eng_breach_lane" "eng" "mp/conquest/company/eng_breach_lane"
+		{years 44} {sectors "normandy"}
+		{unit "mp/conquest/unit/eng_breach_lane"} {table "mp/conquest/table/eng_breach_lane"}
+		{units
+			{assault_gun "churchill_avre_vet_2_cq" 2 2 4 600}
+			{engineer "bangalore_party_cq_2_cq(eng)" 3 2 8 114}
+			{engineer "pioneers_44_cq_vet_cq(eng)" 2 2 12 272}
+			{rifle "riflemans_44_vet_vet_cq(eng)" 3 3 10 214}
+			{machine_gun "303_bren_tripod_cq_2_cq" 2 2 2 100}
+		}
+	}
+	{attached "usa_bocage_breach" "usa" "mp/conquest/company/usa_bocage_breach"
+		{years 44} {sectors "normandy" "seine"}
+		{unit "mp/conquest/unit/usa_bocage_breach"} {table "mp/conquest/table/usa_bocage_breach"}
+		{units
+			{medium_tank "m4a3_75_seq_vet_2_vet_cq(usa)" 3 2 5 350}
+			{engineer "demolition_engineer_cq_2_cq(usa)" 2 2 12 209}
+			{engineer "engineer_line_rifle_cq_cq_2_cq(usa)" 3 2 12 226}
+			{machine_gun "browning_30cal_2_vet_cq" 2 2 2 110}
+			{mortar "60mm_brandt_usa_vet_2_cq" 2 2 1 220}
+		}
+	}
+	{attached "ger_normandy_guns" "ger" "mp/conquest/company/ger_normandy_guns"
+		{years 44} {sectors "normandy" "seine"}
+		{unit "mp/conquest/unit/ger_normandy_guns"} {table "mp/conquest/table/ger_normandy_guns"}
+		{units
+			{at_gun "pak38_2_vet_2_cq" 3 2 2 180}
+			{at_gun "np_pak40_towed_2_cq" 2 2 4 475}
+			{machine_gun "mg42_lafette_seq_2_vet_cq(ger)" 2 2 2 150}
+			{engineer "at_miners_sb_cq_vet_cq(ger)" 1 1 4 150}
+		}
+	}
+	{attached "eng_seine_pursuit" "eng" "mp/conquest/company/eng_seine_pursuit"
+		{years 44} {sectors "seine"}
+		{unit "mp/conquest/unit/eng_seine_pursuit"} {table "mp/conquest/table/eng_seine_pursuit"}
+		{units
+			{light_vehicle "staghound_2_cq_cq" 2 2 4 300}
+			{light_vehicle "mk2daimler_43_vet_cq_cq" 3 2 3 200}
+			{light_vehicle "willysmb_eng_cq_cq" 2 2 3 105}
+			{rifle "mech_rifles_44_cq_2_cq(eng)" 2 2 10 331}
+		}
+	}
+	{attached "usa_towed_ardennes" "usa" "mp/conquest/company/usa_towed_ardennes"
+		{years 445} {sectors "ardennes"}
+		{unit "mp/conquest/unit/usa_towed_ardennes"} {table "mp/conquest/table/usa_towed_ardennes"}
+		{units
+			{at_gun "np_m5cannon_towed_2_vet_cq" 4 2 4 485}
+			{rifle "riflemans_cq_2_2_cq(usa)" 3 3 12 206}
+			{at_infantry "bazookers_2_2_2_cq(usa)" 2 2 2 56}
+			{machine_gun "browning_30cal_2_vet_cq" 2 2 2 110}
+		}
+	}
+	{attached "ger_alarm_cordon" "ger" "mp/conquest/company/ger_alarm_cordon"
+		{years 445} {sectors "ardennes" "low_countries"}
+		{unit "mp/conquest/unit/ger_alarm_cordon"} {table "mp/conquest/table/ger_alarm_cordon"}
+		{units
+			{rifle "alarm_unit_cq_vet_cq(ger)" 5 3 9 135}
+			{rifle "older_men_captured_cq_2_cq(ger)" 3 3 10 98}
+			{at_gun "zis3_cq_cq(ger)" 2 2 2 255}
+			{machine_gun "mg34_lafette_seq_2_cq(ger)" 2 2 2 130}
+		}
+	}
+	{attached "eng_canal_guard" "eng" "mp/conquest/company/eng_canal_guard"
+		{years 445} {sectors "low_countries"}
+		{unit "mp/conquest/unit/eng_canal_guard"} {table "mp/conquest/table/eng_canal_guard"}
+		{units
+			{light_vehicle "universal_carrier_wasp_cq_vet_cq(eng)" 2 2 2 350}
+			{engineer "bridge_demolition_cq_cq_cq(eng)" 2 2 5 75}
+			{rifle "riflemans_can_2_cq_cq(eng)" 4 3 10 156}
+			{machine_gun "303_vickers_mkiv_2_vet_cq" 2 2 2 100}
+			{mortar "ml_3_inch_mk_ii_vet_cq_cq" 2 2 2 340}
+		}
+	}
+	{attached "ger_rhine_sailors" "ger" "mp/conquest/company/ger_rhine_sailors"
+		{years 45} {sectors "rhine"}
+		{unit "mp/conquest/unit/ger_rhine_sailors"} {table "mp/conquest/table/ger_rhine_sailors"}
+		{units
+			{rifle "naval_infantry_vet_cq(ger)" 4 3 9 140}
+			{rifle "airmen_rifle_cq_cq_cq(ger)" 4 3 10 104}
+			{aa_gun "2cm_flak38_vet_vet_vet_cq" 2 2 2 200}
+			{machine_gun "mg34_lafette_2_2_2_cq" 2 2 2 150}
+		}
+	}
+	{attached "usa_rhine_motor" "usa" "mp/conquest/company/usa_rhine_motor"
+		{years 45} {sectors "rhine"}
+		{unit "mp/conquest/unit/usa_rhine_motor"} {table "mp/conquest/table/usa_rhine_motor"}
+		{units
+			{rifle "captured_truck_rifle_cq_2_cq(usa)" 2 2 12 210}
+			{light_vehicle "kubel_mgun_cq_2_cq(usa)" 1 1 3 160}
+			{light_vehicle "m8grayhound_2_vet_2_cq" 3 2 3 220}
+			{light_vehicle "m20_vet_2_2_cq" 2 2 2 155}
+		}
+	}
+	{attached "ger_desert_patrol" "ger" "mp/conquest/company/ger_desert_patrol"
+		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
+		{unit "mp/conquest/unit/ger_desert_patrol"} {table "mp/conquest/table/ger_desert_patrol"}
+		{units
+			{rifle "krad_rifles_cq_cq(ger)" 3 3 12 179}
+			{light_vehicle "r12_34_2_2_cq" 4 2 2 100}
+			{light_vehicle "sdkfz222_2_cq_cq" 2 2 2 230}
+			{light_vehicle "sdkfz223_2_vet_cq" 1 1 2 180}
+			{infantry_gun "75mm_leig18_2_cq_2_cq" 1 1 2 320}
+		}
+	}
+	{attached "ita_desert_scouts" "axis_minor" "mp/conquest/company/ita_desert_scouts"
+		{years 42} {sectors "benghazi" "tobruk"}
+		{unit "mp/conquest/unit/ita_desert_scouts"} {table "mp/conquest/table/ita_desert_scouts"}
+		{units
+			{rifle "bersaglieri_motorcycle_42_vet_2_cq(axis_minor)" 3 3 11 162}
+			{light_vehicle "ab41_cq_cq" 3 2 4 190}
+			{rifle "bersaglieri_mot_41_2_cq(axis_minor)" 2 2 12 173}
+		}
+	}
+	{attached "eng_desert_box" "eng" "mp/conquest/company/eng_desert_box"
+		{years 42} {sectors "el_alamein" "benghazi"}
+		{unit "mp/conquest/unit/eng_desert_box"} {table "mp/conquest/table/eng_desert_box"}
+		{units
+			{at_gun "qf2_40_vet_cq" 3 2 2 225}
+			{at_gun "qf6_42_2_2_cq" 2 2 2 350}
+			{machine_gun "303_vickers_mkiv_cq_cq_cq" 3 2 2 125}
+			{engineer "at_miners_sb_2_vet_cq(eng)" 2 2 4 150}
+			{rifle "desert_motor_team_2_cq(eng)" 2 2 6 102}
+		}
+	}
+	{attached "eng_carrier_mortars" "eng" "mp/conquest/company/eng_carrier_mortars"
+		{years 42} {sectors "tobruk" "benghazi"}
+		{unit "mp/conquest/unit/eng_carrier_mortars"} {table "mp/conquest/table/eng_carrier_mortars"}
+		{units
+			{mortar "gun_carrier_3_inch_cq_2_vet_cq" 3 2 4 390}
+			{rifle "desert_carrier_section_cq(eng)" 2 2 9 236}
+			{light_vehicle "humber_vet_2_2_cq" 2 2 4 240}
+		}
+	}
+	{attached "ger_mixed_pak_africa" "ger" "mp/conquest/company/ger_mixed_pak_africa"
+		{years 43} {sectors "tripoli" "tunisia"}
+		{unit "mp/conquest/unit/ger_mixed_pak_africa"} {table "mp/conquest/table/ger_mixed_pak_africa"}
+		{units
+			{at_gun "pak38_cq_2_cq" 3 2 2 180}
+			{at_gun "np_pak40_2_cq" 2 2 2 400}
+			{machine_gun "mg42_lafette_2_2_cq" 2 2 2 180}
+			{mortar "sgrw_34_ger_cq_vet_cq" 2 2 2 320}
+		}
+	}
+	{attached "eng_gap_party" "eng" "mp/conquest/company/eng_gap_party"
+		{years 43} {sectors "tripoli" "tunisia"}
+		{unit "mp/conquest/unit/eng_gap_party"} {table "mp/conquest/table/eng_gap_party"}
+		{units
+			{engineer "mine_clearing_team_cq_cq_cq(eng)" 3 2 5 68}
+			{engineer "assault_pioneers_vet_cq(eng)" 2 2 10 141}
+			{rifle "desert_motor_team_2_2_cq(eng)" 3 3 6 101}
+			{light_vehicle "universal_carrier_seq_vet_2_cq(eng)" 2 2 2 125}
+		}
+	}
+	{attached "usa_tunis_mortars" "usa" "mp/conquest/company/usa_tunis_mortars"
+		{years 43} {sectors "tunisia"}
+		{unit "mp/conquest/unit/usa_tunis_mortars"} {table "mp/conquest/table/usa_tunis_mortars"}
+		{units
+			{mortar "m4halftrack_vet_cq_cq" 3 2 5 535}
+			{machine_gun "browning_m2hb_2_vet_cq" 2 2 2 150}
+			{rifle "riflemans_43_2_cq_cq(usa)" 2 2 12 211}
+		}
+	}
+	{attached "jap_jungle_infiltration" "jap" "mp/conquest/company/jap_jungle_infiltration"
+		{years 42} {sectors "guadalcanal" "buna"}
+		{unit "mp/conquest/unit/jap_jungle_infiltration"} {table "mp/conquest/table/jap_jungle_infiltration"}
+		{units
+			{rifle "riflemans_t96_42_vet_2_vet_cq(jap)" 6 3 15 209}
+			{engineer "jap_engineers_2_2_cq(jap)" 2 2 12 125}
+			{mortar "type89mortarinf_cq(jap)" 4 2 2 69}
+			{sniper "snipers_2_2_cq(jap)" 2 2 1 66}
+		}
+	}
+	{attached "usa_perimeter" "usa" "mp/conquest/company/usa_perimeter"
+		{years 42} {sectors "guadalcanal" "buna"}
+		{unit "mp/conquest/unit/usa_perimeter"} {table "mp/conquest/table/usa_perimeter"}
+		{units
+			{machine_gun "browning_30cal_2_2_cq" 4 2 2 130}
+			{machine_gun "browning_m2hb_cq_vet_2_cq" 2 2 2 200}
+			{mortar "81mm_brandt_usa_cq_vet_vet_cq" 3 2 2 385}
+			{rifle "riflemans_vet_2_2_2_cq(usa)" 3 3 12 194}
+		}
+	}
+	{attached "usa_island_pioneers" "usa" "mp/conquest/company/usa_island_pioneers"
+		{years 43} {sectors "gilberts_solomons"}
+		{unit "mp/conquest/unit/usa_island_pioneers"} {table "mp/conquest/table/usa_island_pioneers"}
+		{units
+			{engineer "engineers_vet_vet_2_cq(usa)" 3 2 12 272}
+			{engineer "flamers_43_cq_cq(usa)" 3 2 2 58}
+			{machine_gun "marine_machine_gun_43_cq_cq_2_cq(usa)" 3 2 6 166}
+			{mortar "marine_60mm_mortar_43_cq_vet_vet_cq(usa)" 2 2 5 276}
+		}
+	}
+	{attached "eng_laepatrol" "eng" "mp/conquest/company/eng_laepatrol"
+		{years 43} {sectors "lae"}
+		{unit "mp/conquest/unit/eng_laepatrol"} {table "mp/conquest/table/eng_laepatrol"}
+		{units
+			{rifle "australian_jungle_rifle_cq_vet_cq(eng)" 4 3 11 173}
+			{rifle "papuan_infantry_cq_vet_cq(eng)" 2 2 10 156}
+			{machine_gun "303_bren_tripod_2_vet_2_cq" 2 2 2 100}
+			{mortar "light_mortar_eng_2_2_2_cq" 2 2 2 55}
+		}
+	}
+	{attached "jap_cave_screen" "jap" "mp/conquest/company/jap_cave_screen"
+		{years 44} {sectors "saipan" "biak"}
+		{unit "mp/conquest/unit/jap_cave_screen"} {table "mp/conquest/table/jap_cave_screen"}
+		{units
+			{engineer "tunnel_digger_vet_cq(jap)" 2 2 1 150}
+			{machine_gun "type92_stan_vet_2_cq_cq" 4 2 2 110}
+			{mortar "type89mortarinf_44_cq(jap)" 3 2 2 67}
+			{engineer "demolition_team_cq_vet_2_cq(jap)" 2 2 5 52}
+			{rifle "riflemans_t96_44_cq_vet_cq(jap)" 3 3 16 214}
+		}
+	}
+	{attached "usa_island_mortars" "usa" "mp/conquest/company/usa_island_mortars"
+		{years 44} {sectors "saipan" "biak"}
+		{unit "mp/conquest/unit/usa_island_mortars"} {table "mp/conquest/table/usa_island_mortars"}
+		{units
+			{mortar "81mm_brandt_usa_cq_cq_cq" 4 2 2 385}
+			{mortar "60mm_brandt_usa_cq_2_cq" 3 2 1 220}
+			{machine_gun "browning_30cal_cq_cq_cq" 3 2 2 110}
+		}
+	}
+	{attached "usa_leyte_road" "usa" "mp/conquest/company/usa_leyte_road"
+		{years 445} {sectors "leyte"}
+		{unit "mp/conquest/unit/usa_leyte_road"} {table "mp/conquest/table/usa_leyte_road"}
+		{units
+			{engineer "engineer_line_rifle_cq_vet_cq(usa)" 3 2 12 219}
+			{engineer "demolition_engineer_cq_vet_cq(usa)" 2 2 12 198}
+			{machine_gun "browning_30cal_cq_cq_cq" 2 2 2 110}
+			{mortar "81mm_brandt_usa_vet_cq" 2 2 2 385}
+		}
+	}
+	{attached "jap_island_close" "jap" "mp/conquest/company/jap_island_close"
+		{years 45} {sectors "iwo_jima" "okinawa"}
+		{unit "mp/conquest/unit/jap_island_close"} {table "mp/conquest/table/jap_island_close"}
+		{units
+			{engineer "tunnel_digger_cq_cq(jap)" 2 2 1 150}
+			{engineer "demolition_team_cq_cq_2_cq(jap)" 3 2 5 52}
+			{at_infantry "jap_tank_fighters_2_cq(jap)" 3 2 6 62}
+			{machine_gun "type92_stan_vet_vet_vet_cq" 3 2 2 110}
+			{infantry_gun "type41_mountaingun_cq_2_cq_cq" 2 2 2 300}
+		}
+	}
+	{attached "usa_pac_assault" "usa" "mp/conquest/company/usa_pac_assault"
+		{years 45} {sectors "iwo_jima" "okinawa"}
+		{unit "mp/conquest/unit/usa_pac_assault"} {table "mp/conquest/table/usa_pac_assault"}
+		{units
+			{engineer "marine_pioneer_cq_2_cq(usa)" 4 2 12 208}
+			{engineer "flamers_vet_2_2_cq(usa)" 3 2 2 57}
+			{mortar "marine_60mm_mortar_44_cq_vet_2_vet_cq(usa)" 3 2 6 293}
+			{machine_gun "browning_30cal_vet_2_2_cq" 2 2 2 110}
+		}
+	}
+	{attached "usa_luzon_guide" "usa" "mp/conquest/company/usa_luzon_guide"
+		{years 45} {sectors "luzon"}
+		{unit "mp/conquest/unit/usa_luzon_guide"} {table "mp/conquest/table/usa_luzon_guide"}
+		{units
+			{rifle "filipino_guerrilla_rifle_cq_2_cq(usa)" 3 3 10 165}
+			{rifle "riflemans_bar_vet_vet_vet_cq(usa)" 3 3 12 240}
+			{mortar "60mm_brandt_usa_vet_cq_cq" 2 2 1 220}
+			{engineer "engineers_cq_vet_2_cq(usa)" 1 1 12 270}
+		}
+	}
+	{attached "jap_rangoon_cutoff" "jap" "mp/conquest/company/jap_rangoon_cutoff"
+		{years 42} {sectors "rangoon"}
+		{unit "mp/conquest/unit/jap_rangoon_cutoff"} {table "mp/conquest/table/jap_rangoon_cutoff"}
+		{units
+			{engineer "roadblock_engineers_cq_2_cq(jap)" 2 2 8 87}
+			{rifle "riflemans_42_vet_cq(jap)" 4 3 15 197}
+			{machine_gun "type92_stan_vet_2_cq" 2 2 2 110}
+			{mortar "type89mortarinf_vet_vet_cq(jap)" 3 2 2 87}
+		}
+	}
+	{attached "eng_burma_rearguard" "eng" "mp/conquest/company/eng_burma_rearguard"
+		{years 42} {sectors "rangoon"}
+		{unit "mp/conquest/unit/eng_burma_rearguard"} {table "mp/conquest/table/eng_burma_rearguard"}
+		{units
+			{light_vehicle "universal_carrier_2_vet_cq" 3 2 2 125}
+			{rifle "riflemans_ind_2_cq(eng)" 4 3 12 172}
+			{machine_gun "303_bren_tripod_cq_2_2_cq" 2 2 2 100}
+			{at_infantry "at_rifles_vet_2_cq(eng)" 2 2 2 75}
+		}
+	}
+	{attached "jap_donbaik_posts" "jap" "mp/conquest/company/jap_donbaik_posts"
+		{years 43} {sectors "arakan"}
+		{unit "mp/conquest/unit/jap_donbaik_posts"} {table "mp/conquest/table/jap_donbaik_posts"}
+		{units
+			{machine_gun "type92_stan_vet_2_2_cq" 4 2 2 110}
+			{infantry_gun "type41_mountaingun_2_vet_cq_cq" 2 2 2 300}
+			{engineer "jap_engineers_vet_2_cq(jap)" 2 2 12 125}
+			{rifle "riflemans_42_cq_cq(jap)" 3 3 15 218}
+		}
+	}
+	{attached "jap_arakan_patrol" "jap" "mp/conquest/company/jap_arakan_patrol"
+		{years 43} {sectors "arakan"}
+		{unit "mp/conquest/unit/jap_arakan_patrol"} {table "mp/conquest/table/jap_arakan_patrol"}
+		{units
+			{rifle "riflemans_t96_42_cq_2_vet_cq(jap)" 4 3 15 209}
+			{sniper "snipers_2_cq(jap)" 2 2 1 63}
+			{mortar "type89mortarinf_cq_cq(jap)" 3 2 2 69}
+		}
+	}
+	{attached "eng_arakan_column" "eng" "mp/conquest/company/eng_arakan_column"
+		{years 43} {sectors "arakan"}
+		{unit "mp/conquest/unit/eng_arakan_column"} {table "mp/conquest/table/eng_arakan_column"}
+		{units
+			{rifle "riflemans_ind_2_vet_vet_cq(eng)" 4 3 12 174}
+			{rifle "riflemans_gurkha_2_2_cq(eng)" 2 2 12 175}
+			{machine_gun "303_bren_tripod_vet_vet_2_cq" 2 2 2 100}
+			{mortar "light_mortar_eng_2_2_2_cq" 3 2 2 55}
+		}
+	}
+	{attached "eng_donbaik_assault" "eng" "mp/conquest/company/eng_donbaik_assault"
+		{years 43} {sectors "arakan"}
+		{unit "mp/conquest/unit/eng_donbaik_assault"} {table "mp/conquest/table/eng_donbaik_assault"}
+		{units
+			{engineer "assault_pioneers_cq_cq(eng)" 3 2 10 141}
+			{engineer "mine_clearing_team_cq_2_2_cq(eng)" 2 2 5 68}
+			{rifle "riflemans_ind_vet_cq_vet_cq(eng)" 4 3 12 182}
+			{mortar "ml_3_inch_mk_ii_vet_vet_cq" 2 2 2 340}
+		}
+	}
+	{attached "eng_imphal_relay" "eng" "mp/conquest/company/eng_imphal_relay"
+		{years 44} {sectors "imphal"}
+		{unit "mp/conquest/unit/eng_imphal_relay"} {table "mp/conquest/table/eng_imphal_relay"}
+		{units
+			{rifle "riflemans_ind_cq_2_vet_cq(eng)" 4 3 12 185}
+			{machine_gun "303_vickers_mkiv_cq_cq_2_cq" 2 2 2 100}
+			{mortar "ml_3_inch_mk_ii_2_2_vet_cq" 3 2 2 340}
+			{engineer "pioneers_44_2_cq_cq(eng)" 1 1 12 278}
+		}
+	}
+	{attached "eng_irrawaddy_sappers" "eng" "mp/conquest/company/eng_irrawaddy_sappers"
+		{years 445} {sectors "irrawaddy"}
+		{unit "mp/conquest/unit/eng_irrawaddy_sappers"} {table "mp/conquest/table/eng_irrawaddy_sappers"}
+		{units
+			{engineer "pioneers_vet_2_cq(eng)" 3 2 12 274}
+			{rifle "riflemans_ind_cq_vet_2_cq(eng)" 4 3 12 185}
+			{mortar "ml_3_inch_mk_ii_2_2_vet_cq" 2 2 2 340}
+			{machine_gun "303_bren_tripod_cq_vet_2_cq" 2 2 2 100}
+		}
+	}
+	{attached "eng_burma_mobile" "eng" "mp/conquest/company/eng_burma_mobile"
+		{years 45} {sectors "meiktila"}
+		{unit "mp/conquest/unit/eng_burma_mobile"} {table "mp/conquest/table/eng_burma_mobile"}
+		{units
+			{rifle "ind_lorried_rifle_cq_2_cq(eng)" 3 3 12 197}
+			{light_vehicle "humber_cq_2_2_cq" 2 2 4 240}
+			{light_vehicle "universal_carrier_cq_vet_cq" 2 2 2 125}
+			{mortar "ml_3_inch_mk_ii_2_2_cq_cq" 2 2 2 340}
+		}
+	}
 }

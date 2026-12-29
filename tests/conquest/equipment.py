@@ -16,7 +16,7 @@ weapons = {}
 
 
 def original(name):
-    return parents.get(name, re.sub('_cx[ve]$', '', name))
+    return parents.get(name, re.sub('(_cx[ve]|_cqap|_cqhe)$', '', name))
 
 
 def gun_for(gun, tier, save):
@@ -143,6 +143,8 @@ def describe(name, card, role, levels, tier, cost):
         detail += r'\nStarting weapon skill including rank - ' + spread + ' (mean %.1f)' % avg
     else:
         detail += r'\nOriginal supply crew. No skill adjustment.'
+    if tier.endswith(' load'):
+        detail += r'\nSame round count, more ' + ('high explosive' if 'HE' in tier else 'armour piercing')
     names[name] = title, detail
 
 

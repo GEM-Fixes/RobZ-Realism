@@ -11,6 +11,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 import check_conquest_data as v
 import equipment
 import reinforcements
+import specialists
 
 source, output = map(Path, sys.argv[1:])
 assert source.resolve() != output.resolve()
@@ -223,7 +224,7 @@ def suffix(index):
     return digits + '_cq'
 
 
-def variant(y, army, card, role, profile, phase):
+def variant(y, army, card, role, profile, phase, load=None, specialist=False):
     year = 44 if y == 445 else y
     content = card.content.lower().replace('*', card.name)
     vehicle = content.partition('(')[0].strip() if '(' in content else ''
@@ -249,6 +250,9 @@ def variant(y, army, card, role, profile, phase):
         for _ in range(int(count or 1)):
             target = next(targets)
             crew = mounted or (addon and re.search(addon.value('crew', '(?!)'), path.split('/')[-1]))
+            if specialist and mounted:
+                # Distinguish riding infantry from tank and transport crews.
+                crew = bool(re.search('tankman|tankcommander|vehicle_supporter|tank_commander', path))
             if role == 'sniper' and 'snip' in path:
                 target = max(6, target)
             row = soldier(y, path, target, crew, army)
@@ -261,7 +265,9 @@ def variant(y, army, card, role, profile, phase):
     changed = person.sub(replace, content) if role != 'supply' else content
     cost = price(card, army, members, addon) if members else card.price
     tier = ''
-    if mounted and role != 'supply':
+    if load:
+        changed, tier = specialists.fit(source, save, equipment.catalog, changed, load)
+    elif mounted and role != 'supply':
         changed, tier = equipment.fit(source, save, changed, levels, role)
     fields = dict(card.fields)
     fields.pop('icon', None)
@@ -283,6 +289,15 @@ def variant(y, army, card, role, profile, phase):
             i += 1
         reserved.add(name)
         equipment.describe(name, card, role, levels, tier, cost)
+        if specialist:
+            stem = card.name.partition('(')[0]
+            if stem in specialists.titles:
+                title, detail = equipment.names[name]
+                suffix_text = title[title.rindex(' ['):]
+                if 'riders' in stem:
+                    suffix_text = suffix_text.replace('Crew ', 'Team ')
+                    detail += r'\nFour crew and four SMG riders'
+                equipment.names[name] = specialists.titles[stem] + suffix_text, detail
         cards[year][key] = name
     return cards[year][key], cost
 

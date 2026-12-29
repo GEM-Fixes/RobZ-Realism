@@ -1,0 +1,38 @@
+; Conquest variant of mp/jap/rifle_grenadier_he
+; rifle_grenadier_he.set: Japanese rifle grenadier with the Type 100 grenade discharger, 6 Type 99 HE grenades.
+; 2026-11-29, owner: "use mace as reference". Sources: MACE (GoH Workshop 2905667604) breed mp/jap/late/norm_riflegren (HE rifle
+;   grenadier of the regular rifle squad, reference only); peers jap_rifle_grenadier.set, rifle.set,
+;   ger/grenadier_rifle_grenadier.set (6 fg). Count 6 = RobZ peer, MACE 15 [I]. Records: E:/arsenal-tmp/wave8/jgrenade.records.md
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(jap_army_rifle) portrait(jap_soldier2_sandbag) icon(rifleman) priority(1) nation(jap))
+	("breed_armor" head(jap_army_helmet6))
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_7"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_3"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_type99rifle")
+		{item "ammo type99_mag" 30}
+		("kit_rifle" gun(type99rifle_he) ammo(type99_grenade fg) rounds(6))
+		{item "bandage" 5}
+		("give" item(grenade type97) count(1))
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 3}	; 2026-12-22 issue list: "rifle grenadier not prioritizing rifle grenade?": starts with the launcher in hand like the other rifle grenadiers; was {in_hands 0}
+	}
+}

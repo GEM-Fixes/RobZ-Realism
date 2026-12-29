@@ -8,6 +8,7 @@ from pathlib import Path
 import check_conquest_data as v
 import equipment as hardware
 from reinforcements import offers
+import specialists
 
 
 def load(path):
@@ -74,6 +75,45 @@ seen = set()
 roles = collections.Counter()
 changed = collections.Counter()
 moved = set()
+# Validate the optional mixed detachments independently before comparing all
+# baseline forces. A novel offer must not conceal a change to a baseline ID.
+special = list(specialists.groups(originals))
+atlas = v.Atlas(str(Path(output) / 'resource'))
+sectors = {s['id']: (s['year'], road['armies']) for road in atlas.roads for s in road['sectors']}
+coverage = set()
+loads = set()
+for g in special:
+    key = g.kind, g.year, g.key
+    assert key not in before, key
+    force = after.pop(key)
+    assert force['army'] == g.army and force['sectors'] == g.sectors
+    assert len(force['lines']) == len(g.lines)
+    for sector in g.sectors:
+        year, armies = sectors[sector]
+        assert year == g.year and g.army in armies, (key, sector)
+        coverage.add(sector)
+    for line, expected in zip(force['lines'], g.lines):
+        card, why = shops[g.year].find(g.army, line[2])
+        assert card and card.is_conquest, (key, why)
+        source = expected.card
+        assert equipment(card) == equipment(source), (key, card.name)
+        assert manifest(card, shops[g.year]) == manifest(source, originals[g.year]), key
+        assert (line[1], line[3], line[5], line[6]) == (
+            expected.role, expected.count, source.men, card.price), key
+        if expected.load:
+            alias = card.content.split()[0]
+            vehicle = hardware.original(alias)
+            assert alias == vehicle + '_cq' + expected.load and card.price == source.price
+            path = Path('resource/entity/-vehicle') / hardware.catalog['data'][vehicle][0]
+            ref = (Path(base) / path).read_text(encoding='utf8')
+            new = (Path(output) / 'as64' / path.with_name(alias+'.def')).read_text(encoding='utf8')
+            assert specialists.loaded_definition(ref, vehicle) == new
+            def rounds(text):
+                return sum(map(int, re.findall(r'(?m)^\s*\{item "[^"]*bullet[^"]*" (\d+)\}', text)))
+            assert rounds(ref) == rounds(new) > 0
+            loads.add(vehicle)
+assert loads == set(specialists.loads) and coverage == set(sectors)
+print('Specialists', len(special), 'sectors', len(coverage), 'ammo variants', len(loads))
 for name, offer in offers.items():
     row = after.pop((offer.kind, offer.year, name))
     assert row['army'] == offer.army and row['sectors'] == offer.sectors.split()

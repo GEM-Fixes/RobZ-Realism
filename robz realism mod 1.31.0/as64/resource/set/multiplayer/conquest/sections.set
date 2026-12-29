@@ -2290,4 +2290,47 @@
 			{assault_gun "m8_cq_cq_cq" 2 2 4 340}
 		}
 	}
+	{section "sec_rus_barrier" "rus" "mp/conquest/section/sec_rus_barrier"
+		{years 43} {sectors "kharkov" "dnieper"}
+		{unit "mp/conquest/unit/sec_rus_barrier"} {table "mp/conquest/table/sec_rus_barrier"}
+		{units
+			{engineer "mobile_obstacle_cq_2_cq(rus)" 2 2 7 109}
+			{at_infantry "at_rifles_43_2_2_2_cq(rus)" 2 2 2 86}
+		}
+	}
+	{section "sec_eng_bofors_road" "eng" "mp/conquest/section/sec_eng_bofors_road"
+		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
+		{unit "mp/conquest/unit/sec_eng_bofors_road"} {table "mp/conquest/table/sec_eng_bofors_road"}
+		{units
+			{aa_gun "bofors_vet_cq(eng)" 2 2 2 250}
+			{machine_gun "303_bren_tripod_cq" 2 2 2 100}
+			{transport "bedford_vet_cq_cq" 2 2 2 100}
+		}
+	}
+	{section "sec_eng_papuan_mg" "eng" "mp/conquest/section/sec_eng_papuan_mg"
+		{years 42} {sectors "buna"}
+		{unit "mp/conquest/unit/sec_eng_papuan_mg"} {table "mp/conquest/table/sec_eng_papuan_mg"}
+		{units
+			{machine_gun "303_vickers_mkiv_vet_2_2_cq" 2 2 2 125}
+			{machine_gun "aus_bren_team_cq_vet_cq(eng)" 2 2 2 51}
+			{mortar "light_mortar_eng_vet_cq_cq" 2 2 2 51}
+		}
+	}
+	{section "sec_eng_arakan_vickers" "eng" "mp/conquest/section/sec_eng_arakan_vickers"
+		{years 43} {sectors "arakan"}
+		{unit "mp/conquest/unit/sec_eng_arakan_vickers"} {table "mp/conquest/table/sec_eng_arakan_vickers"}
+		{units
+			{machine_gun "303_vickers_mkiv_2_vet_2_cq" 2 2 2 100}
+			{mortar "ml_3_inch_mk_ii_cq_cq_2_cq" 2 2 2 340}
+		}
+	}
+	{section "sec_eng_mixed_shermans" "eng" "mp/conquest/section/sec_eng_mixed_shermans"
+		{years 45} {sectors "rhine"}
+		{unit "mp/conquest/unit/sec_eng_mixed_shermans"} {table "mp/conquest/table/sec_eng_mixed_shermans"}
+		{units
+			{medium_tank "m4a4_tulip_2_cq" 1 1 5 500}
+			{medium_tank "m4a4_cq_vet_2_cq" 2 2 5 400}
+			{tank_destroyer "m4a4_firefly_2_2_2_cq" 1 1 5 900}
+		}
+	}
 }

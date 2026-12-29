@@ -1,0 +1,114 @@
+{entity
+	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: the plate blocks name part shield, so the part is shield. Was: {component "shieldb" {RepairTime 20}} ; volume shieldb
+	{component "shield" {RepairTime 20}}	; volumes shieldb and the other shield plates (their blocks name part shield)
+	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_medium_sides" "big_weapons"}
+	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): 7.5 cm Pak 40, 1425 kg [H1r], rules in robz_crash.inc
+
+	; --- Godny hitbox armor (ported from GodnyMod: pak40.def) ---
+	{Volume "shield1"
+		{component "shield"}
+	}
+	; --- end Godny hitbox armor ---
+	("armor_medium")
+	; 2026-11-30 owner: "59.7 a": shield (area shield*) 4 -> 8 mm, Pak 40 shield two 4 mm plates with a gap, one model volume: single-plate equivalent 8 [I]
+	; 2026-12-03 armour split (owner 88.1 "two"): shield area 4 = one 4 mm plate per volume (two plates, 25 mm gap: Pak 40 owner, Pak 38 [H] AWM C153305 + Lone Sentry 50 mm article); was 8 (59.7 a single-plate equivalent)
+	{armor {setting "shield" {thickness 4}}}
+	{Volume "shieldb" {tags "shield"} {component "shield"} {thickness 4}}	; 2026-12-03 armour split (owner 88.1 "two"): rear plate box in the model, 4 mm; was: no volume
+	; 2026-12-03 (owner on the Pak 38 / Pak 40 lower apron: "single"): rear apron plate removed with its model box, the lower apron is one 4 mm plate again (shield1, area 4); was: {Volume "shield1b" {tags "shield"} {component "shield"} {thickness 4}}
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 25 [G] 75mm_pak40.def:13 barrel, was 7
+	{armor {setting "gun" {thickness 33}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 33 (gun 33 = 75mm_pak40 mean wall 47.3 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] vehicle.ext:546 pneumatic wheel, was 14
+	{armor {setting "wheel" {thickness 4}}}	; 2026-12-03 (owner: "yes to the disc", Set 126 follow-up): steel disc with solid or sponge filled tyre 4 [E]: solid rubber and sponge filled GK tyres cannot go flat, the disc counts (3 to 5 mm); [I] Pak 38 / Pak 40 pressed steel disc wheels with solid (lightened) rubber tyres (photos on a modelling forum; GoH sorts them pneumatic); was 0.5
+
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_pak40_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_pak40_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+	;("ger_5x8_sight_no_visor1")	; 2026-12-23: moved to the end of the file, a later line had replaced it
+	{extender "inventory"
+		{box
+			{item "bullet75 gerp apcbc" 7}
+			{item "bullet75 gerp fg" 5}
+			{item "bullet75 gerp apcr" 4}
+			{item "bullet75 gerp heatb" 3}
+			{item "sandbag_kit2"}
+		}
+	}
+	{Weaponry
+
+		{place "gun"
+			{weapon "75mm_pak40" filling "bullet75 gerp apcbc" 1}
+			{RestoreIKAfterAim}
+			{Rotate}
+			("abm_field_gun")
+		}
+	}
+	{mass 1500}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
+	{Extension "pak40.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3516) sy(0.4111) ox(-21))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.06 x 3.36 m [I] from the model, box 5.18 x 4.43 m, class l3w3, centre -1.05 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_pak40_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "Cannon_zis3_charger_fire 0.2"}
+			{reload  "" "cannon_pak40_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})
+	}
+
+	{Chassis "track"
+		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_medium")
+	}
+	{bone "turret"
+		{limits -32 32}
+		{speed 0.0007}
+	}
+	{bone "gun_rot"
+		{speed 0.0005}
+	}
+	{bone "basis"
+		{limits}
+		{speed 0.007}
+	}
+
+
+
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 75 mm)
+	{tag "robz_nxt_22 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 7.65 kg (count 76.3, other 0), explodes over 2 kg = count 19.93 (bucket 22), 9.97 counts per kg (bucket 10); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	("robz_repair_spot_on" part(body) n(1) bone(body) x(28) y(0.4) z(-2.485) l(28) w(8) h(2))	; 2026-12-22 repair spot of part body: the volume body is blocked by the obstacle zones
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; ZF 3 x 8 deg of the 7.5 cm Pak 40 (was 5 x 8). Was tank_main_ger_5x8.
+	("ger_3x8_sight")
+}
