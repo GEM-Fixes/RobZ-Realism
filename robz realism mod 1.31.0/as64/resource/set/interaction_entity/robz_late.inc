@@ -32,3 +32,10 @@
 	{"mg_stan" ("robz_as64_burst")}
 	{"pz_turret" ("robz_as64_burst")}
 )
+
+; ---- AS64's own trenches ----
+; 2026-12-28: the rules of their pieces (damage, falling roofs, fire) come with AS64 itself, in the file fieldworks.inc of AS64+. They start
+;   timers, so they stand last: every line before them keeps its number.
+(mod "as64_trenches"
+	(include "fieldworks.inc")
+)

@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; saper_m1: mine disposal with an M1 rifle, 1942 and 1943; made from usa/saper, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-usa-hbt-rfl) portrait(usa_soldier2) icon(sapper) priority(3) nation(usa))
+	("breed_armor" head(helmet_novice))
+	{perks
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	{veterancy {"lvl_1" 0} {"lvl_2" 36} {"lvl_3" 84} {"lvl_4" 144} {"lvl_5" 216}}
+	{inventory
+		("rifle_garand")
+		{item "trench_spade" 1}
+		{item "sandbag_kit" 8}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

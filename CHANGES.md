@@ -65,6 +65,20 @@ Owner 2026-12-28: "give all of them that spread."
 
 - Snow maps (#1): the Tiger E (pz6e, pz6e_ger2) has the camouflage of textmod 2a with the worn whitewash over it. The damaged and burnt tanks match. Textmod 2a itself did not change.
 
+## AS64's own trenches in place of Long Trench and Big Foxhole (2026-12-28, run in the game as a separate mod on 1.31.7; this version: see the pull request)
+
+- Only for an AS64 that has the trenches, in Enhanced. The original game, Classic and older versions of AS64 keep Long Trench, Big Foxhole and every card as they
+  are: the new lines stand in (mod "as64_trenches" ...), the old ones in (mod not "as64_trenches" ...).
+- New card in every army and year: Trench Engineers, 2 men, 100 MP, beside the Mine Disposal Experts. Each has 1 trench shovel, 8 Shovel and bags and a small shovel;
+  no mine detector, no explosives. Only they and the Royal Engineers dig the new trenches.
+- Royal Engineers (British special points, 1941, 1942, 1944-45): 2 points instead of 1. The men dig and start at level 3. Their Dodge is as before.
+  Fewer mines, to make room for the bags: 12 AT mines (1941) and 9 (1942) instead of 18, and 39 AP mines (1942) instead of 45.
+- The buttons Long Trench and Big Foxhole and the Spread order's Big Foxhole are out there, and the cards of the other engineers no longer name them.
+  The other foxholes, the scrape, the tunnel and all wire and sandbag buttons stay. Trenches on maps stay.
+- Times and costs: as64/resource/set/as64/field_work.set. Models, buttons and damage rules come with AS64.
+- New texts are in English only.
+- Open: the Engineering sections of Conquest still bring Mine Disposal Experts, whose trench shovels have no use there any more.
+
 ## Winter and desert skins for the vehicles, icons for sandbags and shovels (2026-12-28, seen only in previews, not run in the game)
 
 - PACKING, read first: resource/entity now holds more than 65,535 files and comes to more than 4 GB, so it no longer fits in one entity.pak. In our own test copy about 1,500 vehicle pictures (.dds) are in texture.pak instead, with the same path (entity/...). The game finds them there. The same path must not be in both paks. The files here are all under resource/entity as usual; only the packing has to change.

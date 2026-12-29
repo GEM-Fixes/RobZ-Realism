@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 0zzzzzzzzz_O. Resupply: infantry trucks, crates and small crates hold every round below 50 mm (2026-12-28)
+0zzzzzzzzz_N. AS64's own trenches: Trench Engineers, digging times, Royal Engineers 2 SP (2026-12-28)
 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
 0zzzzzzzzz_L. No support for AS64 before 1.3 any more: no balance value changed (2026-12-27)
 0zzzzzzzzz_K. Quotes in the unit macros: no balance value changed (2026-12-26)
@@ -309,6 +310,22 @@ Limits did not change: truck 300, crate 75, small crate 30 points.
 - Captured weapons follow the lists as before: they reload where the list of the army has their round, now in more cases.
 - 2026-12-29, owner: "Fix both": box_ammo_eng_art has the 15 mm row of truck_ammo_eng_art too, 25 rounds, max 200, value 2.
 - Left out: "mg_mauser belt" for the British (their three German vehicles; Churchill, Cromwell and other Besa vehicles would take it too), the MG 34 drum outside the German and Soviet lists, the red belts for the Germans and the US. A Besa, MG 34 and MG 42 load each other's belts, so one row is enough.
+
+## 0zzzzzzzzz_N. AS64's own trenches: Trench Engineers, digging times, Royal Engineers 2 SP (2026-12-28)
+
+Only in Enhanced with an AS64 that has the trenches ("as64_trenches"); everything else reads the values as before. What changed: see CHANGES.md.
+
+| | Value |
+|---|---|
+| Trench Engineers, every army and year | 100 MP, 2 men, no charge time; cp, score and cw of the Mine Disposal Experts beside them |
+| Each man | 1 trench shovel, 8 Shovel and bags, 1 small shovel; no mine detector, no explosives |
+| Their ranks | start at level 1; 36, 84, 144 and 216 points for level 2 to 5 |
+| Royal Engineers | 1 -> 2 special points; level 3 from the start; 1 trench shovel and 8 Shovel and bags each |
+| A trench shovel | 6 uses: 2 m of trench 1, 2 m of deep trench 2, a position 6 |
+| Time for one man of level 0 | 2 m: 30 s, deep 60 s; position 180 s, with a roof 300 s and 4 bags; wall 30 s and 1 bag for 2 m; repair or removal 15 s for 2 m |
+| More men | up to 4 at one trench share the work; each level is 10% faster |
+| Levels by digging | 4 points for each use of a shovel, shared by the men at it |
+| For comparison, out where the trenches are | Long Trench (12 m) and Big Foxhole: 1 trench shovel, 180 s |
 
 ## 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
 

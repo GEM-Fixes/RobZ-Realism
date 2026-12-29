@@ -20,9 +20,13 @@
 		{position 2 0}
 	}
 	; --- fortifications
-	{barbwire
-		{condition "human"}
-	}
+	; 2026-12-28 AS64's own trenches: an AS64 that has them (Enhanced) reads "as64_trenches" and shows Dig trench instead of Long Trench and Big
+	;   Foxhole. Every other version and the original game keep the two buttons.
+	(mod not "as64_trenches"
+		{barbwire
+			{condition "human"}
+		}
+	)
 	{hedgehog
 		{condition "human"}
 	}
@@ -37,9 +41,11 @@
 	; base game), so the game showed an empty "Button slot" cell. The Deep Foxhole button is the hedgehog entry above
 	; (interface/action/hedgehog.set, button key trench_deep, picture trench_deep_00..03). It was not the old gear button:
 	; that is the tab button gc_cp_browse_useitem in right_main.set (picture cp_use, now the fortification picture).
-	{trench_bighole
-		{condition "human"}
-	}
+	(mod not "as64_trenches"
+		{trench_bighole
+			{condition "human"}
+		}
+	)
 	{tunnel
 		{condition "human"}
 	}
@@ -59,6 +65,11 @@
 	{hedgehog_big
 		{condition "human"}
 	}
+	(mod "as64_trenches"
+		{fw3_dig
+			{condition "human"}
+		}
+	)
 	; --- the other item actions
 	{put_dynamite
 		{condition "disabled"}

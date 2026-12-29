@@ -1,0 +1,17 @@
+(include "/set/breed/breed_macros.inc")
+; eng_det38: engineer with a Type 38 rifle, mine detector and dynamite; made from jap/saper, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(jap_armyts_gear2) portrait(jap_soldier2) icon(sapper) priority(3) nation(jap))
+	("breed_armor" head(japarmy_cap_hohei2))
+	{perks
+		("soldier_rifle_2" rocket(1) body(hardy) sight(soldier))
+	}
+	{veterancy {"lvl_1" 0} {"lvl_2" 36} {"lvl_3" 84} {"lvl_4" 144} {"lvl_5" 216}}
+	{inventory
+		("rifle_type38rifle")
+		{item "trench_spade" 1}
+		{item "sandbag_kit" 8}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}
