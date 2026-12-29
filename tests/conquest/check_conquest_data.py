@@ -518,6 +518,11 @@ class Atlas:
         for part in block.blocks:
             if part.name == "centre":
                 entry["centre"] = names(part)
+            elif part.name == "frontline":
+                line = names(part)
+                if not 2 <= len(line) <= 8 or len(set(line)) != len(line) or "frontline" in entry:
+                    problem("%s: expected one main flag and one to seven distinct outer flags" % part.where)
+                entry["frontline"] = line
             elif part.name == "flag":
                 values = typed(part, ("str", "str"))
                 if values:
@@ -1009,8 +1014,11 @@ def check_maps(mod, atlas):
     for name, entry in atlas.maps.items():
         if name != name.lower():
             problem("%s: the map %s is not in lower case" % (entry["where"], name))
-        folder = folders.get(name)
-        mission = os.path.join(mod.maps, folder or name, "battle_zones.mi")
+        if not name or any(part in ("", ".", "..") for part in name.split("/")) or ":" in name or "\\" in name:
+            problem("%s: invalid map folder %s" % (entry["where"], name))
+            continue
+        folder = folders.get(name, name)
+        mission = overlaid(os.path.join(mod.maps, folder, "battle_zones.mi"))
         if not os.path.isfile(mission):
             problem("%s: the map %s has no battle_zones.mi" % (entry["where"], name))
             continue
@@ -1032,7 +1040,7 @@ def check_maps(mod, atlas):
             missing = [] if 0 in orders else [n for n in range(1, seats + 1) if n not in orders]
             if missing:
                 problem("%s: %s: team %s has no start point %s" % (entry["where"], name, team, missing))
-        for flag in entry["centre"] + list(entry["flags"]):
+        for flag in entry["centre"] + entry.get("frontline", []) + list(entry["flags"]):
             if flag not in counts:
                 problem("%s: %s has no flag %s" % (entry["where"], name, flag))
         if starts["a"] and starts["b"] and flags:

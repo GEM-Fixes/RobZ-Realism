@@ -31,6 +31,7 @@
 			{more "6v6_warfare_3" "6v6_dubovka" "8v8_volga_river"}
 			{more "8v8_river_valley" "8v8_volga_river" "8v8_winter_walk"}
 			{more "8v8_winter_walk" "8v8_river_valley_remix2" "8v8_volga_river"}
+			{more "a_frontlines/5v5_factory" "5v5_astrakhan" "5v5_stalingrad_tractor_factory"}
 		}
 		{sector "kharkov" "mp/conquest/sector/kharkov" 43
 			{at 0.5898 0.3164}
@@ -40,6 +41,7 @@
 			{more "4v4_burnt" "4v4_creek" "4v4_roadway"}
 			{more "8v8_river_valley_remix2" "8v8_country_fields" "8v8_belarus"}
 			{more "8v8_forest2" "8v8_warfare_2" "8v8_river_valley"}
+			{more "a_frontlines/3v3_grabenkrieg" "3v3_medvedovka" "4v4_kurchatov"}
 		}
 		{sector "dnieper" "mp/conquest/sector/dnieper" 43
 			{at 0.5370 0.3597}
@@ -102,6 +104,7 @@
 			{more "6v6_warfare_3" "6v6_bulge" "8v8_winter_walk"}
 			{more "8v8_forest2" "8v8_winter_walk" "8v8_sarbogard2"}
 			{more "8v8_winter_walk" "8v8_sarbogard2" "8v8_river_valley"}
+			{more "a_frontlines/3v3_winter_station" "3v3_malmedy" "3v3_general_winter"}
 		}
 		{sector "low_countries" "mp/conquest/sector/low_countries" 445
 			{at 0.2949 0.2625}
@@ -174,6 +177,9 @@
 
 	; {map "folder in lower case" "text key" seats}: seats of one side. {centre ...}: the flags the holder has in a Relief, where the
 	; third nearest to the middle of the start points lies on one side, in deep water, or is a tie.
+	{map "a_frontlines/3v3_winter_station" "Winter Station" 3 {centre "f1"} {frontline "f1" "f2" "f3"}}
+	{map "a_frontlines/3v3_grabenkrieg" "Trench Line" 3 {centre "f1"} {frontline "f1" "f2" "f3"}}
+	{map "a_frontlines/5v5_factory" "Factory" 5 {centre "f1"} {frontline "f1" "f2" "f3"}}
 	{map "4v4_gu_stalingrad" "mp/conquest/place/stalingrad_centre" 4}
 	{map "4v4_stanlingrad_2" "mp/conquest/place/stalingrad_rail_yards" 4}
 	{map "4v4_manufactory" "mp/conquest/place/stalingrad_factories" 4}
