@@ -1,0 +1,35 @@
+; Conquest variant of mp/ger/ger_grenadier_rifle_grenadier
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(ger-reg2-rfl) portrait(ger_soldier2_sandbag) icon(rifleman) priority(1) nation(ger))
+	("breed_armor" head(rz_h_ger_m40_dak))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_3"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_6"}
+		{"rocketlauncher" "lvl_3"}
+		{"melee" "lvl_4"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mauzer")
+		{item "ammo mg_mauser drum" 50}
+		{item "bandage" 5}
+		{item "k98_gewehrgranat" filling "k98_grenade fg" 1}
+		{item "k98_grenade fg" 6 1}
+		{item "k98_grenade ap" 1 1}
+		{item "sandbag_kit"}
+		{item "small_shovel" 1}
+		{in_hands 4}
+	}
+}

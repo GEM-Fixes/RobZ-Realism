@@ -1,0 +1,36 @@
+; Conquest variant of mp/ger_ss/ss_lssah_pzgren_sl_asst_sa
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(waffen-lsssmock2-g43) portrait(ger_soldier6) icon(rifleman) priority(3) nation(ger))
+	("breed_armor" head(rz_wf_h_lssah_w_ss_autumn_dak))
+	{perks
+		{"health" "400%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.95"}
+		{"vehicle" "1"}
+		{"cannon" "1"}
+		{"pistol" "lvl_5"}
+		{"smg" "lvl_6"}
+		{"mgun" "lvl_5"}
+		{"rifle" "lvl_1"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_5"}
+		{"aimedshot"}
+		{"telescope"}
+	}
+	("breed_vet" table(elite) start(5))
+	{inventory
+		("kit_loaded" gun(g43_scope) ammo(ammo g43_mag) loaded(10) spare(20))
+		{item "ammo mauser_clip" 60}
+		{item "ammo mg_mauser drum" 50}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(grenade smoke) count(2))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

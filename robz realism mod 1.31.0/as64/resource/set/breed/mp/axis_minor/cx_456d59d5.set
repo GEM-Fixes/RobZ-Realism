@@ -1,0 +1,35 @@
+; Conquest variant of mp/axis_minor/axm_fin_pio_smg
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(fin-sum-inf-rfl) portrait(fin_soldier2) icon(rifleman) priority(0) nation(fin))
+	("breed_armor" head(helmet_fin_m16))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_7"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_suomi_m31")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(kasapanos_2kg) count(1))
+		("give" item(grenade smoke) count(1))
+
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+
+}

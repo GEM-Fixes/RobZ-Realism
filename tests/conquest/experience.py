@@ -228,7 +228,15 @@ def variant(y, army, card, role, profile, phase):
         addon = None
     mounted = bool(vehicle and not addon)
     offset = (phase + .5) / 6
-    targets = iter(sample(profile, card.men, offset))
+    # Avoid always giving the best skill to the same gun seat or the
+    # weakest skill to the MG and assistant at the end of a rifle squad.
+    slots = sample(profile, card.men, offset)
+    if mounted:
+        cut = phase % len(slots)
+        slots = slots[cut:] + slots[:cut]
+    elif len(slots) > 3:
+        slots[1:] = sorted(slots[1:], key=lambda n: code('%s/%d/%d' % (card.name, phase, n)))
+    targets = iter(slots)
     members = []
     def replace(match):
         path, _, count = match.group().partition(':')
@@ -289,10 +297,16 @@ def block(x):
 
 def fallback(x, army):
     label = x['id'] + ' ' + x['title']
-    if re.search('recruit|militia|volkssturm|partisan', label):
+    if re.search('recruit|militia|volkssturm|partisan|last_reserve|rag_tag|workers', label):
         return 'I'
-    if re.search('airborne|para|commando|ranger|marine|raider', label):
+    if re.search('penal|depleted|pocket|remnant|garrison', label):
+        return 'C'
+    if re.search('lrdg|_sas|commando|ranger|raider|brandenburg|chindit', label):
+        return 'V'
+    if re.search('airborne|para|marine|usmc|fallschirm|guards_airborne', label):
         return 'S'
+    if re.search('engineer|sapper|pioneer|assault_gun|heavy_panzer|tank_destroyer|tank_hunter', label):
+        return 'M'
     return 'M' if army in ('rus_guard', 'ger_ss') else 'A'
 
 

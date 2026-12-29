@@ -1,0 +1,36 @@
+; Conquest variant of mp/usa/usa_raiderbar
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(usa-camo-bar) portrait(usa_elite2) icon(elite) priority(3) nation(usa))
+	("breed_armor_vest" vest(us_marine_haversack) head(helmet_marine_usa))
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "150%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.85"}
+		{"vehicle" "1"}
+		{"cannon" "0.9"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_3"}
+		{"mgun" "lvl_3"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+		{"tankgun" "lvl_4"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: bandage, ammo bar_mag ap, small_shovel
+		{item "ammo bar_mag ap" 40}
+		("give" item(grenade m61) count(2))
+		("give_1_or_2" item(grenade smoke))
+		("give_chance" item(grenade m15_smoke) chance(50))
+		("kit_loaded" gun(bar_rifle) ammo(bar_mag ammo) loaded(20) spare(200))	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 40 AP below, was 240 spare
+		{item "bandage" 5}
+		{item "small_shovel" 1}
+		{in_hands 4}
+	}
+}
