@@ -1,0 +1,33 @@
+; Conquest variant of mp/eng/eng_mgun_asst
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rz-eng-53rd-rfl) portrait(eng_soldier2_sandbag) icon(rifleman) priority(1) nation(eng))
+	("breed_armor" head(rz_helmet2_eng_afr))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_3"}
+		{"mgun" "lvl_4"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_em3")
+		{item "ammo bren_mag" 168}
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(1))
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

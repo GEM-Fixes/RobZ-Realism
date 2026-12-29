@@ -1,0 +1,33 @@
+; Conquest variant of mp/ger/lwfd_mg_42
+(include "/set/breed/breed_macros.inc")
+; lwfd_mg_42: Luftwaffe field division, splinter smock and helmet cover; made from ger/grenadier_mg, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ger-smock-mgun) portrait(ger_soldier2) icon(mg) priority(2) nation(ger))
+	("breed_armor" head(helmet_lw_splitter))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_5"}
+		{"rifle" "lvl_2"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_3"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("mgun_mg42_inf")
+		("pistol_valter")
+		{item "bandage" 5}
+		{item "sandbag_kit"}
+		{item "barrel_case"}
+		{in_hands 0}
+	}
+}

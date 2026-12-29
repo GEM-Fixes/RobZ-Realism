@@ -1,0 +1,130 @@
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
+	{component "shield" {RepairTime 20}}	; volume shield
+	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_large_sides" "big_weapons"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): QF 17-pounder, 3000 kg [H1r], rules in robz_crash.inc
+
+	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_medium") written out as its armor_cannon areas, thickness per real part, thresholds and
+	; durability as the macro gave them (tur 7 thr 6 dur 15); old line: ("armor_medium")
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-12-03 owner: "use actual" (item 85.1): top carriage stays 7, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			; earlier: 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 25 ("gun" thickness) [G] goh 76mm_qf17.inc armor_heavy_cannon; was 7 (armor_medium)
+			{thickness 34}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 34 (gun 34 = 76mm_mk4 mean wall 48.0 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
+			{threshold  {blast {value (* 0.8 6)}}}
+			{durability {blast {value (* 0.8 15)}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 8}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": shield 8, one plate figure (goh has two shield volumes, this model one) [G] goh 76mm_qf17.inc armor_heavy_cannon; was 4 (armor_medium)
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": tyre 0.5 ("wheel" macro); old figure raised against rifle bullets [G] goh 76mm_qf17.inc armor_heavy_cannon; was 14 (armor_medium)
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-12-03 owner: "use actual" (item 85.1): carriage and trails stay 10, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+
+	; --- Godny hitbox armor (ported from GodnyMod: qf17.def) ---
+	("vol_body_part_lower" name(body))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model has one carriage volume "body"; was name(body1) (no such volume)
+	; ("vol_body_part_lower" name(body2))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, dead line made a comment: the model has no volume body2 (one carriage volume "body", named on the line above)
+	; --- end Godny hitbox armor ---
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_pak40_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_pak40_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+	("eng_6x_sight_no_visor1")
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	{extender "inventory"
+		{box
+			{item "bullet76 eng apc" 2}
+			{item "bullet76 eng apcbc" 3}
+			{item "bullet76 eng fg" 5}
+			{item "bullet76 eng apds" 4}
+			{item "sandbag_kit2"}
+		}
+	}
+	{Weaponry
+
+		{place "gun"
+			{weapon "76mm_mk4_2_cxv" filling "bullet76 eng apcbc" 1}
+
+			{Rotate}
+			("abm_field_gun_veteran")
+		}
+	}
+
+	{mass 2100}	; 2026-12-17 (owner: "Fix all of these", data findings review): checked, kept: in action 4,624 lb = 2097 kg [H1] (ra39-45.co.uk, https://ra39-45.co.uk/guns-equipment/17-pounder-anti-tank-gun); the 17-pounder travelled on its own wheels with no limber, so the travelling weight is the same gun; the round "3 t" figures (Wikipedia carriage line, dday-overlord.com total 3,000 kg) say neither in action nor travelling | 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Ordnance QF 17-pounder: weight 2100 kg [H1], the one figure the page gives (not marked travelling or in action) (https://en.wikipedia.org/wiki/Ordnance_QF_17-pounder); was {mass 2000}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
+	{Extension "qf17.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.446) sy(0.4992) ox(-31.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.08 x 4.46 m [I] from the model, box 6.29 x 5.62 m, class l3w3, centre -1.57 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_zis3_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "cannon_zis3_charger_fire 0.13"}
+			{reload  "" "Cannon_zis3_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})
+	}
+
+	{Chassis "track"
+		("car_trace" fx("tracewheel03") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_massive")
+	}
+	{bone "turret"
+		{limits -22 22}
+		{speed 0.0007}
+	}
+	{bone "gun_rot"
+		{limits -20 5}
+		{speed 0.0005}
+	}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 76 mm)
+	{tag "robz_nxt_27 robz_nxr_15"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 2.4 kg (count 33.75, other 0), explodes over 2 kg = count 28.13 (bucket 27), 14.06 counts per kg (bucket 15); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+}

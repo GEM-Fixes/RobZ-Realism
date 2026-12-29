@@ -1,0 +1,33 @@
+; Conquest variant of mp/ger/at_miner_41
+(include "/set/breed/breed_macros.inc")
+; at_miner_41: bundle grenade in place of the Hafthohlladung, 1941; made from ger/at_miner, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-ger-early-pioneer) portrait(ger_soldier2) icon(at_miner) priority(3) nation(ger))
+	("breed_armor" head(rz_h_ger_m40_fge_dak))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_6"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_mp40")
+		("give" item(mine antitank) count(7))
+		{item "hedgehog_kit" 1}
+		("give" item(grenade m24x5) count(1))
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,134 @@
+; Foreign ammunition load for pzkpfw38t_b. Keep model, equipment and combat properties in sync.
+(include "/properties/robz/volumes.inc")
+{Entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2413) sy(0.4571) ox(-1.6))
+	{props "light" "turret" "vision_vehicle_low" "muzzle_small" "switch_mgun_coax"}
+	{collider "tank.light"}
+	{targetClass "light_tank"}
+	{patherId "tank.light"}
+	{extender "enumerator"
+		{digit_folder "ger2"}
+	}
+	{volume "body1" {tags "body"} {component "body"} {thickness 15 {top 8} {bottom 8}}}
+	{volume "body2" {tags "body"} {component "body"} {thickness 15 {top 12} {bottom 8}}}
+	{volume "cupola" {tags "turret"} {thickness 15 {top 8}}}
+	(define "robz_breech_box" {Box 6 5 5})
+	("armor_light" turret(25 15 15 8) body(25 15 15 0))
+	{volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"} {thickness 0.1} {able {blast 0}}}
+	{volume "fill_mantlet1" {tags "turret"} {component "turret"} {thickness 25}}
+	{volume "fill_mantlet2" {tags "turret"} {component "turret"} {thickness 25}}
+	{volume "fill_mantlet3" {tags "turret"} {component "turret"} {thickness 25}}
+	{volume "fill_mantlet4" {tags "turret"} {component "turret"} {thickness 25}}
+	{volume "gun_breech" {Bone "gun_rot"} {Position -5 -0.99 -0.27}}
+	{armor {setting "gun" {thickness 0}}}
+	{volume "gun" {thickness 19}}
+	{volume "gun_breech" {thickness 15}}
+	("armor_engine" t(8 15 15 10))
+	("crew_4_human_extended")
+	("seat_4_human")
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_pz4_driver"} {end "seat_gunner_stand"} {base "open_driver" -0.4}}
+			{reverse 	{end	"emit_tank_2_hold"} {base "open_driver" 0.9}}
+		}
+	}
+	{extender "inventory"
+		{box
+			{item "ammo bullet37 ger apcbc" 44}
+			{item "ammo bullet37 ger fg" 44}
+			{item "ammo bullet37 ger apcr" 1}
+			{item "ammo mg_mauser belt" 1400}
+			{item "ammo mg_mauser belt ap" 1100}
+			{item "grenade m39" 3}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{weapon "37mm_kwk38t_cxv" filling "ammo bullet37 ger apcbc" 1}
+			{RestoreIKAfterAim}
+			{gunner "commander"}
+			{charger "charger"}
+			("abm_low_v4")
+		}
+		{place "mgun"
+			("abm_mgun")
+			{type "mgun_coaxial"}
+			{weapon "zb53" filled}
+			{foresight "foresight3"}
+			{gunner "commander"}
+			{charger "charger"}
+			{basic}
+		}
+		{place "mgun1"
+			("abm_mgun")
+			{type "mgun_hull"}
+			{weapon "zb53" filled}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+		}
+	}
+	{mass 9400}
+	{sensor
+		{visor "main"
+			{vision "tank_main-l"}
+		}
+		{visor "main1"
+			{vision "tank_main-m"}
+			{bone "foresight1"}
+		}
+		{visor "view-around"
+			{vision "vehicle_top_turret"}
+			{bone "turret"}
+		}
+	}
+	{Chassis
+		("tank_trace" fx("tracks_sm") step(0.52) len(-1.1))
+		{Locomotion ("locomotion")
+			{MaxSpeed 28}
+			{maxSpeedAtMaxTurn 5}
+			{StartTime 26}
+			{TurnStart  1.7}
+			{TurnTime   15}
+			{TurnRadius 10}
+			{TurnStop   0.9}
+			{BrakeTime  1}
+			{StopTime   2}
+			{Gears 0.119 0.219 0.381 0.619 1}
+			{RearGears 0.179}
+			{MaxSlope 29}
+		}
+		{speed {Normal 28} {Fast 28}}
+		{FuelBag
+			{volume 220 }
+			{rate	14}
+			{remain 220 }
+			{fuel "fuel"}
+		}
+	}
+	{volume "mgun2" {thickness 6}}
+	{Extension "pz38t.mdl"}
+	{bone "turret"
+		{speed 0.003}
+	}
+	{bone "gun_rot"
+		{speed 0.001}
+	}
+	{Volume "gun"
+	}
+	{Volume "mantlet"
+		{thickness 25}
+	}
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	{Volume "turret"
+	}
+	{tag "sgf_25 sgr_16 sgs_16 sgtf_25 sgts_16 sgtr_16"}
+	{tag "robz_nxt_120 robz_nxr_47 robz_ckv robz_pm_pzkpfw38t_b robz_prk_27 robz_cksa robz_cktail robz_ckg_3 robz_cki_g_m39 robz_cks_8 robz_cki_s_bullet37_ger_fg robz_ckd_1"}
+	{volume "cupola" {component "turret"}}
+	{volume "ring" {tags "body"} {component "body"} {thickness 15}}
+	{volume "mgun" {thickness 6}}
+	{tag "fuel_petrol"}
+	("ger_2-5x_sight")
+}

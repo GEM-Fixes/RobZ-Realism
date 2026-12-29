@@ -1,0 +1,35 @@
+; Conquest variant of mp/jap/jap_type4_load
+(include "/set/breed/breed_macros.inc")
+; jap_type4_load: loader of the Type 4 rocket launcher: Type 99 rifle and 3 rockets; made from jap/jap_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(jap_army_rifle) portrait(jap_soldier2) icon(rifleman) priority(1) nation(jap))
+	("breed_armor" head(jap_army_helmet6))
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_5"}
+		{"rocketlauncher" "lvl_3"}
+		{"melee" "lvl_3"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_type99rifle")
+		{item "ammo type_4" 3}
+		{item "bandage" 5}
+		("give" item(grenade type97) count(1))
+		{item "sandbag_kit" 1}
+		("give" item(mine antipersonnel) count(2))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

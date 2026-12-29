@@ -1,0 +1,35 @@
+; Conquest variant of mp/usa/usa_engineer
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rz-usa-hbt-rfl) portrait(usa_soldier2_spade) icon(rifleman) priority(1) nation(usa))
+	("breed_armor_vest" vest(ammo_us2) head(helmet_novice))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_7"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_3"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_garand")
+		("give" item(grenade m61) count(2))
+		("give" item(grenade satchel) count(2))
+		("give" item(mine antitank) count(1))
+		("give" item(mine antipersonnel) count(4))
+		{item "trench_spade" 2}
+		{item "small_shovel" 1}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

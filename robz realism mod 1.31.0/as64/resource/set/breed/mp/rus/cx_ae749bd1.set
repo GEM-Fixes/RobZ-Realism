@@ -1,0 +1,31 @@
+; Conquest variant of mp/rus/crew_rifle_41
+(include "/set/breed/breed_macros.inc")
+; crew_rifle_41: gun and support crew with the Mosin rifle; made from rus/vehicle_supporter_41, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-early2-rfl) portrait(rus_soldier2) icon(rifleman) priority(1) nation(rus))
+	("breed_armor" head(helmet1_rus))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.85"}
+		{"vehicle" "1"}
+		{"cannon" "1.05"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_6"}
+		{"rifle" "lvl_2"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+		{"tankgun" "lvl_6"}
+	}
+	("breed_vet" table(crew) start(1))
+	{inventory
+		("rifle_mosin")
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

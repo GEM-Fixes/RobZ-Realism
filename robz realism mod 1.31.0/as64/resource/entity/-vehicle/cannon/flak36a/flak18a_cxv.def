@@ -1,0 +1,170 @@
+{game_entity
+	(include "/properties/cannon.ext")
+	{Extension "Flak36a.mdl"}
+	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0217 new outrigger arm volumes standl and standr (shape in flak36a.mdl): 7, the old carriage trail and leg figure (RULES A12, BAL:4580), body part [I]. Was: no volume
+	{volume "standl" {thickness 7} {tags "body"} {component "body"}}
+	{volume "standr" {thickness 7} {tags "body"} {component "body"}}
+	(include "/properties/selection/robz_selbox_cannon.inc" tex("robz_selbox_l3w3.ebm") sx(0.5262) sy(0.527))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.41 x 5.40 m [I] from the model, box 6.64 x 6.63 m, class l3w3; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{props "vehicle" "cannon" "wheeled" "vision_cannon_high" "muzzle_large" "gun_mode_change"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 8.8 cm Flak 36, 7407 kg [H1], rules in robz_crash.inc
+	{PatherID "cannon.large"}
+	{collider "cannon_heavy"}
+	; 2026-11-30 armour split ("Then keep working on the armor updates"): ("armor_heavy") written out with Gates of Hell figures, source goh 88mm_flak18.def / 88mm_flak36.def;
+	; threshold and durability numbers kept from armor_heavy; areas: turret, gun, shield, wheel, body
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-11-30 armour split ("Then keep working on the armor updates"): unchanged 7, no real figure for the top carriage (goh has only the class figure 8), owner 2026-12-03 "use actual"
+			{threshold  {blast {value 7}}}
+			{durability {blast {value 20}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			; earlier: 2026-11-30 armour split ("Then keep working on the armor updates"): barrel [G] :25, was 7
+			{thickness 39}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 88mm_flak18 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
+			{threshold  {blast {value 5.6}}}
+			{durability {blast {value 16}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 10}	; 2026-11-30 armour split ("Then keep working on the armor updates"): gun shield front 10 (hinge side 6 not mapped) [G] :26,:33-37, was 10
+			{durability
+				{blast {value 21}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}	; 2026-11-30 armour split ("Then keep working on the armor updates"): tyre [G] :20-23, was 14
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-11-30 armour split ("Then keep working on the armor updates"): unchanged 10, no real figure for the carriage and platform (goh has only the class figure 8), owner 2026-12-03 "use actual"
+			{threshold  {blast {value 7}}}
+			{durability {blast {value 20}}}
+			{volumes "body*"}
+		}
+	}
+
+	{placer
+		{place "gunner" {visor "main"} {useVision 0}}
+	}
+
+	{Volume "body1"
+		;{thickness 30}	; 2026-12-03 ("get all the entities done"): leftover own 30 hidden by the area body 10 that the sheet reads; kept by 85.1 "use actual"; no source for 30; was own 30
+		{tags "body"}
+		{component "body"}
+	}
+	{Volume "body2"
+		;{thickness 30}	; 2026-12-03 ("get all the entities done"): leftover own 30 hidden by the area body 10 that the sheet reads; kept by 85.1 "use actual"; no source for 30; was own 30
+		{tags "body"}
+		{component "body"}
+	}
+	{Volume "turret"
+		;{thickness 10}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area turret 7 that the sheet reads; kept by 85.1 "use actual"; was own 10
+	}
+	{volume "shield_front"
+		;{thickness 25}	; 2026-12-03 ("get all the entities done"): leftover own 25 hidden by the area shield 10 [G] 88mm_flak36.def that the sheet reads; the [G] figure stands; was own 25
+	}
+	{Volume "gun"
+		;{thickness 10}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area gun 30 [G] 88mm_flak36.def that the sheet reads; the [G] figure stands; was own 10
+	}
+
+	{component "shield_front"
+		{RepairTime 20}
+	}
+	{extender "shield"
+		{off}
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelleft2")
+	;("ger_5x8_sight_no_visor1")	; 2026-12-23: moved to the end of the file, a later line had replaced it
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_flak41_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_pdr25_gunlayer" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "bullet88 ger apcbc" 5}
+			{item "bullet88 ger fg" 6}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "88mm_flak18_cxv" filling "bullet88 ger apcbc" 1}
+			("abm_field_gun_veteran")
+		}
+		{place "gun1_2"
+			{type "gun_change_arty"}
+			{weapon "88mm_flak18_2"}
+			{basic}
+			{rotate}
+			{charger "gunner"}
+			{StationaryFiring}
+			("abm_howitzer")
+		}
+	}
+
+	{extender "cannon"
+		{animation
+			{aim "Cannon_flak41_gunlayer" ""}
+			{fire	"Cannon_flak41_gunlayer_fire-alert" "cannon_pdr25_gunlayer_fire-alert"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			;			{reload  "" "cannon_flak41_charger"}
+			{switch "close"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel02") step(0.1) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel02") step(0.1) wheell("wlf") wheelr("wrf") bonel("FXtraceL2") boner("FXtraceR2"))
+		("car_trace" fx("tracewheel02") step(0.1) wheell("wlf") wheelr("wrf") bonel("FXtraceL3") boner("FXtraceR3"))
+		("loco_nomove")
+	}
+	{sensor
+		{visor "main"
+			{vision "cannon_main"}
+		}
+	}
+	{bone "turret"
+		{speed 0.002}
+	}
+	{bone "gun_rot"
+		{speed 0.0005}
+	}
+	{mass 7400}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 8.8 cm Flak 18 (def weapon 88mm_flak18; crash comment says Flak 36): travelling weight 7400 kg [H1] (https://www.quartermastersection.com/german/artillery/542/8.8cmFlak18); was {mass 7800}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 88 mm)
+	{tag "robz_nxt_27 robz_nxr_15"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 5.24 kg (count 77.82, other 0), explodes over 2 kg = count 29.67 (bucket 27), 14.84 counts per kg (bucket 15); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	("robz_repair_spot_on" part(body) n(1) bone(body) x(0.013) y(0.024) z(-12.012) l(8) w(28) h(2))	; 2026-12-22 repair spot of part body: the volume body1 is blocked by the obstacle zones
+	("robz_repair_spot_on" part(shield_front) n(1) bone(turret) x(7.385) y(0.32) z(-17.617) l(48) w(8) h(2))	; 2026-12-22 repair spot of part shield_front: the volume shield_front has under 3 free places
+	("robz_repair_spot_on" part(shield_front) n(2) bone(turret) x(11.4) y(6.3) z(-17.617) l(48) w(8) h(2))	; 2026-12-22 repair spot, one of 4 around the real box: its centre is drawn new at each load, so one box below it was not always the nearest (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot_on" part(shield_front) n(3) bone(turret) x(11.4) y(-5.7) z(-17.617) l(48) w(8) h(2))	; 2026-12-22 repair spot, one of 4 around the real box: its centre is drawn new at each load, so one box below it was not always the nearest (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot_on" part(shield_front) n(4) bone(turret) x(3.4) y(6.3) z(-17.617) l(48) w(8) h(2))	; 2026-12-22 repair spot, one of 4 around the real box: its centre is drawn new at each load, so one box below it was not always the nearest (owner: "Make sure all repair spots are easily reachable")
+	("robz_repair_spot_on" part(shield_front) n(5) bone(turret) x(3.4) y(-5.7) z(-17.617) l(48) w(8) h(2))	; 2026-12-22 repair spot, one of 4 around the real box: its centre is drawn new at each load, so one box below it was not always the nearest (owner: "Make sure all repair spots are easily reachable")
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; 8.8 cm Flak telescope ZF 20 E, 4 x 17 deg, the sight the 8.8 cm Flak 36 was given in this mod. Was cannon_main.
+	("ger_5x8_sight_no_visor1")
+}

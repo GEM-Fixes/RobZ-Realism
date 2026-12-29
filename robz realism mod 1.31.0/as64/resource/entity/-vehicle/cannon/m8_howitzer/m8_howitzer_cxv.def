@@ -1,0 +1,114 @@
+{game_entity
+	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: part trail for the trail legs (body1); they were part body, so a 75 mm shell
+	;   through a leg could turn the gun black by the carriage rule B. Was: no part trail
+	{component "trail" {RepairTime 20}}
+	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_low" "muzzle_medium_no_blast" "gun_mode_change" "medium_weapons"}
+	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): 75 mm pack howitzer M1, 653 kg [H1r], rules in robz_crash.inc
+	{PatherID "cannon.small"}
+	("armor_light")
+	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_light areas (DMG-23); source [G] 75mm_m1a1.def
+		; 2026-12-03 (owner item 85.1: "use actual"): carriage keep the armor_light value (body 10): the Gates of Hell figure is a class figure, no real figure for this part
+		; earlier: 2026-11-30 ("Then keep working on the armor updates") barrel and cradle with recoil gear 30 mm, [G] 75mm_m1a1.def gun thickness(30); was 7 (armor_light class figure)
+		{setting "gun" {thickness 0}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 ("Then keep working on the armor updates") pneumatic tyres 0.5 mm, [G] 75mm_m1a1.def wheel 0.5; was 10 (armor_light class figure)
+	}
+	{volume "gun" {thickness 24}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 24 = 75mm_m2a mean wall 34.3 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
+	{collider "cannon_small"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: m8_howitzer.def) ---
+	{volume "body1"	;ñîøêà îêîí÷àíèå
+		{tags "body"}
+	}
+	; --- end Godny hitbox armor ---
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_m8_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_m8_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon1_right" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon1_left" 10}}
+		}
+	}
+	("us_3x_sight_no_visor1")
+	{extender "inventory"
+		{box
+			{item "ammo bullet75 usm8 fg" 6}
+			{item "ammo bullet75 usm8 wp" 6}
+			{item "ammo bullet75 usm8 heat" 3}
+		}
+	}
+	{Weaponry
+
+		{place "gun"
+			{weapon "75mm_m2a_cxv" filling "bullet75 usm8 fg" 1}
+
+			{Rotate}
+			("abm_field_gun_veteran")
+		}
+		{place "gun1_2"
+			{type "gun_change_arty"}
+			{weapon "75mm_m2_2"}
+			{basic}
+			{rotate}
+			{charger "gunner"}
+			{StationaryFiring}
+			("abm_howitzer")
+		}
+	}
+	{mass 653}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 75 mm pack howitzer M1A1 on carriage M8: travelling weight 653 kg [H1] (https://en.wikipedia.org/wiki/M116_howitzer); was {mass 1500}
+	{Extension "m8_howitzer.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w1.ebm") sx(0.1698) sy(0.3357) ox(-21.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.18 x 1.24 m [I] from the model, box 4.23 x 2.14 m, class l2w1, centre -1.09 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{bone "basis"
+		{limits}
+	}
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_m8_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "cannon_m8_charger_fire"}
+			{reload  "" "Cannon_m8_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_small")
+	}
+	{bone "turret"
+		{limits -20 20}
+		{speed 0.001}
+	}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 75 mm)
+	{tag "robz_nxt_18 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 5.49 kg (count 49.47, other 0), explodes over 2 kg = count 18.01 (bucket 18), 9.01 counts per kg (bucket 10); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume body1 joins part body; it was no part (hits on it fed no part). Was: no {component} line, part none
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: a trail leg is no carriage: own part trail, so a shell through it does nothing to the gun (rule C). Was: {component "body"}
+	{volume "body1" {component "trail"}}
+	("robz_repair_spot" part(turret) x(-3) y(0) z(7.7) l(14) w(20) h(2))	; 2026-12-22 repair spot of part turret, was none
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well": the sight
+	; turns with the gun now. It sat on the hull (visor), so the narrow view lost targets at the end of the traverse
+	{sensor
+		{visor "main" {bone "foresight1"}}
+	}
+}

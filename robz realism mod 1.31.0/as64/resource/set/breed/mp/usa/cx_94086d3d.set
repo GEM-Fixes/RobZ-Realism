@@ -1,0 +1,35 @@
+; Conquest variant of mp/usa/usa_marine_carb
+(include "/set/breed/breed_macros.inc")
+; usa_marine_carb: Marine of a weapons squad with an M1 carbine, from 1943; made from usa/usa_marine_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-usa-marine-carbine) portrait(usa_elite2) icon(elite5) priority(3) nation(usa))
+	("breed_armor" head(helmet_marine_usa))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "1.10"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_3"}
+		{"mgun" "lvl_7"}
+		{"rifle" "lvl_4"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+		{"tankgun" "lvl_7"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_m1_carbine")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		("give" item(grenade smoke) count(2))
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

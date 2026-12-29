@@ -1,0 +1,42 @@
+; Conquest variant of mp/axis_minor/axm_fin_kaukopartio_mgun_assist
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(fin-camo2-svt) portrait(fin_elite1) icon(elite-rifle) priority(1) nation(fin))
+	{armors
+		;{head helmet_fin_m38}
+	}
+	{perks
+		{"health" "350%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.95"}
+		{"vehicle" "1"}
+		{"cannon" "1"}
+		{"pistol" "lvl_5"}
+		{"smg" "lvl_5"}
+		{"mgun" "lvl_6"}
+		{"rifle" "lvl_5"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_5"}
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("rifle_mosin_fin")
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: lsm26_mag, bandage, grenade m24x5, grenade molotov_coctail, small_shovel
+		{item  "LSM26_mag" 320}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		{item "grenade m24x5" 1}
+		("give" item(kasapanos_2kg) count(1))
+		("give" item(kasapanos_4kg) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "small_shovel" 1}
+
+		{item "grenade molotov_coctail" 1}
+		{in_hands 0}
+
+	}
+}

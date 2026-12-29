@@ -7,2024 +7,2330 @@
 ; Made by tests/conquest/make_conquest_lists.py: change packs.json instead.
 {conquest
 	{section "sec_ger_karl" "ger" "mp/conquest/section/sec_ger_karl"
-		{years 44 445} {sectors "vistula" "ardennes"} {unique}
+		{years 44} {sectors "vistula" "ardennes"} {unique}
 		{unit "mp/conquest/unit/sec_ger_karl"} {table "mp/conquest/table/sec_ger_karl"}
 		{units
-			{artillery "karlthor_cq(ger)" 1 1 5 1600}
-			{transport "blitz3_6art" 2 2 2 300}
+			{artillery "karlthor_cq_cq(ger)" 1 1 5 1600}
+			{transport "blitz3_6art_cq" 2 2 2 300}
+		}
+	}
+	{section "sec_ger_karl" "ger" "mp/conquest/section/sec_ger_karl"
+		{years 445} {sectors "vistula" "ardennes"} {unique}
+		{unit "mp/conquest/unit/sec_ger_karl"} {table "mp/conquest/table/sec_ger_karl"}
+		{units
+			{artillery "karlthor_cq_2_cq(ger)" 1 1 5 1600}
+			{transport "blitz3_6art_2_cq" 2 2 2 300}
 		}
 	}
 	{section "sec_ger_karl" "ger" "mp/conquest/section/sec_ger_karl"
 		{years 45} {sectors "rhine"} {unique}
 		{unit "mp/conquest/unit/sec_ger_karl"} {table "mp/conquest/table/sec_ger_karl"}
 		{units
-			{artillery "karlthor" 1 1 5 1600}
-			{transport "blitz3_6art" 2 2 2 300}
+			{artillery "karlthor_2_cq" 1 1 5 1600}
+			{transport "blitz3_6art_vet_cq" 2 2 2 300}
 		}
 	}
 	{section "sec_ger_flak_37" "ger" "mp/conquest/section/sec_ger_flak_37"
-		{years 44 445} {sectors "normandy" "seine" "vistula" "ardennes" "low_countries"}
+		{years 44} {sectors "normandy" "seine" "vistula" "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/sec_ger_flak_37"} {table "mp/conquest/table/sec_ger_flak_37"}
 		{units
-			{aa_gun "ostwind" 4 2 4 300}
+			{aa_gun "ostwind_2_cq" 4 2 4 300}
+		}
+	}
+	{section "sec_ger_flak_37" "ger" "mp/conquest/section/sec_ger_flak_37"
+		{years 445} {sectors "normandy" "seine" "vistula" "ardennes" "low_countries"}
+		{unit "mp/conquest/unit/sec_ger_flak_37"} {table "mp/conquest/table/sec_ger_flak_37"}
+		{units
+			{aa_gun "ostwind_vet_cq" 4 2 4 300}
 		}
 	}
 	{section "sec_ger_flak_37" "ger" "mp/conquest/section/sec_ger_flak_37"
 		{years 45} {sectors "oder" "rhine"}
 		{unit "mp/conquest/unit/sec_ger_flak_37"} {table "mp/conquest/table/sec_ger_flak_37"}
 		{units
-			{aa_gun "ostwind" 4 2 4 350}
+			{aa_gun "ostwind_cq_cq" 4 2 4 350}
 		}
 	}
 	{section "sec_ger_flak_20" "ger" "mp/conquest/section/sec_ger_flak_20"
 		{years 42} {sectors "volga" "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/sec_ger_flak_20_42"} {table "mp/conquest/table/sec_ger_flak_20_42"}
 		{units
-			{aa_gun "2cm_flak38" 3 3 2 200}
+			{aa_gun "2cm_flak38_2_vet_2_cq" 3 3 2 200}
 		}
 	}
 	{section "sec_ger_flak_20" "ger" "mp/conquest/section/sec_ger_flak_20"
 		{years 43} {sectors "kharkov" "dnieper" "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_ger_flak_20_43"} {table "mp/conquest/table/sec_ger_flak_20_43"}
 		{units
-			{aa_gun "2cm_flak38" 3 3 2 200}
+			{aa_gun "2cm_flak38_2_cq_2_cq" 3 3 2 200}
 		}
 	}
 	{section "sec_ger_flak_20" "ger" "mp/conquest/section/sec_ger_flak_20"
 		{years 445} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/sec_ger_flak_20_445"} {table "mp/conquest/table/sec_ger_flak_20_445"}
 		{units
-			{aa_gun "welberwind" 3 3 4 250}
+			{aa_gun "welberwind_2_cq" 3 3 4 250}
 		}
 	}
 	{section "sec_ger_flak_20" "ger" "mp/conquest/section/sec_ger_flak_20"
 		{years 45} {sectors "oder" "rhine"}
 		{unit "mp/conquest/unit/sec_ger_flak_20_45"} {table "mp/conquest/table/sec_ger_flak_20_45"}
 		{units
-			{aa_gun "welberwind" 3 3 4 300}
+			{aa_gun "welberwind_vet_cq" 3 3 4 300}
 		}
 	}
 	{section "sec_ger_sniper" "ger" "mp/conquest/section/sec_ger_sniper"
-		{years 44 445 45} {sectors "normandy" "seine" "vistula" "ardennes" "low_countries" "oder" "rhine"}
+		{years 44} {sectors "normandy" "seine" "vistula" "ardennes" "low_countries" "oder" "rhine"}
 		{unit "mp/conquest/unit/sec_ger_sniper"} {table "mp/conquest/table/sec_ger_sniper"}
 		{units
-			{sniper "sniper3(ger)" 6 2 1 79}
+			{sniper "sniper3_cq(ger)" 6 2 1 79}
+		}
+	}
+	{section "sec_ger_sniper" "ger" "mp/conquest/section/sec_ger_sniper"
+		{years 445} {sectors "normandy" "seine" "vistula" "ardennes" "low_countries" "oder" "rhine"}
+		{unit "mp/conquest/unit/sec_ger_sniper"} {table "mp/conquest/table/sec_ger_sniper"}
+		{units
+			{sniper "sniper3_cq(ger)" 6 2 1 79}
+		}
+	}
+	{section "sec_ger_sniper" "ger" "mp/conquest/section/sec_ger_sniper"
+		{years 45} {sectors "normandy" "seine" "vistula" "ardennes" "low_countries" "oder" "rhine"}
+		{unit "mp/conquest/unit/sec_ger_sniper"} {table "mp/conquest/table/sec_ger_sniper"}
+		{units
+			{sniper "sniper3_vet_cq(ger)" 6 2 1 79}
 		}
 	}
 	{section "sec_ger_stalingrad" "ger" "mp/conquest/section/sec_ger_stalingrad"
 		{years 42} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_ger_stalingrad"} {table "mp/conquest/table/sec_ger_stalingrad"}
 		{units
-			{transport "ammo_box_ger_inf" 3 1 2 25}
-			{transport "ammo_box_ger_art" 3 1 2 75}
+			{transport "ammo_box_ger_inf_2_cq" 3 1 2 25}
+			{transport "ammo_box_ger_art_cq" 3 1 2 75}
 		}
 	}
 	{section "sec_ger_flammpanzer" "ger" "mp/conquest/section/sec_ger_flammpanzer"
 		{years 43} {sectors "kharkov" "dnieper"}
 		{unit "mp/conquest/unit/sec_ger_flammpanzer"} {table "mp/conquest/table/sec_ger_flammpanzer"}
 		{units
-			{medium_tank "pz3_m_flamer" 6 6 4 480}
+			{medium_tank "pz3_m_flamer_cq" 6 6 4 480}
 		}
 	}
 	{section "sec_ger_armoured_cars" "ger" "mp/conquest/section/sec_ger_armoured_cars"
 		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/sec_ger_armoured_cars"} {table "mp/conquest/table/sec_ger_armoured_cars"}
 		{units
-			{light_vehicle "sdkfz222" 4 4 2 230}
-			{light_vehicle "sdkfz223" 2 2 2 180}
+			{light_vehicle "sdkfz222_vet_vet_cq" 4 4 2 230}
+			{light_vehicle "sdkfz223_2_2_cq" 2 2 2 180}
 		}
 	}
 	{section "sec_ger_armoured_cars" "ger" "mp/conquest/section/sec_ger_armoured_cars"
 		{years 43} {sectors "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_ger_armoured_cars"} {table "mp/conquest/table/sec_ger_armoured_cars"}
 		{units
-			{light_vehicle "sdkfz222" 4 4 2 230}
-			{light_vehicle "sdkfz223" 2 2 2 180}
+			{light_vehicle "sdkfz222_vet_cq" 4 4 2 230}
+			{light_vehicle "sdkfz223_vet_2_cq" 2 2 2 180}
 		}
 	}
 	{section "sec_ger_long_panzers" "ger" "mp/conquest/section/sec_ger_long_panzers"
 		{years 42} {sectors "el_alamein"}
 		{unit "mp/conquest/unit/sec_ger_long_panzers"} {table "mp/conquest/table/sec_ger_long_panzers"}
 		{units
-			{medium_tank "pz4f" 4 4 4 540}
+			{medium_tank "pz4f_cq_cq" 4 4 4 540}
 		}
 	}
 	{section "sec_ost_flak" "ger2" "mp/conquest/section/sec_ost_flak"
 		{years 44} {sectors "vistula" "normandy" "seine"}
 		{unit "mp/conquest/unit/sec_ost_flak"} {table "mp/conquest/table/sec_ost_flak"}
 		{units
-			{aa_gun "sdkfz7_2" 3 3 4 275}
+			{aa_gun "sdkfz7_2_cq" 3 3 4 275}
 		}
 	}
 	{section "sec_ost_flak" "ger2" "mp/conquest/section/sec_ost_flak"
 		{years 445} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/sec_ost_flak"} {table "mp/conquest/table/sec_ost_flak"}
 		{units
-			{aa_gun "sdkfz7_2" 3 3 4 275}
+			{aa_gun "sdkfz7_2_2_cq" 3 3 4 275}
 		}
 	}
 	{section "sec_ost_flak" "ger2" "mp/conquest/section/sec_ost_flak"
 		{years 45} {sectors "oder" "rhine"}
 		{unit "mp/conquest/unit/sec_ost_flak"} {table "mp/conquest/table/sec_ost_flak"}
 		{units
-			{aa_gun "sdkfz7_2" 3 3 4 275}
+			{aa_gun "sdkfz7_2_vet_cq" 3 3 4 275}
 		}
 	}
 	{section "sec_ost_sniper" "ger2" "mp/conquest/section/sec_ost_sniper"
 		{years 44} {sectors "vistula" "normandy" "seine"}
 		{unit "mp/conquest/unit/sec_ost_sniper_44"} {table "mp/conquest/table/sec_ost_sniper_44"}
 		{units
-			{sniper "snipers(ger2)" 6 2 1 83}
+			{sniper "snipers_cq(ger2)" 6 2 1 79}
 		}
 	}
 	{section "sec_ost_sniper" "ger2" "mp/conquest/section/sec_ost_sniper"
 		{years 445} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/sec_ost_sniper_445"} {table "mp/conquest/table/sec_ost_sniper_445"}
 		{units
-			{sniper "snipers(ger2)" 6 2 1 83}
+			{sniper "snipers_cq(ger2)" 6 2 1 79}
 		}
 	}
 	{section "sec_ost_sniper" "ger2" "mp/conquest/section/sec_ost_sniper"
 		{years 45} {sectors "oder" "rhine"}
 		{unit "mp/conquest/unit/sec_ost_sniper_45"} {table "mp/conquest/table/sec_ost_sniper_45"}
 		{units
-			{sniper "snipers(ger2)" 6 2 1 83}
+			{sniper "snipers_2_cq(ger2)" 6 2 1 79}
 		}
 	}
 	{section "sec_ost_captured" "ger2" "mp/conquest/section/sec_ost_captured"
 		{years 45} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_ost_captured"} {table "mp/conquest/table/sec_ost_captured"}
 		{units
-			{medium_tank "t34_2_ger" 3 3 4 380}
+			{medium_tank "t34_2_ger_cq_cq" 3 3 4 380}
 		}
 	}
 	{section "sec_ss_beute_t34" "ger_ss" "mp/conquest/section/sec_ss_beute_t34"
 		{years 43} {sectors "kharkov"}
 		{unit "mp/conquest/unit/sec_ss_beute_t34"} {table "mp/conquest/table/sec_ss_beute_t34"}
 		{units
-			{medium_tank "t34_2_ger_cq(ger_ss)" 5 5 4 380}
+			{medium_tank "t34_2_ger_cq_cq(ger_ss)" 5 5 4 380}
 		}
 	}
 	{section "sec_ss_flak" "ger_ss" "mp/conquest/section/sec_ss_flak"
 		{years 42} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_ss_flak_42"} {table "mp/conquest/table/sec_ss_flak_42"}
 		{units
-			{aa_gun "2cm_flak38_ss(ger_ss)" 3 3 2 200}
+			{aa_gun "2cm_flak38_ss_vet_cq_cq(ger_ss)" 3 3 2 200}
 		}
 	}
 	{section "sec_ss_flak" "ger_ss" "mp/conquest/section/sec_ss_flak"
 		{years 43} {sectors "kharkov" "dnieper"}
 		{unit "mp/conquest/unit/sec_ss_flak_43"} {table "mp/conquest/table/sec_ss_flak_43"}
 		{units
-			{aa_gun "2cm_flak38_ss(ger_ss)" 3 3 2 200}
+			{aa_gun "2cm_flak38_ss_cq_cq_cq(ger_ss)" 3 3 2 200}
 		}
 	}
 	{section "sec_ss_flak" "ger_ss" "mp/conquest/section/sec_ss_flak"
 		{years 44} {sectors "vistula" "normandy" "seine"}
 		{unit "mp/conquest/unit/sec_ss_flak_44"} {table "mp/conquest/table/sec_ss_flak_44"}
 		{units
-			{aa_gun "2cm_flakvierling38_ss(ger_ss)" 3 3 4 250}
+			{aa_gun "2cm_flakvierling38_ss_2_cq(ger_ss)" 3 3 4 250}
 		}
 	}
 	{section "sec_ss_flak" "ger_ss" "mp/conquest/section/sec_ss_flak"
 		{years 445} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/sec_ss_flak_445"} {table "mp/conquest/table/sec_ss_flak_445"}
 		{units
-			{aa_gun "2cm_flakvierling38_ss(ger_ss)" 3 3 4 250}
+			{aa_gun "2cm_flakvierling38_ss_vet_cq(ger_ss)" 3 3 4 250}
 		}
 	}
 	{section "sec_ss_flak" "ger_ss" "mp/conquest/section/sec_ss_flak"
 		{years 45} {sectors "oder" "rhine"}
 		{unit "mp/conquest/unit/sec_ss_flak_45"} {table "mp/conquest/table/sec_ss_flak_45"}
 		{units
-			{aa_gun "2cm_flakvierling38_ss(ger_ss)" 3 3 4 250}
+			{aa_gun "2cm_flakvierling38_ss_cq_cq(ger_ss)" 3 3 4 250}
 		}
 	}
 	{section "sec_ss_armoured_cars" "ger_ss" "mp/conquest/section/sec_ss_armoured_cars"
 		{years 42} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_ss_armoured_cars_42"} {table "mp/conquest/table/sec_ss_armoured_cars_42"}
 		{units
-			{light_vehicle "sdkfz222_ss" 4 4 2 245}
-			{light_vehicle "sdkfz223_ss" 2 2 2 195}
+			{light_vehicle "sdkfz222_ss_2_2_cq" 4 4 2 245}
+			{light_vehicle "sdkfz223_ss_cq" 2 2 2 195}
 		}
 	}
 	{section "sec_ss_armoured_cars" "ger_ss" "mp/conquest/section/sec_ss_armoured_cars"
 		{years 43} {sectors "kharkov" "dnieper"}
 		{unit "mp/conquest/unit/sec_ss_armoured_cars_43"} {table "mp/conquest/table/sec_ss_armoured_cars_43"}
 		{units
-			{light_vehicle "sdkfz222_ss" 4 4 2 245}
-			{light_vehicle "sdkfz223_ss" 2 2 2 195}
+			{light_vehicle "sdkfz222_ss_vet_cq" 4 4 2 245}
+			{light_vehicle "sdkfz223_ss_2_cq" 2 2 2 195}
 		}
 	}
 	{section "sec_ss_armoured_cars" "ger_ss" "mp/conquest/section/sec_ss_armoured_cars"
 		{years 44} {sectors "vistula" "normandy" "seine"}
 		{unit "mp/conquest/unit/sec_ss_armoured_cars_44"} {table "mp/conquest/table/sec_ss_armoured_cars_44"}
 		{units
-			{light_vehicle "sdkfz222_ss" 4 4 3 220}
-			{light_vehicle "sdkfz223_ss" 2 2 2 150}
+			{light_vehicle "sdkfz222_ss_vet_2_cq" 4 4 3 220}
+			{light_vehicle "sdkfz223_ss_vet_cq" 2 2 2 150}
 		}
 	}
 	{section "sec_ss_armoured_cars" "ger_ss" "mp/conquest/section/sec_ss_armoured_cars"
 		{years 445} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/sec_ss_armoured_cars_445"} {table "mp/conquest/table/sec_ss_armoured_cars_445"}
 		{units
-			{light_vehicle "sdkfz222_ss" 4 4 3 220}
-			{light_vehicle "sdkfz223_ss" 2 2 2 150}
+			{light_vehicle "sdkfz222_ss_cq_2_cq" 4 4 3 220}
+			{light_vehicle "sdkfz223_ss_cq_cq" 2 2 2 150}
 		}
 	}
 	{section "sec_ss_armoured_cars" "ger_ss" "mp/conquest/section/sec_ss_armoured_cars"
 		{years 45} {sectors "oder" "rhine"}
 		{unit "mp/conquest/unit/sec_ss_armoured_cars_45"} {table "mp/conquest/table/sec_ss_armoured_cars_45"}
 		{units
-			{light_vehicle "np_sdkfz234_1_ss(ger_ss)" 3 3 3 265}
+			{light_vehicle "np_sdkfz234_1_ss_vet_2_cq(ger_ss)" 3 3 3 265}
 		}
 	}
 	{section "sec_ss_sniper" "ger_ss" "mp/conquest/section/sec_ss_sniper"
 		{years 44} {sectors "vistula" "normandy" "seine"}
 		{unit "mp/conquest/unit/sec_ss_sniper"} {table "mp/conquest/table/sec_ss_sniper"}
 		{units
-			{sniper "sniper3(ger_ss)" 6 2 1 79}
+			{sniper "sniper3_2_cq(ger_ss)" 6 2 1 79}
 		}
 	}
 	{section "sec_ss_sniper" "ger_ss" "mp/conquest/section/sec_ss_sniper"
 		{years 445} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/sec_ss_sniper"} {table "mp/conquest/table/sec_ss_sniper"}
 		{units
-			{sniper "sniper3(ger_ss)" 6 2 1 79}
+			{sniper "sniper3_2_cq(ger_ss)" 6 2 1 79}
 		}
 	}
 	{section "sec_ss_sniper" "ger_ss" "mp/conquest/section/sec_ss_sniper"
 		{years 45} {sectors "oder" "rhine"}
 		{unit "mp/conquest/unit/sec_ss_sniper"} {table "mp/conquest/table/sec_ss_sniper"}
 		{units
-			{sniper "sniper3(ger_ss)" 6 2 1 79}
+			{sniper "sniper3_cq(ger_ss)" 6 2 1 79}
 		}
 	}
 	{section "sec_ro_pak" "axis_minor" "mp/conquest/section/sec_ro_pak"
 		{years 42} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_ro_pak"} {table "mp/conquest/table/sec_ro_pak"}
 		{units
-			{at_gun "np_pak40(axis_minor)" 6 6 2 400}
+			{at_gun "np_pak40_2_vet_cq(axis_minor)" 6 6 2 400}
 		}
 	}
 	{section "sec_ro_tanks" "axis_minor" "mp/conquest/section/sec_ro_tanks"
 		{years 42} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_ro_tanks"} {table "mp/conquest/table/sec_ro_tanks"}
 		{units
-			{medium_tank "pz4g_42_rom_cq(axis_minor)" 4 4 4 580}
+			{medium_tank "pz4g_42_rom_cq_2_cq(axis_minor)" 4 4 4 580}
 		}
 	}
 	{section "sec_ro_tacam" "axis_minor" "mp/conquest/section/sec_ro_tacam"
 		{years 44} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_ro_tacam"} {table "mp/conquest/table/sec_ro_tacam"}
 		{units
-			{tank_destroyer "tacam_t60" 3 3 3 290}
+			{tank_destroyer "tacam_t60_vet_cq" 3 3 3 290}
 		}
 	}
 	{section "sec_ro_resita" "axis_minor" "mp/conquest/section/sec_ro_resita"
 		{years 44} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_ro_resita"} {table "mp/conquest/table/sec_ro_resita"}
 		{units
-			{at_gun "resita_seq" 6 3 2 300}
+			{at_gun "resita_seq_2_cq" 6 3 2 300}
 		}
 	}
 	{section "sec_hu_nimrod" "axis_minor" "mp/conquest/section/sec_hu_nimrod"
 		{years 44} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_hu_nimrod_44"} {table "mp/conquest/table/sec_hu_nimrod"}
 		{units
-			{aa_gun "nimrod" 4 4 5 320}
+			{aa_gun "nimrod_2_2_cq" 4 4 5 320}
 		}
 	}
 	{section "sec_hu_nimrod" "axis_minor" "mp/conquest/section/sec_hu_nimrod"
 		{years 45} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_hu_nimrod_45"} {table "mp/conquest/table/sec_hu_nimrod"}
 		{units
-			{aa_gun "nimrod" 4 4 5 320}
+			{aa_gun "nimrod_vet_2_cq" 4 4 5 320}
 		}
 	}
 	{section "sec_hu_csaba" "axis_minor" "mp/conquest/section/sec_hu_csaba"
 		{years 44} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_hu_csaba_44"} {table "mp/conquest/table/sec_hu_csaba"}
 		{units
-			{light_vehicle "csaba39m" 3 3 4 280}
-			{light_vehicle "csaba40m" 1 1 4 220}
+			{light_vehicle "csaba39m_cq" 3 3 4 280}
+			{light_vehicle "csaba40m_2_2_cq" 1 1 4 220}
 		}
 	}
 	{section "sec_hu_csaba" "axis_minor" "mp/conquest/section/sec_hu_csaba"
 		{years 45} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_hu_csaba_45"} {table "mp/conquest/table/sec_hu_csaba"}
 		{units
-			{light_vehicle "csaba39m" 3 3 4 280}
-			{light_vehicle "csaba40m" 1 1 4 220}
+			{light_vehicle "csaba39m_2_cq" 3 3 4 280}
+			{light_vehicle "csaba40m_vet_2_cq" 1 1 4 220}
 		}
 	}
 	{section "sec_fi_patrol" "axis_minor" "mp/conquest/section/sec_fi_patrol"
 		{years 44} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_fi_patrol"} {table "mp/conquest/table/sec_fi_patrol"}
 		{units
-			{rifle "fin_kaukopartio_41(axis_minor)" 2 2 9 176}
-			{sniper "finnish_sniper(axis_minor)" 2 2 1 75}
+			{rifle "fin_kaukopartio_41_cq(axis_minor)" 2 2 9 154}
+			{sniper "finnish_sniper_cq(axis_minor)" 2 2 1 79}
 		}
 	}
 	{section "sec_fi_bt42" "axis_minor" "mp/conquest/section/sec_fi_bt42"
 		{years 44} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_fi_bt42"} {table "mp/conquest/table/sec_fi_bt42"}
 		{units
-			{assault_gun "bt42" 3 3 4 320}
+			{assault_gun "bt42_cq" 3 3 4 320}
 		}
 	}
 	{section "sec_it_ab41" "axis_minor" "mp/conquest/section/sec_it_ab41"
 		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/sec_it_ab41_42"} {table "mp/conquest/table/sec_it_ab41"}
 		{units
-			{light_vehicle "ab41" 4 4 4 190}
+			{light_vehicle "ab41_cq_cq" 4 4 4 190}
 		}
 	}
 	{section "sec_it_ab41" "axis_minor" "mp/conquest/section/sec_it_ab41"
 		{years 43} {sectors "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_it_ab41_43"} {table "mp/conquest/table/sec_it_ab41"}
 		{units
-			{light_vehicle "ab41" 4 4 4 190}
+			{light_vehicle "ab41_2_2_cq" 4 4 4 190}
 		}
 	}
 	{section "sec_it_9053" "axis_minor" "mp/conquest/section/sec_it_9053"
 		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/sec_it_9053_42"} {table "mp/conquest/table/sec_it_9053_42"}
 		{units
-			{at_gun "3ro" 2 2 4 700}
+			{at_gun "3ro_cq" 2 2 4 700}
 		}
 	}
 	{section "sec_it_9053" "axis_minor" "mp/conquest/section/sec_it_9053"
 		{years 43} {sectors "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_it_9053_43"} {table "mp/conquest/table/sec_it_9053_43"}
 		{units
-			{at_gun "3ro" 2 2 4 700}
+			{at_gun "3ro_2_cq" 2 2 4 700}
 		}
 	}
 	{section "sec_it_sahariana" "axis_minor" "mp/conquest/section/sec_it_sahariana"
 		{years 42} {sectors "benghazi"}
 		{unit "mp/conquest/unit/sec_it_sahariana_42"} {table "mp/conquest/table/sec_it_sahariana"}
 		{units
-			{light_vehicle "as423" 4 4 4 120}
+			{light_vehicle "as423_cq_2_cq" 4 4 4 120}
 		}
 	}
 	{section "sec_it_sahariana" "axis_minor" "mp/conquest/section/sec_it_sahariana"
 		{years 43} {sectors "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_it_sahariana_43"} {table "mp/conquest/table/sec_it_sahariana"}
 		{units
-			{light_vehicle "as423" 4 4 4 120}
+			{light_vehicle "as423_2_vet_cq" 4 4 4 120}
 		}
 	}
 	{section "sec_jap_sniper" "jap" "mp/conquest/section/sec_jap_sniper"
 		{years 42} {sectors "guadalcanal" "buna" "rangoon"}
 		{unit "mp/conquest/unit/sec_jap_sniper_42"} {table "mp/conquest/table/sec_jap_sniper"}
 		{units
-			{sniper "snipers(jap)" 4 2 1 60}
+			{sniper "snipers_cq(jap)" 4 2 1 63}
 		}
 	}
 	{section "sec_jap_sniper" "jap" "mp/conquest/section/sec_jap_sniper"
 		{years 43} {sectors "gilberts_solomons" "lae" "arakan"}
 		{unit "mp/conquest/unit/sec_jap_sniper_43"} {table "mp/conquest/table/sec_jap_sniper"}
 		{units
-			{sniper "snipers(jap)" 4 2 1 60}
+			{sniper "snipers_2_cq(jap)" 4 2 1 63}
 		}
 	}
 	{section "sec_jap_sniper" "jap" "mp/conquest/section/sec_jap_sniper"
 		{years 44} {sectors "saipan" "biak" "imphal"}
 		{unit "mp/conquest/unit/sec_jap_sniper_44"} {table "mp/conquest/table/sec_jap_sniper"}
 		{units
-			{sniper "snipers(jap)" 4 2 1 60}
+			{sniper "snipers_vet_cq(jap)" 4 2 1 63}
 		}
 	}
 	{section "sec_jap_sniper" "jap" "mp/conquest/section/sec_jap_sniper"
 		{years 445} {sectors "leyte" "irrawaddy"}
 		{unit "mp/conquest/unit/sec_jap_sniper_445"} {table "mp/conquest/table/sec_jap_sniper"}
 		{units
-			{sniper "snipers(jap)" 4 2 1 60}
+			{sniper "snipers_vet_cq(jap)" 4 2 1 63}
 		}
 	}
 	{section "sec_jap_sniper" "jap" "mp/conquest/section/sec_jap_sniper"
 		{years 45} {sectors "iwo_jima" "okinawa" "luzon" "meiktila"}
 		{unit "mp/conquest/unit/sec_jap_sniper_45"} {table "mp/conquest/table/sec_jap_sniper"}
 		{units
-			{sniper "snipers(jap)" 4 2 1 60}
+			{sniper "snipers_cq_cq(jap)" 4 2 1 63}
 		}
 	}
 	{section "sec_jap_engineers" "jap" "mp/conquest/section/sec_jap_engineers"
 		{years 42} {sectors "guadalcanal" "buna" "rangoon"}
 		{unit "mp/conquest/unit/sec_jap_engineers_42"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
-			{engineer "sappers(jap)" 2 2 2 50}
-			{engineer "flamers(jap)" 2 2 2 49}
-			{engineer "at_miners(jap)" 1 1 4 150}
+			{engineer "sappers_cq_vet_cq(jap)" 2 2 2 50}
+			{engineer "flamers_cq_2_cq(jap)" 2 2 2 54}
+			{engineer "at_miners_cq_2_cq(jap)" 1 1 4 150}
 		}
 	}
 	{section "sec_jap_engineers" "jap" "mp/conquest/section/sec_jap_engineers"
 		{years 43} {sectors "gilberts_solomons" "lae" "arakan"}
 		{unit "mp/conquest/unit/sec_jap_engineers_43"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
-			{engineer "sappers(jap)" 2 2 2 50}
-			{engineer "flamers(jap)" 2 2 2 49}
-			{engineer "at_miners(jap)" 1 1 4 150}
+			{engineer "sappers_2_2_cq(jap)" 2 2 2 50}
+			{engineer "flamers_2_vet_cq(jap)" 2 2 2 55}
+			{engineer "at_miners_vet_2_cq(jap)" 1 1 4 150}
 		}
 	}
 	{section "sec_jap_engineers" "jap" "mp/conquest/section/sec_jap_engineers"
 		{years 44} {sectors "saipan" "biak" "imphal"}
 		{unit "mp/conquest/unit/sec_jap_engineers_44"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
-			{engineer "sappers_44(jap)" 2 2 2 70}
-			{engineer "flamers_44(jap)" 2 2 2 49}
-			{engineer "at_miners_44(jap)" 1 1 6 150}
+			{engineer "sappers_44_vet_2_cq(jap)" 2 2 2 70}
+			{engineer "flamers_44_cq(jap)" 2 2 2 53}
+			{engineer "at_miners_44_2_cq(jap)" 1 1 6 150}
 		}
 	}
 	{section "sec_jap_engineers" "jap" "mp/conquest/section/sec_jap_engineers"
 		{years 445} {sectors "leyte" "irrawaddy"}
 		{unit "mp/conquest/unit/sec_jap_engineers_445"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
-			{engineer "sappers(jap)" 2 2 2 70}
-			{engineer "flamers(jap)" 2 2 2 48}
-			{engineer "at_miners(jap)" 1 1 6 150}
+			{engineer "sappers_cq_2_cq(jap)" 2 2 2 70}
+			{engineer "flamers_vet_2_cq(jap)" 2 2 2 57}
+			{engineer "at_miners_cq(jap)" 1 1 6 150}
 		}
 	}
 	{section "sec_jap_engineers" "jap" "mp/conquest/section/sec_jap_engineers"
 		{years 45} {sectors "iwo_jima" "okinawa" "luzon" "meiktila"}
 		{unit "mp/conquest/unit/sec_jap_engineers_45"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
-			{engineer "sappers_44(jap)" 2 2 2 70}
-			{engineer "flamers_44(jap)" 2 2 2 49}
-			{engineer "at_miners_44(jap)" 1 1 6 150}
+			{engineer "sappers_44_2_vet_cq(jap)" 2 2 2 70}
+			{engineer "flamers_44_cq_cq(jap)" 2 2 2 56}
+			{engineer "at_miners_44_vet_2_cq(jap)" 1 1 6 150}
 		}
 	}
 	{section "sec_jap_light_tanks" "jap" "mp/conquest/section/sec_jap_light_tanks"
 		{years 42} {sectors "guadalcanal" "buna" "rangoon"}
 		{unit "mp/conquest/unit/sec_jap_light_tanks_42"} {table "mp/conquest/table/sec_jap_light_tanks_42"}
 		{units
-			{light_tank "ha-go_seq(jap)" 2 2 3 160}
+			{light_tank "ha-go_seq_vet_cq_2_cq(jap)" 2 2 3 160}
 		}
 	}
 	{section "sec_jap_light_tanks" "jap" "mp/conquest/section/sec_jap_light_tanks"
 		{years 43} {sectors "gilberts_solomons"}
 		{unit "mp/conquest/unit/sec_jap_light_tanks_43"} {table "mp/conquest/table/sec_jap_light_tanks_43"}
 		{units
-			{light_tank "ha-go_seq(jap)" 3 3 3 160}
+			{light_tank "ha-go_seq_cq_cq_2_cq(jap)" 3 3 3 160}
 		}
 	}
 	{section "sec_jap_light_tanks" "jap" "mp/conquest/section/sec_jap_light_tanks"
 		{years 44} {sectors "saipan" "biak" "imphal"}
 		{unit "mp/conquest/unit/sec_jap_light_tanks_44"} {table "mp/conquest/table/sec_jap_light_tanks_44"}
 		{units
-			{light_tank "ha-go_seq(jap)" 3 3 3 160}
+			{light_tank "ha-go_seq_2_2_cq(jap)" 3 3 3 160}
 		}
 	}
 	{section "sec_jap_light_tanks" "jap" "mp/conquest/section/sec_jap_light_tanks"
 		{years 445} {sectors "leyte"}
 		{unit "mp/conquest/unit/sec_jap_light_tanks_445"} {table "mp/conquest/table/sec_jap_light_tanks_445"}
 		{units
-			{light_tank "ha-go_seq(jap)" 3 3 3 160}
+			{light_tank "ha-go_seq_2_vet_cq(jap)" 3 3 3 160}
 		}
 	}
 	{section "sec_jap_light_tanks" "jap" "mp/conquest/section/sec_jap_light_tanks"
 		{years 45} {sectors "iwo_jima" "okinawa" "luzon"}
 		{unit "mp/conquest/unit/sec_jap_light_tanks_45"} {table "mp/conquest/table/sec_jap_light_tanks_45"}
 		{units
-			{light_tank "ha-go_seq(jap)" 3 3 3 160}
+			{light_tank "ha-go_seq_vet_vet_cq(jap)" 3 3 3 160}
 		}
 	}
 	{section "sec_jap_aa" "jap" "mp/conquest/section/sec_jap_aa"
 		{years 43} {sectors "gilberts_solomons"}
 		{unit "mp/conquest/unit/sec_jap_aa_43"} {table "mp/conquest/table/sec_jap_aa"}
 		{units
-			{aa_gun "type2_20mm" 3 3 1 180}
+			{aa_gun "type2_20mm_cq" 3 3 1 180}
 		}
 	}
 	{section "sec_jap_aa" "jap" "mp/conquest/section/sec_jap_aa"
 		{years 44} {sectors "saipan" "biak"}
 		{unit "mp/conquest/unit/sec_jap_aa_44"} {table "mp/conquest/table/sec_jap_aa"}
 		{units
-			{aa_gun "type2_20mm" 3 3 1 180}
+			{aa_gun "type2_20mm_vet_vet_cq" 3 3 1 180}
 		}
 	}
 	{section "sec_jap_aa" "jap" "mp/conquest/section/sec_jap_aa"
 		{years 45} {sectors "iwo_jima" "okinawa" "luzon"}
 		{unit "mp/conquest/unit/sec_jap_aa_45"} {table "mp/conquest/table/sec_jap_aa"}
 		{units
-			{aa_gun "type2_20mm" 3 3 1 180}
+			{aa_gun "type2_20mm_2_cq" 3 3 1 180}
 		}
 	}
 	{section "sec_jap_giretsu" "jap" "mp/conquest/section/sec_jap_giretsu"
 		{years 45} {sectors "okinawa"} {unique}
 		{unit "mp/conquest/unit/sec_jap_giretsu"} {table "mp/conquest/table/sec_jap_giretsu"}
 		{units
-			{rifle "elites_drop_cq(jap)" 1 1 15 355}
-			{engineer "sappers_44(jap)" 2 2 2 70}
+			{rifle "elites_drop_cq_cq(jap)" 1 1 15 306}
+			{engineer "sappers_44_vet_cq(jap)" 2 2 2 70}
 		}
 	}
 	{section "sec_rus_aa" "rus" "mp/conquest/section/sec_rus_aa"
 		{years 43} {sectors "kharkov" "dnieper"}
 		{unit "mp/conquest/unit/sec_rus_aa_43"} {table "mp/conquest/table/sec_rus_aa_43"}
 		{units
-			{aa_gun "dshk_zenit" 3 3 2 200}
+			{aa_gun "dshk_zenit_vet_2_cq" 3 3 2 200}
 		}
 	}
 	{section "sec_rus_aa" "rus" "mp/conquest/section/sec_rus_aa"
 		{years 44} {sectors "dnieper" "vistula"}
 		{unit "mp/conquest/unit/sec_rus_aa"} {table "mp/conquest/table/sec_rus_aa"}
 		{units
-			{aa_gun "dshk_zenit" 3 3 2 190}
+			{aa_gun "dshk_zenit_cq_cq" 3 3 2 190}
 		}
 	}
 	{section "sec_rus_aa" "rus" "mp/conquest/section/sec_rus_aa"
 		{years 45} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_rus_aa"} {table "mp/conquest/table/sec_rus_aa"}
 		{units
-			{aa_gun "m16(rus)" 3 3 3 250}
+			{aa_gun "m16_cq(rus)" 3 3 3 250}
 		}
 	}
 	{section "sec_rus_sniper" "rus" "mp/conquest/section/sec_rus_sniper"
-		{years 44 45} {sectors "vistula" "oder"}
+		{years 44} {sectors "vistula" "oder"}
 		{unit "mp/conquest/unit/sec_rus_sniper"} {table "mp/conquest/table/sec_rus_sniper"}
 		{units
-			{sniper "snipers(rus)" 3 1 2 100}
+			{sniper "snipers_cq_cq(rus)" 3 1 2 105}
 		}
 	}
-	{section "sec_rus_pavlov" "rus" "mp/conquest/section/sec_rus_pavlov"
+	{section "sec_rus_sniper" "rus" "mp/conquest/section/sec_rus_sniper"
+		{years 45} {sectors "vistula" "oder"}
+		{unit "mp/conquest/unit/sec_rus_sniper"} {table "mp/conquest/table/sec_rus_sniper"}
+		{units
+			{sniper "snipers_2_2_cq(rus)" 3 1 2 105}
+		}
+	}
+	{section "sec_rus_pavlov" "rus_guard" "mp/conquest/section/sec_rus_pavlov"
 		{years 42} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_rus_pavlov"} {table "mp/conquest/table/sec_rus_pavlov"}
 		{units
-			{rifle "riflemans_42(rus)" 2 2 9 76}
-			{at_infantry "at_rifles(rus)" 3 3 2 69}
-			{machine_gun "maxim_1910_30" 1 1 2 125}
+			{rifle "riflemans_42_vet_vet_cq(rus)" 2 2 9 128}
+			{at_infantry "at_rifles_2_cq_cq(rus)" 3 3 2 86}
+			{machine_gun "maxim_1910_30_2_vet_2_cq" 1 1 2 125}
 		}
 	}
 	{section "sec_rus_storm_group" "rus" "mp/conquest/section/sec_rus_storm_group"
 		{years 42} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_rus_storm_group"} {table "mp/conquest/table/sec_rus_storm_group"}
 		{units
-			{assault "smg3(rus)" 3 3 8 127}
-			{at_gun "m42" 2 2 2 175}
-			{engineer "flamers(rus)" 1 1 2 49}
+			{assault "smg3_cq(rus)" 3 3 8 140}
+			{at_gun "m42_2_cq_2_cq" 2 2 2 175}
+			{engineer "flamers_cq_cq(rus)" 1 1 2 56}
 		}
 	}
 	{section "sec_rus_armoured_cars" "rus" "mp/conquest/section/sec_rus_armoured_cars"
 		{years 42} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_rus_armoured_cars_42"} {table "mp/conquest/table/sec_rus_armoured_cars_42"}
 		{units
-			{light_vehicle "ba64" 3 3 2 180}
+			{light_vehicle "ba64_vet_cq_cq" 3 3 2 180}
 		}
 	}
 	{section "sec_rus_armoured_cars" "rus" "mp/conquest/section/sec_rus_armoured_cars"
 		{years 43} {sectors "kharkov" "dnieper"}
 		{unit "mp/conquest/unit/sec_rus_armoured_cars_43"} {table "mp/conquest/table/sec_rus_armoured_cars_43"}
 		{units
-			{light_vehicle "ba64" 3 3 2 180}
+			{light_vehicle "ba64_cq_2_cq" 3 3 2 180}
 		}
 	}
-	{section "sec_rus_partisan_drop" "rus" "mp/conquest/section/sec_rus_partisan_drop"
+	{section "sec_rus_partisan_drop" "rus_guard" "mp/conquest/section/sec_rus_partisan_drop"
 		{years 43} {sectors "dnieper"}
 		{unit "mp/conquest/unit/sec_rus_partisan_drop"} {table "mp/conquest/table/sec_rus_partisan_drop"}
 		{units
-			{rifle "paras_drop_cq(rus)" 2 2 11 308}
-			{rifle "home_guards_43(rus)" 2 2 11 79}
-			{engineer "at_miners_sb(rus)" 1 1 4 150}
+			{rifle "paras_drop_cq_vet_cq(rus)" 2 2 11 246}
+			{rifle "home_guards_43_vet_cq(rus)" 2 2 11 157}
+			{engineer "at_miners_sb_cq_2_cq(rus)" 1 1 4 150}
 		}
 	}
 	{section "sec_grd_captured_panthers" "rus_guard" "mp/conquest/section/sec_grd_captured_panthers"
 		{years 44} {sectors "vistula"} {unique}
 		{unit "mp/conquest/unit/sec_grd_captured_panthers"} {table "mp/conquest/table/sec_grd_captured_panthers"}
 		{units
-			{heavy_tank "pz5a_cq(rus_guard)" 3 3 5 1300}
+			{heavy_tank "pz5a_cq_cq(rus_guard)" 3 3 5 1300}
 		}
 	}
 	{section "sec_grd_shironin" "rus_guard" "mp/conquest/section/sec_grd_shironin"
 		{years 43} {sectors "kharkov"}
 		{unit "mp/conquest/unit/sec_grd_shironin"} {table "mp/conquest/table/sec_grd_shironin"}
 		{units
-			{assault "specialinf_smg(rus_guard)" 2 2 10 147}
-			{at_gun "m42_guard" 1 1 2 225}
-			{at_infantry "at_rifles_43(rus_guard)" 1 1 2 112}
+			{assault "specialinf_smg_vet_vet_2_cq(rus_guard)" 2 2 10 153}
+			{at_gun "m42_guard_vet_2_2_cq" 1 1 2 225}
+			{at_infantry "at_rifles_43_cq_cq_cq(rus_guard)" 1 1 2 121}
 		}
 	}
 	{section "sec_grd_armoured_cars" "rus_guard" "mp/conquest/section/sec_grd_armoured_cars"
 		{years 43} {sectors "kharkov" "dnieper"}
 		{unit "mp/conquest/unit/sec_grd_armoured_cars_43"} {table "mp/conquest/table/sec_grd_armoured_cars_43"}
 		{units
-			{light_vehicle "ba64_guard(rus_guard)" 3 3 2 140}
+			{light_vehicle "ba64_guard_vet_vet_cq(rus_guard)" 3 3 2 140}
 		}
 	}
 	{section "sec_grd_armoured_cars" "rus_guard" "mp/conquest/section/sec_grd_armoured_cars"
 		{years 44} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_grd_armoured_cars_44"} {table "mp/conquest/table/sec_grd_armoured_cars_44"}
 		{units
-			{light_vehicle "ba64_guard(rus_guard)" 3 3 2 140}
+			{light_vehicle "ba64_guard_cq_cq(rus_guard)" 3 3 2 140}
 		}
 	}
 	{section "sec_grd_armoured_cars" "rus_guard" "mp/conquest/section/sec_grd_armoured_cars"
 		{years 45} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_grd_armoured_cars_45"} {table "mp/conquest/table/sec_grd_armoured_cars_45"}
 		{units
-			{light_vehicle "ba64_guard(rus_guard)" 3 3 2 140}
+			{light_vehicle "ba64_guard_cq_vet_cq(rus_guard)" 3 3 2 140}
 		}
 	}
 	{section "sec_grd_aa" "rus_guard" "mp/conquest/section/sec_grd_aa"
 		{years 43} {sectors "kharkov" "dnieper"}
 		{unit "mp/conquest/unit/sec_grd_aa_43"} {table "mp/conquest/table/sec_grd_aa_43"}
 		{units
-			{aa_gun "dshk_zenit_guard(rus_guard)" 3 3 2 220}
+			{aa_gun "dshk_zenit_guard_cq_2_cq(rus_guard)" 3 3 2 220}
 		}
 	}
 	{section "sec_grd_aa" "rus_guard" "mp/conquest/section/sec_grd_aa"
 		{years 44} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_grd_aa_44"} {table "mp/conquest/table/sec_grd_aa_44"}
 		{units
-			{aa_gun "dshk_zenit_guard(rus_guard)" 3 3 2 220}
+			{aa_gun "dshk_zenit_guard_2_vet_cq(rus_guard)" 3 3 2 220}
 		}
 	}
 	{section "sec_grd_aa" "rus_guard" "mp/conquest/section/sec_grd_aa"
 		{years 45} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_grd_aa_45"} {table "mp/conquest/table/sec_grd_aa_45"}
 		{units
-			{aa_gun "dshk_zenit_guard(rus_guard)" 3 3 2 220}
+			{aa_gun "dshk_zenit_guard_vet_vet_cq(rus_guard)" 3 3 2 220}
 		}
 	}
 	{section "sec_grd_kv85" "rus_guard" "mp/conquest/section/sec_grd_kv85"
 		{years 43} {sectors "dnieper"} {unique}
 		{unit "mp/conquest/unit/sec_grd_kv85"} {table "mp/conquest/table/sec_grd_kv85"}
 		{units
-			{heavy_tank "kv85_guard" 3 3 4 850}
+			{heavy_tank "kv85_guard_2_cq" 3 3 4 850}
 		}
 	}
 	{section "sec_grd_storm_group" "rus_guard" "mp/conquest/section/sec_grd_storm_group"
 		{years 45} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_grd_storm_group"} {table "mp/conquest/table/sec_grd_storm_group"}
 		{units
-			{assault "guards_shock_assault_43(rus_guard)" 2 2 11 214}
-			{engineer "sapper_squad(rus_guard)" 1 1 8 136}
-			{assault_gun "isu152_guard" 1 1 5 1000}
+			{assault "guards_shock_assault_43_cq_cq(rus_guard)" 2 2 11 199}
+			{engineer "sapper_squad_vet_cq(rus_guard)" 1 1 8 141}
+			{assault_gun "isu152_guard_cq_2_cq" 1 1 5 1000}
 		}
 	}
 	{section "sec_usa_super_pershing" "usa" "mp/conquest/section/sec_usa_super_pershing"
 		{years 45} {sectors "rhine"} {unique}
 		{unit "mp/conquest/unit/sec_usa_super_pershing"} {table "mp/conquest/table/sec_usa_super_pershing"}
 		{units
-			{heavy_tank "m26e4" 1 1 5 2100}
+			{heavy_tank "m26e4_cq" 1 1 5 2100}
 		}
 	}
 	{section "sec_usa_aaa" "usa" "mp/conquest/section/sec_usa_aaa"
 		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/sec_usa_aaa_42"} {table "mp/conquest/table/sec_usa_aaa_42"}
 		{units
-			{aa_gun "np_m15a1" 4 4 5 300}
+			{aa_gun "np_m15a1_cq_cq" 4 4 5 300}
 		}
 	}
 	{section "sec_usa_aaa" "usa" "mp/conquest/section/sec_usa_aaa"
 		{years 43} {sectors "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_usa_aaa_43"} {table "mp/conquest/table/sec_usa_aaa_43"}
 		{units
-			{aa_gun "np_m15a1" 4 4 5 220}
+			{aa_gun "np_m15a1_2_2_cq" 4 4 5 220}
 		}
 	}
 	{section "sec_usa_aaa" "usa" "mp/conquest/section/sec_usa_aaa"
-		{years 44 445 45} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{years 44} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
 		{unit "mp/conquest/unit/sec_usa_aaa"} {table "mp/conquest/table/sec_usa_aaa"}
 		{units
-			{aa_gun "np_m15a1" 2 2 5 220}
-			{aa_gun "m16" 2 2 3 250}
+			{aa_gun "np_m15a1_vet_cq" 2 2 5 220}
+			{aa_gun "m16_vet_2_cq" 2 2 3 250}
+		}
+	}
+	{section "sec_usa_aaa" "usa" "mp/conquest/section/sec_usa_aaa"
+		{years 445} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/sec_usa_aaa"} {table "mp/conquest/table/sec_usa_aaa"}
+		{units
+			{aa_gun "np_m15a1_vet_2_cq" 2 2 5 220}
+			{aa_gun "m16_2_cq" 2 2 3 250}
+		}
+	}
+	{section "sec_usa_aaa" "usa" "mp/conquest/section/sec_usa_aaa"
+		{years 45} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/sec_usa_aaa"} {table "mp/conquest/table/sec_usa_aaa"}
+		{units
+			{aa_gun "np_m15a1_cq_2_cq" 2 2 5 220}
+			{aa_gun "m16_cq_2_cq" 2 2 3 250}
 		}
 	}
 	{section "sec_usa_sniper" "usa" "mp/conquest/section/sec_usa_sniper"
-		{years 44 445 45} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{years 44} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
 		{unit "mp/conquest/unit/sec_usa_sniper"} {table "mp/conquest/table/sec_usa_sniper"}
 		{units
-			{sniper "snipers(usa)" 3 1 1 68}
+			{sniper "snipers_2_cq(usa)" 3 1 1 79}
+		}
+	}
+	{section "sec_usa_sniper" "usa" "mp/conquest/section/sec_usa_sniper"
+		{years 445} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/sec_usa_sniper"} {table "mp/conquest/table/sec_usa_sniper"}
+		{units
+			{sniper "snipers_2_cq(usa)" 3 1 1 79}
+		}
+	}
+	{section "sec_usa_sniper" "usa" "mp/conquest/section/sec_usa_sniper"
+		{years 45} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/sec_usa_sniper"} {table "mp/conquest/table/sec_usa_sniper"}
+		{units
+			{sniper "snipers_vet_cq(usa)" 3 1 1 79}
 		}
 	}
 	{section "sec_usa_bastogne" "usa" "mp/conquest/section/sec_usa_bastogne"
 		{years 445} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_bastogne"} {table "mp/conquest/table/sec_usa_bastogne"}
 		{units
-			{transport "ammo_box_us_art" 4 2 2 50}
-			{transport "ammo_box_us_special" 1 1 2 150}
-			{transport "ammo_box_us_inf" 1 1 2 30}
+			{transport "ammo_box_us_art_cq_cq" 4 2 2 50}
+			{transport "ammo_box_us_special_cq" 1 1 2 150}
+			{transport "ammo_box_us_inf_vet_cq" 1 1 2 30}
 		}
 	}
 	{section "sec_usa_el_djem" "usa" "mp/conquest/section/sec_usa_el_djem"
 		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/sec_usa_el_djem"} {table "mp/conquest/table/sec_usa_el_djem"}
 		{units
-			{rifle "elites_drop_cq(usa)" 2 2 12 323}
-			{engineer "sappers(usa)" 2 2 2 50}
+			{rifle "elites_drop_cq_2_cq_cq(usa)" 2 2 12 296}
+			{engineer "sappers_cq_cq(usa)" 2 2 2 50}
 		}
 	}
 	{section "sec_usa_el_djem" "usa" "mp/conquest/section/sec_usa_el_djem"
 		{years 43} {sectors "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_usa_el_djem"} {table "mp/conquest/table/sec_usa_el_djem"}
 		{units
-			{rifle "elites_drop_cq(usa)" 2 2 12 340}
-			{engineer "sappers_43(usa)" 2 2 2 70}
+			{rifle "elites_drop_cq_vet_cq_cq(usa)" 2 2 12 327}
+			{engineer "sappers_43_cq(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usmc_scouts" "usa" "mp/conquest/section/sec_usmc_scouts"
 		{years 42} {sectors "guadalcanal"}
 		{unit "mp/conquest/unit/sec_usmc_scouts_42"} {table "mp/conquest/table/sec_usmc_scouts_42"}
 		{units
-			{sniper "snipers_42(usa)" 4 2 1 68}
+			{sniper "snipers_42_cq(usa)" 4 2 1 79}
 		}
 	}
 	{section "sec_usmc_scouts" "usa" "mp/conquest/section/sec_usmc_scouts"
 		{years 43} {sectors "gilberts_solomons"}
 		{unit "mp/conquest/unit/sec_usmc_scouts_43"} {table "mp/conquest/table/sec_usmc_scouts_43"}
 		{units
-			{sniper "snipers(usa)" 4 2 1 68}
+			{sniper "snipers_cq(usa)" 4 2 1 79}
 		}
 	}
 	{section "sec_usmc_scouts" "usa" "mp/conquest/section/sec_usmc_scouts"
 		{years 44} {sectors "saipan"}
 		{unit "mp/conquest/unit/sec_usmc_scouts_44"} {table "mp/conquest/table/sec_usmc_scouts_44"}
 		{units
-			{sniper "snipers(usa)" 4 2 1 68}
+			{sniper "snipers_2_cq(usa)" 4 2 1 79}
 		}
 	}
 	{section "sec_usmc_scouts" "usa" "mp/conquest/section/sec_usmc_scouts"
 		{years 45} {sectors "iwo_jima" "okinawa"}
 		{unit "mp/conquest/unit/sec_usmc_scouts_45"} {table "mp/conquest/table/sec_usmc_scouts_45"}
 		{units
-			{sniper "snipers(usa)" 4 2 1 68}
+			{sniper "snipers_vet_cq(usa)" 4 2 1 79}
 		}
 	}
 	{section "sec_usa_pacific_sniper" "usa" "mp/conquest/section/sec_usa_pacific_sniper"
 		{years 43} {sectors "lae"}
 		{unit "mp/conquest/unit/sec_usa_pacific_sniper_43"} {table "mp/conquest/table/sec_usa_pacific_sniper_43"}
 		{units
-			{sniper "snipers(usa)" 3 1 1 68}
+			{sniper "snipers_cq(usa)" 3 1 1 79}
 		}
 	}
 	{section "sec_usa_pacific_sniper" "usa" "mp/conquest/section/sec_usa_pacific_sniper"
 		{years 44} {sectors "biak" "imphal"}
 		{unit "mp/conquest/unit/sec_usa_pacific_sniper_44"} {table "mp/conquest/table/sec_usa_pacific_sniper_44"}
 		{units
-			{sniper "snipers(usa)" 3 1 1 68}
+			{sniper "snipers_2_cq(usa)" 3 1 1 79}
 		}
 	}
 	{section "sec_usa_pacific_sniper" "usa" "mp/conquest/section/sec_usa_pacific_sniper"
 		{years 445} {sectors "leyte" "irrawaddy"}
 		{unit "mp/conquest/unit/sec_usa_pacific_sniper_445"} {table "mp/conquest/table/sec_usa_pacific_sniper_445"}
 		{units
-			{sniper "snipers(usa)" 3 1 1 68}
+			{sniper "snipers_2_cq(usa)" 3 1 1 79}
 		}
 	}
 	{section "sec_usa_pacific_sniper" "usa" "mp/conquest/section/sec_usa_pacific_sniper"
 		{years 45} {sectors "luzon"}
 		{unit "mp/conquest/unit/sec_usa_pacific_sniper_45"} {table "mp/conquest/table/sec_usa_pacific_sniper_45"}
 		{units
-			{sniper "snipers(usa)" 3 1 1 68}
+			{sniper "snipers_vet_cq(usa)" 3 1 1 79}
 		}
 	}
 	{section "sec_usa_flame_team" "usa" "mp/conquest/section/sec_usa_flame_team"
 		{years 42} {sectors "guadalcanal" "buna"}
 		{unit "mp/conquest/unit/sec_usa_flame_team_42"} {table "mp/conquest/table/sec_usa_flame_team_42"}
 		{units
-			{engineer "flamers(usa)" 2 2 2 54}
-			{engineer "sappers(usa)" 2 2 2 50}
+			{engineer "flamers_2_2_2_cq(usa)" 2 2 2 58}
+			{engineer "sappers_2_2_cq(usa)" 2 2 2 50}
 		}
 	}
 	{section "sec_usa_flame_team" "usa" "mp/conquest/section/sec_usa_flame_team"
 		{years 43} {sectors "gilberts_solomons" "lae"}
 		{unit "mp/conquest/unit/sec_usa_flame_team_43"} {table "mp/conquest/table/sec_usa_flame_team_43"}
 		{units
-			{engineer "flamers_43(usa)" 3 3 2 54}
-			{engineer "sappers_43(usa)" 2 2 2 70}
+			{engineer "flamers_43_cq(usa)" 3 3 2 57}
+			{engineer "sappers_43_cq(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_flame_team" "usa" "mp/conquest/section/sec_usa_flame_team"
 		{years 44} {sectors "saipan" "biak"}
 		{unit "mp/conquest/unit/sec_usa_flame_team_44"} {table "mp/conquest/table/sec_usa_flame_team_44"}
 		{units
-			{engineer "flamers(usa)" 3 3 2 53}
-			{engineer "sappers_sb(usa)" 2 2 2 70}
+			{engineer "flamers_2_cq(usa)" 3 3 2 56}
+			{engineer "sappers_sb_cq(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_flame_team" "usa" "mp/conquest/section/sec_usa_flame_team"
 		{years 445} {sectors "leyte"}
 		{unit "mp/conquest/unit/sec_usa_flame_team_445"} {table "mp/conquest/table/sec_usa_flame_team_445"}
 		{units
-			{engineer "flamers(usa)" 3 3 2 53}
-			{engineer "sappers(usa)" 2 2 2 70}
+			{engineer "flamers_2_cq(usa)" 3 3 2 56}
+			{engineer "sappers_2_cq(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_flame_team" "usa" "mp/conquest/section/sec_usa_flame_team"
 		{years 45} {sectors "iwo_jima" "okinawa" "luzon"}
 		{unit "mp/conquest/unit/sec_usa_flame_team_45"} {table "mp/conquest/table/sec_usa_flame_team_45"}
 		{units
-			{engineer "flamers(usa)" 3 3 2 53}
-			{engineer "sappers_sb(usa)" 2 2 2 70}
+			{engineer "flamers_vet_vet_cq(usa)" 3 3 2 60}
+			{engineer "sappers_sb_2_cq(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_demolition" "usa" "mp/conquest/section/sec_usa_demolition"
 		{years 42} {sectors "buna"}
 		{unit "mp/conquest/unit/sec_usa_demolition_42"} {table "mp/conquest/table/sec_usa_demolition_42"}
 		{units
-			{engineer "sappers(usa)" 2 2 2 50}
-			{engineer "ap_miners(usa)" 1 1 4 100}
-			{engineer "at_miners(usa)" 1 1 4 150}
+			{engineer "sappers_vet_2_cq(usa)" 2 2 2 50}
+			{engineer "ap_miners_vet_2_cq(usa)" 1 1 4 100}
+			{engineer "at_miners_2_cq(usa)" 1 1 4 150}
 		}
 	}
 	{section "sec_usa_demolition" "usa" "mp/conquest/section/sec_usa_demolition"
 		{years 44} {sectors "imphal"}
 		{unit "mp/conquest/unit/sec_usa_demolition_44"} {table "mp/conquest/table/sec_usa_demolition_44"}
 		{units
-			{engineer "sappers_sb(usa)" 2 2 2 70}
-			{engineer "ap_miners_sb(usa)" 1 1 4 100}
-			{engineer "at_miners_sb(usa)" 1 1 4 150}
+			{engineer "sappers_sb_vet_cq(usa)" 2 2 2 70}
+			{engineer "ap_miners_sb_cq(usa)" 1 1 4 100}
+			{engineer "at_miners_sb_cq(usa)" 1 1 4 150}
 		}
 	}
 	{section "sec_usa_demolition" "usa" "mp/conquest/section/sec_usa_demolition"
 		{years 445} {sectors "irrawaddy"}
 		{unit "mp/conquest/unit/sec_usa_demolition_445"} {table "mp/conquest/table/sec_usa_demolition_445"}
 		{units
-			{engineer "sappers(usa)" 2 2 2 70}
-			{engineer "ap_miners(usa)" 1 1 4 100}
-			{engineer "at_miners(usa)" 1 1 4 150}
+			{engineer "sappers_cq(usa)" 2 2 2 70}
+			{engineer "ap_miners_cq_vet_cq(usa)" 1 1 4 100}
+			{engineer "at_miners_vet_cq(usa)" 1 1 4 150}
 		}
 	}
 	{section "sec_usa_75_halftracks" "usa" "mp/conquest/section/sec_usa_75_halftracks"
 		{years 42} {sectors "guadalcanal"}
 		{unit "mp/conquest/unit/sec_usa_75_halftracks_42"} {table "mp/conquest/table/sec_usa_75_halftracks_42"}
 		{units
-			{tank_destroyer "np_t15" 2 2 4 350}
+			{tank_destroyer "np_t15_2_2_cq" 2 2 4 350}
 		}
 	}
 	{section "sec_usa_75_halftracks" "usa" "mp/conquest/section/sec_usa_75_halftracks"
 		{years 43} {sectors "gilberts_solomons"}
 		{unit "mp/conquest/unit/sec_usa_75_halftracks_43"} {table "mp/conquest/table/sec_usa_75_halftracks_43"}
 		{units
-			{tank_destroyer "np_t15" 2 2 4 350}
+			{tank_destroyer "np_t15_vet_vet_cq" 2 2 4 350}
 		}
 	}
 	{section "sec_usa_75_halftracks" "usa" "mp/conquest/section/sec_usa_75_halftracks"
 		{years 44} {sectors "saipan"}
 		{unit "mp/conquest/unit/sec_usa_75_halftracks_44"} {table "mp/conquest/table/sec_usa_75_halftracks_44"}
 		{units
-			{tank_destroyer "np_t15" 2 2 4 350}
+			{tank_destroyer "np_t15_vet_cq_2_cq" 2 2 4 350}
 		}
 	}
 	{section "sec_usa_75_halftracks" "usa" "mp/conquest/section/sec_usa_75_halftracks"
 		{years 45} {sectors "iwo_jima"}
 		{unit "mp/conquest/unit/sec_usa_75_halftracks_45"} {table "mp/conquest/table/sec_usa_75_halftracks_45"}
 		{units
-			{tank_destroyer "np_t15" 2 2 4 350}
+			{tank_destroyer "np_t15_2_vet_vet_cq" 2 2 4 350}
 		}
 	}
 	{section "sec_usa_lvt" "usa" "mp/conquest/section/sec_usa_lvt"
 		{years 44} {sectors "saipan"}
 		{unit "mp/conquest/unit/sec_usa_lvt_44"} {table "mp/conquest/table/sec_usa_lvt_44"}
 		{units
-			{assault_gun "lvt4_cq(usa)" 5 5 4 400}
+			{assault_gun "lvt4_cq_cq_vet_cq(usa)" 5 5 4 400}
 		}
 	}
 	{section "sec_usa_lvt" "usa" "mp/conquest/section/sec_usa_lvt"
 		{years 445} {sectors "leyte"}
 		{unit "mp/conquest/unit/sec_usa_lvt_445"} {table "mp/conquest/table/sec_usa_lvt_445"}
 		{units
-			{assault_gun "lvt4_cq(usa)" 5 5 4 400}
+			{assault_gun "lvt4_cq_vet_cq_cq(usa)" 5 5 4 400}
 		}
 	}
 	{section "sec_usa_lvt" "usa" "mp/conquest/section/sec_usa_lvt"
 		{years 45} {sectors "iwo_jima" "okinawa"}
 		{unit "mp/conquest/unit/sec_usa_lvt_45"} {table "mp/conquest/table/sec_usa_lvt_45"}
 		{units
-			{assault_gun "lvt4_cq(usa)" 5 5 4 400}
+			{assault_gun "lvt4_cq_cq_cq_cq(usa)" 5 5 4 400}
 		}
 	}
 	{section "sec_usa_code_talkers" "usa" "mp/conquest/section/sec_usa_code_talkers"
 		{years 42} {sectors "guadalcanal"}
 		{unit "mp/conquest/unit/sec_usa_code_talkers_42"} {table "mp/conquest/table/sec_usa_code_talkers"}
 		{units
-			{officer "radioman_mortar(usa)" 1 1 1 300}
-			{officer "radioman_105(usa)" 1 1 1 450}
+			{officer "radioman_mortar_cq(usa)" 1 1 1 300}
+			{officer "radioman_105_2_cq(usa)" 1 1 1 450}
 		}
 	}
 	{section "sec_usa_code_talkers" "usa" "mp/conquest/section/sec_usa_code_talkers"
 		{years 43} {sectors "gilberts_solomons"}
 		{unit "mp/conquest/unit/sec_usa_code_talkers_43"} {table "mp/conquest/table/sec_usa_code_talkers"}
 		{units
-			{officer "radioman_mortar_43(usa)" 1 1 1 200}
-			{officer "radioman_105_42(usa)" 1 1 1 450}
+			{officer "radioman_mortar_43_cq(usa)" 1 1 1 200}
+			{officer "radioman_105_42_cq(usa)" 1 1 1 450}
 		}
 	}
 	{section "sec_usa_code_talkers" "usa" "mp/conquest/section/sec_usa_code_talkers"
 		{years 44} {sectors "saipan"}
 		{unit "mp/conquest/unit/sec_usa_code_talkers_44"} {table "mp/conquest/table/sec_usa_code_talkers"}
 		{units
-			{officer "radioman_mortar(usa)" 1 1 1 200}
-			{officer "radioman_105(usa)" 1 1 1 450}
+			{officer "radioman_mortar_2_cq(usa)" 1 1 1 200}
+			{officer "radioman_105_cq(usa)" 1 1 1 450}
 		}
 	}
 	{section "sec_usa_code_talkers" "usa" "mp/conquest/section/sec_usa_code_talkers"
 		{years 45} {sectors "iwo_jima" "okinawa"}
 		{unit "mp/conquest/unit/sec_usa_code_talkers_45"} {table "mp/conquest/table/sec_usa_code_talkers"}
 		{units
-			{officer "radioman_mortar(usa)" 1 1 1 200}
-			{officer "radioman_105(usa)" 1 1 1 450}
+			{officer "radioman_mortar_vet_cq(usa)" 1 1 1 200}
+			{officer "radioman_105_vet_cq(usa)" 1 1 1 450}
 		}
 	}
 	{section "sec_eng_aa_troop" "eng" "mp/conquest/section/sec_eng_aa_troop"
 		{years 44} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_eng_aa_troop"} {table "mp/conquest/table/sec_eng_aa_troop"}
 		{units
-			{aa_gun "crusaderaa2" 6 3 3 250}
+			{aa_gun "crusaderaa2_cq" 6 3 3 250}
 		}
 	}
 	{section "sec_eng_sniper" "eng" "mp/conquest/section/sec_eng_sniper"
-		{years 44 445 45} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{years 44} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
 		{unit "mp/conquest/unit/sec_eng_sniper"} {table "mp/conquest/table/sec_eng_sniper"}
 		{units
-			{sniper "snipers(eng)" 4 2 1 79}
+			{sniper "snipers_cq_cq(eng)" 4 2 1 79}
+		}
+	}
+	{section "sec_eng_sniper" "eng" "mp/conquest/section/sec_eng_sniper"
+		{years 445} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/sec_eng_sniper"} {table "mp/conquest/table/sec_eng_sniper"}
+		{units
+			{sniper "snipers_cq_cq(eng)" 4 2 1 79}
+		}
+	}
+	{section "sec_eng_sniper" "eng" "mp/conquest/section/sec_eng_sniper"
+		{years 45} {sectors "normandy" "seine" "ardennes" "low_countries" "rhine"}
+		{unit "mp/conquest/unit/sec_eng_sniper"} {table "mp/conquest/table/sec_eng_sniper"}
+		{units
+			{sniper "snipers_2_2_cq(eng)" 4 2 1 79}
 		}
 	}
 	{section "sec_eng_cuckoo" "eng" "mp/conquest/section/sec_eng_cuckoo"
 		{years 445} {sectors "low_countries"} {unique}
 		{unit "mp/conquest/unit/sec_eng_cuckoo"} {table "mp/conquest/table/sec_eng_cuckoo"}
 		{units
-			{heavy_tank "pz5g_cq(eng)" 1 1 5 1325}
+			{heavy_tank "pz5g_cq_cq(eng)" 1 1 5 1325}
 		}
 	}
 	{section "sec_eng_cuckoo" "eng" "mp/conquest/section/sec_eng_cuckoo"
 		{years 45} {sectors "rhine"} {unique}
 		{unit "mp/conquest/unit/sec_eng_cuckoo"} {table "mp/conquest/table/sec_eng_cuckoo"}
 		{units
-			{heavy_tank "pz5g_cq(eng)" 1 1 5 1500}
+			{heavy_tank "pz5g_cq_2_cq(eng)" 1 1 5 1500}
 		}
 	}
 	{section "sec_eng_armoured_cars" "eng" "mp/conquest/section/sec_eng_armoured_cars"
 		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/sec_eng_armoured_cars_42"} {table "mp/conquest/table/sec_eng_armoured_cars_42"}
 		{units
-			{light_vehicle "mk2daimler" 2 2 3 240}
-			{light_vehicle "willysmb_eng" 2 2 3 125}
+			{light_vehicle "mk2daimler_cq" 2 2 3 240}
+			{light_vehicle "willysmb_eng_cq_2_vet_cq" 2 2 3 125}
 		}
 	}
 	{section "sec_eng_armoured_cars" "eng" "mp/conquest/section/sec_eng_armoured_cars"
 		{years 43} {sectors "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_eng_armoured_cars_43"} {table "mp/conquest/table/sec_eng_armoured_cars_43"}
 		{units
-			{light_vehicle "mk2daimler_43" 2 2 3 200}
-			{light_vehicle "willysmb_eng" 2 2 3 105}
+			{light_vehicle "mk2daimler_43_2_vet_cq" 2 2 3 200}
+			{light_vehicle "willysmb_eng_2_vet_vet_cq" 2 2 3 105}
 		}
 	}
 	{section "sec_eng_armoured_cars" "eng" "mp/conquest/section/sec_eng_armoured_cars"
 		{years 44} {sectors "normandy" "seine"}
 		{unit "mp/conquest/unit/sec_eng_armoured_cars_44"} {table "mp/conquest/table/sec_eng_armoured_cars_44"}
 		{units
-			{light_vehicle "mk2daimler_43" 2 2 3 200}
-			{light_vehicle "willysmb_eng" 2 2 3 105}
+			{light_vehicle "mk2daimler_43_vet_vet_cq" 2 2 3 200}
+			{light_vehicle "willysmb_eng_cq_vet_cq" 2 2 3 105}
 		}
 	}
 	{section "sec_eng_armoured_cars" "eng" "mp/conquest/section/sec_eng_armoured_cars"
 		{years 445} {sectors "ardennes" "low_countries"}
 		{unit "mp/conquest/unit/sec_eng_armoured_cars_445"} {table "mp/conquest/table/sec_eng_armoured_cars_445"}
 		{units
-			{light_vehicle "mk2daimler_43" 2 2 3 200}
-			{light_vehicle "willysmb_eng" 2 2 3 105}
+			{light_vehicle "mk2daimler_43_cq_vet_cq" 2 2 3 200}
+			{light_vehicle "willysmb_eng_2_2_2_cq" 2 2 3 105}
 		}
 	}
 	{section "sec_eng_armoured_cars" "eng" "mp/conquest/section/sec_eng_armoured_cars"
 		{years 45} {sectors "rhine"}
 		{unit "mp/conquest/unit/sec_eng_armoured_cars_45"} {table "mp/conquest/table/sec_eng_armoured_cars_45"}
 		{units
-			{light_vehicle "mk2daimler_43" 2 2 3 240}
-			{light_vehicle "willysmb_eng" 2 2 3 125}
+			{light_vehicle "mk2daimler_43_2_cq_cq" 2 2 3 240}
+			{light_vehicle "willysmb_eng_cq_cq_cq" 2 2 3 125}
 		}
 	}
 	{section "sec_eng_light_aa" "eng" "mp/conquest/section/sec_eng_light_aa"
 		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/sec_eng_light_aa_42"} {table "mp/conquest/table/sec_eng_light_aa"}
 		{units
-			{aa_gun "bofors_cq(eng)" 4 4 2 250}
+			{aa_gun "bofors_cq_vet_2_cq(eng)" 4 4 2 250}
 		}
 	}
 	{section "sec_eng_light_aa" "eng" "mp/conquest/section/sec_eng_light_aa"
 		{years 43} {sectors "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_eng_light_aa_43"} {table "mp/conquest/table/sec_eng_light_aa"}
 		{units
-			{aa_gun "bofors_cq(eng)" 4 4 2 250}
+			{aa_gun "bofors_cq_cq_2_cq(eng)" 4 4 2 250}
 		}
 	}
 	{section "sec_eng_popski" "eng" "mp/conquest/section/sec_eng_popski"
 		{years 43} {sectors "tripoli" "tunisia"} {unique}
 		{unit "mp/conquest/unit/sec_eng_popski"} {table "mp/conquest/table/sec_eng_popski"}
 		{units
-			{light_vehicle "willysmb_eng" 4 4 3 105}
-			{engineer "sappers_sb(eng)" 1 1 2 70}
+			{light_vehicle "willysmb_eng_vet_vet_vet_cq" 4 4 3 105}
+			{engineer "sappers_sb_vet_2_cq(eng)" 1 1 2 70}
 		}
 	}
 	{section "sec_eng_steamroller" "eng" "mp/conquest/section/sec_eng_steamroller"
 		{years 43} {sectors "tunisia"} {unique}
 		{unit "mp/conquest/unit/sec_eng_steamroller"} {table "mp/conquest/table/sec_eng_steamroller"}
 		{units
-			{heavy_tank "mk4_cq(eng)" 2 2 4 700}
+			{heavy_tank "mk4_cq_2_cq(eng)" 2 2 4 700}
 		}
 	}
 	{section "sec_eng_carriers" "eng" "mp/conquest/section/sec_eng_carriers"
 		{years 42} {sectors "rangoon" "buna" "el_alamein" "tobruk" "benghazi"}
 		{unit "mp/conquest/unit/sec_eng_carriers_42"} {table "mp/conquest/table/sec_eng_carriers_42"}
 		{units
-			{light_vehicle "universal_carrier" 3 3 2 125}
+			{light_vehicle "universal_carrier_vet_vet_cq" 3 3 2 125}
 		}
 	}
 	{section "sec_eng_carriers" "eng" "mp/conquest/section/sec_eng_carriers"
 		{years 43} {sectors "arakan" "lae" "tripoli" "tunisia"}
 		{unit "mp/conquest/unit/sec_eng_carriers_43"} {table "mp/conquest/table/sec_eng_carriers_43"}
 		{units
-			{light_vehicle "universal_carrier_seq(eng)" 3 3 2 125}
+			{light_vehicle "universal_carrier_seq_vet_2_cq(eng)" 3 3 2 125}
 		}
 	}
 	{section "sec_eng_carriers" "eng" "mp/conquest/section/sec_eng_carriers"
 		{years 44} {sectors "imphal"}
 		{unit "mp/conquest/unit/sec_eng_carriers_44"} {table "mp/conquest/table/sec_eng_carriers_44"}
 		{units
-			{light_vehicle "universal_carrier_seq(eng)" 3 3 2 125}
+			{light_vehicle "universal_carrier_seq_2_cq(eng)" 3 3 2 125}
 		}
 	}
 	{section "sec_eng_carriers" "eng" "mp/conquest/section/sec_eng_carriers"
 		{years 445} {sectors "irrawaddy"}
 		{unit "mp/conquest/unit/sec_eng_carriers_445"} {table "mp/conquest/table/sec_eng_carriers_445"}
 		{units
-			{light_vehicle "universal_carrier_seq(eng)" 3 3 2 125}
+			{light_vehicle "universal_carrier_seq_2_cq(eng)" 3 3 2 125}
 		}
 	}
 	{section "sec_eng_carriers" "eng" "mp/conquest/section/sec_eng_carriers"
 		{years 45} {sectors "meiktila"}
 		{unit "mp/conquest/unit/sec_eng_carriers_45"} {table "mp/conquest/table/sec_eng_carriers_45"}
 		{units
-			{light_vehicle "universal_carrier" 3 3 2 125}
+			{light_vehicle "universal_carrier_vet_cq" 3 3 2 125}
 		}
 	}
 	{section "sec_eng_burma_sniper" "eng" "mp/conquest/section/sec_eng_burma_sniper"
 		{years 42} {sectors "buna"}
 		{unit "mp/conquest/unit/sec_eng_burma_sniper_42"} {table "mp/conquest/table/sec_eng_burma_sniper_42"}
 		{units
-			{sniper "snipers(eng)" 3 3 1 79}
+			{sniper "snipers_2_cq(eng)" 3 3 1 79}
 		}
 	}
 	{section "sec_eng_burma_sniper" "eng" "mp/conquest/section/sec_eng_burma_sniper"
 		{years 43} {sectors "arakan" "lae"}
 		{unit "mp/conquest/unit/sec_eng_burma_sniper_43"} {table "mp/conquest/table/sec_eng_burma_sniper_43"}
 		{units
-			{sniper "snipers(eng)" 4 2 1 79}
+			{sniper "snipers_vet_cq(eng)" 4 2 1 79}
 		}
 	}
 	{section "sec_eng_burma_sniper" "eng" "mp/conquest/section/sec_eng_burma_sniper"
 		{years 44} {sectors "imphal"}
 		{unit "mp/conquest/unit/sec_eng_burma_sniper_44"} {table "mp/conquest/table/sec_eng_burma_sniper_44"}
 		{units
-			{sniper "snipers(eng)" 4 2 1 79}
+			{sniper "snipers_cq_cq(eng)" 4 2 1 79}
 		}
 	}
 	{section "sec_eng_burma_sniper" "eng" "mp/conquest/section/sec_eng_burma_sniper"
 		{years 445} {sectors "irrawaddy"}
 		{unit "mp/conquest/unit/sec_eng_burma_sniper_445"} {table "mp/conquest/table/sec_eng_burma_sniper_445"}
 		{units
-			{sniper "snipers(eng)" 4 2 1 79}
+			{sniper "snipers_cq_cq(eng)" 4 2 1 79}
 		}
 	}
 	{section "sec_eng_burma_sniper" "eng" "mp/conquest/section/sec_eng_burma_sniper"
 		{years 45} {sectors "meiktila"}
 		{unit "mp/conquest/unit/sec_eng_burma_sniper_45"} {table "mp/conquest/table/sec_eng_burma_sniper_45"}
 		{units
-			{sniper "snipers(eng)" 4 2 1 79}
+			{sniper "snipers_2_2_cq(eng)" 4 2 1 79}
 		}
 	}
 	{section "sec_eng_burma_sappers" "eng" "mp/conquest/section/sec_eng_burma_sappers"
 		{years 42} {sectors "rangoon"}
 		{unit "mp/conquest/unit/sec_eng_burma_sappers_42"} {table "mp/conquest/table/sec_eng_burma_sappers_42"}
 		{units
-			{engineer "sappers_sb(eng)" 2 2 2 70}
-			{engineer "ap_miners_sb(eng)" 1 1 4 100}
+			{engineer "sappers_sb_cq(eng)" 2 2 2 70}
+			{engineer "ap_miners_sb_2_2_cq(eng)" 1 1 4 100}
 		}
 	}
 	{section "sec_eng_burma_sappers" "eng" "mp/conquest/section/sec_eng_burma_sappers"
 		{years 43} {sectors "arakan"}
 		{unit "mp/conquest/unit/sec_eng_burma_sappers_43"} {table "mp/conquest/table/sec_eng_burma_sappers_43"}
 		{units
-			{engineer "sappers_sb(eng)" 2 2 2 70}
-			{engineer "ap_miners_sb(eng)" 1 1 4 100}
+			{engineer "sappers_sb_cq_2_cq(eng)" 2 2 2 70}
+			{engineer "ap_miners_sb_cq_2_2_cq(eng)" 1 1 4 100}
 		}
 	}
 	{section "sec_eng_burma_sappers" "eng" "mp/conquest/section/sec_eng_burma_sappers"
 		{years 44} {sectors "imphal"}
 		{unit "mp/conquest/unit/sec_eng_burma_sappers_44"} {table "mp/conquest/table/sec_eng_burma_sappers_44"}
 		{units
-			{engineer "sappers_sb(eng)" 2 2 2 70}
-			{engineer "ap_miners_sb(eng)" 1 1 4 100}
+			{engineer "sappers_sb_2_vet_cq(eng)" 2 2 2 70}
+			{engineer "ap_miners_sb_2_vet_2_cq(eng)" 1 1 4 100}
 		}
 	}
 	{section "sec_eng_burma_sappers" "eng" "mp/conquest/section/sec_eng_burma_sappers"
 		{years 445} {sectors "irrawaddy"}
 		{unit "mp/conquest/unit/sec_eng_burma_sappers_445"} {table "mp/conquest/table/sec_eng_burma_sappers_445"}
 		{units
-			{engineer "sappers(eng)" 2 2 2 70}
-			{engineer "flamers(eng)" 3 3 2 52}
+			{engineer "sappers_cq(eng)" 2 2 2 70}
+			{engineer "flamers_2_2_cq(eng)" 3 3 2 58}
 		}
 	}
 	{section "sec_eng_burma_sappers" "eng" "mp/conquest/section/sec_eng_burma_sappers"
 		{years 45} {sectors "meiktila"}
 		{unit "mp/conquest/unit/sec_eng_burma_sappers_45"} {table "mp/conquest/table/sec_eng_burma_sappers_45"}
 		{units
-			{engineer "sappers_sb(eng)" 2 2 2 70}
-			{engineer "ap_miners_sb(eng)" 1 1 4 100}
+			{engineer "sappers_sb_vet_vet_cq(eng)" 2 2 2 70}
+			{engineer "ap_miners_sb_vet_vet_2_cq(eng)" 1 1 4 100}
 		}
 	}
 	{section "sec_ro_pak" "axis_minor" "mp/conquest/section/sec_ro_pak"
 		{years 43} {sectors "dnieper"}
 		{unit "mp/conquest/unit/sec_ro_pak"} {table "mp/conquest/table/sec_ro_pak"}
 		{units
-			{at_gun "np_pak40(axis_minor)" 6 6 2 400}
+			{at_gun "np_pak40_vet_vet_cq(axis_minor)" 6 6 2 400}
 		}
 	}
 	{section "sec_ro_mortar" "axis_minor" "mp/conquest/section/sec_ro_mortar"
 		{years 43} {sectors "dnieper"}
 		{unit "mp/conquest/unit/sec_ro_mortar"} {table "mp/conquest/table/sec_ro_mortar"}
 		{units
-			{mortar "sgrw_42" 3 3 2 813}
+			{mortar "sgrw_42_cq_cq_cq" 3 3 2 813}
 		}
 	}
 	{section "sec_hu_nimrod" "axis_minor" "mp/conquest/section/sec_hu_nimrod"
-		{years 42 43} {sectors "volga" "kharkov"}
+		{years 42} {sectors "volga" "kharkov"}
 		{unit "mp/conquest/unit/sec_hu_nimrod_42"} {table "mp/conquest/table/sec_hu_nimrod_42"}
 		{units
-			{aa_gun "nimrod" 4 4 5 320}
+			{aa_gun "nimrod_cq_2_cq" 4 4 5 320}
+		}
+	}
+	{section "sec_hu_nimrod" "axis_minor" "mp/conquest/section/sec_hu_nimrod"
+		{years 43} {sectors "volga" "kharkov"}
+		{unit "mp/conquest/unit/sec_hu_nimrod_42"} {table "mp/conquest/table/sec_hu_nimrod_42"}
+		{units
+			{aa_gun "nimrod_2_vet_cq" 4 4 5 320}
 		}
 	}
 	{section "sec_hu_csaba" "axis_minor" "mp/conquest/section/sec_hu_csaba"
-		{years 42 43} {sectors "volga" "kharkov"}
+		{years 42} {sectors "volga" "kharkov"}
 		{unit "mp/conquest/unit/sec_hu_csaba_42"} {table "mp/conquest/table/sec_hu_csaba_42"}
 		{units
-			{light_vehicle "csaba39m" 3 3 4 280}
-			{light_vehicle "csaba40m" 1 1 4 220}
+			{light_vehicle "csaba39m_vet_cq" 3 3 4 280}
+			{light_vehicle "csaba40m_cq_2_cq" 1 1 4 220}
+		}
+	}
+	{section "sec_hu_csaba" "axis_minor" "mp/conquest/section/sec_hu_csaba"
+		{years 43} {sectors "volga" "kharkov"}
+		{unit "mp/conquest/unit/sec_hu_csaba_42"} {table "mp/conquest/table/sec_hu_csaba_42"}
+		{units
+			{light_vehicle "csaba39m_cq_cq" 3 3 4 280}
+			{light_vehicle "csaba40m_2_vet_cq" 1 1 4 220}
 		}
 	}
 	{section "sec_ger_stielau_jeeps" "ger" "mp/conquest/section/sec_ger_stielau_jeeps"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_ger_stielau_jeeps"} {table "mp/conquest/table/sec_ger_stielau_jeeps"}
 		{units
-			{assault "stielau_scouts_cq(ger)" 4 2 3 142}
-			{engineer "stielau_demolition_cq(ger)" 2 1 5 290}
+			{assault "stielau_scouts_cq_cq(ger)" 4 2 3 142}
+			{engineer "stielau_demolition_cq_cq(ger)" 2 1 5 290}
 		}
 	}
 	{section "sec_ger_uebach_robots" "ger" "mp/conquest/section/sec_ger_uebach_robots"
 		{years 445} {roads "west"} {sectors "low_countries"}
 		{unit "mp/conquest/unit/sec_ger_uebach_robots"} {table "mp/conquest/table/sec_ger_uebach_robots"}
 		{units
-			{assault_gun "stug3g_seq(ger)" 2 2 4 550}
-			{engineer "goliath_hero(ger)" 2 1 3 100}
+			{assault_gun "stug3g_seq_vet_2_cq(ger)" 2 2 4 550}
+			{engineer "goliath_hero_2_2_cq(ger)" 2 1 3 100}
 		}
 	}
 	{section "sec_ger_arnhem_sailors" "ger" "mp/conquest/section/sec_ger_arnhem_sailors"
 		{years 445} {roads "west"} {sectors "low_countries"}
 		{unit "mp/conquest/unit/sec_ger_arnhem_sailors"} {table "mp/conquest/table/sec_ger_arnhem_sailors"}
 		{units
-			{rifle "sailors_rifle_cq(ger)" 4 2 9 91}
-			{at_gun "zis3_cq(ger)" 2 2 2 255}
+			{rifle "sailors_rifle_cq_cq(ger)" 4 2 9 102}
+			{at_gun "zis3_cq_cq(ger)" 2 2 2 255}
 		}
 	}
 	{section "sec_ger_kassel_henschel" "ger" "mp/conquest/section/sec_ger_kassel_henschel"
 		{years 45} {roads "west"} {sectors "rhine"}
 		{unit "mp/conquest/unit/sec_ger_kassel_henschel"} {table "mp/conquest/table/sec_ger_kassel_henschel"}
 		{units
-			{heavy_tank "pz6bh" 1 1 5 2750}
-			{rifle "recruit_rifle_cq(ger)" 3 3 10 100}
-			{at_infantry "bazooker3(ger)" 2 2 2 28}
+			{heavy_tank "pz6bh_vet_cq" 1 1 5 2750}
+			{rifle "recruit_rifle_cq_cq(ger)" 3 3 10 110}
+			{at_infantry "bazooker3_2_cq(ger)" 2 2 2 29}
 		}
 	}
 	{section "sec_ger_volkswagen_tank_hunters" "ger" "mp/conquest/section/sec_ger_volkswagen_tank_hunters"
 		{years 45} {roads "east"} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_ger_volkswagen_tank_hunters"} {table "mp/conquest/table/sec_ger_volkswagen_tank_hunters"}
 		{units
-			{at_infantry "volkswagen_at_cq(ger)" 6 3 2 120}
+			{at_infantry "volkswagen_at_cq_cq(ger)" 6 3 2 120}
 		}
 	}
 	{section "sec_ger_fortress_foreign_guns" "ger" "mp/conquest/section/sec_ger_fortress_foreign_guns"
 		{years 45} {roads "east"} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_ger_fortress_foreign_guns"} {table "mp/conquest/table/sec_ger_fortress_foreign_guns"}
 		{units
-			{artillery "zis3_cq(ger)" 2 2 2 255}
-			{artillery "m30_1938_cq(ger)" 1 1 2 500}
-			{artillery "mle1917_155_cq(ger)" 1 1 4 650}
+			{artillery "zis3_cq_2_cq(ger)" 2 2 2 255}
+			{artillery "m30_1938_cq_2_cq(ger)" 1 1 2 500}
+			{artillery "mle1917_155_cq_cq(ger)" 1 1 4 650}
 		}
 	}
 	{section "sec_ger_astrakhan_patrol" "ger" "mp/conquest/section/sec_ger_astrakhan_patrol"
 		{years 42} {roads "east"} {sectors "volga"}
 		{unit "mp/conquest/unit/sec_ger_astrakhan_patrol"} {table "mp/conquest/table/sec_ger_astrakhan_patrol"}
 		{units
-			{light_vehicle "np_sdkfz231" 2 2 4 230}
-			{rifle "krad_rifles(ger)" 2 2 12 179}
-			{at_gun "pak38" 2 2 2 200}
+			{light_vehicle "np_sdkfz231_2_cq" 2 2 4 230}
+			{rifle "krad_rifles_vet_cq(ger)" 2 2 12 179}
+			{at_gun "pak38_2_cq" 2 2 2 200}
 		}
 	}
 	{section "sec_ger_mozzagrogna_flame" "ger" "mp/conquest/section/sec_ger_mozzagrogna_flame"
 		{years 43} {roads "desert"}
 		{unit "mp/conquest/unit/sec_ger_mozzagrogna_flame"} {table "mp/conquest/table/sec_ger_mozzagrogna_flame"}
 		{units
-			{light_tank "pz3_m_flamer" 1 1 4 480}
-			{medium_tank "pz4h" 1 1 5 550}
-			{assault "stormtroopers_43(ger)" 2 2 10 212}
+			{light_tank "pz3_m_flamer_2_cq" 1 1 4 480}
+			{medium_tank "pz4h_cq_vet_cq" 1 1 5 550}
+			{assault "stormtroopers_43_cq_cq(ger)" 2 2 10 211}
 		}
 	}
 	{section "sec_ger_sig_panzer2_africa" "ger" "mp/conquest/section/sec_ger_sig_panzer2_africa"
 		{years 42} {roads "desert"} {sectors "tobruk" "el_alamein"}
 		{unit "mp/conquest/unit/sec_ger_sig_panzer2_africa"} {table "mp/conquest/table/sec_ger_sig_panzer2_africa"}
 		{units
-			{infantry_gun "grille_cq(ger)" 3 3 5 1063}
+			{infantry_gun "grille_cq_cq(ger)" 3 3 5 1063}
 		}
 	}
 	{section "sec_ger_lorraine_howitzers" "ger" "mp/conquest/section/sec_ger_lorraine_howitzers"
 		{years 42} {roads "desert"} {sectors "el_alamein"}
 		{unit "mp/conquest/unit/sec_ger_lorraine_howitzers"} {table "mp/conquest/table/sec_ger_lorraine_howitzers"}
 		{units
-			{artillery "hummel_cq(ger)" 2 2 4 1438}
+			{artillery "hummel_cq_cq(ger)" 2 2 4 1438}
 		}
 	}
 	{section "sec_ger_cassino_hotel" "ger" "mp/conquest/section/sec_ger_cassino_hotel"
 		{years 44} {roads "west"}
 		{unit "mp/conquest/unit/sec_ger_cassino_hotel"} {table "mp/conquest/table/sec_ger_cassino_hotel"}
 		{units
-			{assault_gun "stug3f_ss_cq(ger)" 1 1 4 450}
-			{assault "para_remnant_cq(ger)" 2 2 7 163}
-			{machine_gun "para_hmg_cq(ger)" 1 1 5 205}
+			{assault_gun "stug3f_ss_cq_cq(ger)" 1 1 4 450}
+			{assault "para_remnant_cq_cq(ger)" 2 2 7 146}
+			{machine_gun "para_hmg_cq_vet_cq(ger)" 1 1 5 205}
 		}
 	}
 	{section "sec_ger_as42_paratroops" "ger" "mp/conquest/section/sec_ger_as42_paratroops"
 		{years 44} {roads "east"}
 		{unit "mp/conquest/unit/sec_ger_as42_paratroops"} {table "mp/conquest/table/sec_ger_as42_paratroops"}
 		{units
-			{light_vehicle "as423_cq(ger)" 6 4 4 140}
+			{light_vehicle "as423_cq_cq(ger)" 6 4 4 140}
 		}
 	}
 	{section "sec_fin_isu152" "axis_minor" "mp/conquest/section/sec_fin_isu152"
 		{years 44} {roads "east"} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_fin_isu152"} {table "mp/conquest/table/sec_fin_isu152"}
 		{units
-			{assault_gun "isu152_cq(axis_minor)" 1 1 5 900}
+			{assault_gun "isu152_cq_cq(axis_minor)" 1 1 5 900}
 		}
 	}
 	{section "sec_ger2_wanze_rocket_carriers" "ger2" "mp/conquest/section/sec_ger2_wanze_rocket_carriers"
 		{years 45} {roads "east"} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_ger2_wanze_rocket_carriers"} {table "mp/conquest/table/sec_ger2_wanze_rocket_carriers"}
 		{units
-			{tank_destroyer "sdkfz301_wanze_cq(ger2)" 4 3 2 300}
+			{tank_destroyer "sdkfz301_wanze_cq_cq(ger2)" 4 3 2 300}
 		}
 	}
 	{section "sec_gerss_landfried" "ger_ss" "mp/conquest/section/sec_gerss_landfried"
 		{years 44} {roads "east"} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_gerss_landfried"} {table "mp/conquest/table/sec_gerss_landfried"}
 		{units
-			{assault "ss_raiders_cq(ger_ss)" 2 2 12 155}
-			{engineer "sappers_sb(ger_ss)" 1 1 2 70}
+			{assault "ss_raiders_cq_cq(ger_ss)" 2 2 12 181}
+			{engineer "sappers_sb_cq(ger_ss)" 1 1 2 70}
 		}
 	}
 	{section "sec_ger_ss_manhay_sherman" "ger_ss" "mp/conquest/section/sec_ger_ss_manhay_sherman"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_ger_ss_manhay_sherman"} {table "mp/conquest/table/sec_ger_ss_manhay_sherman"}
 		{units
-			{medium_tank "m4a3_75_cq(ger_ss)" 1 1 5 350}
-			{medium_tank "pz5a_ss(ger_ss)" 2 2 5 1450}
-			{at_infantry "bazookers(ger_ss)" 2 2 2 98}
+			{medium_tank "m4a3_75_cq_cq(ger_ss)" 1 1 5 350}
+			{medium_tank "pz5a_ss_vet_2_cq(ger_ss)" 2 2 5 1450}
+			{at_infantry "bazookers_vet_cq(ger_ss)" 2 2 2 93}
 		}
 	}
 	{section "sec_gerss_schnee_eifel_flame" "ger_ss" "mp/conquest/section/sec_gerss_schnee_eifel_flame"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_gerss_schnee_eifel_flame"} {table "mp/conquest/table/sec_gerss_schnee_eifel_flame"}
 		{units
-			{light_vehicle "sdkfz251_16_cq(ger_ss)" 2 2 5 450}
-			{assault "dr_pzgrens_44_cq(ger_ss)" 4 3 11 331}
+			{light_vehicle "sdkfz251_16_cq_cq(ger_ss)" 2 2 5 450}
+			{assault "dr_pzgrens_44_cq_cq(ger_ss)" 4 3 11 301}
 		}
 	}
 	{section "sec_hun_marika_platoon" "axis_minor" "mp/conquest/section/sec_hun_marika_platoon"
 		{years 45} {roads "east"} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_hun_marika_platoon"} {table "mp/conquest/table/sec_hun_marika_platoon"}
 		{units
-			{rifle "hungarian_smg_squad(axis_minor)" 2 2 9 92}
-			{assault "hungarian_assualt_infantry(axis_minor)" 1 1 11 191}
-			{tank_destroyer "nimrod" 2 2 5 320}
+			{rifle "hungarian_smg_squad_cq(axis_minor)" 2 2 9 132}
+			{assault "hungarian_assualt_infantry_vet_2_cq(axis_minor)" 1 1 11 207}
+			{tank_destroyer "nimrod_vet_vet_cq" 2 2 5 320}
 		}
 	}
 	{section "sec_usmc_saipan_depot" "usa" "mp/conquest/section/sec_usmc_saipan_depot"
 		{years 44} {roads "central_pacific"} {sectors "saipan"}
 		{unit "mp/conquest/unit/sec_usmc_saipan_depot"} {table "mp/conquest/table/sec_usmc_saipan_depot"}
 		{units
-			{rifle "depot_marines_cq(usa)" 4 2 10 136}
-			{machine_gun "browning_m2hb" 1 1 2 150}
-			{machine_gun "30_browning_m1919a4_seq(usa)" 1 1 2 110}
+			{rifle "depot_marines_cq_2_cq(usa)" 4 2 10 158}
+			{machine_gun "browning_m2hb_vet_vet_2_cq" 1 1 2 150}
+			{machine_gun "30_browning_m1919a4_seq_cq_cq(usa)" 1 1 2 110}
 		}
 	}
 	{section "sec_usa_omaha_boat" "usa" "mp/conquest/section/sec_usa_omaha_boat"
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_usa_omaha_boat"} {table "mp/conquest/table/sec_usa_omaha_boat"}
 		{units
-			{rifle "boat_section_rifle_cq(usa)" 2 1 10 131}
-			{assault "boat_section_assault_cq(usa)" 2 1 10 185}
-			{engineer "boat_section_support_cq(usa)" 2 1 9 352}
+			{rifle "boat_section_rifle_cq_cq(usa)" 2 1 10 145}
+			{assault "boat_section_assault_cq_cq(usa)" 2 1 10 223}
+			{engineer "boat_section_support_cq_cq(usa)" 2 1 9 352}
 		}
 	}
 	{section "sec_usa_fifth_platoon" "usa" "mp/conquest/section/sec_usa_fifth_platoon"
 		{years 45} {roads "west"} {sectors "rhine"}
 		{unit "mp/conquest/unit/sec_usa_fifth_platoon"} {table "mp/conquest/table/sec_usa_fifth_platoon"}
 		{units
-			{rifle "volunteer_rifle_cq(usa)" 5 5 12 164}
+			{rifle "volunteer_rifle_cq_cq(usa)" 5 5 12 183}
 		}
 	}
 	{section "sec_usa_timberwolf_stug" "usa" "mp/conquest/section/sec_usa_timberwolf_stug"
 		{years 445} {roads "west"}
 		{unit "mp/conquest/unit/sec_usa_timberwolf_stug"} {table "mp/conquest/table/sec_usa_timberwolf_stug"}
 		{units
-			{assault_gun "stug3g_cq(usa)" 1 1 4 550}
-			{at_gun "m1_57mm" 3 2 2 300}
+			{assault_gun "stug3g_cq_cq(usa)" 1 1 4 550}
+			{at_gun "m1_57mm_2_cq_cq" 3 2 2 300}
 		}
 	}
 	{section "sec_usa_igorot_tank_riders" "usa" "mp/conquest/section/sec_usa_igorot_tank_riders"
 		{years 42} {roads "southwest_pacific"}
 		{unit "mp/conquest/unit/sec_usa_igorot_tank_riders"} {table "mp/conquest/table/sec_usa_igorot_tank_riders"}
 		{units
-			{light_tank "m3stuart_early" 4 2 4 280}
-			{rifle "naval_battalion_rifle_cq(usa)" 2 1 10 103}
+			{light_tank "m3stuart_early_2_2_2_cq" 4 2 4 280}
+			{rifle "naval_battalion_rifle_cq_cq(usa)" 2 1 10 119}
 		}
 	}
 	{section "sec_usmc_peleliu_point" "usa" "mp/conquest/section/sec_usmc_peleliu_point"
 		{years 44} {roads "central_pacific"}
 		{unit "mp/conquest/unit/sec_usmc_peleliu_point"} {table "mp/conquest/table/sec_usmc_peleliu_point"}
 		{units
-			{rifle "marine_company_k_cq(usa)" 2 1 9 142}
-			{machine_gun "type92_stan_cq(usa)" 1 1 2 110}
+			{rifle "marine_company_k_cq_cq(usa)" 2 1 9 168}
+			{machine_gun "type92_stan_cq_cq(usa)" 1 1 2 110}
 		}
 	}
 	{section "sec_usa_team_anderson" "usa" "mp/conquest/section/sec_usa_team_anderson"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_team_anderson"} {table "mp/conquest/table/sec_usa_team_anderson"}
 		{units
-			{assault_gun "m8" 2 2 4 340}
-			{tank_destroyer "m18" 1 1 5 450}
-			{light_vehicle "np_willysmb_50" 2 2 3 135}
+			{assault_gun "m8_vet_cq_cq" 2 2 4 340}
+			{tank_destroyer "m18_2_2_2_cq" 1 1 5 450}
+			{light_vehicle "np_willysmb_50_2_2_cq" 2 2 3 135}
 		}
 	}
 	{section "sec_usa_clerf_castle" "usa" "mp/conquest/section/sec_usa_clerf_castle"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_clerf_castle"} {table "mp/conquest/table/sec_usa_clerf_castle"}
 		{units
-			{rifle "headquarters_rifle_cq(usa)" 4 3 10 124}
-			{machine_gun "mg2(usa)" 1 1 3 61}
-			{sniper "snipers(usa)" 1 1 1 68}
+			{rifle "headquarters_rifle_cq_cq(usa)" 4 3 10 150}
+			{machine_gun "mg2_cq_cq_cq(usa)" 1 1 3 78}
+			{sniper "snipers_2_cq(usa)" 1 1 1 79}
 		}
 	}
 	{section "sec_usa_consdorf" "usa" "mp/conquest/section/sec_usa_consdorf"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_consdorf"} {table "mp/conquest/table/sec_usa_consdorf"}
 		{units
-			{rifle "headquarters_rifle_cq(usa)" 3 3 10 124}
-			{at_infantry "bazookers(usa)" 1 1 2 48}
-			{medium_tank "m4a3_75_seq(usa)" 1 1 5 350}
+			{rifle "headquarters_rifle_cq_cq(usa)" 3 3 10 150}
+			{at_infantry "bazookers_2_2_2_cq(usa)" 1 1 2 56}
+			{medium_tank "m4a3_75_seq_2_vet_cq(usa)" 1 1 5 350}
 		}
 	}
 	{section "sec_usa_lanzerath" "usa" "mp/conquest/section/sec_usa_lanzerath"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_lanzerath"} {table "mp/conquest/table/sec_usa_lanzerath"}
 		{units
-			{rifle "reconnaissance_rifle_cq(usa)" 2 2 9 125}
-			{light_vehicle "np_willysmb_50" 1 1 3 135}
-			{machine_gun "mg2(usa)" 1 1 3 61}
+			{rifle "reconnaissance_rifle_cq_2_cq(usa)" 2 2 9 137}
+			{light_vehicle "np_willysmb_50_2_2_cq" 1 1 3 135}
+			{machine_gun "mg2_vet_cq_cq(usa)" 1 1 3 83}
 		}
 	}
 	{section "sec_usa_task_force_lindsey" "usa" "mp/conquest/section/sec_usa_task_force_lindsey"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_task_force_lindsey"} {table "mp/conquest/table/sec_usa_task_force_lindsey"}
 		{units
-			{light_tank "m5a1" 2 2 4 270}
-			{tank_destroyer "m36" 2 2 5 950}
-			{rifle "reduced_rifle_cq(usa)" 2 2 8 112}
+			{light_tank "m5a1_cq_cq_cq" 2 2 4 270}
+			{tank_destroyer "m36_cq_vet_cq" 2 2 5 950}
+			{rifle "reduced_rifle_cq_cq_cq(usa)" 2 2 8 129}
 		}
 	}
 	{section "sec_usa_rocherath_shermans" "usa" "mp/conquest/section/sec_usa_rocherath_shermans"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_rocherath_shermans"} {table "mp/conquest/table/sec_usa_rocherath_shermans"}
 		{units
-			{medium_tank "m4a3_75_seq(usa)" 2 2 5 350}
-			{at_infantry "bazookers(usa)" 4 2 2 48}
+			{medium_tank "m4a3_75_seq_cq(usa)" 2 2 5 350}
+			{at_infantry "bazookers_vet_2_cq(usa)" 4 2 2 56}
 		}
 	}
 	{section "sec_usa_neuville_turnbull" "usa" "mp/conquest/section/sec_usa_neuville_turnbull"
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_usa_neuville_turnbull"} {table "mp/conquest/table/sec_usa_neuville_turnbull"}
 		{units
-			{rifle "roadblock_paratroopers_cq(usa)" 3 3 12 206}
-			{at_infantry "bazookers(usa)" 1 1 2 48}
-			{at_gun "m1_57mm" 2 2 2 300}
+			{rifle "roadblock_paratroopers_cq_cq(usa)" 3 3 12 198}
+			{at_infantry "bazookers_vet_2_cq(usa)" 1 1 2 56}
+			{at_gun "m1_57mm_vet_cq_cq" 2 2 2 300}
 		}
 	}
 	{section "sec_usa_rhine_dd" "usa" "mp/conquest/section/sec_usa_rhine_dd"
 		{years 45} {roads "west"} {sectors "rhine"}
 		{unit "mp/conquest/unit/sec_usa_rhine_dd"} {table "mp/conquest/table/sec_usa_rhine_dd"}
 		{units
-			{medium_tank "m4a3_75_seq(usa)" 4 4 5 350}
-			{light_tank "m5a1" 2 2 4 270}
+			{medium_tank "m4a3_75_seq_2_2_vet_cq(usa)" 4 4 5 350}
+			{light_tank "m5a1_vet_2_2_cq" 2 2 4 270}
 		}
 	}
 	{section "sec_usa_le_fantay" "usa" "mp/conquest/section/sec_usa_le_fantay"
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_usa_le_fantay"} {table "mp/conquest/table/sec_usa_le_fantay"}
 		{units
-			{at_gun "m1_57mm" 2 2 2 300}
-			{machine_gun "browning_30cal" 2 2 2 110}
-			{rifle "roadblock_rifle_cq(usa)" 2 2 10 145}
+			{at_gun "m1_57mm_2_cq" 2 2 2 300}
+			{machine_gun "browning_30cal_vet_cq" 2 2 2 110}
+			{rifle "roadblock_rifle_cq_cq(usa)" 2 2 10 166}
 		}
 	}
 	{section "sec_usa_humain" "usa" "mp/conquest/section/sec_usa_humain"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_humain"} {table "mp/conquest/table/sec_usa_humain"}
 		{units
-			{assault_gun "churchill_crocodile_cq(usa)" 3 3 4 850}
-			{rifle "smgs(usa)" 3 3 12 164}
+			{assault_gun "churchill_crocodile_cq_cq_cq(usa)" 3 3 4 850}
+			{rifle "smgs_cq_2_cq(usa)" 3 3 12 191}
 		}
 	}
 	{section "sec_usa_castle_hill" "usa" "mp/conquest/section/sec_usa_castle_hill"
 		{years 445} {roads "west"} {sectors "low_countries"}
 		{unit "mp/conquest/unit/sec_usa_castle_hill"} {table "mp/conquest/table/sec_usa_castle_hill"}
 		{units
-			{assault "ranger_remnant_cq(usa)" 2 2 12 236}
-			{artillery "radioman_155(usa)" 1 1 1 550}
-			{artillery "radioman_105(usa)" 1 1 1 450}
+			{assault "ranger_remnant_cq_cq(usa)" 2 2 12 203}
+			{artillery "radioman_155_cq(usa)" 1 1 1 550}
+			{artillery "radioman_105_cq(usa)" 1 1 1 450}
 		}
 	}
 	{section "sec_usa_luneville_scotts" "usa" "mp/conquest/section/sec_usa_luneville_scotts"
 		{years 44} {roads "west"}
 		{unit "mp/conquest/unit/sec_usa_luneville_scotts"} {table "mp/conquest/table/sec_usa_luneville_scotts"}
 		{units
-			{assault_gun "m8" 6 6 4 340}
+			{assault_gun "m8_2_2_cq" 6 6 4 340}
 		}
 	}
 	{section "sec_usa_berdorf_hotel" "usa" "mp/conquest/section/sec_usa_berdorf_hotel"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_berdorf_hotel"} {table "mp/conquest/table/sec_usa_berdorf_hotel"}
 		{units
-			{rifle "garand_riflemen_cq(usa)" 5 3 12 158}
-			{machine_gun "browning_m2hb" 1 1 2 150}
+			{rifle "garand_riflemen_cq_cq(usa)" 5 3 12 173}
+			{machine_gun "browning_m2hb_2_vet_2_cq" 1 1 2 150}
 		}
 	}
 	{section "sec_usa_climbach" "usa" "mp/conquest/section/sec_usa_climbach"
 		{years 445} {roads "west"}
 		{unit "mp/conquest/unit/sec_usa_climbach"} {table "mp/conquest/table/sec_usa_climbach"}
 		{units
-			{at_gun "np_m5cannon_towed" 4 3 4 485}
-			{light_vehicle "m20" 1 1 2 155}
+			{at_gun "np_m5cannon_towed_vet_cq" 4 3 4 485}
+			{light_vehicle "m20_2_2_2_cq" 1 1 2 155}
 		}
 	}
 	{section "sec_usa_seven_volunteers" "usa" "mp/conquest/section/sec_usa_seven_volunteers"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_seven_volunteers"} {table "mp/conquest/table/sec_usa_seven_volunteers"}
 		{units
-			{assault "aa_sergeants_cq(usa)" 1 1 7 86}
-			{tank_destroyer "m18" 4 4 5 450}
+			{assault "aa_sergeants_cq_cq(usa)" 1 1 7 96}
+			{tank_destroyer "m18_cq_cq" 4 4 5 450}
 		}
 	}
 	{section "sec_usa_hemroulle" "usa" "mp/conquest/section/sec_usa_hemroulle"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_hemroulle"} {table "mp/conquest/table/sec_usa_hemroulle"}
 		{units
-			{artillery "m8_howitzer" 3 3 2 320}
-			{at_infantry "para_gunner_bazooka_cq(usa)" 2 2 3 58}
-			{machine_gun "browning_30cal" 1 1 2 110}
+			{artillery "m8_howitzer_2_cq_cq" 3 3 2 320}
+			{at_infantry "para_gunner_bazooka_cq_cq(usa)" 2 2 3 58}
+			{machine_gun "browning_30cal_2_vet_cq" 1 1 2 110}
 		}
 	}
 	{section "sec_eng_matilda_frog" "eng" "mp/conquest/section/sec_eng_matilda_frog"
 		{years 45} {roads "southwest_pacific"}
 		{unit "mp/conquest/unit/sec_eng_matilda_frog"} {table "mp/conquest/table/sec_eng_matilda_frog"}
 		{units
-			{medium_tank "mk2a" 3 3 4 380}
-			{medium_tank "churchill_crocodile" 3 3 4 850}
+			{medium_tank "mk2a_2_vet_cq" 3 3 4 380}
+			{medium_tank "churchill_crocodile_2_cq" 3 3 4 850}
 		}
 	}
 	{section "sec_eng_tulip_troop" "eng" "mp/conquest/section/sec_eng_tulip_troop"
 		{years 45} {roads "west"} {sectors "rhine"}
 		{unit "mp/conquest/unit/sec_eng_tulip_troop"} {table "mp/conquest/table/sec_eng_tulip_troop"}
 		{units
-			{medium_tank "m4a4_tulip" 3 3 5 500}
-			{tank_destroyer "m4a4_firefly" 1 1 5 900}
+			{medium_tank "m4a4_tulip_cq" 3 3 5 500}
+			{tank_destroyer "m4a4_firefly_cq_cq_cq" 1 1 5 900}
 		}
 	}
 	{section "sec_eng_langrune_centaurs" "eng" "mp/conquest/section/sec_eng_langrune_centaurs"
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_eng_langrune_centaurs"} {table "mp/conquest/table/sec_eng_langrune_centaurs"}
 		{units
-			{assault_gun "cromwell_mk_vi" 3 3 4 405}
-			{rifle "elites(eng)" 3 3 10 190}
+			{assault_gun "cromwell_mk_vi_2_2_cq" 3 3 4 405}
+			{rifle "elites_vet_vet_cq(eng)" 3 3 10 168}
 		}
 	}
 	{section "sec_rus_zoska_panthers" "rus" "mp/conquest/section/sec_rus_zoska_panthers"
 		{years 44} {roads "east"} {sectors "vistula"}
 		{unit "mp/conquest/unit/sec_rus_zoska_panthers"} {table "mp/conquest/table/sec_rus_zoska_panthers"}
 		{units
-			{medium_tank "pz5g_cq(rus)" 2 2 5 1325}
+			{medium_tank "pz5g_cq_2_cq(rus)" 2 2 5 1325}
 		}
 	}
 	{section "sec_eng_yugoslav_stuarts" "eng" "mp/conquest/section/sec_eng_yugoslav_stuarts"
 		{years 45} {roads "west"}
 		{unit "mp/conquest/unit/sec_eng_yugoslav_stuarts"} {table "mp/conquest/table/sec_eng_yugoslav_stuarts"}
 		{units
-			{tank_destroyer "marder_3m_cq(eng)" 2 2 4 500}
-			{aa_gun "welberwind_cq(eng)" 1 1 4 300}
-			{light_tank "m5a1_eng" 3 3 4 300}
+			{tank_destroyer "marder_3m_cq_cq(eng)" 2 2 4 500}
+			{aa_gun "welberwind_cq_cq(eng)" 1 1 4 300}
+			{light_tank "m5a1_eng_cq_cq" 3 3 4 300}
 		}
 	}
 	{section "sec_eng_bakri_guns" "eng" "mp/conquest/section/sec_eng_bakri_guns"
 		{years 42} {roads "burma"}
 		{unit "mp/conquest/unit/sec_eng_bakri_guns"} {table "mp/conquest/table/sec_eng_bakri_guns"}
 		{units
-			{at_gun "qf2_40" 4 4 2 225}
-			{light_vehicle "universal_carrier" 2 2 2 125}
+			{at_gun "qf2_40_cq_2_cq" 4 4 2 225}
+			{light_vehicle "universal_carrier_cq_2_cq" 2 2 2 125}
 		}
 	}
 	{section "sec_eng_manggar_guns" "eng" "mp/conquest/section/sec_eng_manggar_guns"
 		{years 45} {roads "southwest_pacific"}
 		{unit "mp/conquest/unit/sec_eng_manggar_guns"} {table "mp/conquest/table/sec_eng_manggar_guns"}
 		{units
-			{artillery "how_b(eng)" 1 1 2 400}
-			{at_gun "qf6" 1 1 2 350}
-			{rifle "aus_fighting_patrol_cq(eng)" 2 2 13 178}
+			{artillery "how_b_cq_vet_cq(eng)" 1 1 2 400}
+			{at_gun "qf6_2_vet_cq" 1 1 2 350}
+			{rifle "aus_fighting_patrol_cq_cq(eng)" 2 2 13 201}
 		}
 	}
 	{section "sec_eng_tarakan_tunnels" "eng" "mp/conquest/section/sec_eng_tarakan_tunnels"
 		{years 45} {roads "southwest_pacific"}
 		{unit "mp/conquest/unit/sec_eng_tarakan_tunnels"} {table "mp/conquest/table/sec_eng_tarakan_tunnels"}
 		{units
-			{medium_tank "mk2a" 3 3 4 380}
-			{assault "aus_commando_45_cq(eng)" 3 3 10 144}
+			{medium_tank "mk2a_vet_vet_cq" 3 3 4 380}
+			{assault "aus_commando_45_cq_cq(eng)" 3 3 10 152}
 		}
 	}
 	{section "sec_eng_bayonet_mines" "eng" "mp/conquest/section/sec_eng_bayonet_mines"
 		{years 45} {roads "southwest_pacific"}
 		{unit "mp/conquest/unit/sec_eng_bayonet_mines"} {table "mp/conquest/table/sec_eng_bayonet_mines"}
 		{units
-			{engineer "mine_clearing_team_cq(eng)" 3 3 5 60}
-			{medium_tank "mk2a" 2 2 4 380}
-			{rifle "australian_jungle_rifle(eng)" 1 1 11 153}
+			{engineer "mine_clearing_team_cq_vet_cq(eng)" 3 3 5 64}
+			{medium_tank "mk2a_cq_vet_cq" 2 2 4 380}
+			{rifle "australian_jungle_rifle_vet_vet_cq(eng)" 1 1 11 171}
 		}
 	}
 	{section "sec_eng_haddy" "eng" "mp/conquest/section/sec_eng_haddy"
 		{years 42} {roads "southwest_pacific"} {sectors "buna"}
 		{unit "mp/conquest/unit/sec_eng_haddy"} {table "mp/conquest/table/sec_eng_haddy"}
 		{units
-			{rifle "riflemans_aus(eng)" 4 2 10 138}
-			{mortar "light_mortar_eng" 1 1 2 47}
-			{sniper "snipers(eng)" 1 1 1 79}
+			{rifle "riflemans_aus_2_vet_cq(eng)" 4 2 10 154}
+			{mortar "light_mortar_eng_cq_cq" 1 1 2 55}
+			{sniper "snipers_2_cq(eng)" 1 1 1 79}
 		}
 	}
 	{section "sec_eng_dufferin_gun" "eng" "mp/conquest/section/sec_eng_dufferin_gun"
 		{years 45} {roads "burma"} {sectors "meiktila"}
 		{unit "mp/conquest/unit/sec_eng_dufferin_gun"} {table "mp/conquest/table/sec_eng_dufferin_gun"}
 		{units
-			{artillery "bl45(eng)" 1 1 2 650}
-			{medium_tank "grant_m3" 3 3 5 270}
-			{rifle "riflemans_ind_cq(eng)" 2 2 12 160}
+			{artillery "bl45_2_2_cq(eng)" 1 1 2 650}
+			{medium_tank "grant_m3_vet_vet_cq" 3 3 5 270}
+			{rifle "riflemans_ind_cq_vet_cq_2_cq(eng)" 2 2 12 174}
 		}
 	}
 	{section "sec_eng_nadzab_gunners" "eng" "mp/conquest/section/sec_eng_nadzab_gunners"
 		{years 43} {roads "southwest_pacific"} {sectors "lae"}
 		{unit "mp/conquest/unit/sec_eng_nadzab_gunners"} {table "mp/conquest/table/sec_eng_nadzab_gunners"}
 		{units
-			{artillery "m8_howitzer_drop_cq(eng)" 2 2 2 384}
-			{rifle "aus_para_gunners_drop_cq(eng)" 2 2 12 172}
+			{artillery "m8_howitzer_drop_cq_2_2_cq(eng)" 2 2 2 384}
+			{rifle "aus_para_gunners_drop_cq_cq(eng)" 2 2 12 190}
 		}
 	}
 	{section "sec_eng_buna_gun" "eng" "mp/conquest/section/sec_eng_buna_gun"
 		{years 42} {roads "southwest_pacific"} {sectors "buna"}
 		{unit "mp/conquest/unit/sec_eng_buna_gun"} {table "mp/conquest/table/sec_eng_buna_gun"}
 		{units
-			{artillery "how_b(eng)" 1 1 2 400}
-			{rifle "riflemans_aus(eng)" 3 3 10 138}
-			{sniper "snipers(eng)" 1 1 1 79}
+			{artillery "how_b_vet_2_cq(eng)" 1 1 2 400}
+			{rifle "riflemans_aus_2_vet_cq(eng)" 3 3 10 154}
+			{sniper "snipers_2_cq(eng)" 1 1 1 79}
 		}
 	}
 	{section "sec_eng_nunshigum" "eng" "mp/conquest/section/sec_eng_nunshigum"
 		{years 44} {roads "burma"} {sectors "imphal"}
 		{unit "mp/conquest/unit/sec_eng_nunshigum"} {table "mp/conquest/table/sec_eng_nunshigum"}
 		{units
-			{medium_tank "grant_m3" 3 3 5 270}
-			{rifle "riflemans_ind_cq(eng)" 3 3 12 160}
+			{medium_tank "grant_m3_cq_vet_cq" 3 3 5 270}
+			{rifle "riflemans_ind_cq_2_2_cq(eng)" 3 3 12 174}
 		}
 	}
 	{section "sec_eng_tennis_court" "eng" "mp/conquest/section/sec_eng_tennis_court"
 		{years 44} {roads "burma"} {sectors "imphal"}
 		{unit "mp/conquest/unit/sec_eng_tennis_court"} {table "mp/conquest/table/sec_eng_tennis_court"}
 		{units
-			{medium_tank "grant_m3" 1 1 5 270}
-			{assault "weakened_rifle_44_cq(eng)" 3 3 7 103}
-			{engineer "sappers_sb(eng)" 1 1 2 70}
+			{medium_tank "grant_m3_2_cq_cq" 1 1 5 270}
+			{assault "weakened_rifle_44_cq_cq(eng)" 3 3 7 109}
+			{engineer "sappers_sb_cq_vet_cq(eng)" 1 1 2 70}
 		}
 	}
 	{section "sec_jap_american_weapons" "jap" "mp/conquest/section/sec_jap_american_weapons"
 		{years 445} {roads "southwest_pacific" "central_pacific"} {sectors "leyte"}
 		{unit "mp/conquest/unit/sec_jap_american_weapons"} {table "mp/conquest/table/sec_jap_american_weapons"}
 		{units
-			{rifle "captured_carbines_cq(jap)" 3 3 11 141}
-			{machine_gun "50_browning_m2hb_cq(jap)" 2 2 2 150}
-			{machine_gun "30_browning_m1919a4_cq(jap)" 1 1 2 110}
+			{rifle "captured_carbines_cq_cq(jap)" 3 3 11 175}
+			{machine_gun "50_browning_m2hb_cq_cq(jap)" 2 2 2 150}
+			{machine_gun "30_browning_m1919a4_cq_cq(jap)" 1 1 2 110}
 		}
 	}
 	{section "sec_jap_american_weapons" "jap" "mp/conquest/section/sec_jap_american_weapons"
 		{years 45} {roads "southwest_pacific" "central_pacific"} {sectors "okinawa"}
 		{unit "mp/conquest/unit/sec_jap_american_weapons"} {table "mp/conquest/table/sec_jap_american_weapons"}
 		{units
-			{assault "captured_us_arms_cq(jap)" 1 1 10 148}
-			{machine_gun "30_browning_m1919a4_cq(jap)" 2 2 2 110}
-			{rifle "riflemans_t96_2_44(jap)" 2 2 16 156}
+			{assault "captured_us_arms_cq_cq(jap)" 1 1 10 176}
+			{machine_gun "30_browning_m1919a4_cq_2_cq(jap)" 2 2 2 110}
+			{rifle "riflemans_t96_2_44_vet_cq(jap)" 2 2 16 172}
 		}
 	}
 	{section "sec_jap_captured_halftracks" "jap" "mp/conquest/section/sec_jap_captured_halftracks"
 		{years 45} {roads "southwest_pacific"} {sectors "luzon"}
 		{unit "mp/conquest/unit/sec_jap_captured_halftracks"} {table "mp/conquest/table/sec_jap_captured_halftracks"}
 		{units
-			{tank_destroyer "np_t15_cq(jap)" 2 2 4 350}
-			{transport "m2halftrack_cq(jap)" 1 1 4 185}
+			{tank_destroyer "np_t15_cq_cq(jap)" 2 2 4 350}
+			{transport "m2halftrack_cq_cq(jap)" 1 1 4 185}
 		}
 	}
 	{section "sec_jap_ho_ro" "jap" "mp/conquest/section/sec_jap_ho_ro"
 		{years 45} {roads "southwest_pacific"} {sectors "luzon"}
 		{unit "mp/conquest/unit/sec_jap_ho_ro"} {table "mp/conquest/table/sec_jap_ho_ro"}
 		{units
-			{assault_gun "ho-ro" 2 2 3 1200}
+			{assault_gun "ho-ro_2_cq" 2 2 3 1200}
 		}
 	}
 	{section "sec_jap_ho_ni" "jap" "mp/conquest/section/sec_jap_ho_ni"
 		{years 45} {roads "southwest_pacific"} {sectors "luzon"}
 		{unit "mp/conquest/unit/sec_jap_ho_ni"} {table "mp/conquest/table/sec_jap_ho_ni"}
 		{units
-			{tank_destroyer "ho-ni1" 3 3 3 300}
+			{tank_destroyer "ho-ni1_vet_cq" 3 3 3 300}
 		}
 	}
 	{section "sec_jap_caballo" "jap" "mp/conquest/section/sec_jap_caballo"
 		{years 45} {roads "southwest_pacific"} {sectors "luzon"}
 		{unit "mp/conquest/unit/sec_jap_caballo"} {table "mp/conquest/table/sec_jap_caballo"}
 		{units
-			{rifle "army_navy_mixed_cq(jap)" 3 3 12 134}
-			{machine_gun "type92_stan" 2 2 2 110}
-			{mortar "type97mortar" 1 1 2 390}
+			{rifle "army_navy_mixed_cq_cq(jap)" 3 3 12 149}
+			{machine_gun "type92_stan_2_cq_cq" 2 2 2 110}
+			{mortar "type97mortar_2_vet_cq" 1 1 2 390}
 		}
 	}
 	{section "sec_jap_guam_gun_raiders" "jap" "mp/conquest/section/sec_jap_guam_gun_raiders"
 		{years 44} {roads "central_pacific"} {sectors "saipan"}
 		{unit "mp/conquest/unit/sec_jap_guam_gun_raiders"} {table "mp/conquest/table/sec_jap_guam_gun_raiders"}
 		{units
-			{engineer "demolition_party_cq(jap)" 2 2 6 70}
-			{assault "jap_infiltration(jap)" 3 3 5 60}
-			{machine_gun "mg3_44(jap)" 1 1 4 57}
+			{engineer "demolition_party_cq_cq(jap)" 2 2 6 70}
+			{assault "jap_infiltration_cq(jap)" 3 3 5 59}
+			{machine_gun "mg3_44_2_vet_cq(jap)" 1 1 4 73}
 		}
 	}
 	{section "sec_jap_guam_tank_team" "jap" "mp/conquest/section/sec_jap_guam_tank_team"
 		{years 44} {roads "central_pacific"} {sectors "saipan"}
 		{unit "mp/conquest/unit/sec_jap_guam_tank_team"} {table "mp/conquest/table/sec_jap_guam_tank_team"}
 		{units
-			{medium_tank "chi-ha57" 2 1 5 200}
-			{rifle "remnant_rifles_cq(jap)" 3 1 8 93}
-			{machine_gun "mg3_44(jap)" 1 1 4 57}
+			{medium_tank "chi-ha57_cq_2_cq" 2 1 5 200}
+			{rifle "remnant_rifles_cq_cq(jap)" 3 1 8 109}
+			{machine_gun "mg3_44_vet_vet_cq(jap)" 1 1 4 74}
 		}
 	}
 	{section "sec_jap_spigot" "jap" "mp/conquest/section/sec_jap_spigot"
 		{years 45} {roads "central_pacific"} {sectors "iwo_jima" "okinawa"}
 		{unit "mp/conquest/unit/sec_jap_spigot"} {table "mp/conquest/table/sec_jap_spigot"}
 		{units
-			{artillery "type_97_150mm" 2 1 2 738}
-			{rifle "dismounted_gunners_cq(jap)" 1 1 9 89}
+			{artillery "type_97_150mm_cq_2_cq" 2 1 2 738}
+			{rifle "dismounted_gunners_cq_cq(jap)" 1 1 9 132}
 		}
 	}
 	{section "sec_rus_window_rockets" "rus" "mp/conquest/section/sec_rus_window_rockets"
 		{years 45} {roads "east"} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_rus_window_rockets"} {table "mp/conquest/table/sec_rus_window_rockets"}
 		{units
-			{artillery "m31_ground_frame_cq(rus)" 2 2 2 1100}
-			{engineer "sapper_squad(rus)" 1 1 9 135}
-			{assault "shock_assault_43(rus)" 2 2 9 144}
+			{artillery "m31_ground_frame_cq_cq(rus)" 2 2 2 1100}
+			{engineer "sapper_squad_vet_cq(rus)" 1 1 9 152}
+			{assault "shock_assault_43_cq_cq(rus)" 2 2 9 157}
 		}
 	}
 	{section "sec_rus_captured_nashorn" "rus" "mp/conquest/section/sec_rus_captured_nashorn"
 		{years 45} {roads "east"} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_rus_captured_nashorn"} {table "mp/conquest/table/sec_rus_captured_nashorn"}
 		{units
-			{tank_destroyer "nashorn_cq(rus)" 2 2 4 1400}
+			{tank_destroyer "nashorn_cq_cq(rus)" 2 2 4 1400}
 		}
 	}
-	{section "sec_rus_graudenz_lead" "rus" "mp/conquest/section/sec_rus_graudenz_lead"
+	{section "sec_rus_graudenz_lead" "rus_guard" "mp/conquest/section/sec_rus_graudenz_lead"
 		{years 45} {roads "east"} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_rus_graudenz_lead"} {table "mp/conquest/table/sec_rus_graudenz_lead"}
 		{units
-			{heavy_tank "is2_44" 1 1 5 1800}
-			{engineer "tank_rider_sapper_cq(rus)" 3 3 7 88}
-			{rifle "smgs(rus)" 2 2 10 123}
+			{heavy_tank "is2_44_cq_cq" 1 1 5 1800}
+			{engineer "tank_rider_sapper_cq_cq(rus)" 3 3 7 112}
+			{rifle "smgs_cq_vet_cq(rus)" 2 2 10 151}
 		}
 	}
 	{section "sec_eng_flushing_bedroom_gun" "eng" "mp/conquest/section/sec_eng_flushing_bedroom_gun"
 		{years 445} {roads "west"} {sectors "low_countries"}
 		{unit "mp/conquest/unit/sec_eng_flushing_bedroom_gun"} {table "mp/conquest/table/sec_eng_flushing_bedroom_gun"}
 		{units
-			{infantry_gun "m8_howitzer(eng)" 1 1 2 320}
-			{rifle "gunners_rifle_cq(eng)" 1 1 10 115}
-			{rifle "riflemans(eng)" 3 1 10 191}
+			{infantry_gun "m8_howitzer_2_cq(eng)" 1 1 2 320}
+			{rifle "gunners_rifle_cq_2_cq(eng)" 1 1 10 128}
+			{rifle "riflemans_2_2_cq(eng)" 3 1 10 202}
 		}
 	}
 	{section "sec_eng_savio_piats" "eng" "mp/conquest/section/sec_eng_savio_piats"
 		{years 445} {roads "west"}
 		{unit "mp/conquest/unit/sec_eng_savio_piats"} {table "mp/conquest/table/sec_eng_savio_piats"}
 		{units
-			{at_infantry "piat_hunters_can_cq(eng)" 3 1 5 96}
-			{engineer "at_miners(eng)" 1 1 4 150}
-			{rifle "riflemans_can(eng)" 1 1 10 130}
+			{at_infantry "piat_hunters_can_cq_cq(eng)" 3 1 5 105}
+			{engineer "at_miners_2_cq(eng)" 1 1 4 150}
+			{rifle "riflemans_can_cq_vet_cq(eng)" 1 1 10 147}
 		}
 	}
 	{section "sec_eng_zijpe_tanks" "eng" "mp/conquest/section/sec_eng_zijpe_tanks"
 		{years 445} {roads "west"} {sectors "low_countries"}
 		{unit "mp/conquest/unit/sec_eng_zijpe_tanks"} {table "mp/conquest/table/sec_eng_zijpe_tanks"}
 		{units
-			{medium_tank "m4a4" 3 1 5 350}
-			{medium_tank "m4a4_firefly" 1 1 5 900}
-			{at_gun "qf6" 2 1 2 350}
+			{medium_tank "m4a4_cq" 3 1 5 350}
+			{medium_tank "m4a4_firefly_cq" 1 1 5 900}
+			{at_gun "qf6_cq_cq" 2 1 2 350}
 		}
 	}
 	{section "sec_usa_creek_chef_du_pont" "usa" "mp/conquest/section/sec_usa_creek_chef_du_pont"
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_usa_creek_chef_du_pont"} {table "mp/conquest/table/sec_usa_creek_chef_du_pont"}
 		{units
-			{assault "gathered_paratroopers_cq(usa)" 3 3 12 223}
-			{at_gun "m1_57mm_drop_cq(usa)" 1 1 2 360}
+			{assault "gathered_paratroopers_cq_2_cq(usa)" 3 3 12 204}
+			{at_gun "m1_57mm_drop_cq_vet_cq(usa)" 1 1 2 360}
 		}
 	}
 	{section "sec_usa_foucarville_roadblocks" "usa" "mp/conquest/section/sec_usa_foucarville_roadblocks"
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_usa_foucarville_roadblocks"} {table "mp/conquest/table/sec_usa_foucarville_roadblocks"}
 		{units
-			{assault "airborne_roadblock_cq(usa)" 4 4 9 204}
-			{mortar "parachute_60mm_mortar_43_cq(usa)" 1 1 6 296}
-			{at_infantry "bazookers(usa)" 1 1 2 48}
+			{assault "airborne_roadblock_cq_cq(usa)" 4 4 9 167}
+			{mortar "parachute_60mm_mortar_43_cq_2_2_vet_cq(usa)" 1 1 6 296}
+			{at_infantry "bazookers_vet_2_cq(usa)" 1 1 2 56}
 		}
 	}
 	{section "sec_usa_summers_xyz" "usa" "mp/conquest/section/sec_usa_summers_xyz"
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_usa_summers_xyz"} {table "mp/conquest/table/sec_usa_summers_xyz"}
 		{units
-			{assault "mixed_airborne_cq(usa)" 1 1 12 213}
-			{at_infantry "bazookers(usa)" 1 1 2 48}
+			{assault "mixed_airborne_cq_cq(usa)" 1 1 12 187}
+			{at_infantry "bazookers_vet_2_cq(usa)" 1 1 2 56}
 		}
 	}
 	{section "sec_usa_brecourt" "usa" "mp/conquest/section/sec_usa_brecourt"
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_usa_brecourt"} {table "mp/conquest/table/sec_usa_brecourt"}
 		{units
-			{assault "airborne_battery_assault_cq(usa)" 1 1 10 181}
-			{machine_gun "elite_101st_para3b(usa)" 2 2 3 96}
-			{mortar "60mm_brandt_usa" 1 1 1 220}
+			{assault "airborne_battery_assault_cq_cq(usa)" 1 1 10 147}
+			{machine_gun "elite_101st_para3b_cq_cq(usa)" 2 2 3 79}
+			{mortar "60mm_brandt_usa_2_vet_cq" 1 1 1 220}
 		}
 	}
 	{section "sec_usa_goranson_rangers" "usa" "mp/conquest/section/sec_usa_goranson_rangers"
 		{years 44} {roads "west"} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_usa_goranson_rangers"} {table "mp/conquest/table/sec_usa_goranson_rangers"}
 		{units
-			{assault "ranger_landing_party_cq(usa)" 3 3 10 182}
-			{rifle "boat_section_rifle_cq(usa)" 1 1 10 131}
-			{engineer "boat_section_assault_cq(usa)" 1 1 10 185}
+			{assault "ranger_landing_party_cq_cq(usa)" 3 3 10 177}
+			{rifle "boat_section_rifle_cq_2_cq(usa)" 1 1 10 158}
+			{engineer "boat_section_assault_cq_2_cq(usa)" 1 1 10 248}
 		}
 	}
 	{section "sec_usa_cobra_king" "usa" "mp/conquest/section/sec_usa_cobra_king"
 		{years 445} {roads "west"} {sectors "ardennes"}
 		{unit "mp/conquest/unit/sec_usa_cobra_king"} {table "mp/conquest/table/sec_usa_cobra_king"}
 		{units
-			{heavy_tank "m4a3e2_jumbo" 1 1 5 700}
-			{medium_tank "m4a3_75_seq(usa)" 3 3 5 350}
-			{rifle "reduced_armored_half_cq(usa)" 2 2 8 235}
+			{heavy_tank "m4a3e2_jumbo_vet_cq" 1 1 5 700}
+			{medium_tank "m4a3_75_seq_cq_vet_cq(usa)" 3 3 5 350}
+			{rifle "reduced_armored_half_cq_cq(usa)" 2 2 8 260}
 		}
 	}
 	{section "sec_rus_olshansky" "rus" "mp/conquest/section/sec_rus_olshansky"
 		{years 44} {roads "east"}
 		{unit "mp/conquest/unit/sec_rus_olshansky"} {table "mp/conquest/table/sec_rus_olshansky"}
 		{units
-			{assault "naval_landing_party_cq(rus)" 5 5 11 189}
-			{engineer "sapper_squad(rus)" 1 1 9 135}
+			{assault "naval_landing_party_cq_cq(rus)" 5 5 11 182}
+			{engineer "sapper_squad_2_cq(rus)" 1 1 9 152}
 		}
 	}
 	{section "sec_usa_corona_patrol" "usa" "mp/conquest/section/sec_usa_corona_patrol"
 		{years 445} {roads "west"}
 		{unit "mp/conquest/unit/sec_usa_corona_patrol"} {table "mp/conquest/table/sec_usa_corona_patrol"}
 		{units
-			{officer "officer_group_cq(usa)" 1 1 4 49}
-			{rifle "aa_gunners_rifle_cq(usa)" 3 3 10 138}
-			{rifle "ita_partisan_group_cq(usa)" 2 2 8 56}
+			{officer "officer_group_cq_vet_cq(usa)" 1 1 4 55}
+			{rifle "aa_gunners_rifle_cq_vet_cq(usa)" 3 3 10 158}
+			{rifle "ita_partisan_group_cq_cq(usa)" 2 2 8 89}
 		}
 	}
 	{section "sec_eng_civitella_guard" "eng" "mp/conquest/section/sec_eng_civitella_guard"
 		{years 44} {roads "west"}
 		{unit "mp/conquest/unit/sec_eng_civitella_guard"} {table "mp/conquest/table/sec_eng_civitella_guard"}
 		{units
-			{rifle "village_guard_rifle_cq(eng)" 2 2 9 63}
-			{machine_gun "village_guard_mg34_cq(eng)" 3 3 2 27}
+			{rifle "village_guard_rifle_cq_cq(eng)" 2 2 9 89}
+			{machine_gun "village_guard_mg34_cq_cq(eng)" 3 3 2 65}
 		}
 	}
 	{section "sec_usa_gifu_tank" "usa" "mp/conquest/section/sec_usa_gifu_tank"
 		{years 42} {roads "central_pacific"} {sectors "guadalcanal"}
 		{unit "mp/conquest/unit/sec_usa_gifu_tank"} {table "mp/conquest/table/sec_usa_gifu_tank"}
 		{units
-			{light_tank "m3stuart_early" 1 1 4 280}
-			{rifle "tank_escort_cq(usa)" 2 2 8 119}
+			{light_tank "m3stuart_early_2_2_2_cq" 1 1 4 280}
+			{rifle "tank_escort_cq_cq(usa)" 2 2 8 142}
 		}
 	}
 	{section "sec_rus_gnedin_bridge" "rus" "mp/conquest/section/sec_rus_gnedin_bridge"
 		{years 45} {roads "east"} {sectors "oder"}
 		{unit "mp/conquest/unit/sec_rus_gnedin_bridge"} {table "mp/conquest/table/sec_rus_gnedin_bridge"}
 		{units
-			{medium_tank "t34_3_riders(rus)" 3 3 8 674}
+			{medium_tank "t34_3_riders_cq(rus)" 3 3 8 674}
 		}
 	}
 	{section "sec_ger_engineering" "ger" "mp/conquest/section/engineering"
-		{years 41 42 43}
+		{years 41}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(ger)" 2 2 2 50}
+			{engineer "sappers_vet_vet_cq(ger)" 2 2 2 50}
 		}
 	}
 	{section "sec_ger_engineering" "ger" "mp/conquest/section/engineering"
-		{years 44 45}
+		{years 42}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_sb(ger)" 2 2 2 70}
+			{engineer "sappers_cq_2_cq(ger)" 2 2 2 50}
+		}
+	}
+	{section "sec_ger_engineering" "ger" "mp/conquest/section/engineering"
+		{years 43}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_cq_cq(ger)" 2 2 2 50}
+		}
+	}
+	{section "sec_ger_engineering" "ger" "mp/conquest/section/engineering"
+		{years 44}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_cq(ger)" 2 2 2 70}
+		}
+	}
+	{section "sec_ger_engineering" "ger" "mp/conquest/section/engineering"
+		{years 45}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_2_cq(ger)" 2 2 2 70}
 		}
 	}
 	{section "sec_ger_engineering" "ger" "mp/conquest/section/engineering"
 		{years 445}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(ger)" 2 2 2 70}
+			{engineer "sappers_cq_vet_cq(ger)" 2 2 2 70}
 		}
 	}
 	{section "sec_ger2_engineering" "ger2" "mp/conquest/section/engineering"
-		{years 44 45}
+		{years 44}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_sb(ger2)" 2 2 2 105}
+			{engineer "sappers_sb_2_2_cq(ger2)" 2 2 2 105}
+		}
+	}
+	{section "sec_ger2_engineering" "ger2" "mp/conquest/section/engineering"
+		{years 45}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_vet_2_cq(ger2)" 2 2 2 105}
 		}
 	}
 	{section "sec_ger2_engineering" "ger2" "mp/conquest/section/engineering"
 		{years 445}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(ger2)" 2 2 2 105}
+			{engineer "sappers_2_cq(ger2)" 2 2 2 105}
 		}
 	}
 	{section "sec_ger_ss_engineering" "ger_ss" "mp/conquest/section/engineering"
-		{years 41 42 43}
+		{years 41}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(ger_ss)" 2 2 2 50}
+			{engineer "sappers_2_cq(ger_ss)" 2 2 2 50}
 		}
 	}
 	{section "sec_ger_ss_engineering" "ger_ss" "mp/conquest/section/engineering"
-		{years 44 45}
+		{years 42}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_sb(ger_ss)" 2 2 2 70}
+			{engineer "sappers_vet_cq(ger_ss)" 2 2 2 50}
+		}
+	}
+	{section "sec_ger_ss_engineering" "ger_ss" "mp/conquest/section/engineering"
+		{years 43}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_cq_cq(ger_ss)" 2 2 2 50}
+		}
+	}
+	{section "sec_ger_ss_engineering" "ger_ss" "mp/conquest/section/engineering"
+		{years 44}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_cq(ger_ss)" 2 2 2 70}
+		}
+	}
+	{section "sec_ger_ss_engineering" "ger_ss" "mp/conquest/section/engineering"
+		{years 45}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_2_cq(ger_ss)" 2 2 2 70}
 		}
 	}
 	{section "sec_ger_ss_engineering" "ger_ss" "mp/conquest/section/engineering"
 		{years 445}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(ger_ss)" 2 2 2 70}
+			{engineer "sappers_2_2_cq(ger_ss)" 2 2 2 70}
 		}
 	}
 	{section "sec_axis_minor_engineering" "axis_minor" "mp/conquest/section/engineering"
 		{years 42}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_41(axis_minor)" 2 2 2 70}
+			{engineer "sappers_41_cq(axis_minor)" 2 2 2 70}
 		}
 	}
 	{section "sec_axis_minor_engineering" "axis_minor" "mp/conquest/section/engineering"
-		{years 43 44}
+		{years 43}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_sb(axis_minor)" 2 2 2 70}
+			{engineer "sappers_sb_vet_cq(axis_minor)" 2 2 2 70}
+		}
+	}
+	{section "sec_axis_minor_engineering" "axis_minor" "mp/conquest/section/engineering"
+		{years 44}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_cq_cq(axis_minor)" 2 2 2 70}
 		}
 	}
 	{section "sec_axis_minor_engineering" "axis_minor" "mp/conquest/section/engineering"
 		{years 445}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(axis_minor)" 2 2 2 70}
+			{engineer "sappers_cq(axis_minor)" 2 2 2 70}
 		}
 	}
 	{section "sec_axis_minor_engineering" "axis_minor" "mp/conquest/section/engineering"
 		{years 45}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_45(axis_minor)" 2 2 2 70}
+			{engineer "sappers_45_cq(axis_minor)" 2 2 2 70}
 		}
 	}
 	{section "sec_jap_engineering" "jap" "mp/conquest/section/engineering"
-		{years 42 43}
+		{years 42}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(jap)" 2 2 2 50}
+			{engineer "sappers_2_vet_cq(jap)" 2 2 2 50}
 		}
 	}
 	{section "sec_jap_engineering" "jap" "mp/conquest/section/engineering"
-		{years 44 45}
+		{years 43}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_44(jap)" 2 2 2 70}
+			{engineer "sappers_2_2_cq(jap)" 2 2 2 50}
+		}
+	}
+	{section "sec_jap_engineering" "jap" "mp/conquest/section/engineering"
+		{years 44}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_44_cq_2_cq(jap)" 2 2 2 70}
+		}
+	}
+	{section "sec_jap_engineering" "jap" "mp/conquest/section/engineering"
+		{years 45}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_44_cq_cq(jap)" 2 2 2 70}
 		}
 	}
 	{section "sec_jap_engineering" "jap" "mp/conquest/section/engineering"
 		{years 445}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(jap)" 2 2 2 70}
+			{engineer "sappers_cq_2_cq(jap)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_engineering" "usa" "mp/conquest/section/engineering"
 		{years 42}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(usa)" 2 2 2 50}
+			{engineer "sappers_vet_cq(usa)" 2 2 2 50}
 		}
 	}
 	{section "sec_usa_engineering" "usa" "mp/conquest/section/engineering"
 		{years 43}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_43(usa)" 2 2 2 70}
+			{engineer "sappers_43_2_cq(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_engineering" "usa" "mp/conquest/section/engineering"
-		{years 44 45}
+		{years 44}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_sb(usa)" 2 2 2 70}
+			{engineer "sappers_sb_cq_cq(usa)" 2 2 2 70}
+		}
+	}
+	{section "sec_usa_engineering" "usa" "mp/conquest/section/engineering"
+		{years 45}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_2_2_cq(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_usa_engineering" "usa" "mp/conquest/section/engineering"
 		{years 445}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(usa)" 2 2 2 70}
+			{engineer "sappers_cq_2_cq(usa)" 2 2 2 70}
 		}
 	}
 	{section "sec_eng_engineering" "eng" "mp/conquest/section/engineering"
 		{years 41}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(eng)" 2 2 2 50}
+			{engineer "sappers_2_cq(eng)" 2 2 2 50}
 		}
 	}
 	{section "sec_eng_engineering" "eng" "mp/conquest/section/engineering"
-		{years 42 43 44 45}
+		{years 42}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_sb(eng)" 2 2 2 70}
+			{engineer "sappers_sb_cq(eng)" 2 2 2 70}
+		}
+	}
+	{section "sec_eng_engineering" "eng" "mp/conquest/section/engineering"
+		{years 43}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_2_cq_cq(eng)" 2 2 2 70}
+		}
+	}
+	{section "sec_eng_engineering" "eng" "mp/conquest/section/engineering"
+		{years 44}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_cq_vet_cq(eng)" 2 2 2 70}
+		}
+	}
+	{section "sec_eng_engineering" "eng" "mp/conquest/section/engineering"
+		{years 45}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_vet_vet_cq(eng)" 2 2 2 70}
 		}
 	}
 	{section "sec_eng_engineering" "eng" "mp/conquest/section/engineering"
 		{years 445}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(eng)" 2 2 2 70}
+			{engineer "sappers_cq(eng)" 2 2 2 70}
 		}
 	}
 	{section "sec_rus_engineering" "rus" "mp/conquest/section/engineering"
 		{years 41}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_41(rus)" 2 2 2 50}
+			{engineer "sappers_41_cq(rus)" 2 2 2 50}
 		}
 	}
 	{section "sec_rus_engineering" "rus" "mp/conquest/section/engineering"
 		{years 42}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(rus)" 2 2 2 50}
+			{engineer "sappers_2_cq(rus)" 2 2 2 50}
 		}
 	}
 	{section "sec_rus_engineering" "rus" "mp/conquest/section/engineering"
-		{years 43 44 45}
+		{years 43}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_sb(rus)" 2 2 2 70}
+			{engineer "sappers_sb_2_cq(rus)" 2 2 2 70}
+		}
+	}
+	{section "sec_rus_engineering" "rus" "mp/conquest/section/engineering"
+		{years 44}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_vet_cq(rus)" 2 2 2 70}
+		}
+	}
+	{section "sec_rus_engineering" "rus" "mp/conquest/section/engineering"
+		{years 45}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_sb_cq_cq(rus)" 2 2 2 70}
 		}
 	}
 	{section "sec_rus_engineering" "rus" "mp/conquest/section/engineering"
 		{years 445}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers(rus)" 2 2 2 70}
+			{engineer "sappers_2_2_cq(rus)" 2 2 2 70}
 		}
 	}
 	{section "sec_rus_guard_engineering" "rus_guard" "mp/conquest/section/engineering"
-		{years 43 44 445 45}
+		{years 43}
 		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
 		{units
-			{engineer "sappers_cq(rus_guard)" 2 2 2 70}
+			{engineer "sappers_cq_cq(rus_guard)" 2 2 2 70}
+		}
+	}
+	{section "sec_rus_guard_engineering" "rus_guard" "mp/conquest/section/engineering"
+		{years 44}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_cq_2_cq(rus_guard)" 2 2 2 70}
+		}
+	}
+	{section "sec_rus_guard_engineering" "rus_guard" "mp/conquest/section/engineering"
+		{years 445}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_cq_vet_cq(rus_guard)" 2 2 2 70}
+		}
+	}
+	{section "sec_rus_guard_engineering" "rus_guard" "mp/conquest/section/engineering"
+		{years 45}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_cq_cq_cq(rus_guard)" 2 2 2 70}
+		}
+	}
+	{section "sec_rus_kiev_su76" "rus" "mp/conquest/section/sec_rus_kiev_su76"
+		{years 43} {sectors "dnieper"}
+		{unit "mp/conquest/unit/sec_rus_kiev_su76"} {table "mp/conquest/table/sec_rus_kiev_su76"}
+		{units
+			{assault_gun "su76_2_cq" 2 2 4 280}
+		}
+	}
+	{section "sec_usa_cobra_76" "usa" "mp/conquest/section/sec_usa_cobra_76"
+		{years 44} {sectors "normandy" "seine"}
+		{unit "mp/conquest/unit/sec_usa_cobra_76"} {table "mp/conquest/table/sec_usa_cobra_76"}
+		{units
+			{medium_tank "m4a1_76w_cq_vet_cq" 3 3 5 480}
+		}
+	}
+	{section "sec_eng_normandy_achilles" "eng" "mp/conquest/section/sec_eng_normandy_achilles"
+		{years 44} {sectors "normandy"}
+		{unit "mp/conquest/unit/sec_eng_normandy_achilles"} {table "mp/conquest/table/sec_eng_normandy_achilles"}
+		{units
+			{tank_destroyer "achilles_cq_2_cq" 4 2 5 825}
+		}
+	}
+	{section "sec_usa_saipan_scott" "usa" "mp/conquest/section/sec_usa_saipan_scott"
+		{years 44} {sectors "saipan"}
+		{unit "mp/conquest/unit/sec_usa_saipan_scott"} {table "mp/conquest/table/sec_usa_saipan_scott"}
+		{units
+			{assault_gun "m8_vet_vet_cq" 2 2 4 340}
+		}
+	}
+	{section "sec_usa_leyte_scott" "usa" "mp/conquest/section/sec_usa_leyte_scott"
+		{years 445} {sectors "leyte"}
+		{unit "mp/conquest/unit/sec_usa_leyte_scott"} {table "mp/conquest/table/sec_usa_leyte_scott"}
+		{units
+			{assault_gun "m8_cq_cq_cq" 2 2 4 340}
+		}
+	}
+	{section "sec_rus_barrier" "rus" "mp/conquest/section/sec_rus_barrier"
+		{years 43} {sectors "kharkov" "dnieper"}
+		{unit "mp/conquest/unit/sec_rus_barrier"} {table "mp/conquest/table/sec_rus_barrier"}
+		{units
+			{engineer "mobile_obstacle_cq_2_cq(rus)" 2 2 7 109}
+			{at_infantry "at_rifles_43_2_2_2_cq(rus)" 2 2 2 86}
+		}
+	}
+	{section "sec_eng_bofors_road" "eng" "mp/conquest/section/sec_eng_bofors_road"
+		{years 42} {sectors "el_alamein" "tobruk" "benghazi"}
+		{unit "mp/conquest/unit/sec_eng_bofors_road"} {table "mp/conquest/table/sec_eng_bofors_road"}
+		{units
+			{aa_gun "bofors_vet_cq(eng)" 2 2 2 250}
+			{machine_gun "303_bren_tripod_cq" 2 2 2 100}
+			{transport "bedford_vet_cq_cq" 2 2 2 100}
+		}
+	}
+	{section "sec_eng_papuan_mg" "eng" "mp/conquest/section/sec_eng_papuan_mg"
+		{years 42} {sectors "buna"}
+		{unit "mp/conquest/unit/sec_eng_papuan_mg"} {table "mp/conquest/table/sec_eng_papuan_mg"}
+		{units
+			{machine_gun "303_vickers_mkiv_vet_2_2_cq" 2 2 2 125}
+			{machine_gun "aus_bren_team_cq_vet_cq(eng)" 2 2 2 51}
+			{mortar "light_mortar_eng_vet_cq_cq" 2 2 2 51}
+		}
+	}
+	{section "sec_eng_arakan_vickers" "eng" "mp/conquest/section/sec_eng_arakan_vickers"
+		{years 43} {sectors "arakan"}
+		{unit "mp/conquest/unit/sec_eng_arakan_vickers"} {table "mp/conquest/table/sec_eng_arakan_vickers"}
+		{units
+			{machine_gun "303_vickers_mkiv_2_vet_2_cq" 2 2 2 100}
+			{mortar "ml_3_inch_mk_ii_cq_cq_2_cq" 2 2 2 340}
+		}
+	}
+	{section "sec_eng_mixed_shermans" "eng" "mp/conquest/section/sec_eng_mixed_shermans"
+		{years 45} {sectors "rhine"}
+		{unit "mp/conquest/unit/sec_eng_mixed_shermans"} {table "mp/conquest/table/sec_eng_mixed_shermans"}
+		{units
+			{medium_tank "m4a4_tulip_2_cq" 1 1 5 500}
+			{medium_tank "m4a4_cq_vet_2_cq" 2 2 5 400}
+			{tank_destroyer "m4a4_firefly_2_2_2_cq" 1 1 5 900}
 		}
 	}
 }

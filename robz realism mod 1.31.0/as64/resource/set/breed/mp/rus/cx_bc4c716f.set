@@ -1,0 +1,30 @@
+; Conquest variant of mp/rus/flamer3
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rz-rus-early2-rfl) portrait(rus_elite3) icon(flamer3) priority(3) nation(rus))
+	("breed_armor_vest" vest(body_armor) head(rz_fieldcap1_rus))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_4"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_6"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "flame_thrower"}
+		{item "balloon" filling "fuel" 80}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

@@ -518,6 +518,19 @@ class Atlas:
         for part in block.blocks:
             if part.name == "centre":
                 entry["centre"] = names(part)
+            elif part.name == "point":
+                data = typed(part, ("str", "num", "num"))
+                if data:
+                    key, x, y = data
+                    dots = entry.setdefault("points", {})
+                    if key in dots or len(dots) >= 32 or not all(0 <= int(v) <= 1000 for v in (x, y)):
+                        problem("%s: invalid deployment point %s" % (part.where, key))
+                    dots[key] = int(x), int(y)
+            elif part.name in ("frontline", "alternate"):
+                line = names(part)
+                if not 2 <= len(line) <= 8 or len(set(line)) != len(line) or part.name in entry:
+                    problem("%s: expected one main flag and one to seven distinct outer flags" % part.where)
+                entry[part.name] = line
             elif part.name == "flag":
                 values = typed(part, ("str", "str"))
                 if values:
@@ -939,8 +952,8 @@ def check_pictures(mod, blocks):
     for name in sorted(used & set(own)):
         unit, bracket, army = name.partition("(")
         asked = [name, unit]
-        for ending in ("_cq", "_drop"):
-            unit = unit[:-len(ending)] if unit.endswith(ending) else unit
+        while re.search(r"_(?:cq|drop|vet|2|seq|4[0-5])$", unit):
+            unit = unit.rsplit("_", 1)[0]
             asked += [unit + bracket + army, unit]
         if not any(each in files or each in usual for each in asked):
             problem("%s has no picture, and none of the names it can stand for has one" % name)
@@ -1009,8 +1022,11 @@ def check_maps(mod, atlas):
     for name, entry in atlas.maps.items():
         if name != name.lower():
             problem("%s: the map %s is not in lower case" % (entry["where"], name))
-        folder = folders.get(name)
-        mission = os.path.join(mod.maps, folder or name, "battle_zones.mi")
+        if not name or any(part in ("", ".", "..") for part in name.split("/")) or ":" in name or "\\" in name:
+            problem("%s: invalid map folder %s" % (entry["where"], name))
+            continue
+        folder = folders.get(name, name)
+        mission = overlaid(os.path.join(mod.maps, folder, "battle_zones.mi"))
         if not os.path.isfile(mission):
             problem("%s: the map %s has no battle_zones.mi" % (entry["where"], name))
             continue
@@ -1032,9 +1048,33 @@ def check_maps(mod, atlas):
             missing = [] if 0 in orders else [n for n in range(1, seats + 1) if n not in orders]
             if missing:
                 problem("%s: %s: team %s has no start point %s" % (entry["where"], name, team, missing))
-        for flag in entry["centre"] + list(entry["flags"]):
+        for flag in entry["centre"] + entry.get("frontline", []) + entry.get("alternate", []) + list(entry["flags"]):
             if flag not in counts:
                 problem("%s: %s has no flag %s" % (entry["where"], name, flag))
+        if entry.get("points") and starts["a"] and starts["b"] and flags:
+            actual = {key: (x, y) for key, x, y in flags}
+            for team, positions in starts.items():
+                for order, x, y in positions:
+                    actual[team + str(order)] = (x, y)
+            xs, ys = zip(*actual.values())
+            width, height = max(xs) - min(xs), max(ys) - min(ys)
+            if not width or not height:
+                problem("%s: no usable deployment area" % name)
+            else:
+                preview = {k: (round(1000 * (x - min(xs)) / width), round(1000 * (max(ys) - y) / height))
+                           for k, (x, y) in actual.items()}
+                if preview != entry["points"]:
+                    problem("%s: the deployment preview differs from the mission" % name)
+            def distance(a, b):
+                return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+            if name.startswith("a_frontlines/"):
+                for i, (key, point) in enumerate(actual.items()):
+                    for other, target in list(actual.items())[:i]:
+                        teams = {key[0], other[0]}
+                        minimum = (900 if teams == {"f"} else 2700 if "f" in teams else
+                                   800 if len(teams) == 1 else 7000)
+                        if distance(point, target) < minimum:
+                            problem("%s: %s and %s are too close" % (name, key, other))
         if starts["a"] and starts["b"] and flags:
             centre = entry["centre"] or centre_flags(flags, starts)
             print("%-32s %5d %5d %3d/%-3d  %s%s" % (name, seats, len(flags), len(starts["a"]), len(starts["b"]),
@@ -1271,6 +1311,10 @@ def check_texts(folder, name, atlas, battalions):
     for key in set(keys) & set(more or ()):
         problem("%s stands in both English files" % key)
     keys.update(more or {})
+    for key, value in (text_keys(folder, "#robz_reinforcements.lng") or {}).items():
+        if key in keys:
+            problem("Duplicate reinforcement key " + key)
+        keys[key] = value
     wanted = [b[field] for b in battalions for field in ("title", "unit", "table")]
     for road in atlas.roads:
         wanted += [road["title"]] + [s["title"] for s in road["sectors"]]
