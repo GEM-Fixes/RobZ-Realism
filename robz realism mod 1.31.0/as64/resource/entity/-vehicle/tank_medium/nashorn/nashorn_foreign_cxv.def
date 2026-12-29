@@ -1,8 +1,9 @@
 ; Foreign ammunition load for nashorn. Keep model, equipment and combat properties in sync.
 {game_entity
-	(include "/properties/robz/volumes.inc")
+(include "/properties/robz/volumes.inc")
 (include "/properties/tank.ext")
 (include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.3254) sy(0.6349) ox(-1))
+	{props "nashorn"}	; the script blocks of nashorn: sounds, smoke
 {props "medium" "-turret" "opened" "vision_vehicle_high" "muzzle_large_sides"}
 {extender "enumerator"
 	{digit_folder "ger"}
@@ -147,6 +148,7 @@
 		{Gears 0.107 0.2 0.324 0.486 1}
 		{RearGears 0.207}
 		{MaxSlope 30}
+		{Power 300} {RollingResistance 0.048} {DriveGears 0.113 0.21 0.34 0.51 0.735 1.05} {DriveBrakeTime 2.16}
 	}
 	{FuelBag
 		{volume 470 }

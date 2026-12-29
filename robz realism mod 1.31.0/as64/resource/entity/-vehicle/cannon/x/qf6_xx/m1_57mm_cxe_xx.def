@@ -1,0 +1,46 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living m1_57mm reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "qf6_xx.mdl"}
+	{Volume "body01"
+	}
+	{Volume "body02"
+	}
+	{Volume "body03"
+	}
+	{Volume "body04"
+	}
+	{Volume "gun01"
+	}
+	{Volume "gun02"
+	}
+	{Volume "gun_rot"
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living m1_57mm gun_rot (barrels job final.tsv, 57mm_m1, cradle/mount 7 (owner 119.2)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
+	}
+	{Volume "standl"
+		{thickness 7	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living m1_57mm reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "standr"
+		{thickness 7	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living m1_57mm reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "turret01"
+	}
+	{Volume "turret02"
+	}
+	{Volume "turret03"
+	}
+	{Volume "wheell"
+	}
+	{Volume "wheelr"
+	}
+	{volume "gun"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 29	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living m1_57mm gun (barrels job final.tsv, 57mm_m1, [E] small mean 42.1 x 0.7 (mean measured, barrels2 scale)); was none in this def
+		}
+	}
+}

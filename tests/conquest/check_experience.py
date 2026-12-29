@@ -105,9 +105,9 @@ for g in special:
             vehicle = hardware.original(alias)
             assert alias == vehicle + '_cq' + expected.load and card.price == source.price
             path = Path('resource/entity/-vehicle') / hardware.catalog['data'][vehicle][0]
-            ref = (Path(base) / path).read_text(encoding='utf8')
+            ref = hardware.definition(Path(base), hardware.catalog['data'][vehicle][0])
             new = (Path(output) / 'as64' / path.with_name(alias+'.def')).read_text(encoding='utf8')
-            assert specialists.loaded_definition(ref, vehicle) == new
+            assert specialists.loaded_definition(ref, vehicle) == re.sub(r'(?m)^\t\{props "[^"]+"\}\t; the script blocks of .*\n', '', new)
             def rounds(text):
                 return sum(map(int, re.findall(r'(?m)^\s*\{item "[^"]*bullet[^"]*" (\d+)\}', text)))
             assert rounds(ref) == rounds(new) > 0

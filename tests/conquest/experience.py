@@ -63,7 +63,7 @@ def analyze(path):
     if not file.exists():
         assert path == 'mp/jap/jap_kanoeshidan_type38rifle', path
         return
-    raw = file.read_text(encoding='utf8')
+    raw = equipment.read(file)
     parser = v.Reader(root, False)
     parser.defines = reader.defines.copy()
     parser.stack = [v.Source(raw, path)]
@@ -309,7 +309,7 @@ guards = {'rus_3_airborne', 'rus_9_guards_airborne', 'rus_48_churchill',
           'sec_rus_pavlov', 'sec_rus_partisan_drop'}
 aliases = {}
 changes = collections.defaultdict(dict)
-sources = {f.name: f.read_text(encoding='utf8').splitlines() for f in (source / folder).glob('*.set')}
+sources = {f.name: equipment.read(f).splitlines() for f in (source / folder).glob('*.set')}
 coverage = collections.Counter()
 
 
@@ -436,3 +436,4 @@ print(coverage, len(generated), sum(map(len, cards.values())))
 for key in original_keys:
     del equipment.names[key]
 equipment.write_text(lambda path, data: save(path.replace('_0.lng', '_extra.lng'), data))
+equipment.write_vehicles(source, output, save)

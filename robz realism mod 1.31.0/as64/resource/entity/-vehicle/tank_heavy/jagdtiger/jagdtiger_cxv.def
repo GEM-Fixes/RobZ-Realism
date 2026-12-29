@@ -3,6 +3,7 @@
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.3778) sy(0.7294) ox(-1))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 7.77 x 3.67 m [I] from the model, box 9.19 x 4.76 m, class l4w3, centre -0.05 m fore; was (include "/properties/selection/vehicle.inc" scale(1.3))
 	{collider "tank.heavy"}
+	{props "jagdtiger"}	; the script blocks of jagdtiger: sounds, smoke
 	{props "heavy" "-turret" "vision_vehicle_maximum" "muzzle_maximum" "gun_mode_change" "vehicle_camo_2var2"}
 
 	{extender "enumerator"
@@ -10,44 +11,44 @@
 	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: jagdtiger.def) ---
-	{volume "body1"	;íèæíÿÿ ÷àñòü êîðïóñà
+	{volume "body1"	;нижняя часть корпуса
 		{tags "body"}
 		{component "body"}
 		{thickness 80
-			{front	150}	;âëä
+			{front	150}	;влд
 			;	{rear	80}
-			{top	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{top	0.1}	;внутренняя стенка
 			{bottom	40}
 			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body1 right = lower nose, 100 [G] jagdtiger.ext:47 (body1 front "Lower Nose"); was 120 (hidden by the macro, read 80)
-			{right	100}	;íëä
+			{right	100}	;нлд
 		}
 	}
-	{volume "body2"	;âåðõíÿÿ ÷àñòü êîðïóñà
+	{volume "body2"	;верхняя часть корпуса
 		{tags "body"}
 		{component "body"}
 		{thickness 80
-			{front	150}	;âëä
+			{front	150}	;влд
 			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 rear = inner wall against the engine room, 0.1 (method: inner faces); was 10 (hidden by the macro, read 80)
-			{rear	0.1}	;âíóòðåííÿÿ ñòåíêà ìòî
+			{rear	0.1}	;внутренняя стенка мто
 			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 top = hull roof in front of the casemate, 50 [G] :57 (body2 top); was 40
 			{top	50}
 			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 bottom = sponson floor over the tracks, 25 [G] :59 (body2 bottom "Overhang"); was 40
 			{bottom	25}
 		}
 	}
-	{volume "body3"	;ìîòîðíîå âåðõ
+	{volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
 		{thickness 80
-			{front	0.1}	;âíóòðåííÿÿ è íèæíÿÿ ñòåíêè
+			{front	0.1}	;внутренняя и нижняя стенки
 			;	{rear	80}
 			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body3 top = engine deck, 40 [G] :86 (engine2 top); was 30
-			{top	40}	;êðûøêà ìîòîðíîãî
+			{top	40}	;крышка моторного
 			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body3 bottom = sponson floor over the tracks, 25 [G] :88 (engine2 bottom "Overhang"); was 40
 			{bottom	25}
 		}
 	}
-	{volume "body4"	;ðóáêà
+	{volume "body4"	;рубка
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
@@ -56,7 +57,7 @@
 			;	{rear	80}
 			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body4 top = casemate roof, 40 [G] :66 (body3 top); was 45
 			{top	40}
-			{bottom	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{bottom	0.1}	;внутренняя стенка
 		}
 	}
 	("vol_body_hole_only" name(hole_man))
@@ -64,7 +65,7 @@
 		; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 200, top 200, left 200, right 200, rear 200, bottom 200 on every side of mantlet (area wins over the own slot, eGameEntityArmor.cpp:135), so this own block was read by nothing; was thickness 100, rear 25, read values unchanged
 		;{thickness 100
 		;	;	{front	100}
-		;	{rear	25}	;áðîíÿ îò îðóäèÿ
+		;	{rear	25}	;броня от орудия
 		;}
 	}
 	{volume "engine"
@@ -192,7 +193,7 @@
 			{Gears 0.063 0.137 0.202 0.46 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Maybach Olvar OG 40 12 16 B (olvar_tiger2), 8 forward [E]: real 2.6 3.9 5.7 8.4 12.9 19.1 27.9 41.5 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.18 0.28 1.0}
 			{RearGears 0.123 0.183 0.27 0.4}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), olvar_tiger2, 4 gears [H1] IL-2 sheet (game studio) Tiger I shares: 3.7 5.5 8.1 12.0 at 45 top, Tiger II box assumed alike: real 2.8 4.2 6.1 9.1 km/h at real top 34 km/h = game 2.8 4.1 6.1 9.1 km/h (was 2 3 4.4 6.4), share = real / MaxSpeed 22.67; was {RearGears 0.087 0.134 0.192 0.282} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), olvar_tiger2, 4 gears [E]: real 2 3 4.4 6.4 km/h (old share x real top 34 km/h) = game 2 3 4.4 6.4 km/h, share = real / MaxSpeed 22.67; was {RearGears 0.058 0.089 0.128 0.188} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of olvar_tiger2, 4 gears [E]: real 2.4 3.7 5.3 7.8 km/h as share of the top forward speed; was {RearGears  0.1 0.2}
 			{MaxSlope 35}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 35 deg [H] (70 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 700} {RollingResistance 0.044} {DriveGears 0.076 0.115 0.168 0.247 0.379 0.562 0.821 1.221} {DriveBrakeTime 1.83})
+			{Power 700} {RollingResistance 0.044} {DriveGears 0.076 0.115 0.168 0.247 0.379 0.562 0.821 1.221} {DriveBrakeTime 1.83}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 700 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 700 hp x 2/3 = 466.667, the speed scale); RollingResistance 0.044 x g = the 2026-12-04 physical StopTime 14.6 s as rolling drag ((MaxSpeed 22.67 / 3.6) / 14.6 / g); Gears = the whole olvar_tiger2 box, 8 gears, real km/h / real top 34 (governed: last gear 41.5 km/h above the top) (Classic keeps {Gears 0.063 0.137 0.202 0.46 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.83 s = MaxSpeed 22.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 3 (outside this list; Classic keeps it); {DriveMass 71700} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 71700}
 		}
 		{FuelBag
 			{volume 865 }

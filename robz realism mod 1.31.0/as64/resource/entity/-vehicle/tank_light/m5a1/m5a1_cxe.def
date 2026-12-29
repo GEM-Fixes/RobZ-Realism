@@ -3,6 +3,7 @@
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2532) sy(0.4452) ox(2.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.45 x 2.21 m [I] from the model, box 5.61 x 3.19 m, class l3w2, centre 0.14 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 	{collider "tank.light"}
+	{props "m5a1"}	; the script blocks of m5a1: sounds, smoke
 	{props "light" "turret_rotator" "vision_vehicle_low" "muzzle_minimum"}
 	{targetClass "light_tank"}
 	{patherId "tank.light"}
@@ -13,45 +14,45 @@
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): the body and turret macro sides are 0, so the own plates
 	;   below are read (eGameEntityArmor.cpp:135; E:\arsenal-tmp\wave5\armour\MACRO0.md). Figures: Gates of Hell
 	;   m5a1_stuart (M5A1), real nominal mm; no part is cast there. Inner joints stay 0.1.
-	{Volume "body1"	;íèæíÿÿ ÷àñòü êîðïóñà
+	{Volume "body1"	;нижняя часть корпуса
 		{tags "body"}
 		{component "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull: side 28.5 and glacis (right slot, 48 deg) 28.5 now read, [G] Gates of Hell m5a1_stuart.ext:26-27; lower front 63.5 own
 		;   now read (owner decided 63.5, [G] Gates of Hell m5a1_stuart.ext:28); top 0.1 joint now read; was read 25 sides and glacis /
 		;   29 lower front and top (body area)
 		{thickness 28.5
-			{front	63.5}	;íëä
+			{front	63.5}	;нлд
 			{rear	25.4}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull rear, [G] Gates of Hell m5a1_stuart.ext:49; was 25 (body area)
-			{top	0.1}	;ñòûê body1 è body2
+			{top	0.1}	;стык body1 и body2
 			{bottom	12.7}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly, [G] Gates of Hell m5a1_stuart.ext:30; was 13 own, read 29 (body area)
-		;	{right	28.5}	;ãëàñèñ
+		;	{right	28.5}	;гласис
 		}
 	}
-	{Volume "body2"	;âåðõíÿÿ ÷àñòü êîðïóñà
+	{Volume "body2"	;верхняя часть корпуса
 		{tags "body"}
 		{component "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull: side and upper glacis (front slot, 48 deg) 28.5 now read, [G] Gates of Hell m5a1_stuart.ext:34,36; rear 0.1 joint and
 		;   floor 13 (inner face, not a plate, kept) now read; was read 29 front / 25 sides and rear / 29 floor (body area)
 		{thickness 28.5
 			;	{front	28.5}
-			{rear	0.1}	;ñòûê body1 è body3
+			{rear	0.1}	;стык body1 и body3
 			{top	12.7}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull roof, [G] Gates of Hell m5a1_stuart.ext:35; was 13 own, read 29 (body area)
 			{bottom	13}
 		}
 	}
-	{Volume "body3"	;ìîòîðíîå âåðõ
+	{Volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck block: upper side 28.5 now read, [G] Gates of Hell m5a1_stuart.ext:53; front 0.1 joint now read; was read 29 front /
 		;   25 sides (body area)
 		{thickness 28.5
-			{front	0.1}	;ñòûê body2 è body3
+			{front	0.1}	;стык body2 и body3
 			{rear	25.4}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper rear plates, [G] Gates of Hell m5a1_stuart.ext:49 (engine2 has no rear figure); was 25 (body area)
 			{top	12.7}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell m5a1_stuart.ext:55; was 13 own, read 29 (body area)
 			{bottom	12.7}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay floor, [G] Gates of Hell m5a1_stuart.ext:54; was 13 own, read 29 (body area)
 		}
 	}
-	{volume "body4"	;áàðáåò
+	{volume "body4"	;барбет
 		{tags "body"}
 		{component "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret ring housing (barbette): 28.5 now read, [G] Gates of Hell m5a1_stuart.ext:41 (body3 turret ring); bottom 0.1 joint now
@@ -60,22 +61,22 @@
 			;	{front	28.5}
 			;	{rear	28.5}
 			{top	12.7}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): roof round the ring, [G] Gates of Hell m5a1_stuart.ext:42; was 13 own, read 29 (body area)
-			{bottom	0.1}	;ñòûê body4 è body3
+			{bottom	0.1}	;стык body4 и body3
 		}
 	}
-	{volume "turret"	;áàøíÿ
+	{volume "turret"	;башня
 		{component "turret"}
 		{tags "turret"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret side and rear 31.8, [G] Gates of Hell m5a1_stuart.ext:64; front 10 (the Godny inner face behind the front plate and the
 		;   mantlet, not a plate) kept and now read; was 32 own, read 38 front / 32 sides / 25 rear (turret area)
 		{thickness 31.8
-			{front	10}	;áðîíÿ îò îðóäèÿ
+			{front	10}	;броня от орудия
 			;	{rear	32}
 			{top	12.7}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret roof, [G] Gates of Hell m5a1_stuart.ext:65; was 13 own, read 38 (turret area)
 			{bottom	31.8}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret floor at the ring, [G] Gates of Hell m5a1_stuart.ext:70 (turret2 ring 31.8); was 13 own, read 38 (turret area)
 		}
 	}
-	{volume "turret1"	;ëîáîâàÿ äåòàëü áàøíè
+	{volume "turret1"	;лобовая деталь башни
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
@@ -83,7 +84,7 @@
 		;   0.1 joint now read; was 32 own, read 38 front and top / 32 sides / 25 rear (turret area)
 		{thickness 44.4
 			{front	44.4}	;44mm
-			{rear	0.1}	;ñòûê turret è turret1
+			{rear	0.1}	;стык turret и turret1
 		;	{top	32}
 		;	{bottom	32}
 		}
@@ -92,7 +93,7 @@
 	{volume "mantlet"
 		;{thickness 51	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "mantlet", hidden on every slot by the mantlet area (reads 50.8 50.8 50.8 50.8 50.8 50.8); commented out, read values unchanged
 			;;	{front	51}
-			;{rear	0.1}	;ìàñêà îòñòîèò îò îñíîâíîé áðîíè
+			;{rear	0.1}	;маска отстоит от основной брони
 		;}
 	}
 	{volume "engine"
@@ -234,7 +235,7 @@
 			{Gears 0.131 0.262 0.381 0.69 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of twin Hydra-Matic 4F1R + transfer M5/M5A1 (hydramatic_m5), 5 forward [H1]: real 7.6 15.2 22.1 40 58 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
 			{RearGears 0.35}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), hydramatic_m5, 1 gear [H1]: real 13.5 km/h (old share x real top 58 km/h) = game 13.5 km/h, share = real / MaxSpeed 38.67; was {RearGears 0.233} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of hydramatic_m5, 1 gear [H1]: real 13.5 km/h as share of the top forward speed; was {RearGears  0.25}
 			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H1] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 220} {RollingResistance 0.038} {DriveBrakeTime 3.13})
+			{Power 220} {RollingResistance 0.038} {DriveBrakeTime 3.13}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 220 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 220 hp x 2/3 = 146.667, the speed scale); RollingResistance 0.038 x g = the 2026-12-04 physical StopTime 28.8 s as rolling drag ((MaxSpeed 38.67 / 3.6) / 28.8 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 3.13 s = MaxSpeed 38.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 15200} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 15200}
 		}
 		{FuelBag
 			{volume 340}

@@ -3,6 +3,7 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.304) sy(0.5651))
+	{props "pz4g_42"}	; the script blocks of pz4g_42: sounds, smoke
 	{props "medium" "turret_rotator" "vision_vehicle_high" "muzzle_medium_sides" "vehicle_camo_2var2"}
 	{extender "enumerator"
 		{digit_folder "ger"}
@@ -166,6 +167,7 @@
 			{Gears 0.107 0.2 0.324 0.486 1}
 			{RearGears 0.207}
 			{MaxSlope 30}
+			{Power 300} {RollingResistance 0.049} {DriveGears 0.113 0.21 0.34 0.51 0.735 1.05} {DriveBrakeTime 2.16}
 		}
 		{FuelBag
 			{volume 470 }

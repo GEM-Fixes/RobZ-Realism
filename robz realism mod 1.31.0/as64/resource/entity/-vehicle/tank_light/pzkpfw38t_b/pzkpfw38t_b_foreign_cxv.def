@@ -3,6 +3,7 @@
 {Entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2413) sy(0.4571) ox(-1.6))
+	{props "pzkpfw38t_b"}	; the script blocks of pzkpfw38t_b: sounds, smoke
 	{props "light" "turret" "vision_vehicle_low" "muzzle_small" "switch_mgun_coax"}
 	{collider "tank.light"}
 	{targetClass "light_tank"}
@@ -99,6 +100,7 @@
 			{Gears 0.119 0.219 0.381 0.619 1}
 			{RearGears 0.179}
 			{MaxSlope 29}
+			{Power 125} {DriveMass 9730} {RollingResistance 0.047} {DriveBrakeTime 2.27}
 		}
 		{speed {Normal 28} {Fast 28}}
 		{FuelBag

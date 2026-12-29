@@ -5,12 +5,13 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2698) sy(0.5659))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.86 x 2.41 m [I] from the model, box 7.13 x 3.40 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "mk3_43"}	; the script blocks of mk3_43: sounds, smoke
 	{props "medium" "turret_rotator" "vision_vehicle_medium" "muzzle_minimum" "switch_mgun_coax"}
 
 	{extender "enumerator"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: mk3.def) ---
-	{volume "body1"	;áîåâîå îòäåëåíèå
+	{volume "body1"	;боевое отделение
 		{component "body"}
 		{tags "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): fighting compartment (brit armour split); hull sides 50 (base, left/right), [G] valentine_mk3.ext:31-32 (body3 base 50);
@@ -18,27 +19,27 @@
 		;   bulkhead to the engine bay (Godny inner faces, kept; Gates of Hell engine1 front 20 :41 not entered);
 		;   was base 60 / top 10 / bottom 7 own, read 60 / 22 / 22 (body area, macro now 0)
 		{thickness 50
-			{front	0.1}	;ñòûê body1 è body2
-			{rear	10}	;ñòåíêà ñ ìòî
+			{front	0.1}	;стык body1 и body2
+			{rear	10}	;стенка с мто
 			{top	20}
 			{bottom	20}
 		}
 	}
-	{volume "body2"	;êàìîðêà ìåõâîäà
+	{volume "body2"	;каморка мехвода
 		{component "body"}
 		{tags "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): driver compartment; lower sides 50 (base, left), [G] valentine_mk3.ext:23-24 (body2 base 50); driver front plate 60
 		;   [G] valentine_mk3.ext:25 (now written, was the base); upper sloped sides 30 (right) [G] valentine_mk3.ext:27; roof 20 [G] valentine_mk3.ext:26;
 		;   rear 0.1 joint kept; no bottom faces in body2.vol; was base 60 own, read 60 / 60 / 22 (body area)
-		{thickness 50	;íèæíèå áîðòà
+		{thickness 50	;нижние борта
 			{front	60}
-			{rear	0.1}	;ñòûê body1 è body2
-			{right	30}	;âåðõíèå íàêëîííûå áîðòà, áîêîâûå ñêîñû êðûøè
-			{top	20}	;êðûøà
-		;	{bottom	0.1}	;íåò
+			{rear	0.1}	;стык body1 и body2
+			{right	30}	;верхние наклонные борта, боковые скосы крыши
+			{top	20}	;крыша
+		;	{bottom	0.1}	;нет
 		}
 	}
-	{volume "body3"	;ïåðåäíÿÿ ÷àñòü è ãëàñèñ
+	{volume "body3"	;передняя часть и гласис
 		{component "body"}
 		{tags "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): nose and glacis; nose sides 50 (base, left/right), [G] valentine_mk3.ext:16-17 (body1 base 50); lower nose 60
@@ -46,12 +47,12 @@
 		;   was base 60 own, read 60 / 22 / 22 (body area)
 		{thickness 50
 			{front	60}
-			{rear	0.1}	;ñòûê body2 è body3
+			{rear	0.1}	;стык body2 и body3
 			{top	30}
 			{bottom	20}
 		}
 	}
-	{volume "body4"	;ìîòîðíîå
+	{volume "body4"	;моторное
 		{component "body"}
 		{tags "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay; sides 50 (base, left), [G] valentine_mk3.ext:40,48 (engine1/2 base 50); the vertical lower rear plate
@@ -59,34 +60,34 @@
 		;   upper rear 17 [G] valentine_mk3.ext:58; upper sloped sides 30 (right) [G] valentine_mk3.ext:43; engine deck 20 [G] valentine_mk3.ext:42,57;
 		;   belly 20 [G] valentine_mk3.ext:44,51; front 10 bulkhead kept (Godny inner face);
 		;   was base 60 / top 10 / bottom 7 own, read 60 / 22 / 22 (body area)
-		{thickness 50	;íèæíèé è çàäíèé áîðòà
-			{front	10}	;ñòåíêà ñ áî
+		{thickness 50	;нижний и задний борта
+			{front	10}	;стенка с бо
 			{rear	17}
-			{right	30}	;âåðõíèé íàêëîííûé áîðò
+			{right	30}	;верхний наклонный борт
 			{top	20}
 			{bottom	20}
 		}
 	}
 	; 2026-12-03 (owner: "get all the entities done"): the model mk3.mdl has no volume body5, so this block was dead (never read); turned into a comment, was a live block
-	;{volume "body5"	;ïðàâûé óãîë áî
+	;{volume "body5"	;правый угол бо
 		;{component "body"}
 		;{tags "body"}
 		;{thickness 60
 			;;	{front	60}
 			;;	{rear	60}
 			;{top	10}
-			;{bottom	0.1}	;ñòûê body1 è body5
+			;{bottom	0.1}	;стык body1 и body5
 		;}
 	;}
 	; 2026-12-03 (owner: "get all the entities done"): the model mk3.mdl has no volume body6, so this block was dead (never read); turned into a comment, was a live block
-	;{volume "body6"	;ëåâûé óãîë áî
+	;{volume "body6"	;левый угол бо
 		;{component "body"}
 		;{tags "body"}
 		;{thickness 60
 			;;	{front	60}
 			;;	{rear	60}
 			;{top	10}
-			;{bottom	0.1}	;ñòûê body1 è body6
+			;{bottom	0.1}	;стык body1 и body6
 		;}
 	;}
 	{volume "turret"
@@ -101,7 +102,7 @@
 			{rear	65}
 			{top	15}
 			{bottom	16}
-			{right	0.1}	;âíóòðåíÿÿ ñòåíêà çàäíåé íèøè áàøíè
+			{right	0.1}	;внутреняя стенка задней ниши башни
 		}
 	}
 	{volume "turret1"
@@ -112,7 +113,7 @@
 		;   bottom 20 kept (Gates of Hell gives no own figure there); front 0.1 inner wall kept;
 		;   was read 65 / 60 / 65 / 20 (turret area), top 20 own
 		{thickness 65
-			{front	0.1}	;âíóòðåíÿÿ ñòåíêà çàäíåé íèøè áàøíè
+			{front	0.1}	;внутреняя стенка задней ниши башни
 			;	{rear	65}
 			{top	15}
 			{bottom	20}
@@ -125,7 +126,7 @@
 		;   plate behind it (65, turret1 :63) is not added; rear 10 (gun) kept; was 65 own
 		{thickness 57.9
 			;	{front	65}
-			{rear	10}	;îðóäèå äàåò íåáîëüøóþ áðîíþ
+			{rear	10}	;орудие дает небольшую броню
 		}
 	}
 	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
@@ -235,7 +236,7 @@
 			{Gears 0.15 0.271 0.45 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Meadows Type 22 5F 1R (meadows_valentine), 5 forward [E]: real 3.6 6.5 10.8 16.3 24 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.1 0.2 0.3 1}
 			{RearGears 0.225}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), meadows_valentine, 1 gear [E]: real 3.6 km/h (old share x real top 24 km/h) = game 3.6 km/h, share = real / MaxSpeed 16; was {RearGears 0.15} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of meadows_valentine, 1 gear [E]: real 3.6 km/h as share of the top forward speed; was {RearGears  0.24}
 			{MaxSlope 32}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 32 deg [H1] (62.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 131} {DriveMass 17300} {RollingResistance 0.049} {DriveBrakeTime 1.29})
+			{Power 131} {DriveMass 17300} {RollingResistance 0.049} {DriveBrakeTime 1.29}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 131 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 131 hp x 2/3 = 87.333, the speed scale); DriveMass 17300 kg = 17.3 t (loco.report; the entity {mass} 16200 stays for the physics); RollingResistance 0.049 x g = the 2026-12-04 physical StopTime 9.2 s as rolling drag ((MaxSpeed 16 / 3.6) / 9.2 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.29 s = MaxSpeed 16 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
 		}
 		{FuelBag
 			{volume 165 }

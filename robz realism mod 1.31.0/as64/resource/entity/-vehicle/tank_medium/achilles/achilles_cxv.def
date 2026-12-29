@@ -4,6 +4,7 @@
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3198) sy(0.5706) ox(-2.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.92 x 2.99 m [I] from the model, box 7.19 x 4.03 m, class l3w3, centre -0.13 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 	; 2026-11-30 owner: "60.4 a": props "opened" added: the open-top state E4 (tank.inc block "opened tank": tag op_top on
 	;   spawn, explosive_broken calls the explosion at once). Was: the same props without "opened"
+	{props "achilles"}	; the script blocks of achilles: sounds, smoke
 	{props "medium" "turret_rotator" "vision_vehicle_high" "muzzle_large_sides" "opened"}
 
 	{extender "enumerator"}
@@ -12,43 +13,43 @@
 
 	; --- Godny hitbox armor (ported from GodnyMod: achilles.def) ---
 	("vol_sticky_grenade_target" name(sticky))
-	{volume "body1"	;íèæíÿÿ ÷àñòü êîðïóñà
+	{volume "body1"	;нижняя часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 25.4	;áîðòà è êîðìà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower side 25.4 (Gates of Hell achilles_mk2.ext); base, own value now read on left; was read left 19 (area body)
-			{front	44.1}	;òðàíñìèññèÿ	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast nose (Gates of Hell achilles_mk2.ext); cast: nominal 50.8 mm x 0.8679 = 44.1; was own 50.8, read 38 (area body)
-			{rear	44.1}	;ïðîìåæóòî÷íàÿ áðîíÿ íà ôðîíòå òðàíñìèññèè	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast nose (Gates of Hell achilles_mk2.ext); cast: nominal 50.8 mm x 0.8679 = 44.1; was own 85, read 20 (area body)
-			{right	44.1}	;ìàêñèìàëüíàÿ áðîíÿ íà ôðîíòå òðàíñìèññèè	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast nose (Gates of Hell achilles_mk2.ext); cast: nominal 50.8 mm x 0.8679 = 44.1; was own 114, read 19 (area body)
-			{top	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 22 (area body)
+		{thickness 25.4	;борта и корма	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower side 25.4 (Gates of Hell achilles_mk2.ext); base, own value now read on left; was read left 19 (area body)
+			{front	44.1}	;трансмиссия	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast nose (Gates of Hell achilles_mk2.ext); cast: nominal 50.8 mm x 0.8679 = 44.1; was own 50.8, read 38 (area body)
+			{rear	44.1}	;промежуточная броня на фронте трансмиссии	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast nose (Gates of Hell achilles_mk2.ext); cast: nominal 50.8 mm x 0.8679 = 44.1; was own 85, read 20 (area body)
+			{right	44.1}	;максимальная броня на фронте трансмиссии	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast nose (Gates of Hell achilles_mk2.ext); cast: nominal 50.8 mm x 0.8679 = 44.1; was own 114, read 19 (area body)
+			{top	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 22 (area body)
 			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 12.7 (Gates of Hell achilles_mk2.ext); own value now read; was own 12.7, read 22 (area body)
 		}
 	}
-	{volume "body2"	;âåðõíÿÿ ÷àñòü êîðïóñà
+	{volume "body2"	;верхняя часть корпуса
 		{component "body"}
 		{tags "body"}
 		{thickness 19.05	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 19.05 (Gates of Hell achilles_mk2.ext 19); base, own value now read on left, right; was read left 25 (area body2), right 25 (area body2)
 			{front	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 38.1 (Gates of Hell achilles_mk2.ext); own value now read; was own 38.1, read 51 (area body2)
-			{rear	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 10, read 20 (area body2)
+			{rear	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 10, read 20 (area body2)
 			;	{top	19.05}
 			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 12.7, read 22 (area body2)
 		}
 	}
-	{volume "body3"	;ìòî
+	{volume "body3"	;мто
 		{component "body"}
 		{tags "body"}
 		{thickness 19.05	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 19.05 (Gates of Hell achilles_mk2.ext); base, own value now read on left, right; was read left 19 (area body3), right 19 (area body3)
-			{front	5}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front 5 (Gates of Hell achilles_mk2.ext); was own 10, read 38 (area body3)
+			{front	5}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front 5 (Gates of Hell achilles_mk2.ext); was own 10, read 38 (area body3)
 			;	{rear	19.05}
 			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 10 (Gates of Hell achilles_mk2.ext); was own 9.5, read 223 (area body3)
 			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 12.7, read 223 (area body3)
 		}
 	}
-	{volume "body4"	;ïîäáàøåííîå êîëüöî
+	{volume "body4"	;подбашенное кольцо
 		{component "body"}
 		{tags "body"}
 		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret ring box 20 (Gates of Hell achilles_mk2.ext); base; was 38.1
 			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 38.1, read 38.1 own
-			{bottom	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{bottom	0.1}	;внутренняя стенка
 		}
 	}
 	{volume "turret"
@@ -64,29 +65,29 @@
 			{bottom	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor 20 (Gates of Hell achilles_mk2.ext); was own 12.7, read 19 (area turret)
 		}
 	}
-	{Volume "turret1"	;áðîíèðîâêà öàïô
+	{Volume "turret1"	;бронировка цапф
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
 		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 25.4 (Gates of Hell achilles_mk2.ext); base, own value now read on left, right, bottom; was read left 25 (area turret), right 25 (area turret), bottom 19 (area turret)
 			{front	57.15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front 57.15 (Gates of Hell achilles_mk2.ext); was own 25.4, read 35 (area turret)
-			{rear	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 25 (area turret)
+			{rear	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 25 (area turret)
 		}
 	}
-	{Volume "turret2"	;ïðîòèâîâåñ è áðîíÿ çàäíåé ÷àñòè áàøíè
+	{Volume "turret2"	;противовес и броня задней части башни
 		{component "turret"}
 		{tags "turret"}
 		{thickness 43.3	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): counterweight, cast: nominal 50 mm x 0.8666, [G] Gates of Hell achilles_mk2.ext:100-119 (basket1 to basket4 50, CastSteel); was 100 own, read 25 before the turret area was set to 0
-			{front	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{front	0.1}	;внутренняя стенка
 			{top	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): counterweight, cast: nominal 50 mm x 0.8666, [G] Gates of Hell achilles_mk2.ext:100-119 (basket1 to basket4 50, CastSteel); was 50 own, read 19
 			{bottom	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): counterweight, cast: nominal 50 mm x 0.8666, [G] Gates of Hell achilles_mk2.ext:100-119 (basket1 to basket4 50, CastSteel); was 50 own, read 19
 		}
 	}
-	{Volume "turret3"	;ïðîòèâîâåñ è áðîíÿ çàäíåé ÷àñòè áàøíè
+	{Volume "turret3"	;противовес и броня задней части башни
 		{component "turret"}
 		{tags "turret"}
 		{thickness 43.3	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): counterweight, cast: nominal 50 mm x 0.8666, [G] Gates of Hell achilles_mk2.ext:100-119 (basket1 to basket4 50, CastSteel); was 100 own, read 25 before the turret area was set to 0
-			{front	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{front	0.1}	;внутренняя стенка
 			{top	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): counterweight, cast: nominal 50 mm x 0.8666, [G] Gates of Hell achilles_mk2.ext:100-119 (basket1 to basket4 50, CastSteel); was 50 own, read 19
 			{bottom	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): counterweight, cast: nominal 50 mm x 0.8666, [G] Gates of Hell achilles_mk2.ext:100-119 (basket1 to basket4 50, CastSteel); was 50 own, read 19
 		}
@@ -97,17 +98,17 @@
 	;{volume "mantlet"
 		;{thickness 57.15
 			;;	{front	57.15}
-			;{rear	15}	;îðóäèå äàåò íåáîëüøóþ áðîíþ
+			;{rear	15}	;орудие дает небольшую броню
 		;}
 	;}
 	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (40/19/25); turned into a comment, was a live line
 	;{volume "engine"
 		;{thickness 10}
 	;}
-	{volume "shield1"	;çàäíÿÿ ÷àñòü þáêè
+	{volume "shield1"	;задняя часть юбки
 		{component "shield1"}
 		{thickness 5
-			{top	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{top	0.1}	;внутренняя стенка
 		}
 	}
 	{volume "shieldl1"
@@ -246,7 +247,7 @@
 			{Gears 0.098 0.236 0.41 0.657 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Spicer synchromesh 5F 1R M3/M4 medium family (m4_synchro), 5 forward [H]: real 4.1 9.9 17.2 27.6 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.1 0.2 0.3 1}
 			{RearGears 0.194}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), m4_synchro, 1 gear [H]: real 6.2 km/h (old share x real top 48 km/h) = game 6.2 km/h, share = real / MaxSpeed 32; was {RearGears 0.129} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m4_synchro, 1 gear [H]: real 5.4 km/h as share of the top forward speed; was {RearGears  0.27}
 			{MaxSlope 26.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 26.6 deg [H] (50.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 375} {RollingResistance 0.041} {DriveBrakeTime 2.59})
+			{Power 375} {RollingResistance 0.041} {DriveBrakeTime 2.59}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 375 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 375 hp x 2/3 = 250, the speed scale); RollingResistance 0.041 x g = the 2026-12-04 physical StopTime 22.1 s as rolling drag ((MaxSpeed 32 / 3.6) / 22.1 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.59 s = MaxSpeed 32 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 29600} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 29600}
 		}
 		{FuelBag
 			{volume 750 }

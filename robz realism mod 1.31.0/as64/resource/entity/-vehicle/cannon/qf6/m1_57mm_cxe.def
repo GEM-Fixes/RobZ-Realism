@@ -9,6 +9,7 @@
 	;   volume own {component} or its first tag, eGameEntityVolume.cpp:167): each volume below names its part. Was: no link
 	{volume "shield1" {component "shield"}}
 	{volume "shield2" {component "shield"}}
+	{props "m1_57mm"}	; the script blocks of m1_57mm: sounds, smoke
 	{props "vehicle" "cannon" "wheeled" "vision_cannon_medium" "muzzle_small" "medium_weapons"}
 	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): 57 mm Gun M1, 1230 kg [H1r], rules in robz_crash.inc
 	; --- Godny hitbox armor (ported from GodnyMod: qf6.def) ---

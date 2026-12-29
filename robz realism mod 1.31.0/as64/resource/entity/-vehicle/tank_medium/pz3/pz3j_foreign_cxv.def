@@ -3,6 +3,7 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.3119) sy(0.5119))
+	{props "pz3j"}	; the script blocks of pz3j: sounds, smoke
 	{props "medium" "turret_rotator" "vision_vehicle_high" "muzzle_small"}
 	{extender "enumerator"
 		{digit_folder "ger"}
@@ -125,6 +126,7 @@
 			{Gears 0.108 0.2 0.325 0.485 1}
 			{RearGears 0.207}
 			{MaxSlope 30}
+			{Power 300} {DriveMass 21500} {RollingResistance 0.05} {DriveGears 0.107 0.2 0.325 0.485 0.7 1} {DriveBrakeTime 2.16}
 		}
 		{FuelBag
 			{volume 320 }

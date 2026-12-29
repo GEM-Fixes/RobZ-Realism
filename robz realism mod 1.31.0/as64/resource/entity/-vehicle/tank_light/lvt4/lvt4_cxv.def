@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.3532) sy(0.7175) ox(-2.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 7.63 x 3.38 m [I] from the model, box 9.04 x 4.45 m, class l4w3, centre -0.13 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "lvt4"}	; the script blocks of lvt4: sounds, smoke
 	{props "light" "amphibia" "vision_vehicle_high" "muzzle_medium" "gun_mode_change" "opened"}	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): props "opened" added (open-top marking, op_top on spawn); was {props "light" "amphibia" "vision_vehicle_high" "muzzle_medium" "gun_mode_change"}
 
 	{collider "tank.light"}
@@ -9,28 +10,28 @@
 	{extender "enumerator"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: lvt4.def) ---
-	{Volume "body"	;íèæíÿÿ ÷àñòü êîðïóñà
+	{Volume "body"	;нижняя часть корпуса
 		{tags "body"}
 		{component "body"}
 		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] hull side, rear and deck 1/4 in; no Gates of Hell LVT(A)(4); hull matches Gates of Hell lvt4.ext:24-25 (LVT-4: 6.4, cab front 12.7); base, own value now read on rear, left, top; was read rear 25 (area body), left 25 (area body), top 6 (area body)
-			{front	12.7}	;íëä	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] bow 1/2 in; no Gates of Hell LVT(A)(4); hull matches Gates of Hell lvt4.ext:24-25 (LVT-4: 6.4, cab front 12.7); own value now read; was own 12.7, read 38 (area body)
+			{front	12.7}	;нлд	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] bow 1/2 in; no Gates of Hell LVT(A)(4); hull matches Gates of Hell lvt4.ext:24-25 (LVT-4: 6.4, cab front 12.7); own value now read; was own 12.7, read 38 (area body)
 			;	{rear	6.35}
 			;	{top	6.35}
 			{bottom	6.35}	;6.35+6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] hull bottom 1/4 in; Godny had 6.35+6.35, a second plate is not added (owner: spaced plates are their own thing); no Gates of Hell LVT(A)(4); hull matches Gates of Hell lvt4.ext:24-25 (LVT-4: 6.4, cab front 12.7); was own 12.7, read 6 (area body)
-		;	{right	6.35}	;ãëàñèñ
+		;	{right	6.35}	;гласис
 		}
 	}
-	{Volume "body1"	;âåðõíÿÿ ÷àñòü êîðïóñà
+	{Volume "body1"	;верхняя часть корпуса
 		{tags "body"}
 		{component "body"}
 		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] superstructure side, rear and roof 1/4 in; no Gates of Hell LVT(A)(4); hull matches Gates of Hell lvt4.ext:24-25 (LVT-4: 6.4, cab front 12.7); base, own value now read on rear, left, right, top; was read rear 25 (area body), left 25 (area body), right 25 (area body), top 6 (area body)
 			{front	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] cab front 1/2 in; no Gates of Hell LVT(A)(4); hull matches Gates of Hell lvt4.ext:24-25 (LVT-4: 6.4, cab front 12.7); own value now read; was own 12.7, read 38 (area body)
 			;	{rear	6.35}
 			;	{top	6.35}
-			{bottom	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 6 (area body)
+			{bottom	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 6 (area body)
 		}
 	}
-	{volume "turret"	;áàøíÿ
+	{volume "turret"	;башня
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
@@ -39,7 +40,7 @@
 			;	{rear	25.4}
 			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open-topped turret, no roof plate; was own 12.7, read 6 (area turret)
 			{bottom	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] turret floor at the ring, turret of the M8 HMC (the LVT(A)(4) carries it), [G] Gates of Hell m8_hmc.ext:77; was own 12.7, read 6 (area turret)
-			{right	38.1}	;áðîíÿ îò îðóäèÿ	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] turret front piece beside the gun, turret of the M8 HMC (the LVT(A)(4) carries it), [G] Gates of Hell m8_hmc.ext:92; was own 15, read 32 (area turret)
+			{right	38.1}	;броня от орудия	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): [I] turret front piece beside the gun, turret of the M8 HMC (the LVT(A)(4) carries it), [G] Gates of Hell m8_hmc.ext:92; was own 15, read 32 (area turret)
 		}
 	}
 	{Volume "hole_bod"
@@ -50,7 +51,7 @@
 	{volume "mantlet"
 		{thickness 38.1
 			;	{front	38.1}
-			{rear	0.1}	;ìàñêà îòñòîèò îò îñíîâíîé áðîíè
+			{rear	0.1}	;маска отстоит от основной брони
 		}
 	}
 	{volume "engine"
@@ -235,7 +236,7 @@
 			{Gears 0.097 0.234 0.41 0.66 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of synchromesh 5F1R M3 light tank, LVT (synchro5_light), 5 forward [E]: real 5.6 13.6 23.8 38.3 58 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.2 0.3 1.0}
 			{RearGears 0.194}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), synchro5_light, 1 gear [E]: real 4.1 km/h (old share x real top 32 km/h) = game 4.1 km/h, share = real / MaxSpeed 21.33; was {RearGears 0.129} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of synchro5_light, 1 gear [E]: real 7.5 km/h as share of the top forward speed; was {RearGears  0.3}
 			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H1] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 250} {DriveMass 16500} {RollingResistance 0.05} {DriveGears 0.097 0.234 0.41 0.66 1} {DriveBrakeTime 1.73})
+			{Power 250} {DriveMass 16500} {RollingResistance 0.05} {DriveGears 0.097 0.234 0.41 0.66 1} {DriveBrakeTime 1.73}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 edge case review (owner: "Fix all of these"; check against real ratios): DriveGears = the same box with top gear at the top speed (LVT-4: the generic synchro box drives the tracks through the final drives, land top 32 km/h); the box came from a truck or a generic one, and its truck top speed put every gear 1.81 x too high, so the vehicle pulled like a truck geared for 1.81 x its top; was {DriveGears 0.175 0.425 0.744 1.197 1.813} | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 250 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 250 hp x 2/3 = 166.667, the speed scale); DriveMass 16500 kg = 16.5 t (loco.report; the entity {mass} 18200 stays for the physics); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 12.1 s as rolling drag ((MaxSpeed 21.33 / 3.6) / 12.1 / g); Gears = the whole synchro5_light box, 5 gears, real km/h / real top 32 (governed: last gear 58 km/h above the top) (Classic keeps {Gears 0.097 0.234 0.41 0.66 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.73 s = MaxSpeed 21.33 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
 		}
 		{switch
 			{exitFromWater}

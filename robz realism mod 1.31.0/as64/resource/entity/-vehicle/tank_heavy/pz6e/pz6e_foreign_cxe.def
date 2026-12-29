@@ -4,6 +4,7 @@
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3643) sy(0.5587) ox(2))
 	{collider "tank.heavy"}
+	{props "pz6e"}	; the script blocks of pz6e: sounds, smoke
 	{props "heavy" "turret_rotator" "vision_vehicle_maximum" "muzzle_large_sides" "vehicle_camo_2var3"}
 	{extender "enumerator"
 		{digit_folder "ger"}
@@ -188,6 +189,7 @@
 			{Gears 0.062 0.137 0.203 0.46 1}
 			{RearGears 0.086 0.132 0.192 0.284}
 			{MaxSlope 35}
+			{Power 700} {RollingResistance 0.05} {DriveGears 0.074 0.113 0.163 0.242 0.371 0.55 0.803 1.195} {DriveBrakeTime 2.05}
 		}
 		{FuelBag
 			{volume 570 }

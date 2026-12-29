@@ -3,6 +3,7 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2802) sy(0.5714) ox(-4.8))
+	{props "m4a3_75"}	; the script blocks of m4a3_75: sounds, smoke
 	{props "medium" "turret_rotator" "vision_vehicle_high" "muzzle_medium_reduced" "gun_mode_change"}
 	{extender "enumerator"}
 	{volume "body1"
@@ -181,6 +182,7 @@
 			{Gears 0.098 0.236 0.41 0.657 1}
 			{RearGears 0.194}
 			{MaxSlope 31}
+			{Power 500} {DriveMass 31600} {RollingResistance 0.05} {DriveBrakeTime 2.27}
 		}
 		{FuelBag
 			{volume 660 }

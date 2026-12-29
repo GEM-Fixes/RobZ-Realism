@@ -5,6 +5,7 @@
 	{component "standl" {RepairTime 20}}	; volume standl
 	{component "standr" {RepairTime 20}}	; volume standr
 	{component "shield" {RepairTime 20}}	; volume shield
+	{props "t90_75m"}	; the script blocks of t90_75m: sounds, smoke
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_medium" "big_weapons" "gun_mode_change"}
 	{props "robz_gun_g2"}	; 2026-12-17 data review (owner: "Fix all of these"): crash class g2 (0.6 to 2 t) by the def mass 2000 kg, on the line: upper edge counts to the lighter class (as m43 at 600 kg = g1), rules in robz_crash.inc; class kept, was 1400 kg [H1r] (2026-12-04)
 

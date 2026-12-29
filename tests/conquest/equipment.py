@@ -2,6 +2,7 @@
 import collections
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
 here = Path(__file__).parent
@@ -13,10 +14,97 @@ names = {}
 created = {}
 used = collections.Counter()
 weapons = {}
+vehicles = {}
+pictures = {}
 
 
 def original(name):
     return parents.get(name, re.sub('(_cx[ve]|_cqap|_cqhe)$', '', name))
+
+
+def read(file, old='cp1252'):
+    """The text of a mod file. Some comments still have the code page of the original mod."""
+    data = file.read_bytes()
+    try:
+        raw = data.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        raw = data.decode(old, 'replace')
+    return raw.replace('\r\n', '\n')
+
+
+def definition(source, path):
+    """The text AS64 reads for a vehicle: its own copy in as64/, which holds the drive keys, or the root file."""
+    file = next(f for f in (source / top / 'resource/entity/-vehicle' / path for top in ('as64', '.')) if f.is_file())
+    # A variant has no root file, so it is no pair of build/as64twin and must not carry its mark.
+    lines = [line for line in read(file, 'cp1251').split('\n') if not line.startswith('; as64-keys copy')]
+    return '\n'.join(lines).replace('as64-keys', 'AS64 keys')
+
+
+def relatives(name):
+    """The name, then the vehicle it copies: pz4g_42_foreign is a pz4g_42."""
+    return [name] + [name[:-len(end)] for end in ('_foreign', '_issue') if name.endswith(end)]
+
+
+@lru_cache(None)
+def index(source):
+    """The .def files of the vehicles by name (the copy in as64/ first) and the names in the script blocks."""
+    files = {}
+    for top in ('', 'as64'):
+        files.update((f.stem.lower(), f.relative_to(source / top / 'resource'))
+                     for f in (source / top / 'resource/entity/-vehicle').rglob('*.def'))
+    scripts = set()
+    for top in ('', 'as64'):
+        for f in (source / top / 'resource/set/interaction_entity').rglob('*.inc'):
+            for tags in re.findall(r'(?m)^\{"([^"]+)"', f.read_text(encoding='latin-1')):
+                scripts.update(tags.split())
+    return files, scripts
+
+
+def publish(source, save, name, base, raw, suffix):
+    """Save a variant with all that the game finds by the name of a vehicle: sounds, smoke, wrecks, name, damage picture."""
+    files, scripts = index(source)
+    path = Path(catalog['data'][base][0])
+    tag = next((n for n in relatives(base) if n in scripts), None)
+    if tag:
+        line = '\t{props "%s"}\t; the script blocks of %s: sounds, smoke\n' % (tag, tag)
+        raw, count = re.subn(r'(?m)^(?=[ \t]*\{props\b)', lambda m: line, raw, count=1)
+        if not count:
+            raw, count = re.subn(r'(\{game_entity[^\n]*\n)', lambda m: m[1] + line, raw, count=1)
+        assert count, name
+    save(Path('as64/resource/entity/-vehicle') / path.with_name(name + '.def'), raw)
+    for state in ('_x', '_xx'):
+        donor = next((files[n + state] for n in relatives(base) if n + state in files), None)
+        if donor:
+            top = next(t for t in ('as64', '.') if (source / t / 'resource' / donor).is_file())
+            save(Path('as64/resource') / donor.with_name(name + state + '.def'), read(source / top / 'resource' / donor, 'cp1251'))
+    label = next((labels[n] for n in relatives(base) if n in labels), None)
+    if label:
+        vehicles[name] = re.sub(r'\s*\[(?:Veteran|Elite|Ace)\]', '', label, flags=re.I) + ' [%s]' % suffix
+    pictures[name] = relatives(base)
+
+
+def write_vehicles(source, output, save):
+    save('as64/localization/#robz_experience_vehicles.lng', '{tags\n\t{"desc"\n\t\t{"entity"\n' +
+         ''.join('\t\t\t{"%s" "%s"}\n' % pair for pair in sorted(vehicles.items())) + '\t\t}\n\t}\n}\n')
+    # The damage picture. Only pictures that the mod has or already uses: the game takes the entry without a check.
+    file = Path('resource/set/registry/unit.reg')
+    text = (source / file).read_bytes().decode('latin-1')
+    known = dict(re.findall(r'\{"([^"]+)"\s*\{structure\s+"([^"]+)"\}', re.sub(r';[^\r\n]*', '', text)))
+    have = {f.name.lower() for f in (source / 'resource/interface/scene/structure').iterdir()} | set(known.values())
+    rows = []
+    for name, bases in sorted(pictures.items()):
+        picture = next((known.get(b, b) for b in bases if b in known or b in have), None)
+        if picture:
+            rows.append('\t{"%s"\t{structure "%s"}}' % (name, picture))
+        else:
+            print('no damage picture found:', name)
+    nl = '\r\n' if '\r\n' in text else '\n'
+    start, end = '\t; Conquest variants, written by tests/conquest/experience.py', '\t; end of the Conquest variants'
+    if start in text:
+        text = text[:text.index(start)] + text[text.index(end) + len(end):].lstrip('\r\n')
+    cut = text.rindex('}')
+    text = text[:cut] + nl.join([start] + rows + [end]) + nl + text[cut:]
+    (output / file).write_bytes(text.encode('latin-1'))
 
 
 def gun_for(gun, tier, save):
@@ -75,7 +163,7 @@ def select(source, save, name, level):
     path, gun = catalog['data'][base]
     if re.search(r'_(vet|veteran|elite|ace)$', gun):
         return name, 'Veteran'
-    raw = (source / 'resource/entity/-vehicle' / path).read_text(encoding='utf8')
+    raw = definition(source, path)
     if not re.search(r'\{extension\s+"[^"]+\.mdl"', raw, re.I):
         return name, 'Standard'
     upgraded = gun_for(gun, tier, save)
@@ -88,9 +176,9 @@ def select(source, save, name, level):
     new = new.replace('("abm_field_gun")', '("abm_field_gun_veteran")', 1)
     suffix = '_cxv' if tier == 'Veteran' else '_cxe'
     newname = base + suffix
-    save('as64/resource/entity/-vehicle/' + path[:-4] + suffix + '.def',
-         '\n'.join(re.sub(r'^ +(?=\t)', '', line.rstrip()) for line in new.splitlines()).rstrip() + '\n')
     actual = 'Veteran' if upgraded.endswith(('_vet', '_veteran')) else tier
+    publish(source, save, newname, base,
+            '\n'.join(re.sub(r'^ +(?=\t)', '', line.rstrip()) for line in new.splitlines()).rstrip() + '\n', actual)
     created[base, tier] = newname, actual
     return newname, actual
 

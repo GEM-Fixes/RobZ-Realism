@@ -18,6 +18,7 @@
 	{volume "shield7" {component "shield"}}
 	{volume "shield8" {component "shield"}}
 	{volume "shield9" {component "shield"}}
+	{props "2cm_flak38"}	; the script blocks of 2cm_flak38: sounds, smoke
 	{props "vehicle" "cannon" "cannon_small" "flak" "barrel1" "wheeled" "vision_cannon_low" "muzzle_zenite" "medium_weapons"}
 	{props "robz_gun_g2"}	; 2026-12-17 data review (owner: "Fix all of these"): crash class g2 (0.6 to 2 t) by the def mass 748 kg, travelling weight, rules in robz_crash.inc; was g1 (2026-12-04, 405 kg [H1])
 	{placer	{place "gunner" {UseVision 0}}}

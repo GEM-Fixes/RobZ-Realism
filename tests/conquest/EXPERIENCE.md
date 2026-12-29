@@ -50,7 +50,13 @@ Matching RobZ entities take precedence. Where only a Veteran version exists the 
 
 There are 130 new definitions, 62 new gun files and 6,588 unique English card keys across the presets. Titles show the equipment tier when resolved and mean starting skill. For example, a Veteran 75mm PaK 40 with a level 4 and a level 6 crew member displays Crew 5.0. Its description shows both levels. Four supply cards explicitly retain their original crews. The audit checks both English lookup paths, original equipment family, generated definitions and gun references. In-game text fitting, card icons, wrecks, weapon switching, AI purchases and spawn tests still require AS64.
 
-The source snapshots in hardware.json and card_names.json represent this baseline. Refresh them when the underlying gun definitions or names change. Rebuild into a fresh destination to avoid stale files.
+The game finds much by the name of a vehicle, so each new definition also gets (equipment.publish):
+
+* the AS64 copy of its source where one exists, because that file holds the drive keys (Power, DriveGears and others)
+* the name of its source in {props}, so that the script blocks of that vehicle apply: sounds, smoke launchers, hatches
+* wrecks (_x, _xx), a name in #robz_experience_vehicles.lng and its damage picture in resource/set/registry/unit.reg
+
+A later change to a vehicle or gun does not reach its copies until this pass runs again. The source snapshots in hardware.json and card_names.json represent this baseline. Refresh them when the underlying gun definitions or names change. Rebuild into a fresh destination to avoid stale files.
 
 ## Rebuilding and testing
 

@@ -1,8 +1,9 @@
 ; Foreign ammunition load for hetzer. Keep model, equipment and combat properties in sync.
 {game_entity
-	(include "/properties/robz/volumes.inc")
+(include "/properties/robz/volumes.inc")
 (include "/properties/tank.ext")
 (include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2754) sy(0.4619) ox(-1.2))
+	{props "hetzer"}	; the script blocks of hetzer: sounds, smoke
 {props "medium" "-turret" "vision_vehicle_medium" "muzzle_medium" "vehicle_camo_2var3"}
 {extender "enumerator"
 	{digit_folder "ger"}
@@ -115,6 +116,7 @@
 		{Gears 0.105 0.214 0.381 0.631 1}
 		{RearGears 0.143}
 		{MaxSlope 25}
+		{Power 160} {DriveMass 16000} {RollingResistance 0.037} {DriveBrakeTime 2.27}
 	}
 	{FuelBag
 		{volume 320}

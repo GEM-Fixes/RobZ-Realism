@@ -3,23 +3,24 @@
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3159) sy(0.5698) ox(-1.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.91 x 2.94 m [I] from the model, box 7.18 x 3.98 m, class l3w3, centre -0.06 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 	{collider "tank.heavy"}
+	{props "su122"}	; the script blocks of su122: sounds, smoke
 	{props "medium" "-turret" "vision_vehicle_medium" "muzzle_maximum" "gun_mode_change"}
 	{tag "diesel_exhaust"}
 
 	{extender "enumerator"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: su122.def) ---
-	{volume "body"	;ïðèëèâ ïóøêè
+	{volume "body"	;прилив пушки
 		{tags "body"}
 		{component "body"}
-		;{able {holed}}	;âàðèàíò ñ îòäåëüíîé ìàñêîé ñëîæíî ðåàëèçîâàòü èç-çà ùåëåé ïðè âðàùåíèè îðóäèÿ
+		;{able {holed}}	;вариант с отдельной маской сложно реализовать из-за щелей при вращении орудия
 		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base gun housing (Gates of Hell body4 Gun) 45, [G] Gates of Hell su122.ext:59; read on front, left, right, top, bottom; was front 45, left 45, right 45, top 22, bottom 22 (own base 52)
 		{thickness 45
 			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear inner wall, not a plate 0.1, method (exit face test); was 45 (own 15)
-			{rear	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{rear	0.1}	;внутренняя стенка
 		}
 	}
-	{volume "body1"	;íèæíÿÿ ÷àñòü êîðïóñà
+	{volume "body1"	;нижняя часть корпуса
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
@@ -27,14 +28,14 @@
 			;	{front	45}
 			;	{rear	45}
 			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top inner top under body2, not a plate 0.1, method (exit face test); was 22 (own 0.1)
-			{top	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{top	0.1}	;внутренняя стенка
 			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom belly 20, [G] Gates of Hell su122.ext:37; was 22 (own 15)
 			{bottom	20}
 			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): right nose beam 94.7 (cast: nominal 100 mm x 0.9466 (0.7866 + 0.0016 x 100, capped at 1; owner 2026-11-29 "As recommended") = 94.7, owner: "Build the cast factor in but comment it"), [G] Gates of Hell su122.ext:51; was 45 (own 100)
-			{right	94.7}	;ïåðåäíÿÿ áàëêà ìåæäó íëä è âëä
+			{right	94.7}	;передняя балка между нлд и влд
 		}
 	}
-	{volume "body2"	;ðóáêà
+	{volume "body2"	;рубка
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
@@ -46,16 +47,16 @@
 			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom inner floor of the casemate 20, [G] Gates of Hell su122.ext:44; was 22 (own 20)
 			{bottom	20}
 			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): right inner wall, not a plate 0.1, method (exit face test); was 45 (own 0.1)
-			{right	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{right	0.1}	;внутренняя стенка
 		}
 	}
-	{volume "body3"	;ìîòîðíîå âåðõ
+	{volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
 		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base engine bay side 45, [G] Gates of Hell su122.ext:71; read on left, right; was left 45, right 45 (own base 40)
 		{thickness 45
 			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front inner bulkhead (Godny 0.1 kept), not a plate 0.1, method (exit face test); was 45 (own 0.1)
-			{front	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{front	0.1}	;внутренняя стенка
 			{rear	45}
 			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top engine deck 20, [G] Gates of Hell su122.ext:71; was 22 (own 20)
 			{top	20}
@@ -68,10 +69,10 @@
 		; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 52 reads 45.2, top 52 reads 45.2, left 52 reads 45.2, right 52 reads 45.2, bottom 52 reads 45.2; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		;	{thickness 52
 			;	{front	52}
-			;	{rear	15}	;îðóäèå äàåò íåáîëüøóþ áðîíþ	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 45.2; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+			;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 45.2; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		;	}
 	}
-	{Volume "mantlet2"	;áðîíèðîâêà îòêàòíûõ
+	{Volume "mantlet2"	;бронировка откатных
 		{tags "gun"}
 		{component "gun"}
 		;	{thickness 45}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 45 reads 45.2, top 45 reads 45.2, left 45 reads 45.2, right 45 reads 45.2, rear 45 reads 45.2, bottom 45 reads 45.2; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
@@ -189,7 +190,7 @@
 			{Gears 0.139 0.278 0.463 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of T-34 4F 1R sliding-mesh (t34_4sp), 4 forward [E]: real 7.5 15 25 54 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.25 0.35 1.0}
 			{RearGears 0.214}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), t34_4sp, 1 gear [H] T-34-85 manual 1949, 4-speed: 6.90 at 48.3 top: real 7.9 km/h at real top 55 km/h = game 7.8 km/h (was 7.7), share = real / MaxSpeed 36.67; was {RearGears 0.209} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), t34_4sp, 1 gear [E]: real 7.6 km/h (old share x real top 55 km/h) = game 7.7 km/h, share = real / MaxSpeed 36.67; was {RearGears 0.139} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of t34_4sp, 1 gear [E]: real 7.5 km/h as share of the top forward speed; was {RearGears       0.27}
 			{MaxSlope 35}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 35 deg [H1] (70 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 500} {RollingResistance 0.045} {DriveBrakeTime 2.97})
+			{Power 500} {RollingResistance 0.045} {DriveBrakeTime 2.97}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 500 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 500 hp x 2/3 = 333.333, the speed scale); RollingResistance 0.045 x g = the 2026-12-04 physical StopTime 23.1 s as rolling drag ((MaxSpeed 36.67 / 3.6) / 23.1 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.97 s = MaxSpeed 36.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 4 (outside this list; Classic keeps it); {DriveMass 30900} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 30900}
 		}
 		{FuelBag
 			{volume 810 }

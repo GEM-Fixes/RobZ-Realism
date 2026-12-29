@@ -12,6 +12,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Conquest: experience, equipment, new detachments and maps (2026-12-29, not run in the game)
+
+Branch codex/conquest-experience. Only Conquest changes; the buy menus and soldiers of normal multiplayer do not.
+- Every formation has its own mix of green and experienced soldiers and crews: about 3,130 copies of soldiers with other weapon skills, in their own files (cx_*). Kits, skins, head counts and rank tables stay. Prices follow the skill.
+- Crews of skill 6 and up get a Veteran vehicle or gun, 7 and up an Elite one: it reloads in 85% or 70% of the time.
+- 54 new detachments and sections that a player can pick, with their own supplies, and five ammunition loads (more armor-piercing for PaK 40 and ZiS-3, more high explosive for leIG 18, Type 41 and M4A3).
+- The Guards formations of the Soviets belong to the Guards army now, with Guards supplies.
+- 21 Frontline maps can be fought over in Conquest (battle_zones.mi).
+- Added in the merge: the game finds sounds, smoke launchers, wrecks, damage pictures and names by the name of a vehicle, and the new Veteran and Elite vehicles have names of their own. They now carry the name of the vehicle they copy for the scripts, and have wrecks, names and damage pictures. 84 of them take the AS64 file of the vehicle they copy, which holds the drive values; they were made from the file for the original game.
+- Values, sources and open points: tests/conquest/EXPERIENCE.md.
+
 ## The British heavy crate reloads the Humber (2026-12-29, not run in the game)
 
 Owner 2026-12-29: "Fix both".

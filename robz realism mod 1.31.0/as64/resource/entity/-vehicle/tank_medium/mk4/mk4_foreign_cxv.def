@@ -4,6 +4,7 @@
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.3405) sy(0.673) ox(-4))
 	{collider "tank.heavy"}
+	{props "mk4"}	; the script blocks of mk4: sounds, smoke
 	{props "heavy" "turret_rotator" "vision_vehicle_high" "muzzle_small"}
 	{extender "enumerator"}
 	("vol_body_part" name(body1))
@@ -153,6 +154,7 @@
 			{Gears 0.141 0.321 0.578 1}
 			{RearGears 0.087}
 			{MaxSlope 34}
+			{Power 350} {DriveMass 39600} {RollingResistance 0.05} {DriveBrakeTime 1.35}
 		}
 		{FuelBag
 			{volume 680 }

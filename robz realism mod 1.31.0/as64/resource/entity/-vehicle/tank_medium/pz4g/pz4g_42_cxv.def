@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.304) sy(0.5651))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.85 x 2.81 m [I] from the model, box 7.12 x 3.83 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "pz4g_42"}	; the script blocks of pz4g_42: sounds, smoke
 	{props "medium" "turret_rotator" "vision_vehicle_high" "muzzle_medium_sides" "vehicle_camo_2var2"}
 
 	{extender "enumerator"
@@ -9,39 +10,39 @@
 	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: pz4g.def) ---
-	{volume "body1"	;íèæíÿÿ ÷àñòü êîðïóñà
+	{volume "body1"	;нижняя часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 30	;áîðòà è íèæíèå ãëàñèñû - ñêîñû
-			{front	50}	;íëä
-			{rear	20}	;çàä è íèæíèé ñêîñ ìòî
+		{thickness 30	;борта и нижние гласисы - скосы
+			{front	50}	;нлд
+			{rear	20}	;зад и нижний скос мто
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1 top, hidden join under body2 / body3, keeps today's 22; was 0.1 (area 22 counted)
 			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
 			;   body1 top inner wall, ray test 41600 rays: 0 meet it first, 1960 after an outer plate; was 22
-			{top	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{top	0.1}	;внутренняя стенка
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly 10 now counts, [G] panzer4g.ext:25; glacis on the right slot 20 now counts, [G] :23;
 			;   hull side base 30 now counts, [G] :21; was area 22 / 30 / 30
 			{bottom	10}
-			{right	20}	;ãëàñèñ
+			{right	20}	;гласис
 		}
 	}
-	{volume "body2"	;âåðõíÿÿ ÷àñòü êîðïóñà
+	{volume "body2"	;верхняя часть корпуса
 		{tags "body"}
 		{component "body"}
 		{thickness 30
-			{front	50}	;âëä
-			{rear	20}	;çàäíÿÿ ñòåíêà áî
+			{front	50}	;влд
+			{rear	20}	;задняя стенка бо
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure roof 12, [G] panzer4g.ext:31; side base 30, [G] :29; bottom is the
 			;   hidden join over body1, keeps today's 22; was top 10 / bottom 10 (area 22 counted)
 			{top	12}
 			{bottom	22}
 		}
 	}
-	{volume "body3"	;ìîòîðíîå âåðõ
+	{volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
 		{thickness 20
-			;	{front	0.1}	;âíóòðåííÿÿ ñòåíêà	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body" area (front 0.1 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+			;	{front	0.1}	;внутренняя стенка	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body" area (front 0.1 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 			{rear	20}
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck 10, [G] panzer4g.ext:45 (engine2 top); engine compartment side base 20 now
 			;   counts, [G] :43 (engine2 base 20); bottom hidden join over body1 keeps today's 22; was top 8 / bottom 10, area 22 / 30
@@ -77,7 +78,7 @@
 	{volume "mantlet"
 		{thickness 50
 			;	{front	50}
-			;	{rear	15}	;îðóäèå äàåò íåáîëüøóþ áðîíþ	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+			;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		}
 	}
 	{volume "engine"
@@ -233,7 +234,7 @@
 			{Gears 0.107 0.2 0.324 0.486 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF SSG 76 6F 1R synchromesh (ssg76), 6 forward [E]: real 4.5 8.4 13.6 20.4 29.4 42 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
 			{RearGears 0.207}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), ssg76, 1 gear [H] IL-2 sheet (game studio) Pz IV G: 6.7 at 48.5 top: real 5.5 km/h at real top 40 km/h = game 5.5 km/h (was 4.4), share = real / MaxSpeed 26.67; was {RearGears 0.165} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), ssg76, 1 gear [E]: real 4.4 km/h (old share x real top 40 km/h) = game 4.4 km/h, share = real / MaxSpeed 26.67; was {RearGears 0.11} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ssg76, 1 gear [E]: real 4.6 km/h as share of the top forward speed; was {RearGears 0.28}
 			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 300} {RollingResistance 0.049} {DriveGears 0.113 0.21 0.34 0.51 0.735 1.05} {DriveBrakeTime 2.16})
+			{Power 300} {RollingResistance 0.049} {DriveGears 0.113 0.21 0.34 0.51 0.735 1.05} {DriveBrakeTime 2.16}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 300 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 300 hp x 2/3 = 200, the speed scale); RollingResistance 0.049 x g = the 2026-12-04 physical StopTime 15.4 s as rolling drag ((MaxSpeed 26.67 / 3.6) / 15.4 / g); Gears = the whole ssg76 box, 6 gears, real km/h / real top 40 (governed: last gear 42 km/h above the top) (Classic keeps {Gears 0.107 0.2 0.324 0.486 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.16 s = MaxSpeed 26.67 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1 (outside this list; Classic keeps it); {DriveMass 23500} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 23500}
 		}
 		{FuelBag
 			{volume 470 }

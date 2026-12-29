@@ -2,12 +2,13 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2802) sy(0.5222) ox(-5.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.35 x 2.53 m [I] from the model, box 6.58 x 3.53 m, class l3w3, centre -0.29 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "mk2a"}	; the script blocks of mk2a: sounds, smoke
 	{props "medium" "turret_rotator" "vision_vehicle_medium" "muzzle_minimum" "switch_mgun_coax"}
 
 	{extender "enumerator"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: mk2a.def) ---
-	{volume "body1"	;íèç êîðïóñà
+	{volume "body1"	;низ корпуса
 		{component "body"}
 		{tags "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull (brit armour split); lower side behind the skirts (base, left),
@@ -21,15 +22,15 @@
 		;   belly cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4,
 		;   [G] matilda2_mk3.ext:34,37 (body1 belly front 22 :26 not split); top 0.1 joint kept;
 		;   was base 40 / 78 / 47 / 55 / 20 own, read 70 / 78 / 70 / 55 / 22 (body area, macro now 0)
-		{thickness 34.0	;40ìì áîðò + 25ìì ýêðàí
+		{thickness 34.0	;40мм борт + 25мм экран
 			{front	71.1}
 			{rear	62.9}
-			{top	0.1}	;ñòûê body1 è body2
+			{top	0.1}	;стык body1 и body2
 			{bottom	16.4}
-			{right	40.5}	;ãëàñèñ
+			{right	40.5}	;гласис
 		}
 	}
-	{volume "body2"	;ñðåäíÿÿ ÷àñòü êîðïóñà
+	{volume "body2"	;средняя часть корпуса
 		{component "body"}
 		{tags "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): middle hull; sides (base, left) cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 40, capped at 1; owner 2026-11-29 "As recommended") = 34.0, [G] matilda2_mk3.ext:31,37;
@@ -38,15 +39,15 @@
 		;   front cheek bevels (right) cast: nominal 70 mm x 0.8986 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 70, capped at 1; owner 2026-11-29 "As recommended") = 62.9 (front part of the side,
 		;   [G] matilda2_mk3.ext:40); bottom 0.1 joints kept;
 		;   was base 40 / 75 / 12 / 55 own, read 70 / 78 / 22 / 70 (body area)
-		{thickness 34.0	;40ìì áîðò + 25ìì ýêðàí
+		{thickness 34.0	;40мм борт + 25мм экран
 			{front	68.0}
 			{rear	55}
-			{top	20}	;ìòî
-			{bottom	0.1}	;ñòûê body1 è body2
-			{right	62.9}	;ñêîñû-ñêóëû
+			{top	20}	;мто
+			{bottom	0.1}	;стык body1 и body2
+			{right	62.9}	;скосы-скулы
 		}
 	}
-	{volume "body3"	;âåðõíÿÿ ÷àñòü êîðïóñà
+	{volume "body3"	;верхняя часть корпуса
 		{component "body"}
 		{tags "body"}
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull; upper sides (base, left/right) cast: nominal 70 mm x 0.8986 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 70, capped at 1; owner 2026-11-29 "As recommended") = 62.9,
@@ -59,7 +60,7 @@
 			{front	68.0}
 			; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": rear slot 20: only the sloped engine deck faces (normal up 0.96, 2.18 m2) carry the rear byte; rear deck 20 [G] matilda2_mk3.ext engine3 Rear Top 20, rolled 1:1; the 55 above cites the engine3 base, not this deck. Was: 55
 			{rear	20}
-			{top	16.4}	;ìòî
+			{top	16.4}	;мто
 			{bottom	16.4}
 		}
 	}
@@ -88,7 +89,7 @@
 		;   top 0.1 inner wall and
 		;   bottom 10 kept; was 65 own, read 75 / 75 / 75 / 20 (turret area)
 		{thickness 53.0
-			{top	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{top	0.1}	;внутренняя стенка
 			{bottom	10}
 		}
 	}
@@ -100,7 +101,7 @@
 		;   (75 cast, turret3 :87-91) behind it is not added; rear 10 (gun) kept; was 75 own
 		{thickness 68.0
 			;	{front	75}
-			{rear	10}	;îðóäèå äàåò íåáîëüøóþ áðîíþ
+			{rear	10}	;орудие дает небольшую броню
 		}
 	}
 	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
@@ -115,40 +116,40 @@
 	;{volume "engine"
 		;{thickness 10}
 	;}
-	{volume "shield1"	;ïðàâàÿ ïåðåäíÿÿ ÷àñòü êîðïóñà - ýêðàí
+	{volume "shield1"	;правая передняя часть корпуса - экран
 		{component "shield1"}
 		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): shield1 front hull side screen = Gates of Hell shield 25 (plain, not cast), [G] matilda2_mk3.ext:9; was 22
 		{thickness 25
 			;	{front	22}
-			{rear	0.1}	;ñòûê body1 è body4
-			{top	0.1}	;ñòûê body4 è body6
+			{rear	0.1}	;стык body1 и body4
+			{top	0.1}	;стык body4 и body6
 		}
 	}
-	{volume "shield2"	;ëåâàÿ ïåðåäíÿÿ ÷àñòü êîðïóñà - ýêðàí
+	{volume "shield2"	;левая передняя часть корпуса - экран
 		{component "shield2"}
 		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): shield2 front hull side screen = Gates of Hell shield 25 (plain, not cast), [G] matilda2_mk3.ext:10; was 22
 		{thickness 25
 			;	{front	22}
-			{rear	0.1}	;ñòûê body1 è body5
-			{top	0.1}	;ñòûê body5 è body7
+			{rear	0.1}	;стык body1 и body5
+			{top	0.1}	;стык body5 и body7
 		}
 	}
-	{volume "shield3"	;ïðàâàÿ ñðåäíÿÿ ÷àñòü êîðïóñà - ýêðàí
+	{volume "shield3"	;правая средняя часть корпуса - экран
 		{component "shield3"}
 		{thickness 22
 			{front	75}
-			{rear	0.1}	;ñòûê body1 è body6
+			{rear	0.1}	;стык body1 и body6
 			{top	20}
-			{bottom	0.1}	;ñòûê body4 è body6
+			{bottom	0.1}	;стык body4 и body6
 		}
 	}
-	{volume "shield4"	;ëåâàÿ ñðåäíÿÿ ÷àñòü êîðïóñà - ýêðàí
+	{volume "shield4"	;левая средняя часть корпуса - экран
 		{component "shield4"}
 		{thickness 22
 			{front	75}
-			{rear	0.1}	;ñòûê body1 è body7
+			{rear	0.1}	;стык body1 и body7
 			{top	20}
-			{bottom	0.1}	;ñòûê body5 è body7
+			{bottom	0.1}	;стык body5 и body7
 		}
 	}
 	{volume "shieldl1"
@@ -160,7 +161,7 @@
 		;   [G] matilda2_mk3.ext:111-116 (armor1); inner face 0.1 kept; was 25 own
 		{thickness 18.1
 			{left	34.0}
-			{right	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{right	0.1}	;внутренняя стенка
 		}
 	}
 	{volume "shieldr1"
@@ -172,7 +173,7 @@
 		;   [G] matilda2_mk3.ext:117-122 (armor2); inner face 0.1 kept; was 25 own
 		{thickness 18.1
 			{left	34.0}
-			{right	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{right	0.1}	;внутренняя стенка
 		}
 	}
 	; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"; cupola tag turret, owner: "yes"): new volume "cupola", a box on
@@ -279,7 +280,7 @@
 			{Gears 0.15 0.221 0.467 0.683 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Leyland/Wilson 6F 1R preselector (leyland_matilda), 6 forward [E]: real 3.6 5.3 7.7 11.2 16.4 24 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
 			{RearGears 0.225}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), leyland_matilda, 1 gear [E]: real 3.6 km/h (old share x real top 24 km/h) = game 3.6 km/h, share = real / MaxSpeed 16; was {RearGears 0.15} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of leyland_matilda, 1 gear [E]: real 3.6 km/h as share of the top forward speed; was {RearGears  0.24}
 			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 190} {DriveMass 27000} {RollingResistance 0.045} {DriveGears 0.15 0.221 0.321 0.467 0.683 1} {DriveBrakeTime 1.29})
+			{Power 190} {DriveMass 27000} {RollingResistance 0.045} {DriveGears 0.15 0.221 0.321 0.467 0.683 1} {DriveBrakeTime 1.29}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 190 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 190 hp x 2/3 = 126.667, the speed scale); DriveMass 27000 kg = 27 t (loco.report; the entity {mass} 26500 stays for the physics); RollingResistance 0.045 x g = the 2026-12-04 physical StopTime 10.1 s as rolling drag ((MaxSpeed 16 / 3.6) / 10.1 / g); Gears = the whole leyland_matilda box, 6 gears, real km/h / real top 24 (Classic keeps {Gears 0.15 0.221 0.467 0.683 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.29 s = MaxSpeed 16 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it)
 		}
 		{FuelBag
 			{volume 210 }

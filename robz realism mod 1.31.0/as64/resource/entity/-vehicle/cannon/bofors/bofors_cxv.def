@@ -7,6 +7,7 @@
 	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
 	{component "standl" {RepairTime 20}}	; volume standl
 	{component "standr" {RepairTime 20}}	; volume standr
+	{props "bofors"}	; the script blocks of bofors: sounds, smoke
 	{props "vehicle" "cannon" "flak" "barrel1" "wheeled" "turret" "turret_rotator" "vision_cannon_medium" "muzzle_zenite" "medium_weapons"}
 	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): Bofors 40 mm L/60 (on its carriage), 2400 kg [H1r], rules in robz_crash.inc
 	{PatherID "cannon.large"}

@@ -4,6 +4,7 @@
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3198) sy(0.5706) ox(-2.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.92 x 2.99 m [I] from the model, box 7.19 x 4.03 m, class l3w3, centre -0.13 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 	; 2026-11-30 owner: "60.4 a": props "opened" added: the open-top state E4 (tank.inc block "opened tank": tag op_top on
 	;   spawn, explosive_broken calls the explosion at once). Was: the same props without "opened"
+	{props "m10wolverine"}	; the script blocks of m10wolverine: sounds, smoke
 	{props "heavy" "turret_rotator" "vision_vehicle_high" "muzzle_medium" "gun_mode_change" "opened"}
 
 	{extender "enumerator"}
@@ -13,42 +14,42 @@
 	;   plates of each volume are read (eGameEntityArmor.cpp:135). Figures: Gates of Hell m10_gmc.ext (real mm); open top 0.1.
 	;   Cast parts = nominal x (0.7866 + 0.0016 x mm), commented. Not run in the game.
 	("vol_sticky_grenade_target" name(sticky))
-	{volume "body1"	;íèæíÿÿ ÷àñòü êîðïóñà
+	{volume "body1"	;нижняя часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 25.4	;áîðòà è êîðìà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower sides and lower rear 25.4 now read, [G] Gates of Hell m10_gmc.ext:29 (body2 lower 25.4); was read 19 sides / 20 rear (body area)
-			{front	44.1}	;òðàíñìèññèÿ	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose upper and lower curve (front slot, 60 deg), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m10_gmc.ext:30 (body2 front 50.8); was 50.8 own, read 38 (body area)
-			{rear	44.1}	;ïðîìåæóòî÷íàÿ áðîíÿ íà ôðîíòå òðàíñìèññèè	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose middle (rear slot, 40 deg), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m10_gmc.ext:30; was 85 own, read 20 (body area)
-			{right	44.1}	;ìàêñèìàëüíàÿ áðîíÿ íà ôðîíòå òðàíñìèññèè	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose front (right slot, upright), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m10_gmc.ext:30; was 114 own, read 19 (body area)
-			{top	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner top 0.1 now read; was read 22 (body area)
+		{thickness 25.4	;борта и корма	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower sides and lower rear 25.4 now read, [G] Gates of Hell m10_gmc.ext:29 (body2 lower 25.4); was read 19 sides / 20 rear (body area)
+			{front	44.1}	;трансмиссия	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose upper and lower curve (front slot, 60 deg), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m10_gmc.ext:30 (body2 front 50.8); was 50.8 own, read 38 (body area)
+			{rear	44.1}	;промежуточная броня на фронте трансмиссии	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose middle (rear slot, 40 deg), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m10_gmc.ext:30; was 85 own, read 20 (body area)
+			{right	44.1}	;максимальная броня на фронте трансмиссии	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose front (right slot, upright), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m10_gmc.ext:30; was 114 own, read 19 (body area)
+			{top	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner top 0.1 now read; was read 22 (body area)
 			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 12.7 kept, now read; one slot for two plates: Gates of Hell m10_gmc.ext:29 front belly 25.4, :41 rear belly 12.7; was read 22 (body area)
 		}
 	}
-	{volume "body2"	;âåðõíÿÿ ÷àñòü êîðïóñà
+	{volume "body2"	;верхняя часть корпуса
 		{component "body"}
 		{tags "body"}
 		{thickness 19.05	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper sides 19.05 now read, [G] Gates of Hell m10_gmc.ext:23 (body1 19); was read 25 (body2 area)
 			{front	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 38.1 now read, [G] Gates of Hell m10_gmc.ext:24 (38); was read 51 (body2 area)
-			{rear	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face against body3 (the firewall is body3 front); was 10 own, read 20 (body2 area)
+			{rear	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face against body3 (the firewall is body3 front); was 10 own, read 20 (body2 area)
 			{top	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof 19.05, [G] Gates of Hell m10_gmc.ext:23 (body1 base 19); was commented, read 22 (body2 area)
 			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor 12.7 kept, now read (Gates of Hell has no own value there); was read 22 (body2 area)
 		}
 	}
-	{volume "body3"	;ìòî
+	{volume "body3"	;мто
 		{component "body"}
 		{tags "body"}
 		{thickness 19.05	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay sides and upper rear 19.05 now read, [G] Gates of Hell m10_gmc.ext:35 (engine1 19); was read 19 / 20 (body3 area)
-			{front	10}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall 10 now read, [G] Gates of Hell m10_gmc.ext:25, :36 (5 + 5); was read 38 (body3 area)
+			{front	10}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall 10 now read, [G] Gates of Hell m10_gmc.ext:25, :36 (5 + 5); was read 38 (body3 area)
 			;	{rear	19.05}
 			{top	9.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 9.5 now read, [G] Gates of Hell m10_gmc.ext:37 (engine1 top 10); was read 223 (body3 area, no macro value)
 			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor over the engine 12.7 kept, now read; was read 223 (body3 area, no macro value)
 		}
 	}
-	{volume "body4"	;ïîäáàøåííîå êîëüöî
+	{volume "body4"	;подбашенное кольцо
 		{component "body"}
 		{tags "body"}
 		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret ring guard 20, [G] Gates of Hell m10_gmc.ext:56-57 (turret3 ring 20); was 38.1 own
-			{bottom	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{bottom	0.1}	;внутренняя стенка
 		}
 	}
 	{volume "turret"
@@ -62,29 +63,29 @@
 			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor 12.7 kept, now read; was read 19 (turret area)
 		}
 	}
-	{Volume "turret1"	;áðîíèðîâêà öàïô
+	{Volume "turret1"	;бронировка цапф
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
 		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): trunnion housing sides 25.4 now read, [G] Gates of Hell m10_gmc.ext:47; was read 25 (turret area)
 			{front	57.15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): trunnion front behind the gun shield, [G] Gates of Hell m10_gmc.ext:50-53 (turret2 front part, front 57.15); was read 35 (turret area)
-			{rear	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{rear	0.1}	;внутренняя стенка
 		}
 	}
-	{Volume "turret2"	;ïðîòèâîâåñ è áðîíÿ çàäíåé ÷àñòè áàøíè
+	{Volume "turret2"	;противовес и броня задней части башни
 		{component "turret"}
 		{tags "turret"}
 		{thickness 43.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): counterweight on the turret rear, cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99 (basket1, basket2 50, CastSteel); was 100 own, read 25 / 35 (turret area)
-			{front	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{front	0.1}	;внутренняя стенка
 			{top	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99; was 50 own, read 19 (turret area)
 			{bottom	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99; was 50 own, read 19 (turret area)
 		}
 	}
-	{Volume "turret3"	;ïðîòèâîâåñ è áðîíÿ çàäíåé ÷àñòè áàøíè
+	{Volume "turret3"	;противовес и броня задней части башни
 		{component "turret"}
 		{tags "turret"}
 		{thickness 43.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): counterweight on the turret rear, cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99 (basket1, basket2 50, CastSteel); was 100 own, read 25 / 35 (turret area)
-			{front	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{front	0.1}	;внутренняя стенка
 			{top	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99; was 50 own, read 19 (turret area)
 			{bottom	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99; was 50 own, read 19 (turret area)
 		}
@@ -95,17 +96,17 @@
 	;{volume "mantlet"
 		;{thickness 57
 			;;	{front	57}
-			;{rear	15}	;îðóäèå äàåò íåáîëüøóþ áðîíþ
+			;{rear	15}	;орудие дает небольшую броню
 		;}
 	;}
 	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (40/19/25); turned into a comment, was a live line
 	;{volume "engine"
 		;{thickness 10}
 	;}
-	{volume "shield1"	;çàäíÿÿ ÷àñòü þáêè
+	{volume "shield1"	;задняя часть юбки
 		{component "shield1"}
 		{thickness 5
-			{top	0.1}	;âíóòðåííÿÿ ñòåíêà
+			{top	0.1}	;внутренняя стенка
 		}
 	}
 	{volume "shieldl1"
@@ -243,7 +244,7 @@
 			{Gears 0.098 0.236 0.41 0.657 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Spicer synchromesh 5F 1R M3/M4 medium family (m4_synchro), 5 forward [H]: real 4.1 9.9 17.2 27.6 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.1 0.23 0.32 1}
 			{RearGears 0.194}	; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), m4_synchro, 1 gear [H]: real 6.2 km/h (old share x real top 48 km/h) = game 6.2 km/h, share = real / MaxSpeed 32; was {RearGears 0.129} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m4_synchro, 1 gear [H]: real 5.4 km/h as share of the top forward speed; was {RearGears  0.27}
 			{MaxSlope 26.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 26.6 deg [H] (50.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 375} {RollingResistance 0.04} {DriveBrakeTime 2.59})
+			{Power 375} {RollingResistance 0.04} {DriveBrakeTime 2.59}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 375 hp [H] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 375 hp x 2/3 = 250, the speed scale); RollingResistance 0.04 x g = the 2026-12-04 physical StopTime 22.7 s as rolling drag ((MaxSpeed 32 / 3.6) / 22.7 / g); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 2.59 s = MaxSpeed 32 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 1.5 (outside this list; Classic keeps it); {DriveMass 29900} dropped: the entity {mass} is now that weight (brief 4), was: {DriveMass 29900}
 		}
 		{FuelBag
 			{volume 750 }

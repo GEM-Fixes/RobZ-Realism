@@ -3,6 +3,7 @@
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.3405) sy(0.6937) ox(-6.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 7.35 x 3.23 m [I] from the model, box 8.74 x 4.29 m, class l4w3, centre -0.32 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 	{collider "tank.heavy"}
+	{props "churchill_crocodile"}	; the script blocks of churchill_crocodile: sounds, smoke
 	{props "heavy" "turret_rotator" "vision_vehicle_maximum" "muzzle_medium"}
 	{tag "full_auto_mode"}
 
@@ -10,30 +11,30 @@
 
 
 	; --- Godny hitbox armor (ported from GodnyMod: churchill_crocodile.def) ---
-	{volume "body1"	;íèç êîðïóñà
+	{volume "body1"	;низ корпуса
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
 		{thickness 57.15	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side plate 57.15 (Gates of Hell churchill_mk7_croc.ext body1 side); base, own value now read on left; was read left 95 (area body)
 			{front	139.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 139.7 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 139.7, read 152 (area body)
 			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk7_croc.ext engine2 rear); own value now read; was own 50.8, read 51 (area body)
-			{top	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
+			{top	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
 			{bottom	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 19.05 (Gates of Hell churchill_mk7_croc.ext); was own 25.4, read 20 (area body)
-		;	{right	57.15}	;ãëàñèñ
+		;	{right	57.15}	;гласис
 		}
 	}
-	{volume "body2"	;âåðõíÿÿ ÷àñòü êîðïóñà, áî
+	{volume "body2"	;верхняя часть корпуса, бо
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
 		{thickness 82.55	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 82.55 (Gates of Hell churchill_mk7_croc.ext); base, own value now read on left, right; was read left 95 (area body), right 95 (area body)
 			{front	152.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 152.4 (Gates of Hell churchill_mk7_croc.ext 152); own value now read; was own 152.4, read 152 (area body)
-			{rear	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 51 (area body)
+			{rear	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 51 (area body)
 			{top	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 19.05 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 19.05, read 20 (area body)
-			{bottom	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
+			{bottom	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
 		}
 	}
-	{volume "body3"	;ìîòîðíîå
+	{volume "body3"	;моторное
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
@@ -41,11 +42,11 @@
 			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 82.55, read 95 (area body)
 			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bulkhead 20 (Gates of Hell churchill_mk7_croc.ext); was own 10, read 152 (area body)
 			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 50.8, read 51 (area body)
-			{top	15.88}	;ìòî	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 15.88 (Gates of Hell churchill_mk7_croc.ext 15.9); own value now read; was own 15.88, read 20 (area body)
+			{top	15.88}	;мто	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 15.88 (Gates of Hell churchill_mk7_croc.ext 15.9); own value now read; was own 15.88, read 20 (area body)
 			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 19.05, read 20 (area body)
 		}
 	}
-	{volume "body4"	;ëåâûé ñïîíñîí
+	{volume "body4"	;левый спонсон
 		{component "body"}
 		{tags "body"}
 		{thickness 95.25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): outer side (pannier) 95.25 (Gates of Hell churchill_mk7_croc.ext); base, own value now read on left; was read left 95 (area body)
@@ -53,10 +54,10 @@
 			{rear	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier rear 19.05 (Gates of Hell churchill_mk7_croc.ext 19); was own 50.8, read 51 (area body)
 			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier top 15.88 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 15.88, read 20 (area body)
 			{bottom	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier bottom 15.88 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 15.88, read 20 (area body)
-			{right	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
+			{right	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
 		}
 	}
-	{volume "body5"	;ïðàâûé ñïîíñîí
+	{volume "body5"	;правый спонсон
 		{component "body"}
 		{tags "body"}
 		{thickness 95.25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): outer side (pannier) 95.25 (Gates of Hell churchill_mk7_croc.ext); base, own value now read on left; was read left 95 (area body)
@@ -64,7 +65,7 @@
 			{rear	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier rear 19.05 (Gates of Hell churchill_mk7_croc.ext 19); was own 50.8, read 51 (area body)
 			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier top 15.88 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 15.88, read 20 (area body)
 			{bottom	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier bottom 15.88 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 15.88, read 20 (area body)
-			{right	0.1}	;âíóòðåííÿÿ ñòåíêà	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
+			{right	0.1}	;внутренняя стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
 		}
 	}
 	{Volume "turret"
@@ -98,7 +99,7 @@
 		{component "strutl2"}
 		{thickness 10
 			{left	38.1}
-			{right	0.1}	;îòêëþ÷èòü äâîéíóþ ñòåíêó
+			{right	0.1}	;отключить двойную стенку
 		}
 	}
 	{volume "strutr1"
@@ -112,7 +113,7 @@
 		{component "strutr2"}
 		{thickness 10
 			{left	38.1}
-			{right	0.1}	;îòêëþ÷èòü äâîéíóþ ñòåíêó
+			{right	0.1}	;отключить двойную стенку
 		}
 	}
 	{volume "detail3"
@@ -233,7 +234,7 @@
 			{Gears 0.141 0.321 0.578 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Merritt-Brown H4 4F 1R, regenerative steer (mb_h4_churchill), 4 forward [E]: real 3.5 8 14.4 24.9 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.1 0.2 0.3 1}
 			{RearGears 0.087}	; 2026-12-12 speedset (owner: "Manuals and IL-2"): sourced reverse at the full real speed (forward stays 2/3), mb_h4_churchill, 1 gear [H] IL-2 sheet (game studio) Churchill IV: 1.7 at 29.3 top: real 1.2 km/h at real top 20.1 km/h = game 1.2 km/h (was 2.4), share = real / MaxSpeed 13.4; was {RearGears 0.18} ; 2026-12-12 speedset (owner: "amend all entity reverse speeds to their full realistic value and to handle the issues found here just now"): reverse at the full real speed (1:1, forward stays 2/3), mb_h4_churchill, 1 gear [E]: real 2.4 km/h (old share x real top 20.1 km/h) = game 2.4 km/h, share = real / MaxSpeed 13.4; was {RearGears 0.12} ; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of mb_h4_churchill, 1 gear [E]: real 3 km/h as share of the top forward speed; was {RearGears  0.1 0.3}
 			{MaxSlope 34}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 34 deg [H1] (67.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
-			; as64-keys 1: 2026-12-22 AS64+ only, now in the as64 copy of this file; was (mod "as64_enhanced" {Power 350} {DriveMass 40600} {RollingResistance 0.05} {DriveGears 0.174 0.398 0.716 1.239} {DriveBrakeTime 1.08})
+			{Power 350} {DriveMass 40600} {RollingResistance 0.05} {DriveGears 0.174 0.398 0.716 1.239} {DriveBrakeTime 1.08}	; AS64 keys 1: 2026-12-22 AS64+ only, not in the root file; was in (mod "as64_enhanced" ...) | 2026-12-16 drive model (owner brief 3: "build the realistic vehicle drive model", AS64+ Enhanced only; vanilla, Classic and the game skip this block): Power = 350 hp [H1] x 1, the real figure (2026-12-16 owner: "Horsepower should be full, but top speed stays the same restricted"; was 350 hp x 2/3 = 233.333, the speed scale); DriveMass 40600 kg = 40.6 t (loco.report; the entity {mass} 40500 stays for the physics); RollingResistance 0.05 x g = the 2026-12-04 physical StopTime 7.6 s as rolling drag ((MaxSpeed 13.4 / 3.6) / 7.6 / g); Gears = the whole mb_h4_churchill box, 4 gears, real km/h / real top 20.1 (governed: last gear 24.9 km/h above the top) (Classic keeps {Gears 0.141 0.321 0.578 1}); was: no drive model keys | 2026-12-16 brief 4 (owner: "use the vehicle's actual, sourced brake performance ... fallback rule"): BrakeTime 1.08 s = MaxSpeed 13.4 km/h / 3.6 / (0.35 x g), fallback rule 0.35 g tracked (no sourced brake figure in RobZ notes, loco.report.tsv, gearboxes.md or the def); was: BrakeTime 2 (outside this list; Classic keeps it)
 		}
 		{FuelBag
 			{volume 680 }
