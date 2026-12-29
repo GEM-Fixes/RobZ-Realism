@@ -1,13 +1,57 @@
-# Conquest experience work log
+# Conquest experience
 
-Base 28fb9bc2d8fe3c1829ff59f320e4aec70ca3cc50 on main. Work on codex/conquest-experience.
-The owner approved implementation after the Conquest-Research graphic. Cover all battalions, attached companies and combat sections, including support weapons, cannon and artillery crews. Keep existing skins and kits. Additional formations are optional only for meaningful variety.
+The gameplay overlay is checked in. Use the mod as usual. Normal multiplayer purchase lists and breeds are unchanged.
 
-experience.json records 760 setting matches in 30 sectors. Each entry gives a profile, evidence type, source keys and interpretation. The percentages are game design estimates for final skill, never measured historical distributions. Study covers 100 distinct formations. Roster uses role estimates. Hold requires a fallback. Preserve sector differences where possible.
+## Coverage
 
-Implementation checklist
+The baseline is 28fb9bc2d8fe3c1829ff59f320e4aec70ca3cc50. Counting each original block once gives 669 battalions (628 named entries and 41 generic ones), 642 attached companies and 264 combat sections. Ten supply-only sections retain their old composition. Counting each eligible year separately gives 681 battalion, 707 company and 296 combat-section entries. Ten additional sector splits retain the same title and unit while distinguishing different experience profiles within a year.
 
-* Read tests/conquest/check_conquest_data.py for Atlas, Mod, Shop, read_battalions and read_sections. Baseline has 628 named year entries, 41 generic battalions, 642 attached companies and 274 sections including logistics.
-* Transfer rus_3_airborne (43), rus_9_guards_airborne (44,45) and rus_48_churchill (42,43) and their supply to rus_guard. The 42 Volga window includes January 1943. A Guards parent alone does not make the 32nd Tank Brigade Guards.
-* Use Conquest-only variants. Effective skill is base plus the highest starting rank bonus with score <= 0 in set/ability/veterancy.set. Apply resource/set/multiplayer/units/price_model.inc including weapon tier, team and transport rules. Preserve fixed equipment prices. Avoid altering ordinary multiplayer.
-* Validate generated cards, supply, portraits, years, army tags, and costs. Recheck after make_conquest_lists.py. A partial checkout lacks map and localization assets. Full engine spawn testing requires AS64.
+The following counts include those sector splits. The last column counts lines on which at least one crewman or soldier has a changed breed. Original skills that already fit, fixed specialists and some heroes can remain unchanged.
+
+| Role | Lines checked | Changed personnel |
+|---|---:|---:|
+| aa_gun | 354 | 354 |
+| artillery | 479 | 470 |
+| assault | 651 | 651 |
+| assault_gun | 255 | 255 |
+| at_gun | 811 | 811 |
+| at_infantry | 952 | 944 |
+| engineer | 969 | 968 |
+| heavy_tank | 138 | 138 |
+| infantry_gun | 322 | 322 |
+| light_tank | 223 | 223 |
+| light_vehicle | 530 | 530 |
+| machine_gun | 1609 | 1609 |
+| medium_tank | 722 | 722 |
+| mortar | 2111 | 2105 |
+| officer | 83 | 22 |
+| rifle | 2393 | 2393 |
+| sniper | 364 | 247 |
+| tank_destroyer | 244 | 244 |
+| transport | 476 | 476 |
+
+## Soviet assignments
+
+The Guards now receive the 48th Guards Heavy Tank Regiment in the Volga and 1943 settings, the 3rd Guards Airborne in 1943 and 9th Guards Airborne in 1944 and 1945. The Volga window includes January 1943. Their supplies follow them. The Guards also receive the grain elevator garrison, the Guards airborne company, Pavlov's House, the partisan drop with Guards airborne troops and the Graudenz advance section. The mixed grain elevator garrison and partisan drop are assigned by their Guards component. A Guards parent army alone does not change the designation of the 32nd Tank Brigade.
+
+## Assumptions
+
+[experience.json](experience.json) maps 760 formation and sector matches across 30 sectors to a profile, evidence type, source keys and interpretation. Study covers 100 distinct formations. Roster uses role estimates. Hold uses the fallback in [experience.py](experience.py), as do generic formations and independent companies and sections without a study. Profiles are design estimates. No historical record establishes exact weapon-skill percentages.
+
+Samples are deterministic within each card. A squad repeated twelve times uses the same mix twelve times. The lowest band uses 3 and the highest uses 8. Snipers have a target floor of 6. Starting rank bonuses come from the mod's veterancy tables. Base skill has a floor of 1. Gun crews vary in tankgun, machine gun and cannon proficiency. Kits, skins, rank tables, entity types and head counts are preserved. The base-game Japanese jap_kanoeshidan_type38rifle is retained if the separate game breed file is absent.
+
+The generator uses price_model.inc and the source buy annotations. For an unchanged loadout it adds the difference between the old and new effective weapon tier values to the live MP and CP, respecting fixed CP and class factors. It then totals members and applies team, transport, sequence and squad rules. Equipment, hand-priced specialists and hero budgets retain their separate prices. Old comments can differ from the live member sum. The copied SVT squad in particular now uses its own loadout and the Soviet discount.
+
+## Rebuilding and testing
+
+Use a pristine source mod directory from the baseline and a separate working copy of the mod as the destination. Run from the repository root. The generator replaces the destination Conquest lists, so reconcile any subsequent roster edits first. Run this pass after the standard list generator. Clean out obsolete generated cx_ breeds when profiles change.
+
+```sh
+python tests/conquest/experience.py "$PRISTINE_MOD" "$OUTPUT_MOD"
+python tests/conquest/check_experience.py "$PRISTINE_MOD" "$OUTPUT_MOD"
+python tests/conquest/check_conquest_data.py "$OUTPUT_MOD"
+```
+
+The comparison test passed. It checks every original year, troop order by source breed, equipment, army, card price against the roster, company, strength and platoon size. The regular checker passed the roster and English localization checks. The partial checkout lacked maps, artwork and entity assets. The standard MP pricecheck --check --no-calc output matched baseline exactly, including five price comment differences and thirteen orphan comments. The separate full calculator and AS64 game were unavailable.
+
+The bot tables refer to original cards. The checker flags 487 named battalion-year entries with three or more heavy cards and no direct bot name match. Current AS64 documents Match::standIn for same-button substitutions. Smoke-test AI artillery, tank and gun purchases, lobby selection in Volga, portraits and actual spawns in the intended AS64 build before merging.
