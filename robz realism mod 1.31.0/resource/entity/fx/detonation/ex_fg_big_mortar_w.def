@@ -1,108 +1,98 @@
-; 2026-12-11 owner: "Some ground hit fx seem to happen multiple times and or are assigned to be disproportionately large" / "Do the proposed fixes to the fx." (job groundfx): restored the RobZ 1.30.10 definition of this fx, sizes p467 sc8 speed 12 (was 1.31.0: p626 sc20.31 speed 70 life 22).
-; Only the sound line is kept from 1.31.0. Was: the 1.31.0 rebuild of this file, copy in backups/groundfx-2026-12-11
+; snow version: the same as ex_fg_big_mortar, with white dust
 {fx
 	{sound "detonation/wob_he_s4"}
 	{#+ lightview
 		{type point}
 		{animator
-			{scale 1
-				{linear
-					{min 1}
-					{max 0.5}
-				}
+			{timer
+				{duration 1}
 			}
 			{visibility 1
 				{linear
-					{min 1}
+					{min 0.8}
 					{max 0}
 				}
 			}
 			{highlight 0xffedb0}
-			{timer
-				{duration 0.425 0.025}
-			}
 		}
-		{attenuation0 0.15}
-		{attenuation1 0.9}
-		{radius 250}
+		{attenuation0 0.02}
+		{attenuation1 0.6154}
+		{radius 260}
 		{effectonground}
-		{offset 0 0 30}
+		{offset 0 0 78}
 	}
-	{#+ particleview flash
-		{generator
-			{emissionarea
-				{radius 0}
-			}
-			{particleinit
-				{speed 0}
-				{lifetime 0.125 0.025}
-			}
-			{timetolive 0.15}
-			{totalparticles 3}
-			{axisz}
-		}
-		{offset 0 0 5}
-		{visualizer
-			{stage 
-				{sprite "$/flash/flash_g01"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 90}
-					{light 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.3 0.1}
-							{max 1}
-						}
-					}
-					{highlight 0xfffead39}
-				}
-				{sprite "$/flash/flash_g02"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 45}
-					{light 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.2}
-							{max 1}
-						}
-					}
-					{highlight 0xffffec85}
+	{#+ spriteview shock1
+		{sprite "$/flash/supershock"
+			{visibility 1
+				{npower
+					{min 0.6}
+					{max 0}
+					{pow 2}
 				}
 			}
+			{scale 0.65
+				{npower
+					{min 0.195}
+					{max 9.75}
+					{pow 0.8}
+				}
+			}
+			{timer
+				{mode play }
+				{duration 0.3}
+			}
+			{preturn 90 90}
 		}
+		{## ground}
+		{## layer grounddynamic}
+		{offset 0 0 6.5}
+		{autovisible}
+		{notifyowner}
+	}
+	{#+ spriteview shock2
+		{sprite "$/explosion/fire_sled"
+			{visibility 1
+				{npower
+					{min 0.8}
+					{max 0}
+					{pow 2}
+				}
+			}
+			{scale 0.65
+				{npower
+					{min 0.195}
+					{max 3.25}
+					{pow 0.8}
+				}
+			}
+			{timer
+				{mode play }
+				{duration 0.3}
+			}
+			{preturn 90 90}
+		}
+		{ground}
+		{layer grounddynamic}
+		{offset 0 0 3.25}
+		{autovisible}
+		{notifyowner}
 	}
 	{#+ spriteview flash1
 		{sprite "$/flash/flash_g03"
 			{timer
 				{mode }
-				{duration 0.1}
+				{duration 0.15 0.05}
 			}
 			{preturn 90 90}
-			{scale 1
+			{scale 0.65
 				{linear
-					{min 0.5}
-					{max 4}
+					{min 0.975}
+					{max 1.95}
 				}
 			}
 			{light 1
 				{linear
-					{min 0.4}
+					{min 0.6}
 					{max 0}
 				}
 			}
@@ -112,21 +102,21 @@
 		{autovisible}
 	}
 	{#+ particleview flash2
-		{delay 0.1}
+		{## delay 0.1}
 		{generator
 			{emissionarea
 				{radius 0}
 			}
 			{particleinit
 				{speed 0}
-				{lifetime 0.1}
+				{lifetime 0.15 0.05}
 			}
 			{totalparticles 2}
 			{timetolive 0.01}
 			{particlesinblock 2}
 			{axisz}
 		}
-		{offset 0 0 5}
+		{offset 0 0 3.25}
 		{visualizer
 			{stage 
 				{sprite "$/flash/flash_g03a"
@@ -141,10 +131,10 @@
 							{max 0.2}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.1}
-							{max 2.25 1.75}
+							{min 0.065}
+							{max 3.575 0.325}
 						}
 					}
 					{#+ highlight 0xfffead39}
@@ -161,10 +151,10 @@
 							{max 0}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.2}
-							{max 1.25 0.75}
+							{min 0.13}
+							{max 3.575 0.325}
 						}
 					}
 					{highlight 0xffffec85}
@@ -172,13 +162,13 @@
 			}
 		}
 	}
-	{#+ spriteview halo
+	{#+ spriteview halo1
 		{sprite "$/flash/halo01"
 			{timer
 				{mode }
 				{duration 0.2}
 			}
-			{scale 7}
+			{scale 9.75}
 			{light 1
 				{linear
 					{min 1}
@@ -189,132 +179,34 @@
 		{halo}
 		{notifyowner}
 		{autovisible}
-	}
-	{#+ spriteview halo2
-		{sprite "$/flash/halo01"
-			{timer
-				{mode }
-				{duration 0.5}
-			}
-			{scale 1}
-			{light 1
-				{peak
-					{min 0}
-					{max 0.3}
-				}
-			}
-		}
-		{halo}
-		{notifyowner}
-		{autovisible}
-	}
-	{#+ spriteview shock
-		{sprite "$/explosion/exp_sled"
-			{visibility 1
-				{linear
-					{min 1}
-					{max 0}
-				}
-			}
-			{scale 1
-				{linear
-					{min 1}
-					{max 4}
-				}
-			}
-			{timer
-				{mode play }
-				{duration 0.6}
-			}
-		}
-		{ground}
-		{layer grounddynamic}
-		{offset 0 0 10}
-		{autovisible}
-		{notifyowner}
-	}
-	{#+ particleview "fire burst"
-		{delay 0.1}
-		{generator
-			{emissionarea
-				{radius 3.5 3.5}
-				{alpha0 0 5}
-				{alpha1 10}
-			}
-			{particleinit
-				{speed 5 5}
-				{lifetime 0.7 0.1}
-			}
-			{timetolive 0.1}
-			{totalparticles 10}
-			{particlesinblock 10}
-			{axisz}
-		}
-		{mover
-			{damping 0.8}
-			{gravity
-				{value 0.03}
-			}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/smoke/smoke_g04l"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 90}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 100}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.07}
-							{max 0.21 0.04}
-						}
-					}
-					{light 1
-						{linear
-							{min 0.6}
-							{max 0}
-						}
-					}
-					{redlight 1}
-					{greenlight 0.6 0.1}
-					{bluelight 0.2 0.1}
-				}
-			}
-		}
 	}
 	{#+ particleview dirt
-		{delay 0.1}
+		{## delay 0.2}
 		{generator
+			{totalparticles 56}
+			{particlesinblock 56}
 			{emissionarea
-				{radius 3}
-				{alpha0 0}
-				{alpha1 32.5 12.5}
+				{radius 1.95}
+				{alpha0 40 40}
+				{alpha1 40 40}
 			}
 			{particleinit
-				{speed 7 5}
-				{lifetime 2.25 1.25}
+				{speed 4.875 2.275}
+				{lifetime 5.5 0.5}
 			}
-			{totalparticles 70}
-			{particlesinblock 70}
 			{timetolive 0.1}
 			{axisz}
 		}
 		{mover
-			{damping 0.95}
+			{damping 1}
 			{gravity
-				{value 0.18}
+				{value 0.052}
 			}
 			{collisions
 				{terrain}
-				{restitution 0.5}
+				{restitution 0.2}
 			}
+			{nodependonwind}
 		}
 		{visualizer
 			{stage 
@@ -329,7 +221,7 @@
 						{mode play }
 						{duration 1.8 1}
 					}
-					{scale 0.1 0.05}
+					{scale 0.1625 0.0975}
 				}
 				{sprite "$/particle/rock_4"
 					{turn 1
@@ -342,20 +234,93 @@
 						{mode play }
 						{duration 1.8 1}
 					}
-					{scale 0.12 0.07}
+					{scale 0.0878 0.0748}
+				}
+			}
+		}
+		{notifyowner}
+	}
+	{#+ particleview sparkles
+		{delay 0.1}
+		{generator
+			{totalparticles 30}
+			{emissionarea
+				{radius 3.25 3.25}
+				{alpha0 0}
+				{alpha1 90 30}
+			}
+			{particleinit
+				{speed 6.5 6.5}
+				{lifetime 2 1}
+			}
+			{particlesinblock 30}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{mover
+			{damping 0.98}
+			{gravity
+				{value 0.13}
+			}
+			{collisions
+				{terrain}
+				{restitution 0.1}
+			}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/oskolki"
+					{scale 0.1625 0.0325}
 				}
 				{sprite "$/particle/oskolkim"
-					{turn 1
+					{scale 0.65
 						{linear
-							{min 10 10}
-							{max 360 180}
+							{min 0.195 0.13}
+							{max 0.13 0.0325}
 						}
 					}
+				}
+			}
+		}
+	}
+	{#+ particleview kaboom2
+		{## delay 0.05}
+		{generator
+			{emissionarea
+				{radius 0}
+				{alpha0 0}
+				{alpha1 90 30}
+			}
+			{particleinit
+				{speed 0}
+				{lifetime 1}
+			}
+			{totalparticles 1}
+			{particlesinblock 1}
+			{timetolive 0.01}
+			{axisz}
+		}
+		{offset 0 0 26}
+		{mover
+			{damping 0.97}
+			{gravity
+				{value 0}
+			}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/exp_muzzle_01"
+					{scale 1.625 0.325
+						{## linear
+							{min 0.975 0.975}
+							{max 0.975 0.975}
+						}
+					}
+					{preturn 90 90}
 					{timer
 						{mode play }
-						{duration 1.8 1}
+						{duration -1}
 					}
-					{scale 0.15 0.05}
 					{light 1
 						{linear
 							{min 1}
@@ -365,303 +330,450 @@
 				}
 			}
 		}
-		{notifyowner}
 	}
-	{#+ particleview "smoke up"
-		{#+ delay 0.15}
+	{#+ particleview sparkles
 		{generator
+			{totalparticles 60}
+			{particlesinblock 60}
 			{emissionarea
-				{radius 1.5 1.5}
-				{alpha0 2.5 2.5}
-				{alpha1 15 5}
+				{radius 6.5 6.5}
+				{alpha0 10}
+				{alpha1 60}
 			}
 			{particleinit
-				{speed 3.5 1.5}
-				{lifetime 3.5 0.5}
+				{speed 7.15 5.85}
+				{lifetime 0.85 0.35}
 			}
-			{timetolive 0.1}
-			{totalparticles 10}
-			{particlesinblock 10}
 			{axisz}
+			{timetolive 0.1}
 		}
 		{mover
-			{damping 0.95}
 			{gravity
-				{value 0.01}
+				{value 0.13}
+			}
+			{damping 0.975}
+			{## collisions
+				{terrain}
+				{restitution 0.5}
 			}
 		}
 		{visualizer
 			{stage 
-				{sprite "$/smoke/smoke_s01"
+				{flags trace }
+				{sprite "$/particle/metal_drops2"
 					{timer
 						{mode play }
 						{duration -1}
 					}
-					{preturn 0 10}
-					{turn 1
+					{scalex 0.65
 						{linear
-							{min 0}
-							{max 0 30}
+							{min 1.3}
+							{max 0.065}
 						}
 					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 0.35 0.05}
-						}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 0.3}
-						}
-					}
-					{redlight 1
-						{linear
-							{min 0}
-							{max 0.3}
-						}
-					}
-					{greenlight 1
-						{linear
-							{min 0}
-							{max 0.3}
-						}
-					}
-					{bluelight 1
-						{linear
-							{min 0}
-							{max 0.3}
-						}
-					}
-				}
-				{sprite "$/smoke/smoke_g04b"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 10}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 30}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 0.35 0.05}
-						}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 0.4}
-						}
-					}
-					{highlight 0xff343434}
+					{scaley 0.0488 0.0163}
+					{highlight 0xfffe9939}
 				}
 			}
 		}
+		{notifyowner}
 	}
-	{#+ particleview "smoke ground"
+	{##+ particleview fuzzy_white
 		{generator
 			{emissionarea
-				{radius 0}
-				{alpha0 30}
-				{alpha1 90}
+				{radius 13}
+				{alpha0 0}
+				{alpha1 17.5 7.5}
 			}
 			{particleinit
-				{speed 4.5 2.5}
-				{lifetime 3.5 0.5}
+				{speed 0.065}
+				{lifetime 1.25 0.25}
 			}
+			{timetolive 0.01}
+			{totalparticles 4}
+			{particlesinblock 4}
 			{axisz}
-			{totalparticles 50}
-			{particlesinblock 50}
-			{timetolive 0.1}
 		}
-		{offset 0 0 10}
 		{mover
-			{gravity
-				{value -0.01}
-			}
-			{damping 0.88}
-			{collisions
-				{terrain}
-				{restitution 0.4}
+			{damping 0.92}
+			{## gravity
+				{value 0.065}
 			}
 			{nodependonwind}
 		}
 		{visualizer
 			{stage 
-				{sprite "$/smoke/smoke_g04"
+				{flags trace }
+				{sprite "$/explosion/bum2"
 					{timer
 						{mode play }
 						{duration -1}
 					}
-					{preturn 0 90}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 200}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.035 0.015}
-							{max 0.225 0.025}
-						}
-					}
 					{visibility 1
-						{peak
-							{min 0}
-							{max 0.3}
+						{npower
+							{min 1}
+							{max 0}
+							{pow 0.5}
 						}
-					}
-				}
-				{sprite "$/smoke/smokesmal4b_100"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 90}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 200}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.9 0.4}
-							{max 1.75 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.5}
+						{## linear
+							{min 1}
 							{max 0}
 						}
 					}
+					{##+ scale 0.65
+						{npower
+							{min 0.65 0.13}
+							{max 1.2025 0.2275}
+							{pow 0.5}
+						}
+					}
+					{preturn 90}
+					{## highlight 0xff000000}
+					{scalex 0.65
+						{npower
+							{min 0.1625 0.0325}
+							{max 0.585 0.065}
+							{pow 0.4}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.455 0.065}
+							{max 0.6175 0.0325}
+							{pow 0.5}
+						}
+					}
 				}
-				{sprite "$/smoke/smokesmal4b_100"
+				{##+ sprite "$/explosion/ground_exp3"
 					{timer
 						{mode play }
 						{duration -1}
 					}
-					{preturn 90 90}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 200}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 3}
 						}
 					}
-					{scale 1
-						{linear
-							{min 0.9 0.4}
-							{max 1.75 0.25}
+					{preturn -90}
+					{highlight 0xff595959}
+					{scalex 0.65
+						{npower
+							{min 0.065}
+							{max 0.91 0.26}
+							{pow 0.5}
 						}
+					}
+					{scaley 0.65
+						{linear
+							{min 0.325}
+							{max 0.975}
+						}
+					}
+				}
+				{##+ sprite "$/explosion/bum"
+					{timer
+						{mode play }
+						{duration -1}
 					}
 					{visibility 1
+						{## npower
+							{min 1}
+							{max 0}
+							{pow 3}
+						}
 						{linear
-							{min 0.8}
+							{min 1}
 							{max 0}
 						}
 					}
+					{scale 0.65
+						{npower
+							{min 0.585 0.13}
+							{max 0.7475 0.0975}
+							{pow 0.5}
+						}
+					}
+					{preturn -90 -20}
+					{highlight 0xff808080}
 				}
 			}
 		}
-	}
-	{#+ spriteview fuzzy1
-		{#+ delay 0.08}
-		{sprite "$/explosion/ground_exp"
-			{timer
-				{mode }
-				{duration 1.35}
-			}
-			{scale 1
-				{linear
-					{min 0.3}
-					{max 1.2}
-				}
-			}
-			{visibility 1
-				{npower
-					{min 1}
-					{max 0}
-					{pow 1.5}
-				}
-			}
-			{preturn 180 10}
-			{shifty 1
-				{npower
-					{min 0}
-					{max -150}
-					{pow 1.5}
-				}
-			}
-		}
-		{orientation normalXZ}
 		{notifyowner}
-		{autovisible}
 	}
-	{#+ spriteview fuzzy2
-		{#+ delay 0.08}
-		{sprite "$/explosion/ground_exp"
-			{timer
-				{mode }
-				{duration 1.35}
+	{#+ particleview fuzzy_30_60
+		{generator
+			{emissionarea
+				{radius 6.5}
+				{alpha0 0}
+				{alpha1 50 10}
 			}
-			{scale 1
-				{linear
-					{min 0.3}
-					{max 1.2}
+			{particleinit
+				{speed 0.065}
+				{lifetime 1.25 0.25}
+			}
+			{timetolive 0.01}
+			{totalparticles 15}
+			{particlesinblock 15}
+			{axisz}
+		}
+		{mover
+			{damping 0.92}
+			{## gravity
+				{value 0.065}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{flags trace }
+				{sprite "$/explosion/bum2"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 0.5}
+						}
+						{## linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{##+ scale 0.65
+						{npower
+							{min 0.65 0.13}
+							{max 1.2025 0.2275}
+							{pow 0.5}
+						}
+					}
+					{preturn 90}
+					{highlight 0xfff5faff}
+					{scalex 0.65
+						{npower
+							{min 0.1625 0.0325}
+							{max 0.6175 0.0975}
+							{pow 0.4}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.455 0.065}
+							{max 0.4875 0.0325}
+							{pow 0.5}
+						}
+					}
 				}
-			}
-			{visibility 1
-				{npower
-					{min 1}
-					{max 0}
-					{pow 1.5}
+				{##+ sprite "$/explosion/ground_exp3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 3}
+						}
+					}
+					{preturn -90}
+					{highlight 0xff595959}
+					{scalex 0.65
+						{npower
+							{min 0.065}
+							{max 0.91 0.26}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{linear
+							{min 0.325}
+							{max 0.975}
+						}
+					}
 				}
-			}
-			{preturn 90}
-			{shiftx 1
-				{npower
-					{min 0}
-					{max -150}
-					{pow 1.5}
+				{##+ sprite "$/explosion/bum"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{## npower
+							{min 1}
+							{max 0}
+							{pow 3}
+						}
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.585 0.13}
+							{max 0.7475 0.0975}
+							{pow 0.5}
+						}
+					}
+					{preturn -90 -20}
+					{highlight 0xff808080}
 				}
 			}
 		}
-		{orientation normalYZ}
 		{notifyowner}
-		{autovisible}
+	}
+	{#+ particleview fuzzy_center
+		{generator
+			{emissionarea
+				{radius 6.5}
+				{alpha0 0}
+				{alpha1 7.5 7.5}
+			}
+			{particleinit
+				{speed 0.065}
+				{lifetime 1.25 0.25}
+			}
+			{timetolive 0.01}
+			{totalparticles 4}
+			{particlesinblock 4}
+			{axisz}
+		}
+		{mover
+			{damping 0.92}
+			{## gravity
+				{value 0.065}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{flags trace }
+				{sprite "$/explosion/bum2"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 0.5}
+						}
+						{## linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{##+ scale 0.65
+						{npower
+							{min 0.65 0.13}
+							{max 1.2025 0.2275}
+							{pow 0.5}
+						}
+					}
+					{preturn 90}
+					{highlight 0xfff5faff}
+					{scalex 0.65
+						{npower
+							{min 0.1625 0.0325}
+							{max 0.585 0.195}
+							{pow 0.3}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.455 0.065}
+							{max 0.6175 0.0325}
+							{pow 0.5}
+						}
+					}
+				}
+				{##+ sprite "$/explosion/ground_exp3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 3}
+						}
+					}
+					{preturn -90}
+					{highlight 0xff595959}
+					{scalex 0.65
+						{npower
+							{min 0.065}
+							{max 0.91 0.26}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{linear
+							{min 0.325}
+							{max 0.975}
+						}
+					}
+				}
+				{##+ sprite "$/explosion/bum"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{## npower
+							{min 1}
+							{max 0}
+							{pow 3}
+						}
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.585 0.13}
+							{max 0.7475 0.0975}
+							{pow 0.5}
+						}
+					}
+					{preturn -90 -20}
+					{highlight 0xff808080}
+				}
+			}
+		}
+		{notifyowner}
 	}
 	{#+ particleview "dust ground"
 		{## delay 0.15}
 		{generator
-			{totalparticles 75}
-			{particlesinblock 75}
+			{totalparticles 112}
+			{particlesinblock 112}
 			{emissionarea
-				{radius 112.5 112.5}
+				{radius 130 130}
 				{alpha0 30}
 				{alpha1 90}
 			}
 			{particleinit
-				{speed 1}
-				{lifetime 15 5}
+				{speed 0.65}
+				{lifetime 10 5}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{## offset 0 0 20}
+		{## offset 0 0 13}
 		{mover
 			{gravity
-				{value -0.001}
+				{value -0.0007}
 			}
 			{damping 0.955}
-			{## nodependonwind}
+			{nodependonwind}
 		}
 		{visualizer
 			{stage 
@@ -677,10 +789,10 @@
 							{max 0 60}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 1.25 0.25}
-							{max 3.75 2.25}
+							{min 0.91 0.39}
+							{max 2.6 1.3}
 						}
 					}
 					{visibility 1
@@ -693,9 +805,9 @@
 							{max 0}
 						}
 					}
-					{## highlight 0xff9b8671}
+					{highlight 0xfff5faff}
 				}
-				{sprite "$/smoke/smokesmal10"
+				{sprite "$/smoke/smokesmal4b"
 					{timer
 						{mode play }
 						{duration -1}
@@ -707,10 +819,10 @@
 							{max 0 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 2 1}
-							{max 5 2}
+							{min 1.625 0.975}
+							{max 3.25 0.65}
 						}
 					}
 					{visibility 1
@@ -723,9 +835,9 @@
 							{max 0}
 						}
 					}
-					{## highlight 0xff8a642f}
+					{highlight 0xffb8bbbf}
 				}
-				{##+ sprite "$/smoke/smokesmal4b_70"
+				{## sprite "$/smoke/smokesmal4b_70"
 					{timer
 						{mode play }
 						{duration -1}
@@ -737,10 +849,10 @@
 							{max 0 200}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.9 0.1}
-							{max 2.25 0.25}
+							{min 0.585 0.065}
+							{max 1.4625 0.1625}
 						}
 					}
 					{visibility 1
@@ -752,7 +864,7 @@
 					}
 					{highlight 0xff2f2b22}
 				}
-				{##+ sprite "$/smoke/smokesmal4b_50"
+				{## sprite "$/smoke/smokesmal4b_50"
 					{timer
 						{mode play }
 						{duration -1}
@@ -764,154 +876,10 @@
 							{max 0 200}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.95 0.45}
-							{max 1.85 0.35}
-						}
-					}
-					{visibility 1
-						{npower
-							{min 1}
-							{max 0}
-							{pow 3}
-						}
-					}
-					{highlight 0xff6d654e}
-				}
-			}
-		}
-	}
-	{#+ particleview "dust up"
-		{## delay 0.15}
-		{generator
-			{totalparticles 40}
-			{particlesinblock 40}
-			{emissionarea
-				{radius 15 15}
-				{alpha0 0}
-				{alpha1 30 30}
-			}
-			{particleinit
-				{speed 2.5 1.5}
-				{lifetime 3.5 0.5}
-			}
-			{axisz}
-			{timetolive 0.1}
-		}
-		{## offset 0 0 20}
-		{mover
-			{gravity
-				{value 0.06}
-			}
-			{damping 1}
-			{nodependonwind}
-			{collisions
-				{terrain}
-				{once}
-			}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/_bmp/smoke/smokeend_lightloop_short"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 60}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.85 0.15}
-							{max 1.25 0.25}
-						}
-					}
-					{visibility 1
-						{## peak
-							{min 0}
-							{max 0.4}
-						}
-						{linear
-							{min 0.6}
-							{max 0}
-						}
-					}
-					{## highlight 0xffc9ae92}
-				}
-				{##+ sprite "$/smoke/smoke_g04"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 90}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.2 0.1}
-							{max 0.35 0.05}
-						}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 0.4}
-						}
-					}
-					{highlight 0xff8a642f}
-				}
-				{##+ sprite "$/smoke/smokesmal4b_70"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 90}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 200}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.9 0.1}
-							{max 2.25 0.25}
-						}
-					}
-					{visibility 1
-						{npower
-							{min 1}
-							{max 0}
-							{pow 3}
-						}
-					}
-					{highlight 0xff2f2b22}
-				}
-				{##+ sprite "$/smoke/smokesmal4b_50"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 90}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 200}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.95 0.45}
-							{max 1.85 0.35}
+							{min 0.6175 0.2925}
+							{max 1.2025 0.2275}
 						}
 					}
 					{visibility 1
@@ -929,31 +897,31 @@
 	{#+ particleview "dust ground"
 		{## delay 0.15}
 		{generator
-			{totalparticles 35}
-			{particlesinblock 35}
+			{totalparticles 52}
+			{particlesinblock 52}
 			{emissionarea
-				{radius 100 100}
+				{radius 130 130}
 				{alpha0 30}
 				{alpha1 90}
 			}
 			{particleinit
-				{speed 1}
-				{lifetime 7.5 2.5}
+				{speed 0.65}
+				{lifetime 10 5}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{## offset 0 0 20}
+		{## offset 0 0 13}
 		{mover
 			{gravity
-				{value -0.001}
+				{value -0.0007}
 			}
 			{damping 0.955}
 			{## nodependonwind}
 		}
 		{visualizer
 			{stage 
-				{sprite "$/smoke/smokesmal4b_30"
+				{sprite "$/smoke/smokesmal4b"
 					{timer
 						{mode play }
 						{duration -1}
@@ -965,10 +933,10 @@
 							{max 0 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 2.5 0.5}
-							{max 5 2}
+							{min 2.275 0.975}
+							{max 4.225 0.975}
 						}
 					}
 					{visibility 1
@@ -977,7 +945,7 @@
 							{max 0.5}
 						}
 					}
-					{## highlight 0xff8a642f}
+					{highlight 0xffb8bbbf}
 				}
 			}
 		}
@@ -985,32 +953,32 @@
 	{##+ particleview "dust ground2"
 		{## delay 0.15}
 		{generator
-			{totalparticles 100}
-			{particlesinblock 100}
+			{totalparticles 56}
+			{particlesinblock 56}
 			{emissionarea
-				{radius 100 100}
+				{radius 113.75 113.75}
 				{alpha0 30}
 				{alpha1 90}
-				{speed 0.7}
+				{speed 0.91}
 			}
 			{particleinit
-				{speed 1}
-				{lifetime 10 5}
+				{speed 0.65}
+				{lifetime 11.5 3.5}
 			}
 			{axisz}
-			{timetolive 15}
+			{timetolive 10}
 		}
-		{offset 0 0 -10}
+		{offset 0 0 -6.5}
 		{mover
 			{gravity
-				{value -0.001}
+				{value -0.0033}
 			}
 			{damping 0.955}
 			{## nodependonwind}
 		}
 		{visualizer
 			{stage 
-				{sprite "$/smoke/smokesmal4b_30"
+				{sprite "$/smoke/smokesmal4b"
 					{timer
 						{mode play }
 						{duration -1}
@@ -1022,19 +990,20 @@
 							{max 0 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 1.5 0.5}
-							{max 4 2}
+							{min 0.845 0.455}
+							{max 3.25 1.95}
 						}
 					}
 					{visibility 1
 						{peak
 							{min 0}
-							{max 0.3}
+							{max 0.1}
 						}
 					}
 					{## highlight 0xff8a642f}
+					{highlight 0xffb8bbbf}
 				}
 			}
 		}
@@ -1052,7 +1021,7 @@
 			{particlesinblock 1}
 			{timetolive 0.01}
 		}
-		{offset 0 0 10}
+		{offset 0 0 6.5}
 		{visualizer
 			{stage 
 				{sprite "$/flash/supershock"
@@ -1060,92 +1029,22 @@
 						{mode play }
 						{duration -1}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.1}
-							{max 6.5}
+							{min 0.065}
+							{max 5.2}
 						}
 					}
 					{highlight 0xff0a0a0a}
 					{visibility 1
 						{peak
 							{min 0}
-							{max 0.65}
+							{max 1.2}
 						}
 					}
 					{preturn 90 90}
 				}
 				{flags ground }
-			}
-		}
-		{notifyowner}
-	}
-	{#+ particleview dust
-		{#+ delay 0.03}
-		{generator
-			{totalparticles 70}
-			{emissionarea
-				{radius 110 90}
-				{alpha0 90}
-				{alpha1 90}
-			}
-			{particleinit
-				{speed 0.5 0.5}
-				{lifetime 11 3}
-			}
-			{axisz}
-			{particlesinblock 70}
-			{timetolive 0.01}
-		}
-		{offset 0 0 20}
-		{mover
-			{gravity
-				{value 0.005}
-			}
-			{damping 0.98}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/smoke/smokesmal4cblue"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 90}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 100}
-						}
-					}
-					{scale 1.25 0.75}
-					{visibility 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-				}
-				{sprite "$/smoke/smokesmal10"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 90}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 100}
-						}
-					}
-					{scale 1.25 0.75}
-					{visibility 1
-						{linear
-							{min 0.25}
-							{max 0}
-						}
-					}
-				}
 			}
 		}
 		{notifyowner}
@@ -1156,27 +1055,27 @@
 			{totalparticles 30}
 			{particlesinblock 30}
 			{emissionarea
-				{radius 15 15}
+				{radius 9.75 9.75}
 				{alpha0 0}
 				{alpha1 30 30}
 			}
 			{particleinit
-				{speed 3.25 1.75}
-				{lifetime 2.5 0.5}
+				{speed 2.1125 1.4625}
+				{lifetime 4 1}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{## offset 0 0 20}
+		{## offset 0 0 13}
 		{mover
 			{gravity
-				{value 0.08}
+				{value 0.052}
 			}
 			{damping 1}
 			{nodependonwind}
 			{collisions
-				{terrain}
-				{once}
+				{## terrain}
+				{## once}
 			}
 		}
 		{visualizer
@@ -1190,13 +1089,13 @@
 					{turn 1
 						{linear
 							{min 0}
-							{max 0 60}
+							{max 0 100}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.4 0.15}
-							{max 0.75 0.2}
+							{min 0.325 0.13}
+							{max 0.585 0.13}
 						}
 					}
 					{visibility 1
@@ -1205,7 +1104,7 @@
 							{max 0.4}
 						}
 						{linear
-							{min 0.6}
+							{min 0.8}
 							{max 0}
 						}
 					}
@@ -1213,38 +1112,34 @@
 			}
 		}
 	}
-	{#+ particleview "snow up"
+	{particleview "dust groundpoop"
 		{## delay 0.15}
 		{generator
-			{totalparticles 50}
-			{particlesinblock 50}
+			{totalparticles 38}
+			{particlesinblock 38}
 			{emissionarea
-				{radius 15 15}
-				{alpha0 0}
-				{alpha1 30 30}
+				{radius 0}
+				{alpha0 100}
+				{alpha1 0 50}
 			}
 			{particleinit
-				{speed 3 1}
-				{lifetime 3.5 0.5}
+				{speed 13.325 12.675}
+				{lifetime 7.5 2.5}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{## offset 0 0 20}
+		{## offset 0 0 13}
 		{mover
 			{gravity
-				{value 0.08}
+				{value 0}
 			}
-			{damping 1}
+			{damping 0.85}
 			{nodependonwind}
-			{collisions
-				{terrain}
-				{once}
-			}
 		}
 		{visualizer
 			{stage 
-				{sprite "$/smoke/smoke_turb"
+				{sprite "$/_bmp/smoke/smokeend_lightloop_short"
 					{timer
 						{mode play }
 						{duration -1}
@@ -1256,10 +1151,10 @@
 							{max 0 60}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 1}
-							{max 2}
+							{min 0.91 0.39}
+							{max 2.6 1.3}
 						}
 					}
 					{visibility 1
@@ -1268,11 +1163,244 @@
 							{max 0.4}
 						}
 						{linear
-							{min 0.6}
+							{min 0.5}
 							{max 0}
 						}
 					}
+					{highlight 0xfff5faff}
 				}
+				{## sprite "$/smoke/smokesmal4b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 1.1375 0.4875}
+							{max 2.7625 1.1375}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.6}
+						}
+						{linear
+							{min 0.5}
+							{max 0}
+						}
+					}
+					{## highlight 0xff8a642f}
+					{highlight 0xffb8bbbf}
+				}
+				{## sprite "$/smoke/smokesmal4b_70"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 200}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.585 0.065}
+							{max 1.4625 0.1625}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 3}
+						}
+					}
+					{highlight 0xff2f2b22}
+				}
+				{## sprite "$/smoke/smokesmal4b_50"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 200}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.6175 0.2925}
+							{max 1.2025 0.2275}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 3}
+						}
+					}
+					{highlight 0xff6d654e}
+				}
+			}
+		}
+	}
+	{#+ particleview "dust test dust"
+		{generator
+			{totalparticles 22}
+			{particlesinblock 22}
+			{emissionarea
+				{radius 9.75 9.75}
+				{alpha0 45 45}
+				{alpha1 45 45}
+			}
+			{particleinit
+				{speed 1.625 1.625}
+				{lifetime 10.5 2.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{## offset 0 0 13}
+		{mover
+			{gravity
+				{value -0.0033}
+			}
+			{damping 0.98}
+		}
+		{visualizer
+			{stage 
+				{##+ sprite "$/smoke/smokesmal4b_30"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 1.95 1.3}
+							{max 4.225 0.975}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.4}
+						}
+						{linear
+							{min 0.75 0.25}
+							{max 0}
+						}
+					}
+					{## highlight 0xffc9ae92}
+					{highlight 0xfff5faff}
+				}
+				{sprite "$/smoke/smokesmal4b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 1.7875 1.1375}
+							{max 4.0625 1.1375}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.4}
+						}
+						{linear
+							{min 0.75 0.1}
+							{max 0}
+						}
+					}
+					{highlight 0xffb8bbbf}
+				}
+				{##+ sprite "$/smoke/smokesmal4b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 1.95 1.3}
+							{max 4.225 0.975}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.4}
+						}
+						{linear
+							{min 0.65 0.15}
+							{max 0}
+						}
+					}
+					{highlight 0xffb8bbbf}
+				}
+			}
+		}
+	}
+	{#+ particleview "dust test gray"
+		{generator
+			{totalparticles 8}
+			{particlesinblock 8}
+			{emissionarea
+				{radius 9.75 9.75}
+				{alpha0 45 45}
+				{alpha1 45 45}
+			}
+			{particleinit
+				{speed 1.4625 1.4625}
+				{lifetime 10.5 2.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{## offset 0 0 13}
+		{mover
+			{gravity
+				{value -0.0033}
+			}
+			{damping 0.98}
+		}
+		{visualizer
+			{stage 
 				{sprite "$/smoke/smokesmal4b_30"
 					{timer
 						{mode play }
@@ -1282,13 +1410,305 @@
 					{turn 1
 						{linear
 							{min 0}
-							{max 0 60}
+							{max 0 360}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 4}
-							{max 5}
+							{min 1.625 0.975}
+							{max 3.575 0.975}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.4}
+						}
+						{linear
+							{min 0.8 0.2}
+							{max 0}
+						}
+					}
+					{highlight 0xfff5faff}
+				}
+				{##+ sprite "$/smoke/smokesmal4b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 1.95 1.3}
+							{max 4.225 0.975}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.4}
+						}
+						{linear
+							{min 0.65 0.15}
+							{max 0}
+						}
+					}
+					{highlight 0xffb8bbbf}
+				}
+			}
+		}
+	}
+	{#+ particleview "dust test brown"
+		{generator
+			{totalparticles 15}
+			{particlesinblock 15}
+			{emissionarea
+				{radius 9.75 9.75}
+				{alpha0 45 45}
+				{alpha1 45 45}
+			}
+			{particleinit
+				{speed 1.625 1.625}
+				{lifetime 10.5 2.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{## offset 0 0 13}
+		{mover
+			{gravity
+				{value -0.0033}
+			}
+			{damping 0.98}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smokesmal4b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 1.625 0.975}
+							{max 3.575 0.975}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.4}
+						}
+						{linear
+							{min 0.9 0.1}
+							{max 0}
+						}
+					}
+					{highlight 0xffb8bbbf}
+				}
+			}
+		}
+	}
+	{#+ particleview "dust test 2 brown"
+		{generator
+			{totalparticles 8}
+			{particlesinblock 8}
+			{emissionarea
+				{radius 9.75 9.75}
+				{alpha0 45 45}
+				{alpha1 45 45}
+			}
+			{particleinit
+				{speed 0.65 0.65}
+				{lifetime 12.5 2.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{## offset 0 0 13}
+		{mover
+			{gravity
+				{## value -0.0013}
+			}
+			{damping 0.991}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04a"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.26 0.195}
+							{max 0.65 0.195}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.4}
+						}
+						{linear
+							{min 0.55 0.15}
+							{max 0}
+						}
+					}
+					{highlight 0xfff5faff}
+				}
+			}
+		}
+	}
+	{#+ particleview "dust test 2 black"
+		{generator
+			{totalparticles 15}
+			{particlesinblock 15}
+			{emissionarea
+				{radius 9.75 9.75}
+				{alpha0 45 45}
+				{alpha1 45 45}
+			}
+			{particleinit
+				{speed 1.3 1.3}
+				{lifetime 8 2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{## offset 0 0 13}
+		{mover
+			{gravity
+				{value -0.0033}
+			}
+			{damping 0.98}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smokesmal4b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 1.625 0.975}
+							{max 3.9 1.3}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.4}
+						}
+						{linear
+							{min 0.65 0.15}
+							{max 0}
+						}
+					}
+					{highlight 0xffb8bbbf}
+				}
+			}
+		}
+	}
+	{#+ particleview "dust test 2 rotate"
+		{generator
+			{totalparticles 8}
+			{particlesinblock 8}
+			{emissionarea
+				{radius 32.5 32.5}
+				{alpha0 80 10}
+				{alpha1 80 10}
+			}
+			{particleinit
+				{speed 1.3 0.325}
+				{lifetime 4.5 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{## offset 0 0 13}
+		{mover
+			{gravity
+				{## value -0.0013}
+			}
+			{damping 0.991}
+		}
+		{visualizer
+			{stage 
+				{##+ sprite "$/smoke/smoke_g04a"
+					{timer
+						{mode play }
+						{duration 2}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0 100}
+							{max 0 500}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.2925 0.0975}
+							{max 0.39}
+						}
+					}
+					{visibility 1
+						{## peak
+							{min 0}
+							{max 0.4}
+						}
+						{linear
+							{min 0.9 0.1}
+							{max 0}
+						}
+					}
+					{highlight 0xfff5faff}
+				}
+				{sprite "$/_bmp/smoke/smokeend_lightloop"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0 50}
+							{max 0 300}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 1.3 0.325}
+							{max 1.7875 0.1625}
 						}
 					}
 					{visibility 1
@@ -1301,69 +1721,7 @@
 							{max 0}
 						}
 					}
-				}
-			}
-		}
-	}
-	{#+ particleview "snow up2"
-		{## delay 0.15}
-		{generator
-			{totalparticles 20}
-			{particlesinblock 20}
-			{emissionarea
-				{radius 15 15}
-				{alpha0 0}
-				{alpha1 30 30}
-			}
-			{particleinit
-				{speed 3 1}
-				{lifetime 11 1}
-			}
-			{axisz}
-			{timetolive 0.1}
-		}
-		{## offset 0 0 20}
-		{mover
-			{gravity
-				{value 0.005}
-			}
-			{damping 0.99}
-			{nodependonwind}
-			{collisions
-				{terrain}
-				{once}
-			}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/smoke/smokesmal4b_30"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 60}
-						}
-					}
-					{scale 1
-						{linear
-							{min 4}
-							{max 6.5 1.5}
-						}
-					}
-					{visibility 1
-						{## peak
-							{min 0}
-							{max 0.4}
-						}
-						{linear
-							{min 0.6}
-							{max 0}
-						}
-					}
+					{highlight 0xfff5faff}
 				}
 			}
 		}
@@ -1380,40 +1738,90 @@
 			{particlesinblock 1}
 		}
 	}
-	; 2026-12-24 godny merge: layers of the CBYYY effects mod appended by the session, less 4 that repeat a shock/halo/flash/killzone/light RobZ has (option C of question fxdet-q1)
+	{#+ particleview "explosion up"
+		{generator
+			{totalparticles 5}
+			{particlesinblock 5}
+			{emissionarea
+				{radius 3.25 3.25}
+				{alpha0 10 5}
+				{alpha1 25 5}
+				{distributionlaw sphere}
+				{## distributionlaw disk}
+			}
+			{particleinit
+				{speed 2.275 1.1375}
+				{lifetime 1 0.35}
+			}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{mover
+			{damping 0.955}
+			{gravity
+				{value -0.013}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/_bmp/explosion/boom"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 180 20}
+					{scale 0.65
+						{linear
+							{min 0.4225 0.1398}
+							{max 1.3 0.4225}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.8}
+							{max 0}
+						}
+					}
+				}
+			}
+		}
+		{notifyowner}
+	}
 	{#+ particleview "kaboom ground"
 		{generator
 			{totalparticles 1}
 			{particlesinblock 1}
 			{emissionarea
-				{radius 1 1}
+				{radius 0.65 0.65}
 				{alpha0 0}
 				{alpha1 0}
 			}
 			{particleinit
-				{speed 0.25}
-				{lifetime 0.3 0.1}
+				{speed 0.3575}
+				{lifetime 0.5 0.15}
 			}
 			{timetolive 0.1}
 			{axisz}
 		}
-		{offset 0 0 10}
+		{offset 0 0 26}
 		{mover
 			{damping 0.955}
 			{gravity
 				{value 0}
 			}
+			{nodependonwind}
 		}
 		{visualizer
 			{stage 
 				{sprite "$/explosion/exp_muzzle_01_cook"
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.05}
-							{max 1.5}
+							{min 0.0325}
+							{max 1.625}
 						}
 					}
-					{preturn 90 0}
+					{preturn 90}
 					{timer
 						{mode play }
 						{duration -1}
@@ -1429,28 +1837,202 @@
 			}
 		}
 	}
-	{#+ particleview "fire brust big"
-		{delay 0.025}
+	{#+ particleview "kaboom up a"
+		{delay 0.05}
 		{generator
-			{totalparticles 5}
-			{particlesinblock 5}
+			{totalparticles 2}
+			{particlesinblock 2}
 			{emissionarea
-				{radius 2.5 2.5}
+				{radius 0.65}
+				{alpha0 0}
+				{alpha1 1}
+			}
+			{particleinit
+				{speed 4.225 1.3975}
+				{lifetime 0.5 0.15}
+			}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{offset 0 0 6.5}
+		{mover
+			{damping 0.955}
+			{gravity
+				{value -0.013}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/exp_muzzle_01_cook"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn -25 -35}
+					{scale 0.65
+						{npower
+							{min 0.325}
+							{max 2.275}
+							{pow 0.5}
+						}
+					}
+					{light 1
+						{linear
+							{min 0.75}
+							{max 0}
+						}
+					}
+					{highlight 0xffc455}
+				}
+			}
+		}
+	}
+	{#+ particleview "fire burst ground"
+		{delay 0.05}
+		{generator
+			{totalparticles 1}
+			{particlesinblock 1}
+			{emissionarea
+				{radius 0.065 0.065}
+				{alpha0 0}
+				{alpha1 2.5}
+			}
+			{particleinit
+				{speed 0.1625}
+				{lifetime 0.65}
+			}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{offset 0 0 9.75}
+		{mover
+			{damping 0.95}
+			{gravity
+				{value 0}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/_bmp/explosion/faerog"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.325}
+							{max 1.625}
+							{pow 0.5}
+						}
+					}
+					{light 1
+						{peak
+							{min 0}
+							{max 1}
+						}
+					}
+					{highlight 0xffc455}
+					{preturn -90}
+				}
+				{flags trace }
+			}
+		}
+	}
+	{#+ particleview "fire brust big a"
+		{delay 0.05}
+		{generator
+			{totalparticles 4}
+			{particlesinblock 4}
+			{emissionarea
+				{radius 9.75 9.75}
 				{alpha0 0 5}
 				{alpha1 50 5}
 				{distributionlaw sphere}
 			}
 			{particleinit
-				{speed 3.5 1.165}
-				{lifetime 0.3 0.1}
+				{speed 3.25 0.325}
+				{lifetime 0.35 0.115}
 			}
 			{timetolive 0.1}
 			{axisz}
 		}
+		{offset 0 0 6.5}
 		{mover
 			{damping 0.995}
 			{gravity
-				{value -0.01}
+				{value -0.013}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/fire_shot5"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 30}
+						}
+					}
+					{scalex 0.65
+						{linear
+							{min 0.0325 0.0097}
+							{max 0.65 0.13}
+						}
+					}
+					{scaley 0.65
+						{linear
+							{min 0.0325 0.0097}
+							{max 0.65 0.13}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{highlight 0xffc455}
+				}
+			}
+		}
+		{notifyowner}
+	}
+	{#+ particleview "fire brust big b"
+		{delay 0.05}
+		{generator
+			{totalparticles 8}
+			{particlesinblock 8}
+			{emissionarea
+				{radius 9.75 9.75}
+				{alpha0 0 5}
+				{alpha1 50 5}
+				{distributionlaw sphere}
+			}
+			{particleinit
+				{speed 3.25 0.325}
+				{lifetime 0.45 0.15}
+			}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{offset 0 0 6.5}
+		{mover
+			{damping 0.995}
+			{gravity
+				{value -0.013}
 			}
 			{nodependonwind}
 		}
@@ -1468,10 +2050,11 @@
 							{max 0 30}
 						}
 					}
-					{scale 1
-						{linear
-							{min 0.015 0.005}
-							{max 0.175 0.035}
+					{scale 0.65
+						{npower
+							{min 0.0065}
+							{max 0.26 0.052}
+							{pow 0.55}
 						}
 					}
 					{light 1
@@ -1482,6 +2065,34 @@
 					}
 					{highlight 0xff7d32}
 				}
+				{sprite "$/additional/fire_shot4"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 30}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.0065}
+							{max 0.52 0.104}
+							{pow 0.55}
+						}
+					}
+					{light 1
+						{power
+							{min 1}
+							{max 0}
+							{pow 1}
+						}
+					}
+					{highlight 0xffc455}
+				}
 			}
 		}
 		{notifyowner}
@@ -1489,16 +2100,16 @@
 	{#+ particleview "fire burst ground slow"
 		{delay 0.1}
 		{generator
-			{totalparticles 5}
-			{particlesinblock 5}
+			{totalparticles 4}
+			{particlesinblock 4}
 			{emissionarea
-				{radius 1 1}
+				{radius 2.6 2.6}
 				{alpha0 0}
-				{alpha1 10}
+				{alpha1 25}
 			}
 			{particleinit
-				{speed 10.5 8.5}
-				{lifetime 0.5 0.15}
+				{speed 9.425 8.125}
+				{lifetime 0.75 0.25}
 			}
 			{timetolive 0.1}
 			{axisz}
@@ -1506,7 +2117,7 @@
 		{mover
 			{damping 0.5}
 			{gravity
-				{value 0.005}
+				{value 0.0033}
 			}
 			{nodependonwind}
 		}
@@ -1524,10 +2135,10 @@
 							{max 0 100}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.2 0.065}
-							{max 0.4 0.135}
+							{min 0.195 0.065}
+							{max 0.39 0.13}
 						}
 					}
 					{light 1
@@ -1545,23 +2156,23 @@
 						{mode play }
 						{duration -1}
 					}
-					{preturn 90 0}
+					{preturn 90}
 					{turn 1
 						{linear
 							{min 0}
-							{max 0 0}
+							{max 0}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{linear
-							{min 0.2 0.065}
-							{max 0.2 0.065}
+							{min 0.195 0.065}
+							{max 0.195 0.065}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{linear
-							{min 0.2 0.065}
-							{max 0.6 0.2}
+							{min 0.195 0.065}
+							{max 0.585 0.195}
 						}
 					}
 					{light 1
@@ -1578,60 +2189,127 @@
 		}
 		{notifyowner}
 	}
-	{#+ particleview "sparks cluster fly"
+	{#+ particleview "fire up down"
+		{delay 0.15}
 		{entitygenerator
-			{totalparticles 8}
-			{particlesinblock 8}
+			{totalparticles 4}
+			{particlesinblock 4}
 			{emissionarea
-				{radius 1 1}
+				{radius 0.065}
 				{alpha0 0}
-				{alpha1 55 0}
+				{alpha1 10 5}
 			}
 			{particleinit
-				{speed 27.5 13.75}
-				{lifetime 0.75 0.375}
+				{speed 7.256 2.0156}
+				{lifetime 1.5}
 			}
 			{axisz}
 			{entity "fx_piece"
-				{fx "sparks_exp3s"}
+				{fx "smoke_barrel_small_cb"}
 			}
 		}
 		{notifyowner}
 	}
-	{##+ particleview "sparks cluster fly"
+	{#+ particleview "fire up down"
+		{delay 0.15}
 		{entitygenerator
-			{totalparticles 5}
-			{particlesinblock 5}
+			{totalparticles 6}
+			{particlesinblock 6}
 			{emissionarea
-				{radius 1 1}
+				{radius 0.065}
 				{alpha0 0}
-				{alpha1 55 0}
+				{alpha1 20.5 12.5}
 			}
 			{particleinit
-				{speed 27.5 13.75}
-				{lifetime 0.75 0.375}
+				{speed 7.256 2.0156}
+				{lifetime 1.5}
 			}
 			{axisz}
 			{entity "fx_piece"
-				{fx "sparks_exp3s"}
+				{fx "smoke_aero_small_cb"}
 			}
 		}
 		{notifyowner}
+	}
+	{#+ particleview "sparks cluster fly"
+		{entitygenerator
+			{totalparticles 6}
+			{particlesinblock 6}
+			{emissionarea
+				{radius 0.65 0.65}
+				{alpha0 0}
+				{alpha1 60}
+			}
+			{particleinit
+				{speed 28.2179 14.109}
+				{lifetime 1 0.5}
+			}
+			{axisz}
+			{entity "fx_piece"
+				{fx "sparks_exp3"}
+			}
+		}
+		{notifyowner}
+	}
+	{#+ particleview "sparks cluster fly"
+		{entitygenerator
+			{totalparticles 4}
+			{particlesinblock 4}
+			{emissionarea
+				{radius 0.65 0.65}
+				{alpha0 0}
+				{alpha1 60}
+			}
+			{particleinit
+				{speed 28.2179 14.109}
+				{lifetime 1 0.5}
+			}
+			{axisz}
+			{entity "fx_piece"
+				{fx "sparks_exp3"}
+			}
+		}
+		{notifyowner}
+	}
+	{#+ particleview "pieces light"
+		{entitygenerator
+			{totalparticles 15}
+			{particlesinblock 15}
+			{emissionarea
+				{radius 0.65 0.65}
+				{alpha0 0}
+				{alpha1 55}
+			}
+			{particleinit
+				{speed 20.1556 4.0311}
+				{lifetime 3.25 0.5}
+			}
+			{axisz}
+			{entity "#flotsam2"
+				{fx "grenade_debris_shade_cb"}
+			}
+			{entity "#stone01"
+				{fx "grenade_debris_cb"}
+			}
+			{entity "#grunt2"
+				{fx "dust_small_cb"}
+			}
+		}
 	}
 	{#+ particleview "sparkles burst puff a"
 		{generator
-			{totalparticles 50}
-			{particlesinblock 50}
+			{totalparticles 38}
+			{particlesinblock 38}
 			{emissionarea
-				{radius 0.1 0.1}
-				{alpha0 0 0}
-				{alpha1 7.5 0}
+				{radius 0.065 0.065}
+				{alpha0 0}
+				{alpha1 7.5}
 				{## distributionlaw sphere}
 				{psi 180 180}
-				{theta 35 25}
+				{theta 45 25}
 			}
 			{particleinit
-				{speed 4.5 1.75}
+				{speed 3.25 1.1375}
 				{lifetime 1.25 0.5}
 			}
 			{timetolive 0.1}
@@ -1641,7 +2319,7 @@
 		{mover
 			{damping 0.995}
 			{gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{nodependonwind}
 		}
@@ -1665,19 +2343,19 @@
 							{max 0}
 						}
 					}
-					{scalex 
+					{scalex 0.65
 						{linear
-							{min 0.75}
-							{max 0.225 0.075}
+							{min 0.4875}
+							{max 0.1463 0.0488}
 						}
 					}
-					{scaley 
+					{scaley 0.65
 						{linear
-							{min 0.225}
-							{max 0.075}
+							{min 0.1463}
+							{max 0.0488}
 						}
 					}
-					{preturn 90 0}
+					{preturn 90}
 					{highlight 0xff7d32}
 				}
 			}
@@ -1686,18 +2364,18 @@
 	}
 	{#+ particleview "sparkles burst puff b"
 		{generator
-			{totalparticles 50}
-			{particlesinblock 50}
+			{totalparticles 38}
+			{particlesinblock 38}
 			{emissionarea
-				{radius 0.1 0.1}
-				{alpha0 0 0}
-				{alpha1 7.5 0}
+				{radius 0.065 0.065}
+				{alpha0 0}
+				{alpha1 7.5}
 				{## distributionlaw sphere}
 				{psi 180 180}
-				{theta 35 25}
+				{theta 45 25}
 			}
 			{particleinit
-				{speed 5.5 1.75}
+				{speed 3.9 1.1375}
 				{lifetime 1.25 0.5}
 			}
 			{timetolive 0.1}
@@ -1707,7 +2385,7 @@
 		{mover
 			{damping 0.995}
 			{gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{nodependonwind}
 		}
@@ -1731,19 +2409,19 @@
 							{max 0}
 						}
 					}
-					{scalex 
+					{scalex 0.65
 						{linear
-							{min 0.75}
-							{max 0.225 0.075}
+							{min 0.4875}
+							{max 0.1463 0.0488}
 						}
 					}
-					{scaley 
+					{scaley 0.65
 						{linear
-							{min 0.225}
-							{max 0.075}
+							{min 0.1463}
+							{max 0.0488}
 						}
 					}
-					{preturn 90 0}
+					{preturn 90}
 					{highlight 0xff7d32}
 				}
 			}
@@ -1752,18 +2430,18 @@
 	}
 	{#+ particleview "sparkles burst puff c"
 		{generator
-			{totalparticles 50}
-			{particlesinblock 50}
+			{totalparticles 38}
+			{particlesinblock 38}
 			{emissionarea
-				{radius 0.1 0.1}
-				{alpha0 0 0}
-				{alpha1 7.5 0}
+				{radius 0.065 0.065}
+				{alpha0 0}
+				{alpha1 7.5}
 				{## distributionlaw sphere}
 				{psi 180 180}
-				{theta 35 25}
+				{theta 45 25}
 			}
 			{particleinit
-				{speed 6.5 1.75}
+				{speed 4.55 1.1375}
 				{lifetime 1.25 0.5}
 			}
 			{timetolive 0.1}
@@ -1773,7 +2451,7 @@
 		{mover
 			{damping 0.995}
 			{gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{nodependonwind}
 		}
@@ -1797,19 +2475,19 @@
 							{max 0}
 						}
 					}
-					{scalex 
+					{scalex 0.65
 						{linear
-							{min 0.75}
-							{max 0.225 0.075}
+							{min 0.4875}
+							{max 0.1463 0.0488}
 						}
 					}
-					{scaley 
+					{scaley 0.65
 						{linear
-							{min 0.225}
-							{max 0.075}
+							{min 0.1463}
+							{max 0.0488}
 						}
 					}
-					{preturn 90 0}
+					{preturn 90}
 					{highlight 0xff7d32}
 				}
 			}
@@ -1818,16 +2496,16 @@
 	}
 	{#+ particleview "sparkles burst"
 		{generator
-			{totalparticles 100}
-			{particlesinblock 100}
+			{totalparticles 75}
+			{particlesinblock 75}
 			{emissionarea
-				{radius 3 3}
+				{radius 3.25 3.25}
 				{alpha0 0}
 				{alpha1 65 5}
 			}
 			{particleinit
-				{speed 6 3}
-				{lifetime 2 0.65}
+				{speed 5.2 2.6}
+				{lifetime 3.5 1.5}
 			}
 			{timetolive 1}
 			{axisz}
@@ -1835,7 +2513,7 @@
 		{mover
 			{damping 0.995}
 			{gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{collisions
 				{terrain}
@@ -1846,16 +2524,16 @@
 		{visualizer
 			{stage 
 				{sprite "$/additional/sparks_long"
-					{scalex 1
+					{scalex 0.65
 						{linear
-							{min 0.45 0.05}
-							{max 0.05}
+							{min 0.2925 0.0325}
+							{max 0.0325}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{linear
-							{min 0.15 0.05}
-							{max 0.05}
+							{min 0.0975 0.0325}
+							{max 0.0325}
 						}
 					}
 					{timer
@@ -1874,20 +2552,20 @@
 							{max 0}
 						}
 					}
-					{preturn 90 0}
+					{preturn 90}
 					{highlight 0xff7d32}
 				}
 				{sprite "$/additional/sparks_long"
-					{scalex 1
+					{scalex 0.65
 						{linear
-							{min 0.25 0.025}
-							{max 0.025}
+							{min 0.1625 0.0163}
+							{max 0.0163}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{linear
-							{min 0.075 0.025}
-							{max 0.025}
+							{min 0.0488 0.0163}
+							{max 0.0163}
 						}
 					}
 					{timer
@@ -1906,25 +2584,25 @@
 							{max 0}
 						}
 					}
-					{preturn 90 0}
+					{preturn 90}
 					{highlight 0xff7d32}
 				}
 				{flags trace }
 			}
 		}
-		{offset 0 0 5}
+		{offset 0 0 3.25}
 	}
 	{#+ particleview "sparks puff fast"
 		{generator
-			{totalparticles 75}
-			{particlesinblock 75}
+			{totalparticles 112}
+			{particlesinblock 112}
 			{emissionarea
-				{radius 1 1}
-				{alpha0 0 0}
+				{radius 0.65 0.65}
+				{alpha0 0}
 				{alpha1 75 10}
 			}
 			{particleinit
-				{speed 10 6}
+				{speed 10.4 5.85}
 				{lifetime 0.3 0.1}
 			}
 			{axisz}
@@ -1933,7 +2611,7 @@
 		{mover
 			{damping 0.995}
 			{gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{collisions}
 		}
@@ -1945,13 +2623,13 @@
 						{mode play }
 						{duration -1}
 					}
-					{scalex 1
+					{scalex 0.65
 						{linear
-							{min 6 2}
-							{max 0.05 0.015}
+							{min 5.2 1.95}
+							{max 0.0325 0.0097}
 						}
 					}
-					{scaley 0.05 0.015}
+					{scaley 0.0325 0.0097}
 					{visibility 1
 						{linear
 							{min 1}
@@ -1964,7 +2642,7 @@
 							{max 0}
 						}
 					}
-					{preturn 90 0}
+					{preturn 90}
 					{highlight 0xff7d32}
 				}
 			}
@@ -1975,12 +2653,12 @@
 			{totalparticles 3}
 			{particlesinblock 3}
 			{emissionarea
-				{radius 1 1}
-				{alpha0 0 0}
-				{alpha1 65 0}
+				{radius 2.6 2.6}
+				{alpha0 0}
+				{alpha1 65}
 			}
 			{particleinit
-				{speed 1.0 0.5}
+				{speed 1.1375 0.325}
 				{lifetime 6 2}
 			}
 			{timetolive 0.1}
@@ -1988,7 +2666,7 @@
 		}
 		{mover
 			{gravity
-				{value 0.15}
+				{value 0.0975}
 			}
 			{damping 0.975}
 			{collisions
@@ -2016,7 +2694,7 @@
 							{max 0}
 						}
 					}
-					{scale 0.3 0.1}
+					{scale 0.2925 0.0975}
 					{preturn 0 360}
 					{highlight 0xff7d32}
 				}
@@ -2025,269 +2703,56 @@
 		}
 		{notifyowner}
 	}
-	{#+ particleview "fuzzy dust splash up high"
+	{##+ particleview fuzzy_light
 		{generator
-			{totalparticles 25}
-			{particlesinblock 25}
+			{totalparticles 4}
+			{particlesinblock 4}
 			{emissionarea
-				{radius 8}
-				{alpha0 0 15}
-				{alpha1 0 65}
-			}
-			{particleinit
-				{speed 7.5 3.75}
-				{lifetime 3.3 1.1}
-			}
-			{timetolive 0.1}
-			{axisz}
-		}
-		{mover
-			{damping 0.955}
-			{gravity
-				{value 0}
-			}
-		}
-		{visualizer
-			{stage initial 
-				{sprite "$/additional/smoke_light5"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 15}
-						}
-					}
-					{visibility 1
-						{power
-							{min 1}
-							{max 0}
-							{pow 1}
-						}
-					}
-					{scalex 1
-						{power
-							{min 0.01}
-							{max 4.5 1.5}
-							{pow 0.75}
-						}
-					}
-					{scaley 1
-						{power
-							{min 0.001}
-							{max 1.5 0.3}
-							{pow 1}
-						}
-					}
-					{highlight 0xff323232}
-				}
-				{sprite "$/additional/smoke_light5"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 15}
-						}
-					}
-					{visibility 1
-						{power
-							{min 1}
-							{max 0}
-							{pow 1}
-						}
-					}
-					{scalex 1
-						{power
-							{min 0.01}
-							{max 4.5 1.5}
-							{pow 0.75}
-						}
-					}
-					{scaley 1
-						{power
-							{min 0.001}
-							{max 1.5 0.3}
-							{pow 1}
-						}
-					}
-					{highlight 0xf5faff}
-				}
-				{flags trace }
-			}
-		}
-		{notifyowner}
-	}
-	{#+ particleview "dust upright up down"
-		{delay 0.1}
-		{generator
-			{totalparticles 20}
-			{particlesinblock 20}
-			{emissionarea
-				{radius 11 11}
+				{radius 3.25}
 				{alpha0 0}
-				{alpha1 0 35}
+				{alpha1 20 10}
 			}
 			{particleinit
-				{speed 9 8}
-				{lifetime 6.5 1}
+				{speed 0.065}
+				{lifetime 0.3 0.1}
 			}
 			{timetolive 0.1}
 			{axisz}
 		}
 		{mover
-			{damping 0.955}
-			{collisions
-				{terrain}
-				{restitution 0.05}
-			}
-			{gravity
-				{value 0.0075}
-			}
+			{damping 0.95}
+			{nodependonwind}
 		}
 		{visualizer
 			{stage 
-				{sprite "$/additional/smoke_light5"
+				{flags trace }
+				{sprite "$/flash/flash_g03"
 					{timer
 						{mode play }
 						{duration -1}
 					}
-					{preturn 0 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 15}
+					{scalex 0.65
+						{npower
+							{min 0.1625 0.1625}
+							{max 3.575 0.1625}
+							{pow 0.5}
 						}
 					}
-					{visibility 1
-						{linear
-							{min 0.65 0.1}
+					{scaley 0.65
+						{npower
+							{min 0.1625 0.1625}
+							{max 1.3 0.1625}
+							{pow 0.5}
+						}
+					}
+					{light 1
+						{npower
+							{min 1}
 							{max 0}
-						}
-					}
-					{scalex 1
-						{power
-							{min 0.001}
-							{max 1.2 0.24}
-							{pow 1}
-						}
-					}
-					{scaley 1
-						{power
-							{min 0.01}
-							{max 2.4 0.8}
 							{pow 0.75}
 						}
 					}
-					{highlight 0xff323232}
-				}
-				{sprite "$/additional/smoke_light5"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 15}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.65 0.1}
-							{max 0}
-						}
-					}
-					{scalex 1
-						{power
-							{min 0.001}
-							{max 1.2 0.24}
-							{pow 1}
-						}
-					}
-					{scaley 1
-						{power
-							{min 0.01}
-							{max 2.4 0.8}
-							{pow 0.75}
-						}
-					}
-					{highlight 0xf5faff}
-				}
-				{sprite "$/additional/smoke_light7"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 15}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.65 0.1}
-							{max 0}
-						}
-					}
-					{scalex 1
-						{power
-							{min 0.001}
-							{max 1.2 0.24}
-							{pow 1}
-						}
-					}
-					{scaley 1
-						{power
-							{min 0.01}
-							{max 2.4 0.8}
-							{pow 0.75}
-						}
-					}
-					{highlight 0xff323232}
-				}
-				{sprite "$/additional/smoke_light7"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 90 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 15}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.65 0.1}
-							{max 0}
-						}
-					}
-					{scalex 1
-						{power
-							{min 0.001}
-							{max 1.2 0.24}
-							{pow 1}
-						}
-					}
-					{scaley 1
-						{power
-							{min 0.01}
-							{max 2.4 0.8}
-							{pow 0.75}
-						}
-					}
-					{highlight 0xf5faff}
+					{highlight 0xffc455}
 				}
 			}
 		}
@@ -2295,24 +2760,24 @@
 	}
 	{##+ particleview "fuzzy dirt up down"
 		{generator
-			{totalparticles 20}
-			{particlesinblock 20}
+			{totalparticles 22}
+			{particlesinblock 22}
 			{emissionarea
-				{radius 7.5}
+				{radius 6.5}
 				{alpha0 1.5 1.5}
 				{alpha1 3 1.5}
 			}
 			{particleinit
-				{speed 5.5 3.66}
-				{lifetime 4.75}
+				{speed 3.9 2.6}
+				{lifetime 5}
 			}
 			{timetolive 0.1}
 			{axisz}
 		}
 		{mover
-			{damping 0.9995}
+			{damping 0.9975}
 			{gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{nodependonwind}
 		}
@@ -2329,17 +2794,17 @@
 							{max 0}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{power
-							{min 0.1}
-							{max 1.5 0.5}
+							{min 0.065}
+							{max 0.975 0.325}
 							{pow 1}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{power
-							{min 0.1}
-							{max 3 1}
+							{min 0.0423}
+							{max 1.2675 0.4225}
 							{pow 0.5}
 						}
 					}
@@ -2350,7 +2815,7 @@
 						}
 					}
 					{preturn 90 90}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{sprite "$/additional/smoke_light5"
 					{timer
@@ -2363,17 +2828,17 @@
 							{max 0}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{power
-							{min 0.1}
-							{max 1.5 0.5}
+							{min 0.065}
+							{max 0.975 0.325}
 							{pow 1}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{power
-							{min 0.1}
-							{max 3 1}
+							{min 0.0423}
+							{max 1.2675 0.4225}
 							{pow 0.5}
 						}
 					}
@@ -2390,17 +2855,17 @@
 		}
 		{notifyowner}
 	}
-	{#+ particleview "fuzzy shadow"
+	{##+ particleview "fuzzy shadow"
 		{generator
 			{totalparticles 1}
 			{particlesinblock 1}
 			{emissionarea
-				{radius 1 1}
+				{radius 0.65 0.65}
 				{alpha0 0}
 				{alpha1 0}
 			}
 			{particleinit
-				{speed 0.05 0.05}
+				{speed 0.0325 0.0325}
 				{lifetime 2.005 0.5}
 			}
 			{timetolive 0.1}
@@ -2409,7 +2874,7 @@
 		{mover
 			{damping 0.955}
 			{gravity
-				{value 0.02}
+				{value 0.013}
 			}
 			{nodependonwind}
 		}
@@ -2427,22 +2892,22 @@
 							{pow 0.5}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 1.75}
+							{min 0.0065}
+							{max 1.625}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 1.75}
+							{min 0.0065}
+							{max 1.625}
 							{pow 0.5}
 						}
 					}
 					{preturn -90}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{sprite "$/additional/smoke_debris4"
 					{timer
@@ -2456,42 +2921,42 @@
 							{pow 0.5}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 1.75}
+							{min 0.0065}
+							{max 1.625}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 1.75}
+							{min 0.0065}
+							{max 1.625}
 							{pow 0.5}
 						}
 					}
 					{preturn -90}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{flags trace }
 			}
 		}
 		{notifyowner}
 	}
-	{#+ particleview "fuzzy burst flags"
+	{##+ particleview "fuzzy burst flags"
 		{delay 0.05}
 		{generator
-			{totalparticles 5}
-			{particlesinblock 5}
+			{totalparticles 4}
+			{particlesinblock 4}
 			{emissionarea
-				{radius 5 5}
-				{alpha0 0 0}
-				{alpha1 5 0}
+				{radius 3.25 3.25}
+				{alpha0 0}
+				{alpha1 5}
 				{## distributionlaw disk}
 				{distributionlaw sphere}
 			}
 			{particleinit
-				{speed 1 0.1}
+				{speed 0.65 0.065}
 				{lifetime 2.005 0.5}
 			}
 			{axisz}
@@ -2499,7 +2964,7 @@
 		}
 		{mover
 			{gravity
-				{value -0.01}
+				{value -0.0065}
 			}
 			{damping 0.5}
 			{nodependonwind}
@@ -2518,22 +2983,22 @@
 							{pow 0.75}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 1}
+							{min 0.0065}
+							{max 0.975}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 1.5}
+							{min 0.0065}
+							{max 1.3}
 							{pow 0.5}
 						}
 					}
 					{preturn 90}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{sprite "$/additional/smoke_debris4"
 					{timer
@@ -2547,17 +3012,17 @@
 							{pow 0.75}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 1}
+							{min 0.0065}
+							{max 0.975}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 1.5}
+							{min 0.0065}
+							{max 1.3}
 							{pow 0.5}
 						}
 					}
@@ -2576,22 +3041,22 @@
 							{pow 0.75}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 1.5}
+							{min 0.0065}
+							{max 1.3}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 1.5}
+							{min 0.0065}
+							{max 1.3}
 							{pow 0.5}
 						}
 					}
 					{preturn 90}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{sprite "$/additional/smoke_debris3"
 					{timer
@@ -2605,17 +3070,17 @@
 							{pow 0.75}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 1.5}
+							{min 0.0065}
+							{max 1.3}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 1.5}
+							{min 0.0065}
+							{max 1.3}
 							{pow 0.5}
 						}
 					}
@@ -2626,17 +3091,206 @@
 			}
 		}
 	}
-	{#+ particleview "fuzzy_burst big"
+	{##+ particleview "fuzzy_burst big"
 		{generator
-			{totalparticles 10}
-			{particlesinblock 10}
+			{totalparticles 38}
+			{particlesinblock 38}
 			{emissionarea
-				{radius 15}
+				{radius 16.25}
+				{alpha0 42.5 5}
+				{alpha1 57.5 5}
+				{distributionlaw sphere}
+			}
+			{particleinit
+				{speed 6.5 3.25}
+				{lifetime 4 1.35}
+			}
+			{ownerspeed}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{mover
+			{gravity
+				{value 0}
+			}
+			{damping 0.965}
+			{## nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 15}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.5}
+						}
+					}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.2925}
+							{max 1.3}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0292}
+							{max 0.65}
+							{pow 0.75}
+						}
+					}
+					{preturn 0 180}
+					{highlight 0xe1e1e1}
+				}
+				{sprite "$/additional/smoke_light7"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 15}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.5}
+						}
+					}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.2925}
+							{max 0.65}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0292}
+							{max 1.3}
+							{pow 0.75}
+						}
+					}
+					{preturn 0 180}
+					{highlight 0xffa08b74}
+				}
+				{sprite "$/additional/smoke_cloud1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 15}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.5}
+						}
+					}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.2925}
+							{max 1.3}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0292}
+							{max 0.65}
+							{pow 0.75}
+						}
+					}
+					{preturn 45 180}
+					{highlight 0xffc6aa82}
+				}
+				{sprite "$/additional/smoke_cloud1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 15}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.5}
+						}
+					}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.2925}
+							{max 1.3}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0292}
+							{max 0.65}
+							{pow 0.75}
+						}
+					}
+					{preturn 45 180}
+					{greenlight 1
+						{linear
+							{min 0.25}
+							{max 0.75}
+						}
+					}
+					{redlight 1
+						{linear
+							{min 0.25}
+							{max 0.75}
+						}
+					}
+					{bluelight 1
+						{linear
+							{min 0.25}
+							{max 0.75}
+						}
+					}
+				}
+				{flags trace }
+			}
+		}
+		{notifyowner}
+	}
+	{##+ particleview "fuzzy_burst big"
+		{generator
+			{totalparticles 8}
+			{particlesinblock 8}
+			{emissionarea
+				{radius 19.5}
 				{alpha0 0}
 				{alpha1 25 15}
 			}
 			{particleinit
-				{speed 0.5 0.5}
+				{speed 0.325 0.325}
 				{lifetime 2.005 0.5}
 			}
 			{timetolive 0.1}
@@ -2645,7 +3299,7 @@
 		{mover
 			{damping 0.995}
 			{## gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{nodependonwind}
 		}
@@ -2663,22 +3317,22 @@
 							{pow 1}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 0.9 0.2}
+							{min 0.0065}
+							{max 0.78 0.13}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 0.95 0.25}
+							{min 0.0065}
+							{max 0.8125 0.1625}
 							{pow 0.5}
 						}
 					}
 					{preturn 90 5}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{sprite "$/additional/smoke_debris1"
 					{timer
@@ -2692,17 +3346,17 @@
 							{pow 1}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 0.7 0.15}
+							{min 0.0065}
+							{max 0.65 0.0975}
 							{pow 0.45}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 0.95 0.25}
+							{min 0.0065}
+							{max 0.8125 0.1625}
 							{pow 0.5}
 						}
 					}
@@ -2714,17 +3368,17 @@
 		}
 		{notifyowner}
 	}
-	{#+ particleview "fuzzy_rotate little"
+	{##+ particleview "fuzzy_rotate little"
 		{generator
-			{totalparticles 30}
-			{particlesinblock 30}
+			{totalparticles 22}
+			{particlesinblock 22}
 			{emissionarea
-				{radius 10}
-				{alpha0 30}
-				{alpha1 40 5}
+				{radius 13}
+				{alpha0 40}
+				{alpha1 50 5}
 			}
 			{particleinit
-				{speed 0.5 0.5}
+				{speed 0.325 0.325}
 				{lifetime 2.005 0.5}
 			}
 			{timetolive 0.1}
@@ -2733,7 +3387,7 @@
 		{mover
 			{damping 0.995}
 			{## gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{nodependonwind}
 		}
@@ -2751,22 +3405,22 @@
 							{pow 1}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 0.7 0.15}
+							{min 0.0065}
+							{max 0.715 0.0975}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 0.7 0.15}
+							{min 0.0065}
+							{max 0.585 0.0975}
 							{pow 0.5}
 						}
 					}
 					{preturn 90}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{sprite "$/additional/dirt_exp5"
 					{timer
@@ -2780,17 +3434,17 @@
 							{pow 1}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.01}
-							{max 0.7 0.15}
+							{min 0.0065}
+							{max 0.715 0.0975}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.01}
-							{max 0.7 0.15}
+							{min 0.0065}
+							{max 0.585 0.0975}
 							{pow 0.5}
 						}
 					}
@@ -2802,24 +3456,228 @@
 		}
 		{notifyowner}
 	}
-	{#+ particleview "fuzzy ground"
+	{##+ particleview "fuzzy_rotate big"
+		{generator
+			{totalparticles 38}
+			{particlesinblock 38}
+			{emissionarea
+				{radius 13}
+				{alpha0 40}
+				{alpha1 50 5}
+			}
+			{particleinit
+				{speed 0.325 0.325}
+				{lifetime 2.005 0.5}
+			}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{mover
+			{damping 0.995}
+			{## gravity
+				{value 0.065}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_debris4a"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 0.75}
+						}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.0065}
+							{max 1.1375}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0065}
+							{max 0.65}
+							{pow 0.5}
+						}
+					}
+					{preturn 90}
+					{highlight 0xff323232}
+				}
+				{sprite "$/additional/smoke_debris4"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 0.75}
+						}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.0065}
+							{max 1.1375}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0065}
+							{max 0.65}
+							{pow 0.5}
+						}
+					}
+					{preturn 90}
+					{highlight 0xffc6aa82}
+				}
+				{sprite "$/_bmp/explosion/artilleryblast0000"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 0.75}
+						}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.0065}
+							{max 1.1375}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0065}
+							{max 0.65}
+							{pow 0.5}
+						}
+					}
+					{preturn 90}
+					{highlight 0xff323232}
+				}
+				{sprite "$/_bmp/explosion/artilleryblast0003"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 0.75}
+						}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.0065}
+							{max 1.1375}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0065}
+							{max 0.65}
+							{pow 0.5}
+						}
+					}
+					{preturn 90}
+					{highlight 0xffc6aa82}
+				}
+				{sprite "$/_bmp/explosion/artilleryblast0001"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 0.75}
+						}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.0065}
+							{max 1.4625}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0065}
+							{max 0.65}
+							{pow 0.5}
+						}
+					}
+					{preturn 90}
+					{highlight 0xff323232}
+				}
+				{sprite "$/_bmp/explosion/artilleryblast0002"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 0.75}
+						}
+					}
+					{scalex 0.65
+						{npower
+							{min 0.0065}
+							{max 1.4625}
+							{pow 0.5}
+						}
+					}
+					{scaley 0.65
+						{npower
+							{min 0.0065}
+							{max 0.65}
+							{pow 0.5}
+						}
+					}
+					{preturn 90}
+					{highlight 0xffc6aa82}
+				}
+				{flags trace }
+			}
+		}
+		{notifyowner}
+	}
+	{##+ particleview "fuzzy ground"
 		{delay 0.05}
 		{generator
 			{totalparticles 3}
 			{particlesinblock 3}
 			{emissionarea
-				{radius 10 10}
+				{radius 6.5 6.5}
 				{alpha0 0}
 				{alpha1 0}
 			}
 			{particleinit
-				{speed 0.05 0.05}
+				{speed 0.0325 0.0325}
 				{lifetime 3 1}
 			}
 			{timetolive 0.1}
 			{axisz}
 		}
-		{offset 0 0 2.5}
+		{offset 0 0 1.625}
 		{mover
 			{damping 0.955}
 			{gravity
@@ -2841,32 +3699,32 @@
 							{pow 1}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{npower
-							{min 0.25}
-							{max 2.25}
+							{min 0.1625}
+							{max 1.95}
 							{pow 1.5}
 						}
 					}
 					{preturn -90}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{flags ground }
 			}
 		}
 		{notifyowner}
 	}
-	{#+ particleview "fuzzy splash high"
+	{##+ particleview "fuzzy splash high"
 		{generator
-			{totalparticles 15}
-			{particlesinblock 15}
+			{totalparticles 22}
+			{particlesinblock 22}
 			{emissionarea
-				{radius 0.1 0.1}
+				{radius 0.065 0.065}
 				{alpha0 5}
 				{alpha1 35 5}
 			}
 			{particleinit
-				{speed 6 2}
+				{speed 5.85 1.3}
 				{lifetime 0.75 0.25}
 			}
 			{axisz}
@@ -2874,7 +3732,7 @@
 		}
 		{mover
 			{## gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{damping 0.995}
 			{nodependonwind}
@@ -2893,22 +3751,22 @@
 						{mode play }
 						{duration -1}
 					}
-					{scalex 1
+					{scalex 0.65
 						{power
-							{min 0.1}
-							{max 3.0}
+							{min 0.0423}
+							{max 1.4788}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{power
-							{min 0.05}
-							{max 0.6}
+							{min 0.0325}
+							{max 0.455}
 							{pow 1}
 						}
 					}
 					{preturn 0 180}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{sprite "$/additional/smoke_light7"
 					{visibility 1
@@ -2922,17 +3780,17 @@
 						{mode play }
 						{duration -1}
 					}
-					{scalex 1
+					{scalex 0.65
 						{power
-							{min 0.1}
-							{max 3.0}
+							{min 0.0423}
+							{max 1.4788}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{power
-							{min 0.05}
-							{max 0.6}
+							{min 0.0325}
+							{max 0.455}
 							{pow 1}
 						}
 					}
@@ -2944,25 +3802,25 @@
 		}
 		{notifyowner}
 	}
-	{#+ particleview "fuzzy splash rotate up down"
+	{##+ particleview "fuzzy splash rotate up down"
 		{generator
-			{totalparticles 20}
-			{particlesinblock 20}
+			{totalparticles 26}
+			{particlesinblock 26}
 			{emissionarea
-				{radius 15 15}
-				{alpha0 47.5}
-				{alpha1 57.5 5}
+				{radius 19.5 19.5}
+				{alpha0 55}
+				{alpha1 65 5}
 			}
 			{particleinit
-				{speed 5 1.65}
-				{lifetime 0.75 0.25}
+				{speed 5.2 1.7225}
+				{lifetime 1 0.25}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
 		{mover
 			{gravity
-				{value 0.09}
+				{value 0.065}
 			}
 			{damping 0.995}
 			{nodependonwind}
@@ -2981,22 +3839,22 @@
 						{mode play }
 						{duration -1}
 					}
-					{scalex 1
+					{scalex 0.65
 						{power
-							{min 0.1}
-							{max 2.25 0.225}
+							{min 0.0423}
+							{max 1.5844 0.1584}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{power
-							{min 0.05}
-							{max 0.7}
+							{min 0.0325}
+							{max 0.65}
 							{pow 1}
 						}
 					}
 					{preturn 0 180}
-					{highlight 0xf5faff}
+					{highlight 0xff323232}
 				}
 				{sprite "$/additional/smoke_light3"
 					{visibility 1
@@ -3010,17 +3868,17 @@
 						{mode play }
 						{duration -1}
 					}
-					{scalex 1
+					{scalex 0.65
 						{power
-							{min 0.1}
-							{max 2.25 0.225}
+							{min 0.0423}
+							{max 1.5844 0.1584}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{power
-							{min 0.05}
-							{max 0.7}
+							{min 0.0325}
+							{max 0.65}
 							{pow 1}
 						}
 					}
@@ -3032,24 +3890,24 @@
 		}
 		{notifyowner}
 	}
-	{#+ particleview "fuzzy ground side shadow"
+	{##+ particleview "fuzzy ground side shadow"
 		{delay 0.05}
 		{generator
-			{totalparticles 10}
-			{particlesinblock 10}
+			{totalparticles 8}
+			{particlesinblock 8}
 			{emissionarea
-				{radius 5 5}
+				{radius 3.25 3.25}
 				{alpha0 0}
 				{alpha1 0}
 			}
 			{particleinit
-				{speed 0.05 0.05}
+				{speed 0.0325 0.0325}
 				{lifetime 2 1}
 			}
 			{timetolive 0.1}
 			{axisz}
 		}
-		{offset 0 0 2.5}
+		{offset 0 0 1.625}
 		{mover
 			{damping 0.955}
 			{gravity
@@ -3071,22 +3929,22 @@
 							{pow 0.5}
 						}
 					}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.25}
-							{max 1.25}
+							{min 0.1625}
+							{max 1.3}
 							{pow 0.75}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.25}
-							{max 1}
+							{min 0.1625}
+							{max 1.1375}
 							{pow 0.75}
 						}
 					}
 					{preturn 90 360}
-					{highlight 0x050505}
+					{highlight 0x50505}
 				}
 				{flags ground }
 			}
@@ -3096,25 +3954,25 @@
 	{#+ particleview "little dirt up high"
 		{delay 0.15}
 		{generator
-			{totalparticles 20}
-			{particlesinblock 20}
+			{totalparticles 15}
+			{particlesinblock 15}
 			{emissionarea
-				{radius 5 5}
+				{radius 3.25 3.25}
 				{alpha0 0}
-				{alpha1 25 0}
+				{alpha1 25}
 			}
 			{particleinit
-				{speed 6.5 1.25}
+				{speed 5.525 0.8125}
 				{lifetime 4 0.5}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 5}
+		{offset 0 0 3.25}
 		{mover
 			{damping 0.995}
 			{gravity
-				{value 0.1}
+				{value 0.065}
 			}
 			{nodependonwind}
 		}
@@ -3132,10 +3990,10 @@
 						}
 					}
 					{preturn 100 100}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.5}
+							{min 0.0975 0.0325}
+							{max 0.975 0.325}
 						}
 					}
 					{visibility 1
@@ -3158,10 +4016,10 @@
 						}
 					}
 					{preturn 100 100}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.5}
+							{min 0.0975 0.0325}
+							{max 0.975 0.325}
 						}
 					}
 					{visibility 1
@@ -3184,10 +4042,10 @@
 						}
 					}
 					{preturn 100 100}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.5}
+							{min 0.0975 0.0325}
+							{max 0.975 0.325}
 						}
 					}
 					{visibility 1
@@ -3196,7 +4054,7 @@
 							{max 0}
 						}
 					}
-					{highlight 0xffc6aa82}
+					{highlight 0xffd6dade}
 				}
 			}
 		}
@@ -3204,28 +4062,28 @@
 	{#+ particleview "dirt up down a"
 		{delay 0.1}
 		{generator
-			{totalparticles 15}
-			{particlesinblock 15}
+			{totalparticles 11}
+			{particlesinblock 11}
 			{emissionarea
-				{radius 5 5}
+				{radius 3.25 3.25}
 				{alpha0 0}
-				{alpha1 7.5 0}
+				{alpha1 7.5}
 				{## distributionlaw sphere}
 				{psi 180 180}
 				{theta 30 15}
 			}
 			{particleinit
-				{speed 7 5}
-				{lifetime 1.75 0.25}
+				{speed 5.2 3.9}
+				{lifetime 2 0.25}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 5}
+		{offset 0 0 3.25}
 		{mover
 			{damping 0.985}
 			{gravity
-				{value 0.2}
+				{value 0.13}
 			}
 			{nodependonwind}
 		}
@@ -3243,17 +4101,17 @@
 						}
 					}
 					{preturn 0 180}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1 0.335}
+							{min 0.065 0.0228}
+							{max 0.975 0.325}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1.25 0.4165}
+							{min 0.065 0.0228}
+							{max 1.3 0.4323}
 							{pow 1}
 						}
 					}
@@ -3277,17 +4135,17 @@
 						}
 					}
 					{preturn 90 180}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1 0.335}
+							{min 0.065 0.0228}
+							{max 0.975 0.325}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1.25 0.4165}
+							{min 0.065 0.0228}
+							{max 1.3 0.4323}
 							{pow 1}
 						}
 					}
@@ -3305,28 +4163,28 @@
 	{#+ particleview "dirt up down b"
 		{delay 0.1}
 		{generator
-			{totalparticles 15}
-			{particlesinblock 15}
+			{totalparticles 11}
+			{particlesinblock 11}
 			{emissionarea
-				{radius 5 5}
+				{radius 3.25 3.25}
 				{alpha0 0}
-				{alpha1 7.5 0}
+				{alpha1 7.5}
 				{## distributionlaw sphere}
 				{psi 180 180}
 				{theta 30 15}
 			}
 			{particleinit
-				{speed 7 5}
-				{lifetime 1.75 0.25}
+				{speed 5.2 3.9}
+				{lifetime 2 0.25}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 5}
+		{offset 0 0 3.25}
 		{mover
 			{damping 0.985}
 			{gravity
-				{value 0.2}
+				{value 0.13}
 			}
 			{nodependonwind}
 		}
@@ -3344,17 +4202,17 @@
 						}
 					}
 					{preturn 0 180}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1 0.335}
+							{min 0.065 0.0228}
+							{max 0.975 0.325}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1.25 0.4165}
+							{min 0.065 0.0228}
+							{max 1.3 0.4323}
 							{pow 1}
 						}
 					}
@@ -3378,17 +4236,17 @@
 						}
 					}
 					{preturn 90 180}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1 0.335}
+							{min 0.065 0.0228}
+							{max 0.975 0.325}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1.25 0.4165}
+							{min 0.065 0.0228}
+							{max 1.3 0.4323}
 							{pow 1}
 						}
 					}
@@ -3406,28 +4264,28 @@
 	{#+ particleview "dirt up down c"
 		{delay 0.1}
 		{generator
-			{totalparticles 15}
-			{particlesinblock 15}
+			{totalparticles 11}
+			{particlesinblock 11}
 			{emissionarea
-				{radius 5 5}
+				{radius 3.25 3.25}
 				{alpha0 0}
-				{alpha1 7.5 0}
+				{alpha1 7.5}
 				{## distributionlaw sphere}
 				{psi 180 180}
 				{theta 30 15}
 			}
 			{particleinit
-				{speed 7 5}
-				{lifetime 1.75 0.25}
+				{speed 5.2 3.9}
+				{lifetime 2 0.25}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 5}
+		{offset 0 0 3.25}
 		{mover
 			{damping 0.985}
 			{gravity
-				{value 0.2}
+				{value 0.13}
 			}
 			{nodependonwind}
 		}
@@ -3445,17 +4303,17 @@
 						}
 					}
 					{preturn 0 180}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1 0.335}
+							{min 0.065 0.0228}
+							{max 0.975 0.325}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1.25 0.4165}
+							{min 0.065 0.0228}
+							{max 1.3 0.4323}
 							{pow 1}
 						}
 					}
@@ -3479,17 +4337,17 @@
 						}
 					}
 					{preturn 90 180}
-					{scalex 1
+					{scalex 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1 0.335}
+							{min 0.065 0.0228}
+							{max 0.975 0.325}
 							{pow 0.5}
 						}
 					}
-					{scaley 1
+					{scaley 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1.25 0.4165}
+							{min 0.065 0.0228}
+							{max 1.3 0.4323}
 							{pow 1}
 						}
 					}
@@ -3505,27 +4363,27 @@
 		}
 	}
 	{#+ particleview "dirt up down"
-		{delay 0.1}
+		{delay 0.15}
 		{generator
-			{totalparticles 15}
-			{particlesinblock 15}
+			{totalparticles 12}
+			{particlesinblock 12}
 			{emissionarea
-				{radius 5 5}
-				{alpha0 25 5}
+				{radius 3.25 3.25}
+				{alpha0 35 5}
 				{alpha1 45 5}
 			}
 			{particleinit
-				{speed 6.75 1.25}
+				{speed 4.55 0.8125}
 				{lifetime 2 0.25}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 5}
+		{offset 0 0 3.25}
 		{mover
 			{damping 0.985}
 			{gravity
-				{value 0.2}
+				{value 0.13}
 			}
 			{nodependonwind}
 		}
@@ -3543,10 +4401,10 @@
 						}
 					}
 					{preturn 0 180}
-					{scale 1
+					{scale 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1.375 0.4585}
+							{min 0.065 0.0228}
+							{max 1.4625 0.4875}
 							{pow 0.75}
 						}
 					}
@@ -3557,7 +4415,7 @@
 							{pow 2}
 						}
 					}
-					{highlight 0xf5faff}
+					{highlight 0xff736450}
 				}
 				{sprite "$/explosion/ground_exp2a"
 					{timer
@@ -3571,10 +4429,10 @@
 						}
 					}
 					{preturn 90 180}
-					{scale 1
+					{scale 0.65
 						{npower
-							{min 0.1 0.035}
-							{max 1.375 0.4585}
+							{min 0.065 0.0228}
+							{max 1.4625 0.4875}
 							{pow 0.75}
 						}
 					}
@@ -3589,861 +4447,871 @@
 			}
 		}
 	}
-	{#+ particleview "smoke burst up red"
-		{delay 0.15}
+	{##+ particleview "smoke cloud bigball up"
 		{generator
-			{totalparticles 4}
-			{particlesinblock 4}
+			{totalparticles 11}
+			{particlesinblock 11}
 			{emissionarea
-				{radius 6 6}
-				{alpha0 0}
-				{alpha1 25}
-			}
-			{particleinit
-				{speed 5.5 2.75}
-				{lifetime 3.75 0.5}
-			}
-			{timetolive 1}
-			{axisz}
-		}
-		{mover
-			{damping 0.955}
-			{gravity
-				{value -0.035}
-			}
-		}
-		{visualizer
-			{stage 
-				{sprite "/texture/fx/_bmp/smoke/smokeend_lightloop"
-					{turn 1
-						{linear
-							{min 0}
-							{max 20 40}
-						}
-					}
-					{scale 1
-						{linear
-							{min 1 1}
-							{max 4 1}
-						}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 1}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{light 1
-						{linear
-							{min 1}
-							{max 0.2}
-						}
-					}
-					{preturn 180 10}
-					{highlight 0xff923c}
-				}
-				{sprite "$/smoke/smokesmal4b_30"
-					{turn 1
-						{linear
-							{min 0}
-							{max 20 40}
-						}
-					}
-					{scale 1
-						{linear
-							{min 1 1}
-							{max 8 1}
-						}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 1}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{light 1
-						{linear
-							{min 1}
-							{max 0.2}
-						}
-					}
-					{preturn 180 10}
-					{highlight 0xff923c}
-				}
-			}
-		}
-	}
-	{#+ particleview "smoke burst up brown"
-		{delay 0.15}
-		{generator
-			{totalparticles 12}
-			{particlesinblock 12}
-			{emissionarea
-				{radius 11 11}
-				{alpha0 0}
-				{alpha1 35}
-			}
-			{particleinit
-				{speed 6 2.75}
-				{lifetime 4.0 0.5}
-			}
-			{timetolive 1}
-			{axisz}
-		}
-		{mover
-			{damping 0.955}
-			{gravity
-				{value -0.035}
-			}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/_bmp/smoke/smokeend_loop"
-					{turn 1
-						{linear
-							{min 0}
-							{max 20 40}
-						}
-					}
-					{scale 1
-						{linear
-							{min 1 1}
-							{max 5 1}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 1}
-						}
-					}
-					{redlight 1
-						{linear
-							{min 1}
-							{max 1}
-						}
-					}
-					{greenlight 1
-						{linear
-							{min 0.5}
-							{max 1}
-						}
-					}
-					{bluelight 1
-						{linear
-							{min 0}
-							{max 1}
-						}
-					}
-					{preturn 180 10}
-				}
-				{sprite "$/smoke/smokesmal4b_100"
-					{turn 1
-						{linear
-							{min 0}
-							{max 20 40}
-						}
-					}
-					{scale 1
-						{linear
-							{min 1 1}
-							{max 9 1}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 1}
-						}
-					}
-					{redlight 1
-						{linear
-							{min 1}
-							{max 1}
-						}
-					}
-					{greenlight 1
-						{linear
-							{min 0.5}
-							{max 1}
-						}
-					}
-					{bluelight 1
-						{linear
-							{min 0}
-							{max 1}
-						}
-					}
-					{preturn 180 10}
-				}
-			}
-		}
-	}
-	{#+ particleview "smoke burst up black"
-		{delay 0.15}
-		{generator
-			{totalparticles 15}
-			{particlesinblock 15}
-			{emissionarea
-				{radius 12 12}
-				{alpha0 0}
-				{alpha1 35}
-			}
-			{particleinit
-				{speed 5.75 2.75}
-				{lifetime 4.25 1.25}
-			}
-			{timetolive 1}
-			{axisz}
-		}
-		{mover
-			{damping 0.955}
-			{gravity
-				{value -0.035}
-			}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/_bmp/smoke/smokeend_loop"
-					{turn 1
-						{linear
-							{min 0}
-							{max 20 40}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.75 0.75}
-							{max 5.5 0.75}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 1}
-						}
-					}
-					{preturn 180 10}
-				}
-				{sprite "$/smoke/smokesmal4b_30"
-					{turn 1
-						{linear
-							{min 0}
-							{max 20 40}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.75 0.75}
-							{max 11 0.75}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 1}
-						}
-					}
-					{preturn 180 10}
-					{highlight 0x646464}
-				}
-			}
-		}
-	}
-	{#+ particleview "smoke ground cloud"
-		{delay 0.15}
-		{generator
-			{totalparticles 1}
-			{particlesinblock 1}
-			{emissionarea
-				{radius 15 15}
-				{alpha0 0}
-				{alpha1 90}
-				{speed 0.1}
-				{#+ distributionlaw sphere}
-			}
-			{particleinit
-				{speed 0.35 0.25}
-				{lifetime 2 1}
-			}
-			{axisz}
-			{timetolive 15}
-		}
-		{offset 0 0 -100}
-		{mover
-			{damping 0.955}
-			{gravity
-				{value -0.005}
-			}
-			{collisions
-				{terrain}
-				{restitution 0.1}
-			}
-		}
-		{visualizer
-			{stage 
-				{Sprite "$/additional/smoke_light1_small"
-					{Visibility 
-						{peak
-							{min 0}
-							{max 0.25}
-						}
-					}
-					{Scale
-						{Linear 
-							{min 1 0.5 }
-							{max 2 1 }
-						}
-					}
-					{Turn 
-						{Linear 
-							{min 0 0 }
-							{max 0 100 }
-						}
-					}
-					{timer
-						{Mode play }
-						{Duration -1 }
-					}
-					{preTurn 90 90 }
-				}
-			}
-		}
-	}
-	{#+ particleview "smoke cloud up"
-		{delay 0.15}
-		{generator
-			{totalparticles 15}
-			{particlesinblock 15}
-			{emissionarea
-				{radius 20 20}
-				{alpha0 0}
-				{alpha1 85}
+				{radius 6.5 6.5}
+				{alpha0 0 5}
+				{alpha1 10 5}
 				{distributionlaw disk}
+				{psi 180 180}
+				{theta 55 25}
 			}
 			{particleinit
-				{speed 4.0 4.0}
-				{lifetime 6 1.25}
+				{speed 4.55 2.275}
+				{lifetime 12 3}
 			}
 			{timetolive 0.1}
 			{axisz}
 		}
 		{offset 0 0 0}
 		{mover
-			{damping 0.955}
+			{damping 0.975}
 			{gravity
-				{value -0.025}
+				{value -0.0007}
 			}
 		}
 		{visualizer
 			{stage 
-				{sprite "$/additional/smoke_light1_small"
+				{#+ sprite "$/additional/smoke_light6"
 					{turn 1
 						{linear
 							{min 0}
-							{max 0 250}
+							{max 0 90}
 						}
 					}
-					{scale 1
-						{linear
-							{min 1.5 0.5}
-							{max 4.5 1.5}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
 						}
 					}
 					{visibility 1
-						{peak
-							{min 0}
-							{max 0.5 0.15}
+						{linear
+							{min 0.7 0.1}
+							{max 0}
 						}
 					}
+					{preturn 0 30}
 					{timer
 						{mode play }
 						{duration -1}
 					}
-					{preturn 0 180}
-					{highlight 0x323232}
+					{highlight 0xc8c8c8}
 				}
-				{sprite "$/additional/smoke_light1_small"
+				{#+ sprite "$/additional/smoke_light4"
 					{turn 1
 						{linear
 							{min 0}
-							{max 0 250}
+							{max 0 90}
 						}
 					}
-					{scale 1
-						{linear
-							{min 1.5 0.5}
-							{max 4.5 1.5}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
 						}
 					}
 					{visibility 1
-						{peak
-							{min 0}
-							{max 0.5 0.15}
+						{linear
+							{min 0.7 0.1}
+							{max 0}
 						}
 					}
+					{preturn 0 30}
 					{timer
 						{mode play }
 						{duration -1}
 					}
-					{preturn 0 180}
+					{highlight 0xe1e1e1}
+				}
+				{#+ sprite "$/additional/smoke_cloud1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xc8c8c8}
+				}
+				{#+ sprite "$/additional/smoke_cloud2"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xe1e1e1}
+				}
+				{#+ sprite "$/additional/smoke_cloud4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xc8c8c8}
+				}
+				{#+ sprite "$/additional/smoke_round1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xe1e1e1}
+				}
+				{#+ sprite "$/additional/smoke_round4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xc8c8c8}
+				}
+				{#+ sprite "$/additional/smoke_upper1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xe1e1e1}
+				}
+				{#+ sprite "$/additional/smoke_upper1a"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xc8c8c8}
+				}
+				{#+ sprite "$/additional/smoke_upper2"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 1.3 0.26}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xe1e1e1}
 				}
 			}
 		}
+		{notifyowner}
 	}
-	{#+ particleview "dust expand rotate up down"
-		{delay 0.25}
+	{##+ particleview "smoke cloud bigball rotate"
 		{generator
-			{totalparticles 30}
-			{particlesinblock 30}
+			{totalparticles 15}
+			{particlesinblock 15}
 			{emissionarea
-				{radius 15 15}
-				{alpha0 40 0}
-				{alpha1 60 10}
+				{radius 6.5 6.5}
+				{alpha0 55 5}
+				{alpha1 75 5}
 				{distributionlaw sphere}
-				{## distributionlaw disk}
+				{psi 180 180}
+				{theta 55 25}
 			}
 			{particleinit
-				{speed 5 4.5}
-				{lifetime 8 2}
+				{speed 3.575 1.1927}
+				{lifetime 12 3}
+			}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{offset 0 0 0}
+		{mover
+			{damping 0.975}
+			{gravity
+				{value 0.0033}
+			}
+		}
+		{visualizer
+			{stage 
+				{#+ sprite "$/additional/smoke_light6"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0x646464}
+				}
+				{#+ sprite "$/additional/smoke_light4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xe1e1e1}
+				}
+				{#+ sprite "$/additional/smoke_cloud1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0x646464}
+				}
+				{#+ sprite "$/additional/smoke_cloud2"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xe1e1e1}
+				}
+				{#+ sprite "$/additional/smoke_cloud4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0x646464}
+				}
+				{#+ sprite "$/additional/smoke_round1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xe1e1e1}
+				}
+				{#+ sprite "$/additional/smoke_round4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0x646464}
+				}
+				{#+ sprite "$/additional/smoke_upper1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xe1e1e1}
+				}
+				{#+ sprite "$/additional/smoke_upper1a"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0x646464}
+				}
+				{#+ sprite "$/additional/smoke_upper2"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xe1e1e1}
+				}
+			}
+		}
+		{notifyowner}
+	}
+	{##+ particleview "smoke cloud bigball burst rotate"
+		{generator
+			{totalparticles 19}
+			{particlesinblock 19}
+			{emissionarea
+				{radius 0.65 0.65}
+				{alpha0 65 5}
+				{alpha1 90 5}
+			}
+			{particleinit
+				{speed 3.9 2.1125}
+				{lifetime 12 3}
+			}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{offset 0 0 0}
+		{mover
+			{damping 0.965}
+			{gravity
+				{value 0.0033}
+			}
+		}
+		{visualizer
+			{stage 
+				{#+ sprite "$/additional/smoke_light6"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xfafafa}
+				}
+				{#+ sprite "$/additional/smoke_light4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0x969691}
+				}
+				{#+ sprite "$/additional/smoke_cloud1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xfafafa}
+				}
+				{#+ sprite "$/additional/smoke_cloud2"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0x969691}
+				}
+				{#+ sprite "$/additional/smoke_cloud4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xfafafa}
+				}
+				{#+ sprite "$/additional/smoke_round1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0x969691}
+				}
+				{#+ sprite "$/additional/smoke_round4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 90}
+						}
+					}
+					{scale 0.65
+						{npower
+							{min 0.1625 0.0553}
+							{max 0.975 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.7 0.1}
+							{max 0}
+						}
+					}
+					{preturn 0 30}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xfafafa}
+				}
+			}
+		}
+		{notifyowner}
+	}
+	{##+ particleview "smoke ground cloud"
+		{delay 0.15}
+		{generator
+			{totalparticles 1}
+			{particlesinblock 1}
+			{emissionarea
+				{radius 16.25 16.25}
+				{alpha0 0}
+				{alpha1 90}
+				{speed 0.0975}
+				{#+ distributionlaw sphere}
+			}
+			{particleinit
+				{speed 0.2275 0.1625}
+				{lifetime 2 1}
 			}
 			{axisz}
-			{timetolive 0.1}
+			{timetolive 15}
 		}
+		{offset 0 0 -65}
 		{mover
+			{damping 0.955}
 			{gravity
-				{value 0.03}
+				{value -0.0033}
 			}
 			{collisions
 				{terrain}
 				{restitution 0.1}
 			}
-			{damping 0.955}
-		}
-		{visualizer
-			{stage 
-				{#+ sprite "$/additional/smoke_light1"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{highlight 0xf5faff}
-				}
-				{#+ sprite "$/additional/smoke_light4"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{redlight 1
-						{linear
-							{min 0.5}
-							{max 0.5}
-						}
-					}
-					{greenlight 1
-						{linear
-							{min 0.4}
-							{max 0.4}
-						}
-					}
-					{bluelight 1
-						{linear
-							{min 0.3}
-							{max 0.3}
-						}
-					}
-				}
-				{#+ sprite "$/additional/smoke_light5"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{highlight 0xf5faff}
-				}
-				{#+ sprite "$/additional/smoke_light6"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{redlight 1
-						{linear
-							{min 0.5}
-							{max 0.5}
-						}
-					}
-					{greenlight 1
-						{linear
-							{min 0.4}
-							{max 0.4}
-						}
-					}
-					{bluelight 1
-						{linear
-							{min 0.3}
-							{max 0.3}
-						}
-					}
-				}
-				{#+ sprite "$/additional/smoke_light7"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{highlight 0xf5faff}
-				}
-			}
-		}
-	}
-	{#+ particleview "dust expand up lite"
-		{delay 0.25}
-		{generator
-			{totalparticles 15}
-			{particlesinblock 15}
-			{emissionarea
-				{radius 15 15}
-				{alpha0 20 0}
-				{alpha1 30 0}
-				{distributionlaw sphere}
-				{## distributionlaw disk}
-			}
-			{particleinit
-				{speed 5 4.5}
-				{lifetime 8 2}
-			}
-			{axisz}
-			{timetolive 0.1}
-		}
-		{mover
-			{gravity
-				{value 0.015}
-			}
-			{damping 0.955}
-		}
-		{visualizer
-			{stage 
-				{#+ sprite "$/additional/smoke_light1"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{highlight 0x050505}
-				}
-				{#+ sprite "$/additional/smoke_light4"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{redlight 1
-						{linear
-							{min 0.5}
-							{max 0.5}
-						}
-					}
-					{greenlight 1
-						{linear
-							{min 0.4}
-							{max 0.4}
-						}
-					}
-					{bluelight 1
-						{linear
-							{min 0.3}
-							{max 0.3}
-						}
-					}
-				}
-				{#+ sprite "$/additional/smoke_light5"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{highlight 0x050505}
-				}
-				{#+ sprite "$/additional/smoke_light6"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{redlight 1
-						{linear
-							{min 0.5}
-							{max 0.5}
-						}
-					}
-					{greenlight 1
-						{linear
-							{min 0.4}
-							{max 0.4}
-						}
-					}
-					{bluelight 1
-						{linear
-							{min 0.3}
-							{max 0.3}
-						}
-					}
-				}
-				{#+ sprite "$/additional/smoke_light7"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 250}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.15 0.05}
-							{max 1.5 0.25}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.525}
-							{max 0}
-						}
-					}
-					{preturn 180 50}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{highlight 0x050505}
-				}
-			}
-		}
-	}
-	{#+ particleview "dust up high"
-		{delay 0.1}
-		{generator
-			{totalparticles 25}
-			{particlesinblock 25}
-			{emissionarea
-				{radius 0.05 0.05}
-				{alpha0 5 5}
-				{alpha1 25 5}
-			}
-			{particleinit
-				{speed 8 4}
-				{lifetime 6 2}
-			}
-			{axisz}
-			{timetolive 0.1}
-		}
-		{mover
-			{gravity
-				{value 0.015}
-			}
-			{damping 0.95}
 		}
 		{visualizer
 			{stage 
 				{sprite "$/additional/smoke_light1_small"
-					{scale 1
-						{linear
-							{min 0.5 0.15}
-							{max 6.5 1}
+					{visibility 1
+						{peak
+							{min 0}
+							{max 0.25}
 						}
 					}
-					{visibility 1
-						{power
-							{min 1}
-							{max 0}
-							{pow 0.95}
+					{scale 0.65
+						{linear
+							{min 0.65 0.325}
+							{max 1.3 0.65}
 						}
 					}
 					{turn 1
@@ -4456,35 +5324,114 @@
 						{mode play }
 						{duration -1}
 					}
-					{preturn 90 360}
-					{highlight 0xf5faff}
+					{preturn 90 90}
 				}
 			}
 		}
-		{notifyowner}
 	}
-	{#+ particleview "dust expand up down"
+	{##+ particleview "smoke cloud up"
+		{delay 0.15}
+		{generator
+			{totalparticles 19}
+			{particlesinblock 19}
+			{emissionarea
+				{radius 19.5 19.5}
+				{alpha0 0}
+				{alpha1 85}
+				{distributionlaw disk}
+			}
+			{particleinit
+				{speed 3.25 3.25}
+				{lifetime 6 1.25}
+			}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{offset 0 0 0}
+		{mover
+			{damping 0.955}
+			{gravity
+				{value -0.0163}
+			}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light1_small"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.975 0.325}
+							{max 4.225 1.3975}
+						}
+					}
+					{visibility 1
+						{peak
+							{min 0}
+							{max 0.5 0.15}
+						}
+					}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{highlight 0x323232}
+				}
+				{sprite "$/additional/smoke_light1_small"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.975 0.325}
+							{max 4.225 1.3975}
+						}
+					}
+					{visibility 1
+						{peak
+							{min 0}
+							{max 0.5 0.15}
+						}
+					}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+				}
+			}
+		}
+	}
+	{##+ particleview "dust expand rotate up down"
 		{delay 0.25}
 		{generator
-			{totalparticles 25}
-			{particlesinblock 25}
+			{totalparticles 38}
+			{particlesinblock 38}
 			{emissionarea
-				{radius 15 15}
-				{alpha0 20 0}
-				{alpha1 30 0}
+				{radius 9.75 9.75}
+				{alpha0 40}
+				{alpha1 60 10}
 				{distributionlaw sphere}
 				{## distributionlaw disk}
 			}
 			{particleinit
-				{speed 5 4.5}
-				{lifetime 5.5 0.5}
+				{speed 4.55 4.225}
+				{lifetime 8 2}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
 		{mover
 			{gravity
-				{value 0.05}
+				{value 0.0195}
 			}
 			{collisions
 				{terrain}
@@ -4501,10 +5448,402 @@
 							{max 0 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.25 0.15}
-							{max 1 0.25}
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xfff5faff}
+				}
+				{#+ sprite "$/additional/smoke_light4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{redlight 1
+						{linear
+							{min 0.5}
+							{max 0.5}
+						}
+					}
+					{greenlight 1
+						{linear
+							{min 0.4}
+							{max 0.4}
+						}
+					}
+					{bluelight 1
+						{linear
+							{min 0.3}
+							{max 0.3}
+						}
+					}
+				}
+				{#+ sprite "$/additional/smoke_light5"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xffc8ccd0}
+				}
+				{#+ sprite "$/additional/smoke_light6"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{redlight 1
+						{linear
+							{min 0.5}
+							{max 0.5}
+						}
+					}
+					{greenlight 1
+						{linear
+							{min 0.4}
+							{max 0.4}
+						}
+					}
+					{bluelight 1
+						{linear
+							{min 0.3}
+							{max 0.3}
+						}
+					}
+				}
+				{#+ sprite "$/additional/smoke_light7"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xffe4e9ee}
+				}
+			}
+		}
+	}
+	{##+ particleview "dust expand up lite"
+		{delay 0.25}
+		{generator
+			{totalparticles 11}
+			{particlesinblock 11}
+			{emissionarea
+				{radius 9.75 9.75}
+				{alpha0 20}
+				{alpha1 30}
+				{distributionlaw sphere}
+				{## distributionlaw disk}
+			}
+			{particleinit
+				{speed 4.55 4.225}
+				{lifetime 8 2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{mover
+			{gravity
+				{value 0.0097}
+			}
+			{damping 0.955}
+		}
+		{visualizer
+			{stage 
+				{#+ sprite "$/additional/smoke_light1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xfff5faff}
+				}
+				{#+ sprite "$/additional/smoke_light4"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{redlight 1
+						{linear
+							{min 0.5}
+							{max 0.5}
+						}
+					}
+					{greenlight 1
+						{linear
+							{min 0.4}
+							{max 0.4}
+						}
+					}
+					{bluelight 1
+						{linear
+							{min 0.3}
+							{max 0.3}
+						}
+					}
+				}
+				{#+ sprite "$/additional/smoke_light5"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xffc8ccd0}
+				}
+				{#+ sprite "$/additional/smoke_light6"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{redlight 1
+						{linear
+							{min 0.5}
+							{max 0.5}
+						}
+					}
+					{greenlight 1
+						{linear
+							{min 0.4}
+							{max 0.4}
+						}
+					}
+					{bluelight 1
+						{linear
+							{min 0.3}
+							{max 0.3}
+						}
+					}
+				}
+				{#+ sprite "$/additional/smoke_light7"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.0975 0.0325}
+							{max 1.3 0.1625}
+						}
+					}
+					{visibility 1
+						{linear
+							{min 0.525}
+							{max 0}
+						}
+					}
+					{preturn 180 50}
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{highlight 0xffe4e9ee}
+				}
+			}
+		}
+	}
+	{##+ particleview "dust expand up down"
+		{delay 0.25}
+		{generator
+			{totalparticles 22}
+			{particlesinblock 22}
+			{emissionarea
+				{radius 9.75 9.75}
+				{alpha0 20}
+				{alpha1 30}
+				{distributionlaw sphere}
+				{## distributionlaw disk}
+			}
+			{particleinit
+				{speed 4.55 4.225}
+				{lifetime 5.5 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{mover
+			{gravity
+				{value 0.0325}
+			}
+			{collisions
+				{terrain}
+				{restitution 0.1}
+			}
+			{damping 0.955}
+		}
+		{visualizer
+			{stage 
+				{#+ sprite "$/additional/smoke_light1"
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.1625 0.0975}
+							{max 0.975 0.1625}
 						}
 					}
 					{visibility 1
@@ -4518,7 +5857,7 @@
 						{mode play }
 						{duration -1}
 					}
-					{highlight 0x050505}
+					{highlight 0xfff5faff}
 				}
 				{#+ sprite "$/additional/smoke_light4"
 					{turn 1
@@ -4527,10 +5866,10 @@
 							{max 0 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.25 0.15}
-							{max 1 0.25}
+							{min 0.1625 0.0975}
+							{max 0.975 0.1625}
 						}
 					}
 					{visibility 1
@@ -4570,10 +5909,10 @@
 							{max 0 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.25 0.15}
-							{max 1 0.25}
+							{min 0.1625 0.0975}
+							{max 0.975 0.1625}
 						}
 					}
 					{visibility 1
@@ -4587,7 +5926,7 @@
 						{mode play }
 						{duration -1}
 					}
-					{highlight 0x050505}
+					{highlight 0xffc8ccd0}
 				}
 				{#+ sprite "$/additional/smoke_light6"
 					{turn 1
@@ -4596,10 +5935,10 @@
 							{max 0 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.25 0.15}
-							{max 1 0.25}
+							{min 0.1625 0.0975}
+							{max 0.975 0.1625}
 						}
 					}
 					{visibility 1
@@ -4639,10 +5978,10 @@
 							{max 0 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.25 0.15}
-							{max 1 0.25}
+							{min 0.1625 0.0975}
+							{max 0.975 0.1625}
 						}
 					}
 					{visibility 1
@@ -4656,7 +5995,7 @@
 						{mode play }
 						{duration -1}
 					}
-					{highlight 0x050505}
+					{highlight 0xffe4e9ee}
 				}
 			}
 		}
@@ -4667,22 +6006,22 @@
 			{totalparticles 12}
 			{particlesinblock 12}
 			{emissionarea
-				{radius 20 20}
+				{radius 26 26}
 				{alpha0 30}
 				{alpha1 90}
 			}
 			{particleinit
-				{speed 1.25 0.25}
-				{lifetime 6 2}
+				{speed 0.8125 0.1625}
+				{lifetime 9 3}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 -100}
+		{offset 0 0 -65}
 		{mover
 			{damping 0.955}
 			{gravity
-				{value -0.001}
+				{value -0.0007}
 			}
 			{collisions
 				{terrain}
@@ -4699,10 +6038,10 @@
 							{max 50 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.15 0.05 }
-							{max 1.1 0.365}
+							{min 0.0975 0.0325}
+							{max 0.845 0.2828}
 						}
 					}
 					{visibility 1
@@ -4716,7 +6055,7 @@
 						{mode play }
 						{duration -1}
 					}
-					{highlight 0x4b4b4b}
+					{highlight 0xffe4e9ee}
 				}
 				{sprite "$/additional/smoke_light1_small"
 					{timer
@@ -4730,10 +6069,10 @@
 							{max 50 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.15 0.05 }
-							{max 5.5 1.85}
+							{min 0.0975 0.0325}
+							{max 4.225 1.3975}
 						}
 					}
 					{visibility 1
@@ -4742,7 +6081,7 @@
 							{max 1}
 						}
 					}
-					{highlight 0x323232}
+					{highlight 0xfff5faff}
 				}
 				{sprite "$/smoke/smokesmal4b_30"
 					{timer
@@ -4756,10 +6095,10 @@
 							{max 50 250}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.15 0.05 }
-							{max 5.5 1.85}
+							{min 0.0975 0.0325}
+							{max 4.225 1.3975}
 						}
 					}
 					{visibility 1
@@ -4768,7 +6107,7 @@
 							{max 1}
 						}
 					}
-					{highlight 0x050505}
+					{highlight 0xfff5faff}
 				}
 			}
 		}
@@ -4776,25 +6115,25 @@
 	{#+ particleview "dust ground forbid"
 		{delay 0.15}
 		{generator
-			{totalparticles 13}
-			{particlesinblock 13}
+			{totalparticles 14}
+			{particlesinblock 14}
 			{emissionarea
-				{radius 40 20}
+				{radius 52 26}
 				{alpha0 0 5}
 				{alpha1 90 5}
 			}
 			{particleinit
-				{speed 3 1}
+				{speed 1.95 0.65}
 				{lifetime 12 3}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 -100}
+		{offset 0 0 -65}
 		{mover
 			{damping 0.955}
 			{gravity
-				{value 0.01}
+				{value 0.0065}
 			}
 			{collisions
 				{terrain}
@@ -4816,10 +6155,10 @@
 							{max 0 200}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 3 1 }
-							{max 11 3.65}
+							{min 2.6 0.8775}
+							{max 8.45 2.8275}
 						}
 					}
 					{visibility 1
@@ -4828,6 +6167,7 @@
 							{max 0.75}
 						}
 					}
+					{highlight 0xfff5faff}
 				}
 				{sprite "$/smoke/smokesmal4b_30"
 					{timer
@@ -4841,10 +6181,10 @@
 							{max 0 200}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 3 1 }
-							{max 11 3.65}
+							{min 2.6 0.8775}
+							{max 8.45 2.8275}
 						}
 					}
 					{visibility 1
@@ -4853,30 +6193,32 @@
 							{max 0.75}
 						}
 					}
+					{highlight 0xfff5faff}
 				}
 			}
 		}
 	}
 	{##+ particleview "dust ground1"
+		{delay 0.15}
 		{generator
-			{totalparticles 25}
-			{particlesinblock 25}
+			{totalparticles 52}
+			{particlesinblock 52}
 			{emissionarea
-				{radius 90 25}
+				{radius 97.5 45.5}
 				{alpha0 30}
 				{alpha1 90}
 			}
 			{particleinit
-				{speed 0.1}
+				{speed 0.065}
 				{lifetime 5.75 1.5}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 -100}
+		{offset 0 0 -65}
 		{mover
 			{gravity
-				{value -0.001}
+				{value -0.0007}
 			}
 			{collisions
 				{terrain}
@@ -4899,10 +6241,10 @@
 							{max 150 -150}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 2.5 1.5}
-							{max 5 2}
+							{min 1.625 0.975}
+							{max 3.25 1.3}
 						}
 					}
 					{visibility 1
@@ -4929,6 +6271,85 @@
 							{max 0.3}
 						}
 					}
+					{highlight 0xfff5faff}
+				}
+			}
+		}
+	}
+	{##+ particleview "dust ground2"
+		{delay 0.15}
+		{generator
+			{totalparticles 19}
+			{particlesinblock 19}
+			{emissionarea
+				{radius 113.75 16.25}
+				{alpha0 30}
+				{alpha1 90}
+			}
+			{particleinit
+				{speed 0.065}
+				{lifetime 5.25 1.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 -65}
+		{mover
+			{gravity
+				{value -0.0007}
+			}
+			{collisions
+				{terrain}
+				{restitution 0.3}
+			}
+			{damping 0.955}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smokesmal4b_30"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 250 -250}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.325 0.1625}
+							{max 3.575 0.325}
+						}
+					}
+					{visibility 1
+						{peak
+							{min 0}
+							{max 0.75}
+						}
+					}
+					{redlight 1
+						{linear
+							{min 0.6}
+							{max 0.6}
+						}
+					}
+					{greenlight 1
+						{linear
+							{min 0.5}
+							{max 0.5}
+						}
+					}
+					{bluelight 1
+						{linear
+							{min 0.4}
+							{max 0.4}
+						}
+					}
+					{highlight 0xfff5faff}
 				}
 			}
 		}
@@ -4939,7 +6360,7 @@
 			{totalparticles 30}
 			{particlesinblock 30}
 			{emissionarea
-				{radius 110 55}
+				{radius 117 58.5}
 				{alpha0 30}
 				{alpha1 90}
 			}
@@ -4950,10 +6371,10 @@
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 -100}
+		{offset 0 0 -65}
 		{mover
 			{gravity
-				{value -0.01}
+				{value -0.0065}
 			}
 			{collisions
 				{terrain}
@@ -4976,10 +6397,10 @@
 							{max 0 200}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.315 0.105}
-							{max 1 0.335}
+							{min 0.4062 0.0406}
+							{max 1.3 0.4225}
 						}
 					}
 					{visibility 1
@@ -4989,6 +6410,7 @@
 							{pow 1}
 						}
 					}
+					{highlight 0xffc8ccd0}
 				}
 				{sprite "$/additional/smoke_light7"
 					{timer
@@ -5002,10 +6424,10 @@
 							{max 0 200}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.315 0.105}
-							{max 1 0.335}
+							{min 0.4062 0.0406}
+							{max 1.3 0.4225}
 						}
 					}
 					{visibility 1
@@ -5015,6 +6437,7 @@
 							{pow 1}
 						}
 					}
+					{highlight 0xffe4e9ee}
 				}
 				{sprite "$/smoke/smokesmal4b_30"
 					{timer
@@ -5028,10 +6451,10 @@
 							{max 0 200}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 2.5 0.25}
-							{max 8.0 2.5}
+							{min 1.625 0.1625}
+							{max 5.2 1.625}
 						}
 					}
 					{visibility 1
@@ -5041,6 +6464,149 @@
 							{pow 1}
 						}
 					}
+					{highlight 0xfff5faff}
+				}
+			}
+		}
+	}
+	{#+ particleview "dust ground Instant"
+		{## delay 0.15}
+		{generator
+			{totalparticles 60}
+			{particlesinblock 60}
+			{emissionarea
+				{radius 169 117}
+				{alpha0 30}
+				{alpha1 90}
+			}
+			{particleinit
+				{speed 0}
+				{lifetime 3.5 1.25}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 -65}
+		{mover
+			{gravity
+				{value -0.0065}
+			}
+			{collisions
+				{terrain}
+				{restitution 0.3}
+			}
+			{damping 0.955}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/_bmp/smoke/smokeend_lightloop_short"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 60}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.65 0.65}
+							{max 1.3 0.65}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.75}
+							{max 0}
+							{pow 1}
+						}
+					}
+					{highlight 0xfff5faff}
+				}
+				{sprite "$/smoke/smokesmal4b_30"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 200}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.975 0.1625}
+							{max 2.6 0.8125}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.75}
+							{max 0}
+							{pow 1}
+						}
+					}
+					{highlight 0xfff5faff}
+				}
+				{sprite "$/additional/smoke_light5"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 200}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.2438 0.0244}
+							{max 0.65 0.2178}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.75}
+							{max 0}
+							{pow 1}
+						}
+					}
+					{highlight 0xffc8ccd0}
+				}
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 200}
+						}
+					}
+					{scale 0.65
+						{linear
+							{min 0.2438 0.0244}
+							{max 0.65 0.2178}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.75}
+							{max 0}
+							{pow 1}
+						}
+					}
+					{highlight 0xffe4e9ee}
 				}
 			}
 		}
@@ -5051,21 +6617,21 @@
 			{totalparticles 15}
 			{particlesinblock 15}
 			{emissionarea
-				{radius 150 60}
+				{radius 130 48.75}
 				{alpha0 30}
 				{alpha1 90}
 			}
 			{particleinit
-				{speed 0.1}
-				{lifetime 15 3}
+				{speed 0}
+				{lifetime 12.3 2.5}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{offset 0 0 -100}
+		{offset 0 0 -65}
 		{mover
 			{gravity
-				{value 0.01}
+				{value 0.0065}
 			}
 			{collisions
 				{terrain}
@@ -5088,10 +6654,10 @@
 							{max 0 360}
 						}
 					}
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 1.0 0.35}
-							{max 2 0.65}
+							{min 0.975 0.325}
+							{max 1.95 0.65}
 						}
 					}
 					{visibility 1
@@ -5100,466 +6666,22 @@
 							{max 0.5}
 						}
 					}
-					{highlight 0xf5faff}
+					{highlight 0xfff5faff}
 				}
 			}
 		}
-	}
-	{#+ particleview "snow up down"
-		{generator
-			{totalparticles 50}
-			{particlesinblock 50}
-			{emissionarea
-				{radius 3 3}
-				{alpha0 0 0}
-				{alpha1 35 0}
-			}
-			{particleinit
-				{speed 8.5 2.5}
-				{lifetime 2.5 0.25}
-			}
-			{timetolive 0.1}
-			{axisz}
-		}
-		{mover
-			{damping 0.985}
-			{gravity
-				{value 0.15}
-			}
-			{nodependonwind}
-		}
-		{visualizer
-			{stage
-				{sprite "$/additional/smoke_light5"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 30}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{npower
-							{min 0.8 0.05}
-							{max 0}
-							{pow 1.25}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.35 0.115}
-							{max 0.5 0.15}
-						}
-					}
-					{preturn 90 90}
-					{highlight 0xebf5ff}
-				}
-				{sprite "$/additional/water2"
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 30}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{npower
-							{min 0.8 0.05}
-							{max 0}
-							{pow 1.25}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.35 0.115}
-							{max 0.5 0.15}
-						}
-					}
-					{preturn 90 90}
-					{highlight 0xebf5ff}
-				}
-			}
-		}
-		{notifyowner}
-	}
-	{#+ particleview "ice up down"
-		{generator
-			{totalparticles 50}
-			{particlesinblock 50}
-			{emissionarea
-				{radius 3 3}
-				{alpha0 0 0}
-				{alpha1 35 0}
-			}
-			{particleinit
-				{speed 8.5 2.5}
-				{lifetime 3.25 0.25}
-			}
-			{timetolive 0.1}
-			{axisz}
-		}
-		{mover
-			{damping 0.995}
-			{gravity
-				{value 0.2}
-			}
-			{collisions
-				{terrain}
-				{once}
-			}
-			{nodependonwind}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/particle/glass_small_cook"
-					{turn 1
-						{linear
-							{min 10 10}
-							{max -360 -180}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{peak
-							{min 0}
-							{max 1}
-						}
-					}
-					{scale 0.35 0.225}
-					{preturn 90 90}
-				}
-			}
-		}
-		{notifyowner}
-	}
-	{#+ particleview "snow cloud up down"
-		{delay 0.15}
-		{generator
-			{totalparticles 20}
-			{particlesinblock 20}
-			{emissionarea
-				{radius 1 1}
-				{alpha0 0}
-				{alpha1 22.5 22.5}
-			}
-			{particleinit
-				{speed 4 2}
-				{lifetime 3.5 1.5}
-			}
-			{axisz}
-			{timetolive 0.1}
-		}
-		{offset 0 0 0}
-		{mover
-			{damping 0.995}
-			{gravity
-				{value 0.1}
-			}
-			{collisions
-				{terrain}
-				{once}
-			}
-			{## nodependonwind}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/_bmp/smoke/smokeend_lightloop"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 30}
-						}
-					}
-					{scale 1
-						{linear
-							{min 1.5 1.5}
-							{max 5.5 1.5}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.75}
-							{max 0}
-						}
-					}
-				}
-				{sprite "$/additional/smoke_light5"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 30}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.3 0.1}
-							{max 1.5 0.5}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.75}
-							{max 0}
-						}
-					}
-				}
-				{sprite "$/additional/smoke_light6"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 30}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.3 0.1}
-							{max 1.5 0.5}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.75}
-							{max 0}
-						}
-					}
-				}
-				{sprite "$/additional/smoke_light7"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{preturn 0 180}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 30}
-						}
-					}
-					{scale 1
-						{linear
-							{min 0.3 0.1}
-							{max 1.5 0.5}
-						}
-					}
-					{visibility 1
-						{linear
-							{min 0.75}
-							{max 0}
-						}
-					}
-				}
-			}
-		}
-	}
-	{#+ particleview "snow cloud"
-		{delay 0.25}
-		{generator
-			{totalparticles 5}
-			{particlesinblock 5}
-			{emissionarea
-				{radius 35 35}
-				{alpha0 0}
-				{alpha1 80}
-			}
-			{particleinit
-				{speed 1.25 0.25}
-				{lifetime 4.5 1.25}
-			}
-			{timetolive 0.1}
-			{axisz}
-		}
-		{offset 0 0 0}
-		{mover
-			{damping 0.75}
-			{gravity
-				{value -0.01}
-			}
-		}
-		{visualizer
-			{stage 
-				{Sprite "$/smoke/smokesmal4b_30"
-					{Visibility 
-						{peak
-							{min 0}
-							{max 0.2}
-						}
-					}
-					{Scale
-						{Linear 
-							{min 15.5 5.5 }
-							{max 5.5 5.5 }
-						}
-					}
-					{Turn 
-						{Linear 
-							{min 0 0 }
-							{max 30 -30 }
-						}
-					}
-					{timer
-						{Mode play }
-						{Duration -1 }
-					}
-					{preTurn 90 90 }
-				}
-			}
-		}
-		{notifyowner}
-	}
-	{#+ particleview "snow cloud big"
-		{delay 0.25}
-		{generator
-			{totalparticles 5}
-			{particlesinblock 5}
-			{emissionarea
-				{radius 55 55}
-				{alpha0 0}
-				{alpha1 80}
-			}
-			{particleinit
-				{speed 0.5 0.25}
-				{lifetime 4.5 1.25}
-			}
-			{timetolive 0.1}
-			{axisz}
-		}
-		{offset 0 0 0}
-		{mover
-			{damping 0.5}
-			{gravity
-				{value -0.01}
-			}
-		}
-		{visualizer
-			{stage 
-				{Sprite "$/smoke/smokesmal4b_30"
-					{Visibility 
-						{peak
-							{min 0}
-							{max 0.2}
-						}
-					}
-					{Scale
-						{Linear 
-							{min 25.5 5.5 }
-							{max 5.5 5.5 }
-						}
-					}
-					{Turn 
-						{Linear 
-							{min 0 0 }
-							{max 30 -30 }
-						}
-					}
-					{timer
-						{Mode play }
-						{Duration -1 }
-					}
-					{preTurn 90 90 }
-				}
-			}
-		}
-		{notifyowner}
-	}
-	{#+ particleview "snow debris up down"
-		{generator
-			{totalparticles 26}
-			{particlesinblock 26}
-			{emissionarea
-				{radius 5 5}
-				{alpha0 0 2.5}
-				{alpha1 0 10}
-			}
-			{particleinit
-				{speed 10 3.35}
-				{lifetime 4.5}
-			}
-			{axisz}
-			{timetolive 0.1}
-		}
-		{mover
-			{damping 0.9995}
-			{gravity
-				{value 0.125}
-			}
-			{nodependonwind}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/additional/water2"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{turn 1
-						{linear
-							{min 0}
-							{max 0 60}
-						}
-					}
-					{preturn 100 100}
-					{scalex 1
-						{power
-							{min 0.1}
-							{max 1 0.35}
-							{pow 0.75}
-						}
-					}
-					{scaley 1
-						{power
-							{min 0.15}
-							{max 1.5 0.5}
-							{pow 0.5}
-						}
-					}
-					{visibility 1
-						{npower
-							{min 1}
-							{max 0}
-							{pow 1.25}
-						}
-					}
-					{highlight 0xebf5ff}
-				}
-			}
-		}
-		{notifyowner}
 	}
 	{#+ particleview "burn ground"
 		{generator
 			{totalparticles 3}
 			{particlesinblock 3}
 			{emissionarea
-				{radius 5 5}
+				{radius 16.25 16.25}
 				{alpha0 0}
 				{alpha1 55}
 			}
 			{particleinit
-				{speed 1}
+				{speed 0.65}
 				{lifetime 3.5 0.5}
 			}
 			{axisz}
@@ -5567,7 +6689,7 @@
 		}
 		{mover
 			{gravity
-				{value 0.25}
+				{value 0.1625}
 			}
 			{damping 0.955}
 			{collisions
@@ -5579,10 +6701,10 @@
 		{visualizer
 			{stage initial 
 				{sprite "$/smoke/smtanko"
-					{scale 1
+					{scale 0.65
 						{linear
-							{min 0.15 0.05}
-							{max 0.25 0.15}
+							{min 0.0975 0.0325}
+							{max 0.1625 0.0975}
 						}
 					}
 					{light 1
@@ -5604,7 +6726,7 @@
 					{preturn 90 90}
 				}
 			}
-			{stage collided
+			{stage collided 
 				{flags killparticle ground }
 				{sprite "$/explosion/ground_exp2a"
 					{visibility 1
@@ -5617,10 +6739,303 @@
 						{mode play }
 						{duration 60}
 					}
-					{scale 2 0.5}
+					{scale 1.7875 0.325}
 					{preturn 0 360}
 					{highlight 0xff736450}
 				}
+			}
+		}
+	}
+	{##+ particleview "thrown dirt clods"
+		{generator
+			{totalparticles 45}
+			{particlesinblock 45}
+			{emissionarea
+				{radius 6.5 6.5}
+				{alpha0 8 8}
+				{alpha1 50 8}
+			}
+			{particleinit
+				{speed 5.85 2.275}
+				{lifetime 3.4 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{mover
+			{gravity
+				{value 0.0585}
+			}
+			{damping 0.993}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp2a"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 0.65
+						{npower
+							{min 0.325 0.13}
+							{max 0.975 0.325}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 3}
+						}
+					}
+				}
+			}
+		}
+	}
+	{#+ particleview "thrown dirt fan"
+		{generator
+			{totalparticles 8}
+			{particlesinblock 8}
+			{emissionarea
+				{radius 5.2 5.2}
+				{alpha0 0}
+				{alpha1 22}
+			}
+			{particleinit
+				{speed 4.55 1.3}
+				{lifetime 1.9 0.4}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{mover
+			{gravity
+				{value 0.0195}
+			}
+			{damping 0.97}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 12}
+					{scale 0.65
+						{npower
+							{min 0.325 0.0975}
+							{max 1.3 0.325}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 2}
+						}
+					}
+					{highlight 0xffffe0b8}
+				}
+			}
+		}
+	}
+	{#+ particleview "thrown dirt chunks"
+		{generator
+			{totalparticles 128}
+			{particlesinblock 128}
+			{emissionarea
+				{radius 5.2 5.2}
+				{alpha0 0}
+				{alpha1 55 10}
+			}
+			{particleinit
+				{speed 5.72 3.12}
+				{lifetime 4.2 0.8}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{mover
+			{gravity
+				{value 0.0585}
+			}
+			{damping 0.998}
+			{collisions
+				{terrain}
+				{restitution 0.2}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/rock_2"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 0.2925 0.1625}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffb08c68}
+				}
+				{sprite "$/particle/rock_3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 0.2925 0.1625}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffb08c68}
+				}
+				{sprite "$/particle/rock_4"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 0.2925 0.1625}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffc09a72}
+				}
+			}
+		}
+	}
+	{##+ particleview "thrown dirt big chunks"
+		{generator
+			{totalparticles 30}
+			{particlesinblock 30}
+			{emissionarea
+				{radius 5.2 5.2}
+				{alpha0 0}
+				{alpha1 48 10}
+			}
+			{particleinit
+				{speed 4.875 2.275}
+				{lifetime 4 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{mover
+			{gravity
+				{value 0.0585}
+			}
+			{damping 0.998}
+			{collisions
+				{terrain}
+				{restitution 0.2}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/rock_2"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 0.65 0.195}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffb08c68}
+				}
+				{sprite "$/particle/rock_3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 0.65 0.195}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffb08c68}
+				}
+				{sprite "$/particle/rock_4"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 0.65 0.195}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffc09a72}
+				}
+			}
+		}
+	}
+	{#+ particleview "mushroom cloud"
+		{entitygenerator
+			{totalparticles 1}
+			{particlesinblock 1}
+			{emissionarea
+				{radius 0.065}
+				{alpha0 0}
+				{alpha1 0}
+			}
+			{particleinit
+				{speed 0}
+				{lifetime 1}
+			}
+			{axisz}
+			{entity "fx_piece_cloud_1"
+				{fx "ex_fg_big_mortar_w_cloud_1"}
+			}
+			{entity "fx_piece_cloud_2"
+				{fx "ex_fg_big_mortar_w_cloud_2"}
+			}
+			{entity "fx_piece_cloud_3"
+				{fx "ex_fg_big_mortar_w_cloud_3"}
+			}
+			{entity "fx_piece_cloud_4"
+				{fx "ex_fg_big_mortar_w_cloud_4"}
+			}
+			{entity "fx_piece_cloud_5"
+				{fx "ex_fg_big_mortar_w_cloud_5"}
+			}
+			{entity "fx_piece_cloud_6"
+				{fx "ex_fg_big_mortar_w_cloud_6"}
 			}
 		}
 	}
