@@ -1,0 +1,115 @@
+{game_entity
+	(include "/properties/cannon.ext")
+	{props "vehicle" "cannon" "cannon_small" "wheeled" "flak" "barrel1" "wheeled" "vision_cannon_low" "muzzle_zenite" "medium_weapons"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Type 2 20 mm AA machine cannon, 550 kg [H1], rules in robz_crash.inc
+
+	{collider "cannon_small"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: type2_20mm.def) ---
+
+	; --- end Godny hitbox armor ---
+	; 2026-11-30 (owner: "Then keep working on the armor updates"): armour split. Was ("armor_medium") = armor_cannon tur(7) t_thr(6) t_dur(15) s(4) b(10) w(14)
+	; (properties/cannon_armor.ext:66-70), written out here so each part reads its own figure; thresholds and durabilities unchanged.
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-11-30 (owner: "Then keep working on the armor updates"): upper carriage or mount, no source figure; unchanged, was 7
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 0}	; 2026-11-30 (owner: "Then keep working on the armor updates"): area 0, so each gun volume reads its own thickness (set below); was 7 for all gun volumes
+			{threshold  {blast {value 4.8}}}
+			{durability {blast {value 12}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 4}	; 2026-11-30 (owner: "Then keep working on the armor updates"): no shield volume in this model; area kept 4; was 4
+			{durability
+				{blast {value 21}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] tyre 0.5, wheel macro (GoH properties/vehicle.ext:546-558) on wheelleft1 / wheelright1 (Type 98, same family: MACE +japan/cannon/20mm_type_98_aa/20mm_type_98_aa.def:11-12); was 14
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-11-30 (owner: "Then keep working on the armor updates"): no real figure for this part of this gun (owner 2026-12-03, item 85.1: "use actual", no Gates of Hell class figure); kept; was 10
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+	; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"): [M] barrel 20, gun thickness(20) (Type 98, same family: MACE +japan/cannon/20mm_type_98_aa/20mm_type_98_aa.def:14); was 7 by the gun area
+	{Volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_type2 mean wall 14.8 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	("crew_inside")
+	("crew_human" place(driver) bone(driver)	door(emit1) animation(driver))
+	("crew_human" place(gunner)	bone(gunner)	door(emit1) animation(gunner))
+	("crew_human" place(seat1) bone(seat1)		door(emit1) animation(seat1))
+	{placer
+		{place "gunner" {UseVision 0}}
+		{place "commander" remove}
+	}
+
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_oerlikon_charger" 10}}
+		}
+		{anm "driver"
+			{forward	{end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "seat1"
+			{forward 	{end "pose_oerlikon_charger" 10}}
+		}
+		{link "driver" "gunner"}
+		{link "seat1" "gunner"}
+	}
+
+	{extender "inventory"
+		{box
+			{item "bullet20 jap zenite ap" 90}
+			{item "bullet20 jap zenite fg" 90}
+		}
+	}
+
+	{Weaponry
+		{place "gun"
+			{weapon "20mm_type2_cxe" filling "bullet20 jap zenite ap" 30}
+			{RestoreIKAfterAim}
+			{Rotate}	; 2026-12-25 owner: "Fix those guns": past its arc the crew turns the gun. Was commented out
+			; 2026-11-30 owner: "44.1 block of class" gun no block to abm_zenite
+			("abm_zenite")
+		}
+	}
+	{mass 550}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Type 2 20 mm AA machine cannon: weight 550 kg [H1], the one figure the page gives (not marked travelling or in action) (https://en.wikipedia.org/wiki/Type_2_20_mm_AA_machine_cannon); was {mass 1500}
+	{Extension "type2_20mm.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.227) sy(0.3611) ox(-21))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.47 x 1.91 m [I] from the model, box 4.55 x 2.86 m, class l2w2, centre -1.05 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left"}
+			{reload "Cannon_oerlikon_charger"}
+		}
+		{move {workers "driver"} {obstacle "close"}}
+		{attack {workers "gunner"} {obstacle "open"}}
+	;(mod "mp" {rotate_ik_Limit 0})
+		{rotate_ik_Limit 0}	; cannonarc-20261128: carriage locked, all modes; turret +-30 deg (model)
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel02a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_medium")
+	}
+	{bone "gun_rot"
+		{limits -20 40}
+	}
+	{bone "basis"
+		{limits}
+	}
+}

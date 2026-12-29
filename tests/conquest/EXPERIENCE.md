@@ -38,9 +38,19 @@ The Guards now receive the 48th Guards Heavy Tank Regiment in the Volga and 1943
 
 [experience.json](experience.json) maps 760 formation and sector matches across 30 sectors to a profile, evidence type, source keys and interpretation. Study covers 100 distinct formations. Roster uses role estimates. Hold uses the fallback in [experience.py](experience.py), as do generic formations and independent companies and sections without a study. Profiles are design estimates. No historical record establishes exact weapon-skill percentages.
 
-Samples are deterministic within each card. A squad repeated twelve times uses the same mix twelve times. The lowest band uses 3 and the highest uses 8. Snipers have a target floor of 6. Starting rank bonuses come from the mod's veterancy tables. Base skill has a floor of 1. Gun crews vary in tankgun, machine gun and cannon proficiency. Kits, skins, rank tables, entity types and head counts are preserved. The base-game Japanese jap_kanoeshidan_type38rifle is retained if the separate game breed file is absent.
+Samples are deterministic within each card. A squad repeated twelve times uses the same mix twelve times. The lowest band uses 3 and the highest uses 8. Snipers have a target floor of 6. Starting rank bonuses come from the mod's veterancy tables. Base skill has a floor of 1. Gun crews vary in tankgun, machine gun and cannon proficiency. Kits, skins, rank tables, equipment families and head counts are preserved. The base-game Japanese jap_kanoeshidan_type38rifle is retained if the separate game breed file is absent.
 
 The generator uses price_model.inc and the source buy annotations. For an unchanged loadout it adds the difference between the old and new effective weapon tier values to the live MP and CP, respecting fixed CP and class factors. It then totals members and applies team, transport, sequence and squad rules. Equipment, hand-priced specialists and hero budgets retain their separate prices. Old comments can differ from the live member sum. The copied SVT squad in particular now uses its own loadout and the Soviet discount.
+
+## Equipment and card text
+
+The equipment pass covers mounted weapons, including direct-fire support. The first listed crew member on each mount supplies the tier target. Level 6 requests Veteran and 7 or higher requests Elite. This is a design choice. The game may put another crew member in the gunner seat. Troops listed on a tow vehicle do not set the tier of its gun.
+
+Matching RobZ entities take precedence. Where only a Veteran version exists the card may still use that version with a higher-skill crew. For a gun without a complete matching vehicle, the generator copies the model-bearing definition, preserving its original crew positions, protection, inventory and secondary weapons. It selects an existing matching gun when available. Additional gun files inherit their parent and adjust reload time. The default Veteran and Elite factors of 0.85 and 0.70 follow the ZiS-S-53 example. When inheriting an existing Veteran gun, Elite recharge is at most 90% of that Veteran value. These are gameplay assumptions. Existing hand prices remain in force. Unsupported mounts keep their equipment and use crew skill variation.
+
+There are 130 new definitions, 62 new gun files and 6,588 unique English card keys across the presets. Titles show the equipment tier when resolved and mean starting skill. For example, a Veteran 75mm PaK 40 with a level 4 and a level 6 crew member displays Crew 5.0. Its description shows both levels. Four supply cards explicitly retain their original crews. The audit checks both English lookup paths, original equipment family, generated definitions and gun references. In-game text fitting, card icons, wrecks, weapon switching, AI purchases and spawn tests still require AS64.
+
+The source snapshots in hardware.json and card_names.json represent this baseline. Refresh them when the underlying gun definitions or names change. Rebuild into a fresh destination to avoid stale files.
 
 ## Rebuilding and testing
 
@@ -52,6 +62,6 @@ python tests/conquest/check_experience.py "$PRISTINE_MOD" "$OUTPUT_MOD"
 python tests/conquest/check_conquest_data.py "$OUTPUT_MOD"
 ```
 
-The comparison test passed. It checks every original year, troop order by source breed, equipment, army, card price against the roster, company, strength and platoon size. The regular checker passed the roster and English localization checks. The partial checkout lacked maps, artwork and entity assets. The standard MP pricecheck --check --no-calc output matched baseline exactly, including five price comment differences and thirteen orphan comments. The separate full calculator and AS64 game were unavailable.
+The comparison test passed. It checks every original year, troop order by source breed, equipment, army, card price against the roster, company, strength and platoon size. The regular checker passed the roster and English localization checks. The partial checkout lacked maps, artwork and the complete entity library. The standard MP pricecheck --check --no-calc output matched baseline exactly, including five price comment differences and thirteen orphan comments. The separate full calculator and AS64 game were unavailable.
 
 The bot tables refer to original cards. The checker flags 487 named battalion-year entries with three or more heavy cards and no direct bot name match. Current AS64 documents Match::standIn for same-button substitutions. Smoke-test AI artillery, tank and gun purchases, lobby selection in Volga, portraits and actual spawns in the intended AS64 build before merging.

@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import check_conquest_data as v
+import equipment as hardware
 
 
 def load(path):
@@ -64,6 +65,7 @@ def manifest(card, shop):
 
 def equipment(card):
     raw = card.content.lower().replace('*', card.name)
+    raw = re.sub(r"([\w.-]+)(?=\s*\()", lambda m: hardware.original(m[1]), raw)
     return re.sub(r'\bmp/[\w/-]+(?::\d+)?|\s+', '', raw)
 
 
@@ -98,3 +100,40 @@ print('Moved to Guards', sorted(moved))
 print('Role, reviewed lines, lines with changed breeds')
 for role in sorted(roles):
     print(role, roles[role], changed[role])
+
+# Each year may sell different contents for the same source card. All new
+# keys must remain unambiguous, even when all language files load together.
+overlay = Path(output) / 'as64'
+card_names = set()
+entities = set()
+for inc in (overlay / 'resource/set/multiplayer/conquest').glob('experience_*.inc'):
+    for line in inc.read_text(encoding='utf8').splitlines():
+        if '{group "cx_' not in line:
+            continue
+        key = line.split('"')[1]
+        assert key not in card_names and '{info "' + key + '"}' in line, key
+        card_names.add(key)
+        entities.update(re.findall(r'([\w.-]+_cx[ve]) \(', line))
+for field in ('desc', 'info'):
+    keys = collections.Counter()
+    for f in (overlay / 'localization').glob('#robz_experience_'+field+'_*.lng'):
+        for kind in v.read(str(f.parent), '/' + f.name)[0].blocks[0].blocks:
+            for item in kind.blocks:
+                assert len(item.values) == 1 and item.values[0], item.name
+                keys[kind.name, item.name] += 1
+    assert keys == collections.Counter((k, n) for k in ['squad', 'entity'] for n in card_names)
+gun_dir = overlay / 'resource/set/stuff/gun'
+new_guns = {g.name for g in gun_dir.glob('*_cx[ve]')}
+for gun in new_guns:
+    raw = (gun_dir / gun).read_text()
+    assert re.search(r'\{from "([^"]+)"', raw)[1] in hardware.catalog['guns']
+    assert float(re.search(r'rechargeTime ([\d.]+)', raw)[1]) > 0
+for unit in entities:
+    rel, gun = hardware.catalog['data'][hardware.original(unit)]
+    path = overlay / 'resource/entity/-vehicle' / rel
+    raw = path.with_name(unit+'.def').read_text(encoding='utf8')
+    assert re.search(r'\{extension\s+"[^"]+\.mdl"', raw, re.I)
+    arms = re.findall(r'\{weapon\s+"([^"]+)"', raw, re.I)
+    assert any(w.lower().startswith(gun+'_') and w.lower() in new_guns.union(hardware.catalog['guns'])
+               for w in arms), unit
+print('Checked', len(card_names), 'localized cards,', len(entities), 'new definitions and', len(new_guns), 'guns')

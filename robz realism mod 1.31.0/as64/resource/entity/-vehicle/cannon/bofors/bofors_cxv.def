@@ -1,0 +1,153 @@
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part trail for the volumes named below. Was: no such part
+	{component "trail" {RepairTime 20}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
+	{props "vehicle" "cannon" "flak" "barrel1" "wheeled" "turret" "turret_rotator" "vision_cannon_medium" "muzzle_zenite" "medium_weapons"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): Bofors 40 mm L/60 (on its carriage), 2400 kg [H1r], rules in robz_crash.inc
+	{PatherID "cannon.large"}
+	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_medium") written out as its armor_cannon areas, thickness per real part, thresholds and
+	; durability as the macro gave them (tur 7 thr 6 dur 15); old line: ("armor_medium")
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-12-03 owner: "use actual" (item 85.1): top carriage stays 7, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			; earlier: 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 20 ("gun" thickness) [G] goh 40mm_qf40.inc armor_light_cannon; was 7 (armor_medium)
+			{thickness 21}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 21 (gun 21 = 40mm_bofors mean wall 29.6 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20; gun2 21 = 40mm_bofors mean wall 29.6 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20)
+			{threshold  {blast {value (* 0.8 6)}}}
+			{durability {blast {value (* 0.8 15)}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 4}	; as the class macro gave it (no goh shield figure for this gun or no shield volume)
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": tyre 0.5 ("wheel" macro); old figure raised against rifle bullets [G] goh 40mm_qf40.inc armor_light_cannon; was 14 (armor_medium)
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-12-03 owner: "use actual" (item 85.1): carriage and trails stay 10, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+	{tag "full_auto_mode"}
+	; --- Godny hitbox armor (ported from GodnyMod: bofors.def) ---
+	("vol_body_part" name(body2))
+	("vol_body_part" name(body3))
+	("vol_body_part" name(body))
+	("vol_gun_part" name(gun2))
+	("vol_gun_part" name(gun))
+	; --- end Godny hitbox armor ---
+	{Volume "wheelleft2"
+		{tags "wheelleft"}
+		{component "wheelleft"}
+	}
+	{Volume "wheelleft"
+	}
+	{Volume "wheelright2"
+		{tags "wheelright"}
+		{component "wheelright"}
+	}
+	{Volume "wheelright"
+	}
+
+
+	{placer
+		{place "gunner" {visor "main"} {useVision 0}}
+	}
+
+	;("wheel" args "wheelright1")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelright1 (it has wheelright and wheelright2, both declared here); was a live line
+	("wheel" args "wheelright2")
+	;("wheel" args "wheelleft1")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelleft1 (it has wheelleft and wheelleft2, both declared here); was a live line
+	("wheel" args "wheelleft2")
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_61K_gunlayer_right" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_61K_gunlayer_left" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "bullet40 us zenite ap" 80}
+			{item "bullet40 us zenite fg" 80}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "40mm_bofors_cxv" filling "bullet40 us zenite ap" 4}
+			; 2026-11-30 owner: "48.9 as suggested" - was abm_field_gun
+			("abm_zenite")
+		}
+	}
+
+	{mass 2653}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Bofors 40 mm L/60 (US M1 on carriage M2): travelling weight 2653 kg [H1] (https://www.quartermastersection.com/american/artillery/227/40mmM1); was {mass 1500} (the def had two mass lines, 1500 and 7800; both now 2653)
+
+	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
+	{volume "wheelleft" {tags "wheel"} {component "wheelleft"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelleft now takes its hits too
+	{volume "wheelright" {tags "wheel"} {component "wheelright"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelright now takes its hits too
+	{Extension "40mm_bofors.mdl"}
+
+
+	{extender "cannon"
+		{animation
+			{aim "Cannon_61K_gunlayer_right" "Cannon_61K_gunlayer_left"}
+			;			{fire	"" ""}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			;			{reload  "" "cannon_flak38_charger_left"}
+			{switch "close"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		{rotate_ik_Limit 0}	; cannonarc-20261128: carriage locked, all modes; mount turret keeps 360 deg
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel03") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_big")
+	}
+	{mass 2653}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Bofors 40 mm L/60 (US M1 on carriage M2): travelling weight 2653 kg [H1] (https://www.quartermastersection.com/american/artillery/227/40mmM1); was {mass 7800} (the def had two mass lines, 1500 and 7800; both now 2653)
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.4214) sy(0.4532) ox(-4.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.55 x 4.18 m [I] from the model, box 5.71 x 5.31 m, class l3w3, centre -0.23 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 40 mm)
+	{tag "robz_nxt_39 robz_nxr_22"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 5.44 kg (count 112, other 0), explodes over 2 kg = count 41.18 (bucket 39), 20.59 counts per kg (bucket 22); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0187, volume body2 is the outrigger cross arm: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "body2" {component "trail"}}
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0187, volume body3 is the outrigger fore and aft arm: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "body3" {component "trail"}}
+	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(0.54) y(0.143) z(-16.695) l(80) w(8) h(2))	; 2026-12-22 repair spot of part turret: the volume turret is blocked by the obstacle zones
+	("robz_repair_spot_on" part(gun) n(1) bone(turret) x(-0.707) y(0.186) z(-16.695) l(28) w(28) h(2))	; 2026-12-22 repair spot of part gun: the volume gun2 is blocked by the obstacle zones
+	("robz_repair_spot_on" part(gun) n(2) bone(turret) x(0.104) y(0.186) z(-16.695) l(28) w(28) h(2))	; 2026-12-22 repair spot of part gun: the volume gun2 is blocked by the obstacle zones
+	("robz_repair_spot_on" part(trail) n(1) bone(body) x(-0.181) y(3.714) z(-7.133) l(8) w(28) h(2))	; 2026-12-22 repair spot of part trail: the volume body2 is blocked by the obstacle zones
+}

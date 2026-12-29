@@ -1,0 +1,114 @@
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): part trail for the volumes named below. Was: no such part
+	{component "trail" {RepairTime 20}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "standl" {RepairTime 20}}	; volume standl
+	{component "standr" {RepairTime 20}}	; volume standr
+	{props "vehicle" "cannon" "wheeled" "turret" "turret_rotator" "vision_cannon_high" "muzzle_medium" "big_weapons"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): Type 4 75 mm AA gun, 5850 kg [H1][I], rules in robz_crash.inc
+	{PatherID "cannon.large"}
+	("armor_heavy" args 1.1)
+	{armor {setting "gun" {thickness 33}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 33 (gun 33 = 75mm_type5 mean wall 47.3 (hv scale, measured) x 0.7 [E], was 7/7/7/7/7/7)
+
+	; --- Godny hitbox armor (ported from GodnyMod: type4_75mm.def) ---
+	("vol_body_part" name(body))
+	("vol_body_part" name(body2))
+	("vol_body_part" name(body3))
+	("vol_body_part" name(body4))
+	("vol_gun_part" name(gun))
+	{Volume "wheelleft2"
+		{tags "wheelleft"}
+		{component "wheelleft"}
+	}
+	{Volume "wheelright2"
+		{tags "wheelright"}
+		{component "wheelright"}
+	}
+	; --- end Godny hitbox armor ---
+	{placer
+		{place "gunner" {visor "main"} {useVision 0}}
+	}
+
+	("wheel" args "wheelright")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model names this wheel wheelright; was "wheelright1" (no such volume)
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model names this wheel wheelleft; was "wheelleft1" (no such volume)
+	("wheel" args "wheelleft2")
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_m5_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_m5_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet75 japl aphe" 5}
+			{item "ammo bullet75 japl fg" 5}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "75mm_type5_cxv" filling "ammo bullet75 japl aphe" 1}
+			; 2026-11-30 owner: "44.1 block of class" gun no block to abm_field_gun
+			("abm_field_gun_veteran")
+		}
+	}
+	{mass 5850}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Type 4 75 mm AA gun: weight 5850 kg [H1], the one figure the page gives (not marked travelling or in action) (https://en.wikipedia.org/wiki/Type_4_75_mm_AA_gun); was {mass 1500} (the def had two mass lines, 1500 and 7800; both now 5850)
+
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
+	{Extension "type4_75mm.mdl"}
+
+
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_zis3_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "cannon_zis3_charger_fire 0.1"}
+			{reload  "" "Cannon_zis3_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel03") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_big")
+	}
+	{mass 5850}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Type 4 75 mm AA gun: weight 5850 kg [H1], the one figure the page gives (not marked travelling or in action) (https://en.wikipedia.org/wiki/Type_4_75_mm_AA_gun); was {mass 7800} (the def had two mass lines, 1500 and 7800; both now 5850)
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.4214) sy(0.4532) ox(-4.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.55 x 4.18 m [I] from the model, box 5.71 x 5.31 m, class l3w3, centre -0.23 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{bone "turret"
+		{speed 0.002}
+	}
+	{bone "gun_rot"
+		{speed 0.0005}
+	}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 75 mm)
+	{tag "robz_nxt_27 robz_nxr_12"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 2.79 kg (count 35.55, other 0), explodes over 2 kg = count 25.48 (bucket 27), 12.74 counts per kg (bucket 12); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all of these as suggested." (cannon worker): the volume lines below stand last in the entity so that they follow any macro that sets the same volume earlier
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0320, volume body2 is the outrigger cross arm: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "body2" {component "trail"}}
+	; 2026-12-11 owner: "Fix all of these as suggested." (gun batch 04 / 05 / 06 naming rows, cannon worker): W0320, volume body3 is the outrigger fore and aft arm: part trail (rule C, nothing to the gun), name kept (scripts test it). Was: no def line (part by the first tag)
+	{volume "body3" {component "trail"}}
+	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(-0.925) y(0.121) z(-28.129) l(28) w(28) h(2))	; 2026-12-22 repair spot of part turret: the volume turret is blocked by the obstacle zones
+	("robz_repair_spot_on" part(standl) n(1) bone(body) x(26.459) y(3.714) z(-7.133) l(14) w(20) h(2))	; 2026-12-22 repair spot of part standl: the volume standl has under 3 free places
+}

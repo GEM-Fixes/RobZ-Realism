@@ -1,0 +1,175 @@
+; Foreign ammunition load for nashorn. Keep model, equipment and combat properties in sync.
+{game_entity
+	(include "/properties/robz/volumes.inc")
+(include "/properties/tank.ext")
+(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.3254) sy(0.6349) ox(-1))
+{props "medium" "-turret" "opened" "vision_vehicle_high" "muzzle_large_sides"}
+{extender "enumerator"
+	{digit_folder "ger"}
+}
+("vol_sticky_grenade_target" name(sticky))
+{volume "body1"
+	{component "body"}
+	{tags "body"}
+	{thickness 20
+		{front	30}
+		{rear	10.1}
+		{top	15}
+		{bottom	15}
+		{right	15}
+	}
+}
+{volume "body2"
+	{component "body"}
+	{tags "body"}
+	{thickness 20
+		{front	10.1}
+		{rear	10}
+		{top	10.1}
+		{bottom	15}
+	}
+}
+{volume "body3"
+	{component "body"}
+	{tags "body"}
+	{able {holed}}
+	{thickness 10
+		{front	10}
+		{rear	10}
+		{top	0.1}
+		{bottom	10}
+		{right	10.1}
+	}
+}
+{volume "body4"
+	{component "body"}
+	{tags "body"}
+	{thickness 10
+		{front	0.1}
+		{bottom	0.1}
+		{rear	0.1}
+	}
+}
+{volume "body5"
+	{component "body"}
+	{tags "body"}
+	{thickness 15
+		{front	30}
+		{top	15}
+		{bottom	0.1}
+	}
+}
+{Volume "turret"
+	{component "turret"}
+	{tags "turret"}
+	{thickness 15
+		{rear	5}
+	}
+}
+{volume "mantlet"
+	{thickness 30
+		{rear	10}
+	}
+}
+("vol_body_hole_only" name(hole_bod))
+("vol_body_hole_only" name(hole_man))
+{volume "engine" {thickness 10}}
+{volume "inventory"
+	{thickness 2}
+}
+{component "sticky_body"}
+(define "robz_breech_box" {Box 10 7 7})
+("armor_spa_heavy" armor(0 0 0 0))
+{volume "gun_breech" {Bone "gun_rot"} {Position -24.03 -2.71 0.34}}
+{armor {setting "engine" {thickness 0}}}
+("shield" args 15)
+("ger_5x8_sight")
+{boarder
+	{anm "driver"
+		{forward	{begin	"board_hummel_driver"} {end "seat_gunner_stand"} {base "open_driver"}}
+		{reverse 	{end	"board_hummel_driver" -1} {base "open_driver" }}
+	}
+	{anm "charger"
+		{forward	{begin	"board_hummel"} {end "pose_pak40_gunlayer"} {base "open_back_door"}}
+		{reverse 	{end	"emit_body" 1} {base "open_back_door" -1}}
+	}
+	{anm "gunner"
+		{forward	{begin	"board_hummel"} {end "pose_pak40_charger"} {base "open_back_door"}}
+		{reverse 	{end	"emit_body" 1} {base "open_back_door" -1}}
+	}
+	{anm "commander"
+		{forward	{begin	"board_hummel"} {end "pose_pak40_gunlayer"} {base "open_back_door"}}
+		{reverse 	{end	"emit_body" 1} {base "open_back_door" -1}}
+	}
+}
+(include "/properties/robz/crew.inc")
+{placer
+	{place "driver" {group "crew"} {visor "driver"}}
+}
+{placer
+	{place "gunner" {visor "main"}}
+}
+{boarder
+	{door "emit0"}
+	{door "emit1"}
+	{link "emit0" "driver" {anm "driver"} {forward putoff} {reverse puton}}
+}
+("crew_human_two_doors" place(commander)	door1(emit1))
+("crew_human_two_doors" place(gunner)	    door1(emit1))
+("crew_human_two_doors" place(charger)	door1(emit1))
+{extender "inventory"
+	{box
+		{item "bullet88 gerl apcbc" 24}
+		{item "bullet88 gerl fg" 15}
+	}
+}
+{Weaponry
+	("restore_ik_time")
+	{place "gun"
+		{RestoreIKAfterAim}
+		{weapon "88mm_pak43_vet" filling "ammo bullet88 gerl apcbc" 1}
+		("abm_low_v4")
+	}
+}
+{mass 24000}
+{Chassis
+	("tank_trace" fx("tracks_mid") step(0.56) len(0.167))
+	{Locomotion ("locomotion")
+		{MaxSpeed 26.67}
+		{maxSpeedAtMaxTurn 4}
+		{StartTime 19.7}
+		{TurnTime  	  19}
+		{TurnStart  1.4}
+		{BrakeTime    1}
+		{StopTime 2}
+		{TurnRadius   8}
+		{TurnStop   0.8}
+		{Gears 0.107 0.2 0.324 0.486 1}
+		{RearGears 0.207}
+		{MaxSlope 30}
+	}
+	{FuelBag
+		{volume 470 }
+		{rate	36 }
+		{remain 470 }
+		{fuel "fuel"}
+	}
+	{speed {Normal 26.67} {Fast 26.67}}
+	{DisableMoveWhileFiring}
+}
+{volume "body3" {tags "op_bay" "open_top"}}
+{volume "inventory" {tags "op_in"}}
+{volume "inventory1" {tags "op_in"}}
+{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
+{Extension "nashorn.mdl"}
+{bone "gun_rot"
+	{speed 0.001}
+}
+{bone "turret"
+	{speed 0.001}
+}
+	{armor {setting "gun" {thickness 39}}}
+	{tag "sgf_10 sgr_10 sgs_10 sgtf_16 sgts_16 sgtr_5"}
+	{tag "robz_nxt_56 robz_nxr_15 robz_ckv robz_pm_nashorn robz_prk_150 robz_cktail robz_cks_8 robz_cki_s_bullet88_gerl_apcbc robz_ckd_1"}
+	{tag "fuel_petrol"}
+}
