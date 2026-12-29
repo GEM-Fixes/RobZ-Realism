@@ -1,4 +1,4 @@
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -307,6 +307,7 @@ Limits did not change: truck 300, crate 75, small crate 30 points.
 - New consumers: AA guns, armored cars, light tanks and half-tracks now take points from infantry trucks and crates.
 - A gunner or assistant of the Type 97 is topped up to 25 armor-piercing and 20 explosive rounds, also when his kit had only one kind.
 - Captured weapons follow the lists as before: they reload where the list of the army has their round, now in more cases.
+- 2026-12-29, owner: "Fix both": box_ammo_eng_art has the 15 mm row of truck_ammo_eng_art too, 25 rounds, max 200, value 2.
 - Left out: "mg_mauser belt" for the British (their three German vehicles; Churchill, Cromwell and other Besa vehicles would take it too), the MG 34 drum outside the German and Soviet lists, the red belts for the Germans and the US. A Besa, MG 34 and MG 42 load each other's belts, so one row is enough.
 
 ## 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)

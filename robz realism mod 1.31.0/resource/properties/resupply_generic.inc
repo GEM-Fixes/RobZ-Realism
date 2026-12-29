@@ -2422,6 +2422,7 @@
 			{item "bullet95" "eng" "fg" "ammo" 2 {max 7}{value 6}}
 			{item "bullet95" "eng" "sm" "ammo" 2 {max 7}{value 3}}	; 95 mm smoke, as the HE line (rounds audit N4 2026-11-29); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 			;
+			{item "bullet15" "ammo" 25 {max 200}{value 2}}	; 2026-12-29 owner: "Fix both" - the 15 mm Besa of the Humber had no row here, same row as truck_ammo_eng_art
 			{item "bullet105" "us" "fg" "ammo" 1 {max 6}{value 6}}
 			;{item "bullet105" "us" "wp" "ammo" 1 {max 4}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 4, value 10); value 10 halved to 5 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 5
 			{item "bullet114" "eng" "fg" "ammo" 1 {max 6}{value 10}}

@@ -1,4 +1,4 @@
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -11,6 +11,12 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## The British heavy crate reloads the Humber (2026-12-29, not run in the game)
+
+Owner 2026-12-29: "Fix both".
+- The British artillery crate (box_ammo_eng_art) has a row for the 15 mm rounds of the Humber armored car: 25 rounds for 2 points, up to 200 rounds, as in the British artillery truck. The truck and the infantry supplies had the row already.
+- The explosive sniper rounds reload with an AS64 that has the matching change of 2026-12-29. Nothing changed for them in the mod.
 
 ## Infantry supplies reload every round below 50 mm; the Type 97 reloads (2026-12-28, calculated, not run in the game)
 
