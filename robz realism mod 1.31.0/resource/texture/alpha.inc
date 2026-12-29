@@ -141,6 +141,7 @@
 "/texture/fx/_bmp/smoke/smokeend_loop"
 "/texture/fx/_bmp/smoke/smokeend_lightloop"
 "/texture/fx/_bmp/smoke/smokeend_lightloop_short"
+"/texture/fx/_bmp/smoke/smokeend_lightloop_slow"
 "/texture/fx/_bmp/smoke/smokesmal4a"
 "/texture/fx/_bmp/smoke/smokesmal10anm"
 "/texture/fx/_bmp/explosion/artilleryblast0000"

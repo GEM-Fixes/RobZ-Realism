@@ -8,6 +8,10 @@
 			{spawn "ex_wp"}
 			else stuff "dynamite"
 			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
+			else stuff "cumulative shell fg grenade"
+			{spawn "ex_grenade_sm"}
+			else stuff "ap shell fg grenade"
+			{spawn "ex_grenade_sm"}
 			else stuff "grenade"
 			{spawn "ex_air_big"}
 			; 2026-12-24 owner: "explosion fx for bm 13 16 is not right": a rocket that hits a vehicle or a building more than 1 m up shows only the hit effect of generic.inc robz_hit_fx, as the

@@ -12,6 +12,13 @@
 			{water -50}
 		}
 	}
+	{Ocean
+		{active 0}
+		{state calm}
+		{zlevel 0}
+		{waveamount 8}
+		{wavedir 50}
+	}
 	{Entity "hangar_port_c" 0x6
 		{Position -589.98 823.57}
 		{xform zl -89.23}
@@ -21,7 +28,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -30,7 +36,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -39,7 +44,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -48,7 +52,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -57,7 +60,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -66,7 +68,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -75,7 +76,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -84,7 +84,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -93,7 +92,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -102,7 +100,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -111,7 +108,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -120,7 +116,6 @@
 			{"/texture/common/window & door/hangar_door" "1#win1"}
 			{"/texture/common/decor/wood_02" "dark"}
 			{"/texture/common/wall/hangar_wall" "1"}
-			{"/texture/common/roof/roof_sh141_x" "1"}
 			{"/texture/common/roof/roof_sh14" "1"}
 		}
 	}
@@ -671,24 +666,6 @@
 	}
 	{Entity "bracket_post" 0xde
 		{Position 408.83 972.31}
-	}
-	{Entity "railroad5" 0x115
-		{Position 1310.63 870.47 47}
-	}
-	{Entity "railroad5" 0x116
-		{Position 1571.89 870.47 43}
-	}
-	{Entity "railroad5" 0x117
-		{Position 1833.15 870.47 43}
-	}
-	{Entity "railroad5" 0x118
-		{Position 2094.41 870.47 37}
-	}
-	{Entity "railroad5" 0x119
-		{Position 2355.67 870.47 43}
-	}
-	{Entity "railroad5" 0x11a
-		{Position 2616.93 870.47 41}
 	}
 	{Entity "railroad5" 0x40b0
 		{Position 4897.69 -1832.93 -12}
@@ -1394,14 +1371,6 @@
 		{Position 1759.84 -245.88 56.19}
 		{xform zl 57.61}
 	}
-	{Entity "railroad5_turn3" 0x2fb
-		{Position 2874.84 886.88 55}
-		{xform zl 9.87}
-	}
-	{Entity "railroad5_turn3" 0x2fc
-		{Position 3115.93 968.68 53}
-		{xform zl 27.49}
-	}
 	{Entity "railroad5_turn3" 0x2fd
 		{Position 3321.05 1119.52 51}
 		{xform zl 45.05}
@@ -1995,42 +1964,6 @@
 		{Position 4783.87 1592.69}
 		{xform zl -0.66}
 	}
-	{Entity "fence_stone3" 0x7051
-		{Position 2011.03 1856.3}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x7052
-		{Position 2139.22 1858.19}
-		{xform zl -179}
-		{TexMod "1"}
-		{Armor
-			{wounds
-				{damage "body" 0.879097 0.0421883
-					{matrix
-						{pos 38.331 -3.574 -28.024}
-						{nxform 1.571 1.571 -1.571}
-					}
-				}
-				{wound "body" 0.69251 0.0421883 57
-					{matrix
-						{pos 38.331 -3.574 -28.024}
-						{nxform 1.571 1.571 -1.571}
-					}
-				}
-			}
-		}
-	}
-	{Entity "fence_stone3" 0x7053
-		{Position 2268.65 1860.48}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x7054
-		{Position 2396.07 1862.59}
-		{xform zl -179}
-		{TexMod "1"}
-	}
 	{Entity "fence_stone3" 0x7055
 		{Position 2737.36 1873.48}
 		{xform zl -179}
@@ -2115,21 +2048,6 @@
 		{xform zl -179}
 		{TexMod "1"}
 	}
-	{Entity "fence_stone3" 0x3c8
-		{Position 1624.88 1849.76}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3c9
-		{Position 1754.31 1852.05}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3ca
-		{Position 1881.73 1854.16}
-		{xform zl -179}
-		{TexMod "1"}
-	}
 	{Entity "fence_stone3" 0x3cb
 		{Position 1239.39 1845.1}
 		{xform zl -179}
@@ -2140,48 +2058,8 @@
 		{xform zl -179}
 		{TexMod "1"}
 	}
-	{Entity "fence_stone3" 0x3cd
-		{Position 724.54 1836.76}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3ce
-		{Position 852.73 1838.65}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3cf
-		{Position 982.16 1840.94}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3d0
-		{Position 1109.58 1843.05}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3d1
-		{Position -579.27 1808.48}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3d2
-		{Position -451.08 1810.37}
-		{xform zl -179}
-		{TexMod "1"}
-	}
 	{Entity "fence_stone3" 0x3d4
 		{Position -965.42 1801.94}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3d5
-		{Position -835.98 1804.23}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3d6
-		{Position -708.56 1806.34}
 		{xform zl -179}
 		{TexMod "1"}
 	}
@@ -2214,16 +2092,6 @@
 	{Entity "post_light11" 0x3e2
 		{Position 2673.92 1849.15}
 		{xform zl 85.8}
-	}
-	{Entity "fence_stone3" 0x3e4
-		{Position 596.99 1834.68}
-		{xform zl -179}
-		{TexMod "1"}
-	}
-	{Entity "fence_stone3" 0x3e5
-		{Position 466.32 1832.99}
-		{xform zl -179}
-		{TexMod "1"}
 	}
 	{Entity "fence_stone3a" 0x3e6
 		{Position 394.97 1825.87}
@@ -6125,16 +5993,6 @@
 		{Position 855.52 380.03}
 		{xform zl -16.62}
 	}
-	{Entity "trash7" 0x4262
-		{Position 2065.54 931.67}
-		{xform zl -34.66}
-		{Color 0xffa8a8a8}
-	}
-	{Entity "trash7" 0x4263
-		{Position 1984.16 918.63}
-		{xform zl 2.4}
-		{Color 0xffa5a5a5}
-	}
 	{Entity "trash7" 0x4264
 		{Position 1564.66 1042.54}
 		{xform zl -34.66}
@@ -7277,10 +7135,6 @@
 		{Position -1008.73 1788.66}
 		{xform zl 4.05}
 	}
-	{Entity "cane3" 0x4341
-		{Position -933.55 1791.35}
-		{xform zl 4.05}
-	}
 	{Entity "cane3" 0x4342
 		{Position -900.11 1767.77}
 		{xform zl 4.05}
@@ -8033,6 +7887,10 @@
 	{Entity "cane3" 0x2214
 		{Position 3199.48 791.28}
 		{xform zl -52.88}
+		{TexMod "burned"}
+		{Volume "crown"
+			{able {visible 0}}
+		}
 	}
 	{Entity "cane3" 0x2216
 		{Position 1506.79 19.07}
@@ -10172,11 +10030,6 @@
 		{xform zl 89.6}
 		{TexMod "1"}
 	}
-	{Entity "fence_stone3a" 0x1802
-		{Position 1563.92 824.61 60.74}
-		{xform zl -88.16}
-		{TexMod "1"}
-	}
 	{Entity "fence_stone3" 0x180c
 		{Position 981.23 280.95}
 		{xform zl 89.6}
@@ -10266,6 +10119,22 @@
 		{Position 3169.48 747.5}
 		{xform zl -91.24}
 		{TexMod "1"}
+		{Armor
+			{wounds
+				{damage "body1" 0.560966 0.441293
+					{matrix
+						{pos -1.854 5.906 -8.403}
+						{nxform 1.571 1.571 1.571}
+					}
+				}
+				{wound "body1" -2.62395 0.0412929 50
+					{matrix
+						{pos -1.854 5.906 -8.403}
+						{nxform 1.571 1.571 1.571}
+					}
+				}
+			}
+		}
 	}
 	{Entity "fence_stone3" 0x1831
 		{Position 988.38 751.56}
@@ -10304,15 +10173,26 @@
 		{xform zl 90.08}
 		{TexMod "1"}
 	}
-	{Entity "fence_stone3" 0x508a
-		{Position 2191.37 803.49 55.15}
-		{xform zl 0.37}
-		{TexMod "1"}
-	}
 	{Entity "fence_stone3" 0x508d
 		{Position 3108.3 798.49}
 		{xform zl -0.13}
 		{TexMod "1"}
+		{Armor
+			{wounds
+				{damage "body" 1.87499 0.442857
+					{matrix
+						{pos 52.238 -3.574 -3.064}
+						{nxform 1.571 1.571 -1.571}
+					}
+				}
+				{wound "body" -0.826706 0.0428571 50
+					{matrix
+						{pos 52.238 -3.574 -3.064}
+						{nxform 1.571 1.571 -1.571}
+					}
+				}
+			}
+		}
 	}
 	{Entity "fence_stone3" 0x5093
 		{Position 2751.64 797.87}
@@ -11090,6 +10970,7 @@
 	{Entity "fence_crete_wall_2" 0x7bc
 		{Position 1611.68 1250.64}
 		{xform zl 90.51}
+		{SkeletonSrc "fence_crete_wall_2_x"}
 	}
 	{Entity "fence_crete_wall_2" 0x7c6
 		{Position 1439.19 1248.75}
@@ -11103,6 +10984,7 @@
 	{Entity "fence_crete_wall_5" 0x7ca
 		{Position 1697.32 1254.34}
 		{xform zl 90.5}
+		{SkeletonSrc "fence_crete_wall_5_x"}
 	}
 	{Entity "fence_crete_wall_3" 0x7cb
 		{Position 2680.42 1247.45}
@@ -12580,10 +12462,6 @@
 				}
 			}
 		}
-	}
-	{Entity "cane3" 0xc0f
-		{Position 2129.07 1821.15}
-		{xform zl 73.68}
 	}
 	{Entity "cane3" 0xc18
 		{Position 2091.69 1757.45}
@@ -17507,54 +17385,6 @@
 		{Position 2092.7 1639.32}
 		{xform zl -176.87}
 	}
-	{Entity "rock05" 0x410f
-		{Position 1583.24 836.57}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x4112
-		{Position 1627.02 835.25}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x4113
-		{Position 1671.51 834.92}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x4114
-		{Position 1716.96 837.06 60.75}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x4115
-		{Position 1763.57 837.31}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x4116
-		{Position 1808.12 837.27}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x4117
-		{Position 1852.48 838.59}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x2044
-		{Position 1894.97 836.58}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x2045
-		{Position 1940.42 838.72}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x2046
-		{Position 1987.03 838.97}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x2047
-		{Position 2031.58 838.93}
-		{xform zl 43.41 scale 0.147}
-	}
-	{Entity "rock05" 0x6016
-		{Position 2077.22 839.89}
-		{xform zl 43.41 scale 0.147}
-	}
 	{Entity "rock05" 0x6017
 		{Position 2119.38 838.67 60.62}
 		{xform zl 43.41 scale 0.147}
@@ -17562,11 +17392,6 @@
 	{Entity "new_tree33" 0x6018
 		{Position 1557.97 733.73}
 		{xform zl 161.41 scale 0.91}
-	}
-	{Entity "fence_stone3" 0x6019
-		{Position 1492.92 815.86}
-		{xform zl -0.73}
-		{TexMod "1"}
 	}
 	{Entity "fence_stone3" 0x4375
 		{Position 1462.63 -9.53 52.11}
@@ -35935,10 +35760,8 @@
 		{TexMod
 			{"/texture/common/roof/roof_sh36" "1"}
 			{"/texture/common/wall/wall_euro_sh_44" "1"}
-			{"/texture/common/roof/roof_sh36_x" "1"}
 			{"/texture/common/wall/wall_int04" "1"}
 			{"/texture/common/window & door/window_sh29" "1"}
-			{"/texture/common/window & door/window_sh29_x" "1"}
 		}
 	}
 	{Entity "122_f1c4c" 0x658e
@@ -36159,7 +35982,6 @@
 			{"/texture/common/wall/wall_euro_sh_44" "1"}
 			{"/texture/common/wall/wall_int04" "1"}
 			{"/texture/common/window & door/window_sh29" "1"}
-			{"/texture/common/window & door/window_sh29_x" "1"}
 		}
 	}
 	{Entity "121_f1c3" 0x787b
@@ -36196,7 +36018,6 @@
 			{"/texture/common/wall/wall_euro_sh_44" "1"}
 			{"/texture/common/wall/wall_int04" "1"}
 			{"/texture/common/window & door/window_sh29" "1"}
-			{"/texture/common/window & door/window_sh29_x" "1"}
 		}
 		{Volume "hole1"
 			{able {touch 0}}
@@ -43816,10 +43637,8 @@
 		{TexMod
 			{"/texture/common/roof/roof_sh36" "1"}
 			{"/texture/common/wall/wall_euro_sh_44" "1"}
-			{"/texture/common/roof/roof_sh36_x" "1"}
 			{"/texture/common/wall/wall_int04" "1"}
 			{"/texture/common/window & door/window_sh29" "1"}
-			{"/texture/common/window & door/window_sh29_x" "1"}
 		}
 	}
 	{Entity "122_f1c4c" 0x5180
@@ -43915,7 +43734,6 @@
 			{"/texture/common/wall/wall_euro_sh_44" "1"}
 			{"/texture/common/wall/wall_int04" "1"}
 			{"/texture/common/window & door/window_sh29" "1"}
-			{"/texture/common/window & door/window_sh29_x" "1"}
 		}
 	}
 	{Entity "121_f1c3" 0x51be
@@ -43952,7 +43770,6 @@
 			{"/texture/common/wall/wall_euro_sh_44" "1"}
 			{"/texture/common/wall/wall_int04" "1"}
 			{"/texture/common/window & door/window_sh29" "1"}
-			{"/texture/common/window & door/window_sh29_x" "1"}
 		}
 		{Volume "hole1"
 			{able {touch 0}}
@@ -50619,6 +50436,9 @@
 	{Entity "universal" 0x1348
 		{Position -834.45 -7203.44 55.01}
 		{xform zl 180 y 5.39 zw 165}
+		{Volume "ram"
+			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
+		}
 		{Player 0}
 		{MID 10003}
 		{Able "-minimap"}
@@ -50626,6 +50446,9 @@
 	{Entity "universal" 0x1349
 		{Position 677.13 4749.96 55.01}
 		{xform zl 180 y 5.39 zw 165}
+		{Volume "ram"
+			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
+		}
 		{Player 0}
 		{MID 10008}
 		{Able "-minimap"}
@@ -50633,6 +50456,9 @@
 	{Entity "universal" 0x134a
 		{Position 3443.78 2254.99 55.01}
 		{xform zl 180 y 5.39 zw -125}
+		{Volume "ram"
+			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
+		}
 		{Player 0}
 		{MID 10009}
 		{Able "-minimap"}
@@ -50640,6 +50466,9 @@
 	{Entity "universal" 0x134c
 		{Position -1859.48 -5522.65 55.01}
 		{xform zl 180 y 5.39 zw -60}
+		{Volume "ram"
+			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
+		}
 		{Player 0}
 		{MID 10015}
 		{Able "-minimap"}
@@ -50647,6 +50476,9 @@
 	{Entity "universal" 0x134d
 		{Position 2806.79 -7308.57 55.01}
 		{xform zl 180 y 5.39 zw 165}
+		{Volume "ram"
+			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
+		}
 		{Player 0}
 		{MID 10016}
 		{Able "-minimap"}
@@ -50654,6 +50486,9 @@
 	{Entity "universal" 0x134e
 		{Position 370.46 2980.3 66.64}
 		{xform zl -97.35 y 10.56 zw -67.66}
+		{Volume "ram"
+			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
+		}
 		{Player 0}
 		{MID 10017}
 		{Able "-minimap"}
@@ -50798,7 +50633,7 @@
 	{Entity "steam_locomotive" 0x4900
 		{Position 3173.03 -2190.4}
 		{Volume "ram"
-			{able {visible 0}{bullet 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
+			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
 		}
 		{Player 0}
 		{MID 10059}
@@ -50811,40 +50646,11 @@
 		{Position 2686.06 -1654.28}
 		{Player 0}
 		{MID 10060}
-		{Chassis
-			{Links 10061}
-		}
-	}
-	{Entity "passengervan" 0x22e8
-		{Position 2948 -1652.58}
-		{Volume "ram"
-			{able {visible 0}{bullet 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
-		}
-		{Player 0}
-		{MID 10061}
-		{Chassis
-			{Links 10062 10060}
-		}
-	}
-	{Entity "passengervan" 0x22e9
-		{Position 3253.22 -1652.58}
-		{TexMod "1"}
-		{Volume "ram"
-			{able {visible 0}{bullet 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
-		}
-		{Player 0}
-		{MID 10062}
-		{Chassis
-			{Links 10063 10061}
-		}
 	}
 	{Entity "platform_can" 0x628c
 		{Position 3507.16 -1654.28}
 		{Player 0}
 		{MID 10063}
-		{Chassis
-			{Links 10062}
-		}
 	}
 	{Entity "platform_can" 0x12d6
 		{Position 3720.77 -2004.68}
@@ -53903,6 +53709,13 @@
 		{Position -762.82 802.93}
 		{xform zl 17.63}
 	}
+	{Entity "building_part_concrete" 0x103c0
+		{Position 1593.39 1295.77 58.75}
+		{xform zl -89.95 y 89.9 zw 77.37}
+		{Volume "piece07"
+			{able {visible 0}{bullet 0}{blast 0}}
+		}
+	}
 	{Link 0x7 {0x6 "1"}}
 	{Link 0x8 {0x6 "2"}}
 	{Link 0x9 {0x6 "3"}}
@@ -54682,6 +54495,21 @@
 	{Link 0x62c5 {0x62d0 "3"}}
 	{Link 0x62c6 {0x62d0 "4"}}
 	{Link 0x62c7 {0x62d0 "5"}}
+	{Slicer 0x7bc
+		{"piece01"}
+		{"piece02"}
+		{"piece03"}
+		{"piece04"}
+		{"piece05"}
+		{"piece06"}
+		{"piece07" 0x103c0}
+	}
+	{Slicer 0x7ca
+		{"piece01"}
+		{"piece02"}
+		{"piece03"}
+		{"piece04"}
+	}
 	{Slicer 0xc07
 		{"piece1"}
 		{"piece2"}

@@ -42,6 +42,29 @@ Owner 2026-12-28: "give all of them that spread."
 - The 4 kg Kasapanos charge had 2 m in multiplayer and 0.4 m in single player. It has the same spread in both now.
 - Hand grenades and smoke grenades did not change. Values in BALANCE.md (0zzzzzzzzz_M).
 
+## Mushroom cloud in the big ground explosion (2026-12-28, not run in the game)
+
+- ex_fg_big (HE of about 114 to 170 mm): a brown mushroom cloud rises from the middle and leans one of six ways, picked at random per explosion.
+- All its smoke is the animated smokeend_lightloop smoke, all in one dark brown dust colour; the other dust layers of ex_fg_big are the same dark brown, with new layers of thrown up dirt (fan, chunks, big chunks); about 30 m high and 20 m wide.
+- ex_fg_big_mortar (107, 120 and 150 mm mortars) is now a smaller copy of ex_fg_big, about two thirds the size. Its damage zone is unchanged. New files: ex_fg_big_mortar_cloud_body.inc and _1 to _6.
+- ex_fg_medium (70% of the size) and ex_fg_small (52%) are now smaller copies of ex_fg_big too, with their damage zones as before; medium now uses the sound wob_he_s2. The small one has a 60% wider base, and its dust shoots out faster and stops sooner, and its mushroom cloud is about 13 m high and 14 m wide. New files: ex_fg_medium_cloud_* and ex_fg_small_cloud_*.
+- Snow versions (ex_fg_big_w, ex_fg_big_mortar_w, ex_fg_medium_w, ex_fg_small_w) are now the same as the normal ones, with white dust and a white cloud. New files: ex_fg_*_w_cloud_*.
+- ex_fg_medium_mortar (81-90 mm mortars) has the new look too, at 40% of the size of ex_fg_big. ex_fg_medium_mortar_w is the same with white dust. New files: ex_fg_medium_mortar_cloud_* and ex_fg_medium_mortar_w_cloud_*.
+- Explosion sounds: every variation (snow, on steel) now has the sound of its normal version. Rockets (ex_fg_small_deep, ex_fg_medium_deep) stay one step louder: wob_he_s2 and s3.
+- All these explosions (ex_fg_big, medium, small, maximum, the mortars and rockets, with snow versions): no smoke lasts longer than 15 seconds (was up to 19).
+- Light HE shells (20-57 mm) and rifle grenades no longer make a big burst on wood, sandbags, soldiers and snow objects or in the air: shells use ex_fg_minimum, rifle grenades their ground burst (generic.inc, air.inc).
+- Rockets: ex_fg_small_deep, ex_fg_medium_deep and ex_fg_maximum (28 cm rockets, also 203 mm+ shells) have the new look, with white snow versions. The first two have no mushroom cloud, but the same thrown dirt as ex_fg_big. In ex_fg_small_deep the center dust starts at full strength and then fades. ex_fg_medium_deep is the same explosion, a third bigger. Rockets now have their own explosions on snow, ice and steel (new ex_fg_*_deep_w, metal_hit_fg_*_rocket; generic.inc, snow.inc, ice.inc). Small, medium and medium_mortar = wob_he_s2, big and big_mortar = wob_he_s4.
+- New files: smokeend_lightloop_slow.ebm (the same smoke pictures, slower and played once, so the smoke never freezes on its last frame; listed in texture/alpha.inc), ex_fg_big_cloud_body.inc (the look), ex_fg_big_cloud_1 to _6 (direction and tilt), fx_piece_cloud_1 to _6 (invisible carriers).
+
+## Snow version of the zenite explosion (2026-12-28, not run in the game)
+
+- ex_fg_zenite_w (20 mm HE and similar shells on snow) is now a copy of ex_fg_zenite with white dust in place of brown. Flash, sparks and fire are the same.
+- ex_bul_zenit_snow (the small zenite hit on snow and ice) is now a copy of ex_bul_zenit in the same way.
+
+## Tiger Ausf. E: camouflage under the snow paint (2026-12-28, seen only in previews, not run in the game)
+
+- Snow maps (#1): the Tiger E (pz6e, pz6e_ger2) has the camouflage of textmod 2a with the worn whitewash over it. The damaged and burnt tanks match. Textmod 2a itself did not change.
+
 ## Winter and desert skins for the vehicles, icons for sandbags and shovels (2026-12-28, seen only in previews, not run in the game)
 
 - PACKING, read first: resource/entity now holds more than 65,535 files and comes to more than 4 GB, so it no longer fits in one entity.pak. In our own test copy about 1,500 vehicle pictures (.dds) are in texture.pak instead, with the same path (entity/...). The game finds them there. The same path must not be in both paks. The files here are all under resource/entity as usual; only the packing has to change.

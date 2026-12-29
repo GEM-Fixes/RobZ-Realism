@@ -1,0 +1,7 @@
+; invisible carrier, as fx_piece of the base game; its name lets the engine pick one cloud direction at random
+{game_entity
+	{extension "/properties/piece.ext"}
+	{simulation {able 1} {state 1}}
+	{constrain none}
+	{props "dummy"}
+}

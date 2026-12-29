@@ -144,11 +144,17 @@
 			{spawn "crater_norm_land" terrain_texmod}
 			; 2026-12-24 owner: "explosion fx for bm 13 16 is not right": rockets without a size_ tag, same burst as on open ground. Was: the aircraft bomb burst of "big shell fg bomb" below (ex_bomb_big_snow)
 			else stuff "medium_deep_fx bomb"	; M-13 (BM-13, BM-13-16)
-			{spawn "ex_fg_medium_w"}
+			{spawn "ex_fg_medium_deep_w"}
 			{spawn "crater_norm" terrain_texmod}
+			else stuff "medium_deep_fx"	; the other rockets
+			{spawn "ex_fg_medium_deep_w"}
+			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "small_deep_fx bomb"	; Panzerwerfer 42
-			{spawn "ex_fg_small_w"}
+			{spawn "ex_fg_small_deep_w"}
 			{spawn "crater_norm" terrain_texmod}
+			else stuff "small_deep_fx"	; the other rockets
+			{spawn "ex_fg_small_deep_w"}
+			{spawn "crater_small_land" terrain_texmod}
 			else stuff "shell size_minimum fg"
 			{spawn "ex_fg_minimum_w"}
 			{spawn "grenade_shellhole" terrain_texmod}
