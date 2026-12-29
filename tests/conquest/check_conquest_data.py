@@ -1271,6 +1271,10 @@ def check_texts(folder, name, atlas, battalions):
     for key in set(keys) & set(more or ()):
         problem("%s stands in both English files" % key)
     keys.update(more or {})
+    for key, value in (text_keys(folder, "#robz_reinforcements.lng") or {}).items():
+        if key in keys:
+            problem("Duplicate reinforcement key " + key)
+        keys[key] = value
     wanted = [b[field] for b in battalions for field in ("title", "unit", "table")]
     for road in atlas.roads:
         wanted += [road["title"]] + [s["title"] for s in road["sectors"]]

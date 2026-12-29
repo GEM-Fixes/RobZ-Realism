@@ -10,6 +10,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 
 import check_conquest_data as v
 import equipment
+import reinforcements
 
 source, output = map(Path, sys.argv[1:])
 assert source.resolve() != output.resolve()
@@ -391,10 +392,15 @@ for x in v.read_supplies(root):
         text += '\n' + guard
     changes[file][start] = end, text
 
+equipment.write_text(save)
+original_keys = set(equipment.names)
+extras = reinforcements.build(shops, variant, save)
 for file, edits in changes.items():
     lines = sources[file]
     for start, (end, text) in sorted(edits.items(), reverse=True):
         lines[start:end+1] = [text]
+    if file in extras:
+        lines.insert(len(lines)-1, '\n'.join(extras[file]))
     save(folder / file, '\n'.join(lines)+'\n')
 for name, text in generated.items():
     save('as64/resource/set/breed/'+name+'.set', text)
@@ -412,4 +418,6 @@ for year, entries in cards.items():
     save(folder / inc, '\n'.join(data)+'\n')
 print(coverage, len(generated), sum(map(len, cards.values())))
 
-equipment.write_text(save)
+for key in original_keys:
+    del equipment.names[key]
+equipment.write_text(lambda path, data: save(path.replace('_0.lng', '_extra.lng'), data))

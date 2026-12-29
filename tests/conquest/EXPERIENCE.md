@@ -65,3 +65,13 @@ python tests/conquest/check_conquest_data.py "$OUTPUT_MOD"
 The comparison test passed. It checks every original year, troop order by source breed, equipment, army, card price against the roster, company, strength and platoon size. The regular checker passed the roster and English localization checks. The partial checkout lacked maps, artwork and the complete entity library. The standard MP pricecheck --check --no-calc output matched baseline exactly, including five price comment differences and thirteen orphan comments. The separate full calculator and AS64 game were unavailable.
 
 The bot tables refer to original cards. The checker flags 487 named battalion-year entries with three or more heavy cards and no direct bot name match. Current AS64 documents Match::standIn for same-button substitutions. Smoke-test AI artillery, tank and gun purchases, lobby selection in Volga, portraits and actual spawns in the intended AS64 build before merging.
+
+## Campaign availability audit
+
+The sector year in atlas.set or atlas_pacific.set selects a purchase preset. A formation must match the army, year, road and sector filters in the force book. Its roster then specifies the actual cards. A preset can carry units that no named force buys. The dates on an organisation table describe a template. Model names and table dates alone do not establish local combat availability. A 445 preset covers the 1944-45 transition.
+
+The audit compared armour in named battalions, attachments and sections across all 30 sectors, then examined gaps against service evidence. This was a targeted review, not verification of every existing assignment. Historical months on the new choices describe their intended context. There is no monthly gate inside a sector.
+
+The 1943 Kharkov setting already includes the July Kursk fighting. The Dnieper includes late 1943 and the KV-85s of the 34th Guards Heavy Tank Regiment. The SU-76 was available in the generic Soviet list but missing from the named Dnieper choices. The Guards shop has an early T-34-85 named t34_3_43, but its purchase tags are 44 and 45. [Early T-34-85 fielding](https://battlefield.ru/content/view/85/lang%2Cen/) and [KV-85 fielding](https://www.tankarchives.com/2019/12/kotins-bobtail.html) support keeping this boundary.
+
+[Reinforcement sources and settings](reinforcements.py) add three company-slot detachments and five sections. They are optional, using the preset MP and existing experience rules. Vehicle counts are gameplay estimates. The new options add six cards, bringing the English card total to 6,594. The comparison test checks these separately from the baseline and the ten sector splits.

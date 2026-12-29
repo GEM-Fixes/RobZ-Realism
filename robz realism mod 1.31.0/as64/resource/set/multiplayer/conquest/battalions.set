@@ -19405,4 +19405,25 @@
 			{medium_tank "m4a3_75_seq_cq_vet_cq(usa)" 11 5 5 350}
 		}
 	}
+	{attached "ger_kursk_panther_d" "ger" "mp/conquest/company/ger_kursk_panther_d"
+		{years 43} {sectors "kharkov"}
+		{unit "mp/conquest/unit/ger_kursk_panther_d"} {table "mp/conquest/table/ger_kursk_panther_d"}
+		{units
+			{heavy_tank "pz5d_cq" 5 2 5 1700}
+		}
+	}
+	{attached "rus_dnieper_su85" "rus" "mp/conquest/company/rus_dnieper_su85"
+		{years 43} {sectors "dnieper"}
+		{unit "mp/conquest/unit/rus_dnieper_su85"} {table "mp/conquest/table/rus_dnieper_su85"}
+		{units
+			{tank_destroyer "su85_vet_cq" 4 2 4 600}
+		}
+	}
+	{attached "grd_sandomierz_t34" "rus_guard" "mp/conquest/company/grd_sandomierz_t34"
+		{years 44} {sectors "vistula"}
+		{unit "mp/conquest/unit/grd_sandomierz_t34"} {table "mp/conquest/table/grd_sandomierz_t34"}
+		{units
+			{medium_tank "t34_3_guard_vet_2_cq" 10 3 4 750}
+		}
+	}
 }

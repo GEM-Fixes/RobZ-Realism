@@ -7,6 +7,7 @@ from pathlib import Path
 
 import check_conquest_data as v
 import equipment as hardware
+from reinforcements import offers
 
 
 def load(path):
@@ -73,6 +74,16 @@ seen = set()
 roles = collections.Counter()
 changed = collections.Counter()
 moved = set()
+for name, offer in offers.items():
+    row = after.pop((offer.kind, offer.year, name))
+    assert row['army'] == offer.army and row['sectors'] == offer.sectors.split()
+    line, = row['lines']
+    card, why = shops[offer.year].find(offer.army, line[2])
+    base_card = originals[offer.year].cards[offer.card]
+    assert card and card.is_conquest and equipment(card) == equipment(base_card), name
+    assert manifest(card, shops[offer.year]) == manifest(base_card, originals[offer.year])
+    assert line[1] == offer.role and line[3:7] == (offer.count, offer.platoon, base_card.men, base_card.price)
+print('Checked', len(offers), 'reinforcements')
 for key, row in after.items():
     kind, y, name = key
     original = kind, y, re.sub(r'_s\d+$', '', name) if key not in before else name
