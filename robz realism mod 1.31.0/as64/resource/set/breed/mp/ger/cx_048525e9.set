@@ -1,0 +1,34 @@
+; Conquest variant of mp/ger/fallschirm_mg_asst
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(ger-para-rfl) portrait(ger_elite1) icon(elite) priority(4) nation(ger))
+	("breed_armor" head(rz_h_ger_m38_cover_w_m38_win))
+	{perks
+		{"health" "400%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.95"}
+		{"vehicle" "1"}
+		{"cannon" "0.95"}
+		{"pistol" "lvl_6"}
+		{"smg" "lvl_6"}
+		{"mgun" "lvl_4"}
+		{"rifle" "lvl_7"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_6"}
+		{"avoidance" "lvl_1"}
+		{"stealth"}
+		{"tankgun" "lvl_4"}
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("kit_rifle" gun(mauzer_vet) ammo(mauser_clip) rounds(80))
+		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
+		{item "ammo mg_mauser belt ap" 200}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

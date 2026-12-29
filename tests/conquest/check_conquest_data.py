@@ -939,8 +939,8 @@ def check_pictures(mod, blocks):
     for name in sorted(used & set(own)):
         unit, bracket, army = name.partition("(")
         asked = [name, unit]
-        for ending in ("_cq", "_drop"):
-            unit = unit[:-len(ending)] if unit.endswith(ending) else unit
+        while re.search(r"_(?:cq|drop|vet|2|seq|4[0-5])$", unit):
+            unit = unit.rsplit("_", 1)[0]
             asked += [unit + bracket + army, unit]
         if not any(each in files or each in usual for each in asked):
             problem("%s has no picture, and none of the names it can stand for has one" % name)

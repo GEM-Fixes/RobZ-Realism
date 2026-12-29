@@ -1,0 +1,34 @@
+; Conquest variant of mp/axis_minor/axm_bul_squadleader
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(bul-officer) portrait(bul_squadleader) icon(squadleader) priority(2) nation(bul))
+	("breed_armor" head(helmet1_bul))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_7"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_smg" gun(mp40) ammo(mp40_mag) rounds(128))
+		{item "bandage" 5}
+		("give" item(grenade m24x5) count(2))
+		("give" item(grenade smoke) count(1))
+		{item "knife_union"}
+
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

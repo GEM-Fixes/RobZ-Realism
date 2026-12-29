@@ -1,0 +1,32 @@
+; Conquest variant of mp/rus/flamer_roks2
+(include "/set/breed/breed_macros.inc")
+; flamer_roks2: flamethrower soldier 1941-42 with the ROKS-2; made from rus/flamer, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-early2-rfl) portrait(rus_soldier2) icon(flamer) priority(3) nation(rus))
+	("breed_armor" head(rz_fieldcap1_rus))
+	{perks
+		{"avoidance" "lvl_1"}
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_1"}
+		{"rifle" "lvl_6"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_2"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "flame_thrower"}
+		{item "balloon" filled}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

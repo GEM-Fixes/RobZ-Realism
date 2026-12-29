@@ -1,0 +1,36 @@
+; Conquest variant of mp/ger/ger_fallschirm_grenadier
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(ger-para-rfl) portrait(ger_elite1) icon(elite) priority(4) nation(ger))
+	("breed_armor" head(rz_h_ger_m38_cover_w_m38_win))
+	{perks
+		{"health" "400%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.95"}
+		{"vehicle" "1"}
+		{"cannon" "1"}
+		{"pistol" "lvl_6"}
+		{"smg" "lvl_6"}
+		{"mgun" "lvl_6"}
+		{"rifle" "lvl_5"}
+		{"rocketlauncher" "lvl_6"}
+		{"melee" "lvl_6"}
+		{"avoidance" "lvl_1"}
+		{"stealth"}
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("rifle_mauzer_vet_120")
+		{item "bandage" 5}
+		{item "k98_gewehrgranat" filling "k98_grenade fg" 1}
+		{item "k98_grenade fg" 6 1}
+		{item "k98_grenade ap" 1 1}
+		{item "ammo mg_mauser drum" 50}
+		{item "small_shovel" 1}
+		{in_hands 3}
+	}
+}

@@ -1,0 +1,35 @@
+; Conquest variant of mp/rus/at_rifle_asst_41
+(include "/set/breed/breed_macros.inc")
+; at_rifle_asst_41: assistant of the PTRD 1941-42 with the Mosin rifle and spare rounds; made from rus/rus_at_rifleassist, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-early2-rfl) portrait(rus_soldier2) icon(rifleman) priority(1) nation(rus))
+	("breed_armor_vest" vest(ammo_rus) head(helmet1_rus))
+	{perks
+		{"at_rifle" "lvl_3"}
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_4"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_3"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin")
+		{item "bandage" 5}
+		("give" item(grenade f1) count(2))
+		("give" item(grenade rpg40) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "ammo ptr" 10}
+		{in_hands 0}
+	}
+}

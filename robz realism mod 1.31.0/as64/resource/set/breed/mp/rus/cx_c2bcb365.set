@@ -1,0 +1,36 @@
+; Conquest variant of mp/rus/rus_pzf_rifle
+(include "/set/breed/breed_macros.inc")
+; rus_pzf_rifle: rifleman with two captured Panzerfaust 60; made from rus/rus_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-late-rfl) portrait(rus_soldier2) icon(bazooker) priority(3) nation(rus))
+	("breed_armor_vest" vest(ammo_rus) head(rz_fieldcap_rus))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_4"}
+		{"rocketlauncher" "lvl_3"}
+		{"melee" "lvl_3"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin")
+		{item "ammo dp27_mag" 47}
+		{item "bandage" 5}
+		("give" item(grenade f1) count(1))
+		("give_chance" item(grenade molotov_coctail) chance(25))
+		{item "small_shovel" 1}
+		{item "panzerfaust_60 weapon" filled}
+		{item "panzerfaust_60 weapon" filled}
+		{in_hands 0}
+	}
+}

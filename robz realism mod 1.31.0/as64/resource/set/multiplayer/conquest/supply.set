@@ -165,7 +165,7 @@
 		}
 	}
 	{supply "ger" {years 43}	; no number found: the least that every battalion has
-		{formations "ger_24_panzer" "ger_15_panzer" "ger_grossdeutschland" "ger_20_panzergrenadier" "ger_653_ferdinand" "ger_kg_lang"
+		{formations "ger_24_panzer" "ger_15_panzer" "ger_grossdeutschland" "ger_grossdeutschland_s1" "ger_20_panzergrenadier" "ger_653_ferdinand" "ger_kg_lang"
 			"ger_560_hornisse" "ger_group_hudel" "ger_kg_stenkhoff" "ger_kg_gruen"}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
@@ -176,7 +176,7 @@
 	}
 	{supply "ger" {years 44}	; no number found: the least that every battalion has
 		{formations "ger_24_panzer" "ger_grossdeutschland" "ger_20_panzergrenadier" "ger_hermann_goring" "ger_21_panzer" "ger_2_panzer"
-			"ger_panzer_lehr" "ger_653_ferdinand" "ger_strachwitz_narva" "ger_heavy_regiment_baeke" "ger_panzer_formation_friebe" "ger_group_poessl_stahl"
+			"ger_panzer_lehr" "ger_panzer_lehr_s1" "ger_653_ferdinand" "ger_strachwitz_narva" "ger_heavy_regiment_baeke" "ger_panzer_formation_friebe" "ger_group_poessl_stahl"
 			"ger_kampfgruppe_saucken" "ger_kampfgruppe_frank" "ger_kampfgruppe_meyer" "ger_kirovograd_breakout" "ger_chatel_brigade_111"}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
@@ -254,7 +254,7 @@
 		}
 	}
 	{supply "ger" {years 44}	; no number found: the least that every battalion has
-		{formations "ger_3_parachute" "ger_6_parachute_regiment" "ger_3_mountain"}
+		{formations "ger_3_parachute" "ger_3_parachute_s1" "ger_6_parachute_regiment" "ger_3_mountain"}
 		{units
 			{supply "blitz3_6art" 2 2 2 300}
 			{supply "ammo_box_ger_inf" 3 1 2 30}
@@ -311,7 +311,7 @@
 		}
 	}
 	{supply "ger_ss" {years 43}	; no number found: the least that every battalion has
-		{formations "ss_5_panzer" "ss_2_panzer" "ss_1_panzer" "ss_3_panzer"}
+		{formations "ss_5_panzer" "ss_2_panzer" "ss_1_panzer" "ss_3_panzer" "ss_3_panzer_s1"}
 		{plain}
 		{units
 			{supply "blitz3_6art_ss(ger_ss)" 2 2 2 300}
@@ -321,7 +321,7 @@
 		}
 	}
 	{supply "ger_ss" {years 44}	; no number found: the least that every battalion has
-		{formations "ss_5_panzer" "ss_2_panzer" "ss_1_panzer" "ss_9_panzer" "ss_10_panzer" "ss_12_panzer"
+		{formations "ss_5_panzer" "ss_2_panzer" "ss_1_panzer" "ss_9_panzer" "ss_10_panzer" "ss_12_panzer" "ss_12_panzer_s1"
 			"ss_3_panzer" "ss_17_panzergrenadier" "ss_102_heavy_tank"}
 		{plain}
 		{units
@@ -551,7 +551,7 @@
 		}
 	}
 	{supply "usa" {years 44}	; 7 cargo lorries, 1 light lorry, 21 bearers
-		{formations "usa_1_infantry" "usa_30_infantry" "usa_29_infantry" "usa_27_infantry" "usa_41_infantry" "usa_77_infantry"
+		{formations "usa_1_infantry" "usa_1_infantry_s1" "usa_30_infantry" "usa_29_infantry" "usa_27_infantry" "usa_41_infantry" "usa_77_infantry"
 			"usa_24_infantry" "usa_6_infantry" "usa_163_ibdi" "usa_38_chinese" "usa_task_force_cota" "usa_task_force_weaver"
 			"usa_task_force_b_brest"}
 		{plain}
@@ -692,7 +692,7 @@
 		}
 	}
 	{supply "usa" {years 445}	; 12 ammunition handlers with hand carts, from August 1944
-		{formations "usa_82_airborne" "usa_101_airborne" "usa_11_airborne" "usa_team_desobry"}
+		{formations "usa_82_airborne" "usa_101_airborne" "usa_101_airborne_s1" "usa_11_airborne" "usa_team_desobry"}
 		{units
 			{supply "gmc_art" 2 2 2 200}
 			{supply "ammo_box_us_inf" 5 1 2 30}
@@ -732,7 +732,7 @@
 		}
 	}
 	{supply "usa" {years 44}	; no number found: the least that every battalion has
-		{formations "usa_2_ranger" "usa_4_cavalry" "usa_marauders" "usmc_2_marine" "usmc_3_marine" "usmc_4_marine"
+		{formations "usa_2_ranger" "usa_2_ranger_s1" "usa_4_cavalry" "usa_marauders" "usmc_2_marine" "usmc_3_marine" "usmc_4_marine"
 			"usmc_tank_group" "usmc_2_armored_amphibian" "usa_task_force_butler" "usa_brest_guns" "usa_monte_battaglia_partisans" "usa_brewer_task_force"
 			"usa_h_force" "usa_task_force_b_majo" "usa_task_force_ramey" "usa_task_force_a_brittany"}
 		{units
@@ -801,7 +801,7 @@
 		}
 	}
 	{supply "eng" {years 44}	; 2 lorries of 3 tons, 7 light lorries, British table for all
-		{formations "eng_51_highland" "eng_3_canadian" "eng_2_british" "eng_5_indian" "eng_7_indian" "eng_17_indian"
+		{formations "eng_51_highland" "eng_3_canadian" "eng_3_canadian_s1" "eng_2_british" "eng_5_indian" "eng_7_indian" "eng_17_indian"
 			"eng_20_indian" "eng_79_assault" "eng_2_canadian_kangaroo" "eng_53_reconnaissance" "eng_piron" "eng_hillman_assault"}
 		{plain}
 		{units
@@ -949,7 +949,7 @@
 		}
 	}
 	{supply "eng" {years 44}	; 8 cargo lorries, 4 light lorries, table of 1944 for all years
-		{formations "eng_1_parachute" "eng_6_airborne" "eng_50_indian_parachute" "eng_nembo_filottrano"}
+		{formations "eng_1_parachute" "eng_6_airborne" "eng_6_airborne_s1" "eng_50_indian_parachute" "eng_nembo_filottrano"}
 		{units
 			{supply "bedford_art" 4 2 2 300}
 			{supply "bedford" 2 2 2 100}
@@ -1042,7 +1042,7 @@
 		}
 	}
 	{supply "rus" {years 44}	; 4 ammunition wagons, table of July 1942 for all years
-		{formations "rus_322_rifle" "rus_9_guards_airborne" "rus_1_polish_infantry" "rus_kukushkin_narew"}
+		{formations "rus_322_rifle" "rus_1_polish_infantry" "rus_kukushkin_narew"}
 		{plain}
 		{units
 			{supply "zis5art" 2 2 2 300}
@@ -1050,6 +1050,16 @@
 			{supply "ammo_box_rus_inf" 3 1 2 30}
 			{supply "ammo_box_rus_art" 3 1 2 75}
 			{supply "ammo_box_rus_special" 3 1 2 150}
+		}
+	}
+	{supply "rus_guard" {years 44}	; 4 ammunition wagons, table of July 1942 for all years
+		{formations "rus_9_guards_airborne"}
+		{units
+			{supply "zis5art_guard(rus_guard)" 2 2 2 300}
+			{supply "zis5_guard(rus_guard)" 1 1 2 100}
+			{supply "ammo_box_rus_inf_guard(rus_guard)" 3 1 2 30}
+			{supply "ammo_box_rus_art_guard(rus_guard)" 3 1 2 75}
+			{supply "ammo_box_rus_special_guard(rus_guard)" 3 1 2 150}
 		}
 	}
 	{supply "rus" {years 445}	; 4 ammunition wagons, table of July 1942 for all years
@@ -1063,7 +1073,7 @@
 		}
 	}
 	{supply "rus" {years 45}	; 4 ammunition wagons, table of July 1942 for all years
-		{formations "rus_322_rifle" "rus_9_guards_airborne" "rus_1_polish_infantry"}
+		{formations "rus_322_rifle" "rus_1_polish_infantry"}
 		{plain}
 		{units
 			{supply "zis5art" 2 2 2 300}
@@ -1071,6 +1081,16 @@
 			{supply "ammo_box_rus_inf" 3 1 2 30}
 			{supply "ammo_box_rus_art" 3 1 2 75}
 			{supply "ammo_box_rus_special" 3 1 2 150}
+		}
+	}
+	{supply "rus_guard" {years 45}	; 4 ammunition wagons, table of July 1942 for all years
+		{formations "rus_9_guards_airborne"}
+		{units
+			{supply "zis5art_guard(rus_guard)" 2 2 2 300}
+			{supply "zis5_guard(rus_guard)" 1 1 2 100}
+			{supply "ammo_box_rus_inf_guard(rus_guard)" 3 1 2 30}
+			{supply "ammo_box_rus_art_guard(rus_guard)" 3 1 2 75}
+			{supply "ammo_box_rus_special_guard(rus_guard)" 3 1 2 150}
 		}
 	}
 	{supply "rus_guard" {years 43}	; 4 ammunition wagons, table of July 1942 for all years
@@ -1203,7 +1223,7 @@
 
 	; Soviet heavy tanks and assault engineers
 	{supply "rus" {years 42}	; no number found: the least that every battalion has
-		{formations "rus_133_tank" "rus_48_churchill" "rus_mobile_anisimov"}
+		{formations "rus_133_tank" "rus_mobile_anisimov"}
 		{units
 			{supply "zis5art" 2 2 2 300}
 			{supply "ammo_box_rus_inf" 3 1 2 25}
@@ -1211,13 +1231,31 @@
 			{supply "ammo_box_rus_special" 3 1 2 100}
 		}
 	}
+	{supply "rus_guard" {years 42}	; no number found: the least that every battalion has
+		{formations "rus_48_churchill"}
+		{units
+			{supply "zis5art_cq" 2 2 2 300}
+			{supply "ammo_box_rus_inf_cq" 3 1 2 25}
+			{supply "ammo_box_rus_art_cq" 3 1 2 75}
+			{supply "ammo_box_rus_special_cq" 3 1 2 100}
+		}
+	}
 	{supply "rus" {years 43}	; no number found: the least that every battalion has
-		{formations "rus_48_churchill" "rus_3_airborne" "rus_botylev_novorossiysk" "rus_kunikov_landing"}
+		{formations "rus_botylev_novorossiysk" "rus_kunikov_landing"}
 		{units
 			{supply "zis5art" 2 2 2 300}
 			{supply "ammo_box_rus_inf" 3 1 2 25}
 			{supply "ammo_box_rus_art" 3 1 2 75}
 			{supply "ammo_box_rus_special" 3 1 2 100}
+		}
+	}
+	{supply "rus_guard" {years 43}	; no number found: the least that every battalion has
+		{formations "rus_48_churchill" "rus_3_airborne"}
+		{units
+			{supply "zis5art_guard(rus_guard)" 2 2 2 300}
+			{supply "ammo_box_rus_inf_guard(rus_guard)" 3 1 2 30}
+			{supply "ammo_box_rus_art_guard(rus_guard)" 3 1 2 75}
+			{supply "ammo_box_rus_special_guard(rus_guard)" 3 1 2 150}
 		}
 	}
 	{supply "rus" {years 44}	; no number found: the least that every battalion has

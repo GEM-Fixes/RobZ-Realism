@@ -1,0 +1,33 @@
+; Conquest variant of mp/usa/usa_mgun2_asst
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rz-usa-late-rfl) portrait(usa_soldier2_sandbag) icon(mg) priority(2) nation(usa))
+	("breed_armor_vest" vest(ammo_us) head(helmet_novice))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_3"}
+		{"rifle" "lvl_6"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_3"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_garand")
+		{item "bandage" 5}
+		{item "sandbag_kit"}
+		{item "springfield_belt ammo" 100}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] S1 SAR .30 belts 2012, 80 %: 400 AP below, was 500
+		{item "ammo springfield_belt ap" 400}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

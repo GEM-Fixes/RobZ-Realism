@@ -1,0 +1,33 @@
+; Conquest variant of mp/ger/sec_mosin
+(include "/set/breed/breed_macros.inc")
+; sec_mosin: captured Mosin-Nagant and a DP-27 magazine, from 1943; made from ger/grenadier_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-arty-rfl) portrait(ger_soldier2) icon(rifleman) priority(1) nation(ger))
+	("breed_armor" head(rz_h_ger_m40_dak))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_1"}
+		{"smg" "lvl_1"}
+		{"mgun" "lvl_1"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_2"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin")
+		{item "ammo dp27_mag" 47}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(1))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

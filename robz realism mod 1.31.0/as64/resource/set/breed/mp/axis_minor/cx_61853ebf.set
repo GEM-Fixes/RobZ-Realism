@@ -1,0 +1,34 @@
+; Conquest variant of mp/axis_minor/axm_fin_vehicle_supporter
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(fin-arty) portrait(fin_soldier2) icon(rifleman) priority(0) nation(fin))
+	("breed_armor" head(helmet_fin_m38))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.85"}
+		{"vehicle" "1"}
+		{"cannon" "1.00"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_5"}
+		{"rifle" "lvl_2"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+		{"tankgun" "lvl_5"}
+	}
+	("breed_vet" table(crew) start(1))
+
+	{inventory
+		("kit_rifle" gun(mosin_fin) ammo(7x53) rounds(25))
+		{item "bandage" 5}
+		("give" item(grenade m24) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,31 @@
+; Conquest variant of mp/eng/veh_supp_smle
+(include "/set/breed/breed_macros.inc")
+; veh_supp_smle: support crew with a Lee-Enfield, 1941; made from eng/vehicle_supporter_40, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(eng-inf-pvt) portrait(eng_soldier2) icon(rifleman) priority(1) nation(eng))
+	("breed_armor" head(rz_helmet2_eng_afr))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.85"}
+		{"vehicle" "1"}
+		{"cannon" "1"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_4"}
+		{"rifle" "lvl_5"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+		{"tankgun" "lvl_4"}
+	}
+	("breed_vet" table(crew) start(1))
+	{inventory
+		("rifle_em3")
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

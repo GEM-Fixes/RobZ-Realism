@@ -1,0 +1,35 @@
+; Conquest variant of mp/jap/jap_at_rifleassist
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(jap_army_lmg1) portrait(jap_soldier2) icon(smg) priority(1) nation(jap))
+	("breed_armor" head(jap_army_helmet6))
+	{perks
+		{"at_rifle" "lvl_1"}
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "75%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_1"}
+		{"smg" "lvl_3"}
+		{"mgun" "lvl_1"}
+		{"rifle" "lvl_1"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_2"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_type100smg")
+		{item "bandage" 5}
+		("give" item(grenade type97) count(2))
+		("give" item(grenade type3at_a) count(1))
+		{item "ammo ptr20 apt" 10}	; 2026-12-28 was "ammo ptr", the same round under the name the supply lists give
+		{item "ammo ptr_fg" 10}	; 2026-11-30 owner: "50.1 a" - was "ammo ptr fg"
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

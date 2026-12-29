@@ -1,0 +1,32 @@
+; Conquest variant of mp/rus/rus_bazooker
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rz-rus-late-rfl) portrait(rus_soldier2) icon(bazooker) priority(3) nation(rus))
+	("breed_armor" head(rz_fieldcap_rus))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_2"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_5"}
+		{"melee" "lvl_3"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "weapon bazooka" filled}
+		{item "bandage" 5}
+		("give" item(grenade rpg40) count(1))
+		{item "ammo bazooka" 9}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}
