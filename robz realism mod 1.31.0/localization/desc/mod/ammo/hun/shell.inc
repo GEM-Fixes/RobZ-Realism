@@ -28,3 +28,7 @@
 {"bullet75_hun apcr" "APCR 75mm"}
 ; [new] stuff shell/bullet75_hun.fg.ammo | weight 12 | used by 75mm_41m, 75mm_41m_vet, 75mm_43m, 75mm_43m_vet
 {"bullet75_hun fg" "HE 75mm"}
+; [new] stuff shell/bullet105_hun.heat.ammo | used by 105mm_40_43m | 2026-12-30 owner: "Check for missing locals in conquest"
+{"bullet105_hun heat" "HEAT 105mm"}
+; [new] stuff shell/bullet40_hun.zenite.heat.ammo | 2026-12-30 owner: "Check for missing locals in conquest"
+{"bullet40_hun zenite heat" "4cm AA HEAT"}

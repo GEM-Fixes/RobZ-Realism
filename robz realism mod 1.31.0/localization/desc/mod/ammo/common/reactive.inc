@@ -36,3 +36,5 @@
 {"nebel41 fg" "150mm Wurfgranate 41 Spreng"}
 ; [new] stuff reactive/nebel41.sm.ammo | weight 100 | used by nebel41, panzerwerfer42
 {"nebel41 sm" "150mm Wurfgranate 41 Nb (Smoke)"}
+; [new] stuff reactive/5cm_grenade_brixia.fg.ammo | used by brixia45 | 2026-12-30 owner: "Check for missing locals in conquest"
+{"5cm_grenade_brixia fg" "45mm Brixia Mortar Shell"}

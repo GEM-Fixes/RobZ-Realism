@@ -185,3 +185,11 @@ the counting rule: notes/robz-vehicle-loads.md. Not run in the game [T].
 - Nimrod 640 and Turan I 101: the box shows all stacks; resupply fills up to the new loads.
 - Towed guns with smaller loads (resita 19, 37mm_bofors 21, cannone9053 20, obice14940 3, obice210 2) resupply
   from trucks and boxes as before.
+
+## Added 2026-12-30: Buzoganyveto, Nebelwerfer 41, Obice 210
+
+Owner: "The buzogany needs reuspllied now too". Not run in the game [T]. Rules: notes/robz-resupply.md.
+
+- 44M Buzoganyveto: 21.5 cm rocket in the Axis minor artillery truck and crate, value 15, max 4 (its own load).
+- Nebelwerfer 41: HE value 10 and smoke value 5, max 12, in the same two lists. German issue, home price.
+- Obice 210: starts with 3 rounds of 210 mm (were 149 mm, the round of another gun).

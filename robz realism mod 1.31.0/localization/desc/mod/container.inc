@@ -8,4 +8,4 @@
 {"ammo_box_small_ger" "Small ammo box (German)"}
 {"ammo_box_small_eng" "Small ammo box (UK)"}
 {"ammo_box_small_rus" "Small ammo box (Soviet)"}
-{"ammo_box_small_axm" "Small ammo box (Axis_Minors)"}
+{"ammo_box_small_axm" "Small ammo box (Axis Minor)"}

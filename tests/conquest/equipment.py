@@ -187,6 +187,24 @@ def number(source, name, key, kind=0):
             return value
 
 
+@lru_cache(None)
+def gun_texts(source):
+    """The text keys of the guns, by name in lower case."""
+    found = {}
+    for f in (source / 'localization/desc').rglob('*.inc'):
+        if 'weapon' in f.parts or f.name == 'weapon.inc':
+            found.update((key.lower(), key) for key in re.findall(r'(?m)^\s*\{"([^"]+)"\s+"[^"]+', read(f)))
+    return found
+
+
+def gun_text(source, chain):
+    """The text key of a gun: its own, or that of the nearest gun it is made from."""
+    texts = gun_texts(source)
+    stems = [re.sub(r'\.weapon$', '', f.name.lower()) for f in chain]
+    stems += [re.sub('_(vet|veteran|elite|ace)$', '', stem) for stem in stems]
+    return next((texts[stem] for stem in stems if stem in texts), None)
+
+
 def known(source, gun, ends):
     guns = armoury(source)[0]
     # A gun with a second, indirect mount is x and x_2; its better makes are x_2_vet and so on.
@@ -223,6 +241,10 @@ def gun_for(source, gun, tier, save, now=None):
     tag = re.search(r'\{tag "(gc_he\d+)"', text)
     if tag:
         lines.insert(0, '{tag "%s"}' % tag[1])
+    # The copy has a file name of its own, so without this line the game looks for a text under that name.
+    text_key = gun_text(source, chain)
+    if text_key:
+        lines.insert(0, '{desc "desc/weapon/%s"}' % text_key)
     stem = gun.lower() + ('_at' if base.lower().endswith('_vet_at') else '')
     name = stem + ('_cxv' if tier == 'Veteran' else '_cxe')
     save('as64/resource/set/stuff/%s/%s%s' % (chain[0].parent.name, name, '.weapon' if reactive else ''),

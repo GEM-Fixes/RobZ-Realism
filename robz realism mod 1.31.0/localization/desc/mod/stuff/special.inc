@@ -14,3 +14,7 @@
 {"small_shovel" "Small shovel<c(ffffff)>\n Infantry entrenching tool, 1 kg. Digs a shallow scrape to lie in."}
 ; [new] stuff special/tree | weight 100
 {"tree" "Camouflaged Platform"}
+; [new] stuff special/spider_hole_spade | 2026-12-30 owner: "Check for missing locals in conquest" - the entry above has the tag, not the file name
+{"spider_hole_spade" "Spider-Hole shovel"}
+; [new] stuff special/84_smoke_off_map | British off-map smoke | 2026-12-30 owner: "Check for missing locals in conquest"
+{"84_smoke_off_map" "Smoke Barrage"}

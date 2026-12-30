@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-12-24.
+Last updated: 2026-12-30.
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -3051,6 +3051,14 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
       In BALANCE.md topic 0zzp and the CHANGES.md safety block. Work files:
       E:/arsenal-tmp/wave15/set60/ (set60.records.md, changes60.tsv).
 ----------------------------------------------------------------------------------------------------------------
+
+            N-953 TEST 2026-12-30 supply for every weapon, British imports at the home price, names (CHANGES 2026-12-30).
+                  In game (AS64, Conquest and a 44-45 match): (1) M8 Scott on a British card, US bazooka team, 57 mm M1 and
+                  Buzoganyveto at a crate; (2) Bishop, 15 cm sIG 33, Obice 210: first shot and refill; (3) a Veteran and an
+                  Elite gun of Conquest shows its name; (4) game.log has no "No Stuff found" for a supply row; (5) an elite Mosin
+                  sniper (guard_sniper_elite) who has fired gets his special clips back at a crate [T].
+            N-954 OPEN 2026-12-30 the cook-off tag of the Bishop still says robz_cki_s_bullet89_fg (build/loadgate); its rounds are
+                  bullet88 eng now. Run loadgate_gen.js for it and look at the cook-off [I].
 
 ## 4. Edge cases and known risks
 

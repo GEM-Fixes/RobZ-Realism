@@ -59,14 +59,14 @@
 
 	{extender "inventory"
 		{box
-			{item "bullet89 fg" 60}
+			{item "bullet88 eng fg" 60}	; 2026-12-30: was bullet89 fg, a base game round the 25-pdr of this mod does not take, so it never reloaded
 		}
 	}
 	{Weaponry
 		("restore_ik_time")
 		{place "gun"
 			{RestoreIKAfterAim}			
-			{weapon "88mm_oqfmk2" filling "ammo bullet89 fg" 6}
+			{weapon "88mm_oqfmk2" filling "ammo bullet88 eng fg" 6}	; 2026-12-30: was bullet89 fg, a base game round the 25-pdr of this mod does not take, so it never reloaded
 			{StationaryFiring}
 			("abm_howitzer")
 		}

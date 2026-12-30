@@ -32,3 +32,5 @@
 {"m149_40" "14.9cm Obice L/40<c(ffffff)>\n Range - <c(ffe100)>350 m<c(ffffff)>\n Reloading time - <c(ffaf00)>30 s"}
 ; [new] stuff gun/210mm_gun | cal 210mm | takes bullet210_ita
 {"210mm_gun" "21cm Obice L/22<c(ffffff)>\n Range - <c(ffe100)>350 m<c(ffffff)>\n Reloading time - <c(ff0000)>90 s"}
+; [new] stuff gun/20mm_breda_m35 | used by 20mm_breda_1935 | 2026-12-30 owner: "Check for missing locals in conquest"
+{"20mm_breda_m35" "2cm Breda M35 L/65"}

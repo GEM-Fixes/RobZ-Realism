@@ -166,7 +166,7 @@ Everything here is [T]: nothing was run in game.
 
 - APCR / HVAP / APDS: words apcr, hvap, apds (set/stuff/shell: pattern apcr or apds).
 - HEAT: heat, heata, heatb, heatc (pattern heat), cu (pattern cu, cumulative 0.7: the Italian EP rounds).
-  cumulative_small is the tag of the bazooka and M18 recoilless rounds (launchers, see below).
+  cumulative_small is the {tag} (no file name word, so useless in a supply row) of the bazooka and M18 recoilless rounds (launchers, see below).
 - Incendiary: inc (hmgun inc, mortar120 rus inc), incendiary (nebel incendiary). No flame or other fire round
   sits in any resupply list.
 - Smoke: sm (all calibres, 8cm_wurfgranate sm, nebel41 sm) and wp. WP counts as SMOKE here: its hit effect
@@ -248,7 +248,7 @@ Japan and Soviet lists had no sm rows. Per list, every changed line: E:/arsenal-
 ## Left alone: infantry launcher and rifle grenade rounds (owner may decide)
 
 These are the weapon's normal round even where HEAT or WP; not moved, not repriced:
-- HEAT launchers in the ordinary lists: panzershreck (cumulative), bazooka "ap cumulative_small" (US truck art,
+- HEAT launchers in the ordinary lists: panzershreck (cumulative), bazooka ("ap cumulative_small" from 2026-11-30 to 2026-12-30: named no round) (US truck art,
   truck inf, halftrack inf, small box, box inf), plain bazooka (para, generic trucks), m18recoilless (HEAT) and
   m18recoilless fg, piatrocket, type_4, rifle_grenade_at; k98_grenade fg / ap / ap2 / ap3 and rifle_grenade.
 - WP launcher rounds that stay in box_ammo_us_special: m1garand_grenade wp (value 4), m18recoilless wp (no value,
@@ -365,14 +365,40 @@ File: resource/properties/resupply_generic.inc. Values: BALANCE.md 0zzzzzzzzz_O.
 - Rule 2 [V code, TakeSupply]: a row whose value is above the points left gives nothing. A row above 30 never works in a small crate.
 - A new round or a renamed round: put all words of the weapon's filling into the file name, then add rows in the
   artillery list, the infantry truck, the infantry crate and the small crate of each army that carries it.
-- Known gap: sniper_clip.mauser_fg and sniper_clip.mosin_fg (rows exist, rule 1 fails). In the file name, "mauser" and
-  "mosin_rifle" would give explosive rounds to every rifleman, because a soldier's {max} does not look at his kit.
+- sniper_clip.mosin_fg: no gap (corrected 2026-12-30, was noted here as one). Rule 1 fails, but HoldsResupplyItem has a second
+  part [V code, CountStock]: a soldier is also topped up with every round his own kit names, up to min(max, kit count). The two
+  elite Mosin snipers (guard_sniper_elite, axm_fin_elite_sniper) name 120, so they get 120 back, and up to 40 plain rounds.
+  Two veteran snipers (rus_vetsniper, sniper2) name 20 beside their plain clips and get those 20 back.
+  The rifle stays on the special clip while he has one [V code, FindAmmo].
+  sniper_clip.mauser_fg works the same way: 7 kits name 20 and get 20 back.
+  Do not give mosin_s_elite the filling "sniper_clip mosin_fg": 4 Conquest snipers carry it with plain clips.
+  In the file name, "mauser" and "mosin_rifle" would give explosive rounds to every rifleman, because the first part of the
+  rule does not look at his kit.
 - Seen, not changed: "mg_mauser belt red" in the German artillery lists (value 10) also goes to every German MG 34, MG 42
   and ZB 53, up to 250 rounds and 30 points for each gun.
-- Seen, not changed: rows "7,5x55", "9x19b" and "flaer" name no item and give nothing.
+- Rows "7,5x55" and "9x19b" name no item: off since 2026-12-30.
 
 Game checks [T]:
 1. A Type 97 gunner with an empty rifle next to a Japanese infantry truck and crate: both rounds come back.
 2. A 20 mm AA gun and a 37 mm anti-tank gun of each army next to an infantry crate and a small crate.
 3. The small crate of a Fiat 35 supplies Italian rifles.
 4. A Garand on a British card at a British crate: 10 points for each hand-out.
+
+# A supply row for every weapon, British imports at the home price
+
+2026-12-30. Owner: "Check for missing locals in conquest there definitely is still some. Also some weapons recently added still can't reload in 44-45 mode, and I assume others like the m8 for the Commonwealth", "Britain is exempt from the 10x multiplier in cost", "The buzogany needs reuspllied now too".
+File: resource/properties/resupply_generic.inc. Values: BALANCE.md 0zzzzzzzzz_P. [T]: not run in game.
+
+- Check: python tests/conquest/check_supply_and_names.py "robz realism mod 1.31.0" "<game folder>". It reads every card of the
+  nine sides in every year with Conquest, and must end with "All correct." Run it after a new gun, card, round or supply row.
+- Britain: imported ammunition at the home price in all British lists. The other armies keep the 10x price.
+- A row dearer than its source holds gives nothing (rule 2). Those rows now cost exactly what the source holds.
+- Words of a {tag} line do not count in a row (rule 1): "bazooka" "ap" "cumulative_small" gave nothing for a month.
+- The 21.5 cm rocket of the Buzoganyveto is launcher ammunition, as the Panzerschreck's, so it is in the ordinary lists.
+- Left out on purpose: signal flares of the 240 mm call-in (150 points, a US crate holds 80), calls for fire, one-shot weapons
+  (Panzerfaust), Goliath, flamethrower fuel.
+
+Game checks [T]:
+1. An M8 Scott on a British card and a US bazooka team at a crate, 1944-45.
+2. A Bishop, a 15 cm sIG 33 and an Obice 210: the first shot and a refill.
+3. A Buzoganyveto at an Axis minor artillery truck and crate: up to 4 rockets.

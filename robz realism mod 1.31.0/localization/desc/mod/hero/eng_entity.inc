@@ -23,3 +23,5 @@
 {"churchill_mk_vii" "Churchill Mk.VII"}
 ; [new] card "three_heavy_infantry_tanks_hero(eng)" cost 10 lvl 1 | soldiers tankman x9, vet_tankman2 x3 | vehicles churchill_mk_vii x2, churchill_mk_v_cs | tags all 44 45 hero | units/eng/vehicles_43-44.set:168 | in {content} of card "three_heavy_infantry_tanks_hero(eng)"; also under eng/v4; cards churchill_mk_v_cs, hero_churchill(eng)
 {"churchill_mk_v_cs" "Churchill Mk.VIII CS"}
+; [new] cards sas_jeep_raiders_hero, airlanding_6_pdr_hero, two_75mm_pack_howitzers_hero (eng) | 2026-12-30 owner: "Check for missing locals in conquest"
+{"np_willysmb_en" "Willys MB .30 cal M1919"}

@@ -42,3 +42,5 @@
 {"glisenti" "Glisenti M1910"}
 ; [new] stuff pistol/frommer_37m | takes 9x17
 {"frommer_37m" "FEG 37M"}
+; [new] stuff pistol/steyer_pistol_1912 | 2026-12-30 owner: "Check for missing locals in conquest"
+{"steyer_pistol_1912" "Steyr Hahn M1912"}

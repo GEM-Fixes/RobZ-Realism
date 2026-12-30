@@ -83,3 +83,5 @@
 ; -- case standardized: moved here from the vanilla part (a lngsplit re-split puts these in buy-list order) --
 ; [changed] no buy-list card names this key
 {"sig33" "sIG 33"}
+; [new] British off-map smoke | 2026-12-30 owner: "Check for missing locals in conquest"
+{"84_smoke_off_map" "Smoke Barrage"}

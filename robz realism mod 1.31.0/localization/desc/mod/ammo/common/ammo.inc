@@ -246,3 +246,7 @@
 {"vickersk_mag" "Vickers K Magazine (.303 British 7.7x56mmR w/tracer)"}
 ; [new] stuff ammo/magazines/zb30_mag.ammo | weight 5 | used by zb30, zb_30lmg
 {"zb30_mag" "ZB vz. 30 Magazine (7.92x57mm Mauser w/tracer)"}
+; [new] stuff ammo/magazines/reibel_belt.ammo | 2026-12-30 owner: "Check for missing locals in conquest"
+{"reibel_belt" "7.5x54mm MAS Reibel Belt"}
+; [new] stuff ammo/mortar_60_flare.ammo | used by mortar_60_flaregun | 2026-12-30 owner: "Check for missing locals in conquest"
+{"mortar_60_flare" "Light Mortar signal flare"}

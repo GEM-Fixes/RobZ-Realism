@@ -12,3 +12,5 @@
 ; new
 ; [new] stuff flame/flammenwerfer_14 | weight 100 | takes fuel
 {"flammenwerfer_14" "Flammenwerfer 14<c(ffffff)>\n Range - <c(ff0000)>40 m"}
+; [new] stuff flame/l335f_flame | used by l35lf | 2026-12-30 owner: "Check for missing locals in conquest"
+{"l335f_flame" "L35/L.F. Flamethrower"}

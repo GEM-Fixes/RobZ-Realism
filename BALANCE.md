@@ -1,4 +1,4 @@
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_P. Resupply: a row for every weapon, British imports at the home price (2026-12-30)
 0zzzzzzzzz_O. Resupply: infantry trucks, crates and small crates hold every round below 50 mm (2026-12-28)
 0zzzzzzzzz_N. AS64's own trenches: Trench Engineers, digging times, Royal Engineers 2 SP (2026-12-28)
 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
@@ -286,6 +287,32 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_P. Resupply: a row for every weapon, British imports at the home price (2026-12-30)
+
+Owner: "Check for missing locals in conquest there definitely is still some. Also some weapons recently added still can't reload in 44-45 mode, and I assume others like the m8 for the Commonwealth", "Britain is exempt from the 10x multiplier in cost", "The buzogany needs reuspllied now too".
+File: properties/resupply_generic.inc. Value = points for one hand-out. Not run in the game.
+
+| lists                                        | round                                  | old -> new                                           |
+|----------------------------------------------|----------------------------------------|------------------------------------------------------|
+| all British lists                            | 173 rows of imported ammunition        | value / 10, the home price (75 mm HE of the M8: 30 -> 3) |
+| 5 US lists                                   | bazooka                                | the row named no round -> 1, max 6                   |
+| Axis minor artillery truck, crate            | 21.5 cm rocket of the Buzoganyveto     | none -> value 15, max 4 (as the 21 cm Nebelwerfer 42)|
+| Axis minor artillery truck, crate            | Nebelwerfer 41 HE, smoke               | none -> value 10 and 5, max 12                       |
+| Axis minor lists                             | MG 34 / MG 42 drum                     | none -> value 1, max 250                             |
+| British artillery truck, crate               | 57 mm M1 AP, APCBC, HE                 | none -> value 3, max 100 / 8                         |
+| British infantry truck, crate, small crate   | bazooka; shotgun; MG 34 drum           | none -> value 1, max 6; 20; 250                      |
+| British special crate                        | WP of Garand grenade, bazooka          | none -> value 4; 1, max 3                            |
+| US artillery truck, crate                    | BM-8-48                                | none -> value 150 for 4; 75 for 2, max 48            |
+| US infantry truck, crate, small crate        | MG 34 drum; PIAT; 2-inch mortar HE, smoke | none -> value 10; 10; 20, 10, max 250; 6; 10      |
+| US special crate                             | 2-inch mortar WP                       | none -> value 40, max 10                             |
+| Soviet infantry truck, crate, small crate    | bazooka, Panzerschreck                 | none -> value 10, max 6                              |
+| Soviet artillery truck, crate, special crate | sWG 41 HE; incendiary                  | none -> value 250 truck, 80 crate; 75 special, max 6 |
+| German artillery truck, crate                | BM-13                                  | none -> value 300 for 2; 80 for 1, max 32            |
+| German artillery truck, half-track, crate    | 25-pdr AP; vehicle smoke               | none -> value 50, max 6; value 1, max 3              |
+| 17 rows of crates                            | captured heavy rounds                  | value 80 to 150 -> 75 or 80, what the crate holds    |
+
+- Loads: Bishop bullet89 -> bullet88 eng, 60 and 6 HE as before. The first round of the 15 cm sIG 33 is its own (was the sFH 18's); the first 3 of the Obice 210 are 210 mm (were 149 mm).
 
 ## 0zzzzzzzzz_O. Resupply: infantry trucks, crates and small crates hold every round below 50 mm (2026-12-28)
 

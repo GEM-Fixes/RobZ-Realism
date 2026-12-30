@@ -12,6 +12,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Resupply for every weapon, British prices, missing names (2026-12-30, not run in the game)
+
+Owner: "Check for missing locals in conquest there definitely is still some. Also some weapons recently added still can't reload in 44-45 mode, and I assume others like the m8 for the Commonwealth", "Britain is exempt from the 10x multiplier in cost", "The buzogany needs reuspllied now too".
+- Britain pays the home price for imported ammunition, no longer 10 times as much. The M8 Scott now gets a full hand-out from a crate.
+- US bazookas and the Willys with 2 bazookas reload again: since 2026-11-30 their supply rows named no round.
+- New supply rows for weapons that had none: 44M Buzoganyveto, captured BM-13, BM-8-48, sWG 41 and 25-pdr, Nebelwerfer 41 of the Axis minors, smoke launchers of the Panther D,
+  57 mm M1, bazooka and shotgun of the British, British 2-inch mortar on US cards, bazooka and Panzerschreck of the Soviets, MG 34 and MG 42 drums of several armies.
+- Rounds that cost more than their truck or crate holds never came. They now cost what it holds.
+- The Bishop, 15 cm sIG 33 and Obice 210 loaded a round of another gun; the Bishop could never reload.
+- Names: 151 Veteran and Elite guns of Conquest showed a raw key, now the name of the gun in every language. 17 more names, among them the German gun crew, the British
+  Willys, the OT-34-85, the Steyr pistol and the British smoke barrage.
+- New check: tests/conquest/check_supply_and_names.py. Values: BALANCE.md 0zzzzzzzzz_P.
+
 ## Trench Engineers in the Guards' Sapper Squad, trench texts (2026-12-30, run in the game)
 
 Only for an AS64 that has the trenches, in Enhanced. The original game, Classic and older versions of AS64 keep the squad as it is.

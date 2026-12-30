@@ -20,3 +20,5 @@
 {"panzerfaust_60" "Panzerfaust 60"}
 ; [new] stuff bazooka/raketenwerfer43.weapon | weight 15 | takes panzershreck
 {"raketenwerfer43" "88mm Raketenwerfer 43"}
+; [new] stuff bazooka/panzershreck6.weapon | used by sdkfz301wanze | 2026-12-30 owner: "Check for missing locals in conquest"
+{"panzershreck6" "6x RPzB 54 'Panzerschreck'"}

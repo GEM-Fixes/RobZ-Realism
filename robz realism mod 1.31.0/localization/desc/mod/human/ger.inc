@@ -493,6 +493,8 @@
 ; -- role: gun crew --
 ; [new] first in card "vehic_supporter(ger)" ger/squad1 cost 25 | units/ger/squads_44.set:97
 {"ger_vehicle_supporter_single" "<c(c3baae)>Kanonier"}
+; [new] gun crew of the German cards | 2026-12-30 owner: "Check for missing locals in conquest" - only the _single copy had a name
+{"ger_vehicle_supporter" "<c(c3baae)>Kanonier"}
 ; [new] first in card "pak38_elite" ger/hero cost 3 | units/ger/vehicles_44.set:149
 {"elite_vehicle_supporter" "<c(c3baae)>Kanonier [Elite]"}
 ; [new] first in card "veteran_mg42_lafette_hero(ger)" ger/hero cost 1 | units/ger/vehicles_44.set:148

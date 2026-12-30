@@ -171,6 +171,11 @@
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 46}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 64
 			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 20}{value 50}}	; captured: value 10 x 5; 2026-11-30 owner: "49.2 cap to load" - max was 50
 			{item "bullet85" "rus" "fg" "ammo" 2 {max 37}{value 50}}	; captured: value 10 x 5; 2026-11-30 owner: "49.2 cap to load" - max was 50
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bullet88" "eng" "ap" "ammo" 2 {max 6}{value 50}}	; captured 25-pdr, as its HE row
+			{item "smoke" "ammo" 3 {max 3}{value 1}}	; smoke launcher of the Panther D
+			{item "katusha" "ammo" 2 {max 32}{value 300}}	; captured BM-13, imported: 10 x the home price
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -294,6 +299,10 @@
 			{item "bullet170" "ger" "fg" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet210" "ammo" 1 {max 3}{value 40}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bullet88" "eng" "ap" "ammo" 2 {max 6}{value 50}}	; captured 25-pdr, as its HE row
+			{item "smoke" "ammo" 3 {max 3}{value 1}}	; smoke launcher of the Panther D
 		}
 		{radius 			8}
 		{resupplyPeriod 	5}
@@ -315,11 +324,11 @@
 	{extender "supply_zone"
 		{resupply
 			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
-			{item "bullet122" "rus" "heat" "ammo" 1 {max 4}{value 100}}
+			{item "bullet122" "rus" "heat" "ammo" 1 {max 4}{value 75}}	; 2026-12-30: was value 100, more than this source holds (limit 75), so it never gave a round
 			{item "bullet47_ita" "cu" "ammo" 1 {max 2}{value 50}}
 			{item "bullet75_ita" "cu" "ammo" 1 {max 5}{value 50}}
 			{item "bullet76" "rus" "heat" "ammo" 1 {max 5}{value 60}}
-			{item "mortar120" "rus" "inc" "ammo" 1 {max 3}{value 150}}
+			{item "mortar120" "rus" "inc" "ammo" 1 {max 3}{value 75}}	; 2026-12-30: was value 150, more than this source holds (limit 75), so it never gave a round
 			;
 			{item "bullet20" "ger" "zenite" "apcr" "ammo" 20 {max 80}{value 2}}
 			{item "bullet28" "apcr" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, was in truck_ammo_ger_art, box_ammo_ger_art; numbers as the like row bullet37 ger apcr of this crate
@@ -389,7 +398,7 @@
 		{resupply
 			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
 			{item "bredam38_belt" "ap" "ammo" 48 {max 48}{value 20}}
-			{item "bullet152" "rus" "ap" "ammo" 1 {max 8}{value 150}}
+			{item "bullet152" "rus" "ap" "ammo" 1 {max 8}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
 			{item "bullet25_fra" "ap" "ammo" 3 {max 89}{value 20}}
 			{item "bullet37" "us" "ap" "ammo" 3 {max 70}{value 30}}
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 93}{value 30}}
@@ -409,10 +418,10 @@
 			{item "bullet76" "rus" "br350a" "ammo" 2 {max 25}{value 40}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 5}{value 40}}
 			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
-			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 100}}
+			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 80}}	; 2026-12-30: was value 100, more than this source holds (limit 80), so it never gave a round
 			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
-			{item "bullet152" "rus" "fg" "ammo" 1 {max 28}{value 150}}
-			{item "bullet155" "us" "fg" "ammo" 1 {max 6}{value 150}}
+			{item "bullet152" "rus" "fg" "ammo" 1 {max 28}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
+			{item "bullet155" "us" "fg" "ammo" 1 {max 6}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
 			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
 			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
@@ -424,8 +433,8 @@
 			{item "bullet75_ita" "fg" "ammo" 2 {max 25}{value 20}}
 			{item "bullet88" "eng" "fg" "ammo" 2 {max 12}{value 50}}
 			{item "bullet88" "eng" "sm" "ammo" 2 {max 12}{value 30}}
-			{item "mortar120" "rus" "fg" "ammo" 1 {max 6}{value 90}}
-			{item "mortar120" "rus" "hefg" "ammo" 1 {max 3}{value 90}}
+			{item "mortar120" "rus" "fg" "ammo" 1 {max 6}{value 80}}	; 2026-12-30: was value 90, more than this source holds (limit 80), so it never gave a round
+			{item "mortar120" "rus" "hefg" "ammo" 1 {max 3}{value 80}}	; 2026-12-30: was value 90, more than this source holds (limit 80), so it never gave a round
 			{item "hmgun" "ammo" 30 {max 200}{value 20}}
 			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}
 			{item "rus_mg_belt" "ammo" 100 {max 250}{value 10}}
@@ -509,6 +518,11 @@
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 46}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
 			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 20}{value 50}}	; captured: value 10 x 5; 2026-11-30 owner: "49.2 cap to load" - max was 7
 			{item "bullet85" "rus" "fg" "ammo" 2 {max 37}{value 50}}	; captured: value 10 x 5; 2026-11-30 owner: "49.2 cap to load" - max was 7
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bullet88" "eng" "ap" "ammo" 2 {max 6}{value 50}}	; captured 25-pdr, as its HE row
+			{item "smoke" "ammo" 3 {max 3}{value 1}}	; smoke launcher of the Panther D
+			{item "katusha" "ammo" 1 {max 32}{value 80}}	; captured BM-13, imported: 10 x the home price, held to what this source holds
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -1460,7 +1474,7 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "bazooka" "ammo" 1 {max 6}}	; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode" - was "bazooka" "ap" "cumulative_small" "ammo" since 2026-11-30: only file name words count, so the row named no round
 			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
@@ -1528,6 +1542,9 @@
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
 			{item "bullet76" "us" "sm" "ammo" 1 {max 6}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 4 (engine reads value as an integer, rounded up)
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bm8" "ammo" 4 {max 48}{value 150}}	; BM-8-48, imported: 10 x the home price
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -1548,9 +1565,9 @@
 	{extender "supply_zone"
 		{resupply
 			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
-			{item "bullet105" "ger" "heat" "ammo" 1 {max 3}{value 80}}
-			{item "bullet105" "jap" "heat" "ammo" 1 {max 4}{value 80}}
-			{item "bullet122" "rus" "heat" "ammo" 1 {max 4}{value 100}}
+			{item "bullet105" "ger" "heat" "ammo" 1 {max 3}{value 75}}	; 2026-12-30: was value 80, more than this source holds (limit 75), so it never gave a round
+			{item "bullet105" "jap" "heat" "ammo" 1 {max 4}{value 75}}	; 2026-12-30: was value 80, more than this source holds (limit 75), so it never gave a round
+			{item "bullet122" "rus" "heat" "ammo" 1 {max 4}{value 75}}	; 2026-12-30: was value 100, more than this source holds (limit 75), so it never gave a round
 			{item "bullet75" "ger" "heatc" "ammo" 1 {max 5}{value 50}}
 			{item "bullet76" "rus" "heat" "ammo" 1 {max 5}{value 60}}
 			{item "bullet88" "ger" "heat" "ammo" 1 {max 5}{value 60}}
@@ -1585,6 +1602,9 @@
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "bazooka" "wp" "ammo" 1 {max 3}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 40}}	; British crews on US cards, imported: 10 x the home price
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -1624,8 +1644,8 @@
 			{item "bullet105" "ger" "fg" "ammo" 1 {max 8}{value 60}}
 			{item "bullet105" "jap" "fg" "ammo" 1 {max 8}{value 60}}
 			{item "bullet105" "ger" "sm" "ammo" 1 {max 4}{value 30}}
-			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 100}}
-			{item "bullet150" "ger" "fg" "ammo" 1 {max 6}{value 150}}
+			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 80}}	; 2026-12-30: was value 100, more than this source holds (limit 80), so it never gave a round
+			{item "bullet150" "ger" "fg" "ammo" 1 {max 6}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
 			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 80}}
 			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
 			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
@@ -1709,6 +1729,9 @@
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "bullet76" "us" "sm" "ammo" 1 {max 6}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 4 (engine reads value as an integer, rounded up)
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bm8" "ammo" 2 {max 48}{value 75}}	; BM-8-48, imported: 10 x the home price
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -1754,7 +1777,7 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "bazooka" "ammo" 1 {max 6}}	; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode" - was "bazooka" "ap" "cumulative_small" "ammo" since 2026-11-30: only file name words count, so the row named no round
 			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
@@ -1805,6 +1828,12 @@
 			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}{value 10}}	; partisans on US cards, imported: 10 x the home price
+			{item "piatrocket" "ammo" 1 {max 6}{value 10}}	; British crews on US cards, imported: 10 x the home price
+			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 20}}	; British crews on US cards, imported: 10 x the home price
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 10}}	; British crews on US cards, imported: 10 x the home price
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1850,7 +1879,7 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "bazooka" "ammo" 1 {max 6}}	; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode" - was "bazooka" "ap" "cumulative_small" "ammo" since 2026-11-30: only file name words count, so the row named no round
 			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
@@ -1910,7 +1939,7 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "bazooka" "ammo" 1 {max 6}}	; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode" - was "bazooka" "ap" "cumulative_small" "ammo" since 2026-11-30: only file name words count, so the row named no round
 			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
@@ -1956,6 +1985,12 @@
 			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}{value 10}}	; partisans on US cards, imported: 10 x the home price
+			{item "piatrocket" "ammo" 1 {max 6}{value 10}}	; British crews on US cards, imported: 10 x the home price
+			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 20}}	; British crews on US cards, imported: 10 x the home price
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 10}}	; British crews on US cards, imported: 10 x the home price
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2049,7 +2084,7 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "bazooka" "ammo" 1 {max 6}}	; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode" - was "bazooka" "ap" "cumulative_small" "ammo" since 2026-11-30: only file name words count, so the row named no round
 			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
@@ -2100,6 +2135,12 @@
 			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}{value 10}}	; partisans on US cards, imported: 10 x the home price
+			{item "piatrocket" "ammo" 1 {max 6}{value 10}}	; British crews on US cards, imported: 10 x the home price
+			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 20}}	; British crews on US cards, imported: 10 x the home price
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 10}}	; British crews on US cards, imported: 10 x the home price
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2123,40 +2164,40 @@
 (define "truck_ammo_eng_art"
 	{extender "supply_zone"
 		{resupply
-			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
-			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
-			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 20}}
-			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
-			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 50}}
-			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 50}}
-			{item "bullet75" "us" "apcbc" "ammo" 2 {max 38}{value 40}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
-			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}
-			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
-			{item "bullet105" "us" "sm" "ammo" 1 {max 4}{value 50}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 50}}
-			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 50}}
-			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 40}}
-			{item "bullet75" "usm8" "fg" "ammo" 2 {max 30}{value 30}}
-			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 20}}
-			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 3}{value 40}}
-			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 3}{value 30}}
-			{item "mortar60" "us" "fg" "ammo" 2 {max 6}{value 20}}
-			{item "mgun" "ammo" 100 {max 250}{value 10}}
-			{item "mortar81" "us" "sm" "ammo" 2 {max 6}{value 20}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
+			; Foreign vehicle reserves. 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 2}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
+			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 2}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
+			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 5}}
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 5}}
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 38}{value 4}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
+			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 4}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 1}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
+			{item "bullet105" "us" "sm" "ammo" 1 {max 4}{value 5}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 5}}
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 5}}
+			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 4}}
+			{item "bullet75" "usm8" "fg" "ammo" 2 {max 30}{value 3}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 2}}
+			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 3}{value 4}}
+			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 3}{value 3}}
+			{item "mortar60" "us" "fg" "ammo" 2 {max 6}{value 2}}
+			{item "mgun" "ammo" 100 {max 250}{value 1}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 6}{value 2}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
 			{item "thompson_drum" "ammo" 75 {max 150}}
 			{item "thompson_m1a1_mag" "ammo" 75 {max 150}}
 			{item "m50reising_mag" "ammo" 75 {max 150}}
@@ -2263,6 +2304,11 @@
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			; 2026-12-04 SC-S10 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}} moved to the sub-mod robz shrapnel canister
 			{item "bullet88" "eng" "sm" "ammo" 2 {max 30}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bullet57" "us-eng" "us" "ap" "ammo" 3 {max 100}{value 3}}	; US 57 mm M1 on British cards
+			{item "bullet57" "us-eng" "us" "apcbc" "ammo" 3 {max 100}{value 3}}	; US 57 mm M1 on British cards
+			{item "bullet57" "us-eng" "us" "fg" "ammo" 3 {max 100}{value 3}}	; US 57 mm M1 on British cards
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -2282,15 +2328,15 @@
 (define "box_ammo_eng_special"
 	{extender "supply_zone"
 		{resupply
-			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
-			{item "bullet105" "us" "heat" "ammo" 1 {max 4}{value 80}}
-			{item "bullet37" "ger" "heat" "ammo" 1 {max 5}{value 20}}
-			{item "bullet75" "gerp" "heatc" "ammo" 1 {max 3}{value 60}}
-			{item "bullet75" "usm8" "heat" "ammo" 1 {max 5}{value 50}}
-			{item "bullet75" "us" "wp" "ammo" 1 {max 6}{value 70}}
-			{item "bullet75" "usm8" "wp" "ammo" 1 {max 10}{value 60}}
-			{item "mortar60" "us" "wp" "ammo" 1 {max 6}{value 40}}
-			{item "mortar81" "us" "wp" "ammo" 1 {max 6}{value 60}}
+			; Foreign vehicle reserves. 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
+			{item "bullet105" "us" "heat" "ammo" 1 {max 4}{value 8}}
+			{item "bullet37" "ger" "heat" "ammo" 1 {max 5}{value 2}}
+			{item "bullet75" "gerp" "heatc" "ammo" 1 {max 3}{value 6}}
+			{item "bullet75" "usm8" "heat" "ammo" 1 {max 5}{value 5}}
+			{item "bullet75" "us" "wp" "ammo" 1 {max 6}{value 7}}
+			{item "bullet75" "usm8" "wp" "ammo" 1 {max 10}{value 6}}
+			{item "mortar60" "us" "wp" "ammo" 1 {max 6}{value 4}}
+			{item "mortar81" "us" "wp" "ammo" 1 {max 6}{value 6}}
 			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
 			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 6}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
 			{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 12}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)	; 2026-12-23 owner: "Increase the cost of their ammo by 50 percent rounded up" - was value 8
@@ -2308,6 +2354,10 @@
 			{item "bullet95" "eng" "heat" "ammo" 1 {max 10}{value 7}}
 			{item "bullet105" "us" "wp" "ammo" 1 {max 4}{value 10}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
 			{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 16}}	; 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus is special ammo again, not smoke: row live again in the special box at full value (count, max and value as before the smoke move of the same day, which had commented it out)
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "m1garand_grenade" "wp" 1 {max 3}{value 4}}	; US crews on British cards
+			{item "bazooka" "wp" "ammo" 1 {max 3}}	; US crews on British cards
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -2327,40 +2377,40 @@
 (define "box_ammo_eng_art"
 	{extender "supply_zone"
 		{resupply
-			; Foreign vehicle reserves. Imported ammunition costs 10x. Axis Minor German issue uses domestic prices.
-			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
-			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 20}}
-			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
-			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 50}}
-			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 50}}
-			{item "bullet75" "us" "apcbc" "ammo" 2 {max 38}{value 40}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
-			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}
-			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
-			{item "bullet105" "us" "sm" "ammo" 1 {max 4}{value 50}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 50}}
-			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 50}}
-			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 40}}
-			{item "bullet75" "usm8" "fg" "ammo" 2 {max 30}{value 30}}
-			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 20}}
-			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 3}{value 40}}
-			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 3}{value 30}}
-			{item "mortar60" "us" "fg" "ammo" 2 {max 6}{value 20}}
-			{item "mgun" "ammo" 100 {max 250}{value 10}}
-			{item "mortar81" "us" "sm" "ammo" 2 {max 6}{value 20}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
+			; Foreign vehicle reserves. 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 2}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
+			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 2}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
+			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 5}}
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 5}}
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 38}{value 4}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
+			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 4}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 1}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
+			{item "bullet105" "us" "sm" "ammo" 1 {max 4}{value 5}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 5}}
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 5}}
+			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 4}}
+			{item "bullet75" "usm8" "fg" "ammo" 2 {max 30}{value 3}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 2}}
+			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 3}{value 4}}
+			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 3}{value 3}}
+			{item "mortar60" "us" "fg" "ammo" 2 {max 6}{value 2}}
+			{item "mgun" "ammo" 100 {max 250}{value 1}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 6}{value 2}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 30}{value 2}}
 			{item "mortar50" "eng" "sm" "ammo" 2 {max 30}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
 			;{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
@@ -2441,6 +2491,11 @@
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			; 2026-12-04 SC-S11 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}} moved to the sub-mod robz shrapnel canister
 			{item "bullet88" "eng" "sm" "ammo" 2 {max 7}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bullet57" "us-eng" "us" "ap" "ammo" 3 {max 8}{value 3}}	; US 57 mm M1 on British cards
+			{item "bullet57" "us-eng" "us" "apcbc" "ammo" 3 {max 8}{value 3}}	; US 57 mm M1 on British cards
+			{item "bullet57" "us-eng" "us" "fg" "ammo" 3 {max 8}{value 3}}	; US 57 mm M1 on British cards
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -2507,40 +2562,46 @@
 			{item "bullet20" "eng" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
-			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
-			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "garand_clip" "ammo" 20 {max 64}{value 10}}
-			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 20}}
-			{item "bar_mag" "ammo" 40 {max 200}{value 10}}
-			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 20}}
-			{item "m1carbine_mag" "ammo" 30 {max 90}{value 10}}
-			{item "springfield_clip" "ammo" 20 {max 60}{value 10}}
-			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 20}}
-			{item "m1garand_grenade" "fg" 1 {max 5}{value 20}}
-			{item "m1garand_grenade" "ap" 1 {max 1}{value 20}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
-			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
-			{item "mab_38a_mag" "ammo" 120 {max 200}{value 10}}
-			{item "7x51" "ammo" 20 {max 180}{value 10}}
-			{item "breda_mag" "ammo" 20 {max 200}{value 10}}
-			{item "9x17" "ammo" 20 {max 35}{value 10}}
-			{item "6x52" "ammo" 20 {max 200}{value 10}}
-			{item "ppsh_mag" "ammo" 71 {max 71}{value 10}}
-			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army.
+			; 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "mosin_clip" "ammo" 20 {max 30}{value 1}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "garand_clip" "ammo" 20 {max 64}{value 1}}
+			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 2}}
+			{item "bar_mag" "ammo" 40 {max 200}{value 1}}
+			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 2}}
+			{item "m1carbine_mag" "ammo" 30 {max 90}{value 1}}
+			{item "springfield_clip" "ammo" 20 {max 60}{value 1}}
+			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 2}}
+			{item "m1garand_grenade" "fg" 1 {max 5}{value 2}}
+			{item "m1garand_grenade" "ap" 1 {max 1}{value 2}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
+			{item "mp40_mag" "ammo" 96 {max 96}{value 1}}
+			{item "mab_38a_mag" "ammo" 120 {max 200}{value 1}}
+			{item "7x51" "ammo" 20 {max 180}{value 1}}
+			{item "breda_mag" "ammo" 20 {max 200}{value 1}}
+			{item "9x17" "ammo" 20 {max 35}{value 1}}
+			{item "6x52" "ammo" 20 {max 200}{value 1}}
+			{item "ppsh_mag" "ammo" 71 {max 71}{value 1}}
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 1}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bazooka" "ammo" 1 {max 6}}	; US crews on British cards
+			{item "shotgun" "ammo" 3 {max 20}}	; US crews on British cards
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; partisans on British cards
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2706,40 +2767,46 @@
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}
-			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
-			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "garand_clip" "ammo" 20 {max 64}{value 10}}
-			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 20}}
-			{item "bar_mag" "ammo" 40 {max 200}{value 10}}
-			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 20}}
-			{item "m1carbine_mag" "ammo" 30 {max 90}{value 10}}
-			{item "springfield_clip" "ammo" 20 {max 60}{value 10}}
-			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 20}}
-			{item "m1garand_grenade" "fg" 1 {max 5}{value 20}}
-			{item "m1garand_grenade" "ap" 1 {max 1}{value 20}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
-			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
-			{item "mab_38a_mag" "ammo" 120 {max 200}{value 10}}
-			{item "7x51" "ammo" 20 {max 180}{value 10}}
-			{item "breda_mag" "ammo" 20 {max 200}{value 10}}
-			{item "9x17" "ammo" 20 {max 35}{value 10}}
-			{item "6x52" "ammo" 20 {max 200}{value 10}}
-			{item "ppsh_mag" "ammo" 71 {max 71}{value 10}}
-			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army.
+			; 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "mosin_clip" "ammo" 20 {max 30}{value 1}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "garand_clip" "ammo" 20 {max 64}{value 1}}
+			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 2}}
+			{item "bar_mag" "ammo" 40 {max 200}{value 1}}
+			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 2}}
+			{item "m1carbine_mag" "ammo" 30 {max 90}{value 1}}
+			{item "springfield_clip" "ammo" 20 {max 60}{value 1}}
+			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 2}}
+			{item "m1garand_grenade" "fg" 1 {max 5}{value 2}}
+			{item "m1garand_grenade" "ap" 1 {max 1}{value 2}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
+			{item "mp40_mag" "ammo" 96 {max 96}{value 1}}
+			{item "mab_38a_mag" "ammo" 120 {max 200}{value 1}}
+			{item "7x51" "ammo" 20 {max 180}{value 1}}
+			{item "breda_mag" "ammo" 20 {max 200}{value 1}}
+			{item "9x17" "ammo" 20 {max 35}{value 1}}
+			{item "6x52" "ammo" 20 {max 200}{value 1}}
+			{item "ppsh_mag" "ammo" 71 {max 71}{value 1}}
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 1}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bazooka" "ammo" 1 {max 6}}	; US crews on British cards
+			{item "shotgun" "ammo" 3 {max 20}}	; US crews on British cards
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; partisans on British cards
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2806,40 +2873,46 @@
 			{item "bullet20" "eng" "zenite" "fg" "ammo" 10 {max 500}{value 2}}
 			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
 			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
-			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}
-			{item "hmgun" "ap" "ammo" 30 {max 250}{value 20}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}
-			{item "garand_clip" "ammo" 20 {max 64}{value 10}}
-			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 20}}
-			{item "bar_mag" "ammo" 40 {max 200}{value 10}}
-			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 20}}
-			{item "m1carbine_mag" "ammo" 30 {max 90}{value 10}}
-			{item "springfield_clip" "ammo" 20 {max 60}{value 10}}
-			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 20}}
-			{item "m1garand_grenade" "fg" 1 {max 5}{value 20}}
-			{item "m1garand_grenade" "ap" 1 {max 1}{value 20}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 10}}
-			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}
-			{item "mab_38a_mag" "ammo" 120 {max 200}{value 10}}
-			{item "7x51" "ammo" 20 {max 180}{value 10}}
-			{item "breda_mag" "ammo" 20 {max 200}{value 10}}
-			{item "9x17" "ammo" 20 {max 35}{value 10}}
-			{item "6x52" "ammo" 20 {max 200}{value 10}}
-			{item "ppsh_mag" "ammo" 71 {max 71}{value 10}}
-			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}
+			; 2026-12-28 owner, the same; foreign weapons in cards of this army.
+			; 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "mosin_clip" "ammo" 20 {max 30}{value 1}}
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "garand_clip" "ammo" 20 {max 64}{value 1}}
+			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 2}}
+			{item "bar_mag" "ammo" 40 {max 200}{value 1}}
+			{item "bar_mag" "ap" "ammo" 40 {max 40}{value 2}}
+			{item "m1carbine_mag" "ammo" 30 {max 90}{value 1}}
+			{item "springfield_clip" "ammo" 20 {max 60}{value 1}}
+			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 2}}
+			{item "m1garand_grenade" "fg" 1 {max 5}{value 2}}
+			{item "m1garand_grenade" "ap" 1 {max 1}{value 2}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
+			{item "mp40_mag" "ammo" 96 {max 96}{value 1}}
+			{item "mab_38a_mag" "ammo" 120 {max 200}{value 1}}
+			{item "7x51" "ammo" 20 {max 180}{value 1}}
+			{item "breda_mag" "ammo" 20 {max 200}{value 1}}
+			{item "9x17" "ammo" 20 {max 35}{value 1}}
+			{item "6x52" "ammo" 20 {max 200}{value 1}}
+			{item "ppsh_mag" "ammo" 71 {max 71}{value 1}}
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 1}}
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bazooka" "ammo" 1 {max 6}}	; US crews on British cards
+			{item "shotgun" "ammo" 3 {max 20}}	; US crews on British cards
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; partisans on British cards
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -3021,6 +3094,9 @@
 			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1500; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2650, capped at 250 (machine gun resupply)
 			{item "springfield_belt" "ap" "ammo" 100 {max 100}{value 10}}
 			{item "piatrocket" "ammo" 1 {max 7}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 6
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "nebel" "fg" "ammo" 1 {max 6}{value 250}}	; captured sWG 41, imported: 10 x the home price
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -3044,7 +3120,7 @@
 			{item "bullet37" "ger" "apcr" "ammo" 1 {max 1}{value 20}}
 			{item "bullet50" "ger" "apcr" "ammo" 1 {max 1}{value 30}}
 			{item "bullet50" "gerl" "apcr" "ammo" 1 {max 1}{value 30}}
-			{item "bullet105" "ger" "heat" "ammo" 1 {max 4}{value 80}}
+			{item "bullet105" "ger" "heat" "ammo" 1 {max 4}{value 75}}	; 2026-12-30: was value 80, more than this source holds (limit 75), so it never gave a round
 			{item "bullet105_hun" "heat" "ammo" 1 {max 6}{value 50}}
 			{item "bullet75" "ger" "heatb" "ammo" 1 {max 5}{value 50}}
 			{item "bullet75" "ger" "heatc" "ammo" 1 {max 5}{value 50}}
@@ -3073,6 +3149,9 @@
 			{item "bullet122" "rus" "heat" "ammo" 1 {max 6}{value 10}}
 
 		;{item "bullet152" "rusl" "heat" "ammo" 1 {max 100}{value 7}};not used ww2
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "nebel" "incendiary" "ammo" 1 {max 6}{value 75}}	; captured sWG 41, imported: 10 x the home price, held to what this source holds
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -3122,7 +3201,7 @@
 			{item "bullet105" "ger" "fg" "ammo" 1 {max 25}{value 60}}
 			{item "bullet105" "ger" "sm" "ammo" 1 {max 7}{value 30}}
 			{item "bullet105_hun" "fg" "ammo" 1 {max 45}{value 50}}
-			{item "bullet150" "ger" "fg" "ammo" 1 {max 9}{value 150}}
+			{item "bullet150" "ger" "fg" "ammo" 1 {max 9}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
 			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 80}}
 			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 90}{value 20}}
 			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 30}}
@@ -3221,6 +3300,9 @@
 			{item "bullet76" "us" "apcbc" "ammo" 2 {max 22}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
 			{item "bullet76" "us" "ap" "ammo" 2 {max 8}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
 			{item "bullet76" "us" "fg" "ammo" 2 {max 45}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "nebel" "fg" "ammo" 1 {max 6}{value 80}}	; captured sWG 41, imported: 10 x the home price, held to what this source holds
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -3316,6 +3398,10 @@
 			{item "9x17" "ammo" 20 {max 35}{value 10}}
 			{item "6x52" "ammo" 20 {max 200}{value 10}}
 			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bazooka" "ammo" 1 {max 6}{value 10}}	; lend-lease, imported: 10 x the home price
+			{item "panzershreck" "ammo" 1 {max 6}{value 10}}	; captured, imported: 10 x the home price
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -3453,6 +3539,10 @@
 			{item "9x17" "ammo" 20 {max 35}{value 10}}
 			{item "6x52" "ammo" 20 {max 200}{value 10}}
 			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bazooka" "ammo" 1 {max 6}{value 10}}	; lend-lease, imported: 10 x the home price
+			{item "panzershreck" "ammo" 1 {max 6}{value 10}}	; captured, imported: 10 x the home price
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -3548,6 +3638,10 @@
 			{item "9x17" "ammo" 20 {max 35}{value 10}}
 			{item "6x52" "ammo" 20 {max 200}{value 10}}
 			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "bazooka" "ammo" 1 {max 6}{value 10}}	; lend-lease, imported: 10 x the home price
+			{item "panzershreck" "ammo" 1 {max 6}{value 10}}	; captured, imported: 10 x the home price
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -3700,6 +3794,12 @@
 
 
 
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "nebel41" "fg" "ammo" 1 {max 12}{value 10}}	; German issue, home price
+			{item "nebel41" "sm" "ammo" 1 {max 12}{value 5}}	; German issue, home price
+			{item "buzoganyveto215" "ammo" 1 {max 4}{value 15}}	; 2026-12-30 owner: "The buzogany needs reuspllied now too" - value as the 21 cm Nebelwerfer 42 rocket, max = its own load
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; German issue, home price
 		}
 
 		{radius 			10}
@@ -3734,12 +3834,12 @@
 			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 23}{value 5}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet85" "rus" "aphe" "ammo" 2 {max 2}{value 50}}
-			{item "bullet152" "rusl" "aphebc" "ammo" 1 {max 5}{value 150}}
+			{item "bullet152" "rusl" "aphebc" "ammo" 1 {max 5}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
 			{item "bullet105" "ger" "fg" "ammo" 1 {max 8}{value 6}}
 			{item "bullet105" "ger" "sm" "ammo" 1 {max 4}{value 3}}
 			{item "bullet150" "ger" "fg" "ammo" 1 {max 6}{value 15}}
 			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 8}}
-			{item "bullet152" "rusl" "fg" "ammo" 1 {max 14}{value 150}}
+			{item "bullet152" "rusl" "fg" "ammo" 1 {max 14}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
 			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 70}{value 2}}
 			{item "bullet37" "ger" "fg" "ammo" 3 {max 44}{value 3}}
 			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
@@ -3848,6 +3948,11 @@
 
 
 
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "nebel41" "fg" "ammo" 1 {max 12}{value 10}}	; German issue, home price
+			{item "nebel41" "sm" "ammo" 1 {max 12}{value 5}}	; German issue, home price
+			{item "buzoganyveto215" "ammo" 1 {max 4}{value 15}}	; 2026-12-30 owner: "The buzogany needs reuspllied now too" - value as the 21 cm Nebelwerfer 42 rocket, max = its own load
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -3880,9 +3985,9 @@
 			{item "9x17" "ammo" 20 {max 200}}
 			{item "7x57" "ammo" 20 {max 200}}
 			{item "7x51" "ammo" 20 {max 200}}
-			{item "7,5x55" "ammo" 20 {max 200}}
+			;{item "7,5x55" "ammo" 20 {max 200}}	; 2026-12-30: off, no round and no weapon has this name (game.log: No Stuff found)
 			{item "9x19" "ammo" 40 {max 200}}
-			{item "9x19b" "ammo" 20 {max 200}}
+			;{item "9x19b" "ammo" 20 {max 200}}	; 2026-12-30: off, no round and no weapon has this name (game.log: No Stuff found)
 			{item "6x52" "ammo" 20 {max 200}}
 			{item "8x56" "ammo" 20 {max 200}}
 			{item "8x50" "ammo" 20 {max 200}}
@@ -3973,6 +4078,9 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 20}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; German issue, home price
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -4001,9 +4109,9 @@
 			{item "9x17" "ammo" 20 {max 200}}
 			{item "7x57" "ammo" 20 {max 200}}
 			{item "7x51" "ammo" 20 {max 200}}
-			{item "7,5x55" "ammo" 20 {max 200}}
+			;{item "7,5x55" "ammo" 20 {max 200}}	; 2026-12-30: off, no round and no weapon has this name (game.log: No Stuff found)
 			{item "9x19" "ammo" 40 {max 200}}
-			{item "9x19b" "ammo" 20 {max 200}}
+			;{item "9x19b" "ammo" 20 {max 200}}	; 2026-12-30: off, no round and no weapon has this name (game.log: No Stuff found)
 			{item "6x52" "ammo" 20 {max 200}}
 			{item "8x56" "ammo" 20 {max 200}}
 			{item "8x50" "ammo" 20 {max 200}}
@@ -4099,6 +4207,9 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 20}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "mg_mauser" "drum" "ammo" 50 {max 250}}	; German issue, home price
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -4124,9 +4235,9 @@
 			{item "9x17" "ammo" 20 {max 200}}
 			{item "7x57" "ammo" 20 {max 200}}
 			{item "7x51" "ammo" 20 {max 200}}
-			{item "7,5x55" "ammo" 20 {max 200}}
+			;{item "7,5x55" "ammo" 20 {max 200}}	; 2026-12-30: off, no round and no weapon has this name (game.log: No Stuff found)
 			{item "9x19" "ammo" 40 {max 200}}
-			{item "9x19b" "ammo" 20 {max 200}}
+			;{item "9x19b" "ammo" 20 {max 200}}	; 2026-12-30: off, no round and no weapon has this name (game.log: No Stuff found)
 			{item "6x52" "ammo" 20 {max 200}}
 			{item "8x56" "ammo" 20 {max 200}}
 			{item "8x50" "ammo" 20 {max 200}}
@@ -4213,6 +4324,9 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 20}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
+
+			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
+			{item "mg_mauser" "drum" "ammo" 50 {max 250}}	; German issue, home price
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
