@@ -1,0 +1,34 @@
+; Conquest variant of mp/jap/otsu_sl
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(jap_army_rifle) portrait(jap_soldier2_sandbag) icon(rifleman) priority(1) nation(jap))
+	("breed_armor" head(jap_army_helmet6))
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_4}
+		{"smg" lvl_3}
+		{"mgun" lvl_2}
+		{"rifle" lvl_7}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_4}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "type38rifle_bayonet_vet" filled}
+		{item "ammo arisaka6-5_clip" 60}
+		{item "bandage" 5}
+		("give" item(dynamite) count(1))
+		{item "sandbag_kit" 1}
+		("give" item(mine antipersonnel) count(2))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

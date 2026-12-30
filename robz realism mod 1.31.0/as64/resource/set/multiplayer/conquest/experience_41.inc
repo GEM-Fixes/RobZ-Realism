@@ -20,6 +20,7 @@
 {"mp/rus/cx_cf711607" {tags "tankman rus crew man"} {score 12} {cp 0} {cw 0.5} {basic} {breed}}
 {"mp/rus/cx_2767fa8d" {tags "tankman rus soldier"} {score 0} {cp 0} {cw 1.0} {basic} {breed}}
 {"mk3_cxv" {score 450} {cp 10} {cw 0} {basic}}
+{"bt7a_cxv" {score 320} {cp 15} {cw 0} {basic}}
 {"mp/ger/cx_52f4cfc2" {tags "vet_5 ger infantry man"} {score 12.40} {cp 1.05} {cw 1.05} {basic} {breed}}
 {"mp/ger/cx_e785ed6c" {tags "vet_5 ger infantry man"} {score 9.26} {cp 0.65} {cw 0.65} {basic} {breed}}
 {"mp/ger/cx_b0d11307" {tags "vet_4 ger infantry man"} {score 9.21} {cp 0.64} {cw 0.64} {basic} {breed}}
@@ -28,13 +29,13 @@
 {"mp/ger/cx_083624a9" {tags "vet_5 ger infantry man"} {score 12.40} {cp 0.66} {cw 0.66} {basic} {breed}}
 {"mp/ger/cx_29a71337" {tags "level_184 ger soldier"} {score 46.00} {cp 1.44} {cw 1.44} {basic} {breed}}
 {"mp/ger/cx_0040b7fe" {tags "level_745 ger soldier"} {score 42.50} {cp 2.44} {cw 2.44} {basic} {breed}}
-{"mp/ger/cx_e822819b" {tags "level_711 ger soldier"} {score 12.25} {cp 2.19} {cw 2.19} {basic} {breed}}
+{"mp/ger/cx_f83c42ab" {tags "level_711 ger soldier"} {score 13.25} {cp 2.54} {cw 2.54} {basic} {breed}}
 {"mp/ger/cx_42fb4e69" {tags "vet_5 ger infantry man"} {score 16.40} {cp 2.01} {cw 2.01} {basic} {breed}}
 {"mp/ger/cx_8c5b8560" {tags "vet_4 ger infantry man"} {score 10.21} {cp 1.38} {cw 1.38} {basic} {breed}}
 {"mp/ger/cx_5db6dd8f" {tags "vet_4 ger infantry man"} {score 50.00} {cp 2.23} {cw 2.23} {basic} {breed}}
 {"mp/ger/cx_39327224" {tags "vet_4 ger infantry man"} {score 10.00} {cp 1.34} {cw 1.34} {basic} {breed}}
 {"mp/ger/cx_1b6eb0be" {tags "level_184 ger soldier"} {score 49.00} {cp 1.93} {cw 1.93} {basic} {breed}}
-{"mp/ger/cx_27049503" {tags "level_277 ger soldier"} {score 11.20} {cp 1.77} {cw 1.77} {basic} {breed}}
+{"mp/ger/cx_f58a4c80" {tags "level_277 ger soldier"} {score 12.20} {cp 2.04} {cw 2.04} {basic} {breed}}
 {"mp/ger/cx_61c7355f" {tags "level_745 ger soldier"} {score 35.00} {cp 0.97} {cw 0.97} {basic} {breed}}
 {"mp/ger/cx_3d42819d" {tags "level_711 ger soldier"} {score 9.25} {cp 1.02} {cw 1.02} {basic} {breed}}
 {"mp/ger/cx_51636862" {tags "vet_5 ger infantry man"} {score 9.26} {cp 1.02} {cw 1.02} {basic} {breed}}
@@ -43,7 +44,7 @@
 {"mp/ger/cx_ab6c4a69" {tags "vehicle_support ger soldier"} {score 8} {cp 0} {cw 1} {basic} {breed}}
 {"mp/ger/cx_6fabb42e" {tags "level_207 ger soldier flamer spec infantry man"} {score 41.00} {cp 1.44} {cw 1.44} {basic} {breed}}
 {"mp/ger/cx_2a1d8bb0" {tags "flamer ger spec infantry man"} {score 9.35} {cp 0.47} {cw 0.47} {basic} {breed}}
-{"mp/ger/cx_a2078008" {tags "sniper ger spec infantry man"} {score 57.50} {cp 3.93} {cw 3.93} {basic} {breed}}
+{"mp/ger/cx_35e34535" {tags "sniper ger spec infantry man"} {score 57.50} {cp 3.93} {cw 3.93} {basic} {breed}}
 {"mp/ger/cx_e2e99d28" {tags "tankman ger soldier"} {score 0} {cp 0} {cw 1.0} {basic} {breed}}
 {"mp/ger/cx_a68f6962" {tags "tankman ger soldier"} {score 12} {cp 0} {cw 1} {basic} {breed}}
 {"mp/ger/cx_a14b322f" {tags "tankman ger soldier"} {score 0} {cp 0} {cw 1.0} {basic} {breed}}
@@ -54,25 +55,26 @@
 {"mp/ger_ss/cx_d2bf67f9" {tags "level_244 ger_ss soldier"} {score 42.60} {cp 2.46} {cw 2.46} {basic} {breed}}
 {"mp/ger_ss/cx_b75776b4" {tags "level_641 ger_ss soldier"} {score 18.35} {cp 2.51} {cw 2.51} {basic} {breed}}
 {"mp/ger_ss/cx_4961f5e0" {tags "vet_5 ger_ss infantry man"} {score 20.40} {cp 3.05} {cw 3.05} {basic} {breed}}
-{"mp/ger_ss/cx_d850f319" {tags "vet_5 ger_ss infantry man"} {score 12.21} {cp 2.18} {cw 2.18} {basic} {breed}}
-{"mp/ger_ss/cx_85767e27" {tags "vet_5 ger_ss infantry man"} {score 12.21} {cp 2.18} {cw 2.18} {basic} {breed}}
+{"mp/ger_ss/cx_1117d1e4" {tags "vet_5 ger_ss infantry man"} {score 13.21} {cp 2.53} {cw 2.53} {basic} {breed}}
+{"mp/ger_ss/cx_6788f4fd" {tags "vet_5 ger_ss infantry man"} {score 13.21} {cp 2.53} {cw 2.53} {basic} {breed}}
 {"mp/ger_ss/cx_c1b28f5d" {tags "vet_5 ger_ss infantry man"} {score 55.00} {cp 3.34} {cw 3.34} {basic} {breed}}
-{"mp/ger_ss/cx_29ef73d9" {tags "vet_5 ger_ss infantry man"} {score 12.20} {cp 2.18} {cw 2.18} {basic} {breed}}
+{"mp/ger_ss/cx_31a8b3f0" {tags "vet_5 ger_ss infantry man"} {score 13.20} {cp 2.53} {cw 2.53} {basic} {breed}}
 {"mp/ger_ss/cx_6980bc53" {tags "vet_5 ger_ss infantry man"} {score 18.40} {cp 2.52} {cw 2.52} {basic} {breed}}
 {"mp/ger_ss/cx_4d79a221" {tags "level_184 ger_ss soldier"} {score 51.00} {cp 2.44} {cw 2.44} {basic} {breed}}
-{"mp/ger_ss/cx_c13fdb24" {tags "level_277 ger_ss soldier"} {score 12.20} {cp 2.18} {cw 2.18} {basic} {breed}}
+{"mp/ger_ss/cx_2f26de9f" {tags "level_277 ger_ss soldier"} {score 13.20} {cp 2.53} {cw 2.53} {basic} {breed}}
 {"mp/ger_ss/cx_f7d96ee2" {tags "level_244 ger_ss soldier"} {score 35.10} {cp 0.99} {cw 0.99} {basic} {breed}}
 {"mp/ger_ss/cx_65525f85" {tags "level_641 ger_ss soldier"} {score 12.35} {cp 1.04} {cw 1.04} {basic} {breed}}
-{"mp/ger_ss/cx_94e49d01" {tags "vet_5 ger_ss infantry man"} {score 11.21} {cp 1.77} {cw 1.77} {basic} {breed}}
+{"mp/ger_ss/cx_dfb64427" {tags "vet_5 ger_ss infantry man"} {score 12.21} {cp 2.04} {cw 2.04} {basic} {breed}}
+{"mp/ger_ss/cx_d0a6e6f4" {tags "vet_5 ger_ss infantry man"} {score 12.21} {cp 2.04} {cw 2.04} {basic} {breed}}
 {"mp/ger_ss/cx_696a4624" {tags "vet_5 ger_ss infantry man"} {score 52.50} {cp 2.77} {cw 2.77} {basic} {breed}}
-{"mp/ger_ss/cx_16484a30" {tags "vet_5 ger_ss infantry man"} {score 11.20} {cp 1.77} {cw 1.77} {basic} {breed}}
+{"mp/ger_ss/cx_8e2877be" {tags "vet_5 ger_ss infantry man"} {score 12.20} {cp 2.04} {cw 2.04} {basic} {breed}}
 {"mp/ger_ss/cx_a6ae431d" {tags "level_808 ger_ss soldier supporter infantry man"} {score 8} {cp 0} {cw 0.25} {basic} {breed}}
 {"mp/ger_ss/cx_001b3c6d" {tags "level_808 ger_ss soldier supporter infantry man"} {score 8} {cp 0} {cw 0.25} {basic} {breed}}
 {"mp/ger_ss/cx_7914fd2e" {tags "level_808 ger_ss soldier supporter infantry man"} {score 8} {cp 0} {cw 0.25} {basic} {breed}}
 {"mp/ger_ss/cx_2bc87439" {tags "level_744 ger_ss soldier"} {score 14.10} {cp 0.02} {cw 0.02} {basic} {breed}}
 {"mp/ger_ss/cx_e7cae753" {tags "flamer ger_ss spec infantry man"} {score 41.00} {cp 1.44} {cw 1.44} {basic} {breed}}
 {"mp/ger_ss/cx_d7b605da" {tags "flamer ger_ss spec infantry man"} {score 9.35} {cp 0.47} {cw 0.47} {basic} {breed}}
-{"mp/ger_ss/cx_4c002a92" {tags "sniper ger_ss spec infantry man"} {score 57.50} {cp 3.93} {cw 3.93} {basic} {breed}}
+{"mp/ger_ss/cx_8bc04792" {tags "sniper ger_ss spec infantry man"} {score 57.50} {cp 3.93} {cw 3.93} {basic} {breed}}
 {"mp/ger_ss/cx_0f2fac97" {tags "tankman ger_ss soldier"} {score 0} {cp 0} {cw 1.0} {basic} {breed}}
 {"mp/ger_ss/cx_11050ad3" {tags "tankman ger_ss soldier"} {score 0} {cp 0} {cw 1.0} {basic} {breed}}
 {"mp/eng/cx_d5a71788" {tags "level_307 eng soldier"} {score 12.35} {cp 0.65} {cw 0.65} {basic} {breed}}
@@ -87,14 +89,14 @@
 {"mp/eng/cx_cd679e5b" {tags "vet_3 eng infantry man"} {score 11.05} {cp 0.98} {cw 0.98} {basic} {breed}}
 {"mp/eng/cx_77184bb8" {tags "vet_3 eng infantry man"} {score 35.00} {cp 1.56} {cw 1.56} {basic} {breed}}
 {"mp/eng/cx_393ec857" {tags "level_184 eng soldier"} {score 51.00} {cp 2.44} {cw 2.44} {basic} {breed}}
-{"mp/eng/cx_031c5819" {tags "level_278 eng soldier"} {score 15.05} {cp 2.15} {cw 2.15} {basic} {breed}}
+{"mp/eng/cx_c8bb33ac" {tags "level_278 eng soldier"} {score 13.05} {cp 2.50} {cw 2.50} {basic} {breed}}
 {"mp/eng/cx_d4f89afa" {tags "level_800 eng soldier"} {score 14.15} {cp 0.43} {cw 0.43} {basic} {breed}}
 {"mp/eng/cx_cc443316" {tags "level_204 eng soldier"} {score 8.80} {cp 0.46} {cw 0.46} {basic} {breed}}
 {"mp/eng/cx_b632e719" {tags "supporter eng infantry man"} {score 8} {cp 0} {cw 0.25} {basic} {breed}}
 {"mp/eng/cx_6f5271d5" {tags "supporter eng infantry man"} {score 8} {cp 0} {cw 0.25} {basic} {breed}}
 {"mp/eng/cx_528c1f6a" {tags "supporter eng infantry man"} {score 8} {cp 0} {cw 0.25} {basic} {breed}}
 {"mp/eng/cx_c1803ff2" {tags "flamer eng spec infantry man"} {score 42.00} {cp 1.44} {cw 1.44} {basic} {breed}}
-{"mp/eng/cx_c44c4101" {tags "sniper eng spec infantry man"} {score 57.50} {cp 3.93} {cw 3.93} {basic} {breed}}
+{"mp/eng/cx_0cf1eac5" {tags "sniper eng spec infantry man"} {score 57.50} {cp 3.93} {cw 3.93} {basic} {breed}}
 {"mp/eng/cx_cd049ee4" {tags "tankman eng soldier"} {score 0} {cp 0} {cw 1.0} {basic} {breed}}
 {"mp/rus/cx_e9e96e2a" {tags "vet_3 rus infantry man"} {score 8.20} {cp 0.44} {cw 0.44} {basic} {breed}}
 {"mp/rus/cx_de466598" {tags "vet_2 rus infantry man"} {score 7.06} {cp 0.41} {cw 0.41} {basic} {breed}}
@@ -112,7 +114,7 @@
 {"mp/rus/cx_580fd0e2" {tags "supporter rus infantry man"} {score 9} {cp 0} {cw 0.25} {basic} {breed}}
 {"mp/rus/cx_99c00d8d" {tags "supporter rus infantry man"} {score 9} {cp 0} {cw 0.25} {basic} {breed}}
 {"mp/rus/cx_9701d5f3" {tags "level_212 rus soldier"} {score 41.00} {cp 1.44} {cw 1.44} {basic} {breed}}
-{"mp/rus/cx_b1e3bd5e" {tags "sniper rus spec infantry man"} {score 55.00} {cp 3.34} {cw 3.34} {basic} {breed}}
+{"mp/rus/cx_6f89f8fd" {tags "sniper rus spec infantry man"} {score 55.00} {cp 3.34} {cw 3.34} {basic} {breed}}
 {"mp/rus/cx_c7b03dad" {tags "tankman rus soldier"} {score 0} {cp 0} {cw 1.0} {basic} {breed}}
 {"mp/ger/cx_2f8a4b7b" {tags "level_754 ger soldier"} {score 14.60} {cp 0.60} {cw 0.60} {basic} {breed}}
 {"mp/ger_ss/cx_8a88ca84" {tags "level_754 ger_ss soldier"} {score 14.60} {cp 0.60} {cw 0.60} {basic} {breed}}
@@ -120,9 +122,9 @@
 {"mp/rus/cx_cc0ad874" {tags "level_234 rus soldier"} {score 11.50} {cp 0.97} {cw 0.97} {basic} {breed}}
 {"grenadiers_40_cq(ger)" {group "cx_0"} {charge 0} {content "mp/ger/cx_52f4cfc2:1 mp/ger/cx_e785ed6c:1 mp/ger/cx_b0d11307:3 mp/ger/cx_b0d11307:1 mp/ger/cx_b0d11307:2 mp/ger/cx_b249656c:1 mp/ger/cx_0f0049f3:1"} {button "squad1"} {level 1} {cost 121} {fore 1.0} {info "grenadiers_40_cq(ger)"} {tags "cqr0_mp/ger/cx_083624a9 frontline_cp infantry ger 40 41"}}
 {"light_mortar_ger_cq" {group "cx_1"} {charge 1} {button "v2"} {content " mp/ger/cx_29a71337:1 mp/ger/ger_light_mortar_assist:1 mp/ger/ger_light_mortar_assist:1 "} {level 1} {cost 150} {fore -29.0} {info "light_mortar_ger_cq"} {tags "all 41 mortar ger"}}
-{"at_rifles_cq(ger)" {group "cx_2"} {charge 0} {content "mp/ger/cx_0040b7fe:1 mp/ger/cx_e822819b:1"} {button "squad2"} {level 1} {cost 96} {fore 1.0} {info "at_rifles_cq(ger)"} {tags "frontline_cp infantry ger all inf_only 40 42 43 41"}}
+{"at_rifles_cq(ger)" {group "cx_2"} {charge 0} {content "mp/ger/cx_0040b7fe:1 mp/ger/cx_f83c42ab:1"} {button "squad2"} {level 1} {cost 98} {fore 1.0} {info "at_rifles_cq(ger)"} {tags "frontline_cp infantry ger all inf_only 40 42 43 41"}}
 {"grenadiers_40_2_cq(ger)" {group "cx_3"} {charge 0} {content "mp/ger/cx_42fb4e69:1 mp/ger/grenadier_ober:1 mp/ger/cx_8c5b8560:3 mp/ger/cx_8c5b8560:3 mp/ger/cx_5db6dd8f:1 mp/ger/cx_39327224:1"} {button "squad1"} {level 1} {cost 148} {fore 1.0} {info "grenadiers_40_2_cq(ger)"} {tags "cqr0_mp/ger/squadleader frontline_cp infantry ger 40 41"}}
-{"light_mortar_ger_2_cq" {group "cx_4"} {charge 1} {button "v2"} {content " mp/ger/cx_1b6eb0be:1 mp/ger/cx_27049503:1 mp/ger/cx_27049503:1 "} {level 1} {cost 150} {fore -29.0} {info "light_mortar_ger_2_cq"} {tags "all 41 mortar ger"}}
+{"light_mortar_ger_2_cq" {group "cx_4"} {charge 1} {button "v2"} {content " mp/ger/cx_1b6eb0be:1 mp/ger/cx_f58a4c80:1 mp/ger/cx_f58a4c80:1 "} {level 1} {cost 150} {fore -29.0} {info "light_mortar_ger_2_cq"} {tags "all 41 mortar ger"}}
 {"at_rifles_2_cq(ger)" {group "cx_5"} {charge 0} {content "mp/ger/cx_61c7355f:1 mp/ger/cx_3d42819d:1"} {button "squad2"} {level 1} {cost 77} {fore 1.0} {info "at_rifles_2_cq(ger)"} {tags "frontline_cp infantry ger all inf_only 40 42 43 41"}}
 {"grenadiers_40_vet_cq(ger)" {group "cx_6"} {charge 0} {content "mp/ger/squadleader:1 mp/ger/cx_51636862:1 mp/ger/grenadier_rifle:3 mp/ger/grenadier_rifle:3 mp/ger/grenadier_mg_39:1 mp/ger/grenadier_mg_asst:1"} {button "squad1"} {level 1} {cost 133} {fore 1.0} {info "grenadiers_40_vet_cq(ger)"} {tags "cqr0_mp/ger/cx_52f4cfc2 frontline_cp infantry ger 40 41"}}
 {"mg34_lafette_cq" {group "cx_7"} {charge 10} {score 150} {button "v2"} {cw 2} {cp 5} {content "mg34_lafette ( mp/ger/cx_41e55810:1 mp/ger/cx_3a418911:1 )"} {level 1} {cost 150} {fore -2.0} {info "mg34_lafette_cq"} {tags "cqr0_mp/ger/cx_3a418911 41 ger %s"}}
@@ -133,7 +135,7 @@
 {"ap_miners_cq(ger)" {group "cx_12"} {charge 0} {content "mp/ger/ap_miner_41:1 mp/ger/ap_miner_41:2 mp/ger/ap_miner_41:1"} {button "squad2"} {level 20} {cost 100} {fore 0} {info "ap_miners_cq(ger)"} {tags "frontline_cp infantry ger all inf_only engineers mines 39 40 42 43 41"}}
 {"at_miners_cq(ger)" {group "cx_13"} {charge 0} {content "mp/ger/at_miner_41:1 mp/ger/at_miner_41:1 mp/ger/at_miner_41:1 mp/ger/at_miner_41:1"} {button "squad2"} {level 25} {cost 150} {fore 0} {info "at_miners_cq(ger)"} {tags "frontline_cp infantry ger all inf_only engineers mines 39 40 42 43 41"}}
 {"flamers_cq(ger)" {group "cx_14"} {charge 1} {content "mp/ger/cx_6fabb42e:1 mp/ger/cx_2a1d8bb0:1"} {button "squad2"} {level 1} {cost 50} {fore -149.0} {info "flamers_cq(ger)"} {tags "frontline_cp infantry ger all flamethrower inf_only 39 40 41 42 43 44"}}
-{"snipers_cq(ger)" {group "cx_15"} {charge 1} {content "mp/ger/cx_a2078008:1"} {button "squad2"} {level 1} {cost 86} {fore -149.0} {info "snipers_cq(ger)"} {tags "frontline_cp infantry ger all sniper inf_only 39 40 41 42 43 44"}}
+{"snipers_cq(ger)" {group "cx_15"} {charge 1} {content "mp/ger/cx_35e34535:1"} {button "squad2"} {level 1} {cost 86} {fore -149.0} {info "snipers_cq(ger)"} {tags "frontline_cp infantry ger all sniper inf_only 39 40 41 42 43 44"}}
 {"stug3e_cq" {group "cx_16"} {charge 10} {score 475} {button "v5"} {cw 0} {cp 15} {content "stug3e ( mp/ger/cx_c18f5c54:1 mp/ger/cx_a14b322f:1 mp/ger/cx_e2e99d28:1 mp/ger/cx_0bb500be:1)"} {level 1} {cost 475} {fore -77.0} {info "stug3e_cq"} {tags "cqr0_mp/ger/cx_e2e99d28 cqr1_mp/ger/cx_e2e99d28 cqr3_mp/ger/cx_a68f6962 medium 41 ger"}}
 {"pz3f_cq" {group "cx_17"} {charge 10} {score 450} {button "v4"} {cw 0} {cp 10} {content "pz3f ( mp/ger/cx_a14b322f:2 mp/ger/cx_4af8040e:1 mp/ger/cx_4e312392:1)"} {level 1} {cost 450} {fore -69.0} {info "pz3f_cq"} {tags "cqr2_mp/ger/cx_a14b322f cqr3_mp/ger/tankman2 medium 41 ger"}}
 {"pz4d_cq" {group "cx_18"} {charge 10} {score 425} {button "v4"} {cw 0} {cp 15} {content "pz4d ( mp/ger/cx_c18f5c54:1 mp/ger/cx_a14b322f:1 mp/ger/cx_e2e99d28:1 mp/ger/cx_0bb500be:1)"} {level 1} {cost 425} {fore -69.0} {info "pz4d_cq"} {tags "cqr0_mp/ger/cx_e2e99d28 cqr1_mp/ger/cx_e2e99d28 cqr3_mp/ger/cx_a68f6962 41 medium ger"}}
@@ -144,10 +146,10 @@
 {"grenadiers_41_cq(ger_ss)" {group "cx_23"} {charge 0} {content "mp/ger_ss/grenadier_sl:1 mp/ger_ss/cx_d2110fc3:1 mp/ger_ss/grenadier_rifle:2 mp/ger_ss/grenadier_rifle:3 mp/ger_ss/grenadier_rifle:1 mp/ger_ss/grenadier_mg_39:1 mp/ger_ss/grenadier_mg_asst:1"} {button "squad1"} {level 1} {cost 148} {fore 1.0} {info "grenadiers_41_cq(ger_ss)"} {tags "cqr0_mp/ger_ss/cx_2b4c2d8a frontline_cp infantry ger_ss 41"}}
 {"5_cm_granatwerfer_36_ss_cq(ger_ss)" {group "cx_24"} {charge 1} {button "v2"} {content " mp/ger_ss/cx_6e9d9546:1 mp/ger_ss/cx_a947afd8:1 mp/ger_ss/cx_a947afd8:1 "} {level 1} {cost 150} {fore -29.0} {info "5_cm_granatwerfer_36_ss_cq(ger_ss)"} {tags "all 41 mortar ger_ss"}}
 {"at_rifles_cq(ger_ss)" {group "cx_25"} {charge 0} {content "mp/ger_ss/cx_d2bf67f9:1 mp/ger_ss/cx_b75776b4:1"} {button "squad2"} {level 1} {cost 107} {fore 1.0} {info "at_rifles_cq(ger_ss)"} {tags "frontline_cp infantry ger_ss all inf_only 42 43 41"}}
-{"grenadiers_41_2_cq(ger_ss)" {group "cx_26"} {charge 0} {content "mp/ger_ss/cx_4961f5e0:1 mp/ger_ss/cx_d850f319:1 mp/ger_ss/cx_85767e27:1 mp/ger_ss/cx_85767e27:2 mp/ger_ss/cx_85767e27:3 mp/ger_ss/cx_c1b28f5d:1 mp/ger_ss/cx_29ef73d9:1"} {button "squad1"} {level 1} {cost 173} {fore 1.0} {info "grenadiers_41_2_cq(ger_ss)"} {tags "cqr0_mp/ger_ss/cx_6980bc53 frontline_cp infantry ger_ss 41"}}
-{"5_cm_granatwerfer_36_ss_2_cq(ger_ss)" {group "cx_27"} {charge 1} {button "v2"} {content " mp/ger_ss/cx_4d79a221:1 mp/ger_ss/cx_c13fdb24:1 mp/ger_ss/cx_c13fdb24:1 "} {level 1} {cost 150} {fore -29.0} {info "5_cm_granatwerfer_36_ss_2_cq(ger_ss)"} {tags "all 41 mortar ger_ss"}}
+{"grenadiers_41_2_cq(ger_ss)" {group "cx_26"} {charge 0} {content "mp/ger_ss/cx_4961f5e0:1 mp/ger_ss/cx_1117d1e4:1 mp/ger_ss/cx_6788f4fd:1 mp/ger_ss/cx_6788f4fd:2 mp/ger_ss/cx_6788f4fd:3 mp/ger_ss/cx_c1b28f5d:1 mp/ger_ss/cx_31a8b3f0:1"} {button "squad1"} {level 1} {cost 181} {fore 1.0} {info "grenadiers_41_2_cq(ger_ss)"} {tags "cqr0_mp/ger_ss/cx_6980bc53 frontline_cp infantry ger_ss 41"}}
+{"5_cm_granatwerfer_36_ss_2_cq(ger_ss)" {group "cx_27"} {charge 1} {button "v2"} {content " mp/ger_ss/cx_4d79a221:1 mp/ger_ss/cx_2f26de9f:1 mp/ger_ss/cx_2f26de9f:1 "} {level 1} {cost 150} {fore -29.0} {info "5_cm_granatwerfer_36_ss_2_cq(ger_ss)"} {tags "all 41 mortar ger_ss"}}
 {"at_rifles_2_cq(ger_ss)" {group "cx_28"} {charge 0} {content "mp/ger_ss/cx_f7d96ee2:1 mp/ger_ss/cx_65525f85:1"} {button "squad2"} {level 1} {cost 83} {fore 1.0} {info "at_rifles_2_cq(ger_ss)"} {tags "frontline_cp infantry ger_ss all inf_only 42 43 41"}}
-{"grenadiers_41_vet_cq(ger_ss)" {group "cx_29"} {charge 0} {content "mp/ger_ss/cx_6980bc53:1 mp/ger_ss/grenadier_sl_asst:1 mp/ger_ss/cx_94e49d01:1 mp/ger_ss/cx_94e49d01:3 mp/ger_ss/cx_94e49d01:2 mp/ger_ss/cx_696a4624:1 mp/ger_ss/cx_16484a30:1"} {button "squad1"} {level 1} {cost 161} {fore 1.0} {info "grenadiers_41_vet_cq(ger_ss)"} {tags "cqr0_mp/ger_ss/grenadier_sl frontline_cp infantry ger_ss 41"}}
+{"grenadiers_41_vet_cq(ger_ss)" {group "cx_29"} {charge 0} {content "mp/ger_ss/cx_6980bc53:1 mp/ger_ss/cx_dfb64427:1 mp/ger_ss/cx_d0a6e6f4:1 mp/ger_ss/cx_d0a6e6f4:3 mp/ger_ss/cx_d0a6e6f4:2 mp/ger_ss/cx_696a4624:1 mp/ger_ss/cx_8e2877be:1"} {button "squad1"} {level 1} {cost 169} {fore 1.0} {info "grenadiers_41_vet_cq(ger_ss)"} {tags "cqr0_mp/ger_ss/grenadier_sl frontline_cp infantry ger_ss 41"}}
 {"mg34_lafette_ss_cq" {group "cx_30"} {charge 10} {button "v2"} {content "mg34_lafette ( mp/ger_ss/cx_001b3c6d:1 mp/ger_ss/cx_a6ae431d:1 )"} {info "mg34_lafette_ss_cq"} {level 1} {cost 165} {fore -2.0} {tags "cqr0_mp/ger_ss/cx_a6ae431d all 39 40 41 42 43 44 ger_ss"}}
 {"sgrw_34_ss_cq(ger_ss)" {group "cx_31"} {charge 10} {button "v2"} {content "sgrw_34 ( mp/ger_ss/cx_001b3c6d:1 mp/ger_ss/cx_9733b274:1 )"} {info "sgrw_34_ss_cq(ger_ss)"} {level 1} {cost 320} {fore -2.0} {tags "cqr1_mp/ger_ss/cx_001b3c6d all 39 40 mortar 41 42 43 44 ger_ss"}}
 {"pak36_ss_2_cq(ger_ss)" {group "cx_32"} {charge 10} {button "v2"} {content "pak36_41 ( mp/ger_ss/cx_2f3d1c44:1 mp/ger_ss/cx_7914fd2e:1 )"} {info "pak36_ss_2_cq(ger_ss)"} {level 1} {cost 125} {fore -2.0} {tags "cqr0_mp/ger_ss/cx_7914fd2e all 39 40 41 42 ger_ss"}}
@@ -156,7 +158,7 @@
 {"ap_miners_cq(ger_ss)" {group "cx_35"} {charge 0} {content "mp/ger_ss/cx_2bc87439:1 mp/ger_ss/cx_2bc87439:1 mp/ger_ss/cx_2bc87439:1 mp/ger_ss/cx_2bc87439:1"} {button "squad2"} {level 20} {cost 100} {fore 0} {info "ap_miners_cq(ger_ss)"} {tags "frontline_cp infantry ger_ss all inf_only engineers mines 42 43 41"}}
 {"at_miners_cq(ger_ss)" {group "cx_36"} {charge 0} {content "mp/ger_ss/at_miner_41:1 mp/ger_ss/at_miner_41:2 mp/ger_ss/at_miner_41:1"} {button "squad2"} {level 25} {cost 150} {fore 0} {info "at_miners_cq(ger_ss)"} {tags "frontline_cp infantry ger_ss all inf_only engineers mines 42 43 41"}}
 {"flamers_cq(ger_ss)" {group "cx_37"} {charge 1} {content "mp/ger_ss/cx_e7cae753:1 mp/ger_ss/cx_d7b605da:1"} {button "squad2"} {level 1} {cost 50} {fore -149.0} {info "flamers_cq(ger_ss)"} {tags "frontline_cp infantry ger_ss all flamethrower inf_only 41 42 43 44"}}
-{"snipers_cq(ger_ss)" {group "cx_38"} {charge 1} {content "mp/ger_ss/cx_4c002a92:1"} {button "squad2"} {level 1} {cost 86} {fore -149.0} {info "snipers_cq(ger_ss)"} {tags "frontline_cp infantry ger_ss all sniper inf_only 39 40 41 42 43 44"}}
+{"snipers_cq(ger_ss)" {group "cx_38"} {charge 1} {content "mp/ger_ss/cx_8bc04792:1"} {button "squad2"} {level 1} {cost 86} {fore -149.0} {info "snipers_cq(ger_ss)"} {tags "frontline_cp infantry ger_ss all sniper inf_only 39 40 41 42 43 44"}}
 {"stug3e_ss_2_cq(ger_ss)" {group "cx_39"} {charge 10} {button "v5"} {content "stug3e ( mp/ger_ss/cx_11050ad3:2 mp/ger_ss/cx_0f2fac97:1 mp/ger_ss/cx_a9d01fed:1 )"} {info "stug3e_ss_2_cq(ger_ss)"} {level 1} {cost 475} {fore -45.0} {tags "cqr0_mp/ger_ss/cx_0f2fac97 cqr1_mp/ger_ss/cx_0f2fac97 cqr3_mp/ger_ss/tankman2 medium all 40 41 ger_ss"}}
 {"pz3f_ss_cq(ger_ss)" {group "cx_40"} {charge 10} {button "v4"} {content "pz3f ( mp/ger_ss/cx_11050ad3:1 mp/ger_ss/cx_0f2fac97:1 mp/ger_ss/cx_2a6203e8:1 mp/ger_ss/cx_a9d01fed:1 )"} {info "pz3f_ss_cq(ger_ss)"} {level 1} {cost 475} {fore -69.0} {tags "cqr0_mp/ger_ss/cx_0f2fac97 cqr2_mp/ger_ss/cx_0f2fac97 cqr3_mp/ger_ss/tankman2 medium all 40 41 ger_ss"}}
 {"pz4d_ss_cq(ger_ss)" {group "cx_41"} {charge 10} {button "v4"} {content "pz4d ( mp/ger_ss/cx_11050ad3:2 mp/ger_ss/cx_0f2fac97:1 mp/ger_ss/cx_a9d01fed:1 )"} {info "pz4d_ss_cq(ger_ss)"} {level 1} {cost 450} {fore -69.0} {tags "cqr0_mp/ger_ss/cx_0f2fac97 cqr1_mp/ger_ss/cx_0f2fac97 cqr3_mp/ger_ss/tankman2 medium all 39 40 41 ger_ss"}}
@@ -167,7 +169,7 @@
 {"light_mortar_eng_cq" {group "cx_46"} {charge 1} {button "v2"} {content " mp/eng/cx_f8868fe3:1 mp/eng/cx_58cb9248:1 "} {level 1} {cost 54} {fore -29.0} {info "light_mortar_eng_cq"} {tags "all 41 mortar eng"}}
 {"at_rifles_cq(eng)" {group "cx_47"} {charge 0} {content "mp/eng/cx_4a85dee5:1 mp/eng/cx_b3320eb8:1"} {button "squad2"} {level 1} {cost 60} {fore 1.0} {info "at_rifles_cq(eng)"} {tags "frontline_cp infantry eng all inf_only 39 40 42 43 41"}}
 {"riflemans_40_2_cq(eng)" {group "cx_48"} {charge 0} {content "mp/eng/cx_aab8b850:1 mp/eng/cx_cd679e5b:1 mp/eng/cx_cd679e5b:4 mp/eng/cx_cd679e5b:1 mp/eng/cx_cd679e5b:2 mp/eng/cx_77184bb8:1"} {button "squad1"} {level 1} {cost 138} {fore 1.0} {info "riflemans_40_2_cq(eng)"} {tags "cqr0_mp/eng/sqldr_40_th frontline_cp infantry eng 40 41"}}
-{"light_mortar_eng_2_cq" {group "cx_49"} {charge 1} {button "v2"} {content " mp/eng/cx_393ec857:1 mp/eng/cx_031c5819:1 "} {level 1} {cost 66} {fore -29.0} {info "light_mortar_eng_2_cq"} {tags "all 41 mortar eng"}}
+{"light_mortar_eng_2_cq" {group "cx_49"} {charge 1} {button "v2"} {content " mp/eng/cx_393ec857:1 mp/eng/cx_c8bb33ac:1 "} {level 1} {cost 64} {fore -29.0} {info "light_mortar_eng_2_cq"} {tags "all 41 mortar eng"}}
 {"at_rifles_2_cq(eng)" {group "cx_50"} {charge 0} {content "mp/eng/cx_d4f89afa:1 mp/eng/cx_cc443316:1"} {button "squad2"} {level 1} {cost 40} {fore 1.0} {info "at_rifles_2_cq(eng)"} {tags "frontline_cp infantry eng all inf_only 39 40 42 43 41"}}
 {"riflemans_40_vet_cq(eng)" {group "cx_51"} {charge 0} {content "mp/eng/sqldr_40_th:1 mp/eng/rifle_40:1 mp/eng/rifle_40:1 mp/eng/rifle_40:3 mp/eng/rifle_40:3 mp/eng/mgun_40:1"} {button "squad1"} {level 1} {cost 131} {fore 1.0} {info "riflemans_40_vet_cq(eng)"} {tags "cqr0_mp/eng/cx_d5a71788 frontline_cp infantry eng 40 41"}}
 {"303_vickers_mkiv_cq" {group "cx_52"} {charge 10} {score 125} {button "v2"} {cw 2} {cp 5} {content "303_vickers_mkiv ( mp/eng/cx_6f5271d5:1 mp/eng/cx_b632e719:1 )"} {level 1} {cost 125} {fore -2.0} {info "303_vickers_mkiv_cq"} {tags "cqr0_mp/eng/cx_b632e719 41 eng"}}
@@ -177,7 +179,7 @@
 {"ap_miners_cq(eng)" {group "cx_56"} {charge 0} {content "mp/eng/ap_miner_smle:1 mp/eng/ap_miner_smle:2 mp/eng/ap_miner_smle:1"} {button "squad2"} {level 20} {cost 100} {fore 0} {info "ap_miners_cq(eng)"} {tags "frontline_cp infantry eng all inf_only engineers mines 39 40 42 43 41"}}
 {"at_miners_cq(eng)" {group "cx_57"} {charge 0} {content "mp/eng/at_miner_smle:1 mp/eng/at_miner_smle:1 mp/eng/at_miner_smle:2"} {button "squad2"} {level 25} {cost 150} {fore 0} {info "at_miners_cq(eng)"} {tags "frontline_cp infantry eng all inf_only engineers mines 39 40 42 43 41"}}
 {"flamers_cq(eng)" {group "cx_58"} {charge 1} {content "mp/eng/cx_c1803ff2:1 mp/eng/flamer2:1"} {button "squad2"} {level 1} {cost 53} {fore -149.0} {info "flamers_cq(eng)"} {tags "frontline_cp infantry eng all flamethrower inf_only 39 40 42 43 44 41"}}
-{"snipers_cq(eng)" {group "cx_59"} {charge 1} {content "mp/eng/cx_c44c4101:1"} {button "squad2"} {level 1} {cost 86} {fore -149.0} {info "snipers_cq(eng)"} {tags "frontline_cp infantry eng all sniper inf_only 39 40 41 42 43 44"}}
+{"snipers_cq(eng)" {group "cx_59"} {charge 1} {content "mp/eng/cx_0cf1eac5:1"} {button "squad2"} {level 1} {cost 86} {fore -149.0} {info "snipers_cq(eng)"} {tags "frontline_cp infantry eng all sniper inf_only 39 40 41 42 43 44"}}
 {"mk3_cq" {group "cx_60"} {charge 10} {score 450} {button "v3"} {cw 0} {cp 10} {content "mk3_cxv ( mp/eng/cx_2c21f6f8:1 mp/eng/cx_eb080586:2 mp/eng/tankman2:1)"} {level 1} {cost 450} {fore -69.0} {info "mk3_cq"} {tags "cqr0_mp/eng/cx_cd049ee4 cqr1_mp/eng/cx_cd049ee4 cqr2_mp/eng/cx_cd049ee4 41 eng"}}
 {"mk2a_cq" {group "cx_61"} {charge 10} {score 550} {button "v4"} {cw 0} {cp 15} {content "mk2a ( mp/eng/cx_cd049ee4:1 mp/eng/cx_2c21f6f8:1 mp/eng/cx_eb080586:1 mp/eng/tankman2:1)"} {level 1} {cost 550} {fore -77.0} {info "mk2a_cq"} {tags "cqr1_mp/eng/cx_cd049ee4 cqr2_mp/eng/cx_cd049ee4 medium 41 eng"}}
 {"crusaderi_cq" {group "cx_62"} {charge 10} {score 350} {button "v4"} {cw 0} {cp 5} {content "crusaderi ( mp/eng/cx_cd049ee4:1 mp/eng/cx_2c21f6f8:1 mp/eng/cx_eb080586:1 mp/eng/tankman2:1)"} {level 1} {cost 350} {fore -69.0} {info "crusaderi_cq"} {tags "cqr1_mp/eng/cx_cd049ee4 cqr2_mp/eng/cx_cd049ee4 41 eng"}}
@@ -198,11 +200,11 @@
 {"ap_miners_41_cq(rus)" {group "cx_77"} {charge 0} {content "mp/rus/ap_miner_rfl_41:1 mp/rus/ap_miner_rfl_41:1 mp/rus/ap_miner_rfl_41:2"} {button "squad2"} {level 20} {cost 100} {fore 0} {info "ap_miners_41_cq(rus)"} {tags "frontline_cp infantry rus inf_only engineers mines 41"}}
 {"at_miners_41_cq(rus)" {group "cx_78"} {charge 0} {content "mp/rus/at_miner_rfl_41:1 mp/rus/at_miner_rfl_41:1 mp/rus/at_miner_rfl_41:2"} {button "squad2"} {level 25} {cost 150} {fore 0} {info "at_miners_41_cq(rus)"} {tags "frontline_cp infantry rus inf_only engineers mines 41"}}
 {"flamers_41_cq(rus)" {group "cx_79"} {charge 1} {content "mp/rus/cx_9701d5f3:1 mp/rus/rifle_41:1"} {button "squad2"} {level 1} {cost 49} {fore -149.0} {info "flamers_41_cq(rus)"} {tags "frontline_cp infantry rus flamethrower inf_only 41"}}
-{"snipers_cq(rus)" {group "cx_80"} {charge 1} {content "mp/rus/cx_b1e3bd5e:2"} {button "squad2"} {level 1} {cost 110} {fore -149.0} {info "snipers_cq(rus)"} {tags "frontline_cp infantry rus all sniper inf_only 39 40 41 42 43 44"}}
+{"snipers_cq(rus)" {group "cx_80"} {charge 1} {content "mp/rus/cx_6f89f8fd:2"} {button "squad2"} {level 1} {cost 110} {fore -149.0} {info "snipers_cq(rus)"} {tags "frontline_cp infantry rus all sniper inf_only 39 40 41 42 43 44"}}
 {"t34_41_cq" {group "cx_81"} {charge 10} {score 725} {button "v4"} {cw 0} {cp 15} {content "t34_41 ( mp/rus/cx_fba465ba:2 mp/rus/cx_c7b03dad:1 mp/rus/cx_cf711607:1)"} {level 1} {cost 725} {fore -89.0} {info "t34_41_cq"} {tags "cqr0_mp/rus/cx_c7b03dad cqr1_mp/rus/cx_c7b03dad cqr3_mp/rus/tankman2_41 medium 41 rus"}}
 {"kv1_41_cq" {group "cx_82"} {charge 600} {score 1250} {button "v4"} {cw 0} {cp 20} {content "kv1_41 ( mp/rus/cx_c7b03dad:1 mp/rus/cx_2767fa8d:1 mp/rus/cx_fba465ba:1 mp/rus/tankman2_41:1)"} {level 1} {cost 1250} {fore -1.0} {info "kv1_41_cq"} {tags "cqr1_mp/rus/cx_c7b03dad cqr2_mp/rus/cx_c7b03dad heavy 41 rus"}}
 {"t60_cq" {group "cx_83"} {charge 10} {score 260} {button "v3"} {cw 0} {cp 5} {content "t60 ( mp/rus/cx_2767fa8d:1 mp/rus/tankman2_41:1)"} {level 1} {cost 260} {fore -41} {info "t60_cq"} {tags "cqr0_mp/rus/cx_c7b03dad 41 rus"}}
-{"bt7a_cq" {group "cx_84"} {charge 10} {score 320} {button "v3"} {cw 0} {cp 15} {content "bt7a ( mp/rus/cx_2767fa8d:1 mp/rus/cx_fba465ba:1 mp/rus/tankman2_41:1)"} {level 1} {cost 320} {fore -43.0} {info "bt7a_cq"} {tags "cqr0_mp/rus/cx_c7b03dad cqr1_mp/rus/cx_c7b03dad 41 rus"}}
+{"bt7a_cq" {group "cx_84"} {charge 10} {score 320} {button "v3"} {cw 0} {cp 15} {content "bt7a_cxv ( mp/rus/cx_2767fa8d:1 mp/rus/cx_fba465ba:1 mp/rus/tankman2_41:1)"} {level 1} {cost 320} {fore -43.0} {info "bt7a_cq"} {tags "cqr0_mp/rus/cx_c7b03dad cqr1_mp/rus/cx_c7b03dad 41 rus"}}
 {"ba11_cq" {group "cx_85"} {charge 10} {score 220} {button "v3"} {cw 2} {cp 5} {content "ba11 ( mp/rus/cx_fba465ba:2 mp/rus/cx_c7b03dad:1 mp/rus/cx_cf711607:1)"} {level 1} {cost 220} {fore -35} {info "ba11_cq"} {tags "cqr0_mp/rus/cx_c7b03dad cqr1_mp/rus/cx_c7b03dad cqr3_mp/rus/tankman2_41 41 rus"}}
 {"zis5_cq" {group "cx_86"} {charge 0} {score 100} {button "v1"} {cw 1} {cp 0} {content "zis5 ( mp/rus/cx_580fd0e2:1 mp/rus/cx_bd51118b:1 )"} {level 1} {cost 100} {fore 0.0} {info "zis5_cq"} {tags "cqr0_mp/rus/cx_bd51118b 41 rus"}}
 {"sappers_vet_vet_cq(ger)" {group "cx_87"} {charge 0} {content "mp/ger/cx_2f8a4b7b:1 mp/ger/cx_2f8a4b7b:1"} {button "squad2"} {level 1} {cost 50} {fore 0} {info "sappers_vet_vet_cq(ger)"} {tags "frontline_cp infantry ger all inf_only engineers 39 40 42 43 41"}}

@@ -1,0 +1,113 @@
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "noga_l" {RepairTime 20}}	; volume noga_l
+	{component "noga_r" {RepairTime 20}}	; volume noga_r
+
+	{props "sgrw_34"}	; the script blocks of sgrw_34: sounds, smoke
+	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "round_sandbag3" "vision_cannon_minimum" "small_weapons"}
+	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": mortar; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): mortar to 81 mm, 60 kg [H1r], rules in robz_crash.inc
+	{collider "cannon_small"}
+	{targetSelector "cannon_rocket"}
+	{patherId "cannon.carried"}
+
+	("armor_mortar")
+	; earlier: 2026-12-03 owner 93.2 "old carriage" (93.1 "get all the entities done"): bipod leg left, no source, 7 the old carriage figure; was 0 (no area, no own value)
+	{Volume "noga_l" {thickness 5}}	; 2026-12-03 (owner 112.2 "yes": mortar bipod and leg volumes 7 -> 5, gun trails stay 7): bipod leg left 5, no source figure [E] (owner figure); was 7
+	; earlier: 2026-12-03 owner 93.2 "old carriage" (93.1 "get all the entities done"): bipod leg right, no source, 7 the old carriage figure; was 0 (no area, no own value)
+	{Volume "noga_r" {thickness 5}}	; 2026-12-03 (owner 112.2 "yes": mortar bipod and leg volumes 7 -> 5, gun trails stay 7): bipod leg right 5, no source figure [E] (owner figure); was 7
+	; earlier: 2026-12-03 owner 93.2 "old carriage" (93.1 "get all the entities done"): bipod column (stoika), no source, 7 the old carriage figure; was 0 (no area, no own value)
+	{Volume "stoika" {thickness 5}}	; 2026-12-03 (owner 112.2 "yes": mortar bipod and leg volumes 7 -> 5, gun trails stay 7): bipod column (stoika) 5, no source figure [E] (owner figure); was 7
+
+	; 2026-12-03 owner 93.1 "get all the entities done": fault d, own body 15 and gun 15 were hidden by the armor_mortar areas (body 5, gun 5) and never read.
+	; Base plate (body) and tube (gun) have no source ([G] / [M] give only class figures, no [H] found): the area figure 5
+	; that reads in game stays (unsourced, listed); 15 is not historical for a plate or tube wall (raised against rifle bullets).
+	{volume "body" {tags "body"} {component "body"}}	; 2026-12-03 owner 93.1 "get all the entities done": was ("vol_body_plate_lower" name(body) mm(15)), own 15 hidden by area 5
+	{Volume "gun"
+	;	{thickness 15}	; 2026-12-03 owner 93.1 "get all the entities done": was 15, hidden by the gun area 5; tube kept at 5 (barrels kept, owner 86.2)
+		{able {Contact 1}}
+	}
+
+	;("wheel" args "wheelright")	; 2026-12-03 owner 93.1 "get all the entities done": fault a, the model has no wheelright volume (no wheels on this mortar); line off, was a 0.5 tyre volume that never existed
+	;("wheel" args "wheelleft")	; 2026-12-03 owner 93.1 "get all the entities done": fault a, the model has no wheelleft volume (no wheels on this mortar); line off, was a 0.5 tyre volume that never existed
+
+	("crew_gun")
+
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_pak40_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_pak40_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "mortar_driver_r" 10}}
+		}
+		{anm "driver2"
+			{forward {end "mortar_driver_l" 10}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo mortar81 ger fg" 6}
+			{item "ammo mortar81 ger sm" 6}
+		}
+	}
+
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "mortar_driver_r" "mortar_driver_l"}
+			{aim "" ""}
+			{fire  "Squat_load_mortar_end" ""}
+			{reload  "" ""}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		{rotate_ik_Limit 0}	; 2026-12-25 owner: "Fix those guns": the first bone of the model is a joint now; held at 0 deg in every mode, so the crew turns the piece and the base never swings under the aim (arc unchanged)
+	}
+
+	{Chassis "human_carrier"
+		{carrierPlace "driver1" "driver2"}
+		{carrierBone  "handle1" "handle2"}
+		("loco_carrier")
+	}
+
+	{Weaponry
+		{place "gun"
+			{Barrels 1}
+			{weapon "weapon 8cm_sgrw34_cxe" filling "ammo mortar81 ger fg"}
+			{Rotate}
+		}
+	}
+
+	{mass 56}
+
+	{Extension "sgrw_34.mdl"}
+
+	;	{bone "basis"
+	;		{limits -40 40}
+	;		{speed 0.004}
+	;	}
+
+	{sensor
+		{visor "main"
+			{vision "cannon_main"}
+		}
+	}
+
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.146) ox(4.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 0.96 x 0.81 m [I] from the model, box 1.84 x 1.80 m (minimum size), class l1w1, centre 0.22 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+
+	{Texmod "panzergrau"}
+
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar81)
+	{tag "robz_nxt_never"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 3.02 kg, mortar: never explodes, quiet wreck (owner, standing: "small guns and mortars neither explode nor burn out"); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed" (cannon review 3, low): bipod column volume stoika had no part: part trail (rule C: no direct hit, nothing to the gun); last in the entity (last write wins). Was: no part
+	{component "trail" {RepairTime 20}}
+	{volume "stoika" {component "trail"}}
+	("robz_repair_spot" part(turret) x(0) y(-0.1) z(10) l(8) w(8) h(2))	; 2026-12-22 repair spot of part turret, was none
+}

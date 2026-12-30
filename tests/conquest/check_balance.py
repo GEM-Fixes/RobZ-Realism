@@ -39,6 +39,47 @@ def skill(path):
     return int(value[4:]) + bonus if value.startswith("lvl_") else None, cls
 
 
+def rifle(path):
+    """The rifle a man carries, when RobZ has bolt or scoped rifles of its kind in several makes."""
+    raw = values.get(path) or g["analyze"](path)[0]
+    for item in g["items_of"](raw):
+        if item in g["equipment"].armoury(root)[1]:
+            chain = "".join(g["equipment"].bare(g["equipment"].read(f)) for f in g["equipment"].lineage(root, item, 1))
+            scope = '{tag "sniper"}' in chain
+            if scope or '{tag "bolt"}' in chain:
+                yield item, scope
+
+
+def check_rifles(path):
+    """The make of a rifle is the one of the man's skill."""
+    base = origins.get(path, path)
+    level, cls = skill(path)
+    if cls not in ("rifles", "snipers") or not level or g["analyze"](base)[5] != "rifle":
+        return 0
+    for item, scope in rifle(path):
+        want = "_elite" if scope and level >= 7 else "_vet" if level >= 6 else ""
+        have = re.search("(_vet|_elite)?$", item)[0]
+        kept = have and not want and level >= skill(base)[0]  # RobZ's own choice at this skill
+        assert have == want or kept, (path, base, level, item)
+        counts[have or "standard"] += 1
+    return 1
+
+
+def check_make(name, content, detail):
+    """The first man on a gun or vehicle decides its make, and a make that is named exists."""
+    for host, crew in re.findall(r"([\w.-]+)\s*\(([^()]*)\)", content):
+        end = re.search("_cx([ve])$", host)
+        if end:
+            assert host in hosts, (name, host)
+            counts["copies sold"] += 1
+            tier = "Veteran" if end[1] == "v" else "Elite"
+            assert tier in detail or " load" in detail or on_foot(detail), (name, host, detail)
+
+
+def on_foot(detail):
+    return detail.split(" |")[0] in balance.INFANTRY
+
+
 def check_squad(shop, card, detail, title):
     """One skill for the squad and one more for its leader, the name it has earned, and the price of the formula."""
     origin = balance.source(shop, card.name, origins, g["person"])
@@ -51,6 +92,9 @@ def check_squad(shop, card, detail, title):
     men = [p for p in men if not re.search(crew, origins.get(p, p).split("/")[-1])]
     rated = [skill(p)[0] for p in men if skill(p)[0] and g["analyze"](origins.get(p, p))[4] not in (None, "radio")]
     army = next((a for a in card.tags if a in atlas.sides), "") or g["person"].search(card.content)[0].split("/")[1]
+    for path in set(men):
+        if g["analyze"](origins.get(path, path)):
+            check_rifles(path)
     if rated and not card.is_special():
         squad = min(rated)
         assert sorted(rated)[1:-1] == [squad] * (len(rated) - 2) and max(rated) - squad <= 1, (card.name, rated)
@@ -115,6 +159,7 @@ titles = {
     for k, t in re.findall(r'\{"([^"]+)" "([^"]+)"\}', f.read_text(encoding="utf8"))
 }
 counts = Counter()
+hosts = {f.stem for f in (overlay / "resource/entity/-vehicle").rglob("*_cx[ve].def")}
 means = []
 for year, preset in atlas.presets.items():
     if year == 445:
@@ -125,6 +170,7 @@ for year, preset in atlas.presets.items():
             continue
         counts["cards"] += 1
         detail = details[name]
+        check_make(name, card.content, detail)
         if "Starting weapon skill" in detail and balance.on_foot(card, detail):
             counts["squads"] += check_squad(shop, card, detail, titles[name])
         if re.match(r"(Rifle|Assault|Engineer) \| ([4-9]|\d\d) personnel", detail) and "mean" in detail:
@@ -162,3 +208,23 @@ for shops in (root / "resource/set/multiplayer", root / "as64/resource/set/multi
     for file in shops.rglob("*"):
         if file.is_file() and "conquest" not in file.relative_to(shops).parts:
             assert b"/cx_" not in file.read_bytes() and b"experience_4" not in file.read_bytes(), file
+
+# Every copy names weapons that exist, loads faster than the make it comes from, and is named for the player.
+equipment = g["equipment"]
+guns = equipment.armoury(root)[0]
+named = (local / "#robz_experience_vehicles.lng").read_text(encoding="utf8")
+for file in (overlay / "resource/entity/-vehicle").rglob("*_cx[ve].def"):
+    refs = re.findall(r'\{weapon\s+"(?:weapon )?([^"]+_cx[ve])"', file.read_text(encoding="utf8"), re.IGNORECASE)
+    assert all(r.lower() in guns for r in refs), (file, refs)
+    assert '"%s"' % file.stem in named, file.stem
+for file in (overlay / "resource/set/stuff").rglob("*"):
+    stem = file.name.removesuffix(".weapon")
+    if re.search("_cx[ve]$", stem):
+        parent = re.search(r'\{from "([^"]+)"', file.read_text(encoding="utf8"))[1]
+        new, old = (equipment.number(root, n, "rechargeTime") for n in (stem, parent))
+        assert new and old and new < old, (stem, new, parent, old)
+    elif re.search("_(vet|elite)$", stem):
+        parent = re.search(r'\{from "([^"]+)"', file.read_text(encoding="utf8"))[1]
+        assert equipment.lineage(root, parent, 1), stem
+        assert stem in (local / "#robz_experience_weapons.lng").read_text(encoding="utf8"), stem
+print(len(hosts), "vehicle copies", counts)

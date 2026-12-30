@@ -21,7 +21,13 @@ It keeps the card IDs, unit roles and head counts. Only Conquest changes: the li
   Veteran: the Guards army and cards with Guard in the name, not the Home Guard. Crews of such cards start at 6, 7 or 8
   with the first man; other crews keep their mix.
 - **The name follows the skill:** `[Veteran | Skill 5]` from 5, Elite from 7, Ace from 9, no word below.
-- **Equipment.** A card that sells a Veteran gun or vehicle in RobZ keeps at least that make.
+- **Equipment.** The first man on a gun or vehicle decides its make: Veteran from 6, Elite from 7, and never less than
+  the RobZ card sells. `equipment.make` takes RobZ's own make or writes a copy with better guns, both mounts of a gun
+  included. Vehicles with machine guns only have no better make.
+- **Rifles.** `equipment.rifle_for`: a bolt rifle is the Veteran one from 6; a scoped rifle Veteran from 6 and Elite
+  from 7; below 6 the standard one, unless the RobZ man carries a better one at that skill. Missing makes are written
+  to `as64/resource/set/stuff/rifle`: 0.75 of the time per shot, 150 m and one second less aiming for a scope, a
+  second one for Elite.
 - **Price.** Each squad is priced again with price_model.inc: its men, transport and single buy factor. Conquest gives no
   special discounts (buy sequence, squad and side factors below 1, Japanese snipers). Surcharges stay, and so do hand
   prices. A squad on a vehicle without an add-on rule costs the RobZ card plus the changed cost of its men.

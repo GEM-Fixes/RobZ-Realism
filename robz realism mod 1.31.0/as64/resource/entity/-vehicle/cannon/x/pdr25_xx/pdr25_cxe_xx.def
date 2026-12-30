@@ -1,0 +1,26 @@
+; 2026-12-03 (owner: "Copy them"): wreck job 4.
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: the wreck model now carries the hit volumes of the living pdr25 (mod copy of the wreck .mdl); each volume
+; below takes the figures the living def reads now. Only this .def and the .mdl are copied; meshes, textures and animations stay in the base game.
+{game_entity
+	{Extension "pdr25_xx.mdl"}
+	{Volume "part2"
+	}
+	{Volume "part1"
+	}
+	{volume "turret1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 7/7/7/7/7/7 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 7	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pdr25 volume (same shape), takes what the living reads now; was 7/7/7/7/7/7 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "turret2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 7/7/7/7/7/7 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 7	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pdr25 volume (same shape), takes what the living reads now; was 7/7/7/7/7/7 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "turret3"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 7/7/7/7/7/7 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 7	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pdr25 volume (same shape), takes what the living reads now; was 7/7/7/7/7/7 (front/top/left/right/rear/bottom)
+		}
+	}
+}

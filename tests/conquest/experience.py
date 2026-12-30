@@ -144,6 +144,44 @@ def perk_line(name, value):
     return ('\t\t{"%s" %s}' if v.BARE_PERK.fullmatch(value) else '\t\t{"%s" "%s"}') % (name, value)
 
 
+@lru_cache(None)
+def items_of(raw):
+    parser = v.Reader(root, False)
+    parser.defines = reader.defines.copy()
+    parser.stack = [v.Source(raw, 'breed')]
+    body = next(q for q in parser.tree() if isinstance(q, v.Block))
+    return [q.values[0].lower() for q in body.get('inventory').blocks if q.name == 'item']
+
+
+def rifles_of(path):
+    return [x for x in dict.fromkeys(items_of(analyze(path)[0])) if x in equipment.armoury(source)[1]]
+
+
+kit = dict(re.findall(r'(?ms)^\(define "([^"]+)"\s*\n(.*?)^\)', equipment.read(Path(root) / breed / 'breed_kit.inc')))
+
+
+def exchange(raw, old, new):
+    """The same soldier with another rifle. A kit macro that names the old one is written out."""
+    before = items_of(raw)
+    named = re.compile(r'(\{item\s+")' + re.escape(old) + '(?=")', re.I)
+    raw = re.sub(r'(\bgun\()' + re.escape(old) + r'(?=\))', lambda m: m[1] + new, raw, flags=re.I)
+    raw = re.sub(r'(?m)^([ \t]*)\("([\w-]+)"\)[^\n]*$', lambda m: '\n'.join(
+        m[1] + line.strip() for line in kit[m[2]].splitlines() if line.strip())
+        if named.search(kit.get(m[2], '')) else m[0], raw)
+    raw = named.sub(lambda m: m[1] + new, raw)
+    assert items_of(raw) == [new if x == old else x for x in before], (old, new, before, items_of(raw))
+    return raw
+
+
+def rifle_tier(cls, item, tier):
+    """The price tier of a rifle. A make that RobZ has not is a Veteran rifle; scoped rifles have one price."""
+    tiers = {t.values[0]: t for t in groups[cls].blocks if t.name == 'tier'}
+    found = next((t for t in tiers.values() if t.get('items') and item in t.get('items').values), None)
+    if found:
+        return tiers.get(found.value('as'), found)
+    return tiers['vet'] if cls == 'rifles' and item.endswith('_vet') else tier
+
+
 def soldier(y, path, target, mounted, army, recruit=False):
     base = shops[y].cards[path]
     mp, cp, cw = [D(base.fields.get(k, '0')) for k in ('score', 'cp', 'cw')]
@@ -175,15 +213,24 @@ def soldier(y, path, target, mounted, army, recruit=False):
         level = max(1, target - bonus)
         perks[key] = 'lvl_' + str(level)
     effective = level + bonus
+    # The rifle follows the skill of the man, up and down.
+    carried = tier
+    if not mounted and tier and cls in ('rifles', 'snipers') and key == 'rifle':
+        own = int(orig[key].split('_')[-1]) + data[2]
+        for item in rifles_of(path):
+            other = equipment.rifle_for(source, save, item, effective, own)
+            if other != item:
+                raw = exchange(raw, item, other)
+                carried = rifle_tier(cls, other, tier)
     # The loadout, health, rank and add-ons are identical. Only the main tier changes.
     if tier and tier.get('mp') and path not in fixed:
         old = min(10, int(orig[key].split('_')[-1]) + bonus)
         def delta(field):
-            return tier_price(tier, field, effective) - tier_price(tier, field, old)
+            return tier_price(carried, field, effective) - tier_price(tier, field, old)
         factor = next((D(z.value('factor')) for z in model.blocks if z.name == 'class_mp_factor'
                        and army in z.get('sides').values and cls in z.get('classes').values), D(1))
         # Conquest gives no special discounts: take the class discount off the RobZ price too.
-        mp += rounded(tier_price(tier, 'mp', effective) - tier_price(tier, 'mp', old) * factor)
+        mp += rounded(tier_price(carried, 'mp', effective) - tier_price(tier, 'mp', old) * factor)
         change = rounded(delta('cp'), 'cp')
         if not any(g.name == 'fixed_cp' and matches(g, 'match', path.split('/')[-1]) for g in model.blocks):
             cp += change
@@ -191,7 +238,10 @@ def soldier(y, path, target, mounted, army, recruit=False):
         assert cp >= 0 and cw >= 0, path
     if perks == orig and raw == data[0]:
         return path, mp, cls, effective
-    name = path.rsplit('/', 1)[0] + '/cx_%08x' % code(path + str(perks) + ('_rookie' if raw != data[0] else ''))
+    name = path.rsplit('/', 1)[0] + '/cx_%08x' % code(path + str(perks) + (
+        '_rookie' if 'start(1)' in raw and 'start(1)' not in data[0] else '') + ''.join(
+        ' ' + x for x in re.findall(r'\w+_(?:vet|elite)\b', raw) if x not in data[0]) + (
+        ' plain' if len(re.findall(r'_(?:vet|elite)\b', raw)) < len(re.findall(r'_(?:vet|elite)\b', data[0])) else ''))
     values = '\n'.join(perk_line(k, val) for k, val in perks.items())
     new, count = perk_block.subn('\t{perks\n' + values + '\n\t}', raw)
     assert count == 1, path
@@ -493,3 +543,4 @@ for key in original_keys:
     del equipment.names[key]
 equipment.write_text(lambda path, data: save(path.replace('_0.lng', '_extra.lng'), data))
 equipment.write_vehicles(source, output, save)
+equipment.write_rifles(source, save)

@@ -143,27 +143,7 @@ def build(g):
             )
             groups[tuple(sorted(family))].append((float(re.search(r"mean ([\d.]+)", desc)[1]), key))
 
-    entities = {f.stem for f in (root / "as64/resource/entity/-vehicle").rglob("*_cx[ve].def")}
-
-    def issued(host, wanted):
-        """The Veteran or Elite make of a gun or vehicle that the mod or the first pass has."""
-        base = equipment.original(host)
-        choices = dict(equipment.variants.get(base, {}))
-        for tier, end in (("Veteran", "_cxv"), ("Elite", "_cxe")):
-            if base + end in entities:
-                choices.setdefault(tier, base + end)
-        order = ["Veteran", "Elite"]
-        now = next((t for t in order if choices.get(t) == host), "Standard")
-        if now == "Standard" and (
-            "[Veteran]" in equipment.labels.get(host, "")
-            or re.search("_(vet|veteran)$", equipment.catalog["data"].get(host, ["", ""])[1])
-        ):
-            now = "Veteran"  # RobZ's own Veteran make, under a name of its own
-        for tier in order[order.index(wanted)::-1]:
-            if tier in choices:
-                return (choices[tier], tier) if now not in order or order.index(tier) > order.index(now) else (host, now)
-        return host, now
-
+    equipment.copies(root, g.save)
     offsets = {}
     for rows in groups.values():
         for i, (_, key) in enumerate(sorted(rows)):
@@ -294,26 +274,26 @@ def build(g):
                         cost += int(g.rounded(sum(g.D(change) for change in changes), "cost"))
                 if "Equipment tier" in desc and " load" not in desc:
                     make = re.search(r"Equipment tier - (.*?)\\n", desc)[1]
-                    if promise:
-                        makes = []
-                        seat = 0
+                    makes = []
+                    seat = 0
 
-                        def refit(match, makes=makes, people=people):
-                            nonlocal seat
-                            host, crew = match.groups()
-                            first = people[seat][3] if seat < len(people) else 0
-                            seat += sum(int(n or 1) for n in re.findall(r"mp/[\w/-]+(?::(\d+))?", crew))
-                            wanted = "Elite" if (first or 0) >= 7 else "Veteran" if (first or 0) >= 6 else ""
-                            if wanted and "mp/" in crew:
-                                host, tier = issued(host, wanted)
-                                makes.append(tier)
-                                if tier == "Standard":
-                                    kept.add(host)
-                            return host + crew
+                    def refit(match, makes=makes, people=people):
+                        nonlocal seat
+                        host, crew = match.groups()
+                        first = people[seat] if seat < len(people) else None
+                        seat += sum(int(n or 1) for n in re.findall(r"mp/[\w/-]+(?::(\d+))?", crew))
+                        if "mp/" in crew:
+                            # The first man on it is its commander or gunner; a passenger does not count.
+                            skill = (first[3] or 0) if first[2] else 0
+                            host, tier = equipment.issued(root, g.save, host, skill)
+                            makes.append(tier)
+                            if skill >= 6 and tier != ("Elite" if skill >= 7 else "Veteran"):
+                                kept.add(f"{host} ({tier})")
+                        return host + crew
 
-                        content = re.sub(r"([\w.-]+)(\s*\([^()]*\))", refit, content)
-                        if makes and make in ("Standard", "Veteran", "Elite"):
-                            make = "/".join(dict.fromkeys(makes))
+                    content = re.sub(r"([\w.-]+)(\s*\([^()]*\))", refit, content)
+                    if makes and make in ("Standard", "Veteran", "Elite", "Standard/Veteran", "Original"):
+                        make = "/".join(dict.fromkeys(makes))
 
             stub = None
             for host in re.findall(r"(?:^|\s)([\w.-]+)\s*\(", content):
@@ -438,6 +418,9 @@ def build(g):
         if text != new:
             g.save(file.relative_to(root), new)
     if kept:
-        print("no Veteran make for", *sorted(kept))
+        print("no better make for", *sorted(kept))
+    equipment.write_vehicles(root, g.output, g.save)
+    equipment.write_rifles(root, g.save)
+    print(len(equipment.created), "vehicle makes", len(equipment.weapons), "gun makes", *sorted(equipment.rifles))
     print(len(unused), "breeds no longer used")
     print(len(origins), "localized breeds", len(results), "rated cards")

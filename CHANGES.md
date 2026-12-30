@@ -12,6 +12,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Conquest: Veteran and Elite makes for every crew and rifleman, Frontline maps off (2026-12-30, not run in the game)
+
+Only Conquest changes, except that normal Battle Zones no longer lists the 21 adapted Frontline maps.
+- The first man on a gun or vehicle decides its make: Veteran from skill 6, Elite from 7. 187 copies now fill the makes that RobZ lacks, among them the Hummel, Wespe, SU-152, Churchill Mk.IV, OT-34, Turan, M24 and StuG III E, and Elite versions of the T-34 (1943), IS-1, ISU-152, Jagdpanther, Toldi and several mortars. MG carriers and motorcycles have no better make.
+- A copy loads in 85 % (Veteran) or 70 % (Elite) of the time, on its second mount too, takes RobZ's accuracy on the move for that make, and its artillery zeroes in as RobZ's Veteran artillery does.
+- Rifles follow the skill of the man: a Veteran bolt rifle from 6, a Veteran scoped rifle from 6 and an Elite one from 7, the standard rifle below. New makes for rifles that had none, after mosin_vet, mosin_s_vet and mosin_s_elite. Elite riflemen carry the Veteran rifle: RobZ gives both the same rate of fire (2026-12-05).
+- A Veteran rifle is priced as one. Scoped rifles have one price.
+- The adapted Frontline maps are out of the Conquest map lists and out of the mod for now, with their fixed capture order. They are kept in tests/conquest/frontline_maps.
+
 ## Conquest squads: one skill per squad, names that keep their promise, new prices (2026-12-30, not run in the game)
 
 Only Conquest changes; the buy menus and soldiers of normal multiplayer, 44-45 included, do not.

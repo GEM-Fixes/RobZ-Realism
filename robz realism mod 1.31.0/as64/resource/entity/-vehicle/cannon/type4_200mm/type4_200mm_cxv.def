@@ -1,0 +1,96 @@
+{game_entity
+	(include "/properties/cannon.ext")
+
+	{props "vehicle" "cannon" "cannon_small" "nebelwerfer" "no_exp_blast"  "round_sandbag" "vision_cannon_medium"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_75 robz_rln_1 robz_rl_nock"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 75 s (t4_20cm.weapon), 1 rocket on the rail; no item blast row for 20cm_rocket, so it only breaks (robz_rl_nock). Was: none
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Type 4 20 cm rocket launcher, 227 kg [H1], rules in robz_crash.inc
+	{collider "cannon_small"}
+	{targetSelector "cannon_rocket"}
+	{patherId "cannon.carried"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: type4_200mm.def) ---
+
+	; --- end Godny hitbox armor ---
+	("armor_mortar")
+
+
+	("wheel" args "wheelr")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model names this wheel wheelr; was "wheelright" (no such volume); the wheel area 10 of the class macro is read (its own 0.5 is hidden); no source for these wheels, kept
+	("wheel" args "wheell")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model names this wheel wheell; was "wheelleft" (no such volume); the wheel area 10 of the class macro is read (its own 0.5 is hidden); no source for these wheels, kept
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_m42_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_m42_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "mortar_driver_l" 10}}
+		}
+		{anm "driver2"
+			{forward {end "mortar_driver_l" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo 20cm_rocket" 2}
+			{item "sandbag_kit2"}
+		}
+	}
+
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "mortar_driver_l" "mortar_driver_l"}
+			{aim "" ""}
+			{fire  "Squat_load_mortar_end" ""}
+			{reload  "" ""}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 30})	; cannonarc-20261128: fixed arc +-30 deg on basis in mp (was free in fire mode)
+	}
+
+	{Chassis "human_carrier"
+		{carrierPlace "driver1" "driver2"}
+		{carrierBone  "handle1" "handle2"}
+		("loco_carrier")
+	}
+
+	{Weaponry
+		{place "gun"
+			{Barrels 1}
+			{weapon "weapon t4_20cm_cxv" filled}
+			{Rotate}
+		}
+	}
+	{mass 150}
+	{Extension "type4_200mm.mdl"}
+	{bone "basis"
+		{limits -30 30}
+		{speed 0.001}
+	}
+	{bone "foresight"
+		{limits -50 40}
+		{speed 0.004}
+	}
+	{sensor
+		{visor "main"
+			{vision "cannon_main"}
+		}
+	}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2071) sy(0.304) ox(4.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.81 x 1.68 m [I] from the model, box 3.83 x 2.61 m, class l2w2, centre 0.21 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold in multiplayer
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:20cm_rocket)
+	{tag "robz_nxt_12 robz_nxr_3"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 32.4 kg (count 82.4, other 0), explodes over 4.86 kg = count 12.36 (bucket 12), 2.54 counts per kg (bucket 3); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	("robz_repair_spot" part(turret) x(-6.4) y(0) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot of part turret, was none
+}

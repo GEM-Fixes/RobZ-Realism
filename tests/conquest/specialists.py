@@ -84,7 +84,7 @@ def fit(source, save, catalog, content, load):
     raw = definition(source, catalog['data'][vehicle][0])
     assert re.search(r'\{extension\s+"[^"]+\.mdl"', raw, re.I)
     alias = vehicle + '_cq' + load
-    publish(source, save, alias, vehicle, loaded_definition(raw, vehicle), load.upper() + ' load')
+    publish(source, save, alias, vehicle, Path(catalog['data'][vehicle][0]), loaded_definition(raw, vehicle), load.upper() + ' load')
     return content.replace(vehicle+' (', alias+' (', 1), 'Standard '+load.upper()+' load'
 
 # Some source cards inherit a vehicle or placeholder label through {info}.

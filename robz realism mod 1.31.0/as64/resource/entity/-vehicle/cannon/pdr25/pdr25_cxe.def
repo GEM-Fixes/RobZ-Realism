@@ -1,0 +1,161 @@
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: part trail for the trail legs (turret1, turret2, turret3); they were part body, so a 75 mm shell
+	;   through a leg could turn the gun black by the carriage rule B. Was: no part trail
+	{component "trail" {RepairTime 20}}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "shield" {RepairTime 20}}	; volume shield
+	{props "pdr25"}	; the script blocks of pdr25: sounds, smoke
+	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_large_nodust" "gun_mode_change_art"}
+	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": howitzer or heavy gun; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
+	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): QF 25-pounder, 1633 kg [H1r], rules in robz_crash.inc
+	{placer	{place "gunner" {visor "main"} {UseVision 0}}}
+
+	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_medium") written out as its armor_cannon areas, thickness per real part, thresholds and
+	; durability as the macro gave them (tur 7 thr 6 dur 15); old line: ("armor_medium")
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-12-03 owner: "use actual" (item 85.1): top carriage stays 7, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			; earlier: 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 30 ("gun" thickness) [G] goh 88mm_qf25_mk2.def armor_heavy_cannon; was 7 (armor_medium)
+			{thickness 39}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 88mm_oqfmk2 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
+			{threshold  {blast {value (* 0.8 6)}}}
+			{durability {blast {value (* 0.8 15)}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 8}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": shield 8 (shield, upper_shield) [G] goh 88mm_qf25_mk2.def armor_heavy_cannon; was 4 (armor_medium)
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": tyre 0.5 ("wheel" macro); old figure raised against rifle bullets [G] goh 88mm_qf25_mk2.def armor_heavy_cannon; was 14 (armor_medium)
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-12-03 owner: "use actual" (item 85.1): carriage and trails stay 10, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+
+	; --- Godny hitbox armor (ported from GodnyMod: pdr25.def) ---
+	{volume "turret1"	;правая сошка
+		{tags "body"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: a trail leg is no carriage: own part trail, so a shell through it does nothing to the gun (rule C). Was: {component "body"}
+		{component "trail"}
+	}
+	{volume "turret2"	;левая сошка
+		{tags "body"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: a trail leg is no carriage: own part trail, so a shell through it does nothing to the gun (rule C). Was: {component "body"}
+		{component "trail"}
+	}
+	{volume "turret3"	;упор
+		{tags "body"}
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": rule C review F3: a trail leg is no carriage: own part trail, so a shell through it does nothing to the gun (rule C). Was: {component "body"}
+		{component "trail"}
+	}
+	{volume "turret"	;турель
+		{tags "body"}
+		{component "body"}
+	}
+	; --- end Godny hitbox armor ---
+	; ("vol_body_part_lower" name(turret4))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, dead line made a comment: the model has no volume turret4 (turret, turret1-3 only)
+
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_pdr25_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_pdr25_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "bullet88 eng fg" 12}
+			{item "bullet88 eng ap" 6}
+			{item "sandbag_kit2"}
+		}
+	}
+	{Weaponry
+
+		{place "gun"
+			{Rotate}	; 2026-12-25 owner: "they wont pickup and turn automatically until they have been rotated to somewhat the right direction": the crew may turn the gun for this weapon; was missing
+			{weapon "88mm_oqfmk2_cxe" filling "ammo bullet88 eng fg" 6}
+			{StationaryFiring}
+			; 2026-11-30 owner: "44.1 block of class" gun abm_field_gun to abm_field_gun_veteran, gun1_2 abm_field_gun to abm_field_gun_veteran
+			("abm_field_gun_veteran")
+		}
+		{place "gun1_2"
+			{type "gun_change_direct"}
+			{weapon "88mm_oqfmk2_2_cxe"}
+			{basic}
+			{rotate}
+			{charger "gunner"}
+			("abm_field_gun_veteran")
+		}
+	}
+	{mass 1633}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": Ordnance QF 25-pounder Mk II on Carriage Mk I: travelling weight 1633 kg [H1] (https://en.wikipedia.org/wiki/Ordnance_QF_25-pounder); was {mass 1800}
+	{Extension "pdr25.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.246) sy(0.4571) ox(-25.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.59 x 2.13 m [I] from the model, box 5.76 x 3.10 m, class l3w2, centre -1.27 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{bone "turret"
+		{limits}
+	}
+
+	{extender "cannon"
+		{animation
+			{move	"cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim	"Cannon_pdr25_gunlayer" ""}
+			{fire	"Cannon_pdr25_gunlayer_fire-alert" "cannon_pdr25_charger_fire"}
+			{reload	"" "Cannon_pdr25_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		{rotate_bone "turret"}
+		(mod "mp" {rotate_ik_Limit 10})	; cannonarc-20261128: fixed arc +-10 deg on turret in mp (was free)
+	}
+
+	{Chassis "track"
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_big")
+	}
+	{bone "turret"
+		{speed 0.0009}
+	}
+	{bone "gun_rot"
+		{limits -10 50}
+		{speed 0.0009}
+	}
+	; 2026-12-24 owner: "Have guns and artillery start off hold fire then": starts on fire at will. Was: hold in multiplayer
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 88 mm)
+	{tag "robz_nxt_27 robz_nxr_15"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 9.9 kg (count 139.2, other 0), explodes over 2 kg = count 28.12 (bucket 27), 14.06 counts per kg (bucket 15); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(-6.902) y(0.407) z(-0.148) l(14) w(28) h(2))	; 2026-12-22 repair spot of part turret: the volume turret_repair has under 3 free places
+}

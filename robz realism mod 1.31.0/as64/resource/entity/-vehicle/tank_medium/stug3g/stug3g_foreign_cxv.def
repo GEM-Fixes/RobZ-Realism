@@ -1,0 +1,252 @@
+; Foreign ammunition load for stug3g. Keep model, equipment and combat properties in sync.
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3143) sy(0.5333) ox(-3.8))
+	{props "stug3g"}	; the script blocks of stug3g: sounds, smoke
+	{props "medium" "-turret" "vision_vehicle_medium" "muzzle_medium_sides"}
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 30
+			{front	80}
+			{rear	50}
+			{top	0.1}
+			{bottom	15}
+			{right	25}
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{able {holed}}
+		{thickness 30
+			{top	0.1}
+			{bottom	0.1}
+		}
+	}
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 30
+			{top	10}
+			{bottom	0.1}
+		}
+	}
+	{volume "body4"
+		{tags "body"}
+		{component "body"}
+		{thickness 30
+			{rear	50}
+			{top	16}
+			{bottom	15}
+		}
+	}
+	{volume "body5"
+		{tags "body"}
+		{component "body"}
+		{thickness 30
+			{front	80}
+			{rear	0.1}
+			{bottom	0.1}
+		}
+	}
+	{volume "body6"
+		{tags "body"}
+		{component "body"}
+		{thickness 30
+			{front	80}
+			{rear	0.1}
+			{bottom	0.1}
+		}
+	}
+	{volume "body7"
+		{tags "body"}
+		{component "body"}
+		{thickness 30
+			{top	10}
+			{bottom	19}
+			{left	0.1}
+		}
+	}
+	{volume "body8"
+		{tags "body"}
+		{component "body"}
+		{thickness 30
+			{top	10}
+			{bottom	19}
+			{right	0.1}
+		}
+	}
+	{Volume "hole_man"
+		{able clear {hole}}
+		{component "body"}
+	}
+	{Volume "hole_bod"
+		{able clear {hole}}
+		{component "body"}
+	}
+	{Volume "hole_bod1"
+		{able clear {hole}}
+		{component "body"}
+	}
+	{Volume "hole_bod2"
+		{able clear {hole}}
+		{component "body"}
+	}
+	{Volume "mantlet1"
+		{able {holed}}
+		{thickness 50
+		}
+	}
+	{volume "mantlet"
+	}
+	{volume "engine"
+	}
+	{volume "mgun_shield1"
+		{thickness 6}
+	}
+	{volume "detail7"
+		{thickness 10}
+	}
+	{volume "cupola" {tags "body"} {thickness 30 {top 10}}}
+	(define "robz_breech_box" {Box 10 7 7})
+	("armor_spa_light" armor(80 0 0 0))
+	{armor {setting "gun" {thickness 33}}}
+	("armor_engine"  t(10 10 10 10))
+	("armor_mantlet" t(50))
+	{volume "gun_breech" {Bone "gun_rot"} {Position -12.37 -0.34 0.08}}
+	{volume "mantlet1" {tags "-turret" "mantlet" "mantlet_gun"}}
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
+	{volume "plate_mantlet" {tags "body" "mantlet_plate"} {component "body"} {thickness 0.1} {able {blast 0}}}
+	{volume "plate_ring" {tags "body"} {component "body"} {thickness 80}}
+	("ger_5x8_sight")
+	("shield" args 5)
+	{extender "shield"
+		{on}
+	}
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldl3" {tags "shield"}}
+	{component "shieldl4" {tags "shield"}}
+	{component "shieldl5" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+	{component "shieldr3" {tags "shield"}}
+	{component "shieldr4" {tags "shield"}}
+	{component "shieldr5" {tags "shield"}}
+	("crew_3_human")
+	("crew_human" place(gunner3) door1(emit1) door2(emit2) visor(top))
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+	{sensor
+		{visor "top"
+			{vision "vehicle_top_turret"}
+			{bone "foresight3"}
+		}
+	}
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_Kv"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {end "pose_mgun_pz6"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} {end "seat_armor"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+	{extender "inventory"
+		{weapon "mgun"
+			{mask "weapon mgun"}
+		}
+		{box
+			{item "ammo bullet75 ger apcbc" 26}
+			{item "ammo bullet75 ger fg" 22}
+			{item "ammo bullet75 ger heatc" 5}
+			{item "mg42" filled {user "mgun"}}
+			{item "ammo mg_mauser belt" 200}
+			{item "ammo mg_mauser belt ap" 250}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "75mm_stuk40_vet" filling "ammo bullet75 ger apcbc" 1}
+			("abm_medium")
+		}
+		{place "mgun"
+			{type "mgun_aa"}
+			{gunner "gunner3"}
+			{charger "gunner3"}
+			{LinkBone "mgun_rot"}
+			{LinkAnimation "off"}
+			{basic}
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "mg34_optic" filled}
+			{foresight "foresight5"}
+			{basic}
+			("abm_mgun")
+		}
+	}
+	{mass 21000}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.7))
+		{Locomotion ("locomotion")
+			{MaxSpeed 26.67}
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 19.5}
+			{TurnTime  	 15}
+			{TurnStart 1.4}
+			{BrakeTime   1}
+			{StopTime    2}
+			{TurnRadius  8}
+			{TurnStop   0.7}
+			{Gears 0.108 0.2 0.325 0.485 1}
+			{RearGears 0.207}
+			{MaxSlope 30}
+			{Power 300} {DriveMass 23900} {RollingResistance 0.048} {DriveGears 0.107 0.2 0.325 0.485 0.7 1} {DriveBrakeTime 2.16}
+		}
+		{FuelBag
+			{volume 310 }
+			{rate	24 }
+			{remain 310 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 26.67} {Fast 26.67}}
+	}
+	{Extension "stug3g.mdl"}
+	{bone "gun_rot2"
+		{speed 0.002}
+	}
+	{bone "gun_rot"
+		{speed 0.002}
+	}
+	{tag "sgf_80 sgr_50 sgs_30 sgtf_50"}
+	{tag "robz_nxt_47 robz_nxr_10 robz_ckv robz_pm_stug3g robz_prk_120 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_apcbc robz_ckd_1"}
+	{volume "cupola" {component "body"}}
+	{volume "mantlet1" {component "mantlet"}}
+	{tag "fuel_petrol"}
+	("robz_repair_spot" part(turret) x(10.5) y(2.8) z(10) l(8) w(14) h(2))
+	{sensor
+		{visor "top" {bone "mgun_rot"}}
+	}
+	{sensor
+		{visor "main" {bone "foresight1"}}
+	}
+}

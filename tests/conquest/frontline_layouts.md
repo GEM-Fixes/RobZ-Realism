@@ -1,5 +1,7 @@
 # Conquest Frontline conversions
 
+**Off since 2026-12-30** (owner: "Properly disable the adapted Frontline maps and the fixed capture zones order for now"). The mod no longer has the 21 missions, so normal battle zones do not list them either, and `atlas.set` and `atlas_pacific.set` no longer name them. All of it is kept in `frontline_maps/`: the missions, the `{more}` lines with their road and sector, and the `{map}` blocks. To turn them on again, copy the missions to `as64/resource/map/multi/a_frontlines/`, put the lines back, and turn on `FRONTLINE_MISSIONS` in AS64's `ConquestData.cpp`.
+
 The AS64 overlay adds battle zones missions and preserves the original Frontline missions. Start positions are player entry points only. No new units are automatically placed. The main flag is f1. Capture f2 and f3 to open it. On five-flag maps the other pair, f4 and f5, can be active instead.
 
 Distances are in map coordinates. Width and depth cover the authored points, not the terrain boundary. Separation uses the closest pair. These checks cannot verify terrain, road access or line of sight. Vehicle routes and AI pathfinding still need a live match in both directions. On Omaha the Allies enter from the landing side.

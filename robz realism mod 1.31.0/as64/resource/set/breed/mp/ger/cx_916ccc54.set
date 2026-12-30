@@ -1,0 +1,37 @@
+; Conquest variant of mp/ger/ger_pzgren_pio_mg_asst
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(ger-reg2-rfl) portrait(ger_soldier2_spade) icon(rifleman) priority(1) nation(ger))
+	("breed_armor" head(rz_h_ger_m40_fge_dak))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_4}
+		{"smg" lvl_3}
+		{"mgun" lvl_4}
+		{"rifle" lvl_6}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_4}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: rifle_mauzer, ammo mg_mauser belt, ammo mg_mauser belt ap, grenade m24, bandage, trench_spade, grenade smoke, small_shovel
+		{item "small_shovel" 1}
+		{item "mauzer_vet" filled}
+		{item "ammo mauser_clip" 60}
+		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
+		{item "ammo mg_mauser belt ap" 200}
+		("give" item(grenade m24) count(2))
+		{item "bandage" 5}
+		{item "trench_spade" 1}
+		("give" item(grenade smoke) count(1))
+		{in_hands 1}	; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: {in_hands 0} (same item)
+	}
+}
