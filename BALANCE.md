@@ -321,6 +321,7 @@ Only in Enhanced with an AS64 that has the trenches ("as64_trenches"); everythin
 | Each man | 1 trench shovel, 8 Shovel and bags, 1 small shovel; no mine detector, no explosives |
 | Their ranks | start at level 1; 36, 84, 144 and 216 points for level 2 to 5 |
 | Royal Engineers | 1 -> 2 special points; level 3 from the start; 1 trench shovel and 8 Shovel and bags each |
+| Guards' Sapper Squad | 136 MP and 8 men as before; four riflemen dig, level 3 from the start; 1 trench shovel and 8 Shovel and bags each (the squad: 8 -> 34 bags, trench shovels stay 4) |
 | A trench shovel | 6 uses: 2 m of trench 1, 2 m of deep trench 2, a position 6 |
 | Time for one man of level 0 | 2 m: 30 s, deep 60 s; position 180 s, with a roof 300 s and 4 bags; wall 30 s and 1 bag for 2 m; repair or removal 15 s for 2 m |
 | More men | up to 4 at one trench share the work; each level is 10% faster |

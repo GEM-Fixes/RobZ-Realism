@@ -1,6 +1,7 @@
 ; Trench Engineers for AS64's own trenches: a team of two beside each "Mine Disposal Experts", 100 MP, with 1 trench shovel and 8 Shovel and
 ; bags per man, no mine detector and no explosives; one card per year in which that team differs. Read only by an AS64 that has the trenches
-; (robz_capture_weight.inc). The last three lines: the Royal Engineers' special points cards, 2 points, with men who dig.
+; (robz_capture_weight.inc). The last four lines: the Royal Engineers' special points
+; cards, 2 points, with men who dig, and the Guards' Sapper Squad, whose first four riflemen dig.
 
 {"mp/eng/fw3_saper3_smle" {tags "level_236 eng soldier"} {cp 0.58} {score 13.5} {basic} {breed} {cw 0.58}}
 {"mp/eng/fw3_saper3" {tags "saper eng mine infantry man"} {cp 0.58} {score 13.5} {basic} {breed} {cw 0.58}}
@@ -26,6 +27,10 @@
 {"mp/rus/fw3_saper_rifle_41" {tags "level_234 rus soldier"} {cp 0.4} {score 10.5} {basic} {breed} {cw 0.4}}
 {"mp/usa/fw3_saper_m1" {tags "level_787 usa soldier"} {cp 0.68} {score 15.5} {basic} {breed} {cw 0.68}}
 {"mp/usa/fw3_usa_saper" {tags "level_230 usa soldier"} {cp 0.58} {score 14.5} {basic} {breed} {cw 0.58}}
+{"mp/rus_guard/fw3_guard_sapper_rifle1" {tags "level_4 rus_guard soldier"} {cp 0.6} {score 9.0} {basic} {breed} {cw 0.6}}
+{"mp/rus_guard/fw3_guard_sapper_rifle2" {tags "level_4 rus_guard soldier"} {cp 0.6} {score 9.0} {basic} {breed} {cw 0.6}}
+{"mp/rus_guard/fw3_guard_sapper_rifle3" {tags "level_4 rus_guard soldier"} {cp 0.6} {score 9.0} {basic} {breed} {cw 0.6}}
+{"mp/rus_guard/fw3_guard_sapper_rifle4" {tags "level_4 rus_guard soldier"} {cp 0.6} {score 9.0} {basic} {breed} {cw 0.6}}
 
 {"fw3_diggers(axis_minor)" {charge 0} {content "mp/axis_minor/fw3_axm_rom_minedisposal:2"} {tags "frontline_cp infantry axis_minor inf_only engineers sf"} {group "squad_15"} {button "squad1"} {level 1} {cost 100} {fore 0.0}}
 {"fw3_diggers(eng)" {charge 0} {content "mp/eng/fw3_eng_saper:2"} {tags "frontline_cp infantry eng inf_only engineers sf"} {group "squad_9"} {button "squad1"} {level 1} {cost 100} {fore 0}}
@@ -56,3 +61,4 @@
 {"royal_engineers_41_hero(eng)" {content "dodge ( mp/eng/fw3_saper2_smle:3 mp/eng/fw3_saper3_smle:3 )"} {cost 2}}
 {"royal_engineers_42_hero(eng)" {content "dodge ( mp/eng/fw3_saper2:3 mp/eng/fw3_saper3:3 )"} {cost 2}}
 {"royal_engineers_hero(eng)" {content "dodge ( mp/eng/fw3_eng_saper2:6 )"} {cost 2}}
+{"sapper_squad(rus_guard)" {content "mp/rus_guard/guard_sapper_sl mp/rus_guard/guard_sapper_smg mp/rus_guard/guard_sapper_smg2 mp/rus_guard/fw3_guard_sapper_rifle1 mp/rus_guard/fw3_guard_sapper_rifle2 mp/rus_guard/fw3_guard_sapper_rifle3 mp/rus_guard/fw3_guard_sapper_rifle4 mp/rus_guard/guard_sapper_rifle5"}}

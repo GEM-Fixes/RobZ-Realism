@@ -12,6 +12,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Trench Engineers in the Guards' Sapper Squad, trench texts (2026-12-30, run in the game)
+
+Only for an AS64 that has the trenches, in Enhanced. The original game, Classic and older versions of AS64 keep the squad as it is.
+- The Soviet Guards have no Mine Disposal Experts, so they got no Trench Engineers card on 2026-12-28 and could not dig. Four of the five riflemen in their Sapper Squad
+  (1943-45, still 136 MP and 8 men) are Trench Engineers now, with 1 trench shovel and 8 Shovel and bags each. They keep their rifles, mines, hedgehog, mine detector and rank 3.
+- The squad's card explains how to dig, as the Trench Engineers' cards do.
+- The trench texts name the positions as the matching AS64 change does: open and roofed firing positions, round pits for mortars and guns, a large gun pit for 2 trench shovels.
+
 ## Conquest: Veteran and Elite makes for every crew and rifleman, Frontline maps off (2026-12-30, not run in the game)
 
 Only Conquest changes, except that normal Battle Zones no longer lists the 21 adapted Frontline maps.
