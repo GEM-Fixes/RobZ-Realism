@@ -12,6 +12,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Conquest squads: one skill per squad, names that keep their promise, new prices (2026-12-30, not run in the game)
+
+Only Conquest changes; the buy menus and soldiers of normal multiplayer, 44-45 included, do not.
+- Every man of a squad has the same skill and the squad leader one more. The squads of a formation differ from each other instead.
+- A squad starts from the skill of its RobZ card. Veteran cards have at least skill 5, Elite 7 and Ace 9; Guards count as Veteran. Names show the skill the squad has: "[Veteran | Skill 5]".
+- Squad prices come from the RobZ formula, without its special discounts. 2,779 of 6,718 cards change price: 990 up, 1,789 down.
+- Veteran guns and vehicles of RobZ no longer turn into Standard ones.
+- tests/conquest/check_balance.py checks skills, names and prices of every squad.
+
 ## Conquest soldiers no longer stop the mod from loading (2026-12-30, loads in the game)
 
 - The game refused the mod with "Number expected! (/set/breed/mp/axis_minor/cx_032a745e.set, line 13)": the generator of the Conquest soldiers had put quotes around numbers. All 5,218 generated soldiers are corrected; no value changes.

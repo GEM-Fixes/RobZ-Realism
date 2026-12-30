@@ -1,0 +1,34 @@
+; Conquest variant of mp/ger_ss/ss_sturmgren_sl_asst
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(waffen-reg-stg44-rot) portrait(ger_soldier7) icon(rifleman) priority(1) nation(ger))
+	("breed_armor_vest" vest(ammo_ger3) head(rz_wf_h_camo_w_ss_autumn_dak))
+	{perks
+		{"health" "400%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.95}
+		{"vehicle" 1}
+		{"cannon" 1}
+		{"pistol" lvl_5}
+		{"smg" lvl_7}
+		{"mgun" lvl_5}
+		{"rifle" lvl_5}
+		{"rocketlauncher" lvl_6}
+		{"melee" lvl_5}
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("smg_sg44")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give_chance" item(grenade m24x5) chance(12))
+		{item "panzerfaust_60 weapon" 0.5 0.5 filled}
+		("give" item(grenade smoke) count(1))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

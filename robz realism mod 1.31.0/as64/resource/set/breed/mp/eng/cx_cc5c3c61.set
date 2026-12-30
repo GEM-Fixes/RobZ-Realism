@@ -1,0 +1,34 @@
+; Conquest variant of mp/eng/eng_para_piat
+(include "/set/breed/breed_macros.inc")
+; eng_para_piat: parachute PIAT man with a Sten Mk.V, 1944 on; made from eng/eng_bazooker, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-eng-para-inf) portrait(eng_soldier5) icon(bazooker) priority(3) nation(eng))
+	("breed_armor" head(helmet_eng_para_camo))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_4}
+		{"smg" lvl_4}
+		{"mgun" lvl_2}
+		{"rifle" lvl_3}
+		{"rocketlauncher" lvl_6}
+		{"melee" lvl_4}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "weapon piatrocket" filled}
+		("smg_sten_v")
+		{item "bandage" 5}
+		("give" item(grenade n73at) count(1))
+		{item "ammo piatrocket" 7}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

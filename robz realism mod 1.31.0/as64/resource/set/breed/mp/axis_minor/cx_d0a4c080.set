@@ -1,0 +1,35 @@
+; Conquest variant of mp/axis_minor/axm_rom_minedisposal
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rom-inf-rec) portrait(rom_soldier1_spade) icon(smgs2) priority(0) nation(rom))
+	("breed_armor_vest" vest(soviet_pack) head(8_kaska_soldat_ruminia))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_1}
+		{"mgun" lvl_2}
+		{"rifle" lvl_2}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_3}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_orita")
+		; 2026-12-11 owner: "the K98k soldier doesnt have a helmet" (same fault: piece did not fit the box): order changed. Was: bandage, mine_detector, trench_spade, small_shovel
+		{item "bandage" 5}
+		("give" item(dynamite) count(2))
+		{item "small_shovel" 1}
+		{item "mine_detector"}
+
+		{item "trench_spade" 1}
+		{in_hands 0}
+	}
+}

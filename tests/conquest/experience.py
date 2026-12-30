@@ -58,6 +58,28 @@ def tier_price(tier, field, level):
     return min((abs(i-level), i, price) for i, price in enumerate(values, 1) if price >= 0)[2]
 
 
+stuff = collections.defaultdict(list)
+for file in sorted((Path(root) / 'set/stuff').rglob('*')):
+    if file.is_file() and file.suffix != '.pattern' and '_settings' not in file.parts:
+        stuff[file.name.split('.')[0].lower()].append(file.relative_to(Path(root) / 'set/stuff').as_posix().lower())
+
+
+@lru_cache(None)
+def weapon_perk(item):
+    """The skill a weapon uses in the game follows its stuff folder (the model's skill_from_item):
+    an StG 44 fires with the smg perk, although the model prices it with the carbines."""
+    words = item.split()
+    found = [(10 + sum(w in p for w in words), -len(p), p) for p in stuff['_'.join(words)]]
+    found += [((w == words[-1]) + sum(o in p for o in words if o != w), -len(p), p) for w in words for p in stuff[w]]
+    if not found:
+        return None
+    path = max(found)[2]
+    if path.startswith('rifle/ptr/'):
+        return 'at_rifle'
+    return {'smg': 'smg', 'rifle': 'rifle', 'mgun': 'mgun', 'pistol': 'pistol',
+            'bazooka': 'rocketlauncher'}.get(path.split('/')[0])
+
+
 @lru_cache(None)
 def analyze(path):
     file = Path(root) / breed / (path + '.set')
@@ -77,6 +99,7 @@ def analyze(path):
     bonus = int(rank[start].value('weapon_skill')) if start else 0
     cannon = D(rank[start].value('cannon')) if start else D(0)
     items = [q.values[0].lower() for q in body.get('inventory').blocks if q.name == 'item']
+    carried = {re.sub(r'^ammo\s+', '', item) for item in items}
     for cls in priority:
         group = groups[cls]
         tiers = {t.values[0]: t for t in group.blocks if t.name == 'tier'}
@@ -85,12 +108,21 @@ def analyze(path):
             if not tier:
                 continue
             tier = next((t for t in tiers.values() for test in t.blocks if test.name == 'when_carried'
-                         and test.values[0] == item and any(a in items for a in test.values[1:])), tier)
+                         and test.values[0] == item and any(a in carried for a in test.values[1:])), tier)
             tier = tiers.get(tier.value('as'), tier)
-            key = group.value('skill')
+            key = weapon_perk(item) if model.get('skill_from_item') else None
+            if not perks.get(key, '').startswith('lvl_'):
+                key = group.value('skill')
             if not perks.get(key, '').startswith('lvl_'):
                 key = 'rifle'
             return raw, perks, bonus, cannon, cls, key, tier
+    for item in items:
+        # A weapon the price sheet does not list, like the PPD-40: the model's "undetermined" tier of its kind.
+        key = weapon_perk(item)
+        cls = {'smg': 'smg', 'rifle': 'rifles', 'mgun': 'mg'}.get(key)
+        if cls and perks.get(key, '').startswith('lvl_') and path not in fixed:
+            tiers = {t.values[0]: t for t in groups[cls].blocks if t.name == 'tier'}
+            return raw, perks, bonus, cannon, cls, key, tiers[tiers['undetermined'].value('as')]
     return raw, perks, bonus, cannon, None, 'rifle', None
 
 
@@ -150,7 +182,8 @@ def soldier(y, path, target, mounted, army, recruit=False):
             return tier_price(tier, field, effective) - tier_price(tier, field, old)
         factor = next((D(z.value('factor')) for z in model.blocks if z.name == 'class_mp_factor'
                        and army in z.get('sides').values and cls in z.get('classes').values), D(1))
-        mp += rounded(delta('mp') * factor)
+        # Conquest gives no special discounts: take the class discount off the RobZ price too.
+        mp += rounded(tier_price(tier, 'mp', effective) - tier_price(tier, 'mp', old) * factor)
         change = rounded(delta('cp'), 'cp')
         if not any(g.name == 'fixed_cp' and matches(g, 'match', path.split('/')[-1]) for g in model.blocks):
             cp += change
@@ -191,6 +224,8 @@ for file in (Path(root) / 'set/multiplayer/units').rglob('*.set'):
 
 
 def price(card, army, members, addon):
+    """The RobZ formula without its special discounts (owner, 2026-12-30): a Conquest card costs its men, transport and
+    single buy factor. A buy sequence, a squad or side factor below 1 does not apply. Surcharges and hand prices do."""
     name = card.name.partition('(')[0]
     receipt = receipts.get((army, name, str(card.price)), {})
     if receipt.get('hand') or receipt.get('rule') == 'hand' or name in (
@@ -215,11 +250,9 @@ def price(card, army, members, addon):
         total *= D(single.value('mult'))
     modifier = applies('modifier')
     if 'scale' in receipt or 'percent' in receipt:
-        total *= D(receipt.get('scale', '1')) * D(receipt.get('percent', '100')) / 100
-    elif name in ('smgs_lwp_cq', 'smgs_cz_cq', 'rifle_brigade_cq', 'rifle_svt_40_cq'):
-        total *= D(next(r.value('scale') for r in rules if r.name == 'modifier' and r.values[0] == 'rus_rifle'))
-    elif modifier and not (modifier.value('on_sequence') and card.number('icon')):
-        total *= D(modifier.value('scale'))
+        total *= max(D(1), D(receipt.get('scale', '1')))
+    elif modifier:
+        total *= max(D(1), D(modifier.value('scale')))
     return int(rounded(total, 'cost'))
 
 

@@ -1,0 +1,37 @@
+; Conquest variant of mp/ger_ss/ss_fallschirm_mg
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(waffen-fj-rifleman) portrait(ger_elite1_sandbag) icon(elite3) priority(4) nation(ger))
+	{armors
+		;{body ammo_ger2}
+		{head rz_h_ger_m38_cover_w_m38_win}
+	}
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_2}
+		{"mgun" lvl_1}
+		{"rifle" lvl_2}
+		{"rocketlauncher" lvl_2}
+		{"melee" lvl_3}
+		{"avoidance" lvl_1}
+		{"stealth"}
+	}
+	("breed_vet" table(elite) start(5))
+	{inventory
+		("mgun_mg34")
+		{item "bandage" 5}
+		{item "sandbag_kit"}
+		{item "barrel_case"}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -2,18 +2,30 @@
 
 The gameplay overlay is checked in. Use the mod as usual. Normal multiplayer purchase lists and breeds are unchanged.
 
-## Wider infantry skill spread and replacement crews
+## Skill, names and prices of the squads
 
 The second pass works on the first experience overlay, with the base mod available in the same folder.
-Use a fresh copy of the first pass (RobZ commit df0feae) as input. Do not apply the spread twice.
-Run `python tests/conquest/experience.py --balance "$FIRST_PASS_MOD" "$CHANGES"`, then overlay
-the generated as64 directory on a copy of that input. Run `python tests/conquest/check_balance.py "$FINISHED_MOD"`.
+Use a fresh copy of the first pass (RobZ commit df0feae) as input. Do not apply it twice.
+Run `python tests/conquest/experience.py --balance "$FIRST_PASS_MOD" "$CHANGES"`, overlay the generated as64
+directory on a copy of that input and delete the files that `$CHANGES/unused_files.txt` lists.
+Then run `python tests/conquest/check_balance.py "$FINISHED_MOD"`.
 
-The second pass keeps the card IDs, unit roles, equipment and crew counts. It widens the skill
-distribution of infantry squads of at least four people within levels 2 to 8. Variants sharing
-the same original personnel are ordered by their old means and then card ID, with an offset of
-up to 0.75 in either direction. Individual rounding is deterministic. Squad MP scales with the
-ratio of new to old personnel prices. Special budgets and equipment purchases keep their prices.
+It keeps the card IDs, unit roles and head counts. Only Conquest changes: the lists of normal multiplayer,
+44-45 included, never name a generated soldier, and check_balance.py verifies that.
+
+- **One skill per squad.** Every man of a squad or team has the same starting skill (rank included) and its leader
+  one more. This is the RobZ pattern: 275 of 350 RobZ leaders are exactly one above their squad. A card without a leader is level.
+- **The RobZ card is the base.** A squad starts from the skill of the card it copies. The formation's experience
+  and its place among sister cards move it by at most two levels, within 1 to 9.
+- **Names are promises.** A card that RobZ calls Veteran, Elite or Ace has at least skill 5, 7 or 9. Guards count as
+  Veteran: the Guards army and cards with Guard in the name, not the Home Guard. Crews of such cards start at 6, 7 or 8
+  with the first man; other crews keep their mix.
+- **The name follows the skill:** `[Veteran | Skill 5]` from 5, Elite from 7, Ace from 9, no word below.
+- **Equipment.** A card that sells a Veteran gun or vehicle in RobZ keeps at least that make.
+- **Price.** Each squad is priced again with price_model.inc: its men, transport and single buy factor. Conquest gives no
+  special discounts (buy sequence, squad and side factors below 1, Japanese snipers). Surcharges stay, and so do hand
+  prices. A squad on a vehicle without an add-on rule costs the RobZ card plus the changed cost of its men.
+  Guns and vehicles keep the prices of the first pass.
 
 A recruit for a higher-skilled position starts at the minimum effective skill of that card.
 The generated tags follow the final expanded crew order. They refer to breeds with the same

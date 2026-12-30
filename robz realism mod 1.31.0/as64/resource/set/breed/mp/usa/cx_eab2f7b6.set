@@ -1,0 +1,32 @@
+; Conquest variant of mp/usa/ap_miner_m1
+(include "/set/breed/breed_macros.inc")
+; ap_miner_m1: AP mine layer with an M1 rifle, 1942; made from usa/ap_miner, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-usa-hbt-rfl) portrait(usa_soldier2) icon(ap_miner) priority(3) nation(usa))
+	("breed_armor_vest" vest(ammo_us2) head(helmet4_usa))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_2}
+		{"mgun" lvl_2}
+		{"rifle" lvl_1}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_3}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_garand")
+		("give" item(mine antipersonnel) count(15))
+		{item "barbwire_kit" 1}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

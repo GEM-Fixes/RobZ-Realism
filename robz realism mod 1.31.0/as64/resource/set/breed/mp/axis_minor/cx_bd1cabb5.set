@@ -1,0 +1,33 @@
+; Conquest variant of mp/axis_minor/axm_bul_mgun
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(bul-ber-mgun) portrait(bul_soldier4) icon(mg) priority(3) nation(bul))
+	("breed_armor" head(helmet1_bul))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_2}
+		{"mgun" lvl_1}
+		{"rifle" lvl_2}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_3}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_mgun" gun(zb_vz26) ammo(zb_vz26_mag) rounds(120))
+		("pistol_valter_32")
+		{item "bandage" 5}
+
+
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,36 @@
+; Conquest variant of mp/ger/geb_pzf60
+(include "/set/breed/breed_macros.inc")
+; geb_pzf60: Panzerfaust 60 in place of the Panzerfaust 100, 1944; made from ger/ger_gebirgsjager_pzfst_sa, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-geb-rfl) portrait(ger_soldier4) icon(elite2) priority(4) nation(ger))
+	("breed_armor_vest" vest(ammo_ger3) head(rz_f_ger_geb_dak))
+	{perks
+		{"health" "400%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.95}
+		{"vehicle" 1}
+		{"cannon" 1}
+		{"pistol" lvl_6}
+		{"smg" lvl_6}
+		{"mgun" lvl_6}
+		{"rifle" lvl_9}
+		{"rocketlauncher" lvl_7}
+		{"melee" lvl_6}
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("kit_loaded" gun(g43) ammo(ammo g43_mag) loaded(10) spare(20))
+		{item "ammo mauser_clip" 60}
+		{item "ammo mg_mauser drum" 50}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(grenade smoke) count(1))
+		{item "panzerfaust_60 weapon" filled}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -148,6 +148,9 @@ def gun_for(gun, tier, save):
 
 def select(source, save, name, level):
     base = original(name)
+    if name != base and name in variants.get(base, {}).values():
+        # A card that already sells the Veteran or Elite gun keeps at least that gun.
+        level = max(level, 7 if variants[base].get('Elite') == name else 6)
     tier = 'Elite' if level >= 7 else 'Veteran' if level >= 6 else 'Standard'
     choices = variants.get(base, {})
     if tier == 'Standard':
