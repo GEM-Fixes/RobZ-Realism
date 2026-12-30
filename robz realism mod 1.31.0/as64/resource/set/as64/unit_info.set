@@ -1,0 +1,12 @@
+; What AS64's unit card (Enhanced) cannot read from RobZ's units themselves; replaces AS64+'s list whole. Shown only: nothing
+; here changes how anything shoots or stops a round. What each block does: AS64's MODDING.md, "The unit card".
+{unit_info
+	; Tank and anti-tank guns, autocannons included (pattern gun and gun2): all of them have the same four columns, so that two
+	; cards compare. RobZ's guns reach 160 to 260 m; past a round's own range the card has a dash.
+	; Howitzers (gun_art, gun2_art) and rockets have no class: 10, 40, 70 and 100 % of the weapon's own range.
+	{distances 20 100 170 250 "tankgun"}
+	; Skirts and hung-on plates: "30+5" on the card
+	{spaced "shield"}
+	; What nearly every soldier carries, or a crew needs for its gun
+	{items_hide "bandage" "small_shovel" "barrel_case" "balloon" "matchbox"}
+}

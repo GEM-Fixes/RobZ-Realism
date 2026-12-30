@@ -16,6 +16,8 @@
 {"bren_mount" "Bren mounted"}
 ; [new] stuff mgun/browning_m2hb
 {"browning_m2hb" ".50 cal M2HB"}
+; [new] stuff mgun/browning_an_m2 | the P-51 and the Jumbo (76) of the Veteran card
+{"browning_an_m2" ".50 cal AN/M2"}
 ; [new] stuff mgun/browning_m19_optic | weight 14 | takes springfield_belt
 {"browning_m19_optic" ".30 cal M1919 (optic)"}
 ; [new] stuff mgun/browning_m19_hull

@@ -12,6 +12,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## The unit card of AS64's Enhanced, the original descriptions back (2026-12-30, run in the game)
+
+Only for an AS64 that has the new unit card, in Enhanced. The original game and Classic keep the stat texts. An Enhanced without the card shows the descriptions, but no numbers with them.
+- The card reads armour, rounds, machine guns and the men of a squad from the mod itself, so the texts need not repeat them. as64/localization/info.lng has the mod's original descriptions again: 1,115 cards and vehicles. No text was newly written. A unit that never had a description opens on its numbers.
+- Left out: texts of the first import that read as generated (most of the Axis Minors' and Japanese vehicles'), joke texts, and texts that were only a label.
+- 11 squads have another number of men today than their old text says; the table on the card is right.
+- The Trench Engineers' cards keep only how to dig.
+- as64/resource/set/as64/unit_info.set: all tank and anti-tank guns tell their penetration at 20, 100, 170 and 250 m. First-aid kits, small shovels, barrel cases, fuel and matches are not listed among a soldier's items.
+- The .50 cal AN/M2 of the veteran Jumbo has a name.
+
 ## Trench Engineers in the Guards' Sapper Squad, trench texts (2026-12-30, run in the game)
 
 Only for an AS64 that has the trenches, in Enhanced. The original game, Classic and older versions of AS64 keep the squad as it is.
