@@ -13,7 +13,8 @@ import equipment
 import reinforcements
 import specialists
 
-source, output = map(Path, sys.argv[1:])
+balance_only = sys.argv[1] == '--balance'
+source, output = map(Path, sys.argv[2:] if balance_only else sys.argv[1:])
 assert source.resolve() != output.resolve()
 here = Path(__file__).parent
 research = json.loads((here / 'experience.json').read_text(encoding='utf8'))
@@ -104,7 +105,7 @@ person = re.compile(r'\bmp/[\w/-]+(?::\d+)?')
 perk_block = re.compile(r'(?ms)^([ \t]*)\{perks\s*\n.*?^\1\}')
 
 
-def soldier(y, path, target, mounted, army):
+def soldier(y, path, target, mounted, army, recruit=False):
     base = shops[y].cards[path]
     mp, cp, cw = [D(base.fields.get(k, '0')) for k in ('score', 'cp', 'cw')]
     data = analyze(path)
@@ -112,6 +113,11 @@ def soldier(y, path, target, mounted, army):
         return path, mp, 'rifles', 5
     raw, orig, bonus, cannon, cls, key, tier = data
     perks = orig.copy()
+    if recruit and bonus >= target:
+        # A recruit cannot have a base perk below one. Use the ordinary start of the same rank table.
+        raw,n = re.subn(r'start\([235]\)', 'start(1)', raw)
+        assert n, path
+        bonus, cannon = 0, D(0)
     if mounted:
         level = max(1, target - bonus)
         perks['tankgun'] = perks['mgun'] = 'lvl_' + str(level)
@@ -121,7 +127,11 @@ def soldier(y, path, target, mounted, army):
     elif not tier or cls == 'radio' or cp < 0:
         value = orig.get(key, '')
         actual = int(value[4:]) + bonus if value.startswith('lvl_') else None
-        return path, mp, cls, actual
+        if not recruit or not actual:
+            return path, mp, cls, actual
+        level = max(1, target-bonus)
+        perks[key] = 'lvl_' + str(level)
+        tier = None
     else:
         level = max(1, target - bonus)
         perks[key] = 'lvl_' + str(level)
@@ -139,9 +149,9 @@ def soldier(y, path, target, mounted, army):
             cp += change
             cw += change * D(model.value('cw_factor'))
         assert cp >= 0 and cw >= 0, path
-    if perks == orig:
+    if perks == orig and raw == data[0]:
         return path, mp, cls, effective
-    name = path.rsplit('/', 1)[0] + '/cx_%08x' % code(path + str(perks))
+    name = path.rsplit('/', 1)[0] + '/cx_%08x' % code(path + str(perks) + ('_rookie' if raw != data[0] else ''))
     values = '\n'.join('\t\t{"%s" "%s"}' % (k, val) if val else '\t\t{"%s"}' % k for k, val in perks.items())
     new, count = perk_block.subn('\t{perks\n' + values + '\n\t}', raw)
     assert count == 1, path
@@ -204,6 +214,12 @@ def price(card, army, members, addon):
     elif modifier and not (modifier.value('on_sequence') and card.number('icon')):
         total *= D(modifier.value('scale'))
     return int(rounded(total, 'cost'))
+
+
+if balance_only:
+    import balance
+    balance.build(sys.modules[__name__])
+    sys.exit(0)
 
 
 def sample(profile, size, offset):

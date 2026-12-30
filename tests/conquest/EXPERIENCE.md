@@ -2,7 +2,31 @@
 
 The gameplay overlay is checked in. Use the mod as usual. Normal multiplayer purchase lists and breeds are unchanged.
 
-## Coverage
+## Wider infantry skill spread and replacement crews
+
+The second pass works on the first experience overlay, with the base mod available in the same folder.
+Use a fresh copy of the first pass (RobZ commit df0feae) as input. Do not apply the spread twice.
+Run `python tests/conquest/experience.py --balance "$FIRST_PASS_MOD" "$CHANGES"`, then overlay
+the generated as64 directory on a copy of that input. Run `python tests/conquest/check_balance.py "$FINISHED_MOD"`.
+
+The second pass keeps the card IDs, unit roles, equipment and crew counts. It widens the skill
+distribution of infantry squads of at least four people within levels 2 to 8. Variants sharing
+the same original personnel are ordered by their old means and then card ID, with an offset of
+up to 0.75 in either direction. Individual rounding is deterministic. Squad MP scales with the
+ratio of new to old personnel prices. Special budgets and equipment purchases keep their prices.
+
+A recruit for a higher-skilled position starts at the minimum effective skill of that card.
+The generated tags follow the final expanded crew order. They refer to breeds with the same
+loadout and role. If a starting rank would put the recruit over the minimum even with level 1
+perks, the recruit uses the same rank table from its unpromoted start. The original squad
+and survivors keep their starting ranks. Names use the base RobZ human descriptions.
+
+Vehicle CP, score and weight come from a matching part, then its parent equipment or the
+original non-captured model. If necessary the closest year with a complete entry supplies the values.
+A preset with an existing weight-only stub uses the cq_hull wrapper for CP and score.
+The base multiplayer lists remain unchanged.
+
+## First pass coverage
 
 The baseline is 28fb9bc2d8fe3c1829ff59f320e4aec70ca3cc50. Counting each original block once gives 669 battalions (628 named entries and 41 generic ones), 642 attached companies and 264 combat sections. Ten supply-only sections retain their old composition. Counting each eligible year separately gives 681 battalion, 707 company and 296 combat-section entries. Ten additional sector splits retain the same title and unit while distinguishing different experience profiles within a year.
 
