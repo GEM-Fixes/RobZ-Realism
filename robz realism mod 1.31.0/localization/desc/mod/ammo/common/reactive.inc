@@ -28,6 +28,7 @@
 {"mortar90 fg" "90mm HE Mortar shell"}
 ; [new] stuff reactive/5cm_grenade.fg.ammo | weight 40 | used by 5cm_type89, type89_grenadelauncher
 {"5cm_grenade fg"		"50mm grenade"}
+{"5cm_grenade_brixia fg"	"45mm grenade"}
 ; [new] stuff reactive/nebel.fg.ammo | weight 100 | used by nebel, nebel2, nebel3, nebel42 +2 more
 {"nebel fg" "280mm Wurfkörper Spreng"}
 ; [new] stuff reactive/nebel.incendiary.ammo | weight 100 | used by nebel, nebel2, nebel3, nebel42 +2 more
