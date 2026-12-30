@@ -1,0 +1,32 @@
+; Conquest variant of mp/rus/ap_miner_rfl_41
+(include "/set/breed/breed_macros.inc")
+; ap_miner_rfl_41: AP mine layer 1941-42 with the Mosin rifle; made from rus/ap_miner, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-rus-early2-rfl) portrait(rus_soldier2) icon(ap_miner) priority(3) nation(rus))
+	("breed_armor_vest" vest(sovet-mesh) head(helmet1_rus))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_1"}
+		{"smg" "lvl_1"}
+		{"mgun" "lvl_1"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_2"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin")
+		("give" item(mine antipersonnel) count(15))
+		{item "barbwire_kit" 1}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

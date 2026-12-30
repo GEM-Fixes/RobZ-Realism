@@ -1,0 +1,41 @@
+; Conquest variant of mp/ger_ss/ss_sturmpio1
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(waffen-pioneer) portrait(ger_soldier7_sandbag) icon(smg) priority(1) nation(ger))
+	("breed_armor" head(rz_wf_h_camo_w_ss_autumn_dak))
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_3"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_4"}
+		{"melee" "lvl_4"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mauzer")
+		{item "bandage" 5}
+		{item "mine s_mine" 14}
+		{item "sandbag_kit" 2}
+		("give" item(grenade m24) count(2))
+		{item "panzerfaust_60 weapon" filled}
+		("give" item(dynamite_ladung) count(2))
+		("give" item(grenade smoke) count(1))
+		;{item "grenade hohlladung"}
+		;{item "grenade smoke" 1}
+		;{item "ammo panzershreck" 3}
+		;{item "sandbag_kit" 3}
+		;{item "dynamite_ladung" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,32 @@
+; Conquest variant of mp/ger/ger_pzgren_pio_flamer
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(ger-reg-rfl) portrait(ger_soldier2) icon(flamer) priority(3) nation(ger))
+	("breed_armor" head(rz_h_ger_m40_fge_dak))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_4"}
+		{"mgun" "lvl_2"}
+		{"rifle" "lvl_8"}
+		{"rocketlauncher" "lvl_3"}
+		{"melee" "lvl_4"}
+		{"avoidance" "lvl_1"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "flame_thrower_g"}
+		{item "balloon_g" filled}
+		{item "bandage" 5}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

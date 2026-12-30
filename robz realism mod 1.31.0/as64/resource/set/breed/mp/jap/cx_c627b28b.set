@@ -1,0 +1,33 @@
+; Conquest variant of mp/jap/atr_r38
+(include "/set/breed/breed_macros.inc")
+; atr_r38: Type 97 automatic cannon gunner with a Type 38 rifle, no AT grenade, 1941; made from jap/at_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(jap_army_lmg1) portrait(jap_soldier2) icon(at_rifle) priority(3) nation(jap))
+	("breed_armor" head(jap_army_helmet8))
+	{perks
+		{"at_rifle" "lvl_7"}
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "75%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.75"}
+		{"vehicle" "1"}
+		{"cannon" "0.8"}
+		{"pistol" "lvl_1"}
+		{"smg" "lvl_1"}
+		{"mgun" "lvl_1"}
+		{"rifle" "lvl_1"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_2"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "type_97_antitank" filled}
+		("rifle_type38rifle")
+		{item "bandage" 5}
+		{item "ammo ptr20 apt" 25}	; 2026-12-28 was "ammo ptr", the same round under the name the supply lists give
+		{in_hands 0}
+	}
+}

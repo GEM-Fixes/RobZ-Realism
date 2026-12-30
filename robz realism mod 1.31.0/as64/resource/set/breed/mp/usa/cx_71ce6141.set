@@ -1,0 +1,37 @@
+; Conquest variant of mp/usa/usa_raiderasst
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(usa-camo-carbine) portrait(usa_elite2) icon(elite) priority(3) nation(usa))
+	("breed_armor_vest" vest(us_marine_haversack) head(helmet_marine_usa))
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "150%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.85"}
+		{"vehicle" "1"}
+		{"cannon" "0.9"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_3"}
+		{"mgun" "lvl_5"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+		{"tankgun" "lvl_4"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		("give_1_or_2" item(grenade smoke))
+		("give_chance" item(grenade m15_smoke) chance(50))
+		("kit_loaded" gun(garand) ammo(garand_clip ammo) loaded(8) spare(72))	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 16 AP below, was 88 spare
+		{item "ammo garand_clip ap" 16}
+		{item "bar_mag ammo" 160}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 20 AP below, was 180
+		{item "ammo bar_mag ap" 20}
+		{item "small_shovel" 1}
+		{in_hands 4}
+	}
+}

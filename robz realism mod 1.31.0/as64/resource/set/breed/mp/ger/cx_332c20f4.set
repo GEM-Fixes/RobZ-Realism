@@ -1,0 +1,31 @@
+; Conquest variant of mp/ger/ger_tankman2_single
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rz-ger-tankcom) portrait(ger_tankman) icon(tankman) priority(2) nation(ger2))
+	("breed_armor" head(rz_tank_cap1_ger_afr))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.8"}
+		{"tank" "1.1"}
+		{"vehicle" "1"}
+		{"cannon" "0.95"}
+		{"pistol" "lvl_4"}
+		{"smg" "lvl_2"}
+		{"mgun" "lvl_4"}
+		{"rifle" "lvl_3"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_4"}
+		{"tankgun" "lvl_4"}
+	}
+	("breed_vet" table(crew) start(1))
+	{inventory
+		("smg_mp40_96")
+		{item "small_shovel" 1}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

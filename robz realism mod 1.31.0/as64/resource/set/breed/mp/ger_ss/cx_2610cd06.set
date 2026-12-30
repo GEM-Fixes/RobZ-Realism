@@ -1,0 +1,34 @@
+; Conquest variant of mp/ger_ss/tk_pzgren_sl_asst
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(waffen-tk-rfl-rot) portrait(ger_soldier6) icon(rifleman) priority(3) nation(ger))
+	("breed_armor" head(rz_wf_h_totenkopf_w_ss_autumn_dak))
+	{perks
+		{"health" "400%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" "0.9"}
+		{"tank" "0.95"}
+		{"vehicle" "1"}
+		{"cannon" "1"}
+		{"pistol" "lvl_5"}
+		{"smg" "lvl_6"}
+		{"mgun" "lvl_5"}
+		{"rifle" "lvl_2"}
+		{"rocketlauncher" "lvl_1"}
+		{"melee" "lvl_5"}
+		{"aimedshot"}
+		{"telescope"}
+	}
+	("breed_vet" table(elite) start(2))
+	{inventory
+		("rifle_mauzer_s_vet")
+		{item "ammo mg_mauser drum" 50}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(grenade smoke) count(2))
+		{in_hands 0}
+	}
+}
