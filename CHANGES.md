@@ -1,4 +1,4 @@
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -11,6 +11,11 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Conquest soldiers no longer stop the mod from loading (2026-12-30, loads in the game)
+
+- The game refused the mod with "Number expected! (/set/breed/mp/axis_minor/cx_032a745e.set, line 13)": the generator of the Conquest soldiers had put quotes around numbers. All 5,218 generated soldiers are corrected; no value changes.
+- The generator writes numbers and skill levels without quotes, and its second pass reads them so. tests/conquest/check_conquest_data.py reports such quotes in every soldier file.
 
 ## Conquest: experience, equipment, new detachments and maps (2026-12-29, not run in the game)
 

@@ -933,6 +933,27 @@ def check_supply_cards(mod, atlas, one, where):
     return result
 
 
+# A perk's number or level: the game reads it bare and refuses to load the mod when it is quoted ("Number expected!").
+BARE_PERK = re.compile(r"[-+]?\d+(?:\.\d+)?|lvl_\d+")
+QUOTED_PERK = re.compile(r'\{"\w+"\s+"(?:%s)"\s*\}' % BARE_PERK.pattern)
+
+
+def quoted_perks(text):
+    """The perks of a breed that are quoted and must be bare. Reader takes both, so only the text shows them."""
+    return QUOTED_PERK.findall(text)
+
+
+def check_breeds(mod):
+    for folder in (mod.resource, os.path.join(mod.folder, "as64", "resource")):
+        for path, _, files in os.walk(os.path.join(folder, "set", "breed")):
+            for name in files:
+                if name.endswith((".set", ".inc")):
+                    with open(os.path.join(path, name), encoding="latin-1") as f:
+                        bad = quoted_perks(f.read())
+                    if bad:
+                        problem("%s: quoted perks the game cannot read: %s" % (name, " ".join(bad)))
+
+
 def check_pictures(mod, blocks):
     """A card of Conquest's own shows its picture, or that of the unit it is a version of (CardPictures.cpp).
 
@@ -1420,6 +1441,7 @@ def main():
     check_sections(mod, atlas, sections)
     supplies = read_supplies(lists)
     check_supplies(mod, atlas, supplies, battalions)
+    check_breeds(mod)
     check_pictures(mod, battalions + attached + sections + (supplies or []))
     check_points(atlas, points, battalions, attached)
     check_choice(atlas, battalions, attached)

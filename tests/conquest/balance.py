@@ -39,7 +39,7 @@ def build(g):
             key = "tankgun"
         value = perks.get(key, "")
         if path in bodies:
-            m = re.search(r'\{"' + key + r'"\s+"(lvl_\d+)"', bodies[path])
+            m = re.search(r'\{"' + key + r'"\s+"?(lvl_\d+)\b', bodies[path])
             if m:
                 value = m[1]
         return int(value[4:]) + bonus if value.startswith("lvl_") else None

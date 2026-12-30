@@ -47,6 +47,7 @@ def parent(name):
     file = Path(output) / 'as64/resource/set/breed' / (name + '.set')
     raw = file.read_text(encoding='utf8')
     assert raw.startswith('; Conquest variant of ')
+    assert not v.quoted_perks(raw), (name, v.quoted_perks(raw))
     source = raw.splitlines()[0].split()[-1]
     parser = v.Reader(root, False)
     parser.defines = reader.defines.copy()

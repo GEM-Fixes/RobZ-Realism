@@ -105,6 +105,13 @@ person = re.compile(r'\bmp/[\w/-]+(?::\d+)?')
 perk_block = re.compile(r'(?ms)^([ \t]*)\{perks\s*\n.*?^\1\}')
 
 
+def perk_line(name, value):
+    """The game reads a perk's number or level bare and its text ("150%", "mp_soldier") quoted."""
+    if not value:
+        return '\t\t{"%s"}' % name
+    return ('\t\t{"%s" %s}' if v.BARE_PERK.fullmatch(value) else '\t\t{"%s" "%s"}') % (name, value)
+
+
 def soldier(y, path, target, mounted, army, recruit=False):
     base = shops[y].cards[path]
     mp, cp, cw = [D(base.fields.get(k, '0')) for k in ('score', 'cp', 'cw')]
@@ -152,7 +159,7 @@ def soldier(y, path, target, mounted, army, recruit=False):
     if perks == orig and raw == data[0]:
         return path, mp, cls, effective
     name = path.rsplit('/', 1)[0] + '/cx_%08x' % code(path + str(perks) + ('_rookie' if raw != data[0] else ''))
-    values = '\n'.join('\t\t{"%s" "%s"}' % (k, val) if val else '\t\t{"%s"}' % k for k, val in perks.items())
+    values = '\n'.join(perk_line(k, val) for k, val in perks.items())
     new, count = perk_block.subn('\t{perks\n' + values + '\n\t}', raw)
     assert count == 1, path
     text = '; Conquest variant of ' + path + '\n' + new.rstrip() + '\n'
