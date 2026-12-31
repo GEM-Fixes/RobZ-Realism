@@ -2,6 +2,7 @@
 {game_entity
 (include "/properties/robz/volumes.inc")
 (include "/properties/tank.ext")
+{patherId "tank.light_crush"}	; 2026-12-31: plans as a tank, but round thick trees and small hedgehogs, which stop a light tank; was "tank" from tank.ext
 (include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.5167) ox(3.2) oy(1.4))
 {props "light" "-turret" "opened" "vision_vehicle_medium" "muzzle_medium_sides"}
 {extension "crew.ext"}

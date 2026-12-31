@@ -407,6 +407,7 @@ of half a metre or more, can only be felled by medium and heavy tanks, and light
 and armoured cars still pass through trees on purpose so they do not get stuck, and cars and half-tracks that break
 through many concrete walls now take crash damage for it. Wrecks, map objects and trench pieces block movement with
 shapes closer to their real size, so soldiers can walk right up to them instead of stopping short.
+Light tanks, and light tank destroyers such as the Marder and the M18, now drive round thick trees that they cannot push over.
 
 ## Bots
 

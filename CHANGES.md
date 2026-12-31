@@ -25,6 +25,18 @@ killer", "They can still wreck, just reduced especially for small arms" and "Up 
 - Saves: script lines in the middle grew, so running timers of older saves are lost once.
 Values: BALANCE.md, section 0zzzk, "Bullets: hull break, wreck, damage count, wear and stun".
 
+## Light tanks drive round thick trees (2026-12-31, not run in the game)
+
+Owner: "Vehicles don't respect what they can actually drive through at times. Noticeable with light tanks". A thick tree has stopped a tank with the prop light since
+the crushing rework, but the route search still took it for a tree that falls. Works in every AS64 from 1.3, in Classic and in the original game.
+- obstacles.reg: new obstacle class "tree_big", as "tree" but blocked for the light profiles. The 38 thick trees with the prop big carry it.
+- pather.set: new profile "tank.light_crush", last in the list: as "tank" (right of way, houses), but "tree_big" and "small_hedgehog" are blocked for it.
+- 54 .def files, 23 in resource and 31 in as64, name the new profile: Crusader I to III, Chi-Ha 47, 57 and 120, Marder II and III, M18, Grille, TACAM T-60, Sd.Kfz. 138/1.
+  They no longer break the armoured fence, which is for medium and heavy tanks. The wheeled Sd.Kfz. 231 plans as the other armoured cars.
+- Medium and heavy tanks still fell these trees; trucks and armoured cars plan as before. No cost of an old profile changed.
+- Left: the LVT-4 still plans through thick trees, Universal Carrier, Wasp and 3-inch gun carrier through small hedgehogs. SS-D, SS-Ki, Nimrod, T-20, K-50 and RSO go
+  round thick trees that they could fell.
+
 ## Vehicles with a fixed gun start off Hold (2026-12-31, not run in the game)
 
 Owner: "Have hold off on these vehicles by default in robz". Enhanced only, with an AS64 that has pull request 537 (a draft on this day). An older AS64, Classic and

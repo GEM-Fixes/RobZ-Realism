@@ -19,6 +19,7 @@
 	{Extension "robz_tree_palm4.mdl"}	; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): own model = original model by path plus the seat bones (was ../../../flora/tree/palm4/palm4.mdl, job treematch)
 	{NoGroupMesh 1}
 	{props "big"}	; 2026-12-04 owner 146.4 "your pick" (146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary"): thick tree, bole 0.79 m wide (limit 0.50 m): only a medium or heavy tank fells it, props added (were not there)
+	{obstacleID "tree_big"}	; 2026-12-31: light tanks are stopped by it, so they plan round it (obstacles.reg); was "tree" from tree.inc
 	; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper seat and ladder, copied from base game flora/tree/tree_attach.def
 	{Volume "attach01"
 		{Tags  "attach" "1"}
