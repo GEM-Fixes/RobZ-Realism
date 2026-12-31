@@ -12,6 +12,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Bullets against armour: fewer wrecks, more stun (2026-12-31, not run in the game)
+
+Owner: "These rounds should mostly kill, crew, stun, and cause component damage. Rifle and lmg AP in particular are there to be more of a threat than a
+killer", "They can still wreck, just reduced especially for small arms" and "Up the 50/dshk  it should only be a bit weaker than it was".
+- Rifle and machine gun rounds that go through still wreck armoured cars and light tanks, but much later. In the simulation (armoured cars, side,
+  50 m) machine gun AP wrecked 3 of 100 after 15 hits (was 20) and 19 of 100 after 90 hits (was 67). Pistol rounds no longer break or wreck a hull.
+- .50 and 12.7 mm are a little weaker: .50 AP wrecked 61 of 100 armoured cars after 15 hits (was 88) and 92 after 20 (was 95).
+- New: a bullet that goes through the hull or the turret can stun the crew for 2 seconds (rifle calibre) or 3 seconds (12.7 to 15 mm), at most once
+  in 8 seconds. Crew kills and damage to engine, tracks and gun keep their chances.
+- Medium and heavy tanks: hull chances of a bullet were 0 and stay 0; the stun, the damage count and the plate wear rule apply to them too.
+- Saves: script lines in the middle grew, so running timers of older saves are lost once.
+Values: BALANCE.md, section 0zzzk, "Bullets: hull break, wreck, damage count, wear and stun".
+
 ## Conquest: support sections, right ammunition, platoon skills, year units (2026-12-30 and 31, not run in the game)
 
 Conquest only (AS64). The normal lists, 44-45 included, did not change.
