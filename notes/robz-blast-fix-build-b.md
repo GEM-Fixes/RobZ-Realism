@@ -138,6 +138,8 @@ same output; check --fast: same findings, verdict LOADS_STATIC both. Outputs: E:
   side pool on the rear rung.
 - Gun hits feed no pool (owner rule "move the mantlet to gun group"): the Pz IV H turret-front row stays "never".
 - The alert robz_pool_volume_unknown may show for unarmoured helper volumes not in the lists; add names if it does.
+- 2026-12-30: `volume_armored` never worked here. The engine reads only the worn armor of a man with it (eInventoryHolderArmor.cpp:122),
+  so every plate not named gave the alert and no wear. All names are in the lists now; do not use this test for vehicles.
 - robz_karl.inc:209-227 (not this job) reads pf_ and pr_ only: add the same rows for ps_ (rk_s6 at ps_6-10, rk_s4 at
   ps_4-5, rk_s2 at ps_2-3).
 - Tools (not edited): tools/armorsim/hecompare.js MEASURES and causeOf need ps_ (regex p[fr] -> p[frs]) and the

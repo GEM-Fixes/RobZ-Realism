@@ -12,6 +12,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## High explosive wears a vehicle through every plate; hull plate of the Sd.Kfz. 232 (2026-12-30, not run in the game)
+
+Owner: "Trace it. Fix the plate" (alert robz_pool_volume_unknown, 183 times in the last match log) and "No I meant the recoiless throws that error with its he".
+- Cause: robz_pool_part (safety_pool.inc) asked the engine for "volume_armored" when a hit part was in none of its lists. The engine answers that only for the worn armor of a man (helmet, vest), never for the plate of a vehicle. So every plate that was not named gave the alert and no wear.
+- Not a fault of the M18 recoilless. It is every HE round and near burst: tank guns, mortars, rockets, grenades. The M18 shows it often because its small burst meets one part only.
+- Affected: 71 part names on tanks, armored cars and half-tracks of the buy lists. Examples: skirt and detail plates (Panzer III and IV, StuG, T-34, IS-2, SU-85, SU-100), gun shields (251, 250, M10, Achilles, Ho-Ni), machine gun barrels, stowage boxes, extra plates of the Cromwell and Firefly.
+- Now these parts wear the body, or the turret for three of them, as the rule was meant since 2026-12-10. The nose plates of the M26E4 wear its nose and mantlet for the first time.
+- No wear, and no alert: rocket tubes of the Calliope and Tulip, mine rollers and their arms, bumpers, windows, the ram box.
+- A name in no list wears the body too. The alert stays and tells only that the name should be added.
+- Sd.Kfz. 232: the lowest hull box (body3) had no plate, so a hit on it did nothing. It has 5.5 mm now, as the belly beside it.
+- Checked over 394 units of the buy lists: no part is left without a rule. The Bishop was not read (no model beside its file).
+
 ## Type 97 anti-tank rifle: no HE at armored vehicles (2026-12-30, not run in the game)
 
 Owner: "the japanese 20mm at rifle is shooting he at armored vehicles".

@@ -1342,10 +1342,9 @@ section 6.1 too.
 | alert                       | where                                      | means                                    |
 |-----------------------------|--------------------------------------------|------------------------------------------|
 | robz_pool_volume_unknown    | safety_pool.inc define robz_pool_part,     | the first volume a hit or blast reached  |
-|                             | final else (cost none)                     | has no plate and is in no list of the    |
-|                             |                                            | pool (not body, turret, engine, track,   |
-|                             |                                            | wheel, gun, inner box or side fitting):  |
-|                             |                                            | no wear. Add the volume name to a list   |
+|                             | final else (cost none)                     | is in no list of the pool. It wears the  |
+|                             |                                            | body (since 2026-12-30; was: no wear).   |
+|                             |                                            | Add the volume name to the right list    |
 | robz_floor_no_side          | safety_pool.inc define robz_pool_floor,    | the floor rule (ground burst through a   |
 |                             | final else (cost none)                     | body plate) found no side fitting and no |
 |                             |                                            | front or back position: no wear          |

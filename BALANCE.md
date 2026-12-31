@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_S. High explosive wear through every plate, Sd.Kfz. 232 belly (2026-12-30)
 0zzzzzzzzz_R. Type 97 anti-tank rifle: rounds of the gunner (2026-12-30)
 0zzzzzzzzz_Q. Resupply: own rounds for BESA, Boys, PzB 39 and Suomi, French 155 mm, 2-inch mortar (2026-12-30)
 0zzzzzzzzz_P. Resupply: a row for every weapon, British lend-lease at the home price, Axis minor heavy shells (2026-12-30)
@@ -289,6 +290,21 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_S. High explosive wear through every plate, Sd.Kfz. 232 belly (2026-12-30)
+
+Owner: "Trace it. Fix the plate". Not run in the game.
+
+| what                                                                         | old -> new                       |
+|------------------------------------------------------------------------------|----------------------------------|
+| HE on a detail plate, skirt, gun shield, box, cover, door or machine gun barrel | no wear -> wear of the body   |
+| HE on armor_turret (Panzer III M), kupola (Turan III), mgun_coaxial (M5A1, M24) | no wear -> wear of the turret |
+| HE on shield1 to shield4 of the M26E4; on shield5                            | no wear -> body front; mantlet   |
+| HE on rocket tubes, mine rollers, bumpers, windows                           | no wear, as before               |
+| Sd.Kfz. 232, body3 (lowest hull box)                                         | no plate -> 5.5 mm               |
+
+- The steps, limits and pool sizes did not change. A thick vehicle still takes little or nothing from small HE.
+- Vehicles with many small plates in front of the hull (Panzer III and IV, StuG, T-34, 251) lose their hidden protection from HE.
 
 ## 0zzzzzzzzz_R. Type 97 anti-tank rifle: rounds of the gunner (2026-12-30)
 

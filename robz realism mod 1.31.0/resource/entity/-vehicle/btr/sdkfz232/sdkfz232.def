@@ -32,6 +32,13 @@
 			{left	5.5}	; rear slope
 		}
 	}
+	; 2026-12-30 owner: "Fix the plate" (N-900): body3 is the lowest hull box of the model. Was: no thickness, tag or part, so a hit on it
+	;   did nothing. 5.5 mm as the bellies of body1 and engine.
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 5.5}
+	}
 	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0098 turret.vol bytes match the faces (measured: top slot = roof, bottom slot = floor, front slot = front plates; the old roof 15 was the sloped front plate seen from above); values per GoH sdkfz231.ext turret (front 14.5, sides 8, roof 5.5) [I]. Was: thickness 10, front 15
 	{volume "turret"
 		{component "turret"}

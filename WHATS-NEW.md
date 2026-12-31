@@ -140,7 +140,7 @@ rear armour of each vehicle instead of one figure for its whole class. Only the 
 tank, so near misses no longer grind it down, and wear can break fittings, the turret ring, the gun barrel, the sight,
 the transmission, the torsion bars or the engine. Some of these, such as a bent turret ring or barrel, cannot be fixed
 by a repair truck. Blast power now follows the real filler of each shell and rocket, so heavy artillery is a real threat
-to armour.
+to armour. A burst on a skirt, gun shield, box or machine gun counts too; before, it did nothing to the vehicle.
 
 A near burst from 75 mm up can now destroy a truck, a towed gun, a mortar or a machine gun on a stand without a direct
 hit. If it does not, it wears them down, out to the edge of the blast. From 105 mm up it can destroy half-tracks and

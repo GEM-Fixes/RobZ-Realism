@@ -1706,8 +1706,8 @@
 ;   mantlet_gun also = mantlet (worker T: every mantlet* volume, also those in the gun part); gun_breech = gun; inner volumes,
 ;   internal_components and vertical_drive = body (plan point 5); a volume named "track" or "tracklright" with no track
 ;   component cannot tell the side: no pool, silent; crew and explosive volumes: no pool, silent.
-; ALERT robz_pool_volume_unknown (2026-12-10): the first volume reached has no plate and is in no list here: no wear for
-;   that hit. Costs nothing on the normal path (free final else).
+; ALERT robz_pool_volume_unknown (2026-12-10): the first volume reached is in no list here. Since 2026-12-30 it wears the body;
+;   the alert says that the name should go into a list below. Was: no wear. Costs nothing on the normal path (free final else).
 ; robz_pool_nose_plate: 2026-12-22 owner: "Do all 29 but review that it doesnt break anything or becomes unrealistic" (review of
 ;   fault B-4): on a unit with the tag sg_rf the plates shield1 to shield4 are welded on the hull front and shield5 stands in front of the
 ;   mantlet (only the M26E4 has them). Their labels read left, back or top, so its nose wore as the side or the rear. Tag sg_ff = such a
@@ -1806,8 +1806,97 @@
 	else volume "wingright1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any sg_sv"}
 	else volume "wingright2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any sg_sv"}
 	else volume "wingrleft" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any sg_sv"}
-	else volume_armored {if tagged "sg_rf" ("robz_pool_nose_plate") else {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}}	; any other plate (detail7, shield, box, cover ...): body, by the hit face
-		else {con "ROBZ-ALERT robz_pool_volume_unknown: the first volume reached has no plate and no pool rule, no wear, in safety_pool.inc robz_pool_part"}
+	; 2026-12-30 owner: "Trace it" (alert robz_pool_volume_unknown, seen with the HE round of the M18 recoilless): every plate without a line above
+	;   gave the alert and no wear, for every HE round. The test here was volume_armored; the engine reads only the worn armor of a man with it
+	;   (helmet, vest), never the plates of a vehicle, so it was always false. Now the plates are named: all volumes of the units in the buy
+	;   lists. A new one goes into the right group below. Was:
+	;else volume_armored {if tagged "sg_rf" ("robz_pool_nose_plate") else {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}}	; any other plate (detail7, shield, box, cover ...): body, by the hit face
+	else component "guns"	; no pool: rocket tubes above the turret, then parts that stand clear of the armor or have no plate
+	else volume "ram"
+	else volume "bumper"
+	else volume "glass"
+	else volume "window1"
+	else volume "window2"
+	else volume "roller"
+	else volume "wheel"
+	else volume "wheel_work"
+	else volume "support"
+	else volume "support1"
+	else volume "armor_turret" {tags add "sg_p_turret sg_p_any sg_p_face sg_wp_any"}	; plates and guns on the turret
+	else volume "kupola" {tags add "sg_p_turret sg_p_any sg_p_face sg_wp_any"}
+	else volume "mgun_coaxial" {tags add "sg_p_turret sg_p_any sg_p_face sg_wp_any"}
+	else volume "shield1" {if tagged "sg_rf" ("robz_pool_nose_plate") else {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}}	; shield1 to shield5 on the M26E4: nose and mantlet plates
+	else volume "shield2" {if tagged "sg_rf" ("robz_pool_nose_plate") else {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}}
+	else volume "shield3" {if tagged "sg_rf" ("robz_pool_nose_plate") else {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}}
+	else volume "shield4" {if tagged "sg_rf" ("robz_pool_nose_plate") else {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}}
+	else volume "shield5" {if tagged "sg_rf" ("robz_pool_nose_plate") else {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}}
+	else volume "detail1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}	; any other plate, box, cover, shield or machine gun: body, by the hit face
+	else volume "detail2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "detail2_1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "detail3" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "detail4" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "detail5" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "detail6" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "detail7" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "detail8" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "zip1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "zip2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "box" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "box2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "box3" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "tools_box1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "tools_box2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "barrel1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "barrel2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "barrel3" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "barrel4" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "bucket" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "fuel" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "roll" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "armor_hull" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "armor1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "armor2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "armorf" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "plate1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "plate2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "ballast1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "ballast2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "bodyback" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "cabin" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "cabin2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "turret1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "stand" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "mortar" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "cover1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "cover2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "cover01" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "cover02" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "door3" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "door4" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "doorleft" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "doorright" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "shield" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "shield_front" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "shield_flamml" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "shield_flammr" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "mgun_shield" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "mgun_shield1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "mgun_shield2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "gunrot" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "gun2_rot" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "hull_gun" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "mgun" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "mgun1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "mgun2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "mgun3" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "mgun01" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "hull_mgun" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "back_mgun" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "flamer1" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+	else volume "flamer2" {tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+		else
+		{tags add "sg_p_body sg_p_any sg_p_face sg_wp_any"}
+		{con "ROBZ-ALERT robz_pool_volume_unknown: the first volume reached is in no list, worn as the body, in safety_pool.inc robz_pool_part"}
 	}
 	("robz_wp_spill")
 )

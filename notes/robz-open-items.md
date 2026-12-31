@@ -3061,6 +3061,13 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   team, 2-inch mortar, an older Conquest save) [T].
                   (7) Type 97 team: AP at a tank until the squad has none, then no shot at the tank; HE still goes at men
                   and trucks; a crate gives AP to the gunner and HE to the assistants [T].
+            N-955 TEST 2026-12-30 HE wear through every plate (CHANGES 2026-12-30). In game: (1) M18 recoilless and a mortar at a
+                  Panzer IV, StuG III and 251: no robz_pool_volume_unknown in game.log; (2) these vehicles do not die much faster
+                  from small HE than before; (3) HE on the nose of an M26E4 wears it; (4) a hit under a Sd.Kfz. 232 counts [T].
+            N-956 ASK 2026-12-30 Conquest: more experience difference between squads, more kinds of squad. Plan and picture:
+                  notes/robz-conquest-squad-experience-plan.md. Nothing built. Three questions: replacements two levels weaker in
+                  squads of skill 5 and up (rec yes, after a trial); Das Reich squads for the whole 2nd SS Panzer at 40 to 52 %
+                  more (rec yes); replace the neutral profile A by researched values (rec yes, later).
             N-954 OPEN 2026-12-30 the cook-off tag of the Bishop still says robz_cki_s_bullet89_fg (build/loadgate); its rounds are
                   bullet88 eng now. Run loadgate_gen.js for it and look at the cook-off [I].
 
@@ -10944,7 +10951,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   shell always destroyed it. Good, or should soft trucks be easier to kill? rec: keep, it is your rule that a
                   first near miss never kills.
 
-            N-900 OPEN 2026-12-22 small mine finds, all older than the mine work: (1) sdkfz232 has a hull volume body3, the lowest part of
+            N-900 OPEN 2026-12-22 (part 1 DONE 2026-12-30, 5.5 mm plate) small mine finds, all older than the mine work: (1) sdkfz232 has a hull volume body3, the lowest part of
                   the hull, with no thickness, body tag or part in the def; every hit on it except a mine does nothing and prints
                   robz_pool_volume_unknown. Give it a belly plate (5.5 mm like its neighbours) in the def and the as64 copy. (2) Alert
                   robz_mine_volume_unknown when a mine goes off beside a Sd.Kfz. 7, 7/2, 8 or Universal Carrier; nothing else happens. (3)
