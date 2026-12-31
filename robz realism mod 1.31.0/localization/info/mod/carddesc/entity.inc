@@ -8,6 +8,7 @@
 {"m4a3m_eng_single" "Tank, medium armour | Crew 2 | Riders 4\n MGs: roof .50 cal M2HB\n Does: tows heavy guns"}
 ; carddesc v1 264a4628 2026-12-10
 {"np_t48" "Armoured vehicle, light armour | Crew 4\n Gun: 57mm QF 6pdr | range 190 m | pen 85 mm at 190 m (AP)\n Rounds: AP 89, HE 10\n Does: tows guns\n Notes: open top"}
+{"np_t48_43" "Armoured vehicle, light armour | Crew 4\n Gun: 57mm QF 6pdr | range 190 m | pen 81 mm at 190 m (AP)\n Rounds: AP 99\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 620c57ec 2026-12-10
 {"m26e4" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 90mm M15 | range 250 m | pen 231 mm at 250 m (APCR)\n Rounds: AP 45, APCR 4, HE 25\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; carddesc v1 14ff7900 2026-12-10
@@ -63,6 +64,8 @@
 {"t34_2_ger" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 63 mm at 190 m (AP)\n Rounds: AP 41, HE 45\n MGs: coaxial DT-29 (optic), hull DT-29\n Notes: side skirts"}
 ; carddesc v1 9a2b7a9f 2026-12-10
 {"pzkpfw756" "Tank, heavy armour | Crew 4 | Riders 6\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 37, APCR 4, HE 38\n MGs: coaxial MG 34 (optic), hull DT-29, rear DT-29"}
+; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"pzkpfw756_43" "Tank, heavy armour | Crew 4 | Riders 6\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 35, APCR 4, HEAT 5, HE 35\n MGs: coaxial MG 34 (optic), hull DT-29, rear DT-29"}
 ; carddesc v1 f1b490b3 2026-12-10
 {"jagdpanther_vet" "Heavy tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 24, APCR 5, HEAT 5, HE 22\n MGs: hull MG 34 (optic)\n Notes: no turret, side skirts"}
 ; carddesc v1 65cdfc0b 2026-12-24
@@ -103,6 +106,8 @@
 {"l35lf" "Flame tank, light armour | Crew 2\n MGs: hull Breda modello 38\n Flamer: l335f_flame"}
 ; carddesc v1 e8c6e788 2026-12-10
 {"bt42" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m | pen 115 mm at 180 m (HEAT)\n Rounds: HEAT 3, HE 46"}
+; bt42_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"bt42_42" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m\n Rounds: HE 49"}
 ; carddesc v1 da5d0d99 2026-12-10
 {"pz6e_hungarian" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 43, APCR 2, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; carddesc v1 c15440b6 2026-12-10
@@ -173,6 +178,8 @@
 {"type92_stan" "Machine gun | Crew 2\n MGs: main Type 92 MG"}
 ; carddesc v1 0d1864c3 2026-12-10
 {"type41_mountaingun" "Infantry mountain gun | Crew 2\n Gun: 75mm Type 41 | range 180 m | pen 100 mm at 180 m (HEAT)\n Rounds: AP 4, HEAT 4, HE 6, Smoke 10\n Notes: needs a tow"}
+; type41_mountaingun_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"type41_mountaingun_41" "Infantry mountain gun | Crew 2\n Gun: 75mm Type 41 | range 180 m | pen 19 mm at 180 m (AP)\n Rounds: AP 8, HE 6, Smoke 10\n Notes: needs a tow"}
 ; carddesc v1 23b46232 2026-12-10
 {"type97mortar" "Medium mortar | Crew 2\n Gun: 90mm Type 97 | range 275 m\n Rounds: HE 6\n Notes: needs a tow"}
 ; carddesc v1 49a02138 2026-12-10
@@ -219,6 +226,8 @@
 {"grant_m3r" "Self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret"}
 ; carddesc v1 c4d52e7d 2026-12-10
 {"ot34_2" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts"}
+; ot34_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"ot34_42" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 34, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts"}
 ; carddesc v1 cd9b7e87 2026-12-10
 {"kv8_41" "Tank, heavy armour | Crew 4 | Riders 6\n Gun: 45-mm 20K | range 170 m | pen 35 mm at 170 m (AP)\n Rounds: AP 27, HE 50\n MGs: hull DT-29, rear DT-29\n Flamer: Flamer ATO-41\n Notes: side skirts"}
 ; carddesc v1 459b67c1 2026-12-10
@@ -231,6 +240,8 @@
 {"zis3_guard" "Gun | Crew 2\n Gun: 76-mm ZIS-3 | range 200 m | pen 87 mm at 200 m (HEAT)\n Rounds: AP 6, APCR 5, HEAT 5, HE 6, Smoke 6\n Notes: needs a tow"}
 ; carddesc v1 06469146 2026-12-10
 {"zis2_guard" "Gun | Crew 2\n Gun: 57-mm ZIS-2 | range 210 m | pen 87 mm at 210 m (APCR)\n Rounds: AP 5, APCR 5, HE 5\n Notes: needs a tow"}
+; zis2_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"zis2_guard_43" "Gun | Crew 2\n Gun: 57-mm ZIS-2 | range 210 m | pen 80 mm at 210 m (AP)\n Rounds: AP 10, HE 5\n Notes: needs a tow"}
 ; carddesc v1 cff06766 2026-12-10
 {"isu152_guard" "Heavy self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 152-mm ML20 | range 220 m | pen 99 mm at 220 m (AP)\n Rounds: AP 5, HE 14\n MGs: roof DShK\n Notes: no turret"}
 ; carddesc v1 9d0775da 2026-12-10
@@ -252,8 +263,12 @@
 {"kv1s_guard" "Tank, heavy armour | Crew 4 | Riders 6\n Gun: 76-mm ZIS-5 | range 200 m | pen 87 mm at 200 m (HEAT)\n Rounds: AP 23, APCR 8, HEAT 5, HE 77\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
 ; carddesc v1 b376c3b5 2026-12-10
 {"kv85_guard" "Tank, heavy armour | Crew 4 | Riders 9\n Gun: 85-mm D5-T | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 19, APCR 8, HE 42\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
+; kv85_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"kv85_guard_43" "Tank, heavy armour | Crew 4 | Riders 9\n Gun: 85-mm D5-T | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 27, HE 42\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
 ; carddesc v1 3bb84d7d 2026-12-10
 {"is1_guard" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm D5-T | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 16, APCR 8, HE 35\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
+; is1_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"is1_guard_43" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm D5-T | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 24, HE 35\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
 ; carddesc v1 25693cf0 2026-12-10
 {"is2_guard" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 122-mm D25 | range 250 m | pen 129 mm at 250 m (AP)\n Rounds: AP 9, HE 18\n MGs: coaxial DT-29 (optic), hull DT-29, roof DShK, rear DT-29"}
 ; carddesc v1 459b67c1 2026-12-10
@@ -262,6 +277,8 @@
 {"su76_guard" "Light tank destroyer, medium armour | Crew 4\n Gun: 76-mm ZIS-3 | range 200 m | pen 87 mm at 200 m (HEAT)\n Rounds: AP 15, APCR 8, HEAT 5, HE 25, Smoke 6\n Notes: open top, no turret"}
 ; carddesc v1 5d78d57f 2026-12-10
 {"su85_guard" "Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm D5-S | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 19, APCR 8, HE 20\n Notes: no turret"}
+; su85_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"su85_guard_43" "Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm D5-S | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 27, HE 20\n Notes: no turret"}
 ; carddesc v1 8f684b37 2026-12-10
 {"isu122_guard" "Heavy self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 122-mm A19s | range 250 m | pen 129 mm at 250 m (AP)\n Rounds: AP 14, HE 15\n Notes: no turret"}
 ; carddesc v1 ba60a4f7 2026-12-10
@@ -350,7 +367,7 @@
 ; carddesc v1 50db1eb9 2026-12-10
 {"crusaderics" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 76mm QF 3-inch | range 180 m\n Rounds: HE 30\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; carddesc v1 74fb43db 2026-12-10
-{"crusaderii" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 40mm QF 2pdr | range 170 m | pen 57 mm at 170 m (AP)\n Rounds: AP 75\n MGs: coaxial B.E.S.A. (optic)\n Notes: side skirts"}
+{"crusaderii" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 40mm QF 2pdr | range 170 m | pen 46 mm at 170 m (AP)\n Rounds: AP 75\n MGs: coaxial B.E.S.A. (optic)\n Notes: side skirts"}
 ; carddesc v1 8ef52b76 2026-12-10
 {"mk4_42" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 81 mm at 190 m (AP)\n Rounds: AP 48, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; carddesc v1 3a3a9b00 2026-12-10
@@ -371,6 +388,17 @@
 ; 2026-12-11 Skink added: entity text, written by hand in the carddesc form (no marker line)
 {"skink" "AA tank, medium armour | Crew 4 | Riders 4\n Gun: 20mm Polsten x4 | range 160 m | pen 19 mm at 160 m (AP)\n Rounds: AP 960, HE 960\n MGs: hull .30 cal M1919\n\nDeveloped in Canada in 1943, the Skink was a self-propelled anti-aircraft gun built on the Grizzly, the Canadian-made M4A1 Sherman. Its large cast turret, one of the biggest armour castings ever made in Canada, housed four 20mm Polsten cannons with a tremendous combined rate of fire. Production began in early 1944, but Allied air superiority over North-West Europe soon made anti-aircraft tanks unnecessary, and the order was cancelled after only three vehicles had been completed. The one Skink sent to Europe toured the Canadian armoured regiments in early 1945 and, with hardly any German aircraft to engage, its quadruple cannons proved very effective against ground targets."}
 ; 2026-12-22 units added to the 1944-45 lists (BALANCE.md 0zzzzzzzzZ): written by hand in the carddesc form (no marker line)
+; 2026-12-30 owner: "Check shells by year for every unit and split where needed": British year units, written by hand in the carddesc form (no marker line)
+{"mk2a_43" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 40mm QF 2pdr | range 170 m | pen 57 mm at 170 m (AP)\n Rounds: AP 93\n MGs: coaxial B.E.S.A. (optic)"}
+{"mk4_43" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 85 mm at 190 m (AP)\n Rounds: AP 48, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+{"mk6_43" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 85 mm at 190 m (AP)\n Rounds: AP 37, HE 28\n MGs: coaxial B.E.S.A. (optic)\n Notes: side skirts"}
+{"crusaderii_43" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 40mm QF 2pdr | range 170 m | pen 57 mm at 170 m (AP)\n Rounds: AP 75\n MGs: coaxial B.E.S.A. (optic)\n Notes: side skirts"}
+{"m4a1_eng_42" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 37, HE 50\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
+{"m4a4_42" "Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 38, HE 58\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
+{"m10wolverine_eng_44" "Medium tank destroyer, medium armour | Crew 5 | Riders 4\n Gun: 76mm M7 | range 200 m | pen 101 mm at 200 m (AP)\n Rounds: AP 40, HE 13\n MGs: roof .50 cal M2HB\n Notes: open top"}
+{"grant_m3_44" "Self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret"}
+{"vickers_41" "AA gun | Crew 2\n Gun: 93mm 32pdr | range 230 m | pen 95 mm at 230 m (AP)\n Rounds: AP 5, HE 4\n Notes: needs a tow"}
+{"vickers_44" "AA gun | Crew 2\n Gun: 93mm 32pdr | range 230 m | pen 119 mm at 230 m (AP)\n Rounds: AP 5, HE 4\n Notes: needs a tow"}
 {"t34_3_43" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm D5-T | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 20, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
 {"t34_3_fin" "Tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 19, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
 {"44m_buzoganyveto" "AT rocket launcher | Crew 2\n Gun: 44M Buzogányvető | range 110 m | pen 300 mm at 110 m (HEAT)\n Rounds: HEAT 6\n Notes: fires two rockets at once, high arc, inaccurate past 80 m"}

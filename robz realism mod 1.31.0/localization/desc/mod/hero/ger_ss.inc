@@ -15,6 +15,8 @@
 ; -- button hero, group h99 --
 ; [new] card "mechanized_veteran_panzergrenadiers_das_reich_hero(ger_ss)" cost 3 lvl 1 | soldiers dr_pzgren_sl, dr_pzgren_sl_asst, dr_pzgren_pzfst_stg, dr_pzgren_sa, dr_pzgren_pzfst60_sa, dr_pzgren_pzfst, dr_pzgren_rifle, dr_pzgren_mg x2, dr_pzgren_mg_asst x2 | vehicles np_sdkfz251_1_late | tags all hero 44 45 | units/ger_ss/vehicles_44.set:168
 {"mechanized_veteran_panzergrenadiers_das_reich_hero(ger_ss)" "Mechanized Veteran Panzergrenadiers 'Das Reich'"}
+; mechanized_veteran_panzergrenadiers_das_reich_44_hero(ger_ss): the 1944 list, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"mechanized_veteran_panzergrenadiers_das_reich_44_hero(ger_ss)" "Mechanized Veteran Panzergrenadiers 'Das Reich'"}
 ; -- button hero, group h12 --
 ; [new] card "dual_lefh_18_howitzers_w_sdkfz_8s_hero(ger_ss)" cost 5 lvl 1 | soldiers ss_support x8 | vehicles np_sdkfz8 x2, lefh18 x2 | tags all hero artillery 39 40 41 42 43 44 45 | units/ger_ss/vehicles_44.set:170
 {"dual_lefh_18_howitzers_w_sdkfz_8s_hero(ger_ss)" "2x LeFH 18 Howitzers W/ SdKfz 8s"}

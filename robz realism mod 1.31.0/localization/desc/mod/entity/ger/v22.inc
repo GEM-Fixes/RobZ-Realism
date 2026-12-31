@@ -9,6 +9,8 @@
 ; -- group cc12 --
 ; [new] card "grille" cost 1040 lvl 1 | soldiers tankman x4, tankman2 | tags artillery 44 45 43 | units/ger/vehicles_44.set:77
 {"grille" "Grille Ausf. M"}
+; grille_42: unit of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"grille_42" "Grille Ausf. M"}
 ; -- group cc5 --
 ; [changed] card "nebelwerfer41" cost 450 lvl 1 | soldiers vehicle_supporter x2 | tags artillery rocket 44 45 43 42 41 | units/ger/vehicles_44.set:80 | also under ger_ss/v22; cards nebelwerfer41, nebelwerfer41_ss(ger_ss), nebelwerfer41_towed, nebelwerfer41_towed_ss
 {"nebelwerfer41" "150mm Nebelwerfer 41"}

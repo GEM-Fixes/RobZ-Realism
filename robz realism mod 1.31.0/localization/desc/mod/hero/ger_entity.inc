@@ -8,6 +8,8 @@
 {"ammo_box_ger_art" "Heavy Ammunition Crate (German)"}
 ; [new] card "pak38_elite" cost 3 lvl 1 | soldiers elite_vehicle_supporter x2, vehicle_supporter x2 | vehicles pak38_elite, ammo_box_ger_art | tags all hero 41 42 43 44 | units/ger/vehicles_44.set:149 | in {content} of card "pak38_elite"
 {"pak38_elite" "50mm PaK 38 [Elite]"}
+; pak38_elite_early: unit of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"pak38_elite_early" "50mm PaK 38 [Elite]"}
 ; -- button hero, group kblitz --
 ; [new] card "kblitz" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles kblitz | tags all hero 44 | units/ger/vehicles_44.set:153
 {"kblitz" "Kugelblitz"}

@@ -35,13 +35,15 @@
 ("unit_vehicle_supporters" side(rus) name(m37) breed(vehicle_supporter_41) crew(2) charge(10) tags(42) group(c9) button(v2) score(135) weight(2) points(5) level(1) cost(135) fore(-2.0))	;30sec
 ("unit_vehicle_supporters" side(rus) name(m42) breed(vehicle_supporter_41) crew(2) charge(10) tags(42) group(c99) button(v2) score(175) weight(2) points(5) level(1) cost(175) fore(-2.0))	;30sec
 ("unit_vehicle_supporters" side(rus) name(zis3_42) breed(vehicle_supporter_41) crew(2) charge(20) tags(artillery 42) group(c10) button(v2) score(300) weight(2) points(10) level(1) cost(300) fore(-14.0))	;300sec
-("unit_vehicle_supporters" side(rus) name(zis2) breed(vehicle_supporter_41) crew(2) charge(20) tags(medium 42) group(c11) button(v2) score(400) weight(2) points(10) level(1) cost(400) fore(-19.0))	;400sec
+{"zis2" {charge 20} {score 400} {tags "medium 42 rus"} {group "c11"} {button "v2"} {cw 2} {cp 10} {content "zis2_41 ( mp/rus/vehicle_supporter_41:2 )"} {info "zis2_41"} {level 1} {cost 400} {fore -19.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 57 mm APCR before 1944 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_vehicle_supporters" name(zis2)); was;400sec
+{"zis2_41"  	("extra" t() sc(400) cw(2) cp(10))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "zis2" above
 
 ("unit_vehicle_supporters" side(rus) name(np_52k) breed(vehicle_supporter_41) crew(2) charge(30) tags(medium 42) group(c12) button(v2) score(600) weight(2) points(15) level(1) cost(600) fore(-19.0))	;600sec
 
 ("unit_howitzer" side(rus) name(how_aa) vehicle2(k61) charge(30) tags(medium 42) group(c14) button(v2) level(1) cost(250) fore(-6.0))						;210sec
 
-("unit_tank" side(rus) name(su122) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(60) tags(artillery 42) group(c18) button(v2) score(700) weight(0) points(15) level(1) cost(700) fore(-14.0)) ;900sec	; 2026-12-05 owner: "SU and ISU series were not to be included in those changes. This is specifically about units that were in the artillery tab and had range past 250" - the +25 percent of the same day was taken back: cost(700) points(15) as before, not cost(875) points(19)
+{"su122" {charge 60} {score 700} {tags "artillery 42 rus"} {group "c18"} {button "v2"} {cw 0} {cp 15} {content "su122_42 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {info "su122_42"} {level 1} {cost 700} {fore -14.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 122 mm HEAT before 1943 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_tank" name(su122)); was;900sec	; 2026-12-05 owner: "SU and ISU series were not to be included in those changes. This is specifically about units that were in the artillery tab and had range past 250" - the +25 percent of the same day was taken back: cost(700) points(15) as before, not cost(875) points(19)
+{"su122_42"  	("extra" t() sc(700) cw(0) cp(15))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "su122" above
 ("unit_tank" side(rus) name(kv2) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(120) tags(heavy 42) group(c21) button(v2) score(1000) weight(0) points(20) level(1) cost(1000) fore(-8.0)) ;1080sec
 
 
@@ -79,7 +81,8 @@
 ("unit_tank" side(rus) name(t34_41) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 42) group(e3) button(v4) score(480) weight(0) points(15) level(1) cost(480) fore(-74.0))	;750sec
 ("unit_tank" side(rus) name(t34_42) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 42) group(e4) button(v4) score(500) weight(0) points(15) level(1) cost(500) fore(-79.0))	;800sec
 
-("unit_tank" side(rus) name(t34_1) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(800) tags(medium 42) group(e5) button(v4) score(550) weight(0) points(15) level(1) cost(550) fore(0.0))	;800sec
+{"t34_1" {charge 800} {score 550} {tags "medium 42 rus"} {group "e5"} {button "v4"} {cw 0} {cp 15} {content "t34_1_41 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {info "t34_1_41"} {level 1} {cost 550} {fore 0.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 57 mm APCR before 1944 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_tank" name(t34_1)); was;800sec
+{"t34_1_41"  	("extra" t() sc(550) cw(0) cp(15))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "t34_1" above
 ; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
 ("unit_tank_info_sided" side(rus) name(mk2a) vehicle1(mk2a) crew1(3) crew2(1) charge(10) tags(medium 42) group(e15) button(v4) level(1) cost(400) fore(-59.0))
 ; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
@@ -94,7 +97,8 @@
 
 ;같캛utton 5같�
 
-("unit_tank" side(rus) name(su76) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 42) group(f1) button(v5) score(325) weight(0) points(10) level(1) cost(325) fore(-55.0))	;560
+{"su76" {charge 10} {score 325} {tags "medium 42 rus"} {group "f1"} {button "v5"} {cw 0} {cp 10} {content "su76_42 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {info "su76_42"} {level 1} {cost 325} {fore -55.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 76 mm APCR and HEAT before 1943 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_tank" name(su76)); was;560
+{"su76_42"  	("extra" t() sc(325) cw(0) cp(10))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "su76" above
 ("unit_tank" side(rus) name(zis_30) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 42) group(f2) button(v5) score(425) weight(0) points(10) level(1) cost(425) fore(-69.0))	;700
 
 ;같캛utton Hero같�
@@ -142,7 +146,7 @@
 {"stalins_gamble_42_hero(rus)" {charge 420} {content "t60 ( mp/rus/tankman_41:1 mp/rus/tankman2_41:1 ) t60 ( mp/rus/tankman_41:1 mp/rus/tankman2_41:1 ) t70 ( mp/rus/tankman_41:1 mp/rus/tankman2_41:1 )"} {tags "rus hero 42"} {group "h_stalins_gamble"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Light tanks in bulk, as in the 44-45 list, one T-60 more, because 1942 was their main year.
 
 ;------------------------------2x OT-34s------------------------------
-{"dual_ot_34s_hero(rus)" {charge 480} {content "ot34_2 ( mp/rus/tankman:3 mp/rus/tankman2:1 ) ot34_2 ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {tags "rus medium hero 42"} {group "h_dual_ot_34s"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Production started in summer 1942, the normal card starts in 1943.
+{"dual_ot_34s_hero(rus)" {charge 480} {content "ot34_42 ( mp/rus/tankman:3 mp/rus/tankman2:1 ) ot34_42 ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {tags "rus medium hero 42"} {group "h_dual_ot_34s"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 76 mm APCR and HEAT before 1943, was ot34_2 ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Production started in summer 1942, the normal card starts in 1943.
 
 ;------------------------------2x T-34-76 STZ------------------------------
 {"dual_t_34_76_stz_hero(rus)" {charge 480} {content "t34_42m ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) t34_42m ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus hero 42"} {group "h_dual_t_34_76_stz"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The tank of the Stalingrad factory, which built T-34s until September 1942, no card in RobZ.
@@ -163,4 +167,4 @@
 {"stalins_sledgehammers_42_hero(rus)" {charge 1200} {content "203b4 ( mp/rus/vehicle_supporter_41:2 ) 203b4 ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus artillery heavyart hero 42"} {group "h_stalins_sledgehammers"} {button "hero"} {level 1} {cost 16.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The heaviest guns of the army as a pair at a discount.
 
 ; 2026-12-26 owner: "Add the sp buy cards to the other years" - models that only cards with several units bring in this list: kill score = MP price of the model
-{"ot34_2"  	("extra" t() sc(520) cw(0) cp(10))}	; dual_ot_34s_hero(rus)
+{"ot34_42"  	("extra" t() sc(520) cw(0) cp(10))}	; dual_ot_34s_hero(rus) ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": was ot34_2

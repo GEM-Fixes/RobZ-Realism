@@ -117,6 +117,11 @@ Finnish T-34-85 carry only one rare round, and duplicate round files of the same
 mortar bombs, rockets and weapons now have their real masses, so the heaviest rounds can no longer be carried by one man
 and some heavy kits tire soldiers sooner.
 
+A second pass did this for every army. German, British, American, Soviet, Axis minor and Japanese guns, tanks and mortars
+now fire only the shells of the year you play: no hollow charge round for the PaK 38 before 1944, no white phosphorus
+rockets for bazooka teams before 1944, no M61 shell for the Sherman in 1942, no HVAP for the M36 in 1944, and the
+Panzerfaust 60 in place of the 100 in 1944. The British Archer appears from 1944. The 44-45 list has not changed.
+
 ## Shells against armour
 
 Spall and crew losses now come only from hits that stay outside the armour, and only on the hull, turret, mantlet or
@@ -150,6 +155,12 @@ very close to one of 280 mm and up no tank does. Crews of open vehicles lose man
 A direct hit of 183 mm and up on the hull destroys any tank. On a track, a 203 mm shell destroys about one heavy tank in
 three, and the others lose the track for good. A 150 mm high explosive shell destroys a heavy tank with the first hit in
 40 percent of cases.
+
+A heavy HE shell that bursts on a vehicle now wears everything it reaches: hull, tracks and gun, not only the first
+part. Weak spots are as deadly as before. Mine rollers take about ten anti-tank mines before the drums come off. The
+tank survives and the crew can repair them. The rocket rails of the Sherman and Firefly Tulip can be shot away. The
+tank then cannot fire rockets until the crew repairs them. The HE and smoke rounds of the M18 recoilless rifle and the
+smoke rocket of the bazooka now burst on armour instead of going through it.
 
 ## Fire and ammunition fire
 
@@ -454,6 +465,10 @@ Guns now sound different near, at middle distance and far away: rifles, pistols,
 and a tail. Hits on armour, ricochets, penetrations and explosions have new sounds, and larger explosions carry further. Burning and
 exploding tanks, ammunition fires and shell hits have new effects. On snow maps soldiers wear winter clothing and headgear, on desert maps
 desert clothing, and many uniforms were redone. Ranges, damage, armour and prices do not change with this. Not yet heard or seen in a match.
+
+Every soldier skin was checked. Soviet infantry in coats no longer have black hands and collars, US glider infantry no longer have black
+collars and pockets, and Italian and Bulgarian tank crews are lit correctly. Turn off the old Workshop mod "Skins for Robz Realism Mod":
+it is made for an older soldier model and turns soldiers blue and stretched.
 
 Vehicle engines and tracks have new or quieter sounds, tanks and half-tracks rev when they start, turn and stop, and small shells have longer
 explosions. Year and army versions of a vehicle (the IS-2 of 1944, for example) no longer have the engine sound of the original game. Rockets of

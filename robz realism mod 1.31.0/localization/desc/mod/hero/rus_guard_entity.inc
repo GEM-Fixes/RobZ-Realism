@@ -19,9 +19,13 @@
 {"dshk_stank" "DShK Wheel-Mount"}
 ; [new] card "defensive_weapons_platoon_hero(rus_guard)" cost 8 lvl 1 | soldiers vehicle_supporter x8 | vehicles zis2_guard x2, dshk_stank x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:115 | in {content} of card "defensive_weapons_platoon_hero(rus_guard)"; also under rus_guard/v2; cards zis2_guard, zis2_towed_guard, hero_guard_defensive(rus_guard)
 {"zis2_guard" "ZIS-2 [Veteran]"}
+; zis2_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"zis2_guard_43" "ZIS-2 [Veteran]"}
 ; -- button hero, group h11 --
 ; [new] card "dual_kv_85_unit_hero(rus_guard)" cost 10 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles kv85_guard x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:117 | in {content} of card "dual_kv_85_unit_hero(rus_guard)"; also under rus_guard/v4; cards kv85_guard, hero_guard_kv85(rus_guard)
 {"kv85_guard" "KV-85 [Veteran]"}
+; kv85_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"kv85_guard_43" "KV-85 [Veteran]"}
 ; -- button hero, group h6 --
 ; [new] card "veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)" cost 16 lvl 1 | soldiers vehicle_supporter x4, tankman | vehicles pm_38_vet x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:119 | in {content} of card "veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)"; also under rus_guard/v22; cards pm_38_vet, hero_guard_pm38(rus_guard)
 {"pm_38_vet" "PM-38 [Veteran]"}

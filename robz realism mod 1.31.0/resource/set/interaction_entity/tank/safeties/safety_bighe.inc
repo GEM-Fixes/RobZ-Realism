@@ -226,6 +226,7 @@
 		else tagged "sg_dh_trackleft" {tags remove "bh_skip"}
 		else tagged "sg_dh_trackright" {tags remove "bh_skip"}
 		else tagged "sg_dh_wheel" {tags remove "bh_skip"}
+		else tagged "sg_dh_roller" {tags remove "bh_skip"}	; 2026-12-30: mine rollers. Was: bh_nopart
 		else tagged "bh_nopart" {tags remove "bh_skip"}
 		else tagged "bh_ff" ("robz_bighe_trans" b(%b) d(%d))
 		else tagged "bh_fr" ("robz_bighe_engine" d(%e))
@@ -245,6 +246,11 @@
 			else stuff "size_maximum" {tags add "bh_c2 bh_on"}
 			else stuff "shell_maximum" {tags add "bh_c1 bh_on"}
 		}
+		; 2026-12-30 owner: "How would you handle the other items that lack wear": a 149 to 170 mm shell on the mine rollers wears or breaks the
+		;   rollers (their own pool), the hull stands behind them. The same on rocket tubes and rails above the turret (part guns): the shell
+		;   breaks the launcher, its burst does the rest. Larger shells keep the rules below. Was: counted as a hit on the hull, with the alert
+		;   robz_bighe_part_unknown
+		{if tagged "bh_c1" {if tagged "sg_dh_roller" {tags remove "bh_c1 bh_on"} else component "guns" {tags remove "bh_c1 bh_on"}}}
 		{if tagged "bh_on"
 			{if tagged "bh_hit"
 				{con "ROBZ-ALERT robz_bighe_double: a 149 mm class direct hit ran twice inside 0.05 s on one unit (two calling class blocks or two shells in one tick), second run skipped, in safety_bighe.inc robz_bighe_direct"}
@@ -266,6 +272,7 @@
 					else tagged "sg_dh_trackleft" {tags remove "bh_nopart nw_fk"}	; 2026-12-26 owner: "Do R3, R4, R9": nw_fk only for a plate
 					else tagged "sg_dh_trackright" {tags remove "bh_nopart nw_fk"}
 					else tagged "sg_dh_wheel" {tags remove "bh_nopart nw_fk"}
+					else tagged "sg_dh_roller" {tags remove "bh_nopart nw_fk"}	; 2026-12-30: mine rollers. Was: the alert below
 				}
 				{if tagged "bh_nopart"
 					{con "ROBZ-ALERT robz_bighe_part_unknown: a 149 mm class direct hit met no pool part first, body pool used and no part roll, in safety_bighe.inc robz_bighe_direct"}

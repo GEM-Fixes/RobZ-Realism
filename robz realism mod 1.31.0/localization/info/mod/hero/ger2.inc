@@ -20,6 +20,8 @@
 ; [new] card "stosstrupp_hero(ger2)" cost 3 lvl 1 | soldiers ost_pzgren_sg44_pzfuast x4, ost_pzgren_g43_pzfaust x4, ost_pzgren_smg_pzfaust x2, ost_pzgren_mg34 x2 | vehicles sdkfz250_11 x2 | tags all 44 45 hero | units/ger2/vehicles_all.set:131
 ; carddesc v1 b75b30f3 2026-12-10
 {"stosstrupp_hero(ger2)" "Brings: 2 x SdKfz 250/11, 12 men\n Each: armoured vehicle, light armour\n Gun: 28mm sPzB 41 | range 150 m | pen 40 mm at 150 m (APCR)\n Rounds: APCR 83, HE 84\n Does: tows guns\n Notes: open top\n Men 12 | Skill 8, start rank 2\n Weapons: StG 44 x4, G43 x4, MP 41 x2\n AT: Panzerfaust 60 ~2, Panzerfaust 100 ~1"}
+; stosstrupp_44_hero(ger2): the 1944 list, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"stosstrupp_44_hero(ger2)" "Brings: 2 x SdKfz 250/11, 12 men\n Each: armoured vehicle, light armour\n Gun: 28mm sPzB 41 | range 150 m | pen 40 mm at 150 m (APCR)\n Rounds: APCR 83, HE 84\n Does: tows guns\n Notes: open top\n Men 12 | Skill 8, start rank 2\n Weapons: StG 44 x4, G43 x4, MP 41 x2\n AT: Panzerfaust 60 ~3"}
 ; -- button hero, group h5 --
 ; [new] card "sdkfz_234_3_hero(ger2)" cost 3 lvl 1 | soldiers tankman x2, tankman2 | vehicles sdkfz234_3 | tags all 44 45 hero | units/ger2/vehicles_all.set:133 | copy of sdkfz234_3 (with crew)
 ; carddesc v1 c4452b32 2026-12-10

@@ -85,6 +85,7 @@
 {"skoda_75mm_gebirgskanone"            ("robz_cw_cannon")}
 {"swg41"                               ("robz_cw_cannon")}
 {"t91_105m"                            ("robz_cw_cannon")}
+{"t91_105m_41"                         ("robz_cw_cannon")}
 {"type4_200mm"                         ("robz_cw_cannon")}
 {"type4_200mm_elite"                   ("robz_cw_cannon")}
 {"type4_75mm"                          ("robz_cw_cannon")}
@@ -93,6 +94,8 @@
 {"type_89"                             ("robz_cw_cannon")}
 {"type_97_150mm"                       ("robz_cw_cannon")}
 {"vickers"                             ("robz_cw_cannon")}
+{"vickers_41"                          ("robz_cw_cannon")}
+{"vickers_44"                          ("robz_cw_cannon")}
 {"zb53_stan"                           ("robz_cw_cannon")}
 
 ; ----- armoured car: cw 2, 74 units ---------------------------------------------------------------------------------
@@ -141,8 +144,10 @@
 {"np_sdkfz251_9"                       ("robz_cw_armoured_car")}
 {"np_sdkfz8_flak"                      ("robz_cw_armoured_car")}
 {"np_t15"                              ("robz_cw_armoured_car")}
+{"np_t15_42"                           ("robz_cw_armoured_car")}
 {"np_t19"                              ("robz_cw_armoured_car")}
 {"np_t48"                              ("robz_cw_armoured_car")}
+{"np_t48_43"                           ("robz_cw_armoured_car")}
 {"panhard_rom"                         ("robz_cw_armoured_car")}
 {"sdkfz222"                            ("robz_cw_armoured_car")}
 {"sdkfz223"                            ("robz_cw_armoured_car")}

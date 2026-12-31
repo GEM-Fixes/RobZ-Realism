@@ -62,8 +62,8 @@
 	("ger_3x8_sight")
 	{extender "inventory"
 		{box
-			{item "bullet50 gerl apc" 9}
-			{item "bullet50 gerl heat" 5}
+			{item "bullet50 gerl apc" 14}	; 2026-12-30 load fix (owner: "Check shells by year for every unit and split where needed"; base Gates of Hell gives the Finnish PaK 38 HEAT only in the late lists; used in the Conquest years 1942 and 1943 only): was 9, total kept
+			;{item "bullet50 gerl heat" 5}	; 2026-12-30 load fix (owner: "Check shells by year for every unit and split where needed"; base Gates of Hell gives the Finnish PaK 38 HEAT only in the late lists; used in the Conquest years 1942 and 1943 only): out, count moved to the round(s) below or above, total kept
 			{item "bullet50 gerl fg" 5}
 			{item "bullet50 gerl apcr" 1}
 			{item "sandbag_kit2"}
@@ -103,7 +103,7 @@
 		{speed 0.001}
 	}
 	{tag "robz_he_load"}
-	{tag "robz_nxt_15 robz_nxr_7"}
+	{tag "robz_nxt_never"}	; 2026-12-30 load fix: base 0.94 kg without the HEAT rounds, not over the 2 kg floor: never explodes; was robz_nxt_15 robz_nxr_7
 	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(-5.8) y(0) z(-10.271) l(28) w(8) h(2))
 	("robz_repair_spot_on" part(gun) n(1) bone(turret) x(-3.8) y(0) z(-10.271) l(48) w(8) h(2))
 }

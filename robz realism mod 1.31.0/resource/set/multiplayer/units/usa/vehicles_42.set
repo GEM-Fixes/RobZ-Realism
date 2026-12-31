@@ -28,11 +28,13 @@
 ("unit_vehicle_supporters" side(usa) name(50_browning_m2hb) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44) group(c1) button(v2) score(180) weight(2) points(5) level(1) cost(180) fore(-2.0))			;30sec
 ("unit_vehicle_supporters" side(usa) name(browning_30cal) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44) group(c1) button(v2) score(130) weight(2) points(5) level(1) cost(130) fore(-2.0))			;30sec
 ("unit_vehicle_supporters" side(usa) name(browning_m2hb) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 43 44) group(c1) button(v2) score(200) weight(2) points(5) level(1) cost(200) fore(-2.0))			;30sec
-("unit_vehicle_supporters" side(usa) name(60mm_brandt_usa) breed(vehicle_supporter) crew(1) charge(10) tags(all 42 mortar) group(c14) button(v2) score(220) weight(2) points(5) level(1) cost(220) fore(-2.0))		;30sec
+{"60mm_brandt_usa" {charge 10} {score 220} {tags "all 42 mortar usa"} {group "c14"} {button "v2"} {cw 2} {cp 5} {content "60mm_brandt_usa_43 ( mp/usa/vehicle_supporter:1 )"} {info "60mm_brandt_usa_43"} {level 1} {cost 220} {fore -2.0}}		;30sec ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys 60mm_brandt_usa_43. Was: "unit_vehicle_supporters" name(60mm_brandt_usa) with the vehicle 60mm_brandt_usa
+{"60mm_brandt_usa_43" {score 220} {cw 2} {cp 5}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
 ("unit_vehicle_supporters" side(usa) name(81mm_brandt_usa) breed(vehicle_supporter) crew(2) charge(10) tags(all 42 mortar) group(c3) button(v2) score(385) weight(2) points(5) level(1) cost(385) fore(-2.0))		;30sec
 
 ("unit_vehicle_supporters" side(usa) name(m3cannon) breed(vehicle_supporter) crew(2) charge(10) tags(all 42) group(c4) button(v2) score(175) weight(2) points(5) level(1) cost(175) fore(-2.0))		;30sec
-("unit_vehicle_supporters" side(usa) name(m1_57mm) breed(vehicle_supporter) crew(2) charge(20) tags(all 42) group(c5) button(v2) score(350) weight(2) points(10) level(1) cost(350) fore(-14.0))		;300sec
+{"m1_57mm" {charge 20} {score 350} {tags "all 42 usa"} {group "c5"} {button "v2"} {cw 2} {cp 10} {content "m1_57mm_43 ( mp/usa/vehicle_supporter:2 )"} {info "m1_57mm_43"} {level 1} {cost 350} {fore -14.0}}		;300sec ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys m1_57mm_43. Was: "unit_vehicle_supporters" name(m1_57mm) with the vehicle m1_57mm
+{"m1_57mm_43" {score 350} {cw 2} {cp 10}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
 
 ("unit_howitzer" side(usa) name(how_aa) vehicle2(bofors) charge(30) tags(all medium 42) group(c7) button(v2) level(1) cost(300) fore(-6.0))			;210sec
 
@@ -53,8 +55,10 @@
 
 ;같캛utton 3같�
 ("unit_vehicle_supporters" side(usa) name(np_m15a1) breed(vehicle_supporter) crew(5) charge(10) tags(all 42) group(d1) button(v3) score(300) weight(0) points(5) level(1) cost(300) fore(-35.0))	;360sec
-("unit_vehicle_supporters" side(usa) name(np_t48) breed(vehicle_supporter) crew(4) charge(10) tags(all 42) group(d2) button(v3) score(375) weight(0) points(5) level(1) cost(375) fore(-35.0))	;360sec
-("unit_vehicle_supporters" side(usa) name(np_t15) breed(vehicle_supporter) crew(4) charge(10) tags(all 42) group(d3) button(v3) score(350) weight(0) points(5) level(1) cost(350) fore(-39.0))	;400sec
+{"np_t48" {charge 10} {score 375} {tags "all 42 usa"} {group "d2"} {button "v3"} {cw 0} {cp 5} {content "np_t48_43 ( mp/usa/vehicle_supporter:4 )"} {info "np_t48_43"} {level 1} {cost 375} {fore -35.0}}	;360sec ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys np_t48_43. Was: "unit_vehicle_supporters" name(np_t48) with the vehicle np_t48
+{"np_t48_43" {score 375} {cw 0} {cp 5}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
+{"np_t15" {charge 10} {score 350} {tags "all 42 usa"} {group "d3"} {button "v3"} {cw 0} {cp 5} {content "np_t15_42 ( mp/usa/vehicle_supporter:4 )"} {info "np_t15_42"} {level 1} {cost 350} {fore -39.0}}	;400sec ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys np_t15_42. Was: "unit_vehicle_supporters" name(np_t15) with the vehicle np_t15
+{"np_t15_42" {score 350} {cw 0} {cp 5}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
 
 ("unit_tank" side(usa) name(m3stuart_early) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 42) group(d7) button(v3) score(280) weight(0) points(5) level(1) cost(280) fore(-45.0))	;460sec
 ("unit_tank" side(usa) name(m5a1) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 42) group(d8) button(v3) score(300) weight(0) points(5) level(1) cost(300) fore(-45.0))	;460sec
@@ -65,8 +69,10 @@
 ("unit_tank" side(usa) name(grant_m3) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 42 medium) group(e1) button(v4) score(380) weight(0) points(15) level(1) cost(380) fore(-59.0))	;600sec
 ("unit_tank" side(usa) name(m8) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 42 medium) group(e2_m8) button(v4) score(340) weight(0) points(10) level(1) cost(340) fore(-45.0)) ;460sec ; 2026-12-22 was group(e2) (timer groups, owner: "Only very similar vehicles or they have similar weapons should remain grouped together")
 
-("unit_tank" side(usa) name(m4sherman) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 42 medium) group(e3) button(v4) score(500) weight(0) points(15) level(1) cost(500) fore(-69.0))	;700sec
-("unit_tank" side(usa) name(m4a1) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all 42 medium) group(e3) button(v4) score(500) weight(0) points(15) level(1) cost(500) fore(-69.0))	;700sec
+{"m4sherman" {charge 10} {score 500} {tags "all 42 medium usa"} {group "e3"} {button "v4"} {cw 0} {cp 15} {content "m4sherman_42 ( mp/usa/tankman:4 mp/usa/tankman2:1 )"} {info "m4sherman_42"} {level 1} {cost 500} {fore -69.0}}	;700sec ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys m4sherman_42. Was: "unit_tank" name(m4sherman) with the vehicle m4sherman
+{"m4sherman_42" {score 500} {cw 0} {cp 15}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
+{"m4a1" {charge 10} {score 500} {tags "all 42 medium usa"} {group "e3"} {button "v4"} {cw 0} {cp 15} {content "m4a1_42 ( mp/usa/tankman:4 mp/usa/tankman2:1 )"} {info "m4a1_42"} {level 1} {cost 500} {fore -69.0}}	;700sec ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys m4a1_42. Was: "unit_tank" name(m4a1) with the vehicle m4a1
+{"m4a1_42" {score 500} {cw 0} {cp 15}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
 ;{"m4a3_75"          ("v" c(10) t(all 42 medium) s(usa) n1(4) n2(1) g(e3) sc(550) b(v4) cw(0) cp(15)) {level 1} {cost 550} {fore -75.0}}	;760sec
 
 ;같캛utton 5같�
@@ -115,7 +121,7 @@
 {"dual_m6_37mm_gmc_hero(usa)" {charge 250} {content "dodgewc55 ( mp/usa/vehicle_supporter:4 ) dodgewc55 ( mp/usa/vehicle_supporter:4 )"} {tags "usa hero 42"} {group "h_dual_m6_37mm_gmc"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The first fast tank destroyer of the US Army, used in Tunisia by the 601st and 701st Battalions. No normal card.
 
 ;------------------------------Marine Special Weapons Section------------------------------
-{"marine_special_weapons_section_hero(usa)" {charge 300} {content "np_t15 ( mp/usa/vehicle_supporter:4 ) m3cannon ( mp/usa/vehicle_supporter:2 ) m3cannon ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero 42"} {group "h_marine_special_weapons_s"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three anti-tank weapons of a Marine regiment for the price of two.
+{"marine_special_weapons_section_hero(usa)" {charge 300} {content "np_t15_42 ( mp/usa/vehicle_supporter:4 ) m3cannon ( mp/usa/vehicle_supporter:2 ) m3cannon ( mp/usa/vehicle_supporter:2 )"} {tags "usa hero 42"} {group "h_marine_special_weapons_s"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three anti-tank weapons of a Marine regiment for the price of two. ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": was np_t15
 
 ;------------------------------2x M3 Stuart W/ Igorot Riders------------------------------
 {"m3_stuart_igorot_riders_hero(usa)" {charge 350} {content "m3stuart_early ( mp/usa/tankman:3 mp/usa/tankman2_th:1 ) m3stuart_early ( mp/usa/tankman:3 mp/usa/tankman2_th:1 ) mp/usa/marine_03:9 mp/usa/mgun:1"} {tags "usa hero 42"} {group "h_m3_stuart_igorot_riders"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 192nd Tank Battalion, Bataan, February 1942. Riflemen of the 11th Infantry (Philippine Army) with M1903 rifles and a B.A.R.
@@ -143,7 +149,7 @@
 {"two_105mm_howitzers_with_tractors_hero(usa)" {charge 600} {content "m2a1l ( mp/usa/vehicle_supporter:2 ) m2a1l ( mp/usa/vehicle_supporter:2 ) m3_usa ( mp/usa/vehicle_supporter:2 ) m3_usa ( mp/usa/vehicle_supporter:2 )"} {tags "usa artillery hero 42"} {group "h_two_105mm_howitzers_with"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A howitzer section with tractors. In 1942 the normal howitzers come without one.
 
 ;------------------------------Sherman Battlegroup------------------------------
-{"sherman_battlegroup_42_hero(usa)" {charge 1100} {content "m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 )"} {tags "usa hero 42"} {group "h_sherman_battlegroup"} {button "hero"} {level 1} {cost 15.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A full platoon of five. Shermans of the 2nd Armored Division were attached to the 13th Armored Regiment in Tunisia in December 1942.
+{"sherman_battlegroup_42_hero(usa)" {charge 1100} {content "m4a1_42 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1_42 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1_42 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1_42 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 ) m4a1_42 ( mp/usa/tankman:4 mp/usa/tankman2_th:1 )"} {tags "usa hero 42"} {group "h_sherman_battlegroup"} {button "hero"} {level 1} {cost 15.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A full platoon of five. Shermans of the 2nd Armored Division were attached to the 13th Armored Regiment in Tunisia in December 1942. ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": was m4a1
 
 ;------------------------------Two M7 Priest Artillery Tanks------------------------------
 {"two_m7_priest_artillery_tanks_42_hero(usa)" {charge 900} {content "m7 ( mp/usa/tankman:3 mp/usa/tankman2_th:1 ) m7 ( mp/usa/tankman:3 mp/usa/tankman2_th:1 )"} {tags "usa artillery hero 42"} {group "h_two_m7_priest_artillery_"} {button "hero"} {level 1} {cost 16.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two self-propelled howitzers at once.

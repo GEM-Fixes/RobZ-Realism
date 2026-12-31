@@ -143,7 +143,7 @@
 ; -- group h_veteran_sherman_ii --
 ; [new] card "veteran_sherman_ii_hero(eng)" cost 5.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a1_eng | tags medium hero 42 eng | units/eng/vehicles_42.set:141
 ; carddesc v1 4ce324a5 2026-12-26
-{"veteran_sherman_ii_hero(eng)" "Brings: Sherman II\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 37, HE 50\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
+{"veteran_sherman_ii_hero(eng)" "Brings: Sherman II\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 37, HE 50\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
 ; -- group h_royal_artillery --
 ; [new] card "royal_artillery_42_hero(eng)" cost 7.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles bedford, pdr25_vet, bedford, pdr25_vet | tags eng artillery hero 42 | units/eng/vehicles_42.set:144
 ; carddesc v1 55d63299 2026-12-26
@@ -155,7 +155,7 @@
 ; -- group h_sherman_ii_troop --
 ; [new] card "sherman_ii_troop_hero(eng)" cost 9.0 lvl 1 | soldiers tankman x12, tankman2 x3 | vehicles m4a1_eng, m4a1_eng, m4a1_eng | tags eng medium hero 42 | units/eng/vehicles_42.set:150
 ; carddesc v1 74cb35f6 2026-12-26
-{"sherman_ii_troop_hero(eng)" "Brings: 3 x Sherman II\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 37, HE 50\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
+{"sherman_ii_troop_hero(eng)" "Brings: 3 x Sherman II\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 37, HE 50\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
 ; -- group h_crusader_iii_squadron --
 ; [new] card "crusader_iii_squadron_hero(eng)" cost 10.0 lvl 1 | soldiers tankman x15, tankman2 x5 | vehicles mk6_42, mk6_42, mk6_42, crusaderics, crusaderics | tags eng hero 42 | units/eng/vehicles_42.set:153
 ; carddesc v1 7171b5b6 2026-12-26
@@ -207,7 +207,7 @@
 ; -- group h_three_churchill_mk_iv --
 ; [new] card "three_churchill_mk_iv_hero(eng)" cost 10.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles mk4_42, mk4_42, mk4_42 | tags eng medium hero 43 | units/eng/vehicles_43-44.set:217
 ; carddesc v1 5bcb6336 2026-12-26
-{"three_churchill_mk_iv_hero(eng)" "Brings: 3 x Churchill Mk.IV\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 81 mm at 190 m (AP)\n Rounds: AP 48, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+{"three_churchill_mk_iv_hero(eng)" "Brings: 3 x Churchill Mk.IV\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 85 mm at 190 m (AP)\n Rounds: AP 48, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; -- group h_bl_7_2_inch --
 ; [new] card "bl_7_2_inch_hero(eng)" cost 10.0 lvl 1 | soldiers vehicle_supporter x2, tankman, tankman2 | vehicles bl72, m4a3m_eng_single | tags eng artillery heavy heavyart hero 43 | units/eng/vehicles_43-44.set:236
 ; carddesc v1 e9cb3904 2026-12-26
@@ -260,7 +260,7 @@
 ; -- group h_tennis_court_tank --
 ; [new] card "tennis_court_tank_hero(eng)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2, eng_squadleader, eng_squadleader_asst, eng_rifleman_smoke x4, eng_rifle_grenadier, eng_mgun, eng_mgun_asst, eng_piat_rifle | vehicles grant_m3 | tags eng medium hero y44 | units/eng/vehicles_43-44.set:236
 ; carddesc v1 c42a927c 2026-12-27
-{"tennis_court_tank_hero(eng)" "Brings: M3 Lee, 10 men\n Self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret\n Men 10 | Skill 4 (2 leaders 5)\n Weapons: Lee-Enfield No.1 Mk.III* x8, Sten Mk.V, Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger, Bren\n AT: AT grenade N73 ~6, P.I.A.T. Mk.I"}
+{"tennis_court_tank_hero(eng)" "Brings: M3 Lee, 10 men\n Self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret\n Men 10 | Skill 4 (2 leaders 5)\n Weapons: Lee-Enfield No.1 Mk.III* x8, Sten Mk.V, Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger, Bren\n AT: AT grenade N73 ~6, P.I.A.T. Mk.I"}
 ; -- group h_catalina_gun_crews --
 ; [new] card "catalina_gun_crews_hero(eng)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles browning_m2hb, browning_m2hb | tags eng hero 42 | units/eng/vehicles_42.set:120
 ; carddesc v1 1ba1f9e1 2026-12-27
@@ -276,7 +276,7 @@
 ; -- group h_kasserine_rearguard --
 ; [new] card "kasserine_rearguard_hero(eng)" cost 4.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles mk3_43, mk3_43, mk6_42 | tags eng hero 43 | units/eng/vehicles_43-44.set:204
 ; carddesc v1 3407f2ff 2026-12-27
-{"kasserine_rearguard_hero(eng)" "Brings: 2 x Valentine Mk.III, Crusader Mk.III\n Valentine Mk.III: Tank, heavy armour, crew 4, riders 4 | 40mm QF 2pdr, range 170 m, pen 57 mm at 170 m (AP) | AP 61 | MGs: coaxial B.E.S.A. (optic)\n Crusader Mk.III: Tank, medium armour, crew 4, riders 4 | 57mm QF 6pdr, range 190 m, pen 81 mm at 190 m (AP) | AP 37, HE 28 | MGs: coaxial B.E.S.A. (optic) | side skirts"}
+{"kasserine_rearguard_hero(eng)" "Brings: 2 x Valentine Mk.III, Crusader Mk.III\n Valentine Mk.III: Tank, heavy armour, crew 4, riders 4 | 40mm QF 2pdr, range 170 m, pen 57 mm at 170 m (AP) | AP 61 | MGs: coaxial B.E.S.A. (optic)\n Crusader Mk.III: Tank, medium armour, crew 4, riders 4 | 57mm QF 6pdr, range 190 m, pen 85 mm at 190 m (AP) | AP 37, HE 28 | MGs: coaxial B.E.S.A. (optic) | side skirts"}
 ; -- group h_falluja_column --
 ; [new] card "falluja_column_hero(eng)" cost 3.0 lvl 1 | soldiers veh_supp_smle x2, sqldr_40_th x2, rifle_40 x16, mgun_40 x2 | vehicles m8_howitzer | tags eng artillery hero 41 | units/eng/vehicles_41.set:111
 ; carddesc v1 50a37cb2 2026-12-27

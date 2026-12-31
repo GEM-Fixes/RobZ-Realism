@@ -45,13 +45,13 @@
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(sgrw_42_ss) vehicle1(sgrw_42) crew(2) charge(60) tags(all mortar 42 43 44) group(c7) button(v2) level(1) cost(838) fore(-9.0))			;600sec ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(670)
 
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak36_ss) vehicle1(pak36) crew(2) charge(10) tags(all 39 40 41 42) group(c8) button(v2) level(1) cost(125) fore(-2.0))				;30sec
-("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak38_ss) vehicle1(pak38) crew(2) charge(10) tags(all 40 41 42 43 44) group(c9) button(v2) level(1) cost(200) fore(-14.0))			;150sec
+("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak38_ss) vehicle1(pak38_41) crew(2) charge(10) tags(all 40 41 42 43 44) group(c9) button(v2) level(1) cost(200) fore(-14.0))			;150sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": vehicle1 was pak38
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_pak40_ss) vehicle1(np_pak40) crew(2) charge(30) tags(all medium 42 43 44) group(c10) button(v2) level(1) cost(400) fore(-19.0))			;600sec
 
 ("unit_howitzer" side(ger_ss) name(how_aa) vehicle2(flak36a) charge(60) tags(artillery all medium 39 40 41 42 43 44) group(c12) button(v2) level(1) cost(900) fore(-14.0))			;900sec
 
 ("unit_vehicle_supporters_noinfo_sided" side(ger_ss) name(75mm_leig18_ss) vehicle1(75mm_leig18) crew(2) charge(60) tags(artillery all 40 41 42 43 44) group(c13) button(v2) level(1) cost(320) fore(-1.0))		;120sec
-("unit_vehicle_supporters_noinfo_sided" side(ger_ss) name(15_cm_sig33_ss) vehicle1(15_cm_sig33) crew(2) charge(60) tags(artillery all 39 40 41 42 43 44) group(c133) button(v2) level(1) cost(750) fore(-9.0))	;600sec
+("unit_vehicle_supporters_info_sided" side(ger_ss) name(15_cm_sig33_ss) vehicle1(15_cm_sig33_41) crew(2) charge(60) tags(artillery all 39 40 41 42 43 44) group(c133) button(v2) level(1) cost(750) fore(-9.0))	;600sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": vehicle1 was 15_cm_sig33; the macro with the info line shows the text of the unit
 
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz8_flak_ss) vehicle1(np_sdkfz8_flak) crew(3) charge(60) tags(artillery all 39 40 41 42 43) group(c19) button(v2) level(1) cost(950) fore(-14.0))			;900sec
 
@@ -74,7 +74,7 @@
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz251_10_ss) vehicle1(np_sdkfz251_10) crew(4) charge(10) tags(all 39 40 41 42 43 44) group(d2) button(v3) level(1) cost(200) fore(-23.0))		;240sec
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz250_9_ss) vehicle1(np_sdkfz250_9) crew(3) charge(10) tags(all 39 40 41 42 43 44) group(d4) button(v3) level(1) cost(210) fore(-31.0))		;320sec
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz251_17_ss) vehicle1(np_sdkfz251_17) crew(3) charge(10) tags(all 39 40 41 42 43 44) group(d5) button(v3) level(1) cost(220) fore(-31.0))		;320sec
-("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz251_9_ss) vehicle1(np_sdkfz251_9) crew(3) charge(10) tags(all 39 40 41 42 43 44) group(d6) button(v3) level(1) cost(280) fore(-31.0))		;320sec
+("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz251_9_ss) vehicle1(np_sdkfz251_9_42) crew(3) charge(10) tags(all 39 40 41 42 43 44) group(d6) button(v3) level(1) cost(280) fore(-31.0))		;320sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": vehicle1 was np_sdkfz251_9
 ("unit_tank_info_sided" side(ger_ss) name(pz1b_ss) vehicle1(pz1b) crew1(1) crew2(1) charge(10) tags(all 39 40 41 42 43 44) group(d7) button(v3) level(1) cost(195) fore(-31.0))		;320sec
 ("unit_tank_info" side(ger_ss) name(sdkfz223_ss) vehicle1(sdkfz223) crew1(1) crew2(1) charge(10) tags(all 39 40 41 42 43 44) group(d8) button(v3) level(1) cost(195) fore(-31.0))		;320sec
 ("unit_tank_info_sided" side(ger_ss) name(pz1_ss) vehicle1(pz1) crew1(2) crew2(1) charge(10) tags(all 41 42 43) group(d9) button(v3) level(1) cost(235) fore(-35.0))				;360sec
@@ -150,7 +150,7 @@
 ("squad_6" side(ger_ss) name(ss_rifle_platoon_42_hero) member1(grenadier_sl:3) member2(grenadier_sl_asst:3) member3(grenadier_rifle:15) member4(grenadier_rifle_grenadier:3) member5(grenadier_mg:3) member6(grenadier_mg_asst:3) charge(400) tags(hero 42) group(h_ss_rifle_platoon) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three normal squads for the price of about two
 
 ;------------------------------StuG III Ausf. G (First Series)------------------------------
-("unit_vehicle_members_sided" side(ger_ss) name(early_stug_iii_ausf_g_hero) vehicle1(stug3g) member1(tankman2:1) member2(tankman:3) charge(500) tags(medium hero 42) group(h_early_stug_iii_ausf_g) button(hero) level(1) cost(5.0) fore(-1.0)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Normal card from 1943, production started in December 1942
+("unit_vehicle_members_sided" side(ger_ss) name(early_stug_iii_ausf_g_hero) vehicle1(stug3g_42) member1(tankman2:1) member2(tankman:3) charge(500) tags(medium hero 42) group(h_early_stug_iii_ausf_g) button(hero) level(1) cost(5.0) fore(-1.0)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Normal card from 1943, production started in December 1942 ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": vehicle1 was stug3g
 
 ;------------------------------2x Beutepanzer T-34------------------------------
 {"dual_beutepanzer_t_34_hero(ger_ss)" {charge 600} {content "t34_2_ger ( mp/ger_ss/tankman:3 mp/ger_ss/tankman2:1 ) t34_2_ger ( mp/ger_ss/tankman:3 mp/ger_ss/tankman2:1 )"} {tags "ger_ss medium hero 42"} {group "h_dual_beutepanzer_t_34"} {button "hero"} {level 1} {cost 6.0} {fore -1.0}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two captured T-34 tanks were used by the Totenkopf assault gun battery in August 1942

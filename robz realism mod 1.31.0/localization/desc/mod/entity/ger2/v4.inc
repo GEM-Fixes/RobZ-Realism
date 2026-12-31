@@ -6,6 +6,8 @@
 ; -- group e8 --
 ; [new] card "pzkpfw756" cost 675 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 heavy | units/ger2/vehicles_all.set:87
 {"pzkpfw756" "PzKpfw 756(r)"}
+; pzkpfw756_43: unit of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"pzkpfw756_43" "PzKpfw 756(r)"}
 ; -- case standardized: moved here from the vanilla part (a lngsplit re-split puts these in buy-list order) --
 ; [changed] card "pz3_ger2" cost 290 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 medium | units/ger2/vehicles_all.set:84
 {"pz3_ger2" "PzKpfw III Ausf. J"}

@@ -61,7 +61,7 @@
 ; -- group h_mechanized_45mm_battery --
 ; [new] card "mechanized_45mm_battery_hero(rus)" cost 3.0 lvl 1 | soldiers vehicle_supporter_41 x8 | vehicles t20, t20, m37, m37 | tags rus hero 41 | units/rus/vehicles_41.set:115
 ; carddesc v1 6a4783b3 2026-12-26
-{"mechanized_45mm_battery_hero(rus)" "Brings: 2 x M-37 towed by 2 x T20 'Komsomolets' Tractor\n T20 'Komsomolets' Tractor: Armoured vehicle, light armour, crew 2, riders 6 | MGs: hull DT-29 | tows guns | open top\n M-37: Light AT gun, crew 2 | 45-mm 20K, range 170 m, pen 40 mm at 170 m (APCR) | AP 5, APCR 5, HE 5 | needs a tow"}
+{"mechanized_45mm_battery_hero(rus)" "Brings: 2 x M-37 towed by 2 x T20 'Komsomolets' Tractor\n T20 'Komsomolets' Tractor: Armoured vehicle, light armour, crew 2, riders 6 | MGs: hull DT-29 | tows guns | open top\n M-37: Light AT gun, crew 2 | 45-mm 20K, range 170 m, pen 35 mm at 170 m (AP) | AP 10, HE 5 | needs a tow"}
 ; -- group h_dual_zis_3_1941 --
 ; [new] card "dual_zis_3_1941_hero(rus)" cost 4.0 lvl 1 | soldiers vehicle_supporter_41 x4 | vehicles zis3_41, zis3_41 | tags rus hero 41 | units/rus/vehicles_41.set:118
 ; carddesc v1 4ad57695 2026-12-26
@@ -77,7 +77,7 @@
 ; -- group h_dual_zis_30 --
 ; [new] card "dual_zis_30_hero(rus)" cost 5.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles zis_30, zis_30 | tags rus medium hero 41 | units/rus/vehicles_41.set:127
 ; carddesc v1 50e0b5af 2026-12-26
-{"dual_zis_30_hero(rus)" "Brings: 2 x ZiS-30\n Each: light tank destroyer, light armour | Crew 4\n Gun: 57-mm ZIS-2 | range 200 m | pen 93 mm at 200 m (APCR)\n Rounds: AP 27, APCR 4, HE 32\n MGs: hull DT-29\n Notes: open top"}
+{"dual_zis_30_hero(rus)" "Brings: 2 x ZiS-30\n Each: light tank destroyer, light armour | Crew 4\n Gun: 57-mm ZIS-2 | range 200 m | pen 83 mm at 200 m (AP)\n Rounds: AP 31, HE 32\n MGs: hull DT-29\n Notes: open top"}
 ; -- group h_dual_85mm_52_k --
 ; [new] card "dual_85mm_52_k_hero(rus)" cost 8.0 lvl 1 | soldiers vehicle_supporter_41 x4 | vehicles np_52k, np_52k | tags rus medium hero 41 | units/rus/vehicles_41.set:130
 ; carddesc v1 1e50f008 2026-12-26
@@ -85,7 +85,7 @@
 ; -- group h_dual_t_34_57 --
 ; [new] card "dual_t_34_57_hero(rus)" cost 9.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles t34_1, t34_1 | tags rus medium hero 41 | units/rus/vehicles_41.set:133
 ; carddesc v1 98c14f15 2026-12-26
-{"dual_t_34_57_hero(rus)" "Brings: 2 x T-34-57\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 57-mm ZIS-4 | range 200 m | pen 93 mm at 200 m (APCR)\n Rounds: AP 39, APCR 4, HE 33\n MGs: coaxial DT-29 (optic), hull DT-29"}
+{"dual_t_34_57_hero(rus)" "Brings: 2 x T-34-57\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 57-mm ZIS-4 | range 200 m | pen 83 mm at 200 m (AP)\n Rounds: AP 43, HE 33\n MGs: coaxial DT-29 (optic), hull DT-29"}
 ; -- group h_kv_1_mod_1939 --
 ; [new] card "kv_1_mod_1939_hero(rus)" cost 9.0 lvl 1 | soldiers tankman_41 x3, tankman2_41 | vehicles kv1_40 | tags hero 41 rus | units/rus/vehicles_41.set:136
 ; carddesc v1 7a583214 2026-12-26
@@ -129,7 +129,7 @@
 ; -- group h_dual_ot_34s --
 ; [new] card "dual_ot_34s_hero(rus)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles ot34_2, ot34_2 | tags rus medium hero 42 | units/rus/vehicles_42.set:145
 ; carddesc v1 2d04bfcc 2026-12-26
-{"dual_ot_34s_hero(rus)" "Brings: 2 x OT-34-76 Mod. 1943\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts"}
+{"dual_ot_34s_hero(rus)" "Brings: 2 x OT-34-76 Mod. 1943\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 34, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts"}
 ; -- group h_dual_t_34_76_stz --
 ; [new] card "dual_t_34_76_stz_hero(rus)" cost 6.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles t34_42m, t34_42m | tags rus hero 42 | units/rus/vehicles_42.set:148
 ; carddesc v1 fe6f67cb 2026-12-26

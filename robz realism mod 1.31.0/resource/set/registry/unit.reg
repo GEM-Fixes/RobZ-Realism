@@ -237,6 +237,34 @@
 	{"pak36_41"	; 2026-11-29 (rounds-axis X7): pak36 -> pak36_41 (no Stielgranate 41 before 1942)
 		{structure "pak36"}
 	}
+	; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": each unit has the damage picture of its parent
+	{"pak38_41"
+		{structure "pak40"}
+	}
+	{"pak38_elite_early"
+		{structure "pak38_elite"}
+	}
+	{"15_cm_sig33_41"
+		{structure "75mm_leig18"}
+	}
+	{"np_sdkfz251_9_42"
+		{structure "np_sdkfz251_9"}
+	}
+	{"np_sdkfz251_9_43"
+		{structure "np_sdkfz251_9"}
+	}
+	{"stug3g_42"
+		{structure "stug4g"}
+	}
+	{"grille_42"
+		{structure "grille"}
+	}
+	{"sig33b_42"
+		{structure "sig33b"}
+	}
+	{"pzkpfw756_43"
+		{structure "kv1"}
+	}
 	{"pak38_ger2"
 		{structure "pak40"}
 	}
@@ -475,6 +503,64 @@
 		{structure "zis3"}
 	}
 	; year splits of the rounds audit, 2026-11-29: same damage picture as the parent unit
+	; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": damage pictures of the Soviet, Finnish, Italian and Japanese year units
+	{"t34_1_41"
+		{structure "t34_2"}
+	}
+	{"ot34_42"
+		{structure "t34_2"}
+	}
+	{"zis2_41"
+		{structure "zis2"}
+	}
+	{"zis2_guard_43"
+		{structure "zis2"}
+	}
+	{"m37_41"
+		{structure "m37"}
+	}
+	{"su76_42"
+		{structure "su76"}
+	}
+	{"su122_42"
+		{structure "su122"}
+	}
+	{"bt42_42"
+		{structure "bt42"}
+	}
+	{"kv85_43"
+		{structure "kv85"}
+	}
+	{"kv85_guard_43"
+		{structure "kv85"}
+	}
+	{"is1_43"
+		{structure "is1"}
+	}
+	{"is1_guard_43"
+		{structure "is1"}
+	}
+	{"su85_guard_43"
+		{structure "su85"}
+	}
+	{"m7518_41"
+		{structure "m7518"}
+	}
+	{"type41_mountaingun_41"
+		{structure "type41_mountaingun"}
+	}
+	{"chi-ha57_41"
+		{structure "chi-ha57"}
+	}
+	{"t91_105m_41"
+		{structure "t91_105m"}
+	}
+	{"kv1_foreign_43"
+		{structure "kv1"}
+	}
+	{"pak38_foreign_42"
+		{structure "pak40"}
+	}
 	{"kv1_42"
 		{structure "kv1"}
 	}
@@ -501,6 +587,37 @@
 	}
 	{"mk7_43"
 		{structure "mk7"}
+	}
+	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": damage pictures of the British year units
+	{"mk2a_43"
+		{structure "mk2a"}
+	}
+	{"mk4_43"
+		{structure "mk4"}
+	}
+	{"mk6_43"
+		{structure "mk6"}
+	}
+	{"crusaderii_43"
+		{structure "crusaderii"}
+	}
+	{"m4a1_eng_42"
+		{structure "m4a1"}
+	}
+	{"m4a4_42"
+		{structure "m4a2"}
+	}
+	{"m10wolverine_eng_44"
+		{structure "achilles"}
+	}
+	{"grant_m3_44"
+		{structure "grant_m3"}
+	}
+	{"vickers_41"
+		{structure "vickers"}
+	}
+	{"vickers_44"
+		{structure "vickers"}
 	}
 	{"mk3_43"
 		{structure "mk3"}
@@ -841,6 +958,31 @@
 	}
 	{"type2_20mm_stand"
 		{structure "flak38"}
+	}
+	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": damage pictures of the US year units
+	{"m1_57mm_43"
+		{structure "qf6"}
+	}
+	{"np_t48_43"
+		{structure "np_t48"}
+	}
+	{"np_t15_42"
+		{structure "np_t15"}
+	}
+	{"60mm_brandt_usa_43"
+		{structure "60mm_brandt_usa"}
+	}
+	{"m4sherman_42"
+		{structure "m4sherman"}
+	}
+	{"m4a1_42"
+		{structure "m4a1"}
+	}
+	{"m36_44"
+		{structure "m36"}
+	}
+	{"m36_vet_44"
+		{structure "m36"}
 	}
 	{"m1_57mm"
 		{structure "qf6"}
@@ -1410,10 +1552,14 @@
 	{"m10wolverine_cxv"	{structure "achilles"}}
 	{"m10wolverine_eng_cxe"	{structure "achilles"}}
 	{"m10wolverine_eng_cxv"	{structure "achilles"}}
+	{"m10wolverine_eng_44_cxe"	{structure "achilles"}}
+	{"m10wolverine_eng_44_cxv"	{structure "achilles"}}
+	{"mk2a_43_cxv"	{structure "mk2a"}}
 	{"m1139_cxv"	{structure "m1139"}}
 	{"m12gmc_cxe"	{structure "m7"}}
 	{"m1_57mm_cxe"	{structure "qf6"}}
 	{"m1_57mm_cxv"	{structure "qf6"}}
+	{"m1_57mm_43_cxv"	{structure "qf6"}}
 	{"m26_pershing_cxe"	{structure "m26"}}
 	{"m26e4_cxv"	{structure "m26"}}
 	{"m2a1l_cxe"	{structure "m114"}}
@@ -1502,6 +1648,8 @@
 	{"sgrw_34_cxe"	{structure "sgrw_34"}}
 	{"sgrw_42_cxe"	{structure "sgrw_42"}}
 	{"sig33b_cxe"	{structure "sig33b"}}
+	{"sig33b_42_cxe"	{structure "sig33b"}}
+	{"pak38_41_cxv"	{structure "pak40"}}
 	{"stug3e_cxe"	{structure "stug3e"}}
 	{"stug3e_cxv"	{structure "stug3e"}}
 	{"stug3f_cxv"	{structure "stug3f"}}

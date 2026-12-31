@@ -19,6 +19,10 @@
 ; -- button v2, group c12 --
 ; [new] card "3.7_towed" cost 700 lvl 1 | soldiers vehicle_supporter x4 | vehicles m4a3m, vickers | tags heavyaa all medium 43 44 45 | units/eng/vehicles_43-44.set:38
 {"3.7_towed" "QF 3.7-Inch W/ M4A3M"}
+; [new] card "3.7_towed_43" | year split 2026-12-30, same name as the parent
+{"3.7_towed_43" "QF 3.7-Inch W/ M4A3M"}
+; [new] card "3.7_towed_44" | year split 2026-12-30, same name as the parent
+{"3.7_towed_44" "QF 3.7-Inch W/ M4A3M"}
 ; -- button v22, group c13 --
 ; [new] card "25-pdr_towed" cost 485 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_eng, pdr25 | tags all artillery 43 44 45 | units/eng/vehicles_43-44.set:49
 {"25-pdr_towed" "QF 25-pdr W/ M3"}

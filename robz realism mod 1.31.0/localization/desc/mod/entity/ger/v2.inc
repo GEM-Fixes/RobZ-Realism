@@ -9,13 +9,21 @@
 ; -- group c9 --
 ; [changed] card "pak38" cost 180 lvl 1 | soldiers vehicle_supporter x2 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:40 | also under ger_ss/v2; cards pak38, pak38_ss(ger_ss)
 {"pak38" "50mm PaK 38"}
+; pak38_41: unit of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"pak38_41" "50mm PaK 38"}
 {"pak38_foreign" "50mm PaK 38"}
+; pak38_foreign_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"pak38_foreign_42" "50mm PaK 38"}
 ; -- group c133 --
 ; [new] card "15_cm_sig33" cost 750 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 44 45 43 42 41 | units/ger/vehicles_44.set:53 | also under ger_ss/v2; cards 15_cm_sig33, 15_cm_sig33_towed, 15_cm_sig33_ss(ger_ss), 15_cm_sig33_towed_ss
 {"15_cm_sig33" "150mm SIG 33"}
+; 15_cm_sig33_41: unit of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"15_cm_sig33_41" "150mm SIG 33"}
 ; -- group c17 --
 ; [new] card "sig33b" cost 850 lvl 1 | soldiers tankman2, tankman x4 | tags medium 44 43 42 | units/ger/vehicles_44.set:57
 {"sig33b" "StuIG 33B"}
+; sig33b_42: unit of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"sig33b_42" "StuIG 33B"}
 ; -- group c1 --
 ; [new] card "mg34_lafette" cost 150 lvl 1 | soldiers vehicle_supporter x2 | tags 45 43 42 41 | units/vehicles_x.set:38 | also under ger_ss/v2; cards mg34_lafette, mg34_lafette_ss, mg34_lafette_seq(ger), mg34_lafette_seqx2(ger)
 {"mg34_lafette" "MG 34 Lafette"}

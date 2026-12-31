@@ -92,6 +92,7 @@
 ;   cannon/type4_200mm, _elite           gun              gun             -                                  in: tube [I]
 ;   cannon/44m_buzoganyveto              gun              gun             mgun (cannon_mgun.ext, no weapon)  in: rails
 ;   tank_medium/m4a3c (Calliope)         gun2             guns            gun (75 mm), mgun1, mgun2          in: tubes
+;   tank_medium/m4a4_tulip, m4a4_firefly_tulip  gun2 guns           gun, mgun2                         in: rails (2026-12-30)
 ;   btr/sdkfz251_1_stuka (Wurfrahmen 40) gun              gun             mgun (MG 34)                       OUT: crates
 ;   btr/np_sdkfz251_1/np_sdkfz251_1w     gun              gun             mgun (MG 34)                       OUT: crates
 ;     (2026-12-17 review fix: places gun2, gun3 are commented out in this def; was: gun gun2 gun3 in this row)
@@ -109,8 +110,9 @@
 ;   block "robz_rl"     launcher defs with {props "robz_rl"}: tube volumes tagged gun, component "gun", weapon places
 ;                       gun gun2 gun3
 ;   block "m4calliope"  T34 Calliope: tube volumes guns1-5 (tag guns), component "guns", weapon place gun2. The tank
-;                       itself keeps its normal rules; the rack is the launcher. The Tulip carries the same props but no
-;                       guns volume and no robz_rl_on tag, so nothing here acts on it.
+;                       itself keeps its normal rules; the rack is the launcher. Both Tulips (2 rockets on
+;                       rails, volumes guns1 and guns2) are in since 2026-12-30: "How would you handle the other items that lack wear".
+;                       Was: no robz_rl_on tag, so the first round or fragment that went through a rail broke it.
 ;   Def tags: robz_rl_on (this file acts), robz_rlt_<s> (reload time of the weapon in s), robz_rln_<n> (rockets in a
 ;   full load, cook-off events, at most 24), robz_rlck (cook-off armed: the rocket has an item blast row in
 ;   robz_cookoff_gen.inc robz_ck_blast_s, through the def tag robz_cki_s_<item>), robz_rl_nock (no item blast row:
@@ -502,6 +504,7 @@
 			else tagged "robz_rlt_75" {delay 80 ("robz_rl_reloaded")}
 			else tagged "robz_rlt_45" {delay 50 ("robz_rl_reloaded")}
 			else tagged "robz_rlt_20" {delay 25 ("robz_rl_reloaded")}
+			else tagged "robz_rlt_60" {delay 65 ("robz_rl_reloaded")}	; 2026-12-30 owner: "How would you handle the other items that lack wear": Tulip rails, reload 60 s (tulip.weapon). Was: none
 			else
 			{con "ROBZ-ALERT robz_rl_clock_missing: a launcher fired but its def has no robz_rlt_ row, it stays counted empty, in robz_rocket_launchers.inc robz_rl_fired"}
 		}

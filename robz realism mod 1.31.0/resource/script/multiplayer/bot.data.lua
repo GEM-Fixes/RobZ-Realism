@@ -218,14 +218,15 @@ CardPlaces = {
 	["mk7_43"]                     = { "mk7_43", "mk7" },
 	["mk3_43"]                     = { "mk3_43", "mk3" },
 	["mk4"]                        = { "mk4", "mk4_42" },
-	["grant_m3"]                  = { "grant_m3", "m3grant" },
+	["m10wolverine_eng"]          = { "m10wolverine_eng", "m10wolverine_eng_44" }, -- 2026-12-30 owner: "Check shells by year for every unit and split where needed": 1944 sells m10wolverine_eng_44
+	["grant_m3"]                  = { "grant_m3", "grant_m3_44", "m3grant" },
 	["cromwell_mk_iv_seq(eng)"]    = { { "cromwell_mk_iv_seq(eng)", "cromwell_mk_iv_seqx2(eng)" }, "cromwell_mk_iv", "m4a1_eng", "crusaderii" },
 	["m4a1_76w_eng"]               = { "m4a1_76w_eng", "m4a1_eng", "crusaderii" },
 	["qf2"]                        = { "qf2", "qf2_40" },
 	["qf6"]                        = { "qf6", "qf6_43", "qf6_42" },
 	["qf17"] = { "qf17", "qf17_43" },
 	["pdr25"]                      = { "pdr25", "how_b(eng)" },
-	["3.7_towed"]                  = { "3.7_towed", "how_aa(eng)" },
+	["3.7_towed"]                  = { "3.7_towed", "3.7_towed_43", "3.7_towed_44", "how_aa(eng)" },
 	["bl45_towed"]                 = { "bl45_towed", "bl45(eng)" },
 	["bl6_towed"]                  = { "bl6_towed", "how_a(eng)" },
 	["long_tom_towed_eng"]         = { "long_tom_towed_eng", "long_tom(eng)" },
@@ -256,6 +257,11 @@ CardPlaces = {
 	["pz2l"]                      = { "pz2l", "pz2f" },
 	["pz3_m"]                     = { "pz3_m", "pz3j" },
 	["pz3n"]                      = { "pz3n", "pz3n_42" },
+	["kv85_guard"]                 = { "kv85_guard", "kv85_guard_43" },
+	["is1_guard"]                  = { "is1_guard", "is1_guard_43" },
+	["zis2_guard"]                 = { "zis2_guard", "zis2_guard_43" },
+	["zis2_towed_guard"]           = { "zis2_towed_guard", "zis2_towed_guard_43" },
+	["bt42"]                       = { "bt42", "bt42_42" },  -- 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": the 1943 lists have cards of their own
 	["pz4h_seq(ger)"]             = { { "pz4h_seq(ger)", "pz4h_seqx2(ger)" }, "pz4h", "pz4g_42", "pz4e" },
 	["stug3g_seq(ger)"]           = { { "stug3g_seq(ger)", "stug3g_seqx2(ger)" }, "stug3g", "stug3f_8", "stug3e" },
 	["marder_3m"]                 = { "marder_3m", "marder_3h" },
@@ -264,6 +270,7 @@ CardPlaces = {
 	["stug4g(ger)"]               = { "stug4g(ger)", "stug4g" },
 	["pz5g"]                      = { "pz5g", "pz5a" },
 	["pak36"]                      = { "pak36", "pak36_41" },
+	["np_sdkfz251_9"]              = { "np_sdkfz251_9", "np_sdkfz251_9_43" },  -- 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": the 1944 list has the card np_sdkfz251_9_43
 	["np_pak40_seq(ger)"]          = { { "np_pak40_seq(ger)", "np_pak40_seqx2(ger)" }, "np_pak40" },
 	["75mm_leig18_seq(ger)"]       = { { "75mm_leig18_seq(ger)", "75mm_leig18_seq2(ger)" }, "75mm_leig18" },
 	["pzgren_pios(ger)"] = { "pzgren_pios(ger)", "pioneers_42(ger)", "pioneers_41(ger)" },
@@ -307,6 +314,7 @@ CardPlaces = {
 	["flak36a_towed_ss"]           = { "flak36a_towed_ss", "how_aa(ger_ss)" },
 	["flak18a_towed_ss"]           = { "flak18a_towed_ss", "flak18a_ss(ger_ss)" },
 	["sfh18_towed_ss"]             = { "sfh18_towed_ss", "how_a(ger_ss)" },
+	["np_sdkfz251_9_ss(ger_ss)"]    = { "np_sdkfz251_9_ss(ger_ss)", "np_sdkfz251_9_43_ss(ger_ss)" },  -- 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
 	["morser18_ss"]                = { "morser18_ss", "morser18(ger_ss)" },
 	["pak44_towed_ss"]             = { "pak44_towed_ss", "pak44_ss(ger_ss)" },
 	["sturmgrens(ger_ss)"] = { "sturmgrens(ger_ss)", "sturmgrens_44(ger_ss)" },
@@ -323,6 +331,7 @@ CardPlaces = {
 	["stormtroopers(ger2)"] = { "stormtroopers(ger2)", "stormtroopers_45(ger2)", "stormtroopers_44(ger2)" },
 	["elites_para(ger2)"] = { "elites_para(ger2)", "elites_para_44(ger2)" },
 	["volksgrens(ger2)"] = { "volksgrens(ger2)", "volksgrens_44(ger2)" },
+	["pzkpfw756"] = { "pzkpfw756", "pzkpfw756_43" }, -- 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
 	["volksgrens_sturm(ger2)"] = { "volksgrens_sturm(ger2)", "volksgrens_sturm_44(ger2)" },
 
 	-- UNITED STATES
@@ -331,6 +340,12 @@ CardPlaces = {
 	["m4a3_75_seq(usa)"] = { { "m4a3_75_seq(usa)", "m4a3_75_seqx2(usa)" }, "m4sherman", "m4a1" },
 	["m4a3e8_seq(usa)"]  = { { "m4a3e8_seq(usa)", "m4a3e8_seqx2(usa)" }, "m4sherman" },
 	["m10wolverine"]     = { "m10wolverine", "m10wolverine_42" },
+	-- 2026-12-30 owner: "Check shells by year for every unit and split where needed": the vehicles, guns and squads of one year
+	["m36"]              = { "m36", "m36_44" },
+	["m1_57mm"]          = { "m1_57mm", "m1_57mm_43" },
+	["60mm_brandt_usa"]  = { "60mm_brandt_usa", "60mm_brandt_usa_43" },
+	["mechanized_light_machine_gun(usa)"] = { "mechanized_light_machine_gun(usa)", "mechanized_light_machine_gun_43(usa)" },
+	["mechanized_combat_engineer(usa)"]   = { "mechanized_combat_engineer(usa)", "mechanized_combat_engineer_43(usa)" },
 	["m2a1l"]                      = { "m2a1l", "how_b(usa)" },
 	["bofors"]                     = { "bofors", "how_aa(usa)" },
 	["m114_towed"]                 = { "m114_towed", "how_a(usa)" },
@@ -338,14 +353,14 @@ CardPlaces = {
 	["m115_towed"]                 = { "m115_towed", "m115(usa)" },
 	["riflemans(usa)"] = { "riflemans(usa)", "riflemans_43(usa)" },
 	["smgs(usa)"] = { "smgs(usa)", "smgs_44(usa)", "smgs_43(usa)" },
-	["engineers(usa)"] = { "engineers(usa)", "engineers_42(usa)" },
-	["bazookers(usa)"] = { "bazookers(usa)", "bazookers_45(usa)" },
+	["engineers(usa)"] = { "engineers(usa)", "engineers_43(usa)", "engineers_42(usa)" },
+	["bazookers(usa)"] = { "bazookers(usa)", "bazookers_45(usa)", "bazookers_43(usa)" },
 	["snipers(usa)"] = { "snipers(usa)", "snipers_42(usa)" },
 	["elites(usa)"] = { "elites(usa)", "elites_43(usa)" },
 	["elites_101st(usa)"] = { "elites_101st(usa)", "elites_101st_45(usa)", "elites_101st_44(usa)" },
 	["stormtroopers(usa)"] = { "stormtroopers(usa)", "stormtroopers_43(usa)" },
 	["stormtroopers_heavy(usa)"] = { "stormtroopers_heavy(usa)", "stormtroopers_heavy_43(usa)" },
-	["mech_armor_rifles(usa)"] = { "mech_armor_rifles(usa)", "mech_armor_rifles_43(usa)", "mech_armor_rifles_42(usa)" },
+	["mech_armor_rifles(usa)"] = { "mech_armor_rifles(usa)", "mech_armor_rifles_43(usa)", "mech_armor_rifles_43b(usa)", "mech_armor_rifles_42(usa)" },
 	["stormtrooper5(usa)"] = { "stormtrooper5(usa)", "stormtrooper5_43(usa)", "stormtrooper5_42(usa)" },
 	["stormtrooper_at(usa)"] = { "stormtrooper_at(usa)", "stormtrooper_at_45(usa)" },
 	["flamers(usa)"] = { "flamers(usa)", "flamers_43(usa)" },
@@ -467,7 +482,7 @@ GunPairs = {
 -- the gun go there (robz_load.inc, {on move off} of the tractors) and drives back. 2026-12-24, all of them in the buy lists.
 GunTows = {
 	["155mm_mle1917"] = true, ["15_cm_sig33_towed"] = true, ["15_cm_sig33_towed_ss"] = true, ["25-pdr_towed"] = true,
-	["2cm_flakvierling38_towed"] = true, ["2cm_flakvierling38_towed_ss"] = true, ["3.7_towed"] = true,
+	["2cm_flakvierling38_towed"] = true, ["2cm_flakvierling38_towed_ss"] = true, ["3.7_towed"] = true, ["3.7_towed_43"] = true, ["3.7_towed_44"] = true,
 	["37mm_flak_36_towed"] = true, ["37mm_flak_36_towed_ger2"] = true, ["37mm_flak_36_towed_ss"] = true,
 	["61k_towed_guard"] = true, ["61k_towed_rus"] = true, ["bl45_towed"] = true, ["bl6_towed"] = true, ["bl72_towed"] = true,
 	["bofors_towed"] = true, ["bofors_towed_eng"] = true, ["bs3_towed"] = true, ["bs3_towed_guard"] = true,
@@ -485,7 +500,7 @@ GunTows = {
 	["pak44_towed_ss"] = true, ["qf17_towed"] = true, ["sfh18_towed"] = true, ["sfh18_towed_fin"] = true, ["sfh18_towed_ger2"] = true,
 	["sfh18_towed_ss"] = true, ["t4_75mm_towed"] = true, ["t90_75m_towed"] = true, ["t91_105mm_towed"] = true,
 	["t96_150mm_towed"] = true, ["type4_200mm_towed"] = true, ["type_89_towed"] = true, ["zis2_towed"] = true,
-	["zis2_towed_guard"] = true, ["zis3_towed"] = true, ["zis3_towed_guard"] = true,
+	["zis2_towed_guard"] = true, ["zis2_towed_guard_43"] = true, ["zis3_towed"] = true, ["zis3_towed_guard"] = true,
 }
 
 -- The single soldier that takes empty flags: "riflemans2(<army>)" in every army but this one, whose cards have their own

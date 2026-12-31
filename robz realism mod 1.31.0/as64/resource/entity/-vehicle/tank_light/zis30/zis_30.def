@@ -164,9 +164,9 @@
 
 	{extender "inventory"
 		{box
-			{item "bullet57 rus aphebc" 27}
+			{item "bullet57 rus aphebc" 31}	; 2026-12-30 load fix (owner: "Check shells by year for every unit and split where needed"; APCR not before 1943 (base Gates of Hell); the unit is sold 1941 to 1943 only): was 27, total kept
 			{item "bullet57 rus fg" 32}
-			{item "bullet57 rus apcr" 4}
+			;{item "bullet57 rus apcr" 4}	; 2026-12-30 load fix (owner: "Check shells by year for every unit and split where needed"; APCR not before 1943 (base Gates of Hell); the unit is sold 1941 to 1943 only): out, count moved to the round(s) below or above, total kept
 			{item "ammo dt29_mag" 480}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 120 AP below, was 600
 			{item "ammo dt29_mag ap" 120}
 		}
@@ -249,7 +249,7 @@
 		{speed2 80}
 	}
 	{tag "sgf_10 sgr_8 sgs_8 sgtf_10 sgts_10 sgtr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm, side 8 mm, turret front 10 mm, side 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
-	{tag "robz_nxt_56 robz_nxr_18 robz_ckv robz_pm_zis_30 robz_prk_68 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet57_rus_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 7.51 kg (count 147.89, other 19), explodes over 2 kg = count 58.4 (bucket 56), 19.7 counts per kg (bucket 18); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 65.52 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_56 robz_nxr_18 robz_ckv robz_pm_zis_30 robz_prk_68 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet57_rus_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 7.67 kg (count 150.89, other 19), explodes over 2 kg = count 58.34 (bucket 56), 19.67 counts per kg (bucket 18); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 65.52 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
 	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
 	{tag "fuel_petrol"}

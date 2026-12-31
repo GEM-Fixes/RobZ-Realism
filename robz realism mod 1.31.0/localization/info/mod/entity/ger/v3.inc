@@ -12,6 +12,9 @@
 ; [new] card "np_sdkfz251_9" cost 280 lvl 1 | soldiers vehicle_supporter x3 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:93 | also under ger_ss/v3; cards np_sdkfz251_9, np_sdkfz251_9_ss(ger_ss)
 ; carddesc v1 c17e3abd 2026-12-10
 {"np_sdkfz251_9" "Armoured vehicle, light armour | Crew 3\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: AP 10, HEAT 7, HE 35\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"np_sdkfz251_9_42" "Armoured vehicle, light armour | Crew 3\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 87 mm at 180 m (HEAT)\n Rounds: AP 10, HEAT 7, HE 35\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+{"np_sdkfz251_9_43" "Armoured vehicle, light armour | Crew 3\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 100 mm at 180 m (HEAT)\n Rounds: AP 10, HEAT 7, HE 35\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; -- group d15 --
 ; [new] card "np_sdkfz234_1" cost 265 lvl 1 | soldiers tankman x2, tankman2 | tags 44 45 | units/ger/vehicles_44.set:98 | also under ger_ss/v3; cards np_sdkfz234_1, np_sdkfz234_1_ss(ger_ss)
 ; carddesc v1 b47f496d 2026-12-10

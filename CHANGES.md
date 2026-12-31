@@ -12,6 +12,66 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Every human skin checked, 41 repaired (2026-12-30, not run in the game)
+
+Owner: "load every single human skin and make sure none are "blue and distorted" from being setup with older human models".
+- All 830 skins (765 of the mod, 65 of the game) were drawn in three poses, then every mesh was measured against the skeleton of the
+  present human model (owner: "Are you sure you are fitting them to the newer human model?"). All fit: the worst is 1.6 off, a man is 36 tall.
+- The Romanians were checked on their own: all 34 soldiers, their 4 skins (summer, winter, desert), helmet and beret. No fault found, and
+  none in the installed 1.31.8. In 1.31.7 the Finnish, Estonian and Afrika Korps skins were distorted or blue; that was repaired on 27 December.
+- 41 skins had other picture faults, now repaired:
+  - the right half of the uniform picture was empty, so parts were black: Soviet coats (hands, collar, belt), US 82nd (collar, leg pockets),
+    US 101st medic, German paratrooper officer and medic (trousers, collar);
+  - a normal map was black or in the wrong format, so the light was wrong: Italian and Bulgarian tank crews, old Finnish and Estonian skins;
+  - wrong boot or pouch picture: waffen-pe-smock-mgun, ita-re-mvsn-officer (desert), ita-mas-smg (new smg1_pouch.mtl);
+  - 15 faces without a picture: six Waffen-SS paratrooper skins.
+- New check: `node tests/skins/check_skins.js` (about 80 seconds, 0 faults now). It compares the bone paths as the game does and measures the fit
+  of each mesh. Tried on the skins from before 27 December: it finds all eleven Finnish and Estonian ones and all three Afrika Korps ones.
+- The separate Workshop mod "Skins for Robz Realism Mod" is made for the old human model. With it on, 32 skins used by 139 RobZ soldiers are blue.
+
+## Units by shell year in every army (2026-12-30, not run in the game)
+
+Owner: "Check shells by year for every unit and split where needed. Update buys and conquest." and
+"44-45 is being left untouched remember. It gets its own units for now".
+- Germany: PaK 38, PaK 38 Elite, sIG 33, Grille, StuG III G, Sd.Kfz. 251/9, StuIG 33B and PzKpfw 756(r) have units for their early years.
+  In 1944 the Volksgrenadier Sturm Platoon, the Das Reich veterans and the Stosstrupp carry the Panzerfaust 60, not the 100.
+- Britain: 2-pounder APCBC from 1943 (Matilda IIA), AP for the Crusader II of 1941 and 1942; 6-pounder APCBC in 1943 (Churchill IV,
+  Crusader III); M72 AP for the Sherman II and V of 1942; 3-inch APCBC for the M10 and M61 for the M3 Lee from 1944; 3.7-inch gun with
+  SAP to 1943 and AP from 1944. The Archer is no longer sold in 1943.
+- USA: 57 mm M1 and T48 with AP only and the 60 mm mortar with HE only in 1942 and 1943; T15 GMC with AP and HE; M4 and M4A1 of 1942 with
+  AP in place of M61; M36 of 1944 without HVAP. Bazooka soldiers of 1942 and 1943 carry HEAT rockets only, the same number. The M4A3 is
+  no longer sold in 1943.
+- Soviet Union, Axis minors, Japan: 19 year units (T-34-57, ZIS-2, M-37, SU-76, OT-34, SU-122, BT-42, KV-85, IS-1, SU-85 Guards,
+  Semovente 75/18, Type 41, Chi-Ha, Type 91, Finnish KV-1 and PaK 38). The ZiS-30 loses its APCR.
+- The normal Assault Zones list 44-45 is unchanged: 1113 cards compared with the last commit, the same cards, units, loads, soldiers and
+  prices. The single years 41 to 45 and Conquest use the year units.
+- Ammunition fire: loadgate_gen.js gave the new units their rows, and 36 captured, foreign and other units that had none now have their
+  own tag (also the Bishop, whose tag named a round it no longer carries). Nine units of the 44-45 list would change too; they were left as
+  they are (N-959).
+- New units have their AS64 copies (499 pairs, 0 faults). The bot data test passes (96 of 96).
+
+## HE wears every component it reaches; wear for mine rollers and Tulip rails (2026-12-30, not run in the game)
+
+Owner: "How would you handle the other items that lack wear. Can we add handling for blast per component without compromising hitting weak points?"
+- One burst wears each component that it reaches, once, by the energy left there and the plate of that component ({on blast}, safety_pool.inc). Was: only the first part met by each blast layer.
+- A part that the shell itself hit is not worn again by its own burst. The body wear on heavy tank fronts is unchanged in the simulator.
+- Floor rule: a floor that breaks wears the body unless this burst already wore the body by two steps or more. Was: any part met first cancelled it.
+- Mine rollers (m4a3m, t34m): own pool of 10. An anti-tank mine is one step. Full pool: the drums come off, the tank lives, repair 30 s. Was: the first mine took them off.
+- Shells of 149 to 170 mm on mine rollers or on rocket tubes no longer count as a hit on the hull.
+- Tulip rails (both tanks): the launcher rules of the Calliope, repair 20 s, reload 60 s, no cook-off. Was: a rail could not be broken.
+- No wear, on purpose: bumper, glass, windows, ram, roller arms. Track volumes without a side: a blast gives no left or right.
+- New alerts: robz_wp_burst_no_side, robz_wp_roller_no_rung.
+- Files: tank.inc, robz_mine.inc, robz_nearmiss.inc, robz_rocket_launchers.inc, safety_pool.inc, safety_bighe.inc, m4a4_tulip.def, m4a4_firefly_tulip.def (and as64 twins).
+- Checked off the game: 12 tanks and half-tracks, 4 shells, 6 places. The share of knock-outs did not change; the roller tanks differ by less than chance.
+
+## M18 recoilless and bazooka: HE and smoke rounds burst on armor (2026-12-30, not run in the game)
+
+Owner: "No I meant the recoiless throws that error with its he" (alert robz_pierce_class_missing).
+- Cause: three launcher rounds had no burst setting (detonationThickness). They kept the penetration of the launcher (M18 76 mm, bazooka 100 mm), went through the plate and had no damage class there.
+- m18recoilless.fg, m18recoilless.wp and bazooka.wp now burst on any plate, as every gun HE and smoke round does.
+- The M18 HE round also has the size tag of a 57 mm gun HE shell, so a direct hit wears the part it meets. Before, it wore nothing.
+- All other rounds were checked: no other HE or smoke round of a gun, launcher or rifle has this gap.
+
 ## High explosive wears a vehicle through every plate; hull plate of the Sd.Kfz. 232 (2026-12-30, not run in the game)
 
 Owner: "Trace it. Fix the plate" (alert robz_pool_volume_unknown, 183 times in the last match log) and "No I meant the recoiless throws that error with its he".

@@ -17,6 +17,8 @@
 ; -- button hero, group h6 --
 ; [new] card "stosstrupp_hero(ger2)" cost 3 lvl 1 | soldiers ost_pzgren_sg44_pzfuast x4, ost_pzgren_g43_pzfaust x4, ost_pzgren_smg_pzfaust x2, ost_pzgren_mg34 x2 | vehicles sdkfz250_11 x2 | tags all 44 45 hero | units/ger2/vehicles_all.set:131
 {"stosstrupp_hero(ger2)" "Stosstrupp"}
+; stosstrupp_44_hero(ger2): the 1944 list, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"stosstrupp_44_hero(ger2)" "Stosstrupp"}
 ; -- button hero, group h5 --
 ; [new] card "sdkfz_234_3_hero(ger2)" cost 3 lvl 1 | soldiers tankman x2, tankman2 | vehicles sdkfz234_3 | tags all 44 45 hero | units/ger2/vehicles_all.set:133 | copy of sdkfz234_3 (with crew)
 {"sdkfz_234_3_hero(ger2)" "SdKfz 234/3"}

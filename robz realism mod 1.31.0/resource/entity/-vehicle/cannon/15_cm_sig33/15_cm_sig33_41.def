@@ -1,0 +1,108 @@
+; 15_cm_sig33_41: copy of 15_cm_sig33.def for the 41 and 42 sets only (year split 2026-12-30, owner: "Check shells by year for every unit and split where needed"). Keep the rest of this file the same as 15_cm_sig33.def
+{game_entity
+	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3, the parts below had volumes but no part, so a hit on them could never turn
+	;   them red or black; declared like np_52k.def shield (wheels like the vehicle.ext wheel macro). Was: no part.
+	{component "shield" {RepairTime 20}}	; volume shield
+	{props "15_cm_sig33"}	; the script blocks of 15_cm_sig33: sounds, smoke
+	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_large" "gun_mode_change" "big_weapons"}
+	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": infantry or mountain gun; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
+	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): 15 cm sIG 33, 1800 kg [H1], rules in robz_crash.inc
+	{PatherID "cannon.large"}
+	;{targetSelector "cannon_sup"}
+
+
+	("armor_medium")
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [G] 150mm_sig33.def:13 barrel and cradle, was 7
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 48 = 150mm_sig33 mean wall 68.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 10 [G] 150mm_sig33.def:10-11 solid wheel, was 14
+	{armor {setting "wheel" {thickness 4}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): steel disc or cast wheel with a solid rubber tyre 4 [E]: the disc counts (3 to 5 mm), the rubber adds no steel; [I] motor-towed sIG 33 pressed steel wheels with solid rubber tyres (GoH sorts it solid_wheel); was 10
+	{armor {setting "shield" {thickness 8}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): shield 8 [G] 150mm_sig33.def:14, was 4
+
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_pak40_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_pak40_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon1_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon1_right" 10}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet150 gers fg" 12}	; owner 2026-12-30: "Check shells by year for every unit and split where needed": was 6
+			{item "ammo bullet150 gers sm" 6}
+			{item "sandbag_kit2"}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "150mm_sig33" filling "ammo bullet150 gers fg" 1}	; 2026-12-30: was bullet150 ger fg, the round of the sFH 18
+			{rotate}
+			("abm_field_gun")
+		}
+		{place "gun1_2"
+			{type "gun_change_arty"}
+			{weapon "150mm_sig33_2"}
+			{basic}
+			{rotate}
+			{charger "gunner"}
+			{StationaryFiring}
+			("abm_howitzer")
+		}
+	}
+
+	{mass 1825}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": 15 cm sIG 33: travelling weight 1825 kg [H1] (https://www.quartermastersection.com/german/artillery/572/15cmsIG33); was {mass 1750}
+	{Extension "sig33.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.227) sy(0.3563) ox(-19.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.42 x 1.91 m [I] from the model, box 4.49 x 2.86 m, class l2w2, centre -0.98 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+
+	{bone "turret"
+		{limits -6 6}
+		{speed 0.001}
+	}
+	{bone "gun_rot"
+		{limits -4 73}
+		{speed 0.001}
+	}
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_pak40_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "cannon_zis3_charger_fire"}
+			{reload  "" "cannon_pak40_charger and cannon_pak40_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		{rotate_ik_Limit 0}
+	}
+
+	{Chassis "track"
+		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_medium")
+	}
+;{texmod "camo"}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 150 mm)
+	{tag "robz_nxt_39 robz_nxr_3"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 99.36 kg (count 278.4, other 0), explodes over 14.9 kg = count 41.76 (bucket 39), 2.8 counts per kg (bucket 3); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Make sure all components are part of their right group and with the right tags as well"): volume gun_rot joins part gun and gets the tag gun; it was no part (hits on it fed no part). Was: no {component} line, part none, no tag gun
+	{volume "gun_rot" {component "gun"} {tags "gun"}}
+	("robz_repair_spot" part(turret) x(-6.7) y(0.1) z(10) l(8) w(14) h(2))	; 2026-12-22 repair spot of part turret, was none
+}

@@ -32,7 +32,7 @@
 ; -- group h_dual_su_85 --
 ; [new] card "dual_su_85_hero(rus_guard)" cost 9.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles su85_guard, su85_guard | tags rus_guard medium hero 43 | units/rus_guard/vehicles_43-45.set:165
 ; carddesc v1 5a092c3a 2026-12-26
-{"dual_su_85_hero(rus_guard)" "Brings: 2 x SU-85 [Veteran]\n Each: medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm D5-S | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 19, APCR 8, HE 20\n Notes: no turret"}
+{"dual_su_85_hero(rus_guard)" "Brings: 2 x SU-85 [Veteran]\n Each: medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm D5-S | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 27, HE 20\n Notes: no turret"}
 ; -- group h_captured_hummel --
 ; [new] card "captured_hummel_hero(rus_guard)" cost 12.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles hummel | tags artillery heavy heavyart hero y45 rus_guard | units/rus_guard/vehicles_43-45.set:170
 ; carddesc v1 358d34a4 2026-12-26

@@ -6,6 +6,8 @@
 ; -- button hero, group h10 --
 ; [new] card "pack_artillery_detachment_hero(jap)" cost 4 lvl 1 | soldiers vehicle_supporter x4, tankman2 | vehicles type41_mountaingun x2 | tags all hero 42 43 44 45 | units/jap/vehicles_all.set:151 | in {content} of card "pack_artillery_detachment_hero(jap)"; also under jap/v2; cards type41_mountaingun, hero_dual_type41(jap)
 {"type41_mountaingun" "Type 41 75mm Mountain Gun"}
+; type41_mountaingun_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"type41_mountaingun_41" "Type 41 75mm Mountain Gun"}
 ; -- button hero, group h6 --
 ; [changed] card "marine_tank_hero(jap)" cost 4 lvl 1 | soldiers tankman x4, tankman2 | vehicles chi-ha120 | tags all hero 44 45 | units/jap/vehicles_all.set:154 | in {content} of card "marine_tank_hero(jap)"; also under jap/v4; cards chi-ha120, hero8(jap); copy of chi-ha120 (with crew)
 {"chi-ha120" "SNLF Chi-Ha (120)"}

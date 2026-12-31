@@ -1535,8 +1535,12 @@
 {"mp/rus/rus_bazooker" ("level_289" side(rus))}
 ;{price {class "at"} {tier "low"} {item "weapon bazooka"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 20} {addon 0} {kit 0} {extras 0} {mp 20} {cp 0.6} {cw 0.6}}
 {"mp/usa/usa_bazooker" ("level_32_v2" side(usa))}
+; usa_bazooker_43: as usa_bazooker without the WP rocket, 1943 only; 2026-12-30 owner: "Check shells by year for every unit and split where needed"
+{"mp/usa/usa_bazooker_43" ("level_32_v2" side(usa))}
 ;{price {class "at"} {tier "low"} {item "weapon bazooka"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 20} {addon 0} {kit 0} {extras 0} {mp 20} {cp 0.6} {cw 0.6}}
 {"mp/usa/usa_rifle_at" ("level_32_v2" side(usa))}
+; usa_rifle_at_43: as usa_rifle_at without the WP rocket, 1943 only; 2026-12-30 owner: "Check shells by year for every unit and split where needed"
+{"mp/usa/usa_rifle_at_43" ("level_32_v2" side(usa))}
 (define "level_33_v2"
 	{tags   "level_33 %side soldier"}
 	{cp     0.68}
@@ -1597,6 +1601,8 @@
 )
 ;{price {class "rifles"} {tier "high"} {item "garand"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 13} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 13.15} {cp 0.71} {cw 0.71}}
 {"mp/usa/usa_bazookerassist" ("level_293" side(usa))}
+; usa_bazookerassist_43: as usa_bazookerassist without the WP rocket, 1943 only; 2026-12-30 owner: "Check shells by year for every unit and split where needed"
+{"mp/usa/usa_bazookerassist_43" ("level_293" side(usa))}
 (define "level_294"
 	{tags   "level_294 %side soldier"}
 	{cp     0.78}
@@ -2435,6 +2441,8 @@
 )
 ;{price {class "at"} {tier "low"} {item "weapon bazooka"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 20} {addon 0} {kit 0} {extras 0} {mp 20} {cp 0.6} {cw 0.6}}
 {"mp/usa/usa_engineer_at" ("level_32_v2" side(usa))}
+; usa_engineer_at_43: as usa_engineer_at without the WP rocket, 1943 only; 2026-12-30 owner: "Check shells by year for every unit and split where needed"
+{"mp/usa/usa_engineer_at_43" ("level_32_v2" side(usa))}
 ; level_47_v2: buy-card fields, {tags "level_47 %side soldier"} {cp} {score} {basic} {breed} {cw}
 ;   side - text in {tags}
 ;   e.g. ("level_47_v2" side(rus_guard))
@@ -4441,6 +4449,8 @@
 )
 ;{price {class "carbines"} {tier "low"} {item "m1_carbine"} {skill 6} {vet_start 1} {skill_eff 6} {weapon 18} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 18.15} {cp 2.03} {cw 2.03}}
 {"mp/usa/usa_ranger_bazookaassist" ("level_470" side(usa))}
+; usa_ranger_bazookaassist_43: as usa_ranger_bazookaassist without the WP rocket, 1943 only; 2026-12-30 owner: "Check shells by year for every unit and split where needed"
+{"mp/usa/usa_ranger_bazookaassist_43" ("level_470" side(usa))}
 (define "level_471"
 	{tags   "level_471 %side soldier"}
 	{cp     2.05}
@@ -9317,6 +9327,17 @@
 )
 ; vg_pzf60: Panzerfaust 60 in place of the Panzerfaust 100, 1944; made from ger/ger_volksgren_pzfst
 {"mp/ger/vg_pzf60" ("level_756" side(ger))}
+; vg_stg_pzf60: Panzerfaust 60 in place of the Panzerfaust 100, StG 44, 1944; made from ger/ger_volksgren_pzfst2; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+; score: ger_volksgren_pzfst2 (12.74) less 0.12, the step from ger_volksgren_pzfst to vg_pzf60; cp and cw the same
+(define "vg_stg_pzf60_price"
+	{tags   "level_298 %side soldier"}
+	{cp     0.74}
+	{score  12.62}
+	{basic}
+	{breed}
+	{cw 0.74}
+)
+{"mp/ger/vg_stg_pzf60" ("vg_stg_pzf60_price" side(ger))}
 ; ap_miner_41: engineer with S-mines of 1941 with a bundle grenade, no Hafthohlladung; made from ger_ss/ap_miner
 {"mp/ger_ss/ap_miner_41" ("level_744" side(ger_ss))}
 ; at_miner_41: engineer with AT mines of 1941 with a bundle grenade, no Hafthohlladung; made from ger_ss/at_miner
@@ -9789,6 +9810,8 @@
 {"mp/usa/usa_101st_baz_m9" ("level_583" side(usa))}
 ; usa_abn_bazooka: airborne engineer with a bazooka M1A1; made from usa/usa_bazooker
 {"mp/usa/usa_abn_bazooka" ("level_58" side(usa))}
+; usa_abn_bazooka_43: as usa_abn_bazooka without the WP rocket, 1943 only; 2026-12-30 owner: "Check shells by year for every unit and split where needed"
+{"mp/usa/usa_abn_bazooka_43" ("level_58" side(usa))}
 ; usa_abn_flamer: airborne engineer with a flamethrower; made from usa/usa_engineer_flamer
 {"mp/usa/usa_abn_flamer" ("level_207" side(usa))}
 (define "level_789"

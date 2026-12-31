@@ -158,7 +158,7 @@
 
 	{extender "inventory"
 		{box
-			{item "ammo bullet40 eng apcbc" 75}
+			{item "ammo bullet40 eng ap" 75}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed". Was: "ammo bullet40 eng apcbc" 75 (2-pdr APCBC comes with 1943: crusaderii_43)
 			{item "ammo mg_besa belt red" 3150}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D8 Ammunition Bulletin 7 1940, [G] GoH, 0 % AP, safix AP line removed, was 3150
 		}
 	}
@@ -166,7 +166,7 @@
 		("restore_ik_time")
 		{place "gun"
 			{RestoreIKAfterAim}
-			{weapon "40mm_oqf2pdr_cxv" filling "ammo bullet40 eng apcbc" 1}
+			{weapon "40mm_oqf2pdr_cxv" filling "ammo bullet40 eng ap" 1}
 			{gunner "gunner"}
 
 			{charger "charger"}

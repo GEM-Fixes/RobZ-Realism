@@ -22,6 +22,8 @@
 ; [new] card "15_cm_sig33" cost 750 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 44 45 43 42 41 | units/ger/vehicles_44.set:53
 ; carddesc v1 5b92d063 2026-12-10
 {"15_cm_sig33" "Gun | Crew 2\n Gun: 150mm siG33 L/11 | range 190 m | pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 6, Smoke 6\n Notes: needs a tow"}
+; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"15_cm_sig33_41" "Gun | Crew 2\n Gun: 150mm siG33 L/11 | range 190 m\n Rounds: HE 12, Smoke 6\n Notes: needs a tow"}
 ; -- group c14 --
 ; [new] card "stuh42" cost 600 lvl 1 | soldiers tankman x4, tankman2 | tags medium 44 45 43 | units/ger/vehicles_44.set:56 | also under ger_ss/v2; cards stuh42, stuh42_ss(ger_ss)
 ; carddesc v1 fa1b77d6 2026-12-10
@@ -30,6 +32,8 @@
 ; [new] card "sig33b" cost 850 lvl 1 | soldiers tankman2, tankman x4 | tags medium 44 43 42 | units/ger/vehicles_44.set:57
 ; carddesc v1 b096a8b4 2026-12-10
 {"sig33b" "Medium self-propelled gun, heavy armour | Crew 5\n Gun: 150mm siG33 L/11 | range 190 m | pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 20, Smoke 4\n MGs: hull MG 34 (optic)\n Notes: no turret"}
+; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"sig33b_42" "Medium self-propelled gun, heavy armour | Crew 5\n Gun: 150mm siG33 L/11 | range 190 m\n Rounds: HE 26, Smoke 4\n MGs: hull MG 34 (optic)\n Notes: no turret"}
 ; -- group c15 --
 ; [new] card "brummbar_early" cost 1050 lvl 1 | soldiers tankman x3, tankman2 | tags medium 44 45 43 | units/ger/vehicles_44.set:58 | also under ger_ss/v2; cards brummbar_early, brummbar_ss(ger_ss)
 ; carddesc v1 5e937e3d 2026-12-10

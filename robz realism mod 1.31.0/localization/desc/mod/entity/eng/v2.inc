@@ -18,3 +18,7 @@
 ; -- group c8 --
 ; [new] card "qf6_42" cost 350 lvl 1 | soldiers vehicle_supporter x2 | tags 42 | units/eng/vehicles_42.set:30
 {"qf6_42" "QF 6-pdr"}
+; [new] vehicle of the cards how_aa(eng) and 3.7_towed_43, 1941 to 1943 | year split 2026-12-30, same name as the parent
+{"vickers_41" "3.7-Inch QF AA Mk.II"}
+; [new] vehicle of the cards how_aa(eng) of 1945 and 3.7_towed_44 | year split 2026-12-30, same name as the parent
+{"vickers_44" "3.7-Inch QF AA Mk.II"}

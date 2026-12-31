@@ -8,6 +8,7 @@
 ; [new] card "np_t15" cost 350 lvl 1 | soldiers vehicle_supporter x4 | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:82
 ; carddesc v1 a449d141 2026-12-10
 {"np_t15" "Armoured vehicle, light armour | Crew 4\n Gun: 75mm M1897A4 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 35, HE 24\n Does: tows guns\n Notes: open top"}
+{"np_t15_42" "Armoured vehicle, light armour | Crew 4\n Gun: 75mm M1897A4 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 35, HE 24\n Does: tows guns\n Notes: open top"}
 ; -- group d7 --
 ; [new] card "m3stuart_early" cost 280 lvl 1 | soldiers tankman x3, tankman2 | tags all 42 | units/usa/vehicles_42.set:57
 ; carddesc v1 279e4d5a 2026-12-10

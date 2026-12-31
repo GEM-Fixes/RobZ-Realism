@@ -6,6 +6,8 @@
 ; -- button v2, group c11 --
 ; [new] card "zis2_towed_guard" cost 472 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_rus, zis2_guard | tags all medium 43 44 45 | units/rus_guard/vehicles_43-45.set:36
 {"zis2_towed_guard" "Veteran ZiS 2 W/ M3"}
+; zis2_towed_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"zis2_towed_guard_43" "Veteran ZiS 2 W/ M3"}
 ; -- button v2, group c12 --
 ; [new] card "np_52k_43_towed_guard" cost 650 lvl 1 | soldiers vehicle_supporter x4 | vehicles t34m, np_52k_43_guard | tags medium 43 44 45 | units/rus_guard/vehicles_43-45.set:38
 {"np_52k_43_towed_guard" "Veteran 52k W/ T34M"}

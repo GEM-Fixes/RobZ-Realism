@@ -18,3 +18,5 @@
 ; -- group c15 --
 ; [new] card "type41_mountaingun" cost 300 lvl 1 | soldiers vehicle_supporter x2 | tags all artillery 42 43 44 45 | units/jap/vehicles_all.set:38
 {"type41_mountaingun" "Type 41 75mm mountain gun - light howitzer for mobile fire support. Quick to emplace; keep screened."}
+; type41_mountaingun_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"type41_mountaingun_41" "Type 41 75mm mountain gun - light howitzer for mobile fire support. Quick to emplace; keep screened."}

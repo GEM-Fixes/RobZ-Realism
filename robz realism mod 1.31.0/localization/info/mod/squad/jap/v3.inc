@@ -9,6 +9,8 @@
 ; -- group d4 --
 ; [new] card "chi-ha57" cost 200 lvl 1 | soldiers tankman x4, tankman2 | tags all light 42 43 44 45 | units/jap/vehicles_all.set:68
 {"chi-ha57" "Chi-Ha - 57mm short gun for HE support. Weak AT performance; rely on flanks and ambush."}
+; chi-ha57_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"chi-ha57_41" "Chi-Ha - 57mm short gun for HE support. Weak AT performance; rely on flanks and ambush."}
 ; -- group d5 --
 ; [new] card "chi-ha47" cost 200 lvl 1 | soldiers tankman x4, tankman2 | tags all light 42 43 44 45 | units/jap/vehicles_all.set:69
 {"chi-ha47" "Chi-Ha Kai - 47mm gun improves AT capability. Still a light tank; avoid head-on duels."}

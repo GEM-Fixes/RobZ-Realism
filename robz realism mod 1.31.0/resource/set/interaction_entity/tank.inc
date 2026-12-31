@@ -2527,24 +2527,89 @@
 			{call "robz_roller_wear"}
 		}
 	}
-	; 2026-11-30 owner 57.2: robz_roller_wear. A blast of energy 2 or more on the roller breaks it 1 time in 10
-	;   (a roller lasted several anti-tank mine blasts before its discs were changed) [I] [T].
+	; robz_roller_wear: a blast on the rollers wears their own pool (wp_roller_*, safety_pool.inc), never the hull. A full pool breaks the
+	;   rollers: the drums come off, the tank lives, the crew can put them back (repair 30 s).
+	;   An anti-tank mine is one step of ten: about ten mines, the same mean as before, but no luck any more [I] [T]. Other blasts over
+	;   energy 3.6: the table below by plate (Sherman discs 76 mm, T-34 discs 30 mm). A shell that hits the rollers feeds the pool through
+	;   robz_pool_direct; its own burst is skipped (sg_dh_roller).
+	;   2026-12-30 owner: "How would you handle the other items that lack wear". Was: energy 2 or more broke them 1 time in 10, a direct HE hit did nothing.
 	; ALERT robz_roller_hit_while_off (2026-11-30): a blast reached a roller volume while the roller is off; the
 	;   break handler turns those volumes off, so this should never run. Costs one tag test per roller blast.
+	; ALERT robz_wp_roller_no_rung (2026-12-30): a blast on the rollers found no plate tag: no wear. Should never run.
 	{on "robz_roller_wear"
 		{if tagged "robz_roller_off"
 			{con "ROBZ-ALERT robz_roller_hit_while_off: a blast reached a roller volume while the roller is off, in tank.inc mine_exploder robz_roller_wear"}
-			else min_energy 2
-			{if rand 0.1
-				{components "roller" break}
+			else tagged "sg_dh_roller"
+			else min_energy 3.6
+			{if stuff "mine" ("robz_wp_add" p(roller) steps(1) cap(10))
+				else
+				{tags remove "sg_b_d sg_b_h sg_b_l2 sg_b_l1 sg_b_f3 sg_b_f2 sg_b_f1"}
+				("robz_wp_plate_off")
+				{if volume "roller" {tags add "sgx_30"}
+					else volume "wheel" {tags add "sgx_70"}
+					else volume "wheel_work" {tags add "sgx_70"}
+					else {con "ROBZ-ALERT robz_wp_roller_no_rung: a blast on the rollers found no plate tag, no wear, in tank.inc mine_exploder robz_roller_wear"}
+				}
+				("sg_blast_part")
+				{call "robz_wp_steps_roller"}
+				{tags remove "sg_b_d sg_b_h sg_b_l2 sg_b_l1 sg_b_f3 sg_b_f2 sg_b_f1"}
+				("robz_wp_plate_off")
 			}
 		}
+	}
+	; the step table of the rollers, the same numbers as a track (safety_pool.inc). They stand in this block and not in the block tank: a unit
+	;   may react to 255 events at most. 2026-12-30. Was: none
+	{on "robz_wp_steps_roller"
+		{if tagged "sg_wdir"	; direct hit
+			{if tagged "sg_b_d" ("robz_wp_add" p(roller) steps(10) cap(10))
+				else tagged "sg_b_h" ("robz_wp_add" p(roller) steps(4) cap(10))
+				else tagged "sg_b_l2" ("robz_wp_add" p(roller) steps(1) cap(10))
+				else tagged "sg_b_l1" ("robz_wp_addq" p(roller) q(10) cap(10))
+				else tagged "sg_b_f3" ("robz_wp_addq" p(roller) q(6) cap(10))
+				else tagged "sg_b_f2" ("robz_wp_addq" p(roller) q(3) cap(10))
+				else tagged "sg_b_f1" ("robz_wp_addq" p(roller) q(1) cap(10))
+			}
+			else	; blast
+			{if tagged "sg_b_d" ("robz_wp_add" p(roller) steps(4) cap(10))
+				else tagged "sg_b_h" ("robz_wp_add" p(roller) steps(2) cap(10))
+				else tagged "sg_b_l2" ("robz_wp_add" p(roller) steps(1) cap(10))
+				else tagged "sg_b_l1" ("robz_wp_addq" p(roller) q(10) cap(10))
+				else tagged "sg_b_f3" ("robz_wp_addq" p(roller) q(6) cap(10))
+				else tagged "sg_b_f2" ("robz_wp_addq" p(roller) q(3) cap(10))
+				else tagged "sg_b_f1" ("robz_wp_addq" p(roller) q(1) cap(10))
+			}
+		}
+	}
+	{on "robz_wp_full_roller"
+		{if work "roller" 1
+			{components "roller" break}
+			{damage_report "roller" "<c(FFFF00)>Mine roller damaged<c(FFFFFF)>"}
+		}
+		("robz_wp_reset" p(roller))
+	}
+	; robz_roller_hold: the core of an anti-tank mine (energy 40) goes through any roller disc, and the engine then breaks the part at the first
+	;   mine. The pool decides instead: tag rr_m holds the part for this break, {on break} mends it at once (as the launcher rails do).
+	;   2026-12-30 owner: "How would you handle the other items that lack wear". Was: none, the first mine under a roller took it off, and the old roll of 1 in 10 never counted
+	(define "robz_roller_hold"
+		{if component "roller"
+			{if stuff "mine"
+				{if work "roller" 1 {tags add "rr_m"}{delay 0.1 {tags remove "rr_m"}}}
+			}
+		}
+	)
+	{on break_armor
+		("robz_roller_hold")
+	}
+	{on break_armor_again
+		("robz_roller_hold")
 	}
 	; 2026-11-30 owner 57.2: roller broken: drums hidden, drum volumes off (both Sherman drums, the T-34 roller).
 	; ALERT robz_roller_double_break (2026-11-30): the roller part broke while robz_roller_off was still set: a
 	;   repair did not clear the tag, or the engine broke a broken part again. Costs one tag test per roller break.
 	{on break
 		{if component "roller"
+			{if tagged "rr_m" {component repair}	; 2026-12-30: a mine wore the rollers but the pool is not full. Was: none
+				else
 			{if tagged "robz_roller_off"
 				{con "ROBZ-ALERT robz_roller_double_break: the roller part broke while robz_roller_off was set, in tank.inc mine_exploder on break"}
 			}
@@ -2556,6 +2621,7 @@
 			{volumes "wheel" disable all}
 			{volumes "wheel_work" disable all}
 			{volumes "roller" disable all}
+			}
 		}
 	}
 	; 2026-11-30 owner 57.2: roller repaired: stopped drum back (the next move swaps to the working drum).
@@ -2563,14 +2629,18 @@
 	;   the part broke by a path that skipped the break handler. Costs one tag test per roller repair.
 	{on repair
 		{if component "roller"
+			{if tagged "rr_m"	; 2026-12-30: the mend of {on break} above, the drums never came off. Was: none
+				else
 			{if not tagged "robz_roller_off"
 				{con "ROBZ-ALERT robz_roller_repair_untracked: the roller part was repaired but robz_roller_off was not set, in tank.inc mine_exploder on repair"}
 			}
 			{tags remove "robz_roller_off"}
+			("robz_wp_reset" p(roller))	; 2026-12-30: repaired rollers start with an empty wear pool. Was: no pool
 			{bone show "wheel"}
 			{bone show "wheelroller"}
 			{volumes "wheel" enable all}
 			{volumes "roller" enable all}
+			}
 		}
 	}
 }

@@ -18,6 +18,7 @@
 ; [new] card "engineers(usa)" cost 271 lvl 1 | soldiers usa_engineer_squadleader, usa_engineer_grenadier x2, usa_engineer_at, usa_engineer_flamer, usa_engineer x4, usa_engineer2, usa_engineer3, usa_engineer4 | tags infantry all inf_only 39 40 41 42 43 44 45 | units/usa/squads_43-45.set:16
 ; carddesc v1 d5273d87 2026-12-10
 {"engineers(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x11, M1 Garand w/ M7 Grenade Launcher x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (5 rockets), M9A1 Anti-tank grenade (HEAT) ~3, AT mine x9\n Grenades: Mk2 grenade x16, M2A1 Frag grenade ~12, Satchel charge x10\n Smoke: ~3 | Mines: AP mine x36, Mine Detector\n Tools: Shovel and bags x10, Small shovel x12, Trench shovel x8, Hedgehog, Barbed wire"}
+{"engineers_43(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x11, M1 Garand w/ M7 Grenade Launcher x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (5 rockets), M9A1 Anti-tank grenade (HEAT) ~3, AT mine x9\n Grenades: Mk2 grenade x16, M2A1 Frag grenade ~12, Satchel charge x10\n Smoke: ~3 | Mines: AP mine x36, Mine Detector\n Tools: Shovel and bags x10, Small shovel x12, Trench shovel x8, Hedgehog, Barbed wire"}
 ; -- group squad_6 --
 ; [new] card "specialinf(usa)" cost 211 lvl 1 | soldiers usa_marine_sgt, usa_marine_rifle x4, usa_marine_grenadier, usa_marine_bar x3, usa_marine_barassist x3, usa_marine_shotgun | tags infantry all inf_only 42 43 44 45 | units/usa/squads_43-45.set:20
 ; carddesc v1 a404ebb5 2026-12-10

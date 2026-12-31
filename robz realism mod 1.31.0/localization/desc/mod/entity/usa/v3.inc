@@ -9,9 +9,11 @@
 ; -- group d2 --
 ; [new] card "np_t48" cost 375 lvl 1 | soldiers vehicle_supporter x4 | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:81
 {"np_t48" "T48 57mm GMC"}
+{"np_t48_43" "T48 57mm GMC"}
 ; -- group d3 --
 ; [new] card "np_t15" cost 350 lvl 1 | soldiers vehicle_supporter x4 | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:82
 {"np_t15" "T15 75mm GMC"}
+{"np_t15_42" "T15 75mm GMC"}
 ; -- group d4 --
 ; [changed] card "m20" cost 155 lvl 1 | soldiers vehicle_supporter x2 | tags all 43 44 45 | units/usa/vehicles_43-45.set:84
 {"m20" "M20 Scout Car"}

@@ -49,7 +49,7 @@
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(sgrw_34_ss) vehicle1(sgrw_34) crew(2) charge(10) tags(all 39 40 mortar 41 42 43 44) group(c6) button(v2) level(1) cost(320) fore(-2.0))		;30sec
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(sgrw_42_ss) vehicle1(sgrw_42) crew(2) charge(60) tags(all mortar 42 43 44) group(c7) button(v2) level(1) cost(838) fore(-9.0))			;600sec ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(670)
 
-("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak38_ss) vehicle1(pak38) crew(2) charge(10) tags(all 40 41 42 43 44) group(c9) button(v2) level(1) cost(180) fore(-14.0))			;300sec
+("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak38_ss) vehicle1(pak38_41) crew(2) charge(10) tags(all 40 41 42 43 44) group(c9) button(v2) level(1) cost(180) fore(-14.0))			;300sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": vehicle1 was pak38
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_pak40_ss) vehicle1(np_pak40) crew(2) charge(20) tags(all medium 42 43 44) group(c10) button(v2) level(1) cost(400) fore(-19.0))			;400sec
 
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak43_ss) vehicle1(pak43) crew(2) charge(60) tags(all heavy 43 44) group(c11) button(v2) level(1) cost(850) fore(-19.0))				;1200sec
@@ -86,7 +86,7 @@
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz251_10_ss) vehicle1(np_sdkfz251_10) crew(4) charge(10) tags(all 39 40 41 42 43 44) group(d2) button(v3) level(1) cost(200) fore(-23.0))		;240sec
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz250_9_ss) vehicle1(np_sdkfz250_9) crew(3) charge(10) tags(all 39 40 41 42 43 44) group(d4) button(v3) level(1) cost(210) fore(-31.0))		;320sec
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz251_17_ss) vehicle1(np_sdkfz251_17) crew(3) charge(10) tags(all 39 40 41 42 43 44) group(d5) button(v3) level(1) cost(220) fore(-31.0))		;320sec
-("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz251_9_ss) vehicle1(np_sdkfz251_9) crew(3) charge(10) tags(all 39 40 41 42 43 44) group(d6) button(v3) level(1) cost(280) fore(-31.0))		;320sec
+("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz251_9_ss) vehicle1(np_sdkfz251_9_43) crew(3) charge(10) tags(all 39 40 41 42 43 44) group(d6) button(v3) level(1) cost(280) fore(-31.0))		;320sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": vehicle1 was np_sdkfz251_9
 ("unit_tank_info_sided" side(ger_ss) name(pz1b_ss) vehicle1(pz1b) crew1(1) crew2(1) charge(10) tags(all 39 40 41 42 43 44) group(d7) button(v3) level(1) cost(195) fore(-31.0))		;320sec
 ("unit_tank_info" side(ger_ss) name(sdkfz223_ss) vehicle1(sdkfz223) crew1(1) crew2(1) charge(10) tags(all 39 40 41 42 43 44) group(d8) button(v3) level(1) cost(195) fore(-31.0))		;320sec
 ("unit_tank_info_sided" side(ger_ss) name(pz1_ss) vehicle1(pz1) crew1(2) crew2(1) charge(10) tags(all 41 42 43) group(d9) button(v3) level(1) cost(235) fore(-35.0))				;360sec

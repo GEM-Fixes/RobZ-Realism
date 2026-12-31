@@ -15,6 +15,8 @@
 ; -- group c9 --
 ; [new] card "t91_105m" cost 450 lvl 1 | soldiers vehicle_supporter x2 | tags all artillery 42 43 44 45 | units/jap/vehicles_all.set:49
 {"t91_105m" "105mm Type 91 howitzer - general-purpose indirect fire. Provides standoff HE; beware counter-battery."}
+; t91_105m_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"t91_105m_41" "105mm Type 91 howitzer - general-purpose indirect fire. Provides standoff HE; beware counter-battery."}
 ; -- group 11 --
 ; [new] card "ho-ni2" cost 780 lvl 1 | soldiers tankman x2, tankman2 | tags all artillery 43 44 45 | units/jap/vehicles_all.set:55
 {"ho-ni2" "Ho-Ni 2 SP howitzer - open-top assault gun for HE support. Avoid prolonged exposure to AT fire."}

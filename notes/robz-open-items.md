@@ -3068,8 +3068,27 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   notes/robz-conquest-squad-experience-plan.md. Nothing built. Three questions: replacements two levels weaker in
                   squads of skill 5 and up (rec yes, after a trial); Das Reich squads for the whole 2nd SS Panzer at 40 to 52 %
                   more (rec yes); replace the neutral profile A by researched values (rec yes, later).
-            N-954 OPEN 2026-12-30 the cook-off tag of the Bishop still says robz_cki_s_bullet89_fg (build/loadgate); its rounds are
-                  bullet88 eng now. Run loadgate_gen.js for it and look at the cook-off [I].
+            N-957 TEST 2026-12-30 HE wear per component, rollers, Tulip rails, M18 (CHANGES 2026-12-30). In game: (1) 105 mm HE
+                  at the side of a Tiger: track and hull both show wear; (2) an M4A3 with roller drives over anti-tank mines:
+                  the drums come off at about the tenth, the tank lives, the crew puts them back; (3) HE or MG at the Tulip
+                  rails: no rockets until the repair; (4) M18 HE and WP and bazooka WP at a Panzer IV: burst on the plate, no
+                  robz_pierce_class_missing in game.log [T]. Open: 105 mm on a Firefly Tulip rail and 150 mm on either
+                  Tulip still knock the tank out off the game, as before. Ten mines per roller is an estimate [I].
+            N-960 TEST 2026-12-30 human skins (CHANGES 2026-12-30). In game, with "Skins for Robz Realism Mod" off: mp/rus/coat_rifle has
+                  coloured hands and collar, axm_ita_tankman a normal jacket, usa_glider_rifle a coloured collar and pocket [T].
+                  Open: six map files name soldiers that do not exist, who would stand there blue; probably editor leftovers [I]:
+                  3v3_sidi_abdel_rahman/0.mi, 4v4_stanlingrad_2/0.mi, 3v3_malmedy/01.mi, 5v5_narva/01.mi,
+                  6v6_desert_plains/test.mi, 8v8_mogilev/0.mi. Small black gaps in US airborne and Ranger straps are left.
+            N-958 TEST 2026-12-30 units by shell year (CHANGES 2026-12-30). In game: buy a new unit of each army in 41, 42, 43, 44
+                  and 45 and look at its rounds, sound, smoke and wreck; bots buy them; the 44-45 list looks as before [T].
+                  Open: no 37 mm M51 APC round for the M5A1, M8, Dodge WC55 and M3 Lee; the first use of the M36B1 in 1944
+                  has no date; ot34_42 is still named "Mod. 1943"; the normal 42 list sells the Resita gun (Model 1943) and
+                  the 41 list the Sd.Kfz. 251/9 of 1942; the ordinary ISU-122 is missing in 45.
+            N-959 ASK 2026-12-30 nine units of the 44-45 list have an ammunition fire tag that is missing or written by hand
+                  (PaK 40 issue, Fiat 35 engineer truck, Tiger ace foreign, Marder II x2, Hetzer foreign, Soviet M10, Soviet
+                  M4A2, Churchill IV foreign). loadgate_gen.js --check lists them. Left alone, because 44-45 stays untouched;
+                  a later --apply would write them.
+            N-954 DONE 2026-12-30 the cook-off tag of the Bishop now names bullet88 eng (loadgate_gen.js).
 
 ## 4. Edge cases and known risks
 

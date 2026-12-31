@@ -13,6 +13,8 @@
 ; [new] card "volksgrenadier_sturm_platoon_hero(ger)" cost 3 lvl 1 | soldiers ger_volksgren_sl_stg x2, ger_volksgren_sl_smg, ger_volksgren_sl_asst x3, ger_volksgren_stg44 x5, ger_volksgren_pzfst2 x2, ger_volksgren_smg, ger_volksgren_sa x3, ger_volksgren_rifle x6, ger_volksgren_mg x2, ger_volksgren_mg_asst, ger_volksgren_mg_asst3, ger_volksgren_grenadier x3, volksgren_at, volksgren_at2 | tags infantry all hero 44 ...
 ; carddesc v1 52d02694 2026-12-11
 {"volksgrenadier_sturm_platoon_hero(ger)" "Men 32 | Skill 2 (6 leaders 3, 2 men 5)\n Rifles: G43 x4, Karabiner 98k x11, Karabiner 98k Gewehrgranatgerat x3\n SMGs: StG 44 x9, MP 40 x5 | MGs: MG 42 x2\n AT: Panzerfaust 60 ~3 (10 rockets), Panzerfaust 100 ~1, Panzerfaust 30 ~2, RPzB 54 'Panzerschreck', Gew.Pz.Gr.40 Gross ~15, Hafthohlladung AT grenade x2\n Grenades: M24 grenade ~37, M24x5 bundle grenade ~2, Gew.Spr.Gr. ~33\n Smoke: ~15 | Tools: Small shovel x32, MG barrel case x2\n Builds: shovel scrape"}
+; volksgrenadier_sturm_platoon_44_hero(ger): the 1944 list, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"volksgrenadier_sturm_platoon_44_hero(ger)" "Men 32 | Skill 2 (6 leaders 3, 2 men 5)\n Rifles: G43 x4, Karabiner 98k x11, Karabiner 98k Gewehrgranatgerat x3\n SMGs: StG 44 x9, MP 40 x5 | MGs: MG 42 x2\n AT: Panzerfaust 60 ~4 (10 rockets), Panzerfaust 30 ~2, RPzB 54 'Panzerschreck', Gew.Pz.Gr.40 Gross ~15, Hafthohlladung AT grenade x2\n Grenades: M24 grenade ~37, M24x5 bundle grenade ~2, Gew.Spr.Gr. ~33\n Smoke: ~15 | Tools: Small shovel x32, MG barrel case x2\n Builds: shovel scrape"}
 ; -- button hero, group h2 --
 ; [new] card "marder_iii_ausf_m_hero(ger)" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles marder_3m | tags all hero 44 45 43 42 | units/ger/vehicles_44.set:162 | copy of marder_3m (with crew)
 ; carddesc v1 5f7ba122 2026-12-10
@@ -81,6 +83,7 @@
 ; [new] card "pak38_elite_41(ger)" cost 3.0 lvl 1 | soldiers elite_vehicle_supporter x2, vehicle_supporter x2 | vehicles pak38_elite, ammo_box_ger_art | tags ger hero 41 | units/ger/vehicles_41.set:124
 ; carddesc v1 83adeb7c 2026-12-26
 {"pak38_elite_41(ger)" "Brings: 50mm PaK 38 [Elite], Heavy Ammunition Crate (German)\n 50mm PaK 38 [Elite]: Gun, crew 2 | 50mm PaK 38, range 210 m, pen 51 mm at 210 m (APCR) | AP 5, APCR 5, HEAT 5, HE 5 | needs a tow\n Heavy Ammunition Crate (German): Ammunition crate, crew 2 | resupplies ammunition nearby"}
+{"pak38_elite_41_y41_42(ger)" "Brings: 50mm PaK 38 [Elite], Heavy Ammunition Crate (German)\n 50mm PaK 38 [Elite]: Gun, crew 2 | 50mm PaK 38, range 210 m, pen 51 mm at 210 m (APCR) | AP 10, APCR 5, HE 5 | needs a tow\n Heavy Ammunition Crate (German): Ammunition crate, crew 2 | resupplies ammunition nearby"}
 ; -- group h_pak40_early --
 ; [new] card "pak40_early_hero(ger)" cost 3.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles np_pak40 | tags ger hero 41 | units/ger/vehicles_41.set:127
 ; carddesc v1 078c6d6a 2026-12-26
@@ -112,7 +115,7 @@
 ; -- group h_infantry_gun_platoon --
 ; [new] card "infantry_gun_platoon_hero(ger)" cost 8.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles 75mm_leig18, 75mm_leig18, 15_cm_sig33 | tags ger artillery hero 41 | units/ger/vehicles_41.set:149
 ; carddesc v1 04b3fda8 2026-12-26
-{"infantry_gun_platoon_hero(ger)" "Brings: 2 x 75mm LeIG 18, 150mm SIG 33\n 75mm LeIG 18: Infantry support gun, crew 2 | 75mm LeIG 18, range 180 m, pen 52 mm at 180 m (HEAT) | HEAT 5, HE 6 | needs a tow\n 150mm SIG 33: Gun, crew 2 | 150mm siG33 L/11, range 190 m, pen 185 mm at 190 m (HEAT) | HEAT 6, HE 6, Smoke 6 | needs a tow"}
+{"infantry_gun_platoon_hero(ger)" "Brings: 2 x 75mm LeIG 18, 150mm SIG 33\n 75mm LeIG 18: Infantry support gun, crew 2 | 75mm LeIG 18, range 180 m, pen 52 mm at 180 m (HEAT) | HEAT 5, HE 6 | needs a tow\n 150mm SIG 33: Gun, crew 2 | 150mm siG33 L/11, range 190 m | HE 12, Smoke 6 | needs a tow"}
 ; -- group h_nebelwerfer_28_32 --
 ; [new] card "nebelwerfer_28_32_hero(ger)" cost 9.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles nebelwerfer42 | tags ger artillery heavyart rocket hero 41 | units/ger/vehicles_41.set:152
 ; carddesc v1 76b4f895 2026-12-26
@@ -168,7 +171,7 @@
 ; -- group h_dual_stuig_33b --
 ; [new] card "dual_stuig_33b_hero(ger)" cost 8.0 lvl 1 | soldiers tankman2 x2, tankman x8 | vehicles sig33b, sig33b | tags ger medium hero 42 | units/ger/vehicles_42.set:180
 ; carddesc v1 07420825 2026-12-26
-{"dual_stuig_33b_hero(ger)" "Brings: 2 x StuIG 33B\n Each: medium self-propelled gun, heavy armour | Crew 5\n Gun: 150mm siG33 L/11 | range 190 m | pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 20, Smoke 4\n MGs: hull MG 34 (optic)\n Notes: no turret"}
+{"dual_stuig_33b_hero(ger)" "Brings: 2 x StuIG 33B\n Each: medium self-propelled gun, heavy armour | Crew 5\n Gun: 150mm siG33 L/11 | range 190 m\n Rounds: HE 26, Smoke 4\n MGs: hull MG 34 (optic)\n Notes: no turret"}
 ; -- group h_two_flak_18_artillery_gu --
 ; [new] card "two_flak_18_artillery_guns_42_hero(ger)" cost 12.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_sdkfz8, flak18a, np_sdkfz8, flak18a | tags ger artillery hero 42 | units/ger/vehicles_42.set:183
 ; carddesc v1 961fa4f8 2026-12-26
@@ -192,7 +195,7 @@
 ; -- group h_panzerkampfwagen_756r --
 ; [new] card "panzerkampfwagen_756r_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles pzkpfw756 | tags heavy hero 43 ger | units/ger/vehicles_43.set:191
 ; carddesc v1 6fb52beb 2026-12-26
-{"panzerkampfwagen_756r_hero(ger)" "Brings: PzKpfw 756(r)\n Tank, heavy armour | Crew 4 | Riders 6\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 37, APCR 4, HE 38\n MGs: coaxial MG 34 (optic), hull DT-29, rear DT-29"}
+{"panzerkampfwagen_756r_hero(ger)" "Brings: PzKpfw 756(r)\n Tank, heavy armour | Crew 4 | Riders 6\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 35, APCR 4, HEAT 5, HE 35\n MGs: coaxial MG 34 (optic), hull DT-29, rear DT-29"}
 ; -- group h_panzerwerfer_42 --
 ; [new] card "panzerwerfer_42_hero(ger)" cost 5.0 lvl 1 | soldiers tankman x2 | vehicles sdkfz4 | tags ger artillery heavyart rocket hero 43 | units/ger/vehicles_43.set:194
 ; carddesc v1 30889428 2026-12-26
@@ -253,7 +256,7 @@
 ; -- group h_astrakhan_long_range_pat --
 ; [new] card "astrakhan_long_range_patrol_hero(ger)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2, krad_sl x2, krad_rifle x22, vehicle_supporter x4 | vehicles np_sdkfz231, np_sdkfz231, r12_34, r12_34, kubel, kubel, r12_34, r12_34, kubel, kubel, pak38, pak38 | tags ger hero 42 | units/ger/vehicles_42.set:180
 ; carddesc v1 0219ed12 2026-12-27
-{"astrakhan_long_range_patrol_hero(ger)" "Brings: 2 x SdKfz 231, 4 x BMW R12 'MG-34', 4 x Kubel VW82, 2 x 50mm PaK 38, 24 men\n SdKfz 231: Armoured vehicle, light armour, crew 4 | 20mm KwK 30, range 160 m, pen 24 mm at 160 m (AP) | AP 40, APCR 80, HE 60 | MGs: coaxial MG 34 (optic) | tows guns\n BMW R12 'MG-34': Motorcycle, unarmoured, riders 1 | MGs: main MG 34\n Kubel VW82: Car, unarmoured, riders 4\n 50mm PaK 38: Medium AT gun, crew 2 | 50mm PaK 38, range 190 m, pen 61 mm at 190 m (APCR) | AP 5, APCR 5, HEAT 5, HE 5 | needs a tow\n Men 24 | Skill 5 (2 leaders 6)\n Weapons: Karabiner 98k x22, MP 40 x2"}
+{"astrakhan_long_range_patrol_hero(ger)" "Brings: 2 x SdKfz 231, 4 x BMW R12 'MG-34', 4 x Kubel VW82, 2 x 50mm PaK 38, 24 men\n SdKfz 231: Armoured vehicle, light armour, crew 4 | 20mm KwK 30, range 160 m, pen 24 mm at 160 m (AP) | AP 40, APCR 80, HE 60 | MGs: coaxial MG 34 (optic) | tows guns\n BMW R12 'MG-34': Motorcycle, unarmoured, riders 1 | MGs: main MG 34\n Kubel VW82: Car, unarmoured, riders 4\n 50mm PaK 38: Medium AT gun, crew 2 | 50mm PaK 38, range 190 m, pen 61 mm at 190 m (APCR) | AP 10, APCR 5, HE 5 | needs a tow\n Men 24 | Skill 5 (2 leaders 6)\n Weapons: Karabiner 98k x22, MP 40 x2"}
 ; -- group h_brandenburgers_in_captur --
 ; [new] card "brandenburgers_in_captured_lorries_hero(ger)" cost 4.0 lvl 1 | soldiers rus/sl_sa_41 x3, rus/rifle_sa x18, rus/smg_ppd_41 x6, rus/mgun_41 x3 | vehicles zis5, zis5 | tags ger hero 41 | units/ger/vehicles_41.set:134
 ; carddesc v1 5a878693 2026-12-27
@@ -273,7 +276,7 @@
 ; -- group h_sig_33_sf_africa --
 ; [new] card "sig_33_sf_africa_hero(ger)" cost 7.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles grille | tags artillery hero 42 ger | units/ger/vehicles_42.set:183
 ; carddesc v1 050d401f 2026-12-27
-{"sig_33_sf_africa_hero(ger)" "Brings: Grille Ausf. M\n Self-propelled artillery, light armour | Crew 5\n Gun: 150mm siG33 L/11 | range 280 m | direct fire to 190 m, pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 3, HE 4, Smoke 4\n Notes: open top, no turret"}
+{"sig_33_sf_africa_hero(ger)" "Brings: Grille Ausf. M\n Self-propelled artillery, light armour | Crew 5\n Gun: 150mm siG33 L/11 | range 280 m | direct fire to 190 m\n Rounds: HE 7, Smoke 4\n Notes: open top, no turret"}
 ; -- group h_captured_howitzer_pair --
 ; [new] card "captured_howitzer_pair_hero(ger)" cost 6.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles m30_1938, t20, 155mm_mle1917 | tags ger artillery hero 45 | units/ger/vehicles_45.set:181
 ; carddesc v1 6cc87640 2026-12-27

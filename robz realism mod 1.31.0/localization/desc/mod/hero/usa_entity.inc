@@ -28,6 +28,7 @@
 ; -- button hero, group h111 --
 ; [new] card "veteran_90mm_gmc_m36_slugger_hero(usa)" cost 12 lvl 1 | soldiers vet_tankman x4, vet_tankman2 | vehicles m36_vet | tags all 44 45 hero | units/usa/vehicles_43-45.set:142 | in {content} of card "veteran_90mm_gmc_m36_slugger_hero(usa)"; copy of m36_vet (with crew)
 {"m36_vet" "90mm GMC M36 'Jackson' [Veteran]"}
+{"m36_vet_44" "90mm GMC M36 'Jackson' [Veteran]"}
 ; -- button hero, group h11 --
 ; [new] card "veteran_m26_pershing_hero(usa)" cost 14 lvl 1 | soldiers vet_tankman x4, vet_tankman2 | vehicles m26_pershing_vet | tags all 45 hero | units/usa/vehicles_43-45.set:146 | in {content} of card "veteran_m26_pershing_hero(usa)"; copy of m26_pershing_vet (with crew)
 {"m26_pershing_vet" "M26 Pershing [Veteran]"}
@@ -40,3 +41,4 @@
 ; -- case standardized: moved here from the vanilla part (a lngsplit re-split puts these in buy-list order) --
 ; [changed] card "support_weapon_platoon_hero(usa)" cost 8 lvl 1 | soldiers vehicle_supporter x10 | vehicles 81mm_brandt_usa x2, m1_57mm x2, 30_browning_m1919a4 | tags all 42 43 44 45 hero | units/usa/vehicles_43-45.set:135 | in {content} of card "support_weapon_platoon_hero(usa)"; also under usa/v2; cards m1_57mm, hero10(usa)
 {"m1_57mm" "M1 AT Gun"}
+{"m1_57mm_43" "M1 AT Gun"}

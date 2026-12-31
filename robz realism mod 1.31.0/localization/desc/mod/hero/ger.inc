@@ -15,6 +15,8 @@
 ; -- button hero, group h22 --
 ; [new] card "volksgrenadier_sturm_platoon_hero(ger)" cost 3 lvl 1 | soldiers ger_volksgren_sl_stg x2, ger_volksgren_sl_smg, ger_volksgren_sl_asst x3, ger_volksgren_stg44 x5, ger_volksgren_pzfst2 x2, ger_volksgren_smg, ger_volksgren_sa x3, ger_volksgren_rifle x6, ger_volksgren_mg x2, ger_volksgren_mg_asst, ger_volksgren_mg_asst3, ger_volksgren_grenadier x3, volksgren_at, volksgren_at2 | tags infantry all hero 44 ...
 {"volksgrenadier_sturm_platoon_hero(ger)" "Volksgrenadier Sturm Platoon"}
+; volksgrenadier_sturm_platoon_44_hero(ger): the 1944 list, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"volksgrenadier_sturm_platoon_44_hero(ger)" "Volksgrenadier Sturm Platoon"}
 ; -- button hero, group h2 --
 ; [new] card "marder_iii_ausf_m_hero(ger)" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles marder_3m | tags all hero 44 45 43 42 | units/ger/vehicles_44.set:162 | copy of marder_3m (with crew)
 {"marder_iii_ausf_m_hero(ger)" "Marder III Ausf. M"}

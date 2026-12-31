@@ -9,6 +9,7 @@
 ; -- group f3 --
 ; [changed] card "m36" cost 950 lvl 1 | soldiers tankman x4, tankman2 | tags all 44 45 medium | units/usa/vehicles_43-45.set:115
 {"m36" "90mm GMC M36 'Jackson'"}
+{"m36_44" "90mm GMC M36 'Jackson'"}
 ; [new] card "m36b1" cost 1000 lvl 1 | soldiers tankman x4, tankman2 | tags all 44 45 medium | units/usa/vehicles_43-45.set:116
 {"m36b1" "90mm GMC M36B1 'Jackson'"}
 ; -- group f2 --

@@ -39,12 +39,12 @@
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(sgrw_34_ss) vehicle1(sgrw_34) crew(2) charge(10) tags(all 39 40 mortar 41 42 43 44) group(c6) button(v2) level(1) cost(320) fore(-2.0))		;30sec
 
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak36_ss) vehicle1(pak36_41) crew(2) charge(10) tags(all 39 40 41 42) group(c8) button(v2) level(1) cost(125) fore(-2.0))				;30sec	; 2026-11-29 (rounds-axis X7): pak36 -> pak36_41 (no Stielgranate 41 before 1942)
-("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak38_ss) vehicle1(pak38) crew(2) charge(20) tags(all 40 41 42 43 44) group(c9) button(v2) level(1) cost(250) fore(-14.0))			;300sec
+("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak38_ss) vehicle1(pak38_41) crew(2) charge(20) tags(all 40 41 42 43 44) group(c9) button(v2) level(1) cost(250) fore(-14.0))			;300sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": vehicle1 was pak38
 
 ("unit_howitzer" side(ger_ss) name(how_aa) vehicle2(flak36a) charge(60) tags(artillery all medium 39 40 41 42 43 44) group(c12) button(v2) level(1) cost(1100) fore(-14.0))			;900sec
 
 ("unit_vehicle_supporters_noinfo_sided" side(ger_ss) name(75mm_leig18_ss) vehicle1(75mm_leig18) crew(2) charge(60) tags(artillery all 40 41 42 43 44) group(c13) button(v2) level(1) cost(320) fore(-1.0))		;120sec
-("unit_vehicle_supporters_noinfo_sided" side(ger_ss) name(15_cm_sig33_ss) vehicle1(15_cm_sig33) crew(2) charge(60) tags(artillery all 39 40 41 42 43 44) group(c133) button(v2) level(1) cost(750) fore(-9.0))	;600sec
+("unit_vehicle_supporters_info_sided" side(ger_ss) name(15_cm_sig33_ss) vehicle1(15_cm_sig33_41) crew(2) charge(60) tags(artillery all 39 40 41 42 43 44) group(c133) button(v2) level(1) cost(750) fore(-9.0))	;600sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": vehicle1 was 15_cm_sig33; the macro with the info line shows the text of the unit
 
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(np_sdkfz8_flak_ss) vehicle1(np_sdkfz8_flak) crew(3) charge(60) tags(artillery all 39 40 41 42 43) group(c19) button(v2) level(1) cost(1150) fore(-14.0))		;900sec
 

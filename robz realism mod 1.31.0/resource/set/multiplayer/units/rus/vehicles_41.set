@@ -29,8 +29,10 @@
 ("unit_vehicle_supporters" side(rus) name(bm_37) breed(vehicle_supporter_41) crew(2) charge(10) tags(41 mortar) group(c7) button(v2) score(350) weight(2) points(5) level(1) cost(350) fore(-2.0))	;30sec
 ("unit_vehicle_supporters" side(rus) name(pm_38) breed(vehicle_supporter_41) crew(2) charge(60) tags(41 mortar) group(c8) button(v2) score(863) weight(2) points(13) level(1) cost(863) fore(-9.0))	;600sec ; 2026-12-23 owner: "Increase the cost of 107/4.2 through 150mm mortars as well as all mlrs with more than 10 rockets by 25 percent in mp, sp, and CP" - x 1.25, nearest whole, halves up: was cost(690) score(690) points(10)
 
-("unit_vehicle_supporters" side(rus) name(m37) breed(vehicle_supporter_41) crew(2) charge(10) tags(41) group(c9) button(v2) score(135) weight(2) points(5) level(1) cost(135) fore(-2.0))	;30sec
-("unit_vehicle_supporters" side(rus) name(zis2) breed(vehicle_supporter_41) crew(2) charge(20) tags(medium 41) group(c11) button(v2) score(475) weight(2) points(15) level(1) cost(475) fore(-25.0))	;520sec
+{"m37" {charge 10} {score 135} {tags "41 rus"} {group "c9"} {button "v2"} {cw 2} {cp 5} {content "m37_41 ( mp/rus/vehicle_supporter_41:2 )"} {info "m37_41"} {level 1} {cost 135} {fore -2.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 45 mm APCR in 1941 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_vehicle_supporters" name(m37)); was;30sec
+{"m37_41"  	("extra" t() sc(135) cw(2) cp(5))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "m37" above
+{"zis2" {charge 20} {score 475} {tags "medium 41 rus"} {group "c11"} {button "v2"} {cw 2} {cp 15} {content "zis2_41 ( mp/rus/vehicle_supporter_41:2 )"} {info "zis2_41"} {level 1} {cost 475} {fore -25.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 57 mm APCR before 1944 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_vehicle_supporters" name(zis2)); was;520sec
+{"zis2_41"  	("extra" t() sc(475) cw(2) cp(15))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "zis2" above
 ("unit_vehicle_supporters" side(rus) name(np_52k) breed(vehicle_supporter_41) crew(2) charge(30) tags(medium 41) group(c12) button(v2) score(700) weight(2) points(20) level(1) cost(700) fore(-25.0))	;780sec
 
 ("unit_howitzer" side(rus) name(how_aa) vehicle2(k61) charge(30) tags(medium 41) group(c14) button(v2) level(1) cost(250) fore(-6.0))				;210sec
@@ -68,7 +70,8 @@
 
 ("unit_tank" side(rus) name(t34_0) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 41) group(e2) button(v4) score(700) weight(0) points(15) level(1) cost(700) fore(-89.0))	;900sec
 ("unit_tank" side(rus) name(t34_41) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 41) group(e3) button(v4) score(725) weight(0) points(15) level(1) cost(725) fore(-89.0))	;900sec
-("unit_tank" side(rus) name(t34_1) breed1(tankman_41) breed2(tankman2_41) crew1(3) crew2(1) charge(10) tags(medium 41) group(e5) button(v4) score(750) weight(0) points(15) level(1) cost(750) fore(-99.0))	;1000sec
+{"t34_1" {charge 10} {score 750} {tags "medium 41 rus"} {group "e5"} {button "v4"} {cw 0} {cp 15} {content "t34_1_41 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {info "t34_1_41"} {level 1} {cost 750} {fore -99.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 57 mm APCR before 1944 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_tank" name(t34_1)); was;1000sec
+{"t34_1_41"  	("extra" t() sc(750) cw(0) cp(15))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "t34_1" above
 ; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
 ("unit_tank_info_sided" side(rus) name(mk2a) vehicle1(mk2a) crew1(3) crew2(1) charge(10) tags(medium 41) group(e15) button(v4) level(1) cost(550) fore(-77.0))
 
@@ -112,7 +115,7 @@
 ("squad_4" side(rus) name(rifle_platoon_41_hero) member1(squadleader_41:3) member2(rifle_41:19) member3(mgun_41:3) member4(mgun_asst_41:3) charge(120) tags(hero 41) group(h_rifle_platoon) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three squads in one buy with a short waiting time.
 
 ;------------------------------2x 45mm M1937 W/ T-20 Tractors------------------------------
-{"mechanized_45mm_battery_hero(rus)" {charge 240} {content "t20 ( mp/rus/vehicle_supporter_41:2 ) t20 ( mp/rus/vehicle_supporter_41:2 ) m37 ( mp/rus/vehicle_supporter_41:2 ) m37 ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus hero 41"} {group "h_mechanized_45mm_battery"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The T-20 tractor has no card in RobZ, and no gun of 1941 comes with a tractor.
+{"mechanized_45mm_battery_hero(rus)" {charge 240} {content "t20 ( mp/rus/vehicle_supporter_41:2 ) t20 ( mp/rus/vehicle_supporter_41:2 ) m37_41 ( mp/rus/vehicle_supporter_41:2 ) m37_41 ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus hero 41"} {group "h_mechanized_45mm_battery"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 45 mm APCR in 1941, was m37 ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The T-20 tractor has no card in RobZ, and no gun of 1941 comes with a tractor.
 
 ;------------------------------2x ZiS-3 (First Series)------------------------------
 {"dual_zis_3_1941_hero(rus)" {charge 300} {content "zis3_41 ( mp/rus/vehicle_supporter_41:2 ) zis3_41 ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus hero 41"} {group "h_dual_zis_3_1941"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Guns went from the factory to the front in 1941 before the adoption of February 1942, the normal card starts in 1942.
@@ -134,7 +137,7 @@
 {"dual_85mm_52_k_hero(rus)" {charge 620} {content "np_52k ( mp/rus/vehicle_supporter_41:2 ) np_52k ( mp/rus/vehicle_supporter_41:2 )"} {tags "rus medium hero 41"} {group "h_dual_85mm_52_k"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The strongest anti-tank guns of 1941 as a pair at a discount.
 
 ;------------------------------2x T-34-57------------------------------
-{"dual_t_34_57_hero(rus)" {charge 680} {content "t34_1 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) t34_1 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus medium hero 41"} {group "h_dual_t_34_57"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Tank hunters of which only about ten were made in 1941.
+{"dual_t_34_57_hero(rus)" {charge 680} {content "t34_1_41 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) t34_1_41 ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus medium hero 41"} {group "h_dual_t_34_57"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 57 mm APCR before 1944, was t34_1 ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Tank hunters of which only about ten were made in 1941.
 
 ;------------------------------KV-1 Mod. 1939------------------------------
 ("unit_vehicle_members_sided" side(rus) name(kv_1_mod_1939_hero) vehicle1(kv1_40) member1(tankman_41:3) member2(tankman2_41:1) charge(680) tags(hero 41) group(h_kv_1_mod_1939) button(hero) level(1) cost(9.0) fore(-0.838)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); First version, 141 built, no card in RobZ.

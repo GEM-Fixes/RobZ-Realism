@@ -11,8 +11,8 @@
 		{item "bandage" 5}
 		("give" item(grenade m61) count(2))
 		("give" item(grenade smoke) count(1))
-		{item "ammo bazooka" 3}
-		{item "ammo bazooka wp" 1 1}
+		{item "ammo bazooka" 4}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": the lists of 1942 and 1943 only; was 3
+		;{item "ammo bazooka wp" 1 1}	; 2026-12-30 year split: the WP rocket is not issued in 1942 and 1943, its count moved to the HEAT rockets, total kept
 		{in_hands 0}
 	}
 }

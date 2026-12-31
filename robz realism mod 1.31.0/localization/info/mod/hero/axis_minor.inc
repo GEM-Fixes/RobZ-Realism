@@ -52,11 +52,11 @@
 ; -- group h_dual_bt_42 --
 ; [new] card "dual_bt_42_hero(axis_minor)" cost 4.0 lvl 1 | soldiers axm_fin_tankman x6, axm_fin_tank_commander x2 | vehicles bt42, bt42 | tags axis_minor hero 43 | units/axis_minor/vehicles.set:171
 ; carddesc v1 31b4ccee 2026-12-26
-{"dual_bt_42_hero(axis_minor)" "Brings: 2 x BT-42\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m | pen 115 mm at 180 m (HEAT)\n Rounds: HEAT 3, HE 46"}
+{"dual_bt_42_hero(axis_minor)" "Brings: 2 x BT-42\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m\n Rounds: HE 49"}
 ; -- group h_bt_42_early --
 ; [new] card "bt_42_early_hero(axis_minor)" cost 3.0 lvl 1 | soldiers axm_fin_tankman x3, axm_fin_tank_commander | vehicles bt42 | tags hero 42 axis_minor | units/axis_minor/vehicles.set:174
 ; carddesc v1 4b5ffc0c 2026-12-26
-{"bt_42_early_hero(axis_minor)" "Brings: BT-42\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m | pen 115 mm at 180 m (HEAT)\n Rounds: HEAT 3, HE 46"}
+{"bt_42_early_hero(axis_minor)" "Brings: BT-42\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m\n Rounds: HE 49"}
 ; -- group h_l3_cc_pair --
 ; [new] card "l3_cc_pair_hero(axis_minor)" cost 3.0 lvl 1 | soldiers axm_ita_tankman x2, axm_ita_tankcommander x2 | vehicles l335c, l335c | tags axis_minor hero 42 | units/axis_minor/vehicles.set:177
 ; carddesc v1 c054d3e8 2026-12-26
@@ -132,7 +132,7 @@
 ; -- group h_finnish_captured_heavy_t --
 ; [new] card "finnish_captured_heavy_tanks_hero(axis_minor)" cost 8.0 lvl 1 | soldiers axm_fin_tankman x10, axm_fin_tank_commander x3 | vehicles kv1, t34_41, t34_41 | tags axis_minor heavy medium hero 43 | units/axis_minor/vehicles.set:242
 ; carddesc v1 4ce567a4 2026-12-26
-{"finnish_captured_heavy_tanks_hero(axis_minor)" "Brings: KV-1, 2 x T-34-76 Mod. 1941\n KV-1: Tank, heavy armour, crew 5, riders 6 | 76-mm ZIS-5, range 190 m, pen 87 mm at 190 m (HEAT) | AP 27, HEAT 5, HE 81 | MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29\n T-34-76 Mod. 1941: Tank, medium armour, crew 4, riders 4 | 76-mm F34, range 190 m, pen 63 mm at 190 m (AP) | AP 19, HE 57 | MGs: coaxial DT-29 (optic), hull DT-29"}
+{"finnish_captured_heavy_tanks_hero(axis_minor)" "Brings: KV-1, 2 x T-34-76 Mod. 1941\n KV-1: Tank, heavy armour, crew 5, riders 6 | 76-mm ZIS-5, range 190 m, pen 69 mm at 190 m (AP) | AP 32, HE 81 | MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29\n T-34-76 Mod. 1941: Tank, medium armour, crew 4, riders 4 | 76-mm F34, range 190 m, pen 63 mm at 190 m (AP) | AP 19, HE 57 | MGs: coaxial DT-29 (optic), hull DT-29"}
 ; -- group h_semovente_149_early --
 ; [new] card "semovente_149_early_hero(axis_minor)" cost 9.0 lvl 1 | soldiers axm_ita_tankman x3, axm_ita_tankcommander | vehicles m149 | tags medium hero 43 axis_minor | units/axis_minor/vehicles.set:245
 ; carddesc v1 54bbcadd 2026-12-26
@@ -164,7 +164,7 @@
 ; -- group h_semovente_7518_battery --
 ; [new] card "semovente_7518_battery_hero(axis_minor)" cost 5.0 lvl 1 | soldiers axm_ita_tankman x6, axm_ita_tankcommander x3 | vehicles m7518, m7518, m7518 | tags axis_minor medium hero 41 | units/axis_minor/vehicles.set:266
 ; carddesc v1 5ca04d60 2026-12-26
-{"semovente_7518_battery_hero(axis_minor)" "Brings: 3 x Semovente M40 Da 75/18\n Each: self-propelled gun, medium armour | Crew 3\n Gun: 7.5cm Ansaldo L/18 | range 180 m | pen 70 mm at 180 m (HEAT)\n Rounds: AP 13, HEAT 5, HE 25\n MGs: main Breda modello 38\n Notes: no turret"}
+{"semovente_7518_battery_hero(axis_minor)" "Brings: 3 x Semovente M40 Da 75/18\n Each: self-propelled gun, medium armour | Crew 3\n Gun: 7.5cm Ansaldo L/18 | range 180 m | pen 45 mm at 180 m (AP)\n Rounds: AP 18, HE 25\n MGs: main Breda modello 38\n Notes: no turret"}
 ; -- group h_autocannone_90_53 --
 ; [new] card "autocannone_90_53_hero(axis_minor)" cost 6.0 lvl 1 | soldiers axm_ita_vehicle_supporter x4 | vehicles 3ro | tags axis_minor hero 41 | units/axis_minor/vehicles.set:269
 ; carddesc v1 df9ff039 2026-12-26

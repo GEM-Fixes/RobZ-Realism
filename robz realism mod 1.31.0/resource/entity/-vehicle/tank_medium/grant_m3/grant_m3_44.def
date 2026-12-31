@@ -1,0 +1,21 @@
+; grant_m3_44: copy of grant_m3.def for the 1944 and 1945 sets only (year split 2026-12-30, owner: "Check shells by year for every unit and split where needed").
+; M61 APC-HE in place of M72 AP for the 75 mm gun, the number of rounds is the same. The load stands in grant_m3_44_body.inc.
+; Keep the rest of this file the same as grant_m3.def.
+; body in grant_m3_44_body.inc
+{game_entity
+	{props "grant_m3"}	; the script blocks of grant_m3: sounds, smoke
+	(include "grant_m3_44_body.inc")
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 20/20/20/20
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_m3 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{volume "gun2" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 19 = 37mm_m5 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{tag "sgf_45 sgr_40 sgs_40 sgtf_45 sgts_45 sgtr_45"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 40 mm, side 40 mm, turret front 45 mm, side 45 mm, rear 45 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
+	{tag "robz_nxt_68 robz_nxr_15 robz_ckv robz_pm_grant_m3_44 robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet37_us_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 19.31 kg (count 308.22, other 19), explodes over 2.9 kg = count 65.23 (bucket 68), 15.97 counts per kg (bucket 15); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 197.68 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.
+	;   Read by robz_fuelfire.inc (fuel_diesel / fuel_petrol). Was: no fuel tag (scripts took petrol)
+	{tag "fuel_petrol"}
+	; 2026-12-10 (owner: "mantlets are their own thing as long as a turret plate is behind them, this was established before"):
+	;   plate behind the mantlet (hull sponson 31 of 49 rays, mantletplate survey), so it is its own part mantlet.
+	;   Was: part gun ({component "gun"})
+	{volume "mantlet" {component "mantlet"}}
+
+}

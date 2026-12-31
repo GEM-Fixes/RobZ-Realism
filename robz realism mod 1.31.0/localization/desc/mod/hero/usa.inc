@@ -6,6 +6,7 @@
 ; -- button hero, group h2 --
 ; [new] card "heavy_rifle_squad_hero(usa)" cost 2 lvl 1 | soldiers usa_squadleader, usa_rifle x3, usa_rifle_grenadier x3, usa_mgun x2, usa_mgun_asst x2, usa_bazooker | tags infantry all inf_only 39 40 41 42 43 44 45 | units/usa/vehicles_43-45.set:124
 {"heavy_rifle_squad_hero(usa)" "Heavy Rifle Squad"}
+{"heavy_rifle_squad_43_hero(usa)" "Heavy Rifle Squad"}
 ; -- button hero, group h2561 --
 ; [new] card "marine_nightfighters_hero(usa)" cost 2 lvl 1 | soldiers usa_nightfighter_leader x3, usa_nightfighter_carbine x6 | tags infantry all inf_only 39 40 41 42 43 44 45 | units/usa/vehicles_43-45.set:126
 {"marine_nightfighters_hero(usa)" "Marine Nightfighters"}
@@ -21,6 +22,7 @@
 ; -- button hero, group h7 --
 ; [new] card "support_weapon_platoon_hero(usa)" cost 8 lvl 1 | soldiers vehicle_supporter x10 | vehicles 81mm_brandt_usa x2, m1_57mm x2, 30_browning_m1919a4 | tags all 42 43 44 45 hero | units/usa/vehicles_43-45.set:135
 {"support_weapon_platoon_hero(usa)" "Support weapon platoon"}
+{"support_weapon_platoon_43_hero(usa)" "Support weapon platoon"}
 ; -- button hero, group h5516 --
 ; [new] card "mechanized_marine_raiders_hero(usa)" cost 7 lvl 1 | soldiers tankman x6, tankman2 x2, usa_raiderchad x2, usa_raider x6, usa_raidergren x2, usa_raiderbar x6, usa_raiderasst x6, usa_raiderdemo x2 | vehicles lvt4 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:137
 {"mechanized_marine_raiders_hero(usa)" "Mechanized Marine Raiders"}
@@ -36,6 +38,7 @@
 ; -- button hero, group h111 --
 ; [new] card "veteran_90mm_gmc_m36_slugger_hero(usa)" cost 12 lvl 1 | soldiers vet_tankman x4, vet_tankman2 | vehicles m36_vet | tags all 44 45 hero | units/usa/vehicles_43-45.set:142 | copy of m36_vet (with crew)
 {"veteran_90mm_gmc_m36_slugger_hero(usa)" "Veteran 90mm GMC M36 Slugger"}
+{"veteran_90mm_gmc_m36_slugger_44_hero(usa)" "Veteran 90mm GMC M36 Slugger"}
 ; -- button hero, group h9 --
 ; [new] card "two_m7_priest_artillery_tanks_hero(usa)" cost 14 lvl 1 | soldiers tankman x8, tankman2 | vehicles m7 x2 | tags all artillery 42 43 44 45 hero | units/usa/vehicles_43-45.set:144
 {"two_m7_priest_artillery_tanks_hero(usa)" "Two M7 Priest Artillery Tanks"}

@@ -474,6 +474,7 @@
 {"37mm_flak_36_towed_ss" "Brings: 37mm FlaK 36 towed by SdKfz 251/1\n SdKfz 251/1: Armoured vehicle, light armour, crew 2, riders 8 | MGs: main MG 42 | tows guns, resupplies ammunition nearby | open top\n 37mm FlaK 36: AA gun, crew 2 | 37mm FlaK 36, range 170 m, pen 40 mm at 170 m (AP) | AP 80, HE 80 | needs a tow"}
 ; carddesc v1 8217c519 2026-12-10
 {"pak38" "Brings: 50mm PaK 38\n Medium AT gun | Crew 2\n Gun: 50mm PaK 38 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 5, APCR 5, HEAT 5, HE 5\n Notes: needs a tow"}
+{"pak38_41" "Brings: 50mm PaK 38\n Medium AT gun | Crew 2\n Gun: 50mm PaK 38 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 10, APCR 5, HE 5\n Notes: needs a tow"}
 ; carddesc v1 078c6d6a 2026-12-10
 {"np_pak40" "Brings: 75mm PaK 40\n Heavy AT gun | Crew 2\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 5, APCR 4, HEAT 5, HE 5\n Notes: needs a tow"}
 ; carddesc v1 fb3266f9 2026-12-10
@@ -488,6 +489,7 @@
 {"75mm_leig18_ss(ger_ss)" "Brings: 75mm LeIG 18\n Infantry support gun | Crew 2\n Gun: 75mm LeIG 18 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: HEAT 5, HE 6\n Notes: needs a tow"}
 ; carddesc v1 911de70d 2026-12-10
 {"15_cm_sig33_ss(ger_ss)" "Brings: 150mm SIG 33\n Gun | Crew 2\n Gun: 150mm siG33 L/11 | range 190 m | pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 6, Smoke 6\n Notes: needs a tow"}
+{"15_cm_sig33_41" "Brings: 150mm SIG 33\n Gun | Crew 2\n Gun: 150mm siG33 L/11 | range 190 m\n Rounds: HE 12, Smoke 6\n Notes: needs a tow"}
 ; carddesc v1 18c255d2 2026-12-10
 {"15_cm_sig33_towed_ss" "Brings: 150mm SIG 33 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 150mm SIG 33: Gun, crew 2 | 150mm siG33 L/11, range 190 m, pen 185 mm at 190 m (HEAT) | HEAT 6, HE 6, Smoke 6 | needs a tow"}
 ; carddesc v1 12215755 2026-12-10
@@ -530,6 +532,8 @@
 {"np_sdkfz250_9" "Brings: SdKfz 250/9\n Armoured vehicle, light armour | Crew 3\n Gun: 20mm KwK 30 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 65, APCR 80, HE 75\n MGs: coaxial MG 34 (optic)\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 7bdf4ad7 2026-12-10
 {"np_sdkfz251_9" "Brings: SdKfz 251/9\n Armoured vehicle, light armour | Crew 3\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: AP 10, HEAT 7, HE 35\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+{"np_sdkfz251_9_42" "Brings: SdKfz 251/9\n Armoured vehicle, light armour | Crew 3\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 87 mm at 180 m (HEAT)\n Rounds: AP 10, HEAT 7, HE 35\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+{"np_sdkfz251_9_43" "Brings: SdKfz 251/9\n Armoured vehicle, light armour | Crew 3\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 100 mm at 180 m (HEAT)\n Rounds: AP 10, HEAT 7, HE 35\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 c43c2ae8 2026-12-10
 {"sdkfz223" "Brings: SdKfz 223\n Armoured vehicle, light armour | Crew 2\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 4145ff83 2026-12-10
@@ -612,6 +616,9 @@
 {"qf17_towed" "Brings: QF 17-pdr towed by M5A1\n M5A1: Half-track, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n QF 17-pdr: Heavy AT gun, crew 2 | 76mm Mk.IV, range 230 m, pen 204 mm at 230 m (APCR) | AP 5, APCR 4, HE 5 | needs a tow"}
 ; carddesc v1 411d5aa5 2026-12-10
 {"3.7_towed" "Brings: 3.7-Inch QF AA Mk.II towed by M4A3M\n M4A3M: Minesweeper prime mover, medium armour, crew 2, riders 4 | MGs: roof .50 cal M2HB | tows heavy guns\n 3.7-Inch QF AA Mk.II: AA gun, crew 2 | 93mm 32pdr, range 230 m, pen 119 mm at 230 m (AP) | AP 5, HE 4 | needs a tow"}
+; 2026-12-30 owner: "Check shells by year for every unit and split where needed": 1943 and 1944 card, written by hand (no marker line)
+{"3.7_towed_43" "Brings: 3.7-Inch QF AA Mk.II towed by M4A3M\n M4A3M: Minesweeper prime mover, medium armour, crew 2, riders 4 | MGs: roof .50 cal M2HB | tows heavy guns\n 3.7-Inch QF AA Mk.II: AA gun, crew 2 | 93mm 32pdr, range 230 m, pen 95 mm at 230 m (AP) | AP 5, HE 4 | needs a tow"}
+{"3.7_towed_44" "Brings: 3.7-Inch QF AA Mk.II towed by M4A3M\n M4A3M: Minesweeper prime mover, medium armour, crew 2, riders 4 | MGs: roof .50 cal M2HB | tows heavy guns\n 3.7-Inch QF AA Mk.II: AA gun, crew 2 | 93mm 32pdr, range 230 m, pen 119 mm at 230 m (AP) | AP 5, HE 4 | needs a tow"}
 ; carddesc v1 78d6f5fb 2026-12-10
 {"25-pdr_towed" "Brings: QF 25-pdr towed by M5A1\n M5A1: Half-track, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n QF 25-pdr: Medium field howitzer, crew 2 | 88mm OQF Mk. II, range 410 m | HE 12, Smoke 12 | needs a tow"}
 ; carddesc v1 a65e8543 2026-12-10
@@ -728,6 +735,8 @@
 {"zis3_towed_guard" "Brings: ZiS-3 [Veteran] towed by M5A1\n M5A1: Armoured vehicle, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n ZiS-3 [Veteran]: Gun, crew 2 | 76-mm ZIS-3, range 200 m, pen 87 mm at 200 m (HEAT) | AP 6, APCR 5, HEAT 5, HE 6, Smoke 6 | needs a tow"}
 ; carddesc v1 465e61f3 2026-12-10
 {"zis2_towed_guard" "Brings: ZIS-2 [Veteran] towed by M5A1\n M5A1: Armoured vehicle, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n ZIS-2 [Veteran]: Gun, crew 2 | 57-mm ZIS-2, range 210 m, pen 87 mm at 210 m (APCR) | AP 5, APCR 5, HE 5 | needs a tow"}
+; zis2_towed_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"zis2_towed_guard_43" "Brings: ZIS-2 [Veteran] towed by M5A1\n M5A1: Armoured vehicle, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n ZIS-2 [Veteran]: Gun, crew 2 | 57-mm ZIS-2, range 210 m, pen 80 mm at 210 m (AP) | AP 10, HE 5 | needs a tow"}
 ; carddesc v1 10a084c9 2026-12-10
 {"np_52k_43_towed_guard" "Brings: 52-K [Guards] towed by T-34M\n T-34M: Minesweeper prime mover, medium armour, crew 2, riders 4 | MGs: hull DT-29 | tows heavy guns\n 52-K [Guards]: Gun, crew 2 | 85mm 52-K, range 220 m, pen 90 mm at 220 m (AP) | AP 5, HE 5 | needs a tow"}
 ; carddesc v1 98787052 2026-12-10
@@ -736,6 +745,8 @@
 {"61k_towed_guard" "Brings: 61-K towed by M5A1\n M5A1: Armoured vehicle, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n 61-K: AA gun, crew 2 | 37-mm 61K, range 170 m, pen 33 mm at 170 m (AP) | AP 160, HE 160 | needs a tow"}
 ; carddesc v1 bfbbcc99 2026-12-10
 {"su122" "Brings: SU-122\n Medium self-propelled gun, medium armour | Crew 4 | Riders 4\n Gun: 122-mm M-30s | range 200 m | pen 120 mm at 200 m (HEAT)\n Rounds: HEAT 6, HE 22, Smoke 6\n Notes: no turret"}
+; su122_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"su122_42" "Brings: SU-122\n Medium self-propelled gun, medium armour | Crew 4 | Riders 4\n Gun: 122-mm M-30s | range 200 m\n Rounds: HE 28, Smoke 6\n Notes: no turret"}
 ; carddesc v1 1a5d32b7 2026-12-10
 {"m30_1938" "Brings: M-30\n Medium field howitzer | Crew 2\n Gun: 122-mm M30 | range 390 m | direct fire to 200 m, pen 120 mm at 200 m (HEAT)\n Rounds: HEAT 4, HE 8, Smoke 4\n Notes: needs a tow"}
 ; carddesc v1 09795c02 2026-12-10
@@ -768,8 +779,12 @@
 {"elite_t_34_85_hero(rus_guard)" "Brings: T-34-85 [Elite]\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 85-mm ZIS-53 | range 230 m | pen 87 mm at 230 m (AP)\n Rounds: AP 17, APCR 8, HE 30\n MGs: coaxial DT-29, hull DT-29\n Notes: side skirts"}
 ; carddesc v1 dd7624be 2026-12-10
 {"defensive_weapons_platoon_hero(rus_guard)" "Brings: 2 x ZIS-2 [Veteran], 2 x DShK Wheel-Mount\n ZIS-2 [Veteran]: Gun, crew 2 | 57-mm ZIS-2, range 210 m, pen 87 mm at 210 m (APCR) | AP 5, APCR 5, HE 5 | needs a tow\n DShK Wheel-Mount: Machine gun, crew 2 | MGs: DShK | needs a tow"}
+; defensive_weapons_platoon_43_hero(rus_guard): unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"defensive_weapons_platoon_43_hero(rus_guard)" "Brings: 2 x ZIS-2 [Veteran], 2 x DShK Wheel-Mount\n ZIS-2 [Veteran]: Gun, crew 2 | 57-mm ZIS-2, range 210 m, pen 80 mm at 210 m (AP) | AP 10, HE 5 | needs a tow\n DShK Wheel-Mount: Machine gun, crew 2 | MGs: DShK | needs a tow"}
 ; carddesc v1 5a4c451b 2026-12-10
 {"dual_kv_85_unit_hero(rus_guard)" "Brings: 2 x KV-85 [Veteran]\n Each: tank, heavy armour | Crew 4 | Riders 9\n Gun: 85-mm D5-T | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 19, APCR 8, HE 42\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
+; dual_kv_85_unit_43_hero(rus_guard): unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"dual_kv_85_unit_43_hero(rus_guard)" "Brings: 2 x KV-85 [Veteran]\n Each: tank, heavy armour | Crew 4 | Riders 9\n Gun: 85-mm D5-T | range 220 m | pen 90 mm at 220 m (AP)\n Rounds: AP 27, HE 42\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29"}
 ; carddesc v1 eb40f96b 2026-12-10
 {"veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)" "Brings: 2 x PM-38 [Veteran]\n Each: heavy mortar | Crew 2\n Gun: 120-mm PM-38 | range 300 m\n Rounds: HE 6, Smoke 3, Incendiary 3\n Notes: needs a tow"}
 ; carddesc v1 0ed95ceb 2026-12-10
@@ -816,6 +831,9 @@
 {"stug3g" "Brings: StuG III Ausf. G\n Medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
 ; carddesc v1 343125cf 2026-12-10
 {"vickers" "Brings: 3.7-Inch QF AA Mk.II\n AA gun | Crew 2\n Gun: 93mm 32pdr | range 230 m | pen 119 mm at 230 m (AP)\n Rounds: AP 5, HE 4\n Notes: needs a tow"}
+; 2026-12-30 owner: "Check shells by year for every unit and split where needed": year units of the 3.7-inch gun, written by hand (no marker line)
+{"vickers_41" "Brings: 3.7-Inch QF AA Mk.II\n AA gun | Crew 2\n Gun: 93mm 32pdr | range 230 m | pen 95 mm at 230 m (AP)\n Rounds: AP 5, HE 4\n Notes: needs a tow"}
+{"vickers_44" "Brings: 3.7-Inch QF AA Mk.II\n AA gun | Crew 2\n Gun: 93mm 32pdr | range 230 m | pen 119 mm at 230 m (AP)\n Rounds: AP 5, HE 4\n Notes: needs a tow"}
 ; carddesc v1 0ef90b47 2026-12-10
 {"pdr25" "Brings: QF 25-pdr\n Medium field howitzer | Crew 2\n Gun: 88mm OQF Mk. II | range 410 m\n Rounds: HE 12, Smoke 12\n Notes: needs a tow"}
 ; carddesc v1 2cb5278f 2026-12-10

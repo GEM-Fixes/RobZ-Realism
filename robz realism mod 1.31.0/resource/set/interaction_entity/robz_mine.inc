@@ -218,6 +218,7 @@
 		else volume "inbody1"
 		else volume "inbody2"
 		else volume "op_in"	; 2026-12-22 (N-894): inner floor boxes of open vehicles (tag op_in, ot_floor of the Wasp), same reason. Was: alert volume unknown, no belly roll
+		else component "roller"	; 2026-12-30: mine rollers have their own pool (tank.inc, block mine_exploder). Was: alert volume unknown
 		else tagged "rzm_b"	; a later volume of the same burst: hull held only
 		("robz_mine_hold")
 		else
@@ -296,6 +297,7 @@
 		else tagged "robz_pm_bt7_37_0" {tags add "rzm_hf"}
 		else tagged "robz_pm_bt7_37_1" {tags add "rzm_hf"}
 		else tagged "robz_pm_grille" {tags add "rzm_hf"}
+		else tagged "robz_pm_grille_42" {tags add "rzm_hf"}	; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
 		else tagged "robz_pm_marder_3m" {tags add "rzm_hf"}
 		else tagged "robz_pm_marder_3m_ss" {tags add "rzm_hf"}
 		else tagged "robz_pm_matildamk1" {tags add "rzm_hf"}

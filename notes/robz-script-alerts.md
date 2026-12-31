@@ -1545,6 +1545,8 @@ first two.
 |                              |                                    | tag (sgs_): the rear plate is used. Once per   | hull plate is     |
 |                              |                                    | unit (sg_oks). Run tools/safetygen on it       | found; else none  |
 | robz_wp_level_missing        | safety_pool.inc robz_wp_feed       | a direct hit of a 75 to 128 mm gun shell found | 1 tag test per    |
+| robz_wp_burst_no_side | safety_pool.inc {on blast} | a burst reached a component but has no front or back position: no wear on that component. Should never run | 3 tests per component and burst above energy 3.6 |
+| robz_wp_roller_no_rung | tank.inc mine_exploder robz_roller_wear | a blast on the mine rollers found no plate tag: no wear. A new roller volume name | 3 tests per blast on a roller |
 |                              |                                    | no wear tag: no wear for that hit. No plate    | such hit          |
 |                              |                                    | tag, or an old safety_rungs.inc                |                   |
 | robz_turr_stick_no_drive     | safety_modules.inc                 | a turret was to stick (30 s) on a unit with no | none on the       |

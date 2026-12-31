@@ -16,6 +16,8 @@
 ; -- group e8 --
 ; [new] card "is1_guard" cost 1050 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 43 44 45 | units/rus_guard/vehicles_43-45.set:85
 {"is1_guard" "IS-1 [Veteran]"}
+; is1_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"is1_guard_43" "IS-1 [Veteran]"}
 ; -- group e10 --
 ; [new] card "is2_guard" cost 2100 lvl 1 | soldiers tankman x4, tankman2 | tags all sheavy 44 45 | units/rus_guard/vehicles_43-45.set:86
 {"is2_guard" "IS-2 Mod. 1944 [Veteran]"}

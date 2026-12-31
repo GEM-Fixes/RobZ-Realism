@@ -61,10 +61,14 @@
 {"m19" "<c(c3baae)>AA tank</c>"}
 {"m1mortar" "<c(c3baae)></c>"}
 {"m1_57mm" "<c(c3baae)>medium AT gun</c>"}
+{"m1_57mm_43" "<c(c3baae)>medium AT gun</c>"}
 {"m2a1l" "<c(c3baae)>medium field howitzer</c>"}
 {"m30_1938" "<c(c3baae)>medium field howitzer</c>"}
 {"m37" "<c(c3baae)>light AT gun</c>"}
+; m37_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"m37_41" "<c(c3baae)>light AT gun</c>"}
 {"m36" "<c(c3baae)>heavy tank destroyer</c>"}
+{"m36_44" "<c(c3baae)>heavy tank destroyer</c>"}
 {"m3cannon" "<c(c3baae)>light AT gun</c>"}
 {"m4a3c" "<c(c3baae)>rocket artillery</c>"}
 {"m4a3m_eng" "<c(c3baae)>minesweeper</c>"}
@@ -85,6 +89,7 @@
 {"oerlikon" "<c(c3baae)>AA gun</c>"}
 {"pak36" "<c(c3baae)>light AT gun</c>"}
 {"pak38" "<c(c3baae)>medium AT gun</c>"}
+{"pak38_41" "<c(c3baae)>medium AT gun</c>"}
 {"pak40" "<c(c3baae)>heavy AT gun</c>"}
 {"pak43" "<c(c3baae)>super heavy AT gun</c>"}
 {"pak47" "<c(c3baae)>light AT gun</c>"}
@@ -106,11 +111,17 @@
 {"stuh42" "<c(c3baae)>medium self-propelled gun</c>"}
 {"su100" "<c(c3baae)>heavy tank destroyer</c>"}
 {"su122" "<c(c3baae)>medium self-propelled gun</c>"}
+; su122_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"su122_42" "<c(c3baae)>medium self-propelled gun</c>"}
 {"su76" "<c(c3baae)>light tank destroyer</c>"}
+; su76_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"su76_42" "<c(c3baae)>light tank destroyer</c>"}
 {"su85" "<c(c3baae)>medium tank destroyer</c>"}
 {"t26" "<c(c3baae)>tankette</c>"}
 {"t90_75m" "<c(c3baae)>heavy AT gun</c>"}
 {"t91_105m" "<c(c3baae)>medium field howitzer</c>"}
+; t91_105m_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"t91_105m_41" "<c(c3baae)>medium field howitzer</c>"}
 {"type1hmg_stan" "<c(c3baae)></c>"}
 {"type2_20mm" "<c(c3baae)>AA gun</c>"}
 {"type4_200mm" "<c(c3baae)>rocket artillery</c>"}

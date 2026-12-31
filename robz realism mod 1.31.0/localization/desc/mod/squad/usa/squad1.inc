@@ -13,6 +13,7 @@
 ; -- group squad_31 --
 ; [new] card "engineers(usa)" cost 271 lvl 1 | soldiers usa_engineer_squadleader, usa_engineer_grenadier x2, usa_engineer_at, usa_engineer_flamer, usa_engineer x4, usa_engineer2, usa_engineer3, usa_engineer4 | tags infantry all inf_only 39 40 41 42 43 44 45 | units/usa/squads_43-45.set:16
 {"engineers(usa)" "Combat Engineer Squad"}
+{"engineers_43(usa)" "Combat Engineer Squad"}
 ; -- group squad_6 --
 ; [new] card "specialinf(usa)" cost 211 lvl 1 | soldiers usa_marine_sgt, usa_marine_rifle x4, usa_marine_grenadier, usa_marine_bar x3, usa_marine_barassist x3, usa_marine_shotgun | tags infantry all inf_only 42 43 44 45 | units/usa/squads_43-45.set:20
 {"specialinf(usa)" "US Marine Squad"}

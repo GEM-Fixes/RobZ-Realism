@@ -232,18 +232,22 @@
 ; -- role: anti-tank --
 ; [new] first in card "riflemans_bar(usa)" usa/squad1 cost 190 | units/usa/squads_43-45.set:10 | in 3 cards
 {"usa_bazooker" "<c(c3baae)>Bazooka Infantry"}
+{"usa_bazooker_43" "<c(c3baae)>Bazooka Infantry"}
 ; [new] first in card "bazookers(usa)" usa/squad2 cost 66 | units/usa/squads_43-45.set:83
 {"usa_bazookerassist" "<c(c3baae)>Bazooka Support Infantry"}
+{"usa_bazookerassist_43" "<c(c3baae)>Bazooka Support Infantry"}
 ; [new] first in card "paramarines(usa)" usa/squad1 cost 278 | units/usa/squads_43-45.set:34
 {"usa_paramarine_boys" "<c(c3baae)>Paramarine AT Infantry"}
 ; [new] 2026-12-04 owner: "Paramarines 20 in all years name a normal non specialist rifle man as an assistant." atrload | first in card "paramarines(usa)" | units/usa/squads_43-45.set | pattern of usa_paramarine3_asst
 {"usa_paramarine_boys_asst" "<c(c3baae)>Paramarine AT Rifle Asst."}
 ; [new] first in card "riflemans(usa)" usa/squad1 cost 171 | units/usa/squads_43-45.set:8 | in 2 cards
 {"usa_rifle_at" "<c(c3baae)>Rifleman {AT}"}
+{"usa_rifle_at_43" "<c(c3baae)>Rifleman {AT}"}
 ; [new] first in card "stormtroopers(usa)" usa/squad1 cost 269 | units/usa/squads_43-45.set:39 | in 3 cards
 {"usa_ranger_bazooka" "<c(c3baae)>Ranger AT Infantry"}
 ; [new] first in card "stormtrooper5(usa)" usa/squad2 cost 116 | units/usa/squads_43-45.set:85
 {"usa_ranger_bazookaassist" "<c(c3baae)>Ranger AT Asst."}
+{"usa_ranger_bazookaassist_43" "<c(c3baae)>Ranger AT Asst."}
 ; -- role: sniper --
 ; [new] first in card "elites(usa)" usa/squad1 cost 288 | units/usa/squads_43-45.set:24 | in 2 cards
 {"usa_82ndairborne_sniper" "<c(c3baae)>Airborne Marksman"}
@@ -267,6 +271,7 @@
 {"usa_engineer" "<c(c3baae)>Combat Engineer"}
 ; [new] first in card "engineers(usa)" usa/squad1 cost 271 | units/usa/squads_43-45.set:16
 {"usa_engineer_at" "<c(c3baae)>Combat Engineer AT Infantry"}
+{"usa_engineer_at_43" "<c(c3baae)>Combat Engineer AT Infantry"}
 ; [new] first in card "engineers(usa)" usa/squad1 cost 271 | units/usa/squads_43-45.set:16
 {"usa_engineer_flamer" "<c(c3baae)>Combat Engineer Flamer"}
 ; [new] first in card "engineers(usa)" usa/squad1 cost 271 | units/usa/squads_43-45.set:16
@@ -431,6 +436,7 @@
 ; [new] first in card "elites_101st_45(usa)" usa/squad1 cost 340 | units/usa/squads_43-45.set:129
 {"usa_101st_baz_m9" "<c(c3baae)>101st Airborne AT Infantry"}
 ; [new] first in card "airborne_engineer(usa)" usa/squad1 cost 205 | units/usa/squads_43-45.set:85
+{"usa_abn_bazooka_43" "<c(c3baae)>Airborne Engineer AT Infantry"}
 {"usa_abn_bazooka" "<c(c3baae)>Airborne Engineer AT Infantry"}
 ; [new] first in card "airborne_engineer(usa)" usa/squad1 cost 205 | units/usa/squads_43-45.set:85
 {"usa_abn_flamer" "<c(c3baae)>Airborne Engineer Flamer"}

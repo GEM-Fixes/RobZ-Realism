@@ -6,6 +6,8 @@
 ; -- group e5 --
 ; [changed] card "t34_1" cost 500 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 44 45 43 42 41 | units/rus/vehicles_44-45.set:97
 {"t34_1" "T-34-57"}
+; t34_1_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"t34_1_41" "T-34-57"}
 ; -- group e11 --
 ; [new] card "kv8_41" cost 550 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 flamethrower 43 42 | units/rus/vehicles_44-45.set:104
 {"kv8_41" "KV-8"}

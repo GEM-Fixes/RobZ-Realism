@@ -3,6 +3,8 @@
 ; -- group e3 --
 ; [new] card "bt42" cost 320 lvl 1 | soldiers axm_fin_tankman x3, axm_fin_tank_commander | tags 44 | units/axis_minor/vehicles.set:81
 {"bt42" "BT-42 assault gun with a howitzer on a BT chassis, firing heavy HE for bunker busting. Very vulnerable to AT fire, so it should strike and reposition."}
+; bt42_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"bt42_42" "BT-42 assault gun with a howitzer on a BT chassis, firing heavy HE for bunker busting. Very vulnerable to AT fire, so it should strike and reposition."}
 ; -- group e4 --
 ; [new] card "toldi1" cost 250 lvl 1 | soldiers axm_hun_tankman x2, axm_hun_tankcommander | tags 44 | units/axis_minor/vehicles.set:84
 {"toldi1" "Toldi I light tank with a modest gun and armor, suited to scouting and screening. It should avoid direct fights with medium tanks."}

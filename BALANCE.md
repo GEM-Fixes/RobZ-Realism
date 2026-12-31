@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_U. Units by shell year in every army (2026-12-30)
+0zzzzzzzzz_T. HE wear per component, mine rollers, Tulip rails, M18 rounds (2026-12-30)
 0zzzzzzzzz_S. High explosive wear through every plate, Sd.Kfz. 232 belly (2026-12-30)
 0zzzzzzzzz_R. Type 97 anti-tank rifle: rounds of the gunner (2026-12-30)
 0zzzzzzzzz_Q. Resupply: own rounds for BESA, Boys, PzB 39 and Suomi, French 155 mm, 2-inch mortar (2026-12-30)
@@ -290,6 +292,104 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_U. Units by shell year in every army (2026-12-30)
+
+Owner: "Check shells by year for every unit and split where needed". Not run in the game.
+Rule: base Gates of Hell decides the year of a round; a dated source only where it is silent or clearly wrong. A new unit keeps the total
+load, price, points and capture weight of the unit it comes from. The normal list 44-45 is unchanged.
+
+Germany
+
+| New unit | Parent | Years | Load change (rounds in the gun not counted) |
+|---|---|---|---|
+| pak38_41 (+ _cxv, AS64) | pak38 | 41, 42, 43 | HEAT 5 out, AP 5 -> 10 |
+| pak38_elite_early | pak38_elite | 41, 42 | HEAT 5 out, AP 5 -> 10 |
+| 15_cm_sig33_41 | 15_cm_sig33 | 41, 42 | HEAT 6 out, HE 6 -> 12 |
+| np_sdkfz251_9_42 | np_sdkfz251_9 | 42 | HEAT (52 mm) -> Hl/B (87 mm) |
+| np_sdkfz251_9_43 | np_sdkfz251_9 | 43, 44, 45, Conquest 44-45 | HEAT (52 mm) -> Hl/C (100 mm) |
+| stug3g_42 | stug3g | 42 | Hl/C -> Hl/B |
+| grille_42 | grille | 42 | HEAT 3 out, HE 4 -> 7 |
+| sig33b_42 (+ _cxe, AS64) | sig33b | 42, 43, 44, Conquest 44-45 | HEAT 6 out, HE 20 -> 26 |
+| pzkpfw756_43 | pzkpfw756 | 43, 44, 45, Conquest 44-45 | AP 37 -> 35, HE 38 -> 35, Hl/B 5 added |
+
+Britain. Penetration at maximum range, before -> after: Matilda IIA 46 -> 57 mm, Crusader II 57 -> 46, 6-pounder of 1943 81 -> 85, Sherman II and V of
+1942 70 -> 69, M10 97 -> 101, M3 Lee 69 -> 70, 3.7-inch gun of 1941 to 1943 119 -> 95.
+
+| unit | years | load |
+|---|---|---|
+| mk2a_43 (+ _cxv) | 43, 44, 45, Conquest 44-45 | 2-pdr APCBC 93 |
+| mk4_43 | 43 | 6-pdr APCBC 48, HE 36 |
+| mk6_43 | 43 | 6-pdr APCBC 37, HE 28 |
+| crusaderii, crusaderii_cxv (corrected) | 41, 42 | 2-pdr AP 75, was APCBC |
+| crusaderii_43 | Conquest 43 | 2-pdr APCBC 75 |
+| m4a1_eng_42 | 42 | 75 mm M72 AP 37, HE 50 |
+| m4a4_42 | 42 | 75 mm M72 AP 38, HE 58 |
+| m10wolverine_eng_44 (+ _cxv, _cxe) | 44, 45, Conquest 44-45 | 3-inch APCBC 30, AP 10, HE 13 |
+| grant_m3_44 | 44, 45, Conquest 44-45 | 75 mm M61 50, HE 27; 37 mm AP 30, HE 27 |
+| vickers_41 | 41 to 43 | 3.7-inch SAP 5, HE 4 |
+| vickers_44 | 44, 45, Conquest 44-45 | 3.7-inch AP 5, HE 4 |
+
+USA
+
+| unit | was | now |
+|---|---|---|
+| 57 mm M1, 42/43 | AP 2, APCBC 3, APDS 4, HE 5 | AP 14 |
+| T48, 42/43 | AP 40, APCBC 49, HE 10 | AP 99 |
+| 60 mm mortar, 42/43 | HE 6, WP 6 | HE 12 |
+| T15, 42/43/44/45 | AP 17, APCBC 18, HE 24 | AP 35, HE 24 |
+| M4, 42 | AP 9, APCBC 27, HE 54, WP 6 | AP 36, HE 54, WP 6 |
+| M4A1, 42 | AP 10, APCBC 27, HE 44, WP 6 | AP 37, HE 44, WP 6 |
+| M36, M36 veteran, 44 | APCBC 32, HVAP 4, HE 11 | APCBC 36, HE 11 |
+| bazooka soldiers, 42/43 | 1 of the rockets WP | all HEAT, same number |
+
+Soviet Union, Axis minors, Japan
+
+| Unit | Parent | Years | Load change |
+|---|---|---|---|
+| t34_1_41, zis2_41 | t34_1, zis2 | 41-43 | APCR out, AP up |
+| m37_41 | m37 | 41 | APCR out, AP 10 |
+| su76_42 | su76 | 42 | APCR, HEAT out: AP 23, HE 30 |
+| ot34_42 | ot34_2 | 42 | APCR, HEAT out: AP 34 |
+| su122_42 | su122 | 42 | HEAT out: HE 28 |
+| bt42_42 | bt42 | 42, 43 | HEAT out: HE 49 |
+| kv85_43, is1_43 | kv85, is1 | 43 | APCR out |
+| kv85_guard_43, is1_guard_43, su85_guard_43, zis2_guard_43 | same without _43 | 43 | APCR out |
+| m7518_41 | m7518 | 41 | EP (HEAT) out: AP 18 |
+| type41_mountaingun_41, chi-ha57_41, t91_105m_41 | same without _41 | 41 | HEAT out |
+| kv1_foreign_43 | kv1_foreign | to 43 | HEAT out: AP 32 |
+| pak38_foreign_42 | pak38_foreign | Conquest 42, 43 | HEAT out: AP 14 |
+
+ZiS-30: APCR out in place. The 15 cm hollow charge round is dated 1943 by estimate [I].
+Topic 0zh (M61 in the 75 mm Shermans) is corrected for 1942 only: an archive caption shows M61 in Tunisia in November 1942.
+
+## 0zzzzzzzzz_T. HE wear per component, mine rollers, Tulip rails, M18 rounds (2026-12-30)
+
+Owner: "Can we add handling for blast per component without compromising hitting weak points?". Not run in the game.
+
+Mean steps per shell at contact, offline simulator. Pool: body 10, roller 10.
+
+| Case | Before | After |
+|---|---|---|
+| Panzer IV H, 105 mm front | body 7.17 | body 7.17, each track 0.29, gun 1.33 |
+| Tiger, 105 mm side | body 1.30 | body 1.30, track 2.00 |
+| Panther, 105 mm side | body 5.53 | body 5.87, track 1.33 |
+| M4A3, 105 mm side | body 4.33 | body 5.33, track 0.67 |
+| IS-2, 105 mm front | body 1.85 | body 1.85, each track 1.33, gun 1.33, mantlet 0.10, turret 0.05 |
+| Mine roller, anti-tank mines until it breaks | 1 | 10 |
+| Sherman roller, 75 / 105 / 150 mm HE until it breaks | 10.4 / 3.5 / 1.5 | 17 / 10 / 2 |
+| T-34 roller, 75 / 105 / 150 mm HE until it breaks | 1.9 / 1 / 1 | 2 / 1 / 1 |
+| Tulip rail, MG 42 hits until it breaks | never | 8 |
+
+The knock-out share of the 12 test vehicles did not change. Near bursts at 1 m and 3 m and bursts under the belly did not change.
+Ten mines per roller is an estimate, no source.
+
+| M18 recoilless and bazooka rounds | Before | After |
+|---|---|---|
+| M18 HE on armor | goes through up to 76 mm, no wear | bursts on the plate, wear of a 57 mm HE shell |
+| M18 WP on armor | goes through up to 76 mm | bursts on the plate |
+| Bazooka WP on armor | goes through up to 100 mm | bursts on the plate |
+| M18 HE, direct hit: Panzer IV H front / Sd.Kfz. 251 front | 0 / 0 | body 0.85 / body 2.67 of 10 |
 
 ## 0zzzzzzzzz_S. High explosive wear through every plate, Sd.Kfz. 232 belly (2026-12-30)
 

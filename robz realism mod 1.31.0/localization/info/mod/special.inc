@@ -7,6 +7,8 @@
 {"m4a3m" "<c(c3baae)>minesweeper prime mover</c>"}
 {"t34m" "<c(c3baae)>minesweeper prime mover</c>"}
 {"zis2" "<c(c3baae)>light AT gun</c>"}
+; zis2_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"zis2_41" "<c(c3baae)>light AT gun</c>"}
 ; new
 {"m3_eng" "<c(c3baae)>half-track</c>"}
 {"universal_carrier" "<c(c3baae)>troop carrier</c>"}
@@ -40,6 +42,9 @@
 {"skink" "<c(c3baae)>AA tank</c>"}	; 2026-12-11 Skink added
 {"cromwell_mk_viii" "<c(c3baae)>medium self-propelled gun</c>"}
 {"m10wolverine_eng" "<c(c3baae)>medium tank destroyer</c>"}
+{"m10wolverine_eng_44" "<c(c3baae)>medium tank destroyer</c>"}
+{"vickers_41" "<c(c3baae)>AA gun</c>"}
+{"vickers_44" "<c(c3baae)>AA gun</c>"}
 {"achilles_elite_gun" "<c(c3baae)>heavy tank destroyer</c>"}
 {"m4a3e2_jumbo_76_vet" "<c(c3baae)>assault tank</c>"}
 {"np_bm31" "<c(c3baae)>rocket artillery</c>"}
@@ -95,6 +100,7 @@
 {"sgrw_42" "<c(c3baae)>heavy mortar</c>"}
 {"sgrw_42_vet" "<c(c3baae)>heavy mortar</c>"}
 {"60mm_brandt_usa" "<c(c3baae)>light mortar</c>"}
+{"60mm_brandt_usa_43" "<c(c3baae)>light mortar</c>"}
 {"81mm_brandt_usa" "<c(c3baae)>medium mortar</c>"}
 {"bm_37" "<c(c3baae)>medium mortar</c>"}
 {"ml_3_inch_mk_ii" "<c(c3baae)>medium mortar</c>"}
@@ -105,15 +111,20 @@
 {"jagdpanzer_iv_l48" "<c(c3baae)>medium tank destroyer</c>"}
 {"stug3f" "<c(c3baae)>medium tank destroyer</c>"}
 {"stug3g" "<c(c3baae)>medium tank destroyer</c>"}
+{"stug3g_42" "<c(c3baae)>medium tank destroyer</c>"}
 {"np_sdkfz250_7" "<c(c3baae)>self-propelled mortar</c>"}
 {"m4halftrack" "<c(c3baae)>self-propelled mortar</c>"}
 {"airborne_spawner" "<c(c3baae)>Drop-zone</c>"}
 {"type97mortar" "<c(c3baae)>medium mortar</c>"}
 {"type41_mountaingun" "<c(c3baae)>infantry mountain gun</c>"}
+; type41_mountaingun_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"type41_mountaingun_41" "<c(c3baae)>infantry mountain gun</c>"}
 {"5_cm_granatwerfer_36" "<c(c3baae)>light mortar</c>"}
 {"marder_3m" "<c(c3baae)>light tank destroyer</c>"}
 {"grille" "<c(c3baae)>self-propelled artillery</c>"}
+{"grille_42" "<c(c3baae)>self-propelled artillery</c>"}
 {"sig33b" "<c(c3baae)>medium self-propelled gun</c>"}
+{"sig33b_42" "<c(c3baae)>medium self-propelled gun</c>"}
 {"sturmpz1" "<c(c3baae)>light self-propelled gun</c>"}
 {"280br5" "<c(c3baae)>super heavy self-propelled howitzer</c>"}
 {"zb53_stan" "<c(c3baae)>machine gun</c>"}
@@ -139,6 +150,7 @@
 {"m42" "<c(c3baae)>light AT gun</c>"}
 {"m43" "<c(c3baae)>light field gun</c>"}
 {"m36_vet" "<c(c3baae)>heavy tank destroyer</c>"}
+{"m36_vet_44" "<c(c3baae)>heavy tank destroyer</c>"}
 {"nebelwerfer41_2" "<c(c3baae)>rocket artillery</c>"}
 {"pak36_ger2" "<c(c3baae)>light AT gun</c>"}
 {"pak36_41" "<c(c3baae)>light AT gun</c>"}
@@ -151,6 +163,8 @@
 {"su100_guard" "<c(c3baae)>heavy tank destroyer</c>"}
 {"su76_guard" "<c(c3baae)>light tank destroyer</c>"}
 {"su85_guard" "<c(c3baae)>medium tank destroyer</c>"}
+; su85_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"su85_guard_43" "<c(c3baae)>medium tank destroyer</c>"}
 {"type4_75mm_elite" "<c(c3baae)>AA gun</c>"}
 ; year splits of the rounds audit 2026-11-29: same line as the parent unit
 {"isu122_44" "<c(c3baae)>heavy self-propelled gun</c>"}

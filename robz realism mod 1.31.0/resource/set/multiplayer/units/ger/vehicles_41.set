@@ -38,12 +38,12 @@
 ("unit_vehicle_supporters_info" side(ger) name(sgrw_34_ger) vehicle1(sgrw_34) crew(2) charge(10) tags(41 mortar) group(c6) button(v2) level(1) cost(320) fore(-2.0))	;30sec	; 2026-12-22 own name as in vehicles_44.set, the axis_minor card of the same name overwrote it: was "unit_vehicle_supporters" name(sgrw_34) breed(vehicle_supporter) score(320) weight(2) points(5)
 
 ("unit_vehicle_supporters" side(ger) name(pak36_41) breed(vehicle_supporter) crew(2) charge(10) tags(41) group(c8) button(v2) score(125) weight(2) points(5) level(1) cost(125) fore(-2.0))	;30sec	; 2026-11-29 (rounds-axis X7): pak36 -> pak36_41 (no Stielgranate 41 before 1942)
-("unit_vehicle_supporters" side(ger) name(pak38) breed(vehicle_supporter) crew(2) charge(20) tags(41) group(c9) button(v2) score(250) weight(2) points(10) level(1) cost(250) fore(-14.0))	;300sec
+{"pak38" {charge 20} {score 250} {tags "41 ger"} {group "c9"} {button "v2"} {cw 2} {cp 10} {content "pak38_41 ( mp/ger/vehicle_supporter:2 )"} {info "pak38_41"} {level 1} {cost 250} {fore -14.0}}	;300sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": brings pak38_41, no hollow charge round before 1944; was the macro card of unit pak38
 
 ("unit_howitzer" side(ger) name(how_aa_2) vehicle2(flak36a) charge(60) tags(medium 41) group(c12) button(v2) level(1) cost(1100) fore(-14.0))			;900sec
 
 ("unit_vehicle_supporters" side(ger) name(75mm_leig18) breed(vehicle_supporter) crew(2) charge(60) tags(artillery 41) group(c13) button(v2) score(320) weight(2) points(10) level(1) cost(320) fore(-1.0))	;120sec
-("unit_vehicle_supporters" side(ger) name(15_cm_sig33) breed(vehicle_supporter) crew(2) charge(60) tags(artillery 41) group(c133) button(v2) score(750) weight(2) points(15) level(1) cost(750) fore(-9.0))	;600sec
+{"15_cm_sig33" {charge 60} {score 750} {tags "artillery 41 ger"} {group "c133"} {button "v2"} {cw 2} {cp 15} {content "15_cm_sig33_41 ( mp/ger/vehicle_supporter:2 )"} {info "15_cm_sig33_41"} {level 1} {cost 750} {fore -9.0}}	;600sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": brings 15_cm_sig33_41, no hollow charge round before 1943; was the macro card of unit 15_cm_sig33
 ; [removed - unit not in 1.30.10] {"sturmpz1"	    ("v" c(10) t(artillery light 41)	s(ger) n1(2) n2(1) g(c16) sc(32.50) b(v2) cw(0) cp(15)) {level 1} {cost 650} {fore -59.0}} 	;600sec
 
 ("unit_vehicle_supporters" side(ger) name(np_sdkfz8_flak) breed(vehicle_supporter) crew(3) charge(450) tags(41) group(c19) button(v2) score(1150) weight(0) points(15) level(1) cost(1150) fore(-1.0))	;900sec
@@ -121,7 +121,7 @@
 ("squad_7" side(ger) name(infantry_platoon_hero) member1(squadleader:3) member2(grenadier_ober:3) member3(grenadier_rifle:15) member4(grenadier_mg_39:3) member5(grenadier_mg_asst:3) member6(ger_light_mortar:1) member7(ger_light_mortar_assist:1) charge(200) tags(hero 41) group(h_infantry_platoon) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three squads and the light mortar of the platoon in one buy.
 
 ;------------------------------Elite 50mm PaK 38------------------------------
-{"pak38_elite_41(ger)" {charge 200} {content "pak38_elite ( mp/ger/elite_vehicle_supporter:2 ) ammo_box_ger_art ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 41"} {group "pak38_elite"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Elite gun crew with its own ammunition, the best infantry anti-tank gun against T-34 and KV until the PaK 40 came.
+{"pak38_elite_41(ger)" {charge 200} {content "pak38_elite_early ( mp/ger/elite_vehicle_supporter:2 ) ammo_box_ger_art ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 41"} {group "pak38_elite"} {button "hero"} {info "pak38_elite_41_y41_42(ger)"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Elite gun crew with its own ammunition, the best infantry anti-tank gun against T-34 and KV until the PaK 40 came. ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": brings pak38_elite_early (no hollow charge round) with its own info text
 
 ;------------------------------75mm PaK 40------------------------------
 {"pak40_early_hero(ger)" {charge 300} {content "np_pak40 ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 41"} {group "h_pak40_early"} {button "hero"} {level 1} {cost 3.0} {fore -0.8}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); First pre-production guns were ready in November 1941 and were tried on the Eastern Front, the normal card starts in 1942.
@@ -152,7 +152,7 @@
 {"captured_120mm_mortar_hero(ger)" {charge 600} {content "pm_38_foreign ( mp/ger/vehicle_supporter:2 )"} {tags "ger mortar hero 41"} {group "h_captured_120mm_mortar"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured PM-38 mortars were used before the German copy, the sGrW 42, whose card starts in 1942.
 
 ;------------------------------Infantry Gun Platoon------------------------------
-{"infantry_gun_platoon_hero(ger)" {charge 650} {content "75mm_leig18 ( mp/ger/vehicle_supporter:2 ) 75mm_leig18 ( mp/ger/vehicle_supporter:2 ) 15_cm_sig33 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery hero 41"} {group "h_infantry_gun_platoon"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The guns of an infantry gun company in one buy for less than 1390 MP.
+{"infantry_gun_platoon_hero(ger)" {charge 650} {content "75mm_leig18 ( mp/ger/vehicle_supporter:2 ) 75mm_leig18 ( mp/ger/vehicle_supporter:2 ) 15_cm_sig33_41 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery hero 41"} {group "h_infantry_gun_platoon"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The guns of an infantry gun company in one buy for less than 1390 MP. ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": 15_cm_sig33 was brought before
 
 ;------------------------------28/32cm Nebelwerfer 41------------------------------
 {"nebelwerfer_28_32_hero(ger)" {charge 900} {content "nebelwerfer42 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery heavyart rocket hero 41"} {group "h_nebelwerfer_28_32"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); In service from 1941, the normal card starts in 1942.
@@ -168,3 +168,8 @@
 
 ; 2026-12-26 owner: "Add the sp buy cards to the other years" - models that only cards with several units bring in this list: kill score = MP price of the model
 {"nebelwerfer42"  	("extra" t() sc(1100) cw(2) cp(15))}	; nebelwerfer_28_32_hero(ger)
+
+;   Units that a card of another name brings: score and points of the unit itself (year split 2026-12-30)
+{"pak38_41"	("extra" t() sc(250) cw(2) cp(10))}	; pak38, pak38_ss(ger_ss)
+{"15_cm_sig33_41"	("extra" t() sc(750) cw(2) cp(15))}	; 15_cm_sig33, 15_cm_sig33_ss(ger_ss), infantry_gun_platoon_hero(ger)
+{"pak38_elite_early"	("extra" t() sc(270) cw(2) cp(9))}	; pak38_elite_41(ger); figures of pak38_elite

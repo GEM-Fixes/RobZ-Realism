@@ -38,7 +38,7 @@
 ("unit_vehicle_supporters" side(eng) name(qf2_40) breed(vehicle_supporter) crew(2) charge(10) tags(42) group(c7) button(v2) score(225) weight(2) points(5) level(1) cost(225) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(qf6_42) breed(vehicle_supporter) crew(2) charge(20) tags(42) group(c8) button(v2) score(350) weight(2) points(10) level(1) cost(350) fore(-14.0))		;300sec
 
-("unit_howitzer" side(eng) name(how_aa) vehicle2(vickers) charge(60) tags(heavyaa medium 42) group(c9) button(v2) level(1) cost(750) fore(-17.0))			;1080sec
+("unit_howitzer" side(eng) name(how_aa) vehicle2(vickers_41) charge(60) tags(heavyaa medium 42) group(c9) button(v2) level(1) cost(750) fore(-17.0))			;1080sec ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": was vickers
 
 
 
@@ -76,8 +76,10 @@
 ("unit_tank" side(eng) name(mk6_42) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(42) group(e4) button(v4) score(350) weight(0) points(15) level(1) cost(350) fore(-55.0))	;560sec
 ("unit_tank" side(eng) name(mk2a) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 42) group(e5) button(v4) score(400) weight(0) points(15) level(1) cost(400) fore(-59.0))	;600sec
 
-("unit_tank" side(eng) name(m4a1_eng) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(medium 42) group(e6) button(v4) score(500) weight(0) points(15) level(1) cost(500) fore(-63.0))	;700sec
-("unit_tank" side(eng) name(m4a4) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(medium 42) group(e7) button(v4) score(550) weight(0) points(15) level(1) cost(550) fore(-63.0))	;760sec
+{"m4a1_eng" {charge 10} {score 500} {tags "medium 42 eng"} {group "e6"} {button "v4"} {cw 0} {cp 15} {content "m4a1_eng_42 ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {info "m4a1_eng_42"} {level 1} {cost 500} {fore -63.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys m4a1_eng_42. Was: "unit_tank" name(m4a1_eng) with the vehicle m4a1_eng
+{"m4a1_eng_42" {score 500} {cw 0} {cp 15}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
+{"m4a4" {charge 10} {score 550} {tags "medium 42 eng"} {group "e7"} {button "v4"} {cw 0} {cp 15} {content "m4a4_42 ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {info "m4a4_42"} {level 1} {cost 550} {fore -63.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys m4a4_42. Was: "unit_tank" name(m4a4) with the vehicle m4a4
+{"m4a4_42" {score 550} {cw 0} {cp 15}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
 ("unit_tank" side(eng) name(mk4_42) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(42) group(e8) button(v4) score(700) weight(0) points(15) level(1) cost(700) fore(-85.0)) 	;960sec
 
 
@@ -155,7 +157,7 @@
 {"m3_lee_pair_hero(eng)" {charge 450} {content "grant_m3 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) grant_m3 ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {tags "eng medium hero 42"} {group "h_m3_lee_pair"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The normal Commonwealth card starts in 1943.
 
 ;------------------------------Veteran Sherman II------------------------------
-("unit_vehicle_members_sided" side(eng) name(veteran_sherman_ii_hero) vehicle1(m4a1_eng) member1(tankman:4) member2(tankman2:1) charge(500) tags(medium hero 42) group(h_veteran_sherman_ii) button(hero) level(1) cost(5.0) fore(-0.8)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran crew for less than the worth of the raised tank.
+("unit_vehicle_members_sided" side(eng) name(veteran_sherman_ii_hero) vehicle1(m4a1_eng_42) member1(tankman:4) member2(tankman2:1) charge(500) tags(medium hero 42) group(h_veteran_sherman_ii) button(hero) level(1) cost(5.0) fore(-0.8)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran crew for less than the worth of the raised tank. ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": was m4a1_eng
 
 ;------------------------------Royal Artillery------------------------------
 {"royal_artillery_42_hero(eng)" {charge 600} {content "bedford ( mp/eng/vehicle_supporter:2 ) pdr25_vet ( mp/eng/vehicle_supporter:2 ) bedford ( mp/eng/vehicle_supporter:2 ) pdr25_vet ( mp/eng/vehicle_supporter:2 )"} {tags "eng artillery hero 42"} {group "h_royal_artillery"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Veteran guns that reload in 5.7 s, the normal ones in 9.5 s, no normal card has them.
@@ -164,7 +166,7 @@
 {"kingforce_churchills_hero(eng)" {charge 650} {content "mk4_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk4_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {tags "eng hero 42"} {group "h_kingforce_churchills"} {button "hero"} {level 1} {cost 8.0} {fore -0.692}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The special trial squadron of six Churchills at El Alamein.
 
 ;------------------------------3x Sherman II------------------------------
-{"sherman_ii_troop_hero(eng)" {charge 720} {content "m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {tags "eng medium hero 42"} {group "h_sherman_ii_troop"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A full troop at a bulk price.
+{"sherman_ii_troop_hero(eng)" {charge 720} {content "m4a1_eng_42 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a1_eng_42 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a1_eng_42 ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {tags "eng medium hero 42"} {group "h_sherman_ii_troop"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A full troop at a bulk price. ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": was m4a1_eng
 
 ;------------------------------Crusader Mk.III Squadron------------------------------
 {"crusader_iii_squadron_hero(eng)" {charge 750} {content "mk6_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk6_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk6_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) crusaderics ( mp/eng/tankman:3 mp/eng/tankman2:1 ) crusaderics ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {tags "eng hero 42"} {group "h_crusader_iii_squadron"} {button "hero"} {level 1} {cost 10.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Five fast tanks at a bulk price.

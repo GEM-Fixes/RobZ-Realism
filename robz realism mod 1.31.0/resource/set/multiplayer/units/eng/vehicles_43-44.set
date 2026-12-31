@@ -50,7 +50,9 @@
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
 ("unit_vehicle_supporters_info_sided" side(eng) name(m8_howitzer) vehicle1(m8_howitzer) crew(2) charge(60) tags(artillery all 44) group(c13) button(v2) level(1) cost(320) fore(-1.0))
 
-("unit_howitzer_tractor" side(eng) name(3.7_towed) vehicle1(m4a3m) vehicle2(vickers) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(heavyaa all medium 43 44) group(c12) button(v2) level(1) cost(700) fore(-24.0))		;900sec
+("unit_howitzer_tractor" side(eng) name(3.7_towed) vehicle1(m4a3m) vehicle2(vickers) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(heavyaa all medium 45) group(c12) button(v2) level(1) cost(700) fore(-24.0))		;900sec 	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": the tag 45 shows this card in the 1944-45 mode alone, 1943 buys 3.7_towed_43 and 1944 buys 3.7_towed_44. Was tags(heavyaa all medium 43 44)
+("unit_howitzer_tractor" side(eng) name(3.7_towed_43) vehicle1(m4a3m) vehicle2(vickers_41) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(heavyaa all medium 43) group(c12) button(v2) level(1) cost(700) fore(-24.0))	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": new
+("unit_howitzer_tractor" side(eng) name(3.7_towed_44) vehicle1(m4a3m) vehicle2(vickers_44) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(heavyaa all medium y44) group(c12) button(v2) level(1) cost(700) fore(-24.0))	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": new
 
 ;   Button support 2    artillery guns
 
@@ -105,11 +107,13 @@
 ;   Button 4
 
 ("unit_tank" side(eng) name(mk3_43) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 43 44) group(d7) button(v4) score(220) weight(0) points(5) level(1) cost(220) fore(-47.0))	;480sec	; mk3_43: 2-pdr APCBC from 1943 (rounds audit N5, GoH late war) 2026-11-29
-("unit_tank" side(eng) name(mk2a) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 43 44) group(e4) button(v4) score(280) weight(0) points(15) level(1) cost(280) fore(-47.0))	;480sec
+("unit_tank" side(eng) name(mk2a) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 45) group(e4) button(v4) score(280) weight(0) points(15) level(1) cost(280) fore(-47.0))	;480sec 	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": the tag 45 shows this card in the 1944-45 mode alone, 1943 and 1944 buy mk2a_43. Was tags(all medium 43 44)
+("unit_tank" side(eng) name(mk2a_43) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 43 y44) group(e4) button(v4) score(280) weight(0) points(15) level(1) cost(280) fore(-47.0))	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": new
 
 ("unit_tank" side(eng) name(mk6) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 44) group(e1) button(v4) score(280) weight(0) points(15) level(1) cost(280) fore(-47.0))	;480sec
 ; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
-("unit_tank" side(eng) name(mk6_42) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 43) group(e1) button(v4) score(280) weight(0) points(15) level(1) cost(280) fore(-47.0))
+{"mk6_42" {charge 10} {score 280} {tags "all medium 43 eng"} {group "e1"} {button "v4"} {cw 0} {cp 15} {content "mk6_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {info "mk6_43"} {level 1} {cost 280} {fore -47.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys mk6_43. Was: "unit_tank" name(mk6_42) with the vehicle mk6_42
+{"mk6_43" {score 280} {cw 0} {cp 15}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
 
 ("unit_tank_sequence_sided" side(eng) name(cromwell_mk_iv_seq) vehicle1(cromwell_mk_iv) crew1(3) crew2(1) charge(10) tags(all medium 44) group(e2) button(v4) icon(2) score(342) weight(0) points(15) level(1) cost(342) fore(-74.0))	;750sec
 ("unit_tanks_sequence_sided" side(eng) name(cromwell_mk_iv_seqx2) vehicle1(cromwell_mk_iv) vehicle2(cromwell_mk_iv) crew1(3) crew2(1) charge(10) tags(all medium 44) group(e2) button(v4) icon(2) score(513) weight(0) points(15) level(1) cost(513) fore(-74.0))	;750sec
@@ -125,7 +129,8 @@
 ; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
 ("unit_tank_info_sided" side(eng) name(m4a2) vehicle1(m4a2) crew1(4) crew2(1) charge(10) tags(all medium 43 y44) group(e8) button(v4) level(1) cost(350) fore(-74.0))
 ("unit_tank_info_sided" side(eng) name(m4sherman) vehicle1(m4sherman) crew1(4) crew2(1) charge(10) tags(all medium y44) group(e8) button(v4) level(1) cost(340) fore(-74.0))
-("unit_tank" side(eng) name(grant_m3) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all medium 43 44) group(e5) button(v4) score(270) weight(0) points(15) level(1) cost(270) fore(-67.0))	; 2026-12-24 owner: "Okay add the ones that only need more years": was tags(all medium 44 45)
+("unit_tank" side(eng) name(grant_m3) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all medium 43 45) group(e5) button(v4) score(270) weight(0) points(15) level(1) cost(270) fore(-67.0))	; 2026-12-24 owner: "Okay add the ones that only need more years": was tags(all medium 44 45) 	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": 1943 and the 1944-45 mode, 1944 buys grant_m3_44. Was tags(all medium 43 44)
+("unit_tank" side(eng) name(grant_m3_44) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all medium y44) group(e5) button(v4) score(270) weight(0) points(15) level(1) cost(270) fore(-67.0))	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": new
 
 ("unit_tank" side(eng) name(m4a1_76w_eng) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(all medium 44) group(e6) button(v4) score(450) weight(0) points(15) level(1) cost(450) fore(-17.8))	;1130sec
 
@@ -137,7 +142,8 @@
 
 ("unit_tank" side(eng) name(mk4) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all medium arcade 44) group(e9) button(v4) score(600) weight(0) points(15) level(1) cost(600) fore(-12.67)) 	;820sec
 ; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
-("unit_tank" side(eng) name(mk4_42) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all medium 43) group(e9) button(v4) score(600) weight(0) points(15) level(1) cost(600) fore(-12.67))
+{"mk4_42" {charge 60} {score 600} {tags "all medium 43 eng"} {group "e9"} {button "v4"} {cw 0} {cp 15} {content "mk4_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {info "mk4_43"} {level 1} {cost 600} {fore -12.67}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": this year buys mk4_43. Was: "unit_tank" name(mk4_42) with the vehicle mk4_42
+{"mk4_43" {score 600} {cw 0} {cp 15}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": points of the vehicle of the card above, no card
 ("unit_tank" side(eng) name(churchill_mk_ix) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all heavy 44) group(e12) button(v4) score(650) weight(0) points(20) level(1) cost(650) fore(-12.67))	;820sec
 ("unit_tank" side(eng) name(churchill_mk_vii) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all heavy 44) group(e12) button(v4) score(800) weight(0) points(25) level(1) cost(800) fore(-20.0))	;1260sec
 ("unit_tank" side(eng) name(churchill_mk_v_cs) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all heavy 44) group(e12) button(v4) score(800) weight(0) points(25) level(1) cost(800) fore(-20.0))	;1260sec
@@ -148,8 +154,9 @@
 
 ;   Button 5
 
-("unit_tank" side(eng) name(m10wolverine_eng) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all medium 43 44) group(f2) button(v5) score(400) weight(0) points(15) level(1) cost(400) fore(-81.0))	;820sec
-("unit_tank" side(eng) name(archer) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all medium 43 44) group(f1) button(v5) score(775) weight(0) points(10) level(1) cost(775) fore(-17.67)) 	;1120sec
+("unit_tank" side(eng) name(m10wolverine_eng) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all medium 43 45) group(f2) button(v5) score(400) weight(0) points(15) level(1) cost(400) fore(-81.0))	;820sec 	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": 1943 and the 1944-45 mode, 1944 buys m10wolverine_eng_44. Was tags(all medium 43 44)
+("unit_tank" side(eng) name(m10wolverine_eng_44) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(10) tags(all medium y44) group(f2) button(v5) score(400) weight(0) points(15) level(1) cost(400) fore(-81.0))	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": new
+("unit_tank" side(eng) name(archer) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all medium 44) group(f1) button(v5) score(775) weight(0) points(10) level(1) cost(775) fore(-17.67)) 	;1120sec ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": the vehicle came in 1944. Was tags(all medium 43 44)
 ("unit_tank" side(eng) name(achilles) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(all medium 44) group(f3) button(v5) score(825) weight(0) points(15) level(1) cost(825) fore(-24.0))	;1500sec
 
 ;   Button vet
@@ -201,7 +208,7 @@
 {"paradropped_field_gun_hero(eng)" {charge 300} {content "airborne_spawner_m8_howitzer ( mp/eng/eng_paratrooper_carbine:2 )"} {tags "eng hero 43"} {group "h_paradropped_field_gun"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 2/4th Field Regiment, Nadzab, New Guinea, September 1943. The 75 mm howitzer stands in for the short 25-pounder.
 
 ;------------------------------Kasserine Rearguard------------------------------
-{"kasserine_rearguard_hero(eng)" {charge 350} {content "mk3_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk3_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk6_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {tags "eng hero 43"} {group "h_kasserine_rearguard"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Gore Force, Kasserine Pass, Tunisia, February 1943.
+{"kasserine_rearguard_hero(eng)" {charge 350} {content "mk3_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk3_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk6_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {tags "eng hero 43"} {group "h_kasserine_rearguard"} {button "hero"} {level 1} {cost 4.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Gore Force, Kasserine Pass, Tunisia, February 1943. ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": was mk6_42
 
 ;------------------------------2x 75mm Pack Howitzers W/ Jeeps------------------------------
 {"two_75mm_pack_howitzers_hero(eng)" {charge 450} {content "np_willysmb_en ( mp/eng/vehicle_supporter:2 ) m8_howitzer ( mp/eng/vehicle_supporter:2 ) np_willysmb_en ( mp/eng/vehicle_supporter:2 ) m8_howitzer ( mp/eng/vehicle_supporter:2 )"} {tags "eng artillery hero 43"} {group "h_two_75mm_pack_howitzers"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The normal Commonwealth card starts in 1944.
@@ -224,7 +231,7 @@
 {"sherman_battlegroup_hero(eng)" {charge 900} {content "m4a4 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a4 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a4 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 ) m4a1_eng ( mp/eng/tankman:4 mp/eng/tankman2:1 )"} {tags "eng medium hero 43"} {group "h_sherman_battlegroup"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Five medium tanks at a bulk price.
 
 ;------------------------------3x Churchill Mk.IV------------------------------
-{"three_churchill_mk_iv_hero(eng)" {charge 750} {content "mk4_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk4_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk4_42 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {tags "eng medium hero 43"} {group "h_three_churchill_mk_iv"} {button "hero"} {level 1} {cost 10.0} {fore -0.773}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three infantry tanks at a bulk price, the forerunner of Three Heavy Infantry Tanks.
+{"three_churchill_mk_iv_hero(eng)" {charge 750} {content "mk4_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk4_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 ) mk4_43 ( mp/eng/tankman:3 mp/eng/tankman2:1 )"} {tags "eng medium hero 43"} {group "h_three_churchill_mk_iv"} {button "hero"} {level 1} {cost 10.0} {fore -0.773}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Three infantry tanks at a bulk price, the forerunner of Three Heavy Infantry Tanks. ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": was mk4_42
 
 ; 2026-12-11 Skink added (owner: "Integrate the skink from the two downloaded files"): Skink hero card, 3 special points; first at 15:00 (360 x (1 + 1.5) = 900 s), then every 360 s; before the Cromwell hero card.
 ("unit_vehicle_members_sided" side(eng) name(skink_hero) vehicle1(skink) member1(tankman:3) member2(tankman2:1) charge(360) tags(all hero 44) group(h_skink) button(hero) level(1) cost(3.0) fore(-1.5))	;900sec
@@ -233,7 +240,7 @@
 {"bridge_demolition_half_troop_hero(eng)" {charge 300} {content "mk2daimler_43 ( mp/eng/tankman:2 mp/eng/tankman2:1 ) m3_eng_single ( mp/eng/vehicle_supporter:2 mp/eng/eng_at_miner:4 ) willysmb_eng ( mp/eng/vehicle_supporter:3 )"} {tags "eng hero y44"} {group "h_bridge_demolition_half_t"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Inns of Court Regiment, Juno Beach, June 1944.
 
 ;------------------------------Tennis Court Tank------------------------------
-{"tennis_court_tank_hero(eng)" {charge 300} {content "grant_m3 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) mp/eng/eng_squadleader:1 mp/eng/eng_squadleader_asst:1 mp/eng/eng_rifleman_smoke:4 mp/eng/eng_rifle_grenadier:1 mp/eng/eng_mgun:1 mp/eng/eng_mgun_asst:1 mp/eng/eng_piat_rifle:1"} {tags "eng medium hero y44"} {group "h_tennis_court_tank"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 149th Regiment RAC and 2nd Dorsets, Kohima, May 1944.
+{"tennis_court_tank_hero(eng)" {charge 300} {content "grant_m3_44 ( mp/eng/tankman:4 mp/eng/tankman2:1 ) mp/eng/eng_squadleader:1 mp/eng/eng_squadleader_asst:1 mp/eng/eng_rifleman_smoke:4 mp/eng/eng_rifle_grenadier:1 mp/eng/eng_mgun:1 mp/eng/eng_mgun_asst:1 mp/eng/eng_piat_rifle:1"} {tags "eng medium hero y44"} {group "h_tennis_court_tank"} {button "hero"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 149th Regiment RAC and 2nd Dorsets, Kohima, May 1944. ; 2026-12-30 owner: "Check shells by year for every unit and split where needed": was grant_m3
 
 ;------------------------------Hill Levies------------------------------
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 310.95}}

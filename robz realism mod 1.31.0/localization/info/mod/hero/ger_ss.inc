@@ -13,6 +13,8 @@
 ; [new] card "mechanized_veteran_panzergrenadiers_das_reich_hero(ger_ss)" cost 3 lvl 1 | soldiers dr_pzgren_sl, dr_pzgren_sl_asst, dr_pzgren_pzfst_stg, dr_pzgren_sa, dr_pzgren_pzfst60_sa, dr_pzgren_pzfst, dr_pzgren_rifle, dr_pzgren_mg x2, dr_pzgren_mg_asst x2 | vehicles np_sdkfz251_1_late | tags all hero 44 45 | units/ger_ss/vehicles_44.set:168
 ; carddesc v1 6ec8fcba 2026-12-10
 {"mechanized_veteran_panzergrenadiers_das_reich_hero(ger_ss)" "Brings: SdKfz 251/1, 11 men\n Armoured vehicle, light armour\n MGs: main MG 34 x2\n Does: tows guns, resupplies ammunition nearby\n Notes: open top\n Men 11 | Skill 7 (leader 8, 2 men 5), start rank 3\n Weapons: Karabiner 98k [Veteran] x4, G43 x2, MG 42 w/ 250-round Belt x2\n AT: Panzerfaust 100 x2, Panzerfaust 60"}
+; mechanized_veteran_panzergrenadiers_das_reich_44_hero(ger_ss): the 1944 list, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"mechanized_veteran_panzergrenadiers_das_reich_44_hero(ger_ss)" "Brings: SdKfz 251/1, 11 men\n Armoured vehicle, light armour\n MGs: main MG 34 x2\n Does: tows guns, resupplies ammunition nearby\n Notes: open top\n Men 11 | Skill 7 (leader 8, 2 men 5), start rank 3\n Weapons: Karabiner 98k [Veteran] x4, G43 x2, MG 42 w/ 250-round Belt x2\n AT: Panzerfaust 60 x3"}
 ; -- button hero, group h12 --
 ; [new] card "dual_lefh_18_howitzers_w_sdkfz_8s_hero(ger_ss)" cost 5 lvl 1 | soldiers ss_support x8 | vehicles np_sdkfz8 x2, lefh18 x2 | tags all hero artillery 39 40 41 42 43 44 45 | units/ger_ss/vehicles_44.set:170
 ; carddesc v1 b467a028 2026-12-10

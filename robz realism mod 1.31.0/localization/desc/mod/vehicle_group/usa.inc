@@ -84,11 +84,14 @@
 {"mech_armor_rifles_42(usa)" "Mechanized Armored Rifle Squad"}
 ; [new] card "mech_armor_rifles_43(usa)" cost 275 lvl 5 | soldiers usa_armor_squadleader, usa_armor_rifle_grenadier x2, usa_armor_mgun, usa_bazooker, usa_armor_rifle x5 | vehicles m3_usa | tags frontline_cp infantry usa inf_only 43 y44 y45 | units/usa/squads_43-45.set:55
 {"mech_armor_rifles_43(usa)" "Mechanized Armored Rifle Squad"}
+{"mech_armor_rifles_43b(usa)" "Mechanized Armored Rifle Squad"}
 ; -- button squad1, group squad_mech_mechanized --
 ; [new] card "mechanized_light_machine_gun(usa)" cost 297 lvl 1 | soldiers usa_armor_sl_c, usa_armor_mg x2, usa_rifle3 x2, usa_bazooker, usa_armor_rifle x4 | vehicles m3_usa | tags frontline_cp infantry usa inf_only 43 y44 y45 | units/usa/squads_43-45.set:59
 {"mechanized_light_machine_gun(usa)" "Mechanized Light Machine Gun Squad"}
+{"mechanized_light_machine_gun_43(usa)" "Mechanized Light Machine Gun Squad"}
 ; [new] card "mechanized_combat_engineer(usa)" cost 289 lvl 1 | soldiers usa_engineer_squadleader, usa_engineer_at, usa_engineer x4, usa_engineer2, usa_engineer3, usa_engineer4, usa_armor_rifle x2 | vehicles m3_usa | tags frontline_cp infantry usa inf_only 43 y44 y45 | units/usa/squads_43-45.set:69
 {"mechanized_combat_engineer(usa)" "Mechanized Combat Engineer Squad"}
+{"mechanized_combat_engineer_43(usa)" "Mechanized Combat Engineer Squad"}
 ; -- button squad1, group squad_drop --
 ; [new] card "elites_drop_43(usa)" cost 324 lvl 1 | soldiers usa_elite_sgt, usa_82ndairborne_carbine x2, usa_82ndairborne_sniper, usa_82ndairborne_rifle x5, usa_elite_grenadier, usa_82ndairborne_mg, usa_82ndairborne_mgassist | vehicles airborne_spawner | tags frontline_cp infantry usa inf_only only-one 43 | units/usa/squads_43-45.set:101
 {"elites_drop_43(usa)" "Paradropped Airborne Squad"}

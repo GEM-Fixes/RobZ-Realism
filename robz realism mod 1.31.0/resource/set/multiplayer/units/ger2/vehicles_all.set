@@ -96,7 +96,7 @@
 ; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
 ("unit_tank_info_sided" side(ger2) name(welberwind) vehicle1(welberwind) crew1(3) crew2(1) charge(30) tags(all medium y44 y45) group(d10) button(v3) level(1) cost(250) fore(-13))
 ("unit_vehicle_supporters_info_sided" side(ger2) name(np_sdkfz251_17) vehicle1(np_sdkfz251_17) crew(3) charge(10) tags(all light y44 y45) group(d8) button(v3) level(1) cost(220) fore(-36.0))
-("unit_vehicle_supporters_info_sided" side(ger2) name(np_sdkfz251_9) vehicle1(np_sdkfz251_9) crew(3) charge(10) tags(all light y44 y45) group(d9) button(v3) level(1) cost(280) fore(-36.0))
+("unit_vehicle_supporters_info_sided" side(ger2) name(np_sdkfz251_9) vehicle1(np_sdkfz251_9_43) crew(3) charge(10) tags(all light y44 y45) group(d9) button(v3) level(1) cost(280) fore(-36.0)) ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": vehicle1 was np_sdkfz251_9; the 44-45 list does not sell this card
 
 
 
@@ -106,7 +106,8 @@
 ("unit_tank" side(ger2) name(pz3_ger2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 44 medium) group(e2) button(v4) score(290) weight(0) points(15) level(1) cost(290) fore(-62.0))	;630sec
 
 ("unit_tank" side(ger2) name(t34_2_ger) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 44 45 medium) group(e4) button(v4) score(380) weight(0) points(15) level(1) cost(380) fore(-74.0))	;750sec
-("unit_tank" side(ger2) name(pzkpfw756) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all 44 45 heavy) group(e8) button(v4) score(675) weight(0) points(20) level(1) cost(675) fore(-17.75))	;1120sec
+("unit_tank" side(ger2) name(pzkpfw756) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all sf heavy) group(e8) button(v4) score(675) weight(0) points(20) level(1) cost(675) fore(-17.75))	;1120sec ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": tags were (all 44 45 heavy); this card stays as it was for the 44-45 list
+("unit_tank" side(ger2) name(pzkpfw756_43) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all y44 y45 heavy) group(e8) button(v4) score(675) weight(0) points(20) level(1) cost(675) fore(-17.75)) ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": the same card for the lists 1944 and 1945, with hollow charge rounds
 
 ("unit_tank_info" side(ger2) name(sdkfz182b_ger2) vehicle1(sdkfz182b) crew1(4) crew2(1) charge(120) tags(sheavy all 44 45) group(e11) button(v4) level(1) cost(2200) fore(-16.67)) 	;2120sec
 
@@ -164,7 +165,9 @@
 
 ("unit_vehicle_members_sided" side(ger2) name(radio_operator_hero) vehicle1(pzkpfw38t_aufk) member1(tankman:3) member2(tankman2:1) charge(480) tags(all 44 45 hero) group(h8) button(hero) level(1) cost(4.0) fore(-0.5))
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {add "250+250"} {add_price 100} {members 346.04}}
-("unit_vehicles1_members4_sided_2" side(ger2) name(stosstrupp_hero) vehicle1(sdkfz250_11) member1(ost_pzgren_sg44_pzfuast:2) member2(ost_pzgren_g43_pzfaust:2) member3(ost_pzgren_smg_pzfaust:1) member4(ost_pzgren_mg34:1) charge(180) tags(all 44 45 hero) group(h6) button(hero) level(1) cost(3.0) fore(-0.5))
+("unit_vehicles1_members4_sided_2" side(ger2) name(stosstrupp_hero) vehicle1(sdkfz250_11) member1(ost_pzgren_sg44_pzfuast:2) member2(ost_pzgren_g43_pzfaust:2) member3(ost_pzgren_smg_pzfaust:1) member4(ost_pzgren_mg34:1) charge(180) tags(all 45 hero) group(h6) button(hero) level(1) cost(3.0) fore(-0.5)) ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": tags were (all 44 45 hero); this card stays as it was for the 44-45 and 1945 lists
+;{price {rule hero_squad} {paid "sp"} {cost 3} {add "250+250"} {add_price 100} {members 344.8} {note "item in no price group: rz_h_heer_camo_dak (ost_pz_stg_pf60), rz_h_heer_camo_dak (ost_pzgren_g43_pzfaust), rz_h_heer_camo_dak (ost_pzgren_smg_pzfaust), rz_h_heer_camo_dak (ost_pzgren_mg34)"}}
+("unit_vehicles1_members4_sided_2" side(ger2) name(stosstrupp_44_hero) vehicle1(sdkfz250_11) member1(ost_pz_stg_pf60:2) member2(ost_pzgren_g43_pzfaust:2) member3(ost_pzgren_smg_pzfaust:1) member4(ost_pzgren_mg34:1) charge(180) tags(all y44 hero) group(h6) button(hero) level(1) cost(3.0) fore(-0.5)) ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": the same card for the 1944 list, Panzerfaust 60 in place of the Panzerfaust 100
 
 ("unit_vehicle_members_sided" side(ger2) name(sdkfz_234_3_hero) vehicle1(sdkfz234_3) member1(tankman:2) member2(tankman2:1) charge(280) tags(all 44 45 hero) group(h5) button(hero) level(1) cost(3.0) fore(-0.71)) ;480sec
 

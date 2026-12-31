@@ -3,6 +3,7 @@
 ; -- group c14 --
 ; [new] card "60mm_brandt_usa" cost 220 lvl 1 | soldiers vehicle_supporter | tags all 42 43 44 45 mortar | units/usa/vehicles_43-45.set:49 | also under usa/v2
 {"60mm_brandt_usa" "M2 60mm Mortar"}
+{"60mm_brandt_usa_43" "M2 60mm Mortar"}
 {"60mm_brandt_usa_foreign" "M2 60mm Mortar"}
 ; -- group c18 --
 ; [new] card "4_2_inch_mortar_m_2" cost 600 lvl 1 | soldiers vehicle_supporter x2 | tags all 43 44 45 mortar | units/usa/vehicles_43-45.set:51

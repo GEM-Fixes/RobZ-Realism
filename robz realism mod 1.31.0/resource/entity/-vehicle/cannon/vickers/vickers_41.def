@@ -1,0 +1,159 @@
+; vickers_41: copy of vickers.def for the 1941, 1942 and 1943 sets only (year split 2026-12-30, owner: "Check shells by year for every unit and split where needed").
+; SAP only.
+; Keep the rest of this file the same as vickers.def.
+{game_entity
+	(include "/properties/cannon.ext")
+	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": these volumes named a part that was never declared, so a hit could never turn it red
+	;   or black; parts declared (wheels with RepairTime 10 and tag wheel). Was: no part.
+	{component "standl1_a" {RepairTime 20}}	; volume standl1_a
+	{component "standl" {RepairTime 20}}	; volume standl1, standl2
+	{component "standl2_a" {RepairTime 20}}	; volume standl2_a
+	{component "standr1_a" {RepairTime 20}}	; volume standr1_a
+	{component "standr" {RepairTime 20}}	; volume standr1, standr2
+	{component "standr2_a" {RepairTime 20}}	; volume standr2_a
+	{volume "standl1" {component "standl"} {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl1 7, the old carriage figure; was 0 (no area, no own figure)	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: component added (volume to part link). Was: no component
+	{volume "standl1_a" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): leg foot standl1_a 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standl2" {component "standl"} {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl2 7, the old carriage figure; was 0 (no area, no own figure)	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: component added (volume to part link). Was: no component
+	{volume "standl2_a" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): leg foot standl2_a 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr1" {component "standr"} {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr1 7, the old carriage figure; was 0 (no area, no own figure)	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: component added (volume to part link). Was: no component
+	{volume "standr1_a" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): leg foot standr1_a 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr2" {component "standr"} {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr2 7, the old carriage figure; was 0 (no area, no own figure)	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 3 review F1: component added (volume to part link). Was: no component
+	{volume "standr2_a" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): leg foot standr2_a 7, the old carriage figure; was 0 (no area, no own figure)
+	{Extension "vickers.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3881) sy(0.4254) ox(-3.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.22 x 3.79 m [I] from the model, box 5.36 x 4.89 m, class l3w3, centre -0.19 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{props "vickers"}	; the script blocks of vickers: sounds, smoke
+	{props "vehicle" "cannon" "wheeled" "turret" "turret_rotator" "vision_cannon_high" "muzzle_large"}
+	{props "robz_gun_g4"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g4 (over 8 t): QF 3.7 inch AA gun, 9317 kg [H1r], rules in robz_crash.inc
+
+	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_heavy") written out as its armor_cannon areas, thickness per real part, thresholds and
+	; durability as the macro gave them (tur 7 thr 7 dur 20); old line: ("armor_heavy")
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-12-03 owner: "use actual" (item 85.1): top carriage stays 7, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 7}}}
+			{durability {blast {value 20}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 42}	; 2026-12-11 second wave, owner: "6 add them" and "Gun barrel thicknesses should be sourced or approximated": barrel 42 [E] = 93mm_vickers (3.7 inch, 94 mm, hv class) mean wall 59.3 approximated from the hv wall to calibre ratio 0.631 (52-K 53.6 / 85, Pak 44 80.8 / 128, 25 pdr 55.5 / 88) x 0.7 (owner 119.1), the only gun volume is the barrel; the 30 was the GoH armor_heavy_cannon class figure, a placeholder. Was: {thickness 30}
+			; earlier: 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 30 ("gun" thickness) [G] goh 94mm_qf_3_7_aa.inc armor_heavy_cannon; was 7 (armor_heavy)
+			{threshold  {blast {value (* 0.8 7)}}}
+			{durability {blast {value (* 0.8 20)}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 10}	; as the class macro gave it (no goh shield figure for this gun or no shield volume)
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": tyre 0.5 ("wheel" macro); old figure raised against rifle bullets [G] goh 94mm_qf_3_7_aa.inc armor_heavy_cannon; was 14 (armor_heavy)
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-12-03 owner: "use actual" (item 85.1): carriage and trails stay 10, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 7}}}
+			{durability {blast {value 20}}}
+			{volumes "body*"}
+		}
+	}
+	{collider "cannon_heavy"}
+	{PatherID "cannon.large"}
+
+	{placer
+		{place "gunner" {visor "main"} {useVision 0}}
+		{place "commander" {visor "commander"} {useVision 0}}
+	}
+
+	; --- Godny hitbox armor (ported from GodnyMod: vickers.def) ---
+	{Volume "body"
+		; {thickness 15}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 15 was hidden by the body area 10 and never read; the area figure stays (carriage, no source (item 85.1))
+		{tags "body"}
+		{component "body"}
+	}
+	; --- end Godny hitbox armor ---
+	("wheel" args "wheelright1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelleft2")
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward {end "pose_vickers_gunlaeyr-R" 10}}
+		}
+		{anm "commander"
+			{forward {end "pose_vickers_gunlaeyr-L" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+	{extender "cannon"
+		{animation
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "Cannon_vickers_gunlaeyr-R" "Cannon_vickers_gunlaeyr-L"}
+			{fire  "Cannon_vickers_gunlaeyr-R_fire-alert" "Cannon_vickers_gunlaeyr-L_fire-alert"}
+			{reload  "" "cannon_flak38_charger_left"}
+			{switch "close"}
+		}
+		{move {obstacle "close"}}
+		{attack {workers "gunner" "commander"} {obstacle "open"}}
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_verybig")
+	}
+	;("eng_3x_sight_no_visor1")	; 2026-12-23: moved to the end of the file, a later line had replaced it
+	{extender "inventory"
+		{box
+			{item "bullet94 eng aphe" 5}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed". Was: "bullet94 eng ap" 3 and "bullet94 eng aphe" 2 (kept in vickers.def for the 1944-45 mode)
+			{item "bullet94 eng fg" 4}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "93mm_vickers" filling "bullet94 eng aphe" 1}
+
+			("abm_field_gun")
+		}
+	}
+	{sensor
+		{visor "main"
+			{vision "cannon_main"}
+		}
+		{visor "commander"
+			{vision "cannon_crew"}
+			{bone "visor3"}
+		}
+	}
+
+	{bone "gun_rot"
+		{limits -10 70}
+	}
+	{bone "gun_rot"
+		{speed 0.0005}
+	}
+	{mass 9317}	; 2026-12-16 owner: "Do towed guns, approximate unknown weights after looking harder": QF 3.7-inch AA gun (mobile mounting): weight 9317 kg [H1], the one figure the page gives (not marked travelling or in action) (https://en.wikipedia.org/wiki/QF_3.7-inch_AA_gun); was {mass 10000}
+	{bone "turret"
+		{speed 0.003}
+	}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 94 mm)
+	{tag "robz_nxt_27 robz_nxr_15"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.27 kg (count 61.88, other 0), explodes over 2 kg = count 29.02 (bucket 27), 14.51 counts per kg (bucket 15); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	("robz_repair_spot_on" part(turret) n(1) bone(turret) x(-1.395) y(-0.177) z(-8.189) l(20) w(20) h(2))	; 2026-12-22 repair spot of part turret: the volume turret has under 3 free places
+	; 2026-12-23 owner: "Make sure all the vehicles have the correct robz sight macros as well":
+	; the call was there, a later line replaced it. Was cannon_main.
+	("eng_3x_sight_no_visor1")
+}

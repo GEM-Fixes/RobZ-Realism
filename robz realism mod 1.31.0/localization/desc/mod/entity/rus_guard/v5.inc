@@ -6,6 +6,8 @@
 ; -- group f2 --
 ; [new] card "su85_guard" cost 700 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 44 45 | units/rus_guard/vehicles_43-45.set:91
 {"su85_guard" "SU-85 [Veteran]"}
+; su85_guard_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"su85_guard_43" "SU-85 [Veteran]"}
 ; -- group f3 --
 ; [new] card "isu122_guard" cost 1500 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 | units/rus_guard/vehicles_43-45.set:93
 {"isu122_guard" "ISU-122 [Veteran]"}

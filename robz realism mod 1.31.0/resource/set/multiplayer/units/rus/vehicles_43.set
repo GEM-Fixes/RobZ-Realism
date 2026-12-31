@@ -38,7 +38,8 @@
 ("unit_vehicle_supporters" side(rus) name(m42) breed(vehicle_supporter) crew(2) charge(10) tags(43) group(c99) button(v2) score(175) weight(2) points(5) level(1) cost(175) fore(-2.0))	;30sec
 ("unit_vehicle_supporters" side(rus) name(m43) breed(vehicle_supporter) crew(2) charge(60) tags(artillery 43) group(c999) button(v2) score(320) weight(2) points(5) level(1) cost(320) fore(-1.0))	;120sec
 ("unit_vehicle_supporters" side(rus) name(zis3) breed(vehicle_supporter) crew(2) charge(20) tags(artillery 43) group(c10) button(v2) score(255) weight(2) points(10) level(1) cost(255) fore(-14.0))	;300sec
-("unit_vehicle_supporters" side(rus) name(zis2) breed(vehicle_supporter) crew(2) charge(20) tags(medium 43) group(c11) button(v2) score(325) weight(2) points(10) level(1) cost(325) fore(-19.0))	;400sec
+{"zis2" {charge 20} {score 325} {tags "medium 43 rus"} {group "c11"} {button "v2"} {cw 2} {cp 10} {content "zis2_41 ( mp/rus/vehicle_supporter:2 )"} {info "zis2_41"} {level 1} {cost 325} {fore -19.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 57 mm APCR before 1944 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_vehicle_supporters" name(zis2)); was;400sec
+{"zis2_41"  	("extra" t() sc(325) cw(2) cp(10))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "zis2" above
 ("unit_vehicle_supporters" side(rus) name(np_52k_43) breed(vehicle_supporter) crew(2) charge(30) tags(medium 43) group(c12) button(v2) score(400) weight(2) points(15) level(1) cost(400) fore(-19.0))	;600sec
 
 ("unit_howitzer" side(rus) name(how_aa) vehicle2(k61) charge(30) tags(medium 43) group(c14) button(v2) level(1) cost(250) fore(-6.0))				;210sec
@@ -88,7 +89,8 @@
 ("unit_vehicles1_members3_sided_2" side(rus) name(t34_2_riders) vehicle1(t34_2) member1(tankman:3) member2(tankman2:1) member3(rus_shock_smg:4) charge(10) tags(medium 43) group(e4) button(v4) level(1) cost(419) fore(-53.0)) ; new 2026-12-24 (owner 2026-12-24: "Begin building those out as a separate task"); tank riders: 4 submachine gunners on one T-34 (its 4 rider seats)
 ("unit_tank" side(rus) name(ot34_2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(540) tags(medium 43) group(flame) button(v4) score(520) weight(0) points(10) level(1) cost(520) fore(0.0)) ;540sec ; 2026-12-22 was group(e4) (timer groups, owner: "Flame tanks should be grouped with only themselves and all grouped")
 
-("unit_tank" side(rus) name(t34_1) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(600) tags(medium 43) group(e5) button(v4) score(500) weight(0) points(10) level(1) cost(500) fore(0.0))	;600sec
+{"t34_1" {charge 600} {score 500} {tags "medium 43 rus"} {group "e5"} {button "v4"} {cw 0} {cp 10} {content "t34_1_41 ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {info "t34_1_41"} {level 1} {cost 500} {fore 0.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 57 mm APCR before 1944 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_tank" name(t34_1)); was;600sec
+{"t34_1_41"  	("extra" t() sc(500) cw(0) cp(10))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "t34_1" above
 ; 2026-12-24 owner: "Anything that's an exact copy cat you can translate as well like the matilda". BALANCE.md 0zzzzzzzzz9
 ("unit_tank_info_sided" side(rus) name(mk2a) vehicle1(mk2a) crew1(3) crew2(1) charge(10) tags(medium 43) group(e15) button(v4) level(1) cost(280) fore(-47.0))
 ; 2026-12-24 owner: "Okay add the ones that only need more years". BALANCE.md 0zzzzzzzzz9
@@ -99,8 +101,10 @@
 ("unit_tank" side(rus) name(kv1s) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(heavy 43) group(e10) button(v4) score(475) weight(0) points(15) level(1) cost(475) fore(-8.0))	;540sec ; 2026-12-25 was cost(625) score(625), BALANCE.md 0zzzzzzzzz2
 ("unit_tank" side(rus) name(kv8_41) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(660) tags(heavy 43) group(flame) button(v4) score(600) weight(0) points(15) level(1) cost(600) fore(0.0)) ;660sec ; 2026-12-22 was group(e11) (timer groups, owner: "Flame tanks should be grouped with only themselves and all grouped")
 
-("unit_tank" side(rus) name(kv85) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(300) tags(heavy 43) group(e12) button(v4) score(900) weight(0) points(25) level(1) cost(900) fore(-2.0))	;900sec
-("unit_tank" side(rus) name(is1) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(600) tags(heavy 43) group(e13) button(v4) score(1150) weight(0) points(25) level(1) cost(1150) fore(-1.0))	;1200sec
+{"kv85" {charge 300} {score 900} {tags "heavy 43 rus"} {group "e12"} {button "v4"} {cw 0} {cp 25} {content "kv85_43 ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {info "kv85_43"} {level 1} {cost 900} {fore -2.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 85 mm APCR before 1944 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_tank" name(kv85)); was;900sec
+{"kv85_43"  	("extra" t() sc(900) cw(0) cp(25))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "kv85" above
+{"is1" {charge 600} {score 1150} {tags "heavy 43 rus"} {group "e13"} {button "v4"} {cw 0} {cp 25} {content "is1_43 ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {info "is1_43"} {level 1} {cost 1150} {fore -1.0}}	; 2026-12-30 owner: "Check shells by year for every unit and split where needed": no 85 mm APCR before 1944 (base Gates of Hell); the card keeps its id, price and timer, was ("unit_tank" name(is1)); was;1200sec
+{"is1_43"  	("extra" t() sc(1150) cw(0) cp(25))}	; 2026-12-30: kill score, capture weight and army points of the vehicle of card "is1" above
 ("unit_tank" side(rus) name(is122) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(850) tags(heavy 43) group(e14) button(v4) score(1900) weight(0) points(25) level(1) cost(1900) fore(-1.0))	;1700sec
 
 ;°°°Button 5°°°

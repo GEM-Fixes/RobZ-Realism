@@ -17,6 +17,8 @@
 ; [new] card "grille" cost 1040 lvl 1 | soldiers tankman x4, tankman2 | tags artillery 44 45 43 | units/ger/vehicles_44.set:77
 ; carddesc v1 6396df7f 2026-12-10
 {"grille" "Self-propelled artillery, light armour | Crew 5\n Gun: 150mm siG33 L/11 | range 280 m | direct fire to 190 m, pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 3, HE 4, Smoke 4\n Notes: open top, no turret"}
+; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"grille_42" "Self-propelled artillery, light armour | Crew 5\n Gun: 150mm siG33 L/11 | range 280 m | direct fire to 190 m\n Rounds: HE 7, Smoke 4\n Notes: open top, no turret"}
 ; -- group cc5 --
 ; [new] card "nebelwerfer41" cost 450 lvl 1 | soldiers vehicle_supporter x2 | tags artillery rocket 44 45 43 42 41 | units/ger/vehicles_44.set:80 | also under ger_ss/v22; cards nebelwerfer41, nebelwerfer41_ss(ger_ss)
 ; carddesc v1 93c3a514 2026-12-10

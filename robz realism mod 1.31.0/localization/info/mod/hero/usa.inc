@@ -9,6 +9,7 @@
 ; [new] card "heavy_rifle_squad_hero(usa)" cost 2 lvl 1 | soldiers usa_squadleader, usa_rifle x3, usa_rifle_grenadier x3, usa_mgun x2, usa_mgun_asst x2, usa_bazooker | tags infantry all inf_only 39 40 41 42 43 44 45 | units/usa/vehicles_43-45.set:124
 ; carddesc v1 30ce574b 2026-12-10
 {"heavy_rifle_squad_hero(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x9, M1 Garand w/ M7 Grenade Launcher x3, M1918 B.A.R. x2\n SMGs: Thompson M1A1\n AT: Bazooka M1A1 (8 rockets), M9A1 Anti-tank grenade (HEAT) ~3\n Grenades: Mk2 grenade x8, M2A1 Frag grenade ~18\n Smoke: ~4 | Tools: Small shovel x12, Shovel and bags x10\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
+{"heavy_rifle_squad_43_hero(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x9, M1 Garand w/ M7 Grenade Launcher x3, M1918 B.A.R. x2\n SMGs: Thompson M1A1\n AT: Bazooka M1A1 (8 rockets), M9A1 Anti-tank grenade (HEAT) ~3\n Grenades: Mk2 grenade x8, M2A1 Frag grenade ~18\n Smoke: ~4 | Tools: Small shovel x12, Shovel and bags x10\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- button hero, group h2561 --
 ; [new] card "marine_nightfighters_hero(usa)" cost 2 lvl 1 | soldiers usa_nightfighter_leader x3, usa_nightfighter_carbine x6 | tags infantry all inf_only 39 40 41 42 43 44 45 | units/usa/vehicles_43-45.set:126
 ; carddesc v1 3d330229 2026-12-10
@@ -29,6 +30,7 @@
 ; [new] card "support_weapon_platoon_hero(usa)" cost 8 lvl 1 | soldiers vehicle_supporter x10 | vehicles 81mm_brandt_usa x2, m1_57mm x2, 30_browning_m1919a4 | tags all 42 43 44 45 hero | units/usa/vehicles_43-45.set:135
 ; carddesc v1 feed2860 2026-12-10
 {"support_weapon_platoon_hero(usa)" "Brings: 2 x M1 81mm Mortar, 2 x M1 AT Gun, .30 cal M1919A4 Browning M2 Tripod\n M1 81mm Mortar: Medium mortar, crew 2 | M1 81mm mortar, range 265 m | HE 6, Smoke 12 | needs a tow\n M1 AT Gun: Medium AT gun, crew 2 | 57mm M1, range 190 m, pen 140 mm at 190 m (APCR) | AP 5, APCR 4, HE 5 | needs a tow\n .30 cal M1919A4 Browning M2 Tripod: Machine gun, crew 2 | MGs: .30 cal M1919A4 mounted"}
+{"support_weapon_platoon_43_hero(usa)" "Brings: 2 x M1 81mm Mortar, 2 x M1 AT Gun, .30 cal M1919A4 Browning M2 Tripod\n M1 81mm Mortar: Medium mortar, crew 2 | M1 81mm mortar, range 265 m | HE 6, Smoke 12 | needs a tow\n M1 AT Gun: Medium AT gun, crew 2 | 57mm M1, range 190 m, pen 81 mm at 190 m (AP) | AP 14 | needs a tow\n .30 cal M1919A4 Browning M2 Tripod: Machine gun, crew 2 | MGs: .30 cal M1919A4 mounted"}
 ; -- button hero, group h5516 --
 ; [new] card "mechanized_marine_raiders_hero(usa)" cost 7 lvl 1 | soldiers tankman x6, tankman2 x2, usa_raiderchad x2, usa_raider x6, usa_raidergren x2, usa_raiderbar x6, usa_raiderasst x6, usa_raiderdemo x2 | vehicles lvt4 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:137
 ; carddesc v1 1e90a6f3 2026-12-10
@@ -49,6 +51,7 @@
 ; [new] card "veteran_90mm_gmc_m36_slugger_hero(usa)" cost 12 lvl 1 | soldiers vet_tankman x4, vet_tankman2 | vehicles m36_vet | tags all 44 45 hero | units/usa/vehicles_43-45.set:142 | copy of m36_vet (with crew)
 ; carddesc v1 ceb0c040 2026-12-10
 {"veteran_90mm_gmc_m36_slugger_hero(usa)" "Brings: 90mm GMC M36 'Jackson' [Veteran]\n Heavy tank destroyer, medium armour | Crew 5 | Riders 4\n Gun: 90mm M3 | range 240 m | pen 200 mm at 240 m (APCR)\n Rounds: AP 32, APCR 4, HE 11\n MGs: roof .50 cal M2HB\n Notes: open top"}
+{"veteran_90mm_gmc_m36_slugger_44_hero(usa)" "Brings: 90mm GMC M36 'Jackson' [Veteran]\n Heavy tank destroyer, medium armour | Crew 5 | Riders 4\n Gun: 90mm M3 | range 240 m | pen 130 mm at 240 m (AP)\n Rounds: AP 36, HE 11\n MGs: roof .50 cal M2HB\n Notes: open top"}
 ; -- button hero, group h9 --
 ; [new] card "two_m7_priest_artillery_tanks_hero(usa)" cost 14 lvl 1 | soldiers tankman x8, tankman2 | vehicles m7 x2 | tags all artillery 42 43 44 45 hero | units/usa/vehicles_43-45.set:144
 ; carddesc v1 8efda2e9 2026-12-10

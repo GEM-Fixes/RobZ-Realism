@@ -362,7 +362,8 @@
 
 ; robz_nm_reach: one part, one layer, from the gate in {on blast} of robz_nearmiss_cap.inc
 (define "robz_nm_reach"
-	{if component "engine" {if min_energy 4 {tags add "nm_xen"}}
+	{if component "roller" {call "robz_roller_wear"}	; 2026-12-30 owner: "How would you handle the other items that lack wear": mine rollers wear by near bursts too (tank.inc, block mine_exploder). Was: nothing
+		else component "engine" {if min_energy 4 {tags add "nm_xen"}}
 		else volume "engine" {if min_energy 4 {tags add "nm_xen"}}
 		else component "turret" {if min_energy 5 {tags add "nm_rtu"}}
 		else component "gun" {if min_energy 1.5 {tags add "nm_rgu"}}

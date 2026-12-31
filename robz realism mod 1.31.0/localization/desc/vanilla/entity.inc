@@ -190,6 +190,8 @@
 {"il-2" "IL-2"}
 ; [vanilla] card "dual_is_1_heavy_tanks_hero(rus)" cost 12 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles is1 x2 | tags all hero 44 45 | units/rus/vehicles_44-45.set:144 | in {content} of card "dual_is_1_heavy_tanks_hero(rus)"; also under rus/v4; cards is1, hero_is1(rus)
 {"is1" "IS-1"}
+; is1_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"is1_43" "IS-1"}
 ; [vanilla] no buy-list card names this key
 {"is3" "IS-3"}
 ; [vanilla] card "isu_122_hero(rus)" cost 8 lvl 1 | soldiers tankman x3, tankman2 | vehicles isu122 | tags all hero 44 45 sheavy 43 | units/rus/vehicles_44-45.set:140 | in {content} of card "isu_122_hero(rus)"; also under rus/v5; cards isu122, hero_isu152(rus); copy of isu122 (with crew)
@@ -221,10 +223,14 @@
 ; [vanilla] card "kv1" cost 525 lvl 1 | soldiers tankman x4, tankman2 | tags all heavy 44 45 43 42 | units/rus/vehicles_44-45.set:102
 {"kv1" "KV-1"}
 {"kv1_foreign" "KV-1"}
+; kv1_foreign_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"kv1_foreign_43" "KV-1"}
 ; [vanilla] card "kv2" cost 650 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 43 42 41 | units/rus/vehicles_44-45.set:48
 {"kv2" "KV-2"}
 ; [vanilla] card "kv85" cost 750 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 43 | units/rus/vehicles_44-45.set:106
 {"kv85" "KV-85"}
+; kv85_43: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"kv85_43" "KV-85"}
 ; [vanilla] card "land_mattress" cost 650 lvl 1 | soldiers vehicle_supporter x2 | tags all artillery heavyart rocket 44 45 | units/eng/vehicles_43-44.set:58 | cards land_mattress, land_mattress(eng), land_mattress_towed
 {"land_mattress" "Land Mattress"}
 ; [vanilla] no buy-list card names this key
@@ -255,6 +261,8 @@
 {"m30_1938_foreign" "M-30"}
 ; [vanilla] card "m37" cost 135 lvl 1 | soldiers vehicle_supporter x2 | tags 43 42 41 inf_only | units/rus/vehicles_43.set:33
 {"m37" "M-37"}
+; m37_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"m37_41" "M-37"}
 {"m37_foreign" "M-37"}
 ; [vanilla] card "m4a3c" cost 900 lvl 1 | soldiers tankman x3, tankman2 | tags all 43 44 45 artillery heavyart rocket | units/usa/vehicles_43-45.set:75
 {"m4a3c" "M4A3 Calliope"}
@@ -351,8 +359,12 @@
 {"sturmtiger" "Sturmtiger"}
 ; [vanilla] card "su122" cost 550 lvl 1 | soldiers tankman x3, tankman2 | tags artillery all 44 45 43 42 | units/rus/vehicles_44-45.set:47 | also under rus_guard/v2; cards su122, su122_guard(rus_guard)
 {"su122" "SU-122"}
+; su122_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"su122_42" "SU-122"}
 ; [vanilla] card "su76" cost 280 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 44 45 43 42 | units/rus/vehicles_44-45.set:112
 {"su76" "SU-76"}
+; su76_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"su76_42" "SU-76"}
 ; [vanilla] card "su85" cost 500 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 44 45 43 | units/rus/vehicles_44-45.set:113
 {"su85" "SU-85"}
 ; [vanilla] card "su100" cost 1500 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 | units/rus/vehicles_44-45.set:116
@@ -369,6 +381,8 @@
 {"t90_75m" "75mm Type 90"}
 ; [vanilla] card "t91_105m" cost 450 lvl 1 | soldiers vehicle_supporter x2 | tags all artillery 42 43 44 45 | units/jap/vehicles_all.set:49 | cards t91_105m, t91_105mm_towed
 {"t91_105m" "105mm Type 91"}
+; t91_105m_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"t91_105m_41" "105mm Type 91"}
 ; [vanilla] no buy-list card names this key
 {"t96_150mm" "Type 96"}
 ; [vanilla] no buy-list card names this key
@@ -417,6 +431,8 @@
 {"ya5_k" "Ship"}
 ; [vanilla] card "zis2" cost 325 lvl 1 | soldiers vehicle_supporter x2 | tags all medium 44 45 43 42 41 | units/rus/vehicles_44-45.set:41 | cards zis2, zis2_towed
 {"zis2" "ZIS-2"}
+; zis2_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"zis2_41" "ZIS-2"}
 ; [vanilla] card "zis5" cost 100 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 43 42 41 | units/rus/vehicles_44-45.set:11 | also under rus_guard/v1, rus/squad1; cards zis5, zis5_guard(rus_guard), smgs_mot(rus), riflemans_rifle_mot(rus)
 {"zis5" "ZiS-5"}
 ; [vanilla] card "zis5eng" cost 250 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 43 42 41 | units/rus/vehicles_44-45.set:13 | also under rus_guard/v1; cards zis5eng, zis5eng_guard(rus_guard)

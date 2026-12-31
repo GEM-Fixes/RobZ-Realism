@@ -425,6 +425,7 @@
 {"ger_volksgren_pzfst" "<c(c3baae)>Volksgrenadier"}
 ; [new] first in card "volksgrens_sturm(ger)" ger/squad1 cost 110 | units/ger/squads_44.set:10 | in 3 cards
 {"ger_volksgren_pzfst2" "<c(c3baae)>Volksgrenadier"}
+{"vg_stg_pzf60" "<c(c3baae)>Volksgrenadier"}
 ; -- role: sniper --
 ; [new] first in card "elites_44(ger)" ger/squad1 cost 373 | units/ger/squads_44.set:76 | in 2 cards
 {"ger_fallschirm_sniper" "<c(c3baae)>Fallschirmjäger Scharfschütze"}

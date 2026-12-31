@@ -6,9 +6,13 @@
 ; -- group e2 --
 ; [new] card "m7518_seq" cost 280 lvl 1 | soldiers axm_ita_tankman x2, axm_ita_tankcommander | vehicles m7518 | tags 44 medium | units/axis_minor/vehicles.set:76 | in {content} of card "m7518_seq"; cards m7518_seq, m7518_seqx2; copy of m7518 (with crew)
 {"m7518" "Semovente M40 Da 75/18"}
+; m7518_41: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"m7518_41" "Semovente M40 Da 75/18"}
 ; -- group e3 --
 ; [new] card "bt42" cost 320 lvl 1 | soldiers axm_fin_tankman x3, axm_fin_tank_commander | tags 44 | units/axis_minor/vehicles.set:81
 {"bt42" "BT-42"}
+; bt42_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
+{"bt42_42" "BT-42"}
 ; -- group e4 --
 ; [new] card "toldi1" cost 250 lvl 1 | soldiers axm_hun_tankman x2, axm_hun_tankcommander | tags 44 | units/axis_minor/vehicles.set:84
 {"toldi1" "Toldi I"}

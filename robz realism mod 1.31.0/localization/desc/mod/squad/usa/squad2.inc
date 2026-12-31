@@ -15,6 +15,7 @@
 ; -- group soldier_5 --
 ; [changed] card "bazookers(usa)" cost 66 lvl 1 | soldiers usa_bazooker, usa_bazookerassist | tags infantry all inf_only 42 43 44 45 | units/usa/squads_43-45.set:83
 {"bazookers(usa)" "Bazooka Team"}
+{"bazookers_43(usa)" "Bazooka Team"}
 ; [new] card "stormtrooper5(usa)" cost 116 lvl 1 | soldiers usa_ranger_bazooka, usa_ranger_bazookaassist | tags infantry all inf_only 42 43 44 45 | units/usa/squads_43-45.set:85
 {"stormtrooper5(usa)" "Ranger Bazooka Team"}
 ; [new] card "stormtrooper_at(usa)" cost 116 lvl 1 | soldiers usa_ranger_recoiless | tags infantry all inf_only 45 | units/usa/squads_43-45.set:86

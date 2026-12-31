@@ -61,3 +61,17 @@
 {"mk4_42" "Churchill Mk.IV"}
 ; [new] card "mk3_43" cost 220 lvl 1 | tags all 43 44 45 | units/eng/vehicles_43-44.set, vehicles_45.set | also under eng/v3 | year split of the rounds audit 2026-11-29
 {"mk3_43" "Valentine Mk.III"}
+; [new] card "mk2a_43" of 1943 and 1944, vehicle of the card mk2a in 1945 | year split 2026-12-30, same name as the parent
+{"mk2a_43" "Matilda Mk.IIA"}
+; [new] vehicle of the card mk4_42 in 1943 | year split 2026-12-30, same name as the parent
+{"mk4_43" "Churchill Mk.IV"}
+; [new] vehicle of the card mk6_42 in 1943 | year split 2026-12-30, same name as the parent
+{"mk6_43" "Crusader Mk.III"}
+; [new] Conquest 1943 | year split 2026-12-30, same name as the parent
+{"crusaderii_43" "Crusader Mk.II"}
+; [new] vehicle of the card m4a1_eng in 1942 | year split 2026-12-30, same name as the parent
+{"m4a1_eng_42" "Sherman II"}
+; [new] vehicle of the card m4a4 in 1942 | year split 2026-12-30, same name as the parent
+{"m4a4_42" "Sherman V"}
+; [new] card "grant_m3_44" of 1944 | year split 2026-12-30, same name as the parent
+{"grant_m3_44" "M3 Lee"}

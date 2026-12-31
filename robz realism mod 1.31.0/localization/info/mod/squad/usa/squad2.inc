@@ -8,6 +8,7 @@
 ; [changed] card "bazookers(usa)" cost 66 lvl 1 | soldiers usa_bazooker, usa_bazookerassist | tags infantry all inf_only 42 43 44 45 | units/usa/squads_43-45.set:83
 ; carddesc v1 ead5c760 2026-12-10
 {"bazookers(usa)" "Men 2 | Skill 3\n Rifles: M1 Garand x2 | AT: Bazooka M1A1 (12 rockets)\n Grenades: Mk2 grenade x2 | Smoke: 1\n Tools: Small shovel x2 | Builds: shovel scrape"}
+{"bazookers_43(usa)" "Men 2 | Skill 3\n Rifles: M1 Garand x2 | AT: Bazooka M1A1 (12 rockets)\n Grenades: Mk2 grenade x2 | Smoke: 1\n Tools: Small shovel x2 | Builds: shovel scrape"}
 ; [new] card "stormtrooper5(usa)" cost 116 lvl 1 | soldiers usa_ranger_bazooka, usa_ranger_bazookaassist | tags infantry all inf_only 42 43 44 45 | units/usa/squads_43-45.set:85
 ; carddesc v1 ae250a4c 2026-12-10
 {"stormtrooper5(usa)" "Men 2 | Skill 6\n Rifles: M1 Carbine x2 | AT: Bazooka M9A1 (12 rockets)\n Grenades: Mk2 grenade x2 | Smoke: 1\n Tools: Small shovel x2 | Builds: shovel scrape"}

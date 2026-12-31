@@ -218,6 +218,7 @@
 {"np_sdkfz251_17_ss(ger_ss)" "SdKfz 251/17"}
 ; [new] no buy-list card names this key
 {"np_sdkfz251_9_ss(ger_ss)" "SdKfz 251/9"}
+{"np_sdkfz251_9_43_ss(ger_ss)" "SdKfz 251/9"}
 ; [new] no buy-list card names this key
 {"pz1b_ss(ger_ss)" "PzKpfw I Ausf. B"}
 ; [new] no buy-list card names this key
