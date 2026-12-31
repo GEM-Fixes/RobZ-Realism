@@ -85,6 +85,7 @@
 	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": detail1 is the spare wheel and read 0; 0.5 tyre figure (owner 86.1; W0428) [I]. Was: no line, detail1 0
 	{volume "detail1" {thickness 0.5}}
 	{Extension "willysat.mdl"}
+	{props "starts_off_hold"}	; 2026-12-31 owner: "Have hold off on these vehicles by default in robz": starts off Hold for its player (AS64, Enhanced). Was: on Hold
 	{bone "gun_rot"
 		{limits}
 	}

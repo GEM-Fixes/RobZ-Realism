@@ -235,6 +235,8 @@ also pack up and turn by themselves when the automatic barrage has a target outs
 The same goes for the mortars. The crews of machine guns on stands, the 44M Buzoganyveto and the 2 cm Type 2 can turn them to an enemy
 outside their arc too, by themselves if they are off Hold and no enemy soldier is near. Self-propelled guns such as the M7 Priest,
 Wespe, Hummel and ISU-152 now turn to their target in both fire modes, and so do the BM-8-24 and the flamethrower tanks with a fixed nozzle.
+Vehicles with a fixed gun, such as the T19, Sd.Kfz. 251/9, BM-13, M7 Priest and Hummel, start off Hold with the next AS64 that can turn them, so
+they turn to a target by themselves but never drive off to it. Set one to Hold and only your attack order turns it.
 
 ## Gun sights and crew views
 

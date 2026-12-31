@@ -12,6 +12,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Vehicles with a fixed gun start off Hold (2026-12-31, not run in the game)
+
+Owner: "Have hold off on these vehicles by default in robz". Enhanced only, with an AS64 that has pull request 537 (a draft on this day). An older AS64, Classic and
+the original game pass the tag over: there these vehicles start on Hold as before.
+- 62 vehicles and 17 Conquest versions of them have the line {props "starts_off_hold"} in their .def, the as64 copies too.
+- 30 on wheels and half-tracks: M4 81 mm, T15, T19, T48, Sd.Kfz. 234/3 and 234/4, 250/7, 250/10, 250/11, 251/9, 251/10, both 251/1 rocket half-tracks, Stuka zu Fuss,
+  Zgkw. 303(f), BM-13, BM-8-48, BM-31, Dodge WC55, Willys with a gun.
+- 32 on tracks: M7, M12, M149, Hummel, Wespe, Grille, Sd.Kfz. 138/1, Bishop, Ho-Ni II, Ho-Ro, Ha-To, SU-76, SU-122, SU-152, ISU-152, Jagdtiger, Sturmtiger, BM-8-24,
+  3-inch gun carrier, B-4, Br-5, Karl.
+- Off Hold such a vehicle turns for its gun by itself and never leaves its place. On Hold only an attack order turns it. A Hold that a player sets, or that a save has, stays.
+- Not marked: every vehicle with a turret, and mounts that turn nearly all round (M15A1, Sd.Kfz. 7/2, Sd.Kfz. 8 Flak, Isuzu AA). Bots play as before.
+
 ## Fault search of 2026-12-31: repairs (2026-12-31, not run in the game)
 
 Owner: "Fix all but the disabled maps". The fourteen maps that 1.pat switches off stay off. The cards of the normal 44-45 list are the same as before.
