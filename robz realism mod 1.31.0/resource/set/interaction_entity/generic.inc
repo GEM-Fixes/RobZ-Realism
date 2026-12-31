@@ -72,6 +72,9 @@
 					else stuff "zenite"
 					{spawn "metal_hit_zenite"}
 					{spawn "ex_air_sm"}
+					else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+					{spawn "metal_hit_zenite"}
+					{spawn "ex_air_sm"}
 					else stuff "rocketlauncher"
 					{spawn "metal_hit_bazooka"}
 					; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
@@ -85,6 +88,16 @@
 					else stuff "heat_big"
 					{spawn "metal_hit_heat_big"}
 					; 2026-12-24 owner: "explosion fx for bm 13 16 is not right": burst on a vehicle by the size of the rocket. Was: "shell fg" below (metal_hit_fg, the burst of a small HE shell)
+					else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket
+					{if air {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "water" {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "shallow_water" {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "deep_water" {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "swamp" {spawn "metal_hit_fg_medium_rocket"} else {spawn "metal_hit_fg_medium_quiet"}}
+					else stuff "small_deep_fx shell_verybig fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket
+					{if air {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "water" {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "shallow_water" {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "deep_water" {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "swamp" {spawn "metal_hit_fg_medium_rocket"} else {spawn "metal_hit_fg_medium_quiet"}}
+					else stuff "shell_big_mortar fg"	; 2026-12-31 owner: burst size by filler: 107 to 150 mm mortar
+					{if air {spawn "metal_hit_fg_medium"} else terrain_fx "water" {spawn "metal_hit_fg_medium"} else terrain_fx "shallow_water" {spawn "metal_hit_fg_medium"} else terrain_fx "deep_water" {spawn "metal_hit_fg_medium"} else terrain_fx "swamp" {spawn "metal_hit_fg_medium"} else {spawn "metal_hit_fg_medium_quiet"}}
+					else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm
+					{if air {spawn "metal_hit_fg_medium"} else terrain_fx "water" {spawn "metal_hit_fg_medium"} else terrain_fx "shallow_water" {spawn "metal_hit_fg_medium"} else terrain_fx "deep_water" {spawn "metal_hit_fg_medium"} else terrain_fx "swamp" {spawn "metal_hit_fg_medium"} else {spawn "metal_hit_fg_medium_quiet"}}
+					else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm
+					{if air {spawn "metal_hit_fg_medium"} else terrain_fx "water" {spawn "metal_hit_fg_medium"} else terrain_fx "shallow_water" {spawn "metal_hit_fg_medium"} else terrain_fx "deep_water" {spawn "metal_hit_fg_medium"} else terrain_fx "swamp" {spawn "metal_hit_fg_medium"} else {spawn "metal_hit_fg_medium_quiet"}}
 					else stuff "medium_deep_fx"	; M-13 (132 mm): medium, as its burst on the ground and as the Nebelwerfer 42 (owner choice 2026-12-24)
 					{if air {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "water" {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "shallow_water" {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "deep_water" {spawn "metal_hit_fg_medium_rocket"} else terrain_fx "swamp" {spawn "metal_hit_fg_medium_rocket"} else {spawn "metal_hit_fg_medium_quiet"}}	; 2026-12-25 owner: "Fix the shell hits and the sounds": over water the terrain block only splashes, so the target keeps its burst there below 1 m. Was: {if air {spawn "metal_hit_fg_medium"} else {spawn "metal_hit_fg_medium_quiet"}} || earlier note: 2026-12-25 owner: "Fix the missing ones as you see fit": metal_hit_fg_medium now plays the wob burst; below 1 m the terrain block plays the burst of the same size at this point (eBullet Detonate after bullet_hit), so there only the look here; above 1 m this is the only burst. Was: {spawn "metal_hit_fg_medium"}
 					else stuff "small_deep_fx"	; Panzerwerfer 42: the 15 cm Wgr 41, same rocket as nebel41.fg ("shell size_small fg" below)
@@ -175,6 +188,8 @@
 					{spawn "wood_hit_fg"}
 					else stuff "zenite"
 					{spawn "wood_hit_bul"}
+					else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+					{spawn "wood_hit_bul"}
 					else stuff "heat_small"
 					{if air {spawn "ex_heat_small"} else terrain_fx "water" {spawn "ex_heat_small"} else terrain_fx "shallow_water" {spawn "ex_heat_small"} else terrain_fx "deep_water" {spawn "ex_heat_small"} else terrain_fx "swamp" {spawn "ex_heat_small"} else {spawn "wood_hit_br"}}	; 2026-12-25 owner: "Fix the shell hits and the sounds": over water the terrain block only splashes, so the target keeps its burst there below 1 m. Was: {if air {spawn "ex_heat_small"} else {spawn "wood_hit_br"}} || earlier note: 2026-12-25 owner: "Fix the missing ones as you see fit": HEAT on wood showed the steel spark burst with the old metal_heat sound; now the new HEAT burst above 1 m; below 1 m the ground ex_heat_* plays, so only the wood hit look here. Was: {spawn "metal_hit_heat_small"}
 					else stuff "heat_medium"
@@ -213,6 +228,9 @@
 					else stuff "zenite"
 					{spawn "stone_hit_bul"}
 					{spawn "ex_air_sm"}
+					else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+					{spawn "stone_hit_bul"}
+					{spawn "ex_air_sm"}
 					else stuff "heat_small"
 					{if air {spawn "ex_heat_small"} else terrain_fx "water" {spawn "ex_heat_small"} else terrain_fx "shallow_water" {spawn "ex_heat_small"} else terrain_fx "deep_water" {spawn "ex_heat_small"} else terrain_fx "swamp" {spawn "ex_heat_small"} else {spawn "stone_hit_br"}}	; 2026-12-25 owner: "Fix the shell hits and the sounds": over water the terrain block only splashes, so the target keeps its burst there below 1 m. Was: {if air {spawn "ex_heat_small"} else {spawn "stone_hit_br"}} || earlier note: 2026-12-25 owner: "Fix the missing ones as you see fit": HEAT on concrete showed the steel spark burst with the old metal_heat sound; now the new HEAT burst above 1 m; below 1 m the ground ex_heat_* plays, so only the stone hit look here. Was: {spawn "metal_hit_heat_small"}
 					else stuff "heat_medium"
@@ -235,6 +253,9 @@
 				;sand
 				else material "sand"
 				{if stuff "zenite"
+					{spawn "ex_air_sm"}
+					{spawn "sand_hit_bul"}
+					else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 					{spawn "ex_air_sm"}
 					{spawn "sand_hit_bul"}
 					else stuff "wp_small"

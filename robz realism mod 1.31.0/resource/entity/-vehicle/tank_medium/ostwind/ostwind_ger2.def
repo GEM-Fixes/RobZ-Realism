@@ -142,9 +142,9 @@
 	}
 
 	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
-	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor1))
-	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor2))
-	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit3)  animation(armor1))	; 2026-12-31 owner: "Fix all but the disabled maps": the model has no door emit4, no rider could get on or off here; this is the door on the side of the seat. Was: door(emit4)
+	("seat_human" place(seat3) bone(seat03) door(emit2)  animation(armor2))	; 2026-12-31 owner: "Fix all but the disabled maps": the model has no door emit5, no rider could get on or off here; this is the door on the side of the seat. Was: door(emit5)
+	("seat_human" place(seat4) bone(seat04) door(emit2)  animation(armor1))	; 2026-12-31 owner: "Fix all but the disabled maps": the model has no door emit6, no rider could get on or off here; this is the door on the side of the seat. Was: door(emit6)
 
 	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 1350 (box + loaded in the weapons; MG AP belt 40 %); [H] Ostwind and Wirbelwind: 1350 rounds of 7.92 mm (Quartermaster Section)
 	{extender "inventory"

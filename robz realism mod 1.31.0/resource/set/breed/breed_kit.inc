@@ -104,7 +104,7 @@
 ;   smg_m3a                 m3a                 m3a_mag            192     8     usa                         standard
 ;   smg_m3a_96              m3a                 m3a_mag            96      5     usa                         non-standard load, standard is 192
 ;   smg_mp41                mp41                mp40_mag           192     7     ger2 ger_ss                 standard
-;   smg_suomi_m31           suomi_m31           ppsh_mag           210     7     axis_minor                  standard
+;   smg_suomi_m31           suomi_m31           suomi_drum         213     11    axis_minor                  standard
 ;   smg_type100smg_bayonet  type100smg_bayonet  type100_mag        180     7     jap                         standard
 ;   smg_orita               orita               9x19               128     6     axis_minor                  standard
 ;   smg_orita_64            orita               9x19               64      4     axis_minor                  non-standard load, standard is 128
@@ -232,11 +232,11 @@
 	{item "ammo mp40_mag" 192}
 )
 
-; smg_suomi_m31: item "suomi_m31" filled + 210 "ammo ppsh_mag" (standard, 7 uses)
+; smg_suomi_m31: item "suomi_m31" filled + 213 "ammo suomi_drum" (standard, 11 uses)
 ;   e.g. ("smg_suomi_m31")
 (define "smg_suomi_m31"
 	{item "suomi_m31" filled}
-	{item "ammo ppsh_mag" 213}
+	{item "ammo suomi_drum" 213}	; 2026-12-31 owner: "Fix all but the disabled maps": the Suomi has its own 9x19 drum since 2026-12-30, same size in the box. Was: "ammo ppsh_mag"
 )
 
 ; smg_type100smg_bayonet: item "type100smg_bayonet" filled + 180 "ammo type100_mag" (standard, 7 uses)

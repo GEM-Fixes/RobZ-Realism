@@ -26,6 +26,7 @@
 	{volume "gun" {tags "gun"} {component "gun"} {thickness 5}}
 	{targetSelector "tank"}
 	{Extension "sdkfz250_7.mdl"}
+	{props "starts_off_hold"}	; 2026-12-31 owner: "Have hold off on these vehicles by default in robz": starts off Hold for its player (AS64, Enhanced). Was: on Hold
 
 	{boarder
 		{anm "charger"
@@ -81,9 +82,8 @@
 	{sensor
 		{visor "gunner1" {bone "foresight3"}}
 	}
-	{placer
-		{place "gunner1" {useVision} {visor "gunner1"}}
-	}
+	; 2026-12-31 owner: "Fix all but the disabled maps": no place "gunner1": the crew is driver, commander, gunner and charger. The place had
+	;   no bone and no door, nobody could get in or out, and it was counted as a free seat. Was: {placer {place "gunner1" {useVision} {visor "gunner1"}}}
 	{Placer
 		{place "attach01"
 			{entity "mauzer"}

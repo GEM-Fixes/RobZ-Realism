@@ -417,6 +417,7 @@ CardPlaces = {
 	["elite_guards_shock_assault(rus_guard)"] = { "elite_guards_shock_assault(rus_guard)", "elite_guards_shock_assault_43(rus_guard)" },
 
 	-- JAPAN
+	["riflemans2(jap)"]      = { "riflemans2(jap)", "riflemans2b(jap)" }, -- 2026-12-31 owner: "Fix all but the disabled maps": 1941 sells riflemans2b only; without it no soldier took empty flags
 	["riflemans(jap)"]       = { { "riflemans(jap)", "riflemans_2(jap)", "riflemans_3(jap)", "riflemans_4(jap)" }, { "riflemans_44(jap)", "riflemans_2_44(jap)", "riflemans_3_44(jap)", "riflemans_4_44(jap)" }, { "riflemans_42(jap)", "riflemans_42_2(jap)", "riflemans_42_3(jap)", "riflemans_42_4(jap)" } },
 	["riflemans_t96(jap)"]   = { { "riflemans_t96(jap)", "riflemans_t96_2(jap)", "riflemans_t96_3(jap)", "riflemans_t96_4(jap)" }, { "riflemans_t96_44(jap)", "riflemans_t96_2_44(jap)", "riflemans_t96_3_44(jap)", "riflemans_t96_4_44(jap)" }, { "riflemans_t96_42(jap)", "riflemans_t96_42_2(jap)", "riflemans_t96_42_3(jap)", "riflemans_t96_41(jap)", "riflemans_t96_42_2_41(jap)", "riflemans_t96_42_3_41(jap)", "riflemans_t96_42_4(jap)" } },
 	["smgs(jap)"]            = { "smgs(jap)", "smgs_44(jap)", { "smgs_42_42(jap)", "smgs_42(jap)" } },
@@ -438,6 +439,7 @@ CardPlaces = {
 	["jap_rifle_t11(jap)"] = { { "jap_rifle_t11(jap)", "jap_rifle_t11x2(jap)", "jap_rifle_t11x3(jap)", "jap_rifle_t11x4(jap)" } },
 
 	-- AXIS MINOR
+	["zb_24rifle(axis_minor)"] = { "zb_24rifle(axis_minor)", "zb_24rifle_45(axis_minor)" }, -- 2026-12-31 owner: "Fix all but the disabled maps": 1945 sells zb_24rifle_45; without it no soldier took empty flags
 	["officer(axis_minor)"] = { { "officer(axis_minor)", "officers_40(axis_minor)" }, { "officer_45(axis_minor)", "officers_45(axis_minor)" } },
 	["hungarian_rifles(axis_minor)"] = { "hungarian_rifles(axis_minor)", "hungarian_rifles_41(axis_minor)", "hungarian_rifles_41_41(axis_minor)" },
 	["romanian_mountain(axis_minor)"] = { "romanian_mountain(axis_minor)", "romanian_mountain_41(axis_minor)" },
@@ -504,7 +506,8 @@ GunTows = {
 }
 
 -- The single soldier that takes empty flags: "riflemans2(<army>)" in every army but this one, whose cards have their own
--- names. "zb_24rifle(axis_minor)" is one Romanian rifleman (11 MP), the like of the other armies' rifleman.
+-- names. "zb_24rifle(axis_minor)" is one Romanian rifleman (11 MP), the like of the other armies' rifleman. Its card of 1945
+-- and that of Japan of 1941 have their lines in CardPlaces.
 -- Was "riflemans2(axis_minor)": no such card. The 1940 card of England, riflemans2_40(eng), has its line in CardPlaces.
 CapperUnits = {
 	["axis_minor"] = "zb_24rifle(axis_minor)",
@@ -546,7 +549,8 @@ Purchases = {
 				{priority=1.5, class=UnitClass.ATInfantry, unit="stormtrooper5(eng)",},
 				{priority=1.0, class=UnitClass.MG      ,   unit="stormtrooper6(eng)",}, -- SAS Bren LMG team
 				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(eng)", flame=true,},
-				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans_42(eng)", line=true, inf="rifle",},
+				-- 2026-12-31 owner: "Fix all but the disabled maps": was a row "riflemans_42(eng)" here. No year sells that card; the 1942
+				-- section is riflemans_42b(eng), which stands in the line of riflemans(eng) in CardPlaces.
 				{priority=1.0, class=UnitClass.Infantry,   unit="riflemans_aus(eng)", line=true, inf="rifle",},
 				{priority=1.0, class=UnitClass.Infantry,   unit="riflemans_nz(eng)", line=true, inf="rifle",},
 				{priority=1.0, class=UnitClass.Infantry,   unit="riflemans_ind(eng)", line=true, inf="rifle",},
@@ -965,7 +969,7 @@ Purchases = {
 				{priority=1.0, class=UnitClass.Infantry,   unit="riflemans_lwp(rus)", line=true, inf="rifle",},
 				{priority=1.0, class=UnitClass.Infantry,   unit="smgs_lwp(rus)", inf="smg", smg=true,},
 				{priority=1.0, class=UnitClass.Infantry,   unit="riflemans_cz(rus)", line=true, inf="rifle",},
-				{priority=1.0, class=UnitClass.Infantry,   unit="smgs_cz(rus)", inf="smg", smg=true,},
+				-- 2026-12-31 owner: "Fix all but the disabled maps": was a row "smgs_cz(rus)" here. No year sells that card, and none in its place.
 				{priority=0.5, class=UnitClass.Infantry,   unit="partisan_demo(rus)", inf="smg",},
 				-- 2026-12-26 owner: "Do the buy menus and their parts": new squads of the 1941 to 1945 menus
 				{priority=1.0, class=UnitClass.Infantry, unit="rifle_svt_40(rus)", line=true, inf="rifle",},

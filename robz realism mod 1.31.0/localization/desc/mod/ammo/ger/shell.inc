@@ -59,7 +59,7 @@
 ; [new] stuff shell/bullet20.ger.zenite.fg.ammo | weight 25 | used by 20mm_flak38, 20mm_flak38_x4, 20mm_kwk30, 20mm_oerlikon_x2 +1 more
 {"bullet20 ger zenite fg" 	"20mm SprGr. (HE)"}
 ; [new] stuff shell/bullet30.ger.zenite.ap.ammo | weight 25 | used by 30mm_mk103x2
-{"bullet30 ger zenite ap"			"30mm PzGr. (APCR)"}
+{"bullet30 ger zenite ap"			"30mm PzGr. (AP)"}	; 2026-12-31 owner: "Fix all but the disabled maps": the AP round had the name of the APCR round. Was: 30mm PzGr. (APCR)
 ; [new] stuff shell/bullet30.ger.zenite.fg.ammo | weight 25 | used by 30mm_mk103x2
 {"bullet30 ger zenite fg"				"30mm M.Ge. (HE/M)"}
 ; [new] stuff shell/bullet30.ger.zenite.apcr.ammo | weight 25 | used by 30mm_mk103x2

@@ -1,14 +1,20 @@
-; 2026-12-03 (owner: "Copy them"): wreck job 4.
-; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
-; Why: the wreck model now carries the hit volumes of the living pak38 (mod copy of the wreck .mdl); each volume
-; below takes the figures the living def reads now. Only this .def and the .mdl are copied; meshes, textures and animations stay in the base game.
+; pak38_foreign_xx: wreck of the living pak38_foreign (entity/-vehicle/cannon/pak38/pak38_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as pak38: the wreck is that of pak38
+;   (entity/-vehicle/cannon/x/pak38_xx/pak38_xx.def), comments dropped.
+; Plates taken from the living unit, order front/rear/left/right/top/bottom:
+;   gun2 (was none)
+;   gun (was none)
 {game_entity
 	{Extension "pak38_xx.mdl"}
 	{Volume "body"
 	}
 	{Volume "gun2"
+		{thickness 7}
 	}
 	{Volume "gun"
+		{thickness 26}
 	}
 	{Volume "part1"
 	}
@@ -22,19 +28,19 @@
 	}
 	{Volume "turret"
 	}
-	{volume "shieldb"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 4/4/4/4/4/4 before
-		{tags "shield"}	; living tags of the copied volume, was none
-		{thickness 4	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pak38 volume (same shape), takes what the living reads now; was 4/4/4/4/4/4 (front/top/left/right/rear/bottom)
+	{volume "shieldb"
+		{tags "shield"}
+		{thickness 4
 		}
 	}
-	{volume "shieldbl"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 4/4/4/4/4/4 before
-		{tags "shield"}	; living tags of the copied volume, was none
-		{thickness 4	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pak38 volume (same shape), takes what the living reads now; was 4/4/4/4/4/4 (front/top/left/right/rear/bottom)
+	{volume "shieldbl"
+		{tags "shield"}
+		{thickness 4
 		}
 	}
-	{volume "shieldbr"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 4/4/4/4/4/4 before
-		{tags "shield"}	; living tags of the copied volume, was none
-		{thickness 4	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pak38 volume (same shape), takes what the living reads now; was 4/4/4/4/4/4 (front/top/left/right/rear/bottom)
+	{volume "shieldbr"
+		{tags "shield"}
+		{thickness 4
 		}
 	}
 }

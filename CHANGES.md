@@ -25,6 +25,102 @@ killer", "They can still wreck, just reduced especially for small arms" and "Up 
 - Saves: script lines in the middle grew, so running timers of older saves are lost once.
 Values: BALANCE.md, section 0zzzk, "Bullets: hull break, wreck, damage count, wear and stun".
 
+## Vehicles with a fixed gun start off Hold (2026-12-31, not run in the game)
+
+Owner: "Have hold off on these vehicles by default in robz". Enhanced only, with an AS64 that has pull request 537 (a draft on this day). An older AS64, Classic and
+the original game pass the tag over: there these vehicles start on Hold as before.
+- 62 vehicles and 17 Conquest versions of them have the line {props "starts_off_hold"} in their .def, the as64 copies too.
+- 30 on wheels and half-tracks: M4 81 mm, T15, T19, T48, Sd.Kfz. 234/3 and 234/4, 250/7, 250/10, 250/11, 251/9, 251/10, both 251/1 rocket half-tracks, Stuka zu Fuss,
+  Zgkw. 303(f), BM-13, BM-8-48, BM-31, Dodge WC55, Willys with a gun.
+- 32 on tracks: M7, M12, M149, Hummel, Wespe, Grille, Sd.Kfz. 138/1, Bishop, Ho-Ni II, Ho-Ro, Ha-To, SU-76, SU-122, SU-152, ISU-152, Jagdtiger, Sturmtiger, BM-8-24,
+  3-inch gun carrier, B-4, Br-5, Karl.
+- Off Hold such a vehicle turns for its gun by itself and never leaves its place. On Hold only an attack order turns it. A Hold that a player sets, or that a save has, stays.
+- Not marked: every vehicle with a turret, and mounts that turn nearly all round (M15A1, Sd.Kfz. 7/2, Sd.Kfz. 8 Flak, Isuzu AA). Bots play as before.
+
+## Fault search of 2026-12-31: repairs (2026-12-31, not run in the game)
+
+Owner: "Fix all but the disabled maps". The fourteen maps that 1.pat switches off stay off. The cards of the normal 44-45 list are the same as before.
+
+Points and buy lists
+- 28 vehicles and guns that got a load of their own on 2026-12-28 had no entry for army points, score and flag capture; they count again. Among them, also in
+  44-45: the issued Pak 40, the Hetzer, the Tiger ace and the Churchill Mk IV of an ally.
+- Squads with more men than their vehicle has seats: the extra men now start beside it (Bersaglieri_Mot_41 and _43, the Japanese mechanized hero section of
+  1943, the US mechanized combat engineers, and 17 Conquest cards of the motorised Bersaglieri).
+- The captured gun how_pak3 has its picture.
+
+Vehicles and wrecks
+- 41 vehicles and guns had no wreck and kept their undamaged model when destroyed; they have one now. 190 more got the models for damaged parts.
+- Machine guns that could not take the ammunition in their box: Centurion coaxial gun, Turan I of 1944, the Hungarian Tiger, Sd.Kfz. 251 and tank turret.
+- Seats: the Humber's commander has a real seat inside and can get in and out. Riders can use all four places on an Ostwind. The fifth and sixth crew men of the
+  M3 Grant can get in and out. The Universal Carrier and Sd.Kfz. 250/7 lose a seat that nobody could enter or leave. The GAZ-AAA with the 4M has its third door.
+- The mission Huon seats its man at the carrier's gun; he had the removed seat.
+
+Weapons
+- HEAT penetration is the same at every distance for the guns that still had the falling values, and the HE shells of five small guns fall as all others do.
+- Guns of 90 to 105 mm fire AP and HEAT that can hurt a tank before HE. The 122 mm of the IS-2 and the M-30 still take HE first.
+- The Suomi m/31 of one kit had the magazine of the PPSh. The British squad leader of 2nd type has rounds for his rifle grenade launcher.
+- The RS-82 rockets of the Il-2 have the blast class of the same rocket on a truck.
+
+Effects and wear
+- A charge or rocket whose blast has two core layers wore the same part twice; each part is worn once per burst now.
+- Flares of the call-ins show on country roads, wooden bridges, shallow water and puddles. Flak that hits ice, and 20 and 23 mm aircraft guns on every ground, have
+  a burst. The turning sound of one flak turret and the light of one lamp are back.
+
+Bots
+- In the modes that pay in large sums, and in every match whose budget is paid out, the income reads 0 and the bots bought no tank. They buy tanks there now.
+- Japan 1941 and the Axis minors 1945 have their single rifleman, who takes empty flags. Two rows for cards that no year sells are gone.
+- Conquest: every squad that a bot gets has an order; some stood at the spawn. New line in game.log: STAND_INS, this match is a Conquest battle.
+- The bots ask once per second if the enemy has tanks; before, they asked in every tick.
+
+Conquest (AS64)
+- New road "Solomons and Borneo" (1944 and 1945), Commonwealth against Japan: Northern Solomons, Bougainville, Wewak, Tarakan, Balikpapan. New Zealanders and Fijians fight
+  in the Solomons in 1943. 8 companies and 4 sections that nobody could choose are offered now, with 15 new formation entries for both sides.
+- The names of five map flags are translated into the 8 languages.
+- For modders: check_conquest_data.py reports a company or section that no road offers.
+
+Texts and maps
+- 16 caps and helmets and 9 other items showed a raw key; they have names. 45 gun descriptions show the figures of the gun file, 46 squad descriptions of AS64 the
+  right men and weapons. The German 30 mm AP round is no longer called APCR.
+- Burnt (3v3 and 4v4) has its four fallen guardsmen. Fuel and dirt puddles are back on nine maps. Bastogne Town and Rauray have their missing ground pictures.
+- Three environments name a reflection picture that exists.
+
+Saves: old saves load. Script timers that run in a save from 1.31.6 or older are lost once. This was so before these repairs too: the actions had moved already.
+For modders: new checks tests/check_wrecks.py (every unit has a wreck) and tests/check_unit_entries.py (every sold unit has its entry). The off-game tests follow
+the near-burst decisions of 2026-12-26 again.
+
+## Burst size by explosive filler (2026-12-31, not run in the game)
+
+Pictures, sounds and ground marks only; no damage value changed. All terrain files in set/interaction_terrain/effects, and the steel hits in generic.inc.
+- 81, 82 and 90 mm mortars (and the light 120 mm bomb of 1.58 kg): the burst of a 75 mm shell; was about that of a hand grenade.
+- Anti-tank mine (4 kg): the burst of a 107 to 150 mm mortar on every ground; was the smallest burst of all. Replaces the owner's small look of 2026-12-11.
+- Nebelwerfer 41, Panzerwerfer 42, Calliope, Land Mattress (2.3 to 3.2 kg) and the 5 in aircraft rocket (3.4 kg): the same burst; was that of the
+  82 mm rocket or of the aircraft bomb. It costs more to draw than the 82 mm one. The 82 mm rockets stay as they were.
+- 114 mm guns (1.8 to 2 kg): the burst of the 105 mm; was that of the 150 mm.
+- Aircraft bombs of 120 to 130 kg and the M-31 300 mm rocket (28.9 kg): the largest common burst; the bombs had that of a 2 to 3 kg satchel.
+- 107 to 150 mm mortars keep their burst on rock, bridges and puddles, and get the medium hit on steel.
+- Satchel and dynamite on country roads: their own burst; the "grenade" rule stood above theirs.
+- On wooden bridges and puddles the 28 to 60 cm rounds no longer fall to a smaller burst.
+
+## Conquest: ammunition for every company that needs it (2026-12-31, not run in the game)
+
+Conquest only (AS64). Owner: "Allow unlimited lines per company, section, battalion. Then do it".
+- AS64 gets lists of any length (its branch conquest-unlimited-lines). Only the limit of 40 points for a section stays.
+- The 77 companies that had no room now bring ammunition, 22 more get the infantry crates that had no room beside their shells, and 24 of the 25 full
+  sections bring a heavy truck or an artillery crate. The Guards' section of three captured Panthers is at 40 points and brings none.
+- The new lines stand in (mod "as64_long_lists" ...). AS64 1.3.5 and older pass them over and play these companies as before.
+- A running operation: a formation whose attached company or section got a line starts its next battle at full strength once, as after any change of a list.
+- For modders: check_conquest_data.py checks both readings, with and without the longer lists; logistics.py and variety.py write them.
+
+## Every soldier digs trenches (2026-12-31, run in the game)
+
+Only in Enhanced with an AS64 that has the trenches. The times and the pace come with the AS64 change of the same day; an older AS64 with these files lets every soldier with a trench shovel dig.
+- field_work.set no longer leaves the digging to the Trench Engineers (`{diggers "fw3_"}` is out): any soldier with a trench shovel can dig. Everyone but Trench Engineers takes 50% longer than a new one of them (AS64's default, not in the file), and two men at most work at one trench instead of four (`{men 2}`). Whoever helps needs a trench shovel of his own.
+- Deep trenches, positions and sections that have caved in still need a trench shovel, walls and roofs Shovel and bags. Trench Engineers bring them, are faster with each level and the only ones who earn levels by digging.
+- Royal Engineers and the Guards' Sapper Squad are RobZ's own again: price, men, packs, ranks and card text. The men made for them (`fw3_eng_saper2`, `fw3_saper2`, `fw3_saper3`, their Lee-Enfield versions, `fw3_guard_sapper_rifle1` to `4`) are gone. They carry trench shovels of their own, so they dig like every other soldier.
+- The Soviet Guards have the Trench Engineers card of every other army instead: two men, 100 MP, from level 1 (`fw3_diggers(rus_guard)`, `fw3_diggers_43(rus_guard)`, man `fw3_rus_guard_saper`).
+- The trench texts say so, and that a click with the Dig button on a trench opens its menu for any soldiers.
+- The texts no longer name a large gun pit for 2 trench shovels: the matching AS64 change has one small gun pit for guns like the PaK 40, for 1 trench shovel. Blasts wear trenches 10% faster there.
+
 ## Conquest: support sections, right ammunition, platoon skills, year units (2026-12-30 and 31, not run in the game)
 
 Conquest only (AS64). The normal lists, 44-45 included, did not change.
@@ -41,7 +137,7 @@ mine disposal now. We also need fuel trucks" and "the old engineering section ca
 Ammunition. Owner: "Some companies and sections bring infantry ammo when they need to bring heavy ammo for their primary units".
 - Most lists of attached companies (634 of 757) and 24 sections bring supply units that fit their weapons: heavy trucks or artillery crates for tanks, guns of
   50 mm and more, rocket launchers and mortars from 107 mm; infantry trucks or crates for the rest. 39 lists had only infantry ammunition for such weapons.
-- 77 companies already have the six lines that the game allows and 25 sections are full. They bring none; the ammunition of the battalion serves them.
+- 77 companies had the six lines that the game allowed and 25 sections were full. They got theirs on 2026-12-31, see the entry above.
 
 Platoon skills and replacements. Owner: "Would they realistically not have even more variation in skill?", "Replacements should arrive at the skill of
 the lowest infantry card in the formation" and on squad equipment and researched values "where logical" and "yes now".

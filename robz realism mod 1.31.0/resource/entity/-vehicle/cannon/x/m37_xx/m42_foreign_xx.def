@@ -1,0 +1,17 @@
+; m42_foreign_xx: wreck of the living m42_foreign (entity/-vehicle/cannon/m37/m42_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as m42: the wreck is that of m42
+;   (entity/-vehicle/cannon/x/m37_xx/m42_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	(include "m42_body.inc")
+	{volume "standl"
+		{thickness 7
+		}
+	}
+	{volume "standr"
+		{thickness 7
+		}
+	}
+}

@@ -1677,13 +1677,15 @@
 		{"shell hvap"														{ready_for_shot}}
 		{"shell apcr"														{ready_for_shot}}
 
+		; 2026-12-31 owner: "Fix all but the disabled maps": three times in this block "big heat_medium heat" = the HEAT of 95 to 122 mm, above AP.
+		;   Was: "shell_big  heat", which no round has: HEAT carries "big", only HE and AP carry "shell_big"
 		{"shell_maximum heat" 			{volume "body"} 					{ready_for_shot}}
 		{"shell_verybig  heat" 			{volume "body"} 					{ready_for_shot}}
-		{"shell_big  heat" 				{volume "body"} 					{ready_for_shot}}
+		{"big heat_medium heat" 		{volume "body"} 					{ready_for_shot}}
 
 		{"shell_maximum  heat"  											{ready_for_shot}}
 		{"shell_verybig  heat"  											{ready_for_shot}}
-		{"shell_big  heat" 													{ready_for_shot}}
+		{"big heat_medium heat" 											{ready_for_shot}}
 
 		{"shell apcbc" 					{volume "body"}		 				{ready_for_shot}}
 		{"shell aphebc" 				{volume "body"} 					{ready_for_shot}}
@@ -1734,11 +1736,11 @@
 
 		{"shell_maximum heat" 			{volume "body"} 					{charging}}
 		{"shell_verybig  heat" 			{volume "body"} 					{charging}}
-		{"shell_big  heat" 				{volume "body"} 					{charging}}
+		{"big heat_medium heat" 		{volume "body"} 					{charging}}
 
 		{"shell_maximum  heat"  											{charging}}
 		{"shell_verybig  heat"  											{charging}}
-		{"shell_big  heat" 													{charging}}
+		{"big heat_medium heat" 											{charging}}
 
 		{"shell apcbc" 					{volume "body"} 					{charging}}
 		{"shell aphebc" 				{volume "body"} 					{charging}}
@@ -1774,11 +1776,9 @@
 
 		{"shell_maximum fg" 			{volume "body"}}
 		{"shell_verybig fg" 			{volume "body"}}
-		{"shell_big fg" 				{volume "body"}}
 
 		{"shell_maximum fg"}
 		{"shell_verybig fg"}
-		{"shell_big fg"}
 
 		{"shell apds"					{volume "body"}}
 		{"shell hvap"					{volume "body"}}
@@ -1790,11 +1790,11 @@
 
 		{"shell_maximum heat" 			{volume "body"}}
 		{"shell_verybig  heat" 			{volume "body"}}
-		{"shell_big  heat" 				{volume "body"}}
+		{"big heat_medium heat" 		{volume "body"}}
 
 		{"shell_maximum  heat"}
 		{"shell_verybig  heat"}
-		{"shell_big  heat"}
+		{"big heat_medium heat"}
 
 		{"shell apcbc" 					{volume "body"}}
 		{"shell aphebc" 				{volume "body"}}
@@ -1810,6 +1810,11 @@
 		{"shell heat" 					{volume "body"}}
 		{"shell heat_shell" 					{volume "body"}}
 		{"shell bullet28 apcr"  		{volume "body"}}
+
+		; 2026-12-31 owner: "Fix all but the disabled maps": HE of 90 to 105 mm comes after every AP, APCR and HEAT that can hurt the hull, and before AP that
+		;   cannot (AS64+ passes over a "body" row then). Was: both rows above all AP rows, so an SU-100 or Semovente 90/53 with HE loaded kept firing HE at tanks
+		{"shell_big fg" 				{volume "body"}}
+		{"shell_big fg"}
 
 		{"shell apcbc"}
 		{"shell aphebc"}

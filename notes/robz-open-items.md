@@ -3072,9 +3072,41 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   (3) the heavy truck of a tank company can be called and refills the tanks, also after a save; (4) squads of one
                   company show different skills, a replacement shows the skill of the weakest infantry squad; (5) time to load
                   Conquest, 6 MB and 2264 files more; (6) an older Conquest save still loads [T].
-            N-962 ASK 2026-12-31 77 companies have six lines, the most the game allows, and 25 sections are full: they bring no ammunition.
-                  65 of the companies fire shells. Room needs a merge of two squad types (list: logistics.py --list). rec: leave.
-                  Smaller: 8 Conquest cards of armies outside the year tables keep the old vehicle name; researched but not placed:
+            N-967 TEST 2026-12-31 Vehicles with a fixed gun start off Hold (owner: "Have hold off on these vehicles by default in robz"; CHANGES 2026-12-31).
+                  Tag {props "starts_off_hold"} in 62 vehicles and 17 Conquest versions. Needs an AS64 build with pull request 537. In game, Enhanced:
+                  (1) buy a T19 and an M7: the Hold button is off; a Sherman: on; (2) an enemy tank behind them, seen by a scout: both turn and stay
+                  where they are; (3) set the T19 on Hold: it stays as it is until an attack order; (4) save and load: the Hold stays; (5) with an
+                  AS64 without 537 and in the original game: they start on Hold, nothing in game.log about the tag.
+            N-966 ASK 2026-12-31 Found with N-964, not changed, the owner decides:
+                  (1) two cards bring more men than seats and stand in the normal 44-45 list too: mechanized_marine_raiders_hero (usa),
+                  16 men and 12 seats for each LVT4; Bersaglieri_Mot (axis_minor), 12 men and 11 seats in the Fiat 35.
+                  (2) smoke_candle is thrown 77 m, all other smoke grenades 22 to 32 m.
+                  (3) sold in a year that looks too early: 1941 bm8-48, np_sdkfz250_9, np_sdkfz251_9, np_sdkfz251_17, dodgewc55; 1943 zsu37.
+                  (4) five pairs of Conquest formations describe the same unit twice: saucken, walther, harrison / sprimont_740,
+                  task_force_x / gereonsweiler, jap_9_tank_regiment / jap_tank_riders. Forbidding a pair would drop the formation from a
+                  running operation.
+                  (5) call-in flares show nothing on deep water. (6) Conquest texts in English only:
+                  216 places, 35 sectors, 7 roads and 12 formations have no translation.
+                  (7) descriptions that differ from the gun file, right value not known: muzzle velocity of the 75 mm L/24 guns, 105 mm StuH 42 and
+                  380 mm RW 61; 75 mm Type 5. (8) `carddesc check --kind infantry`: 249 squad texts are out of date, nearly all in wording.
+                  (9) ex_fg_minimum draws more particles than ex_fg_small. (10) cabbage_destroy1, trash_1 and smoke_dead_norm_nl: effects
+                  that are named and do not exist.
+            N-965 TEST 2026-12-31 To look at in the game after N-964: destroy an issued Pak 40 and a Hetzer of an ally (wreck, points); Humber with 4 men
+                  in and out; 4 riders on an Ostwind; 6 men in an M3 Grant; Bersaglieri truck: one man on foot; the carrier in jap-huon; a
+                  satchel on a Pz IV; SU-100 with HE loaded against a tank; bots in a wave preset buy tanks; a Conquest battle against a bot
+                  (STAND_INS in game.log, no squad left at the spawn); the page with 7 roads; "Solomons and Borneo" as Commonwealth and as Japan;
+                  an older operation loads; headgear names; Burnt; puddles on 5v5_factory; Bastogne Town and Rauray ground.
+            N-964 TEST 2026-12-31 Owner: "Fix all but the disabled maps". Fault search on main d5da95d3b, repaired the same day, see CHANGES.md
+                  "Fault search of 2026-12-31: repairs" and BALANCE.md 0zzzzzzzzz_X. (3) stays as it is: 1.pat switches 14 maps off, the owner
+                  leaves them off. (13) and (14) were repaired by the burst size change of the same day,
+                  (19) by the change "Every soldier digs trenches": those men are gone. (18) is repaired in AS64 on the
+                  branch conquest-unlimited-lines (pull request 580, not merged).
+            N-963 TEST 2026-12-31 Lists of any length: AS64 branch conquest-unlimited-lines and RobZ branch conquest-longer-lists, not
+                  merged. In game: (1) attach a company of 7 or 8 lines and buy its ammunition, save, load, finish the battle; (2) the
+                  same mod in AS64 1.3.5: the lists load and the company has 6 lines; (3) My battalion with a long company scrolls.
+                  When the AS64 version is not 1.3.6: correct the number in its modders' guide.
+            N-962 ASK 2026-12-31 Answered: "Allow unlimited lines per company, section, battalion. Then do it" (N-963).
+                  Left over: 8 Conquest cards of armies outside the year tables keep the old vehicle name; researched but not placed:
                   Long Tom and Bofors (USA), at_rifles_44 (Japan), eng_sas_desert, rus_penal 44 and 45. Names in eight languages for
                   the new sections and cards were read by no native speaker.
             N-957 TEST 2026-12-30 HE wear per component, rollers, Tulip rails, M18 (CHANGES 2026-12-30). In game: (1) 105 mm HE
@@ -11392,7 +11424,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   during the turn, loaded: the gun ends its turn; (4) an old save with one of these guns loads (the first bone is a joint now) [T].
                   (a) M7 Priest and the other tracked self-propelled guns: changed in the engine, not in the mod (as2 branch 1.3.0, 2026-12-25, not
                   committed, not built, not run). A player's vehicle starts on hold position and the barrage refused every place it had to turn for;
-                  now it turns its hull on hold position too. Needs the next AS64 build. If a Priest still waits: `dbg_guns 1` in the console names
+                  now it turns off hold position, or by an attack order (owner 2026-12-31, N-967). Needs the next AS64 build. If a Priest still waits: `dbg_guns 1` in the console names
                   the reason in game.log. (b) Long Tom and BL 7.2 turn a full circle in 120 s: the engine's limit for one barrage is now 120 s, was 60 s
                   (same change). A half turn takes 75 to 90 s, estimated; on soft ground it may still be too short [T].
                   (c) T19 and every other wheeled fixed gun: no change in the mod, the next AS64 build drives them round (N-951 d). (d) K18 and

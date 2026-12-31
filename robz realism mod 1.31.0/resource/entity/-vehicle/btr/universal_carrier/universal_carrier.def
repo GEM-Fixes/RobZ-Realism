@@ -127,7 +127,8 @@
 	("gunner_visible")
 	{placer
 		{place "driver" {openForCrush 0}}
-		{place "gunner" {openForCrush 0}}
+		; 2026-12-31 owner: "Fix all but the disabled maps": no line for "gunner": the man at the gun is the commander ({gunner "commander"} below).
+		;   The line made a sixth seat without bone or door: nobody could get in or out, and it was counted as a free seat. Was: {place "gunner" {openForCrush 0}}
 	}
 
 	(include "/properties/robz/crew.inc")

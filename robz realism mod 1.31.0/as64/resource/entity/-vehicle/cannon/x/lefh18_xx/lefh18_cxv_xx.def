@@ -1,0 +1,25 @@
+; lefh18_cxv_xx: wreck of the living lefh18_cxv (entity/-vehicle/cannon/lefh18/lefh18_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as lefh18: the wreck is that of lefh18
+;   (entity/-vehicle/cannon/x/lefh18_xx/lefh18_xx.def of the base game), comments dropped.
+; Plates taken from the living unit, order front/rear/left/right/top/bottom:
+;   gun1 (was none)
+;   gun (was none)
+{game_entity
+	{Extension "lefh18_xx.mdl"}
+	{Volume "body"
+	}
+	{Volume "gun1"
+		{thickness 7}
+	}
+	{Volume "gun"
+		{thickness 34}
+	}
+	{Volume "standl"
+	}
+	{Volume "standr"
+	}
+	{Volume "turret"
+	}
+}

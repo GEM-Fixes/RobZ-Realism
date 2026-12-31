@@ -1,0 +1,12 @@
+; pak47_cxe_x: damaged parts of the living pak47_cxe (entity/-vehicle/cannon/pak47/pak47_cxe.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as pak47: the parts are those of pak47
+;   (entity/-vehicle/cannon/x/pak47_x/pak47_x.def of the base game).
+{game_entity
+	{Extension "pak47_x.mdl"}
+	{Volume "wheelleft"
+	}
+	{Volume "wheelright"
+	}
+}

@@ -105,6 +105,7 @@
 
 ;------------------------------Veteran Sniper------------------------------
 {"veteran_sniper_41_hero(rus)" {charge 240} {content "m72 ( mp/rus/sniper2:2 )"} {tags "rus sniper_h_g hero 41"} {group "h_veteran_sniper"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); No normal card has a veteran sniper.
+{"m72"                      ("extra" t() sc(80) cw(0.5) cp(0))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the motorcycle above, as card "m72" of 1942. Was: capture weight only (robz_capture_weight.inc), 1 army point, no score
 
 ;------------------------------PTR Anti Tank Detachment------------------------------
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 117.75}}
@@ -126,6 +127,7 @@
 
 ;------------------------------Captured Panzer III and IV------------------------------
 {"captured_panzers_hero(rus)" {charge 420} {content "pz3f_foreign ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 ) pz4d ( mp/rus/tankman_41:3 mp/rus/tankman2_41:1 )"} {tags "rus medium hero 41"} {group "h_captured_panzers"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured tanks have no normal card, the 8th Mechanized Corps is listed with 13 on 27 June 1941.
+{"pz3f_foreign"             ("extra" t() sc(450) cw(0) cp(10))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the first tank above, as pz3f. Was: no entry (no army points, no score, capture weight 1)
 
 ;------------------------------BT-7 Tank Group------------------------------
 {"bt_7_tank_group_hero(rus)" {charge 420} {content "bt7_35 ( mp/rus/tankman_41:2 mp/rus/tankman2_41:1 ) bt7_35 ( mp/rus/tankman_41:2 mp/rus/tankman2_41:1 ) bt7_35k ( mp/rus/tankman_41:2 mp/rus/tankman2_41:1 ) bt7a ( mp/rus/tankman_41:2 mp/rus/tankman2_41:1 )"} {tags "rus hero 41"} {group "h_bt_7_tank_group"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Four fast tanks for the price of two, the Mod. 1935 and the command tank have no card.

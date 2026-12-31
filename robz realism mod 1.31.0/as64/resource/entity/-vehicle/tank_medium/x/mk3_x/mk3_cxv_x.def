@@ -1,0 +1,8 @@
+; mk3_cxv_x: damaged parts of the living mk3_cxv (entity/-vehicle/tank_medium/mk3/mk3_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as mk3: the parts are those of mk3
+;   (entity/-vehicle/tank_medium/x/mk3_x/mk3_x.def of the base game).
+{Entity
+	{Extension "mk3_x.mdl"}
+}

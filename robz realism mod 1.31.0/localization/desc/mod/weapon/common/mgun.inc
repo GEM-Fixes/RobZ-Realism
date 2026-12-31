@@ -108,6 +108,8 @@
 {"type97_mg_optic"	"Type 97 MG (optic)"}
 ; [new] stuff mgun/type99_mg | takes type99_mag
 {"type99_mg"		"Type 99 LMG"}
+; [new] stuff mgun/type99_mg_scoped | takes type99_mag ; 2026-12-31 owner: "Fix all but the disabled maps": had no text
+{"type99_mg_scoped"	"Type 99 LMG (optic)"}
 ; [new] stuff mgun/vickers_mki | takes british303_belt
 {"vickers_mki" ".303 Vickers Mk I"}
 ; [new] stuff mgun/vickers_mkiv | takes british303_belt

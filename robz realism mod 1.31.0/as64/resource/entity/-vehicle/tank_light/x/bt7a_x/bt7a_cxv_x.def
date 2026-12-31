@@ -1,0 +1,8 @@
+; bt7a_cxv_x: damaged parts of the living bt7a_cxv (entity/-vehicle/tank_light/bt7a/bt7a_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as bt7a: the parts are those of bt7a
+;   (entity/-vehicle/tank_light/x/bt7a_x/bt7a_x.def of the base game).
+{game_entity
+	{Extension "bt7a_x.mdl"}
+}

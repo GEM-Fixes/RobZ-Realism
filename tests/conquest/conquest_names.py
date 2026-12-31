@@ -24,6 +24,16 @@ def ordinal(lang, number, gender):
     return "%d." % n
 
 
+# The flags of the maps (the group "flag" of the English file, which is written by hand), in the languages after English.
+FLAG_NAMES = {
+    "island": ("die Insel", "l’île", "l’isola", "la isla", "a ilha", "wyspa", "ostrov", "остров"),
+    "airstrip": ("die Landebahn", "la piste d’atterrissage", "la pista di atterraggio", "la pista de aterrizaje", "a pista de pouso", "lądowisko", "letiště", "взлётная полоса"),
+    "battery": ("die Batterie", "la batterie", "la batteria", "la batería", "a bateria", "bateria", "baterie", "батарея"),
+    "crossroads": ("die Kreuzung", "le carrefour", "l’incrocio", "el cruce de caminos", "o cruzamento", "skrzyżowanie", "křižovatka", "перекрёсток"),
+    "rail_yard": ("der Rangierbahnhof", "la gare de triage", "lo scalo ferroviario", "el patio ferroviario", "o pátio ferroviário", "stacja rozrządowa", "seřaďovací nádraží", "сортировочная станция"),
+}
+
+
 # Pattern: one text for each language, in the order of LANGS. {n} is the number as an ordinal, {a} as it is, {x} a name of its own.
 # The gender of {n} in French, Italian, Spanish, Brazilian and Russian: all "f" but where a tuple says so.
 FORMATIONS = {

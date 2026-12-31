@@ -5,6 +5,7 @@
 	{volume "transmission" {Position 9.6 0 -9.5}}	; 2026-12-22 owner: "Make sure all armored cars have a transmission": behind the front engine, under the front of the crew space (box and part in armoredcar.ext). Was: none
 	(include "/properties/selection/vehicle.inc"  scale(1.0))
 	{Extension "sdkfz251_10.mdl"}
+	{props "starts_off_hold"}	; 2026-12-31 owner: "Have hold off on these vehicles by default in robz": starts off Hold for its player (AS64, Enhanced). Was: on Hold
 	{extension "crew1.ext"}
 	; 2026-12-22 owner: "some damaged components sometimes dont trigger the function problems": prop with_gun, a broken gun stops firing. Was: without it
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_cannon_medium" "muzzle_minimum" "open_door2" "opened" "with_gun"}

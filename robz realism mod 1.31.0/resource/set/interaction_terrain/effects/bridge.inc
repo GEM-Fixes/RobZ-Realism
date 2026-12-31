@@ -67,12 +67,25 @@
 			{spawn "ex_fg_minimum"}
 			else stuff "ap3 shell"
 			{spawn "ex_fg_minimum"}
+			else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
+			{spawn "ex_fg_big_mortar"}
+			else stuff "small_deep_fx shell_verybig fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
+			{spawn "ex_fg_big_mortar"}
+			else stuff "shell_verybig bomb"	; 2026-12-31 owner: burst size by filler: 5 in aircraft rocket, 3.4 kg
+			{spawn "ex_fg_big_mortar"}
+			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
+			{spawn "ex_fg_medium"}
+			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
+			{spawn "ex_fg_medium"}
+			else stuff "shell_big_mortar"	; 2026-12-31 owner: burst size by filler: 107 to 150 mm mortar as on open ground
+			{spawn "ex_fg_big_mortar"}
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
 			else stuff "bullet15"
 			{spawn "ex_bul_heavy"}
-			else stuff "mortar_fg_medium"
-			{spawn "ex_fg_medium_mortar"}
+			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
+			{spawn "shockwave"}
+			{spawn "ex_fg_small"}
 			else stuff "incendiary_med"
 			{spawn "ex_incendiary_med"}
 			else stuff "nebel incendiary"
@@ -92,6 +105,9 @@
 			else stuff "bullet600 ammo"
 			{spawn "ex_fg_mega"}
 			{spawn "crater_norm_land_big" terrain_texmod}
+			else stuff "shell_super fg"	; 2026-12-31 owner: burst size by filler: bombs of 120 kg, 300 mm rocket (29 kg)
+			{spawn "shockwave"}
+			{spawn "ex_fg_maximum"}
 			else stuff "wp_small"
 			{spawn "ex_wp_small"}
 			else stuff "wp_medium"
@@ -116,6 +132,9 @@
 			{spawn "ex_fg_zenite"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "zenite"
+			{spawn "ex_bul_zenit"}
+			{spawn "shellhole_small"}
+			else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 			{spawn "ex_bul_zenit"}
 			{spawn "shellhole_small"}
 			else stuff "bullet hmgun inc"
@@ -173,8 +192,8 @@
 			else stuff "mine antipersonnel"
 			{spawn "ex_mine_ap"}
 			{spawn "grenade_shellhole" terrain_texmod}
-			else stuff "mine antitank"
-			{spawn "ex_mine_at"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": AT mine burst was ex_arm_big, whose sound is now the smoke shell pop (wob_smoke); ex_mine_at is the same look with an HE burst sound. (stone bridge) Was: {spawn "ex_arm_big"}
+			else stuff "mine antitank"	; 2026-12-31 owner: burst size by filler: 4 kg mine as a 120 mm mortar
+			{spawn "ex_fg_big_mortar"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big"}
 			else stuff "dynamite_clockwork"
@@ -216,6 +235,10 @@
 			{spawn "smoke_shell"}
 			else stuff "nbk"
 			{spawn "smoke_shell"}
+			else stuff "mortar_flaer"	; 2026-12-31 owner: "Fix all but the disabled maps": the two mortar call-ins on a wooden bridge, as on the other bridge. Was: no branch, the flare was lost
+			{spawn "mortar_explosion_flaer"}
+			else stuff "mortar_60_flare"
+			{spawn "mortar_explosion_60"}
 			else stuff "artillery_105_flare"
 			{spawn "artillery_explosion_105"}
 			else stuff "artillery_155_flare"
@@ -231,6 +254,27 @@
 			{spawn "ex_fg_minimum"}
 			else stuff "ap3 shell"
 			{spawn "ex_fg_minimum"}
+			else stuff "shell_super fg"	; 2026-12-31 owner: burst size by filler: bombs of 120 kg, 300 mm rocket (29 kg)
+			{spawn "shockwave"}
+			{spawn "ex_fg_maximum"}
+			else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
+			{spawn "shockwave"}
+			{spawn "ex_mort_big_wood"}
+			else stuff "small_deep_fx shell_verybig fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
+			{spawn "shockwave"}
+			{spawn "ex_mort_big_wood"}
+			else stuff "shell_verybig bomb"	; 2026-12-31 owner: burst size by filler: 5 in aircraft rocket, 3.4 kg
+			{spawn "shockwave"}
+			{spawn "ex_mort_big_wood"}
+			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
+			{spawn "shockwave"}
+			{spawn "ex_mort_big_wood"}
+			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
+			{spawn "shockwave"}
+			{spawn "ex_mort_big_wood"}
+			else stuff "shell_big_mortar"	; 2026-12-31 owner: burst size by filler: 107 to 150 mm mortar as on open ground
+			{spawn "shockwave"}
+			{spawn "ex_mort_big_wood"}
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
 			else stuff "wp_small"
@@ -252,8 +296,9 @@
 			{spawn "ex_satchel_wood"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big_wood"}
 			else stuff "dynamite_clockwork"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the clockwork dynamite (tag dynamite_clockwork only) gave nothing on the wooden bridge; same burst as dynamite here and ground.inc:223.
 			{spawn "ex_bomb_big_wood"}
-			else stuff "mortar_fg_medium"	; 2026-12-25 sndfix
-			{spawn "ex_fg_medium_mortar"}
+			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
+			{spawn "shockwave"}
+			{spawn "ex_mort_sm_wood"}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
 			else stuff "grenade"
@@ -261,6 +306,8 @@
 			else stuff "small bullet"
 			{spawn "ex_bul_sm"}
 			else stuff "zenite"
+			{spawn "ex_bul_zenit"}
+			else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 			{spawn "ex_bul_zenit"}
 			else stuff "rifle_fg"
 			{spawn "wood_hit_bul"}

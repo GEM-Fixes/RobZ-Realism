@@ -2,7 +2,7 @@
 ; mod part
 ; changed from vanilla
 ; [changed] stuff gun/37mm_type38 | cal 37mm | takes bullet37.jap.aphe, bullet37.jap.fg
-{"37mm_type38" "37mm Type 38<c(ffffff)>\n Range - <c(ff5a00)>170 m<c(ffffff)>\n Penetration AP - <c(ff0000)>44 - 7 mm<c(ffffff)>\n Muzzle velocity - 780 m/s\n Accuracy - <c(ff0000)>Very low"}
+{"37mm_type38" "37mm Type 38<c(ffffff)>\n Range - <c(ff5a00)>170 m<c(ffffff)>\n Penetration AP - <c(ff0000)>44 - 7 mm<c(ffffff)>\n Muzzle velocity - 575 m/s\n Accuracy - <c(ff0000)>Very low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 780 m/s
 ; [changed] stuff gun/47mm_type1 | cal 47mm | takes bullet47.ap, bullet47.apcr, bullet47.fg, bullet47.jap.aphe +1 more
 {"47mm_type1" "47mm Type 1<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration APHE - <c(ffaf00)>86 - 30 mm<c(ffffff)>\n Muzzle velocity - 830 m/s\n Accuracy - <c(ffaf00)>Medium"}
 ; [changed] stuff gun/57mm_type97 | cal 57mm | takes bullet57.jap.aphe, bullet57.jap.fg, bullet57.jap.heat
@@ -31,6 +31,6 @@
 ; [new] stuff gun/150mm_type96_2 | cal 150mm | takes bullet150.jap.fg, bullet150.jap.wp
 {"150mm_type96_2" "150mm Type 96<c(ffffff)>\n Range - <c(ffaf00)>200 m<c(ffffff)>\n Muzzle velocity - 540 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/150mm_type_89 | cal 150mm | takes bullet150.jap.fg, bullet150.jap.wp
-{"150mm_type_89" "150mm Type 89<c(ffffff)>\n Range - <c(00ff04)>670 m<c(ffffff)>\n Barrage - <c(ffaf00)>3 shells<c(ffffff)>\n Muzzle velocity - 875 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"150mm_type_89" "150mm Type 89<c(ffffff)>\n Range - <c(00ff04)>670 m<c(ffffff)>\n Barrage - <c(ffaf00)>3 shells<c(ffffff)>\n Muzzle velocity - 735 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 875 m/s
 ; [new] stuff gun/150mm_type_89_2 | cal 150mm | takes bullet150.jap.fg, bullet150.jap.wp
 {"150mm_type_89_2" "150mm Type 89<c(ffffff)>\n Range - <c(ffaf00)>210 m<c(ffffff)>\n Muzzle velocity - 875 m/s\n Accuracy - <c(ff5a00)>Low"}

@@ -42,4 +42,7 @@
 ; [new] stuff gun/122mm_m30s_2 | cal 122mm | takes bullet122.rus.fg, bullet122.rus.heat, bullet122.rus.wp
 {"122mm_m30s_2" "122-mm M-30s<c(ffffff)>\n Range - <c(ff5a00)>390 m<c(ffffff)>\n Barrage - <c(c3ff00)>4 shells<c(ffffff)>\n Muzzle velocity - 515 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/76mm_1909 | cal 76mm | takes bullet76_rus.ap, bullet76_rus.apbc, bullet76_rus.fg
-{"76mm_1909" "76mm 1909<c(ffffff)>\n Range - <c(ffe100)>250 m<c(ffffff)>\n Reloading time - <c(c3ff00)>8 s<c(ffffff)>"}
+{"76mm_1909" "76mm 1909<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Reloading time - <c(c3ff00)>8 s<c(ffffff)>"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: range 250 m
+; 2026-12-31 owner: "Fix all but the disabled maps": gun of the Il-2, had no text
+; [new] stuff gun/23mm_vya
+{"23mm_vya" "23mm VYa-23"}

@@ -6,12 +6,14 @@
 {field_work
 	{level_speed 0.1}			; how much faster each veteran level works: 0.1 = 10 percent
 	{level_points 4}			; what one use of a shovel in digging earns towards the next level, shared by the men at it
-	{men 4}						; the most that work on one job
+	{men 2}						; the most that work on one job, or on trenches in the making that join
 	{shovel "trench_spade"}
 	{uses 6} {worn "fw3_spade"}		; how often one can be used, for 2 m each time (deep twice), and the item a begun one becomes
-	{diggers "fw3_"}			; only soldiers whose breed file begins like this may dig; without this line everyone with a trench shovel
+; Every soldier may dig, with a "Trench shovel" among those who do it. Everyone but a Trench Engineer takes 1.5 times as long as a new one of them (AS64's own default,
+; {others 1.5}; not written here, because AS64 1.3.5 does not know the word and would then build trenches at once).
+; {diggers "fw3_"} would leave it to the Trench Engineers alone.
 	{bags "sandbag_kit"}
-	{tool "small_shovel"}		; dug with when the trench shovels are used up
+	{tool "small_shovel"}		; in the hands of whoever builds walls, repairs or removes without a trench shovel
 	{dig {seconds 30} {shovels 1} {sections 6}}		; 2 m of trench: 12 m = 3 min, 1 trench shovel
 	{deep {seconds 60} {shovels 1} {sections 3}}	; 2 m of deep trench: 12 m = 6 min, 2 trench shovels
 	{post {seconds 180} {shovels 1}}				; rifle bay, MG, mortar or gun position

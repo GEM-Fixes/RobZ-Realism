@@ -2,11 +2,11 @@
 ; mod part
 ; changed from vanilla
 ; [changed] stuff gun/20mm_flak38 | cal 20mm | takes bullet20.ger.zenite.ap, bullet20.ger.zenite.apcr, bullet20.ger.zenite.fg
-{"20mm_flak38" "20mm FlaK 38<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffe100)>46 - 11 mm<c(ffffff)>\n Muzzle velocity - 780 m/s\n Cycling rate - <c(78ff02)>450 rpm"}
+{"20mm_flak38" "20mm FlaK 38<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffe100)>46 - 11 mm<c(ffffff)>\n Muzzle velocity - 800 m/s\n Cycling rate - <c(78ff02)>450 rpm"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 780 m/s
 ; [changed] stuff gun/20mm_flak38_x4 | cal 20mm | takes bullet20.eng.zenite.ap, bullet20.eng.zenite.fg, bullet20.ger.zenite.ap, bullet20.ger.zenite.apcr +8 more
-{"20mm_flak38_x4" "20mm FlaK 38<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffe100)>46 - 11 mm<c(ffffff)>\n Muzzle velocity - 780 m/s\n Cycling rate - <c(00ff04)>1800 rpm"}
+{"20mm_flak38_x4" "20mm FlaK 38<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffe100)>46 - 11 mm<c(ffffff)>\n Muzzle velocity - 800 m/s\n Cycling rate - <c(00ff04)>1800 rpm"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 780 m/s
 ; [changed] stuff gun/20mm_kwk30 | cal 20mm | takes bullet20.ger.zenite.ap, bullet20.ger.zenite.apcr, bullet20.ger.zenite.fg
-{"20mm_kwk30" "20mm KwK 30<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffe100)>46 - 11 mm<c(ffffff)>\n Muzzle velocity - 780 m/s\n Cycling rate - <c(ffe100)>280 rpm"}
+{"20mm_kwk30" "20mm KwK 30<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffe100)>46 - 11 mm<c(ffffff)>\n Muzzle velocity - 800 m/s\n Cycling rate - <c(ffe100)>280 rpm"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 780 m/s
 ; [changed] stuff gun/20mm_oerlikon_x2 | cal 20mm | takes bullet20.eng.zenite.ap, bullet20.eng.zenite.fg, bullet20.ger.zenite.ap, bullet20.ger.zenite.apcr +8 more
 {"20mm_oerlikon_x2" "20mm Oerlikon<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffaf00)>40 - 8 mm<c(ffffff)>\n Muzzle velocity - 820 m/s\n Cycling rate - <c(00ff04)>900 rpm"}
 ; [changed] stuff gun/20mm_type2 | cal 20mm | takes bullet20.eng.zenite.ap, bullet20.eng.zenite.fg, bullet20.ger.zenite.ap, bullet20.ger.zenite.apcr +8 more
@@ -57,13 +57,13 @@
 ; [new] stuff gun/150mm_sfh18_2 | cal 150mm | takes bullet150.ger.fg, bullet150.ger.sm
 {"150mm_sfh18_2" "150mm sFH 18<c(ffffff)>\n Range - <c(ffaf00)>200 m<c(ffffff)>\n Muzzle velocity - 520 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/170mm_kanone_18 | cal 170mm | takes bullet170.ger.fg
-{"170mm_kanone_18" "17 cm Kanone 18<c(ffffff)>\n Range - <c(c3ff00)>760 m<c(ffffff)>\n Muzzle velocity - 860 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"170mm_kanone_18" "17 cm Kanone 18<c(ffffff)>\n Range - <c(c3ff00)>760 m<c(ffffff)>\n Muzzle velocity - 925 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 860 m/s
 ; [new] stuff gun/170mm_kanone_18_2 | cal 170mm | takes bullet170.ger.fg
 {"170mm_kanone_18_2" "17 cm Kanone 18<c(ffffff)>\n Range - <c(ffaf00)>210 m<c(ffffff)>\n Muzzle velocity - 860 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/75mm_dt | cal 75mm | takes bullet75.ger.apcbc, bullet75.ger.apcr, bullet75.ger.fg, bullet75.ger.heatb +1 more
-{"75mm_dt" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration AP - <c(c3ff00)>153 - 97 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>7 s"}
+{"75mm_dt" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration AP - <c(c3ff00)>153 - 97 mm<c(ffffff)>\n Reloading time - <c(c3ff00)>5 s"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: reloading time 7 s
 ; [new] stuff gun/75mm_dt_elite | cal 75mm | takes bullet75.ger.apcbc, bullet75.ger.apcr, bullet75.ger.fg, bullet75.ger.heatb +1 more
-{"75mm_dt_elite" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(78ff02)>220 m<c(ffffff)>\n Penetration AP - <c(c3ff00)>153 - 97 mm<c(ffffff)>\n Reloading time - <c(78ff02)>4 s"}
+{"75mm_dt_elite" "75mm DT-UDR 26<c(ffffff)>\n Range - <c(78ff02)>220 m<c(ffffff)>\n Penetration AP - <c(c3ff00)>153 - 97 mm<c(ffffff)>\n Reloading time - <c(00ff04)>3 s"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: reloading time 4 s
 ; [new] stuff gun/75mm_dt_2 | cal 75mm
 {"75mm_dt_2" "75mm DT-UDR 26"}
 ; [new] stuff gun/75mm_dt_2_elite | cal 75mm

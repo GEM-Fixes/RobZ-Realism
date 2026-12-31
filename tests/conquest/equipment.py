@@ -72,10 +72,17 @@ def publish(source, save, name, base, path, raw, suffix):
         assert count, name
     save(Path('as64/resource/entity/-vehicle') / path.with_name(name + '.def'), raw)
     for state in ('_x', '_xx'):
-        donor = next((files[n + state] for n in relatives(base) if n + state in files), None)
+        # The base vehicle's file. Where only the base game has that one: the file the variant has now, or that of the
+        # other make of the same vehicle.
+        own = name + state
+        donor = next((files[n] for n in [n + state for n in relatives(base)] + [own] +
+                      [base + end + state for end in ('_cxv', '_cxe')] if n in files), None)
         if donor:
             top = next(t for t in ('as64', '.') if (source / t / 'resource' / donor).is_file())
-            save(Path('as64/resource') / donor.with_name(name + state + '.def'), read(source / top / 'resource' / donor, 'cp1251'))
+            # A variant that has the file already keeps its folder: two files of one name are a fault.
+            save(Path('as64/resource') / files.get(own, donor.with_name(own + '.def')), read(source / top / 'resource' / donor, 'cp1251'))
+        else:
+            print('no file for %s: copy one of the same model by hand, see tests/check_wrecks.py' % own)
     label = next((labels[n] for n in relatives(base) if n in labels), None)
     if label:
         vehicles[name] = re.sub(r'\s*\[(?:Veteran|Elite|Ace)\]', '', label, flags=re.I) + ' [%s]' % suffix

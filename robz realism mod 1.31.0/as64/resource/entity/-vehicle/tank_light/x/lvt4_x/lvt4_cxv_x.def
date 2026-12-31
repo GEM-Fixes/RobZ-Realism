@@ -1,0 +1,8 @@
+; lvt4_cxv_x: damaged parts of the living lvt4_cxv (entity/-vehicle/tank_light/lvt4/lvt4_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as lvt4: the parts are those of lvt4
+;   (entity/-vehicle/tank_light/x/lvt4_x/lvt4_x.def of the base game).
+{game_entity
+	{Extension "lvt4_x.mdl"}
+}

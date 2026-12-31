@@ -175,6 +175,7 @@
 
 ;------------------------------Captured Panzer Platoon------------------------------
 {"captured_panzers_43_hero(rus)" {charge 550} {content "pz3_m_foreign ( mp/rus/tankman:3 mp/rus/tankman2:1 ) pz3_m_foreign ( mp/rus/tankman:3 mp/rus/tankman2:1 ) pz4g_foreign ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {tags "rus medium hero 43"} {group "h_captured_panzers"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured tanks have no normal card, the 213th Tank Brigade fought with 35 Panzer III and 11 Panzer IV in November 1943.
+{"pz3_m_foreign"            ("extra" t() sc(380) cw(0) cp(15))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the first two tanks above, as pz3_m (pz4g_foreign: axis_minor/vehicles.set). Was: no entry (no army points, no score, capture weight 1)
 
 ;------------------------------2x SU-152------------------------------
 {"dual_su_152_hero(rus)" {charge 800} {content "su152 ( mp/rus/tankman:3 mp/rus/tankman2:1 ) su152 ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {tags "rus artillery heavy hero 43"} {group "h_dual_su_152"} {button "hero"} {level 1} {cost 11.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two heavy assault guns of the Kursk battle at a discount.

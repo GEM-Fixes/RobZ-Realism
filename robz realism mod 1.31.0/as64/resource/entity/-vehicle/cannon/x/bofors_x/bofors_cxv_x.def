@@ -1,0 +1,8 @@
+; bofors_cxv_x: damaged parts of the living bofors_cxv (entity/-vehicle/cannon/bofors/bofors_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as bofors: the parts are those of bofors
+;   (entity/-vehicle/cannon/x/bofors_x/bofors_x.def of the base game).
+{entity
+	{Extension "40mm_bofors_x.mdl"}
+}

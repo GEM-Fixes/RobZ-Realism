@@ -179,6 +179,7 @@
 
 ;------------------------------Captured Howitzer Pair------------------------------
 {"captured_howitzer_pair_hero(ger)" {charge 540} {content "m30_1938_foreign ( mp/ger/vehicle_supporter:2 ) t20 ( mp/ger/vehicle_supporter:2 ) 155mm_mle1917 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery hero 45"} {group "h_captured_howitzer_pair"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: fortress batteries, Breslau, February 1945. The gun types are assumed.
+{"m30_1938_foreign"         ("extra" t() sc(500) cw(2) cp(15))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the first gun above, as m30_1938. Was: no entry (no army points, no score, capture weight 1)
 
 {"pak_44_w_sdkfz_8_hero(ger)" {charge 900} {content "np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) pak44 ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 45"} {group "h_pak_44_w_sdkfz_8"} {button "hero"} {level 1} {cost 9.0} {fore -0.5}} ; 2026-12-26 was steyr_rso ( vehicle_supporter:2 ) pak43 ( vehicle_supporter:2 ) (owner 2026-12-26: "Do the buy menus and their parts"); Very rare 128mm gun with its tractor.
 {"two_flak_18_artillery_guns_hero(ger)" {charge 600} {content "np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) flak18a ( mp/ger/vehicle_supporter:2 ) np_sdkfz8 ( mp/ger/vehicle_supporter:2 ) flak18a ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero artillery 45"} {group "h_two_flak_18_artillery_gu"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; 2026-12-26 was cost 10.0, flak18a ( vehicle_supporter:2 tankman2:0 ) flak18a ( vehicle_supporter:2 tankman2:0 ) (owner 2026-12-26: "Do the buy menus and their parts"); Two guns with tractors for less than 1400 MP.
@@ -212,3 +213,4 @@
 
 ;   Units that a card of another name brings: score and points of the unit itself (year split 2026-12-30)
 {"np_sdkfz251_9_43"	("extra" t() sc(280) cw(2) cp(5))}	; np_sdkfz251_9, np_sdkfz251_9_ss(ger_ss), np_sdkfz251_9(ger2)
+{"hetzer_foreign"           ("extra" t() sc(650) cw(0) cp(15))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of hetzer(axis_minor), dual_hungarian_hetzer_hero(axis_minor), as hetzer in 1945. Was: no entry (no army points, no score, capture weight 1)

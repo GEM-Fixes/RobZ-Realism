@@ -7,6 +7,7 @@
 {from "weapon katusha"
 	{tag "mrl" "-gun"}
 	{tag "-gc_he150"}	; 2026-12-10 (owner: "Rng chance of damage into opens from long range shrapnel"): drops the HE class inherited from weapon katusha, the RS-82 is 82 mm (no class). Was: inherited gc_he150 (added today)
+	{tag "gc_he075"}	; 2026-12-31 owner: "Fix all but the disabled maps": HE class 75 to 100 mm for near bursts (robz_nearwear.inc), as the 82 mm rocket of bm8.weapon has it. Was: no such tag
 	{desc "desc/weapon/air_missile"}
 	{filling "ammo arl_rs82" 6}	; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards" - was ammo arl 6
 	{fillingVisible "rocket"}

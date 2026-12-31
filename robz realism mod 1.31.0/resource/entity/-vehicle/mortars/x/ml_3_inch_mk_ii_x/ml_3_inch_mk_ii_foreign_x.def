@@ -1,0 +1,18 @@
+; ml_3_inch_mk_ii_foreign_x: damaged parts of the living ml_3_inch_mk_ii_foreign (entity/-vehicle/mortars/ml_3_inch_mk_ii/ml_3_inch_mk_ii_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as ml_3_inch_mk_ii: the parts are those of ml_3_inch_mk_ii
+;   (entity/-vehicle/mortars/x/ml_3_inch_mk_ii_x/ml_3_inch_mk_ii_x.def).
+{game_entity
+	{Extension "ml_3_inch_mk_ii_x.mdl"}
+	{Volume "body"
+	}
+	{Volume "gun"
+	}
+	{Volume "noga_l"
+	}
+	{Volume "noga_r"
+	}
+	{Volume "stan"
+	}
+}

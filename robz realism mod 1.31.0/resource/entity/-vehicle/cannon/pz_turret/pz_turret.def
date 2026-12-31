@@ -33,15 +33,15 @@
 	
 	{extender "inventory"
 		{box
-			{item "ammo mgun" 650}
-			{item "ammo bullet50 ap" 50}
-			{item "ammo bullet50 fg" 27}
+			{item "ammo mg_mauser belt" 650}	; 2026-12-31 owner: "Fix all but the disabled maps": the mg34 takes this belt. Was: ammo mgun 650
+			{item "ammo bullet50 ger apc" 50}	; 2026-12-31 owner: "Fix all but the disabled maps": the 50mm_kwk38 takes "bullet50 ger", as on pz3j.def. Was: ammo bullet50 ap 50
+			{item "ammo bullet50 ger fg" 27}	; 2026-12-31 owner: "Fix all but the disabled maps": as the line above. Was: ammo bullet50 fg 27
 		}
 	}
 	{Weaponry
 
 		{place "gun"
-			{weapon "50mm_kwk38" filling "ammo bullet50 ap" 1}
+			{weapon "50mm_kwk38" filling "ammo bullet50 ger apc" 1}	; 2026-12-31 owner: "Fix all but the disabled maps": the round the gun takes. Was: ammo bullet50 ap 1
 			("abm_field_gun")
 		}
 		{place "mgun"

@@ -1,0 +1,8 @@
+; panther5g_hungarian_x: damaged parts of the living panther5g_hungarian (entity/-vehicle/tank_medium/pz5g_veteran/panther5g_hungarian.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as pz5g_ace: the parts are those of pz5g_ace
+;   (entity/-vehicle/tank_medium/x/pz5g_veteran_x/pz5g_ace_x.def).
+{game_entity
+	{Extension "pz5g_own_x.mdl"}
+}

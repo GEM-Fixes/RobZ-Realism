@@ -2808,13 +2808,11 @@
 {"cap_fra_sidecap_spahi" "Cap"}
 {"helmet_fra_cover" "Helmet"}
 {"helmet_fra_goumier" "Helmet"}
-{"helmet_fra_m1" "Helmet"}
 {"helmet_fra_m1_2" "Helmet"}
 {"helmet_fra_m1_colonial" "Helmet"}
 {"helmet_fra_m26" "Helmet"}
 {"helmet_fra_m26_chasseur" "Helmet"}
 {"helmet_fra_m26_colonial" "Helmet"}
-{"helmet_fra_m26_ffl" "Helmet"}
 {"helmet_fra_m26_moroccan" "Helmet"}
 {"helmet_fra_m35_inf" "Helmet"}
 {"helmet_fra_m35_tank" "Helmet"}

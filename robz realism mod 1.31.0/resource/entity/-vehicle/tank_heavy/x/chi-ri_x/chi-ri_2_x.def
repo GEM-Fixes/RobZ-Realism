@@ -1,0 +1,8 @@
+; chi-ri_2_x: damaged parts of the living chi-ri_2 (entity/-vehicle/tank_heavy/chi-ri/chi-ri_2.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as chi-ri: the parts are those of chi-ri
+;   (entity/-vehicle/tank_heavy/x/chi-ri_x/chi-ri_x.def of the base game).
+{game_entity
+	{Extension "chi-ri_x.mdl"}
+}

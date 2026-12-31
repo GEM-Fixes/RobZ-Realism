@@ -633,3 +633,18 @@
 ; ---- Marder II and Soviet M10: net, bushes or plain, engine sounds of the Marder II ----
 ; 2026-12-26 owner: "Update the marder, m10, and skink to robz standards with tags, props, and conform to script". Was: marder_2.inc and m10wolverine_rus.inc in the middle of entity.set
 (include "robz_vehicle_look.inc")
+
+; ---- one burst with several core layers wears each part once ----
+; 2026-12-31 owner: "Fix all but the disabled maps": {on blast_hit} of tank/safeties/safety_pool.inc sets sg_br and sg_br1 at the
+;   first core layer of a burst (energy over 3.6). sg_br keeps the part marks (sg_bp_*, sg_bl_2) for the other layers of the same round, which come in the same instant.
+;   0.1 s: long enough for one slow frame, short enough that the next near burst counts as a round of its own. Here at the end because
+;   saves name a running timer by its number. Was: none
+{"tank"
+	{on blast_hit overload	; no new event name: a unit may react to 255 at most, the M16 is at 250
+		{inherited}
+		{if tagged "sg_br1"
+			{tags remove "sg_br1"}
+			{delay 0.1 {tags remove "sg_br"}}
+		}
+	}
+}

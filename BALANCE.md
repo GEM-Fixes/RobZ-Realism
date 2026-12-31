@@ -1,4 +1,4 @@
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_X. Repairs of the fault search: HEAT, shell order, wear, bots (2026-12-31)
+0zzzzzzzzz_W. Conquest: ammunition for the companies and sections that were full (2026-12-31)
 0zzzzzzzzz_V. Conquest: support sections, supply units, platoon skills (2026-12-31)
 0zzzzzzzzz_U. Units by shell year in every army (2026-12-30)
 0zzzzzzzzz_T. HE wear per component, mine rollers, Tulip rails, M18 rounds (2026-12-30)
@@ -294,6 +296,82 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzzz_X. Repairs of the fault search: HEAT, shell order, wear, bots (2026-12-31)
+
+Owner: "Fix all but the disabled maps". Git only. Not run in the game.
+
+HEAT penetration, now the same at every distance (mm):
+
+| Gun file | old | new |
+|---|---:|---:|
+| 76mm_pak36r (Marder II) | 145 | 87 |
+| 76mm_f32, 76mm_l11 | 73 | 87 |
+| 88mm_flak41 | 212 | 110 |
+| 75mm_dt, 75mm_dt_elite | 153 | 87 / 100 |
+| 57mm_type2 | 91 | 55 |
+| 75mm_lg40 | 114 | 87 / 100 / 52 / 81 by round |
+
+- HE shell gravity 1.5 -> 10, as all other guns: 75mm_43m_vet, 20mm_breda_m35, 20mm_fka_wz, 37mm_m1a2, 40mm_bofors_36m.
+- Order of rounds against tanks, guns of 90 to 105 mm: HE first -> AP, APCR and HEAT that can hurt the hull, then HE. 122 mm of the IS-2 and M-30: HE first, as before.
+- RS-82 of the Il-2: class gc_he075, so its near bursts use the chances of 75 to 100 mm shells. Was: none.
+
+Wear of one burst with two core layers, health points of a part:
+
+| Burst | Part | old | new |
+|---|---|---:|---:|
+| Satchel in contact, Pz IV | hull | 6 | 3 |
+| | track | 6 | 4 |
+| Satchel in contact, M4A3 | hull | 2.5 | 2 |
+| | track | 8 | 4 |
+| 28 cm rocket, 500 lb bomb, M4A3 | track | 3.33 | 2.67 |
+
+105 mm HE and 82 mm mortars: unchanged.
+
+- British squadleader2: 6 rifle grenades. Was: none for his launcher.
+- Hungarian Tiger: fuel 250 -> 67, machine gun rounds as the German one. Hungarian Sd.Kfz. 251: 1250 rounds 7 x 57 and 1250 for the MG.
+- 28 units count for army points, score and capture with the figures of the vehicle that they are a copy of. Was: no points, no score, capture weight 1.
+- Rear side plates of four wrecks as on the living unit: nashorn_foreign, pak38_foreign, pz5g_foreign (rear 40 -> 50), pz6e_foreign (bottom 28 -> 25).
+
+Bots: an income of 0 refuses no unit. Tanks bought in a wave preset: 0 -> 2 to 10 per match in the off-game runs. The 44-45 purchases of the Red Army shift
+a little (6 -> 5 tanks in one run), because a row for a card that is not sold no longer uses up a pick.
+
+Conquest, new formations (men / tanks / price):
+
+| Year | Formation | Men | Tanks | Price |
+|---|---|---:|---:|---:|
+| 1943 | 14th New Zealand Brigade | 456 | 0 | 13169 |
+| 1943 | 8th New Zealand Brigade | 476 | 0 | 12118 |
+| 1944 | 14th New Zealand Brigade | 448 | 0 | 11834 |
+| 1944 | Fiji Infantry Regiment | 484 | 0 | 10096 |
+| 1944 | New Zealand guns on Nissan (company) | 32 | 0 | 5000 |
+| 1945 | 3rd Australian Division | 540 | 4 | 16142 |
+| 1945 | 6th Australian Division | 556 | 3 | 16413 |
+| 1945 | 7th Australian Division | 564 | 6 | 18069 |
+| 1945 | 9th Australian Division | 538 | 6 | 17019 |
+| 1945 | 2/4th Australian Armoured Regiment | 350 | 15 | 13301 |
+| 1944 | Iwasa Unit | 1194 | 0 | 20324 |
+| 1944 | Magata Unit | 1040 | 0 | 19820 |
+| 1945 | 6th Division (Japan) | 1356 | 0 | 23166 |
+| 1945 | 51st Division (Japan) | 1092 | 0 | 15600 |
+| 1945 | Tarakan Garrison | 1221 | 0 | 17799 |
+| 1945 | Balikpapan Garrison | 964 | 0 | 17067 |
+
+Numbers of squads and guns and all skills of these formations are estimates.
+
+## 0zzzzzzzzz_W. Conquest: ammunition for the companies and sections that were full (2026-12-31)
+
+Conquest only. Not run in the game. Normal lists unchanged. Needs the AS64 with lists of any length (branch conquest-unlimited-lines); an older AS64
+shows and sells these companies and sections as before.
+
+| List | How many | What they got |
+|---|---|---|
+| Companies without ammunition | 77 | by the rules of topic V: heavy trucks or artillery crates for shells, infantry trucks or crates for the rest |
+| Companies with shells only, whose infantry crates had no room | 22 | 1 or 2 infantry crates |
+| Full sections | 24 of 25 | 1 heavy truck or 1 artillery crate |
+| Section "Captured Panthers" of the Guards, 1944 | 1 | nothing: it is at the limit of 40 points |
+
+Price of these 123 lists: +5.3 % in the middle (200 MP), the most 14.7 % (950 MP). The longest company has 8 lines. Points of a seat unchanged.
+
 ## 0zzzzzzzzz_V. Conquest: support sections, supply units, platoon skills (2026-12-31)
 
 Conquest only. Not run in the game. Normal lists unchanged.
@@ -543,13 +621,15 @@ Only in Enhanced with an AS64 that has the trenches ("as64_trenches"); everythin
 |---|---|
 | Trench Engineers, every army and year | 100 MP, 2 men, no charge time; cp, score and cw of the Mine Disposal Experts beside them |
 | Each man | 1 trench shovel, 8 Shovel and bags, 1 small shovel; no mine detector, no explosives |
+| Everyone else (2026-12-31) | every soldier may dig and build with a trench shovel, at 1.5 times the time of a Trench Engineer of level 1 (AS64's default): 2 m of trench 41 s, 12 m 4:05 |
 | Their ranks | start at level 1; 36, 84, 144 and 216 points for level 2 to 5 |
-| Royal Engineers | 1 -> 2 special points; level 3 from the start; 1 trench shovel and 8 Shovel and bags each |
-| Guards' Sapper Squad | 136 MP and 8 men as before; four riflemen dig, level 3 from the start; 1 trench shovel and 8 Shovel and bags each (the squad: 8 -> 34 bags, trench shovels stay 4) |
+| Royal Engineers | RobZ's own again since 2026-12-31: 1 special point, their own men and packs (2026-12-28 to 31: 2 points, men who dug, level 3) |
+| Guards' Sapper Squad | RobZ's own again since 2026-12-31: 136 MP, 8 men, their own packs with 4 trench shovels (2026-12-30: four of them were Trench Engineers) |
+| Guards' Trench Engineers (new 2026-12-31) | the same card as every army: 100 MP, 2 men, no charge time, from level 1; Mosin-Nagant [Veteran]; cp, score and cw of the Guards' sapper riflemen (0.6, 9.0, 0.6) |
 | A trench shovel | 6 uses: 2 m of trench 1, 2 m of deep trench 2, a position 6 |
 | Time for one man of level 0 | 2 m: 30 s, deep 60 s; position 180 s, with a roof 300 s and 4 bags; wall 30 s and 1 bag for 2 m; repair or removal 15 s for 2 m |
-| More men | up to 4 at one trench share the work; each level is 10% faster |
-| Levels by digging | 4 points for each use of a shovel, shared by the men at it |
+| More men | 2 at most at one trench share the work (4 until 2026-12-31), each with a trench shovel of his own; each level of an engineer is 10% faster |
+| Levels by digging | Trench Engineers only: 4 points for each use of a shovel, shared by the men at it |
 | For comparison, out where the trenches are | Long Trench (12 m) and Big Foxhole: 1 trench shovel, 180 s |
 
 ## 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)

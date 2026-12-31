@@ -1,0 +1,19 @@
+; pak36_foreign_xx: wreck of the living pak36_foreign (entity/-vehicle/cannon/pak36/pak36_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as pak36: the wreck is that of pak36
+;   (entity/-vehicle/cannon/x/pak36_xx/pak36_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	{Extension "pak36_xx.mdl"}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "standr"
+	}
+}

@@ -110,6 +110,7 @@
 
 ;------------------------------Desert Supply Column------------------------------
 {"desert_supply_column_hero(eng)" {charge 120} {content "bedford_art ( mp/eng/vehicle_supporter:2 ) bedford_inf ( mp/eng/vehicle_supporter:2 )"} {tags "eng hero 42"} {group "h_desert_supply_column"} {button "hero"} {level 1} {cost 1.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two ammunition trucks for 1 SP, like the Red Ball Express.
+{"bedford_inf"              ("extra" t() sc(50) cw(1) cp(0))}           ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the second truck above, as card "bedford_inf" of 1945. Was: capture weight only (robz_capture_weight.inc), 1 army point, no score
 
 ;------------------------------9th Division Squad------------------------------
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 218.1}}

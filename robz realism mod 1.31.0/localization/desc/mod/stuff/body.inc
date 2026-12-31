@@ -68,3 +68,10 @@
 {"us_marine_haversack" "US Marine Rucksack"}
 ; [new] stuff body/barrel_case | weight 3
 {"barrel_case" "MG barrel case"}
+; 2026-12-31 owner: "Fix all but the disabled maps": worn by soldiers of sold cards, had no text (raw key in the inventory)
+; [new] stuff body/garpun | weight 100
+{"garpun" "Equipment"}
+; [new] stuff body/sovet_ammo1 | weight 10
+{"sovet_ammo1" "Equipment"}
+; [new] stuff body/soviet_pack | weight 1
+{"soviet_pack" "Backpack"}

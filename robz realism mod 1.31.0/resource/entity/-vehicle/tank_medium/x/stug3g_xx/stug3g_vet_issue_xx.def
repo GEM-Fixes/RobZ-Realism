@@ -1,0 +1,132 @@
+; stug3g_vet_issue_xx: wreck of the living stug3g_vet_issue (entity/-vehicle/tank_medium/stug3g/stug3g_vet_issue.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as stug3g_vet: the wreck is that of stug3g_vet
+;   (entity/-vehicle/tank_medium/x/stug3g_xx/stug3g_vet_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	{Extension "stug3g_xx.mdl"}
+	{Volume "body1"
+		{thickness 15
+			{front 80}
+			{top 0.1}
+			{left 30}
+			{right 25}
+			{rear 50}
+		}
+	}
+	{Volume "body2"
+		{thickness 30
+			{front 80}
+			{top 0.1}
+			{bottom 0.1}
+		}
+	}
+	{Volume "body3"
+		{thickness 30
+			{front 80}
+			{top 10}
+			{bottom 0.1}
+		}
+	}
+	{Volume "engine"
+	}
+	{Volume "gun"
+	}
+	{Volume "mantlet"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "part6"
+	}
+	{Volume "shieldl1"
+	}
+	{Volume "shieldl3"
+	}
+	{Volume "shieldl4"
+	}
+	{Volume "shieldr1"
+	}
+	{Volume "shieldr3"
+	}
+	{Volume "trackleft"
+	}
+	{Volume "trackright"
+	}
+	{volume "body4"
+		{tags "body"}
+		{thickness 30
+			{front 80}
+			{top 16}
+			{rear 50}
+			{bottom 15}
+		}
+	}
+	{volume "body5"
+		{tags "body"}
+		{thickness 30
+			{front 80}
+			{rear 0.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "body6"
+		{tags "body"}
+		{thickness 30
+			{front 80}
+			{rear 0.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "body7"
+		{tags "body"}
+		{thickness 30
+			{front 80}
+			{top 10}
+			{left 0.1}
+			{bottom 19}
+		}
+	}
+	{volume "body8"
+		{tags "body"}
+		{thickness 30
+			{front 80}
+			{top 10}
+			{right 0.1}
+			{bottom 19}
+		}
+	}
+	{volume "inbody1"
+		{tags "inbody"}
+		{thickness 2
+		}
+	}
+	{volume "inventory1"
+		{tags "explosive"}
+		{thickness 0.1
+		}
+	}
+	{volume "mantlet1"
+		{tags "-turret" "mantlet" "mantlet_gun"}
+		{thickness 50
+		}
+	}
+	{volume "mgun_shield1"
+		{thickness 6
+		}
+	}
+	{volume "cupola"
+		{tags "body"}
+		{thickness 30
+			{top 10}
+		}
+	}
+}

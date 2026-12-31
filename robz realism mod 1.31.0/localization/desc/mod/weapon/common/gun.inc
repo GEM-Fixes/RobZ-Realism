@@ -2,7 +2,7 @@
 ; mod part
 ; changed from vanilla
 ; [changed] stuff gun/20mm_kwk38(l55) | cal 20mm
-{"20mm_kwk38(l55)" "20mm KwK 38 L/55<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffe100)>46 - 11 mm<c(ffffff)>\n Muzzle velocity - 780 m/s\n Cycling rate - <c(78ff02)>450 rpm"}
+{"20mm_kwk38(l55)" "20mm KwK 38 L/55<c(ffffff)>\n Range - <c(ffe100)>160 m<c(ffffff)>\n Penetration AP - <c(ffe100)>46 - 11 mm<c(ffffff)>\n Muzzle velocity - 800 m/s\n Cycling rate - <c(78ff02)>450 rpm"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 780 m/s
 ; [changed] stuff gun/28mm_spzb41 | cal 28mm | takes bullet28.ap, bullet28.apcr, bullet28.fg
 {"28mm_spzb41" "28mm sPzB 41<c(ffffff)>\n Range - <c(ff0000)>150 m<c(ffffff)>\n Penetration APCRN - <c(ffaf00)>92 - 13 mm<c(ffffff)>\n Muzzle velocity - 1400 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [changed] stuff gun/37mm_m6 | cal 37mm
@@ -37,7 +37,7 @@
 ; [changed] stuff gun/75mm_type5 | cal 75mm | takes bullet75.japl.aphe, bullet75.japl.aphe2, bullet75.japl.aphe3, bullet75.japl.fg
 {"75mm_type5" "75mm Type 5<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APHE - <c(c3ff00)>137 - 78 mm<c(ffffff)>\n Muzzle velocity - 865 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/75mm_type99 | cal 75mm | takes bullet75.japs.aphe, bullet75.japs.fg, bullet75.japs.heat, bullet75.japs.wp
-{"75mm_type99" "75mm Type 99<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration HEAT - <c(ffaf00)>100 mm<c(ffffff)>\n Muzzle velocity - 210 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"75mm_type99" "75mm Type 99<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration HEAT - <c(ffaf00)>100 mm<c(ffffff)>\n Muzzle velocity - 450 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 210 m/s
 ; [changed] stuff gun/76mm_m1a2 | cal 76mm
 {"76mm_m1a2" "76mm M1A2<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APCBC - <c(ffe100)>122 - 91 mm<c(ffffff)>\n Muzzle velocity - 792 m/s\n Accuracy - <c(ffe100)>High"}
 ; [changed] stuff gun/76mm_m7 | cal 76mm | takes bullet76.us3inch.ap, bullet76.us3inch.apcbc, bullet76.us3inch.fg, bullet76.us3inch.hvap
@@ -62,7 +62,7 @@
 ; [changed] stuff gun/90mm_m15 | cal 90mm | takes bullet90.usl.apcbc, bullet90.usl.fg, bullet90.usl.hvap
 {"90mm_m15" "90mm M15<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APCBC - <c(00ff04)>216 - 172 mm<c(ffffff)>\n Muzzle velocity - 975 m/s\n Accuracy - <c(00ff04)>Maximum"}
 ; [changed] stuff gun/105mm_type6 | cal 105mm | takes bullet105.japl.aphe, bullet105.japl.fg
-{"105mm_type6" "105mm Type 5<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APHE - <c(00ff04)>233 - 140 mm<c(ffffff)>\n Muzzle velocity - 915 m/s\n Accuracy - <c(00ff04)>Maximum"}
+{"105mm_type6" "105mm Type 5<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APHE - <c(00ff04)>233 - 140 mm<c(ffffff)>\n Muzzle velocity - 1000 m/s\n Accuracy - <c(00ff04)>Maximum"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 915 m/s
 ; [changed] stuff gun/122mm_a19s | cal 122mm | takes bullet122.rusl.aphe, bullet122.rusl.aphebc, bullet122.rusl.fg
 {"122mm_a19s" "122-mm A19s<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APHEBC - <c(78ff02)>206 - 129 mm<c(ffffff)>\n Muzzle velocity - 792 m/s\n Accuracy - <c(00ff04)>Maximum"}
 ; [changed] stuff gun/122mm_d25 | cal 122mm
@@ -76,7 +76,7 @@
 ; [changed] stuff gun/290mm_mortar | cal 290mm | takes bullet290
 {"290mm_mortar" "290mm Spigot mortar<c(ffffff)>\n Range - <c(ff0000)>80 m<c(ffffff)>\n Muzzle velocity - 75 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [changed] stuff gun/600mm_gun | cal 600mm | takes bullet600.60cm_heavy, bullet600.60cm_light, bullet600
-{"600mm_gun" "600mm Karl Mörser<c(ffffff)>\n Range - <c(ff0000)>310 m<c(ffffff)>\n Barrage - <c(ff0000)>1 shell<c(ffffff)>\n Muzzle velocity - 283 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"600mm_gun" "600mm Karl Mörser<c(ffffff)>\n Range - <c(ff0000)>310 m<c(ffffff)>\n Barrage - <c(ff0000)>1 shell<c(ffffff)>\n Muzzle velocity - 220 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 283 m/s
 ; new
 ; [new] stuff gun/37mm_kwk36 | cal 37mm
 {"37mm_kwk36" "37mm KwK 36<c(ffffff)>\n Range - <c(ff5a00)>170 m<c(ffffff)>\n Penetration AP - <c(ff0000)>65 - 23 mm<c(ffffff)>\n Muzzle velocity - 762 m/s\n Accuracy - <c(ff0000)>Very low"}
@@ -93,9 +93,9 @@
 ; [new] stuff gun/45mm_20k_vet | cal 45mm
 {"45mm_20k_vet" "45-mm 20K<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration APHEBC - <c(ff0000)>62 - 26 mm<c(ffffff)>\n Muzzle velocity - 760 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/skoda_75mm_gebirgskanone | cal 75mm | takes bullet75.gerlg.fg, bullet75.gerlg.heat, bullet75.gerlg.heata, bullet75.gerlg.heatb +1 more
-{"skoda_75mm_gebirgskanone" "75mm Gebirgskanone<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff0000)>26 mm"}
+{"skoda_75mm_gebirgskanone" "75mm Gebirgskanone<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration HEAT - <c(ff0000)>52 mm"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: penetration 26 mm
 ; [new] stuff gun/skoda_75mm_gebirgskanone_2 | cal 75mm | takes bullet75.gerlg.fg
-{"skoda_75mm_gebirgskanone_2" "75mm Gebirgskanone<c(ffffff)>\n Range - <c(ffe100)>320 m<c(ffffff)>\n Reloading time - <c(00ff04)>5 s"}
+{"skoda_75mm_gebirgskanone_2" "75mm Gebirgskanone<c(ffffff)>\n Range - <c(ffe100)>250 m<c(ffffff)>\n Reloading time - <c(c3ff00)>8 s"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: range 320 m, reloading time 5 s
 ; [new] stuff gun/50mm_pak38_vet | cal 50mm
 {"50mm_pak38_vet" "50mm PaK 38<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration APC - <c(ffe100)>97 - 38 mm<c(ffffff)>\n Muzzle velocity - 835 m/s\n Accuracy - <c(ffaf00)>Medium"}
 ; [new] stuff gun/50mm_pak38_elite | cal 50mm
@@ -116,7 +116,7 @@
 ; [new] stuff gun/75mm_kwk42_ace | cal 75mm
 {"75mm_kwk42_ace" "75mm KwK 42<c(ffffff)>\n Range - <c(00ff04)>250 m<c(ffffff)>\n Penetration APCBC - <c(00ff04)>187 - 116 mm<c(ffffff)>\n Muzzle velocity - 935 m/s\n Accuracy - <c(78ff02)>Extremely high"}
 ; [new] stuff gun/75mm_leig18 | cal 75mm | takes bullet75.gerlg.fg, bullet75.gerlg.heat, bullet75.gerlg.heata, bullet75.gerlg.heatb +1 more
-{"75mm_leig18" "75mm LeIG 18<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration HEAT - <c(ff0000)>52 mm<c(ffffff)>\n Muzzle velocity - 210 m/s\n Accuracy - <c(ff0000)>Very low"}
+{"75mm_leig18" "75mm LeIG 18<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration HEAT - <c(ff0000)>52 mm<c(ffffff)>\n Muzzle velocity - 221 m/s\n Accuracy - <c(ff0000)>Very low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 210 m/s
 ; [new] stuff gun/75mm_leig18_2 | cal 75mm | takes bullet75.gerlg.fg
 {"75mm_leig18_2" "75mm LeIG 18<c(ffffff)>\n Range - <c(ff0000)>250 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 210 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/75mm_m2_2 | cal 75mm | takes bullet75.usm8.fg.art, bullet75.usm8.wp.art
@@ -240,7 +240,7 @@
 ; [new] stuff gun/150mm_stuh43 | cal 150mm | takes bullet150.gers.fg, bullet150.gers.heat, bullet150.gers.sm
 {"150mm_stuh43"	"150mm StuH 43 L/12<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration HEAT - <c(ffaf00)>185 mm<c(ffffff)>\n Muzzle velocity - 240 m/s\n Accuracy - <c(ff0000)>Very low"}
 ; [new] stuff gun/152mm_d1_2 | cal 152mm | takes bullet152.rusd.fg
-{"152mm_d1_2" "152-mm D1<c(ffffff)>\n Range - <c(ffaf00)>200 m<c(ffffff)>\n Muzzle velocity - 430 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"152mm_d1_2" "152-mm D1<c(ffffff)>\n Range - <c(ffaf00)>200 m<c(ffffff)>\n Muzzle velocity - 508 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 430 m/s
 ; [new] stuff gun/152mm_ml20 | cal 152mm | takes bullet152.rusl.aphebc, bullet152.rusl.fg, bullet152.rusl.heat
 {"152mm_ml20" "152-mm ML20<c(ffffff)>\n Range - <c(78ff02)>580 m<c(ffffff)>\n Barrage - <c(ffaf00)>3 shells<c(ffffff)>\n Muzzle velocity - 655 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/152mm_ml20_2 | cal 152mm | takes bullet152.rusl.aphebc, bullet152.rusl.fg, bullet152.rusl.heat
@@ -256,21 +256,21 @@
 ; [new] stuff gun/183mm_bl72_2 | cal 183mm | takes bullet183
 {"183mm_bl72_2" "183mm BL 7.2 inch<c(ffffff)>\n Range - <c(ffaf00)>210 m<c(ffffff)>\n Muzzle velocity - 517 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/210mm_mrs18 | cal 210mm | takes bullet210
-{"210mm_mrs18" "210mm Morser 18<c(ffffff)>\n Range - <c(78ff02)>560 m<c(ffffff)>\n Barrage - <c(ff0000)>1 shell<c(ffffff)>\n Muzzle velocity - 550 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"210mm_mrs18" "210mm Morser 18<c(ffffff)>\n Range - <c(78ff02)>560 m<c(ffffff)>\n Barrage - <c(ff0000)>1 shell<c(ffffff)>\n Muzzle velocity - 565 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 550 m/s
 ; [new] stuff gun/210mm_mrs18_2 | cal 210mm | takes bullet210
 {"210mm_mrs18_2" "210mm Morser 18<c(ffffff)>\n Range - <c(ffaf00)>210 m<c(ffffff)>\n Muzzle velocity - 550 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/280mm_gun | cal 280mm | takes bullet280.f674, bullet280.f674k
-{"280mm_gun" "280-mm mortar<c(ffffff)>\n Range - <c(ff5a00)>370 m<c(ffffff)>\n Barrage - <c(ff0000)>1 shell<c(ffffff)>\n Muzzle velocity - 420 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"280mm_gun" "280-mm mortar<c(ffffff)>\n Range - <c(ff5a00)>370 m<c(ffffff)>\n Barrage - <c(ff0000)>1 shell<c(ffffff)>\n Muzzle velocity - 356 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 420 m/s
 ; [new] stuff gun/280mm_gun_2 | cal 280mm | takes bullet280.f674, bullet280.f674k
 {"280mm_gun_2" "280-mm mortar<c(ffffff)>\n Range - <c(ffaf00)>210 m<c(ffffff)>\n Muzzle velocity - 420 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/15mm_besa | cal 15mm | takes bullet15
 {"15mm_besa" "15mm B.E.S.A."}
 ; [new] stuff gun/47mm_m47_40 | cal 47mm
 ; 2026-12-24 range as in the gun file; was: {"47mm_m47_40" "4.7cm Ansaldo L/40<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff5a00)>33 mm<c(ffffff)>\n Reloading time - <c(78ff02)>3.5 s<c(ffffff)>"}
-{"47mm_m47_40" "4.7cm Ansaldo L/40<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration - <c(ff5a00)>33 mm<c(ffffff)>\n Reloading time - <c(78ff02)>3.5 s<c(ffffff)>"}
+{"47mm_m47_40" "4.7cm Ansaldo L/40<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration - <c(ff5a00)>71 - 24 mm<c(ffffff)>\n Reloading time - <c(c3ff00)>4.5 s<c(ffffff)>"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: penetration 33 mm, reloading time 3.5 s
 ; [new] stuff gun/75mm_m75_34 | cal 75mm
 ; 2026-12-24 range as in the gun file; was: {"75mm_m75_34" "7.5cm Ansaldo L/34<c(ffffff)>\n Range - <c(ffe100)>200 m<c(ffffff)>\n Penetration - <c(ff5a00)>51 mm<c(ffffff)>\n Reloading time - <c(ffe100)>5.8 s<c(ffffff)>"}
-{"75mm_m75_34" "7.5cm Ansaldo L/34<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration - <c(ff5a00)>51 mm<c(ffffff)>\n Reloading time - <c(ffe100)>5.8 s<c(ffffff)>"}
+{"75mm_m75_34" "7.5cm Ansaldo L/34<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration - <c(ffaf00)>90 - 59 mm<c(ffffff)>\n Reloading time - <c(ff5a00)>8 s<c(ffffff)>"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: penetration 51 mm, reloading time 5.8 s
 ; [new] stuff gun/25mm_sa35 | cal 25mm
 {"25mm_sa35" "25mm sa35<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>"}
 ; [new] stuff gun/12mm_vickers50 | cal 12mm | weight 255 | takes hmgun, hmgun.ap, hmgun.inc

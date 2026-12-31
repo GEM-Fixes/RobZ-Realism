@@ -446,6 +446,12 @@ def other_groups(path):
     return out
 
 
+def flag_group(lang):
+    """The group of the flags for the file of one language."""
+    texts = {flag: each[names.LANGS.index(lang) - 1] for flag, each in names.FLAG_NAMES.items()}
+    return ['{"flag"'] + ['\t{"%s" "%s"}' % one for one in texts.items()] + ["}"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("plan")
@@ -490,7 +496,7 @@ def main():
     others = other_groups(english)
     write(english, language_file(writer.texts, "english", others))
     for lang in names.LANGS[1:]:
-        write(os.path.join(as64, "localization", "as64", "#robz_conquest_%s.lng" % lang), language_file(writer.texts, lang, []))
+        write(os.path.join(as64, "localization", "as64", "#robz_conquest_%s.lng" % lang), language_file(writer.texts, lang, flag_group(lang)))
     print("left out, no sector has the year:", " ".join("%s:%d" % s for s in writer.skipped) or "-")
     print("waiting:", " ".join("%s (%s)" % (f["id"], f["waits"]) for f in waiting) or "-")
 

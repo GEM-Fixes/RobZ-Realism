@@ -1,0 +1,8 @@
+; type_89_x: damaged parts of the living type_89 (entity/-vehicle/cannon/155gpf/type_89.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as 155gpf: the parts are those of 155gpf
+;   (entity/-vehicle/cannon/x/155gpf_x/155gpf_x.def of the base game).
+{game_entity
+	{Extension "155gpf_x.mdl"}
+}

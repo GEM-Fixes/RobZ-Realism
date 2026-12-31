@@ -1,0 +1,76 @@
+; mk4_foreign_xx: wreck of the living mk4_foreign (entity/-vehicle/tank_medium/mk4/mk4_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as mk4: the wreck is that of mk4
+;   (entity/-vehicle/tank_medium/x/mk4_xx/mk4_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	(include "mk4_body.inc")
+	{volume "body2"
+		{thickness 0.1
+			{front 38}
+			{left 38.1}
+			{right 38.1}
+		}
+	}
+	{volume "body3"
+		{thickness 38.1
+			{front 76.2}
+			{top 0.1}
+			{rear 50.8}
+			{bottom 19.05}
+		}
+	}
+	{volume "body"
+		{thickness 50.8
+			{front 89}
+			{top 19.05}
+			{rear 0.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "engine"
+		{thickness 50.8
+			{front 20}
+			{top 15.88}
+			{bottom 0.1}
+		}
+	}
+	{volume "turret"
+		{thickness 69.2
+			{front 82.7}
+			{top 29.5}
+			{bottom 26.6}
+		}
+	}
+	{volume "body1"
+		{tags "body"}
+		{thickness 50.8
+			{front 89}
+			{top 19.05}
+			{rear 0.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "body4"
+		{tags "body"}
+		{thickness 63.5
+			{rear 0.1}
+		}
+	}
+	{volume "body5"
+		{tags "body"}
+		{thickness 63.5
+			{rear 0.1}
+		}
+	}
+	{volume "inventory"
+		{tags "explosive"}
+		{thickness 0.1
+		}
+	}
+	{volume "gun"
+		{thickness 29
+		}
+	}
+}

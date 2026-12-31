@@ -130,6 +130,10 @@ Context = {
 	PairInfo = nil,    -- the unit of the card of two squads that has just arrived; the second one comes in the same quant
 	PairQuant = nil,
 	PairTractor = nil, -- squadId of the first of the two when it is a tractor
+	-- RobZ Realism 2026-12-31 (see EnemyTanks and "STAND-INS IN CONQUEST" below)
+	TanksSeen = false, -- the last answer of the game to EnemyHasTanks
+	TanksAt = nil,     -- Elapsed() at which it was given; nil: not asked yet
+	StandIns = false,  -- true in Conquest: the squad that arrives may be another one than the squad asked for
 }
 
 -- Wave spawning. The engine accepts at most ~1 Spawn per quant tick, so a wave
@@ -153,7 +157,7 @@ GunRatingMulMax = 1.8
 
 function GunRatingMul(unitId)
 	local r = GunRating and GunRating[unitId]
-	if not r or not BotApi.Commands:EnemyHasTanks() then return 1.0 end
+	if not r or not EnemyTanks() then return 1.0 end
 	local m = r / GunRatingRef
 	if m < GunRatingMulMin then m = GunRatingMulMin end
 	if m > GunRatingMulMax then m = GunRatingMulMax end
@@ -330,6 +334,28 @@ function AdvanceClock()
 		end
 	end
 	Context.LastWall = now
+end
+
+-- True while the enemy has a tank. RobZ Realism 2026-12-31, owner: "Fix all but the disabled maps": the answer of the game is kept
+-- for a second of match time, for all callers. The game looks through every actor of the map until it finds a tank, and the
+-- trickle of the tank destroyers (TryCappedTrickle) asked in every tick for as long as there was none.
+-- A match that is loaded starts this script anew; an answer from later than now is not used either.
+function EnemyTanks()
+	local now = Elapsed()
+	if not Context.TanksAt or now < Context.TanksAt or now - Context.TanksAt >= 1 then
+		Context.TanksSeen = BotApi.Commands:EnemyHasTanks()
+		Context.TanksAt = now
+	end
+	return Context.TanksSeen
+end
+
+-- True when the income is high enough for this unit (min_income in bot.data.lua). RobZ Realism 2026-12-31, owner: "Fix all but the disabled maps":
+-- an income of 0 says nothing about the money and refuses no unit. The game reports 0 in the wave presets, where the money
+-- comes in one sum every few minutes, and in every match whose budget is fully paid out (Conquest too). Bots bought no tank
+-- there. The unlock time (GetUnitToSpawn) and the price (the game) still hold, also in the first tick of a match, when the
+-- income is not known yet. Was: income >= min_income alone.
+function IncomeAllows(unit, income)
+	return income <= 0 or income >= (unit.min_income or -1)
 end
 
 local MainGroupSize = 5   -- main prong member count (fallback; per-phase mainGroup overrides)
@@ -971,7 +997,9 @@ function LiveAirborneCount()
 end
 
 -- An officer unit from the current faction roster (parked at spawn for the cap), or nil.
+-- None in Conquest: the formations have no officer, see "STAND-INS IN CONQUEST".
 function GetOfficerUnit()
+	if Context.StandIns then return nil end
 	local roster = Purchases[1] and Purchases[1].Units[BotApi.Instance.army]
 	if not roster then return nil end
 	for i, t in pairs(roster) do
@@ -1635,7 +1663,7 @@ function GetUnitToSpawn(flags, units)
 
 	local teamSize = BotApi.Instance.teamSize
 	local income = BotApi.Commands:Income(BotApi.Instance.playerId)
-	local enemyHasTanks = BotApi.Commands:EnemyHasTanks()
+	local enemyHasTanks = EnemyTanks()
 	local elapsed = Elapsed()
 	local phase = CurrentPhase(elapsed)
 
@@ -1646,7 +1674,7 @@ function GetUnitToSpawn(flags, units)
 	local pool = {}
 	for i, unit in pairs(units) do
 		local affordable = teamSize >= (unit.min_team or 0)
-			and income >= (unit.min_income or -1)
+			and IncomeAllows(unit, income)
 		local unlockOk = (unit.unlock == nil) or (elapsed >= unit.unlock)
 		local retireOk = (unit.retire == nil) or (elapsed < unit.retire)
 		local ready = UnitReady(unit) -- has a card in this preset and was not refused in the last seconds
@@ -1861,6 +1889,52 @@ function SeatFromLog(text, team, playerId, mark)
 	return seat, count
 end
 
+-- ==========================================================================================
+-- STAND-INS IN CONQUEST
+-- RobZ Realism 2026-12-31, owner: "Fix all but the disabled maps".
+-- In Conquest a bot can buy only the cards of its formation. When it asks for another card, the game gives a squad of the
+-- formation in its place (AS64: ConquestMatch.cpp, Match::standIn) and tells the script the number of the squad, not what
+-- it is. So nothing that arrives there may be left without an order because of what was asked for:
+--   officer               not asked for: no formation has one, and the squad that came stood at the spawn (GetOfficerUnit)
+--   artillery on vehicles  holds one of our flags when none lies in the range of a howitzer (CaptureFlag)
+--   slow towed gun        goes to a flag of ours, as behind a tractor; was: stayed at the spawn (OrderGun)
+--   paratroops             take any flag when the enemy has no flag deep in his ground (CaptureFlag)
+--   tractor with its gun  when no second squad comes, the first is taken for the gun, not for a tractor (LoneTractor)
+-- All other kinds always had an order. The script learns that it plays Conquest from game.log, in the text that also proves
+-- the map name (CheckMap). When the log cannot be read, it plays as in the other modes.
+-- Line in game.log:   STAND_INS  this match is a Conquest battle
+-- ==========================================================================================
+
+-- True when the last match in the text of game.log is a Conquest battle: the game lists its players behind the "Starting"
+-- line, before the bots start. Pure.
+function ConquestFromLog(text)
+	local from, at = 1, 1
+	while at do
+		at = text:find('Starting "multi/', at, true)
+		if at then
+			from = at
+			at = at + 1
+		end
+	end
+	return text:find("Conquest: players: ", from, true) ~= nil
+end
+
+-- Weights for GetFlagToCapture: only flags we hold.
+local function HeldFlagPriority(flags, flag)
+	return IsCapturedFlag(flags, flag) and 1 or 0
+end
+
+-- The card of a tractor with its gun was asked for and only one squad came: it is no tractor.
+local function LoneTractor(flags)
+	local squad, info = Context.PairTractor, Context.PairInfo
+	if not Context.StandIns or not squad or Context.PairQuant == Context.MatchQuants then return end
+	Context.PairInfo, Context.PairTractor = nil, nil
+	Context.Tractors[squad] = nil
+	if not BotApi.Scene:IsSquadExists(squad) then return end
+	Context.FieldUnits[squad] = info
+	OrderGun(flags, squad, info)
+end
+
 -- Sets flags, lanes and turns for map `name` (nil: a map without data).
 function UseMap(name)
 	Context.MapName = name
@@ -1881,6 +1955,8 @@ end
 function CheckMap(text)
 	if Context.MapSure or not text or not text:find(Context.SeatMark, 1, true) then return end
 	Context.MapSure = true
+	Context.StandIns = ConquestFromLog(text)
+	if Context.StandIns then print("[AISPAWN] STAND_INS conquest" .. PidTag()) end
 	local name = ParseMapName(text)
 	if name ~= Context.MapName or Context.MapRefused then
 		print("[AISPAWN] MAP_FIXED from=" .. tostring(Context.MapName) .. " to=" .. tostring(name) .. PidTag())
@@ -2253,6 +2329,7 @@ function OnGameStart()
 	Context.MapSure, Context.MapRefused = false, false
 	Context.Seat, Context.SeatCount, Context.SeatMark, Context.SeatTry = nil, nil, nil, 1
 	Context.Cards, Context.AskedCard, Context.LastLost = {}, nil, nil
+	Context.TanksSeen, Context.TanksAt, Context.StandIns = false, nil, false
 	Context.CardsOut, Context.AnyArrived = 0, false
 	LabelFlags()
 	PartitionFlags()
@@ -2412,7 +2489,7 @@ function AttemptSpawn(flags, tag)
 	end
 	if not ok then
 		Context.FailCooldown[unit.unit] = Elapsed()
-		-- An affordable armor unit (it passed min_income to be picked) failed to spawn =>
+		-- An affordable armor unit (it passed IncomeAllows to be picked) failed to spawn =>
 		-- the MP balance is drained. Open the bank window so GetUnitToSpawn stops downgrading
 		-- to cheap tanks and banks toward this armor instead. Generalises the late-heavy
 		-- HeavyFailSlowdown to all armor, every phase.
@@ -2591,7 +2668,7 @@ end
 
 -- Cap of a kind of gun right now.
 local function GunCapNow(flags, kind)
-	if kind == "front" then return FrontGunCapNow(BotApi.Commands:EnemyHasTanks()) end
+	if kind == "front" then return FrontGunCapNow(EnemyTanks()) end
 	if kind == "barrage" then return BarrageGunCapNow(flags) end
 	return AaGunCapNow()
 end
@@ -2602,7 +2679,7 @@ function GetGunUnit(kind, dear)
 	if not roster then return nil end
 	local elapsed = Elapsed()
 	local live = GunCount(kind)
-	local tanks = BotApi.Commands:EnemyHasTanks()
+	local tanks = EnemyTanks()
 	local guns = {}
 	for i, t in pairs(roster) do
 		if t.class == UnitClass.Cannon and GunKind(t) == kind
@@ -2698,7 +2775,7 @@ function OrderGun(flags, squad, entry)
 	end
 	if entry.slow and gun.flag and not GunFlagGood(flags, entry, gun.flag) then return end -- it stays and fights there
 	if not (gun.flag and GunFlagGood(flags, entry, gun.flag)) then
-		local name = PickGunFlag(flags, squad, entry, gun.towed and not gun.flag)
+		local name = PickGunFlag(flags, squad, entry, (gun.towed or Context.StandIns) and not gun.flag)
 		if name and name ~= gun.flag then
 			print("[AISPAWN] GUN_FLAG squad=" .. tostring(squad) .. " unit=" .. tostring(entry.unit)
 				.. " flag=" .. tostring(name) .. PidTag())
@@ -2788,7 +2865,7 @@ function GunTrickle(flags)
 	if not (Context.GunCrews and Context.GunCrews.push) or Context.GunCheckTime == Elapsed() then return false end
 	Context.GunCheckTime = Elapsed()
 	if GunsRest() then return false end
-	local tanks = BotApi.Commands:EnemyHasTanks()
+	local tanks = EnemyTanks()
 	local bought = TryGun(flags, "front", "LastGunTime", "GUN", FrontGunIntervalSec * (tanks and 0.5 or 1), FrontGunCapNow(tanks))
 		or TryGun(flags, "barrage", "LastBarrageGunTime", "BARRAGEGUN", BarrageGunIntervalSec, BarrageGunCapNow(flags),
 			function() return CurrentPhase(Elapsed()).name ~= "early" end)
@@ -2839,6 +2916,7 @@ function OnGameQuant()
 	AdvanceClock()
 	FindSeat()
 	local flags = ReadFlags()
+	LoneTractor(flags)
 
 	-- Stamp flags we just lost so FlagTier can prioritise recapture (see TrackLostFlags).
 	TrackLostFlags(flags)
@@ -2953,7 +3031,7 @@ function OnGameQuant()
 		elseif TryCappedTrickle(flags, {
 			lastTimeField = "LastAtTankTime", interval = AtTankIntervalSec, cap = AtTankCap,
 			liveCountFn = LiveAtTankCount, unitPickerFn = GetAtTankUnit, label = "ATTANK",
-			phaseGate = function() return BotApi.Commands:EnemyHasTanks() end,
+			phaseGate = EnemyTanks,
 			floorValue = BiasFloor(FactionBias[BotApi.Instance.army], "attank", CurrentPhase(Elapsed()).name),
 			groupSlot = 1, aux = true,   -- escort the main group and follow its target
 		}) then
@@ -3308,8 +3386,10 @@ function CaptureFlag(squad, flags)
 	-- Airborne deep-strike squads: drive at the deepest enemy base, then the main target.
 	if Context.AirborneSquads[squad] then
 		local name = DeepStrikeTarget(flags)
-		if name and FlagAttackable(flags, name) then BotApi.Commands:CaptureFlag(squad, name) end
-		return
+		local attack = name and FlagAttackable(flags, name)
+		if attack then BotApi.Commands:CaptureFlag(squad, name) end
+		-- In Conquest this is another squad, and it stands at the spawn: with nothing deep to attack it takes a flag as all others.
+		if attack or not Context.StandIns then return end
 	end
 	-- Cappers chase neutral flags (trickle; never group members).
 	if Context.Cappers[squad] then
@@ -3353,6 +3433,9 @@ function CaptureFlag(squad, flags)
 			local name = ArtilleryTargetFlag(flags, entry)
 			if name then
 				BotApi.Commands:CaptureFlag(squad, name)
+			elseif Context.StandIns then
+				local own = GetFlagToCapture(flags, HeldFlagPriority)
+				if own and IsCapturedFlag(flags, flags.byName[own.name]) then BotApi.Commands:CaptureFlag(squad, own.name) end
 			elseif not Context.FlagBases then
 				-- RobZ Realism 2026-12-22: a map without flag data (flag_sectors.lua). The piece holds one of our own flags
 				-- like the other defenders; before, it stood at the spawn for the whole match.

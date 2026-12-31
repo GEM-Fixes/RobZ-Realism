@@ -1,0 +1,8 @@
+; t34_2_cxe_x: damaged parts of the living t34_2_cxe (entity/-vehicle/tank_medium/t34_2/t34_2_cxe.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as t34_2: the parts are those of t34_2
+;   (entity/-vehicle/tank_medium/x/t34_2_x/t34_2_x.def of the base game).
+{game_entity
+	{Extension "t34-76_x.mdl"}
+}

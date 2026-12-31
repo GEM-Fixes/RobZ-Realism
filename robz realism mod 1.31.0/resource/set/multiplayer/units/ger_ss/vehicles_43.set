@@ -182,6 +182,7 @@
 
 ;------------------------------SdKfz 234/2 'Puma' (First Series)------------------------------
 ("unit_vehicle_members_sided" side(ger_ss) name(early_puma_hero) vehicle1(sdkfz234) member1(tankman:2) member2(tankman2:1) charge(300) tags(hero 43) group(h_early_puma) button(hero) level(1) cost(3.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Normal card from 1944, production started in September 1943
+{"sdkfz234"                 ("extra" t() sc(300) cw(2) cp(10))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of the card above, as card "sdkfz234" of 1944. Was: capture weight only (robz_capture_weight.inc), 1 army point, no score
 
 ;------------------------------SdKfz 4/1 Panzerwerfer 42 (First Series)------------------------------
 {"early_panzerwerfer_42_hero(ger_ss)" {charge 500} {content "sdkfz4 ( mp/ger_ss/tankman:2 )"} {tags "ger_ss artillery heavyart rocket hero 43"} {group "h_early_panzerwerfer_42"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Normal card from 1944, built from April 1943

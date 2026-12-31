@@ -1,0 +1,80 @@
+; marder_3m_foreign_xx: wreck of the living marder_3m_foreign (entity/-vehicle/tank_light/marder_3m/marder_3m_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as marder_3m: the wreck is that of marder_3m
+;   (entity/-vehicle/tank_light/x/marder_3m_xx/marder_3m_xx.def), comments dropped.
+; Plates taken from the living unit, order front/rear/left/right/top/bottom:
+;   body1_vol01 (was 0.1/0.1/0.1/0.1/0.1/0.1)
+{game_entity
+	{Extension "marder_2.mdl"}
+	{volume "body1"
+		{thickness 15
+			{front 8}
+			{top 0.1}
+			{left 10}
+			{right 6}
+		}
+	}
+	{volume "body2"
+		{thickness 10
+			{bottom 0.1}
+		}
+	}
+	{volume "body3"
+		{thickness 10
+			{right 0.1}
+		}
+	}
+	{volume "body4"
+		{thickness 10
+			{rear 0.1}
+		}
+	}
+	{volume "body5"
+		{thickness 10
+			{rear 0.1}
+		}
+	}
+	{volume "body6"
+		{thickness 10
+			{rear 0.1}
+		}
+	}
+	{volume "body7"
+		{thickness 4
+		}
+	}
+	{volume "body8"
+		{thickness 4
+		}
+	}
+	{volume "body9"
+		{thickness 15
+			{front 0.1}
+			{top 6}
+			{rear 10}
+			{bottom 8}
+		}
+	}
+	{volume "body10"
+		{thickness 15
+			{top 10}
+			{rear 0.1}
+			{bottom 8}
+		}
+	}
+	{volume "body1_vol01"
+		{tags "body"}
+		{thickness 15
+			{front 6}
+			{rear 0.1}
+			{top 8}
+			{bottom 0.1}
+		}
+	}
+	{volume "inventory"
+		{tags "explosive"}
+		{thickness 0.1
+		}
+	}
+}

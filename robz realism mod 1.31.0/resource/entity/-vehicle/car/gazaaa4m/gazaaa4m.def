@@ -50,7 +50,10 @@
 	}
 
 	("crew_human" place(gunner)	bone(gunner)	door(emit3) animation(gunner))
-	("crew_human" place(charger)	bone(charger)	door(emit5) animation(gunner))
+	; 2026-12-31 owner: "Fix all but the disabled maps": the model has no door emit5 and no bone charger, so nobody could take this seat.
+	;   Now the left rear door emit4 (emit3, the right one, is the gunner's) and the left rear corner of the bed, seat03.
+	;   Was: bone(charger) door(emit5)
+	("crew_human" place(charger)	bone(seat03)	door(emit4) animation(gunner))
 
 	{placer
 		{place "driver"		{group "crew"} {visor "driver"}}	; 2026-12-23 (owner: "Fix the other vehicles then too."): group crew as on isuzutx40_aa, so a broken cab shuts these seats (car.inc) and the crew can replace each other; was {group "gunner"}

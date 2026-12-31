@@ -1,0 +1,45 @@
+; pz4j_foreign_xx: wreck of the living pz4j_foreign (entity/-vehicle/tank_medium/pz4h/pz4j_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as pz4j: the wreck is that of pz4j
+;   (entity/-vehicle/tank_medium/x/pz4h_xx/pz4j_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	(include "pz4j_body.inc")
+	{volume "body1"
+		{thickness 20
+			{front 80}
+			{top 0.1}
+			{left 30}
+			{bottom 10}
+		}
+	}
+	{volume "body2"
+		{thickness 30
+			{front 80}
+			{top 12}
+			{rear 20}
+			{bottom 26}
+		}
+	}
+	{volume "mantled"
+		{thickness 50
+		}
+	}
+	{volume "turret"
+		{thickness 30
+			{front 50}
+			{top 16}
+			{bottom 10}
+		}
+	}
+	{volume "shieldl6"
+		{tags "shield"}
+		{thickness 5
+		}
+	}
+	{volume "gun"
+		{thickness 33
+		}
+	}
+}

@@ -105,7 +105,7 @@
 ("squad_5" side(jap) name(ki_gata_koho_43_hero) member1(ki_sl:1) member2(ki_sa:1) member3(ki_smoke:4) member4(ki_at_grenade:4) member5(ki_rifle:5) charge(30) tags(hero 43) group(h_ki_gata_koho) button(hero) level(1) cost(2.0) fore(-2.0)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); One year before the infiltration team, raiding parties harassed the camps on New Georgia in July 1943
 
 ;------------------------------Motorized Infantry Section------------------------------
-{"mechanized_infantry_section_hero(jap)" {charge 120} {content "isuzutx40 ( mp/jap/vehicle_supporter:1 mp/jap/rifle:9 mp/jap/mgun:1 mp/jap/rifle_grenadier_he:1 ) mp/jap/rifle:4"} {tags "jap hero 43"} {group "h_mechanized_infantry_sect"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A rifle section with its own truck, more MP than other squads for 2 SP
+{"mechanized_infantry_section_hero(jap)" {charge 120} {content "isuzutx40 ( mp/jap/vehicle_supporter:1 mp/jap/rifle:7 mp/jap/mgun:1 mp/jap/rifle_grenadier_he:1 ) mp/jap/rifle:6"} {tags "jap hero 43"} {group "h_mechanized_infantry_sect"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); A rifle section with its own truck, more MP than other squads for 2 SP ; 2026-12-31 owner: "Fix all but the disabled maps": the truck has 10 seats for 12 men, two riflemen more come on foot. Was: rifle:9 in the truck, rifle:4 on foot
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 36}}
 ("unit_infantry_sided" side(jap) name(kamikaze_hero) member1(jap_kamikaze:6) charge(30) tags(all 44 45 hero) group(h1_sp2) button(hero) level(1) cost(1.0) fore(-3.0)) ; 2026-12-22 was group(h1) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
@@ -135,6 +135,7 @@
 
 ;------------------------------2x Captured 37mm AT Guns------------------------------
 {"captured_37mm_ra_type_hero(jap)" {charge 120} {content "pak36_41_foreign ( mp/jap/vehicle_supporter:2 ) pak36_41_foreign ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero 41"} {group "h_captured_37mm_ra_type"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Guns taken from the Chinese army and used by local units
+{"pak36_41_foreign"         ("extra" t() sc(125) cw(2) cp(5))}          ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the guns of the card above, as pak36_41. Was: no entry (no army points, no score, capture weight 1)
 
 ;------------------------------2x Type 92 HMG------------------------------
 {"type_92_hmg_section_hero(jap)" {charge 120} {content "type92_stan ( mp/jap/vehicle_supporter:2 ) type92_stan ( mp/jap/vehicle_supporter:2 )"} {tags "jap hero 41"} {group "h_type_92_hmg_section"} {button "hero"} {level 1} {cost 2.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two heavy machine guns, the normal card starts in 1942

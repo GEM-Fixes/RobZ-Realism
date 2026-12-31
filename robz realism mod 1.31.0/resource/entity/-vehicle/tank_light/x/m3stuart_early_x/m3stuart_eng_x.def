@@ -1,0 +1,8 @@
+; m3stuart_eng_x: damaged parts of the living m3stuart_eng (entity/-vehicle/tank_light/m3stuart_early/m3stuart_eng.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as m3stuart_early: the parts are those of m3stuart_early
+;   (entity/-vehicle/tank_light/x/m3stuart_early_x/m3stuart_early_x.def).
+{entity
+	{Extension "m3stuartus_x.mdl"}
+}

@@ -2191,8 +2191,8 @@
 
 {"sandstorm"
 	{on spawn
-		{add_view "desert2_fx" "lamp" "fx_lamp"}
-		{view start "super"}
+		{add_view "desert2" "lamp" "fx_lamp"}	; 2026-12-31 owner: "Fix all but the disabled maps": no effect of the old name. Was: "desert2_fx"
+		{view start "lamp"}	; 2026-12-31: the view added above. Was: "super", a view that this block does not have
 	}
 }
 {"big_flying_rocket"

@@ -1,0 +1,8 @@
+; 2cm_flak38_foreign_x: damaged parts of the living 2cm_flak38_foreign (entity/-vehicle/cannon/2cm_flak38/2cm_flak38_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as 2cm_flak38: the parts are those of 2cm_flak38
+;   (entity/-vehicle/cannon/x/2cm_flak38_x/2cm_flak38_x.def).
+{game_entity
+	{Extension "2cm_flak38_x.mdl"}
+}

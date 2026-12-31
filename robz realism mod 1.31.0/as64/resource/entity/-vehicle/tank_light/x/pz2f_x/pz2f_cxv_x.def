@@ -1,0 +1,8 @@
+; pz2f_cxv_x: damaged parts of the living pz2f_cxv (entity/-vehicle/tank_light/pz2f/pz2f_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as pz2f: the parts are those of pz2f
+;   (entity/-vehicle/tank_light/x/pz2f_x/pz2f_x.def of the base game).
+{game_entity
+	{Extension "pz2f_x.mdl"}
+}

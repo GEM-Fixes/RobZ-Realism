@@ -1,0 +1,8 @@
+; jagdpanzer_iv_l48_ss_x: damaged parts of the living jagdpanzer_iv_l48_ss (entity/-vehicle/tank_medium/jagdpanzer_iv_l48/jagdpanzer_iv_l48_ss.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as jagdpanzer_iv_l48: the parts are those of jagdpanzer_iv_l48
+;   (entity/-vehicle/tank_medium/x/jagdpanzer_iv_x/jagdpanzer_iv_l48_x.def).
+{game_entity
+	{Extension "jpz4l48_x.mdl"}
+}

@@ -150,6 +150,7 @@
 
 ;------------------------------Captured 120mm Mortar GrW 378(r)------------------------------
 {"captured_120mm_mortar_hero(ger)" {charge 600} {content "pm_38_foreign ( mp/ger/vehicle_supporter:2 )"} {tags "ger mortar hero 41"} {group "h_captured_120mm_mortar"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Captured PM-38 mortars were used before the German copy, the sGrW 42, whose card starts in 1942.
+{"pm_38_foreign"            ("extra" t() sc(863) cw(2) cp(13))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the mortar of the card above, as pm_38; also for captured_120mm_mortar_hero(ger_ss). Was: no entry (no army points, no score, capture weight 1)
 
 ;------------------------------Infantry Gun Platoon------------------------------
 {"infantry_gun_platoon_hero(ger)" {charge 650} {content "75mm_leig18 ( mp/ger/vehicle_supporter:2 ) 75mm_leig18 ( mp/ger/vehicle_supporter:2 ) 15_cm_sig33_41 ( mp/ger/vehicle_supporter:2 )"} {tags "ger artillery hero 41"} {group "h_infantry_gun_platoon"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The guns of an infantry gun company in one buy for less than 1390 MP. ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": 15_cm_sig33 was brought before
@@ -173,3 +174,4 @@
 {"pak38_41"	("extra" t() sc(250) cw(2) cp(10))}	; pak38, pak38_ss(ger_ss)
 {"15_cm_sig33_41"	("extra" t() sc(750) cw(2) cp(15))}	; 15_cm_sig33, 15_cm_sig33_ss(ger_ss), infantry_gun_platoon_hero(ger)
 {"pak38_elite_early"	("extra" t() sc(270) cw(2) cp(9))}	; pak38_elite_41(ger); figures of pak38_elite
+{"pzkpfw38t_b_foreign"      ("extra" t() sc(350) cw(0) cp(5))}          ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the tanks of romanian_r_2_platoon_hero(axis_minor), as pzkpfw38t_b in 1941. Was: no entry (no army points, no score, capture weight 1)

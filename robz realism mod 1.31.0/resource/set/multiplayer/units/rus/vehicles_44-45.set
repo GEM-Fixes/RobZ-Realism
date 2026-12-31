@@ -184,6 +184,8 @@
 
 ;------------------------------Slovak Insurgent Armor------------------------------
 {"slovak_insurgent_armor_hero(rus)" {charge 400} {content "pzkpfw38t_b_foreign ( mp/rus/tankman:3 mp/rus/tankman2:1 ) pzkpfw38t_b_foreign ( mp/rus/tankman:3 mp/rus/tankman2:1 ) marder_3h_foreign ( mp/rus/tankman:3 mp/rus/tankman2:1 )"} {tags "rus medium hero y44"} {group "h_slovak_insurgent_armor"} {button "hero"} {level 1} {cost 6.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: Chapayev Brigade, Presov, Slovakia, September 1944.
+{"pzkpfw38t_b_foreign"      ("extra" t() sc(350) cw(0) cp(5))}          ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the first two tanks above, as pzkpfw38t_b in 1944. Was: no entry (no army points, no score, capture weight 1)
+{"marder_3h_foreign"        ("extra" t() sc(550) cw(0) cp(12))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the tank destroyer above, as marder_3h in 1944. Was: no entry (no army points, no score, capture weight 1)
 
 ;------------------------------M-31 Rocket Frame------------------------------
 {"m_31_rocket_frame_hero(rus)" {charge 620} {content "swg41 ( mp/rus/vehicle_supporter:2 )"} {tags "rus artillery heavyart rocket hero y45"} {group "h_m_31_rocket_frame"} {button "hero"} {level 1} {cost 8.0} {fore -0.5}} ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 598th Rifle Regiment, Berlin, April 1945. The German frame stands in for the Soviet one.
@@ -197,12 +199,14 @@
 
 ;------------------------------Captured Tiger------------------------------
 ("unit_vehicle_members_sided" side(rus) name(captured_tiger_hero) vehicle1(pz6e_foreign) member1(tankman:4) member2(tankman2:1) charge(750) tags(heavy hero y44) group(h_captured_tiger) button(hero) level(1) cost(10.0) fore(-1.0)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); No normal card has a captured tank, the 51st Separate Motorcycle Regiment had 5 Tigers in July 1944.
+{"pz6e_foreign"             ("extra" t() sc(1300) cw(0) cp(30))}        ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of the card above, as pz6e in 1944. Was: no entry (no army points, no score, capture weight 1)
 
 ("unit_vehicle_members_sided" side(rus) name(isu_122_hero) vehicle1(isu122) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 45 sheavy) group(h5) button(hero) level(1) cost(8.0) fore(-1.5)) ;2000 sec	; 1945 only, BR-471B; 1944 card is isu_122_hero_44 (rounds audit X10) 2026-11-29
 ; 2026-12-11 owner: "Take out the split cards with the lesser shells for now": 1944 half of the year split, taken out. Was: ("unit_vehicle_members_sided" side(rus) name(isu_122_hero_44) vehicle1(isu122_44) member1(tankman:3) member2(tankman2:1) charge(800) tags(hero 44 sheavy) group(h5) button(hero) level(1) cost(7.0) fore(-1.5)) ;2000 sec	; 1944 card: BR-471 in place of BR-471B, cost 8.0 -> 7.0 (rounds audit X10, owner) 2026-11-29
 
 ;------------------------------Captured Nashorn (SU-88)------------------------------
 ("unit_vehicle_members_sided" side(rus) name(captured_nashorn_hero) vehicle1(nashorn_foreign) member1(tankman:3) member2(tankman2:1) charge(800) tags(heavy hero y45) group(h_captured_nashorn) button(hero) level(1) cost(11.0) fore(-0.5)) ; new 2026-12-27 (owner 2026-12-27: "Add them all where they make sense to replace another/ can fill out"); Real: 27th Army, Sarszentagota, Hungary, March 1945.
+{"nashorn_foreign"          ("extra" t() sc(1400) cw(0) cp(30))}        ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of the card above, as nashorn. Was: no entry (no army points, no score, capture weight 1)
 
 ("unit_vehicles2_members1_sided" side(rus) name(dual_d_1_152mm_artillery_w_t34ms_hero) vehicle1(d1) vehicle2(t34m) member1(vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h8) button(hero) level(1) cost(12.0) fore(-0.5))
 

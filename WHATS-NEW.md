@@ -235,6 +235,8 @@ also pack up and turn by themselves when the automatic barrage has a target outs
 The same goes for the mortars. The crews of machine guns on stands, the 44M Buzoganyveto and the 2 cm Type 2 can turn them to an enemy
 outside their arc too, by themselves if they are off Hold and no enemy soldier is near. Self-propelled guns such as the M7 Priest,
 Wespe, Hummel and ISU-152 now turn to their target in both fire modes, and so do the BM-8-24 and the flamethrower tanks with a fixed nozzle.
+Vehicles with a fixed gun, such as the T19, Sd.Kfz. 251/9, BM-13, M7 Priest and Hummel, start off Hold with the next AS64 that can turn them, so
+they turn to a target by themselves but never drive off to it. Set one to Hold and only your attack order turns it.
 
 ## Gun sights and crew views
 
@@ -414,7 +416,8 @@ gunners, and tops up with machine guns, mortars, artillery, snipers, officers an
 the flags next to the ones it already holds, and leans towards strong guns when the enemy fields tanks. The old RobZ bot
 was removed to make room for it. It buys the new 1944 to 1945 tanks and tank destroyers too, but no towed guns and no special
 units. In 1941 to 1943 and 1945 games it now finds the cards of that year for most of its infantry and tanks; before, it
-kept asking for 1944 cards that were not on sale. It gets no extra income on hard.
+kept asking for 1944 cards that were not on sale. It gets no extra income on hard. It now also buys tanks in the modes that
+pay their money in large sums, and in Conquest every squad it gets has an order.
 
 ## Conquest in AS64
 
@@ -424,13 +427,14 @@ of more than 200 sections, such as a Karl mortar, armoured cars, code talkers or
 six support sections: Ammunition, Mine Clearers, Mine Layers, Trench Diggers, Engineering Trucks and Fuel Trucks. Trench Diggers need an AS64 with trenches. Paratroopers of the airborne formations and companies land by parachute
 anywhere on the map. Normal matches do not change.
 
-The Pacific is there too, with roads through the Central Pacific, the Southwest Pacific and Burma: 15 sectors, 89 more formations and 55 more
-companies of the USA, the Commonwealth and Japan.
+The Pacific is there too, with roads through the Central Pacific, the Southwest Pacific, Burma and, in 1944 and 1945, the Solomons and Borneo:
+20 sectors, about 100 more formations and more than 55 more companies of the USA, the Commonwealth and Japan.
 
 Every battalion also has supply units, for an AS64 with the ammunition pool: at least two heavy ammunition trucks and three crates each for
 infantry weapons, for guns and mortars, and with special shells. Many have more trucks, half-tracks or crates, as their real tables had. An ammunition
 section of two more heavy trucks is one of the sections that you can choose; it makes your stocks of ammunition larger by half. All of these cost no points.
-Most attached companies now bring ammunition of their own, and most tank and gun companies bring shells instead of rifle ammunition.
+Most attached companies now bring ammunition of their own, and most tank and gun companies bring shells instead of rifle ammunition. About 120 large
+companies and sections bring it only in an AS64 newer than 1.3.5.
 
 Your vehicles use fuel when they drive. A fuel truck carries barrels and jerrycans: open it, put a barrel in a man's hands and click the vehicle. Keep
 the truck behind the line, it burns fiercely when it is hit.

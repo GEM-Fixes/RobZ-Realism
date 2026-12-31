@@ -2071,6 +2071,7 @@
 	{tags remove "sg_hd"}	; 2026-11-29 W4: the lodged-burst mark of the last HE hit
 	; 2026-12-10 (blast fix step 4, floor rule): a shell, rocket or bomb hitting this vehicle marks sg_bh for 0.2 s
 	{if not stuff "bullet" {tags add "sg_bh"}{delay 0.2 {tags remove "sg_bh"}}}
+	{tags remove "sg_br"}	; 2026-12-31 owner: "Fix all but the disabled maps": a hit is a new round, its burst clears the part marks ({on blast_hit}). Was: none
 	{tags remove "sm_bh"}	; 2026-12-22 (job sumfix): small HE mark, ends with any new hit. Was: none
 	{if stuff "fg"	; HE first: AP rounds carry the same size tags
 		("robz_pool_newred")	; 2026-12-22. Was: none
@@ -2163,7 +2164,15 @@
 {on blast_hit
 	{tags remove "sg_lw sg_ls"}	; 2026-12-10 (floor rule): layer marks, cleared at each layer; sg_lw only stands in saves from before 2026-12-30
 	; 2026-12-30: a new core burst: the part marks of the last burst end; a part that the shell itself hit counts as worn. Was: none
-	{if min_energy 3.6
+	; 2026-12-31 owner: "Fix all but the disabled maps": a charge or rocket with two core layers runs this handler
+	;   once per layer in the same instant (edamageblastwave.cpp:671-711, HitTarget), and the second layer cleared the marks of the first, so
+	;   one burst wore the same part twice. sg_br = this burst is open: its later layers keep the marks. It ends after 0.1 s ({on blast_hit
+	;   overload} at the end of robz_load.inc) or with the next hit on the vehicle (robz_pool_direct). Was: every core layer cleared them
+	{tags remove "sg_br2"}
+	{if min_energy 3.6 {if tagged "sg_br" {tags add "sg_br2"}}}	; sg_br2 = a second core layer of the open burst
+	{if tagged "sg_br2"
+		else min_energy 3.6
+		{tags add "sg_br sg_br1"}	; sg_br1 = start the 0.1 s
 		{tags remove "sg_bl_2 sg_bp_body sg_bp_turret sg_bp_mantlet sg_bp_engine sg_bp_transmission sg_bp_trackleft sg_bp_trackright sg_bp_gun sg_bp_gun2 sg_bp_turret_drive sg_bp_wheel"}
 		{if tagged "sg_dh"
 			{if tagged "sg_dh_body" {tags add "sg_bp_body"}}
@@ -2197,6 +2206,7 @@
 			else tagged "sg_p_wheel" {if tagged "sg_dh_wheel" {tags add "sg_own"}}
 			else tagged "sg_p_roller" {tags add "sg_own"}	; 2026-12-30: robz_roller_wear counts every blast on the rollers (tank.inc). Was: no pool
 		}
+		{if tagged "sg_br2" ("robz_wp_bp_part")}	; 2026-12-31 owner: "Fix all but the disabled maps": a part that the first core layer wore is not worn again. Was: none
 		{if tagged "sg_own"	; the own burst of a direct HE hit on this part: counted by feed 1 (31.2)
 			else min_energy 3.6 {tags add "sg_go"}	; ring guard: only a core delivers more than 3.6 (owner 2026-11-29, Set 41.1)
 			else tagged "sg_dh" {tags add "sg_go"}	; a contact burst of a direct hit on this vehicle, other part
@@ -2227,6 +2237,7 @@
 		}
 		{tags remove "sg_own sg_go"}
 	}
+	{tags remove "sg_br2"}	; 2026-12-31
 	{tags remove "sg_p_body sg_p_turret sg_p_mantlet sg_p_engine sg_p_transmission sg_p_trackleft sg_p_trackright sg_p_gun sg_p_gun2 sg_p_turret_drive sg_p_wheel sg_p_roller sg_p_any sg_p_face sg_wp_any sg_sv"}
 }
 
@@ -2245,7 +2256,7 @@
 ; ALERT robz_wp_burst_no_side (2026-12-30): a burst reached a component but has no front or back position: no wear there. Should never run.
 {on blast
 	{if min_energy 3.6	; first test: every ring and fragment layer ends here
-		{delay 0.5 {tags remove "sg_bl_2 sg_bp_body sg_bp_turret sg_bp_mantlet sg_bp_engine sg_bp_transmission sg_bp_trackleft sg_bp_trackright sg_bp_gun sg_bp_gun2 sg_bp_turret_drive sg_bp_wheel"}}	; the marks also end when the rows below do nothing
+		{delay 0.5 {tags remove "sg_bl_2 sg_bp_body sg_bp_turret sg_bp_mantlet sg_bp_engine sg_bp_transmission sg_bp_trackleft sg_bp_trackright sg_bp_gun sg_bp_gun2 sg_bp_turret_drive sg_bp_wheel sg_br"}}	; the marks also end when the rows below do nothing. 2026-12-31: sg_br too, if a load lost its timer. Was: without it
 		{if tagged "sm_bh"
 			else tagged "destroyed"
 			else stuff "mine"

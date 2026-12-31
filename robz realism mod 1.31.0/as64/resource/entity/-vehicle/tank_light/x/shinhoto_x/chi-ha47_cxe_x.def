@@ -1,0 +1,8 @@
+; chi-ha47_cxe_x: damaged parts of the living chi-ha47_cxe (entity/-vehicle/tank_light/shinhoto/chi-ha47_cxe.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as chi-ha47: the parts are those of chi-ha47
+;   (entity/-vehicle/tank_light/x/shinhoto_x/chi-ha47_x.def of the base game).
+{Entity
+	{Extension "chi-ha47_x.mdl"}
+}

@@ -40,12 +40,14 @@ ROLES = ("rifle", "assault", "officer", "engineer", "sniper", "machine_gun", "at
 HEAVY = ROLES[ROLES.index("at_gun"):]
 TANKS = ROLES[ROLES.index("light_tank"):]
 YEARS = (41, 42, 43, 44, 445, 45)
-MAX_LINES = 36          # Battalion.h, MAX_FORMATION_LINES
-MAX_ATTACHED_LINES = 6  # Battalion.h
-MAX_SECTION_LINES = 3   # Battalion.h, as the two below
-MAX_SECTION_UNITS = 6
-MAX_SECTION_POINTS = 40
-MAX_SUPPLY_LINES = 8    # Battalion.h
+MAX_SECTION_POINTS = 40  # Battalion.h; no list has a limit of lines since 2026-12-31
+# What an AS64 without "as64_long_lists" accepts. The lines above these numbers stand in (mod "as64_long_lists" ...), which it passes over;
+# one line too many outside such a part, and it refuses the lists of the whole mod. old_limits() checks it.
+OLD_LINES = 36
+OLD_ATTACHED_LINES = 6
+OLD_SECTION_LINES = 3
+OLD_SECTION_UNITS = 6
+OLD_SUPPLY_LINES = 8
 MAX_SUPPLY_NAMES = 24   # ForceBook.h, ForceBlock::only; {plain} counts as one
 MAX_LINE_UNITS = 99     # ConquestData.cpp, MAX_DATA_UNITS
 # What every battalion has at least, by what a card supplies: small arms ammunition and shells from a truck, and the crates.
@@ -65,7 +67,7 @@ FRONT_SEATS = 4         # tools/warserver/rules.py, MAX_SEATS
 # Real formations are not equal, and their prices are only reported. These limits find slips, no more.
 MEN = (100, 1450)       # of a battalion; the teams of the Type 89 discharger and the sections have their ammunition bearers since 2026-12-26
 TANK_COUNT = (0, 60)
-ATTACHED_MEN = (2, 300)
+ATTACHED_MEN = (2, 310)  # eng_arnhem_bridge: 306 with the crews of its ammunition crates since 2026-12-31
 MAX_PLATOON = 6
 LISTS = "/set/multiplayer/conquest/"
 SUPPLY_SECTIONS = "sections_supply.set"  # the sections of supply units, apart from the others
@@ -148,6 +150,20 @@ def overlaid(path):
     return path
 
 
+ACTIVE_MODS = {"as64_trenches", "as64_long_lists"}      # the names of (mod "..." ...) that are set
+
+
+def split_list(rows, section):
+    """The rows of a {units} block, '{role "card" units platoon men price}', as lines of the file: what is above the old limits stands
+    in a (mod "as64_long_lists" ...) at the end."""
+    old, more, units = [], [], 0
+    for row in rows:
+        units += int(re.match(r'\{\w+ "[^"]+" (\d+)', row)[1])
+        fits = len(old) < OLD_SECTION_LINES and units <= OLD_SECTION_UNITS if section else len(old) < OLD_ATTACHED_LINES
+        (old if fits and not more else more).append("\t\t\t" + row)
+    return old + (['\t\t\t(mod "as64_long_lists"'] + more + ["\t\t\t)"] if more else [])
+
+
 class Reader:
     def __init__(self, root, includes=True):
         self.root, self.includes, self.stack, self.defines = root, includes, [], {}
@@ -227,10 +243,11 @@ class Reader:
                     token = source.next()
                     active = token[0] != "id"       # "not" stands before the name
                     name = token[1] if active else source.next()[1]
-                    # No other mod is active. 2026-12-30: but "as64_trenches" is. The mode exists only in AS64, whose own trenches
+                    # No other mod is active. 2026-12-31: but "as64_long_lists" is, the lines above the old limits (owner: "Allow
+                    # unlimited lines per company, section, battalion"). 2026-12-30: and "as64_trenches" is. The mode exists only in AS64, whose own trenches
                     # bring the cards of fw3_diggers.inc (eSDLReader.cpp, directive "mod"), and the sections "Trench Diggers" sell
                     # them. Owner: "add sections that every army in every operation for 'Trench Diggers'".
-                    if active != (name.lower() == "as64_trenches"):
+                    if active != (name.lower() in ACTIVE_MODS):
                         self.body(source)
                 else:
                     raise ValueError("%s: unknown control block %s" % (self.where(), head[1]))
@@ -770,8 +787,6 @@ def check_battalions(mod, atlas, battalions):
         where = "%s: %s %s %s" % (one["where"], one["army"], one["id"], " ".join(map(str, one["years"])))
         if one["army"] not in atlas.sides:
             problem("%s: the army has no side in atlas.set" % where)
-        if len(one["lines"]) > MAX_LINES:
-            problem("%s: %d lines, at most %d" % (where, len(one["lines"]), MAX_LINES))
         # Without an id all five; a real formation may have no tanks, or two rifle companies.
         for company in COMPANIES:
             if not any(line[0] == company for line in one["lines"]) and (not one["id"] or company == "first"):
@@ -788,8 +803,10 @@ def check_battalions(mod, atlas, battalions):
             if not TANK_COUNT[0] <= tanks <= TANK_COUNT[1]:
                 problem("%s: %d tanks in %d, %d to %d expected" % ((where, tanks, year) + TANK_COUNT))
             if one["id"] and bot is not None and heavy >= 3 and asked == 0:
+                # AS64 gives the AI a card of its formation for one that is not there (ConquestMatch.cpp, Match::standIn): of the
+                # same button, else a squad for a squad and a gun or vehicle for one of these, else what is left.
                 note("%s: the AI's list (bot.data.lua) names none of its %d guns and vehicles in %d: an AI player with "
-                     "it buys infantry only" % (where, heavy, year))
+                     "it gets them only in place of others that it asks for (Match::standIn)" % (where, heavy, year))
             table[year].append((one["army"], one["id"], men, squads, tanks, price, len(one["lines"]), asked, heavy))
     # Who has a formation somewhere in a year, but none for a road that has a sector of that year.
     for road in atlas.roads:
@@ -816,8 +833,6 @@ def check_attached(mod, atlas, attached, battalions):
         where = "%s: %s" % (one["where"], one["id"])
         if not one["lines"]:
             problem("%s: no units" % where)
-        if len(one["lines"]) > MAX_ATTACHED_LINES:
-            problem("%s: %d lines, at most %d" % (where, len(one["lines"]), MAX_ATTACHED_LINES))
         check_names(atlas, one, where)
         for name in one["without"] + one["only"]:
             if name not in known[one["army"]] - {""}:
@@ -847,9 +862,8 @@ def check_sections(mod, atlas, sections):
                     "units would refuse the role" % (where, SUPPLY_SECTIONS))
         if one["army"] not in atlas.sides:
             problem("%s: the army has no side in atlas.set" % where)
-        if not 1 <= len(one["lines"]) <= MAX_SECTION_LINES or units > MAX_SECTION_UNITS:
-            problem("%s: %d units of %d cards, at most %d of %d" %
-                    (where, units, len(one["lines"]), MAX_SECTION_UNITS, MAX_SECTION_LINES))
+        if not one["lines"]:
+            problem("%s: no units" % where)
         if points > MAX_SECTION_POINTS:
             problem("%s: %d points, at most %d" % (where, points, MAX_SECTION_POINTS))
         check_names(atlas, one, where)
@@ -883,8 +897,6 @@ def check_supplies(mod, atlas, supplies, battalions):
         where = "%s: %s %s" % (one["where"], one["army"], " ".join(map(str, one["years"])))
         if not one["years"] or not one["formations"] or not one["lines"]:
             problem("%s: a list needs years, formations and units" % where)
-        if len(one["lines"]) > MAX_SUPPLY_LINES:
-            problem("%s: %d lines, at most %d" % (where, len(one["lines"]), MAX_SUPPLY_LINES))
         if len(one["formations"]) > MAX_SUPPLY_NAMES:
             problem("%s: %d names, at most %d" % (where, len(one["formations"]), MAX_SUPPLY_NAMES))
         for line in one["lines"]:
@@ -1273,6 +1285,39 @@ def check_points(atlas, points, battalions, attached):
     print()
 
 
+def check_offered(atlas, battalions, attached, sections):
+    """Every formation, company and section is offered in at least one sector of one operation (2026-12-31: 8 companies and 4
+    sections of the army eng stood on a road that has no eng in their year, and nobody could ever choose them)."""
+    fields = [(road, sector) for road in atlas.roads for sector in road["sectors"]]
+
+    def stands(one, road, sector, in_sector=False):
+        """ForceBook's rules: the army fights on the road in the year, the block has the year and the road. Only the {sectors} of
+        a section leave a sector out; those of the others only sort the page."""
+        return (one["army"] in road["armies"] and fights_there(road, one["army"], sector["year"]) and
+                sector["year"] in one["years"] and (not one["roads"] or road["id"] in one["roads"]) and
+                (not in_sector or not one["sectors"] or sector["id"] in one["sectors"]))
+
+    led = [(road, sector, one) for road, sector in fields for one in battalions if one["id"] and stands(one, road, sector)]
+    for one in battalions:
+        if one["id"] and not any(each is one for _, _, each in led):
+            problem("%s: %s: no sector offers this formation: no road has its army in its years" % (one["where"], one["id"]))
+    for kind, blocks in (("company", attached), ("section", sections)):
+        for one in blocks:
+            # A company or section needs a formation that it can go with.
+            if kind == "section" and not one["roads"] and not one["sectors"] and not any(
+                    one["army"] in road["armies"] and fights_there(road, one["army"], sector["year"]) and sector["year"] in one["years"]
+                    for road, sector in fields):
+                # Engineers, mine layers and trench diggers stand ready for every army and year (logistics.py), for a road to come.
+                note("%s: %s: no road has the army %s in %s: the section waits for such a road" %
+                     (one["where"], one["id"], one["army"], " ".join(str(y) for y in one["years"])))
+                continue
+            if not any(stands(one, road, sector, kind == "section") and each["army"] == one["army"] and
+                       each["id"] not in one.get("without", ()) and (not one.get("only") or each["id"] in one["only"])
+                       for road, sector, each in led):
+                problem("%s: %s: no sector offers this %s: no road has its army, its years and a formation for it" %
+                        (one["where"], one["id"], kind))
+
+
 def check_choice(atlas, battalions, attached):
     """What a player finds on each sector: formations and companies of each army."""
     print("What each sector offers: formations/attached companies\n")
@@ -1424,6 +1469,22 @@ def write_server_atlas(path, atlas, keys):
         f.write("\n".join(out) + "\n")
 
 
+def old_limits(lists, atlas):
+    """The lists as an AS64 without "as64_long_lists" reads them: no block above its limits."""
+    ACTIVE_MODS.discard("as64_long_lists")
+    try:
+        battalions, attached = read_battalions(lists, atlas.extra)
+        for kind, blocks, most in (("formation", battalions, OLD_LINES), ("company", attached, OLD_ATTACHED_LINES),
+                                   ("section", read_sections(lists), OLD_SECTION_LINES), ("supply list", read_supplies(lists), OLD_SUPPLY_LINES)):
+            for one in blocks:
+                units = sum(line[3] for line in one["lines"])
+                if len(one["lines"]) > most or kind == "section" and units > OLD_SECTION_UNITS:
+                    problem('%s: a %s of %d lines and %d units outside (mod "as64_long_lists" ...): AS64 1.3.5 and older refuse the lists' %
+                            (one["where"], kind, len(one["lines"]), units))
+    finally:
+        ACTIVE_MODS.add("as64_long_lists")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("mod")
@@ -1449,11 +1510,13 @@ def main():
     check_attached(mod, atlas, attached, battalions)
     check_sections(mod, atlas, sections)
     supplies = read_supplies(lists)
+    old_limits(lists, atlas)
     check_supplies(mod, atlas, supplies, battalions)
     check_breeds(mod)
     check_pictures(mod, battalions + attached + sections + (supplies or []))
     check_points(atlas, points, battalions, attached)
     check_choice(atlas, battalions, attached)
+    check_offered(atlas, battalions, attached, sections)
     check_atlas(mod, atlas)
     check_maps(mod, atlas)
     keys = check_texts(args.lists or mod.folder, "#robz_conquest.lng", atlas, battalions + attached + sections)

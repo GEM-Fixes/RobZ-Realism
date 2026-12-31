@@ -1,0 +1,53 @@
+; 2cm_flak38_foreign_xx: wreck of the living 2cm_flak38_foreign (entity/-vehicle/cannon/2cm_flak38/2cm_flak38_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as 2cm_flak38: the wreck is that of 2cm_flak38
+;   (entity/-vehicle/cannon/x/2cm_flak38_xx/2cm_flak38_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	{Extension "2cm_flak38_xx.mdl"}
+	{Volume "body"
+	}
+	{Volume "gun"
+	}
+	{Volume "lafet1"
+		{thickness 7
+		}
+	}
+	{Volume "lafet2"
+		{thickness 7
+		}
+	}
+	{Volume "lafet3"
+		{thickness 7
+		}
+	}
+	{Volume "lafet4"
+		{thickness 7
+		}
+	}
+	{Volume "lafet5"
+		{thickness 7
+		}
+	}
+	{Volume "shield10"
+	}
+	{Volume "shield12"
+	}
+	{Volume "shield1"
+	}
+	{Volume "shield3"
+	}
+	{Volume "shield4"
+	}
+	{Volume "shield5"
+	}
+	{Volume "shield6"
+	}
+	{Volume "shield7"
+	}
+	{Volume "turret2"
+	}
+	{Volume "turret"
+	}
+}

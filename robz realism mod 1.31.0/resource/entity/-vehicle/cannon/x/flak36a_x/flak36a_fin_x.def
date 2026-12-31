@@ -1,0 +1,8 @@
+; flak36a_fin_x: damaged parts of the living flak36a_fin (entity/-vehicle/cannon/flak36a/flak36a_fin.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as flak36a: the parts are those of flak36a
+;   (entity/-vehicle/cannon/x/flak36a_x/flak36a_x.def).
+{game_entity
+	{Extension "flak36a_x.mdl"}
+}

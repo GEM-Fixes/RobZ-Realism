@@ -86,6 +86,18 @@ function shell(S, n) {
   if (!cache.has(S)) cache.set(S, new Map());
   const m = cache.get(S); if (!m.has(n)) m.set(n, require('./lib.js').shellTags(S, SHELLS[n] || n)); return m.get(n);
 }
+// words of a gun or launcher (file under resource/set/stuff, as gun/75mm_pak40): the blast of its shell carries them. A word with - before it is taken away
+function gunWords(S, name) {
+  const dir = name.slice(0, name.lastIndexOf('/') + 1), at = n => ['', '.weapon'].map(e => 'resource/set/stuff/' + dir + n + e).find(k => S.src.get(k.toLowerCase()));
+  const read = n => {
+    const key = at(n); if (!key) throw new Error('gun file not found: ' + dir + n);
+    const text = S.src.get(key.toLowerCase()).toString('latin1').replace(/;[^\n]*/g, ''), out = new Set(), from = text.match(/\{from\s+"([^"]+)"/);
+    if (from) { const w = from[1].toLowerCase().split(/\s+/).filter(x => x !== 'weapon'); for (const x of read(w[0] === 'pattern' ? w.slice(1).join('.') + '.pattern' : w.join(' '))) out.add(x); }
+    for (const m of text.matchAll(/\{tag\s+((?:"[^"]*"\s*)+)\}/gi)) for (const x of m[1].replace(/"/g, ' ').trim().toLowerCase().split(/\s+/)) if (x[0] === '-') out.delete(x.slice(1)); else out.add(x);
+    return out;
+  };
+  return [...read(name.slice(dir.length))];
+}
 // the volume of a place: hull, turret, engine, mantlet
 function place(L, U, p) {
   if (p === 'hull') return L.vol(U, 'body', ['engine', 'turret']);
@@ -98,4 +110,4 @@ function every(L, cls) {
   const fs = require('fs'), dir = L.MOD + '/resource/entity/-vehicle/' + cls;
   return fs.readdirSync(dir).filter(d => fs.statSync(dir + '/' + d).isDirectory()).map(d => { const f = fs.readdirSync(dir + '/' + d).filter(x => /\.def$/.test(x) && !/_x+\.def$/.test(x)); return [d, f.includes(d + '.def') ? d : (f[0] || '').replace('.def', '')]; }).filter(x => x[1]);
 }
-module.exports = { UNITS, every, unit, SHELLS, shell, place };
+module.exports = { UNITS, every, unit, SHELLS, shell, gunWords, place };

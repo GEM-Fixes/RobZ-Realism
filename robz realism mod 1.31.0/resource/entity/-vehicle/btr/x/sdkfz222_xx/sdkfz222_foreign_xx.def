@@ -1,0 +1,69 @@
+; sdkfz222_foreign_xx: wreck of the living sdkfz222_foreign (entity/-vehicle/btr/sdkfz222/sdkfz222_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as sdkfz222: the wreck is that of sdkfz222
+;   (entity/-vehicle/btr/x/sdkfz222_xx/sdkfz222_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	{Extension "sdkfz222_xx.mdl"}
+	{Volume "body1"
+		{thickness 6
+			{front 15}
+			{left 9}
+			{right 9}
+			{bottom 0.1}
+		}
+	}
+	{Volume "body2"
+		{thickness 9
+			{front 15}
+			{top 0.1}
+			{rear 6}
+			{bottom 4}
+		}
+	}
+	{Volume "body3"
+		{thickness 8
+		}
+	}
+	{Volume "engine"
+		{thickness 10
+		}
+	}
+	{Volume "part1"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "part6"
+	}
+	{Volume "partt2"
+	}
+	{Volume "turret"
+		{thickness 10
+			{top 0.1}
+			{bottom 0.1}
+		}
+	}
+	{Volume "wheelleft2"
+	}
+	{Volume "wheelright1"
+	}
+	{volume "box"
+		{thickness 6
+		}
+	}
+	{volume "gun"
+		{tags "no_target"}
+		{thickness 10
+		}
+	}
+	{volume "inventory1"
+		{tags "explosive"}
+		{thickness 0.1
+		}
+	}
+}

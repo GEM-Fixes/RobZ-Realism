@@ -46,6 +46,7 @@
 ("unit_vehicles_supporters_sequence" side(axis_minor) name(resita_seqx2) vehicle1(resita) vehicle2(resita) crew1(2) charge(10) tags(all medium 42 43 44 45) group(c10) button(v2) icon(345) score(500) weight(0) points(10) level(1) cost(500) fore(-38.0))	;390	; 2026-12-26 owner: "Just add them to the proper years in robz": was tags(all medium 44 45)
 ; 2026-12-22 owner: "Add the 33 except those that are hero card only currently like the lvt." BALANCE.md 0zzzzzzzzZ
 ("unit_vehicle_members_info_sided" side(axis_minor) name(np_pak40) vehicle1(np_pak40_issue) member1(axm_fin_vehicle_supporter:1) member2(axm_fin_vehicle_supporter:1) charge(20) tags(42 43 44 45 medium) group(c10) button(v2) level(1) cost(400) fore(-19.0)) ; 2026-12-23 owner: "Yes, show in 1945"; was tags(44 medium)	; 2026-12-26 owner: "Just add them to the proper years in robz": was tags(44 45 medium)
+{"np_pak40_issue"           ("extra" t() sc(400) cw(2) cp(10))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the gun of card "np_pak40" above, as np_pak40. Was: no entry (no army points, no score, capture weight 1)
 
 ("unit_howitzer_tractor_vehicles2" side(axis_minor) name(cannone9053) vehicle1(k50_tractor) vehicle2(cannone9053) breed1(axm_ita_vehicle_supporter) breed2(axm_ita_vehicle_supporter) charge(60) tags(42 43 44 45) group(c13) button(v2) level(1) cost(750) fore(-14.0));900	; 2026-12-22 shown in the 1945 preset too: was tags(44)	; 2026-12-24 owner: "Okay add the ones that only need more years": was tags(44 45)
 
@@ -235,6 +236,7 @@
 
 ;------------------------------Veteran Finnish StuG III------------------------------
 ("unit_vehicle_members_sided" side(axis_minor) name(veteran_finnish_stug_hero) vehicle1(stug3g_vet_issue) member1(axm_fin_tank_commander:1) member2(axm_fin_tankman:3) charge(500) tags(medium hero y44) group(h_veteran_finnish_stug) button(hero) level(1) cost(6.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Finnish StuG crews were credited with 87 Soviet tanks and assault guns in summer 1944.
+{"stug3g_vet_issue"         ("extra" t() sc(750) cw(0) cp(15))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of the card above, as stug3g_vet in 1944. Was: no entry (no army points, no score, capture weight 1)
 
 ;------------------------------2x Zrínyi II------------------------------
 {"dual_zrinyi_ii_hero(axis_minor)" {charge 550} {content "zrinyi2 ( mp/axis_minor/axm_hun_tankman:3 mp/axis_minor/axm_hun_tankcommander:1 ) zrinyi2 ( mp/axis_minor/axm_hun_tankman:3 mp/axis_minor/axm_hun_tankcommander:1 )"} {tags "axis_minor medium hero y44"} {group "h_dual_zrinyi_ii"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Two assault howitzers for less than two normal cards.
@@ -266,6 +268,7 @@
 
 ;------------------------------M Division Tank Group------------------------------
 {"m_division_tank_group_hero(axis_minor)" {charge 1000} {content "pz4g_foreign ( mp/axis_minor/axm_ita_tankman:3 mp/axis_minor/axm_ita_tankcommander:1 ) pz4g_foreign ( mp/axis_minor/axm_ita_tankman:3 mp/axis_minor/axm_ita_tankcommander:1 ) pz3n ( mp/axis_minor/axm_ita_tankman:3 mp/axis_minor/axm_ita_tankcommander:1 ) stug3g ( mp/axis_minor/axm_ita_tankcommander:1 mp/axis_minor/axm_ita_tankman:3 )"} {tags "axis_minor medium hero 43"} {group "h_m_division_tank_group"} {button "hero"} {level 1} {cost 13.0} {fore -0.7}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The Italian M Division received 12 of each of these German vehicles in 1943.
+{"pz4g_foreign"             ("extra" t() sc(480) cw(0) cp(20))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the first two tanks above, as pz4g; also for captured_panzers_43_hero(rus). Was: no entry (no army points, no score, capture weight 1)
 
 ;------------------------------Tobruk Scratch Platoon------------------------------
 ;{price {rule hero_squad} {paid "sp"} {cost 4} {members 421.99}}
@@ -279,6 +282,7 @@
 
 ;------------------------------88mm FlaK 36------------------------------
 {"italian_flak_88_hero(axis_minor)" {charge 550} {content "flak36a_foreign ( mp/axis_minor/axm_ita_vehicle_supporter:2 )"} {tags "axis_minor medium hero 42"} {group "h_italian_flak_88"} {button "hero"} {level 1} {cost 7.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); German 88 with an Italian crew, the Ariete Division had a group from February 1942.
+{"flak36a_foreign"          ("extra" t() sc(700) cw(2) cp(15))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the gun of the card above, as flak36a; also for captured_flak_36_w_sdkfz_8_hero(usa). Was: no entry (no army points, no score, capture weight 1)
 
 ;------------------------------Semovente M41 Da 90/53------------------------------
 ("unit_vehicle_members_sided" side(axis_minor) name(semovente_9053_early_hero) vehicle1(m9053) member1(axm_ita_tankman:3) member2(axm_ita_tankcommander:1) charge(550) tags(medium hero 42) group(h_semovente_9053_early) button(hero) level(1) cost(7.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); 30 were built in April 1942 and issued to three groups, the normal card starts in 1943.
@@ -332,6 +336,7 @@
 ("unit_vehicle_members_sided" side(axis_minor) name(m149_hero) vehicle1(m149_vet) member1(axm_ita_tankman:3) member2(axm_ita_tankcommander:1) charge(540) tags(all hero 44 45) group(h15_sp5) button(hero) level(1) cost(8.0) fore(-1.92)) ; 2026-12-22 was group(h15) (timer groups, owner: "All sp buys should be unlinked in groups from anything")
 
 ("unit_vehicle_members_sided" side(axis_minor) name(hungarian_tiger_ace_hero) vehicle1(pz6e_ace_foreign) member1(axm_hun_elite_tankman:4) member2(axm_hun_elite_tankcommander:1) charge(950) tags(all hero 44 45) group(h14) button(hero) level(1) cost(16.0) fore(-0.99)) ;2000sec
+{"pz6e_ace_foreign"         ("extra" t() sc(2325) cw(0) cp(30))}        ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of the card above, as pz6e_ace. Was: no entry (no army points, no score, capture weight 1)
 
 
 ;------------------------------2x Captured 152mm ML-20------------------------------

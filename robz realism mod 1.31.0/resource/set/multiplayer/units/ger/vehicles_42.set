@@ -146,6 +146,7 @@
 
 ;------------------------------SdKfz 7/2------------------------------
 ("unit_vehicle_members_sided" side(ger) name(sdkfz_7_2_hero) vehicle1(sdkfz7_2) member1(tankman:3) member2(tankman2:1) charge(240) tags(hero 42) group(h_sdkfz_7_2) button(hero) level(1) cost(2.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Self-propelled 37mm gun, in production from 1942, the normal card starts in 1944.
+{"sdkfz7_2"                 ("extra" t() sc(275) cw(2) cp(5))}          ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of the card above, as card "sdkfz7_2" of 1944. Was: capture weight only (robz_capture_weight.inc), 1 army point, no score
 
 ;------------------------------Elite 50mm PaK 38------------------------------
 {"pak38_elite_41(ger)" {charge 200} {content "pak38_elite_early ( mp/ger/elite_vehicle_supporter:2 ) ammo_box_ger_art ( mp/ger/vehicle_supporter:2 )"} {tags "ger hero 42"} {group "pak38_elite"} {button "hero"} {info "pak38_elite_41_y41_42(ger)"} {level 1} {cost 3.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); Elite gun crew with its own ammunition, the best infantry anti-tank gun against T-34 and KV until the PaK 40 came. ; 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed": brings pak38_elite_early (no hollow charge round) with its own info text
@@ -205,3 +206,6 @@
 {"grille_42"	("extra" t() sc(1063) cw(0) cp(19))}	; sig_33_sf_africa_hero(ger); figures of grille
 {"sig33b_42"	("extra" t() sc(725) cw(0) cp(20))}	; sig33b, dual_stuig_33b_hero(ger)
 {"np_sdkfz251_9_42"	("extra" t() sc(280) cw(2) cp(5))}	; np_sdkfz251_9, np_sdkfz251_9_ss(ger_ss)
+{"pzkpfw38t_b_foreign"      ("extra" t() sc(280) cw(0) cp(5))}          ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the tanks of hungarian_pz_38t_platoon_hero(axis_minor), as pzkpfw38t_b in 1942. Was: no entry (no army points, no score, capture weight 1)
+{"pz4f_foreign"             ("extra" t() sc(540) cw(0) cp(15))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of card pz4f_hun(axis_minor), as pz4f in 1942. Was: no entry (no army points, no score, capture weight 1)
+{"pz4g_42_foreign"          ("extra" t() sc(580) cw(0) cp(18))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of pz4g_42_rom(axis_minor), romanian_panzer_section_hero(axis_minor), as pz4g_42. Was: no entry (no army points, no score, capture weight 1)

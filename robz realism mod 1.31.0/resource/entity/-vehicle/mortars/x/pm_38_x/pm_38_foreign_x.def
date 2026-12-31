@@ -1,0 +1,8 @@
+; pm_38_foreign_x: damaged parts of the living pm_38_foreign (entity/-vehicle/mortars/pm_38/pm_38_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as pm_38: the parts are those of pm_38
+;   (entity/-vehicle/mortars/x/pm_38_x/pm_38_x.def).
+{game_entity
+	(include "pm_38_vet_x_body.inc")
+}

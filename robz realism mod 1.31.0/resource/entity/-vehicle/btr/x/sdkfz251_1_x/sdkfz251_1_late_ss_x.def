@@ -1,0 +1,8 @@
+; sdkfz251_1_late_ss_x: damaged parts of the living sdkfz251_1_late_ss (entity/-vehicle/btr/sdkfz251_1/sdkfz251_1_late_ss.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as sdkfz251_1_late: the parts are those of sdkfz251_1_late
+;   (entity/-vehicle/btr/x/sdkfz251_1_x/sdkfz251_1_late_x.def).
+{game_entity
+	{Extension "sdkfz251_d_x.mdl"}
+}

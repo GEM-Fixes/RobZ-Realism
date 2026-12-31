@@ -1,0 +1,18 @@
+(include "/set/breed/breed_macros.inc")
+; Trench Engineer of the Guards in normal multiplayer: fw3_guard_saper (mode Conquest) from level 1 and with the ranks of all Trench Engineers.
+{breed
+	("breed_look" skin(rz-rus-late-rfl-guards) portrait(rus_soldier2_sandbag) icon(sapper) priority(3) nation(rus))
+	("breed_armor_vest" vest(soviet_pack) head(rz_helmet1_rus_w_rus_ssh40_ushanka))
+	{perks
+		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+	}
+	{veterancy {"lvl_1" 0} {"lvl_2" 36} {"lvl_3" 84} {"lvl_4" 144} {"lvl_5" 216}}
+	{inventory
+		("rifle_mosin_vet")
+		{item "trench_spade" 1}
+		{item "sandbag_kit" 8}
+		{item "bandage" 5}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

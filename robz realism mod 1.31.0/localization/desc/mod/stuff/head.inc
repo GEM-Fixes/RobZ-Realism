@@ -341,3 +341,36 @@
 {"rz_wf_h_pe_w_ss_autumn_dak" "Helmet SS Prinz Eugen"}
 ; [new] stuff head/rz_wf_h_totenkopf_w_ss_autumn_dak
 {"rz_wf_h_totenkopf_w_ss_autumn_dak" "Helmet SS Totenkopf"}
+; 2026-12-31 owner: "Fix all but the disabled maps": names of 16 pieces of headgear that soldiers wear; the inventory showed the raw key desc/stuff/<name>
+; [new] stuff head/cap_eng_slouch
+{"cap_eng_slouch" "Slouch Hat"}
+; [new] stuff head/helmet_lw_splitter
+{"helmet_lw_splitter" "Helmet Splitter Camo"}
+; [new] stuff head/cap_rus_ushanka
+{"cap_rus_ushanka" "Ushanka Cap"}
+; [new] stuff head/helmet_fra_m1
+{"helmet_fra_m1" "Helmet M1"}
+; [new] stuff head/helmet_fra_m26_ffl
+{"helmet_fra_m26_ffl" "Helmet M26"}
+; [new] stuff head/helmet_pol_43
+{"helmet_pol_43" "Polish Helmet"}
+; [new] stuff head/cap_pol_beret
+{"cap_pol_beret" "Beret"}
+; [new] stuff head/cap_pol_fieldcap43
+{"cap_pol_fieldcap43" "Polish Field Cap"}
+; [new] stuff head/helmet_fin_m16
+{"helmet_fin_m16" "Helmet M16"}
+; [new] stuff head/helmet_fin_m38
+{"helmet_fin_m38" "Helmet M38"}
+; [new] stuff head/cap_fin_m36
+{"cap_fin_m36" "Field Cap M36"}
+; [new] stuff head/cap_fin_m36_officer
+{"cap_fin_m36_officer" "Officer Cap M36"}
+; [new] stuff head/cap_fin_m36_tank
+{"cap_fin_m36_tank" "Tank Cap M36"}
+; [new] stuff head/cap_fin_m36_tank_officer
+{"cap_fin_m36_tank_officer" "Tank Officer Cap M36"}
+; [new] stuff head/cap_fin_officer
+{"cap_fin_officer" "Officer Cap"}
+; [new] stuff head/tankhelmet_jap_old | weight 100
+{"tankhelmet_jap_old" "Tank Helmet"}

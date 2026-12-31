@@ -1,0 +1,8 @@
+; pz3j_foreign_x: damaged parts of the living pz3j_foreign (entity/-vehicle/tank_medium/pz3/pz3j_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as pz3j: the parts are those of pz3j
+;   (entity/-vehicle/tank_medium/x/pz3_x/pz3j_x.def).
+{game_entity
+	{Extension "pz3j_kwk38_x.mdl"}
+}
