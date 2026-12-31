@@ -1,0 +1,23 @@
+; as64-keys copy: read by AS64+ (Enhanced) instead of resource/interface/action/barbwire_actual.set. Edit the root file, then run build/as64twin/as64twin.js --sync --write; edit here only the places marked "as64-keys N"
+{action
+	{target ground}
+	{cursor "use"}
+	{fx "flashred"}
+	{item "barbwire_kit"}
+	{item_in_box}
+	{button "barbwire"}
+	{abledrag}
+	; as64-keys 1 begin: 2026-12-31 the wire of a click lies across the soldier's view, as sandbags do
+	{across}
+	; as64-keys 1 end
+	{AimEntities}
+	{instructions
+		{bind range 1}
+		{disable_action_restart}
+		{free_hands}
+		{reserve_hands}
+		{animations "squat_repair_1 squat_repair_2" random loop totaltime 10}
+		{unreserve_hands}
+		{install "wires_square_b2" 0 exact_placement}
+	}
+}

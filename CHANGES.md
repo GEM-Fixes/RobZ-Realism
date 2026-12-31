@@ -12,6 +12,13 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Placing fortifications (2026-12-31, run in the game)
+
+For the AS64 that places every fortification alike (Enhanced): a left click builds one piece, a right drag a line or the piece's direction, Shift queues, a right click cancels.
+- Anti-Vehicle Hedgehog: can be turned with a right drag, like the other single pieces.
+- Barbed wire: a preview of its own while placing (entity wires_square_b2_vis). In Enhanced a clicked piece lies across the soldier's view.
+- Button texts of sandbags, barbed wire and the Anti-Vehicle Hedgehog name the right drag.
+
 ## The unit card of AS64's Enhanced, the original descriptions back (2026-12-30, run in the game)
 
 Only for an AS64 that has the new unit card, in Enhanced. The original game and Classic keep the stat texts. An Enhanced without the card shows the descriptions, but no numbers with them.

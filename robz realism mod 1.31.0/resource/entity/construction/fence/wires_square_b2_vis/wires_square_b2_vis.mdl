@@ -1,0 +1,28 @@
+; The placing preview of wires_square_b2: its two halves (wire_left_b, wire_right_b) in one model.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "left"
+			{Matrix34
+				1	0	0
+				0	-1	0
+				0	0	1
+				14.3836	0	0
+			}
+			{VolumeView "barricade_a.ply"}
+		}
+		{bone "right"
+			{Matrix34
+				1	0	0
+				0	-1	0
+				0	0	1
+				-13.9525	0	0
+			}
+			{VolumeView "barricade_b.ply"}
+		}
+	}
+}

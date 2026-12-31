@@ -5,7 +5,7 @@
 {"hedgehog" "Anti-Vehicle Hedgehog"}
 {"hedgehog"
 {"action" "A soldier with a hedgehog kit squats down for about 20 seconds and sets up a small steel hedgehog at the clicked spot"}
-{"usage" "After clicking the button, click the location to place an anti-vehicle hedgehog.(only stops light tanks and smaller)"}
+{"usage" "After clicking the button, click the location to place an anti-vehicle hedgehog, or hold the right mouse button and drag to turn it (only stops light tanks and smaller)"}
 }
 ; 2026-12-05 owner: "Do 1": the item tab is now the fortification tab
 ; 2026-12-05 owner: "Are all the actions have proper descriptions now?": name was "Fortifications and items"; the base game block of this key (name "Use item" and a
