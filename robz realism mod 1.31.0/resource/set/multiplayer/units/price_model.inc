@@ -688,7 +688,7 @@
 			"ammo ptr_boys"	; stuff ammo/ptr_boys.ammo, new 2026-12-30, price unchanged
 			"ammo ptr_pzb"	; stuff ammo/ptr_pzb.ammo, new 2026-12-30, price unchanged
 			"ammo ptr20 apt"	; [I] stuff ammo/ptr20.apt.ammo ; 2026-12-28 new line, the Type 97 kits had "ammo ptr", price unchanged
-			"ammo ptr_fg"	; [I] stuff ammo/ptr20.fg.ptr_fg.ammo ; 2026-11-30 owner: "50.1 a" - was "ammo ptr fg", price unchanged
+			"ammo ptr20he fg"	; [I] stuff ammo/ptr20he.fg.ammo ; 2026-12-30 was "ammo ptr_fg", price unchanged ; 2026-11-30 owner: "50.1 a" - was "ammo ptr fg", price unchanged
 		}
 	}
 	{group "ammo_small_arms" {label "small-arms ammunition (magazines, clips, belts)"} {price 0}

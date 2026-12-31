@@ -451,3 +451,14 @@ Game checks [T]:
 2. The Ostfront PTRD team: the assistant's rounds fit the rifle, a refill costs 10 points.
 3. A British 2-inch mortar man at a truck: 16 rounds, then the points stop falling.
 4. A Conquest save from before this change with British tanks and a Boys team loads, and they fire.
+
+# A second round for a soldier's weapon
+
+2026-12-30. Owner: "the japanese 20mm at rifle is shooting he at armored vehicles". The Type 97 was the case; the rules hold for every weapon a soldier carries.
+
+- A soldier never changes the loaded round for a target [V code, eHumanBrain ChooseAmmoRule]. Only vehicles and guns do (eVehicleBrain PickWeapon).
+- Reload looks for the loaded round in his own bag, then for any round that fits in his own bag, and only then in the bags of the squad [V code, eAmmo FindSource].
+  So a second round in the gunner's own bag comes before the first round of an assistant. Give it to the assistants.
+- set/target/ammo.set: a round without any row for a class is not fired at it. {disable} is not the same: a soldier who holds the weapon still fires.
+- A supply row gives its round to every weapon whose filling words are in the file name. A round for the assistants only has the word as a tag
+  (ptr20he.fg.ammo with the tag ptr20) and its full name in their kit, or it never comes back.

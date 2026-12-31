@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_R. Type 97 anti-tank rifle: rounds of the gunner (2026-12-30)
 0zzzzzzzzz_Q. Resupply: own rounds for BESA, Boys, PzB 39 and Suomi, French 155 mm, 2-inch mortar (2026-12-30)
 0zzzzzzzzz_P. Resupply: a row for every weapon, British lend-lease at the home price, Axis minor heavy shells (2026-12-30)
 0zzzzzzzzz_O. Resupply: infantry trucks, crates and small crates hold every round below 50 mm (2026-12-28)
@@ -288,6 +289,18 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_R. Type 97 anti-tank rifle: rounds of the gunner (2026-12-30)
+
+Owner: "the japanese 20mm at rifle is shooting he at armored vehicles". Not run in the game.
+
+| soldier                                                       | round | old -> new                                      |
+|---------------------------------------------------------------|-------|-------------------------------------------------|
+| jap_at_rifle, jap_atr_r38, teishin_type97_atr, 4 Conquest copies | AP | 15 -> 25                                        |
+| the same                                                      | HE    | 20 -> 0                                         |
+| their assistants                                              | AP, HE | 10 and 10 as before; HE comes back from supply now |
+
+- The HE is not fired at armored cars, light tanks and tanks (set/target/ammo.set). Prices did not change.
 
 ## 0zzzzzzzzz_Q. Resupply: own rounds for BESA, Boys, PzB 39 and Suomi, French 155 mm, 2-inch mortar (2026-12-30)
 

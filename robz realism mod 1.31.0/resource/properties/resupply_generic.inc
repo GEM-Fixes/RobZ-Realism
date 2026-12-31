@@ -950,7 +950,7 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
-			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
+			{item "ptr20he" "fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 8}{value 2}}
@@ -1163,7 +1163,7 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
-			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
+			{item "ptr20he" "fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
@@ -1236,7 +1236,7 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
-			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
+			{item "ptr20he" "fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
@@ -1280,7 +1280,7 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
-			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
+			{item "ptr20he" "fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 5}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
@@ -1349,7 +1349,7 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "ptr20" "apt" "ammo" 5 {max 25}}	; 2026-12-28 owner: "Can the Japan 20 mm at rifle? reload from resupply": no list had a round of the Type 97, because the file names of ptr and ptr_fg did not hold its word ptr20; new line, up to the largest kit (25)
-			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
+			{item "ptr20he" "fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 5}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}

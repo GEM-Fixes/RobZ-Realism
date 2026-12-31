@@ -3059,6 +3059,8 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   sniper (guard_sniper_elite) who has fired gets his special clips back at a crate [T].
                   (6) the four game checks of the last section of robz-resupply.md (BESA, Boys, PzB 39 and Suomi rounds, PTRD
                   team, 2-inch mortar, an older Conquest save) [T].
+                  (7) Type 97 team: AP at a tank until the squad has none, then no shot at the tank; HE still goes at men
+                  and trucks; a crate gives AP to the gunner and HE to the assistants [T].
             N-954 OPEN 2026-12-30 the cook-off tag of the Bishop still says robz_cki_s_bullet89_fg (build/loadgate); its rounds are
                   bullet88 eng now. Run loadgate_gen.js for it and look at the cook-off [I].
 

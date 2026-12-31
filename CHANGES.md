@@ -12,6 +12,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Type 97 anti-tank rifle: no HE at armored vehicles (2026-12-30, not run in the game)
+
+Owner: "the japanese 20mm at rifle is shooting he at armored vehicles".
+- Cause: a soldier never changes the loaded round for a target. When the gunner had no AP left he loaded his own HE, although the assistants still had AP, and stayed with HE until it was gone, also after a resupply. The rule "zenite" of set/target/ammo.set let him fire it at armor, where it pierces 0.05 mm.
+- set/target/ammo.set, armoredcar, light_tank and tank: the row "zenite" is now three rows (stackable, size_minimum, ptr) that hold every round but this HE. Compared for all rounds and classes: nothing else changed.
+- The gunner carries 25 AP (was 15 AP and 20 HE), as the other two Type 97 gunners. The assistants keep 10 AP and 10 HE each. He loads HE only when the whole squad has no AP.
+- The HE round is ptr20he.fg.ammo now (was ptr20.fg.ptr_fg.ammo, kept for older saves and maps). By its new name a crate gives it to the assistants only; it gave it to the gunner before, and never to them.
+- Limit: with HE loaded he holds fire at armor until he has fired it at men, guns or trucks, or the player changes the round. No data can unload it.
+
 ## Separate rounds for the BESA, Boys, PzB 39 and Suomi; every resupply checked by the game's own rules (2026-12-30, not run in the game)
 
 Owner: "Split ammo if there is an overlap like that.", "Fix the french ones", "Validate that allow weapons can resupply through the exact code.", then: "the split is only done for guns that were truly different or are across nations that would get a multiplier".

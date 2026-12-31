@@ -6,6 +6,8 @@
 {"ptr20 fg ptr_fg" "HE AT-Rifle rounds"}	; 2026-11-30 owner: "50.1 a" - key was "ptr fg"
 ; [new] stuff ammo/ptr20.apt.ammo | weight 20 | the rounds loaded in a new type_97_antitank ; 2026-12-11 owner: "Make sure this mod crash is resolved"
 {"ptr20 apt" "AT-Rifle rounds"}
+; [new] stuff ammo/ptr20he.fg.ammo | weight 20 | HE of the type_97_antitank, carried by the assistants ; 2026-12-30 owner: "the japanese 20mm at rifle is shooting he at armored vehicles"
+{"ptr20he fg" "HE AT-Rifle rounds"}
 ; [new] stuff ammo/9x17.ammo | cal 9x17 | weight 6.6 | used by beretta_m1934, frommer_37m
 {"9x17" ".380 ACP"}
 ; [new] stuff ammo/magazines/bredasafat_belt.ammo | cal 7.7x56mm | weight 10 | used by breda_safat88

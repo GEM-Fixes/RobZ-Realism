@@ -1159,47 +1159,67 @@
 		;--------------------------------------------------------------------------------------------------------------
 
 		{"zenite ap" 					{volume "engine"}					{ready_for_shot}}
-		{"zenite" 						{volume "engine"}					{ready_for_shot}}
+		; 2026-12-30 owner: "the japanese 20mm at rifle is shooting he at armored vehicles": the row "zenite" is split in three here,
+		;   so that it covers every autocannon and AT rifle round but the HE of the Type 97 (ptr20he fg, 0.05 mm). A soldier fires what is loaded; without a row he holds it.
+		{"zenite stackable"				{volume "engine"}					{ready_for_shot}}
+		{"zenite size_minimum"			{volume "engine"}					{ready_for_shot}}
+		{"zenite ptr"					{volume "engine"}					{ready_for_shot}}
 		{"hmgun ap" 					{volume "engine"}					{ready_for_shot}}
 		{"hmgun" 						{volume "engine"}					{ready_for_shot}}
 
 		{"zenite ap" 					{volume "body"}						{ready_for_shot}}
-		{"zenite" 						{volume "body"}						{ready_for_shot}}
+		{"zenite stackable"				{volume "body"}						{ready_for_shot}}
+		{"zenite size_minimum"			{volume "body"}						{ready_for_shot}}
+		{"zenite ptr"					{volume "body"}						{ready_for_shot}}
 		{"hmgun ap" 					{volume "body"}						{ready_for_shot}}
 		{"hmgun" 						{volume "body"}						{ready_for_shot}}
 
 		{"zenite ap"														{ready_for_shot}}
-		{"zenite"															{ready_for_shot}}
+		{"zenite stackable"													{ready_for_shot}}
+		{"zenite size_minimum"												{ready_for_shot}}
+		{"zenite ptr"														{ready_for_shot}}
 		{"hmgun ap"															{ready_for_shot}}
 		{"hmgun"															{ready_for_shot}}
 
 		{"zenite ap" 					{volume "engine"}					{charging}}
-		{"zenite" 						{volume "engine"}					{charging}}
+		{"zenite stackable"				{volume "engine"}					{charging}}
+		{"zenite size_minimum"			{volume "engine"}					{charging}}
+		{"zenite ptr"					{volume "engine"}					{charging}}
 		{"hmgun ap" 					{volume "engine"}					{charging}}
 		{"hmgun" 						{volume "engine"}					{charging}}
 
 		{"zenite ap" 					{volume "body"}						{charging}}
-		{"zenite" 						{volume "body"}						{charging}}
+		{"zenite stackable"				{volume "body"}						{charging}}
+		{"zenite size_minimum"			{volume "body"}						{charging}}
+		{"zenite ptr"					{volume "body"}						{charging}}
 		{"hmgun ap" 					{volume "body"}						{charging}}
 		{"hmgun" 						{volume "body"}						{charging}}
 
 		{"zenite ap"														{charging}}
-		{"zenite"															{charging}}
+		{"zenite stackable"													{charging}}
+		{"zenite size_minimum"												{charging}}
+		{"zenite ptr"														{charging}}
 		{"hmgun ap"															{charging}}
 		{"hmgun"															{charging}}
 
 		{"zenite ap" 					{volume "engine"}}
-		{"zenite" 						{volume "engine"}}
+		{"zenite stackable"				{volume "engine"}}
+		{"zenite size_minimum"			{volume "engine"}}
+		{"zenite ptr"					{volume "engine"}}
 		{"hmgun ap" 					{volume "engine"}					{enable_for_human_user 0}}
 		{"hmgun" 						{volume "engine"}					{enable_for_human_user 0}}
 
 		{"zenite ap" 					{volume "body"}}
-		{"zenite" 						{volume "body"}}
+		{"zenite stackable"				{volume "body"}}
+		{"zenite size_minimum"			{volume "body"}}
+		{"zenite ptr"					{volume "body"}}
 		{"hmgun ap" 					{volume "body"}						{enable_for_human_user 0}}
 		{"hmgun" 						{volume "body"}						{enable_for_human_user 0}}
 
 		{"zenite ap"}
-		{"zenite"}
+		{"zenite stackable"}
+		{"zenite size_minimum"}
+		{"zenite ptr"}
 		{"hmgun ap"															{enable_for_human_user 0}}
 		{"hmgun"															{enable_for_human_user 0}}
 		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
@@ -1455,47 +1475,67 @@
 		;--------------------------------------------------------------------------------------------------------------
 
 		{"zenite ap" 					{volume "engine"}					{ready_for_shot}}
-		{"zenite" 						{volume "engine"}					{ready_for_shot}}
+		; 2026-12-30 owner: "the japanese 20mm at rifle is shooting he at armored vehicles": the row "zenite" is split in three here,
+		;   so that it covers every autocannon and AT rifle round but the HE of the Type 97 (ptr20he fg, 0.05 mm). A soldier fires what is loaded; without a row he holds it.
+		{"zenite stackable"				{volume "engine"}					{ready_for_shot}}
+		{"zenite size_minimum"			{volume "engine"}					{ready_for_shot}}
+		{"zenite ptr"					{volume "engine"}					{ready_for_shot}}
 		{"hmgun ap" 					{volume "engine"}					{ready_for_shot}}
 		{"hmgun" 						{volume "engine"}					{ready_for_shot}}
 
 		{"zenite ap" 					{volume "body"}						{ready_for_shot}}
-		{"zenite" 						{volume "body"}						{ready_for_shot}}
+		{"zenite stackable"				{volume "body"}						{ready_for_shot}}
+		{"zenite size_minimum"			{volume "body"}						{ready_for_shot}}
+		{"zenite ptr"					{volume "body"}						{ready_for_shot}}
 		{"hmgun ap" 					{volume "body"}						{ready_for_shot}}
 		{"hmgun" 						{volume "body"}						{ready_for_shot}}
 
 		{"zenite ap"														{ready_for_shot}}
-		{"zenite"															{ready_for_shot}}
+		{"zenite stackable"													{ready_for_shot}}
+		{"zenite size_minimum"												{ready_for_shot}}
+		{"zenite ptr"														{ready_for_shot}}
 		{"hmgun ap"															{ready_for_shot}}
 		{"hmgun"															{ready_for_shot}}
 
 		{"zenite ap" 					{volume "engine"}					{charging}}
-		{"zenite" 						{volume "engine"}					{charging}}
+		{"zenite stackable"				{volume "engine"}					{charging}}
+		{"zenite size_minimum"			{volume "engine"}					{charging}}
+		{"zenite ptr"					{volume "engine"}					{charging}}
 		{"hmgun ap" 					{volume "engine"}					{charging}}
 		{"hmgun" 						{volume "engine"}					{charging}}
 
 		{"zenite ap" 					{volume "body"}						{charging}}
-		{"zenite" 						{volume "body"}						{charging}}
+		{"zenite stackable"				{volume "body"}						{charging}}
+		{"zenite size_minimum"			{volume "body"}						{charging}}
+		{"zenite ptr"					{volume "body"}						{charging}}
 		{"hmgun ap" 					{volume "body"}						{charging}}
 		{"hmgun" 						{volume "body"}						{charging}}
 
 		{"zenite ap"														{charging}}
-		{"zenite"															{charging}}
+		{"zenite stackable"													{charging}}
+		{"zenite size_minimum"												{charging}}
+		{"zenite ptr"														{charging}}
 		{"hmgun ap"															{charging}}
 		{"hmgun"															{charging}}
 
 		{"zenite ap" 					{volume "engine"}}
-		{"zenite" 						{volume "engine"}}
+		{"zenite stackable"				{volume "engine"}}
+		{"zenite size_minimum"			{volume "engine"}}
+		{"zenite ptr"					{volume "engine"}}
 		{"hmgun ap" 					{volume "engine"}					{enable_for_human_user 0}}
 		{"hmgun" 						{volume "engine"}					{enable_for_human_user 0}}
 
 		{"zenite ap" 					{volume "body"}}
-		{"zenite" 						{volume "body"}}
+		{"zenite stackable"				{volume "body"}}
+		{"zenite size_minimum"			{volume "body"}}
+		{"zenite ptr"					{volume "body"}}
 		{"hmgun ap" 					{volume "body"}						{enable_for_human_user 0}}
 		{"hmgun" 						{volume "body"}						{enable_for_human_user 0}}
 
 		{"zenite ap"}
-		{"zenite"}
+		{"zenite stackable"}
+		{"zenite size_minimum"}
+		{"zenite ptr"}
 		{"hmgun ap"															{enable_for_human_user 0}}
 		{"hmgun"															{enable_for_human_user 0}}
 		{"hmgun"															{disable}}	; mount-only guns: no player's soldier draws one by himself. Keep this row above any row that also fits this ammunition
@@ -1795,31 +1835,51 @@
 		;--------------------------------------------------------------------------------------------------------------
 
 		{"zenite ap" 					{volume "engine"}					{ready_for_shot}}
-		{"zenite" 						{volume "engine"}					{ready_for_shot}}
+		; 2026-12-30 owner: "the japanese 20mm at rifle is shooting he at armored vehicles": the row "zenite" is split in three here,
+		;   so that it covers every autocannon and AT rifle round but the HE of the Type 97 (ptr20he fg, 0.05 mm). A soldier fires what is loaded; without a row he holds it.
+		{"zenite stackable"				{volume "engine"}					{ready_for_shot}}
+		{"zenite size_minimum"			{volume "engine"}					{ready_for_shot}}
+		{"zenite ptr"					{volume "engine"}					{ready_for_shot}}
 
 		{"zenite ap" 					{volume "body"}						{ready_for_shot}}
-		{"zenite" 						{volume "body"}						{ready_for_shot}}
+		{"zenite stackable"				{volume "body"}						{ready_for_shot}}
+		{"zenite size_minimum"			{volume "body"}						{ready_for_shot}}
+		{"zenite ptr"					{volume "body"}						{ready_for_shot}}
 
 		{"zenite ap"														{ready_for_shot}}
-		{"zenite"															{ready_for_shot}}
+		{"zenite stackable"													{ready_for_shot}}
+		{"zenite size_minimum"												{ready_for_shot}}
+		{"zenite ptr"														{ready_for_shot}}
 
 		{"zenite ap" 					{volume "engine"}					{charging}}
-		{"zenite" 						{volume "engine"}					{charging}}
+		{"zenite stackable"				{volume "engine"}					{charging}}
+		{"zenite size_minimum"			{volume "engine"}					{charging}}
+		{"zenite ptr"					{volume "engine"}					{charging}}
 
 		{"zenite ap" 					{volume "body"}						{charging}}
-		{"zenite" 						{volume "body"}						{charging}}
+		{"zenite stackable"				{volume "body"}						{charging}}
+		{"zenite size_minimum"			{volume "body"}						{charging}}
+		{"zenite ptr"					{volume "body"}						{charging}}
 
 		{"zenite ap"														{charging}}
-		{"zenite"															{charging}}
+		{"zenite stackable"													{charging}}
+		{"zenite size_minimum"												{charging}}
+		{"zenite ptr"														{charging}}
 
 		{"zenite ap" 					{volume "engine"}}
-		{"zenite" 						{volume "engine"}}
+		{"zenite stackable"				{volume "engine"}}
+		{"zenite size_minimum"			{volume "engine"}}
+		{"zenite ptr"					{volume "engine"}}
 
 		{"zenite ap" 					{volume "body"}}
-		{"zenite" 						{volume "body"}}
+		{"zenite stackable"				{volume "body"}}
+		{"zenite size_minimum"			{volume "body"}}
+		{"zenite ptr"					{volume "body"}}
 
 		{"zenite ap"}
-		{"zenite"}
+		{"zenite stackable"}
+		{"zenite size_minimum"}
+		{"zenite ptr"}
 
 		;--------------------------------------------------------------------------------------------------------------
 
