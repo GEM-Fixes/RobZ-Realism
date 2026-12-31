@@ -224,10 +224,14 @@ class Reader:
                     name = source.next()[1]
                     self.defines[name] = self.body(source)
                 elif head[1].lower() == "mod":
-                    if source.next()[0] != "id":    # no other mod is active; "not" keeps the block
+                    token = source.next()
+                    active = token[0] != "id"       # "not" stands before the name
+                    name = token[1] if active else source.next()[1]
+                    # No other mod is active. 2026-12-30: but "as64_trenches" is. The mode exists only in AS64, whose own trenches
+                    # bring the cards of fw3_diggers.inc (eSDLReader.cpp, directive "mod"), and the sections "Trench Diggers" sell
+                    # them. Owner: "add sections that every army in every operation for 'Trench Diggers'".
+                    if active != (name.lower() == "as64_trenches"):
                         self.body(source)
-                    else:
-                        source.next()
                 else:
                     raise ValueError("%s: unknown control block %s" % (self.where(), head[1]))
         return "eof", ""
@@ -316,6 +320,11 @@ class Shop:
                     else:
                         blocks.append((block, True))
         for block, is_conquest in blocks:
+            # 2026-12-30: with AS64's trenches active this file also changes four older cards (Royal Engineers, Guards' Sapper Squad):
+            # some of their men get the breed fw3_<breed>, the same man with a shovel that digs. They keep their first content here:
+            # the skill copies of Conquest (balance.source) find the card they come from by its men.
+            if "fw3_diggers.inc" in block.where and block.name.lower() in self.cards:
+                continue
             card = self.cards.setdefault(block.name.lower(), Card(block.name.lower()))
             card.is_conquest = is_conquest
             for field in block.blocks:

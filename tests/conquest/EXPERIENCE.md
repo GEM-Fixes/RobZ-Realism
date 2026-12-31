@@ -18,7 +18,7 @@ It keeps the card IDs, unit roles and head counts. Only Conquest changes: the li
 - **The RobZ card is the base.** A squad starts from the skill of the card it copies. The formation's experience
   and its place among sister cards move it by at most two levels, within 1 to 9.
 - **Names are promises.** A card that RobZ calls Veteran, Elite or Ace has at least skill 5, 7 or 9. Guards count as
-  Veteran: the Guards army and cards with Guard in the name, not the Home Guard. Crews of such cards start at 6, 7 or 8
+  Veteran: the Guards army and cards with Guard in the name, not the Home Guard or men who guard a place (rocket site, plant, village). Crews of such cards start at 6, 7 or 8
   with the first man; other crews keep their mix.
 - **The name follows the skill:** `[Veteran | Skill 5]` from 5, Elite from 7, Ace from 9, no word below.
 - **Equipment.** The first man on a gun or vehicle decides its make: Veteran from 6, Elite from 7, and never less than

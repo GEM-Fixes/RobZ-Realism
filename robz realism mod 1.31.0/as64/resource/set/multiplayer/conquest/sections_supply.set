@@ -74,4 +74,12 @@
 			{supply "zis5art_guard(rus_guard)" 2 2 2 300}
 		}
 	}
+	; 2026-12-30 owner: "Also some companies and sections should also bring ammo resupply units. Some companies and sections bring infantry ammo when they need to bring heavy ammo for their primary units"
+	{section "sec_rus_guard_ammo" "rus_guard" "mp/conquest/section/ammo"
+		{years 42}
+		{unit "mp/conquest/unit/ammo"} {table "mp/conquest/table/engineering"}
+		{units
+			{supply "zis5art_cq" 2 2 2 300}
+		}
+	}
 }

@@ -1,0 +1,34 @@
+; Conquest variant of mp/ger2/ost_volksgren_sl_asst
+(include "/set/breed/breed_macros.inc")
+; ost_volksgren_sl_asst: same soldier for Kampfgruppe Ost; made from ger/ger_volksgren_sl_asst, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(ger-volkg2-smg-ober) portrait(ger_soldier2) icon(smg) priority(1) nation(ger))
+	("breed_armor" head(helmet_heer_camo))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_4}
+		{"mgun" lvl_2}
+		{"rifle" lvl_2}
+		{"rocketlauncher" lvl_3}
+		{"melee" lvl_3}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_mp40")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		{item "small_shovel" 1}
+		("give" item(grenade smoke) count(2))
+		{item "panzerfaust_60 weapon" 0 1 filled}
+		{in_hands 0}
+	}
+}

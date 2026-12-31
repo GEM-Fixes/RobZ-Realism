@@ -1,0 +1,33 @@
+; Conquest variant of mp/usa/usa_armor_mg
+(include "/set/breed/breed_macros.inc")
+; usa_armor_mg: machine gunner with an M1 carbine; the M1919A6 stands in for the M1919A4; made from usa/usa_mgun2, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-usa-late-mgun) portrait(usa_soldier2) icon(mg2) priority(2) nation(usa))
+	("breed_armor_vest" vest(mgun_ammo) head(helmet_novice))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_2}
+		{"mgun" lvl_2}
+		{"rifle" lvl_2}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_3}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("mgun_browning_m19a6")
+		("rifle_m1_carbine")
+		{item "bandage" 5}
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

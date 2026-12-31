@@ -502,6 +502,34 @@
 {"gmc_fuel car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "gmc": generic car sound. Was: no row
 	("gmc_sound")
 }
+; --- fuel trucks of the mode Conquest: the sound of the truck they are made from. 2026-12-30 owner: "We also need fuel trucks."
+{"blitz3_6f_cq car"	; as "blitz3_6f"
+	("opel_sound")
+}
+{"blitz3_6f_cq_ger2 car"	; as "blitz3_6f"
+	("opel_sound")
+}
+{"gmc_fuel_cq car"	; as "gmc_fuel"
+	("gmc_sound")
+}
+{"bedford_fuel car"	; as "bedford_inf"
+	("opel_sound")
+}
+{"isuzutx40_fuel car"	; as "isuzutx40_inf"
+	("opel_sound")
+}
+{"fiat626_fuel car"	; as "fiat626_inf"
+	("opel_sound")
+}
+{"zis5_fuel car"	; as "zis5inf"
+	{on "add_movement_sound" overload
+		{link_sound "move"		"vehicle/wheels/blitz"}
+		{link_sound "engine"		"vehicle/engine/zis"}
+		{link_sound "engine_end"		"vehicle/engine/zis_end"}
+		{link_sound "exhaust"		"vehicle/engine/zis_up"}
+		{link_sound "idle"		"vehicle/engine/zis"}
+	}
+}
 {"zis5art car"	; 2026-12-25 owner: "Fix the missing ones as you see fit": as "zis5": generic car sound, no idle (there is no define zis5_sound: body of car.inc "zis5 car"). Was: no row
 	{on "add_movement_sound" overload
 		{link_sound "move"		"vehicle/wheels/blitz"}

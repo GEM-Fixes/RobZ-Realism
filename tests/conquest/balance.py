@@ -24,13 +24,17 @@ def standing(level):
     return next((name for least, name in STANDING if level >= least), "")
 
 
+GUARDS = re.compile(r"(?<!Home )(?<!Site )(?<!Plant )(?<!Finance )(?<!Vehicle )(?<!Village )\bGuards?\b")
+
+
 def named(title, card):
     """The standing that the name or army of a RobZ card promises."""
     word = RANKED.search(title)
     if word:
         return word[1].capitalize()
     sides = set(card.tags)
-    if "rus_guard" in sides and "rus" not in sides or re.search(r"(?<!Home )\bGuards?\b", title):
+    # 2026-12-31: men who guard a place are no Guards. "Rocket Site Guard Squad" had veteran skill because of the word.
+    if "rus_guard" in sides and "rus" not in sides or GUARDS.search(title):
         return "Veteran"
     return ""
 

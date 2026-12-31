@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_V. Conquest: support sections, supply units, platoon skills (2026-12-31)
 0zzzzzzzzz_U. Units by shell year in every army (2026-12-30)
 0zzzzzzzzz_T. HE wear per component, mine rollers, Tulip rails, M18 rounds (2026-12-30)
 0zzzzzzzzz_S. High explosive wear through every plate, Sd.Kfz. 232 belly (2026-12-30)
@@ -292,6 +293,47 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_V. Conquest: support sections, supply units, platoon skills (2026-12-31)
+
+Conquest only. Not run in the game. Normal lists unchanged.
+
+New cards and sections
+
+| Card or section | MP | Note |
+|---|---|---|
+| Fuel Truck | 200, Ostfront 300 | between the infantry ammunition truck (100) and the engineering truck (250); 3,300 l, about 2.8 t, is the payload of a 3 t truck (estimate) |
+| Guards Trench Engineers | 100 | as every Trench Engineers card |
+| Guards 1942: AT miners, AP miners, engineering truck | 150, 100, 250 | the men and mines of the Red Army of 1942 |
+| Section Mine Layers | 400 to 700 | 2 anti-tank and 2 anti-personnel teams |
+| Section Trench Diggers | 400 | 4 teams |
+| Section Engineering Trucks | 500, Ostfront 750 | 2 trucks |
+| Section Fuel Trucks | 400, Ostfront 600 | 2 trucks |
+
+Supply units of attached companies: 1 heavy truck (or artillery crate) for up to 6 units that need shells, 2 for up to 16, 3 above. The numbers
+are a choice for the game. The company in the middle costs 4392.5 MP, was 4237.5 (+3.7 %); none grew by more than 15 %. Points of a seat unchanged.
+
+Skill of the squads of all named formations (share of squads, starting rank included)
+
+| Skill | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Before | 4.5 % | 14.0 % | 26.5 % | 18.6 % | 16.7 % | 8.9 % | 5.0 % | 4.1 % | 1.6 % | 4.06 |
+| After | 3.7 % | 9.4 % | 18.3 % | 21.0 % | 23.1 % | 15.1 % | 7.5 % | 2.0 % | 0.0 % | 4.36 |
+
+| Army | Before | After |
+|---|---|---|
+| Germany | 4.64 | 4.34 |
+| Ostfront | 5.38 | 5.11 |
+| Waffen-SS | 5.22 | 4.78 |
+| Red Army | 2.99 | 3.34 |
+| Guards | 6.26 | 6.11 |
+| USA | 3.83 | 4.25 |
+| Britain | 4.48 | 4.68 |
+| Axis minors | 3.02 | 3.31 |
+| Japan | 3.26 | 4.26 |
+
+Price of the squads of an entry: +2.4 % in the middle, nine of ten within 22.3 %. Furthest: Kure 5th SNLF 1942 -34.0 %, 5th Indian Division 1943 +54.6 %.
+In 19 entries a dear vehicle or gun was held back so that the whole formation does not rise by more than 10 %; the 5th Indian Division rises by 13 to 19 %.
 
 ## 0zzzzzzzzz_U. Units by shell year in every army (2026-12-30)
 

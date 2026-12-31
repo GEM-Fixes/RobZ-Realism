@@ -1,0 +1,9 @@
+; isuzutx40_fuel_xx: wreck of the fuel truck isuzutx40_fuel. 2026-12-30 owner: "We also need fuel trucks." Copy of isuzutx40_inf_xx.def (the mod), same model.
+{game_entity
+	{Extension "isuzutx40_xx.mdl"}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living isuzutx40_inf volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+}

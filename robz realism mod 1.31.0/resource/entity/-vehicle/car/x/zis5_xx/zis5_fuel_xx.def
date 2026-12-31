@@ -1,0 +1,39 @@
+; zis5_fuel_xx: wreck of the fuel truck zis5_fuel. 2026-12-30 owner: "We also need fuel trucks." Copy of zis5inf_xx.def (the mod), same model.
+{game_entity
+	{Extension "zis5_xx.mdl"}
+	{Volume "wheelleft1"
+	}
+	{Volume "wheelright1"
+	}
+	{Volume "wheelright2"
+	}
+	{Volume "wheelleft2"
+	}
+	{Volume "part5"
+	}
+	{Volume "part4"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "body"
+		{tags "body"}
+		;{thickness 7}   
+		{thickness 2}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in car/zis5/zis5inf.def [E], was {thickness 7}
+	}
+	{Volume "body"
+		{tags "body"}
+		;{thickness 7}   
+		{thickness 2}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in car/zis5/zis5inf.def [E], was {thickness 7}
+	}
+	{Volume "engine"
+		{tags "body"}
+		;{thickness 6}   
+		{thickness 1.5}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in car/zis5/zis5inf.def [E], was {thickness 6}
+	}
+	{Volume "part6"
+	}
+	{Volume "part3"
+	}
+}

@@ -1,0 +1,36 @@
+; Conquest variant of mp/ger2/ost_pz_k98_pf60
+(include "/set/breed/breed_macros.inc")
+; ost_pz_k98_pf60: Panzerfaust 60 of 1944 in place of the Panzerfaust 100, two of them; made from ger2/ost_pzgren_pzfaust_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-geb-rfl) portrait(ger2_soldier5) icon(stormtrooper5b) priority(4) nation(ger2))
+	("breed_armor" head(rz_h_heer_camo_dak))
+	{perks
+		{"health" "400%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.95}
+		{"vehicle" 1}
+		{"cannon" 1}
+		{"pistol" lvl_6}
+		{"smg" lvl_6}
+		{"mgun" lvl_6}
+		{"rifle" lvl_4}
+		{"rocketlauncher" lvl_7}
+		{"melee" lvl_6}
+	}
+	("breed_vet" table(elite) start(2))
+	{inventory
+		{item "mauzer_vet" filled}
+		{item "ammo mauser_clip" 60}
+		{item "ammo mg_mauser drum" 50}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		{item "panzerfaust_60 weapon" filled}
+		{item "panzerfaust_60 weapon" filled}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

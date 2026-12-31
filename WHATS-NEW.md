@@ -420,8 +420,8 @@ kept asking for 1944 cards that were not on sale. It gets no extra income on har
 
 Only in AS64: the mod brings the lists of its Conquest mode. You lead a battalion of a real division through several battles:
 99 formations from the real tables of their armies and 88 companies that you can attach, with the cards you know. Beside them you can take one
-of 65 sections, such as a Karl mortar, armoured cars, code talkers or captured Panthers. Every army has some on every front, and always an
-engineering section: two mine disposal teams of two men, with mine detectors and trench shovels. Paratroopers of the airborne formations and companies land by parachute
+of more than 200 sections, such as a Karl mortar, armoured cars, code talkers or captured Panthers. Every army has some on every front, and always
+six support sections: Ammunition, Mine Clearers, Mine Layers, Trench Diggers, Engineering Trucks and Fuel Trucks. Trench Diggers need an AS64 with trenches. Paratroopers of the airborne formations and companies land by parachute
 anywhere on the map. Normal matches do not change.
 
 The Pacific is there too, with roads through the Central Pacific, the Southwest Pacific and Burma: 15 sectors, 89 more formations and 55 more
@@ -430,6 +430,14 @@ companies of the USA, the Commonwealth and Japan.
 Every battalion also has supply units, for an AS64 with the ammunition pool: at least two heavy ammunition trucks and three crates each for
 infantry weapons, for guns and mortars, and with special shells. Many have more trucks, half-tracks or crates, as their real tables had. An ammunition
 section of two more heavy trucks is one of the sections that you can choose; it makes your stocks of ammunition larger by half. All of these cost no points.
+Most attached companies now bring ammunition of their own, and most tank and gun companies bring shells instead of rifle ammunition.
+
+Your vehicles use fuel when they drive. A fuel truck carries barrels and jerrycans: open it, put a barrel in a man's hands and click the vehicle. Keep
+the truck behind the line, it burns fiercely when it is hit.
+
+The platoons of a formation are no longer all alike. One company can have a veteran platoon beside a platoon of recruits, as the history of the unit
+suggests, and more formations have their special squads. Men who replace losses arrive with the skill of the weakest infantry squad of the formation, so
+look after your veterans. Units carry the shells of their year.
 
 The formations were compared with their real tables once more. Units now stand under the company that has them, and what a regiment or division gave is
 shown apart from what the battalion itself has.

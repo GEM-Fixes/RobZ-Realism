@@ -1,0 +1,36 @@
+; Conquest variant of mp/eng/eng_squadleader_asst
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(eng-inf-lcpl) portrait(eng_soldier3) icon(squadleader2) priority(2) nation(eng))
+	("breed_armor" head(rz_helmet2_eng_afr))
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "150%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.85}
+		{"vehicle" 1}
+		{"cannon" 0.9}
+		{"pistol" lvl_4}
+		{"smg" lvl_5}
+		{"mgun" lvl_3}
+		{"rifle" lvl_8}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_4}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "em3_vet" filled}
+		{item "ammo british303_clip" 50}
+		{item "ammo bren_mag" 56}
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(2))
+		("give" item(grenade n73at) count(1))
+		("give" item(grenade smoke) count(1))
+		("give" item(grenade n77_smoke) count(1))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,33 @@
+; Conquest variant of mp/axis_minor/axm_rom_rifle
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rom-rifleman) portrait(rom_soldier1) icon(riflemans2) priority(0) nation(rom))
+	("breed_armor" head(8_kaska_soldat_ruminia))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_2}
+		{"mgun" lvl_2}
+		{"rifle" lvl_5}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_3}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(zb_24rifle) ammo(7x57) rounds(120))
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(grenade m24x5) count(1))
+		{item "small_shovel" 1}
+
+		{in_hands 0}
+	}
+}

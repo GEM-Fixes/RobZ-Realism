@@ -1,0 +1,39 @@
+; Conquest variant of mp/ger/fj_pio_charge
+(include "/set/breed/breed_macros.inc")
+; fj_pio_charge: pioneer with charges; made from ger/fallschirm_rifle_39, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(ger-para-rfl) portrait(ger_elite1) icon(elite) priority(4) nation(ger))
+	("breed_armor" head(rz_h_ger_m38_cover_w_m38_win))
+	{perks
+		{"health" "400%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.95}
+		{"vehicle" 1}
+		{"cannon" 1}
+		{"pistol" lvl_6}
+		{"smg" lvl_6}
+		{"mgun" lvl_6}
+		{"rifle" lvl_3}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_6}
+		{"avoidance" lvl_1}
+		{"stealth"}
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		{item "mauzer_vet" filled}
+		{item "ammo mauser_clip" 120}
+		{item "bandage" 5}
+		("give" item(grenade m39) count(2))
+		("give" item(grenade m24x5) count(1))
+		("give" item(dynamite_ladung) count(2))
+		("give" item(grenade smoke) count(1))
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

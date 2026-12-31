@@ -1,0 +1,33 @@
+; Conquest variant of mp/usa/usa_bazooker
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rz-usa-late-rfl) portrait(usa_soldier2) icon(bazooker) priority(3) nation(usa))
+	("breed_armor" head(helmet4_usa))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_2}
+		{"mgun" lvl_2}
+		{"rifle" lvl_3}
+		{"rocketlauncher" lvl_7}
+		{"melee" lvl_3}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "weapon bazooka" filled}
+		("rifle_garand")
+		{item "bandage" 5}
+		{item "ammo bazooka" 7}
+		{item "ammo bazooka wp" 1 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

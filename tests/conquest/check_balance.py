@@ -15,6 +15,9 @@ argv, sys.argv = sys.argv, ["experience.py", "--balance", str(root), "nowhere"]
 exec(compile(code[: code.index("if balance_only:\n    import balance")], "experience.py", "exec"), g)
 sys.argv = argv
 import balance  # noqa: E402
+import variety  # noqa: E402
+
+exchanged = variety.read_spec()[1].get("breed_rows", ())  # the soldiers that variety.py gave to the cards of a year
 
 origins = {}
 values = {}
@@ -82,7 +85,13 @@ def on_foot(detail):
 
 def check_squad(shop, card, detail, title):
     """One skill for the squad and one more for its leader, the name it has earned, and the price of the formula."""
-    origin = balance.source(shop, card.name, origins, g["person"])
+    try:
+        origin = balance.source(shop, card.name, origins, g["person"])
+    except ValueError:
+        # 2026-12-30 owner: "Check shells by year for every unit and split where needed": a card of 1943 can have usa_bazooker_43
+        # where its RobZ card has usa_bazooker. Only the pairs of the year table of this year count as the same man.
+        rows = [x for x in exchanged if x["year"] == str(year)]
+        origin = balance.source(shop, card.name, variety.SameMen(origins, rows), g["person"])
     men = [p.partition(":")[0] for p in g["person"].findall(card.content) for _ in range(int(p.partition(":")[2] or 1))]
     addon = None
     if "(" in card.content:

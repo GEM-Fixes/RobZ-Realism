@@ -1,0 +1,35 @@
+; Conquest variant of mp/eng/eng_boys_rfl
+(include "/set/breed/breed_macros.inc")
+; eng_boys_rfl: soldier with a Lee-Enfield and the Boys rifle of the section; made from eng/eng_anzac_at_rifle, owner 2026-12-26: "Do the buy menus and their parts"
+{breed
+	("breed_look" skin(rz-eng-53rd-rfl) portrait(eng_soldier2) icon(at_rifle) priority(3) nation(eng))
+	("breed_armor" head(rz_helmet2_eng_afr))
+	{perks
+		{"at_rifle" lvl_6}
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_4}
+		{"smg" lvl_3}
+		{"mgun" lvl_2}
+		{"rifle" lvl_4}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_4}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_em3")
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(2))
+		("give" item(grenade n73at) count(1))
+		("kit_at" gun(boyes) ammo(ptr_boys) rounds(25))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

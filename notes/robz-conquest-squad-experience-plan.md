@@ -1,6 +1,7 @@
 # Conquest: More Experience Difference Between Squads, More Kinds Of Squad
 
-Status: PLAN of 2026-12-30. Nothing in the mod is changed. Nothing here was played in the game.
+Status: BUILT on 2026-12-31 with researched values (tests/conquest/variety.py, CHANGES.md 2026-12-30 and 31). The text below is the plan
+of 2026-12-30 and its figures are those from before the build. Nothing here was played in the game.
 Picture: robz-conquest-squad-experience-plan.png (same folder).
 Measured on: main, commit 5c794d50a, mod 1.31.0.
 

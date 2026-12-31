@@ -1,0 +1,36 @@
+; Conquest variant of mp/rus/rus_sniper_mosin
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rz-rus-late-rfl) portrait(rus_soldier4) icon(sniper) priority(5) nation(rus))
+	("breed_armor" head(rz_fieldcap1_rus))
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "150%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_sniper"}
+		{"speed" 0.9}
+		{"tank" 0.85}
+		{"vehicle" 1}
+		{"cannon" 0.9}
+		{"pistol" lvl_4}
+		{"smg" lvl_3}
+		{"mgun" lvl_3}
+		{"rifle" lvl_3}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_4}
+		{"stealth"}
+		{"telescope"}
+		{"aimedshot"}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(mosin_s_vet) ammo(mosin_clip) rounds(120))
+		{item "bandage" 5}
+		;{item "grenade smoke_paradrop_ammo" 1}
+		{item "plant" 3}
+		{item "knife_rus"}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

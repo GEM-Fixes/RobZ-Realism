@@ -5,6 +5,7 @@
 ; A section has 1 to 6 units of at most 3 cards and costs at most 40 points (100 MP = 1 point). Its losses never come back.
 ; {unique}: one for a whole side. Several blocks of one id are its lists for different years.
 ; Made by tests/conquest/make_conquest_lists.py: change packs.json instead.
+; 2026-12-30 owner: "Also some companies and sections should also bring ammo resupply units. Some companies and sections bring infantry ammo when they need to bring heavy ammo for their primary units"
 {conquest
 	{section "sec_ger_karl" "ger" "mp/conquest/section/sec_ger_karl"
 		{years 44} {sectors "vistula" "ardennes"} {unique}
@@ -136,6 +137,7 @@
 		{unit "mp/conquest/unit/sec_ger_long_panzers"} {table "mp/conquest/table/sec_ger_long_panzers"}
 		{units
 			{medium_tank "pz4f_cq_cq" 4 4 4 540}
+			{transport "blitz3_6art" 1 1 2 300}
 		}
 	}
 	{section "sec_ost_flak" "ger2" "mp/conquest/section/sec_ost_flak"
@@ -185,6 +187,7 @@
 		{unit "mp/conquest/unit/sec_ost_captured"} {table "mp/conquest/table/sec_ost_captured"}
 		{units
 			{medium_tank "t34_2_ger_cq_cq" 3 3 4 380}
+			{transport "ammo_box_ger_art_ger2" 1 1 2 75}
 		}
 	}
 	{section "sec_ss_beute_t34" "ger_ss" "mp/conquest/section/sec_ss_beute_t34"
@@ -192,6 +195,7 @@
 		{unit "mp/conquest/unit/sec_ss_beute_t34"} {table "mp/conquest/table/sec_ss_beute_t34"}
 		{units
 			{medium_tank "t34_2_ger_cq_cq(ger_ss)" 5 5 4 380}
+			{transport "ammo_box_ger_art_ss(ger_ss)" 1 1 2 75}
 		}
 	}
 	{section "sec_ss_flak" "ger_ss" "mp/conquest/section/sec_ss_flak"
@@ -301,6 +305,7 @@
 		{unit "mp/conquest/unit/sec_ro_tanks"} {table "mp/conquest/table/sec_ro_tanks"}
 		{units
 			{medium_tank "pz4g_42_rom_cq_2_cq(axis_minor)" 4 4 4 580}
+			{transport "fiat626_art" 1 1 2 300}
 		}
 	}
 	{section "sec_ro_tacam" "axis_minor" "mp/conquest/section/sec_ro_tacam"
@@ -308,6 +313,7 @@
 		{unit "mp/conquest/unit/sec_ro_tacam"} {table "mp/conquest/table/sec_ro_tacam"}
 		{units
 			{tank_destroyer "tacam_t60_vet_cq" 3 3 3 290}
+			{transport "ammo_box_axm_art" 1 1 2 75}
 		}
 	}
 	{section "sec_ro_resita" "axis_minor" "mp/conquest/section/sec_ro_resita"
@@ -360,6 +366,7 @@
 		{unit "mp/conquest/unit/sec_fi_bt42"} {table "mp/conquest/table/sec_fi_bt42"}
 		{units
 			{assault_gun "bt42_cq" 3 3 4 320}
+			{transport "ammo_box_axm_art" 1 1 2 75}
 		}
 	}
 	{section "sec_it_ab41" "axis_minor" "mp/conquest/section/sec_it_ab41"
@@ -381,6 +388,7 @@
 		{unit "mp/conquest/unit/sec_it_9053_42"} {table "mp/conquest/table/sec_it_9053_42"}
 		{units
 			{at_gun "3ro_cq" 2 2 4 700}
+			{transport "ammo_box_axm_art" 1 1 2 75}
 		}
 	}
 	{section "sec_it_9053" "axis_minor" "mp/conquest/section/sec_it_9053"
@@ -388,6 +396,7 @@
 		{unit "mp/conquest/unit/sec_it_9053_43"} {table "mp/conquest/table/sec_it_9053_43"}
 		{units
 			{at_gun "3ro_2_cq" 2 2 4 700}
+			{transport "ammo_box_axm_art" 1 1 2 75}
 		}
 	}
 	{section "sec_it_sahariana" "axis_minor" "mp/conquest/section/sec_it_sahariana"
@@ -687,6 +696,7 @@
 		{unit "mp/conquest/unit/sec_grd_kv85"} {table "mp/conquest/table/sec_grd_kv85"}
 		{units
 			{heavy_tank "kv85_guard_2_cq" 3 3 4 850}
+			{transport "zis5art_guard(rus_guard)" 1 1 2 300}
 		}
 	}
 	{section "sec_grd_storm_group" "rus_guard" "mp/conquest/section/sec_grd_storm_group"
@@ -732,7 +742,8 @@
 		{unit "mp/conquest/unit/sec_usa_aaa"} {table "mp/conquest/table/sec_usa_aaa"}
 		{units
 			{aa_gun "np_m15a1_vet_2_cq" 2 2 5 220}
-			{aa_gun "m16_2_cq" 2 2 3 250}
+			{aa_gun "m16_2_cq" 1 1 3 250}
+			{aa_gun "maxson_cq" 1 1 1 200}
 		}
 	}
 	{section "sec_usa_aaa" "usa" "mp/conquest/section/sec_usa_aaa"
@@ -740,7 +751,8 @@
 		{unit "mp/conquest/unit/sec_usa_aaa"} {table "mp/conquest/table/sec_usa_aaa"}
 		{units
 			{aa_gun "np_m15a1_cq_2_cq" 2 2 5 220}
-			{aa_gun "m16_cq_2_cq" 2 2 3 250}
+			{aa_gun "m16_cq_2_cq" 1 1 3 250}
+			{aa_gun "maxson_2_cq" 1 1 1 200}
 		}
 	}
 	{section "sec_usa_sniper" "usa" "mp/conquest/section/sec_usa_sniper"
@@ -945,6 +957,7 @@
 		{unit "mp/conquest/unit/sec_usa_lvt_44"} {table "mp/conquest/table/sec_usa_lvt_44"}
 		{units
 			{assault_gun "lvt4_cq_cq_vet_cq(usa)" 5 5 4 400}
+			{transport "gmc_art" 1 1 2 200}
 		}
 	}
 	{section "sec_usa_lvt" "usa" "mp/conquest/section/sec_usa_lvt"
@@ -952,6 +965,7 @@
 		{unit "mp/conquest/unit/sec_usa_lvt_445"} {table "mp/conquest/table/sec_usa_lvt_445"}
 		{units
 			{assault_gun "lvt4_cq_vet_cq_cq(usa)" 5 5 4 400}
+			{transport "gmc_art" 1 1 2 200}
 		}
 	}
 	{section "sec_usa_lvt" "usa" "mp/conquest/section/sec_usa_lvt"
@@ -959,6 +973,7 @@
 		{unit "mp/conquest/unit/sec_usa_lvt_45"} {table "mp/conquest/table/sec_usa_lvt_45"}
 		{units
 			{assault_gun "lvt4_cq_cq_cq_cq(usa)" 5 5 4 400}
+			{transport "gmc_art" 1 1 2 200}
 		}
 	}
 	{section "sec_usa_code_talkers" "usa" "mp/conquest/section/sec_usa_code_talkers"
@@ -997,7 +1012,8 @@
 		{years 44} {sectors "normandy"}
 		{unit "mp/conquest/unit/sec_eng_aa_troop"} {table "mp/conquest/table/sec_eng_aa_troop"}
 		{units
-			{aa_gun "crusaderaa2_cq" 6 3 3 250}
+			{aa_gun "crusaderaa1_cq" 2 2 4 300}
+			{aa_gun "crusaderaa2_cq" 4 2 3 250}
 		}
 	}
 	{section "sec_eng_sniper" "eng" "mp/conquest/section/sec_eng_sniper"
@@ -1330,6 +1346,7 @@
 		{unit "mp/conquest/unit/sec_ger_sig_panzer2_africa"} {table "mp/conquest/table/sec_ger_sig_panzer2_africa"}
 		{units
 			{infantry_gun "grille_cq_cq(ger)" 3 3 5 1063}
+			{transport "blitz3_6art" 1 1 2 300}
 		}
 	}
 	{section "sec_ger_lorraine_howitzers" "ger" "mp/conquest/section/sec_ger_lorraine_howitzers"
@@ -1337,6 +1354,7 @@
 		{unit "mp/conquest/unit/sec_ger_lorraine_howitzers"} {table "mp/conquest/table/sec_ger_lorraine_howitzers"}
 		{units
 			{artillery "hummel_cq_cq(ger)" 2 2 4 1438}
+			{transport "blitz3_6art" 1 1 2 300}
 		}
 	}
 	{section "sec_ger_cassino_hotel" "ger" "mp/conquest/section/sec_ger_cassino_hotel"
@@ -1434,6 +1452,7 @@
 		{units
 			{assault_gun "stug3g_cq_cq(usa)" 1 1 4 550}
 			{at_gun "m1_57mm_2_cq_cq" 3 2 2 300}
+			{transport "gmc_art" 1 1 2 200}
 		}
 	}
 	{section "sec_usa_igorot_tank_riders" "usa" "mp/conquest/section/sec_usa_igorot_tank_riders"
@@ -1569,6 +1588,7 @@
 		{units
 			{at_gun "np_m5cannon_towed_vet_cq" 4 3 4 485}
 			{light_vehicle "m20_2_2_2_cq" 1 1 2 155}
+			{transport "gmc_art" 1 1 2 200}
 		}
 	}
 	{section "sec_usa_seven_volunteers" "usa" "mp/conquest/section/sec_usa_seven_volunteers"
@@ -1577,6 +1597,7 @@
 		{units
 			{assault "aa_sergeants_cq_cq(usa)" 1 1 7 86}
 			{tank_destroyer "m18_cq_cq" 4 4 5 450}
+			{transport "gmc_art" 1 1 2 200}
 		}
 	}
 	{section "sec_usa_hemroulle" "usa" "mp/conquest/section/sec_usa_hemroulle"
@@ -1602,6 +1623,7 @@
 		{units
 			{medium_tank "m4a4_tulip_cq" 3 3 5 500}
 			{tank_destroyer "m4a4_firefly_cq_cq_cq" 1 1 5 900}
+			{transport "bedford_art" 1 1 2 300}
 		}
 	}
 	{section "sec_eng_langrune_centaurs" "eng" "mp/conquest/section/sec_eng_langrune_centaurs"
@@ -1686,6 +1708,7 @@
 		{units
 			{artillery "m8_howitzer_drop_cq_2_2_cq(eng)" 2 2 2 384}
 			{rifle "aus_para_gunners_drop_cq_cq(eng)" 2 2 12 172}
+			{transport "ammo_box_eng_art" 1 1 2 75}
 		}
 	}
 	{section "sec_eng_buna_gun" "eng" "mp/conquest/section/sec_eng_buna_gun"
@@ -1752,6 +1775,7 @@
 		{unit "mp/conquest/unit/sec_jap_ho_ni"} {table "mp/conquest/table/sec_jap_ho_ni"}
 		{units
 			{tank_destroyer "ho-ni1_vet_cq" 3 3 3 300}
+			{transport "ammo_box_jap_art" 1 1 2 75}
 		}
 	}
 	{section "sec_jap_caballo" "jap" "mp/conquest/section/sec_jap_caballo"
@@ -1787,6 +1811,7 @@
 		{units
 			{artillery "type_97_150mm_cq_2_cq" 2 1 2 738}
 			{rifle "dismounted_gunners_cq_cq(jap)" 1 1 9 89}
+			{transport "ammo_box_jap_art" 1 1 2 75}
 		}
 	}
 	{section "sec_rus_window_rockets" "rus" "mp/conquest/section/sec_rus_window_rockets"
@@ -1931,6 +1956,7 @@
 		{unit "mp/conquest/unit/sec_rus_gnedin_bridge"} {table "mp/conquest/table/sec_rus_gnedin_bridge"}
 		{units
 			{medium_tank "t34_3_riders_cq(rus)" 3 3 8 674}
+			{transport "zis5art" 1 1 2 300}
 		}
 	}
 	{section "sec_ger_engineering" "ger" "mp/conquest/section/engineering"
@@ -2267,6 +2293,7 @@
 		{unit "mp/conquest/unit/sec_usa_cobra_76"} {table "mp/conquest/table/sec_usa_cobra_76"}
 		{units
 			{medium_tank "m4a1_76w_cq_vet_cq" 3 3 5 480}
+			{transport "gmc_art" 1 1 2 200}
 		}
 	}
 	{section "sec_eng_normandy_achilles" "eng" "mp/conquest/section/sec_eng_normandy_achilles"
@@ -2274,6 +2301,7 @@
 		{unit "mp/conquest/unit/sec_eng_normandy_achilles"} {table "mp/conquest/table/sec_eng_normandy_achilles"}
 		{units
 			{tank_destroyer "achilles_cq_2_cq" 4 2 5 825}
+			{transport "bedford_art" 1 1 2 300}
 		}
 	}
 	{section "sec_usa_saipan_scott" "usa" "mp/conquest/section/sec_usa_saipan_scott"
@@ -2331,6 +2359,724 @@
 			{medium_tank "m4a4_tulip_2_cq" 1 1 5 500}
 			{medium_tank "m4a4_cq_vet_2_cq" 2 2 5 400}
 			{tank_destroyer "m4a4_firefly_2_2_2_cq" 1 1 5 900}
+		}
+	}
+	; 2026-12-30 owner: "the old engineering section can be renamed mine clearers. Also add mining sections as well."
+	{section "sec_rus_guard_engineering" "rus_guard" "mp/conquest/section/engineering"
+		{years 42}
+		{unit "mp/conquest/unit/engineering"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "sappers_vet_cq(rus)" 2 2 2 50}
+		}
+	}
+	; 2026-12-30 owner: "the old engineering section can be renamed mine clearers. Also add mining sections as well."
+	{section "sec_ger_mine_layers" "ger" "mp/conquest/section/mine_layers"
+		{years 41}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_cq(ger)" 2 2 4 150}
+			{engineer "ap_miners_cq(ger)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_mine_layers" "ger" "mp/conquest/section/mine_layers"
+		{years 42}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_2_cq_cq(ger)" 2 2 4 150}
+			{engineer "ap_miners_2_cq(ger)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_mine_layers" "ger" "mp/conquest/section/mine_layers"
+		{years 43}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_vet_cq(ger)" 2 2 4 150}
+			{engineer "ap_miners(ger)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_mine_layers" "ger" "mp/conquest/section/mine_layers"
+		{years 44}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb_cq_cq(ger)" 2 2 4 150}
+			{engineer "ap_miners_sb(ger)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_mine_layers" "ger" "mp/conquest/section/mine_layers"
+		{years 445}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners(ger)" 2 2 4 150}
+			{engineer "ap_miners(ger)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_mine_layers" "ger" "mp/conquest/section/mine_layers"
+		{years 45}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb_vet_cq(ger)" 2 2 4 150}
+			{engineer "ap_miners_sb_cq(ger)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger2_mine_layers" "ger2" "mp/conquest/section/mine_layers"
+		{years 44}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb(ger2)" 2 2 4 200}
+			{engineer "ap_miners_sb_cq(ger2)" 2 2 4 150}
+		}
+	}
+	{section "sec_ger2_mine_layers" "ger2" "mp/conquest/section/mine_layers"
+		{years 445}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_cq(ger2)" 2 2 4 200}
+			{engineer "ap_miners(ger2)" 2 2 4 150}
+		}
+	}
+	{section "sec_ger2_mine_layers" "ger2" "mp/conquest/section/mine_layers"
+		{years 45}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb_2_cq(ger2)" 2 2 4 200}
+			{engineer "ap_miners_sb(ger2)" 2 2 4 150}
+		}
+	}
+	{section "sec_ger_ss_mine_layers" "ger_ss" "mp/conquest/section/mine_layers"
+		{years 41}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_cq(ger_ss)" 2 2 4 150}
+			{engineer "ap_miners(ger_ss)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_ss_mine_layers" "ger_ss" "mp/conquest/section/mine_layers"
+		{years 42}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_2_cq(ger_ss)" 2 2 4 150}
+			{engineer "ap_miners(ger_ss)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_ss_mine_layers" "ger_ss" "mp/conquest/section/mine_layers"
+		{years 43}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_vet_cq(ger_ss)" 2 2 4 150}
+			{engineer "ap_miners(ger_ss)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_ss_mine_layers" "ger_ss" "mp/conquest/section/mine_layers"
+		{years 44}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb(ger_ss)" 2 2 4 150}
+			{engineer "ap_miners_sb(ger_ss)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_ss_mine_layers" "ger_ss" "mp/conquest/section/mine_layers"
+		{years 445}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners(ger_ss)" 2 2 4 150}
+			{engineer "ap_miners(ger_ss)" 2 2 4 100}
+		}
+	}
+	{section "sec_ger_ss_mine_layers" "ger_ss" "mp/conquest/section/mine_layers"
+		{years 45}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb(ger_ss)" 2 2 4 150}
+			{engineer "ap_miners_sb_2_cq(ger_ss)" 2 2 4 100}
+		}
+	}
+	{section "sec_axis_minor_mine_layers" "axis_minor" "mp/conquest/section/mine_layers"
+		{years 42}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners(axis_minor)" 2 2 4 100}
+			{engineer "ap_miners(axis_minor)" 2 2 4 100}
+		}
+	}
+	{section "sec_axis_minor_mine_layers" "axis_minor" "mp/conquest/section/mine_layers"
+		{years 43}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_vet_2_cq(axis_minor)" 2 2 4 100}
+			{engineer "ap_miners(axis_minor)" 2 2 4 100}
+		}
+	}
+	{section "sec_axis_minor_mine_layers" "axis_minor" "mp/conquest/section/mine_layers"
+		{years 44}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_2_cq(axis_minor)" 2 2 4 100}
+			{engineer "ap_miners_cq(axis_minor)" 2 2 4 100}
+		}
+	}
+	{section "sec_axis_minor_mine_layers" "axis_minor" "mp/conquest/section/mine_layers"
+		{years 445}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_cq(axis_minor)" 2 2 4 100}
+			{engineer "ap_miners_2_cq(axis_minor)" 2 2 4 100}
+		}
+	}
+	{section "sec_axis_minor_mine_layers" "axis_minor" "mp/conquest/section/mine_layers"
+		{years 45}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_45(axis_minor)" 2 2 4 100}
+			{engineer "ap_miners_2_2_cq(axis_minor)" 2 2 4 100}
+		}
+	}
+	{section "sec_jap_mine_layers" "jap" "mp/conquest/section/mine_layers"
+		{years 42}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_2_2_cq(jap)" 2 2 4 150}
+			{engineer "ap_miners_cq(jap)" 2 2 4 100}
+		}
+	}
+	{section "sec_jap_mine_layers" "jap" "mp/conquest/section/mine_layers"
+		{years 43}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_vet_2_cq(jap)" 2 2 4 150}
+			{engineer "ap_miners_2_vet_cq(jap)" 2 2 4 100}
+		}
+	}
+	{section "sec_jap_mine_layers" "jap" "mp/conquest/section/mine_layers"
+		{years 44}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_44_2_cq(jap)" 2 2 6 150}
+			{engineer "ap_miners_44_vet_cq(jap)" 2 2 6 100}
+		}
+	}
+	{section "sec_jap_mine_layers" "jap" "mp/conquest/section/mine_layers"
+		{years 445}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_cq(jap)" 2 2 6 150}
+			{engineer "ap_miners_vet_vet_cq(jap)" 2 2 6 100}
+		}
+	}
+	{section "sec_jap_mine_layers" "jap" "mp/conquest/section/mine_layers"
+		{years 45}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_44_cq(jap)" 2 2 6 150}
+			{engineer "ap_miners_44_2_cq(jap)" 2 2 6 100}
+		}
+	}
+	{section "sec_usa_mine_layers" "usa" "mp/conquest/section/mine_layers"
+		{years 42}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_2_cq(usa)" 2 2 4 150}
+			{engineer "ap_miners_cq_cq(usa)" 2 2 4 100}
+		}
+	}
+	{section "sec_usa_mine_layers" "usa" "mp/conquest/section/mine_layers"
+		{years 43}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_43_cq(usa)" 2 2 4 150}
+			{engineer "ap_miners_43(usa)" 2 2 4 100}
+		}
+	}
+	{section "sec_usa_mine_layers" "usa" "mp/conquest/section/mine_layers"
+		{years 44}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb_cq(usa)" 2 2 4 150}
+			{engineer "ap_miners_sb_cq(usa)" 2 2 4 100}
+		}
+	}
+	{section "sec_usa_mine_layers" "usa" "mp/conquest/section/mine_layers"
+		{years 445}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners(usa)" 2 2 4 150}
+			{engineer "ap_miners(usa)" 2 2 4 100}
+		}
+	}
+	{section "sec_usa_mine_layers" "usa" "mp/conquest/section/mine_layers"
+		{years 45}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb(usa)" 2 2 4 150}
+			{engineer "ap_miners_sb(usa)" 2 2 4 100}
+		}
+	}
+	{section "sec_eng_mine_layers" "eng" "mp/conquest/section/mine_layers"
+		{years 41}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_cq(eng)" 2 2 4 150}
+			{engineer "ap_miners_cq(eng)" 2 2 4 100}
+		}
+	}
+	{section "sec_eng_mine_layers" "eng" "mp/conquest/section/mine_layers"
+		{years 42}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb_cq_cq(eng)" 2 2 4 150}
+			{engineer "ap_miners_sb_2_2_cq(eng)" 2 2 4 100}
+		}
+	}
+	{section "sec_eng_mine_layers" "eng" "mp/conquest/section/mine_layers"
+		{years 43}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb(eng)" 2 2 4 150}
+			{engineer "ap_miners_sb_2_2_2_cq(eng)" 2 2 4 100}
+		}
+	}
+	{section "sec_eng_mine_layers" "eng" "mp/conquest/section/mine_layers"
+		{years 44}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb(eng)" 2 2 4 150}
+			{engineer "ap_miners_sb_vet_2_2_cq(eng)" 2 2 4 100}
+		}
+	}
+	{section "sec_eng_mine_layers" "eng" "mp/conquest/section/mine_layers"
+		{years 445}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_2_cq(eng)" 2 2 4 150}
+			{engineer "ap_miners(eng)" 2 2 4 100}
+		}
+	}
+	{section "sec_eng_mine_layers" "eng" "mp/conquest/section/mine_layers"
+		{years 45}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb(eng)" 2 2 4 150}
+			{engineer "ap_miners_sb_vet_vet_cq(eng)" 2 2 4 100}
+		}
+	}
+	{section "sec_rus_mine_layers" "rus" "mp/conquest/section/mine_layers"
+		{years 41}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_41(rus)" 2 2 4 150}
+			{engineer "ap_miners_41(rus)" 2 2 4 100}
+		}
+	}
+	{section "sec_rus_mine_layers" "rus" "mp/conquest/section/mine_layers"
+		{years 42}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_2_cq(rus)" 2 2 4 150}
+			{engineer "ap_miners_cq(rus)" 2 2 4 100}
+		}
+	}
+	{section "sec_rus_mine_layers" "rus" "mp/conquest/section/mine_layers"
+		{years 43}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb_2_2_cq(rus)" 2 2 4 150}
+			{engineer "ap_miners_sb_2_cq(rus)" 2 2 4 100}
+		}
+	}
+	{section "sec_rus_mine_layers" "rus" "mp/conquest/section/mine_layers"
+		{years 44}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb_cq(rus)" 2 2 4 150}
+			{engineer "ap_miners_sb(rus)" 2 2 4 100}
+		}
+	}
+	{section "sec_rus_mine_layers" "rus" "mp/conquest/section/mine_layers"
+		{years 445}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners(rus)" 2 2 4 150}
+			{engineer "ap_miners(rus)" 2 2 4 100}
+		}
+	}
+	{section "sec_rus_mine_layers" "rus" "mp/conquest/section/mine_layers"
+		{years 45}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb_cq_cq(rus)" 2 2 4 150}
+			{engineer "ap_miners_sb(rus)" 2 2 4 100}
+		}
+	}
+	{section "sec_rus_guard_mine_layers" "rus_guard" "mp/conquest/section/mine_layers"
+		{years 43}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb_cq(rus_guard)" 2 2 4 150}
+			{engineer "ap_miners_sb(rus_guard)" 2 2 4 100}
+		}
+	}
+	{section "sec_rus_guard_mine_layers" "rus_guard" "mp/conquest/section/mine_layers"
+		{years 44 45}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_sb(rus_guard)" 2 2 4 150}
+			{engineer "ap_miners_sb(rus_guard)" 2 2 4 100}
+		}
+	}
+	{section "sec_rus_guard_mine_layers" "rus_guard" "mp/conquest/section/mine_layers"
+		{years 445}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners(rus_guard)" 2 2 4 150}
+			{engineer "ap_miners(rus_guard)" 2 2 4 100}
+		}
+	}
+	; 2026-12-30 owner: "Also add sections that every army in every operation for 'Trench Diggers' and Engineering Trucks. Mine disposals are for mine disposal now. We also need fuel trucks."
+	; Only AS64 with trenches has these cards (units/fw3_diggers.inc) and reads this part.
+	(mod "as64_trenches"
+	{section "sec_ger_trench_diggers" "ger" "mp/conquest/section/trench_diggers"
+		{years 41}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_41(ger)" 4 4 2 100}
+		}
+	}
+	{section "sec_ger_trench_diggers" "ger" "mp/conquest/section/trench_diggers"
+		{years 42 43}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_42(ger)" 4 4 2 100}
+		}
+	}
+	{section "sec_ger_trench_diggers" "ger" "mp/conquest/section/trench_diggers"
+		{years 44 45}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_44(ger)" 4 4 2 100}
+		}
+	}
+	{section "sec_ger_trench_diggers" "ger" "mp/conquest/section/trench_diggers"
+		{years 445}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers(ger)" 4 4 2 100}
+		}
+	}
+	{section "sec_ger2_trench_diggers" "ger2" "mp/conquest/section/trench_diggers"
+		{years 44 45}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_44(ger2)" 4 4 2 100}
+		}
+	}
+	{section "sec_ger2_trench_diggers" "ger2" "mp/conquest/section/trench_diggers"
+		{years 445}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers(ger2)" 4 4 2 100}
+		}
+	}
+	{section "sec_ger_ss_trench_diggers" "ger_ss" "mp/conquest/section/trench_diggers"
+		{years 41}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_41(ger_ss)" 4 4 2 100}
+		}
+	}
+	{section "sec_ger_ss_trench_diggers" "ger_ss" "mp/conquest/section/trench_diggers"
+		{years 42 43}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_42(ger_ss)" 4 4 2 100}
+		}
+	}
+	{section "sec_ger_ss_trench_diggers" "ger_ss" "mp/conquest/section/trench_diggers"
+		{years 44 45}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_44(ger_ss)" 4 4 2 100}
+		}
+	}
+	{section "sec_ger_ss_trench_diggers" "ger_ss" "mp/conquest/section/trench_diggers"
+		{years 445}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers(ger_ss)" 4 4 2 100}
+		}
+	}
+	{section "sec_axis_minor_trench_diggers" "axis_minor" "mp/conquest/section/trench_diggers"
+		{years 42}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_41(axis_minor)" 4 4 2 100}
+		}
+	}
+	{section "sec_axis_minor_trench_diggers" "axis_minor" "mp/conquest/section/trench_diggers"
+		{years 43 44}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_43(axis_minor)" 4 4 2 100}
+		}
+	}
+	{section "sec_axis_minor_trench_diggers" "axis_minor" "mp/conquest/section/trench_diggers"
+		{years 445}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers(axis_minor)" 4 4 2 100}
+		}
+	}
+	{section "sec_axis_minor_trench_diggers" "axis_minor" "mp/conquest/section/trench_diggers"
+		{years 45}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_45(axis_minor)" 4 4 2 100}
+		}
+	}
+	{section "sec_jap_trench_diggers" "jap" "mp/conquest/section/trench_diggers"
+		{years 42 43 44 45}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_41(jap)" 4 4 2 100}
+		}
+	}
+	{section "sec_jap_trench_diggers" "jap" "mp/conquest/section/trench_diggers"
+		{years 445}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers(jap)" 4 4 2 100}
+		}
+	}
+	{section "sec_usa_trench_diggers" "usa" "mp/conquest/section/trench_diggers"
+		{years 42 43}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_42(usa)" 4 4 2 100}
+		}
+	}
+	{section "sec_usa_trench_diggers" "usa" "mp/conquest/section/trench_diggers"
+		{years 44 45}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_44(usa)" 4 4 2 100}
+		}
+	}
+	{section "sec_usa_trench_diggers" "usa" "mp/conquest/section/trench_diggers"
+		{years 445}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers(usa)" 4 4 2 100}
+		}
+	}
+	{section "sec_eng_trench_diggers" "eng" "mp/conquest/section/trench_diggers"
+		{years 41}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_41(eng)" 4 4 2 100}
+		}
+	}
+	{section "sec_eng_trench_diggers" "eng" "mp/conquest/section/trench_diggers"
+		{years 42 43 44 45}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_42(eng)" 4 4 2 100}
+		}
+	}
+	{section "sec_eng_trench_diggers" "eng" "mp/conquest/section/trench_diggers"
+		{years 445}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers(eng)" 4 4 2 100}
+		}
+	}
+	{section "sec_rus_trench_diggers" "rus" "mp/conquest/section/trench_diggers"
+		{years 41}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_41(rus)" 4 4 2 100}
+		}
+	}
+	{section "sec_rus_trench_diggers" "rus" "mp/conquest/section/trench_diggers"
+		{years 42}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_42(rus)" 4 4 2 100}
+		}
+	}
+	{section "sec_rus_trench_diggers" "rus" "mp/conquest/section/trench_diggers"
+		{years 43 44 45}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_43(rus)" 4 4 2 100}
+		}
+	}
+	{section "sec_rus_trench_diggers" "rus" "mp/conquest/section/trench_diggers"
+		{years 445}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers(rus)" 4 4 2 100}
+		}
+	}
+	{section "sec_rus_guard_trench_diggers" "rus_guard" "mp/conquest/section/trench_diggers"
+		{years 43 44 445 45}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_cq(rus_guard)" 4 4 2 100}
+		}
+	}
+	)
+	; 2026-12-30 owner: "Also add sections that every army in every operation for 'Trench Diggers' and Engineering Trucks. Mine disposals are for mine disposal now. We also need fuel trucks."
+	{section "sec_ger_engineer_trucks" "ger" "mp/conquest/section/engineer_trucks"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "blitz3_6eng" 2 2 2 250}
+		}
+	}
+	{section "sec_ger2_engineer_trucks" "ger2" "mp/conquest/section/engineer_trucks"
+		{years 44 445 45}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "blitz3_6eng_ger2" 2 2 2 375}
+		}
+	}
+	{section "sec_ger_ss_engineer_trucks" "ger_ss" "mp/conquest/section/engineer_trucks"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "blitz3_6eng_ss(ger_ss)" 2 2 2 250}
+		}
+	}
+	{section "sec_axis_minor_engineer_trucks" "axis_minor" "mp/conquest/section/engineer_trucks"
+		{years 42 43 44 445 45}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fiat35_eng" 2 2 2 250}
+		}
+	}
+	{section "sec_jap_engineer_trucks" "jap" "mp/conquest/section/engineer_trucks"
+		{years 42 43 44 445 45}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "isuzutx40_eng" 2 2 2 250}
+		}
+	}
+	{section "sec_usa_engineer_trucks" "usa" "mp/conquest/section/engineer_trucks"
+		{years 42 43 44 445 45}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "gmc_eng" 2 2 2 250}
+		}
+	}
+	{section "sec_eng_engineer_trucks" "eng" "mp/conquest/section/engineer_trucks"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "bedford_eng" 2 2 2 250}
+		}
+	}
+	{section "sec_rus_engineer_trucks" "rus" "mp/conquest/section/engineer_trucks"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "zis5eng" 2 2 2 250}
+		}
+	}
+	{section "sec_rus_guard_engineer_trucks" "rus_guard" "mp/conquest/section/engineer_trucks"
+		{years 43 44 445 45}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "zis5eng_guard(rus_guard)" 2 2 2 250}
+		}
+	}
+	; 2026-12-30 owner: "Also add sections that every army in every operation for 'Trench Diggers' and Engineering Trucks. Mine disposals are for mine disposal now. We also need fuel trucks."
+	{section "sec_ger_fuel" "ger" "mp/conquest/section/fuel"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/fuel"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fuel_truck_cq(ger)" 2 2 2 200}
+		}
+	}
+	{section "sec_ger2_fuel" "ger2" "mp/conquest/section/fuel"
+		{years 44 445 45}
+		{unit "mp/conquest/unit/fuel"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fuel_truck_cq(ger2)" 2 2 2 300}
+		}
+	}
+	{section "sec_ger_ss_fuel" "ger_ss" "mp/conquest/section/fuel"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/fuel"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fuel_truck_cq(ger_ss)" 2 2 2 200}
+		}
+	}
+	{section "sec_axis_minor_fuel" "axis_minor" "mp/conquest/section/fuel"
+		{years 42 43 44 445 45}
+		{unit "mp/conquest/unit/fuel"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fuel_truck_cq(axis_minor)" 2 2 2 200}
+		}
+	}
+	{section "sec_jap_fuel" "jap" "mp/conquest/section/fuel"
+		{years 42 43 44 445 45}
+		{unit "mp/conquest/unit/fuel"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fuel_truck_cq(jap)" 2 2 2 200}
+		}
+	}
+	{section "sec_usa_fuel" "usa" "mp/conquest/section/fuel"
+		{years 42 43 44 445 45}
+		{unit "mp/conquest/unit/fuel"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fuel_truck_cq(usa)" 2 2 2 200}
+		}
+	}
+	{section "sec_eng_fuel" "eng" "mp/conquest/section/fuel"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/fuel"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fuel_truck_cq(eng)" 2 2 2 200}
+		}
+	}
+	{section "sec_rus_fuel" "rus" "mp/conquest/section/fuel"
+		{years 41 42 43 44 445 45}
+		{unit "mp/conquest/unit/fuel"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fuel_truck_cq(rus)" 2 2 2 200}
+		}
+	}
+	{section "sec_rus_guard_fuel" "rus_guard" "mp/conquest/section/fuel"
+		{years 42 43 44 445 45}
+		{unit "mp/conquest/unit/fuel"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "fuel_truck_cq(rus_guard)" 2 2 2 200}
+		}
+	}
+	; 2026-12-30 owner: "the old engineering section can be renamed mine clearers. Also add mining sections as well."
+	{section "sec_rus_guard_mine_layers" "rus_guard" "mp/conquest/section/mine_layers"
+		{years 42}
+		{unit "mp/conquest/unit/mine_layers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "at_miners_cq(rus_guard)" 2 2 4 150}
+			{engineer "ap_miners_cq(rus_guard)" 2 2 4 100}
+		}
+	}
+	; 2026-12-30 owner: "Also add sections that every army in every operation for 'Trench Diggers' and Engineering Trucks. Mine disposals are for mine disposal now. We also need fuel trucks."
+	; Only AS64 with trenches has these cards (units/fw3_diggers.inc) and reads this part.
+	(mod "as64_trenches"
+	{section "sec_rus_guard_trench_diggers" "rus_guard" "mp/conquest/section/trench_diggers"
+		{years 42}
+		{unit "mp/conquest/unit/trench_diggers"} {table "mp/conquest/table/engineering"}
+		{units
+			{engineer "fw3_diggers_cq(rus_guard)" 4 4 2 100}
+		}
+	}
+	)
+	; 2026-12-30 owner: "Also add sections that every army in every operation for 'Trench Diggers' and Engineering Trucks. Mine disposals are for mine disposal now. We also need fuel trucks."
+	{section "sec_rus_guard_engineer_trucks" "rus_guard" "mp/conquest/section/engineer_trucks"
+		{years 42}
+		{unit "mp/conquest/unit/engineer_trucks"} {table "mp/conquest/table/engineering"}
+		{units
+			{transport "zis5eng_guard_cq(rus_guard)" 2 2 2 250}
 		}
 	}
 }

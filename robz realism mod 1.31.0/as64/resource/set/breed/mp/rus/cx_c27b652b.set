@@ -1,0 +1,32 @@
+; Conquest variant of mp/rus/partisan_demo_sl
+(include "/set/breed/breed_macros.inc")
+; partisan_demo_sl: partisan demolition team leader; made from rus/rus_partisan_smg, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(rus-partisan1) portrait(rus_soldier1) icon(home_guard2) priority(0) nation(rus))
+	("breed_armor" head(cap_rus_partisan))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_5}
+		{"mgun" lvl_1}
+		{"rifle" lvl_1}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_2}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_smg" gun(ppsh) ammo(ppsh_mag) rounds(71))
+		{item "bandage" 5}
+		("give" item(dynamite) count(1))
+		("give" item(grenade smoke) count(1))
+		{in_hands 0}
+	}
+}

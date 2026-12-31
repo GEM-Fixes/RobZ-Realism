@@ -1,0 +1,213 @@
+# Support sections and ammunition of the lists of Conquest: the table of logistics.py. A line that starts with # is a comment.
+#
+# 2026-12-30 owner: "Also add sections that every army in every operation for 'Trench Diggers' and Engineering Trucks. Mine disposals are for mine
+# disposal now. We also need fuel trucks. Also some companies and sections should also bring ammo resupply units. Some companies and sections bring
+# infantry ammo when they need to bring heavy ammo for their primary units". And: "the old engineering section can be renamed mine clearers. Also add
+# mining sections as well."
+#
+# Change a row and run logistics.py again. It only adds what is missing: a section that stands in the lists already keeps its cards, and a company that
+# has a fitting supply unit keeps it. So take the old block out of the .set file first when a row has changed.
+
+
+[sections]
+# One row for one block of sections.set. The id is sec_<army>_<section>, the texts are section/<section> and unit/<section> of packs.json.
+# There is no sector in them: each army has them in every sector of the year.
+# A card: role:card:units:units of one platoon. Men and price come from the card. A card that no list sells yet makes the row wait.
+# "ammo" goes to sections_supply.set. The Trench Diggers stand in (mod "as64_trenches" ...), because only AS64 with trenches knows their cards.
+#
+# section            | army        | years              | cards
+engineering          | rus_guard   | 42                 | engineer:sappers_vet_cq(rus):2:2
+mine_layers          | ger         | 41                 | engineer:at_miners_cq(ger):2:2  engineer:ap_miners_cq(ger):2:2
+mine_layers          | ger         | 42                 | engineer:at_miners_2_cq_cq(ger):2:2  engineer:ap_miners_2_cq(ger):2:2
+mine_layers          | ger         | 43                 | engineer:at_miners_vet_cq(ger):2:2  engineer:ap_miners(ger):2:2
+mine_layers          | ger         | 44                 | engineer:at_miners_sb_cq_cq(ger):2:2  engineer:ap_miners_sb(ger):2:2
+mine_layers          | ger         | 445                | engineer:at_miners(ger):2:2  engineer:ap_miners(ger):2:2
+mine_layers          | ger         | 45                 | engineer:at_miners_sb_vet_cq(ger):2:2  engineer:ap_miners_sb_cq(ger):2:2
+mine_layers          | ger2        | 44                 | engineer:at_miners_sb(ger2):2:2  engineer:ap_miners_sb_cq(ger2):2:2
+mine_layers          | ger2        | 445                | engineer:at_miners_cq(ger2):2:2  engineer:ap_miners(ger2):2:2
+mine_layers          | ger2        | 45                 | engineer:at_miners_sb_2_cq(ger2):2:2  engineer:ap_miners_sb(ger2):2:2
+mine_layers          | ger_ss      | 41                 | engineer:at_miners_cq(ger_ss):2:2  engineer:ap_miners(ger_ss):2:2
+mine_layers          | ger_ss      | 42                 | engineer:at_miners_2_cq(ger_ss):2:2  engineer:ap_miners(ger_ss):2:2
+mine_layers          | ger_ss      | 43                 | engineer:at_miners_vet_cq(ger_ss):2:2  engineer:ap_miners(ger_ss):2:2
+mine_layers          | ger_ss      | 44                 | engineer:at_miners_sb(ger_ss):2:2  engineer:ap_miners_sb(ger_ss):2:2
+mine_layers          | ger_ss      | 445                | engineer:at_miners(ger_ss):2:2  engineer:ap_miners(ger_ss):2:2
+mine_layers          | ger_ss      | 45                 | engineer:at_miners_sb(ger_ss):2:2  engineer:ap_miners_sb_2_cq(ger_ss):2:2
+mine_layers          | axis_minor  | 42                 | engineer:at_miners(axis_minor):2:2  engineer:ap_miners(axis_minor):2:2
+mine_layers          | axis_minor  | 43                 | engineer:at_miners_vet_2_cq(axis_minor):2:2  engineer:ap_miners(axis_minor):2:2
+mine_layers          | axis_minor  | 44                 | engineer:at_miners_2_cq(axis_minor):2:2  engineer:ap_miners_cq(axis_minor):2:2
+mine_layers          | axis_minor  | 445                | engineer:at_miners_cq(axis_minor):2:2  engineer:ap_miners_2_cq(axis_minor):2:2
+mine_layers          | axis_minor  | 45                 | engineer:at_miners_45(axis_minor):2:2  engineer:ap_miners_2_2_cq(axis_minor):2:2
+mine_layers          | jap         | 42                 | engineer:at_miners_2_2_cq(jap):2:2  engineer:ap_miners_cq(jap):2:2
+mine_layers          | jap         | 43                 | engineer:at_miners_vet_2_cq(jap):2:2  engineer:ap_miners_2_vet_cq(jap):2:2
+mine_layers          | jap         | 44                 | engineer:at_miners_44_2_cq(jap):2:2  engineer:ap_miners_44_vet_cq(jap):2:2
+mine_layers          | jap         | 445                | engineer:at_miners_cq(jap):2:2  engineer:ap_miners_vet_vet_cq(jap):2:2
+mine_layers          | jap         | 45                 | engineer:at_miners_44_cq(jap):2:2  engineer:ap_miners_44_2_cq(jap):2:2
+mine_layers          | usa         | 42                 | engineer:at_miners_2_cq(usa):2:2  engineer:ap_miners_cq_cq(usa):2:2
+mine_layers          | usa         | 43                 | engineer:at_miners_43_cq(usa):2:2  engineer:ap_miners_43(usa):2:2
+mine_layers          | usa         | 44                 | engineer:at_miners_sb_cq(usa):2:2  engineer:ap_miners_sb_cq(usa):2:2
+mine_layers          | usa         | 445                | engineer:at_miners(usa):2:2  engineer:ap_miners(usa):2:2
+mine_layers          | usa         | 45                 | engineer:at_miners_sb(usa):2:2  engineer:ap_miners_sb(usa):2:2
+mine_layers          | eng         | 41                 | engineer:at_miners_cq(eng):2:2  engineer:ap_miners_cq(eng):2:2
+mine_layers          | eng         | 42                 | engineer:at_miners_sb_cq_cq(eng):2:2  engineer:ap_miners_sb_2_2_cq(eng):2:2
+mine_layers          | eng         | 43                 | engineer:at_miners_sb(eng):2:2  engineer:ap_miners_sb_2_2_2_cq(eng):2:2
+mine_layers          | eng         | 44                 | engineer:at_miners_sb(eng):2:2  engineer:ap_miners_sb_vet_2_2_cq(eng):2:2
+mine_layers          | eng         | 445                | engineer:at_miners_2_cq(eng):2:2  engineer:ap_miners(eng):2:2
+mine_layers          | eng         | 45                 | engineer:at_miners_sb(eng):2:2  engineer:ap_miners_sb_vet_vet_cq(eng):2:2
+mine_layers          | rus         | 41                 | engineer:at_miners_41(rus):2:2  engineer:ap_miners_41(rus):2:2
+mine_layers          | rus         | 42                 | engineer:at_miners_2_cq(rus):2:2  engineer:ap_miners_cq(rus):2:2
+mine_layers          | rus         | 43                 | engineer:at_miners_sb_2_2_cq(rus):2:2  engineer:ap_miners_sb_2_cq(rus):2:2
+mine_layers          | rus         | 44                 | engineer:at_miners_sb_cq(rus):2:2  engineer:ap_miners_sb(rus):2:2
+mine_layers          | rus         | 445                | engineer:at_miners(rus):2:2  engineer:ap_miners(rus):2:2
+mine_layers          | rus         | 45                 | engineer:at_miners_sb_cq_cq(rus):2:2  engineer:ap_miners_sb(rus):2:2
+mine_layers          | rus_guard   | 42                 | engineer:at_miners_cq(rus_guard):2:2  engineer:ap_miners_cq(rus_guard):2:2
+mine_layers          | rus_guard   | 43                 | engineer:at_miners_sb_cq(rus_guard):2:2  engineer:ap_miners_sb(rus_guard):2:2
+mine_layers          | rus_guard   | 44 45              | engineer:at_miners_sb(rus_guard):2:2  engineer:ap_miners_sb(rus_guard):2:2
+mine_layers          | rus_guard   | 445                | engineer:at_miners(rus_guard):2:2  engineer:ap_miners(rus_guard):2:2
+trench_diggers       | ger         | 41                 | engineer:fw3_diggers_41(ger):4:4
+trench_diggers       | ger         | 42 43              | engineer:fw3_diggers_42(ger):4:4
+trench_diggers       | ger         | 44 45              | engineer:fw3_diggers_44(ger):4:4
+trench_diggers       | ger         | 445                | engineer:fw3_diggers(ger):4:4
+trench_diggers       | ger2        | 44 45              | engineer:fw3_diggers_44(ger2):4:4
+trench_diggers       | ger2        | 445                | engineer:fw3_diggers(ger2):4:4
+trench_diggers       | ger_ss      | 41                 | engineer:fw3_diggers_41(ger_ss):4:4
+trench_diggers       | ger_ss      | 42 43              | engineer:fw3_diggers_42(ger_ss):4:4
+trench_diggers       | ger_ss      | 44 45              | engineer:fw3_diggers_44(ger_ss):4:4
+trench_diggers       | ger_ss      | 445                | engineer:fw3_diggers(ger_ss):4:4
+trench_diggers       | axis_minor  | 42                 | engineer:fw3_diggers_41(axis_minor):4:4
+trench_diggers       | axis_minor  | 43 44              | engineer:fw3_diggers_43(axis_minor):4:4
+trench_diggers       | axis_minor  | 445                | engineer:fw3_diggers(axis_minor):4:4
+trench_diggers       | axis_minor  | 45                 | engineer:fw3_diggers_45(axis_minor):4:4
+trench_diggers       | jap         | 42 43 44 45        | engineer:fw3_diggers_41(jap):4:4
+trench_diggers       | jap         | 445                | engineer:fw3_diggers(jap):4:4
+trench_diggers       | usa         | 42 43              | engineer:fw3_diggers_42(usa):4:4
+trench_diggers       | usa         | 44 45              | engineer:fw3_diggers_44(usa):4:4
+trench_diggers       | usa         | 445                | engineer:fw3_diggers(usa):4:4
+trench_diggers       | eng         | 41                 | engineer:fw3_diggers_41(eng):4:4
+trench_diggers       | eng         | 42 43 44 45        | engineer:fw3_diggers_42(eng):4:4
+trench_diggers       | eng         | 445                | engineer:fw3_diggers(eng):4:4
+trench_diggers       | rus         | 41                 | engineer:fw3_diggers_41(rus):4:4
+trench_diggers       | rus         | 42                 | engineer:fw3_diggers_42(rus):4:4
+trench_diggers       | rus         | 43 44 45           | engineer:fw3_diggers_43(rus):4:4
+trench_diggers       | rus         | 445                | engineer:fw3_diggers(rus):4:4
+trench_diggers       | rus_guard   | 42 43 44 445 45    | engineer:fw3_diggers_cq(rus_guard):4:4
+engineer_trucks      | ger         | 41 42 43 44 445 45 | transport:blitz3_6eng:2:2
+engineer_trucks      | ger2        | 44 445 45          | transport:blitz3_6eng_ger2:2:2
+engineer_trucks      | ger_ss      | 41 42 43 44 445 45 | transport:blitz3_6eng_ss(ger_ss):2:2
+engineer_trucks      | axis_minor  | 42 43 44 445 45    | transport:fiat35_eng:2:2
+engineer_trucks      | jap         | 42 43 44 445 45    | transport:isuzutx40_eng:2:2
+engineer_trucks      | usa         | 42 43 44 445 45    | transport:gmc_eng:2:2
+engineer_trucks      | eng         | 41 42 43 44 445 45 | transport:bedford_eng:2:2
+engineer_trucks      | rus         | 41 42 43 44 445 45 | transport:zis5eng:2:2
+engineer_trucks      | rus_guard   | 42                 | transport:zis5eng_guard_cq(rus_guard):2:2
+engineer_trucks      | rus_guard   | 43 44 445 45       | transport:zis5eng_guard(rus_guard):2:2
+fuel                 | ger         | 41 42 43 44 445 45 | transport:fuel_truck_cq(ger):2:2
+fuel                 | ger2        | 44 445 45          | transport:fuel_truck_cq(ger2):2:2
+fuel                 | ger_ss      | 41 42 43 44 445 45 | transport:fuel_truck_cq(ger_ss):2:2
+fuel                 | axis_minor  | 42 43 44 445 45    | transport:fuel_truck_cq(axis_minor):2:2
+fuel                 | jap         | 42 43 44 445 45    | transport:fuel_truck_cq(jap):2:2
+fuel                 | usa         | 42 43 44 445 45    | transport:fuel_truck_cq(usa):2:2
+fuel                 | eng         | 41 42 43 44 445 45 | transport:fuel_truck_cq(eng):2:2
+fuel                 | rus         | 41 42 43 44 445 45 | transport:fuel_truck_cq(rus):2:2
+fuel                 | rus_guard   | 42 43 44 445 45    | transport:fuel_truck_cq(rus_guard):2:2
+ammo                 | rus_guard   | 42                 | supply:zis5art_cq:2:2
+
+[supply cards]
+# The supply units of an army stand in supply.json, "cards". Here only what differs in a year.
+# army      | year | kind  | card
+rus_guard   | 42   | heavy | zis5art_cq
+rus_guard   | 42   | inf   | ammo_box_rus_inf_2_cq
+rus_guard   | 42   | art   | ammo_box_rus_art_cq
+
+[trucks]
+# Companies: how many heavy ammunition trucks for how many units whose gun, rocket launcher or heavy mortar takes a round that only heavy sources have.
+# at most | trucks | art crates in their place
+6         | 1      | 2
+16        | 2      | 3
+999       | 3      | 3
+
+[limits]
+# growth    A company or section grows by no more than this part of its price. A heavy truck that costs more gives way to artillery crates.
+# weapons   From so many mortars, machine guns, anti-tank teams or light guns on, a company without shells brings ammunition too.
+# units     From so many units on, a company of infantry brings ammunition too.
+growth      | 0.15
+weapons     | 2
+units       | 8
+
+[sections with ammunition]
+# From how many tanks, or guns and rocket launchers, a section brings a heavy truck or an artillery crate (when it has room: 3 lines, 6 units).
+tanks       | 3
+guns        | 2
+
+[crates]
+# Companies that came by parachute, glider or boat, were cut off, or fought on foot in jungle and mountains: crates, no trucks.
+# Japanese companies without a motor vehicle have crates too, without a row here.
+ss_cossack                       # Cossack company
+rus_partisans                    # Partisan detachment
+usa_parachute_company            # US parachute company
+usa_airborne_guns                # US airborne guns
+eng_parachute_company            # British parachute company
+eng_airlanding_guns              # British airlanding guns
+eng_sas_parachute_squadron       # SAS squadron behind the lines
+rus_guards_airborne_company      # Guards airborne company
+ger_heydte_company               # Battle Group von der Heydte
+ger_uboat_tank_hunters           # U-boat crews as tank hunters
+ger_cherbourg_sailors            # Naval gunners and garrison of Cherbourg
+ger_crailsheim                   # Mountain and SS troops at Crailsheim
+ger_koehnken_sailors             # Battalion Köhnken
+ger_cezembre                     # Coast battery of Cézembre
+ger_cholm_group_treu             # Cholm pocket and Group Treu
+ger_alarm_company_656            # Alarm Company 656 on foot
+ger_vilnius_garrison             # Garrison of Vilnius
+ger_primosole_mg                 # Parachute machine guns at Primosole
+ger_ortona_town                  # Paratroopers in Ortona
+ger_heidrich_engineers           # Parachute engineers at Castle Hill
+ger_anzio_first_line             # The first line at Anzio
+ger_brest_strongpoint            # Strongpoint at Brest
+ger_tanne_ost                    # Landing force Tanne Ost
+gerss_schwedt_battle_group       # Battle Group Schwedt
+rom_baneasa_paratroopers         # Romanian paratroopers at Baneasa
+rom_otusi_detachment             # Otusi Detachment
+rom_kherson_mountain             # 2nd Mountain Group at Khersones
+fin_suursaari_garrison           # Garrison of Suursaari
+usa_glider_pilots                # Glider pilots as infantry
+usa_la_barquette                 # Paratroopers at La Barquette lock
+usa_rhine_buffaloes              # Rhine crossing in Buffaloes
+eng_arnhem_bridge                # Mixed garrison of Arnhem bridge
+eng_tombola                      # Allied Battalion of Operation Tombola
+rus_grain_elevator               # Garrison of the grain elevator
+rus_pinsk_landing                # River landing at Pinsk
+guard_imperial_bridge            # Landing at the Imperial Bridge
+rus_porytowe                     # Partisans of Porytowe Hill
+rus_mukden_airfield              # Airborne landing at Mukden
+eng_oosterbeek_guns              # Howitzers at Oosterbeek church
+eng_finney_force                 # Finney Force in Montenegro
+eng_merville                     # Assault party at Merville Battery
+eng_primosole_garrison           # Red Devils with captured Bredas
+eng_popski_ravenna               # Popski's Private Army at Ravenna
+usa_holdy_battery                # Captured battery at Holdy
+usa_carano_96                    # Ninety six men at Carano
+ita_bari_port                    # General Bellomo's force at Bari
+usa_sommocolonia                 # Outpost of Sommocolonia
+ger_witzig_jonava                # Witzig at Jonava
+rus_desna_group                  # Assault group on the Desna
+rus_crossing_wave                # Bridgehead assault wave
+eng_canal_guard                  # Canal crossing guard
+ger_rhine_sailors                # Naval infantry and airfield defence
+eng_laepatrol                    # Australian jungle patrols
+usa_luzon_guide                  # Guerrilla-led mountain patrol
+eng_arakan_column                # Indian jungle column
+eng_irrawaddy_sappers            # Riverbank pioneer group
+usmc_pack_howitzer               # 75 mm pack howitzer battery
+usmc_raider_company              # Marine Raider company
+usa_pack_howitzer                # 75 mm pack howitzer battery
+eng_aus_papuan                   # Papuan Infantry Battalion company
+eng_jungle_mortars               # Mortar battery
+eng_mountain_battery             # Indian mountain battery
+usa_usafip_guns                  # Guerrillas with captured guns
+usa_cabanatuan                   # Cabanatuan raiders
+usa_bataan_sailors               # Naval Battalion on Bataan
+usmc_corregidor_last_reserve     # Last reserves of Corregidor
+usa_san_pablo_airstrip           # Airstrip defenders of San Pablo
+eng_salamaua_raid                # Salamaua raiders
+eng_porton                       # Porton Plantation landing force
+eng_fiji_zanana                  # Fiji Guerrillas on New Georgia

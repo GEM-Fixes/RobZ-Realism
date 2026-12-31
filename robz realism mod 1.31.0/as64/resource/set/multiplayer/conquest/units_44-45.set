@@ -168,7 +168,7 @@
 	{"slovak_partisans_cq(axis_minor)" {charge 0} {tags "frontline_cp infantry inf_only 44 45 axis_minor"} {group "cq_n218"} {button "squad1"} {content "mp/rus/rus_partisan_smg:1 mp/rus/rus_partisan_rifle:9"} {info "romanian_rifle_squad(axis_minor)"} {level 1} {cost 70} {fore 1.0}}	; slk_kezmarok_columns
 	{"romanian_paratroopers_cq(axis_minor)" {charge 0} {tags "frontline_cp infantry inf_only 44 45 axis_minor"} {group "cq_n219"} {button "squad1"} {content "mp/axis_minor/axm_rom_squadleader:1 mp/axis_minor/axm_rom_smg:4 mp/axis_minor/axm_rom_rifle:1 mp/axis_minor/axm_rom_mgun:2 mp/axis_minor/axm_rom_mgunassist:2"} {info "romanian_smg_squad(axis_minor)"} {level 1} {cost 150} {fore 1.0}}	; rom_baneasa_paratroopers
 	{"romanian_flamers_cq(axis_minor)" {charge 0} {tags "frontline_cp infantry inf_only 44 45 axis_minor"} {group "cq_n220"} {button "squad1"} {content "mp/axis_minor/axm_rom_squadleader:1 mp/axis_minor/axm_rom_smg:3 mp/axis_minor/axm_rom_rifle:2 mp/axis_minor/axm_hun_assualt_flamer:2"} {info "romanian_smg_squad(axis_minor)"} {level 1} {cost 151} {fore 1.0}}	; rom_baneasa_paratroopers
-	{"kubel_mgun_34_cq(axis_minor)" {charge 30} {tags "44 45 axis_minor"} {group "cq_n221"} {button "v1"} {content "kubel_mgun_34 ( mp/axis_minor/axm_rom_vehicle_supporter:3 )"} {info "kubel_mgun_34"} {level 1} {cost 140} {fore 0.0}}	; rom_baneasa_paratroopers
+	{"kubel_mgun_34_cq(axis_minor)" {charge 30} {cp 0} {score 140} {tags "cq_hull 44 45 axis_minor"} {group "cq_n221"} {button "v1"} {content "kubel_mgun_34 ( mp/axis_minor/axm_rom_vehicle_supporter:3 )"} {info "kubel_mgun_34"} {level 1} {cost 140} {fore 0.0}}	; rom_baneasa_paratroopers
 	{"m42_cq(axis_minor)" {charge 10} {tags "44 45 axis_minor"} {group "cq_n222"} {button "v2"} {content "m42_foreign ( mp/axis_minor/axm_rom_vehicle_supporter:2 )"} {info "m42_foreign"} {level 1} {cost 150} {fore -2.0}}	; rom_baneasa_paratroopers
 	{"slovak_airmen_cq(axis_minor)" {charge 1} {tags "frontline_cp infantry inf_only 44 45 axis_minor"} {group "cq_n223"} {button "squad1"} {content "mp/axis_minor/axm_bul_squadleader:1 mp/axis_minor/axm_bul_mgun:1 mp/axis_minor/axm_bul_mgun_assist:1 mp/axis_minor/axm_bul_rifle:7"} {info "bulgarian_infantry_43(axis_minor)"} {level 1} {cost 115} {fore -29.0}}	; slk_mokrad_airmen
 	{"slovak_airmen_smg_cq(axis_minor)" {charge 0} {tags "frontline_cp infantry inf_only 44 45 axis_minor"} {group "cq_n224"} {button "squad1"} {content "mp/axis_minor/axm_bul_squadleader:1 mp/axis_minor/axm_bul_smg:6 mp/axis_minor/axm_bul_rifle:3"} {info "romanian_smg_squad(axis_minor)"} {level 1} {cost 114} {fore 1.0}}	; slk_mokrad_airmen
@@ -362,5 +362,36 @@
 
 	; Engineering section of the Guards: no list sells them mine disposal experts. The men are of their sapper squad, the price is that of the Red Army card
 	{"sappers_cq(rus_guard)" {charge 0} {tags "frontline_cp infantry inf_only engineers 44 45 rus_guard"} {group "cq_n412"} {button "squad2"} {content "mp/rus_guard/guard_sapper_rifle3:2"} {level 1} {cost 70} {fore 0}}	; sec_rus_guard_engineering
+
+	; ----- fuel trucks (mode Conquest) -----------------------------------------------------------------------------------
+	; 2026-12-30 owner: "We also need fuel trucks."
+	; Each carries 6 barrels of 500 l and 5 jerrycans of 60 l: 3,300 l. A man takes one in his hands and clicks a vehicle.
+	; Price: between the infantry ammunition truck (100) and the engineering truck (250); ger2 pays 150 % as for its engineering truck.
+	{"blitz3_6f_cq"      {score 200} {cw 1} {cp 0}}
+	{"blitz3_6f_cq_ger2" {score 200} {cw 1} {cp 0}}
+	{"fiat626_fuel"      {score 200} {cw 1} {cp 0}}
+	{"isuzutx40_fuel"    {score 200} {cw 1} {cp 0}}
+	{"gmc_fuel_cq"       {score 200} {cw 1} {cp 0}}
+	{"bedford_fuel"      {score 200} {cw 1} {cp 0}}
+	{"zis5_fuel"         {score 200} {cw 1} {cp 0}}
+	{"fuel_truck_cq(ger)"          {charge 0} {tags "44 45 ger"}      {group "cq_fuel"} {button "v1"} {content "blitz3_6f_cq ( mp/ger/vehicle_supporter:2 )"}                    {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(ger_ss)"       {charge 0} {tags "44 45 ger_ss"}   {group "cq_fuel"} {button "v1"} {content "blitz3_6f_cq ( mp/ger_ss/vehicle_supporter:2 )"}                 {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(ger2)"         {charge 0} {tags "44 45 ger2"}     {group "cq_fuel"} {button "v1"} {content "blitz3_6f_cq_ger2 ( mp/ger2/vehicle_supporter:2 )"}              {level 1} {cost 300} {fore 0}}
+	{"fuel_truck_cq(axis_minor)"   {charge 0} {tags "44 45 axis_minor"}{group "cq_fuel"} {button "v1"} {content "fiat626_fuel ( mp/axis_minor/axm_ita_vehicle_supporter:2 )"}     {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(jap)"          {charge 0} {tags "44 45 jap"}      {group "cq_fuel"} {button "v1"} {content "isuzutx40_fuel ( mp/jap/vehicle_supporter:2 )"}                  {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(usa)"          {charge 0} {tags "44 45 usa"}      {group "cq_fuel"} {button "v1"} {content "gmc_fuel_cq ( mp/usa/vehicle_supporter:2 )"}                     {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(eng)"          {charge 0} {tags "44 45 eng"}      {group "cq_fuel"} {button "v1"} {content "bedford_fuel ( mp/eng/vehicle_supporter:2 )"}                    {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(rus)"          {charge 0} {tags "44 45 rus"}      {group "cq_fuel"} {button "v1"} {content "zis5_fuel ( mp/rus/vehicle_supporter:2 )"}                       {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(rus_guard)"    {charge 0} {tags "44 45 rus_guard"}{group "cq_fuel"} {button "v1"} {content "zis5_fuel ( mp/rus_guard/vehicle_supporter:2 )"}                 {level 1} {cost 200} {fore 0}}
+
+	; ----- trench diggers of the Guards (mode Conquest) -----------------------------------------------------------------
+	; 2026-12-30 owner: "Also add sections that every army in every operation for 'Trench Diggers'"
+	; Two men, each with 1 trench shovel and 8 Shovel and bags. Price as every other Trench Engineers card (100).
+	(mod "as64_trenches"
+		{"mp/rus_guard/fw3_guard_saper" {tags "level_4 rus_guard soldier"} {cp 0.6} {score 9.0} {basic} {breed} {cw 0.6}}
+		{"fw3_diggers_cq(rus_guard)" {charge 0} {content "mp/rus_guard/fw3_guard_saper:2"} {tags "frontline_cp infantry inf_only engineers 44 45 rus_guard"} {group "cq_digg"} {button "squad2"} {level 1} {cost 100} {fore 0}}
+	)
+	; ----- end of the fuel trucks and trench diggers ----------------------------------------------------------------------
 	(include "experience_44-45.inc")
+	(include "variety_44-45.inc")
 }

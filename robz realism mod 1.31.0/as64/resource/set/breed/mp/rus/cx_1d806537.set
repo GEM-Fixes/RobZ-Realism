@@ -1,0 +1,31 @@
+; Conquest variant of mp/rus/partisan_demo_rifle
+(include "/set/breed/breed_macros.inc")
+; partisan_demo_rifle: partisan with demolition charges; made from rus/rus_partisan_rifle, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(rus-partisan2) portrait(rus_soldier1) icon(home_guard) priority(0) nation(rus))
+	("breed_armor" head(cap_rus_partisan2))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_1}
+		{"smg" lvl_1}
+		{"mgun" lvl_1}
+		{"rifle" lvl_5}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_2}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(mosin) ammo(mosin_clip) rounds(30))
+		{item "bandage" 5}
+		("give" item(dynamite) count(3))
+		{in_hands 0}
+	}
+}

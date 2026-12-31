@@ -1,0 +1,35 @@
+; Conquest variant of mp/eng/eng_sniper
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(eng-scout-cpl) portrait(eng_soldier4) icon(sniper) priority(5) nation(eng))
+	("breed_armor" head(rz_h_eng_mk3c_afr))
+	{perks
+		{"health" "350%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_sniper"}
+		{"speed" 0.9}
+		{"tank" 0.95}
+		{"vehicle" 1}
+		{"cannon" 1}
+		{"pistol" lvl_5}
+		{"smg" lvl_5}
+		{"mgun" lvl_5}
+		{"rifle" lvl_5}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_5}
+		{"stealth"}
+		{"telescope"}
+		{"aimedshot"}
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		{item "ammo british303_clip" 100}
+		{item "bandage" 5}
+		{item "plant" 3}
+		{item "em2_elite" filling "british303_clip ammo" 10}
+		{item "small_shovel" 1}
+		{in_hands 3}
+	}
+}

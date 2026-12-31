@@ -1,4 +1,4 @@
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -11,6 +11,38 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Conquest: support sections, right ammunition, platoon skills, year units (2026-12-30 and 31, not run in the game)
+
+Conquest only (AS64). The normal lists, 44-45 included, did not change.
+
+Support sections. Owner: "add sections that every army in every operation for 'Trench Diggers' and Engineering Trucks. Mine disposals are for
+mine disposal now. We also need fuel trucks" and "the old engineering section can be renamed mine clearers. Also add mining sections as well".
+- Every army has these in every sector and every year in which it fights, beside its ammunition section: Mine Clearers (the old engineering
+  section, same id), Mine Layers (two anti-tank and two anti-personnel mine teams), Trench Diggers (four teams of two), Engineering Trucks (two)
+  and Fuel Trucks (two). Trench Diggers are offered only by an AS64 that has trenches.
+- New card "Fuel Truck" for all nine armies, every year: 6 barrels of 500 l, 5 jerrycans of 60 l, 1 repair kit. Put a barrel in a man's hands
+  and click the vehicle. Vehicles of human players use fuel whenever they drive; those of AI players use none.
+- New Conquest cards for the Guards: Trench Engineers 1942 to 1945, and in 1942 mine teams and an engineering truck.
+
+Ammunition. Owner: "Some companies and sections bring infantry ammo when they need to bring heavy ammo for their primary units".
+- Most lists of attached companies (634 of 757) and 24 sections bring supply units that fit their weapons: heavy trucks or artillery crates for tanks, guns of
+  50 mm and more, rocket launchers and mortars from 107 mm; infantry trucks or crates for the rest. 39 lists had only infantry ammunition for such weapons.
+- 77 companies already have the six lines that the game allows and 25 sections are full. They bring none; the ammunition of the battalion serves them.
+
+Platoon skills and replacements. Owner: "Would they realistically not have even more variation in skill?", "Replacements should arrive at the skill of
+the lowest infantry card in the formation" and on squad equipment and researched values "where logical" and "yes now".
+- 642 formation entries were researched one by one (384 with a source, 258 by estimate). Platoons of a company have their own skill, at most three
+  different ones in a company. The gap between the weakest and the strongest squad is now usually 3 or 4 levels, it was 1.
+- A replacement arrives at the skill of the weakest infantry squad of his formation, never above that of the man he replaces.
+- More kinds of squad where history supports it, among them RobZ squads that no formation used before.
+- Skill 9 is only for squads that are named Ace.
+
+Units by shell year. Conquest now uses the year units of 30 December in every year. This also repairs 12 cards whose vehicle had no capture
+points and no score in its year, among them the OT-34 of 1942.
+
+For modders: new programs tests/conquest/logistics.py and variety.py with check_variety.py. Run logistics.py last, after every program that changes the lists.
+"Rocket Site Guard Squad" and four other squads that guard a place no longer count as Guards (balance.py).
 
 ## Every human skin checked, 41 repaired (2026-12-30, not run in the game)
 

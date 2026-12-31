@@ -1,0 +1,34 @@
+; Conquest variant of mp/eng/nz_bren_asst
+(include "/set/breed/breed_macros.inc")
+; nz_bren_asst: 28th (Maori) Battalion Bren gunner assistant; made from eng/eng_mgun_asst, owner 2026-12-24: "Begin building those out as a separate task"
+{breed
+	("breed_look" skin(eng-soldier-afr) portrait(eng_soldier2) icon(rifleman) priority(1) nation(anzac))
+	("breed_armor" head(helmet2_eng))
+	{perks
+		{"health" "200%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "150%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.85}
+		{"vehicle" 1}
+		{"cannon" 0.9}
+		{"pistol" lvl_4}
+		{"smg" lvl_3}
+		{"mgun" lvl_5}
+		{"rifle" lvl_3}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_4}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "em3_vet" filled}
+		{item "ammo british303_clip" 50}
+		{item "ammo bren_mag" 168}
+		{item "bandage" 5}
+		("give" item(grenade mk1) count(1))
+		{item "sandbag_kit" 1}
+		{in_hands 0}
+	}
+}

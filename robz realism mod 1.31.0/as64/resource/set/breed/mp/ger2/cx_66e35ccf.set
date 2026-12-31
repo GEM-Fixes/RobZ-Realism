@@ -1,0 +1,35 @@
+; Conquest variant of mp/ger2/ost_pzgren_g43scope
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(ger-geb-rfl) portrait(ger2_soldier5) icon(stormtrooper4b) priority(4) nation(ger2))
+	("breed_armor" head(rz_h_heer_camo_dak))
+	{perks
+		{"health" "400%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.95}
+		{"vehicle" 1}
+		{"cannon" 1}
+		{"pistol" lvl_6}
+		{"smg" lvl_6}
+		{"mgun" lvl_6}
+		{"rifle" lvl_6}
+		{"rocketlauncher" lvl_7}
+		{"melee" lvl_6}
+		{"telescope"}
+		{"aimedshot"}
+	}
+	("breed_vet" table(elite) start(2))
+	{inventory
+		("kit_loaded" gun(g43_scope_elite) ammo(ammo g43_mag) loaded(10) spare(60))
+		{item "ammo sniper_clip mauser_fg" 20}	; 2026-11-30 owner: "50.1 a" - was "ammo mauser_clip fg"
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		{item "small_shovel" 1}
+		{item "panzerfaust_30 weapon" 0 1 filled}
+		{in_hands 0}
+	}
+}

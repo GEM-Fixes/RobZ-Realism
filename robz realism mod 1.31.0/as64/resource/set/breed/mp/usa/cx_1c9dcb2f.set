@@ -1,0 +1,35 @@
+; Conquest variant of mp/usa/usa_bazookerassist_43
+(include "/set/breed/breed_macros.inc")
+; usa_bazookerassist_43: copy of usa_bazookerassist.set for the 1943 sets only, no WP rocket (year split 2026-12-30, owner: "Check shells by year for every unit and split where needed"). Keep the rest of this file the same as usa_bazookerassist.set
+{breed
+	("breed_look" skin(rz-usa-late-rfl) portrait(usa_soldier2) icon(smg) priority(1) nation(usa))
+	("breed_armor" head(helmet4_usa))
+	{perks
+		{"health" "150%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "100%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.75}
+		{"vehicle" 1}
+		{"cannon" 0.8}
+		{"pistol" lvl_2}
+		{"smg" lvl_2}
+		{"mgun" lvl_2}
+		{"rifle" lvl_1}
+		{"rocketlauncher" lvl_3}
+		{"melee" lvl_3}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_garand")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		("give" item(grenade smoke) count(1))
+		{item "ammo bazooka" 4}	; 2026-12-30 year split: was 3, total kept
+		;{item "ammo bazooka wp" 1 1}	; 2026-12-30 year split: the WP rocket is not issued in 1942 and 1943, its count moved to the HEAT rockets, total kept
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

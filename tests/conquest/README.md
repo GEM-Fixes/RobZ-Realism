@@ -29,12 +29,15 @@ files: change them by hand. The check reads them, and `--fix` writes `men` and `
 1. A formation, a line, a source: `plan.json` (one formation in a line). A name: `conquest_names.py`.
    `packs.json` has more formations and companies and all sections, ready as lists, with their names and sources.
    Give an army at least two sections that are not unique in every sector where it has a formation. The sections of the Pacific stand there too.
-   The last ones, `sec_<army>_engineering`, have no `sectors`: each army has its engineering section in all its years and every sector. `title` gives them one name together.
+   The last ones, `sec_<army>_engineering`, have no `sectors`: each army has its Mine Clearers in all its years and every sector. `title` gives them one name together.
+   The other support sections and the ammunition of the companies come from `logistics.txt`, see "Support sections and ammunition".
    `supply.json` has the supply units of every battalion.
    `cards_by_year.json` says which card stands for a card name in a year (`names`), and which names have no card in a year (`left_out`).
    Lists may use the plain name; make_conquest_lists.py writes the name of the year.
 2. `python3 make_conquest_lists.py plan.json "../../robz realism mod 1.31.0"`
 3. `python3 check_conquest_data.py "../../robz realism mod 1.31.0"` must end with "All correct."
+   Between steps 2 and 3 run `specialists.py`, the experience programs and `variety.py`, and last `python3 logistics.py "../../robz realism mod 1.31.0" "<game folder>"`:
+   step 2 writes the lists anew and drops what those programs added.
 4. `python3 check_supply_and_names.py "../../robz realism mod 1.31.0" "<game folder>"` too: every weapon can be resupplied and everything has a name.
 5. `python3 check_resupply_exact.py "../../robz realism mod 1.31.0" "<game folder>"` after a change of rounds, loads or supply rows: the game's own resupply rules, unit by unit. One to four minutes, run it alone.
 
@@ -106,6 +109,61 @@ counts for its years. A new formation, also one of the Pacific, needs a group: w
 | Soviet heavy tanks and assault engineers, 1942 to 1945 | 2 | 0 | 0 | 3 |
 
 Artillery and special crates: 3 each. The supply units cost a side no points, and the men and points of a battalion do not count them.
+
+## Support sections and ammunition
+
+`logistics.py` works on the finished lists, adds what is missing and changes nothing in a second run. `logistics.txt` is its table. `--check` writes nothing and
+ends with 1 when something is missing, `--list` prints the decision for each company and section. Run it after every program that changes lines of `battalions*.set` or `sections.set`.
+
+Every army has these sections in every sector and every year in which it has a formation. They have no real table.
+
+| Section | Id | What it brings |
+|---|---|---|
+| Ammunition | `sec_<army>_ammo` | 2 heavy ammunition trucks |
+| Mine Clearers | `sec_<army>_engineering` | 2 mine disposal teams. The id is older than the name and stays |
+| Mine Layers | `sec_<army>_mine_layers` | 2 anti-tank and 2 anti-personnel miner teams, with the training of the Mine Clearers where such a card exists (one level more or less) |
+| Trench Diggers | `sec_<army>_trench_diggers` | 4 teams of two men. In `(mod "as64_trenches" ...)`: only AS64 with trenches knows the cards |
+| Engineering Trucks | `sec_<army>_engineer_trucks` | 2 trucks with engineering stores |
+| Fuel Trucks | `sec_<army>_fuel` | 2 trucks with fuel |
+
+The normal list of 1942 has no miner, digger or engineering truck card for the Guards. `units_42.set` adds these cards for Conquest.
+
+### Ammunition of the companies
+
+The small ammunition sources (infantry truck, infantry crate) refill small arms and guns up to 47 mm. Guns of 50 mm and more, rocket launchers and mortars from
+107 mm need a heavy truck (`..._art`) or an artillery crate. The program takes this from the exact resupply of `check_resupply_exact.py`, weapon by weapon.
+A supply unit is a line with the role `transport`, last in its block.
+
+| Company or section | Ammunition |
+|---|---|
+| Company with 1 to 6 units that need shells | 1 heavy truck |
+| 7 to 16 such units | 2 heavy trucks |
+| 17 and more | 3 heavy trucks |
+| The same, but parachute, glider, boat, cut off, jungle or mountain (`[crates]`), or Japanese without vehicles | 1 to 3 artillery crates, and infantry crates from 6 infantry units on |
+| A heavy truck would cost more than 15 % of the company | artillery crates |
+| Its trucks carry infantry ammunition only | that many of them become heavy trucks |
+| A third of the units has small arms that the heavy truck does not refill (some minor Axis and captured rifles) | infantry crates too |
+| No shells, but guns up to 47 mm, two or more heavy weapons, or 8 units of infantry | 1 infantry truck, 2 for more than 16 units; on foot infantry crates |
+| Small group without heavy weapons | none |
+| Section with 3 tanks or 2 guns that need shells, and room for one more unit | 1 heavy truck, or 1 artillery crate when the truck costs more than 15 % |
+| Any other section | none |
+
+A company has at most 6 lines, a section 3 lines and 6 units. A full one gets nothing, because a historical squad would have to go: the program prints a note for each.
+
+The number of trucks is a choice of the game, not taken from a table.
+
+## Platoon skills, replacements and year units
+
+`variety.py` gives each platoon its skill, the replacements the skill of the weakest infantry squad, some formations other squads, and every card the
+vehicle and soldier of its year. `variety.json` is its table, with a value and a source or estimate for each formation. A second run changes nothing.
+
+    python3 variety.py "../../robz realism mod 1.31.0" --dry      figures only
+    python3 variety.py "../../robz realism mod 1.31.0"            writes the lists
+    python3 logistics.py "../../robz realism mod 1.31.0" "<game folder>"
+    python3 check_variety.py "../../robz realism mod 1.31.0"      must end with "All correct."
+    python3 check_balance.py "../../robz realism mod 1.31.0"
+
+The rules stand at the top of `variety.py`. It never deletes a card or a soldier, because older saves use them.
 
 ## The points of a seat
 

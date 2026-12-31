@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-12-30.
+Last updated: 2026-12-31.
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -3064,10 +3064,19 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
             N-955 TEST 2026-12-30 HE wear through every plate (CHANGES 2026-12-30). In game: (1) M18 recoilless and a mortar at a
                   Panzer IV, StuG III and 251: no robz_pool_volume_unknown in game.log; (2) these vehicles do not die much faster
                   from small HE than before; (3) HE on the nose of an M26E4 wears it; (4) a hit under a Sd.Kfz. 232 counts [T].
-            N-956 ASK 2026-12-30 Conquest: more experience difference between squads, more kinds of squad. Plan and picture:
-                  notes/robz-conquest-squad-experience-plan.md. Nothing built. Three questions: replacements two levels weaker in
-                  squads of skill 5 and up (rec yes, after a trial); Das Reich squads for the whole 2nd SS Panzer at 40 to 52 %
-                  more (rec yes); replace the neutral profile A by researched values (rec yes, later).
+            N-956 DONE 2026-12-31 Conquest: more experience difference between squads, more kinds of squad. Owner: replacements at the
+                  skill of the lowest infantry card; squad variety where logical; researched values now. Built (variety.py), see N-961.
+            N-961 TEST 2026-12-31 Conquest support sections, supply units, platoon skills (CHANGES 2026-12-30 and 31). In game: (1) all six
+                  support sections can be chosen by each army, Trench Diggers only with trenches on, lists load with trenches off;
+                  (2) a fuel truck fills a half-empty tank from a barrel, burns without a blast when hit and leaves its own wreck;
+                  (3) the heavy truck of a tank company can be called and refills the tanks, also after a save; (4) squads of one
+                  company show different skills, a replacement shows the skill of the weakest infantry squad; (5) time to load
+                  Conquest, 6 MB and 2264 files more; (6) an older Conquest save still loads [T].
+            N-962 ASK 2026-12-31 77 companies have six lines, the most the game allows, and 25 sections are full: they bring no ammunition.
+                  65 of the companies fire shells. Room needs a merge of two squad types (list: logistics.py --list). rec: leave.
+                  Smaller: 8 Conquest cards of armies outside the year tables keep the old vehicle name; researched but not placed:
+                  Long Tom and Bofors (USA), at_rifles_44 (Japan), eng_sas_desert, rus_penal 44 and 45. Names in eight languages for
+                  the new sections and cards were read by no native speaker.
             N-957 TEST 2026-12-30 HE wear per component, rollers, Tulip rails, M18 (CHANGES 2026-12-30). In game: (1) 105 mm HE
                   at the side of a Tiger: track and hull both show wear; (2) an M4A3 with roller drives over anti-tank mines:
                   the drums come off at about the tenth, the tank lives, the crew puts them back; (3) HE or MG at the Tulip

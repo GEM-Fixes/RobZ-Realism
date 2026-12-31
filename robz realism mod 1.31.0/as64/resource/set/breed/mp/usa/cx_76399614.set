@@ -1,0 +1,36 @@
+; Conquest variant of mp/usa/usa_ranger_bazookaassist_43
+(include "/set/breed/breed_macros.inc")
+; usa_ranger_bazookaassist_43: copy of usa_ranger_bazookaassist.set for the 1943 sets only, no WP rocket (year split 2026-12-30, owner: "Check shells by year for every unit and split where needed"). Keep the rest of this file the same as usa_ranger_bazookaassist.set
+{breed
+	("breed_look" skin(usa-ranger-carbine) portrait(usa_soldier5) icon(stormtrooper5b) priority(4) nation(usa))
+	("breed_armor_vest" vest(us_haversack_shovel) head(helmet_usa_ranger))
+	{perks
+		{"health" "350%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "200%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.95}
+		{"vehicle" 1}
+		{"cannon" 1}
+		{"pistol" lvl_5}
+		{"smg" lvl_5}
+		{"mgun" lvl_5}
+		{"rifle" lvl_8}
+		{"rocketlauncher" lvl_6}
+		{"melee" lvl_5}
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("rifle_m1_carbine")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		;{item "grenade n73at" 1}
+		("give" item(grenade smoke) count(1))
+		{item "ammo bazooka" 4}	; 2026-12-30 year split: was 3, total kept
+		;{item "ammo bazooka wp" 1 1}	; 2026-12-30 year split: the WP rocket is not issued in 1942 and 1943, its count moved to the HEAT rockets, total kept
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

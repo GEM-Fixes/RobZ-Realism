@@ -1,0 +1,35 @@
+; Conquest variant of mp/ger_ss/ss_lssah_pzgren_mg_asst
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(waffen-lsssmock2-rfl) portrait(ger_soldier6_sandbag) icon(rifleman) priority(3) nation(ger))
+	("breed_armor" head(rz_wf_h_lssah_w_ss_autumn_dak))
+	{perks
+		{"health" "300%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "150%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.85}
+		{"vehicle" 1}
+		{"cannon" 0.9}
+		{"pistol" lvl_4}
+		{"smg" lvl_3}
+		{"mgun" lvl_5}
+		{"rifle" lvl_3}
+		{"rocketlauncher" lvl_1}
+		{"melee" lvl_4}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		{item "mauzer_vet" filled}
+		{item "ammo mauser_clip" 60}
+		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
+		{item "ammo mg_mauser belt ap" 200}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		{item "sandbag_kit"}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

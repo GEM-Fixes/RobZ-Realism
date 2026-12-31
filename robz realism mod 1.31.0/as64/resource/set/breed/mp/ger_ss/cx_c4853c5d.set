@@ -1,0 +1,36 @@
+; Conquest variant of mp/ger_ss/ss_grenadier_rifle_grenadier3
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(waffen-reg2-rfl) portrait(ger_soldier7_sandbag) icon(rifleman) priority(1) nation(ger))
+	("breed_armor_vest" vest(ammo_ger3) head(rz_wf_h_camo_w_ss_autumn_dak))
+	{perks
+		{"health" "300%"}
+		{"health_regeneration" "100%"}
+		{"stamina" "150%"}
+		{"stamina_regeneration" "100%"}
+		{"vision" "mp_soldier"}
+		{"speed" 0.9}
+		{"tank" 0.85}
+		{"vehicle" 1}
+		{"cannon" 0.9}
+		{"pistol" lvl_4}
+		{"smg" lvl_3}
+		{"mgun" lvl_3}
+		{"rifle" lvl_2}
+		{"rocketlauncher" lvl_4}
+		{"melee" lvl_4}
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mauzer")
+		{item "ammo mg_mauser drum" 50}
+		{item "bandage" 5}
+		{item "k98_gewehrgranat" 1 filling "k98_grenade fg" 1}
+		{item "k98_grenade fg" 6 1}
+		{item "k98_grenade ap" 1 1}
+		("give_chance" item(k98_grenade ap3) chance(50))
+		{item "sandbag_kit"}
+		{item "small_shovel" 1}
+		{in_hands 4}	; 2026-12-22 issue list: "rifle grenadier not prioritizing rifle grenade?": starts with the launcher in hand like the other rifle grenadiers; was {in_hands 0}
+	}
+}

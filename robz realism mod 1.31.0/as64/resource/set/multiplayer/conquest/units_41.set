@@ -11,5 +11,19 @@
 	{"motorized_infantry_truck_cq(ger)" {charge 10} {tags "frontline_cp infantry inf_only 41 ger"} {group "cq_n2"} {button "squad1"} {content "blitz3_6 ( mp/ger/squadleader:1 mp/ger/grenadier_ober:1 mp/ger/grenadier_rifle:6 mp/ger/grenadier_mg_39:1 mp/ger/grenadier_mg_asst:1 mp/ger/vehicle_supporter:1 )"} {info "fusiliers_42(ger)"} {level 1} {cost 150} {fore -11.0}}	; Motorized Infantry Squad W/ Truck: Infantry battalions of the motorized infantry divisions, KStN 138c
 	{"landesschutzen_cq(ger)" {charge 0} {tags "frontline_cp infantry inf_only 41 ger"} {group "cq_n3"} {button "squad1"} {content "mp/ger/sec_leader:1 mp/ger/sec_rifle:9"} {level 1} {cost 82} {fore 1.0}}	; Landesschützen Squad: Landesschützen battalions: guard and security duty at home, in the west and behind the front
 	{"finnish_at_rifle_cq(axis_minor)" {charge 0} {tags "frontline_cp infantry inf_only 41 axis_minor"} {group "cq_n4"} {button "squad1"} {content "mp/axis_minor/axm_fin_inf_squadleader:1 mp/axis_minor/axm_fin_at_rifle:4 mp/axis_minor/axm_fin_at_rfl:4"} {level 1} {cost 232} {fore 1.0}}	; Finnish AT-Rifle Squad: Antitank squad of every Finnish rifle company, 1941 to 1942
+
+	; ----- fuel trucks (mode Conquest) -----------------------------------------------------------------------------------
+	; 2026-12-30 owner: "We also need fuel trucks."
+	; Each carries 6 barrels of 500 l and 5 jerrycans of 60 l: 3,300 l. A man takes one in his hands and clicks a vehicle.
+	; Price: between the infantry ammunition truck (100) and the engineering truck (250); ger2 pays 150 % as for its engineering truck.
+	{"blitz3_6f_cq" {score 200} {cw 1} {cp 0}}
+	{"bedford_fuel" {score 200} {cw 1} {cp 0}}
+	{"zis5_fuel"    {score 200} {cw 1} {cp 0}}
+	{"fuel_truck_cq(ger)"          {charge 0} {tags "41 ger"}         {group "cq_fuel"} {button "v1"} {content "blitz3_6f_cq ( mp/ger/vehicle_supporter:2 )"}                    {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(ger_ss)"       {charge 0} {tags "41 ger_ss"}      {group "cq_fuel"} {button "v1"} {content "blitz3_6f_cq ( mp/ger_ss/vehicle_supporter:2 )"}                 {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(eng)"          {charge 0} {tags "41 eng"}         {group "cq_fuel"} {button "v1"} {content "bedford_fuel ( mp/eng/vehicle_supporter_40:2 )"}                 {level 1} {cost 200} {fore 0}}
+	{"fuel_truck_cq(rus)"          {charge 0} {tags "41 rus"}         {group "cq_fuel"} {button "v1"} {content "zis5_fuel ( mp/rus/vehicle_supporter_41:2 )"}                    {level 1} {cost 200} {fore 0}}
+	; ----- end of the fuel trucks and trench diggers ----------------------------------------------------------------------
 	(include "experience_41.inc")
+	(include "variety_41.inc")
 }
