@@ -78,6 +78,21 @@
 			{spawn "ex_fg_minimum_w"}
 			else stuff "ap3 shell"
 			{spawn "ex_fg_minimum_w"}
+			else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
+			{spawn "ex_fg_big_mortar_w"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "small_deep_fx shell_verybig fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
+			{spawn "ex_fg_big_mortar_w"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "shell_verybig bomb"	; 2026-12-31 owner: burst size by filler: 5 in aircraft rocket, 3.4 kg
+			{spawn "ex_fg_big_mortar_w"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
+			{spawn "ex_fg_medium_w"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
+			{spawn "ex_fg_medium_w"}
+			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
 			else stuff "artillery_explosion_mega"
@@ -89,12 +104,14 @@
 			else stuff "bullet600 ammo"
 			{spawn "ex_fg_mega"}
 			{spawn "crater_norm_land_big" terrain_texmod}
+			else stuff "shell_super fg"	; 2026-12-31 owner: burst size by filler: bombs of 120 kg, 300 mm rocket (29 kg)
+			{spawn "ex_fg_maximum_w"}
 			else stuff "incendiary_med"
 			{spawn "ex_incendiary_med"}
 			else stuff "nebel incendiary"
 			{spawn "ex_incendiary"}
-			else stuff "mortar_fg_medium"
-			{spawn "ex_fg_medium_mortar_w"}
+			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
+			{spawn "ex_fg_small_w"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 			else stuff "wp_small"
 			{spawn "ex_wp_small"}
@@ -198,8 +215,8 @@
 			{spawn "snow_hit_big"}
 			else stuff "mine antipersonnel"
 			{spawn "ex_mort_sm_snow"}
-			else stuff "mine antitank"
-			{spawn "ex_mort_big_snow"}
+			else stuff "mine antitank"	; 2026-12-31 owner: burst size by filler: 4 kg mine as a 120 mm mortar
+			{spawn "ex_fg_big_mortar_w"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big"}
 			else stuff "dynamite_clockwork"

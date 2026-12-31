@@ -11,6 +11,8 @@ It works on the lists as they are (sections.set, sections_supply.set, battalions
   1. the support sections of [sections] that an army does not have in a year, and their texts in all nine languages (from packs.json);
   2. supply units, last in their block, where the rules of README.md, "Ammunition of the companies", ask for them;
   3. the number in the texts "Representative detachment, N personnel" (#robz_reinforcements.lng).
+2026-12-31 owner: "Allow unlimited lines per company, section, battalion. Then do it". A full list gets its ammunition too. The lines above
+the old limits (6 of a company; 3, or 6 units, of a section) stand in (mod "as64_long_lists" ...): an older AS64 passes them over.
 A second run changes nothing. Run it last: after make_conquest_lists.py, specialists.py and the experience programs, and again after
 variety.py. A program that writes the lists anew takes these lines out, and this one puts them back.
 
@@ -42,6 +44,8 @@ SUPPORT = QUOTE % ("Also add sections that every army in every operation for 'Tr
 MINING = QUOTE % "the old engineering section can be renamed mine clearers. Also add mining sections as well."
 AMMUNITION = QUOTE % ("Also some companies and sections should also bring ammo resupply units. Some companies and sections bring infantry "
                       "ammo when they need to bring heavy ammo for their primary units")
+
+LONG_LISTS = '\t\t\t(mod "as64_long_lists"'
 
 ARMOUR = {"medium_tank", "light_tank", "heavy_tank", "assault_gun", "tank_destroyer"}
 MOTOR = ARMOUR | {"light_vehicle"}
@@ -196,7 +200,12 @@ class Plan:
         has_small = self.have & {"truck", "carrier", "infantry crate"}
         if self.shell:
             if self.have & {"heavy truck", "artillery crate"}:
-                self.why = "has shells"
+                # The infantry crates that had no room while a company had six lines at most.
+                if not has_small and (self.other * 3 >= self.units if "heavy truck" in self.have else self.infantry >= 6):
+                    self.small_arms()
+                    self.check_cards()
+                else:
+                    self.why = "has shells"
                 return
             trucks, crates = next((int(t), int(c)) for most, t, c in TABLE["trucks"] if self.shell <= int(most))
             heavy = 0 if self.crates else self.few("heavy", trucks)
@@ -215,7 +224,7 @@ class Plan:
             self.add.append(("truck", trucks)) if trucks else self.small_arms()
         else:
             self.why = "small group without heavy weapons"
-        self.fit(C.MAX_ATTACHED_LINES)
+        self.check_cards()
 
     def decide_section(self):
         many = self.tanks + self.guns >= TANKS or self.guns >= SECTION_GUNS
@@ -224,11 +233,10 @@ class Plan:
         elif many:
             heavy = 0 if self.crates else self.few("heavy", 1)
             self.add.append(("heavy" if heavy else "art", 1))
-            total = self.price + (self.cost(self.add[0][0]) or 0)
-            if sum(line[3] for line in self.one["lines"]) >= C.MAX_SECTION_UNITS or total > 100 * C.MAX_SECTION_POINTS:
-                self.add, self.why = [], "FULL: 6 units or 40 points"
+            if self.price + (self.cost(self.add[0][0]) or 0) > 100 * C.MAX_SECTION_POINTS:
+                self.add, self.why = [], "FULL: 40 points"
             else:
-                self.fit(C.MAX_SECTION_LINES)
+                self.check_cards()
         else:
             self.why = "small section"
 
@@ -238,15 +246,7 @@ class Plan:
             return max(self.trucks, key=lambda line: line[3])
         return None
 
-    def fit(self, most):
-        lines, line = len(self.one["lines"]), self.swap() if self.add else None
-        if line and (line[3] <= self.add[0][1] or lines >= most and line[3] <= 3):
-            lines -= 1
-        while self.add and lines + len(self.add) > most:
-            if len(self.add) == 1:
-                self.add, self.why = [], "FULL: %d lines" % most
-                return
-            self.add.pop()
+    def check_cards(self):
         if any(self.cost(kind) is None for kind, _ in self.add):
             self.add, self.why = [], "no supply card for sale at one price in these years"
 
@@ -283,22 +283,27 @@ def supply_lines(lists, files, plan):
     name, _, last = one["lines"][-1][7].rpartition(":")
     lines, last = files[name].lines, int(last)
     new = [unit_line(lists, one["army"], one["years"], "transport", lists.supply_card(one, kind), n, n) for kind, n in plan.add]
+    # How many of them an older AS64 can read too.
+    room = C.OLD_ATTACHED_LINES - len(one["lines"])
+    if plan.section:
+        room = min(C.OLD_SECTION_LINES - len(one["lines"]), C.OLD_SECTION_UNITS - sum(line[3] for line in one["lines"]))
     swap = plan.swap()
     if swap:
         at = int(swap[7].rpartition(":")[2]) - 1
         left = swap[3] - plan.add[0][1]
-        full = len(one["lines"]) + len(plan.add) > (C.MAX_SECTION_LINES if plan.section else C.MAX_ATTACHED_LINES)
-        if left > 0 and not full:
+        if left > 0:
             old = '"%s" %d %d' % (swap[2], swap[3], swap[4])
             assert old in lines[at], lines[at]
             lines[at] = lines[at].replace(old, '"%s" %d %d' % (swap[2], left, min(left, swap[4])))
         else:
-            if left > 0:
-                new[0] = unit_line(lists, one["army"], one["years"], "transport", lists.supply_card(one, "heavy"), swap[3], swap[3])
             del lines[at]
             last -= 1
+            room += 1
+    while lines[last] == "\t\t\t)":       # the last line stands in a (mod ...) of its own
+        last += 1
     assert lines[last] == "\t\t}", (one["id"], lines[last])
-    lines[last:last] = new
+    room = max(0, room)
+    lines[last:last] = new[:room] + ([LONG_LISTS] + new[room:] + ["\t\t\t)"] if new[room:] else [])
     return new
 
 

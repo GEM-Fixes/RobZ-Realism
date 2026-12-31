@@ -44,6 +44,24 @@
 			{spawn "smoke_shell"}
 			else stuff "nbk"
 			{spawn "smoke_shell"}
+			else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
+			{spawn "ex_fg_big_mortar"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "small_deep_fx shell_verybig fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
+			{spawn "ex_fg_big_mortar"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "shell_verybig bomb"	; 2026-12-31 owner: burst size by filler: 5 in aircraft rocket, 3.4 kg
+			{spawn "ex_fg_big_mortar"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
+			{spawn "ex_fg_medium"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
+			{spawn "ex_fg_medium"}
+			{spawn "crater_norm_land" terrain_texmod}
+			else stuff "shell_big_mortar"	; 2026-12-31 owner: burst size by filler: 107 to 150 mm mortar as on open ground
+			{spawn "ex_fg_big_mortar"}
+			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
 			else stuff "wp_small"
@@ -58,8 +76,8 @@
 			else stuff "dynamite"
 			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			{spawn "shellhole_medium"}
-			else stuff "mortar_fg_medium"
-			{spawn "ex_fg_medium_mortar"}
+			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
+			{spawn "ex_fg_small"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
@@ -154,6 +172,9 @@
 			else stuff "bullet600 ammo"
 			{spawn "ex_fg_mega"}
 			{spawn "crater_norm_land_big" terrain_texmod}
+			else stuff "shell_super fg"	; 2026-12-31 owner: burst size by filler: bombs of 120 kg, 300 mm rocket (29 kg)
+			{spawn "ex_fg_maximum"}
+			{spawn "crater_big" terrain_texmod}
 			else stuff "mortar"
 			{spawn "ex_bomb_big"}
 			else stuff "shell size_minimum fg"
@@ -218,8 +239,8 @@
 			else stuff "mine antipersonnel"
 			{spawn "ex_mine_ap"}
 			{spawn "grenade_shellhole" terrain_texmod}
-			else stuff "mine antitank"
-			{spawn "ex_mine_at"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": AT mine burst was ex_arm_big, whose sound is now the smoke shell pop (wob_smoke); ex_mine_at is the same look with an HE burst sound. Was: {spawn "ex_arm_big"}
+			else stuff "mine antitank"	; 2026-12-31 owner: burst size by filler: 4 kg mine as a 120 mm mortar
+			{spawn "ex_fg_big_mortar"}
 			{spawn "shellhole_medium"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big"}

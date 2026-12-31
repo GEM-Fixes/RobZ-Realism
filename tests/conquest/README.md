@@ -145,10 +145,18 @@ A supply unit is a line with the role `transport`, last in its block.
 | A third of the units has small arms that the heavy truck does not refill (some minor Axis and captured rifles) | infantry crates too |
 | No shells, but guns up to 47 mm, two or more heavy weapons, or 8 units of infantry | 1 infantry truck, 2 for more than 16 units; on foot infantry crates |
 | Small group without heavy weapons | none |
-| Section with 3 tanks or 2 guns that need shells, and room for one more unit | 1 heavy truck, or 1 artillery crate when the truck costs more than 15 % |
+| Section with 3 tanks or 2 guns that need shells, at most 40 points with it | 1 heavy truck, or 1 artillery crate when the truck costs more than 15 % |
 | Any other section | none |
 
-A company has at most 6 lines, a section 3 lines and 6 units. A full one gets nothing, because a historical squad would have to go: the program prints a note for each.
+2026-12-31 owner: "Allow unlimited lines per company, section, battalion. Then do it". The AS64 branch conquest-unlimited-lines has no limit of lines; only
+the 40 points of a section stay. AS64 1.3.5 and older take 36 lines of a formation, 6 of a company, 3 lines and 6 units of a section and 8 of a supply list, and
+refuse every list of the mod when one block has more. So the lines above these numbers stand at the end of their block in a part of their own:
+
+    (mod "as64_long_lists"
+    {transport "ammo_box_ger_art" 1 1 2 75}
+    )
+
+An older AS64 passes such a part over. `check_conquest_data.py` reports a block that is too long without it; `split_list()` there writes the part.
 
 The number of trucks is a choice of the game, not taken from a table.
 

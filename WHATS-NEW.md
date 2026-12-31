@@ -430,7 +430,8 @@ companies of the USA, the Commonwealth and Japan.
 Every battalion also has supply units, for an AS64 with the ammunition pool: at least two heavy ammunition trucks and three crates each for
 infantry weapons, for guns and mortars, and with special shells. Many have more trucks, half-tracks or crates, as their real tables had. An ammunition
 section of two more heavy trucks is one of the sections that you can choose; it makes your stocks of ammunition larger by half. All of these cost no points.
-Most attached companies now bring ammunition of their own, and most tank and gun companies bring shells instead of rifle ammunition.
+Most attached companies now bring ammunition of their own, and most tank and gun companies bring shells instead of rifle ammunition. About 120 large
+companies and sections bring it only in an AS64 newer than 1.3.5.
 
 Your vehicles use fuel when they drive. A fuel truck carries barrels and jerrycans: open it, put a barrel in a man's hands and click the vehicle. Keep
 the truck behind the line, it burns fiercely when it is hit.

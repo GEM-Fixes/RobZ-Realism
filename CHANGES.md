@@ -12,6 +12,29 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Burst size by explosive filler (2026-12-31, not run in the game)
+
+Pictures, sounds and ground marks only; no damage value changed. All terrain files in set/interaction_terrain/effects, and the steel hits in generic.inc.
+- 81, 82 and 90 mm mortars (and the light 120 mm bomb of 1.58 kg): the burst of a 75 mm shell; was about that of a hand grenade.
+- Anti-tank mine (4 kg): the burst of a 107 to 150 mm mortar on every ground; was the smallest burst of all. Replaces the owner's small look of 2026-12-11.
+- Nebelwerfer 41, Panzerwerfer 42, Calliope, Land Mattress (2.3 to 3.2 kg) and the 5 in aircraft rocket (3.4 kg): the same burst; was that of the
+  82 mm rocket or of the aircraft bomb. It costs more to draw than the 82 mm one. The 82 mm rockets stay as they were.
+- 114 mm guns (1.8 to 2 kg): the burst of the 105 mm; was that of the 150 mm.
+- Aircraft bombs of 120 to 130 kg and the M-31 300 mm rocket (28.9 kg): the largest common burst; the bombs had that of a 2 to 3 kg satchel.
+- 107 to 150 mm mortars keep their burst on rock, bridges and puddles, and get the medium hit on steel.
+- Satchel and dynamite on country roads: their own burst; the "grenade" rule stood above theirs.
+- On wooden bridges and puddles the 28 to 60 cm rounds no longer fall to a smaller burst.
+
+## Conquest: ammunition for every company that needs it (2026-12-31, not run in the game)
+
+Conquest only (AS64). Owner: "Allow unlimited lines per company, section, battalion. Then do it".
+- AS64 gets lists of any length (its branch conquest-unlimited-lines). Only the limit of 40 points for a section stays.
+- The 77 companies that had no room now bring ammunition, 22 more get the infantry crates that had no room beside their shells, and 24 of the 25 full
+  sections bring a heavy truck or an artillery crate. The Guards' section of three captured Panthers is at 40 points and brings none.
+- The new lines stand in (mod "as64_long_lists" ...). AS64 1.3.5 and older pass them over and play these companies as before.
+- A running operation: a formation whose attached company or section got a line starts its next battle at full strength once, as after any change of a list.
+- For modders: check_conquest_data.py checks both readings, with and without the longer lists; logistics.py and variety.py write them.
+
 ## Conquest: support sections, right ammunition, platoon skills, year units (2026-12-30 and 31, not run in the game)
 
 Conquest only (AS64). The normal lists, 44-45 included, did not change.
@@ -28,7 +51,7 @@ mine disposal now. We also need fuel trucks" and "the old engineering section ca
 Ammunition. Owner: "Some companies and sections bring infantry ammo when they need to bring heavy ammo for their primary units".
 - Most lists of attached companies (634 of 757) and 24 sections bring supply units that fit their weapons: heavy trucks or artillery crates for tanks, guns of
   50 mm and more, rocket launchers and mortars from 107 mm; infantry trucks or crates for the rest. 39 lists had only infantry ammunition for such weapons.
-- 77 companies already have the six lines that the game allows and 25 sections are full. They bring none; the ammunition of the battalion serves them.
+- 77 companies had the six lines that the game allowed and 25 sections were full. They got theirs on 2026-12-31, see the entry above.
 
 Platoon skills and replacements. Owner: "Would they realistically not have even more variation in skill?", "Replacements should arrive at the skill of
 the lowest infantry card in the formation" and on squad equipment and researched values "where logical" and "yes now".

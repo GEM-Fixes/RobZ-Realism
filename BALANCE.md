@@ -294,6 +294,20 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzzz_W. Conquest: ammunition for the companies and sections that were full (2026-12-31)
+
+Conquest only. Not run in the game. Normal lists unchanged. Needs the AS64 with lists of any length (branch conquest-unlimited-lines); an older AS64
+shows and sells these companies and sections as before.
+
+| List | How many | What they got |
+|---|---|---|
+| Companies without ammunition | 77 | by the rules of topic V: heavy trucks or artillery crates for shells, infantry trucks or crates for the rest |
+| Companies with shells only, whose infantry crates had no room | 22 | 1 or 2 infantry crates |
+| Full sections | 24 of 25 | 1 heavy truck or 1 artillery crate |
+| Section "Captured Panthers" of the Guards, 1944 | 1 | nothing: it is at the limit of 40 points |
+
+Price of these 123 lists: +5.3 % in the middle (200 MP), the most 14.7 % (950 MP). The longest company has 8 lines. Points of a seat unchanged.
+
 ## 0zzzzzzzzz_V. Conquest: support sections, supply units, platoon skills (2026-12-31)
 
 Conquest only. Not run in the game. Normal lists unchanged.

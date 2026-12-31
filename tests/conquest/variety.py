@@ -612,11 +612,9 @@ class Pass:
             for key in ("sectors", "roads"):
                 if item.get(key):
                     head = re.sub(r"\{%s [^}]*\}" % key, "{%s %s}" % (key, " ".join('"%s"' % x for x in item[key])), head)
-            most = v.MAX_SECTION_LINES if re.match(r"\s*\{section", like[0]) else v.MAX_ATTACHED_LINES
-            if len(rows) + len(guests) > most:
-                self.problems.append("%s: %d lines and %d supply lines, at most %d" % (label, len(rows), len(guests), most))
-                continue
-            block = head + "".join("\t\t\t%s\n" % x for x in rows + guests) + "\t\t}\n\t}\n"
+            # 2026-12-31 owner: "Allow unlimited lines per company, section, battalion".
+            section = bool(re.match(r"\s*\{section", like[0]))
+            block = head + "".join(x + "\n" for x in v.split_list(rows + guests, section)) + "\t\t}\n\t}\n"
             start, end = like.span() if here else (like.end(), like.end())
             self.keep(path, text[:start] + block + text[end:])
             item["after"] = rows
