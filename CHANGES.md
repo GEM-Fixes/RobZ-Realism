@@ -22,6 +22,16 @@ Conquest only (AS64). Owner: "Allow unlimited lines per company, section, battal
 - A running operation: a formation whose attached company or section got a line starts its next battle at full strength once, as after any change of a list.
 - For modders: check_conquest_data.py checks both readings, with and without the longer lists; logistics.py and variety.py write them.
 
+## Every soldier digs trenches (2026-12-31, run in the game)
+
+Only in Enhanced with an AS64 that has the trenches. The times and the pace come with the AS64 change of the same day; an older AS64 with these files lets every soldier with a trench shovel dig.
+- field_work.set no longer leaves the digging to the Trench Engineers (`{diggers "fw3_"}` is out): any soldier with a trench shovel can dig. Everyone but Trench Engineers takes 50% longer than a new one of them (AS64's default, not in the file), and two men at most work at one trench instead of four (`{men 2}`). Whoever helps needs a trench shovel of his own.
+- Deep trenches, positions and sections that have caved in still need a trench shovel, walls and roofs Shovel and bags. Trench Engineers bring them, are faster with each level and the only ones who earn levels by digging.
+- Royal Engineers and the Guards' Sapper Squad are RobZ's own again: price, men, packs, ranks and card text. The men made for them (`fw3_eng_saper2`, `fw3_saper2`, `fw3_saper3`, their Lee-Enfield versions, `fw3_guard_sapper_rifle1` to `4`) are gone. They carry trench shovels of their own, so they dig like every other soldier.
+- The Soviet Guards have the Trench Engineers card of every other army instead: two men, 100 MP, from level 1 (`fw3_diggers(rus_guard)`, `fw3_diggers_43(rus_guard)`, man `fw3_rus_guard_saper`).
+- The trench texts say so, and that a click with the Dig button on a trench opens its menu for any soldiers.
+- The texts no longer name a large gun pit for 2 trench shovels: the matching AS64 change has one small gun pit for guns like the PaK 40, for 1 trench shovel. Blasts wear trenches 10% faster there.
+
 ## Conquest: support sections, right ammunition, platoon skills, year units (2026-12-30 and 31, not run in the game)
 
 Conquest only (AS64). The normal lists, 44-45 included, did not change.

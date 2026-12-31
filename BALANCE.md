@@ -557,13 +557,15 @@ Only in Enhanced with an AS64 that has the trenches ("as64_trenches"); everythin
 |---|---|
 | Trench Engineers, every army and year | 100 MP, 2 men, no charge time; cp, score and cw of the Mine Disposal Experts beside them |
 | Each man | 1 trench shovel, 8 Shovel and bags, 1 small shovel; no mine detector, no explosives |
+| Everyone else (2026-12-31) | every soldier may dig and build with a trench shovel, at 1.5 times the time of a Trench Engineer of level 1 (AS64's default): 2 m of trench 41 s, 12 m 4:05 |
 | Their ranks | start at level 1; 36, 84, 144 and 216 points for level 2 to 5 |
-| Royal Engineers | 1 -> 2 special points; level 3 from the start; 1 trench shovel and 8 Shovel and bags each |
-| Guards' Sapper Squad | 136 MP and 8 men as before; four riflemen dig, level 3 from the start; 1 trench shovel and 8 Shovel and bags each (the squad: 8 -> 34 bags, trench shovels stay 4) |
+| Royal Engineers | RobZ's own again since 2026-12-31: 1 special point, their own men and packs (2026-12-28 to 31: 2 points, men who dug, level 3) |
+| Guards' Sapper Squad | RobZ's own again since 2026-12-31: 136 MP, 8 men, their own packs with 4 trench shovels (2026-12-30: four of them were Trench Engineers) |
+| Guards' Trench Engineers (new 2026-12-31) | the same card as every army: 100 MP, 2 men, no charge time, from level 1; Mosin-Nagant [Veteran]; cp, score and cw of the Guards' sapper riflemen (0.6, 9.0, 0.6) |
 | A trench shovel | 6 uses: 2 m of trench 1, 2 m of deep trench 2, a position 6 |
 | Time for one man of level 0 | 2 m: 30 s, deep 60 s; position 180 s, with a roof 300 s and 4 bags; wall 30 s and 1 bag for 2 m; repair or removal 15 s for 2 m |
-| More men | up to 4 at one trench share the work; each level is 10% faster |
-| Levels by digging | 4 points for each use of a shovel, shared by the men at it |
+| More men | 2 at most at one trench share the work (4 until 2026-12-31), each with a trench shovel of his own; each level of an engineer is 10% faster |
+| Levels by digging | Trench Engineers only: 4 points for each use of a shovel, shared by the men at it |
 | For comparison, out where the trenches are | Long Trench (12 m) and Big Foxhole: 1 trench shovel, 180 s |
 
 ## 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
