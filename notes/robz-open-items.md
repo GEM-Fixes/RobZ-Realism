@@ -3072,9 +3072,12 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   (3) the heavy truck of a tank company can be called and refills the tanks, also after a save; (4) squads of one
                   company show different skills, a replacement shows the skill of the weakest infantry squad; (5) time to load
                   Conquest, 6 MB and 2264 files more; (6) an older Conquest save still loads [T].
-            N-962 ASK 2026-12-31 77 companies have six lines, the most the game allows, and 25 sections are full: they bring no ammunition.
-                  65 of the companies fire shells. Room needs a merge of two squad types (list: logistics.py --list). rec: leave.
-                  Smaller: 8 Conquest cards of armies outside the year tables keep the old vehicle name; researched but not placed:
+            N-963 TEST 2026-12-31 Lists of any length: AS64 branch conquest-unlimited-lines and RobZ branch conquest-longer-lists, not
+                  merged. In game: (1) attach a company of 7 or 8 lines and buy its ammunition, save, load, finish the battle; (2) the
+                  same mod in AS64 1.3.5: the lists load and the company has 6 lines; (3) My battalion with a long company scrolls.
+                  When the AS64 version is not 1.3.6: correct the number in its modders' guide.
+            N-962 ASK 2026-12-31 Answered: "Allow unlimited lines per company, section, battalion. Then do it" (N-963).
+                  Left over: 8 Conquest cards of armies outside the year tables keep the old vehicle name; researched but not placed:
                   Long Tom and Bofors (USA), at_rifles_44 (Japan), eng_sas_desert, rus_penal 44 and 45. Names in eight languages for
                   the new sections and cards were read by no native speaker.
             N-957 TEST 2026-12-30 HE wear per component, rollers, Tulip rails, M18 (CHANGES 2026-12-30). In game: (1) 105 mm HE

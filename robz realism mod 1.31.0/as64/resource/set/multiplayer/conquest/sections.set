@@ -298,6 +298,9 @@
 		{unit "mp/conquest/unit/sec_ro_pak"} {table "mp/conquest/table/sec_ro_pak"}
 		{units
 			{at_gun "np_pak40_2_vet_cq(axis_minor)" 6 6 2 400}
+			(mod "as64_long_lists"
+			{transport "fiat626_art" 1 1 2 300}
+			)
 		}
 	}
 	{section "sec_ro_tanks" "axis_minor" "mp/conquest/section/sec_ro_tanks"
@@ -321,6 +324,9 @@
 		{unit "mp/conquest/unit/sec_ro_resita"} {table "mp/conquest/table/sec_ro_resita"}
 		{units
 			{at_gun "resita_seq_2_cq" 6 3 2 300}
+			(mod "as64_long_lists"
+			{transport "ammo_box_axm_art" 1 1 2 75}
+			)
 		}
 	}
 	{section "sec_hu_nimrod" "axis_minor" "mp/conquest/section/sec_hu_nimrod"
@@ -1235,6 +1241,9 @@
 		{unit "mp/conquest/unit/sec_ro_pak"} {table "mp/conquest/table/sec_ro_pak"}
 		{units
 			{at_gun "np_pak40_vet_vet_cq(axis_minor)" 6 6 2 400}
+			(mod "as64_long_lists"
+			{transport "fiat626_art" 1 1 2 300}
+			)
 		}
 	}
 	{section "sec_ro_mortar" "axis_minor" "mp/conquest/section/sec_ro_mortar"
@@ -1296,6 +1305,9 @@
 		{units
 			{rifle "sailors_rifle_cq_cq(ger)" 4 2 9 91}
 			{at_gun "zis3_cq_cq(ger)" 2 2 2 255}
+			(mod "as64_long_lists"
+			{transport "ammo_box_ger_art" 1 1 2 75}
+			)
 		}
 	}
 	{section "sec_ger_kassel_henschel" "ger" "mp/conquest/section/sec_ger_kassel_henschel"
@@ -1321,6 +1333,9 @@
 			{artillery "zis3_cq_2_cq(ger)" 2 2 2 255}
 			{artillery "m30_1938_cq_2_cq(ger)" 1 1 2 500}
 			{artillery "mle1917_155_cq_cq(ger)" 1 1 4 650}
+			(mod "as64_long_lists"
+			{transport "ammo_box_ger_art" 1 1 2 75}
+			)
 		}
 	}
 	{section "sec_ger_astrakhan_patrol" "ger" "mp/conquest/section/sec_ger_astrakhan_patrol"
@@ -1330,6 +1345,9 @@
 			{light_vehicle "np_sdkfz231_2_cq" 2 2 4 230}
 			{rifle "krad_rifles_vet_cq(ger)" 2 2 12 179}
 			{at_gun "pak38_2_cq" 2 2 2 200}
+			(mod "as64_long_lists"
+			{transport "ammo_box_ger_art" 1 1 2 75}
+			)
 		}
 	}
 	{section "sec_ger_mozzagrogna_flame" "ger" "mp/conquest/section/sec_ger_mozzagrogna_flame"
@@ -1402,6 +1420,9 @@
 			{medium_tank "m4a3_75_cq_cq(ger_ss)" 1 1 5 350}
 			{medium_tank "pz5a_ss_vet_2_cq(ger_ss)" 2 2 5 1450}
 			{at_infantry "bazookers_vet_cq(ger_ss)" 2 2 2 86}
+			(mod "as64_long_lists"
+			{transport "blitz3_6art_ss(ger_ss)" 1 1 2 300}
+			)
 		}
 	}
 	{section "sec_gerss_schnee_eifel_flame" "ger_ss" "mp/conquest/section/sec_gerss_schnee_eifel_flame"
@@ -1478,6 +1499,9 @@
 			{assault_gun "m8_vet_cq_cq" 2 2 4 340}
 			{tank_destroyer "m18_2_2_2_cq" 1 1 5 450}
 			{light_vehicle "np_willysmb_50_2_2_cq" 2 2 3 135}
+			(mod "as64_long_lists"
+			{transport "gmc_art" 1 1 2 200}
+			)
 		}
 	}
 	{section "sec_usa_clerf_castle" "usa" "mp/conquest/section/sec_usa_clerf_castle"
@@ -1531,6 +1555,9 @@
 			{rifle "roadblock_paratroopers_cq_cq(usa)" 3 3 12 206}
 			{at_infantry "bazookers_vet_2_cq(usa)" 1 1 2 42}
 			{at_gun "m1_57mm_vet_cq_cq" 2 2 2 300}
+			(mod "as64_long_lists"
+			{transport "ammo_box_us_art" 1 1 2 50}
+			)
 		}
 	}
 	{section "sec_usa_rhine_dd" "usa" "mp/conquest/section/sec_usa_rhine_dd"
@@ -1539,6 +1566,9 @@
 		{units
 			{medium_tank "m4a3_75_seq_2_2_vet_cq(usa)" 4 4 5 350}
 			{light_tank "m5a1_vet_2_2_cq" 2 2 4 270}
+			(mod "as64_long_lists"
+			{transport "gmc_art" 1 1 2 200}
+			)
 		}
 	}
 	{section "sec_usa_le_fantay" "usa" "mp/conquest/section/sec_usa_le_fantay"
@@ -1548,6 +1578,9 @@
 			{at_gun "m1_57mm_2_cq" 2 2 2 300}
 			{machine_gun "browning_30cal_vet_cq" 2 2 2 110}
 			{rifle "roadblock_rifle_cq_cq(usa)" 2 2 10 145}
+			(mod "as64_long_lists"
+			{transport "ammo_box_us_art" 1 1 2 50}
+			)
 		}
 	}
 	{section "sec_usa_humain" "usa" "mp/conquest/section/sec_usa_humain"
@@ -1556,6 +1589,9 @@
 		{units
 			{assault_gun "churchill_crocodile_cq_cq_cq(usa)" 3 3 4 850}
 			{rifle "smgs_cq_2_cq(usa)" 3 3 12 164}
+			(mod "as64_long_lists"
+			{transport "gmc_art" 1 1 2 200}
+			)
 		}
 	}
 	{section "sec_usa_castle_hill" "usa" "mp/conquest/section/sec_usa_castle_hill"
@@ -1572,6 +1608,9 @@
 		{unit "mp/conquest/unit/sec_usa_luneville_scotts"} {table "mp/conquest/table/sec_usa_luneville_scotts"}
 		{units
 			{assault_gun "m8_2_2_cq" 6 6 4 340}
+			(mod "as64_long_lists"
+			{transport "gmc_art" 1 1 2 200}
+			)
 		}
 	}
 	{section "sec_usa_berdorf_hotel" "usa" "mp/conquest/section/sec_usa_berdorf_hotel"
@@ -1607,6 +1646,9 @@
 			{artillery "m8_howitzer_2_cq_cq" 3 3 2 320}
 			{at_infantry "para_gunner_bazooka_cq_cq(usa)" 2 2 3 58}
 			{machine_gun "browning_30cal_2_vet_cq" 1 1 2 110}
+			(mod "as64_long_lists"
+			{transport "ammo_box_us_art" 1 1 2 50}
+			)
 		}
 	}
 	{section "sec_eng_matilda_frog" "eng" "mp/conquest/section/sec_eng_matilda_frog"
@@ -1615,6 +1657,9 @@
 		{units
 			{medium_tank "mk2a_2_vet_cq" 3 3 4 380}
 			{medium_tank "churchill_crocodile_2_cq" 3 3 4 850}
+			(mod "as64_long_lists"
+			{transport "bedford_art" 1 1 2 300}
+			)
 		}
 	}
 	{section "sec_eng_tulip_troop" "eng" "mp/conquest/section/sec_eng_tulip_troop"
@@ -1632,6 +1677,9 @@
 		{units
 			{assault_gun "cromwell_mk_vi_2_2_cq" 3 3 4 405}
 			{rifle "elites_vet_vet_cq(eng)" 3 3 10 182}
+			(mod "as64_long_lists"
+			{transport "ammo_box_eng_art" 1 1 2 75}
+			)
 		}
 	}
 	{section "sec_rus_zoska_panthers" "rus" "mp/conquest/section/sec_rus_zoska_panthers"
@@ -1648,6 +1696,9 @@
 			{tank_destroyer "marder_3m_cq_cq(eng)" 2 2 4 500}
 			{aa_gun "welberwind_cq_cq(eng)" 1 1 4 300}
 			{light_tank "m5a1_eng_cq_cq" 3 3 4 300}
+			(mod "as64_long_lists"
+			{transport "bedford_art" 1 1 2 300}
+			)
 		}
 	}
 	{section "sec_eng_bakri_guns" "eng" "mp/conquest/section/sec_eng_bakri_guns"
@@ -1665,6 +1716,9 @@
 			{artillery "how_b_cq_vet_cq(eng)" 1 1 2 400}
 			{at_gun "qf6_2_vet_cq" 1 1 2 350}
 			{rifle "aus_fighting_patrol_cq_cq(eng)" 2 2 13 178}
+			(mod "as64_long_lists"
+			{transport "ammo_box_eng_art" 1 1 2 75}
+			)
 		}
 	}
 	{section "sec_eng_tarakan_tunnels" "eng" "mp/conquest/section/sec_eng_tarakan_tunnels"
@@ -1700,6 +1754,9 @@
 			{artillery "bl45_2_2_cq(eng)" 1 1 2 650}
 			{medium_tank "grant_m3_vet_vet_cq" 3 3 5 270}
 			{rifle "riflemans_ind_cq_vet_cq_2_cq(eng)" 2 2 12 160}
+			(mod "as64_long_lists"
+			{transport "ammo_box_eng_art" 1 1 2 75}
+			)
 		}
 	}
 	{section "sec_eng_nadzab_gunners" "eng" "mp/conquest/section/sec_eng_nadzab_gunners"
@@ -1726,6 +1783,9 @@
 		{units
 			{medium_tank "grant_m3_cq_vet_cq" 3 3 5 270}
 			{rifle "riflemans_ind_cq_2_2_cq(eng)" 3 3 12 160}
+			(mod "as64_long_lists"
+			{transport "ammo_box_eng_art" 1 1 2 75}
+			)
 		}
 	}
 	{section "sec_eng_tennis_court" "eng" "mp/conquest/section/sec_eng_tennis_court"
@@ -1821,6 +1881,9 @@
 			{artillery "m31_ground_frame_cq_cq(rus)" 2 2 2 1100}
 			{engineer "sapper_squad_vet_cq(rus)" 1 1 9 135}
 			{assault "shock_assault_43_cq_cq(rus)" 2 2 9 142}
+			(mod "as64_long_lists"
+			{transport "zis5art" 1 1 2 300}
+			)
 		}
 	}
 	{section "sec_rus_captured_nashorn" "rus" "mp/conquest/section/sec_rus_captured_nashorn"
@@ -1864,6 +1927,9 @@
 			{medium_tank "m4a4_cq" 3 1 5 350}
 			{medium_tank "m4a4_firefly_cq" 1 1 5 900}
 			{at_gun "qf6_cq_cq" 2 1 2 350}
+			(mod "as64_long_lists"
+			{transport "bedford_art" 1 1 2 300}
+			)
 		}
 	}
 	{section "sec_usa_creek_chef_du_pont" "usa" "mp/conquest/section/sec_usa_creek_chef_du_pont"
@@ -1916,6 +1982,9 @@
 			{heavy_tank "m4a3e2_jumbo_vet_cq" 1 1 5 700}
 			{medium_tank "m4a3_75_seq_cq_vet_cq(usa)" 3 3 5 350}
 			{rifle "reduced_armored_half_cq_cq(usa)" 2 2 8 217}
+			(mod "as64_long_lists"
+			{transport "gmc_art" 1 1 2 200}
+			)
 		}
 	}
 	{section "sec_rus_olshansky" "rus" "mp/conquest/section/sec_rus_olshansky"
@@ -2359,6 +2428,9 @@
 			{medium_tank "m4a4_tulip_2_cq" 1 1 5 500}
 			{medium_tank "m4a4_cq_vet_2_cq" 2 2 5 400}
 			{tank_destroyer "m4a4_firefly_2_2_2_cq" 1 1 5 900}
+			(mod "as64_long_lists"
+			{transport "bedford_art" 1 1 2 300}
+			)
 		}
 	}
 	; 2026-12-30 owner: "the old engineering section can be renamed mine clearers. Also add mining sections as well."
