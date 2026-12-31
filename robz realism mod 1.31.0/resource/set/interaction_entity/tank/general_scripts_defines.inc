@@ -1971,6 +1971,14 @@
         ;   break_armor no stuff, the test is true and nothing changes [T]. Was: the four rolls for every round.
         ; ALERT robz_tank_break_bullet_shell (2026-11-30): a round with both the bullet and the shell tag wore a body
         ;   plate through: it is taken as a bullet (no crew loss). Costs one stuff test per break_armor.
+        ; 2026-12-31 owner: "They can still wreck, just reduced especially for small arms": a hull plate that a bullet wears through breaks the hull
+        ;   8 times in 10 for 12.7-15 mm and 2 times in 100 for rifle calibre; else the hull is held (robz_pool_floor_hold, safety_pool.inc).
+        ;   The engine keeps one wear value for two boxes closer than 1.2 m, so a thin box inside the hull could break the hull at the
+        ;   next round there. Shells are not touched. sa_wear = this break counts. Was: every worn-through hull plate broke the hull.
+        {if stuff "bullet" {if volume "body"
+            {if stuff "hmgun" {if rand 0.8 {tags add "sa_wear"}} else stuff "bullet15" {if rand 0.8 {tags add "sa_wear"}} else rand 0.02 {tags add "sa_wear"}}
+            {if tagged "sa_wear" {tags remove "sa_wear"} else ("robz_pool_floor_hold")}
+        }}
         {if stuff "bullet" {if stuff "shell" {con "ROBZ-ALERT robz_tank_break_bullet_shell: a round with bullet and shell tags wore a plate through, taken as a bullet, no crew loss, in general_scripts_defines.inc on break_armor"}}}
         ; worker F mine block begin
         ; 2026-12-10 owner: "AT mines should still destroy tanks or at least cripple tanks based on actual historic 1st hand tests":

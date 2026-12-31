@@ -11,6 +11,9 @@
 	;   sac_hmg  HMG 12.7-15 mm                                0.30 / 0.20 / 0.00
 	;   sac_hinc HMG 12.7-15 mm incendiary                     0.30 / 0.20 / 0.10
 	;   Every other argument is the old row unchanged. Was one row for every bullet: engine_brake 0.30, engine_burn 0.10, fire_engine 0.10, crew body charger body driver turret gunner_main turret commander turret gunner2 0.20.
+	; 2026-12-31 owner: "These rounds should mostly kill, crew, stun, and cause component damage" and "Up the 50/dshk  it should only be a bit weaker than it was":
+	;   hull break and wreck chance of each bullet row lowered (pierce_body__body_brake, pierce_body__body_destroy; the old value is beside each
+	;   new one), little for 12.7-15 mm, much for rifle calibre. The crew stun of a bullet is robz_sa_stun (robz_sa_class.inc), below the rows.
 	("robz_sa_class")
 	{if tagged "sac_pis"
 		; sac_pis pistol / SMG: engine brake 0.05, crew 0.05, engine fire 0.00
@@ -36,8 +39,8 @@
 			pierce_gun_breech(0)
 			;--------------------------
 			pierce_body__burn(0)
-			pierce_body__body_brake(0.05)
-			pierce_body__body_destroy(0.01)
+			pierce_body__body_brake(0)	; was 0.05
+			pierce_body__body_destroy(0)	; was 0.01
 			;--------------------------
 			crew_shock_time(0)
 			;--------------------------
@@ -100,8 +103,8 @@
 			pierce_gun_drive_break(0)
 			pierce_gun_breech(0)
 			pierce_body__burn(0)
-			pierce_body__body_brake(0.05)
-			pierce_body__body_destroy(0.01)
+			pierce_body__body_brake(0.005)	; was 0.05
+			pierce_body__body_destroy(0.001)	; was 0.01
 			crew_shock_time(0)
 			pierce_turret__explosive(0)
 			pierce_turret__tear(0)
@@ -157,8 +160,8 @@
 			pierce_gun_drive_break(0)
 			pierce_gun_breech(0)
 			pierce_body__burn(0)
-			pierce_body__body_brake(0.05)
-			pierce_body__body_destroy(0.01)
+			pierce_body__body_brake(0.01)	; was 0.05
+			pierce_body__body_destroy(0.002)	; was 0.01
 			crew_shock_time(0)
 			pierce_turret__explosive(0)
 			pierce_turret__tear(0)
@@ -214,8 +217,8 @@
 			pierce_gun_drive_break(0)
 			pierce_gun_breech(0)
 			pierce_body__burn(0)
-			pierce_body__body_brake(0.05)
-			pierce_body__body_destroy(0.01)
+			pierce_body__body_brake(0.01)	; was 0.05
+			pierce_body__body_destroy(0.002)	; was 0.01
 			crew_shock_time(0)
 			pierce_turret__explosive(0)
 			pierce_turret__tear(0)
@@ -271,8 +274,8 @@
 			pierce_gun_drive_break(0)
 			pierce_gun_breech(0)
 			pierce_body__burn(0)
-			pierce_body__body_brake(0.05)
-			pierce_body__body_destroy(0.01)
+			pierce_body__body_brake(0.045)	; was 0.05
+			pierce_body__body_destroy(0.009)	; was 0.01
 			crew_shock_time(0)
 			pierce_turret__explosive(0)
 			pierce_turret__tear(0)
@@ -328,8 +331,8 @@
 			pierce_gun_drive_break(0)
 			pierce_gun_breech(0)
 			pierce_body__burn(0)
-			pierce_body__body_brake(0.05)
-			pierce_body__body_destroy(0.01)
+			pierce_body__body_brake(0.045)	; was 0.05
+			pierce_body__body_destroy(0.009)	; was 0.01
 			crew_shock_time(0)
 			pierce_turret__explosive(0)
 			pierce_turret__tear(0)
@@ -367,6 +370,7 @@
 	{if stuff "bullet" {if not tagged "sac_pis" {if not tagged "sac_rb" {if not tagged "sac_rap" {if not tagged "sac_rinc" {if not tagged "sac_hmg" {if not tagged "sac_hinc"
 		{con "ROBZ-ALERT robz_sa_row_missed: a bullet pierce got no calibre class tag, no bullet row ran, in tank_light.inc on pierce"}
 	}}}}}}}
+	("robz_sa_stun")	; 2026-12-31: short crew stun of a bullet that goes through hull or turret (robz_sa_class.inc). Was: no stun from bullets
 	("robz_sa_class_clear")
 	;///////////////////////////////////////////////////////// ptr
 	; 2026-12-04 owner: "Rounds and scripts": AT rifle / 20 mm AT rifle class [E]: engine brake 0.50, crew 0.25 for each 0.20 roll, engine fire 0.05.

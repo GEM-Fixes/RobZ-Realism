@@ -194,6 +194,10 @@ tank burns one time in ten from normal and armour-piercing bullets, where it bur
 fire no longer wears down truck and car bodies, so the target to aim for is the engine, the tyres and the crew. Helmets
 now protect only where the real item did, so berets, cloth caps and cork helmets give no armour while steel helmets do.
 
+Armoured cars and light tanks: bullets that go through still kill the crew and break parts, and can now stun the crew for two or
+three seconds, but they wreck the vehicle less often. Rifle-calibre armour-piercing rounds are more a threat than a killer
+now; the .50 and the DShK are only a little weaker than before. Not yet tested in a match.
+
 In AS64 versions with a burst mode of their own, its button replaces the RobZ one in Enhanced. It also covers coaxial
 machine guns, and a gun keeps its target and its aim between two bursts. Every unit starts in burst mode, as before.
 AS64 1.3.0 and 1.3.1, Classic and the original game keep the RobZ button. Not yet tested in a match.

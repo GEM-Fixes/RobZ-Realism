@@ -8728,6 +8728,33 @@ medium and heavy tanks the engine break argument of a bullet falls from 1.00 to 
 Not done: the comment in the 4 tank class files still points at tank.inc; which ammo file the .50 API belt uses is
 [I] (hmgun.inc assumed); armoured car bullet ammo fire 0.05 kept as it was.
 
+### Bullets: hull break, wreck, damage count, wear and stun (2026-12-31)
+
+Owner 2026-12-31: "We should probably fractionalize these for the penetration counter based on realistic amounts so that they do not over
+perform", "They can still wreck, just reduced especially for small arms", "Up the 50/dshk  it should only be a bit weaker than it was".
+Not run in the game [T]. Every chance is an estimate [E], tuned in the armour simulation (side, 50 m).
+
+Hull break / wreck argument per hull pierce (pierce_body__body_brake / pierce_body__body_destroy; the wreck argument is multiplied by 0.75 in the
+script). Old: 0.05 / 0.03 armoured car, 0.05 / 0.01 light tank, every class. Medium and heavy tanks: 0 / 0, unchanged.
+
+| class              | armoured car  | light tank    |
+|--------------------|---------------|---------------|
+| sac_pis            | 0 / 0         | 0 / 0         |
+| sac_rb             | 0.005 / 0.002 | 0.005 / 0.001 |
+| sac_rap, sac_rinc  | 0.01 / 0.004  | 0.01 / 0.002  |
+| sac_hmg, sac_hinc  | 0.045 / 0.027 | 0.045 / 0.009 |
+
+| round                        | damage count per pierce | old | worn hull plate breaks the hull | old | stun chance, seconds |
+|------------------------------|-------------------------|-----|---------------------------------|-----|----------------------|
+| pistol, SMG                  | 0                       | 0   | 0.02                            | 1   | none                 |
+| rifle / MG ball              | 0                       | 0   | 0.02                            | 1   | 0.10, 2 s            |
+| rifle-calibre AP, incendiary | 0.08                    | 0   | 0.02                            | 1   | 0.20, 2 s            |
+| 12.7 mm, .50                 | 0.9                     | 1   | 0.8                             | 1   | 0.30, 3 s            |
+| 15 mm                        | 1                       | 1   | 0.8                             | 1   | 0.30, 3 s            |
+
+The stun is new (old: none), one in 8 s per vehicle, hull or turret pierce only. Files: tank_*.inc, robz_sa_class.inc, penetration_safety.inc,
+general_scripts_defines.inc ({on break_armor}).
+
 ## 0zzzj. Small arms: penetration tables on the LMG range scale, AP rounds, AP in the loads
 
 Owner 2026-12-04 (Set 150): "Rounds and scripts"; "Some rounds I believe are named ap like the US 50 and SMK(H) on

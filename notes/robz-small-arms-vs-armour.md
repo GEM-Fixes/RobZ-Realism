@@ -609,3 +609,16 @@ in the timer); robz_sw_repair_untracked (a repair with no sw_any: free branch).
 | 3   | Riddled body             | a: cosmetic and report only; b: lower top speed at step 4                 | a    |
 | 4   | Crew in the cab          | a: bullets hit crew by themselves (seat bones); b: extra roll at step 2   | a    |
 | 5   | Cars and motorcycles too | a: trucks, cars, motorcycles; b: trucks only first                        | b    |
+
+## 13. Built 2026-12-31: bullets wreck less, stun more
+
+Values and old values: BALANCE.md 0zzzk. Not run in the game [T].
+- Cause of the many wrecks [V script, simulation]: three paths add up. The class rows break or wreck the hull per pierce; every 12.7 mm pierce added 1
+  to the damage count (11 = knock-out); and a worn plate broke the hull. The engine keeps one wear value for boxes closer than 1.2 m, so a thin
+  box inside the hull wore out and the next round there broke the hull with no roll.
+- Wear is held with robz_pool_floor_hold, the define that the safety pool already uses.
+- Simulated wrecks in 100 armoured cars (5 types, 20 runs each, side, 50 m) after 10 / 15 / 20 / 30 / 60 hits:
+  .50 AP 13 / 61 / 92 / 100 / 100 (was 30 / 88 / 95 / 100 / 100); .50 ball 8 / 34 / 69 / 81 / 97 (was 9 / 46 / 72 / 85 / 98);
+  DShK AP 17 / 66 / 92 / 100 / 100 (was 23 / 73 / 94 / 100 / 100).
+- Light tanks (3 types): .50 AP 2 / 5 / 25 / 53 / 67 (was 5 / 15 / 33 / 62 / 67); DShK AP 3 / 7 / 18 / 52 / 67 (was 2 / 8 / 33 / 67 / 67).
+- Not simulated with the final values: 15 mm rounds, other ranges and angles, medium and heavy tanks.

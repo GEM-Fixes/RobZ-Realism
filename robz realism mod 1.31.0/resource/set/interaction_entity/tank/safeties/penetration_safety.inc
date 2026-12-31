@@ -13,10 +13,19 @@
 	; ALERT robz_pierce_count_tag_stale (2026-12-06, job scrfix1): see notes/robz-script-alerts.md
 	{if stuff "bullet"
 		{if tagged "pc_hm" {tags remove "pc_hm"} {con "ROBZ-ALERT robz_pierce_count_tag_stale: tag pc_hm was still on the vehicle at the next bullet pierce, its remove did not run, in penetration_safety.inc on pierce"}}
+		; 2026-12-31 owner: "We should probably fractionalize these for the penetration counter based on realistic amounts so that they do not over
+		;   perform" and "Up the 50/dshk  it should only be a bit weaker than it was": a .50 or 12.7 mm pierce counts 9 times in 10, a 15 mm one
+		;   always, rifle calibre AP and incendiary 8 times in 100; rifle ball and pistol count nothing, as since 2026-12-06. Was: every 12.7 and
+		;   15 mm pierce counted, no rifle calibre one.
 		{if stuff "hmgun"
-			{tags add "pc_hm"}
+			{if rand 0.9 {tags add "pc_hm"}}
 			else stuff "bullet15"
 			{tags add "pc_hm"}
+			else stuff "pistol"
+			else stuff "ap"
+			{if rand 0.08 {tags add "pc_hm"}}
+			else stuff "inc"
+			{if rand 0.08 {tags add "pc_hm"}}
 		}
 		{if tagged "pc_hm"
 		{if volume "body"

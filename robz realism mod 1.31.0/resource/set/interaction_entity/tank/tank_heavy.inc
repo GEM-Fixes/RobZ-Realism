@@ -367,6 +367,7 @@
 	{if stuff "bullet" {if not tagged "sac_pis" {if not tagged "sac_rb" {if not tagged "sac_rap" {if not tagged "sac_rinc" {if not tagged "sac_hmg" {if not tagged "sac_hinc"
 		{con "ROBZ-ALERT robz_sa_row_missed: a bullet pierce got no calibre class tag, no bullet row ran, in tank_heavy.inc on pierce"}
 	}}}}}}}
+	("robz_sa_stun")	; 2026-12-31: short crew stun of a bullet that goes through hull or turret (robz_sa_class.inc). Was: no stun from bullets
 	("robz_sa_class_clear")
 	;///////////////////////////////////////////////////////// ptr
 	; 2026-12-04 owner: "Rounds and scripts": AT rifle / 20 mm AT rifle class [E]: engine brake 0.50, crew 0.25 for each 0.20 roll, engine fire 0.05.

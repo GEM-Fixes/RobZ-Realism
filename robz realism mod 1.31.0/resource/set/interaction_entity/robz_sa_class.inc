@@ -81,3 +81,33 @@
 	{tags remove "sac_pis"} {tags remove "sac_rb"} {tags remove "sac_rap"}
 	{tags remove "sac_rinc"} {tags remove "sac_hmg"} {tags remove "sac_hinc"}
 )
+
+; 2026-12-31 owner: "These rounds should mostly kill, crew, stun, and cause component damage": new define. Was: bullets never stunned.
+; robz_sa_stun: a bullet that goes through the hull or the turret can stun the crew for a short time (define crew_shock).
+;   Chance and seconds by class: rifle ball 0.10 / 2, rifle AP and incendiary 0.20 / 2, HMG 0.30 / 3, pistol none.
+;   The tag robz_sa_st allows one such stun in 8 s, so a belt cannot hold a vehicle stunned.
+;   Used by tank/tank_light, tank_medium, tank_heavy and tank_armoredcar.inc, after the bullet rows and before robz_sa_class_clear.
+;   sas_v, sas_2, sas_3 live only inside this define.
+(define "robz_sa_stun"
+	{if tagged "robz_sa_st" else operatable
+		{if volume "body" {tags add "sas_v"} else volume "turret" {tags add "sas_v"}}
+		{if tagged "sas_v"
+			{tags remove "sas_v"}
+			{if tagged "sac_hmg" {if rand 0.30 {tags add "sas_3"}}
+				else tagged "sac_hinc" {if rand 0.30 {tags add "sas_3"}}
+				else tagged "sac_rap" {if rand 0.20 {tags add "sas_2"}}
+				else tagged "sac_rinc" {if rand 0.20 {tags add "sas_2"}}
+				else tagged "sac_rb" {if rand 0.10 {tags add "sas_2"}}
+			}
+			{if tagged "sas_3"
+				{tags remove "sas_3"} {tags add "robz_sa_st"}
+				("crew_shock" crew_shock_time(3))
+				{delay 8 {tags remove "robz_sa_st"}}
+				else tagged "sas_2"
+				{tags remove "sas_2"} {tags add "robz_sa_st"}
+				("crew_shock" crew_shock_time(2))
+				{delay 8 {tags remove "robz_sa_st"}}
+			}
+		}
+	}
+)
