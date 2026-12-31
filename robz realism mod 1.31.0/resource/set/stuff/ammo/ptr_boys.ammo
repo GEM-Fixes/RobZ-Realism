@@ -1,0 +1,17 @@
+{bullet	; 2026-12-30 owner: "the split is only done for guns that were truly different or are across nations that would get a multiplier" - .55 Boys round of its own, was ptr.ammo (now the 14.5 mm round of the PTRD and PTRS only). The word ptr stays as a tag for the damage scripts
+	{tag "small zenite ptr pierce"}
+	{inventory
+		{size 2 1 }
+		{weight 20}
+		{block 5}
+	}
+	{mass 0.13}	; one inventory unit = one cartridge, .55 Boys (13.9x99B) about 130 g [K]
+	;{trace
+	;	{view "/texture/fx/trace4"
+	;		{ScaleY 0.28}
+	;		{Light 2}
+	;	}
+	;	{length 8.0}
+	;}
+	{entity "ptr_ammo"}
+}

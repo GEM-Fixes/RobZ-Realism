@@ -1,0 +1,17 @@
+{bullet	; 2026-12-30 owner: "the split is only done for guns that were truly different or are across nations that would get a multiplier" - 7.92x94 round of the PzB 39, was ptr.ammo (now the 14.5 mm round of the PTRD and PTRS only). The word ptr stays as a tag for the damage scripts
+	{tag "small zenite ptr pierce"}
+	{inventory
+		{size 2 1 }
+		{weight 20}
+		{block 5}
+	}
+	{mass 0.084}	; one inventory unit = one cartridge, 7.92x94 Patrone 318 about 84 g [K]
+	;{trace
+	;	{view "/texture/fx/trace4"
+	;		{ScaleY 0.28}
+	;		{Light 2}
+	;	}
+	;	{length 8.0}
+	;}
+	{entity "ptr_ammo"}
+}

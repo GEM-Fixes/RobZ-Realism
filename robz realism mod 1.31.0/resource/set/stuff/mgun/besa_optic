@@ -1,6 +1,6 @@
 {from "browning_m19"
 	{mass 21.5}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 21.5 kg, BESA 7.92 mm 47 lb [K]; was 14 from browning_m19
-	{filling "ammo mg_mauser belt" 225}
+	{filling "ammo mg_besa belt" 225}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": own belt, was ammo mg_mauser belt
 	{entity "besa"}
 	{fireSound "layered/mguns/besa_burst_b/near/"} ;LSWAS 	{fireSound	"mgun/besa_burst/"}
 	{tag "ls_besa_burst_b"} ;LS

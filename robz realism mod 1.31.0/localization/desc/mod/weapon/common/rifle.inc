@@ -1,7 +1,7 @@
 ; desc/weapon/* of stuff common rifle : keys this mod changed or added
 ; mod part
 ; changed from vanilla
-; [changed] stuff rifle/ptr/boyes | takes ptr, ptr.fg
+; [changed] stuff rifle/ptr/boyes | takes ptr_boys
 {"boyes" "Boys .55 Mk.I"}
 ; [changed] stuff rifle/de_lisle | takes rifle
 {"de_lisle" "De Lisle Carbine"}

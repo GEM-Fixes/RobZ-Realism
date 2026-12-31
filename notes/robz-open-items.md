@@ -3057,6 +3057,8 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   Buzoganyveto at a crate; (2) Bishop, 15 cm sIG 33, Obice 210: first shot and refill; (3) a Veteran and an
                   Elite gun of Conquest shows its name; (4) game.log has no "No Stuff found" for a supply row; (5) an elite Mosin
                   sniper (guard_sniper_elite) who has fired gets his special clips back at a crate [T].
+                  (6) the four game checks of the last section of robz-resupply.md (BESA, Boys, PzB 39 and Suomi rounds, PTRD
+                  team, 2-inch mortar, an older Conquest save) [T].
             N-954 OPEN 2026-12-30 the cook-off tag of the Bishop still says robz_cki_s_bullet89_fg (build/loadgate); its rounds are
                   bullet88 eng now. Run loadgate_gen.js for it and look at the cook-off [I].
 
@@ -6902,7 +6904,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   distance, none above 0 at game 165; sdlx 0 errors; ialint same 9 findings.
                   NOT DONE: per-calibre rifle ball tables (all use sS); rifleman AP; AP in drums
                   and magazines; S.m.K.(H); by-year limits on rounds (Gates of Hell base); Suomi on
-                  the Tokarev table (shares the ppsh magazine); em2 / em2_vet left.
+                  the Tokarev table (shares the ppsh magazine; own 9x19 drum since 2026-12-30); em2 / em2_vet left.
                   OPEN: car.inc and moto.inc not split: engine break 0.10 for every bullet, and
                   any bullet tagged inc burns them, so the new B-32 rounds set cars on fire.
             N-153 OWNER  05:02 2026-12-04 floor boxes: "The floor should just be made to not interact

@@ -12,12 +12,27 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Separate rounds for the BESA, Boys, PzB 39 and Suomi; every resupply checked by the game's own rules (2026-12-30, not run in the game)
+
+Owner: "Split ammo if there is an overlap like that.", "Fix the french ones", "Validate that allow weapons can resupply through the exact code.", then: "the split is only done for guns that were truly different or are across nations that would get a multiplier".
+- Split, because the guns are different and a captured or imported gun got the price of another one:
+  - BESA belt (mg_besa.belt.red). German MG 34, MG 42 and ZB 53 no longer draw it at 10 times the price, and the BESA no longer takes Mauser belts.
+  - Anti-tank rifles: ptr is the 14.5 mm round of the PTRD and PTRS only; new ptr_boys (.55 Boys) and ptr_pzb (7.92x94 of the PzB 39). The captured PTRD of the Ostfront costs 10 times the home price now.
+  - Suomi drum (suomi_drum, 9x19 mm). It was the PPSh drum with 7.62x25 mm rounds. The captured PPSh of the Axis minors costs 10 times the home price now.
+- All other shared rounds stay shared: the guns fire the same cartridge, or no army has a wrong price from it.
+- French 155 mm: 1 shell per hand-out for 150 points as captured ammunition (80 from a crate, which holds no more), 15 for the Axis minors. Was 3 shells for 20.
+- Vehicles that carried a round their gun cannot fire: Black Prince, 3-inch Gun Carrier (Bren), P40 (Breda 38), ZSU-37 (it loaded the German 37 mm round and got nothing back), four spare half-track files.
+- British 2-inch mortar: at most 16 rounds of each type. With more, the inventory was full, the truck still paid and the rounds were lost.
+- New soldier ost_at_rifle_ptrd_asst: the assistant of the PTRD team, as the old one but with 14.5 mm rounds.
+- Older saves: no name of a round is gone. The old belt stays as mg_mauser.belt.red.ammo for saves only, and old rounds still fit the Boys, PzB 39 and Suomi. New rounds come from the next resupply.
+- New check: tests/conquest/check_resupply_exact.py. Values: BALANCE.md 0zzzzzzzzz_Q.
+
 ## Resupply for every weapon, British prices, missing names (2026-12-30, not run in the game)
 
 Owner: "Check for missing locals in conquest there definitely is still some. Also some weapons recently added still can't reload in 44-45 mode, and I assume others like the m8 for the Commonwealth", "Britain is exempt from the 10x multiplier in cost", "The buzogany needs reuspllied now too".
 - Britain pays the home price for lend-lease ammunition, no longer 10 times as much. The M8 Scott now gets a full hand-out from a crate.
   Captured ammunition stays at 10 times the price. Owner, asked if the exemption covers it: "2b" (lend-lease only).
-- Axis minor heavy shells cost as much as those of the other armies: 210 mm 40 (was 5), 149 mm 15 (was 5), three French 155 mm 20 (was 2).
+- Axis minor heavy shells cost as much as those of the other armies: 210 mm 40 (was 5), 149 mm 15 (was 5), three French 155 mm 20 (was 2; changed later the same day, see above).
   Owner: "1a".
 - US bazookas and the Willys with 2 bazookas reload again: since 2026-11-30 their supply rows named no round.
 - New supply rows for weapons that had none: 44M Buzoganyveto, captured BM-13, BM-8-48, sWG 41 and 25-pdr, Nebelwerfer 41 of the Axis minors, smoke launchers of the Panther D,

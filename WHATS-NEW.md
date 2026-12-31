@@ -261,6 +261,9 @@ Armour-piercing belts, magazines and clips come back from supply too, up to 100 
 Infantry ammunition trucks, crates and small crates also refill anti-aircraft guns, light tank guns and anti-tank guns
 below 50 mm, and foreign weapons that your side buys. The Japanese 20 mm anti-tank rifle reloads again.
 US bazookas, the Bishop, the 44M Buzoganyveto and captured rocket launchers reload too.
+The BESA, the Boys, the PzB 39 and the Suomi have their own rounds now, so a captured PTRD or PPSh costs the captured
+price and German machine guns no longer pay for British belts. Captured French 155 mm shells cost as much as other
+captured shells of that size.
 
 ## Bleeding and bandages
 

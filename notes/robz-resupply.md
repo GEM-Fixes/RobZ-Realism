@@ -63,8 +63,8 @@ S = box_ammo_small_<side>, K-eng = kangaroo_eng, para = para_ammo, T / T-art = g
 | hmgun                      |    30 |        300 |   250 | 12 | eng T art+inf H K S B; rus T art+inf H S B; para |
 | hmgun                      |    30 |        400 |   250 |  5 | T-us-art T-us-inf H-us S-us B-us-inf |
 | hmgun                      |    50 |        300 |   250 |  2 | T T-art |
-| mg_mauser belt red         |   100 |       1000 |   250 |  1 | T-eng-inf |
-| mg_mauser belt red         |   100 |       1500 |   250 |  1 | T-eng-art |
+| mg_besa belt red (1)       |   100 |       1000 |   250 |  1 | T-eng-inf |
+| mg_besa belt red (1)       |   100 |       1500 |   250 |  1 | T-eng-art |
 | mg_mauser belt             |   100 |       1000 |   250 |  2 | T-ger-inf T-axm-inf |
 | mg_mauser belt             |   100 |       1500 |   250 |  2 | T-ger-art T-axm-art |
 | mg_mauser belt             |    50 |        300 |   250 |  4 | H-ger S-ger B-ger-inf B-axm-inf |
@@ -96,11 +96,13 @@ S = box_ammo_small_<side>, K-eng = kangaroo_eng, para = para_ammo, T / T-art = g
 | zb30_mag                   |    60 |        300 |   250 |  4 | T-ger-inf H-ger S-ger B-ger-inf |
 | zb30_mag                   |    60 |        600 |   250 |  1 | T-ger-art |
 
+(1) "mg_mauser belt red" until 2026-12-30.
+
 ## Machine gun rows left as they were (max already 250 or less)
 
 107 rows: 13x96, 6_5mgun, 8x56 and 8x59 (inf tables), LSM26_mag, bar_mag, breda_mag, bredam38_belt,
 bredasafat_belt, bren_mag (56 / 224), british303_belt (50 / 250), bullet15, dp27_mag (141, 235), dt29_mag
-(200, 240), gabauer_belt, lewis_mag, m1941lmg_mag, mg_mauser belt red (50 / 225), mgun green, mgun red,
+(200, 240), gabauer_belt, lewis_mag, m1941lmg_mag, mg_besa belt red (50 / 225), mgun green, mgun red,
 mgun (90 / 180, jap), ravelli_belt, rus_mg_belt (50 / 250), solothurn31m_mag, springfield_belt (50 / 250),
 zb30_mag (40 / 200), zb_vz26_mag. Full line list: E:\arsenal-tmp\wave23\mgsupply.records.md.
 
@@ -119,7 +121,7 @@ machine gun ammunition; after a resupply they can only be topped back up to 250 
 | btr/m3_usa/m3_usa_body.inc                       | springfield_belt (ap)      | 500 / 2000 |
 | btr/m3_usa/m3_usa_body.inc                       | hmgun ap                   | 800        |
 | btr/sdkfz251_1/sdkfz251_1_body.inc, _late_body   | mg_mauser drum             | 2500       |
-| tank_heavy/churchill_mk_vii/churchill_kangaroo   | hmgun / mg_mauser belt red | 2000 / 5000|
+| tank_heavy/churchill_mk_vii/churchill_kangaroo   | hmgun / mg_besa belt red   | 2000 / 5000|
 
 ## What changes in play
 
@@ -374,9 +376,8 @@ File: resource/properties/resupply_generic.inc. Values: BALANCE.md 0zzzzzzzzz_O.
   Do not give mosin_s_elite the filling "sniper_clip mosin_fg": 4 Conquest snipers carry it with plain clips.
   In the file name, "mauser" and "mosin_rifle" would give explosive rounds to every rifleman, because the first part of the
   rule does not look at his kit.
-- Seen, not changed: "mg_mauser belt red" in the German artillery lists (value 10) also goes to every German MG 34, MG 42
-  and ZB 53, up to 250 rounds and 30 points for each gun. It is the belt of the British BESA (same 7.92 mm round, red tracer),
-  so it has the 10x price of captured ammunition. Asked about on 2026-12-30.
+- Until 2026-12-30 "mg_mauser belt red" in the German artillery lists (value 10) also went to every German MG 34, MG 42
+  and ZB 53. The BESA has its own belt now, see the last section.
 - Rows "7,5x55" and "9x19b" name no item: off since 2026-12-30.
 
 Game checks [T]:
@@ -394,8 +395,7 @@ File: resource/properties/resupply_generic.inc. Values: BALANCE.md 0zzzzzzzzz_P.
   nine sides in every year with Conquest, and must end with "All correct." Run it after a new gun, card, round or supply row.
 - Britain: lend-lease (US) ammunition at the home price in all British lists. Captured ammunition (German, Italian, Japanese,
   Soviet) stays at 10x there; owner: "2b". The other armies keep the 10x price for both.
-- Axis minor heavy shells, owner: "1a": 210 mm 40, 149 mm 15, three French 155 mm 20. The 20 in the German and US lists is
-  itself a 10x price for captured shells (home price 2 before this change).
+- Axis minor heavy shells, owner: "1a": 210 mm 40, 149 mm 15. French 155 mm: see the next section.
 - Captured heavy rounds that empty a whole crate, and US 240 mm flares from trucks only: kept, owner "3a", "4a".
 - A row dearer than its source holds gives nothing (rule 2). Those rows now cost exactly what the source holds.
 - Words of a {tag} line do not count in a row (rule 1): "bazooka" "ap" "cumulative_small" gave nothing for a month.
@@ -407,3 +407,47 @@ Game checks [T]:
 1. An M8 Scott on a British card and a US bazooka team at a crate, 1944-45.
 2. A Bishop, a 15 cm sIG 33 and an Obice 210: the first shot and a refill.
 3. A Buzoganyveto at an Axis minor artillery truck and crate: up to 4 rockets.
+
+# Own rounds for different guns, and the check by the game's own rules
+
+2026-12-30. Owner: "Split ammo if there is an overlap like that.", then "the split is only done for guns that were truly different or are across nations that would get a multiplier".
+Values: BALANCE.md 0zzzzzzzzz_Q. [T]: not run in game.
+
+## When a round gets its own name
+
+Only when the guns are truly different, or armies share it and one of them pays the 10x price of captured or imported ammunition.
+The reason: a supply row has one price for one round. Two guns that share a round share its price too.
+
+| round                  | guns                 | was                | why                                                              |
+|------------------------|----------------------|--------------------|------------------------------------------------------------------|
+| mg_besa belt red       | BESA                 | mg_mauser belt red | German machine guns drew it at 10x, the BESA drew Mauser belts   |
+| ptr_boys               | Boys (.55)           | ptr                | three calibres in one round; the captured PTRD had the home price |
+| ptr_pzb                | PzB 39 (7.92x94)     | ptr                | the same                                                         |
+| ptr                    | PTRD, PTRS (14.5)    | ptr                | keeps the name                                                   |
+| suomi_drum             | Suomi (9x19)         | ppsh_mag           | another calibre; the captured PPSh had the home price            |
+
+Different guns that still share a round, because no army has a wrong price from it: 37 mm PaK 36 and KwK 38(t), leIG 18 and the 75 mm Skoda
+mountain gun, Panzerschreck and Raketenwerfer 43, 155 mm M114 and Long Tom, 8.8 cm Flak 41 and Pak 43. The B-4 and the US 8-inch have own rounds since long.
+
+- Damage scripts ask for "ptr". The new rounds have it as a tag: a tag counts for scripts and for loading, not for a supply row.
+- Saves [V code, GetStuff]: a save finds a round by the words of its file name. A name without a file gives "No Stuff found (may lead to crash)".
+  So a renamed round keeps its old file: mg_mauser.belt.red.ammo is there for saves only. ptr.ammo and ppsh_mag.ppsh_ammo.ammo carry the new
+  words as tags, so a Boys, PzB 39 or Suomi man of an older save can fire what he has.
+
+## check_resupply_exact.py
+
+python tests/conquest/check_resupply_exact.py "robz realism mod 1.31.0" "<game folder>"   (one to four minutes, run it alone)
+
+It follows the AS64 resupply code function by function (a copy in Python, not the game): every vehicle, gun and soldier of every side and year
+fires everything, then takes from every supply unit of its side until nothing more comes. It must end with "All correct." Last run: 5298 units, 19873 weapons.
+It finds what check_supply_and_names.py cannot: rounds of another gun at a higher price, a round the gun cannot fire, and points paid for lost rounds.
+
+- Lost rounds [V code, TakeStock]: FindPlace may answer "yes, after rearranging", nothing is rearranged, the source pays and the rounds are gone.
+  This is why the British 2-inch mortar stops at 16 rounds of a type; 18 still lost some.
+- The main weapon takes a round only up to its start load; every other weapon takes each fitting round up to the row's max.
+
+Game checks [T]:
+1. A Churchill or Cromwell (BESA), a Boys team, a PzB 39 team, a Finn with a Suomi: fire and refill at a crate; game.log without "No Stuff found".
+2. The Ostfront PTRD team: the assistant's rounds fit the rifle, a refill costs 10 points.
+3. A British 2-inch mortar man at a truck: 16 rounds, then the points stop falling.
+4. A Conquest save from before this change with British tanks and a Boys team loads, and they fire.

@@ -18,7 +18,7 @@
 {"arl" "Missile"}
 ; [vanilla] stuff bazooka/bazooka.ammo | used by bazooka, doublebazooka
 {"bazooka" "Bazooka M1A1"}
-; [vanilla] stuff mgun/besa | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red
+; [vanilla] stuff mgun/besa | takes mg_besa.belt.red
 {"besa" "B.E.S.A."}
 ; [vanilla] stuff special/binocular | weight 10 | takes mortar81.us.fg.light, light
 {"binocular" "Binocular"}
@@ -82,15 +82,15 @@
 {"m12_shotgun" "M12 Shotgun"}
 ; [vanilla] stuff rifle/mauzer | takes mauser_clip.mauser.mauser_rifle, mauser_clip.mauser.mauser_rifle.fg
 {"mauzer" "Karabiner 98k"}
-; [vanilla] stuff mgun/mg34 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [vanilla] stuff mgun/mg34 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg34" "MG 34"}
 ; [vanilla] stuff mgun/mg34_tower
 {"mg34_tower" "MG 34"}
-; [vanilla] stuff mgun/mg34_x2 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red
+; [vanilla] stuff mgun/mg34_x2 | takes mg_mauser.belt, mg_mauser.belt.ap
 {"mg34_x2" "2x MG 34"}
 ; [vanilla] stuff mgun/mg37 | takes mgun, mgun.green, mgun.red
 {"mg37" "MG 37(t)"}
-; [vanilla] stuff mgun/mg42 | weight 11.5 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [vanilla] stuff mgun/mg42 | weight 11.5 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg42" "MG 42"}
 ; [vanilla] no stuff file gives this key
 {"mguncolt" "Colt MG"}

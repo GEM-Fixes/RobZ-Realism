@@ -36,6 +36,7 @@ files: change them by hand. The check reads them, and `--fix` writes `men` and `
 2. `python3 make_conquest_lists.py plan.json "../../robz realism mod 1.31.0"`
 3. `python3 check_conquest_data.py "../../robz realism mod 1.31.0"` must end with "All correct."
 4. `python3 check_supply_and_names.py "../../robz realism mod 1.31.0" "<game folder>"` too: every weapon can be resupplied and everything has a name.
+5. `python3 check_resupply_exact.py "../../robz realism mod 1.31.0" "<game folder>"` after a change of rounds, loads or supply rows: the game's own resupply rules, unit by unit. One to four minutes, run it alone.
 
 After a new price or crew of a card steps 2 and 3 are enough; `--fix` in step 3 does the battalions without an `id`.
 An `id` never changes: saves and running operations keep it.

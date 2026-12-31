@@ -102,8 +102,8 @@
 		{box
 			{item "ammo mortar81 eng fg" 44}
 			{item "ammo mortar81 eng wp" 12}
-			{item "ammo mgun red" 1100}
-			{item "bren" filling "ammo mgun red" 28 {user "mgun"}}
+			{item "ammo bren_mag" 1100}	; 2026-12-30 owner: "Validate that allow weapons can resupply through the exact code" - was ammo mgun red, the Bren cannot reload it
+			{item "bren" filling "ammo bren_mag" 28 {user "mgun"}}	; 2026-12-30 owner: "Validate that allow weapons can resupply through the exact code" - was filling ammo mgun red
 		}
 	}
 	{Weaponry

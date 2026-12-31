@@ -190,8 +190,10 @@
 {"m1941lmg_mag" "M1941 Johnson LMG Magazine (.30-06 Springfield 7.62x63mm)"}
 ; [new] stuff ammo/magazines/mg_mauser.belt.ammo | weight 1 | used by besa, besa_mount, besa_optic, mg13_x2 +13 more
 {"mg_mauser belt" "7.92x57mm Mauser belt w/green tracer"}
-; [new] stuff ammo/magazines/mg_mauser.belt.red.ammo | weight 1 | used by besa, besa_mount, besa_optic, mg13_x2 +13 more
-{"mg_mauser belt red" "7.92x57mm belt w/red tracer"}
+; [new] stuff ammo/magazines/mg_besa.belt.red.ammo | weight 1 | used by besa, besa_mount, besa_optic
+{"mg_besa belt red" "7.92x57mm BESA belt w/red tracer"}
+; old name, older saves only (stuff ammo/magazines/mg_mauser.belt.red.ammo)
+{"mg_mauser belt red" "7.92x57mm BESA belt w/red tracer"}
 ; [new] stuff ammo/magazines/mg_mauser.drum.ammo | weight 2 | used by mg34, mg34_mount_optic, mg34_optic, mg34_stan +7 more
 {"mg_mauser drum" "7.92x57mm Mauser drum magazine w/tracer"}
 ; [new] stuff ammo/magazines/mosin_clip.mosin54r.mosin_rifle.ammo | weight 10 | used by mosin, mosin_s, svt40
@@ -212,8 +214,14 @@
 {"ppd40_mag ppsh_ammo" "PPD-40 Drum Magazine (7.62x25mm Tokarev)"}
 ; [new] stuff ammo/magazines/pps43_mag.ammo | weight 2.8571 | used by pps43
 {"pps43_mag" "PPS-43 Stick Magazine (7.62x25mm Tokarev)"}
-; [new] stuff ammo/magazines/ppsh_mag.ppsh_ammo.ammo | weight 1.4084 | used by ppsh, suomi_m31, suomi_m31r
+; [new] stuff ammo/magazines/ppsh_mag.ppsh_ammo.ammo | weight 1.4084 | used by ppsh
 {"ppsh_mag ppsh_ammo" "PPSh-41 Drum Magazine (7.62x25mm Tokarev)"}
+; [new] stuff ammo/magazines/suomi_drum.ammo | used by suomi_m31, suomi_m31r
+{"suomi_drum" "Suomi KP/-31 Drum Magazine (9x19mm Parabellum)"}
+; [new] stuff ammo/ptr_boys.ammo | used by boyes
+{"ptr_boys" ".55 Boys AT-Rifle Rounds"}
+; [new] stuff ammo/ptr_pzb.ammo | used by pzb39
+{"ptr_pzb" "7.92x94mm PzB 39 AT-Rifle Rounds"}
 ; [new] stuff ammo/magazines/ppsh41_mag.ammo | weight 2.8571 | used by ppsh41
 {"ppsh41_mag" "PPSh-41 Stick Magazine (7.62x25mm Tokarev)"}
 ; [new] stuff ammo/magazines/springfield_clip.ammo | weight 10 | used by johnson, m1903, m1903a4

@@ -26,11 +26,11 @@
 {"danuvia_39m" "Danuvia 39M"}
 ; [new] stuff smg/danuvia_43m | takes 9x25
 {"danuvia_43m" "Danuvia 43M"}
-; [new] stuff smg/suomi_m31 | takes ppsh_mag.ppsh_ammo
+; [new] stuff smg/suomi_m31 | takes suomi_drum
 {"suomi_m31" "Suomi M31"}
 ; [new] stuff smg/ppd40 | takes ppd40_mag.ppsh_ammo
 {"ppd40" "PPD 40"}
-; [new] stuff smg/suomi_m31r | takes ppsh_mag.ppsh_ammo
+; [new] stuff smg/suomi_m31r | takes suomi_drum
 {"suomi_m31r" "Suomi KP/-31"}
 ; [new] stuff smg/mp38 | takes mp40_mag
 {"mp38" "MP 38"}

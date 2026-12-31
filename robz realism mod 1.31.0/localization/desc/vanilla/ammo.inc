@@ -199,7 +199,7 @@
 ; [vanilla] stuff bazooka/piatrocket.ammo | used by piatrocket
 {"piatrocket" "AT PIAT projectile"}
 ; [vanilla] stuff ammo/ptr.ammo | weight 20 | used by at_rifle.pattern, boyes, ptrs, type_97_antitank
-{"ptr" "AT-Rifle rounds"}
+{"ptr" "14.5x114mm AT-Rifle Rounds"}
 ; [vanilla] stuff ammo/rifle.ammo | weight 4 | used by de_lisle, rifle.pattern, g41, type99rifle_s
 {"rifle" "Rifle ammo"}
 ; [vanilla] stuff ammo/rifle_grenade.ammo | weight 20 | used by em3_mark1

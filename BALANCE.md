@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_Q. Resupply: own rounds for BESA, Boys, PzB 39 and Suomi, French 155 mm, 2-inch mortar (2026-12-30)
 0zzzzzzzzz_P. Resupply: a row for every weapon, British lend-lease at the home price, Axis minor heavy shells (2026-12-30)
 0zzzzzzzzz_O. Resupply: infantry trucks, crates and small crates hold every round below 50 mm (2026-12-28)
 0zzzzzzzzz_N. AS64's own trenches: Trench Engineers, digging times, Royal Engineers 2 SP (2026-12-28)
@@ -288,6 +289,27 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzzz_Q. Resupply: own rounds for BESA, Boys, PzB 39 and Suomi, French 155 mm, 2-inch mortar (2026-12-30)
+
+Owner: "the split is only done for guns that were truly different or are across nations that would get a multiplier", "Fix the french ones".
+File: properties/resupply_generic.inc, rounds in set/stuff/ammo. Value = points for one hand-out. Not run in the game.
+
+| lists                              | round                                   | old -> new                                                  |
+|------------------------------------|-----------------------------------------|-------------------------------------------------------------|
+| German lists                       | PzB 39                                  | ptr -> ptr_pzb, value 1 for 5 as before                     |
+| German lists                       | captured PTRD                           | value 1 -> 10 for 5, max 20                                 |
+| British, US lists                  | Boys                                    | ptr -> ptr_boys, value 1 and 10 for 5 as before             |
+| Axis minor lists                   | PzB 39, Finnish Boys                    | ptr -> ptr_pzb and ptr_boys, value 1 for 5 as before        |
+| Axis minor lists                   | Suomi drum                              | ppsh_mag -> suomi_drum, value 1 for 71 as before            |
+| Axis minor lists                   | captured PPSh drum                      | value 1 -> 10 for 71                                        |
+| British, German and other lists    | BESA belt                               | mg_mauser belt red -> mg_besa belt red, values as before; German machine guns no longer take it |
+| German and US lists                | French 155 mm HE                        | 3 for 20 -> 1 for 150, crates 1 for 80                      |
+| Axis minor lists                   | French 155 mm HE                        | 3 for 20 -> 1 for 15, max 25                                |
+| British artillery truck, crate, infantry truck | 2-inch mortar HE, smoke     | max 100 / 30 -> 16                                          |
+
+- The Suomi's round has the calibre tag 9_pistol (was 7-62_pistol, from the PPSh drum), as the MP 40, so it has the 9x19 penetration now.
+- Loads: Black Prince 3150 BESA rounds; Bren of the 3-inch Gun Carrier 1100 and 28; P40 546 and 30 AP for the Breda 38; ZSU-37 160 AP and 160 HE of the Soviet 37 mm round (was 320 that loaded as the German one).
+
 ## 0zzzzzzzzz_P. Resupply: a row for every weapon, British lend-lease at the home price, Axis minor heavy shells (2026-12-30)
 
 Owner: "Check for missing locals in conquest there definitely is still some. Also some weapons recently added still can't reload in 44-45 mode, and I assume others like the m8 for the Commonwealth", "Britain is exempt from the 10x multiplier in cost", "The buzogany needs reuspllied now too".
@@ -299,7 +321,7 @@ File: properties/resupply_generic.inc. Value = points for one hand-out. Not run 
 | all British lists                            | captured ammunition                    | stays at 10 times the home price (owner: "2b")       |
 | Axis minor artillery truck, crate            | 210 mm HE of the Obice 210             | 5 -> 40, as the German 210 mm (owner: "1a")          |
 | Axis minor artillery truck, crate            | 149 mm HE                              | 5 -> 15, as the German 150 mm (owner: "1a")          |
-| Axis minor artillery truck, crate            | French 155 mm HE, 3 shells             | 2 -> 20, as in the German and US lists (owner: "1a") |
+| Axis minor artillery truck, crate            | French 155 mm HE, 3 shells             | 2 -> 20, later 1 for 15 (0zzzzzzzzz_Q)               |
 | 5 US lists                                   | bazooka                                | the row named no round -> 1, max 6                   |
 | Axis minor artillery truck, crate            | 21.5 cm rocket of the Buzoganyveto     | none -> value 15, max 4 (as the 21 cm Nebelwerfer 42)|
 | Axis minor artillery truck, crate            | Nebelwerfer 41 HE, smoke               | none -> value 10 and 5, max 12                       |

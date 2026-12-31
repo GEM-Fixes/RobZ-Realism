@@ -211,6 +211,7 @@
 {"ost_at_rifle" "<c(c3baae)>Panzerbüchse Jäger"}
 ; [new] first in card "at_rifles(ger2)" ger2/squad2 cost 104 | units/ger2/squads.set:43 | in 2 cards
 {"ost_at_rifleassist" "<c(c3baae)>Panzerbüchse Jäger Asst."}
+{"ost_at_rifle_ptrd_asst" "<c(c3baae)>Panzerbüchse Jäger Asst."}
 ; [new] first in card "at_rifles2(ger2)" ger2/squad2 cost 104 | units/ger2/squads.set:44
 {"ost_at_rifle_ptrd" "<c(c3baae)>Panzerbüchse Jäger"}
 ; [new] first in card "bazookers(ger2)" ger2/squad2 cost 78 | units/ger2/squads.set:46

@@ -88,7 +88,7 @@
 		{item "bandage" 10}
 		{item "dynamite"}
 		{item "mg34" filled {user "mgun"}}
-		{item "7x57" "ammo" 2500}
+		{item "mg_mauser" "drum" "ammo" 2500}	; 2026-12-30 owner: "Validate that allow weapons can resupply through the exact code" - was 7x57, rifle rounds the MG 34 cannot fire; now as the btr copy
 	}
 }
 {Weaponry

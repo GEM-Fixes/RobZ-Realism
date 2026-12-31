@@ -256,12 +256,14 @@ Left as they are (def broken or MG is a mission item; listed, not changed):
 | a6m_m21_86        | hmgun ammo                  | 1     | 02b_jap-guinea                                 |
 | bf109g            | bullet20 eng zenite ap ammo | 2     | 02b_ger-namur                                  |
 | flak38            | bullet20 eng zenite ap ammo | 2     | 07_usa-normandy                                |
-| humber            | mg_mauser belt red ammo     | 3     | 00b_eng-falaise 01b_jap-burma 02_jap-singapore |
+| humber            | mg_besa belt red ammo (1)   | 3     | 00b_eng-falaise 01b_jap-burma 02_jap-singapore |
 | m4a3m             | mgun ammo                   | 1     | 06_ger-battleforcaen                           |
 | p-51mustang       | bullet20 eng zenite ap ammo | 2     | 01_usa-overlord                                |
 | pg1               | mgun ammo                   | 3     | 07_usa-normandy 07_eng-narvik 07_rus-balaton   |
 | sdkfz232          | bullet20 eng zenite ap ammo | 4     | 07_eng-narvik                                  |
 | universal_carrier | bren_mag ammo               | 2     | 01b_eng-elalamein 05_eng-scheldt               |
+
+(1) "mg_mauser belt red" until 2026-12-30.
 
 Also not changed: the base-game tutorial file skirmish_units(tutorial).mi has 10 such lines (chi-ha47 generic
 47 mm and MG ammo, lvt4, type97, willysmb). The mod does not ship that file.
@@ -515,7 +517,7 @@ Ammunition (the 28 lines of part 6 and the 10 tutorial lines), counts kept:
 | a6m_m21_86        | bullet20 eng zenite ap, hmg | dshk_belt ammo (9 lines)    | its gun is dshk             |
 | bf109g, p-51      | bullet20 eng zenite ap      | bullet20 airplane ammo (4)  | 20mm_mg151 filling          |
 | flak38, sdkfz232  | bullet20 eng zenite ap      | bullet20 ger zenite ap (6)  | 20mm flak38 / kwk30 filling |
-| humber            | mg_mauser belt red          | comment (3)                 | no gun takes it             |
+| humber            | mg_besa belt red (1)        | comment (3)                 | no gun takes it             |
 | m4a3m             | mgun ammo                   | hmgun ammo (1)              | browning takes hmgun        |
 | pg1               | mgun ammo                   | rus_mg_belt ammo (3)        | ds takes rus_mg_belt        |
 | universal_carrier | bren_mag ammo               | not changed (2)             | the bren item takes it      |

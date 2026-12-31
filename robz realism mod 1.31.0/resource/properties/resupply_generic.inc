@@ -29,7 +29,7 @@
 			{item "bullet75" "us" "apcbc" "ammo" 2 {max 28}{value 40}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 30}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "mg_besa" "belt" "red" "ammo" 100 {max 250}{value 10}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bullet76" "rus" "br350a" "ammo" 2 {max 25}{value 40}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 5}{value 40}}
 			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
@@ -37,7 +37,7 @@
 			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
 			{item "bullet152" "rus" "fg" "ammo" 1 {max 28}{value 150}}
 			{item "bullet155" "us" "fg" "ammo" 1 {max 6}{value 150}}
-			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet155_fra" "fg" "ammo" 1 {max 12}{value 150}}	; 2026-12-30 owner: "Fix the french ones" - was 3 for 20; now the price of the US 155 mm, captured
 			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
 			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
@@ -77,7 +77,8 @@
 			{item "stg" "ammo" 90 {max 180}}
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_pzb" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: 7.92x94 of the PzB 39, was the shared ptr
+			{item "ptr" "ammo" 5 {max 20}{value 10}}	; 2026-12-30 owner's split rule: 14.5 mm of the captured PTRD, 10 x the home price
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
@@ -214,7 +215,7 @@
 			{item "bullet75" "us" "apcbc" "ammo" 2 {max 28}{value 40}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 30}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "mg_besa" "belt" "red" "ammo" 100 {max 250}{value 10}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bullet76" "rus" "br350a" "ammo" 2 {max 25}{value 40}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 5}{value 40}}
 			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
@@ -222,7 +223,7 @@
 			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
 			{item "bullet152" "rus" "fg" "ammo" 1 {max 28}{value 150}}
 			{item "bullet155" "us" "fg" "ammo" 1 {max 6}{value 150}}
-			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet155_fra" "fg" "ammo" 1 {max 12}{value 150}}	; 2026-12-30 owner: "Fix the french ones" - was 3 for 20; now the price of the US 155 mm, captured
 			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
 			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
@@ -414,7 +415,7 @@
 			{item "bullet75" "us" "apcbc" "ammo" 2 {max 28}{value 40}}
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 30}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "mg_besa" "belt" "red" "ammo" 100 {max 250}{value 10}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bullet76" "rus" "br350a" "ammo" 2 {max 25}{value 40}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 5}{value 40}}
 			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}
@@ -422,7 +423,7 @@
 			{item "bullet15" "ammo" 25 {max 1000}{value 20}}
 			{item "bullet152" "rus" "fg" "ammo" 1 {max 28}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
 			{item "bullet155" "us" "fg" "ammo" 1 {max 6}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
-			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet155_fra" "fg" "ammo" 1 {max 12}{value 80}}	; 2026-12-30 owner: "Fix the french ones" - was 3 for 20; now the price of the US 155 mm, captured (this source holds 80)
 			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 40}{value 30}}
 			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 80}{value 20}}
@@ -564,7 +565,8 @@
 			{item "stg" "ammo" 90 {max 180}}
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_pzb" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: 7.92x94 of the PzB 39, was the shared ptr
+			{item "ptr" "ammo" 5 {max 20}{value 10}}	; 2026-12-30 owner's split rule: 14.5 mm of the captured PTRD, 10 x the home price
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
@@ -671,7 +673,8 @@
 			{item "stg" "ammo" 90 {max 180}}
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_pzb" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: 7.92x94 of the PzB 39, was the shared ptr
+			{item "ptr" "ammo" 5 {max 20}{value 10}}	; 2026-12-30 owner's split rule: 14.5 mm of the captured PTRD, 10 x the home price
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 10}{value 3}}
@@ -719,7 +722,8 @@
 			{item "stg" "ammo" 90 {max 180}}
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_pzb" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: 7.92x94 of the PzB 39, was the shared ptr
+			{item "ptr" "ammo" 5 {max 20}{value 10}}	; 2026-12-30 owner's split rule: 14.5 mm of the captured PTRD, 10 x the home price
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 10}{value 3}}
@@ -822,7 +826,8 @@
 			{item "stg" "ammo" 90 {max 180}}
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_pzb" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: 7.92x94 of the PzB 39, was the shared ptr
+			{item "ptr" "ammo" 5 {max 20}{value 10}}	; 2026-12-30 owner's split rule: 14.5 mm of the captured PTRD, 10 x the home price
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 10}{value 3}}
@@ -1416,7 +1421,7 @@
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}
 			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "mg_besa" "belt" "red" "ammo" 100 {max 250}{value 10}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 11}{value 40}}
 			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
 			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
@@ -1426,7 +1431,7 @@
 			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 100}}
 			{item "bullet150" "ger" "fg" "ammo" 1 {max 6}{value 150}}
 			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 80}}
-			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet155_fra" "fg" "ammo" 1 {max 12}{value 150}}	; 2026-12-30 owner: "Fix the french ones" - was 3 for 20; now the price of the US 155 mm, captured
 			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
 			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
 			{item "bullet57" "us-eng" "eng" "fg" "ammo" 3 {max 36}{value 30}}
@@ -1540,7 +1545,7 @@
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
-			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
+			{item "ptr_boys" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
 			{item "bullet76" "us" "sm" "ammo" 1 {max 6}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 4 (engine reads value as an integer, rounded up)
 
 			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
@@ -1637,7 +1642,7 @@
 			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}
 			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}
 			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "mg_besa" "belt" "red" "ammo" 100 {max 250}{value 10}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 11}{value 40}}
 			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
 			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
@@ -1647,7 +1652,7 @@
 			{item "bullet122" "rus" "fg" "ammo" 1 {max 12}{value 80}}	; 2026-12-30: was value 100, more than this source holds (limit 80), so it never gave a round
 			{item "bullet150" "ger" "fg" "ammo" 1 {max 6}{value 80}}	; 2026-12-30: was value 150, more than this source holds (limit 80), so it never gave a round
 			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 80}}
-			{item "bullet155_fra" "fg" "ammo" 3 {max 12}{value 20}}
+			{item "bullet155_fra" "fg" "ammo" 1 {max 12}{value 80}}	; 2026-12-30 owner: "Fix the french ones" - was 3 for 20; now the price of the US 155 mm, captured (this source holds 80)
 			{item "bullet25_fra" "fg" "ammo" 3 {max 60}{value 20}}
 			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}
 			{item "bullet57" "us-eng" "eng" "fg" "ammo" 3 {max 36}{value 30}}
@@ -1795,7 +1800,7 @@
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
-			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
+			{item "ptr_boys" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
 
 			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
@@ -1960,7 +1965,7 @@
 			{item "bullet37" "us_aa" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
 			{item "bullet37" "us_aa" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
 			; 2026-12-28 owner, the same; foreign weapons in cards of this army, imported ammunition costs 10x as in the artillery lists
-			{item "ptr" "ammo" 5 {max 15}{value 10}}
+			{item "ptr_boys" "ammo" 5 {max 15}{value 10}}	; 2026-12-30 owner's split rule: .55 Boys, was the shared ptr
 			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
 			{item "vickersk_mag" "ammo" 96 {max 250}{value 10}}
 			{item "british303_clip" "ammo" 20 {max 60}{value 10}}
@@ -2102,7 +2107,7 @@
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
-			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
+			{item "ptr_boys" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
 
 			; 2026-12-28 owner: "make sure all ammo below 50mm can reload from infantry ammo trucks, crates, and small crates"
@@ -2203,7 +2208,7 @@
 			{item "m50reising_mag" "ammo" 75 {max 150}}
 			{item "springfield_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
 			{item "springfield_belt" "ap" "ammo" 100 {max 100}{value 2}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
+			{item "mg_besa" "belt" "red" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
 			{item "bren_mag" "ammo" 112 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1456, capped at 250 (machine gun resupply)
 			{item "british303_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
 			{item "british303_clip" "ammo" 20 {max 60}}
@@ -2219,13 +2224,13 @@
 			{item "pistol" "ammo" 75 {max 128}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 25}}
+			{item "ptr_boys" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: .55 Boys, was the shared ptr
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 2}}
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
-			{item "mortar50" "eng" "fg" "ammo" 2 {max 100}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 100}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "fg" "ammo" 2 {max 16}{value 2}}	; 2026-12-30 exact resupply check: max was 100; a full soldier has no room for more, the source paid and the rounds were lost
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 16}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up); 2026-12-30 exact resupply check: max was 100; a full soldier has no room for more, the source paid and the rounds were lost
 			;{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "eng" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
@@ -2411,8 +2416,8 @@
 			{item "mgun" "ammo" 100 {max 250}{value 1}}
 			{item "mortar81" "us" "sm" "ammo" 2 {max 6}{value 2}}
 			{item "type92_strip" "ammo" 120 {max 250}{value 10}}	; captured: 10 x the home price
-			{item "mortar50" "eng" "fg" "ammo" 2 {max 30}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 30}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "fg" "ammo" 2 {max 16}{value 2}}	; 2026-12-30 exact resupply check: max was 30; a full soldier has no room for more, the source paid and the rounds were lost
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 16}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up); 2026-12-30 exact resupply check: max was 30; a full soldier has no room for more, the source paid and the rounds were lost
 			;{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 30}{value 3}}
 			{item "mortar81" "eng" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
@@ -2520,7 +2525,7 @@
 			{item "m50reising_mag" "ammo" 75 {max 150}}
 			{item "springfield_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "springfield_belt" "ap" "ammo" 100 {max 100}{value 2}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
+			{item "mg_besa" "belt" "red" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "bren_mag" "ammo" 112 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1008, capped at 250 (machine gun resupply)
 			{item "british303_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "british303_clip" "ammo" 20 {max 60}}
@@ -2535,13 +2540,13 @@
 			{item "pistol" "ammo" 75 {max 128}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 25}}
+			{item "ptr_boys" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: .55 Boys, was the shared ptr
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 2}}
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
-			{item "mortar50" "eng" "fg" "ammo" 2 {max 100}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 100}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "fg" "ammo" 2 {max 16}{value 2}}	; 2026-12-30 exact resupply check: max was 100; a full soldier has no room for more, the source paid and the rounds were lost
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 16}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up); 2026-12-30 exact resupply check: max was 100; a full soldier has no room for more, the source paid and the rounds were lost
 			;{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "eng" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
@@ -2626,7 +2631,7 @@
 			{item "m50reising_mag" "ammo" 75 {max 150}}
 			{item "springfield_belt" "ammo" 50 {max 250}}
 			{item "springfield_belt" "ap" "ammo" 50 {max 100}{value 2}}
-			{item "mg_mauser" "belt" "red" "ammo" 50 {max 225}}
+			{item "mg_besa" "belt" "red" "ammo" 50 {max 225}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bren_mag" "ammo" 56 {max 224}}
 			{item "british303_belt" "ammo" 50 {max 250}}
 			{item "british303_clip" "ammo" 20 {max 60}}
@@ -2641,7 +2646,7 @@
 			{item "pistol" "ammo" 75 {max 128}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 25}}
+			{item "ptr_boys" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: .55 Boys, was the shared ptr
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 2}}
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
@@ -2680,7 +2685,7 @@
 			{item "m50reising_mag" "ammo" 75 {max 150}}
 			{item "springfield_belt" "ammo" 50 {max 250}}
 			{item "springfield_belt" "ap" "ammo" 50 {max 100}{value 2}}
-			{item "mg_mauser" "belt" "red" "ammo" 50 {max 225}}
+			{item "mg_besa" "belt" "red" "ammo" 50 {max 225}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bren_mag" "ammo" 56 {max 224}}
 			{item "british303_belt" "ammo" 50 {max 250}}
 			{item "british303_clip" "ammo" 20 {max 60}}
@@ -2695,7 +2700,7 @@
 			{item "pistol" "ammo" 75 {max 128}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 25}}
+			{item "ptr_boys" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: .55 Boys, was the shared ptr
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 2}}
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
@@ -2730,7 +2735,7 @@
 			{item "m50reising_mag" "ammo" 75 {max 150}}
 			{item "springfield_belt" "ammo" 50 {max 250}}
 			{item "springfield_belt" "ap" "ammo" 50 {max 100}{value 2}}
-			{item "mg_mauser" "belt" "red" "ammo" 50 {max 225}}
+			{item "mg_besa" "belt" "red" "ammo" 50 {max 225}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bren_mag" "ammo" 56 {max 224}}
 			{item "british303_belt" "ammo" 50 {max 250}}
 			{item "british303_clip" "ammo" 20 {max 60}}
@@ -2745,7 +2750,7 @@
 			{item "pistol" "ammo" 75 {max 128}}
 			{item "mgun" "red" "ammo" 100 {max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 25}}
+			{item "ptr_boys" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: .55 Boys, was the shared ptr
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 5}}
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
@@ -2831,7 +2836,7 @@
 			{item "m50reising_mag" "ammo" 75 {max 150}}
 			{item "springfield_belt" "ammo" 50 {max 250}}
 			{item "springfield_belt" "ap" "ammo" 50 {max 100}{value 2}}
-			{item "mg_mauser" "belt" "red" "ammo" 50 {max 225}}
+			{item "mg_besa" "belt" "red" "ammo" 50 {max 225}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bren_mag" "ammo" 56 {max 224}}
 			{item "british303_belt" "ammo" 50 {max 250}}
 			{item "british303_clip" "ammo" 20 {max 60}}
@@ -2846,7 +2851,7 @@
 			{item "pistol" "ammo" 75 {max 128}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 25}}
+			{item "ptr_boys" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: .55 Boys, was the shared ptr
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 5}}
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
@@ -2959,7 +2964,7 @@
 			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 45}{value 50}}
 			{item "bullet88" "gerl" "apcbc" "ammo" 2 {max 24}{value 50}}
 			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "mg_besa" "belt" "red" "ammo" 100 {max 250}{value 10}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
 			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
 			{item "bullet105" "ger" "fg" "ammo" 1 {max 25}{value 60}}
@@ -3195,7 +3200,7 @@
 			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 45}{value 50}}
 			{item "bullet88" "gerl" "apcbc" "ammo" 2 {max 24}{value 50}}
 			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}{value 10}}
+			{item "mg_besa" "belt" "red" "ammo" 100 {max 250}{value 10}}	; 2026-12-30 owner: "Split ammo if there is an overlap like that": was mg_mauser belt red, the MG 34 and MG 42 took it
 			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}
 			{item "bren_mag" "ammo" 112 {max 250}{value 10}}
 			{item "bullet105" "ger" "fg" "ammo" 1 {max 25}{value 60}}
@@ -3744,7 +3749,7 @@
 
 			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet155_fra" "fg" "ammo" 3 {max 25}{value 20}}	; 2026-12-30 owner: "1a" - was value 2, now as the other armies
+			{item "bullet155_fra" "fg" "ammo" 1 {max 25}{value 15}}	; 2026-12-30 owner: "Fix the french ones" - was 3 for 20; now the price of the US 155 mm
 ;			{item "bullet75_ger" "apcbc" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; bullet75_ger is no round; it doubles the "bullet75" "ger" rows below
 ;			{item "bullet75_ger" "fg" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; bullet75_ger is no round; it doubles the "bullet75" "ger" rows below
 ;			{item "bullet75_ger" "apcr" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; bullet75_ger is no round; it doubles the "bullet75" "ger" rows below
@@ -3904,7 +3909,7 @@
 
 			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet155_fra" "fg" "ammo" 3 {max 25}{value 20}}	; 2026-12-30 owner: "1a" - was value 2, now as the other armies
+			{item "bullet155_fra" "fg" "ammo" 1 {max 25}{value 15}}	; 2026-12-30 owner: "Fix the french ones" - was 3 for 20; now the price of the US 155 mm
 			{item "bullet75" "ger" "apcbc" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
 			{item "bullet75" "ger" "fg" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
 			;{item "bullet75" "ger" "apcr" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_axm_special only; this row was here: count 3, max 30, value 2
@@ -4000,11 +4005,13 @@
 			{item "stg" "ammo" 90 {max 180}}
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_pzb" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: PzB 39, was the shared ptr
+			{item "ptr_boys" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: Finnish Boys, was the shared ptr
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
 			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
-			{item "ppsh_mag" "ammo" 71 {max 213}}
+			{item "suomi_drum" "ammo" 71 {max 213}}	; 2026-12-30 owner's split rule: 9x19 drum of the Suomi, home price
+			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; 2026-12-30 owner's split rule: captured PPSh, 10 x the home price; was 1 while the Suomi shared the drum
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
 			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 
@@ -4125,11 +4132,13 @@
 			{item "stg" "ammo" 90 {max 180}}
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_pzb" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: PzB 39, was the shared ptr
+			{item "ptr_boys" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: Finnish Boys, was the shared ptr
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
 			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
-			{item "ppsh_mag" "ammo" 71 {max 213}}
+			{item "suomi_drum" "ammo" 71 {max 213}}	; 2026-12-30 owner's split rule: 9x19 drum of the Suomi, home price
+			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; 2026-12-30 owner's split rule: captured PPSh, 10 x the home price; was 1 while the Suomi shared the drum
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
 			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 
@@ -4251,11 +4260,13 @@
 			{item "stg" "ammo" 90 {max 180}}
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
-			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_pzb" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: PzB 39, was the shared ptr
+			{item "ptr_boys" "ammo" 5 {max 20}}	; 2026-12-30 owner's split rule: Finnish Boys, was the shared ptr
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
 			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
-			{item "ppsh_mag" "ammo" 71 {max 213}}
+			{item "suomi_drum" "ammo" 71 {max 213}}	; 2026-12-30 owner's split rule: 9x19 drum of the Suomi, home price
+			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; 2026-12-30 owner's split rule: captured PPSh, 10 x the home price; was 1 while the Suomi shared the drum
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
 			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 
@@ -4415,6 +4426,8 @@
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 600, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 10}}
+			{item "ptr_boys" "ammo" 5 {max 10}}	; 2026-12-30 owner's split rule: was the shared ptr
+			{item "ptr_pzb" "ammo" 5 {max 10}}	; 2026-12-30 owner's split rule: was the shared ptr
 			{item "bazooka" "ammo" 1 {max 3}}
 			{item "panzershreck" "ammo" 1 {max 3}}
 			{item "m18recoilless" "ammo" 1 {max 3}}
@@ -4450,6 +4463,8 @@
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 25}}
+			{item "ptr_boys" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: was the shared ptr
+			{item "ptr_pzb" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: was the shared ptr
 			{item "bazooka" "ammo" 1 {max 5}}
 			{item "panzershreck" "ammo" 1 {max 5}}
 			{item "m18recoilless" "ammo" 1 {max 5}}
@@ -4485,6 +4500,8 @@
 			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 25}}
+			{item "ptr_boys" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: was the shared ptr
+			{item "ptr_pzb" "ammo" 5 {max 25}}	; 2026-12-30 owner's split rule: was the shared ptr
 			{item "bazooka" "ammo" 1 {max 5}}
 			{item "panzershreck" "ammo" 1 {max 5}}
 			{item "m18recoilless" "ammo" 1 {max 5}}

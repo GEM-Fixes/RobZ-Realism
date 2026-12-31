@@ -171,7 +171,7 @@
 	{extender "inventory"
 		{box
 			{item "ammo bullet40 eng ap" 75}
-			{item "ammo mg_mauser belt red" 3150}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D8 Ammunition Bulletin 7 1940, [G] GoH, 0 % AP, safix AP line removed, was 3150
+			{item "ammo mg_besa belt red" 3150}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D8 Ammunition Bulletin 7 1940, [G] GoH, 0 % AP, safix AP line removed, was 3150
 		}
 	}
 	{Weaponry
@@ -187,7 +187,7 @@
 		}
 		{place "mgun1"
 			{type "mgun_hull"}
-			{weapon "besa" filling "mg_mauser belt red" 225}
+			{weapon "besa" filling "mg_besa belt red" 225}
 			{gunner "gunner3"}
 
 			{charger "gunner3"}
@@ -198,7 +198,7 @@
 		{place "mgun2"
 			{type "mgun_coaxial"}
 			{foresight "foresight4"}
-			{weapon "besa_optic" filling "mg_mauser belt red" 225}
+			{weapon "besa_optic" filling "mg_besa belt red" 225}
 			{gunner "gunner"}
 
 			{charger "charger"}

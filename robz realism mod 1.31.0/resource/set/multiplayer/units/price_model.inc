@@ -685,6 +685,8 @@
 	{group "ammo_ptr" {label "AT rifle ammunition"} {price 0}
 		{items
 			"ammo ptr"	; [I] stuff ammo/ptr.ammo
+			"ammo ptr_boys"	; stuff ammo/ptr_boys.ammo, new 2026-12-30, price unchanged
+			"ammo ptr_pzb"	; stuff ammo/ptr_pzb.ammo, new 2026-12-30, price unchanged
 			"ammo ptr20 apt"	; [I] stuff ammo/ptr20.apt.ammo ; 2026-12-28 new line, the Type 97 kits had "ammo ptr", price unchanged
 			"ammo ptr_fg"	; [I] stuff ammo/ptr20.fg.ptr_fg.ammo ; 2026-11-30 owner: "50.1 a" - was "ammo ptr fg", price unchanged
 		}
@@ -736,6 +738,7 @@
 			"ammo pps43_mag"	; [I] stuff ammo/magazines/pps43_mag.ammo
 			"ammo ppsh41_mag"	; [I] stuff ammo/magazines/ppsh41_mag.ammo
 			"ammo ppsh_mag"	; [I] stuff ammo/magazines/ppsh_mag.ppsh_ammo.ammo
+			"ammo suomi_drum"	; stuff ammo/magazines/suomi_drum.ammo, new 2026-12-30, price unchanged
 			"ammo rifle"	; [I] stuff ammo/rifle.ammo
 			"ammo shotgun"	; [I] stuff ammo/shotgun.ammo
 			"ammo solothurn31m_mag"	; [I] stuff ammo/magazines/solothurn31m_mag.ammo

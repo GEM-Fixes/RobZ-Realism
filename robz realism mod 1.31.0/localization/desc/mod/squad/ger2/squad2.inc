@@ -12,7 +12,7 @@
 ; -- group soldier_4 --
 ; [changed] card "at_rifles(ger2)" cost 104 lvl 1 | soldiers ost_at_rifle, ost_at_rifleassist | tags infantry all 44 45 inf_only | units/ger2/squads.set:43
 {"at_rifles(ger2)" "PzB 39 AT-Rifle Team"}
-; [new] card "at_rifles2(ger2)" cost 104 lvl 1 | soldiers ost_at_rifle_ptrd, ost_at_rifleassist | tags infantry all 44 45 inf_only | units/ger2/squads.set:44
+; [new] card "at_rifles2(ger2)" cost 104 lvl 1 | soldiers ost_at_rifle_ptrd, ost_at_rifle_ptrd_asst | tags infantry all 44 45 inf_only | units/ger2/squads.set:44
 {"at_rifles2(ger2)" "PzB 784(r) AT-Rifle Team"}
 ; -- group soldier_5 --
 ; [changed] card "bazookers(ger2)" cost 78 lvl 1 | soldiers ost_panzerfaust x2 | tags infantry all 44 45 inf_only | units/ger2/squads.set:46

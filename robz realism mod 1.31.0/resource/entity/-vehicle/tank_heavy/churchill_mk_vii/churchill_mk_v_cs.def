@@ -74,7 +74,7 @@
 			{item "ammo bullet95 eng fg" 21}	; was 41; half goes to smoke (rounds audit N4, GoH churchill_mk5 23 he : 23 sm) 2026-11-29
 			{item "ammo bullet95 eng sm" 20}	; 95 mm smoke added (CS tanks fired mostly smoke) 2026-11-29
 			{item "ammo bullet95 eng heat" 6}
-			{item "ammo mg_mauser belt red" 3475}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D8 Ammunition Bulletin 7 1940, [G] GoH, 0 % AP, safix AP line removed, was 3475
+			{item "ammo mg_besa belt red" 3475}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D8 Ammunition Bulletin 7 1940, [G] GoH, 0 % AP, safix AP line removed, was 3475
 			{item "besa" filled {user "mgun"}}
 		}
 	}
@@ -88,7 +88,7 @@
 		}
 		{place "mgun1"
 			{type "mgun_hull"}
-			{weapon "besa" filling "mg_mauser belt red" 225}
+			{weapon "besa" filling "mg_besa belt red" 225}
 			{foresight "foresight4"}
 			{gunner "driver"}
 			{charger "driver"}
@@ -96,7 +96,7 @@
 		}
 		{place "mgun"
 			{type "mgun_coaxial"}
-			{weapon "besa_optic" filling "mg_mauser belt red" 225}
+			{weapon "besa_optic" filling "mg_besa belt red" 225}
 			{foresight "foresight3"}
 			("abm_mgun")
 			{basic}

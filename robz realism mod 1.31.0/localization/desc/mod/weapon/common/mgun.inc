@@ -3,14 +3,14 @@
 ; changed from vanilla
 ; [changed] stuff mgun/bar | weight 9 | takes bar_mag
 {"bar" "M1918 B.A.R."}
-; [changed] stuff mgun/mg42_120 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [changed] stuff mgun/mg42_120 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg42_120" "MG 42 w/ 250-round Belt"}
 ; [changed] stuff mgun/type99lmg
 {"type99lmg" "Type 99 LMG"}
 ; new
-; [new] stuff mgun/besa_mount | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red
+; [new] stuff mgun/besa_mount | takes mg_besa.belt.red
 {"besa_mount" "B.E.S.A. mounted"}
-; [new] stuff mgun/besa_optic | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red
+; [new] stuff mgun/besa_optic | takes mg_besa.belt.red
 {"besa_optic" "B.E.S.A. (optic)"}
 ; [new] stuff mgun/bren_mount
 {"bren_mount" "Bren mounted"}
@@ -76,23 +76,23 @@
 {"dt_mount" "DT-29 mounted"}
 ; [new] stuff mgun/maxim_mount
 {"maxim_mount" "Maxim 1910/30 mounted"}
-; [new] stuff mgun/mg34_optic | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [new] stuff mgun/mg34_optic | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg34_optic" "MG 34 (optic)"}
-; [new] stuff mgun/mg34_mount_optic | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [new] stuff mgun/mg34_mount_optic | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg34_mount_optic" "MG 34 mounted (optic)"}
-; [new] stuff mgun/mg34_stan | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [new] stuff mgun/mg34_stan | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg34_stan" "MG 34"}
-; [new] stuff mgun/mg13_x2 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red
+; [new] stuff mgun/mg13_x2 | takes mg_mauser.belt, mg_mauser.belt.ap
 {"mg13_x2" "2x MG 13"}
-; [new] stuff mgun/mg42_mount_optic | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [new] stuff mgun/mg42_mount_optic | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg42_mount_optic" "MG 42 mounted (optic)"}
-; [new] stuff mgun/mg42_mount_optic_vet | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [new] stuff mgun/mg42_mount_optic_vet | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg42_mount_optic_vet" "MG 42 mounted (optic)"}
-; [new] stuff mgun/mg42_inf | weight 11.5 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [new] stuff mgun/mg42_inf | weight 11.5 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg42_inf" "MG 42"}
-; [new] stuff mgun/mg42_inf_250 | weight 11.5 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [new] stuff mgun/mg42_inf_250 | weight 11.5 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg42_inf_250" "MG 42 w/ 250-round Belt"}
-; [new] stuff mgun/mg42_optic | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red, mg_mauser.drum
+; [new] stuff mgun/mg42_optic | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.drum
 {"mg42_optic" "MG 42 (optic)"}
 ; [new] stuff mgun/type11_mg | takes arisaka6-5_clip
 {"type11_mg"		"Type 11 MG"}
@@ -112,8 +112,8 @@
 {"vickers_mki" ".303 Vickers Mk I"}
 ; [new] stuff mgun/vickers_mkiv | takes british303_belt
 {"vickers_mkiv" ".303 Vickers Mk IV"}
-; [new] stuff mgun/zb53 | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red
+; [new] stuff mgun/zb53 | takes mg_mauser.belt, mg_mauser.belt.ap
 {"zb53" "TK vz. 37 mounted"}
 ; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount R7: name of the new stand weapon zb53_mount, same text as zb53 (the only language file of the mod)
-; [new] stuff mgun/zb53_mount | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red
+; [new] stuff mgun/zb53_mount | takes mg_mauser.belt, mg_mauser.belt.ap
 {"zb53_mount" "TK vz. 37 mounted"}

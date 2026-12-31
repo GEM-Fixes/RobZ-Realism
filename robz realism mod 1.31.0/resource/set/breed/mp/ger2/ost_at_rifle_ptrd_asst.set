@@ -1,0 +1,21 @@
+; 2026-12-30 new: assistant of the captured PTRD team, as ost_at_rifleassist but with 14.5 mm rounds (the two rifles have their own rounds now)
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(ger-reg-rfl) portrait(ger2_soldier2) icon(smg) priority(1) nation(ger))
+	("breed_armor" head(rz_h_ger_m40_dak))
+	{perks
+		{"at_rifle" lvl_5}	; 2026-12-23 owner: "Fix all of them": moved above the rifle skill so it applies. Was: the same line below the skill call
+		("assistant_rifle_smg_5" rocket(1) body(line) sight(soldier))	; 2026-12-11 owner: "All assistants can have their main weapon skill up including their assist". Was: ("soldier_rifle_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_mp40")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(grenade hohlladung) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "ammo ptr" 10}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}
