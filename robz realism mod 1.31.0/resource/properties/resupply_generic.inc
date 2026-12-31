@@ -2164,40 +2164,40 @@
 (define "truck_ammo_eng_art"
 	{extender "supply_zone"
 		{resupply
-			; Foreign vehicle reserves. 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
-			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 2}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
-			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 2}}
+			; Foreign vehicle reserves. 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x. Later that day, asked if captured too: "2b" - lend-lease only, captured rounds stay at 10x.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}	; captured: 10 x the home price
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}	; captured: 10 x the home price
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}	; captured: 10 x the home price
+			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 20}}	; captured: 10 x the home price
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
-			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 5}}
-			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 5}}
+			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 50}}	; captured: 10 x the home price
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 50}}	; captured: 10 x the home price
 			{item "bullet75" "us" "apcbc" "ammo" 2 {max 38}{value 4}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
-			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 4}}
-			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 1}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}	; captured: 10 x the home price
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
 			{item "bullet105" "us" "sm" "ammo" 1 {max 4}{value 5}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
-			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 5}}
-			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 5}}
-			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 4}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}	; captured: 10 x the home price
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 50}}	; captured: 10 x the home price
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 50}}	; captured: 10 x the home price
+			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 40}}	; captured: 10 x the home price
 			{item "bullet75" "usm8" "fg" "ammo" 2 {max 30}{value 3}}
-			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 2}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 20}}	; captured: 10 x the home price
 			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 3}{value 4}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 3}{value 3}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 6}{value 2}}
 			{item "mgun" "ammo" 100 {max 250}{value 1}}
 			{item "mortar81" "us" "sm" "ammo" 2 {max 6}{value 2}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}	; captured: 10 x the home price
 			{item "thompson_drum" "ammo" 75 {max 150}}
 			{item "thompson_m1a1_mag" "ammo" 75 {max 150}}
 			{item "m50reising_mag" "ammo" 75 {max 150}}
@@ -2328,10 +2328,10 @@
 (define "box_ammo_eng_special"
 	{extender "supply_zone"
 		{resupply
-			; Foreign vehicle reserves. 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
+			; Foreign vehicle reserves. 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x. Later that day, asked if captured too: "2b" - lend-lease only, captured rounds stay at 10x.
 			{item "bullet105" "us" "heat" "ammo" 1 {max 4}{value 8}}
-			{item "bullet37" "ger" "heat" "ammo" 1 {max 5}{value 2}}
-			{item "bullet75" "gerp" "heatc" "ammo" 1 {max 3}{value 6}}
+			{item "bullet37" "ger" "heat" "ammo" 1 {max 5}{value 20}}	; captured: 10 x the home price
+			{item "bullet75" "gerp" "heatc" "ammo" 1 {max 3}{value 60}}	; captured: 10 x the home price
 			{item "bullet75" "usm8" "heat" "ammo" 1 {max 5}{value 5}}
 			{item "bullet75" "us" "wp" "ammo" 1 {max 6}{value 7}}
 			{item "bullet75" "usm8" "wp" "ammo" 1 {max 10}{value 6}}
@@ -2377,40 +2377,40 @@
 (define "box_ammo_eng_art"
 	{extender "supply_zone"
 		{resupply
-			; Foreign vehicle reserves. 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
-			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 2}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
-			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 2}}
+			; Foreign vehicle reserves. 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x. Later that day, asked if captured too: "2b" - lend-lease only, captured rounds stay at 10x.
+			{item "mg_mauser" "belt" "ap" "ammo" 100 {max 250}{value 20}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}	; captured: 10 x the home price
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}	; captured: 10 x the home price
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}	; captured: 10 x the home price
+			{item "bullet75_ita" "ap" "ammo" 2 {max 10}{value 20}}	; captured: 10 x the home price
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
-			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 5}}
-			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 5}}
+			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 40}{value 50}}	; captured: 10 x the home price
+			{item "bullet75" "gerp" "apcbc" "ammo" 2 {max 16}{value 50}}	; captured: 10 x the home price
 			{item "bullet75" "us" "apcbc" "ammo" 2 {max 38}{value 4}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
-			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 4}}
-			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 1}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "bullet75" "jap" "aphe" "ammo" 2 {max 5}{value 40}}	; captured: 10 x the home price
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
 			{item "bullet105" "us" "sm" "ammo" 1 {max 4}{value 5}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
-			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 5}}
-			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 5}}
-			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 4}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}	; captured: 10 x the home price
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "bullet75" "gerl" "fg" "ammo" 2 {max 41}{value 50}}	; captured: 10 x the home price
+			{item "bullet75" "gerp" "fg" "ammo" 2 {max 8}{value 50}}	; captured: 10 x the home price
+			{item "bullet75" "jap" "fg" "ammo" 2 {max 5}{value 40}}	; captured: 10 x the home price
 			{item "bullet75" "usm8" "fg" "ammo" 2 {max 30}{value 3}}
-			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 2}}
+			{item "bullet75_ita" "fg" "ammo" 2 {max 35}{value 20}}	; captured: 10 x the home price
 			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 3}{value 4}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 3}{value 3}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 6}{value 2}}
 			{item "mgun" "ammo" 100 {max 250}{value 1}}
 			{item "mortar81" "us" "sm" "ammo" 2 {max 6}{value 2}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}	; captured: 10 x the home price
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 30}{value 2}}
 			{item "mortar50" "eng" "sm" "ammo" 2 {max 30}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
 			;{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up); 2026-12-05 owner: "White and yellow phosphorus go back to special ammo" - phosphorus back to the special box only: this ordinary-list row commented out, it was live here at value 2
@@ -2563,19 +2563,19 @@
 			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
 			; 2026-12-28 owner, the same; foreign weapons in cards of this army.
-			; 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
+			; 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x. Later that day, asked if captured too: "2b" - lend-lease only, captured rounds stay at 10x.
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}	; captured: 10 x the home price
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}	; captured: 10 x the home price
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
-			{item "mosin_clip" "ammo" 20 {max 30}{value 1}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
 			{item "garand_clip" "ammo" 20 {max 64}{value 1}}
 			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 2}}
 			{item "bar_mag" "ammo" 40 {max 200}{value 1}}
@@ -2585,23 +2585,23 @@
 			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 2}}
 			{item "m1garand_grenade" "fg" 1 {max 5}{value 2}}
 			{item "m1garand_grenade" "ap" 1 {max 1}{value 2}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
-			{item "mp40_mag" "ammo" 96 {max 96}{value 1}}
-			{item "mab_38a_mag" "ammo" 120 {max 200}{value 1}}
-			{item "7x51" "ammo" 20 {max 180}{value 1}}
-			{item "breda_mag" "ammo" 20 {max 200}{value 1}}
-			{item "9x17" "ammo" 20 {max 35}{value 1}}
-			{item "6x52" "ammo" 20 {max 200}{value 1}}
-			{item "ppsh_mag" "ammo" 71 {max 71}{value 1}}
-			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 1}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}	; captured: 10 x the home price
+			{item "mab_38a_mag" "ammo" 120 {max 200}{value 10}}	; captured: 10 x the home price
+			{item "7x51" "ammo" 20 {max 180}{value 10}}	; captured: 10 x the home price
+			{item "breda_mag" "ammo" 20 {max 200}{value 10}}	; captured: 10 x the home price
+			{item "9x17" "ammo" 20 {max 35}{value 10}}	; captured: 10 x the home price
+			{item "6x52" "ammo" 20 {max 200}{value 10}}	; captured: 10 x the home price
+			{item "ppsh_mag" "ammo" 71 {max 71}{value 10}}	; captured: 10 x the home price
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}	; captured: 10 x the home price
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
 
 			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
 			{item "bazooka" "ammo" 1 {max 6}}	; US crews on British cards
 			{item "shotgun" "ammo" 3 {max 20}}	; US crews on British cards
-			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; partisans on British cards
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2768,19 +2768,19 @@
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}
 			; 2026-12-28 owner, the same; foreign weapons in cards of this army.
-			; 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
+			; 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x. Later that day, asked if captured too: "2b" - lend-lease only, captured rounds stay at 10x.
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}	; captured: 10 x the home price
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}	; captured: 10 x the home price
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
-			{item "mosin_clip" "ammo" 20 {max 30}{value 1}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
 			{item "garand_clip" "ammo" 20 {max 64}{value 1}}
 			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 2}}
 			{item "bar_mag" "ammo" 40 {max 200}{value 1}}
@@ -2790,23 +2790,23 @@
 			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 2}}
 			{item "m1garand_grenade" "fg" 1 {max 5}{value 2}}
 			{item "m1garand_grenade" "ap" 1 {max 1}{value 2}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
-			{item "mp40_mag" "ammo" 96 {max 96}{value 1}}
-			{item "mab_38a_mag" "ammo" 120 {max 200}{value 1}}
-			{item "7x51" "ammo" 20 {max 180}{value 1}}
-			{item "breda_mag" "ammo" 20 {max 200}{value 1}}
-			{item "9x17" "ammo" 20 {max 35}{value 1}}
-			{item "6x52" "ammo" 20 {max 200}{value 1}}
-			{item "ppsh_mag" "ammo" 71 {max 71}{value 1}}
-			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 1}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}	; captured: 10 x the home price
+			{item "mab_38a_mag" "ammo" 120 {max 200}{value 10}}	; captured: 10 x the home price
+			{item "7x51" "ammo" 20 {max 180}{value 10}}	; captured: 10 x the home price
+			{item "breda_mag" "ammo" 20 {max 200}{value 10}}	; captured: 10 x the home price
+			{item "9x17" "ammo" 20 {max 35}{value 10}}	; captured: 10 x the home price
+			{item "6x52" "ammo" 20 {max 200}{value 10}}	; captured: 10 x the home price
+			{item "ppsh_mag" "ammo" 71 {max 71}{value 10}}	; captured: 10 x the home price
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}	; captured: 10 x the home price
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
 
 			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
 			{item "bazooka" "ammo" 1 {max 6}}	; US crews on British cards
 			{item "shotgun" "ammo" 3 {max 20}}	; US crews on British cards
-			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; partisans on British cards
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2874,19 +2874,19 @@
 			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
 			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
 			; 2026-12-28 owner, the same; foreign weapons in cards of this army.
-			; 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x.
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 2}}
-			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 2}}
-			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 2}}
-			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 2}}
-			{item "bredam38_belt" "ammo" 100 {max 250}{value 1}}
-			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 2}}
+			; 2026-12-30 owner: "Britain is exempt from the 10x multiplier in cost": home price, was 10x. Later that day, asked if captured too: "2b" - lend-lease only, captured rounds stay at 10x.
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 75}{value 20}}	; captured: 10 x the home price
+			{item "bullet37_ita" "ap" "ammo" 3 {max 41}{value 20}}	; captured: 10 x the home price
+			{item "bullet37_ita" "fg" "ammo" 3 {max 42}{value 20}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "bredam38_belt" "ap" "ammo" 48 {max 144}{value 20}}	; captured: 10 x the home price
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}
-			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 3}}
-			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 3}}
-			{item "mosin_clip" "ammo" 20 {max 30}{value 1}}
-			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 3}}
-			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 3}}
+			{item "bullet47" "jap" "aphe" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "bullet47" "jap" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
+			{item "mosin_clip" "ammo" 20 {max 30}{value 10}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "ap" "ammo" 3 {max 11}{value 30}}	; captured: 10 x the home price
+			{item "bullet37" "ger" "fg" "ammo" 3 {max 5}{value 30}}	; captured: 10 x the home price
 			{item "garand_clip" "ammo" 20 {max 64}{value 1}}
 			{item "garand_clip" "ap" "ammo" 16 {max 16}{value 2}}
 			{item "bar_mag" "ammo" 40 {max 200}{value 1}}
@@ -2896,23 +2896,23 @@
 			{item "springfield_clip" "ap" "ammo" 20 {max 20}{value 2}}
 			{item "m1garand_grenade" "fg" 1 {max 5}{value 2}}
 			{item "m1garand_grenade" "ap" 1 {max 1}{value 2}}
-			{item "bredasafat_belt" "ammo" 100 {max 250}{value 1}}
-			{item "type92_strip" "ammo" 120 {max 250}{value 1}}
-			{item "mp40_mag" "ammo" 96 {max 96}{value 1}}
-			{item "mab_38a_mag" "ammo" 120 {max 200}{value 1}}
-			{item "7x51" "ammo" 20 {max 180}{value 1}}
-			{item "breda_mag" "ammo" 20 {max 200}{value 1}}
-			{item "9x17" "ammo" 20 {max 35}{value 1}}
-			{item "6x52" "ammo" 20 {max 200}{value 1}}
-			{item "ppsh_mag" "ammo" 71 {max 71}{value 1}}
-			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 1}}
-			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 2}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "type92_strip" "ammo" 120 {max 250}{value 10}}	; captured: 10 x the home price
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}	; captured: 10 x the home price
+			{item "mab_38a_mag" "ammo" 120 {max 200}{value 10}}	; captured: 10 x the home price
+			{item "7x51" "ammo" 20 {max 180}{value 10}}	; captured: 10 x the home price
+			{item "breda_mag" "ammo" 20 {max 200}{value 10}}	; captured: 10 x the home price
+			{item "9x17" "ammo" 20 {max 35}{value 10}}	; captured: 10 x the home price
+			{item "6x52" "ammo" 20 {max 200}{value 10}}	; captured: 10 x the home price
+			{item "ppsh_mag" "ammo" 71 {max 71}{value 10}}	; captured: 10 x the home price
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}	; captured: 10 x the home price
+			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 20}}	; captured: 10 x the home price
 
 			; 2026-12-30 owner: "some weapons recently added still can't reload in 44-45 mode"
 			{item "bazooka" "ammo" 1 {max 6}}	; US crews on British cards
 			{item "shotgun" "ammo" 3 {max 20}}	; US crews on British cards
-			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; partisans on British cards
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}{value 10}}	; captured: 10 x the home price
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -3713,8 +3713,8 @@
 			{item "bullet20_ita" "zenite" "ammo" 10 {max 1720}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}; 2026-11-30 owner: "49.4 a" - max was 200, raised to the start load
 			{item "bullet47_ita" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet47_ita" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet149_ita" "fg" "ammo" 1 {max 10}{value 5}}
-			{item "bullet210_ita" "ammo" 1 {max 18}{value 5}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 10}
+			{item "bullet149_ita" "fg" "ammo" 1 {max 10}{value 15}}	; 2026-12-30 owner: "1a" - was value 5, now as the other armies
+			{item "bullet210_ita" "ammo" 1 {max 18}{value 40}}	; 2026-12-30 owner: "1a" - was value 5, now as the other armies; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 10}
 
 
 			{item "5cm_grenade_brixia" "fg" "ammo" 4 {max 8}{value 2}}
@@ -3744,7 +3744,7 @@
 
 			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet155_fra" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet155_fra" "fg" "ammo" 3 {max 25}{value 20}}	; 2026-12-30 owner: "1a" - was value 2, now as the other armies
 ;			{item "bullet75_ger" "apcbc" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; bullet75_ger is no round; it doubles the "bullet75" "ger" rows below
 ;			{item "bullet75_ger" "fg" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; bullet75_ger is no round; it doubles the "bullet75" "ger" rows below
 ;			{item "bullet75_ger" "apcr" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; bullet75_ger is no round; it doubles the "bullet75" "ger" rows below
@@ -3874,8 +3874,8 @@
 			{item "bullet20_ita" "zenite" "ammo" 10 {max 1720}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}; 2026-11-30 owner: "49.4 a" - max was 200, raised to the start load
 			{item "bullet47_ita" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet47_ita" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet149_ita" "fg" "ammo" 1 {max 10}{value 5}}
-			{item "bullet210_ita" "ammo" 1 {max 18}{value 5}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 10}
+			{item "bullet149_ita" "fg" "ammo" 1 {max 10}{value 15}}	; 2026-12-30 owner: "1a" - was value 5, now as the other armies
+			{item "bullet210_ita" "ammo" 1 {max 18}{value 40}}	; 2026-12-30 owner: "1a" - was value 5, now as the other armies; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 10}
 			{item "brixia45" "fg" "ammo" 4 {max 8}{value 2}}
 			{item "13x96" "ammo" 100 {max 200}}
 			{item "8x59" "ammo" 25 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2400, capped at 250 (machine gun resupply)
@@ -3904,7 +3904,7 @@
 
 			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet155_fra" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet155_fra" "fg" "ammo" 3 {max 25}{value 20}}	; 2026-12-30 owner: "1a" - was value 2, now as the other armies
 			{item "bullet75" "ger" "apcbc" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
 			{item "bullet75" "ger" "fg" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
 			;{item "bullet75" "ger" "apcr" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_axm_special only; this row was here: count 3, max 30, value 2

@@ -193,3 +193,4 @@ Owner: "The buzogany needs reuspllied now too". Not run in the game [T]. Rules: 
 - 44M Buzoganyveto: 21.5 cm rocket in the Axis minor artillery truck and crate, value 15, max 4 (its own load).
 - Nebelwerfer 41: HE value 10 and smoke value 5, max 12, in the same two lists. German issue, home price.
 - Obice 210: starts with 3 rounds of 210 mm (were 149 mm, the round of another gun).
+- Prices, owner "1a": 210 mm 5 -> 40, 149 mm 5 -> 15, three French 155 mm 2 -> 20.

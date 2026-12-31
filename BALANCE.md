@@ -14,7 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
-0zzzzzzzzz_P. Resupply: a row for every weapon, British imports at the home price (2026-12-30)
+0zzzzzzzzz_P. Resupply: a row for every weapon, British lend-lease at the home price, Axis minor heavy shells (2026-12-30)
 0zzzzzzzzz_O. Resupply: infantry trucks, crates and small crates hold every round below 50 mm (2026-12-28)
 0zzzzzzzzz_N. AS64's own trenches: Trench Engineers, digging times, Royal Engineers 2 SP (2026-12-28)
 0zzzzzzzzz_M. Spread of anti-tank grenades, charges and fire bottles (2026-12-28)
@@ -288,20 +288,24 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
-## 0zzzzzzzzz_P. Resupply: a row for every weapon, British imports at the home price (2026-12-30)
+## 0zzzzzzzzz_P. Resupply: a row for every weapon, British lend-lease at the home price, Axis minor heavy shells (2026-12-30)
 
 Owner: "Check for missing locals in conquest there definitely is still some. Also some weapons recently added still can't reload in 44-45 mode, and I assume others like the m8 for the Commonwealth", "Britain is exempt from the 10x multiplier in cost", "The buzogany needs reuspllied now too".
 File: properties/resupply_generic.inc. Value = points for one hand-out. Not run in the game.
 
 | lists                                        | round                                  | old -> new                                           |
 |----------------------------------------------|----------------------------------------|------------------------------------------------------|
-| all British lists                            | 173 rows of imported ammunition        | value / 10, the home price (75 mm HE of the M8: 30 -> 3) |
+| all British lists                            | 54 rows of lend-lease (US) ammunition  | value / 10, the home price (75 mm HE of the M8: 30 -> 3) |
+| all British lists                            | captured ammunition                    | stays at 10 times the home price (owner: "2b")       |
+| Axis minor artillery truck, crate            | 210 mm HE of the Obice 210             | 5 -> 40, as the German 210 mm (owner: "1a")          |
+| Axis minor artillery truck, crate            | 149 mm HE                              | 5 -> 15, as the German 150 mm (owner: "1a")          |
+| Axis minor artillery truck, crate            | French 155 mm HE, 3 shells             | 2 -> 20, as in the German and US lists (owner: "1a") |
 | 5 US lists                                   | bazooka                                | the row named no round -> 1, max 6                   |
 | Axis minor artillery truck, crate            | 21.5 cm rocket of the Buzoganyveto     | none -> value 15, max 4 (as the 21 cm Nebelwerfer 42)|
 | Axis minor artillery truck, crate            | Nebelwerfer 41 HE, smoke               | none -> value 10 and 5, max 12                       |
 | Axis minor lists                             | MG 34 / MG 42 drum                     | none -> value 1, max 250                             |
 | British artillery truck, crate               | 57 mm M1 AP, APCBC, HE                 | none -> value 3, max 100 / 8                         |
-| British infantry truck, crate, small crate   | bazooka; shotgun; MG 34 drum           | none -> value 1, max 6; 20; 250                      |
+| British infantry truck, crate, small crate   | bazooka; shotgun; MG 34 drum (captured) | none -> value 1, max 6; 1, max 20; 10, max 250      |
 | British special crate                        | WP of Garand grenade, bazooka          | none -> value 4; 1, max 3                            |
 | US artillery truck, crate                    | BM-8-48                                | none -> value 150 for 4; 75 for 2, max 48            |
 | US infantry truck, crate, small crate        | MG 34 drum; PIAT; 2-inch mortar HE, smoke | none -> value 10; 10; 20, 10, max 250; 6; 10      |

@@ -3052,7 +3052,7 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
       E:/arsenal-tmp/wave15/set60/ (set60.records.md, changes60.tsv).
 ----------------------------------------------------------------------------------------------------------------
 
-            N-953 TEST 2026-12-30 supply for every weapon, British imports at the home price, names (CHANGES 2026-12-30).
+            N-953 TEST 2026-12-30 supply for every weapon, British lend-lease at the home price, names (CHANGES 2026-12-30).
                   In game (AS64, Conquest and a 44-45 match): (1) M8 Scott on a British card, US bazooka team, 57 mm M1 and
                   Buzoganyveto at a crate; (2) Bishop, 15 cm sIG 33, Obice 210: first shot and refill; (3) a Veteran and an
                   Elite gun of Conquest shows its name; (4) game.log has no "No Stuff found" for a supply row; (5) an elite Mosin

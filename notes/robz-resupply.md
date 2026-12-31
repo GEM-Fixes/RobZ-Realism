@@ -375,7 +375,8 @@ File: resource/properties/resupply_generic.inc. Values: BALANCE.md 0zzzzzzzzz_O.
   In the file name, "mauser" and "mosin_rifle" would give explosive rounds to every rifleman, because the first part of the
   rule does not look at his kit.
 - Seen, not changed: "mg_mauser belt red" in the German artillery lists (value 10) also goes to every German MG 34, MG 42
-  and ZB 53, up to 250 rounds and 30 points for each gun.
+  and ZB 53, up to 250 rounds and 30 points for each gun. It is the belt of the British BESA (same 7.92 mm round, red tracer),
+  so it has the 10x price of captured ammunition. Asked about on 2026-12-30.
 - Rows "7,5x55" and "9x19b" name no item: off since 2026-12-30.
 
 Game checks [T]:
@@ -384,14 +385,18 @@ Game checks [T]:
 3. The small crate of a Fiat 35 supplies Italian rifles.
 4. A Garand on a British card at a British crate: 10 points for each hand-out.
 
-# A supply row for every weapon, British imports at the home price
+# A supply row for every weapon, British lend-lease at the home price
 
 2026-12-30. Owner: "Check for missing locals in conquest there definitely is still some. Also some weapons recently added still can't reload in 44-45 mode, and I assume others like the m8 for the Commonwealth", "Britain is exempt from the 10x multiplier in cost", "The buzogany needs reuspllied now too".
 File: resource/properties/resupply_generic.inc. Values: BALANCE.md 0zzzzzzzzz_P. [T]: not run in game.
 
 - Check: python tests/conquest/check_supply_and_names.py "robz realism mod 1.31.0" "<game folder>". It reads every card of the
   nine sides in every year with Conquest, and must end with "All correct." Run it after a new gun, card, round or supply row.
-- Britain: imported ammunition at the home price in all British lists. The other armies keep the 10x price.
+- Britain: lend-lease (US) ammunition at the home price in all British lists. Captured ammunition (German, Italian, Japanese,
+  Soviet) stays at 10x there; owner: "2b". The other armies keep the 10x price for both.
+- Axis minor heavy shells, owner: "1a": 210 mm 40, 149 mm 15, three French 155 mm 20. The 20 in the German and US lists is
+  itself a 10x price for captured shells (home price 2 before this change).
+- Captured heavy rounds that empty a whole crate, and US 240 mm flares from trucks only: kept, owner "3a", "4a".
 - A row dearer than its source holds gives nothing (rule 2). Those rows now cost exactly what the source holds.
 - Words of a {tag} line do not count in a row (rule 1): "bazooka" "ap" "cumulative_small" gave nothing for a month.
 - The 21.5 cm rocket of the Buzoganyveto is launcher ammunition, as the Panzerschreck's, so it is in the ordinary lists.

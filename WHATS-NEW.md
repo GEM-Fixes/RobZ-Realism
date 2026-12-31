@@ -252,7 +252,7 @@ long shots, since their guns stay one step better than the base version.
 Ammunition trucks and boxes now refill 112 types of ammunition that no supply vehicle gave before, from Italian crew
 pistols to radio operator flares. German trucks and boxes now refill captured Soviet weapons and shells, and Soviet ones
 refill captured German weapons and lend-lease US and British ammunition. Captured and lend-lease ammunition costs ten
-times the normal price, for Britain only the normal price, and refills only up to the largest starting load of that round on your side. Supply limits were
+times the normal price (lend-lease for Britain: the normal price) and refills only up to the largest starting load of that round on your side. Supply limits were
 raised where a unit could never get back to its starting load, and supply lines that gave nothing because of misspelt
 names now work. Snipers and anti-tank riflemen get their special rounds back from supply, so keep a supply truck close
 to a long fight. Rounds for the 107 to 150 mm mortars and for rocket launchers with more than 10 rockets cost half as

@@ -15,7 +15,10 @@ yet: the map picture batch, still running.
 ## Resupply for every weapon, British prices, missing names (2026-12-30, not run in the game)
 
 Owner: "Check for missing locals in conquest there definitely is still some. Also some weapons recently added still can't reload in 44-45 mode, and I assume others like the m8 for the Commonwealth", "Britain is exempt from the 10x multiplier in cost", "The buzogany needs reuspllied now too".
-- Britain pays the home price for imported ammunition, no longer 10 times as much. The M8 Scott now gets a full hand-out from a crate.
+- Britain pays the home price for lend-lease ammunition, no longer 10 times as much. The M8 Scott now gets a full hand-out from a crate.
+  Captured ammunition stays at 10 times the price. Owner, asked if the exemption covers it: "2b" (lend-lease only).
+- Axis minor heavy shells cost as much as those of the other armies: 210 mm 40 (was 5), 149 mm 15 (was 5), three French 155 mm 20 (was 2).
+  Owner: "1a".
 - US bazookas and the Willys with 2 bazookas reload again: since 2026-11-30 their supply rows named no round.
 - New supply rows for weapons that had none: 44M Buzoganyveto, captured BM-13, BM-8-48, sWG 41 and 25-pdr, Nebelwerfer 41 of the Axis minors, smoke launchers of the Panther D,
   57 mm M1, bazooka and shotgun of the British, British 2-inch mortar on US cards, bazooka and Panzerschreck of the Soviets, MG 34 and MG 42 drums of several armies.
