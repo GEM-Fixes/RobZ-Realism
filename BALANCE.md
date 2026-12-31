@@ -312,7 +312,7 @@ Seats added (seats now):
 | 6 | ZSU-37, KV-2, Ho-Ro, Ho-Ri, M12, M19, Churchill AVRE, M4 81 mm mortar half-track, Elefant, Jagdtiger, Hummel, Nimrod |
 | 7 | Ha-To, M3 Grant and M3 Lee, M7 Priest, M15A1, T19 |
 
-Seat taken out (seats now): Jagdpanzer IV (6 files), StuG III E, KV-8 of 1941, Firefly (4 files) 4; Tetrarch (2 files), Crusader III (3 files),
+Seat taken out (seats now): Jagdpanzer IV (4 files), StuG III E, KV-8 of 1941, Firefly (4 files) 4; Tetrarch (2 files), Crusader III (3 files),
 OT-34 (2 files), BT-42 (2 files), Panzer III flame tank, Humber 3. The Humber's guns name the commander as loader; reload times unchanged.
 
 Hits on the seats gunner1 and gunner3: old none, new the chance of gunner2 in the same row (spall, penetration, burst inside, near burst, mine).
@@ -9063,8 +9063,8 @@ tree only, not run in the game [T]. Crushing is yes or no per obstacle class and
 | flat wrecks (22)                                    | block men         | men step over                      |
 
 Watch in play: infantry lose cover at armored fences, tents and sheds; trucks and cars may plan through former
-small_building clutter; door_switch and switcher can be crushed (mission risk); light tanks still plan through
-thick trees (cost 300) and stop there.
+small_building clutter; door_switch and switcher can be crushed (mission risk); light tanks planned through
+thick trees (cost 300) and stopped there; since 2026-12-31 they plan round them (obstacle class tree_big).
 
 ## 0zzzc. Collisions between vehicles, tanks against guns, motorcycles
 

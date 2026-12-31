@@ -4,6 +4,7 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/tank.ext")
+	{patherId "tank.light_crush"}	; 2026-12-31: plans as a tank, but round thick trees and small hedgehogs, which stop a light tank; was "tank" from tank.ext
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2437) sy(0.4563) ox(0))
 	{props "light" "turret" "opened" "vision_vehicle_medium" "muzzle_medium_sides" "vehicle_camo_2var2" "marder_2"}	; "turret": gun, mount and shield are one part that an ammunition explosion can throw off (as on the ZiS-30); engine sounds, net and bushes: set/interaction_entity/robz_vehicle_look.inc. 2026-12-26 owner: "Update the marder, m10, and skink to robz standards with tags, props". Was: also "wespe", "marder2_toss", "marder2_look"
 

@@ -151,6 +151,7 @@
 
 	{volume "mortar" {thickness 5}}	; 2026-12-11 owner: "Fix all of the model issues by established rules, reference to the mesh shape, and reference to goh": W0012 mortar tube 5 [E] = the mortar tube figure of this mod (Isuzu Type 97 tube 5, BALANCE). Was: none
 	{Extension "gun_carrier.mdl"}
+	{props "starts_off_hold"}	; 2026-12-31 owner: "Have hold off on these vehicles by default in robz": starts off Hold for its player (AS64, Enhanced). Was: on Hold
 	{tag "sgf_10 sgr_10 sgs_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm, side 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
 	{volume "body" {tags "op_bay" "open_top"} {able {holed}}}

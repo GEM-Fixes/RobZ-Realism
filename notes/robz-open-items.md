@@ -3072,7 +3072,7 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   (3) the heavy truck of a tank company can be called and refills the tanks, also after a save; (4) squads of one
                   company show different skills, a replacement shows the skill of the weakest infantry squad; (5) time to load
                   Conquest, 6 MB and 2264 files more; (6) an older Conquest save still loads [T].
-            N-967 TEST 2026-12-31 Owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically",
+            N-968 TEST 2026-12-31 Owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically",
                   "44-45 can change for crew count". Built, see CHANGES.md 2026-12-31 and notes/robz-crew-seats.md. In game: (1) list 1943 or 1944: a T-34-85, Panzer III and
                   Jagdpanther come with 5 men, an M8 with 4, nobody stands beside a vehicle; (2) the men get out and in again, also in an
                   M7 and an M16; (3) mode 44-45: the same crews; an IS-2 with 4 men still fires its roof
@@ -3080,6 +3080,11 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   gunner of a Hetzer can die from a hit; (5) a save from before loads, the crews sit in their seats; (6) a Conquest battle
                   in 1943 and in 1944-45: crews, replacements and the number of men on the page of the formation [T].
                   Open: passenger places of half-tracks; gun crews on Sd.Kfz. 7, 7/2 and 8; Crusader AA Mk II (real 4, seats 3); LVT(A)-4.
+            N-967 TEST 2026-12-31 Vehicles with a fixed gun start off Hold (owner: "Have hold off on these vehicles by default in robz"; CHANGES 2026-12-31).
+                  Tag {props "starts_off_hold"} in 62 vehicles and 17 Conquest versions. Needs an AS64 build with pull request 537. In game, Enhanced:
+                  (1) buy a T19 and an M7: the Hold button is off; a Sherman: on; (2) an enemy tank behind them, seen by a scout: both turn and stay
+                  where they are; (3) set the T19 on Hold: it stays as it is until an attack order; (4) save and load: the Hold stays; (5) with an
+                  AS64 without 537 and in the original game: they start on Hold, nothing in game.log about the tag.
             N-966 ASK 2026-12-31 Found with N-964, not changed, the owner decides:
                   (1) two cards bring more men than seats and stand in the normal 44-45 list too: mechanized_marine_raiders_hero (usa),
                   16 men and 12 seats for each LVT4; Bersaglieri_Mot (axis_minor), 12 men and 11 seats in the Fiat 35.
@@ -11428,7 +11433,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   during the turn, loaded: the gun ends its turn; (4) an old save with one of these guns loads (the first bone is a joint now) [T].
                   (a) M7 Priest and the other tracked self-propelled guns: changed in the engine, not in the mod (as2 branch 1.3.0, 2026-12-25, not
                   committed, not built, not run). A player's vehicle starts on hold position and the barrage refused every place it had to turn for;
-                  now it turns its hull on hold position too. Needs the next AS64 build. If a Priest still waits: `dbg_guns 1` in the console names
+                  now it turns off hold position, or by an attack order (owner 2026-12-31, N-967). Needs the next AS64 build. If a Priest still waits: `dbg_guns 1` in the console names
                   the reason in game.log. (b) Long Tom and BL 7.2 turn a full circle in 120 s: the engine's limit for one barrage is now 120 s, was 60 s
                   (same change). A half turn takes 75 to 90 s, estimated; on soft ground it may still be too short [T].
                   (c) T19 and every other wheeled fixed gun: no change in the mod, the next AS64 build drives them round (N-951 d). (d) K18 and

@@ -7,7 +7,7 @@ historically"; "44-45 can change for crew count".
 ## Result
 
 - Every tank, gun carriage, armoured car and half-track was compared with the crew of the real vehicle.
-- 112 vehicle files got one or two seats more, 23 lost a seat that no gun needs.
+- 112 vehicle files got one or two seats more, 21 lost a seat that no gun needs.
 - The buy cards of 1941 to 1945, of the 44-45 mode and of Conquest bring the real crew.
 
 ## How it is built

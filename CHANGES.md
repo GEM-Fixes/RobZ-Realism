@@ -19,7 +19,7 @@ and "44-45 can change for crew count".
 
 - Every tank, gun carriage, armoured car and half-track was compared with the real crew. 112 vehicle files got one or two seats more. Examples: T-34-85, Panzer III,
   Jagdpanther, Brummbar and Churchill Mk IV 5, ISU-122 5, KV-2 and Elefant 6, Priest and M3 Grant 7, M8 Greyhound and Sd.Kfz. 234 4.
-- 23 files lost a seat that no gun needs: Jagdpanzer IV, StuG III E, KV-8 and Tetrarch (9 files), Firefly (4), Crusader III (3), OT-34 and BT-42 (2 each), the Panzer III
+- 21 files lost a seat that no gun needs: Jagdpanzer IV, StuG III E, KV-8 and Tetrarch (8 files), Firefly (4), Crusader III (3), OT-34 and BT-42 (2 each), the Panzer III
   flame tank and the Humber, whose commander loads now.
 - The cards of 1941 to 1945 bring the real crew (46, 86, 114, 172 and 157 cards), and so do 158 cards of the 44-45 mode and 695 cards of Conquest. Where a card had too many men it brings fewer: IS-2,
   Firefly and StuH 42 4, OT-34, Crusader III and Humber 3. Prices and command points are the same.
@@ -33,6 +33,30 @@ and "44-45 can change for crew count".
 Saves: old saves load and the men keep their seats. In a battle saved with a Firefly, Crusader III, OT-34, BT-42, Humber or Panzer III flame tank the man of the removed
 seat is no longer in the vehicle. Script timers that run in a save from 1.31.6 or older are lost once, as noted below for the fault search.
 For modders: table with sources in notes/robz-crew-seats.md, values in BALANCE.md 0zzzzzzzzz_Y. The off-game tests count only the rolls that belong to a man.
+
+## Light tanks drive round thick trees (2026-12-31, not run in the game)
+
+Owner: "Vehicles don't respect what they can actually drive through at times. Noticeable with light tanks". A thick tree has stopped a tank with the prop light since
+the crushing rework, but the route search still took it for a tree that falls. Works in every AS64 from 1.3, in Classic and in the original game.
+- obstacles.reg: new obstacle class "tree_big", as "tree" but blocked for the light profiles. The 38 thick trees with the prop big carry it.
+- pather.set: new profile "tank.light_crush", last in the list: as "tank" (right of way, houses), but "tree_big" and "small_hedgehog" are blocked for it.
+- 54 .def files, 23 in resource and 31 in as64, name the new profile: Crusader I to III, Chi-Ha 47, 57 and 120, Marder II and III, M18, Grille, TACAM T-60, Sd.Kfz. 138/1.
+  They no longer break the armoured fence, which is for medium and heavy tanks. The wheeled Sd.Kfz. 231 plans as the other armoured cars.
+- Medium and heavy tanks still fell these trees; trucks and armoured cars plan as before. No cost of an old profile changed.
+- Left: the LVT-4 still plans through thick trees, Universal Carrier, Wasp and 3-inch gun carrier through small hedgehogs. SS-D, SS-Ki, Nimrod, T-20, K-50 and RSO go
+  round thick trees that they could fell.
+
+## Vehicles with a fixed gun start off Hold (2026-12-31, not run in the game)
+
+Owner: "Have hold off on these vehicles by default in robz". Enhanced only, with an AS64 that has pull request 537 (a draft on this day). An older AS64, Classic and
+the original game pass the tag over: there these vehicles start on Hold as before.
+- 62 vehicles and 17 Conquest versions of them have the line {props "starts_off_hold"} in their .def, the as64 copies too.
+- 30 on wheels and half-tracks: M4 81 mm, T15, T19, T48, Sd.Kfz. 234/3 and 234/4, 250/7, 250/10, 250/11, 251/9, 251/10, both 251/1 rocket half-tracks, Stuka zu Fuss,
+  Zgkw. 303(f), BM-13, BM-8-48, BM-31, Dodge WC55, Willys with a gun.
+- 32 on tracks: M7, M12, M149, Hummel, Wespe, Grille, Sd.Kfz. 138/1, Bishop, Ho-Ni II, Ho-Ro, Ha-To, SU-76, SU-122, SU-152, ISU-152, Jagdtiger, Sturmtiger, BM-8-24,
+  3-inch gun carrier, B-4, Br-5, Karl.
+- Off Hold such a vehicle turns for its gun by itself and never leaves its place. On Hold only an attack order turns it. A Hold that a player sets, or that a save has, stays.
+- Not marked: every vehicle with a turret, and mounts that turn nearly all round (M15A1, Sd.Kfz. 7/2, Sd.Kfz. 8 Flak, Isuzu AA). Bots play as before.
 
 ## Fault search of 2026-12-31: repairs (2026-12-31, not run in the game)
 

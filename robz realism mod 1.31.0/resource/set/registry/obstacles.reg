@@ -1,5 +1,5 @@
 ;SDL
-; vehicles: {"cannon.small"} {"cannon.large"} {"cannon.carried"} {"cannon.micro"} {"vehicle.small"} {"vehicle.large"} +6 more
+; vehicles: {"cannon.small"} {"cannon.large"} {"cannon.carried"} {"cannon.micro"} {"vehicle.small"} {"vehicle.large"} +7 more
 ;   cost - {cannon.small}, [?], {cannon.large}, [?], {cannon.carried}, [?]
 ;   e.g. ("vehicles"    cost(-1))
 (define "vehicles"
@@ -13,6 +13,7 @@
 	{"moto"				%cost }
 	{"tank"				%cost }
 	{"tank.light"		%cost }
+	{"tank.light_crush"	%cost }	; 2026-12-31: every class needs a row for each profile, a missing row means blocked
 	{"amphibia"			%cost }
 	{"railway"			%cost }
 )
@@ -89,6 +90,7 @@
 		{"cannon.small"		100	}
 		{"cannon.large"		100	}
 		{"tank.light"		1000   }
+		{"tank.light_crush"	0	}
 		{"tank"				0   }
 		{"amphibia"			30   }
 		{"railway"			0   }
@@ -109,10 +111,34 @@
 		{"cannon.small"		1000	}
 		{"cannon.large"		1000	}
 		{"tank.light"		300   }
+		{"tank.light_crush"	200	}
 		{"tank"				200   }
 		{"amphibia"			200  }
 		{"railway"			0   }
 
+		{"airborne"			0	}
+		{"airdrop"		0}
+	}
+	{tree_big	; 2026-12-31: thick trees (props "big", {"tree big"} in flora.inc): a tank with the prop "light" is stopped, so its profiles are blocked; the other rows as in "tree"
+		{"human"			-1	}
+		{"human_flying"		-1	}
+		{"animal"			-1	}
+
+		{"moto"				1000	}
+		{"vehicle.small"	1000	}
+		{"vehicle.large"	1000	}
+		{"armored"			1000	}
+		{"cannon.micro"		1000	}
+		{"cannon.carried"	1000	}
+		{"cannon.small"		1000	}
+		{"cannon.large"		1000	}
+		{"tank.light"		-1   }
+		{"tank.light_crush"	-1	}
+		{"tank"				200   }
+		{"amphibia"			200  }
+		{"railway"			0   }
+
+		("marines"	   cost(-1)	)
 		{"airborne"			0	}
 		{"airdrop"		0}
 	}
@@ -139,6 +165,7 @@
 		{"cannon.small"		-1	}
 		{"cannon.large"		-1	}
 		{"tank.light"		-1 }
+		{"tank.light_crush"	400	}
 		{"tank"				400  }
 		{"amphibia"			400  }
 		{"railway"			0   }
@@ -162,6 +189,7 @@
 		{"cannon.small"		-1	}
 		{"cannon.large"		-1	}
 		{"tank.light"		175  }
+		{"tank.light_crush"	100	}
 		{"tank"				100}
 		{"amphibia"			100  }
 		{"railway"			0   }
@@ -184,6 +212,7 @@
 		{"cannon.small"		-1	}
 		{"cannon.large"		-1	}
 		{"tank.light"		-1   	}
+		{"tank.light_crush"	-1	}	; 2026-12-31: as "tank.light", only a medium or heavy tank breaks it
 		{"tank"			100  	}
 		{"amphibia"		-1   	}
 		{"railway"		0   	}
@@ -206,6 +235,7 @@
 		{"cannon.small"		4000	}
 		{"cannon.large"		4000	}
 		{"tank.light"		50  }
+		{"tank.light_crush"	30	}
 		{"tank"				30  }
 		{"amphibia"			50  }
 		{"railway"			0   }
@@ -229,6 +259,7 @@
 		{"cannon.small"		150	}
 		{"cannon.large"		150	}
 		{"tank.light"		35  }
+		{"tank.light_crush"	15	}
 		{"tank"				15  }
 		{"amphibia"			35  }
 		{"railway"			0   }

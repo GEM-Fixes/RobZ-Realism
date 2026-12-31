@@ -1,7 +1,7 @@
 ; robz_crews_43.inc - RobZ Realism: real crew sizes of the vehicles of the year 1943
 ; ===============================================================================================================
 ; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically"
-; Full record: BALANCE.md 0zzzzzzzzz_Y, notes/robz-crew-seats.md, notes/robz-open-items.md N-967.
+; Full record: BALANCE.md 0zzzzzzzzz_Y, notes/robz-crew-seats.md, notes/robz-open-items.md N-968.
 ;
 ; What it does: each line merges into the buy card of the same name and sets only the men in the vehicle. Price, group,
 ; tags and command points stay (a crewman costs 0 command points). "was" = men the shared card brings.

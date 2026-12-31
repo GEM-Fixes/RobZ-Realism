@@ -210,6 +210,7 @@
 	;   needed to stop bullets. ot_floor 2 (as before otfinal)
 	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
 	{Extension "Hummel.mdl"}
+	{props "starts_off_hold"}	; 2026-12-31 owner: "Have hold off on these vehicles by default in robz": starts off Hold for its player (AS64, Enhanced). Was: on Hold
 
 	{bone "gun_rot1"
 		{speed 0.0005}
