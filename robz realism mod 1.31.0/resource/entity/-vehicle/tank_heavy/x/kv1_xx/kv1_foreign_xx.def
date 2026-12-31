@@ -1,0 +1,91 @@
+; kv1_foreign_xx: wreck of the living kv1_foreign (entity/-vehicle/tank_heavy/kv1/kv1_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as kv1: the wreck is that of kv1
+;   (entity/-vehicle/tank_heavy/x/kv1_xx/kv1_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	{Extension "kv1_xx.mdl"}
+	{Volume "body1"
+		{thickness 40
+			{front 94}
+			{top 0.1}
+			{left 90}
+			{right 54.9}
+			{rear 70}
+		}
+	}
+	{Volume "body2"
+		{thickness 90
+			{front 97.5}
+			{top 40}
+			{rear 0.1}
+			{bottom 0.1}
+		}
+	}
+	{Volume "body3"
+		{thickness 70
+			{front 0.1}
+			{top 30}
+			{left 90}
+			{right 90}
+		}
+	}
+	{Volume "engine"
+	}
+	{Volume "gun"
+		{thickness 26
+		}
+	}
+	{Volume "mantlet"
+		{thickness 68
+			{front 83.8}
+			{rear 0.1}
+		}
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "trackleft"
+	}
+	{Volume "trackright"
+	}
+	{Volume "turret1"
+		{thickness 100.2
+			{top 0.1}
+			{bottom 34}
+		}
+	}
+	{Volume "turret2"
+		{thickness 100.2
+			{top 34}
+			{bottom 34}
+		}
+	}
+	{volume "inbody1"
+		{tags "inbody"}
+		{thickness 2
+		}
+	}
+	{volume "inventory1"
+		{tags "explosive"}
+		{thickness 0.1
+		}
+	}
+	{volume "turret"
+		{thickness 100.2
+			{top 34}
+			{bottom 34}
+		}
+	}
+	{volume "inturret1"
+		{tags "inturret"}
+		{thickness 2
+		}
+	}
+}

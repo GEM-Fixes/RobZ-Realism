@@ -1,0 +1,12 @@
+; m37_cxv_x: damaged parts of the living m37_cxv (entity/-vehicle/cannon/m37/m37_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as m37: the parts are those of m37
+;   (entity/-vehicle/cannon/x/m37_x/m37_x.def of the base game).
+{game_entity
+	{Extension "m37_x.mdl"}
+	{Volume "wheelleft"
+	}
+	{Volume "wheelright"
+	}
+}

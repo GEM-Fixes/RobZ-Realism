@@ -1,0 +1,8 @@
+; fiat626_inf_x: damaged parts of the living fiat626_inf (entity/-vehicle/car/fiat626/fiat626_inf.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as fiat626_art: the parts are those of fiat626_art
+;   (entity/-vehicle/car/x/fiat626_x/fiat626_art_x.def).
+{game_entity
+	{Extension "fiat626_art_x.mdl"}
+}

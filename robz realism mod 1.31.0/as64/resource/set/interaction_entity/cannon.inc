@@ -1385,7 +1385,7 @@
 
 {"small cannon"
 	{on spawn overload
-		{link_sound "rotate_turret" "turret.flak"}
+		{link_sound "rotate_turret" "vehicle/turret/flak38"}	; 2026-12-31 owner: "Fix all but the disabled maps": no sound of the old name. Was: "turret.flak"
 
 		{add_view "light_flash_zenit"	"flashbarrel"	"foresight1"}
 		{add_view "flash_zenit"			"flashbarrel1"	"foresight1"}

@@ -1,0 +1,9 @@
+; flak36a_foreign_xx: wreck of the living flak36a_foreign (entity/-vehicle/cannon/flak36a/flak36a_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as flak36a: the wreck is that of flak36a
+;   (entity/-vehicle/cannon/x/flak36a_xx/flak36a_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	(include "flak_body.inc")
+}

@@ -1,0 +1,8 @@
+; np_willysmb_50_x: damaged parts of the living np_willysmb_50 (entity/-vehicle/car/np_willysmb/np_willysmb_50.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as np_willysmb: the parts are those of np_willysmb
+;   (entity/-vehicle/car/x/np_willysmb_x/np_willysmb_x.def).
+{game_entity
+	{Extension "willysmb_x.mdl"}
+}

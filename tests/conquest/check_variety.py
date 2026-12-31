@@ -163,6 +163,15 @@ def main():
             lost = {m[1] for m in rows.finditer(old)} - {m[1] for m in rows.finditer(new)}
         else:
             lost = {m[1] for m in rows.finditer(old)} - {m[1] for m in rows.finditer(new) if m[0] in old}
+        # A vehicle, gun or soldier whose row stands in the normal list of the year now, with the same figures, is not lost.
+        shops = [s.cards for year, s in work.shops.items() if "_%s." % variety.tag_of(year) in name]
+        olds = {m[1]: m[0].decode("latin-1") for m in rows.finditer(old) if m[1] in lost and b"{button " not in m[0]}
+        for x, row in olds.items():
+            figures = {k: float(n) for k, n in re.findall(r"\{(score|cp|cw) ([\d.]+)\}", row)}
+            there = [s.get(x.decode().lower()) for s in shops]
+            if there and all(c and all(float(c.fields.get(k, -1)) == n for k, n in figures.items()) for c in there):
+                lost.discard(x)
+                notes["rows of git HEAD that stand in the normal list of the year now"] += 1
         for x in sorted(lost):
             problems.append("%s: the row %s of git HEAD is gone or changed" % (name, x.decode()))
     for path, old in old_files("as64/resource/set/breed/mp").items():

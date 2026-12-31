@@ -23,7 +23,7 @@
 ; [new] stuff reactive/mortar60/mortar60.fg.ammo | weight 40
 {"mortar60 fg" "60mm HE M49A2 shell"}
 ; [new] stuff reactive/mortar81/mortar81.fg.ammo | weight 70
-{"mortar81 fg ammo" "81mm Mortar shell"}
+{"mortar81 fg" "81mm Mortar shell"}	; 2026-12-31 owner: "Fix all but the disabled maps": the game leaves the word ammo out of the key it asks for. Was: "mortar81 fg ammo"
 ; [new] stuff reactive/mortar90/mortar90.fg.ammo | weight 70 | used by 90mm_type97
 {"mortar90 fg" "90mm HE Mortar shell"}
 ; [new] stuff reactive/5cm_grenade.fg.ammo | weight 40 | used by 5cm_type89, type89_grenadelauncher

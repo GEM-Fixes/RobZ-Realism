@@ -13,6 +13,10 @@ const HARMLESS = /caught: (bad argument to pairs|no repository file \/script\/mu
 // the matches that are played: army, year, tanks bought in 30 minutes at most (one bot alone in its team)
 const MATCHES = [['ger', '41', 12], ['ger', '44', 14], ['rus', '44', 20], ['jap', '42', 12], ['axis_minor', '44', 14], ['usa', '44-45', 16], ['ger_ss', '45', 14]];
 
+// one wave preset for each army
+const WAVES = [['eng', '42'], ['usa', '44-45'], ['rus', '43'], ['rus_guard', '44'], ['ger', '44-45'], ['ger_ss', '45'], ['ger2', '44'], ['jap', '42'], ['axis_minor', '44']];
+const ROLES = new Set(['tank', 'heavy-tank', 'vehicle']);
+
 function run(S, K, o) {
   const mod = (o && o.mod) || L.MOD, lua = B.lua(mod);
   for (const e of (o && o.edits) || []) { const n = e.file.split('/').pop(); if (!e.file.startsWith(DIR)) continue; if (!lua[n].includes(e.from)) throw new Error('self test: text not found in ' + n); lua[n] = lua[n].replace(e.from, () => e.to); }
@@ -43,6 +47,16 @@ function run(S, K, o) {
   K.is('steps with cards of different places in the menu', list([...new Set(mixed)]), 'none', DATA);
   K.is('steps that miss a card of their place', list([...new Set(short)]), 'none', DATA);
 
+  // ---- every army has its single soldier in every year, and no unit of a roster is without a card in all years
+  const cardsOf = u => places[u] ? flat(places[u]).flat() : [u.toLowerCase()], lone = [], never = [];
+  for (const a of B.ARMIES) {
+    const years = Object.keys(sold[a]).filter(y => sold[a][y].size), capper = cardsOf(cappers[a] || 'riflemans2(' + a + ')');
+    for (const y of years) if (!capper.some(n => sold[a][y].has(n))) lone.push(a + ' ' + y);
+    for (const u of new Set(Object.values(roster[a]).map(r => r.unit))) if (!cardsOf(u).some(n => years.some(y => sold[a][y].has(n)))) never.push(a + ' ' + u);
+  }
+  K.is('armies and years without a single soldier for empty flags', list(lone), 'none', DATA);
+  K.is('units of a roster that no year sells', list(never), 'none', DATA);
+
   // ---- matches of 30 minutes
   for (const [army, year, most] of MATCHES) {
     const R = B.play({ cards: shops[year], lua, army, flags: F11, seed: 1, seconds: 1800, log: start('2v2_bastogne') }), at = army + ' ' + year + ': ';
@@ -54,6 +68,37 @@ function run(S, K, o) {
     K.below(at + 'officers bought', R.roles.officers || 0, 2, BOT);
     K.is(at + 'buys single soldiers for empty flags', (R.roles['single men'] || 0) > 0, true, DATA);
     for (const k of ['squads', 'teams']) K.value(at + k, R.roles[k] || 0);
+  }
+
+  // ---- armies whose single soldier has another card in one year
+  for (const [army, year] of [['axis_minor', '45'], ['jap', '41']]) {
+    const R = B.play({ cards: shops[year], lua, army, flags: F11, seed: 1, seconds: 600, log: start('2v2_bastogne') });
+    K.is(army + ' ' + year + ': buys single soldiers for empty flags', (R.roles['single men'] || 0) > 0, true, DATA);
+  }
+
+  // ---- the question for enemy tanks: the game looks through all actors, so once a second at most
+  {
+    const R = B.play({ cards: shops['44'], lua, army: 'ger', flags: F11, seed: 1, seconds: 600, tanksFrom: 1e9, log: start('2v2_bastogne') });
+    K.below('questions for enemy tanks in 600 s without any', R.scans, 602, BOT);
+  }
+
+  // ---- wave presets: the income reads 0, the money comes in one sum per period
+  for (const [army, year] of WAVES) {
+    const R = B.play({ cards: shops[year], lua, army, flags: F11, seed: 1, seconds: 1200, log: start('2v2_bastogne'), wave: { start: 2000, sum: 2000, period: 300 } }), at = army + ' ' + year + ', wave preset: ';
+    K.is(at + 'script errors', list(R.errors.filter(e => !HARMLESS.test(e))), 'none', BOT);
+    K.is(at + 'buys tanks', (R.roles.tanks || 0) > 0, true, BOT);
+    K.value(at + 'tanks', R.roles.tanks || 0);
+  }
+
+  // ---- Conquest: the game gives other squads than the bot asked for; none of them may stand without an order
+  for (const [army, year] of [['ger', '43'], ['rus', '44']]) {
+    // a formation of ten cards that the bot does not know by name, without an officer: foot squads, tanks and vehicles
+    const known = new Set(Object.values(roster[army]).flatMap(u => cardsOf(u.unit))), all = [...sold[army][year].values()].filter(c => c.content && c.cost > 0 && !known.has(c.name) && !c.tags.has('officer'));
+    const foot = all.filter(c => !/[()*]/.test(c.content)).slice(0, 5), cars = [...sold[army][year].values()].filter(c => !c.tags.has('officer') && ROLES.has((Object.values(roster[army]).find(u => u.unit === c.name) || {}).class)).slice(0, 5);
+    const R = B.play({ cards: shops[year], lua, army, flags: F11, seed: 1, seconds: 1800, log: start('2v2_bastogne') + 'Conquest: players: x side 1\n', force: [...foot, ...cars], crews: true }), at = army + ' ' + year + ', Conquest: ';
+    K.is(at + 'script errors', list(R.errors.filter(e => !HARMLESS.test(e))), 'none', BOT);
+    K.is(at + 'squads without an order for a minute, by the card asked for', list(Object.entries(R.parked).map(e => e[0] + ' x' + e[1])), 'none', BOT);
+    K.value(at + 'squads and vehicles bought', R.list.length);
   }
 
   // ---- towed guns: only where the crews push them (AS64 1.3.0 Enhanced), few at a time, one flag each
@@ -88,6 +133,10 @@ function run(S, K, o) {
 }
 module.exports = { about: 'the bot script played outside the game: cards it asks for, towed guns, seats in the team, flag table', run, alone: true,
   breaks: [
+    { what: 'the bot refuses tanks while the income reads 0', edits: [{ file: BOT, from: 'return income <= 0 or income >=', to: 'return income >=' }] },
+    { what: 'the bot asks for an officer in Conquest', edits: [{ file: BOT, from: '	if Context.StandIns then return nil end\r\n', to: '' }] },
+    { what: 'the answer about enemy tanks is not kept', edits: [{ file: BOT, from: 'now - Context.TanksAt >= 1 then', to: 'true then' }] },
+    { what: 'a single soldier that no year sells', edits: [{ file: DATA, from: '"riflemans2(jap)", "riflemans2b(jap)"', to: '"riflemans2(jap)"' }] },
     { what: 'a card name in CardPlaces that is not in the buy lists', edits: [{ file: DATA, from: '"pz4g_42"', to: '"pz4g_1942"' }] },
     { what: 'the bot does not step to the next card of a place', edits: [{ file: BOT, from: '	state.known[card] = true\r\n	for name in pairs(state.known) do state.gone[name] = nil end\r\n	NextCard(state)\r\n', to: '	state.known[card] = true\r\n' }] },
   ] };

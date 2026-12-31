@@ -74,6 +74,14 @@
 	}
 
 	("crew_61_human")
+	; 2026-12-31 owner: "Fix all but the disabled maps": crew_61_human gives gunner2 only door emit7 and gunner3 only door emit8, which
+	;   this model lacks: a fifth and sixth man could not get in, nor out. Now also the doors of the rest of the crew. Was: no block
+	{boarder
+		{link "emit1" "gunner2" {anm "left"} {forward putoff} {reverse puton}}
+		{link "emit2" "gunner2" {anm "right"} {forward putoff} {reverse puton}}
+		{link "emit1" "gunner3" {anm "left"} {forward putoff} {reverse puton}}
+		{link "emit2" "gunner3" {anm "right"} {forward putoff} {reverse puton}}
+	}
 
 	{extender "enumerator"}
 

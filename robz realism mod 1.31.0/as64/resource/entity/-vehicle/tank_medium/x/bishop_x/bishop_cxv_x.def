@@ -1,0 +1,8 @@
+; bishop_cxv_x: damaged parts of the living bishop_cxv (entity/-vehicle/tank_medium/bishop/bishop_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as bishop: the parts are those of bishop
+;   (entity/-vehicle/tank_medium/x/bishop_x/bishop_x.def of the base game).
+{game_entity
+	{Extension "bishop_x.mdl"}
+}

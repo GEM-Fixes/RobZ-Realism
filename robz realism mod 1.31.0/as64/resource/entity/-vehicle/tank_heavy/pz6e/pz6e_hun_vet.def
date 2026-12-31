@@ -115,7 +115,7 @@
 			{item "bullet88 ger apcbc" 50}	; was {item bullet88_ger ap 50}
 			{item "bullet88 ger fg" 27}	; was {item bullet88_ger fg 27}
 			{item "bullet88 ger apcr" 5}	; was {item bullet88_ger apcr 5}
-			{item "ammo 7x57" 2925}
+			{item "ammo mg_mauser belt" 2925}	; 2026-12-31 owner: "Fix all but the disabled maps": the mg34 takes this belt, as in pz6e.def. Was: ammo 7x57 2925
 			{item "mg42" filled {user "mgun"}}
 		}
 	}
@@ -172,7 +172,7 @@
 		}
 		{FuelBag
 			{volume 570 }
-			{rate	250 }
+			{rate	67 }	; 2026-12-31 owner: "Fix all but the disabled maps": fuel use as in pz6e.def. Was: 250
 			{remain 570 }
 			{fuel "fuel"}
 		}

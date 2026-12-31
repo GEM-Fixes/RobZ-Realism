@@ -5,6 +5,8 @@
 (define "water_bullets"
 	{if stuff "zenite"
 		{spawn "ex_bul_big_w"}
+		else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+		{spawn "ex_bul_big_w"}
 		else stuff "bullet"
 		{spawn "ex_bul_sm_w"}
 		else stuff "big shell extra"
@@ -34,6 +36,8 @@
 ;   e.g. ("shallow_water_bullets")
 (define "shallow_water_bullets"
 	{if stuff "zenite"
+		{spawn "ex_bul_big_w"}
+		else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 		{spawn "ex_bul_big_w"}
 		else stuff "bullet"
 		{spawn "ex_bul_sm_w"}
@@ -97,6 +101,8 @@
 		{spawn "ex_water_sm"}
 		else stuff "zenite"	; 2026-12-25 sndfix
 		{spawn "ex_bul_big_w"}
+		else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+		{spawn "ex_bul_big_w"}
 		else stuff "bullet"	; 2026-12-25 sndfix
 		{spawn "ex_bul_sm_w"}
 		else stuff "big shell extra"	; 2026-12-25 sndfix
@@ -125,7 +131,21 @@
 ; shallow_water_detonate: {if {spawn}}
 ;   e.g. ("shallow_water_detonate")
 (define "shallow_water_detonate"
-	{if stuff "molotov_coctail"
+		; 2026-12-31 owner: "Fix all but the disabled maps": the call-in flares work in shallow water: the shells of the strike
+		;   come from the sky and need no dry ground. Deep water still swallows the flare. Was: no branch, the flare was lost
+	{if stuff "mortar_flaer"
+		{spawn "mortar_explosion_flaer"}
+		else stuff "mortar_60_flare"
+		{spawn "mortar_explosion_60"}
+		else stuff "artillery_105_flare"
+		{spawn "artillery_explosion_105"}
+		else stuff "artillery_155_flare"
+		{spawn "artillery_explosion_155"}
+		else stuff "artillery_240_flare"
+		{spawn "artillery_explosion_240"}
+		else stuff "airstrike_rp3_flare"
+		{spawn "airstrike_rp3"}
+		else stuff "molotov_coctail"
 		{spawn "spherewater_small"}
 		else stuff "dynamite"
 		{spawn "ex_watersh_big"}
@@ -147,6 +167,8 @@
 		else stuff "shell size_minimum fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": review: before "zenite", so 20-40 mm zenite HE (size_minimum fg) gets the small splash like 28-57 mm HE, not the bullet ripple. Was: after "shell size_big fg"
 		{spawn "ex_water_sm"}
 		else stuff "zenite"	; 2026-12-25 sndfix
+		{spawn "ex_bul_big_w"}
+		else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 		{spawn "ex_bul_big_w"}
 		else stuff "bullet"	; 2026-12-25 sndfix
 		{spawn "ex_bul_sm_w"}
@@ -261,6 +283,21 @@
 			else stuff "wp ammo"
 			{spawn "ex_wp"}
 			;------------------ smoke and white phosphorus
+			;------------------ radioman arty call-in -------------------
+			; 2026-12-31 owner: "Fix all but the disabled maps": the call-in flares work in a puddle. Was: no branch, the flare was lost
+			else stuff "mortar_flaer"
+			{spawn "mortar_explosion_flaer"}
+			else stuff "mortar_60_flare"
+			{spawn "mortar_explosion_60"}
+			else stuff "artillery_105_flare"
+			{spawn "artillery_explosion_105"}
+			else stuff "artillery_155_flare"
+			{spawn "artillery_explosion_155"}
+			else stuff "artillery_240_flare"
+			{spawn "artillery_explosion_240"}
+			else stuff "airstrike_rp3_flare"
+			{spawn "airstrike_rp3"}
+			;------------------ radioman arty call-in -------------------
 			else stuff "dynamite"
 			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			{spawn "shellhole_big"}
@@ -276,6 +313,8 @@
 			else stuff "small bullet"
 			{spawn "ex_bul_sm_w"}
 			else stuff "zenite"
+			{spawn "ex_bul_big_w"}
+			else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 			{spawn "ex_bul_big_w"}
 			else stuff "bullet"
 			{spawn "ex_bul_sm_w"}

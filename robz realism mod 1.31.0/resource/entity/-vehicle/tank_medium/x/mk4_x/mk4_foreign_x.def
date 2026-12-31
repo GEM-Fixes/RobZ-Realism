@@ -1,0 +1,8 @@
+; mk4_foreign_x: damaged parts of the living mk4_foreign (entity/-vehicle/tank_medium/mk4/mk4_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as mk4: the parts are those of mk4
+;   (entity/-vehicle/tank_medium/x/mk4_x/mk4_x.def).
+{game_entity
+	{Extension "mkiv_x.mdl"}
+}

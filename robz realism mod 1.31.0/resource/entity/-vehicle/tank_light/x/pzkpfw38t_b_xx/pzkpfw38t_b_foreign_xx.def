@@ -1,0 +1,72 @@
+; pzkpfw38t_b_foreign_xx: wreck of the living pzkpfw38t_b_foreign (entity/-vehicle/tank_light/pzkpfw38t_b/pzkpfw38t_b_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as pzkpfw38t_b: the wreck is that of pzkpfw38t_b
+;   (entity/-vehicle/tank_light/x/pzkpfw38t_b_xx/pzkpfw38t_b_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	{Extension "pz38t_b_xx.mdl"}
+	{Volume "body1"
+		{thickness 15
+			{front 25}
+			{top 8}
+			{bottom 8}
+		}
+	}
+	{Volume "body2"
+		{thickness 15
+			{front 25}
+			{top 12}
+			{bottom 8}
+		}
+	}
+	{Volume "body3"
+	}
+	{Volume "engine"
+	}
+	{Volume "gun"
+		{thickness 19
+		}
+	}
+	{Volume "mantlet"
+		{thickness 25
+		}
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "part6"
+	}
+	{Volume "turret"
+	}
+	{Volume "wheelr4"
+	}
+	{Volume "wheelr2"
+	}
+	{Volume "wheell2"
+	}
+	{volume "inventory"
+		{tags "explosive"}
+		{thickness 0.1
+		}
+	}
+	{volume "trackleft"
+		{tags "mover track"}
+		{thickness 15
+		}
+	}
+	{volume "trackright"
+		{tags "mover track"}
+		{thickness 15
+		}
+	}
+	{volume "cupola"
+		{tags "turret"}
+		{thickness 15
+			{top 8}
+		}
+	}
+}

@@ -54,7 +54,7 @@ function review(S, K) {
   // M26, M26E4: the label right is the nose for hull plates only. The right track counts as the left track does
   for (const n of ['m26_pershing', 'm26e4']) { const V = U(n), R = W_ + ' robz_bighe_direct, face';
     for (const s of ['he150', 'he203']) { K.is(n + ' ' + s + ' on the right track from the right: hull wear as on the left track', steps(V, 'trackright', 'right', s), steps(V, 'trackleft', 'left', s), R);
-      K.near(n + ' ' + s + ' on the right track: knocked out by the first hit', first(V, 'trackright', 'right', s), s === 'he203' ? 1 : 0, .002, R); }
+      K.near(n + ' ' + s + ' on the right track: knocked out by the first hit', first(V, 'trackright', 'right', s), s === 'he203' ? .35 : 0, .002, R); }   // owner 2026-12-26 "Do R3, R4, R9": 0.35 on the track of a heavy tank. Was: 1
     K.near(n + ' he150 on the right track: driver dead', first(V, 'trackright', 'right', 'he150', 'dead driver'), 0, .002, R);
   }
   // M26E4: the plates added on the nose and before the mantlet are met first, whatever their label says. As the bare M26

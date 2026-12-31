@@ -1,0 +1,12 @@
+; elite_resita_x: damaged parts of the living elite_resita (entity/-vehicle/cannon/resita/elite_resita.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as resita: the parts are those of resita
+;   (entity/-vehicle/cannon/x/resita_x/resita_x.def).
+{game_entity
+	{Extension "resita_x.mdl"}
+	{Volume "wheelright"
+	}
+	{Volume "wheelleft"
+	}
+}

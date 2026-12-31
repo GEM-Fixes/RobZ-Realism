@@ -1,0 +1,8 @@
+; qf2_cxe_x: damaged parts of the living qf2_cxe (entity/-vehicle/cannon/qf2/qf2_cxe.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as qf2: the parts are those of qf2
+;   (entity/-vehicle/cannon/x/qf2_x/qf2_x.def of the base game).
+{game_entity
+	{Extension "qf2_x.mdl"}
+}

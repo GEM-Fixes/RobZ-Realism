@@ -1,0 +1,8 @@
+; 60mm_brandt_usa_foreign_x: damaged parts of the living 60mm_brandt_usa_foreign (entity/-vehicle/mortars/60mm_brandt/60mm_brandt_usa_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as 60mm_brandt_usa: the parts are those of 60mm_brandt_usa
+;   (entity/-vehicle/mortars/x/60_mm_brandt_x/60mm_brandt_usa_x.def).
+{game_entity
+	(include "60mm_brandt_body.inc")
+}

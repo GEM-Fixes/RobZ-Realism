@@ -146,6 +146,9 @@
 			else stuff "zenite"
 			{spawn "ex_bul_zenit"}
 			{spawn "shellhole_small"}
+			else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+			{spawn "ex_bul_zenit"}
+			{spawn "shellhole_small"}
 			else stuff "bullet hmgun inc"
 			{spawn "ex_bul_heavy"}
 			{spawn "ex_bul_heavy_inc"}

@@ -122,7 +122,7 @@
 {"cromwell_mk_vi_cxv" {score 450} {cp 15} {cw 0} {basic}}
 {"qf6_cxe" {score 350} {cp 10} {cw 2} {basic}}
 {"qf6_cxv" {score 350} {cp 10} {cw 2} {basic}}
-{"np_pak40_issue" {score 400} {cp 10} {cw 2} {basic}}
+; 2026-12-31 owner: "Fix all but the disabled maps": np_pak40_issue, hetzer_foreign, pzkpfw38t_b_foreign, pz5g_foreign, m30_1938_foreign: the row stands in the normal list of the year now, with the same figures. Was: here too
 {"m4a1_76w_cxe" {score 480} {cp 15} {cw 0} {basic}}
 {"m26_pershing_cxe" {score 1350} {cp 30} {cw 0} {basic}}
 {"m4a4_cxe" {score 400} {cp 15} {cw 0} {basic}}
@@ -155,14 +155,12 @@
 {"pz6bh_ger2_cxe" {score 2750} {cp 40} {cw 0} {basic}}
 {"bl45_cxv" {score 650} {cp 20} {cw 2} {basic}}
 {"achilles_cxv" {score 825} {cp 15} {cw 0} {basic}}
-{"hetzer_foreign" {score 650} {cp 15} {cw 0} {basic}}
 {"m4a3_zippo_cxv" {score 600} {cp 15} {cw 0} {basic}}
 {"203b4_cxe" {score 1200} {cp 25} {cw 2} {basic}}
 {"pz3_l_cxv" {score 370} {cp 15} {cw 0} {basic}}
 {"pz2f_cxv" {score 250} {cp 5} {cw 0} {basic}}
 {"turan1_cxe" {score 375} {cp 15} {cw 0} {basic}}
 {"pz4h_cxe" {score 550} {cp 20} {cw 0} {basic}}
-{"pzkpfw38t_b_foreign" {score 350} {cp 5} {cw 0} {basic}}
 {"tacam_r2_cxv" {score 300} {cp 12} {cw 0} {basic}}
 {"sdkfz222_foreign" {score 220} {cp 5} {cw 2} {basic}}
 {"pz4j_foreign" {score 500} {cp 20} {cw 0} {basic}}
@@ -174,7 +172,6 @@
 {"t34_2_cxe" {score 350} {cp 10} {cw 0} {basic}}
 {"ot34_2_cxv" {score 520} {cp 10} {cw 0} {basic}}
 {"m4a2_76w_cxv" {score 480} {cp 15} {cw 0} {basic}}
-{"pz5g_foreign" {score 1500} {cp 30} {cw 0} {basic}}
 {"m4a4_cxv" {score 400} {cp 15} {cw 0} {basic}}
 {"m30_1938_cxe" {score 500} {cp 15} {cw 2} {basic}}
 {"isu122_guard_44_cxe" {score 1500} {cp 30} {cw 0} {basic}}
@@ -190,7 +187,6 @@
 {"2cm_flakvierling38_cxv" {score 250} {cp 5} {cw 2} {basic}}
 {"m26e4_cxv" {score 2100} {cp 35} {cw 0} {basic}}
 {"zis3_foreign" {score 255} {cp 10} {cw 2} {basic}}
-{"m30_1938_foreign" {score 500} {cp 15} {cw 2} {basic}}
 {"marder_3m_foreign" {score 500} {cp 12} {cw 0} {basic}}
 {"nashorn_foreign_cxv" {score 1400} {cp 30} {cw 0} {basic}}
 {"np_pak40_cqap" {score 400} {cp 10} {cw 2} {basic}}

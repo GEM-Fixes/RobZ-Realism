@@ -1,44 +1,39 @@
-; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
-; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
-; Why: after the armour split the living pz5g reads its plate figures on its own volumes and its class area
-; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
-; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+; pz5g_foreign_xx: wreck of the living pz5g_foreign (entity/-vehicle/tank_medium/pz5g/pz5g_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as pz5g: the wreck is that of pz5g
+;   (entity/-vehicle/tank_medium/x/pz5g_xx/pz5g_xx.def), comments dropped.
+; Plates taken from the living unit, order front/rear/left/right/top/bottom:
+;   body2 (was 82/40/50/50/17/17)
 {game_entity
 	{Extension "pz5g_xx.mdl"}
 	{Volume "body1"
-		;{thickness 40	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living pz5g reads now (geometry differs, mapped by face direction [I]; top kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 82/0/0/0/40/0 (front/top/left/right/rear/bottom)
-			;{front 82}	; was 82
-			;{top 0}	; was 0
-			;{right 52}	; was 0
-			;{bottom 25}	; was 0
-		;}
-		{thickness 40	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz5g volume (same shape), takes what the living reads now; was 82/0/40/52/40/25 (front/top/left/right/rear/bottom)
-			{front 82}	; was 82
-			{top 0.1}	; was 0
-			{right 52}	; was 52
-			{bottom 25}	; was 25
+		{thickness 40
+			{front 82}
+			{top 0.1}
+			{right 52}
+			{bottom 25}
 		}
 	}
 	{Volume "body2"
-		{thickness 17	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living pz5g reads now (geometry differs, mapped by face direction [I]); was 82/17/0/0/40/17 (front/top/left/right/rear/bottom)
-			{front 82}	; was 82
-			{left 50}	; was 0
-			{right 50}	; was 0
-			{rear 40}	; was 40
+		{thickness 50
+			{front 82}
+			{top 17}
+			{bottom 17}
 		}
 	}
 	{Volume "body3"
-		{thickness 50	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living pz5g reads now (geometry differs, mapped by face direction [I]); was 62/0/0/0/40/0 (front/top/left/right/rear/bottom)
-			{front 62}	; was 62
-			{top 16}	; was 0
-			{rear 40}	; was 40
-			{bottom 17}	; was 0
+		{thickness 50
+			{front 62}
+			{top 16}
+			{rear 40}
+			{bottom 17}
 		}
 	}
 	{Volume "engine"
 	}
 	{Volume "gun"
-		{thickness 33	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living pz5g gun (barrels job final.tsv, 75mm_kwk42, [E] hv mean 47.3 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		{thickness 33
 		}
 	}
 	{Volume "mantlet"
@@ -77,20 +72,20 @@
 	}
 	{Volume "turret2"
 	}
-	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "inbody"}	; living tags of the copied volume, was none
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz5g volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+	{volume "inbody1"
+		{tags "inbody"}
+		{thickness 2
 		}
 	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz5g volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+	{volume "inventory"
+		{tags "explosive"}
+		{thickness 0.1
 		}
 	}
-	{volume "cupola"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "turret"}	; living tags of the copied volume, was none
-		{thickness 80	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz5g volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{top 16}	; was 0
+	{volume "cupola"
+		{tags "turret"}
+		{thickness 80
+			{top 16}
 		}
 	}
 }

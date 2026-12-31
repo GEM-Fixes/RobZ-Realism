@@ -134,6 +134,9 @@
 			else stuff "zenite"
 			{spawn "ex_bul_zenit"}
 			{spawn "shellhole_small"}
+			else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+			{spawn "ex_bul_zenit"}
+			{spawn "shellhole_small"}
 			else stuff "bullet hmgun inc"
 			{spawn "ex_bul_heavy"}
 			{spawn "ex_bul_heavy_inc"}
@@ -232,6 +235,10 @@
 			{spawn "smoke_shell"}
 			else stuff "nbk"
 			{spawn "smoke_shell"}
+			else stuff "mortar_flaer"	; 2026-12-31 owner: "Fix all but the disabled maps": the two mortar call-ins on a wooden bridge, as on the other bridge. Was: no branch, the flare was lost
+			{spawn "mortar_explosion_flaer"}
+			else stuff "mortar_60_flare"
+			{spawn "mortar_explosion_60"}
 			else stuff "artillery_105_flare"
 			{spawn "artillery_explosion_105"}
 			else stuff "artillery_155_flare"
@@ -299,6 +306,8 @@
 			else stuff "small bullet"
 			{spawn "ex_bul_sm"}
 			else stuff "zenite"
+			{spawn "ex_bul_zenit"}
+			else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 			{spawn "ex_bul_zenit"}
 			else stuff "rifle_fg"
 			{spawn "wood_hit_bul"}

@@ -1,0 +1,34 @@
+; hetzer_foreign_xx: wreck of the living hetzer_foreign (entity/-vehicle/tank_medium/hetzer/hetzer_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as hetzer: the wreck is that of hetzer
+;   (entity/-vehicle/tank_medium/x/hetzer_xx/hetzer_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	(include "flammpz38_xx_body.inc")
+	{volume "body2"
+		{thickness 16.4
+			{front 60}
+			{top 6}
+			{rear 20}
+			{bottom 8}
+		}
+	}
+	{volume "body"
+		{thickness 16.4
+			{front 60}
+			{top 6.4}
+			{rear 8}
+			{bottom 6}
+		}
+	}
+	{volume "body3"
+		{thickness 53
+			{rear 15}
+		}
+	}
+	{volume "detail5"
+		{thickness 10
+		}
+	}
+}

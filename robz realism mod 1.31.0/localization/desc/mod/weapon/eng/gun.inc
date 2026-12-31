@@ -10,7 +10,7 @@
 ; [changed] stuff gun/57mm_oqf | cal 57mm | takes bullet57.us-eng.eng.ap, bullet57.us-eng.eng.apc, bullet57.us-eng.eng.apcbc, bullet57.us-eng.eng.apcr +5 more
 {"57mm_oqf" "57mm QF 6pdr<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration APCBC - <c(ffaf00)>115 - 68 mm<c(ffffff)>\n Muzzle velocity - 830 m/s\n Accuracy - <c(ffaf00)>Medium"}
 ; [changed] stuff gun/76mm_kt26 | cal 76mm | takes bullet76.eng.fg, bullet76.engs.fg, bullet76.fg, bullet76.rus.fg.art +2 more
-{"76mm_kt26" "76mm KT-26<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Muzzle velocity - 370 m/s\n Accuracy - <c(ff0000)>Very low"}
+{"76mm_kt26" "76mm KT-26<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Muzzle velocity - 390 m/s\n Accuracy - <c(ff0000)>Very low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 370 m/s
 ; [changed] stuff gun/76mm_mk4 | cal 76mm | takes bullet76.eng.ap, bullet76.eng.apc, bullet76.eng.apcbc, bullet76.eng.apds +1 more
 {"76mm_mk4" "76mm Mk.IV<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>174 - 126 mm<c(ffffff)>\n Muzzle velocity - 883 m/s\n Accuracy - <c(78ff02)>Extremely high"}
 ; [changed] stuff gun/77mm_hv | cal 77mm | takes bullet77.eng.apcbc, bullet77.eng.apds, bullet77.eng.fg
@@ -18,7 +18,7 @@
 ; [changed] stuff gun/88mm_oqfmk2 | cal 88mm | takes bullet88.eng.ap, bullet88.eng.fg, bullet88.eng.sm
 {"88mm_oqfmk2" "88mm OQF Mk. II<c(ffffff)>\n Range - <c(ffaf00)>410 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 532 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [changed] stuff gun/93mm_vickers | cal 93mm | takes bullet94.eng.ap, bullet94.eng.aphe, bullet94.eng.apds, bullet94.eng.fg
-{"93mm_vickers" "93mm 32pdr<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>151 - 115 mm<c(ffffff)>\n Muzzle velocity - 793 m/s\n Accuracy - <c(c3ff00)>Very high"}
+{"93mm_vickers" "93mm 32pdr<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration AP - <c(78ff02)>170 - 110 mm<c(ffffff)>\n Muzzle velocity - 793 m/s\n Accuracy - <c(c3ff00)>Very high"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: penetration APCBC 151 - 115 mm
 ; [changed] stuff gun/95mm_oqf | cal 95mm | takes bullet95.eng.fg, bullet95.eng.heat
 {"95mm_oqf" "95mm OQF<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration HEAT - <c(ffaf00)>110 mm<c(ffffff)>\n Muzzle velocity - 330 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [changed] stuff gun/152mm_bl6 | cal 152mm | takes bullet152.eng.fg

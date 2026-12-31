@@ -1,0 +1,9 @@
+; pm_38_foreign_xx: wreck of the living pm_38_foreign (entity/-vehicle/mortars/pm_38/pm_38_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as pm_38: the wreck is that of pm_38
+;   (entity/-vehicle/mortars/x/pm_38_xx/pm_38_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	(include "pm_38_vet_xx_body.inc")
+}

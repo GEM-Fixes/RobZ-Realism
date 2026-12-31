@@ -1,0 +1,8 @@
+; m9053_vet_x: damaged parts of the living m9053_vet (entity/-vehicle/tank_medium/m9053/m9053_vet.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as m9053: the parts are those of m9053
+;   (entity/-vehicle/tank_medium/x/m9053_x/m9053_x.def).
+{entity
+	{Extension "m9053_x.mdl"}
+}

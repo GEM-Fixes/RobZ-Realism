@@ -90,7 +90,8 @@
 			{item "bandage" 10}
 			{item "dynamite"}
 			{item "mg13" filled {user "mgun"}}
-			{item "7x57" "ammo" 2500}
+			{item "7x57" "ammo" 1250}	; 2026-12-31 owner: "Fix all but the disabled maps": half of the rounds, for the mg13. Was: 2500, all of them 7x57
+			{item "ammo mg_mauser belt" 1250}	; 2026-12-31 owner: "Fix all but the disabled maps": the other half, for the mg34 at place mgun1. Was: no line
 		}
 	}
 	{Weaponry

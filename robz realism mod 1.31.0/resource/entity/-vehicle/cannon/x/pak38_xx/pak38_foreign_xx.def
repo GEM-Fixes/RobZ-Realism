@@ -1,0 +1,46 @@
+; pak38_foreign_xx: wreck of the living pak38_foreign (entity/-vehicle/cannon/pak38/pak38_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as pak38: the wreck is that of pak38
+;   (entity/-vehicle/cannon/x/pak38_xx/pak38_xx.def), comments dropped.
+; Plates taken from the living unit, order front/rear/left/right/top/bottom:
+;   gun2 (was none)
+;   gun (was none)
+{game_entity
+	{Extension "pak38_xx.mdl"}
+	{Volume "body"
+	}
+	{Volume "gun2"
+		{thickness 7}
+	}
+	{Volume "gun"
+		{thickness 26}
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "turret"
+	}
+	{volume "shieldb"
+		{tags "shield"}
+		{thickness 4
+		}
+	}
+	{volume "shieldbl"
+		{tags "shield"}
+		{thickness 4
+		}
+	}
+	{volume "shieldbr"
+		{tags "shield"}
+		{thickness 4
+		}
+	}
+}

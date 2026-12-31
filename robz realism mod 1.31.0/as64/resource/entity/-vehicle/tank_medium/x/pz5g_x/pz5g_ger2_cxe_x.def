@@ -1,0 +1,8 @@
+; pz5g_ger2_cxe_x: damaged parts of the living pz5g_ger2_cxe (entity/-vehicle/tank_medium/pz5g/pz5g_ger2_cxe.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as pz5g_ger2: the parts are those of pz5g_ger2
+;   (entity/-vehicle/tank_medium/x/pz5g_x/pz5g_ger2_x.def of the base game).
+{game_entity
+	{Extension "pz5g_x.mdl"}
+}

@@ -74,3 +74,6 @@
 {"bullet25 zenite ap" "AP 25mm FlaK rounds"}
 ; [new] stuff shell/bullet25.zenite.fg.ammo | weight 25
 {"bullet25 zenite fg" "HE 25mm FlaK rounds"}
+; 2026-12-31 owner: "Fix all but the disabled maps": round in the box of the 120mm L/50 gun, had no text
+; [new] stuff shell/bullet120.l50.fg.ammo | used by 120mm_l50
+{"bullet120 l50 fg" "HE 120mm"}

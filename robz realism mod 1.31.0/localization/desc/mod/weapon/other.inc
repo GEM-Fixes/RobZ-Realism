@@ -17,7 +17,7 @@
 ; [new] stuff missile/buzoganyveto2.weapon | takes buzoganyveto215
 {"buzoganyveto2" "44M"}
 ; [new] stuff gun/37mm_bofors | cal 37mm | takes bullet37_fin.ap, bullet37_fin.apcr, bullet37_fin.fg
-{"37mm_bofors" "37mm Bofors<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff5a00)>32 mm<c(ffffff)>\n Reloading time - <c(78ff02)>3.5 s<c(ffffff)>"}
+{"37mm_bofors" "37mm Bofors<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration - <c(ff5a00)>58 - 21 mm<c(ffffff)>\n Reloading time - <c(00ff04)>3 s<c(ffffff)>"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: penetration 32 mm, reloading time 3.5 s
 ; [new] stuff rifle/mosin_fin | takes 7x53
 {"mosin_fin" "M/27"}
 ; [new] stuff rifle/mosin_fin_vet

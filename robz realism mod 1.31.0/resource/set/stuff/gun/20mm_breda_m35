@@ -15,6 +15,7 @@
 	}
 
 	("range_zenite")
+	{parameters "fg"	{gravity 10}}	; 2026-12-31 owner: "Fix all but the disabled maps": HE gravity of every other AA gun; "range_zenite" writes 10 for HE through its accuracy macro and then 1.5 over all rounds. Was: 1.5
 	("speed" s(840))
 	("caliber_zenite")
 	{RelaxationTime 0}

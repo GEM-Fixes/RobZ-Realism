@@ -1,0 +1,88 @@
+; pz6e_ace_foreign_xx: wreck of the living pz6e_ace_foreign (entity/-vehicle/tank_heavy/pz6e_ace/pz6e_ace_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as pz6e_ace: the wreck is that of pz6e_ace
+;   (entity/-vehicle/tank_heavy/x/pz6e_ace_xx/pz6e_ace_xx.def), comments dropped.
+; Plates taken from the living unit, order front/rear/left/right/top/bottom:
+;   body4 (was 10/82/82/82/26/28)
+{game_entity
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 25
+			{front 102}
+			{left 62}
+			{right 82}
+			{rear 82}
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 82
+			{front 102}
+			{top 26}
+			{rear 0.1}
+			{bottom 25}
+		}
+	}
+	{Extension "pz6e_xx.mdl"}
+	{volume "crew"
+		{thickness 1
+		}
+	}
+	{volume "inventory"
+		{thickness 0.1
+		}
+	}
+	{volume "body3"
+		{tags "body"}
+		{thickness 25
+			{front 0.1}
+			{left 82}
+			{right 82}
+			{rear 0.1}
+		}
+	}
+	{volume "body4"
+		{tags "body"}
+		{thickness 82
+			{front 10}
+			{top 26}
+			{bottom 25}
+		}
+	}
+	{volume "inbody1"
+		{tags "inbody"}
+		{thickness 2
+		}
+	}
+	{volume "inventory2"
+		{tags "explosive"}
+		{thickness 0.1
+		}
+	}
+	{volume "turret"
+		{thickness 40
+			{front 100}
+			{left 82}
+			{rear 82}
+			{bottom 25}
+		}
+	}
+	{volume "inturret1"
+		{tags "inturret"}
+		{thickness 2
+		}
+	}
+	{volume "cupola"
+		{tags "turret"}
+		{thickness 73.2
+			{top 34}
+		}
+	}
+	{volume "gun"
+		{thickness 39
+		}
+	}
+}

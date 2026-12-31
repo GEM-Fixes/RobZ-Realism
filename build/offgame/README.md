@@ -38,7 +38,7 @@ A copy for `--mod` or `--compare` may hold only some files. What is missing is r
 | repair       | a soldier can reach a repair spot of every part, all vehicles and guns                                 | owner 2026-12-22                                   |
 | cards        | buy lists of every year: no hidden cards, no capital letters in card contents                          | open item N-873                                    |
 | ground       | trenches under HE, smoke and WP on the grounds, end of the smoke screens, a burning man saved by water | none                                               |
-| bots         | the bot script played outside the game: cards it asks for, seats in the team, flag table               | none                                               |
+| bots         | the bot script played outside the game: cards it asks for, wave presets, Conquest, seats, flag table  | none                                               |
 
 Three groups in more detail:
 

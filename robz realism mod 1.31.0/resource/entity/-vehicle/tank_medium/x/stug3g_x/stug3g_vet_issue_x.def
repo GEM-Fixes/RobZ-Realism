@@ -1,0 +1,8 @@
+; stug3g_vet_issue_x: damaged parts of the living stug3g_vet_issue (entity/-vehicle/tank_medium/stug3g/stug3g_vet_issue.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as stug3g_vet: the parts are those of stug3g_vet
+;   (entity/-vehicle/tank_medium/x/stug3g_x/stug3g_vet_x.def).
+{game_entity
+	{Extension "stug3g_x.mdl"}
+}

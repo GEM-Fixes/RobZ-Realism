@@ -27,6 +27,9 @@
 	{parameters "apcbc"
 		("damage_215" at20(212) at100(196) at170(178) at215(161) at250(146) max(250))
 	}
+	{parameters "heat"	; 2026-12-31 owner: "Fix all but the disabled maps": flat HEAT value of the same round (bullet88 gerl) in 88mm_kwk43 and 88mm_pak43. Was: no such block, HEAT read the AP table (212 mm)
+		("damage_heat" damage(110) max(250))
+	}
 	{parameters "fg"
 		{range 230 230}
 	}

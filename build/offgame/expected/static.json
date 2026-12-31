@@ -1,5 +1,17 @@
 {
  "about": "Places accepted on 2026-12-22 (gun and gun2 in general_scripts_defines.inc: 2026-12-23, the lines that give the guns back after a broken hull; right also without that part; robz_load.inc: 2026-12-24, rows that switch a broken weapon off after a load: a unit without the part must stay as it is). brackets = defines of the original mod that share brackets on purpose. work = {if work} without a number, per file and part. never_cleared = lasting state tags.",
+ "never_cleared_2026_12_31": {
+  "rev_sounds":       "the kind of engine sound of a unit, set at spawn, read in vehicle.inc",
+  "robz_gun_let_go":  "a bot tractor lets its gun go once only",
+  "texmod_d":         "the desert uniform a man wears, read after a load",
+  "texmod_w":         "the winter uniform a man wears, read after a load",
+  "nw_5":             "5 of 6 points of near-burst wear: the last step before the knock-out, never repaired; nw_1 to nw_4 move on",
+  "nw_p":             "a portable weapon, set at spawn",
+  "nw_gn":            "B-4 and Br-5, set at spawn",
+  "robz_look_net":    "the look a vehicle got at its first spawn, kept in a save",
+  "robz_look_bush":   "as robz_look_net",
+  "robz_look_plain":  "as robz_look_net"
+ },
  "bare_lf": [],
  "brackets": ["small_expl", "small_expl_script"],
  "early": [],
@@ -49,5 +61,6 @@
   "robz_tear_dw_said","robz_tear_nb_said","robz_tear_nl_said","robz_tear_np_said","robz_tear_qblast","robz_tear_wc_said","robz_torn_shield","rz_nm_1",
   "rz_nm_q","sg_fb","sg_okf","sg_okr","sg_oks","sg_okt","sg_wpu","sgf_16",
   "sgf_20","sgf_50","sgf_90","sgr_10","sgr_16","sgr_30","sgr_60","smoke30_launched",
-  "sp_okp","stand_link_torn","texmod_set","wp_mig"]
+  "sp_okp","stand_link_torn","texmod_set","wp_mig",
+  "rev_sounds","robz_gun_let_go","texmod_d","texmod_w","nw_5","nw_p","nw_gn","robz_look_net","robz_look_bush","robz_look_plain"]
 }

@@ -48,4 +48,12 @@
 		{tags "inf_only 44 45 eng"} {group "cq_p9"} {button "squad2"}
 		{content "mp/eng/eng_radioman_airstrike:1"}
 	}
+
+	; 2026-12-31 owner: "Fix all but the disabled maps": Fijian scouts for the Northern Solomons in 1944. The same squad and price as in units_43.set
+	{"fiji_commando_cq(eng)"
+		{charge 0} {fore 1.0} {cost 133} {level 1}
+		{tags "frontline_cp infantry inf_only 44 45 eng"} {group "cq_p10"} {button "squad1"}
+		{content "mp/eng/eng_anzac_sl:1 mp/eng/eng_anzac_smg:2 mp/eng/eng_anzac_rifle:5 mp/eng/eng_anzac_mg:1"}
+		{info "riflemans_aus(eng)"}
+	}
 }

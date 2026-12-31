@@ -195,6 +195,7 @@
 
 ;------------------------------SdKfz 4/1 Panzerwerfer 42------------------------------
 {"panzerwerfer_42_hero(ger)" {charge 600} {content "sdkfz4 ( mp/ger/tankman:2 )"} {tags "ger artillery heavyart rocket hero 43"} {group "h_panzerwerfer_42"} {button "hero"} {level 1} {cost 5.0} {fore -0.5}} ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); In production from April 1943, first tests on the Eastern Front in autumn 1943, the normal card starts in 1944.
+{"sdkfz4"                   ("extra" t() sc(650) cw(2) cp(25))}         ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the vehicle of the card above, as card "sdkfz4" of 1944; also for early_panzerwerfer_42_hero(ger_ss). Was: capture weight only (robz_capture_weight.inc), 1 army point, no score
 
 ;------------------------------StuG IV------------------------------
 ("unit_vehicle_members_sided" side(ger) name(stug_iv_early_hero) vehicle1(stug4g) member1(tankman2:1) member2(tankman:3) charge(600) tags(medium hero 43) group(h_stug_iv_early) button(hero) level(1) cost(5.0) fore(-0.5)) ; new 2026-12-26 (owner 2026-12-26: "Add the sp buy cards to the other years"); The first 30 were built in December 1943, the normal card starts in 1944.
@@ -234,3 +235,4 @@
 {"np_sdkfz251_9_43"	("extra" t() sc(280) cw(2) cp(5))}	; np_sdkfz251_9, np_sdkfz251_9_ss(ger_ss)
 {"sig33b_42"	("extra" t() sc(725) cw(0) cp(20))}	; sig33b
 {"pzkpfw756_43"	("extra" t() sc(675) cw(0) cp(20))}	; panzerkampfwagen_756r_hero(ger); figures of pzkpfw756
+{"pzkpfw38t_b_foreign"      ("extra" t() sc(280) cw(0) cp(5))}          ; 2026-12-31 owner: "Fix all but the disabled maps": kill score, capture weight and army points of the tanks of romanian_t_38_platoon_hero(axis_minor), as pzkpfw38t_b in 1943. Was: no entry (no army points, no score, capture weight 1)

@@ -1,0 +1,8 @@
+; achilles_cxv_x: damaged parts of the living achilles_cxv (entity/-vehicle/tank_medium/achilles/achilles_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as achilles: the parts are those of achilles
+;   (entity/-vehicle/tank_medium/x/achilles_x/achilles_x.def of the base game).
+{game_entity
+	{Extension "achilles_x.mdl"}
+}

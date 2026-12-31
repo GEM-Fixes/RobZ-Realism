@@ -414,7 +414,8 @@ gunners, and tops up with machine guns, mortars, artillery, snipers, officers an
 the flags next to the ones it already holds, and leans towards strong guns when the enemy fields tanks. The old RobZ bot
 was removed to make room for it. It buys the new 1944 to 1945 tanks and tank destroyers too, but no towed guns and no special
 units. In 1941 to 1943 and 1945 games it now finds the cards of that year for most of its infantry and tanks; before, it
-kept asking for 1944 cards that were not on sale. It gets no extra income on hard.
+kept asking for 1944 cards that were not on sale. It gets no extra income on hard. It now also buys tanks in the modes that
+pay their money in large sums, and in Conquest every squad it gets has an order.
 
 ## Conquest in AS64
 
@@ -424,8 +425,8 @@ of more than 200 sections, such as a Karl mortar, armoured cars, code talkers or
 six support sections: Ammunition, Mine Clearers, Mine Layers, Trench Diggers, Engineering Trucks and Fuel Trucks. Trench Diggers need an AS64 with trenches. Paratroopers of the airborne formations and companies land by parachute
 anywhere on the map. Normal matches do not change.
 
-The Pacific is there too, with roads through the Central Pacific, the Southwest Pacific and Burma: 15 sectors, 89 more formations and 55 more
-companies of the USA, the Commonwealth and Japan.
+The Pacific is there too, with roads through the Central Pacific, the Southwest Pacific, Burma and, in 1944 and 1945, the Solomons and Borneo:
+20 sectors, about 100 more formations and more than 55 more companies of the USA, the Commonwealth and Japan.
 
 Every battalion also has supply units, for an AS64 with the ammunition pool: at least two heavy ammunition trucks and three crates each for
 infantry weapons, for guns and mortars, and with special shells. Many have more trucks, half-tracks or crates, as their real tables had. An ammunition

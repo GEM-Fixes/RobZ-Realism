@@ -32,3 +32,6 @@
 {"mortar107 us wp" "4.2-inch WP M2 shell"}
 ; [new] stuff reactive/mortar107/mortar107.us.sm.ammo | weight 70 | used by 4_2_inch_m2
 {"mortar107 us sm" "4.2-inch FS M2 Smoke shell"}
+; 2026-12-31 owner: "Fix all but the disabled maps": rocket in the box of the P-51 Mustang, had no text
+; [new] stuff reactive/arl_hvar.ammo | weight 100 | used by arl_mustang
+{"arl_hvar" "5-inch HVAR rocket"}

@@ -28,6 +28,7 @@
 	("speed" s(881))	; 2026-11-29 (merge A1): 36M = licence Bofors L/60, real MV 850-880 m/s (Wikipedia Bofors 40 mm L/60), the same value as 40mm_bofors; was 1150, no basis
 	("caliber_minimum")
 	("range_zenite_long")
+	{parameters "fg"	{gravity 10}}	; 2026-12-31 owner: "Fix all but the disabled maps": HE gravity of every other AA gun; "range_zenite_long" writes 10 for HE through its accuracy macro and then 1.5 over all rounds. Was: 1.5
 	{RelaxationTime 0}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix F-40mm_bofors_36m: as the other AA guns; was RelaxationTime 1 (range_zenite_long)
 	{projectileDamage 70}
 	("damage" a(70) b(57) c(47) d(39) e(32))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was a(70) b(55) c(48) d(39) e(23); [G] GoH 40mm_itk38 65/57/48/41/35 and [W] 72/58/46/37/29, mean

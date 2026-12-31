@@ -1,0 +1,8 @@
+; np_pak40_issue_x: damaged parts of the living np_pak40_issue (entity/-vehicle/cannon/np_pak40/np_pak40_issue.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as np_pak40: the parts are those of np_pak40
+;   (entity/-vehicle/cannon/x/np_pak40_x/np_pak40_x.def).
+{game_entity
+	{Extension "/entity/-vehicle/cannon/x/pak40_x/pak40_x.mdl"}
+}

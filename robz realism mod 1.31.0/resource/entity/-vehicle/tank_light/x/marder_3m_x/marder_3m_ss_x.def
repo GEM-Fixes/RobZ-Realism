@@ -1,0 +1,8 @@
+; marder_3m_ss_x: damaged parts of the living marder_3m_ss (entity/-vehicle/tank_light/marder_3m/marder_3m_ss.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as marder_3m: the parts are those of marder_3m
+;   (entity/-vehicle/tank_light/x/marder_3m_x/marder_3m_x.def).
+{game_entity
+	{Extension "marder_2.mdl"}
+}

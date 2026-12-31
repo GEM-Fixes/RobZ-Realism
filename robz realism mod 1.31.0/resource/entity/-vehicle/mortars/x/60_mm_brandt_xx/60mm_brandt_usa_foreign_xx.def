@@ -1,0 +1,9 @@
+; 60mm_brandt_usa_foreign_xx: wreck of the living 60mm_brandt_usa_foreign (entity/-vehicle/mortars/60mm_brandt/60mm_brandt_usa_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as 60mm_brandt_usa: the wreck is that of 60mm_brandt_usa
+;   (entity/-vehicle/mortars/x/60_mm_brandt_xx/60mm_brandt_usa_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	(include "60mm_brandt_body.inc")
+}

@@ -18,6 +18,9 @@
 	{parameters "apcr"
 		("damage_170" at20(91) at100(77) at170(62) at215(49) at250(37) max(190))
 	}
+	{parameters "heat"	; 2026-12-31 owner: "Fix all but the disabled maps": flat HEAT value of the same round (bullet76 rus) in 76mm_f34 and 76mm_zis3. Was: no such block, HEAT read the AP table (73 mm near)
+		("damage_heat" damage(87) max(190))
+	}
 	{parameters "fg"
 		{range 180 180}
 	}

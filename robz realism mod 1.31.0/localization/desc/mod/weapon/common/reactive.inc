@@ -32,3 +32,6 @@
 {"t4_20cm_elite" "Elite 200mm Type 4 rocket"}
 ; [new] stuff reactive/tulip1.weapon | takes tulip
 {"tulip1" "93mm Tulip rockets"}
+; 2026-12-31 owner: "Fix all but the disabled maps": text key that arl, arl_il2 and arl_mustang name in their desc field; it had no text
+; [new] stuff reactive/arl, reactive/arl_il2, reactive/arl_mustang | takes arl, arl_rs82, arl_hvar
+{"air_missile" "Air rockets"}

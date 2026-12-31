@@ -803,8 +803,10 @@ def check_battalions(mod, atlas, battalions):
             if not TANK_COUNT[0] <= tanks <= TANK_COUNT[1]:
                 problem("%s: %d tanks in %d, %d to %d expected" % ((where, tanks, year) + TANK_COUNT))
             if one["id"] and bot is not None and heavy >= 3 and asked == 0:
+                # AS64 gives the AI a card of its formation for one that is not there (ConquestMatch.cpp, Match::standIn): of the
+                # same button, else a squad for a squad and a gun or vehicle for one of these, else what is left.
                 note("%s: the AI's list (bot.data.lua) names none of its %d guns and vehicles in %d: an AI player with "
-                     "it buys infantry only" % (where, heavy, year))
+                     "it gets them only in place of others that it asks for (Match::standIn)" % (where, heavy, year))
             table[year].append((one["army"], one["id"], men, squads, tanks, price, len(one["lines"]), asked, heavy))
     # Who has a formation somewhere in a year, but none for a road that has a sector of that year.
     for road in atlas.roads:
@@ -1283,6 +1285,39 @@ def check_points(atlas, points, battalions, attached):
     print()
 
 
+def check_offered(atlas, battalions, attached, sections):
+    """Every formation, company and section is offered in at least one sector of one operation (2026-12-31: 8 companies and 4
+    sections of the army eng stood on a road that has no eng in their year, and nobody could ever choose them)."""
+    fields = [(road, sector) for road in atlas.roads for sector in road["sectors"]]
+
+    def stands(one, road, sector, in_sector=False):
+        """ForceBook's rules: the army fights on the road in the year, the block has the year and the road. Only the {sectors} of
+        a section leave a sector out; those of the others only sort the page."""
+        return (one["army"] in road["armies"] and fights_there(road, one["army"], sector["year"]) and
+                sector["year"] in one["years"] and (not one["roads"] or road["id"] in one["roads"]) and
+                (not in_sector or not one["sectors"] or sector["id"] in one["sectors"]))
+
+    led = [(road, sector, one) for road, sector in fields for one in battalions if one["id"] and stands(one, road, sector)]
+    for one in battalions:
+        if one["id"] and not any(each is one for _, _, each in led):
+            problem("%s: %s: no sector offers this formation: no road has its army in its years" % (one["where"], one["id"]))
+    for kind, blocks in (("company", attached), ("section", sections)):
+        for one in blocks:
+            # A company or section needs a formation that it can go with.
+            if kind == "section" and not one["roads"] and not one["sectors"] and not any(
+                    one["army"] in road["armies"] and fights_there(road, one["army"], sector["year"]) and sector["year"] in one["years"]
+                    for road, sector in fields):
+                # Engineers, mine layers and trench diggers stand ready for every army and year (logistics.py), for a road to come.
+                note("%s: %s: no road has the army %s in %s: the section waits for such a road" %
+                     (one["where"], one["id"], one["army"], " ".join(str(y) for y in one["years"])))
+                continue
+            if not any(stands(one, road, sector, kind == "section") and each["army"] == one["army"] and
+                       each["id"] not in one.get("without", ()) and (not one.get("only") or each["id"] in one["only"])
+                       for road, sector, each in led):
+                problem("%s: %s: no sector offers this %s: no road has its army, its years and a formation for it" %
+                        (one["where"], one["id"], kind))
+
+
 def check_choice(atlas, battalions, attached):
     """What a player finds on each sector: formations and companies of each army."""
     print("What each sector offers: formations/attached companies\n")
@@ -1481,6 +1516,7 @@ def main():
     check_pictures(mod, battalions + attached + sections + (supplies or []))
     check_points(atlas, points, battalions, attached)
     check_choice(atlas, battalions, attached)
+    check_offered(atlas, battalions, attached, sections)
     check_atlas(mod, atlas)
     check_maps(mod, atlas)
     keys = check_texts(args.lists or mod.folder, "#robz_conquest.lng", atlas, battalions + attached + sections)

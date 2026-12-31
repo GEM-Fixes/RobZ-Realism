@@ -1,0 +1,8 @@
+; stug3g_foreign_cxv_x: damaged parts of the living stug3g_foreign_cxv (entity/-vehicle/tank_medium/stug3g/stug3g_foreign_cxv.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as stug3g: the parts are those of stug3g
+;   (entity/-vehicle/tank_medium/x/stug3g_x/stug3g_x.def of the base game).
+{game_entity
+	{Extension "stug3g_x.mdl"}
+}

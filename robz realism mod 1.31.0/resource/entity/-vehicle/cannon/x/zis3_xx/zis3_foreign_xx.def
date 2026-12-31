@@ -1,0 +1,11 @@
+; zis3_foreign_xx: wreck of the living zis3_foreign (entity/-vehicle/cannon/zis3/zis3_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as zis3: the wreck is that of zis3
+;   (entity/-vehicle/cannon/x/zis3_xx/zis3_xx.def), comments dropped.
+; Plates: as on the living unit, no figure changed.
+{game_entity
+	{Extension "zis3_xx.mdl"}
+	{Volume "part3"
+	}
+}

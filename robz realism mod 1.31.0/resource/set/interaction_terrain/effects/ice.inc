@@ -132,9 +132,11 @@
 			else stuff "small bullet"
 			{spawn "ex_bul_sm_snow"}
 			else stuff "zenite fg"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_zenite_w"}	; 2026-12-31 owner: "Fix all but the disabled maps": the winter flak burst, as snow.inc. Was: {spawn "ex_fg_minimum"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "zenite"
+			{spawn "ex_bul_zenit_snow"}
+			else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 			{spawn "ex_bul_zenit_snow"}
 			else stuff "rifle_fg"
 			{spawn "ex_bul_big_snow"}

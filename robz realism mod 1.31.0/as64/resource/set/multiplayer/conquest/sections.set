@@ -434,7 +434,7 @@
 		}
 	}
 	{section "sec_jap_sniper" "jap" "mp/conquest/section/sec_jap_sniper"
-		{years 44} {sectors "saipan" "biak" "imphal"}
+		{years 44} {sectors "saipan" "biak" "imphal" "northern_solomons"}
 		{unit "mp/conquest/unit/sec_jap_sniper_44"} {table "mp/conquest/table/sec_jap_sniper"}
 		{units
 			{sniper "snipers_vet_cq(jap)" 4 2 1 83}
@@ -448,7 +448,7 @@
 		}
 	}
 	{section "sec_jap_sniper" "jap" "mp/conquest/section/sec_jap_sniper"
-		{years 45} {sectors "iwo_jima" "okinawa" "luzon" "meiktila"}
+		{years 45} {sectors "iwo_jima" "okinawa" "luzon" "meiktila" "bougainville" "wewak" "tarakan" "balikpapan"}
 		{unit "mp/conquest/unit/sec_jap_sniper_45"} {table "mp/conquest/table/sec_jap_sniper"}
 		{units
 			{sniper "snipers_cq_cq(jap)" 4 2 1 79}
@@ -473,7 +473,7 @@
 		}
 	}
 	{section "sec_jap_engineers" "jap" "mp/conquest/section/sec_jap_engineers"
-		{years 44} {sectors "saipan" "biak" "imphal"}
+		{years 44} {sectors "saipan" "biak" "imphal" "northern_solomons"}
 		{unit "mp/conquest/unit/sec_jap_engineers_44"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
 			{engineer "sappers_44_vet_2_cq(jap)" 2 2 2 70}
@@ -491,7 +491,7 @@
 		}
 	}
 	{section "sec_jap_engineers" "jap" "mp/conquest/section/sec_jap_engineers"
-		{years 45} {sectors "iwo_jima" "okinawa" "luzon" "meiktila"}
+		{years 45} {sectors "iwo_jima" "okinawa" "luzon" "meiktila" "bougainville" "wewak" "tarakan" "balikpapan"}
 		{unit "mp/conquest/unit/sec_jap_engineers_45"} {table "mp/conquest/table/sec_jap_engineers"}
 		{units
 			{engineer "sappers_44_2_vet_cq(jap)" 2 2 2 70}
@@ -549,7 +549,7 @@
 		}
 	}
 	{section "sec_jap_aa" "jap" "mp/conquest/section/sec_jap_aa"
-		{years 45} {sectors "iwo_jima" "okinawa" "luzon"}
+		{years 45} {sectors "iwo_jima" "okinawa" "luzon" "tarakan" "balikpapan"}
 		{unit "mp/conquest/unit/sec_jap_aa_45"} {table "mp/conquest/table/sec_jap_aa"}
 		{units
 			{aa_gun "type2_20mm_2_cq" 3 3 1 180}
@@ -1176,7 +1176,7 @@
 		}
 	}
 	{section "sec_eng_burma_sniper" "eng" "mp/conquest/section/sec_eng_burma_sniper"
-		{years 44} {sectors "imphal"}
+		{years 44} {sectors "imphal" "northern_solomons"}
 		{unit "mp/conquest/unit/sec_eng_burma_sniper_44"} {table "mp/conquest/table/sec_eng_burma_sniper_44"}
 		{units
 			{sniper "snipers_cq_cq(eng)" 4 2 1 83}
@@ -1190,7 +1190,7 @@
 		}
 	}
 	{section "sec_eng_burma_sniper" "eng" "mp/conquest/section/sec_eng_burma_sniper"
-		{years 45} {sectors "meiktila"}
+		{years 45} {sectors "meiktila" "bougainville" "wewak" "tarakan" "balikpapan"}
 		{unit "mp/conquest/unit/sec_eng_burma_sniper_45"} {table "mp/conquest/table/sec_eng_burma_sniper_45"}
 		{units
 			{sniper "snipers_2_2_cq(eng)" 4 2 1 83}
@@ -1651,8 +1651,9 @@
 			)
 		}
 	}
+	; 2026-12-31 owner: "Fix all but the disabled maps": was on a road without eng in its year. Was: {roads "southwest_pacific"}
 	{section "sec_eng_matilda_frog" "eng" "mp/conquest/section/sec_eng_matilda_frog"
-		{years 45} {roads "southwest_pacific"}
+		{years 45} {roads "solomons_borneo"} {sectors "balikpapan"}
 		{unit "mp/conquest/unit/sec_eng_matilda_frog"} {table "mp/conquest/table/sec_eng_matilda_frog"}
 		{units
 			{medium_tank "mk2a_2_vet_cq" 3 3 4 380}
@@ -1709,8 +1710,9 @@
 			{light_vehicle "universal_carrier_cq_2_cq" 2 2 2 125}
 		}
 	}
+	; 2026-12-31 owner: "Fix all but the disabled maps": was on a road without eng in its year. Was: {roads "southwest_pacific"}
 	{section "sec_eng_manggar_guns" "eng" "mp/conquest/section/sec_eng_manggar_guns"
-		{years 45} {roads "southwest_pacific"}
+		{years 45} {roads "solomons_borneo"} {sectors "balikpapan"}
 		{unit "mp/conquest/unit/sec_eng_manggar_guns"} {table "mp/conquest/table/sec_eng_manggar_guns"}
 		{units
 			{artillery "how_b_cq_vet_cq(eng)" 1 1 2 400}
@@ -1721,16 +1723,18 @@
 			)
 		}
 	}
+	; 2026-12-31 owner: "Fix all but the disabled maps": was on a road without eng in its year. Was: {roads "southwest_pacific"}
 	{section "sec_eng_tarakan_tunnels" "eng" "mp/conquest/section/sec_eng_tarakan_tunnels"
-		{years 45} {roads "southwest_pacific"}
+		{years 45} {roads "solomons_borneo"} {sectors "tarakan"}
 		{unit "mp/conquest/unit/sec_eng_tarakan_tunnels"} {table "mp/conquest/table/sec_eng_tarakan_tunnels"}
 		{units
 			{medium_tank "mk2a_vet_vet_cq" 3 3 4 380}
 			{assault "aus_commando_45_cq_cq(eng)" 3 3 10 144}
 		}
 	}
+	; 2026-12-31 owner: "Fix all but the disabled maps": was on a road without eng in its year. Was: {roads "southwest_pacific"}
 	{section "sec_eng_bayonet_mines" "eng" "mp/conquest/section/sec_eng_bayonet_mines"
-		{years 45} {roads "southwest_pacific"}
+		{years 45} {roads "solomons_borneo"} {sectors "bougainville"}
 		{unit "mp/conquest/unit/sec_eng_bayonet_mines"} {table "mp/conquest/table/sec_eng_bayonet_mines"}
 		{units
 			{engineer "mine_clearing_team_cq_vet_cq(eng)" 3 3 5 59}

@@ -1,0 +1,8 @@
+; pak36_41_x: damaged parts of the living pak36_41 (entity/-vehicle/cannon/pak36/pak36_41.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as pak36: the parts are those of pak36
+;   (entity/-vehicle/cannon/x/pak36_x/pak36_x.def of the base game).
+{game_entity
+	{Extension "pak36_x.mdl"}
+}

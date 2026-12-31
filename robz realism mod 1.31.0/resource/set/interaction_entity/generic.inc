@@ -72,6 +72,9 @@
 					else stuff "zenite"
 					{spawn "metal_hit_zenite"}
 					{spawn "ex_air_sm"}
+					else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+					{spawn "metal_hit_zenite"}
+					{spawn "ex_air_sm"}
 					else stuff "rocketlauncher"
 					{spawn "metal_hit_bazooka"}
 					; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
@@ -185,6 +188,8 @@
 					{spawn "wood_hit_fg"}
 					else stuff "zenite"
 					{spawn "wood_hit_bul"}
+					else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+					{spawn "wood_hit_bul"}
 					else stuff "heat_small"
 					{if air {spawn "ex_heat_small"} else terrain_fx "water" {spawn "ex_heat_small"} else terrain_fx "shallow_water" {spawn "ex_heat_small"} else terrain_fx "deep_water" {spawn "ex_heat_small"} else terrain_fx "swamp" {spawn "ex_heat_small"} else {spawn "wood_hit_br"}}	; 2026-12-25 owner: "Fix the shell hits and the sounds": over water the terrain block only splashes, so the target keeps its burst there below 1 m. Was: {if air {spawn "ex_heat_small"} else {spawn "wood_hit_br"}} || earlier note: 2026-12-25 owner: "Fix the missing ones as you see fit": HEAT on wood showed the steel spark burst with the old metal_heat sound; now the new HEAT burst above 1 m; below 1 m the ground ex_heat_* plays, so only the wood hit look here. Was: {spawn "metal_hit_heat_small"}
 					else stuff "heat_medium"
@@ -223,6 +228,9 @@
 					else stuff "zenite"
 					{spawn "stone_hit_bul"}
 					{spawn "ex_air_sm"}
+					else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+					{spawn "stone_hit_bul"}
+					{spawn "ex_air_sm"}
 					else stuff "heat_small"
 					{if air {spawn "ex_heat_small"} else terrain_fx "water" {spawn "ex_heat_small"} else terrain_fx "shallow_water" {spawn "ex_heat_small"} else terrain_fx "deep_water" {spawn "ex_heat_small"} else terrain_fx "swamp" {spawn "ex_heat_small"} else {spawn "stone_hit_br"}}	; 2026-12-25 owner: "Fix the shell hits and the sounds": over water the terrain block only splashes, so the target keeps its burst there below 1 m. Was: {if air {spawn "ex_heat_small"} else {spawn "stone_hit_br"}} || earlier note: 2026-12-25 owner: "Fix the missing ones as you see fit": HEAT on concrete showed the steel spark burst with the old metal_heat sound; now the new HEAT burst above 1 m; below 1 m the ground ex_heat_* plays, so only the stone hit look here. Was: {spawn "metal_hit_heat_small"}
 					else stuff "heat_medium"
@@ -245,6 +253,9 @@
 				;sand
 				else material "sand"
 				{if stuff "zenite"
+					{spawn "ex_air_sm"}
+					{spawn "sand_hit_bul"}
+					else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 					{spawn "ex_air_sm"}
 					{spawn "sand_hit_bul"}
 					else stuff "wp_small"

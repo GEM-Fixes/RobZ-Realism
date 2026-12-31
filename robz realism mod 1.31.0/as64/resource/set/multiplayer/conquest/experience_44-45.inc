@@ -114,8 +114,7 @@
 {"pz4g_cxv" {score 480} {cp 20} {cw 0} {basic}}
 {"pz4g_cxe" {score 480} {cp 20} {cw 0} {basic}}
 {"pz5a_cxe" {score 1450} {cp 30} {cw 0} {basic}}
-{"np_pak40_issue" {score 400} {cp 10} {cw 2} {basic}}
-{"hetzer_foreign" {score 600} {cp 15} {cw 0} {basic}}
+; 2026-12-31 owner: "Fix all but the disabled maps": np_pak40_issue, hetzer_foreign, pz6e_foreign, pz5a_foreign, pzkpfw38t_b_foreign, flak36a_foreign, marder_3h_foreign, stug3g_foreign: the row stands in the normal list of the year now, with the same figures. Was: here too
 {"ho-i_cxv" {score 300} {cp 15} {cw 0} {basic}}
 {"chi-he_cxv" {score 250} {cp 15} {cw 0} {basic}}
 {"m1_57mm_cxv" {score 300} {cp 10} {cw 2} {basic}}
@@ -204,12 +203,9 @@
 {"bl45_cxv" {score 650} {cp 20} {cw 2} {basic}}
 {"zrinyi2_cxv" {score 550} {cp 14} {cw 0} {basic}}
 {"203b4_cxv" {score 1200} {cp 25} {cw 2} {basic}}
-{"pz6e_foreign" {score 1300} {cp 30} {cw 0} {basic}}
-{"pz5a_foreign" {score 1450} {cp 30} {cw 0} {basic}}
 {"m30_1938_foreign" {score 500} {cp 15} {cw 2} {basic}}
 {"kv1_foreign" {score 425} {cp 15} {cw 0} {basic}}
 {"tacam_r2_cxv" {score 300} {cp 12} {cw 0} {basic}}
-{"pzkpfw38t_b_foreign" {score 350} {cp 5} {cw 0} {basic}}
 {"2cm_flak38_cxe" {score 200} {cp 5} {cw 2} {basic}}
 {"jagdtiger_cxv" {score 2750} {cp 40} {cw 0} {basic}}
 {"60mm_brandt_usa_foreign" {score 220} {cp 5} {cw 2} {basic}}
@@ -217,10 +213,8 @@
 {"pak36_foreign" {score 125} {cp 5} {cw 2} {basic}}
 {"pak38_foreign" {score 180} {cp 5} {cw 2} {basic}}
 {"zis3_foreign" {score 255} {cp 10} {cw 2} {basic}}
-{"flak36a_foreign" {score 700} {cp 15} {cw 2} {basic}}
 {"m8_cxv" {score 340} {cp 10} {cw 0} {basic}}
 {"m4a3e8_cxv" {score 500} {cp 15} {cw 0} {basic}}
-{"marder_3h_foreign" {score 550} {cp 12} {cw 0} {basic}}
 {"turan1_cxv" {score 375} {cp 15} {cw 0} {basic}}
 {"turan2_vet" {score 425} {cp 16} {cw 0} {basic}}
 {"toldi2_cxe" {score 260} {cp 14} {cw 0} {basic}}
@@ -234,7 +228,6 @@
 {"pz5a_foreign_cxv" {score 1450} {cp 30} {cw 0} {basic}}
 {"pz5g_foreign" {score 1325} {cp 30} {cw 0} {basic}}
 {"m4a3_75_foreign_cxv" {score 350} {cp 15} {cw 0} {basic}}
-{"stug3g_foreign" {score 550} {cp 15} {cw 0} {basic}}
 {"chi-ha57_cxv" {score 200} {cp 5} {cw 0} {basic}}
 {"203b4_cxe" {score 1200} {cp 25} {cw 2} {basic}}
 {"m4a3_75_cqhe" {score 350} {cp 15} {cw 0} {basic}}

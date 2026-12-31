@@ -12,6 +12,57 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Fault search of 2026-12-31: repairs (2026-12-31, not run in the game)
+
+Owner: "Fix all but the disabled maps". The fourteen maps that 1.pat switches off stay off. The cards of the normal 44-45 list are the same as before.
+
+Points and buy lists
+- 28 vehicles and guns that got a load of their own on 2026-12-28 had no entry for army points, score and flag capture; they count again. Among them, also in
+  44-45: the issued Pak 40, the Hetzer, the Tiger ace and the Churchill Mk IV of an ally.
+- Squads with more men than their vehicle has seats: the extra men now start beside it (Bersaglieri_Mot_41 and _43, the Japanese mechanized hero section of
+  1943, the US mechanized combat engineers, and 17 Conquest cards of the motorised Bersaglieri).
+- The captured gun how_pak3 has its picture.
+
+Vehicles and wrecks
+- 41 vehicles and guns had no wreck and kept their undamaged model when destroyed; they have one now. 190 more got the models for damaged parts.
+- Machine guns that could not take the ammunition in their box: Centurion coaxial gun, Turan I of 1944, the Hungarian Tiger, Sd.Kfz. 251 and tank turret.
+- Seats: the Humber's commander has a real seat inside and can get in and out. Riders can use all four places on an Ostwind. The fifth and sixth crew men of the
+  M3 Grant can get in and out. The Universal Carrier and Sd.Kfz. 250/7 lose a seat that nobody could enter or leave. The GAZ-AAA with the 4M has its third door.
+- The mission Huon seats its man at the carrier's gun; he had the removed seat.
+
+Weapons
+- HEAT penetration is the same at every distance for the guns that still had the falling values, and the HE shells of five small guns fall as all others do.
+- Guns of 90 to 105 mm fire AP and HEAT that can hurt a tank before HE. The 122 mm of the IS-2 and the M-30 still take HE first.
+- The Suomi m/31 of one kit had the magazine of the PPSh. The British squad leader of 2nd type has rounds for his rifle grenade launcher.
+- The RS-82 rockets of the Il-2 have the blast class of the same rocket on a truck.
+
+Effects and wear
+- A charge or rocket whose blast has two core layers wore the same part twice; each part is worn once per burst now.
+- Flares of the call-ins show on country roads, wooden bridges, shallow water and puddles. Flak that hits ice, and 20 and 23 mm aircraft guns on every ground, have
+  a burst. The turning sound of one flak turret and the light of one lamp are back.
+
+Bots
+- In the modes that pay in large sums, and in every match whose budget is paid out, the income reads 0 and the bots bought no tank. They buy tanks there now.
+- Japan 1941 and the Axis minors 1945 have their single rifleman, who takes empty flags. Two rows for cards that no year sells are gone.
+- Conquest: every squad that a bot gets has an order; some stood at the spawn. New line in game.log: STAND_INS, this match is a Conquest battle.
+- The bots ask once per second if the enemy has tanks; before, they asked in every tick.
+
+Conquest (AS64)
+- New road "Solomons and Borneo" (1944 and 1945), Commonwealth against Japan: Northern Solomons, Bougainville, Wewak, Tarakan, Balikpapan. New Zealanders and Fijians fight
+  in the Solomons in 1943. 8 companies and 4 sections that nobody could choose are offered now, with 15 new formation entries for both sides.
+- The names of five map flags are translated into the 8 languages.
+- For modders: check_conquest_data.py reports a company or section that no road offers.
+
+Texts and maps
+- 16 caps and helmets and 9 other items showed a raw key; they have names. 45 gun descriptions show the figures of the gun file, 46 squad descriptions of AS64 the
+  right men and weapons. The German 30 mm AP round is no longer called APCR.
+- Burnt (3v3 and 4v4) has its four fallen guardsmen. Fuel and dirt puddles are back on nine maps. Bastogne Town and Rauray have their missing ground pictures.
+- Three environments name a reflection picture that exists.
+
+Saves: old saves load. Script timers that run in a save from 1.31.6 or older are lost once. This was so before these repairs too: the actions had moved already.
+For modders: new checks tests/check_wrecks.py (every unit has a wreck) and tests/check_unit_entries.py (every sold unit has its entry). The off-game tests follow
+the near-burst decisions of 2026-12-26 again.
+
 ## Burst size by explosive filler (2026-12-31, not run in the game)
 
 Pictures, sounds and ground marks only; no damage value changed. All terrain files in set/interaction_terrain/effects, and the steel hits in generic.inc.

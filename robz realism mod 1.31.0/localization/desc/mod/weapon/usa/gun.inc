@@ -20,18 +20,18 @@
 ; [changed] stuff gun/105mm_m4a3 | cal 105mm | takes bullet105.us.fg, bullet105.us.heat, bullet105.us.sm, bullet105.us.wp
 {"105mm_m4a3" "105mm M4<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration HEAT - <c(ffe100)>115 mm<c(ffffff)>\n Muzzle velocity - 472 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [changed] stuff gun/155mm_gpf | cal 155mm | takes bullet155.us.aphe, bullet155.us.fg, bullet155.us.sm, bullet155.us.wp
-{"155mm_gpf" "155mm Howitzer<c(ffffff)>\n Range - <c(78ff02)>500 m<c(ffffff)>\n Barrage - <c(ffaf00)>3 shells<c(ffffff)>\n Muzzle velocity - 564 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"155mm_gpf" "155mm Howitzer<c(ffffff)>\n Range - <c(78ff02)>500 m<c(ffffff)>\n Barrage - <c(ffaf00)>3 shells<c(ffffff)>\n Muzzle velocity - 735 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 564 m/s
 ; [changed] stuff gun/155mm_m12 | cal 155mm | takes bullet155.us.aphe, bullet155.us.fg, bullet155.us.sm, bullet155.us.wp
 {"155mm_m12" "155mm M12<c(ffffff)>\n Range - <c(00ff04)>650 m<c(ffffff)>\n Barrage - <c(ffaf00)>3 shells<c(ffffff)>\n Muzzle velocity - 735 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [changed] stuff gun/203mm_gun | cal 203mm | takes bullet203, bullet203.us
-{"203mm_gun" "203-mm mortar<c(ffffff)>\n Range - <c(78ff02)>600 m<c(ffffff)>\n Barrage - <c(ff0000)>1 shell<c(ffffff)>\n Muzzle velocity - 600 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"203mm_gun" "203-mm mortar<c(ffffff)>\n Range - <c(78ff02)>600 m<c(ffffff)>\n Barrage - <c(ff0000)>1 shell<c(ffffff)>\n Muzzle velocity - 607 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 600 m/s
 ; new
 ; [new] stuff gun/37mm_m1a2 | cal 37mm | takes bullet37.us.zenite.ap, bullet37.us.zenite.fg
 {"37mm_m1a2" "37mm M1A2 L/56<c(ffffff)>\n Range - <c(00ff04)>170 m<c(ffffff)>\n Penetration AP - <c(ffaf00)>45 - 14 mm<c(ffffff)>\n Muzzle velocity - 625 m/s\n Cycling rate - <c(ff5a00)>200 rpm"}
 ; [new] stuff gun/37mm_m5 | cal 37mm | takes bullet37.us.ap, bullet37.us.fg, bullet37.us.zenite.ap, bullet37.us.zenite.fg
 {"37mm_m5" "37mm M5<c(ffffff)>\n Range - <c(ff5a00)>180 m<c(ffffff)>\n Penetration AP - <c(ff5a00)>78 - 43 mm<c(ffffff)>\n Muzzle velocity - 883 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/75mm_m3_2 | cal 75mm | takes bullet75.us.fg.art, bullet75.us.wp.art
-{"75mm_m3_2" "75mm M3<c(ffffff)>\n Range - <c(ff5a00)>340 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 619 m/s\n Accuracy - <c(ff0000)>Very low"}
+{"75mm_m3_2" "75mm M3<c(ffffff)>\n Range - <c(ff5a00)>340 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 463 m/s\n Accuracy - <c(ff0000)>Very low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: muzzle velocity 619 m/s
 ; [new] stuff gun/75mm_m1897a4 | cal 75mm | takes bullet75.us.ap, bullet75.us.apcbc, bullet75.us.eng.apcbc, bullet75.us.fg.art +1 more
 {"75mm_m1897a4" "75mm M1897A4<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration APCBC - <c(ff5a00)>88 - 60 mm<c(ffffff)>\n Muzzle velocity - 619 m/s\n Accuracy - <c(ffaf00)>Medium"}
 ; [new] stuff gun/76mm_m1a2_2 | cal 76mm | takes bullet76.us.fg
@@ -59,7 +59,7 @@
 ; [new] stuff gun/155mm_m12_2 | cal 155mm | takes bullet155.us.aphe, bullet155.us.fg, bullet155.us.sm, bullet155.us.wp
 {"155mm_m12_2" "155mm M12<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APBC - <c(78ff02)>170 - 142 mm<c(ffffff)>\n Muzzle velocity - 735 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/155mm_longtom_vet | cal 155mm | takes bullet155.us.aphe, bullet155.us.fg, bullet155.us.sm, bullet155.us.wp
-{"155mm_longtom_vet" "155mm Long tom<c(ffffff)>\n Range - <c(00ff04)>760 m<c(ffffff)>\n Barrage - <c(ffaf00)>3 shells<c(ffffff)>\n Muzzle velocity - 853 m/s\n Accuracy - <c(ff5a00)>Low"}
+{"155mm_longtom_vet" "155mm Long tom<c(ffffff)>\n Range - <c(00ff04)>790 m<c(ffffff)>\n Barrage - <c(ffaf00)>3 shells<c(ffffff)>\n Muzzle velocity - 853 m/s\n Accuracy - <c(ff5a00)>Low"}	; 2026-12-31 owner: "Fix all but the disabled maps": figures as in the gun file. Was: range 760 m
 ; [new] stuff gun/155mm_longtom_2_vet | cal 155mm | takes bullet155.us.aphe, bullet155.us.fg, bullet155.us.sm, bullet155.us.wp
 {"155mm_longtom_2_vet" "155mm Long tom<c(ffffff)>\n Range - <c(c3ff00)>210 m<c(ffffff)>\n Penetration APBC - <c(00ff04)>198 - 176 mm<c(ffffff)>\n Muzzle velocity - 853 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/155mm_m114_vet | cal 155mm | takes bullet155.us.aphe, bullet155.us.fg, bullet155.us.sm, bullet155.us.wp

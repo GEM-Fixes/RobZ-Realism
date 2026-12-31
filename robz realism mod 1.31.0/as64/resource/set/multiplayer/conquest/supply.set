@@ -444,7 +444,7 @@
 	{supply "jap" {years 44}	; ammunition section of 60 men, most of them with the horses
 		{formations "jap_36_division" "jap_43_division" "jap_35_division" "jap_224_infantry" "jap_15_division" "jap_33_division"
 			"jap_31_division" "jap_18_division" "jap_50_infantry" "jap_24_brigade" "jap_myitkyina" "jap_saipan_artillery"
-			"jap_parry"}
+			"jap_parry" "jap_iwasa_unit" "jap_magata_unit"}
 		{plain}
 		{units
 			{supply "isuzutx40art" 2 2 2 300}
@@ -467,7 +467,7 @@
 	{supply "jap" {years 45}	; ammunition section of 60 men, most of them with the horses
 		{formations "jap_109_division" "jap_62_division" "jap_23_division" "jap_145_infantry" "jap_24_division" "jap_44_brigade"
 			"jap_33_division" "jap_31_division" "jap_18_division" "jap_2_division" "jap_meiktila_garrison" "jap_meiktila_guns"
-			"jap_kakazu" "jap_zigzag" "jap_sea_raiding_foot"}
+			"jap_kakazu" "jap_zigzag" "jap_sea_raiding_foot" "jap_6_division" "jap_51_division" "jap_tarakan_garrison"}
 		{plain}
 		{units
 			{supply "isuzutx40art" 2 2 2 300}
@@ -516,7 +516,7 @@
 	}
 	{supply "jap" {years 45}	; no number found: the least that every battalion has
 		{formations "jap_okinawa_naval" "jap_manila_naval" "jap_26_tank_regiment" "jap_14_tank_regiment" "jap_27_tank_regiment" "jap_2_tank"
-			"jap_kembu" "jap_iwo_naval"}
+			"jap_kembu" "jap_iwo_naval" "jap_balikpapan_garrison"}
 		{units
 			{supply "isuzutx40art" 2 2 2 300}
 			{supply "ammo_box_jap_inf" 3 1 2 30}
@@ -790,7 +790,7 @@
 	{supply "eng" {years 43}	; 2 lorries of 3 tons, 7 light lorries, British table for all
 		{formations "eng_51_highland" "eng_2_new_zealand" "eng_4_indian" "eng_7_australian" "eng_9_australian_ng" "eng_3_australian"
 			"eng_5_indian" "eng_7_indian" "eng_14_indian" "eng_81_west_african" "eng_admin_box" "eng_nickforce"
-			"eng_17_brigade_wau" "eng_kanga_force" "eng_boforce"}
+			"eng_17_brigade_wau" "eng_kanga_force" "eng_boforce" "eng_14_nz_brigade" "eng_8_nz_brigade"}
 		{plain}
 		{units
 			{supply "bedford_art" 2 2 2 300}
@@ -801,8 +801,9 @@
 		}
 	}
 	{supply "eng" {years 44}	; 2 lorries of 3 tons, 7 light lorries, British table for all
-		{formations "eng_51_highland" "eng_3_canadian" "eng_3_canadian_s1" "eng_2_british" "eng_5_indian" "eng_7_indian" "eng_17_indian"
-			"eng_20_indian" "eng_79_assault" "eng_2_canadian_kangaroo" "eng_53_reconnaissance" "eng_piron" "eng_hillman_assault"}
+		{formations "eng_51_highland" "eng_3_canadian" "eng_3_canadian_s1" "eng_2_british" "eng_5_indian" "eng_7_indian"
+			"eng_17_indian" "eng_20_indian" "eng_79_assault" "eng_2_canadian_kangaroo" "eng_53_reconnaissance" "eng_piron"
+			"eng_hillman_assault" "eng_14_nz_brigade" "eng_fiji_regiment"}
 		{plain}
 		{units
 			{supply "bedford_art" 2 2 2 300}
@@ -827,7 +828,8 @@
 	}
 	{supply "eng" {years 45}	; 2 lorries of 3 tons, 7 light lorries, British table for all
 		{formations "eng_51_highland" "eng_3_canadian" "eng_2_british" "eng_5_indian" "eng_17_indian" "eng_19_indian"
-			"eng_20_indian" "eng_79_assault" "eng_2_canadian_kangaroo" "eng_53_reconnaissance" "eng_otterlo" "eng_stiletto_force"}
+			"eng_20_indian" "eng_79_assault" "eng_2_canadian_kangaroo" "eng_53_reconnaissance" "eng_otterlo" "eng_stiletto_force"
+			"eng_3_australian" "eng_6_australian" "eng_9_australian_borneo" "eng_7_australian"}
 		{plain}
 		{units
 			{supply "bedford_art" 2 2 2 300}
@@ -928,7 +930,7 @@
 		}
 	}
 	{supply "eng" {years 45}	; 16 cargo lorries, weak source, table of 1944 for all years
-		{formations "eng_6_guards_tank" "eng_255_indian_tank" "eng_12_manitoba"}
+		{formations "eng_6_guards_tank" "eng_255_indian_tank" "eng_12_manitoba" "eng_4_aus_armoured"}
 		{units
 			{supply "bedford_art" 6 2 2 300}
 			{supply "ammo_box_eng_inf" 3 1 2 25}

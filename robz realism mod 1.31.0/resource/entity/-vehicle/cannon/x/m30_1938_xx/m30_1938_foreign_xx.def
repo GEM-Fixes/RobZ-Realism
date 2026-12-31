@@ -1,0 +1,29 @@
+; m30_1938_foreign_xx: wreck of the living m30_1938_foreign (entity/-vehicle/cannon/m30_1938/m30_1938_foreign.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so the destroyed unit kept its
+;   intact model ({set_skeleton "_xx"} asks for "<own name>_xx").
+; Same living model and plates as m30_1938: the wreck is that of m30_1938
+;   (entity/-vehicle/cannon/x/m30_1938_xx/m30_1938_xx.def), comments dropped.
+; Plates taken from the living unit, order front/rear/left/right/top/bottom:
+;   gun2 (was none)
+;   gun (was none)
+{game_entity
+	{Extension "m30_1938_xx.mdl"}
+	{Volume "body"
+	}
+	{Volume "gun2"
+		{thickness 7}
+	}
+	{Volume "gun"
+		{thickness 39}
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "turret"
+	}
+}

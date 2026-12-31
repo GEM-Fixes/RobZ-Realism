@@ -14,6 +14,10 @@
 	{parameters "apcr"
         ("damage" a(139) b(125) c(109) d(93) e(78))
 	}
+	{parameters "heatb"	("damage_heat" damage(87) max(190))}	; 2026-12-31 owner: "Fix all but the disabled maps": flat HEAT values of the same rounds (bullet75 ger) in 75mm_kwk40. Was: no such blocks, HEAT read the AP table
+	{parameters "heatc"	("damage_heat" damage(100) max(190))}
+	{parameters "heat"	("damage_heat" damage(52) max(190))}	; the same rounds (bullet75 gerlg) in 75mm_leig18
+	{parameters "heata"	("damage_heat" damage(81) max(190))}
 	
 	("accuracy_low")
 }

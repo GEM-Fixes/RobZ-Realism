@@ -144,6 +144,9 @@
 			else stuff "zenite"
 			{spawn "ex_bul_zenit"}
 			{spawn "shellhole_small"}
+			else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
+			{spawn "ex_bul_zenit"}
+			{spawn "shellhole_small"}
 			else stuff "bullet hmgun inc"
 			{spawn "ex_bul_heavy"}
 			{spawn "ex_bul_heavy_inc"}
@@ -295,6 +298,8 @@
 			{spawn "ex_fg_medium_mortar"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 
+			else stuff "mortar_60_flare"	; 2026-12-31 owner: "Fix all but the disabled maps": the 60 mm mortar call-in on a country road, as on the road. Was: no branch, the flare was lost
+			{spawn "mortar_explosion_60"}
 			else stuff "artillery_105_flare"
 			{spawn "artillery_explosion_105"}
 			else stuff "artillery_155_flare"
@@ -383,6 +388,9 @@
 			{spawn "ex_fg_zenite"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "zenite"
+			{spawn "ex_bul_zenit"}
+			{spawn "shellhole_small"}
+			else stuff "bullet20 airplane"	; 2026-12-31 owner: "Fix all but the disabled maps": 20 and 23 mm aircraft guns (shell/bullet20.airplane.ammo has no tag zenite), as "zenite" above. Was: no branch, hit unseen and silent
 			{spawn "ex_bul_zenit"}
 			{spawn "shellhole_small"}
 			else stuff "bullet hmgun inc"

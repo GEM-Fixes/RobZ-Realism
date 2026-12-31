@@ -80,9 +80,8 @@
 	{sensor
 		{visor "gunner1" {bone "foresight3"}}
 	}
-	{placer
-		{place "gunner1" {useVision} {visor "gunner1"}}
-	}
+	; 2026-12-31 owner: "Fix all but the disabled maps": no place "gunner1": the crew is driver, commander, gunner and charger. The place had
+	;   no bone and no door, nobody could get in or out, and it was counted as a free seat. Was: {placer {place "gunner1" {useVision} {visor "gunner1"}}}
 	{Placer
 		{place "attach01"
 			{entity "mauzer"}

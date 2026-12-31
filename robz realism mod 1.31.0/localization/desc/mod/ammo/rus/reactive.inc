@@ -16,3 +16,6 @@
 {"mortar120 rus inc" "120-mm Z-843A (Incendiary)"}
 ; [new] stuff reactive/mortar120/mortar120.rus.wp.ammo | weight 70 | used by pm38, pm38_vet
 {"mortar120 rus wp" "120-mm D-843A (Smoke, Phosphorus)"}
+; 2026-12-31 owner: "Fix all but the disabled maps": rocket in the box of the Il-2, had no text
+; [new] stuff reactive/arl_rs82.ammo | weight 100 | used by arl_il2
+{"arl_rs82" "82mm RS-82 rocket"}

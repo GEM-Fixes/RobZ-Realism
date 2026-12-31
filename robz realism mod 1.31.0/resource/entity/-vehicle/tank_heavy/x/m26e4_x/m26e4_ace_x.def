@@ -1,0 +1,8 @@
+; m26e4_ace_x: damaged parts of the living m26e4_ace (entity/-vehicle/tank_heavy/m26e4/m26e4_ace.def).
+; 2026-12-31 owner: "Fix all but the disabled maps": new file. Was: missing, so a damaged part kept its
+;   intact look (engine eVehiclePart::Update asks for "<own name>_x").
+; Same living model as m26e4: the parts are those of m26e4
+;   (entity/-vehicle/tank_heavy/x/m26e4_x/m26e4_x.def of the base game).
+{game_entity
+	{Extension "m26e4_x.mdl"}
+}

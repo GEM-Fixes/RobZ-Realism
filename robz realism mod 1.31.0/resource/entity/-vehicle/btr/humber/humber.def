@@ -50,6 +50,9 @@
 	("crew_human" 			place(driver)		door1(emit1) door2(emit2) visor(driver))
 	("crew_human" 			place(gunner)		door1(emit1) door2(emit2) visor(main))
 	("crew_human" 			place(charger)		door1(emit1) door2(emit2) visor(main))
+	; 2026-12-31 owner: "Fix all but the disabled maps": the commander is a real man of the crew: the cards bring 4 men and three missions seat him.
+	;   His place had no group and no door: he could not get out, and no other man took his seat. Was: no line here
+	("crew_human" 			place(commander)	door1(emit1) door2(emit2) visor(main))
 
 
 	{boarder
