@@ -307,9 +307,9 @@ Seats added (seats now):
 | Seats | Vehicles |
 |---:|---|
 | 3 | Sd.Kfz. 223, Sd.Kfz. 4/1 (Maultier), Vielfachwerfer on SOMUA |
-| 4 | M8 Greyhound, M20, Sd.Kfz. 234 family, Luchs |
+| 4 | M8 Greyhound, M20, Sd.Kfz. 234 family, Luchs, Crusader AA Mk II |
 | 5 | T-34-85 family (not the model of 1943), SU-122, SU-152, ISU-122 family, Chi-He, Chi-Nu, Ho-I, Ho-Ni I and II, Ss-Ki, Churchill Mk IV family, Skink, Staghound, M16, T15, T48 family, Panzer III E to N, Tiger, Brummbar, Sturmtiger, Jagdpanther family, Nashorn family, Wespe, Ostwind, Wirbelwind, Kugelblitz, Flakpanzer I, Sd.Kfz. 250/7, 251/10 and 251/17 |
-| 6 | ZSU-37, KV-2, Ho-Ro, Ho-Ri, M12, M19, Churchill AVRE, M4 81 mm mortar half-track, Elefant, Jagdtiger, Hummel, Nimrod |
+| 6 | ZSU-37, KV-2, Ho-Ro, Ho-Ri, M12, M19, Churchill AVRE, M4 81 mm mortar half-track, Elefant, Jagdtiger, Hummel, Nimrod, LVT(A)-4 |
 | 7 | Ha-To, M3 Grant and M3 Lee, M7 Priest, M15A1, T19 |
 
 Seat taken out (seats now): Jagdpanzer IV (4 files), StuG III E, KV-8 of 1941, Firefly (4 files) 4; Tetrarch (2 files), Crusader III (3 files),

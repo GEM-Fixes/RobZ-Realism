@@ -17,6 +17,7 @@
 {"chi-ha57"                                {content "* ( mp/jap/tankman:3 mp/jap/tankman2:1)"}                        }	; 4 men, was 5
 {"chi-he"                                  {content "* ( mp/jap/tankman:4 mp/jap/tankman2:1)"}                        }	; 5 men, was 4
 {"churchill_avre_43_hero(eng)"             {content "churchill_avre ( mp/eng/tankman:5 mp/eng/tankman2:1 )"}          }	; 6 men, was 4
+{"crusaderaa2"                             {content "* ( mp/eng/tankman:3 mp/eng/tankman2:1)"}                        }	; 4 men, was 3
 {"dual_bt_42_hero(axis_minor)"             {content "bt42_42 ( mp/axis_minor/axm_fin_tankman:2 mp/axis_minor/axm_fin_tank_commander:1 ) bt42_42 ( mp/axis_minor/axm_fin_tankman:2 mp/axis_minor/axm_fin_tank_commander:1 )"} }	; 6 men, was 8
 {"dual_churchill_mk_iv_hero(rus_guard)"    {content "mk4_42 ( mp/rus_guard/tankman:4 mp/rus_guard/tankman2:1 ) mk4_42 ( mp/rus_guard/tankman:4 mp/rus_guard/tankman2:1 )"} }	; 10 men, was 8
 {"dual_ho_ni_1_hero(jap)"                  {content "ho-ni1 ( mp/jap/tankman:4 mp/jap/tankman2:1 ) ho-ni1 ( mp/jap/tankman:4 mp/jap/tankman2:1 )"} }	; 10 men, was 6

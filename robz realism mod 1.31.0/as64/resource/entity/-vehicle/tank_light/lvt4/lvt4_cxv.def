@@ -280,6 +280,10 @@
 	{placer
 		{place "commander" {LinkBone "commander"}}
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 6: commander, gunner, loader, assistant loader (or AA gunner), driver, assistant driver [sourced]; seats charger, gunner1 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 4 seats
+	("crew_human" place(charger) door1(emit1) door2(emit2) visor(main))
+	("crew_human" place(gunner1) door1(emit1) door2(emit2) visor(driver))
 	{tag "sgf_13 sgr_8 sgs_8 sgtf_40 sgts_25 sgtr_25"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 8 mm, side 8 mm, turret front 40 mm, side 25 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-22 owner: Do the he system fixes - own plates for front, side and rear of hull and turret. Was: hull front and rear only (sgf sgr)
 	{tag "robz_nxt_47 robz_nxr_8 robz_ckv robz_pm_lvt4 robz_prk_100 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_usm8_fg_art robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 22.68 kg (count 188.85, other 19), explodes over 3.4 kg = count 47.33 (bucket 47), 8.33 counts per kg (bucket 8); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 106.2 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 	; 2026-12-10 (owner: "Vehicles should be tagged petrol or diesel"): fuel type of the real vehicle, petrol.

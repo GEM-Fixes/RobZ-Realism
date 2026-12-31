@@ -7,7 +7,7 @@ historically"; "44-45 can change for crew count".
 ## Result
 
 - Every tank, gun carriage, armoured car and half-track was compared with the crew of the real vehicle.
-- 112 vehicle files got one or two seats more, 21 lost a seat that no gun needs.
+- 114 vehicle files got one or two seats more, 21 lost a seat that no gun needs.
 - The buy cards of 1941 to 1945, of the 44-45 mode and of Conquest bring the real crew.
 
 ## How it is built
@@ -60,7 +60,7 @@ The Centurion keeps the seat gunner2: that man serves its roof machine gun.
 
 - Passenger places of half-tracks: M3, M5, Sd.Kfz. 250 and 251 with their variants, Wurfrahmen 40.
 - Gun crews on tractors: 8.8 cm Flak on Sd.Kfz. 8 (real 9), Sd.Kfz. 7/2 (real 10), Sd.Kfz. 7, RSO, T-20.
-- Crusader AA Mk II (real 4, seats 3), LVT(A)-4 (real 6), Ho-Ha with machine guns, M2 half-track.
+- Ho-Ha with machine guns, M2 half-track.
 - The added men of open vehicles stand behind the armour and are not drawn: the models have no place for them.
 - Conquest squad mechanized_combat_engineer (usa): 11 men, 10 seats in the M3. It was so before.
 
@@ -113,7 +113,7 @@ men of a card. The files of a year (_42, _43, _44) follow their base vehicle.
 | cromwell_mk_vii        | Cromwell VII                                                 | 5       |     | 5   | source   | https://en.wikipedia.org/wiki/Cromwell_tank |
 | cromwell_mk_viii       | Cromwell VIII CS (95 mm)                                     | 5       |     | 5   | source   | https://en.wikipedia.org/wiki/Cromwell_tank |
 | crusaderaa1            | Crusader III AA Mk I (40 mm Bofors)                          | 4       |     | 4   | source   | https://www.nevingtonwarmuseum.com/crusader-variants.html |
-| crusaderaa2            | Crusader III AA Mk II (twin 20 mm Oerlikon)                  | 4       |     | 3   | estimate | https://www.nevingtonwarmuseum.com/crusader-variants.html |
+| crusaderaa2            | Crusader III AA Mk II (twin 20 mm Oerlikon)                  | 4       | 3   | 4   | estimate | https://www.nevingtonwarmuseum.com/crusader-variants.html |
 | crusaderi              | Crusader I (and I CS)                                        | 5       |     | 5   | source   | https://en.wikipedia.org/wiki/Crusader_tank |
 | crusaderics            | Crusader I (and I CS)                                        | 5       |     | 5   | source   | https://en.wikipedia.org/wiki/Crusader_tank |
 | crusaderii             | Crusader II                                                  | 4       |     | 4   | estimate | https://en.wikipedia.org/wiki/Crusader_tank |
@@ -181,7 +181,7 @@ men of a card. The files of a year (_42, _43, _44) follow their base vehicle.
 | l335c                  | L3/35 with 20 mm Solothurn                                   | 2       |     | 2   | source   | https://wwiitanks.co.uk/FORM-Tank_Data.php?I=601 |
 | l35lf                  | L3/35 Lf flame tankette                                      | 2       |     | 2   | source   | https://wwiitanks.co.uk/FORM-Tank_Data.php?I=601 |
 | lancia1zm              | Lancia 1ZM                                                   | 5       |     | 5   | source   | https://warwheels.net/Lancia1Z-1ZMacSeriesIndex.html |
-| lvt4                   | LVT(A)-4, 75 mm howitzer amtank                              | 6       |     | 4   | source   | https://afvdatabase.com/usa/lvta4.html |
+| lvt4                   | LVT(A)-4, 75 mm howitzer amtank                              | 6       | 4   | 6   | source   | https://afvdatabase.com/usa/lvta4.html |
 | m10wolverine           | 3-inch GMC M10                                               | 5       |     | 5   | source   | https://en.wikipedia.org/wiki/M10_tank_destroyer |
 | m10wolverine_eng       | 3-inch GMC M10                                               | 5       |     | 5   | source   | https://en.wikipedia.org/wiki/M10_tank_destroyer |
 | m10wolverine_rus       | M10, lend-lease                                              | 5       |     | 5   | source   | https://en.wikipedia.org/wiki/M10_tank_destroyer |

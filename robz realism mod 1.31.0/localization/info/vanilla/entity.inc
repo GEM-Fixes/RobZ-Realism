@@ -206,8 +206,8 @@
 ; carddesc v1 41a8a871 2026-12-10
 {"cometa34" "Tank, heavy armour | Crew 5 | Riders 4\n Gun: 77mm HV | range 220 m | pen 172 mm at 220 m (APCR)\n Rounds: AP 43, APCR 4, HE 27\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A."}
 ; [vanilla] card "crusaderaa2" cost 250 lvl 1 | soldiers tankman x2, tankman2 | tags all 43 44 45 | units/eng/vehicles_43-44.set:78
-; carddesc v1 10268c91 2026-12-10
-{"crusaderaa2" "AA tank, medium armour | Crew 3 | Riders 4\n Gun: 20mm Oerlikon | range 160 m | pen 19 mm at 160 m (AP)\n Rounds: AP 500, HE 500\n Notes: open top, side skirts"}
+; carddesc v1 f78b36eb 2026-12-10
+{"crusaderaa2" "AA tank, medium armour | Crew 4 | Riders 4\n Gun: 20mm Oerlikon | range 160 m | pen 19 mm at 160 m (AP)\n Rounds: AP 500, HE 500\n Notes: open top, side skirts"}
 ; [vanilla] card "crusaderaa1" cost 300 lvl 1 | soldiers tankman x3, tankman2 | tags all 43 44 45 42 | units/eng/vehicles_43-44.set:80
 ; carddesc v1 fb41e081 2026-12-10
 {"crusaderaa1" "AA tank, medium armour | Crew 4 | Riders 4\n Gun: 40mm M1 Bofors L/60 | range 170 m | pen 45 mm at 170 m (AP)\n Rounds: AP 436, HE 300\n Notes: open top, side skirts"}

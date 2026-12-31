@@ -3076,10 +3076,10 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   "44-45 can change for crew count". Built, see CHANGES.md 2026-12-31 and notes/robz-crew-seats.md. In game: (1) list 1943 or 1944: a T-34-85, Panzer III and
                   Jagdpanther come with 5 men, an M8 with 4, nobody stands beside a vehicle; (2) the men get out and in again, also in an
                   M7 and an M16; (3) mode 44-45: the same crews; an IS-2 with 4 men still fires its roof
-                  machine gun, a Humber with 3 men reloads; (4) the hull
+                  machine gun, a Humber with 3 men reloads; a Crusader AA Mk II comes with 4 men and an LVT(A)-4 with 6; (4) the hull
                   gunner of a Hetzer can die from a hit; (5) a save from before loads, the crews sit in their seats; (6) a Conquest battle
                   in 1943 and in 1944-45: crews, replacements and the number of men on the page of the formation [T].
-                  Open: passenger places of half-tracks; gun crews on Sd.Kfz. 7, 7/2 and 8; Crusader AA Mk II (real 4, seats 3); LVT(A)-4.
+                  Open: passenger places of half-tracks; gun crews on Sd.Kfz. 7, 7/2 and 8.
             N-967 TEST 2026-12-31 Vehicles with a fixed gun start off Hold (owner: "Have hold off on these vehicles by default in robz"; CHANGES 2026-12-31).
                   Tag {props "starts_off_hold"} in 62 vehicles and 17 Conquest versions. Needs an AS64 build with pull request 537. In game, Enhanced:
                   (1) buy a T19 and an M7: the Hold button is off; a Sherman: on; (2) an enemy tank behind them, seen by a scout: both turn and stay

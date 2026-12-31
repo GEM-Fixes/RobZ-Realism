@@ -35,6 +35,7 @@
 {"cromwell_mk_vii_seq(eng)"                {content "cromwell_mk_vii ( mp/eng/tankman:4 mp/eng/tankman2:1)"}          }	; 5 men, was 4
 {"cromwell_mk_vii_seqx2(eng)"              {content "cromwell_mk_vii ( mp/eng/tankman:4 mp/eng/tankman2:1) cromwell_mk_vii ( mp/eng/tankman:4 mp/eng/tankman2:1)"} }	; 10 men, was 8
 {"cromwell_mk_viii"                        {content "* ( mp/eng/tankman:4 mp/eng/tankman2:1)"}                        }	; 5 men, was 4
+{"crusaderaa2"                             {content "* ( mp/eng/tankman:3 mp/eng/tankman2:1)"}                        }	; 4 men, was 3
 {"dual_ot_34s_w_tank_riders_hero(rus)"     {content "ot34_2 ( mp/rus/tankman:2 mp/rus/tankman:1 mp/rus/rus_tank_rider_pzf60:4 ) ot34_2 ( mp/rus/tankman:2 mp/rus/tankman:1 mp/rus/rus_tank_rider_pzf60:4 )"} }	; 14 men, was 16
 {"elefant"                                 {content "* ( mp/ger/tankman:5 mp/ger/tankman2:1)"}                        }	; 6 men, was 4
 {"elefant_ger2"                            {content "* ( mp/ger2/tankman:5 mp/ger2/tankman2:1)"}                      }	; 6 men, was 4

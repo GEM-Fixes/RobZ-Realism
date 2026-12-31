@@ -17,17 +17,19 @@ yet: the map picture batch, still running.
 Owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically"
 and "44-45 can change for crew count".
 
-- Every tank, gun carriage, armoured car and half-track was compared with the real crew. 112 vehicle files got one or two seats more. Examples: T-34-85, Panzer III,
+- Every tank, gun carriage, armoured car and half-track was compared with the real crew. 114 vehicle files got one or two seats more. Examples: T-34-85, Panzer III,
   Jagdpanther, Brummbar and Churchill Mk IV 5, ISU-122 5, KV-2 and Elefant 6, Priest and M3 Grant 7, M8 Greyhound and Sd.Kfz. 234 4.
 - 21 files lost a seat that no gun needs: Jagdpanzer IV, StuG III E, KV-8 and Tetrarch (8 files), Firefly (4), Crusader III (3), OT-34 and BT-42 (2 each), the Panzer III
   flame tank and the Humber, whose commander loads now.
-- The cards of 1941 to 1945 bring the real crew (46, 86, 114, 172 and 157 cards), and so do 158 cards of the 44-45 mode and 695 cards of Conquest. Where a card had too many men it brings fewer: IS-2,
+- The cards of 1941 to 1945 bring the real crew (46, 86, 115, 173 and 158 cards), and so do 159 cards of the 44-45 mode and 717 cards of Conquest. Where a card had too many men it brings fewer: IS-2,
   Firefly and StuH 42 4, OT-34, Crusader III and Humber 3. Prices and command points are the same.
 - IS-2, StuH 42, M5A1 and M4A3E2 (76) keep one seat more than the crew: it is the place at the roof machine gun. A man from inside goes there when the gun is needed.
 - The hull gunner of the Hetzer, StuG III G, Turan and Panther D and every sixth or seventh man could not be hit. The damage scripts roll for them now, at the chance
   of the second gunner.
-- Texts: 282 descriptions show the new crew. The names and
-  descriptions of 660 Conquest cards show the new number of men and their skill, and 11 formations the new number of personnel.
+- Added afterwards (owner: "Fix the crusader and lvt"): Crusader AA Mk II 4 men (was 3), LVT(A)-4 6 men (was 4). The LVTs of the US Marine Raiders squad stay as they
+  were; two of the four Raiders who had no place in each LVT get one.
+- Texts: 283 descriptions show the new crew. The names and
+  descriptions of 679 Conquest cards show the new number of men and their skill, and 11 formations the new number of personnel.
 - Not changed: passenger places of half-tracks and the gun crews on tractors. The added men of open vehicles are not visible.
 
 Saves: old saves load and the men keep their seats. In a battle saved with a Firefly, Crusader III, OT-34, BT-42, Humber or Panzer III flame tank the man of the removed
