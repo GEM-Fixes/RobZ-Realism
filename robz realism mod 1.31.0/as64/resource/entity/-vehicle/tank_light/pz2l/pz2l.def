@@ -173,6 +173,9 @@
 
 	("crew_2_human_inside_left")
 	("crew_human" place(commander) door1(emit1) door2(emit2) visor(main))
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 4: commander, gunner, driver, radio operator [sourced]; seat charger added last (inside, not visible), so a card with fewer men leaves it empty. Was: 3 seats
+	("crew_human" place(charger) door1(emit1) door2(emit2) visor(main))
 
 	{boarder
 		{anm "left"

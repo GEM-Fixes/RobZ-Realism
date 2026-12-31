@@ -11,8 +11,8 @@
 {"sgrw_42" "Heavy mortar | Crew 2\n Gun: 120mm sGrW 42 | range 300 m\n Rounds: HE 6, Smoke 6\n Notes: needs a tow"}
 ; -- group d3 --
 ; [new] card "np_sdkfz250_7" cost 430 lvl 1 | soldiers vehicle_supporter x4 | tags 44 mortar 45 43 42 41 | units/ger/vehicles_44.set:67 | also under ger_ss/v22; cards np_sdkfz250_7, np_sdkfz250_7_ss(ger_ss)
-; carddesc v1 b524111f 2026-12-10
-{"np_sdkfz250_7" "Self-propelled mortar, light armour | Crew 4\n Gun: 81mm GrW 34 | range 255 m\n Rounds: HE 41\n Does: tows guns\n Notes: open top"}
+; carddesc v1 d3a6aab5 2026-12-10
+{"np_sdkfz250_7" "Self-propelled mortar, light armour | Crew 5\n Gun: 81mm GrW 34 | range 255 m\n Rounds: HE 41\n Does: tows guns\n Notes: open top"}
 ; -- group cc12 --
 ; [new] card "grille" cost 1040 lvl 1 | soldiers tankman x4, tankman2 | tags artillery 44 45 43 | units/ger/vehicles_44.set:77
 ; carddesc v1 6396df7f 2026-12-10

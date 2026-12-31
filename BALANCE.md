@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_Y. Real crew sizes: seats, crews and hits on the added men (2026-12-31)
 0zzzzzzzzz_X. Repairs of the fault search: HEAT, shell order, wear, bots (2026-12-31)
 0zzzzzzzzz_W. Conquest: ammunition for the companies and sections that were full (2026-12-31)
 0zzzzzzzzz_V. Conquest: support sections, supply units, platoon skills (2026-12-31)
@@ -295,6 +296,29 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_Y. Real crew sizes: seats, crews and hits on the added men (2026-12-31)
+
+Owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically". Git only. Not run in the game.
+Every vehicle with its real crew, seats before and now, and source: notes/robz-crew-seats.md. The 44-45 list has the same crews as 1944 (owner: "44-45 can change for crew count").
+
+Seats added (seats now):
+
+| Seats | Vehicles |
+|---:|---|
+| 3 | Sd.Kfz. 223, Sd.Kfz. 4/1 (Maultier), Vielfachwerfer on SOMUA |
+| 4 | M8 Greyhound, M20, Sd.Kfz. 234 family, Luchs |
+| 5 | T-34-85 family (not the model of 1943), SU-122, SU-152, ISU-122 family, Chi-He, Chi-Nu, Ho-I, Ho-Ni I and II, Ss-Ki, Churchill Mk IV family, Skink, Staghound, M16, T15, T48 family, Panzer III E to N, Tiger, Brummbar, Sturmtiger, Jagdpanther family, Nashorn family, Wespe, Ostwind, Wirbelwind, Kugelblitz, Flakpanzer I, Sd.Kfz. 250/7, 251/10 and 251/17 |
+| 6 | ZSU-37, KV-2, Ho-Ro, Ho-Ri, M12, M19, Churchill AVRE, M4 81 mm mortar half-track, Elefant, Jagdtiger, Hummel, Nimrod |
+| 7 | Ha-To, M3 Grant and M3 Lee, M7 Priest, M15A1, T19 |
+
+Seat taken out (seats now): Jagdpanzer IV (6 files), StuG III E, KV-8 of 1941, Firefly (4 files) 4; Tetrarch (2 files), Crusader III (3 files),
+OT-34 (2 files), BT-42 (2 files), Panzer III flame tank, Humber 3. The Humber's guns name the commander as loader; reload times unchanged.
+
+Hits on the seats gunner1 and gunner3: old none, new the chance of gunner2 in the same row (spall, penetration, burst inside, near burst, mine).
+A vehicle with more men loses one of them more often.
+
+Command points: a crew man costs 0, so no unit limit changes. Prices: unchanged.
 
 ## 0zzzzzzzzz_X. Repairs of the fault search: HEAT, shell order, wear, bots (2026-12-31)
 

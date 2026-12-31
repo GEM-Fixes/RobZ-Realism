@@ -18,5 +18,5 @@
 {"ammo_box_eng_special" "Ammunition crate | Crew 2\n Does: resupplies ammunition nearby"}
 ; -- group b4 --
 ; [new] card "universal_carrier" cost 125 lvl 1 | soldiers vehicle_supporter x2 | tags all 40 41 42 43 44 45 | units/vehicles_x.set:26
-; carddesc v1 73686263 2026-12-10
-{"universal_carrier" "Troop carrier, light armour | Crew 2 | Riders 2\n MGs: hull Bren\n Does: tows guns\n Notes: open top"}
+; carddesc v1 4525c88d 2026-12-10
+{"universal_carrier" "Troop carrier, light armour | Crew 3 | Riders 2\n MGs: hull Bren\n Does: tows guns\n Notes: open top"}

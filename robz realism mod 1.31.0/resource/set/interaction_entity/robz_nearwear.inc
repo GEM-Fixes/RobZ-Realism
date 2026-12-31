@@ -209,6 +209,8 @@
 	{if rand %k {kill_crew "commander"}}
 	{if rand %k {kill_crew "charger"}}
 	{if rand %k {kill_crew "gunner2"}}
+	{if rand %k {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+	{if rand %k {kill_crew "gunner3"}}
 	{if tagged "rz_nm" {tags add "nw_cr"}}
 )
 ; rows: d destroyed at once, else w chance of wear; b car body, k each crew man

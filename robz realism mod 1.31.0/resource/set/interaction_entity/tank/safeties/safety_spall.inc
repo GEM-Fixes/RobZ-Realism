@@ -66,7 +66,7 @@
 )
 (define "robz_spall_scratch"
 	{tags remove "sp_q1 sp_q2 sp_q3 sp_px sp_g_57 sp_h_57 sp_g_76 sp_h_76 sp_g_92 sp_h_92 sp_g_122 sp_h_122 sp_g_152 sp_h_152"}
-	{tags remove "sp_k_driver sp_k_gunner sp_k_charger sp_k_commander sp_k_gunner2 sp_k_fire sp_k_gun sp_k_stick sp_k_stall"}
+	{tags remove "sp_k_driver sp_k_gunner sp_k_charger sp_k_commander sp_k_gunner2 sp_k_gunner1 sp_k_gunner3 sp_k_fire sp_k_gun sp_k_stick sp_k_stall"}
 )
 
 ; ---- at the hit: what the roll needs later (a delay has no shell, part or side) ----
@@ -204,6 +204,8 @@
 	{if rand %f {tags add "sp_k_charger"}}
 	{if rand %f {tags add "sp_k_commander"}}
 	{if rand %f {tags add "sp_k_gunner2"}}
+	{if rand %f {tags add "sp_k_gunner1"}}
+	{if rand %f {tags add "sp_k_gunner3"}}
 	{if rand %f {tags add "sp_k_fire"}}
 	{if rand %f {tags add "sp_k_gun"}}
 	{if rand %f {tags add "sp_k_stick"}}
@@ -223,12 +225,18 @@
 
 ; ---- the crew: the seat chances of the pierce row of the same shell, tank class and place ----
 ;   d driver, g gunner, l loader (charger), c commander, s second gunner (gunner2)
+; robz_crew_more, 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+;   the seats gunner1 and gunner3 (6th and 7th man of a large crew, hull gunner of the Hetzer, StuG III G, Turan, Panther D ...) roll
+;   at the chance of gunner2 in every crew row: this file, safety_pool, safety_open, safety_open_inside, tank.inc,
+;   general_scripts_defines, robz_mine, robz_nearmiss, robz_nearwear. Was: no row named them, so those men were never hit.
 (define "robz_spall_seats"
 	{if tagged "sp_k_driver" {if rand %d {kill_crew "driver"}}}
 	{if tagged "sp_k_gunner" {if rand %g {kill_crew "gunner"}}}
 	{if tagged "sp_k_charger" {if rand %l {kill_crew "charger"}}}
 	{if tagged "sp_k_commander" {if rand %c {kill_crew "commander"}}}
 	{if tagged "sp_k_gunner2" {if rand %s {kill_crew "gunner2"}}}
+	{if tagged "sp_k_gunner1" {if rand %s {kill_crew "gunner1"}}}
+	{if tagged "sp_k_gunner3" {if rand %s {kill_crew "gunner3"}}}
 )
 (define "robz_spall_light_body"
 	{if   tagged "sp_r_medium"            ("robz_spall_seats" d(1)     g(0.2)   l(0.35)  c(0.2)   s(0.2))
@@ -413,6 +421,8 @@
 		{if rand (* %kill_driver 0.7) {kill_crew "driver"}}
 		{if rand (* %kill_commander 0.7) {kill_crew "commander"}}
 		{if rand (* %kill_gunner2 0.7) {kill_crew "gunner2"}}
+		{if rand (* %kill_gunner2 0.7) {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+		{if rand (* %kill_gunner2 0.7) {kill_crew "gunner3"}}
 	}
 	{if tagged "sp_hit"
 		{tags remove "sp_hit"}
@@ -422,6 +432,8 @@
 		{if rand %kill_driver {kill_crew "driver"}}
 		{if rand %kill_commander {kill_crew "commander"}}
 		{if rand %kill_gunner2 {kill_crew "gunner2"}}
+		{if rand %kill_gunner2 {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+		{if rand %kill_gunner2 {kill_crew "gunner3"}}
 		{if "ammo_cooked"
 			{if rand %ammo_fire
 				{tags remove "ammo_overload"}

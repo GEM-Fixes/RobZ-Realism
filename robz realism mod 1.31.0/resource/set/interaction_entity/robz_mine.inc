@@ -159,6 +159,8 @@
 	}
 	("robz_mine_kill" s(driver))
 	("robz_mine_kill" s(gunner2))
+	("robz_mine_kill" s(gunner1))	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+	("robz_mine_kill" s(gunner3))
 )
 
 ; robz_mine_rear: rear belly strike. Engine destroyed (black), hull held, driver roll. No knock-out, no fire row.
@@ -186,6 +188,8 @@
 		{if rand 0.5 {kill_crew "commander"}}
 		{if rand 0.5 {kill_crew "driver"}}
 		{if rand 0.5 {kill_crew "gunner2"}}
+		{if rand 0.5 {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+		{if rand 0.5 {kill_crew "gunner3"}}
 		{if not tagged "destroyed" {call "mp_destroy"}}
 			; 2026-12-22 (N-894): np_sdkfz8 has no tank block, so mp_destroy finds no handler there: the quiet wreck. Was: it drove on
 			;   0.5 s later, because the hull death of the others does not show in the same instant
@@ -202,6 +206,8 @@
 		("robz_wp_add" p(body) steps(3) cap(9))
 		("robz_mine_kill" s(driver))
 		("robz_mine_kill" s(gunner2))
+		("robz_mine_kill" s(gunner1))	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+		("robz_mine_kill" s(gunner3))
 	}
 )
 

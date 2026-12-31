@@ -46,6 +46,12 @@
 		{place "commander" {openForCrush 0}}
 		{place "gunner" {openForCrush 0}}
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 6: driver, commander, 4 gun crew (roles estimated) [sourced]; seats charger, gunner2, gunner1 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 3 seats
+	("crew_human" place(charger) door1(emit1) door2(emit2) visor(driver))
+	("crew_human" place(gunner2) door1(emit1) door2(emit2) visor(driver))
+	("crew_human" place(gunner1) door1(emit1) door2(emit2) visor(driver))
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 
 	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
 	("seat_human" place(seat2) bone(seat02) door(emit3)  animation(armor))

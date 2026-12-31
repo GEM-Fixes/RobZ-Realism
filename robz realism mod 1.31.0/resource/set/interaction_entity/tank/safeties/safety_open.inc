@@ -287,6 +287,15 @@
 			else rand 0.25 ("robz_open_wound" place(charger))
 			else rand 0.3333 ("robz_open_wound" place(commander))
 			else rand 0.5 ("robz_open_wound" place(driver))
+			; 2026-12-31: the fifth share is split between gunner2, gunner1 and gunner3, whoever is there (robz_crew_more, safety_spall.inc). Was: gunner2 alone
+			else crew_in_place "gunner1"
+			{if crew_in_place "gunner3"
+				{if rand 0.3333 ("robz_open_wound" place(gunner2)) else rand 0.5 ("robz_open_wound" place(gunner1)) else ("robz_open_wound" place(gunner3))}
+				else rand 0.5 ("robz_open_wound" place(gunner1))
+				else ("robz_open_wound" place(gunner2))
+			}
+			else crew_in_place "gunner3"
+			{if rand 0.5 ("robz_open_wound" place(gunner3)) else ("robz_open_wound" place(gunner2))}
 			else ("robz_open_wound" place(gunner2))
 		}
 		else tagged "op_e2"

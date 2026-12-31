@@ -26,8 +26,8 @@
 {"15_cm_sig33_41" "Gun | Crew 2\n Gun: 150mm siG33 L/11 | range 190 m\n Rounds: HE 12, Smoke 6\n Notes: needs a tow"}
 ; -- group c14 --
 ; [new] card "stuh42" cost 600 lvl 1 | soldiers tankman x4, tankman2 | tags medium 44 45 43 | units/ger/vehicles_44.set:56 | also under ger_ss/v2; cards stuh42, stuh42_ss(ger_ss)
-; carddesc v1 fa1b77d6 2026-12-10
-{"stuh42" "Medium self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 105mm StuH 42 | range 190 m | pen 115 mm at 190 m (HEAT)\n Rounds: AP 12, HEAT 6, HE 13, Smoke 4\n MGs: roof MG 42\n Notes: no turret, side skirts"}
+; carddesc v1 d85ada4a 2026-12-10
+{"stuh42" "Medium self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 105mm StuH 42 | range 190 m | pen 115 mm at 190 m (HEAT)\n Rounds: AP 12, HEAT 6, HE 13, Smoke 4\n MGs: roof MG 42\n Notes: no turret, side skirts"}
 ; -- group c17 --
 ; [new] card "sig33b" cost 850 lvl 1 | soldiers tankman2, tankman x4 | tags medium 44 43 42 | units/ger/vehicles_44.set:57
 ; carddesc v1 b096a8b4 2026-12-10
@@ -36,8 +36,8 @@
 {"sig33b_42" "Medium self-propelled gun, heavy armour | Crew 5\n Gun: 150mm siG33 L/11 | range 190 m\n Rounds: HE 26, Smoke 4\n MGs: hull MG 34 (optic)\n Notes: no turret"}
 ; -- group c15 --
 ; [new] card "brummbar_early" cost 1050 lvl 1 | soldiers tankman x3, tankman2 | tags medium 44 45 43 | units/ger/vehicles_44.set:58 | also under ger_ss/v2; cards brummbar_early, brummbar_ss(ger_ss)
-; carddesc v1 5e937e3d 2026-12-10
-{"brummbar_early" "Self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 150mm StuH 43 L/12 | range 190 m | pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 27, Smoke 6\n Notes: no turret, side skirts"}
+; carddesc v1 40201b27 2026-12-10
+{"brummbar_early" "Self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 150mm StuH 43 L/12 | range 190 m | pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 27, Smoke 6\n Notes: no turret, side skirts"}
 ; -- group c1 --
 ; [new] card "mg34_lafette" cost 150 lvl 1 | soldiers vehicle_supporter x2 | tags 45 43 42 41 | units/vehicles_x.set:38 | also under ger_ss/v2; cards mg34_lafette, mg34_lafette_ss
 ; carddesc v1 aae51b44 2026-12-10

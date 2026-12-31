@@ -52,11 +52,11 @@
 ; -- group h_dual_bt_42 --
 ; [new] card "dual_bt_42_hero(axis_minor)" cost 4.0 lvl 1 | soldiers axm_fin_tankman x6, axm_fin_tank_commander x2 | vehicles bt42, bt42 | tags axis_minor hero 43 | units/axis_minor/vehicles.set:171
 ; carddesc v1 31b4ccee 2026-12-26
-{"dual_bt_42_hero(axis_minor)" "Brings: 2 x BT-42\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m\n Rounds: HE 49"}
+{"dual_bt_42_hero(axis_minor)" "Brings: 2 x BT-42\n Each: tank, medium armour | Crew 3 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m\n Rounds: HE 49"}
 ; -- group h_bt_42_early --
 ; [new] card "bt_42_early_hero(axis_minor)" cost 3.0 lvl 1 | soldiers axm_fin_tankman x3, axm_fin_tank_commander | vehicles bt42 | tags hero 42 axis_minor | units/axis_minor/vehicles.set:174
 ; carddesc v1 4b5ffc0c 2026-12-26
-{"bt_42_early_hero(axis_minor)" "Brings: BT-42\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m\n Rounds: HE 49"}
+{"bt_42_early_hero(axis_minor)" "Brings: BT-42\n Tank, medium armour | Crew 3 | Riders 4\n Gun: 114mm QF 4,5inch | range 180 m\n Rounds: HE 49"}
 ; -- group h_l3_cc_pair --
 ; [new] card "l3_cc_pair_hero(axis_minor)" cost 3.0 lvl 1 | soldiers axm_ita_tankman x2, axm_ita_tankcommander x2 | vehicles l335c, l335c | tags axis_minor hero 42 | units/axis_minor/vehicles.set:177
 ; carddesc v1 c054d3e8 2026-12-26
@@ -140,7 +140,7 @@
 ; -- group h_m_division_tank_group --
 ; [new] card "m_division_tank_group_hero(axis_minor)" cost 13.0 lvl 1 | soldiers axm_ita_tankman x12, axm_ita_tankcommander x4 | vehicles pz4g, pz4g, pz3n, stug3g | tags axis_minor medium hero 43 | units/axis_minor/vehicles.set:248
 ; carddesc v1 97567561 2026-12-26
-{"m_division_tank_group_hero(axis_minor)" "Brings: 2 x PzKpfw IV Ausf. G, PzKpfw III Ausf. N, StuG III Ausf. G\n PzKpfw IV Ausf. G: Tank, heavy armour, crew 4, riders 4 | 75mm KwK 40 L/43, range 200 m, pen 100 mm at 200 m (HEAT) | AP 41, HEAT 5, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw III Ausf. N: Tank, medium armour, crew 4, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 100 mm at 180 m (HEAT) | AP 24, HEAT 8, HE 28, Smoke 3 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n StuG III Ausf. G: Medium tank destroyer, heavy armour, crew 4, riders 4 | 75mm StuK 40 L/48, range 200 m, pen 116 mm at 200 m (APCR) | AP 24, APCR 2, HEAT 5, HE 22 | MGs: coaxial MG 34 (optic), roof MG 42 | no turret, side skirts"}
+{"m_division_tank_group_hero(axis_minor)" "Brings: 2 x PzKpfw IV Ausf. G, PzKpfw III Ausf. N, StuG III Ausf. G\n PzKpfw IV Ausf. G: Tank, heavy armour, crew 5, riders 4 | 75mm KwK 40 L/43, range 200 m, pen 100 mm at 200 m (HEAT) | AP 41, HEAT 5, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw III Ausf. N: Tank, medium armour, crew 5, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 100 mm at 180 m (HEAT) | AP 24, HEAT 8, HE 28, Smoke 3 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n StuG III Ausf. G: Medium tank destroyer, heavy armour, crew 4, riders 4 | 75mm StuK 40 L/48, range 200 m, pen 116 mm at 200 m (APCR) | AP 24, APCR 2, HEAT 5, HE 22 | MGs: coaxial MG 34 (optic), roof MG 42 | no turret, side skirts"}
 ; -- group h_hungarian_pz_38t_platoon --
 ; [new] card "hungarian_pz_38t_platoon_hero(axis_minor)" cost 5.0 lvl 1 | soldiers axm_hun_tankman x9, axm_hun_tankcommander x3 | vehicles pzkpfw38t_b, pzkpfw38t_b, pzkpfw38t_b | tags axis_minor hero 42 | units/axis_minor/vehicles.set:251
 ; carddesc v1 d4af2105 2026-12-26
@@ -148,7 +148,7 @@
 ; -- group h_romanian_panzer_section --
 ; [new] card "romanian_panzer_section_hero(axis_minor)" cost 7.0 lvl 1 | soldiers axm_rom_tankman x7, axm_rom_tankcommander x2 | vehicles pz4g_42, pz3n_42 | tags axis_minor medium hero 42 | units/axis_minor/vehicles.set:254
 ; carddesc v1 e8ea5837 2026-12-26
-{"romanian_panzer_section_hero(axis_minor)" "Brings: PzKpfw IV Ausf. G, PzKpfw III Ausf. N\n PzKpfw IV Ausf. G: Tank, medium armour, crew 5, riders 4 | 75mm KwK 40 L/43, range 200 m, pen 99 mm at 200 m (AP) | AP 41, HEAT 5, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw III Ausf. N: Tank, medium armour, crew 4, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 87 mm at 180 m (HEAT) | AP 24, HEAT 8, HE 28, Smoke 3 | MGs: coaxial MG 34 (optic), hull MG 34 (optic) | side skirts"}
+{"romanian_panzer_section_hero(axis_minor)" "Brings: PzKpfw IV Ausf. G, PzKpfw III Ausf. N\n PzKpfw IV Ausf. G: Tank, medium armour, crew 5, riders 4 | 75mm KwK 40 L/43, range 200 m, pen 99 mm at 200 m (AP) | AP 41, HEAT 5, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw III Ausf. N: Tank, medium armour, crew 5, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 87 mm at 180 m (HEAT) | AP 24, HEAT 8, HE 28, Smoke 3 | MGs: coaxial MG 34 (optic), hull MG 34 (optic) | side skirts"}
 ; -- group h_italian_flak_88 --
 ; [new] card "italian_flak_88_hero(axis_minor)" cost 7.0 lvl 1 | soldiers axm_ita_vehicle_supporter x2 | vehicles flak36a | tags axis_minor medium hero 42 | units/axis_minor/vehicles.set:257
 ; carddesc v1 e9545287 2026-12-26
@@ -183,8 +183,8 @@
 {"dual_obice_210_hero(axis_minor)" "Brings: 2 x Obice Da 210/22\n Each: heavy howitzer | Crew 2\n Gun: 21cm Obice L/22 | range 560 m | pen 400 mm at 560 m (AP)\n Rounds: AP 2\n Notes: needs a tow"}
 ; -- group h_finnish_heavy_tank_compa --
 ; [new] card "finnish_heavy_tank_company_hero(axis_minor)" cost 14.0 lvl 1 | soldiers axm_fin_tankman x12, axm_fin_tank_commander x4 | vehicles kv1_41, kv1_41, t34_41, t34_41 | tags axis_minor heavy medium hero 42 | units/axis_minor/vehicles.set:309
-; carddesc v1 e7eaa049 2026-12-26
-{"finnish_heavy_tank_company_hero(axis_minor)" "Brings: 2 x KV-1 Mod. 1940, 2 x T-34-76 Mod. 1941\n KV-1 Mod. 1940: Tank, heavy armour, crew 4, riders 6 | 76-mm F32, range 190 m, pen 58 mm at 190 m (AP) | AP 30, HE 80 | MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29 | side skirts\n T-34-76 Mod. 1941: Tank, medium armour, crew 4, riders 4 | 76-mm F34, range 190 m, pen 63 mm at 190 m (AP) | AP 19, HE 57 | MGs: coaxial DT-29 (optic), hull DT-29"}
+; carddesc v1 ee472ebd 2026-12-26
+{"finnish_heavy_tank_company_hero(axis_minor)" "Brings: 2 x KV-1 Mod. 1940, 2 x T-34-76 Mod. 1941\n KV-1 Mod. 1940: Tank, heavy armour, crew 5, riders 6 | 76-mm F32, range 190 m, pen 58 mm at 190 m (AP) | AP 30, HE 80 | MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29 | side skirts\n T-34-76 Mod. 1941: Tank, medium armour, crew 4, riders 4 | 76-mm F34, range 190 m, pen 63 mm at 190 m (AP) | AP 19, HE 57 | MGs: coaxial DT-29 (optic), hull DT-29"}
 ; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
 ; -- group h_finnish_isu_152 --
 ; [new] card "finnish_isu_152_hero(axis_minor)" cost 7.0 lvl 1 | soldiers axm_fin_tankman x4, axm_fin_tank_commander | vehicles isu152 | tags artillery heavy hero y44 axis_minor | units/axis_minor/vehicles.set:307
@@ -196,8 +196,8 @@
 {"dual_captured_ml_20_hero(axis_minor)" "Brings: 2 x ML20 M1937\n Each: heavy field howitzer | Crew 2\n Gun: 152-mm ML20 | range 580 m\n Rounds: HE 6\n Notes: needs a tow"}
 ; -- group h_marika_platoon --
 ; [new] card "marika_platoon_hero(axis_minor)" cost 4.0 lvl 1 | soldiers axm_hun_tankman x8, axm_hun_tankcommander x2, axm_hun_squadleader_smg, axm_hun_smg_ppsh x4, axm_hun_smg_danuvia x4 | vehicles nimrod, nimrod | tags axis_minor medium hero y44 y45 | units/axis_minor/vehicles.set:230
-; carddesc v1 e64b629c 2026-12-27
-{"marika_platoon_hero(axis_minor)" "Brings: 2 x 40M Nimrod, 9 men\n Each: AA tank, light armour | Crew 5\n Gun: 40mm Bofors 36m | range 170 m | pen 47 mm at 170 m (AP)\n Rounds: AP 316, HE 320\n Notes: open top\n Men 9 | Skill 2 (leader 3)\n Weapons: PPSh-41 x4, Danuvia 39M x4, Danuvia 43M"}
+; carddesc v1 5ea8209c 2026-12-27
+{"marika_platoon_hero(axis_minor)" "Brings: 2 x 40M Nimrod, 9 men\n Each: AA tank, light armour | Crew 6\n Gun: 40mm Bofors 36m | range 170 m | pen 47 mm at 170 m (AP)\n Rounds: AP 316, HE 320\n Notes: open top\n Men 9 | Skill 2 (leader 3)\n Weapons: PPSh-41 x4, Danuvia 39M x4, Danuvia 43M"}
 ; -- group h_captured_t_26_platoon --
 ; [new] card "captured_t_26_platoon_hero(axis_minor)" cost 3.0 lvl 1 | soldiers axm_fin_tankman x8, axm_fin_tank_commander x4 | vehicles t26, t26, t26, t26 | tags axis_minor hero y44 | units/axis_minor/vehicles.set:220
 ; carddesc v1 c542b091 2026-12-27

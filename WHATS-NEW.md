@@ -24,6 +24,7 @@ The mod runs in the original game and in AS64 1.3 or newer. AS64 versions before
 - [Tyres and wheels](#tyres-and-wheels)
 - [Weapon ranges and shell flight](#weapon-ranges-and-shell-flight)
 - [Gun elevation, traverse and aim](#gun-elevation-traverse-and-aim)
+- [Real crew sizes](#real-crew-sizes)
 - [Gun sights and crew views](#gun-sights-and-crew-views)
 - [Accuracy on the move](#accuracy-on-the-move)
 - [Resupply and captured ammunition](#resupply-and-captured-ammunition)
@@ -235,6 +236,13 @@ also pack up and turn by themselves when the automatic barrage has a target outs
 The same goes for the mortars. The crews of machine guns on stands, the 44M Buzoganyveto and the 2 cm Type 2 can turn them to an enemy
 outside their arc too, by themselves if they are off Hold and no enemy soldier is near. Self-propelled guns such as the M7 Priest,
 Wespe, Hummel and ISU-152 now turn to their target in both fire modes, and so do the BM-8-24 and the flamethrower tanks with a fixed nozzle.
+
+## Real crew sizes
+
+Tanks, gun carriages and armoured cars have the crew of the real vehicle. A T-34-85, a Panzer III and a Jagdpanther carry
+five men, an Elefant and a KV-2 six, a Priest seven, an IS-2 and a Firefly four. This applies to every list,
+the single years 1941 to 1945 as well as 44-45, and to Conquest. The hull gunner of the Hetzer, the StuG III G
+and the Panther D can be hit now, like every other man of the crew.
 
 ## Gun sights and crew views
 

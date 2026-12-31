@@ -2,17 +2,17 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group flame --
 ; [new] card "pz3_m_flamer" cost 480 lvl 1 | soldiers tankman x3, tankman2 | tags medium 44 flamethrower 43 | units/ger/vehicles_44.set:110 | also under ger_ss/v4; cards pz3_m_flamer, pz3_m_flamer_ss(ger_ss)
-; carddesc v1 f119e8a6 2026-12-10
-{"pz3_m_flamer" "Flame tank, heavy armour | Crew 4 | Riders 4\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n Flamer: Flamer Flamm 40\n Notes: side skirts"}
+; carddesc v1 13f8f952 2026-12-10
+{"pz3_m_flamer" "Flame tank, heavy armour | Crew 3 | Riders 4\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n Flamer: Flamer Flamm 40\n Notes: side skirts"}
 ; -- group e6 --
 ; [new] card "pz3_m" cost 270 lvl 1 | soldiers tankman x3, tankman2 | tags medium 44 43 42 | units/ger/vehicles_44.set:112
-; carddesc v1 5c885a9d 2026-12-10
-{"pz3_m" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 39, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
-{"pz3_m_foreign" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 42, APCR 1, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 568201a1 2026-12-10
+{"pz3_m" "Tank, medium armour | Crew 5 | Riders 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 39, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+{"pz3_m_foreign" "Tank, medium armour | Crew 5 | Riders 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 42, APCR 1, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; -- group e8 --
 ; [changed] card "pz3n" cost 370 lvl 1 | soldiers tankman x3, tankman2 | tags medium 44 43 | units/ger/vehicles_44.set:114
-; carddesc v1 a33930f7 2026-12-10
-{"pz3n" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 100 mm at 180 m (HEAT)\n Rounds: AP 24, HEAT 8, HE 28, Smoke 3\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 78ebe341 2026-12-10
+{"pz3n" "Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 100 mm at 180 m (HEAT)\n Rounds: AP 24, HEAT 8, HE 28, Smoke 3\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; -- group e16 --
 ; [changed] card "pz5g" cost 1325 lvl 1 | soldiers tankman x4, tankman2 | tags 44 heavy 45 | units/ger/vehicles_44.set:119 | also under ger_ss/v4; cards pz5g, pz5g_ss(ger_ss)
 ; carddesc v1 089a5384 2026-12-10

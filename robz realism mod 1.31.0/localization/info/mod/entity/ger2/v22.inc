@@ -7,8 +7,8 @@
 {"lefh18_ger2" "Gun | Crew 2\n Gun: 105mm L31 | range 350 m | direct fire to 190 m, pen 115 mm at 190 m (HEAT)\n Rounds: HEAT 3, HE 8, Smoke 4\n Notes: needs a tow"}
 ; -- group c14 --
 ; [new] card "wespe_ger2" cost 750 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 artillery | units/ger2/vehicles_all.set:60
-; carddesc v1 80159e71 2026-12-10
-{"wespe_ger2" "Self-propelled gun, medium armour | Crew 4\n Gun: 105mm L31 | range 350 m | direct fire to 190 m, pen 115 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 25, Smoke 7\n Notes: open top, no turret"}
+; carddesc v1 09a4a572 2026-12-10
+{"wespe_ger2" "Self-propelled gun, medium armour | Crew 5\n Gun: 105mm L31 | range 350 m | direct fire to 190 m, pen 115 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 25, Smoke 7\n Notes: open top, no turret"}
 ; -- group c15 --
 ; [new] card "sdkfz138_1" cost 850 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:61
 ; carddesc v1 c358fde0 2026-12-10

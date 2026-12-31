@@ -126,7 +126,9 @@
 	{volume "turret_drive"	{thickness 0}}	; was 16, rear 14, top 8, bottom 8; internal part, owner 2026-11-29: "0 for now store otherwise"
 	("eng_1-9x_sight")
 
-	("crew_4_human")
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   Tetrarch, real crew 3: commander-loader, gunner, driver; the fourth seat (no card filled it) taken out. Was: ("crew_4_human")
+	("crew_3_human")
 
 	{boarder
 		{anm "left"

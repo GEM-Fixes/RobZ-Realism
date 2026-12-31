@@ -32,12 +32,12 @@
 ; -- button hero, group h7 --
 ; [new] card "dual_ot_34s_w_tank_riders_hero(rus)" cost 5 lvl 1 | soldiers tankman x8, rus_shock_smg x8 | vehicles ot34_2 x2 | tags all hero 44 45 flamethrower | units/rus/vehicles_44-45.set:138
 ; 2026-12-11 owner: "The guys on the ot t34 hero buy are supposed to be a special breed each with a panzerfaust 60": riders carry one Panzerfaust 60 each. Was: Brings: 2 x OT-34-76 Mod. 1943, 8 men\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts\n Men 8 | Skill 4\n Weapons: PPSh-41 x8 | AT: RPG-40 AT grenade x8
-; carddesc v1 2af9d740 2026-12-11
-{"dual_ot_34s_w_tank_riders_hero(rus)" "Brings: 2 x OT-34-76 Mod. 1943, 8 men\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts\n Men 8 | Skill 4\n Weapons: PPSh-41 x8 | AT: Panzerfaust 60 x8, RPG-40 AT grenade x8"}
+; carddesc v1 d57ce785 2026-12-11
+{"dual_ot_34s_w_tank_riders_hero(rus)" "Brings: 2 x OT-34-76 Mod. 1943, 8 men\n Each: tank, medium armour | Crew 3 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts\n Men 8 | Skill 4\n Weapons: PPSh-41 x8 | AT: Panzerfaust 60 x8, RPG-40 AT grenade x8"}
 ; -- button hero, group h5 --
 ; [new] card "isu_122_hero(rus)" cost 8 lvl 1 | soldiers tankman x3, tankman2 | vehicles isu122 | tags all hero 44 45 sheavy 43 | units/rus/vehicles_44-45.set:140 | copy of isu122 (with crew)
-; carddesc v1 51e5de2e 2026-12-10
-{"isu_122_hero(rus)" "Brings: ISU-122\n Heavy self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 122-mm A19s | range 250 m | pen 129 mm at 250 m (AP)\n Rounds: AP 14, HE 15\n Notes: no turret"}
+; carddesc v1 70cc6aca 2026-12-10
+{"isu_122_hero(rus)" "Brings: ISU-122\n Heavy self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 122-mm A19s | range 250 m | pen 129 mm at 250 m (AP)\n Rounds: AP 14, HE 15\n Notes: no turret"}
 ; -- button hero, group h11 --
 ; [new] card "stalins_sledgehammers_hero(rus)" cost 17 lvl 1 | soldiers vehicle_supporter x4, tankman2 | vehicles 203b4 x2 | tags all hero artillery heavyart 44 45 43 42 41 | units/rus/vehicles_44-45.set:146
 ; carddesc v1 16fc9236 2026-12-10
@@ -69,7 +69,7 @@
 ; -- group h_captured_panzers --
 ; [new] card "captured_panzers_hero(rus)" cost 5.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles pz3f, pz4d | tags rus medium hero 41 | units/rus/vehicles_41.set:121
 ; carddesc v1 2df1e2c1 2026-12-26
-{"captured_panzers_hero(rus)" "Brings: PzKpfw III Ausf. F, PzKpfw IV Ausf. D\n PzKpfw III Ausf. F: Tank, medium armour, crew 4, riders 4 | 50mm KwK 38, range 180 m, pen 58 mm at 180 m (APCR) | AP 50, APCR 1, HE 47 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. D: Tank, medium armour, crew 4, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 52 mm at 180 m (HEAT) | AP 31, HEAT 8, HE 36, Smoke 4 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+{"captured_panzers_hero(rus)" "Brings: PzKpfw III Ausf. F, PzKpfw IV Ausf. D\n PzKpfw III Ausf. F: Tank, medium armour, crew 5, riders 4 | 50mm KwK 38, range 180 m, pen 58 mm at 180 m (APCR) | AP 50, APCR 1, HE 47 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. D: Tank, medium armour, crew 5, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 52 mm at 180 m (HEAT) | AP 31, HEAT 8, HE 36, Smoke 4 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; -- group h_bt_7_tank_group --
 ; [new] card "bt_7_tank_group_hero(rus)" cost 5.0 lvl 1 | soldiers tankman_41 x8, tankman2_41 x4 | vehicles bt7_35, bt7_35, bt7_35k, bt7a | tags rus hero 41 | units/rus/vehicles_41.set:124
 ; carddesc v1 01e441e9 2026-12-26
@@ -88,8 +88,8 @@
 {"dual_t_34_57_hero(rus)" "Brings: 2 x T-34-57\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 57-mm ZIS-4 | range 200 m | pen 83 mm at 200 m (AP)\n Rounds: AP 43, HE 33\n MGs: coaxial DT-29 (optic), hull DT-29"}
 ; -- group h_kv_1_mod_1939 --
 ; [new] card "kv_1_mod_1939_hero(rus)" cost 9.0 lvl 1 | soldiers tankman_41 x3, tankman2_41 | vehicles kv1_40 | tags hero 41 rus | units/rus/vehicles_41.set:136
-; carddesc v1 7a583214 2026-12-26
-{"kv_1_mod_1939_hero(rus)" "Brings: KV-1 Mod. 1939\n Tank, heavy armour | Crew 4 | Riders 6\n Gun: 76-mm L-11 | range 190 m | pen 54 mm at 190 m (AP)\n Rounds: AP 30, HE 80\n MGs: hull DT-29, coaxial DT-29 (optic), rear DT-29"}
+; carddesc v1 5c90a566 2026-12-26
+{"kv_1_mod_1939_hero(rus)" "Brings: KV-1 Mod. 1939\n Tank, heavy armour | Crew 5 | Riders 6\n Gun: 76-mm L-11 | range 190 m | pen 54 mm at 190 m (AP)\n Rounds: AP 30, HE 80\n MGs: hull DT-29, coaxial DT-29 (optic), rear DT-29"}
 ; -- group h_t_34_76_platoon --
 ; [new] card "t_34_76_platoon_41_hero(rus)" cost 12.0 lvl 1 | soldiers tankman_41 x9, tankman2_41 x3 | vehicles t34_0, t34_0, t34_0 | tags rus hero 41 | units/rus/vehicles_41.set:139
 ; carddesc v1 a674c3c7 2026-12-26
@@ -100,8 +100,8 @@
 {"dual_bm_13_hero(rus)" "Brings: 2 x BM-13-16 Katyusha\n Each: rocket artillery, unarmoured | Crew 2\n Gun: 132mm BM-13 rockets | range 330 m\n Rounds: HE 32\n Does: tows guns"}
 ; -- group h_dual_kv_2 --
 ; [new] card "dual_kv_2_hero(rus)" cost 16.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles kv2, kv2 | tags rus heavy hero 41 | units/rus/vehicles_41.set:145
-; carddesc v1 245f52a5 2026-12-26
-{"dual_kv_2_hero(rus)" "Brings: 2 x KV-2\n Each: heavy self-propelled gun, heavy armour | Crew 4 | Riders 9\n Gun: 152-mm ML20 | range 200 m | pen 104 mm at 200 m (AP)\n Rounds: AP 8, HE 28\n MGs: hull DT-29, rear DT-29"}
+; carddesc v1 c728d168 2026-12-26
+{"dual_kv_2_hero(rus)" "Brings: 2 x KV-2\n Each: heavy self-propelled gun, heavy armour | Crew 6 | Riders 9\n Gun: 152-mm ML20 | range 200 m | pen 104 mm at 200 m (AP)\n Rounds: AP 8, HE 28\n MGs: hull DT-29, rear DT-29"}
 ; -- group h_ptr_anti_tank_detachment --
 ; [new] card "ptr_anti_tank_detachment_42_hero(rus)" cost 1.0 lvl 1 | soldiers at_rifle x2, rus_ptrs_42, at_rifle_asst_41 x3 | tags frontline_cp infantry rus hero 42 | units/rus/vehicles_42.set:125
 ; carddesc v1 48e1cfbd 2026-12-26
@@ -129,7 +129,7 @@
 ; -- group h_dual_ot_34s --
 ; [new] card "dual_ot_34s_hero(rus)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles ot34_2, ot34_2 | tags rus medium hero 42 | units/rus/vehicles_42.set:145
 ; carddesc v1 2d04bfcc 2026-12-26
-{"dual_ot_34s_hero(rus)" "Brings: 2 x OT-34-76 Mod. 1943\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 34, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts"}
+{"dual_ot_34s_hero(rus)" "Brings: 2 x OT-34-76 Mod. 1943\n Each: tank, medium armour | Crew 3 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 34, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts"}
 ; -- group h_dual_t_34_76_stz --
 ; [new] card "dual_t_34_76_stz_hero(rus)" cost 6.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles t34_42m, t34_42m | tags rus hero 42 | units/rus/vehicles_42.set:148
 ; carddesc v1 fe6f67cb 2026-12-26
@@ -137,7 +137,7 @@
 ; -- group h_captured_panzers --
 ; [new] card "captured_panzers_42_hero(rus)" cost 7.0 lvl 1 | soldiers tankman_41 x9, tankman2_41 x3 | vehicles stug3e, pz3j, pz4e | tags rus medium hero 42 | units/rus/vehicles_42.set:151
 ; carddesc v1 bff9d0fa 2026-12-26
-{"captured_panzers_42_hero(rus)" "Brings: StuG III Ausf. E, PzKpfw III Ausf. J, PzKpfw IV Ausf. F1\n StuG III Ausf. E: Self-propelled gun, medium armour, crew 4 | 75mm StuK 37 L/24, range 180 m, pen 52 mm at 180 m (HEAT) | AP 16, HEAT 6, HE 23, Smoke 4 | no turret\n PzKpfw III Ausf. J: Tank, medium armour, crew 4, riders 4 | 50mm KwK 38, range 180 m, pen 58 mm at 180 m (APCR) | AP 49, APCR 1, HE 48 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. F1: Tank, medium armour, crew 4, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 81 mm at 180 m (HEAT) | AP 31, HEAT 8, HE 36, Smoke 4 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+{"captured_panzers_42_hero(rus)" "Brings: StuG III Ausf. E, PzKpfw III Ausf. J, PzKpfw IV Ausf. F1\n StuG III Ausf. E: Self-propelled gun, medium armour, crew 4 | 75mm StuK 37 L/24, range 180 m, pen 52 mm at 180 m (HEAT) | AP 16, HEAT 6, HE 23, Smoke 4 | no turret\n PzKpfw III Ausf. J: Tank, medium armour, crew 5, riders 4 | 50mm KwK 38, range 180 m, pen 58 mm at 180 m (APCR) | AP 49, APCR 1, HE 48 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. F1: Tank, medium armour, crew 5, riders 4 | 75mm KwK 37 L/24, range 180 m, pen 81 mm at 180 m (HEAT) | AP 31, HEAT 8, HE 36, Smoke 4 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; -- group h_dual_kv_1 --
 ; [new] card "dual_kv_1_hero(rus)" cost 8.0 lvl 1 | soldiers tankman_41 x8, tankman2_41 x2 | vehicles kv1_42, kv1_42 | tags rus heavy hero 42 | units/rus/vehicles_42.set:154
 ; carddesc v1 8343ae69 2026-12-26
@@ -168,20 +168,20 @@
 {"lend_lease_m4a2_shermans_hero(rus)" "Brings: 2 x M4A2 Sherman 'Emcha'\n Each: tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 52, HE 45\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; -- group h_dual_su_57 --
 ; [new] card "dual_su_57_hero(rus)" cost 5.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_t48, np_t48 | tags rus hero 43 | units/rus/vehicles_43.set:160
-; carddesc v1 6bc3e1a1 2026-12-26
-{"dual_su_57_hero(rus)" "Brings: 2 x T48 57mm GMC\n Each: armoured vehicle, light armour | Crew 4\n Gun: 57mm QF 6pdr | range 190 m | pen 85 mm at 190 m (AP)\n Rounds: AP 89, HE 10\n Does: tows guns\n Notes: open top"}
+; carddesc v1 6d25c353 2026-12-26
+{"dual_su_57_hero(rus)" "Brings: 2 x T48 57mm GMC\n Each: armoured vehicle, light armour | Crew 5\n Gun: 57mm QF 6pdr | range 190 m | pen 85 mm at 190 m (AP)\n Rounds: AP 89, HE 10\n Does: tows guns\n Notes: open top"}
 ; -- group h_dual_ot_34s_w_tank_rider --
 ; [new] card "dual_ot_34s_w_tank_riders_43_hero(rus)" cost 6.0 lvl 1 | soldiers tankman x6, tankman2 x2, rus_smg x8 | vehicles ot34_2, ot34_2 | tags rus flamethrower hero 43 | units/rus/vehicles_43.set:166
-; carddesc v1 65ecfeb7 2026-12-26
-{"dual_ot_34s_w_tank_riders_43_hero(rus)" "Brings: 2 x OT-34-76 Mod. 1943, 8 men\n Each: tank, medium armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts\n Men 8 | Skill 3\n Weapons: PPSh-41 x8\n AT: RPG-40 AT grenade ~2"}
+; carddesc v1 d9fadbf2 2026-12-26
+{"dual_ot_34s_w_tank_riders_43_hero(rus)" "Brings: 2 x OT-34-76 Mod. 1943, 8 men\n Each: tank, medium armour | Crew 3 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic)\n Flamer: Flamer ATO-41\n Notes: side skirts\n Men 8 | Skill 3\n Weapons: PPSh-41 x8\n AT: RPG-40 AT grenade ~2"}
 ; -- group h_captured_panzers --
 ; [new] card "captured_panzers_43_hero(rus)" cost 7.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles pz3_m, pz3_m, pz4g | tags rus medium hero 43 | units/rus/vehicles_43.set:169
 ; carddesc v1 b2d2fd6e 2026-12-26
-{"captured_panzers_43_hero(rus)" "Brings: 2 x PzKpfw III Ausf. M, PzKpfw IV Ausf. G\n PzKpfw III Ausf. M: Tank, medium armour, crew 4, riders 4 | 50mm KwK 39, range 190 m, pen 61 mm at 190 m (APCR) | AP 42, APCR 1, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. G: Tank, heavy armour, crew 4, riders 4 | 75mm KwK 40 L/43, range 200 m, pen 100 mm at 200 m (HEAT) | AP 41, HEAT 5, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+{"captured_panzers_43_hero(rus)" "Brings: 2 x PzKpfw III Ausf. M, PzKpfw IV Ausf. G\n PzKpfw III Ausf. M: Tank, medium armour, crew 5, riders 4 | 50mm KwK 39, range 190 m, pen 61 mm at 190 m (APCR) | AP 42, APCR 1, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n PzKpfw IV Ausf. G: Tank, heavy armour, crew 5, riders 4 | 75mm KwK 40 L/43, range 200 m, pen 100 mm at 200 m (HEAT) | AP 41, HEAT 5, HE 40 | MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; -- group h_dual_su_152 --
 ; [new] card "dual_su_152_hero(rus)" cost 11.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles su152, su152 | tags rus artillery heavy hero 43 | units/rus/vehicles_43.set:172
-; carddesc v1 607400f8 2026-12-26
-{"dual_su_152_hero(rus)" "Brings: 2 x SU-152\n Each: heavy self-propelled gun, heavy armour | Crew 4 | Riders 6\n Gun: 152-mm ML20 | range 210 m | pen 102 mm at 210 m (AP)\n Rounds: AP 5, HE 14\n Notes: no turret"}
+; carddesc v1 42a18c4c 2026-12-26
+{"dual_su_152_hero(rus)" "Brings: 2 x SU-152\n Each: heavy self-propelled gun, heavy armour | Crew 5 | Riders 6\n Gun: 152-mm ML20 | range 210 m | pen 102 mm at 210 m (AP)\n Rounds: AP 5, HE 14\n Notes: no turret"}
 ; -- group h_dual_d_1_152mm_artillery --
 ; [new] card "dual_d_1_152mm_artillery_w_t34ms_43_hero(rus)" cost 12.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles t34m, d1, t34m, d1 | tags rus hero 43 | units/rus/vehicles_43.set:175
 ; carddesc v1 9746f061 2026-12-26
@@ -214,7 +214,7 @@
 ; -- group h_captured_nashorn --
 ; [new] card "captured_nashorn_hero(rus)" cost 11.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles nashorn | tags heavy hero y45 rus | units/rus/vehicles_44-45.set:205
 ; carddesc v1 f8a6a32d 2026-12-27
-{"captured_nashorn_hero(rus)" "Brings: Panzerjäger Nashorn\n Medium tank destroyer, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m\n Rounds: AP 24, HE 15\n Notes: open top, no turret"}
+{"captured_nashorn_hero(rus)" "Brings: Panzerjäger Nashorn\n Medium tank destroyer, medium armour | Crew 5\n Gun: 88mm PaK 43 | range 250 m\n Rounds: AP 24, HE 15\n Notes: open top, no turret"}
 ; -- group h_assault_sappers_w_panzer --
 ; [new] card "assault_sappers_w_panzerfausts_hero(rus)" cost 3.0 lvl 1 | soldiers rus_squadleader_smg, flamer_roks3 x4, rus_flamerassist x2, rus_squadleader2_43, rus_smg2_43, rus_smg2 x8, rus_pzf_smg x2, rus_pzf_rifle x2 | tags frontline_cp infantry rus hero y45 | units/rus/vehicles_44-45.set:170
 ; carddesc v1 7470e541 2026-12-27
@@ -229,8 +229,8 @@
 {"naval_infantry_platoon_hero(rus)" "Men 33 | Skill 4\n Rifles: Mosin-Nagant 1891/30 x21, SVT-40 x9\n MGs: DP-27 x3 | AT: RPG-40 AT grenade x30\n Grenades: F1 grenade x66 | Tools: Shovel and bags x3\n Builds: foxhole (shallow, deep), breastwork"}
 ; -- group h_dual_kv_1_mod_1940 --
 ; [new] card "dual_kv_1_mod_1940_hero(rus)" cost 15.0 lvl 1 | soldiers tankman_41 x6, tankman2_41 x2 | vehicles kv1_41, kv1_41 | tags rus heavy hero 41 | units/rus/vehicles_41.set:149
-; carddesc v1 64a37dd9 2026-12-27
-{"dual_kv_1_mod_1940_hero(rus)" "Brings: 2 x KV-1 Mod. 1940\n Each: tank, heavy armour | Crew 4 | Riders 6\n Gun: 76-mm F32 | range 190 m | pen 58 mm at 190 m (AP)\n Rounds: AP 30, HE 80\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29\n Notes: side skirts"}
+; carddesc v1 a750818a 2026-12-27
+{"dual_kv_1_mod_1940_hero(rus)" "Brings: 2 x KV-1 Mod. 1940\n Each: tank, heavy armour | Crew 5 | Riders 6\n Gun: 76-mm F32 | range 190 m | pen 58 mm at 190 m (AP)\n Rounds: AP 30, HE 80\n MGs: coaxial DT-29 (optic), hull DT-29, rear DT-29\n Notes: side skirts"}
 ; -- group h_hungarian_volunteer_plat --
 ; [new] card "hungarian_volunteer_platoon_hero(rus)" cost 2.0 lvl 1 | soldiers axis_minor/axm_hun_squadleader_smg x2, axis_minor/axm_hun_inf_mgun x2, axis_minor/axm_hun_inf_mgun_assist x2, axis_minor/axm_hun_inf_rifle x8, axis_minor/axm_hun_rifle3 x6, axis_minor/axm_hun_smg_danuvia x2 | tags frontline_cp infantry rus hero y45 | units/rus/vehicles_44-45.set:163
 ; carddesc v1 ebfa1554 2026-12-27

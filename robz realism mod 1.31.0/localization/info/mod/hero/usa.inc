@@ -54,8 +54,8 @@
 {"veteran_90mm_gmc_m36_slugger_44_hero(usa)" "Brings: 90mm GMC M36 'Jackson' [Veteran]\n Heavy tank destroyer, medium armour | Crew 5 | Riders 4\n Gun: 90mm M3 | range 240 m | pen 130 mm at 240 m (AP)\n Rounds: AP 36, HE 11\n MGs: roof .50 cal M2HB\n Notes: open top"}
 ; -- button hero, group h9 --
 ; [new] card "two_m7_priest_artillery_tanks_hero(usa)" cost 14 lvl 1 | soldiers tankman x8, tankman2 | vehicles m7 x2 | tags all artillery 42 43 44 45 hero | units/usa/vehicles_43-45.set:144
-; carddesc v1 8efda2e9 2026-12-10
-{"two_m7_priest_artillery_tanks_hero(usa)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 4\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
+; carddesc v1 bdf9dd61 2026-12-10
+{"two_m7_priest_artillery_tanks_hero(usa)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 7\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
 ; -- button hero, group h11 --
 ; [new] card "veteran_m26_pershing_hero(usa)" cost 14 lvl 1 | soldiers vet_tankman x4, vet_tankman2 | vehicles m26_pershing_vet | tags all 45 hero | units/usa/vehicles_43-45.set:146 | copy of m26_pershing_vet (with crew)
 ; carddesc v1 e0e0ef6e 2026-12-10
@@ -66,8 +66,8 @@
 {"super_pershing_hero(usa)" "Brings: M26E4 'Super Pershing'\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 90mm M15 | range 250 m | pen 231 mm at 250 m (APCR)\n Rounds: AP 45, APCR 4, HE 25\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; -- button hero, group h13 --
 ; [new] card "one_veteran_155mm_gmc_m12_hero(usa)" cost 12 lvl 1 | soldiers tankman x2, tankman2 | vehicles m12gmc_vet | tags all 42 43 44 45 hero artillery | units/usa/vehicles_43-45.set:151 | copy of m12gmc_vet (with crew)
-; carddesc v1 b55bfa32 2026-12-10
-{"one_veteran_155mm_gmc_m12_hero(usa)" "Brings: 155mm Gun Motor Carriage M12 [Veteran]\n Heavy self-propelled howitzer, medium armour | Crew 2\n Gun: 155mm M12 | range 650 m | direct fire to 210 m, pen 149 mm at 210 m (AP)\n Rounds: AP 2, HE 6, Smoke 6\n Notes: open top"}
+; carddesc v1 66602c27 2026-12-10
+{"one_veteran_155mm_gmc_m12_hero(usa)" "Brings: 155mm Gun Motor Carriage M12 [Veteran]\n Heavy self-propelled howitzer, medium armour | Crew 6\n Gun: 155mm M12 | range 650 m | direct fire to 210 m, pen 149 mm at 210 m (AP)\n Rounds: AP 2, HE 6, Smoke 6\n Notes: open top"}
 ; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
 ; -- group h_ammunition_supply_column --
 ; [new] card "ammunition_supply_column_hero(usa)" cost 1.0 lvl 1 | soldiers vehicle_supporter x6 | vehicles gmc_art, gmc_inf, ammo_box_us_special | tags usa hero 42 | units/usa/vehicles_42.set:94
@@ -83,8 +83,8 @@
 {"marine_garand_squad_hero(usa)" "Men 12 | Skill 4\n Rifles: M1 Garand x10, M1918 B.A.R. x2 | AT: Dynamite x8\n Grenades: Mk2 grenade x24 | Smoke: 16\n Tools: Shovel and bags x12, Small shovel x12\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- group h_bataan_carrier_section --
 ; [new] card "bataan_carrier_section_hero(usa)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles universal_carrier, universal_carrier | tags usa hero 42 | units/usa/vehicles_42.set:105
-; carddesc v1 270a52af 2026-12-26
-{"bataan_carrier_section_hero(usa)" "Brings: 2 x Universal Carrier\n Each: troop carrier, light armour | Crew 2 | Riders 2\n MGs: hull Bren\n Does: tows guns\n Notes: open top"}
+; carddesc v1 065bd7ce 2026-12-26
+{"bataan_carrier_section_hero(usa)" "Brings: 2 x Universal Carrier\n Each: troop carrier, light armour | Crew 3 | Riders 2\n MGs: hull Bren\n Does: tows guns\n Notes: open top"}
 ; -- group h_paradropped_m8_howitzer --
 ; [new] card "paradropped_m8_howitzer_42_hero(usa)" cost 2.0 lvl 1 | soldiers eliteb x2 | vehicles airborne_spawner_m8_howitzer | tags usa hero 42 | units/usa/vehicles_42.set:108
 ; carddesc v1 bd23d782 2026-12-26
@@ -99,8 +99,8 @@
 {"dual_m6_37mm_gmc_hero(usa)" "Brings: 2 x Dodge WC-55\n Each: car, unarmoured | Crew 4\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 25, HE 60\n MGs: main Vickers K (VGO)\n Does: tows guns"}
 ; -- group h_marine_special_weapons_s --
 ; [new] card "marine_special_weapons_section_hero(usa)" cost 4.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_t15, m3cannon, m3cannon | tags usa hero 42 | units/usa/vehicles_42.set:118
-; carddesc v1 88d49218 2026-12-26
-{"marine_special_weapons_section_hero(usa)" "Brings: T15 75mm GMC, 2 x M3 AT Gun\n T15 75mm GMC: Armoured vehicle, light armour, crew 4 | 75mm M1897A4, range 190 m, pen 70 mm at 190 m (AP) | AP 35, HE 24 | tows guns | open top\n M3 AT Gun: Light AT gun, crew 2 | 37mm M3, range 180 m, pen 57 mm at 180 m (AP) | AP 6, HE 5 | needs a tow"}
+; carddesc v1 b5d3f31a 2026-12-26
+{"marine_special_weapons_section_hero(usa)" "Brings: T15 75mm GMC, 2 x M3 AT Gun\n T15 75mm GMC: Armoured vehicle, light armour, crew 5 | 75mm M1897A4, range 190 m, pen 70 mm at 190 m (AP) | AP 35, HE 24 | tows guns | open top\n M3 AT Gun: Light AT gun, crew 2 | 37mm M3, range 180 m, pen 57 mm at 180 m (AP) | AP 6, HE 5 | needs a tow"}
 ; -- group h_m3_stuart_platoon --
 ; [new] card "m3_stuart_platoon_hero(usa)" cost 5.0 lvl 1 | soldiers tankman x9, tankman2_th x3 | vehicles m3stuart_early, m3stuart_early, m3stuart_early | tags usa hero 42 | units/usa/vehicles_42.set:121
 ; carddesc v1 99dfed95 2026-12-26
@@ -119,8 +119,8 @@
 {"support_weapon_platoon_42_hero(usa)" "Brings: 2 x M1 81mm Mortar, 2 x M3 AT Gun, .30 cal M1919A4 Browning M2 Tripod\n M1 81mm Mortar: Medium mortar, crew 2 | M1 81mm mortar, range 265 m | HE 6, Smoke 12 | needs a tow\n M3 AT Gun: Light AT gun, crew 2 | 37mm M3, range 180 m, pen 57 mm at 180 m (AP) | AP 6, HE 5 | needs a tow\n .30 cal M1919A4 Browning M2 Tripod: Machine gun, crew 2 | MGs: .30 cal M1919A4 mounted"}
 ; -- group h_m3_lee_platoon --
 ; [new] card "m3_lee_platoon_hero(usa)" cost 7.0 lvl 1 | soldiers tankman x12, tankman2_th x3 | vehicles grant_m3, grant_m3, grant_m3 | tags usa medium hero 42 | units/usa/vehicles_42.set:134
-; carddesc v1 31ce056d 2026-12-26
-{"m3_lee_platoon_hero(usa)" "Brings: 3 x M3 Lee\n Each: self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret"}
+; carddesc v1 3b105bf7 2026-12-26
+{"m3_lee_platoon_hero(usa)" "Brings: 3 x M3 Lee\n Each: self-propelled gun, medium armour | Crew 7 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret"}
 ; -- group h_two_105mm_howitzers_with --
 ; [new] card "two_105mm_howitzers_with_tractors_hero(usa)" cost 8.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles m2a1l, m2a1l, m3_usa, m3_usa | tags usa artillery hero 42 | units/usa/vehicles_42.set:137
 ; carddesc v1 bd22930c 2026-12-26
@@ -131,8 +131,8 @@
 {"sherman_battlegroup_42_hero(usa)" "Brings: 5 x M4A1 Sherman\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 37, HE 44, Smoke 6\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; -- group h_two_m7_priest_artillery_ --
 ; [new] card "two_m7_priest_artillery_tanks_42_hero(usa)" cost 16.0 lvl 1 | soldiers tankman x6, tankman2_th x2 | vehicles m7, m7 | tags usa artillery hero 42 | units/usa/vehicles_42.set:143
-; carddesc v1 8efda2e9 2026-12-26
-{"two_m7_priest_artillery_tanks_42_hero(usa)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 4\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
+; carddesc v1 bdf9dd61 2026-12-26
+{"two_m7_priest_artillery_tanks_42_hero(usa)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 7\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
 ; -- group h_veteran_ranger_snipers --
 ; [new] card "veteran_ranger_snipers_hero(usa)" cost 1.0 lvl 1 | soldiers usa_ranger_sniper x2, usa_ranger_garand | tags frontline_cp infantry usa hero 43 | units/usa/vehicles_43-45.set:144
 ; carddesc v1 57d805d4 2026-12-26
@@ -159,16 +159,16 @@
 {"early_3_inch_gun_m5_hero(usa)" "Brings: M5 AT Gun towed by GMC CCKW\n GMC CCKW: Truck, unarmoured, crew 2, riders 10 | tows guns, resupplies ammunition nearby\n M5 AT Gun: Heavy AT gun, crew 2 | 76mm M5, range 200 m, pen 156 mm at 200 m (APCR) | AP 9, APCR 4, HE 5 | needs a tow"}
 ; -- group h_ranger_cannon_company --
 ; [new] card "ranger_cannon_company_hero(usa)" cost 4.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles np_t15, np_t15 | tags usa hero 43 | units/usa/vehicles_43-45.set:172
-; carddesc v1 8aff48b2 2026-12-26
-{"ranger_cannon_company_hero(usa)" "Brings: 2 x T15 75mm GMC\n Each: armoured vehicle, light armour | Crew 4\n Gun: 75mm M1897A4 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 35, HE 24\n Does: tows guns\n Notes: open top"}
+; carddesc v1 b8c91388 2026-12-26
+{"ranger_cannon_company_hero(usa)" "Brings: 2 x T15 75mm GMC\n Each: armoured vehicle, light armour | Crew 5\n Gun: 75mm M1897A4 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 35, HE 24\n Does: tows guns\n Notes: open top"}
 ; -- group h_dual_m10_wolverine --
 ; [new] card "dual_m10_wolverine_hero(usa)" cost 5.0 lvl 1 | soldiers tankman x8, tankman2_th x2 | vehicles m10wolverine_42, m10wolverine_42 | tags usa medium hero 43 | units/usa/vehicles_43-45.set:175
 ; carddesc v1 f63699e6 2026-12-26
 {"dual_m10_wolverine_hero(usa)" "Brings: 2 x 76mm GMC M10 'Wolverine'\n Each: medium tank destroyer, medium armour | Crew 5 | Riders 4\n Gun: 76mm M7 | range 200 m | pen 97 mm at 200 m (AP)\n Rounds: AP 40, HE 13\n MGs: roof .50 cal M2HB\n Notes: open top"}
 ; -- group h_m3_lee_platoon --
 ; [new] card "m3_lee_platoon_43_hero(usa)" cost 5.0 lvl 1 | soldiers tankman x12, tankman2_th x3 | vehicles grant_m3, grant_m3, grant_m3 | tags usa medium hero 43 | units/usa/vehicles_43-45.set:178
-; carddesc v1 31ce056d 2026-12-26
-{"m3_lee_platoon_43_hero(usa)" "Brings: 3 x M3 Lee\n Each: self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret"}
+; carddesc v1 3b105bf7 2026-12-26
+{"m3_lee_platoon_43_hero(usa)" "Brings: 3 x M3 Lee\n Each: self-propelled gun, medium armour | Crew 7 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret"}
 ; -- group h_marine_raider_platoon --
 ; [new] card "marine_raider_platoon_43_hero(usa)" cost 5.0 lvl 1 | soldiers usa_raiderchad x2, usa_raider x6, usa_raidergren x2, usa_raiderbar x6, usa_raiderasst x6, usa_raider_dem_t x2 | tags frontline_cp infantry usa hero 43 | units/usa/vehicles_43-45.set:182
 ; carddesc v1 60002e63 2026-12-26
@@ -195,8 +195,8 @@
 {"two_long_tom_guns_hero(usa)" "Brings: 2 x Long Tom towed by 2 x M4A3M\n Long Tom: Heavy field howitzer, crew 2 | 155mm Long tom, range 760 m, pen 60 mm at 760 m (AP) | AP 3, HE 6, Smoke 6 | needs a tow\n M4A3M: Minesweeper prime mover, medium armour, crew 2, riders 4 | MGs: roof .50 cal M2HB | tows heavy guns"}
 ; -- group h_two_m7_priest_artillery_ --
 ; [new] card "two_m7_priest_artillery_tanks_43_hero(usa)" cost 18.0 lvl 1 | soldiers tankman x6, tankman2_th x2 | vehicles m7, m7 | tags usa artillery hero 43 | units/usa/vehicles_43-45.set:209
-; carddesc v1 8efda2e9 2026-12-26
-{"two_m7_priest_artillery_tanks_43_hero(usa)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 4\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
+; carddesc v1 bdf9dd61 2026-12-26
+{"two_m7_priest_artillery_tanks_43_hero(usa)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 7\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
 ; ==== 2026-12-27 owner: "Add them all where they make sense to replace another/ can fill out": more special points cards of the 1941 to 1945 buy menus ====
 ; -- group h_omaha_boat_section --
 ; [new] card "omaha_boat_section_hero(usa)" cost 6.0 lvl 1 | soldiers vehicle_supporter, usa_rifle x12, usa_sl_m1, usa_mgun x2, usa_mgun_asst x2, usa_bazooker x2, usa_bazookerassist x2, usa_flamer, usa_flamerassist, usa_engineer x5 | vehicles 60mm_brandt_usa | tags usa hero y44 | units/usa/vehicles_43-45.set:234
@@ -224,8 +224,8 @@
 {"m3_stuart_igorot_riders_hero(usa)" "Brings: 2 x M3 Stuart, 10 men\n Each: tank, medium armour | Crew 4\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 70, HE 32\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919 x2\n Men 10 | Skill 4 (1 man 3)\n Weapons: M1903A3 Springfield x9, M1918 B.A.R."}
 ; -- group h_parkers_crossroads --
 ; [new] card "parkers_crossroads_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x5 | vehicles m2a1l, m16 | tags usa artillery hero y44 | units/usa/vehicles_43-45.set:225
-; carddesc v1 b2f5f0d1 2026-12-27
-{"parkers_crossroads_hero(usa)" "Brings: M2A1 L towed by M16 MGMC\n M2A1 L: Medium field howitzer, crew 2 | 105mm M2A1, range 380 m, pen 115 mm at 380 m (HEAT) | HEAT 4, HE 8, Smoke 8 | needs a tow\n M16 MGMC: Armoured vehicle, light armour, crew 3 | MGs: roof 4x .50 cal | tows guns | open top"}
+; carddesc v1 35780f53 2026-12-27
+{"parkers_crossroads_hero(usa)" "Brings: M2A1 L towed by M16 MGMC\n M2A1 L: Medium field howitzer, crew 2 | 105mm M2A1, range 380 m, pen 115 mm at 380 m (HEAT) | HEAT 4, HE 8, Smoke 8 | needs a tow\n M16 MGMC: Armoured vehicle, light armour, crew 5 | MGs: roof 4x .50 cal | tows guns | open top"}
 ; -- group h_marine_rocket_truck --
 ; [new] card "marine_rocket_truck_hero(usa)" cost 6.0 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm8-48 | tags usa artillery heavyart rocket hero y44 y45 | units/usa/vehicles_43-45.set:237
 ; carddesc v1 12fa87e9 2026-12-27
@@ -248,8 +248,8 @@
 {"m4a3_105_platoon_hero(usa)" "Brings: 3 x M4A3(105) Sherman\n Each: medium self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 105mm M4 | range 190 m | pen 115 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 50, Smoke 10\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; -- group h_british_crocodile --
 ; [new] card "british_crocodile_hero(usa)" cost 6.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles churchill_crocodile | tags heavy flamethrower hero y44 usa | units/usa/vehicles_43-45.set:240
-; carddesc v1 1538601c 2026-12-27
-{"british_crocodile_hero(usa)" "Brings: Churchill Crocodile\n Flame tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 30, HE 54\n MGs: coaxial B.E.S.A. (optic)\n Flamer: Tank Flamethrower\n Notes: side skirts"}
+; carddesc v1 73f12ced 2026-12-27
+{"british_crocodile_hero(usa)" "Brings: Churchill Crocodile\n Flame tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 30, HE 54\n MGs: coaxial B.E.S.A. (optic)\n Flamer: Tank Flamethrower\n Notes: side skirts"}
 ; -- group h_dual_captured_type_91_10 --
 ; [new] card "dual_captured_type_91_105mm_hero(usa)" cost 5.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles t91_105m, t91_105m | tags usa artillery hero y45 | units/usa/vehicles_43-45.set:231
 ; carddesc v1 2f491133 2026-12-27
@@ -260,8 +260,8 @@
 {"abbey_roadblock_hero(usa)" "Brings: M5 AT Gun, 2 x .30 cal M1919 Browning 1917 Tripod\n M5 AT Gun: Heavy AT gun, crew 2 | 76mm M5, range 200 m, pen 156 mm at 200 m (APCR) | AP 9, APCR 4, HE 5 | needs a tow\n .30 cal M1919 Browning 1917 Tripod: Machine gun, crew 2 | MGs: .30 cal M1919 mounted"}
 ; -- group h_thionville_raiders --
 ; [new] card "thionville_raiders_hero(usa)" cost 2.0 lvl 1 | soldiers tankman x2, tankman2, vehicle_supporter x6 | vehicles m8grayhound, np_willysmb, np_willysmb | tags usa hero y44 | units/usa/vehicles_43-45.set:191
-; carddesc v1 95a0d136 2026-12-27
-{"thionville_raiders_hero(usa)" "Brings: M8 Greyhound, 2 x Willys MB .30 cal M1919\n M8 Greyhound: Armoured vehicle, light armour, crew 3 | 37mm M6, range 180 m, pen 57 mm at 180 m (AP) | AP 40, HE 40 | MGs: coaxial .30 cal M1919 (optic), roof .50 cal M2HB | tows guns | open top, side skirts\n Willys MB .30 cal M1919: Car, unarmoured, crew 3 | MGs: main .30 cal M1919 | tows guns"}
+; carddesc v1 2a5354ae 2026-12-27
+{"thionville_raiders_hero(usa)" "Brings: M8 Greyhound, 2 x Willys MB .30 cal M1919\n M8 Greyhound: Armoured vehicle, light armour, crew 4 | 37mm M6, range 180 m, pen 57 mm at 180 m (AP) | AP 40, HE 40 | MGs: coaxial .30 cal M1919 (optic), roof .50 cal M2HB | tows guns | open top, side skirts\n Willys MB .30 cal M1919: Car, unarmoured, crew 3 | MGs: main .30 cal M1919 | tows guns"}
 ; -- group h_naval_battalion_platoon --
 ; [new] card "naval_battalion_platoon_hero(usa)" cost 4.0 lvl 1 | soldiers vehicle_supporter x2, marine_03 x27, mgun x3 | vehicles 30_browning_m1919a4 | tags usa hero 42 | units/usa/vehicles_42.set:124
 ; carddesc v1 8c5a5092 2026-12-27

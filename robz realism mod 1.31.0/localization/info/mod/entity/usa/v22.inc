@@ -16,16 +16,16 @@
 {"4_2_inch_mortar_m_2" "Mortar | Crew 2\n Gun: 4.2-inch M2 | range 280 m\n Rounds: HE 6, Smoke 12\n Notes: needs a tow"}
 ; -- group c12 --
 ; [new] card "m4halftrack" cost 535 lvl 1 | soldiers vehicle_supporter x5 | tags all 42 43 44 45 mortar | units/usa/vehicles_43-45.set:53
-; carddesc v1 e3ff3bde 2026-12-10
-{"m4halftrack" "Self-propelled mortar, light armour | Crew 5\n Gun: M1 81mm mortar | range 265 m\n Rounds: HE 80, Smoke 12\n MGs: main .30 cal M1919\n Does: tows guns\n Notes: open top"}
+; carddesc v1 7a3ae820 2026-12-10
+{"m4halftrack" "Self-propelled mortar, light armour | Crew 6\n Gun: M1 81mm mortar | range 265 m\n Rounds: HE 80, Smoke 12\n MGs: main .30 cal M1919\n Does: tows guns\n Notes: open top"}
 ; -- group c13 --
 ; [new] card "np_t19" cost 720 lvl 1 | soldiers tankman x5, tankman2 | tags all 42 43 44 45 artillery | units/usa/vehicles_43-45.set:57
-; carddesc v1 3ca61219 2026-12-10
-{"np_t19" "Armoured vehicle, light armour | Crew 5\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 2, HE 4, Smoke 2\n MGs: main .50 cal M2HB\n Does: tows guns\n Notes: open top"}
+; carddesc v1 b30ca6ec 2026-12-10
+{"np_t19" "Armoured vehicle, light armour | Crew 7\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 2, HE 4, Smoke 2\n MGs: main .50 cal M2HB\n Does: tows guns\n Notes: open top"}
 ; -- group c14 --
 ; [changed] card "m7" cost 920 lvl 1 | soldiers tankman x3, tankman2 | tags all 42 43 44 45 artillery | units/usa/vehicles_43-45.set:58
-; carddesc v1 5e0eb983 2026-12-10
-{"m7" "Medium self-propelled howitzer, medium armour | Crew 4\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
+; carddesc v1 ad74b344 2026-12-10
+{"m7" "Medium self-propelled howitzer, medium armour | Crew 7\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
 ; -- group c88 --
 ; [new] card "m2a1l_vet" cost 765 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 artillery | units/usa/vehicles_43-45.set:66
 ; carddesc v1 6dc92d07 2026-12-10

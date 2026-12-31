@@ -3072,9 +3072,18 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   (3) the heavy truck of a tank company can be called and refills the tanks, also after a save; (4) squads of one
                   company show different skills, a replacement shows the skill of the weakest infantry squad; (5) time to load
                   Conquest, 6 MB and 2264 files more; (6) an older Conquest save still loads [T].
+            N-967 TEST 2026-12-31 Owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically",
+                  "44-45 can change for crew count". Built, see CHANGES.md 2026-12-31 and notes/robz-crew-seats.md. In game: (1) list 1943 or 1944: a T-34-85, Panzer III and
+                  Jagdpanther come with 5 men, an M8 with 4, nobody stands beside a vehicle; (2) the men get out and in again, also in an
+                  M7 and an M16; (3) mode 44-45: the same crews; an IS-2 with 4 men still fires its roof
+                  machine gun, a Humber with 3 men reloads; (4) the hull
+                  gunner of a Hetzer can die from a hit; (5) a save from before loads, the crews sit in their seats; (6) a Conquest battle
+                  in 1943 and in 1944-45: crews, replacements and the number of men on the page of the formation [T].
+                  Open: passenger places of half-tracks; gun crews on Sd.Kfz. 7, 7/2 and 8; Crusader AA Mk II (real 4, seats 3); LVT(A)-4.
             N-966 ASK 2026-12-31 Found with N-964, not changed, the owner decides:
                   (1) two cards bring more men than seats and stand in the normal 44-45 list too: mechanized_marine_raiders_hero (usa),
                   16 men and 12 seats for each LVT4; Bersaglieri_Mot (axis_minor), 12 men and 11 seats in the Fiat 35.
+                  ANSWERED 2026-12-31, owner: "They should stay". Both squads stay as they are; do not report them again.
                   (2) smoke_candle is thrown 77 m, all other smoke grenades 22 to 32 m.
                   (3) sold in a year that looks too early: 1941 bm8-48, np_sdkfz250_9, np_sdkfz251_9, np_sdkfz251_17, dodgewc55; 1943 zsu37.
                   (4) five pairs of Conquest formations describe the same unit twice: saucken, walther, harrison / sprimont_740,

@@ -16,27 +16,27 @@
 ; -- button hero, group h_skink --
 ; [new] card "skink_hero(eng)" cost 3 lvl 1 | soldiers tankman x3, tankman2 | vehicles skink | tags all hero 44 45 | units/eng/vehicles_43-44.set | 2026-12-11 Skink added
 ; written by hand in the carddesc form (no marker line): 2026-12-11 Skink added
-{"skink_hero(eng)" "Brings: Skink AA\n AA tank, medium armour | Crew 4 | Riders 4\n Gun: 20mm Polsten x4 | range 160 m | pen 19 mm at 160 m (AP)\n Rounds: AP 960, HE 960\n MGs: hull .30 cal M1919\n\nOne of only three Skink anti-aircraft tanks ever completed: a Grizzly hull with four 20mm Polsten cannons in a cast turret. There are few enemy aircraft left in the sky, but its storm of 20mm shells tears through infantry, trucks and light armour alike."}
+{"skink_hero(eng)" "Brings: Skink AA\n AA tank, medium armour | Crew 5 | Riders 4\n Gun: 20mm Polsten x4 | range 160 m | pen 19 mm at 160 m (AP)\n Rounds: AP 960, HE 960\n MGs: hull .30 cal M1919\n\nOne of only three Skink anti-aircraft tanks ever completed: a Grizzly hull with four 20mm Polsten cannons in a cast turret. There are few enemy aircraft left in the sky, but its storm of 20mm shells tears through infantry, trucks and light armour alike."}
 ; -- button hero, group h23 --
 ; [new] card "cromwell_mk_vi_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, tankman2 | vehicles cromwell_mk_vi | tags all hero 44 45 | units/eng/vehicles_43-44.set:154 | copy of cromwell_mk_vi (with crew)
-; carddesc v1 22e5e85f 2026-12-10
-{"cromwell_mk_vi_hero(eng)" "Brings: Cruiser Mk.VIII Cromwell VI CS\n Medium self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 95mm OQF | range 190 m | pen 110 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 27, Smoke 27\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+; carddesc v1 8dadbf54 2026-12-10
+{"cromwell_mk_vi_hero(eng)" "Brings: Cruiser Mk.VIII Cromwell VI CS\n Medium self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 95mm OQF | range 190 m | pen 110 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 27, Smoke 27\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; -- button hero, group h7 --
 ; [new] card "churchill_avre_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_avre | tags all hero 44 45 | units/eng/vehicles_43-44.set:156 | copy of churchill_avre (with crew)
-; carddesc v1 c9c29967 2026-12-10
-{"churchill_avre_hero(eng)" "Brings: Churchill AVRE\n Super heavy self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 290mm Spigot mortar | range 80 m | pen 400 mm at 80 m (AP)\n Rounds: AP 31\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+; carddesc v1 d4e99d0c 2026-12-10
+{"churchill_avre_hero(eng)" "Brings: Churchill AVRE\n Super heavy self-propelled gun, heavy armour | Crew 6 | Riders 4\n Gun: 290mm Spigot mortar | range 80 m | pen 400 mm at 80 m (AP)\n Rounds: AP 31\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; -- button hero, group h4 --
 ; [new] card "churchill_crocodile_hero(eng)" cost 5 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_crocodile | tags all hero 44 45 flamethrower | units/eng/vehicles_43-44.set:160 | copy of churchill_crocodile (with crew)
-; carddesc v1 1538601c 2026-12-10
-{"churchill_crocodile_hero(eng)" "Brings: Churchill Crocodile\n Flame tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 30, HE 54\n MGs: coaxial B.E.S.A. (optic)\n Flamer: Tank Flamethrower\n Notes: side skirts"}
+; carddesc v1 73f12ced 2026-12-10
+{"churchill_crocodile_hero(eng)" "Brings: Churchill Crocodile\n Flame tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 30, HE 54\n MGs: coaxial B.E.S.A. (optic)\n Flamer: Tank Flamethrower\n Notes: side skirts"}
 ; -- button hero, group h6 --
 ; [new] card "royal_artillery_hero(eng)" cost 3 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_eng, pdr25_vet | tags all hero artillery 40 41 42 43 44 45 | units/eng/vehicles_43-44.set:164
 ; carddesc v1 88876f74 2026-12-10
 {"royal_artillery_hero(eng)" "Brings: QF 25-pdr [Veteran] towed by M5A1\n M5A1: Half-track, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n QF 25-pdr [Veteran]: Gun, crew 2 | 88mm OQF Mk. II, range 410 m, direct fire to 180 m, pen 66 mm at 180 m (AP) | AP 6, HE 12 | needs a tow"}
 ; -- button hero, group h9 --
 ; [new] card "veteran_m4a4_firefly_hero(eng)" cost 9 lvl 1 | soldiers vet_tankman x4, vet_tankman2 | vehicles m4a4_firefly_tulip | tags all hero 44 45 | units/eng/vehicles_43-44.set:166 | copy of m4a4_firefly_tulip (with crew)
-; carddesc v1 4e1f6569 2026-12-10
-{"veteran_m4a4_firefly_hero(eng)" "Brings: Sherman VC Firefly Tulip [Veteran]\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 76mm Mk.IV | range 240 m | pen 199 mm at 240 m (APCR)\n Rounds: AP 45, APCR 4, HE 32\n MGs: coaxial .30 cal M1919 (optic)\n Rockets: 93mm Tulip rockets | HE 6\n Notes: side skirts"}
+; carddesc v1 767f33ea 2026-12-10
+{"veteran_m4a4_firefly_hero(eng)" "Brings: Sherman VC Firefly Tulip [Veteran]\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 76mm Mk.IV | range 240 m | pen 199 mm at 240 m (APCR)\n Rounds: AP 45, APCR 4, HE 32\n MGs: coaxial .30 cal M1919 (optic)\n Rockets: 93mm Tulip rockets | HE 6\n Notes: side skirts"}
 ; -- button hero, group h5 --
 ; [new] card "m4a4_tulip_hero(eng)" cost 3.0 | units/eng/vehicles_43-44.set:140 | card commented out
 {"m4a4_tulip_hero(eng)" "The M4A4 Tulip has rails on each side of the turret for two 3 inch rockets with 60 pound warheads. It can deal devastating damage and heavy casualties."}
@@ -94,16 +94,16 @@
 {"2_pounder_anti_tank_platoon(eng)" "Brings: 3 x QF 2-pdr towed by 3 x Bedford OYD\n Bedford OYD: Supply truck, unarmoured, crew 2, riders 10 | tows guns, resupplies ammunition nearby\n QF 2-pdr: Gun, crew 2 | 40mm QF 2pdr, range 170 m, pen 46 mm at 170 m (AP) | AP 5 | needs a tow"}
 ; -- group h_jock_column --
 ; [new] card "jock_column_hero(eng)" cost 6.0 lvl 1 | soldiers veh_supp_smle x6, eng_inf42_sl, eng_mgun, eng_boys_rfl, eng_rifleman x5, tankman x3, tkman2_rev | vehicles bedford, bedford, pdr25, humber | tags eng artillery hero 41 | units/eng/vehicles_41.set:124
-; carddesc v1 6cc4194d 2026-12-26
-{"jock_column_hero(eng)" "Brings: 2 x Bedford OYD, QF 25-pdr, Humber Mk.II, 8 men\n Bedford OYD: Supply truck, unarmoured, crew 2, riders 10 | tows guns, resupplies ammunition nearby\n QF 25-pdr: Medium field howitzer, crew 2 | 88mm OQF Mk. II, range 410 m | HE 12, Smoke 12 | needs a tow\n Humber Mk.II: Armoured car, light armour, crew 4, riders 4 | 15mm B.E.S.A. | MGs: coaxial B.E.S.A. (optic) | tows guns\n Men 8 | Skill 4 (leader 5)\n Weapons: Lee-Enfield No.1 Mk.III* x6, Thompson M1A1, Bren, Boys .55 Mk.I\n AT: AT grenade N73 ~1"}
+; carddesc v1 8943913f 2026-12-26
+{"jock_column_hero(eng)" "Brings: 2 x Bedford OYD, QF 25-pdr, Humber Mk.II, 8 men\n Bedford OYD: Supply truck, unarmoured, crew 2, riders 10 | tows guns, resupplies ammunition nearby\n QF 25-pdr: Medium field howitzer, crew 2 | 88mm OQF Mk. II, range 410 m | HE 12, Smoke 12 | needs a tow\n Humber Mk.II: Armoured car, light armour, crew 3, riders 4 | 15mm B.E.S.A. | MGs: coaxial B.E.S.A. (optic) | tows guns\n Men 8 | Skill 4 (leader 5)\n Weapons: Lee-Enfield No.1 Mk.III* x6, Thompson M1A1, Bren, Boys .55 Mk.I\n AT: AT grenade N73 ~1"}
 ; -- group h_royal_artillery --
 ; [new] card "royal_artillery_41_hero(eng)" cost 7.0 lvl 1 | soldiers veh_supp_smle x8 | vehicles bedford, pdr25_vet, bedford, pdr25_vet | tags eng artillery hero 41 | units/eng/vehicles_41.set:127
 ; carddesc v1 55d63299 2026-12-26
 {"royal_artillery_41_hero(eng)" "Brings: 2 x QF 25-pdr [Veteran] towed by 2 x Bedford OYD\n Bedford OYD: Supply truck, unarmoured, crew 2, riders 10 | tows guns, resupplies ammunition nearby\n QF 25-pdr [Veteran]: Gun, crew 2 | 88mm OQF Mk. II, range 410 m, direct fire to 180 m, pen 66 mm at 180 m (AP) | AP 6, HE 12 | needs a tow"}
 ; -- group h_crusader_squadron --
 ; [new] card "crusader_squadron_hero(eng)" cost 8.0 lvl 1 | soldiers tankman x12, tkman2_rev x4 | vehicles crusaderi, crusaderi, crusaderi, crusaderics | tags eng hero 41 | units/eng/vehicles_41.set:130
-; carddesc v1 13fb501e 2026-12-26
-{"crusader_squadron_hero(eng)" "Brings: 3 x Crusader Mk.I, Crusader Mk.I CS\n Crusader Mk.I: Tank, medium armour, crew 4, riders 4 | 40mm QF 2pdr, range 170 m, pen 46 mm at 170 m (AP) | AP 75 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A. | side skirts\n Crusader Mk.I CS: Tank, medium armour, crew 4, riders 4 | 76mm QF 3-inch, range 180 m | HE 30 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A. | side skirts"}
+; carddesc v1 1df7c6ea 2026-12-26
+{"crusader_squadron_hero(eng)" "Brings: 3 x Crusader Mk.I, Crusader Mk.I CS\n Crusader Mk.I: Tank, medium armour, crew 5, riders 4 | 40mm QF 2pdr, range 170 m, pen 46 mm at 170 m (AP) | AP 75 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A. | side skirts\n Crusader Mk.I CS: Tank, medium armour, crew 5, riders 4 | 76mm QF 3-inch, range 180 m | HE 30 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A. | side skirts"}
 ; -- group h_two_bl6_howitzers --
 ; [new] card "two_bl6_howitzers_hero(eng)" cost 8.0 lvl 1 | soldiers veh_supp_smle x4 | vehicles bl6, bl6 | tags eng artillery heavy heavyart hero 41 | units/eng/vehicles_41.set:133
 ; carddesc v1 52ac5148 2026-12-26
@@ -138,8 +138,8 @@
 {"two_6_pounders_hero(eng)" "Brings: 2 x QF 6-pdr towed by 2 x Bedford OYD\n Bedford OYD: Supply truck, unarmoured, crew 2, riders 10 | tows guns, resupplies ammunition nearby\n QF 6-pdr: Medium AT gun, crew 2 | 57mm QF 6pdr, range 190 m, pen 81 mm at 190 m (AP) | AP 5, HE 5 | needs a tow"}
 ; -- group h_m3_lee_pair --
 ; [new] card "m3_lee_pair_hero(eng)" cost 5.0 lvl 1 | soldiers tankman x8, tankman2 x2 | vehicles grant_m3, grant_m3 | tags eng medium hero 42 | units/eng/vehicles_42.set:138
-; carddesc v1 b0bc2e59 2026-12-26
-{"m3_lee_pair_hero(eng)" "Brings: 2 x M3 Lee\n Each: self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret"}
+; carddesc v1 42ae320d 2026-12-26
+{"m3_lee_pair_hero(eng)" "Brings: 2 x M3 Lee\n Each: self-propelled gun, medium armour | Crew 7 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret"}
 ; -- group h_veteran_sherman_ii --
 ; [new] card "veteran_sherman_ii_hero(eng)" cost 5.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles m4a1_eng | tags medium hero 42 eng | units/eng/vehicles_42.set:141
 ; carddesc v1 4ce324a5 2026-12-26
@@ -150,24 +150,24 @@
 {"royal_artillery_42_hero(eng)" "Brings: 2 x QF 25-pdr [Veteran] towed by 2 x Bedford OYD\n Bedford OYD: Supply truck, unarmoured, crew 2, riders 10 | tows guns, resupplies ammunition nearby\n QF 25-pdr [Veteran]: Gun, crew 2 | 88mm OQF Mk. II, range 410 m, direct fire to 180 m, pen 66 mm at 180 m (AP) | AP 6, HE 12 | needs a tow"}
 ; -- group h_kingforce_churchills --
 ; [new] card "kingforce_churchills_hero(eng)" cost 8.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles mk4_42, mk4_42 | tags eng hero 42 | units/eng/vehicles_42.set:147
-; carddesc v1 6ca3dd02 2026-12-26
-{"kingforce_churchills_hero(eng)" "Brings: 2 x Churchill Mk.IV\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 81 mm at 190 m (AP)\n Rounds: AP 48, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+; carddesc v1 4663a2a3 2026-12-26
+{"kingforce_churchills_hero(eng)" "Brings: 2 x Churchill Mk.IV\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 81 mm at 190 m (AP)\n Rounds: AP 48, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; -- group h_sherman_ii_troop --
 ; [new] card "sherman_ii_troop_hero(eng)" cost 9.0 lvl 1 | soldiers tankman x12, tankman2 x3 | vehicles m4a1_eng, m4a1_eng, m4a1_eng | tags eng medium hero 42 | units/eng/vehicles_42.set:150
 ; carddesc v1 74cb35f6 2026-12-26
 {"sherman_ii_troop_hero(eng)" "Brings: 3 x Sherman II\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 37, HE 50\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Notes: side skirts"}
 ; -- group h_crusader_iii_squadron --
 ; [new] card "crusader_iii_squadron_hero(eng)" cost 10.0 lvl 1 | soldiers tankman x15, tankman2 x5 | vehicles mk6_42, mk6_42, mk6_42, crusaderics, crusaderics | tags eng hero 42 | units/eng/vehicles_42.set:153
-; carddesc v1 7171b5b6 2026-12-26
-{"crusader_iii_squadron_hero(eng)" "Brings: 3 x Crusader Mk.III, 2 x Crusader Mk.I CS\n Crusader Mk.III: Tank, medium armour, crew 4, riders 4 | 57mm QF 6pdr, range 190 m, pen 81 mm at 190 m (AP) | AP 37, HE 28 | MGs: coaxial B.E.S.A. (optic) | side skirts\n Crusader Mk.I CS: Tank, medium armour, crew 4, riders 4 | 76mm QF 3-inch, range 180 m | HE 30 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A. | side skirts"}
+; carddesc v1 877d9cca 2026-12-26
+{"crusader_iii_squadron_hero(eng)" "Brings: 3 x Crusader Mk.III, 2 x Crusader Mk.I CS\n Crusader Mk.III: Tank, medium armour, crew 3, riders 4 | 57mm QF 6pdr, range 190 m, pen 81 mm at 190 m (AP) | AP 37, HE 28 | MGs: coaxial B.E.S.A. (optic) | side skirts\n Crusader Mk.I CS: Tank, medium armour, crew 5, riders 4 | 76mm QF 3-inch, range 180 m | HE 30 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A. | side skirts"}
 ; -- group h_medium_battery --
 ; [new] card "medium_battery_hero(eng)" cost 15.0 lvl 1 | soldiers vehicle_supporter x8 | vehicles bl45, bl45, bl6, bl6 | tags eng artillery heavy heavyart hero 42 | units/eng/vehicles_42.set:156
 ; carddesc v1 58609180 2026-12-26
 {"medium_battery_hero(eng)" "Brings: 2 x BL 4.5 inch Medium Gun, 2 x BL 6\' 26 cwt\n BL 4.5 inch Medium Gun: Field gun, crew 2 | BL 4.5 inch, range 600 m | HE 8 | needs a tow\n BL 6\' 26 cwt: Heavy field howitzer, crew 2 | 152mm BL 6-inch, range 350 m | HE 6 | needs a tow"}
 ; -- group h_two_m7_priest --
 ; [new] card "two_m7_priest_hero(eng)" cost 16.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles m7_eng, m7_eng | tags eng artillery hero 42 | units/eng/vehicles_42.set:159
-; carddesc v1 e7996bc5 2026-12-26
-{"two_m7_priest_hero(eng)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 4\n Gun: 105mm M2A1 | range 380 m\n Rounds: HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
+; carddesc v1 763c854f 2026-12-26
+{"two_m7_priest_hero(eng)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 7\n Gun: 105mm M2A1 | range 380 m\n Rounds: HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
 ; -- group h_sniper_jeep --
 ; [new] card "sniper_jeep_hero(eng)" cost 1.0 lvl 1 | soldiers eng_sniper x2 | vehicles willysmb_eng | tags eng hero 43 | units/eng/vehicles_43-44.set:166
 ; carddesc v1 451c09f1 2026-12-26
@@ -186,8 +186,8 @@
 {"two_75mm_pack_howitzers_hero(eng)" "Brings: 2 x M8 towed by 2 x Willys MB .30 cal M1919\n Willys MB .30 cal M1919: Car, unarmoured, crew 2, riders 2 | MGs: main .30 cal M1919 | tows guns\n M8: Light howitzer, crew 2 | 75mm M2, range 180 m, pen 91 mm at 180 m (HEAT) | HEAT 3, HE 6, Smoke 6 | needs a tow"}
 ; -- group h_churchill_avre --
 ; [new] card "churchill_avre_43_hero(eng)" cost 5.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles churchill_avre | tags hero 43 eng | units/eng/vehicles_43-44.set:200
-; carddesc v1 c9c29967 2026-12-26
-{"churchill_avre_43_hero(eng)" "Brings: Churchill AVRE\n Super heavy self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 290mm Spigot mortar | range 80 m | pen 400 mm at 80 m (AP)\n Rounds: AP 31\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+; carddesc v1 d4e99d0c 2026-12-26
+{"churchill_avre_43_hero(eng)" "Brings: Churchill AVRE\n Super heavy self-propelled gun, heavy armour | Crew 6 | Riders 4\n Gun: 290mm Spigot mortar | range 80 m | pen 400 mm at 80 m (AP)\n Rounds: AP 31\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; -- group h_raf_hawker_typhoon_airst --
 ; [new] card "raf_hawker_typhoon_airstrike_forward_air_controller_43_hero(eng)" cost 6.0 lvl 1 | soldiers eng_radioman_airstrike | tags frontline_cp infantry eng hero 43 | units/eng/vehicles_43-44.set:204
 ; carddesc v1 e21b8a40 2026-12-26
@@ -207,7 +207,7 @@
 ; -- group h_three_churchill_mk_iv --
 ; [new] card "three_churchill_mk_iv_hero(eng)" cost 10.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles mk4_42, mk4_42, mk4_42 | tags eng medium hero 43 | units/eng/vehicles_43-44.set:217
 ; carddesc v1 5bcb6336 2026-12-26
-{"three_churchill_mk_iv_hero(eng)" "Brings: 3 x Churchill Mk.IV\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 85 mm at 190 m (AP)\n Rounds: AP 48, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+{"three_churchill_mk_iv_hero(eng)" "Brings: 3 x Churchill Mk.IV\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 57mm QF 6pdr | range 190 m | pen 85 mm at 190 m (AP)\n Rounds: AP 48, HE 36\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; -- group h_bl_7_2_inch --
 ; [new] card "bl_7_2_inch_hero(eng)" cost 10.0 lvl 1 | soldiers vehicle_supporter x2, tankman, tankman2 | vehicles bl72, m4a3m_eng_single | tags eng artillery heavy heavyart hero 43 | units/eng/vehicles_43-44.set:236
 ; carddesc v1 e9cb3904 2026-12-26
@@ -218,12 +218,12 @@
 {"two_long_toms_hero(eng)" "Brings: 2 x Long Tom towed by 2 x M4A3M\n Long Tom: Heavy field howitzer, crew 2 | 155mm Long tom, range 760 m, pen 60 mm at 760 m (AP) | AP 3, HE 6, Smoke 6 | needs a tow\n M4A3M: Minesweeper prime mover, medium armour, crew 2, riders 4 | MGs: roof .50 cal M2HB | tows heavy guns"}
 ; -- group h_two_m7_priest --
 ; [new] card "two_m7_priest_43_hero(eng)" cost 18.0 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles m7_eng, m7_eng | tags eng artillery hero 43 | units/eng/vehicles_43-44.set:242
-; carddesc v1 e7996bc5 2026-12-26
-{"two_m7_priest_43_hero(eng)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 4\n Gun: 105mm M2A1 | range 380 m\n Rounds: HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
+; carddesc v1 763c854f 2026-12-26
+{"two_m7_priest_43_hero(eng)" "Brings: 2 x M7 Priest\n Each: medium self-propelled howitzer, medium armour | Crew 7\n Gun: 105mm M2A1 | range 380 m\n Rounds: HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
 ; -- group h_staghound_mk_iii --
 ; [new] card "staghound_mk_iii_45_hero(eng)" cost 3.0 lvl 1 | soldiers tankman x3, tankman2 | vehicles staghound_e1 | tags hero 45 eng | units/eng/vehicles_45.set:155
-; carddesc v1 cc80b902 2026-12-26
-{"staghound_mk_iii_45_hero(eng)" "Brings: Staghound T17E1 'Tulip'\n Armoured vehicle, medium armour | Crew 4\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 40, HE 40, Rockets 8\n MGs: main 93mm Tulip rockets, coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Does: tows guns"}
+; carddesc v1 9f5385d6 2026-12-26
+{"staghound_mk_iii_45_hero(eng)" "Brings: Staghound T17E1 'Tulip'\n Armoured vehicle, medium armour | Crew 5\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 40, HE 40, Rockets 8\n MGs: main 93mm Tulip rockets, coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Does: tows guns"}
 ; -- group h_captured_panther_cuckoo --
 ; [new] card "captured_panther_cuckoo_hero(eng)" cost 12.0 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz5g | tags heavy hero 45 eng | units/eng/vehicles_45.set:185
 ; carddesc v1 bb7a9260 2026-12-26
@@ -260,7 +260,7 @@
 ; -- group h_tennis_court_tank --
 ; [new] card "tennis_court_tank_hero(eng)" cost 3.0 lvl 1 | soldiers tankman x4, tankman2, eng_squadleader, eng_squadleader_asst, eng_rifleman_smoke x4, eng_rifle_grenadier, eng_mgun, eng_mgun_asst, eng_piat_rifle | vehicles grant_m3 | tags eng medium hero y44 | units/eng/vehicles_43-44.set:236
 ; carddesc v1 c42a927c 2026-12-27
-{"tennis_court_tank_hero(eng)" "Brings: M3 Lee, 10 men\n Self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret\n Men 10 | Skill 4 (2 leaders 5)\n Weapons: Lee-Enfield No.1 Mk.III* x8, Sten Mk.V, Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger, Bren\n AT: AT grenade N73 ~6, P.I.A.T. Mk.I"}
+{"tennis_court_tank_hero(eng)" "Brings: M3 Lee, 10 men\n Self-propelled gun, medium armour | Crew 7 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 50, HE 27\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .30 cal M1919\n 2nd gun: 37mm M5 | AP 30, HE 27\n Notes: no turret\n Men 10 | Skill 4 (2 leaders 5)\n Weapons: Lee-Enfield No.1 Mk.III* x8, Sten Mk.V, Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger, Bren\n AT: AT grenade N73 ~6, P.I.A.T. Mk.I"}
 ; -- group h_catalina_gun_crews --
 ; [new] card "catalina_gun_crews_hero(eng)" cost 2.0 lvl 1 | soldiers vehicle_supporter x4 | vehicles browning_m2hb, browning_m2hb | tags eng hero 42 | units/eng/vehicles_42.set:120
 ; carddesc v1 1ba1f9e1 2026-12-27
@@ -271,12 +271,12 @@
 {"dalforce_volunteers_hero(eng)" "Men 40 | Skill 3 (16 men 1)\n Rifles: M12 Shotgun x24, Mosin-Nagant 1891/30 x16\n Grenades: Mk2 grenade x48, Incendiary Mixture ~4\n Smoke: 24 | Tools: Small shovel x16\n Builds: shovel scrape"}
 ; -- group h_andersons_column --
 ; [new] card "andersons_column_hero(eng)" cost 4.0 lvl 1 | soldiers vehicle_supporter x4, aus_sl x3, aus_2ic x3, aus_rifle x18, aus_bren x3, aus_bren_asst x3 | vehicles universal_carrier, qf2_40 | tags eng hero 42 | units/eng/vehicles_42.set:145
-; carddesc v1 0228c6b1 2026-12-27
-{"andersons_column_hero(eng)" "Brings: QF 2-pdr towed by Universal Carrier, 30 men\n Universal Carrier: Troop carrier, light armour, crew 2, riders 2 | MGs: hull Bren | tows guns | open top\n QF 2-pdr: Gun, crew 2 | 40mm QF 2pdr, range 170 m, pen 46 mm at 170 m (AP) | AP 5 | needs a tow\n Men 30 | Skill 4 (3 leaders 5)\n Weapons: Lee-Enfield No.1 Mk.III* x24, Thompson M1A1 x3, Bren x3"}
+; carddesc v1 49f8685e 2026-12-27
+{"andersons_column_hero(eng)" "Brings: QF 2-pdr towed by Universal Carrier, 30 men\n Universal Carrier: Troop carrier, light armour, crew 3, riders 2 | MGs: hull Bren | tows guns | open top\n QF 2-pdr: Gun, crew 2 | 40mm QF 2pdr, range 170 m, pen 46 mm at 170 m (AP) | AP 5 | needs a tow\n Men 30 | Skill 4 (3 leaders 5)\n Weapons: Lee-Enfield No.1 Mk.III* x24, Thompson M1A1 x3, Bren x3"}
 ; -- group h_kasserine_rearguard --
 ; [new] card "kasserine_rearguard_hero(eng)" cost 4.0 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles mk3_43, mk3_43, mk6_42 | tags eng hero 43 | units/eng/vehicles_43-44.set:204
 ; carddesc v1 3407f2ff 2026-12-27
-{"kasserine_rearguard_hero(eng)" "Brings: 2 x Valentine Mk.III, Crusader Mk.III\n Valentine Mk.III: Tank, heavy armour, crew 4, riders 4 | 40mm QF 2pdr, range 170 m, pen 57 mm at 170 m (AP) | AP 61 | MGs: coaxial B.E.S.A. (optic)\n Crusader Mk.III: Tank, medium armour, crew 4, riders 4 | 57mm QF 6pdr, range 190 m, pen 85 mm at 190 m (AP) | AP 37, HE 28 | MGs: coaxial B.E.S.A. (optic) | side skirts"}
+{"kasserine_rearguard_hero(eng)" "Brings: 2 x Valentine Mk.III, Crusader Mk.III\n Valentine Mk.III: Tank, heavy armour, crew 4, riders 4 | 40mm QF 2pdr, range 170 m, pen 57 mm at 170 m (AP) | AP 61 | MGs: coaxial B.E.S.A. (optic)\n Crusader Mk.III: Tank, medium armour, crew 3, riders 4 | 57mm QF 6pdr, range 190 m, pen 85 mm at 190 m (AP) | AP 37, HE 28 | MGs: coaxial B.E.S.A. (optic) | side skirts"}
 ; -- group h_falluja_column --
 ; [new] card "falluja_column_hero(eng)" cost 3.0 lvl 1 | soldiers veh_supp_smle x2, sqldr_40_th x2, rifle_40 x16, mgun_40 x2 | vehicles m8_howitzer | tags eng artillery hero 41 | units/eng/vehicles_41.set:111
 ; carddesc v1 50a37cb2 2026-12-27

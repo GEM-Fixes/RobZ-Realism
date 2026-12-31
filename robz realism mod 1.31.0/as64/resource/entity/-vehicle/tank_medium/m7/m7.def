@@ -165,6 +165,14 @@
 		{place "driver" {openForCrush 0}}
 		{place "gunner" {openForCrush 0}}
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 7: chief of section, gunner-corporal, 4 cannoneers, driver [sourced]; seats charger, gunner1, gunner3 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 4 seats
+	{placer {place "charger" {group "crew"} {visor "main"}}}
+	{boarder {link "emit1" "charger" {anm "commander"} {forward putoff} {reverse puton}} {link "emit2" "charger" {anm "commander"} {forward putoff} {reverse puton}}}
+	{placer {place "gunner1" {group "crew"} {visor "main"}}}
+	{boarder {link "emit1" "gunner1" {anm "commander"} {forward putoff} {reverse puton}} {link "emit2" "gunner1" {anm "commander"} {forward putoff} {reverse puton}}}
+	{placer {place "gunner3" {group "crew"} {visor "main"}}}
+	{boarder {link "emit1" "gunner3" {anm "commander"} {forward putoff} {reverse puton}} {link "emit2" "gunner3" {anm "commander"} {forward putoff} {reverse puton}}}
 	{sensor
 		{visor "main"
 			{bone "foresight1"}

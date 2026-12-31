@@ -384,6 +384,8 @@
 					{if rand %pierce_body__kill_gunner_main {kill_crew "gunner"}}
 					{if rand %pierce_body__kill_commander {kill_crew "commander"}}
 					{if rand %pierce_body__kill_gunner2 {kill_crew "gunner2"}}
+					{if rand %pierce_body__kill_gunner2 {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+					{if rand %pierce_body__kill_gunner2 {kill_crew "gunner3"}}
 					; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): 0.5 s after the crew kill rolls (after a same-hit knock-out has set its tag), grey Abandoned: Can Be Recrewed when no crew can work the vehicle and it is not knocked out (robz_endstate.inc). Was: none, all crew killed showed no line
 					{delay 0.5 ("robz_end_abandon_check")}
 					; 2026-12-04 owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; answer 2 "Shells too" (job noexplode): a hull pierce no longer
@@ -773,6 +775,8 @@
 					{if rand %pierce_turret__kill_gunner_main {kill_crew "gunner"}}
 					{if rand %pierce_turret__kill_commander {kill_crew "commander"}}
 					{if rand %pierce_turret__kill_gunner2 {kill_crew "gunner2"}}
+					{if rand %pierce_turret__kill_gunner2 {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+					{if rand %pierce_turret__kill_gunner2 {kill_crew "gunner3"}}
 					; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): 0.5 s after the crew kill rolls (after a same-hit knock-out has set its tag), grey Abandoned: Can Be Recrewed when no crew can work the vehicle and it is not knocked out (robz_endstate.inc). Was: none, all crew killed showed no line
 					{delay 0.5 ("robz_end_abandon_check")}
 

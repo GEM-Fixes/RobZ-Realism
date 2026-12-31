@@ -37,3 +37,9 @@
 ("crew_human_no_targetable" place(charger)	 door(emit2) bone(charger)   animation(commander)  group(crew))
 ("crew_human_no_targetable" place(gunner2)   door(emit3) bone(gunner2)   animation(commander)  group(crew))
 ("crew_human_no_targetable" place(commander) door(emit4) bone(commander) animation(passengers) group(passengers))
+; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+;   real crew 7: commander, driver, lead setter, 2 cannoneers, lateral and vertical gun pointers [sourced]; seats gunner1, gunner3 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 5 seats
+{placer {place "gunner1" {group "crew"} {visor "main"}}}
+{boarder {link "emit2" "gunner1" {anm "commander"} {forward putoff} {reverse puton}}}
+{placer {place "gunner3" {group "crew"} {visor "main"}}}
+{boarder {link "emit2" "gunner3" {anm "commander"} {forward putoff} {reverse puton}}}

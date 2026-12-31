@@ -1836,6 +1836,8 @@
                 {if rand 0.75 {kill_crew "gunner"}}
                 {if rand 0.4 {kill_crew "commander"}}
                 {if rand 0.4 {kill_crew "gunner2"}}
+                {if rand 0.4 {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+                {if rand 0.4 {kill_crew "gunner3"}}
 		{if "light_tank"
 			("ammunition_loads" rand(0.20) ammo(250))
 		else "medium_tank"
@@ -1947,6 +1949,8 @@
                 {if rand 0.5 {kill_crew "commander"}}
                 {if rand 0.5 {kill_crew "driver"}}
                 {if rand 0.5 {kill_crew "gunner2"}}
+                {if rand 0.5 {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+                {if rand 0.5 {kill_crew "gunner3"}}
 
                 {if not tagged "destroyed"
                     {call "mp_destroy"}

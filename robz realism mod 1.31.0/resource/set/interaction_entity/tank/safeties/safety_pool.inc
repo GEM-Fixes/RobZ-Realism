@@ -2393,6 +2393,8 @@
 		{if rand 0.25 {kill_crew "commander"}}
 		{if rand 0.25 {kill_crew "driver"}}
 		{if rand 0.25 {kill_crew "gunner2"}}
+		{if rand 0.25 {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+		{if rand 0.25 {kill_crew "gunner3"}}
 	}
 )
 ; robz_pool_floor_hold: no hull break. The engine breaks the body part right after {on break_armor}; body_break is held

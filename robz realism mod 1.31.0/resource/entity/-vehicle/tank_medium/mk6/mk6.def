@@ -135,7 +135,9 @@
 	("eng_3x_sight")
 
 
-	("crew_4_human")
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically"; "44-45 can change for crew count":
+	;   real crew 3: commander, gunner, driver; the fourth seat (no weapon needs it) taken out. Was: ("crew_4_human")
+	("crew_3_human")
 
 	{boarder
 		{anm "left"

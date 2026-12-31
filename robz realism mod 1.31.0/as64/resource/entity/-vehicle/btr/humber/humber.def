@@ -50,7 +50,9 @@
 
 	("crew_human" 			place(driver)		door1(emit1) door2(emit2) visor(driver))
 	("crew_human" 			place(gunner)		door1(emit1) door2(emit2) visor(main))
-	("crew_human" 			place(charger)		door1(emit1) door2(emit2) visor(main))
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically"; "44-45 can change for crew count":
+	;   real crew 3: commander who loads, gunner, driver; the seat charger taken out, both guns name the commander as loader (a gun without its loader seat cannot reload).
+	;   Was: ("crew_human" place(charger) door1(emit1) door2(emit2) visor(main)), 4 seats
 	; 2026-12-31 owner: "Fix all but the disabled maps": the commander is a real man of the crew: the cards bring 4 men and three missions seat him.
 	;   His place had no group and no door: he could not get out, and no other man took his seat. Was: no line here
 	("crew_human" 			place(commander)	door1(emit1) door2(emit2) visor(main))
@@ -90,10 +92,12 @@
 	{Weaponry
 		{place "gun"
 			{weapon "15mm_besa" filled}
+			{charger "commander"}	; 2026-12-31: crew of 3, the commander loads. Was: no such line (the seat charger)
 			("abm_zenite")
 		}
 		{place "mgun"
 			{type "mgun_coaxial"}
+			{charger "commander"}	; 2026-12-31: as above
 			{basic}
 			("abm_mgun")
 		}
@@ -148,6 +152,5 @@
 	}
 	{placer
 		{place "commander" {visor "lookout"}}
-		{place "charger" {visor "lookout"}}
 	}
 }

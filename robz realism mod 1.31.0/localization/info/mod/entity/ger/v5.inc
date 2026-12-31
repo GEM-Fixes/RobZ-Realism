@@ -2,8 +2,8 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group d18 --
 ; [new] card "np_sdkfz234_4" cost 500 lvl 1 | soldiers tankman x2, tankman2 | tags 45 | units/ger/vehicles_44.set:127 | also under ger/v3
-; carddesc v1 7b5deb09 2026-12-10
-{"np_sdkfz234_4" "Armoured vehicle, medium armour | Crew 3\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 20, APCR 3, HEAT 5, HE 7\n Does: tows guns\n Notes: open top"}
+; carddesc v1 7a8c4d40 2026-12-10
+{"np_sdkfz234_4" "Armoured vehicle, medium armour | Crew 4\n Gun: 75mm PaK 40 | range 200 m | pen 129 mm at 200 m (APCR)\n Rounds: AP 20, APCR 3, HEAT 5, HE 7\n Does: tows guns\n Notes: open top"}
 ; -- group f0 --
 ; [new] card "marder_3m" cost 425 lvl 1 | soldiers tankman x3, tankman2 | tags medium 44 45 43 | units/ger/vehicles_44.set:129
 ; carddesc v1 7616a091 2026-12-10

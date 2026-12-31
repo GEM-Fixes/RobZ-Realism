@@ -11,6 +11,10 @@
 	{targetClass "armoredcar" "ap fg"}
 	{targetSelector "cannon_rocket"}
 	{extension "crew.ext"}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 3: commander, driver, launcher operator (roles inferred) [sourced]; seat charger added last (inside, not visible), so a card with fewer men leaves it empty. Was: 2 seats
+	{placer {place "charger" {group "crew"} {visor "main"}}}
+	{boarder {link "emit3" "charger" {anm "commander"} {forward putoff} {reverse puton}}}
 
 	{extender "enumerator"
 		{digit_folder "ger"}

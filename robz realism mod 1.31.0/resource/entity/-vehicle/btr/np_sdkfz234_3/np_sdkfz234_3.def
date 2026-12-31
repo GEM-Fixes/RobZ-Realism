@@ -235,4 +235,8 @@
 		{place "gunner" {useVision 0} {visor "main"}}	; the gunner looks through the sight, was gunner with his own eyes
 		{place "commander" {useVision} {visor "gunner"}}	; takes the open view in turn
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 4: commander, gunner, driver, rear driver-radio operator [sourced]; seat charger added last (inside, not visible), so a card with fewer men leaves it empty. Was: 3 seats
+	{placer {place "charger" {group "crew"} {visor "gunner"}}}
+	{boarder {link "emit2" "charger" {anm "commander"} {forward putoff} {reverse puton}}}
 }

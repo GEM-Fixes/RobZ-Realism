@@ -168,4 +168,9 @@
 	{placer
 		{place "commander" {visor "commander"}}
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 6: commander, 2 gunners, 2 loaders, driver [sourced]; seat gunner2 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 5 seats
+	{placer {place "gunner2" {group "crew"} {visor "main"}}}
+	{boarder {link "emit3" "gunner2" {anm "charger"} {forward putoff} {reverse puton}}}
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 }

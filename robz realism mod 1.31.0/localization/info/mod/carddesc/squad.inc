@@ -492,12 +492,12 @@
 {"15_cm_sig33_41" "Brings: 150mm SIG 33\n Gun | Crew 2\n Gun: 150mm siG33 L/11 | range 190 m\n Rounds: HE 12, Smoke 6\n Notes: needs a tow"}
 ; carddesc v1 18c255d2 2026-12-10
 {"15_cm_sig33_towed_ss" "Brings: 150mm SIG 33 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 150mm SIG 33: Gun, crew 2 | 150mm siG33 L/11, range 190 m, pen 185 mm at 190 m (HEAT) | HEAT 6, HE 6, Smoke 6 | needs a tow"}
-; carddesc v1 12215755 2026-12-10
-{"stuh42" "Brings: StuH 42\n Medium self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 105mm StuH 42 | range 190 m | pen 115 mm at 190 m (HEAT)\n Rounds: AP 12, HEAT 6, HE 13, Smoke 4\n MGs: roof MG 42\n Notes: no turret, side skirts"}
-; carddesc v1 5021ec2c 2026-12-10
-{"brummbar_early" "Brings: Sturmpanzer IV 'Stupa' (Early)\n Self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 150mm StuH 43 L/12 | range 190 m | pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 27, Smoke 6\n Notes: no turret, side skirts"}
-; carddesc v1 ef2bf03d 2026-12-10
-{"np_sdkfz250_7" "Brings: SdKfz 250/7\n Self-propelled mortar, light armour | Crew 4\n Gun: 81mm GrW 34 | range 255 m\n Rounds: HE 41\n Does: tows guns\n Notes: open top"}
+; carddesc v1 c8bb7afd 2026-12-10
+{"stuh42" "Brings: StuH 42\n Medium self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 105mm StuH 42 | range 190 m | pen 115 mm at 190 m (HEAT)\n Rounds: AP 12, HEAT 6, HE 13, Smoke 4\n MGs: roof MG 42\n Notes: no turret, side skirts"}
+; carddesc v1 f0e3c7fb 2026-12-10
+{"brummbar_early" "Brings: Sturmpanzer IV 'Stupa' (Early)\n Self-propelled gun, heavy armour | Crew 5 | Riders 4\n Gun: 150mm StuH 43 L/12 | range 190 m | pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 27, Smoke 6\n Notes: no turret, side skirts"}
+; carddesc v1 23fd88af 2026-12-10
+{"np_sdkfz250_7" "Brings: SdKfz 250/7\n Self-propelled mortar, light armour | Crew 5\n Gun: 81mm GrW 34 | range 255 m\n Rounds: HE 41\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 aa360466 2026-12-10
 {"flak18a_towed_ss" "Brings: 88mm FlaK 18 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 88mm FlaK 18: Gun, crew 2 | 88mm FlaK 18, range 230 m, pen 115 mm at 230 m (AP) | AP 5, HE 6 | needs a tow"}
 ; carddesc v1 ecc9dbed 2026-12-10
@@ -508,10 +508,10 @@
 {"sfh18_towed_ss" "Brings: 150mm sFH 18 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 150mm sFH 18: Heavy field howitzer, crew 2 | 150mm sFH 18, range 440 m | HE 6, Smoke 6 | needs a tow"}
 ; carddesc v1 0026708f 2026-12-10
 {"morser18_ss" "Brings: 210mm Morser 18 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 210mm Morser 18: Gun, crew 2 | 210mm Morser 18, range 560 m, pen 400 mm at 560 m (AP) | AP 2 | needs a tow"}
-; carddesc v1 da33d664 2026-12-10
-{"wespe" "Brings: Wespe\n Medium self-propelled howitzer, medium armour | Crew 4\n Gun: 105mm L31 | range 350 m | direct fire to 190 m, pen 115 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 25, Smoke 7\n Notes: open top, no turret"}
-; carddesc v1 358d34a4 2026-12-10
-{"hummel" "Brings: Hummel\n Heavy self-propelled howitzer, medium armour | Crew 4\n Gun: 150mm sFH 18 | range 440 m\n Rounds: HE 9, Smoke 6\n Notes: open top, no turret"}
+; carddesc v1 96f4093d 2026-12-10
+{"wespe" "Brings: Wespe\n Medium self-propelled howitzer, medium armour | Crew 5\n Gun: 105mm L31 | range 350 m | direct fire to 190 m, pen 115 mm at 190 m (HEAT)\n Rounds: HEAT 4, HE 25, Smoke 7\n Notes: open top, no turret"}
+; carddesc v1 c5e1da6a 2026-12-10
+{"hummel" "Brings: Hummel\n Heavy self-propelled howitzer, medium armour | Crew 6\n Gun: 150mm sFH 18 | range 440 m\n Rounds: HE 9, Smoke 6\n Notes: open top, no turret"}
 ; carddesc v1 78945f9f 2026-12-10
 {"nebelwerfer41" "Brings: 150mm Nebelwerfer 41\n Rocket artillery | Crew 2\n Gun: 150mm Nebelwerfer 41 rockets | range 310 m\n Rounds: HE 12, Smoke 12\n Notes: needs a tow"}
 ; carddesc v1 d3ebd7b0 2026-12-10
@@ -520,40 +520,40 @@
 {"nebelwerfer42" "Brings: 28/32cm Nebelwerfer 41\n Rocket artillery | Crew 2\n Gun: 28/32 cm Nebelwerfer 41 rockets | range 230 m\n Rounds: HE 12, Incendiary 12\n Notes: needs a tow"}
 ; carddesc v1 866ceea9 2026-12-10
 {"nebelwerfer42_towed_ss" "Brings: 28/32cm Nebelwerfer 41 towed by SdKfz 251/1\n SdKfz 251/1: Armoured vehicle, light armour, crew 2, riders 8 | MGs: main MG 42 | tows guns, resupplies ammunition nearby | open top\n 28/32cm Nebelwerfer 41: Rocket artillery, crew 2 | 28/32 cm Nebelwerfer 41 rockets, range 230 m | HE 12, Incendiary 12 | needs a tow"}
-; carddesc v1 bf3f8385 2026-12-10
-{"zgkw303f" "Brings: 8cm Raketen-Vielfachwerfer\n Rocket carrier, medium armour | Crew 2\n Gun: 8cm wurfgranate | range 300 m\n Rounds: HE 48, Smoke 48\n Does: tows guns"}
-; carddesc v1 30889428 2026-12-10
-{"sdkfz4" "Brings: Panzerwerfer\n Rocket artillery, light armour | Crew 2\n Gun: 150mm Nebelwerfer rockets | range 310 m\n Rounds: HE 10, Smoke 10\n Does: tows guns"}
+; carddesc v1 fe725c56 2026-12-10
+{"zgkw303f" "Brings: 8cm Raketen-Vielfachwerfer\n Rocket carrier, medium armour | Crew 3\n Gun: 8cm wurfgranate | range 300 m\n Rounds: HE 48, Smoke 48\n Does: tows guns"}
+; carddesc v1 76ebb1f8 2026-12-10
+{"sdkfz4" "Brings: Panzerwerfer\n Rocket artillery, light armour | Crew 3\n Gun: 150mm Nebelwerfer rockets | range 310 m\n Rounds: HE 10, Smoke 10\n Does: tows guns"}
 ; carddesc v1 38fa8113 2026-12-10
 {"np_sdkfz251_1w" "Brings: SdKfz 251/1 Wurfrahmen 40 'Stuka Zu Fuss'\n Rocket artillery, light armour | Crew 3\n Gun: 280/320mm Wurfrahmen 40 | range 230 m\n Rounds: HE 12, Incendiary 12\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
-; carddesc v1 79d2b7a0 2026-12-10
-{"np_sdkfz251_10" "Brings: SdKfz 251/10\n Armoured vehicle, light armour | Crew 4\n Gun: 37mm PaK 35 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 105, APCR 8, HE 54\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+; carddesc v1 28dd5289 2026-12-10
+{"np_sdkfz251_10" "Brings: SdKfz 251/10\n Armoured vehicle, light armour | Crew 5\n Gun: 37mm PaK 35 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 105, APCR 8, HE 54\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 61966eaf 2026-12-10
 {"np_sdkfz250_9" "Brings: SdKfz 250/9\n Armoured vehicle, light armour | Crew 3\n Gun: 20mm KwK 30 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 65, APCR 80, HE 75\n MGs: coaxial MG 34 (optic)\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 7bdf4ad7 2026-12-10
 {"np_sdkfz251_9" "Brings: SdKfz 251/9\n Armoured vehicle, light armour | Crew 3\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: AP 10, HEAT 7, HE 35\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 {"np_sdkfz251_9_42" "Brings: SdKfz 251/9\n Armoured vehicle, light armour | Crew 3\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 87 mm at 180 m (HEAT)\n Rounds: AP 10, HEAT 7, HE 35\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 {"np_sdkfz251_9_43" "Brings: SdKfz 251/9\n Armoured vehicle, light armour | Crew 3\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 100 mm at 180 m (HEAT)\n Rounds: AP 10, HEAT 7, HE 35\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
-; carddesc v1 c43c2ae8 2026-12-10
-{"sdkfz223" "Brings: SdKfz 223\n Armoured vehicle, light armour | Crew 2\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+; carddesc v1 401ad673 2026-12-10
+{"sdkfz223" "Brings: SdKfz 223\n Armoured vehicle, light armour | Crew 3\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 4145ff83 2026-12-10
 {"sdkfz222" "Brings: SdKfz 222\n Armoured vehicle, light armour | Crew 3\n Gun: 20mm KwK 30 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 60, APCR 40, HE 70\n MGs: coaxial MG 34 (optic)\n Does: tows guns\n Notes: open top"}
-; carddesc v1 7307442e 2026-12-10
-{"pz2l" "Brings: PzKpfw II Ausf. L 'Luchs'\n Tank, medium armour | Crew 3 | Riders 3\n Gun: 20mm KwK 38 L/55 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 125, APCR 60, HE 135\n MGs: coaxial MG 34 (optic)"}
+; carddesc v1 8bdf71bf 2026-12-10
+{"pz2l" "Brings: PzKpfw II Ausf. L 'Luchs'\n Tank, medium armour | Crew 4 | Riders 3\n Gun: 20mm KwK 38 L/55 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 125, APCR 60, HE 135\n MGs: coaxial MG 34 (optic)"}
 ; carddesc v1 d35b5e9f 2026-12-10
 {"np_sdkfz231" "Brings: SdKfz 231\n Armoured vehicle, light armour | Crew 3\n Gun: 20mm KwK 30 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 40, APCR 80, HE 60\n MGs: coaxial MG 34 (optic)\n Does: tows guns"}
-; carddesc v1 60fcec5c 2026-12-10
-{"np_sdkfz234_1" "Brings: SdKfz 234/1\n Armoured vehicle, medium armour | Crew 3\n Gun: 20mm KwK 38 L/55 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 77, APCR 80, HE 83\n MGs: coaxial MG 34 (optic)\n Does: tows guns\n Notes: open top"}
-; carddesc v1 f18ee90f 2026-12-10
-{"sdkfz234" "Brings: SdKfz 234/2 'Puma'\n Armoured vehicle, medium armour | Crew 3\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 27, APCR 2, HE 25\n MGs: coaxial MG 34 (optic)\n Does: tows guns"}
-; carddesc v1 abe19888 2026-12-10
-{"np_sdkfz234_3" "Brings: SdKfz 234/3\n Armoured vehicle, medium armour | Crew 3\n Gun: 75mm K 51 L/24 | range 180 m | pen 100 mm at 180 m (HEAT)\n Rounds: HEAT 10, HE 39\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
-; carddesc v1 b928af0e 2026-12-10
-{"pz4g" "Brings: PzKpfw IV Ausf. G\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 100 mm at 200 m (HEAT)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 48ee27c9 2026-12-10
+{"np_sdkfz234_1" "Brings: SdKfz 234/1\n Armoured vehicle, medium armour | Crew 4\n Gun: 20mm KwK 38 L/55 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 77, APCR 80, HE 83\n MGs: coaxial MG 34 (optic)\n Does: tows guns\n Notes: open top"}
+; carddesc v1 a4f7c20b 2026-12-10
+{"sdkfz234" "Brings: SdKfz 234/2 'Puma'\n Armoured vehicle, medium armour | Crew 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 27, APCR 2, HE 25\n MGs: coaxial MG 34 (optic)\n Does: tows guns"}
+; carddesc v1 f913e9bc 2026-12-10
+{"np_sdkfz234_3" "Brings: SdKfz 234/3\n Armoured vehicle, medium armour | Crew 4\n Gun: 75mm K 51 L/24 | range 180 m | pen 100 mm at 180 m (HEAT)\n Rounds: HEAT 10, HE 39\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
+; carddesc v1 39dc5dc4 2026-12-10
+{"pz4g" "Brings: PzKpfw IV Ausf. G\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 100 mm at 200 m (HEAT)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; carddesc v1 aac0e232 2026-12-10
 {"pz5a" "Brings: PzKpfw V Panther Ausf. A\n Medium tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 42 L/70 | range 230 m | pen 159 mm at 230 m (APCR)\n Rounds: AP 34, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
-; carddesc v1 e8dcba6b 2026-12-10
-{"pz6h" "Brings: PzKpfw VI Tiger Ausf. H\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 88mm KwK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 43, APCR 2, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n Notes: side skirts"}
+; carddesc v1 b5f3f055 2026-12-10
+{"pz6h" "Brings: PzKpfw VI Tiger Ausf. H\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 88mm KwK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 43, APCR 2, HEAT 5, HE 41\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n Notes: side skirts"}
 ; carddesc v1 4603162f 2026-12-10
 {"flammpz38" "Brings: Flammpanzer 38\n Flame tank, heavy armour | Crew 4\n MGs: roof MG 42\n Flamer: Flamer Flamm 40\n Notes: no turret, side skirts"}
 ; carddesc v1 97d1feb1 2026-12-10
@@ -608,10 +608,10 @@
 {"paratroopers_drop(eng)" "Brings: Dropzone, 10 men\n Drop-zone\n Men 10 | Skill 6 (2 leaders 7)\n Weapons: Sten Mk.V x5, Bren x3, Lee-Enfield No.1 Mk.III* [Veteran] x2\n AT: AT grenade N73 x10"}
 ; carddesc v1 37ab7434 2026-12-23
 {"stormtroopers_drop(eng)" "Brings: Dropzone, 10 men\n Drop-zone\n Men 10 | Skill 7\n Weapons: Sten Mk.V x4, Lee-Enfield No.1 Mk.III* [Veteran] x4, Bren x2\n AT: P.I.A.T. Mk.I, Boys .55 Mk.I, AT grenade N73 x6"}
-; carddesc v1 dc4e7434 2026-12-10
-{"universal_carrier_seq(eng)" "Brings: Universal Carrier\n Troop carrier, light armour | Crew 2 | Riders 2\n MGs: hull Bren\n Does: tows guns\n Notes: open top"}
-; carddesc v1 270a52af 2026-12-10
-{"universal_carrier_seqx2(eng)" "Brings: 2 x Universal Carrier\n Each: troop carrier, light armour | Crew 2 | Riders 2\n MGs: hull Bren\n Does: tows guns\n Notes: open top"}
+; carddesc v1 c423c385 2026-12-10
+{"universal_carrier_seq(eng)" "Brings: Universal Carrier\n Troop carrier, light armour | Crew 3 | Riders 2\n MGs: hull Bren\n Does: tows guns\n Notes: open top"}
+; carddesc v1 065bd7ce 2026-12-10
+{"universal_carrier_seqx2(eng)" "Brings: 2 x Universal Carrier\n Each: troop carrier, light armour | Crew 3 | Riders 2\n MGs: hull Bren\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 d32ff13f 2026-12-10
 {"qf17_towed" "Brings: QF 17-pdr towed by M5A1\n M5A1: Half-track, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n QF 17-pdr: Heavy AT gun, crew 2 | 76mm Mk.IV, range 230 m, pen 204 mm at 230 m (APCR) | AP 5, APCR 4, HE 5 | needs a tow"}
 ; carddesc v1 411d5aa5 2026-12-10
@@ -633,12 +633,12 @@
 {"land_mattress_towed" "Brings: Land Mattress towed by M5A1\n M5A1: Half-track, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n Land Mattress: Rocket artillery, crew 2 | 76mm RP-3 rockets, range 315 m | HE 32 | needs a tow"}
 ; carddesc v1 499eeebf 2026-12-10
 {"staghound_seq(eng)" "Brings: Staghound Mk.I\n Armoured car, medium armour | Crew 4\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 40, HE 40\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Does: tows guns"}
-; carddesc v1 7a5f222c 2026-12-10
-{"cromwell_mk_iv_seq(eng)" "Brings: Cruiser Mk.VIII Cromwell IV\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 29, HE 34\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
-; carddesc v1 9a9319ad 2026-12-10
-{"cromwell_mk_vii_seq(eng)" "Brings: Cruiser Mk.VIII Cromwell VII\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 29, HE 34\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
-; carddesc v1 cc80b902 2026-12-10
-{"staghound_mk_iii_hero(eng)" "Brings: Staghound T17E1 'Tulip'\n Armoured vehicle, medium armour | Crew 4\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 40, HE 40, Rockets 8\n MGs: main 93mm Tulip rockets, coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Does: tows guns"}
+; carddesc v1 41bb3c07 2026-12-10
+{"cromwell_mk_iv_seq(eng)" "Brings: Cruiser Mk.VIII Cromwell IV\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 29, HE 34\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+; carddesc v1 0946140f 2026-12-10
+{"cromwell_mk_vii_seq(eng)" "Brings: Cruiser Mk.VIII Cromwell VII\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 29, HE 34\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+; carddesc v1 9f5385d6 2026-12-10
+{"staghound_mk_iii_hero(eng)" "Brings: Staghound T17E1 'Tulip'\n Armoured vehicle, medium armour | Crew 5\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 40, HE 40, Rockets 8\n MGs: main 93mm Tulip rockets, coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Does: tows guns"}
 ; carddesc v1 7fcfa0b1 2026-12-10
 {"smoke_seq1" "Brings: 84 smoke off map\n Drop zone"}
 ; carddesc v1 7fcfa0b1 2026-12-10
@@ -651,10 +651,10 @@
 {"smoke_seq5" "Brings: 84 smoke off map\n Drop zone"}
 ; carddesc v1 7fcfa0b1 2026-12-10
 {"smoke_seq6" "Brings: 84 smoke off map\n Drop zone"}
-; carddesc v1 5168cfd4 2026-12-10
-{"three_heavy_infantry_tanks_hero(eng)" "Brings: 2 x Churchill Mk.VII, Churchill Mk.VIII CS\n Churchill Mk.VII: Tank, heavy armour, crew 4, riders 4 | 75mm QF Mk.V, range 190 m, pen 69 mm at 190 m (AP) | AP 30, HE 54 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Churchill Mk.VIII CS: Tank, heavy armour, crew 4, riders 4 | 95mm OQF, range 190 m, pen 110 mm at 190 m (HEAT) | HEAT 6, HE 21, Smoke 20 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A."}
-; carddesc v1 a51a5faf 2026-12-10
-{"t96_150mm_towed" "Brings: 150mm Type 96 towed by SS-Ki\n SS-Ki: Flame prime mover, medium armour, crew 2, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns\n 150mm Type 96: Heavy field howitzer, crew 2 | 150mm Type 96, range 400 m | HE 6, Smoke 3 | needs a tow"}
+; carddesc v1 618f463c 2026-12-10
+{"three_heavy_infantry_tanks_hero(eng)" "Brings: 2 x Churchill Mk.VII, Churchill Mk.VIII CS\n Churchill Mk.VII: Tank, heavy armour, crew 5, riders 4 | 75mm QF Mk.V, range 190 m, pen 69 mm at 190 m (AP) | AP 30, HE 54 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Churchill Mk.VIII CS: Tank, heavy armour, crew 5, riders 4 | 95mm OQF, range 190 m, pen 110 mm at 190 m (HEAT) | HEAT 6, HE 21, Smoke 20 | MGs: coaxial B.E.S.A. (optic), hull B.E.S.A."}
+; carddesc v1 9afb6a0c 2026-12-10
+{"t96_150mm_towed" "Brings: 150mm Type 96 towed by SS-Ki\n SS-Ki: Flame prime mover, medium armour, crew 5, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns\n 150mm Type 96: Heavy field howitzer, crew 2 | 150mm Type 96, range 400 m | HE 6, Smoke 3 | needs a tow"}
 ; carddesc v1 55f2a1b6 2026-12-10
 {"smgs_mot(rus)" "Brings: ZiS-5, 10 men\n Truck, unarmoured | Riders 10\n Does: tows guns, resupplies ammunition nearby\n Men 10 | Skill 3 (leader 4)\n Weapons: PPSh-41 x8, PPS-43 x2 | AT: RPG-40 AT grenade ~3"}
 ; carddesc v1 ea3bebf4 2026-12-10
@@ -691,10 +691,10 @@
 {"np_ml20_towed" "Brings: ML20 M1937 towed by T-34M\n T-34M: Minesweeper prime mover, medium armour, crew 2, riders 4 | MGs: hull DT-29 | tows heavy guns\n ML20 M1937: Heavy field howitzer, crew 2 | 152-mm ML20, range 580 m | HE 6 | needs a tow"}
 ; carddesc v1 4504eee6 2026-12-10
 {"t34_2_seq(rus)" "Brings: T-34-76 1943\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic), hull DT-29\n Notes: side skirts"}
-; carddesc v1 7ccd1933 2026-12-10
-{"t34_3_seq(rus)" "Brings: T-34-85 1944\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 14, APCR 5, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
-; carddesc v1 7ccd1933 2026-12-10
-{"t_34_85_hero(rus)" "Brings: T-34-85 1944\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 14, APCR 5, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
+; carddesc v1 504dfe8b 2026-12-10
+{"t34_3_seq(rus)" "Brings: T-34-85 1944\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 14, APCR 5, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
+; carddesc v1 504dfe8b 2026-12-10
+{"t_34_85_hero(rus)" "Brings: T-34-85 1944\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 14, APCR 5, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
 ; carddesc v1 337a2bc5 2026-12-10
 {"dual_d_1_152mm_artillery_w_t34ms_hero(rus)" "Brings: 2 x D1, 2 x T-34M\n D1: Heavy field howitzer, crew 2 | 152-mm D1, range 410 m | HE 6 | needs a tow\n T-34M: Minesweeper prime mover, medium armour, crew 2, riders 4 | MGs: hull DT-29 | tows heavy guns"}
 ; carddesc v1 5341fe40 2026-12-10
@@ -743,10 +743,10 @@
 {"bs3_towed_guard" "Brings: BS-3 [Guards] towed by T-34M\n T-34M: Minesweeper prime mover, medium armour, crew 2, riders 4 | MGs: hull DT-29 | tows heavy guns\n BS-3 [Guards]: Gun, crew 2 | 100-mm D10S, range 250 m, pen 141 mm at 250 m (AP) | AP 3, HE 3 | needs a tow"}
 ; carddesc v1 87224ca8 2026-12-10
 {"61k_towed_guard" "Brings: 61-K towed by M5A1\n M5A1: Armoured vehicle, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n 61-K: AA gun, crew 2 | 37-mm 61K, range 170 m, pen 33 mm at 170 m (AP) | AP 160, HE 160 | needs a tow"}
-; carddesc v1 bfbbcc99 2026-12-10
-{"su122" "Brings: SU-122\n Medium self-propelled gun, medium armour | Crew 4 | Riders 4\n Gun: 122-mm M-30s | range 200 m | pen 120 mm at 200 m (HEAT)\n Rounds: HEAT 6, HE 22, Smoke 6\n Notes: no turret"}
+; carddesc v1 ffc17f6f 2026-12-10
+{"su122" "Brings: SU-122\n Medium self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 122-mm M-30s | range 200 m | pen 120 mm at 200 m (HEAT)\n Rounds: HEAT 6, HE 22, Smoke 6\n Notes: no turret"}
 ; su122_42: unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
-{"su122_42" "Brings: SU-122\n Medium self-propelled gun, medium armour | Crew 4 | Riders 4\n Gun: 122-mm M-30s | range 200 m\n Rounds: HE 28, Smoke 6\n Notes: no turret"}
+{"su122_42" "Brings: SU-122\n Medium self-propelled gun, medium armour | Crew 5 | Riders 4\n Gun: 122-mm M-30s | range 200 m\n Rounds: HE 28, Smoke 6\n Notes: no turret"}
 ; carddesc v1 1a5d32b7 2026-12-10
 {"m30_1938" "Brings: M-30\n Medium field howitzer | Crew 2\n Gun: 122-mm M30 | range 390 m | direct fire to 200 m, pen 120 mm at 200 m (HEAT)\n Rounds: HEAT 4, HE 8, Smoke 4\n Notes: needs a tow"}
 ; carddesc v1 09795c02 2026-12-10
@@ -775,8 +775,8 @@
 {"sg_43_mg_platoon_hero(rus_guard)" "Brings: 2 x SG-43 Goryunov\n Each: machine gun | Crew 2\n MGs: main SG-43 mounted"}
 ; carddesc v1 05290a9a 2026-12-10
 {"lend_lease_m4a2_76w_shermans_hero(rus_guard)" "Brings: 3 x M4A2(76)W Sherman 'Emcha'\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 76mm M1A2 | range 200 m | pen 101 mm at 200 m (AP)\n Rounds: AP 28, HE 39\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
-; carddesc v1 8b225102 2026-12-10
-{"elite_t_34_85_hero(rus_guard)" "Brings: T-34-85 [Elite]\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 85-mm ZIS-53 | range 230 m | pen 87 mm at 230 m (AP)\n Rounds: AP 17, APCR 8, HE 30\n MGs: coaxial DT-29, hull DT-29\n Notes: side skirts"}
+; carddesc v1 74995fab 2026-12-10
+{"elite_t_34_85_hero(rus_guard)" "Brings: T-34-85 [Elite]\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 85-mm ZIS-53 | range 230 m | pen 87 mm at 230 m (AP)\n Rounds: AP 17, APCR 8, HE 30\n MGs: coaxial DT-29, hull DT-29\n Notes: side skirts"}
 ; carddesc v1 dd7624be 2026-12-10
 {"defensive_weapons_platoon_hero(rus_guard)" "Brings: 2 x ZIS-2 [Veteran], 2 x DShK Wheel-Mount\n ZIS-2 [Veteran]: Gun, crew 2 | 57-mm ZIS-2, range 210 m, pen 87 mm at 210 m (APCR) | AP 5, APCR 5, HE 5 | needs a tow\n DShK Wheel-Mount: Machine gun, crew 2 | MGs: DShK | needs a tow"}
 ; defensive_weapons_platoon_43_hero(rus_guard): unit or card of its years, 2026-12-30 year split, owner: "Check shells by year for every unit and split where needed"
@@ -789,8 +789,8 @@
 {"veteran_120mm_pm_38_mortar_platoon_hero(rus_guard)" "Brings: 2 x PM-38 [Veteran]\n Each: heavy mortar | Crew 2\n Gun: 120-mm PM-38 | range 300 m\n Rounds: HE 6, Smoke 3, Incendiary 3\n Notes: needs a tow"}
 ; carddesc v1 0ed95ceb 2026-12-10
 {"bm_31_12_heavy_rocket_artillery_hero(rus_guard)" "Brings: BM-31-12\n Rocket artillery, unarmoured | Crew 2\n Gun: 300mm BM-31 rockets | range 280 m\n Rounds: HE 24\n Does: tows guns"}
-; carddesc v1 79914e96 2026-12-10
-{"elite_is_2_hero(rus_guard)" "Brings: IS-2 Mod. 1944 [Ace]\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 122-mm D25 | range 250 m | pen 129 mm at 250 m (AP)\n Rounds: AP 9, HE 18\n MGs: coaxial DT-29 (optic), hull DT-29, roof DShK, rear DT-29"}
+; carddesc v1 0b959573 2026-12-10
+{"elite_is_2_hero(rus_guard)" "Brings: IS-2 Mod. 1944 [Ace]\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 122-mm D25 | range 250 m | pen 129 mm at 250 m (AP)\n Rounds: AP 9, HE 18\n MGs: coaxial DT-29 (optic), hull DT-29, roof DShK, rear DT-29"}
 ; carddesc v1 f756e999 2026-12-10
 {"elite_is_2_hero_44(rus_guard)" "Brings: IS-2 Mod. 1944 [Ace]\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 122-mm D25 | range 250 m | pen 125 mm at 250 m (AP)\n Rounds: AP 9, HE 18\n MGs: coaxial DT-29 (optic), hull DT-29, roof DShK, rear DT-29"}
 ; carddesc v1 e9545287 2026-12-10
@@ -817,8 +817,8 @@
 {"flak18a" "Brings: 88mm FlaK 18\n Gun | Crew 2\n Gun: 88mm FlaK 18 | range 230 m | pen 115 mm at 230 m (AP)\n Rounds: AP 5, HE 6\n Notes: needs a tow"}
 ; carddesc v1 b42655f8 2026-12-10
 {"np_sdkfz250_10" "Brings: SdKfz 250/10\n Armoured vehicle, light armour | Crew 4 | Riders 2\n Gun: 37mm PaK 35 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 107, HE 108\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
-; carddesc v1 f83b4e6b 2026-12-10
-{"np_sdkfz251_17" "Brings: SdKfz 251/17\n Armoured vehicle, light armour | Crew 3\n Gun: 20mm FlaK 38 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 248, APCR 80, HE 242\n Does: tows guns\n Notes: open top"}
+; carddesc v1 7a57de8e 2026-12-10
+{"np_sdkfz251_17" "Brings: SdKfz 251/17\n Armoured vehicle, light armour | Crew 5\n Gun: 20mm FlaK 38 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 248, APCR 80, HE 242\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 c87a891b 2026-12-10
 {"pz4h" "Brings: PzKpfw IV Ausf. H\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), roof MG 42\n Notes: side skirts"}
 ; carddesc v1 a4304d01 2026-12-10
@@ -852,18 +852,18 @@
 {"np_sdkfz8_flak" "Brings: 88mm FlaK 36 Auf Zgkw 12t\n Armoured vehicle, light armour | Crew 3\n Gun: 88mm FlaK 36 | range 230 m | pen 153 mm at 230 m (APCR)\n Rounds: AP 15, APCR 4, HEAT 5, HE 15\n Does: tows guns\n Notes: open top"}
 ; carddesc v1 498247a0 2026-12-10
 {"pz1b" "Brings: PzKpfw I Ausf. B\n Tankette, light armour | Crew 2 | Riders 3\n MGs: main 2x MG 34"}
-; carddesc v1 cccc8b19 2026-12-10
-{"pz1" "Brings: Flakpanzer I\n AA tank, light armour | Crew 3\n Gun: 20mm FlaK 38 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 290\n Notes: open top"}
+; carddesc v1 80c678ea 2026-12-10
+{"pz1" "Brings: Flakpanzer I\n AA tank, light armour | Crew 5\n Gun: 20mm FlaK 38 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 290\n Notes: open top"}
 ; carddesc v1 55c9ae1b 2026-12-10
 {"pz2f" "Brings: PzKpfw II Ausf. F\n Tank, medium armour | Crew 3 | Riders 3\n Gun: 20mm KwK 30 | range 160 m | pen 24 mm at 160 m (AP)\n Rounds: AP 50, APCR 60, HE 60\n MGs: coaxial MG 34 (optic)"}
 ; carddesc v1 2ece3377 2026-12-10
 {"pzkpfw38t_b" "Brings: PzKpfw 38(t) Ausf. B\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 37mm KwK 38 (t) | range 170 m | pen 43 mm at 170 m (AP)\n Rounds: AP 35, APCR 10, HE 44\n MGs: coaxial TK vz. 37 mounted, hull TK vz. 37 mounted"}
-; carddesc v1 2091059d 2026-12-10
-{"pz3_l" "Brings: PzKpfw III Ausf. L\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 39, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n Notes: side skirts"}
-; carddesc v1 637bbac1 2026-12-10
-{"pz3_m_flamer" "Brings: Flammpanzer III\n Flame tank, heavy armour | Crew 4 | Riders 4\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n Flamer: Flamer Flamm 40\n Notes: side skirts"}
-; carddesc v1 4f70f0e3 2026-12-10
-{"pz4f" "Brings: PzKpfw IV Ausf. F2\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 867450fa 2026-12-10
+{"pz3_l" "Brings: PzKpfw III Ausf. L\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 39, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n Notes: side skirts"}
+; carddesc v1 6d6ce2e7 2026-12-10
+{"pz3_m_flamer" "Brings: Flammpanzer III\n Flame tank, heavy armour | Crew 3 | Riders 4\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)\n Flamer: Flamer Flamm 40\n Notes: side skirts"}
+; carddesc v1 d0e3c797 2026-12-10
+{"pz4f" "Brings: PzKpfw IV Ausf. F2\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; carddesc v1 6ca33713 2026-12-10
 {"pz5d" "Brings: PzKpfw V Panther Ausf. D\n Medium tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm KwK 42 L/70 | range 230 m | pen 159 mm at 230 m (APCR)\n Rounds: AP 34, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic), left 3 x smoke gun, right 3 x smoke gun\n Notes: side skirts"}
 ; carddesc v1 c1e74e03 2026-12-10
@@ -890,24 +890,24 @@
 {"elites_42_drop(ger)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 7\n Weapons: Karabiner 98k [Veteran] x6, MP 40 x2, Karabiner 98k Gewehrgranatgerat x2, MG 42 w/ 250-round Belt x2, Karabiner 98k w/ ZF-39 Scope [Veteran]\n AT: Gew.Pz.Gr.40 Gross x2"}
 ; carddesc v1 a6c7248f 2026-12-10
 {"pak36" "Brings: 37mm PaK 36\n Light AT gun | Crew 2\n Gun: 37mm PaK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 6, APCR 5, HEAT 5, HE 5\n Notes: needs a tow"}
-; carddesc v1 2799e0b9 2026-12-10
-{"pz3j" "Brings: PzKpfw III Ausf. J\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 50mm KwK 38 | range 180 m | pen 58 mm at 180 m (APCR)\n Rounds: AP 46, APCR 4, HE 48\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
-; carddesc v1 9220f4cd 2026-12-10
-{"pz3" "Brings: PzKpfw III Ausf. J1\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 39, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
-; carddesc v1 7265a062 2026-12-10
-{"pz4e" "Brings: PzKpfw IV Ausf. F1\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 81 mm at 180 m (HEAT)\n Rounds: AP 31, HEAT 8, HE 36, Smoke 4\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
-; carddesc v1 e216047c 2026-12-10
-{"pz4g_42" "Brings: PzKpfw IV Ausf. G\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 149c29e4 2026-12-10
+{"pz3j" "Brings: PzKpfw III Ausf. J\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 50mm KwK 38 | range 180 m | pen 58 mm at 180 m (APCR)\n Rounds: AP 46, APCR 4, HE 48\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 c4a06db5 2026-12-10
+{"pz3" "Brings: PzKpfw III Ausf. J1\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 39, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 4a64d732 2026-12-10
+{"pz4e" "Brings: PzKpfw IV Ausf. F1\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 81 mm at 180 m (HEAT)\n Rounds: AP 31, HEAT 8, HE 36, Smoke 4\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 599cced3 2026-12-10
+{"pz4g_42" "Brings: PzKpfw IV Ausf. G\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm KwK 40 L/43 | range 200 m | pen 99 mm at 200 m (AP)\n Rounds: AP 39, APCR 2, HEAT 5, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; carddesc v1 ffd21293 2026-12-10
 {"stug3e" "Brings: StuG III Ausf. E\n Self-propelled gun, medium armour | Crew 4\n Gun: 75mm StuK 37 L/24 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: AP 16, HEAT 6, HE 23, Smoke 4\n Notes: no turret"}
 ; carddesc v1 78b9bd05 2026-12-26
 {"elites_41_drop(ger)" "Brings: Dropzone, 12 men\n Drop-zone\n Men 12 | Skill 7\n Weapons: Karabiner 98k [Veteran] x7, MP 40 x2, MG 34 x2, Karabiner 98k w/ ZF-39 Scope [Veteran]"}
-; carddesc v1 f94fd153 2026-12-10
-{"pz3e" "Brings: PzKpfw III Ausf. E\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 37mm KwK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 58, APCR 8, HE 58\n MGs: coaxial 2x MG 34, hull MG 34 (optic)"}
-; carddesc v1 f93b6632 2026-12-10
-{"pz3f" "Brings: PzKpfw III Ausf. F\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 50mm KwK 38 | range 180 m | pen 58 mm at 180 m (APCR)\n Rounds: AP 46, APCR 5, HE 47\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
-; carddesc v1 782a0302 2026-12-10
-{"pz4d" "Brings: PzKpfw IV Ausf. D\n Tank, medium armour | Crew 4 | Riders 4\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: AP 31, HEAT 8, HE 36, Smoke 4\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 6da6eeb7 2026-12-10
+{"pz3e" "Brings: PzKpfw III Ausf. E\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 37mm KwK 36 | range 170 m | pen 40 mm at 170 m (AP)\n Rounds: AP 58, APCR 8, HE 58\n MGs: coaxial 2x MG 34, hull MG 34 (optic)"}
+; carddesc v1 04621637 2026-12-10
+{"pz3f" "Brings: PzKpfw III Ausf. F\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 50mm KwK 38 | range 180 m | pen 58 mm at 180 m (APCR)\n Rounds: AP 46, APCR 5, HE 47\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
+; carddesc v1 68841e57 2026-12-10
+{"pz4d" "Brings: PzKpfw IV Ausf. D\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 75mm KwK 37 L/24 | range 180 m | pen 52 mm at 180 m (HEAT)\n Rounds: AP 31, HEAT 8, HE 36, Smoke 4\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}
 ; carddesc v1 8301f6d3 2026-12-10
 {"m4a3_75_seqx2(usa)" "Brings: 2 x M4A3 Sherman\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm M3 | range 190 m | pen 70 mm at 190 m (AP)\n Rounds: AP 38, HE 55, Smoke 10\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; carddesc v1 e619712f 2026-12-10
@@ -916,14 +916,14 @@
 {"stug3g_seqx2(ger)" "Brings: 2 x StuG III Ausf. G\n Each: medium tank destroyer, heavy armour | Crew 4 | Riders 4\n Gun: 75mm StuK 40 L/48 | range 200 m | pen 116 mm at 200 m (APCR)\n Rounds: AP 24, APCR 2, HEAT 5, HE 22\n MGs: coaxial MG 34 (optic), roof MG 42\n Notes: no turret, side skirts"}
 ; carddesc v1 b5de7977 2026-12-10
 {"staghound_seqx2(eng)" "Brings: 2 x Staghound Mk.I\n Each: armoured car, medium armour | Crew 4\n Gun: 37mm M6 | range 180 m | pen 57 mm at 180 m (AP)\n Rounds: AP 40, HE 40\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919\n Does: tows guns"}
-; carddesc v1 dba28828 2026-12-10
-{"cromwell_mk_iv_seqx2(eng)" "Brings: 2 x Cruiser Mk.VIII Cromwell IV\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 29, HE 34\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
-; carddesc v1 2db746d5 2026-12-10
-{"cromwell_mk_vii_seqx2(eng)" "Brings: 2 x Cruiser Mk.VIII Cromwell VII\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 29, HE 34\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+; carddesc v1 679240cc 2026-12-10
+{"cromwell_mk_iv_seqx2(eng)" "Brings: 2 x Cruiser Mk.VIII Cromwell IV\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 29, HE 34\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
+; carddesc v1 c7eecbc8 2026-12-10
+{"cromwell_mk_vii_seqx2(eng)" "Brings: 2 x Cruiser Mk.VIII Cromwell VII\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 29, HE 34\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; carddesc v1 47150362 2026-12-10
 {"t34_2_seqx2(rus)" "Brings: 2 x T-34-76 1943\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic), hull DT-29\n Notes: side skirts"}
-; carddesc v1 f760ee07 2026-12-10
-{"t34_3_seqx2(rus)" "Brings: 2 x T-34-85 1944\n Each: tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 14, APCR 5, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
+; carddesc v1 1ba949e9 2026-12-10
+{"t34_3_seqx2(rus)" "Brings: 2 x T-34-85 1944\n Each: tank, heavy armour | Crew 5 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 14, APCR 5, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29"}
 ; carddesc v1 a86032b6 2026-12-10
 {"mechanized_guards_squads_hero(rus_guard)" "Brings: 2 x M5A1, 18 men\n Each: armoured vehicle, light armour | Crew 1\n MGs: main .50 cal M2HB\n Does: tows guns, resupplies ammunition nearby\n Notes: open top\n Men 18 | Skill 5 (leader 6, 1 man 6, 4 men 4), start rank 3\n Weapons: PPSh-41 x6, DP-27 x4, Mosin-Nagant 1891/30 [Veteran] x4\n AT: RPG-43 AT grenade ~3, RPG-40 AT grenade ~3"}
 ; carddesc v1 9cfcc234 2026-12-26

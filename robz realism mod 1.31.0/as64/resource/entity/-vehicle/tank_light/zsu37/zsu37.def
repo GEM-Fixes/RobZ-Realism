@@ -141,6 +141,13 @@
 	{placer
 		{place "commander" {group "crew"} {linkbone "commander"} {turnoff {sensor} {shadow}} {visor "main"}}	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): commander stands in the open turret: linkbone commander (bone in zsu37.mdl), as the local crew_human macro does for gunner and charger
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 6: driver, gunner (traverse), gunner (elevation), sight setter (speed/range), sight setter (course/dive), loader [sourced]; seats gunner2, gunner1 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 4 seats
+	{placer {place "gunner2" {group "crew"} {visor "driver"}}}
+	{boarder {link "emit1" "gunner2" {anm "driver"} {forward putoff} {reverse puton}} {link "emit2" "gunner2" {anm "driver"} {forward putoff} {reverse puton}}}
+	{placer {place "gunner1" {group "crew"} {visor "driver"}}}
+	{boarder {link "emit1" "gunner1" {anm "driver"} {forward putoff} {reverse puton}} {link "emit2" "gunner1" {anm "driver"} {forward putoff} {reverse puton}}}
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 
 	{extender "inventory"
 		{box

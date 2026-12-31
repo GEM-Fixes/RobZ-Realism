@@ -135,7 +135,8 @@
 
 	("crew_4_human")
 
-	("gunner_visible")
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically"; "44-45 can change for crew count":
+	;   real crew 4: commander, gunner, loader, driver; the seat gunner2 (a man in a hatch, no weapon needs him) taken out. Was: ("gunner_visible"), 5 seats
 	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
 	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
 	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))

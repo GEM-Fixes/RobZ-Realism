@@ -167,7 +167,8 @@
 	{component "shieldr3" {tags "shield"}}
 	{component "shieldr4" {tags "shield"}}
 
-	("gunner_visible")
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 4: commander, gunner, loader, driver [sourced]; the seat gunner2 (a man in a hatch, no card filled it) taken out. Was: ("gunner_visible"), 5 seats
 	{boarder
 		{anm "left"
 			{forward	{begin	"board_Kv"}}

@@ -210,6 +210,9 @@
 	("crew_human_visible" place(gunner) door1(emit1) door2(emit2) visor(main))
 	("crew_human_gunner" place(gunner2) visorbone(mgun))
 	{placer {place "gunner" {openForCrush 0}}}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 4: commander (also loads), gunner, driver, radio operator/assistant driver [sourced]; seat charger added last (inside, not visible), so a card with fewer men leaves it empty. Was: 3 seats
+	("crew_human" place(charger) door1(emit1) door2(emit2) visor(driver))
 
 	{extender "inventory"
 		{weapon "mgun"

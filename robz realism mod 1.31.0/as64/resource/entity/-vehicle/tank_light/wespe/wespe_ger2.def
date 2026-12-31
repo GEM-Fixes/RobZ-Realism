@@ -175,6 +175,10 @@
 	("crew_human_two_doors" place(commander)	door1(emit1))
 	("crew_human_two_doors" place(gunner)	    door1(emit1))
 	("crew_human_two_doors" place(charger)	door1(emit1))
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 5: commander, 3 gun crew, driver [sourced]; seat gunner2 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 4 seats
+	("crew_human" place(gunner2) door1(emit1) door2(emit2) visor(driver))
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 40 (box + loaded in the weapons); as wespe
 	{extender "inventory"

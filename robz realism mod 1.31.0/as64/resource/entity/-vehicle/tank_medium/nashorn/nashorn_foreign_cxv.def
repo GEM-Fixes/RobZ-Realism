@@ -118,6 +118,11 @@
 ("crew_human_two_doors" place(commander)	door1(emit1))
 ("crew_human_two_doors" place(gunner)	    door1(emit1))
 ("crew_human_two_doors" place(charger)	door1(emit1))
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 5: commander, gunner, loader, driver, radio operator [sourced]; seat gunner2 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 4 seats
+	{placer {place "gunner2" {group "crew"} {visor "driver"}}}
+	{boarder {link "emit0" "gunner2" {anm "driver"} {forward putoff} {reverse puton}}}
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 {extender "inventory"
 	{box
 		{item "bullet88 gerl apcbc" 24}

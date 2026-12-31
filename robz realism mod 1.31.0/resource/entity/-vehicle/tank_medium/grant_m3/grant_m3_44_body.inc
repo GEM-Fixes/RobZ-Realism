@@ -119,6 +119,10 @@
 ("crew_human" place(charger)	door1(emit1) door2(emit2) visor(main))
 ("crew_human" place(commander)	door1(emit1) door2(emit2) visor(mgun))
 ("crew_human" place(gunner2)	door1(emit1) door2(emit2) visor(main-l))
+; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+;   real crew 7: commander, 37 mm gunner, 37 mm loader, 75 mm gunner, 75 mm loader, driver, radio operator [sourced]; seats gunner1, gunner3 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 5 seats
+("crew_human" place(gunner1) door1(emit1) door2(emit2) visor(main))
+("crew_human" place(gunner3) door1(emit1) door2(emit2) visor(main))
 {tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: no hatch mode, a bullet hit does not stop the cupola gun
 
 {sensor

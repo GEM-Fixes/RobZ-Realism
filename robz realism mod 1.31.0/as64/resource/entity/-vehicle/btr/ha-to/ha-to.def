@@ -126,6 +126,12 @@
 		{place "charger"	{visor "main"}	{group "crew"} {openForCrush}}
 		{place "gunner2" 	{visor "main"}	{group "crew"} {openForCrush}}
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 7: driver, commander, 5 mortar crew (roles estimated) [sourced]; seats gunner1, gunner3 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 5 seats
+	{placer {place "gunner1" {group "crew"} {visor "main"}}}
+	{boarder {link "emit6" "gunner1" {anm "gunner"} {forward putoff} {reverse puton}}}
+	{placer {place "gunner3" {group "crew"} {visor "main"}}}
+	{boarder {link "emit6" "gunner3" {anm "gunner"} {forward putoff} {reverse puton}}}
 
 	{sensor
 		{visor "main"

@@ -58,6 +58,11 @@
 	("crew_human_no_targetable" place(commander)	door(emit1) bone(commander) animation(driver)		group(crew))
 	("crew_human_no_targetable" place(gunner) 	door(emit1) bone(gunner) animation(gunner)		group(crew))
 	("crew_human_no_targetable" place(charger)	door(emit1) bone(charger) animation(charger)		group(crew))
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 5: driver + mortar crew [sourced]; seat gunner2 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 4 seats
+	{placer {place "gunner2" {group "crew"} {visor "main"}}}
+	{boarder {link "emit1" "gunner2" {anm "charger"} {forward putoff} {reverse puton}}}
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 
 
 	{volume "body"

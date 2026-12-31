@@ -64,7 +64,8 @@
 			{reverse 	{end	"emit_tank_2_hold"}}
 		}
 	}
-	("gunner_visible")
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 4: commander, gunner, loader, driver [sourced]; the seat gunner2 (a man in a hatch, no card filled it) taken out. Was: ("gunner_visible"), 5 seats
 
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own plates above are read
 	; 2026-12-11 owner: "1 move": breech box 0.5 x 0.35 x 0.35 m by the calibre norm of BREECH.md (75 mm); read by the gun_breech block of new_components (tank_unarmed.ext), so it stands before the class macro [I]. Was: {Box 10 10 10}

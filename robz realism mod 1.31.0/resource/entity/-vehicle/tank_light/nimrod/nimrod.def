@@ -106,6 +106,11 @@
 	{placer
 		{place "gunner" {openForCrush 0}}
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 6: commander, driver, 2 gunners, 2 loaders [sourced]; seat gunner2 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 5 seats
+	{placer {place "gunner2" {group "crew"} {visor "driver"}}}
+	{boarder {link "emit0" "gunner2" {anm "driver"} {forward putoff} {reverse puton}}}
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 
 	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Wikipedia 40M Nimrod: 640 rounds in 4 stowage areas of 160; split 1:1 [E] as Ostwind 37 mm
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 640 (box + loaded in the weapons); [H] 640 = 160 clips of 4 (Bonhardt 2019 via Wikipedia; hu.wikipedia 160 four-round clips); 160 elsewhere = clips

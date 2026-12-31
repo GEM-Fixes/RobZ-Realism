@@ -242,7 +242,7 @@ function chances(S, U, state, act, want, x) {
   const list = Array.isArray(want) ? want : null, split = w => w.split(' & ').map(q => q.replace(/^not /, ''));
   const has = (g, w) => w.split(' & ').every(q => q.startsWith('not ') ? !g.has(q.slice(4)) : g.has(q));
   const single = list && [...new Set(list.flatMap(split))], words = g => list ? single.filter(w => g.has(w)) : want(g), seen_ = (g, w) => list ? has(g, w) : want(g).includes(w);
-  const base = forced(S, U, state, act, new Set(), x), memo = new Map(), matter = new Map(), info = [];
+  const base = forced(S, U, state, act, new Set(), x), memo = new Map(), matter = new Map(), info = [], found = [];
   let runs = 1;
   const add = (w, ids) => { if (!matter.has(w)) matter.set(w, new Set()); ids.forEach(i => matter.get(w).add(i)); };
   (function look(par, chain, depth) {
@@ -253,10 +253,13 @@ function chances(S, U, state, act, want, x) {
       if (runs++ > 6000) throw new Error('too many rolls, use sample()');
       const r = forced(S, U, state, act, new Set(c), x), rw = new Set(words(r.got));
       info.push({ chain: c, seen: r.seen, par: par.seen });
-      for (const w of new Set([...pw, ...rw])) if (pw.has(w) !== rw.has(w)) add(w, c);
+      for (const w of new Set([...pw, ...rw])) if (pw.has(w) !== rw.has(w)) found.push([w, c]);
       if (depth < 4 && [...r.seen.keys()].some(k => !par.seen.has(k))) look({ got: r.got, seen: new Map([...r.seen].filter(([k]) => !par.seen.has(k))) }, c, depth + 1);
     }
   })((info.push({ chain: [], seen: base.seen, par: new Map() }), base), [], 1);
+  // the same roll is also met behind rolls that have nothing to do with it (the gunner's roll behind the driver's): only the shortest
+  // chains count. Needed since the seats gunner1 and gunner3 roll too (2026-12-31): 18 rolls were walked for one man, 2 are his
+  for (const [w, c] of found) if (!found.some(([v, d]) => v === w && d.length < c.length && d.every(i => c.includes(i)))) add(w, c);
   // a roll that takes away a roll that matters, matters too (else branches)
   for (const ids of matter.values()) for (let more = true; more;) {
     more = false;

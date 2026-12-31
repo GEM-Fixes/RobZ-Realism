@@ -462,6 +462,8 @@
 	{if tagged "nw_cr" else rand %k {kill_crew "commander"}}
 	{if tagged "nw_cr" else rand %k {kill_crew "charger"}}
 	{if tagged "nw_cr" else rand %k {kill_crew "gunner2"}}
+	{if tagged "nw_cr" else rand %k {kill_crew "gunner1"}}	; 2026-12-31: seats of the 6th and 7th man, see robz_crew_more in safety_spall.inc. Was: never hit
+	{if tagged "nw_cr" else rand %k {kill_crew "gunner3"}}
 )
 
 ; robz_nm_break: part p red when it works, black when it is red already (robz_redblack.inc rule). n = report name.

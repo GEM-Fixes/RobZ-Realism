@@ -6,8 +6,8 @@
 {"t34_2_riders(rus)" "Brings: T-34-76 1943, 4 men\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 76-mm F34 | range 190 m | pen 87 mm at 190 m (HEAT)\n Rounds: AP 25, APCR 4, HEAT 5, HE 65\n MGs: coaxial DT-29 (optic), hull DT-29\n Notes: side skirts\n Men 4 | Skill 4\n Weapons: PPSh-41 x4\n AT: RPG-40 AT grenade x4"}
 ; -- button v4, group e6 --
 ; [new] card "t34_3_riders(rus)" cost 674 lvl 1 | soldiers tankman x3, tankman2, rus_shock_smg x4 | vehicles t34_3 | tags all medium 44 45 | units/rus/vehicles_44-45.set:119
-; carddesc v1 ea2a78d3 2026-12-24
-{"t34_3_riders(rus)" "Brings: T-34-85 1944, 4 men\n Tank, heavy armour | Crew 4 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 14, APCR 5, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29\n Men 4 | Skill 4\n Weapons: PPSh-41 x4\n AT: RPG-40 AT grenade x4"}
+; carddesc v1 8f75e973 2026-12-24
+{"t34_3_riders(rus)" "Brings: T-34-85 1944, 4 men\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 85-mm ZIS-53 | range 210 m | pen 93 mm at 210 m (AP)\n Rounds: AP 14, APCR 5, HE 36\n MGs: coaxial DT-29 (optic), hull DT-29\n Men 4 | Skill 4\n Weapons: PPSh-41 x4\n AT: RPG-40 AT grenade x4"}
 ; ==== 2026-12-26 owner: "Do the buy menus and their parts", "Add the sp buy cards to the other years": cards of the 1941 to 1945 buy menus ====
 ; -- button squad1, group squad_mot_motorized --
 ; [new] card "motorized_rifle_svt_40(rus)" cost 109 lvl 1 | soldiers sl_sa_41, rifle_sa x5, smg_41, mgun_41 | vehicles zis5 | tags frontline_cp infantry rus inf_only 42 | units/rus/squads_41-42.set:61

@@ -176,6 +176,9 @@
 	}
 
 	("crew_human_visible" 	place(gunner2)	door1(emit1) door2(emit2) visor(main))
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 6: commander, gunner, wireless operator, driver, co-driver (loads the Petard), demolition NCO [sourced]; seat gunner1 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 5 seats
+	("crew_human" place(gunner1) door1(emit1) door2(emit2) visor(main))
 
 	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
 	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))

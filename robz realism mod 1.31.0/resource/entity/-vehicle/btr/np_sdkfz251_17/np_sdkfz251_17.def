@@ -262,4 +262,11 @@
 		{place "commander" {visor "lookout"}}
 		{place "gunner" {useVision 0} {visor "main"}}	; the gunner looks through the sight, was none
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 5: driver, commander, gun crew [sourced]; seats charger, gunner2 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 3 seats
+	{placer {place "charger" {group "crew"} {visor "lookout"}}}
+	{boarder {link "emit2" "charger" {anm "commander"} {forward putoff} {reverse puton}} {link "emit1" "charger" {anm "commander"} {forward putoff} {reverse puton}}}
+	{placer {place "gunner2" {group "crew"} {visor "lookout"}}}
+	{boarder {link "emit2" "gunner2" {anm "commander"} {forward putoff} {reverse puton}} {link "emit1" "gunner2" {anm "commander"} {forward putoff} {reverse puton}}}
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 }

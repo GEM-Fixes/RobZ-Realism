@@ -200,4 +200,8 @@
 		{place "gunner" {useVision 0} {visor "main"}}
 		{place "commander" {useVision} {visor "gunner"}}
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 5: driver, commander, gun crew [sourced]; seat charger added last (inside, not visible), so a card with fewer men leaves it empty. Was: 4 seats
+	{placer {place "charger" {group "crew"} {visor "gunner"}}}
+	{boarder {link "emit1" "charger" {anm "driver"} {forward putoff} {reverse puton}}}
 }

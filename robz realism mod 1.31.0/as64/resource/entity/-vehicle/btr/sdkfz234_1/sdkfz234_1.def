@@ -199,4 +199,8 @@
 	{placer
 		{place "commander" {visor "lookout"}}
 	}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 4: commander, gunner, driver, rear driver-radio operator [sourced]; seat charger added last (inside, not visible), so a card with fewer men leaves it empty. Was: 3 seats
+	{placer {place "charger" {group "crew"} {visor "driver"}}}
+	{boarder {link "emit0" "charger" {anm "driver"} {forward putoff} {reverse puton}}}
 }

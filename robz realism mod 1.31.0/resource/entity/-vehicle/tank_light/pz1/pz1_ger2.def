@@ -9,6 +9,13 @@
 	{targetClass "light_tank" "bullet"}
 	{targetSelector "tank_bullet"}
 	{extension "crew.ext"}
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 5: driver + gun crew [estimate]; seats gunner2, gunner1 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 3 seats
+	{placer {place "gunner2" {group "crew"} {visor "driver"}}}
+	{boarder {link "emit1" "gunner2" {anm "driver"} {forward putoff} {reverse puton}}}
+	{placer {place "gunner1" {group "crew"} {visor "driver"}}}
+	{boarder {link "emit1" "gunner1" {anm "driver"} {forward putoff} {reverse puton}}}
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 	{patherId "tank.light"}
 
 	{extender "enumerator"}

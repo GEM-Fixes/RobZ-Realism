@@ -175,6 +175,11 @@
 
 	("crew_2_human_inside_left")
 	("crew_human_visible" place(gunner)	door1(emit1) door2(emit2) visor(main))
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 4: driver, assistant driver, commander, radio operator/gunner (E) [estimate]; seats charger, gunner2 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 2 seats
+	("crew_human" place(charger) door1(emit1) door2(emit2) visor(driver))
+	("crew_human" place(gunner2) door1(emit1) door2(emit2) visor(driver))
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 
 	{extender "inventory"
 		{weapon "mgun"

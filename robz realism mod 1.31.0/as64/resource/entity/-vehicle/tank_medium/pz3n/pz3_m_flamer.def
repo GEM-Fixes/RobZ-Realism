@@ -124,7 +124,9 @@
 	{component "armor_hull" {tags "armor_hull"}}
 	{component "shieldr9" {tags "shield"}}
 
-	("crew_4_human")
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically"; "44-45 can change for crew count":
+	;   real crew 3: commander who fires the flamethrower, radio operator, driver; the fourth seat (no weapon needs it) taken out. Was: ("crew_4_human")
+	("crew_3_human")
 
 	{boarder
 		{anm "left"

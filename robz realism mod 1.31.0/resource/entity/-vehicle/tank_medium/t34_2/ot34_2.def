@@ -82,7 +82,19 @@
 	;("armor_engine"  t(30 47 47 22))
 	("rus_2-5x_sight")
 
-	("crew_4_human_extended")
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically"; "44-45 can change for crew count":
+	;   real crew 3: commander-gunner, driver, flamethrower operator; the seat commander (no weapon needs it) taken out.
+	;   The lines are those of crew_4_human_extended (tank_crew.ext) without the commander. Was: ("crew_4_human_extended")
+	("crew_inside_left")
+	{placer
+		{place "driver" {group "crew"} {visor "driver"}}
+	}
+	{boarder
+		{door "emit0"}
+		{link "emit0" "driver" {anm "driver"} {forward putoff} {reverse puton}}
+	}
+	("crew_human" place(gunner)		door1(emit1) door2(emit2) visor(main))
+	("crew_human" place(charger)	door1(emit1) door2(emit2) visor(main))
 	{boarder
 		{anm "driver"
 			{forward	{begin	"board_t34_driver"} {end "seat_gunner_stand"} {base "open_driver"}}

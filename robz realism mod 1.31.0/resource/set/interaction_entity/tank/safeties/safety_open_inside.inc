@@ -50,7 +50,7 @@
 ;                              live grenade waits that long: a grenade that never bursts lies in the bay); mark
 ;                              cleared and new marks ignored for 30 s
 ;   robz_open_inside_no_seat   robz_open_inside_ks: an inside roll on a crewed vehicle found none of the seats
-;                              gunner, charger, commander, driver, gunner2 taken (other seat names): no wound
+;                              gunner, charger, commander, driver, gunner2, gunner1, gunner3 taken (other seat names): no wound
 ;   robz_open_inside_dead      robz_open_inside_burst: the inside mark was set on a knocked-out vehicle at a
 ;                              burst; no roll, mark cleared
 ; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses" (otfloor)
@@ -324,15 +324,20 @@
 	; one killed and one badly hurt (A9.2)
 	{on "robz_open_inside_ks"
 		{tags remove "oi_k oi_s"}
+		; 2026-12-31: gunner1 and gunner3 (robz_crew_more, safety_spall.inc): 1 in 4 to come first, else after the other five. Was: never picked
+		{if rand 0.25 ("robz_oi_one" p(gunner1))}
+		{if rand 0.25 ("robz_oi_one" p(gunner3))}
 		{if rand 0.2 ("robz_oi_rot" a(gunner) b(charger) c(commander) d(driver) e(gunner2))
 			else rand 0.25 ("robz_oi_rot" a(charger) b(commander) c(driver) d(gunner2) e(gunner))
 			else rand 0.3333 ("robz_oi_rot" a(commander) b(driver) c(gunner2) d(gunner) e(charger))
 			else rand 0.5 ("robz_oi_rot" a(driver) b(gunner2) c(gunner) d(charger) e(commander))
 			else ("robz_oi_rot" a(gunner2) b(gunner) c(charger) d(commander) e(driver))
 		}
+		("robz_oi_one" p(gunner1))
+		("robz_oi_one" p(gunner3))
 		{if not tagged "oi_k"
 			{if operatable
-				{con "ROBZ-ALERT robz_open_inside_no_seat: an inside roll on a crewed vehicle found no taken seat among gunner charger commander driver gunner2, no wound, in safety_open_inside.inc robz_open_inside_ks"}
+				{con "ROBZ-ALERT robz_open_inside_no_seat: an inside roll on a crewed vehicle found no taken seat among gunner charger commander driver gunner2 gunner1 gunner3, no wound, in safety_open_inside.inc robz_open_inside_ks"}
 			}
 		}
 		{tags remove "oi_k oi_s"}

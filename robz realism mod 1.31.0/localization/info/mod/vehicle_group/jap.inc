@@ -12,8 +12,8 @@
 {"t90_75m_towed" "Brings: 75mm Type 90 towed by Ho-Ha\n Ho-Ha: Armoured vehicle, light armour, crew 2 | MGs: main Type 99 LMG, left Type 99 LMG, right Type 99 LMG | tows guns, resupplies ammunition nearby | open top\n 75mm Type 90: Heavy AT gun, crew 2 | 75mm Type 90, range 200 m, pen 78 mm at 200 m (AP) | AP 5, HE 5 | needs a tow"}
 ; -- button v2, group c8 --
 ; [new] card "t4_75mm_towed" cost 700 lvl 1 | soldiers vehicle_supporter x4 | vehicles ss-ki, type4_75mm | tags all cannon heavycan 44 45 | units/jap/vehicles_all.set:36
-; carddesc v1 ab0ad266 2026-12-10
-{"t4_75mm_towed" "Brings: 75mm Type 4 towed by SS-Ki\n SS-Ki: Flame prime mover, medium armour, crew 2, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns\n 75mm Type 4: AA gun, crew 2 | 75mm Type 5, range 230 m, pen 84 mm at 230 m (AP) | AP 5, HE 5 | needs a tow"}
+; carddesc v1 0cd24fb3 2026-12-10
+{"t4_75mm_towed" "Brings: 75mm Type 4 towed by SS-Ki\n SS-Ki: Flame prime mover, medium armour, crew 5, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns\n 75mm Type 4: AA gun, crew 2 | 75mm Type 5, range 230 m, pen 84 mm at 230 m (AP) | AP 5, HE 5 | needs a tow"}
 ; -- button v22, group c14 --
 ; [new] card "type4_200mm_towed" cost 670 lvl 1 | soldiers vehicle_supporter x4 | vehicles ho-ha3mgun, type4_200mm | tags all cannon mortar artillery heavycan 43 44 45 | units/jap/vehicles_all.set:47
 ; carddesc v1 a1efce41 2026-12-10
@@ -24,8 +24,8 @@
 {"t91_105mm_towed" "Brings: 105mm Type 91 towed by Ho-Ha\n Ho-Ha: Armoured vehicle, light armour, crew 2 | MGs: main Type 99 LMG, left Type 99 LMG, right Type 99 LMG | tows guns, resupplies ammunition nearby | open top\n 105mm Type 91: Medium field howitzer, crew 2 | 105mm Type 91, range 360 m, direct fire to 190 m, pen 120 mm at 190 m (HEAT) | HEAT 4, HE 8 | needs a tow"}
 ; -- button v22, group c10 --
 ; [new] card "type_89_towed" cost 880 lvl 1 | soldiers vehicle_supporter x4 | vehicles ss-ki, type_89 | tags all artillery heavyart 42 43 44 45 | units/jap/vehicles_all.set:54
-; carddesc v1 4249daed 2026-12-10
-{"type_89_towed" "Brings: SS-Ki, 150mm Type 89\n SS-Ki: Flame prime mover, medium armour, crew 2, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns\n 150mm Type 89: Gun, crew 2 | 150mm Type 89, range 670 m | HE 6 | needs a tow"}
+; carddesc v1 b974bc33 2026-12-10
+{"type_89_towed" "Brings: SS-Ki, 150mm Type 89\n SS-Ki: Flame prime mover, medium armour, crew 5, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns\n 150mm Type 89: Gun, crew 2 | 150mm Type 89, range 670 m | HE 6 | needs a tow"}
 ; -- button v3, group d2 --
 ; [new] card "ha-go_seq(jap)" cost 160 lvl 1 | soldiers tankman x2, tankman2 | vehicles ha-go | tags all light 42 43 44 45 | units/jap/vehicles_all.set:63 | copy of ha-go (with crew)
 ; carddesc v1 1a817f9e 2026-12-10

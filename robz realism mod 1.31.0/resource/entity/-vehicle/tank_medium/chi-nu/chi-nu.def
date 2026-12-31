@@ -97,6 +97,10 @@
 	{component "shieldr5" {tags "shield"}}
 
 	("crew_4_human")
+	; 2026-12-31 owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically":
+	;   real crew 5: driver, bow gunner/radio operator, gunner, loader, commander [sourced]; seat gunner2 added last (inside, not visible), so a card with fewer men leaves it empty. Was: 4 seats
+	("crew_human" place(gunner2) door1(emit1) door2(emit2) visor(main))
+	{tag "robz_gunner2_inside"}	; read by tank/general_scripts_defines.inc: this man sits inside, no hatch mode
 	{boarder
 		{anm "driver"
 			{forward	{begin	"board_pz4_driver"} {end "seat_gunner_stand"} {base "open_driver"}}
