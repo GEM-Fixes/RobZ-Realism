@@ -441,4 +441,33 @@
 			"deep_water"	1
 		}
 	}
+	; 2026-12-31: the light vehicles that plan as a tank (right of way, houses). As "tank", but obstacles.reg blocks "tree_big" and "small_hedgehog" for it.
+	; Last in the file, so that the numbers of the other profiles stay. Keep it equal to "tank".
+	{Profile "tank.light_crush"
+		{Radius 2}
+		{Priority 5}
+		{BattleCrusher}
+		{Terrain
+			"road"			1.5
+			"ground"		0.75
+			"no_pass"		0.0000001
+			"swamp"		    0.0000001
+			"shallow_water"	0.5
+			"water"			0.0000001
+			"deep_water"	0.0000001
+		}
+		; as64-keys 8 begin: 2026-12-31 AS64+ only, not in the root file: the same rows as in "tank" (as64-keys 1)
+			{DriveTerrain "ground" 0.65}
+			{DriveTerrain "shallow_water" 0.4}
+			{Drive "tracked" "ground" 1.9 1.0 0.65 "swamp" 4 0.6 0.3 "shallow_water" 3 0.8 0.4}
+			{Drive "halftrack" "ground" 2.2 0.9 0.6 "swamp" 6 0.5 0.25 "shallow_water" 3.5 0.7 0.35}
+			{Drive "wheeled" "ground" 3.2 0.8 0.55 "swamp" 10 0.4 0.2 "shallow_water" 4 0.6 0.3}
+			{Drive "moto" "ground" 3.2 0.8 0.55 "swamp" 10 0.35 0.15 "shallow_water" 4 0.5 0.25}
+		; as64-keys 8 end
+		{Height
+			0  0  0  1  2 ;//  0...6..12..18..24..29
+			3  4  5  6 -1 ;// 30..36..42..48..54..59
+			-1 -1 -1 -1 -1 ;// 60..66..72..78..84..90
+		}
+	}
 }

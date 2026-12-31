@@ -9039,8 +9039,8 @@ tree only, not run in the game [T]. Crushing is yes or no per obstacle class and
 | flat wrecks (22)                                    | block men         | men step over                      |
 
 Watch in play: infantry lose cover at armored fences, tents and sheds; trucks and cars may plan through former
-small_building clutter; door_switch and switcher can be crushed (mission risk); light tanks still plan through
-thick trees (cost 300) and stop there.
+small_building clutter; door_switch and switcher can be crushed (mission risk); light tanks planned through
+thick trees (cost 300) and stopped there; since 2026-12-31 they plan round them (obstacle class tree_big).
 
 ## 0zzzc. Collisions between vehicles, tanks against guns, motorcycles
 
