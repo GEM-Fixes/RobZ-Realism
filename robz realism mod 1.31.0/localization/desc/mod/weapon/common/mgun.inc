@@ -16,6 +16,8 @@
 {"bren_mount" "Bren mounted"}
 ; [new] stuff mgun/browning_m2hb
 {"browning_m2hb" ".50 cal M2HB"}
+; [new] stuff mgun/browning_an_m2 | the P-51 and the Jumbo (76) of the Veteran card
+{"browning_an_m2" ".50 cal AN/M2"}
 ; [new] stuff mgun/browning_m19_optic | weight 14 | takes springfield_belt
 {"browning_m19_optic" ".30 cal M1919 (optic)"}
 ; [new] stuff mgun/browning_m19_hull
@@ -115,5 +117,3 @@
 ; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount R7: name of the new stand weapon zb53_mount, same text as zb53 (the only language file of the mod)
 ; [new] stuff mgun/zb53_mount | takes mg_mauser.belt, mg_mauser.belt.ap, mg_mauser.belt.red
 {"zb53_mount" "TK vz. 37 mounted"}
-; [new] stuff mgun/browning_an_m2 | used by m4a3e2_jumbo_76_vet | 2026-12-30 owner: "Check for missing locals in conquest"
-{"browning_an_m2" ".50 cal AN/M2"}

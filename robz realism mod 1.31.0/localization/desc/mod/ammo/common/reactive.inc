@@ -28,6 +28,7 @@
 {"mortar90 fg" "90mm HE Mortar shell"}
 ; [new] stuff reactive/5cm_grenade.fg.ammo | weight 40 | used by 5cm_type89, type89_grenadelauncher
 {"5cm_grenade fg"		"50mm grenade"}
+{"5cm_grenade_brixia fg"	"45mm grenade"}
 ; [new] stuff reactive/nebel.fg.ammo | weight 100 | used by nebel, nebel2, nebel3, nebel42 +2 more
 {"nebel fg" "280mm Wurfkörper Spreng"}
 ; [new] stuff reactive/nebel.incendiary.ammo | weight 100 | used by nebel, nebel2, nebel3, nebel42 +2 more
@@ -36,5 +37,3 @@
 {"nebel41 fg" "150mm Wurfgranate 41 Spreng"}
 ; [new] stuff reactive/nebel41.sm.ammo | weight 100 | used by nebel41, panzerwerfer42
 {"nebel41 sm" "150mm Wurfgranate 41 Nb (Smoke)"}
-; [new] stuff reactive/5cm_grenade_brixia.fg.ammo | used by brixia45 | 2026-12-30 owner: "Check for missing locals in conquest"
-{"5cm_grenade_brixia fg" "45mm Brixia Mortar Shell"}

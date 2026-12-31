@@ -4,6 +4,7 @@
 ; new
 ; [new] stuff shell/bullet105_hun.fg.ammo | weight 21 | used by 105mm_40_43m
 {"bullet105_hun fg" "HE 105mm"}
+{"bullet105_hun heat" "HEAT 105mm"}
 ; [new] stuff shell/bullet20_hun.zenite.ap.ammo | cal 20mm | weight 25 | used by 20mm_solothurn ; 2026-11-30 owner: "50.2 a" - renamed
 {"bullet20_hun zenite ap" "AP 20mm AA"}	; 2026-11-30 owner: "50.2 a" - key was "bullet20_hun zenite"
 ; [new] stuff shell/bullet20_hun.zenite.fg.ammo | cal 20mm | weight 25 | used by 20mm_solothurn (rounds-axis N6, 2026-11-29)
@@ -28,7 +29,5 @@
 {"bullet75_hun apcr" "APCR 75mm"}
 ; [new] stuff shell/bullet75_hun.fg.ammo | weight 12 | used by 75mm_41m, 75mm_41m_vet, 75mm_43m, 75mm_43m_vet
 {"bullet75_hun fg" "HE 75mm"}
-; [new] stuff shell/bullet105_hun.heat.ammo | used by 105mm_40_43m | 2026-12-30 owner: "Check for missing locals in conquest"
-{"bullet105_hun heat" "HEAT 105mm"}
 ; [new] stuff shell/bullet40_hun.zenite.heat.ammo | 2026-12-30 owner: "Check for missing locals in conquest"
 {"bullet40_hun zenite heat" "4cm AA HEAT"}
