@@ -1,0 +1,29 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_ap_small.def: change that file or the script
+{fx
+	{sound "detonation/wob_ap"}
+	{#+ particleview "look"
+		{entitygenerator
+			{totalparticles 1}
+			{particlesinblock 1}
+			{emissionarea
+				{radius 0.052}
+				{alpha0 0}
+				{alpha1 0}
+			}
+			{particleinit
+				{speed 0}
+				{lifetime 1}
+			}
+			{axisz}
+			{entity "fx_piece_cloud_1"
+				{fx "ex_ap_small_wood_look_1"}
+			}
+			{entity "fx_piece_cloud_2"
+				{fx "ex_ap_small_wood_look_2"}
+			}
+			{entity "fx_piece_cloud_3"
+				{fx "ex_ap_small_wood_look_3"}
+			}
+		}
+	}
+}

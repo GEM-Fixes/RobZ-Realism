@@ -1,0 +1,274 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_ap_medium.def: change that file or the script
+{fx
+	{#+ particleview "mud column"
+		{generator
+			{totalparticles 19}
+			{particlesinblock 19}
+			{emissionarea
+				{radius 2.7 2.7}
+				{alpha0 0}
+				{alpha1 13.05}
+			}
+			{particleinit
+				{speed 4.5795 2.0488}
+				{lifetime 1.6901 0.4}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.99}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp2a"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 25}
+						}
+					}
+					{scalex 1
+						{npower
+							{min 0.0864 0.027}
+							{max 0.2246 0.0702}
+							{pow 0.5}
+						}
+					}
+					{scaley 1
+						{npower
+							{min 0.162 0.054}
+							{max 0.4212 0.1404}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 2}
+						}
+					}
+					{highlight 0xff705b48}
+				}
+			}
+		}
+	}
+	{#+ particleview "mud spray"
+		{generator
+			{totalparticles 6}
+			{particlesinblock 6}
+			{emissionarea
+				{radius 2.16 2.16}
+				{alpha0 0}
+				{alpha1 20.3}
+			}
+			{particleinit
+				{speed 2.1692 0.8436}
+				{lifetime 0.6614 0.2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.05}
+			}
+			{damping 0.96}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 1
+						{npower
+							{min 0.0972 0.027}
+							{max 0.2916 0.081}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.6}
+						}
+					}
+					{highlight 0xff624e3d}
+				}
+			}
+		}
+	}
+	{#+ particleview "mud clods"
+		{generator
+			{totalparticles 67}
+			{particlesinblock 67}
+			{emissionarea
+				{radius 3.24 3.24}
+				{alpha0 0}
+				{alpha1 60.9}
+			}
+			{particleinit
+				{speed 3.1334 1.8077}
+				{lifetime 3.6 0.8}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.995}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.0955 0.0588}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff59483d}
+				}
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.0955 0.0588}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff59483d}
+				}
+				{sprite "$/particle/pieces"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.0955 0.0588}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff59483d}
+				}
+			}
+		}
+	}
+	{#+ particleview "mud rain"
+		{generator
+			{totalparticles 11}
+			{particlesinblock 11}
+			{emissionarea
+				{radius 5.4 5.4}
+				{alpha0 0}
+				{alpha1 23.2}
+			}
+			{particleinit
+				{speed 4.218 1.5064}
+				{lifetime 2.2045 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.975}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_new_003"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 20}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.108 0.0324}
+							{max 0.2592 0.0778}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.85}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xff514235}
+				}
+			}
+		}
+	}
+}

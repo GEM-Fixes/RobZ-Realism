@@ -123,11 +123,11 @@
 		}
 		{particleinit
 			{speed 0.05 0.05}
-			{lifetime 6.5 2.5}
+			{lifetime 2.275 0.875}
 		}
 		{timetolive 0.01}
-		{totalparticles 150}
-		{particlesinblock 150}
+		{totalparticles 68}
+		{particlesinblock 68}
 	}
 	{mover
 		{damping 1}
@@ -175,8 +175,8 @@
 			{lifetime 3.25 0.25}
 		}
 		{timetolive 0.1}
-		{totalparticles 10}
-		{particlesinblock 10}
+		{totalparticles 8}
+		{particlesinblock 8}
 	}
 	{mover
 		{damping 0.81}
@@ -200,13 +200,13 @@
 				}
 				{scale 1
 					{linear
-						{min 0.55 0.15}
-						{max 3.25 0.25}
+						{min 0.495 0.135}
+						{max 2.34 0.18}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.9}
+						{min 0.944}
 						{max 0}
 					}
 				}
@@ -225,13 +225,13 @@
 				}
 				{scale 1
 					{linear
-						{min 0.25 0.05}
-						{max 0.325 0.025}
+						{min 0.225 0.045}
+						{max 0.234 0.018}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.5}
+						{min 0.58}
 						{max 0}
 					}
 				}
@@ -251,13 +251,13 @@
 				}
 				{scale 1
 					{linear
-						{min 0.25 0.05}
-						{max 0.325 0.025}
+						{min 0.225 0.045}
+						{max 0.234 0.018}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.5}
+						{min 0.58}
 						{max 0}
 					}
 				}
@@ -276,11 +276,11 @@
 		}
 		{particleinit
 			{speed 5 3}
-			{lifetime 4.5 0.5}
+			{lifetime 4.05 0.45}
 		}
 		{timetolive 0.1}
-		{totalparticles 10}
-		{particlesinblock 10}
+		{totalparticles 8}
+		{particlesinblock 8}
 	}
 	{mover
 		{damping 0.9}
@@ -307,13 +307,13 @@
 				}
 				{scale 1
 					{linear
-						{min 0.75 0.25}
-						{max 1.95 0.05}
+						{min 0.675 0.225}
+						{max 1.404 0.036}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.4}
+						{min 0.472}
 						{max 0}
 					}
 				}
@@ -437,11 +437,11 @@
 		}
 		{particleinit
 			{speed 4 4}
-			{lifetime 4.5 0.5}
+			{lifetime 4.05 0.45}
 		}
 		{timetolive 0.1}
-		{totalparticles 7}
-		{particlesinblock 7}
+		{totalparticles 6}
+		{particlesinblock 6}
 	}
 	{mover
 		{damping 0.9}
@@ -468,13 +468,13 @@
 				}
 				{scale 1
 					{linear
-						{min 1.25 0.75}
-						{max 2.5 0.5}
+						{min 1.125 0.675}
+						{max 1.8 0.36}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.4}
+						{min 0.472}
 						{max 0}
 					}
 				}
@@ -495,8 +495,8 @@
 			{speed 12 5}
 			{lifetime 1.5 0.5}
 		}
-		{totalparticles 35}
-		{particlesinblock 35}
+		{totalparticles 28}
+		{particlesinblock 28}
 		{timetolive 0.1}
 	}
 	{mover
@@ -598,11 +598,11 @@
 		}
 		{particleinit
 			{speed 1 1}
-			{lifetime 10.5 2.5}
+			{lifetime 5.775 1.375}
 		}
 		{timetolive 0.1}
-		{totalparticles 15}
-		{particlesinblock 15}
+		{totalparticles 12}
+		{particlesinblock 12}
 	}
 	{mover
 		{damping 0.98}
@@ -626,13 +626,13 @@
 				}
 				{scale 1
 					{linear
-						{min 0.55 0.15}
-						{max 3.5 0.5}
+						{min 0.495 0.135}
+						{max 2.52 0.36}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.9}
+						{min 0.944}
 						{max 0}
 					}
 				}
@@ -651,13 +651,13 @@
 				}
 				{scale 1
 					{linear
-						{min 0.3 0.1}
-						{max 0.6 0.2}
+						{min 0.27 0.09}
+						{max 0.432 0.144}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.45 0.15}
+						{min 0.526 0.175}
 						{max 0}
 					}
 					{## peak
@@ -681,13 +681,13 @@
 				}
 				{scale 1
 					{linear
-						{min 0.25 0.05}
-						{max 0.325 0.025}
+						{min 0.225 0.045}
+						{max 0.234 0.018}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.5}
+						{min 0.58}
 						{max 0}
 					}
 				}
@@ -706,11 +706,11 @@
 		}
 		{particleinit
 			{speed 1 1}
-			{lifetime 10.5 2.5}
+			{lifetime 5.775 1.375}
 		}
 		{timetolive 0.1}
-		{totalparticles 15}
-		{particlesinblock 15}
+		{totalparticles 12}
+		{particlesinblock 12}
 	}
 	{mover
 		{damping 0.98}
@@ -734,13 +734,13 @@
 				}
 				{scale 1
 					{linear
-						{min 2 1}
-						{max 4.5 1.5}
+						{min 1.8 0.9}
+						{max 3.24 1.08}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.8 0.2}
+						{min 0.866 0.217}
 						{max 0}
 					}
 				}
@@ -759,11 +759,11 @@
 		}
 		{particleinit
 			{speed 1 1}
-			{lifetime 10.5 2.5}
+			{lifetime 5.775 1.375}
 		}
 		{timetolive 0.1}
-		{totalparticles 10}
-		{particlesinblock 10}
+		{totalparticles 8}
+		{particlesinblock 8}
 	}
 	{mover
 		{damping 0.98}
@@ -787,13 +787,13 @@
 				}
 				{scale 1
 					{linear
-						{min 2 1}
-						{max 4.5 1.5}
+						{min 1.8 0.9}
+						{max 3.24 1.08}
 					}
 				}
 				{visibility 1
 					{linear
-						{min 0.4 0.1}
+						{min 0.472 0.118}
 						{max 0}
 					}
 				}
@@ -812,8 +812,8 @@
 			{speed 20 10}
 			{lifetime 0.35 0.15}
 		}
-		{totalparticles 35}
-		{particlesinblock 35}
+		{totalparticles 28}
+		{particlesinblock 28}
 		{timetolive 0.1}
 	}
 	{mover

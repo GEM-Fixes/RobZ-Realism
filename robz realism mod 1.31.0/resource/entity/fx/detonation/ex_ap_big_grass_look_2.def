@@ -1,0 +1,385 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_ap_big.def: change that file or the script
+{fx
+	{#+ particleview "turf column"
+		{generator
+			{totalparticles 15}
+			{particlesinblock 15}
+			{emissionarea
+				{radius 3.75 3.75}
+				{alpha0 0}
+				{alpha1 5.85}
+			}
+			{particleinit
+				{speed 8.0298 3.5923}
+				{lifetime 1.9919 0.4}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.99}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp2a"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 25}
+						}
+					}
+					{scalex 1
+						{npower
+							{min 0.12 0.0375}
+							{max 0.312 0.0975}
+							{pow 0.5}
+						}
+					}
+					{scaley 1
+						{npower
+							{min 0.225 0.075}
+							{max 0.585 0.195}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 2}
+						}
+					}
+					{highlight 0xff775c3f}
+				}
+			}
+		}
+	}
+	{#+ particleview "turf spray"
+		{generator
+			{totalparticles 4}
+			{particlesinblock 4}
+			{emissionarea
+				{radius 3 3}
+				{alpha0 0}
+				{alpha1 9.1}
+			}
+			{particleinit
+				{speed 3.8036 1.4791}
+				{lifetime 0.7794 0.2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.05}
+			}
+			{damping 0.96}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 1
+						{npower
+							{min 0.135 0.0375}
+							{max 0.405 0.1125}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.6}
+						}
+					}
+					{highlight 0xff674f36}
+				}
+			}
+		}
+	}
+	{#+ particleview "turf clods"
+		{generator
+			{totalparticles 55}
+			{particlesinblock 55}
+			{emissionarea
+				{radius 4.5 4.5}
+				{alpha0 0}
+				{alpha1 27.3}
+			}
+			{particleinit
+				{speed 5.494 3.1697}
+				{lifetime 3.6 0.8}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.995}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.1126 0.0693}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff5e4936}
+				}
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.1126 0.0693}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff5e4936}
+				}
+				{sprite "$/particle/pieces"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.1126 0.0693}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff5e4936}
+				}
+			}
+		}
+	}
+	{#+ particleview "turf rain"
+		{generator
+			{totalparticles 8}
+			{particlesinblock 8}
+			{emissionarea
+				{radius 7.5 7.5}
+				{alpha0 0}
+				{alpha1 10.4}
+			}
+			{particleinit
+				{speed 7.3959 2.6414}
+				{lifetime 2.5981 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.975}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_new_003"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 20}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.15 0.045}
+							{max 0.36 0.108}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.85}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xff56422f}
+				}
+			}
+		}
+	}
+	{#+ particleview "turf sods"
+		{generator
+			{totalparticles 13}
+			{particlesinblock 13}
+			{emissionarea
+				{radius 4.5 4.5}
+				{alpha0 0}
+				{alpha1 26}
+			}
+			{particleinit
+				{speed 5.2827 2.5358}
+				{lifetime 3.4 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.995}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/pieces"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 300}
+						}
+					}
+					{scale 0.1126 0.0433}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff727f46}
+				}
+			}
+		}
+	}
+	{#+ particleview "soil puff"
+		{generator
+			{totalparticles 7}
+			{particlesinblock 7}
+			{emissionarea
+				{radius 5.4 5.4}
+				{alpha0 0}
+				{alpha1 27.3}
+			}
+			{particleinit
+				{speed 3.4721 1.5046}
+				{lifetime 4.3639 1}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 5}
+		{mover
+			{gravity
+				{value 0.001}
+			}
+			{damping 0.945}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 50}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.117 0.036}
+							{max 0.3393 0.1044}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.8}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xffad9572}
+				}
+			}
+		}
+	}
+}

@@ -29,7 +29,7 @@
 			{spawn "smoke_shell"}
 ;			else stuff "big mortar_smoke"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_smoke, the branch never ran; kept as comment, was a live branch
 ;			{spawn "mortar_smoke"}
-;			{spawn "ex_bul_sm2"}
+;			{spawn "ex_bul_sm_rock"}
 			else stuff "medium_smoke"
 			{spawn "ex_arm_big"}
 			{spawn "smoke_shell_medium"}
@@ -90,7 +90,7 @@
 			else stuff "plasma"
 			{spawn "ex_bul_plasma"}
 			else stuff "small bullet"
-			{spawn "ex_bul_sm"}
+			{spawn "ex_bul_sm_rock"}
 			else stuff "zenite fg"
 			{spawn "ex_fg_zenite"}
 			{spawn "grenade_shellhole" terrain_texmod}
@@ -98,15 +98,15 @@
 			{spawn "ex_bul_zenit"}
 			{spawn "shellhole_small"}
 			else stuff "bullet hmgun inc"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_rock"}
 			{spawn "ex_bul_heavy_inc"}
 			else stuff "bullet hmgun"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_rock"}
 			else stuff "rifle_fg"
-			{spawn "ex_bul_big"}
+			{spawn "ex_bul_big_rock"}
 			{spawn "ex_bul_heavy_inc"}
 			else stuff "bullet"
-			{spawn "ex_bul_big"}
+			{spawn "ex_bul_big_rock"}
 			else stuff "mortar"
 			{spawn "ex_mort_big"}
 			{spawn "shellhole_big"}
@@ -115,13 +115,13 @@
 			;------------------ Normand Pack
 			;------------------ HEAT FX
 			else stuff "heat_small"
-			{spawn "ex_heat_small"}
+			{spawn "ex_heat_small_rock"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "heat_medium"
-			{spawn "ex_heat_medium"}
+			{spawn "ex_heat_medium_rock"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "heat_big"
-			{spawn "ex_heat_big"}
+			{spawn "ex_heat_big_rock"}
 			{spawn "crater_small" terrain_texmod}
 			;------------------ HEAT FX
 			;------------------ radioman arty call-in -------------------
@@ -152,7 +152,7 @@
 			else stuff "ap3 shell"
 			{spawn "ex_fg_minimum_rock"}
 			else stuff "bullet15"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_rock"}
 			else stuff "incendiary_med"
 			{spawn "ex_incendiary_med"}
 			else stuff "nebel incendiary"
@@ -180,7 +180,7 @@
 			else stuff "shell size_minimum fg"
 			{spawn "ex_fg_minimum_rock"}
 			else stuff "shell size_minimum"
-			{spawn "ex_ap_minimum"}
+			{spawn "ex_ap_minimum_rock"}
 			{spawn "shellhole_small"}
 			else stuff "shell big size_small fg"
 			{spawn "ex_fg_small_rock"}
@@ -189,19 +189,19 @@
 			{spawn "ex_fg_small_rock"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "shell size_small"
-			{spawn "ex_ap_small"}
+			{spawn "ex_ap_small_rock"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"
 			{spawn "ex_fg_medium_rock"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell size_medium"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_medium_rock"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_big fg"
 			{spawn "ex_fg_big_rock"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_big"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_big_rock"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_maximum"
 			{spawn "ex_fg_maximum_rock"}

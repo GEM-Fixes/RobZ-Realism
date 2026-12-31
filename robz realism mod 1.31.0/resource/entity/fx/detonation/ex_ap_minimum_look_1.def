@@ -1,0 +1,278 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_ap_minimum.def: change that file or the script
+{fx
+	{#+ particleview "soil jet"
+		{generator
+			{totalparticles 8}
+			{particlesinblock 8}
+			{emissionarea
+				{radius 2.4 2.4}
+				{alpha0 0}
+				{alpha1 12}
+			}
+			{particleinit
+				{speed 3.7181 1.7041}
+				{lifetime 1.1619 0.3}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.13}
+			}
+			{damping 0.985}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp2a"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 25}
+						}
+					}
+					{scalex 1
+						{npower
+							{min 0.078 0.024}
+							{max 0.1794 0.0552}
+							{pow 0.5}
+						}
+					}
+					{scaley 1
+						{npower
+							{min 0.144 0.048}
+							{max 0.3312 0.1104}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.6}
+						}
+					}
+					{highlight 0xff8a7252}
+				}
+			}
+		}
+	}
+	{#+ particleview "soil clods"
+		{generator
+			{totalparticles 21}
+			{particlesinblock 21}
+			{emissionarea
+				{radius 2.4 2.4}
+				{alpha0 0}
+				{alpha1 42}
+			}
+			{particleinit
+				{speed 3.5631 2.014}
+				{lifetime 2.8 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.993}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.093 0.0465}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff8c7658}
+				}
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.093 0.0465}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff8c7658}
+				}
+				{sprite "$/particle/pieces"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.093 0.0465}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff8c7658}
+				}
+			}
+		}
+	}
+	{#+ particleview "soil puff"
+		{generator
+			{totalparticles 7}
+			{particlesinblock 7}
+			{emissionarea
+				{radius 3.6 3.6}
+				{alpha0 0}
+				{alpha1 42}
+			}
+			{particleinit
+				{speed 2.3238 1.007}
+				{lifetime 3.5631 1}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 5}
+		{mover
+			{gravity
+				{value 0.001}
+			}
+			{damping 0.945}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 50}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.078 0.024}
+							{max 0.2262 0.0696}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.8}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xffbca27c}
+				}
+			}
+		}
+	}
+	{#+ particleview "soil haze"
+		{generator
+			{totalparticles 3}
+			{particlesinblock 3}
+			{emissionarea
+				{radius 5.4 5.4}
+				{alpha0 0}
+				{alpha1 80}
+			}
+			{particleinit
+				{speed 1.5492 0.6971}
+				{lifetime 5.4222 1.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 6}
+		{mover
+			{gravity
+				{value -0.001}
+			}
+			{damping 0.955}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 50}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.102 0.03}
+							{max 0.2856 0.084}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.5}
+							{max 0}
+							{pow 1.1}
+						}
+					}
+					{highlight 0xffa89070}
+				}
+			}
+		}
+	}
+}

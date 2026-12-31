@@ -1,0 +1,172 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_ap_minimum.def: change that file or the script
+{fx
+	{#+ particleview "soil fan"
+		{generator
+			{totalparticles 6}
+			{particlesinblock 6}
+			{emissionarea
+				{radius 2.4 2.4}
+				{alpha0 0}
+				{alpha1 22.1}
+			}
+			{particleinit
+				{speed 4.7251 2.079}
+				{lifetime 1.2394 0.35}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.12}
+			}
+			{damping 0.98}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_new_001"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 25}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.066 0.021}
+							{max 0.1848 0.0588}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.5}
+						}
+					}
+					{highlight 0xffbda379}
+				}
+			}
+		}
+	}
+	{#+ particleview "soil sand"
+		{generator
+			{totalparticles 10}
+			{particlesinblock 10}
+			{emissionarea
+				{radius 4.8 4.8}
+				{alpha0 0}
+				{alpha1 37.7}
+			}
+			{particleinit
+				{speed 2.7405 1.7955}
+				{lifetime 3.873 1}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 5}
+		{mover
+			{gravity
+				{value 0.002}
+			}
+			{damping 0.945}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 40}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.078 0.024}
+							{max 0.234 0.072}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.62}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xffad9772}
+				}
+			}
+		}
+	}
+	{#+ particleview "soil haze"
+		{generator
+			{totalparticles 7}
+			{particlesinblock 7}
+			{emissionarea
+				{radius 12 12}
+				{alpha0 0}
+				{alpha1 54.6}
+			}
+			{particleinit
+				{speed 1.6065 1.134}
+				{lifetime 6.9714 2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 6}
+		{mover
+			{gravity
+				{value -0.001}
+			}
+			{damping 0.96}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 50}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.114 0.036}
+							{max 0.3306 0.1044}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.36}
+							{max 0}
+							{pow 1.1}
+						}
+					}
+					{highlight 0xffa6906b}
+				}
+			}
+		}
+	}
+}

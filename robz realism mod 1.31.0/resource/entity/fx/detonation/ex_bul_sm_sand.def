@@ -1,0 +1,189 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_bul_sm.def: change that file or the script
+{fx
+	{sound "hit/small/ground"}
+	{#+ spriteview mark
+		{sprite "$/explosion/woronka5"
+			{visibility 1
+				{linear
+					{min 1}
+					{max 0}
+				}
+			}
+			{timer
+				{mode play }
+				{duration 20}
+			}
+			{scale 0.15}
+		}
+		{ground}
+		{layer grounddynamic}
+		{notifyowner}
+		{autovisible}
+	}
+	{#+ particleview "bullet jet"
+		{generator
+			{totalparticles 4}
+			{particlesinblock 4}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 27}
+			}
+			{particleinit
+				{speed 1.7441 0.805}
+				{lifetime 0.6037 0.2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.96}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90}
+					{scalex 1
+						{npower
+							{min 0.0248 0.0081}
+							{max 0.0594 0.0194}
+							{pow 0.5}
+						}
+					}
+					{scaley 1
+						{npower
+							{min 0.0117 0.0036}
+							{max 0.0281 0.0086}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.3}
+						}
+					}
+					{highlight 0xffb89c70}
+				}
+				{flags trace }
+			}
+		}
+	}
+	{#+ particleview "bullet puff"
+		{generator
+			{totalparticles 5}
+			{particlesinblock 5}
+			{emissionarea
+				{radius 0.9 0.9}
+				{alpha0 0}
+				{alpha1 70}
+			}
+			{particleinit
+				{speed 0.9391 0.6037}
+				{lifetime 2.0125 0.9}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.001}
+			}
+			{damping 0.94}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 60}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.0225 0.0081}
+							{max 0.063 0.0227}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.8}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xffa8906a}
+				}
+			}
+		}
+	}
+	{#+ particleview "bullet grains"
+		{generator
+			{totalparticles 3}
+			{particlesinblock 3}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 32}
+			}
+			{particleinit
+				{speed 1.61 0.6708}
+				{lifetime 0.6037 0.2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.11}
+			}
+			{damping 0.975}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_new_001"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 1
+						{npower
+							{min 0.0203 0.0067}
+							{max 0.0527 0.0175}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.5}
+						}
+					}
+					{highlight 0xffc8ac80}
+				}
+			}
+		}
+	}
+}

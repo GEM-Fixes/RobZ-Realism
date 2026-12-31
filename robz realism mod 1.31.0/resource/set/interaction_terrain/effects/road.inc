@@ -35,13 +35,13 @@
 			;------------------ Normand Pack
 			;------------------ HEAT FX
 			else stuff "heat_small"
-			{spawn "ex_heat_small"}
+			{spawn "ex_heat_small_road"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "heat_medium"
-			{spawn "ex_heat_medium"}
+			{spawn "ex_heat_medium_road"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "heat_big"
-			{spawn "ex_heat_big"}
+			{spawn "ex_heat_big_road"}
 			{spawn "crater_small" terrain_texmod}
 			;------------------ HEAT FX
 			;------------------ radioman arty call-in -------------------
@@ -89,7 +89,7 @@
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
 			else stuff "bullet15"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_road"}
 			else stuff "incendiary_med"
 			{spawn "ex_incendiary_med"}
 			else stuff "nebel incendiary"
@@ -137,7 +137,7 @@
 			else stuff "plasma"
 			{spawn "ex_bul_plasma"}
 			else stuff "small bullet"
-			{spawn "ex_bul_sm"}
+			{spawn "ex_bul_sm_road"}
 			else stuff "zenite fg"
 			{spawn "ex_fg_zenite"}
 			{spawn "grenade_shellhole" terrain_texmod}
@@ -145,15 +145,15 @@
 			{spawn "ex_bul_zenit"}
 			{spawn "shellhole_small"}
 			else stuff "bullet hmgun inc"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_road"}
 			{spawn "ex_bul_heavy_inc"}
 			else stuff "bullet hmgun"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_road"}
 			else stuff "rifle_fg"
-			{spawn "ex_bul_big"}
+			{spawn "ex_bul_big_road"}
 			{spawn "ex_bul_heavy_inc"}
 			else stuff "bullet"
-			{spawn "ex_bul_big"}
+			{spawn "ex_bul_big_road"}
 			else stuff "mortar"
 			{spawn "ex_mort_big"}
 			{spawn "shellhole_big_road"}
@@ -170,7 +170,7 @@
 			{spawn "ex_fg_minimum_road"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "shell size_minimum"
-			{spawn "ex_ap_minimum"}
+			{spawn "ex_ap_minimum_road"}
 			{spawn "shellhole_small"}
 			else stuff "shell big size_small fg"
 			{spawn "ex_fg_small_road"}
@@ -179,19 +179,19 @@
 			{spawn "ex_fg_small_road"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "shell size_small"
-			{spawn "ex_ap_small"}
+			{spawn "ex_ap_small_road"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"
 			{spawn "ex_fg_medium_road"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell size_medium"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_medium_road"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_big fg"
 			{spawn "ex_fg_big_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_big"
-			{spawn "ex_ap_big"}
+			{spawn "ex_ap_big_road"}
 			{spawn "shellhole_big"}
 			else stuff "shell size_maximum"
 			{spawn "ex_fg_maximum_road"}
@@ -278,13 +278,13 @@
 			;------------------ Normand Pack
 			;------------------ HEAT FX
 			else stuff "heat_small"
-			{spawn "ex_heat_small"}
+			{spawn "ex_heat_small_road"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "heat_medium"
-			{spawn "ex_heat_medium"}
+			{spawn "ex_heat_medium_road"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "heat_big"
-			{spawn "ex_heat_big"}
+			{spawn "ex_heat_big_road"}
 			{spawn "crater_small" terrain_texmod}
 			;------------------ HEAT FX
 			;------------------ radioman arty call-in -------------------
@@ -330,7 +330,7 @@
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
 			else stuff "bullet15"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_road"}
 			else stuff "incendiary_med"
 			{spawn "ex_incendiary_med"}
 			else stuff "nebel incendiary"
@@ -378,7 +378,7 @@
 			else stuff "plasma"
 			{spawn "ex_bul_plasma"}
 			else stuff "small bullet"
-			{spawn "ex_bul_sm"}
+			{spawn "ex_bul_sm_road"}
 			else stuff "zenite fg"
 			{spawn "ex_fg_zenite"}
 			{spawn "grenade_shellhole" terrain_texmod}
@@ -386,15 +386,15 @@
 			{spawn "ex_bul_zenit"}
 			{spawn "shellhole_small"}
 			else stuff "bullet hmgun inc"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_road"}
 			{spawn "ex_bul_heavy_inc"}
 			else stuff "bullet hmgun"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_road"}
 			else stuff "rifle_fg"
-			{spawn "ex_bul_big"}
+			{spawn "ex_bul_big_road"}
 			{spawn "ex_bul_heavy_inc"}
 			else stuff "bullet"
-			{spawn "ex_bul_big"}
+			{spawn "ex_bul_big_road"}
 			else stuff "big mortar"
 			{spawn "ex_mort_big"}
 			{spawn "shellhole_big"}
@@ -408,25 +408,25 @@
 			{spawn "ex_fg_minimum_road"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "shell size_minimum"
-			{spawn "ex_ap_minimum"}
+			{spawn "ex_ap_minimum_road"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_small fg"
 			{spawn "ex_fg_small_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_small"
-			{spawn "ex_ap_small"}
+			{spawn "ex_ap_small_road"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"
 			{spawn "ex_fg_medium_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_medium"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_medium_road"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_big fg"
 			{spawn "ex_fg_big_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_big"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_big_road"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_maximum"
 			{spawn "ex_fg_maximum_road"}

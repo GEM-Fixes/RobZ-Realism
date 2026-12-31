@@ -34,11 +34,11 @@
 			;------------------ Normand Pack
 			;------------------ HEAT FX
 			else stuff "heat_small"
-			{spawn "ex_heat_small"}
+			{spawn "ex_heat_small_rock"}
 			else stuff "heat_medium"
-			{spawn "ex_heat_medium"}
+			{spawn "ex_heat_medium_rock"}
 			else stuff "heat_big"
-			{spawn "ex_heat_big"}
+			{spawn "ex_heat_big_rock"}
 			;------------------ HEAT FX
 			;------------------ radioman arty call-in -------------------
 
@@ -82,7 +82,7 @@
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
 			else stuff "bullet15"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_rock"}
 			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
 			{spawn "shockwave"}
 			{spawn "ex_fg_small_rock"}
@@ -127,7 +127,7 @@
 			else stuff "plasma"
 			{spawn "ex_bul_plasma"}
 			else stuff "small bullet"
-			{spawn "ex_bul_sm"}
+			{spawn "ex_bul_sm_rock"}
 			else stuff "zenite fg"
 			{spawn "ex_fg_zenite"}
 			{spawn "grenade_shellhole" terrain_texmod}
@@ -135,15 +135,15 @@
 			{spawn "ex_bul_zenit"}
 			{spawn "shellhole_small"}
 			else stuff "bullet hmgun inc"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_rock"}
 			{spawn "ex_bul_heavy_inc"}
 			else stuff "bullet hmgun"
-			{spawn "ex_bul_heavy"}
+			{spawn "ex_bul_heavy_rock"}
 			else stuff "rifle_fg"
-			{spawn "ex_bul_big"}
+			{spawn "ex_bul_big_rock"}
 			{spawn "ex_bul_heavy_inc"}
 			else stuff "bullet"
-			{spawn "ex_bul_big"}
+			{spawn "ex_bul_big_rock"}
 			else stuff "big mortar"
 			{spawn "ex_mort_big"}
 ;			else stuff "mortar_smoke"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_smoke, the branch never ran; kept as comment, was a live branch
@@ -154,26 +154,26 @@
 			else stuff "shell size_minimum fg"
 			{spawn "ex_fg_minimum_rock"}
 			else stuff "shell size_minimum"
-			{spawn "ex_ap_minimum"}
+			{spawn "ex_ap_minimum_rock"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_small fg"
 			{spawn "shockwave"}
 			{spawn "ex_fg_small_rock"}
 			else stuff "shell size_small"
 			{spawn "shockwave"}
-			{spawn "ex_ap_small"}
+			{spawn "ex_ap_small_rock"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"
 			{spawn "ex_fg_medium_rock"}
 			;{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_medium"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_medium_rock"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_big fg"
 			{spawn "ex_fg_big_rock"}
 			;{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_big"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_big_rock"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_maximum"
 			{spawn "shockwave"}
@@ -279,7 +279,7 @@
 			else stuff "wp ammo"
 			{spawn "ex_wp"}
 			else stuff "bullet15"
-			{spawn "ex_bul_heavy"}
+			{spawn "wood_hit_bul"}
 			else stuff "incendiary_med"
 			{spawn "ex_incendiary_med"}
 			else stuff "nebel incendiary"
@@ -297,7 +297,7 @@
 			else stuff "grenade"
 			{spawn "ex_grenade_sm"}
 			else stuff "small bullet"
-			{spawn "ex_bul_sm"}
+			{spawn "wood_hit_bul"}
 			else stuff "zenite"
 			{spawn "ex_bul_zenit"}
 			else stuff "rifle_fg"
@@ -321,30 +321,30 @@
 			{spawn "ex_bomb_big_wood"}
 			; 2026-12-25 owner: "Fix the missing ones as you see fit": HEAT and the size steps of ground.inc on the wooden deck (wood bursts, no craters). Was: every HE shell from 20 mm up reached "big shell fg"/"shell fg" below (ex_anti_big_wood, the single mega-bomb sample wob_he_s6), HEAT and APCR gave nothing, AP an HE burst
 			else stuff "heat_small"	; 2026-12-25 sndfix
-			{spawn "ex_heat_small"}
+			{spawn "ex_heat_small_wood"}
 			else stuff "heat_medium"	; 2026-12-25 sndfix
-			{spawn "ex_heat_medium"}
+			{spawn "ex_heat_medium_wood"}
 			else stuff "heat_big"	; 2026-12-25 sndfix
-			{spawn "ex_heat_big"}
+			{spawn "ex_heat_big_wood"}
 			else stuff "shell size_minimum fg"	; 2026-12-25 sndfix
 			{spawn "ex_fg_minimum_wood"}
 			else stuff "shell size_minimum"	; 2026-12-25 sndfix
-			{spawn "ex_ap_minimum"}
+			{spawn "ex_ap_minimum_wood"}
 			else stuff "shell size_small fg"	; 2026-12-25 sndfix
 			{spawn "shockwave"}
 			{spawn "ex_fg_small_wood"}
 			else stuff "shell size_small"	; 2026-12-25 sndfix
-			{spawn "ex_ap_small"}
+			{spawn "ex_ap_small_wood"}
 			else stuff "shell size_medium fg"	; 2026-12-25 sndfix
 			{spawn "shockwave"}
 			{spawn "ex_fg_medium_wood"}
 			else stuff "shell size_medium"	; 2026-12-25 sndfix
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_medium_wood"}
 			else stuff "shell size_big fg"	; 2026-12-25 sndfix
 			{spawn "shockwave"}
 			{spawn "ex_fg_big"}
 			else stuff "shell size_big"	; 2026-12-25 sndfix
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_big_wood"}
 			else stuff "shell size_maximum"	; 2026-12-25 sndfix
 			{spawn "shockwave"}
 			{spawn "ex_fg_maximum"}
@@ -352,7 +352,7 @@
 			{spawn "shockwave"}
 			{spawn "ex_anti_big_wood"}
 			else stuff "big shell ap"
-			{spawn "ex_ap_medium"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": big AP shells without a size tag made an HE burst; AP impact as ground.inc:188. Was: {spawn "ex_mort_big_wood"}
+			{spawn "ex_ap_medium_wood"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": big AP shells without a size tag made an HE burst; AP impact as ground.inc:188. Was: {spawn "ex_mort_big_wood"}
 			else stuff "small shell fg"
 			{spawn "shockwave"}
 			{spawn "ex_fg_small_wood"}

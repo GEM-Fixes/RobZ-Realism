@@ -1,0 +1,188 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_bul_sm.def: change that file or the script
+{fx
+	{sound "hit/small/ground"}
+	{#+ spriteview mark
+		{sprite "$/explosion/woronka5"
+			{visibility 1
+				{linear
+					{min 1}
+					{max 0}
+				}
+			}
+			{timer
+				{mode play }
+				{duration 20}
+			}
+			{scale 0.15}
+		}
+		{ground}
+		{layer grounddynamic}
+		{notifyowner}
+		{autovisible}
+	}
+	{#+ particleview "bullet jet"
+		{generator
+			{totalparticles 3}
+			{particlesinblock 3}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 9}
+			}
+			{particleinit
+				{speed 2.2137 0.7379}
+				{lifetime 0.5367 0.2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.95}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp2a"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90}
+					{scalex 1
+						{npower
+							{min 0.0675 0.0225}
+							{max 0.1485 0.0495}
+							{pow 0.5}
+						}
+					}
+					{scaley 1
+						{npower
+							{min 0.0248 0.0081}
+							{max 0.0545 0.0178}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.95}
+							{max 0}
+							{pow 1}
+						}
+					}
+					{highlight 0xff5a493a}
+				}
+				{flags trace }
+			}
+		}
+	}
+	{#+ particleview "bullet clods"
+		{generator
+			{totalparticles 7}
+			{particlesinblock 7}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 50}
+			}
+			{particleinit
+				{speed 1.7441 1.0062}
+				{lifetime 1.4 0.4}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.99}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 420}
+						}
+					}
+					{scale 0.0671 0.0335}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xff54443a}
+				}
+			}
+		}
+	}
+	{#+ particleview "bullet spray"
+		{generator
+			{totalparticles 2}
+			{particlesinblock 2}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 22}
+			}
+			{particleinit
+				{speed 1.2075 0.4696}
+				{lifetime 0.4696 0.15}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.08}
+			}
+			{damping 0.96}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 1
+						{npower
+							{min 0.018 0.0054}
+							{max 0.0468 0.014}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.4}
+						}
+					}
+					{highlight 0xff5c4a3a}
+				}
+			}
+		}
+	}
+}

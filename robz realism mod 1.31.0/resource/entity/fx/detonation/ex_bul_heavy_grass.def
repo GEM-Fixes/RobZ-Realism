@@ -1,0 +1,248 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_bul_heavy.def: change that file or the script
+{fx
+	{sound "hit/small/ground"}
+	{#+ spriteview mark
+		{sprite "$/explosion/woronka5"
+			{visibility 1
+				{linear
+					{min 1}
+					{max 0}
+				}
+			}
+			{timer
+				{mode play }
+				{duration 20}
+			}
+			{scale 0.15}
+		}
+		{ground}
+		{layer grounddynamic}
+		{notifyowner}
+		{autovisible}
+	}
+	{#+ particleview "bullet jet"
+		{generator
+			{totalparticles 2}
+			{particlesinblock 2}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 9}
+			}
+			{particleinit
+				{speed 2.475 1.1}
+				{lifetime 0.8 0.2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.95}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp2a"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90}
+					{scalex 1
+						{npower
+							{min 0.1125 0.05}
+							{max 0.2475 0.11}
+							{pow 0.5}
+						}
+					}
+					{scaley 1
+						{npower
+							{min 0.055 0.018}
+							{max 0.121 0.0396}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.95}
+							{max 0}
+							{pow 1}
+						}
+					}
+					{highlight 0xff66563e}
+				}
+				{flags trace }
+			}
+		}
+	}
+	{#+ particleview "bullet clods"
+		{generator
+			{totalparticles 3}
+			{particlesinblock 3}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 42}
+			}
+			{particleinit
+				{speed 2.6 1.5}
+				{lifetime 1.4 0.4}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.99}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 420}
+						}
+					}
+					{scale 0.1 0.05}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xff6a5a42}
+				}
+			}
+		}
+	}
+	{#+ particleview "bullet clods"
+		{generator
+			{totalparticles 3}
+			{particlesinblock 3}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 42}
+			}
+			{particleinit
+				{speed 2.6 1.5}
+				{lifetime 1.4 0.4}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.99}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/pieces"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 420}
+						}
+					}
+					{scale 0.07 0.035}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xff7c8a4c}
+				}
+			}
+		}
+	}
+	{#+ particleview "bullet puff"
+		{generator
+			{totalparticles 4}
+			{particlesinblock 4}
+			{emissionarea
+				{radius 2 2}
+				{alpha0 0}
+				{alpha1 40}
+			}
+			{particleinit
+				{speed 1.4 0.9}
+				{lifetime 2.4 0.72}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.001}
+			}
+			{damping 0.94}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 60}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.0425 0.0153}
+							{max 0.119 0.0428}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.75}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xffa09276}
+				}
+			}
+		}
+	}
+}

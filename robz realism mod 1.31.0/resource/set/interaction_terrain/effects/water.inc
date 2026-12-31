@@ -296,22 +296,22 @@
 			{spawn "ex_fg_minimum"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "shell size_minimum"
-			{spawn "ex_ap_minimum"}
+			{spawn "ex_ap_minimum_mud"}
 			else stuff "shell size_small fg"
 			{spawn "ex_fg_small"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_small"
-			{spawn "ex_ap_small"}
+			{spawn "ex_ap_small_mud"}
 			else stuff "shell size_medium fg"
 			{spawn "ex_fg_medium"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_medium"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_medium_mud"}
 			else stuff "shell size_big fg"
 			{spawn "ex_fg_big"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_big"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_big_mud"}
 			else stuff "shell size_maximum"
 			{spawn "ex_fg_maximum"}
 			{spawn "crater_big" terrain_texmod}

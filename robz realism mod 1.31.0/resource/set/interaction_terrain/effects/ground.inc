@@ -203,7 +203,7 @@
 			{spawn "ex_fg_big"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_big"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_big"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_maximum"
 			{spawn "ex_fg_maximum"}

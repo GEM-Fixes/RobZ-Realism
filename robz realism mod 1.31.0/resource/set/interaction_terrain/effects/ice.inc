@@ -139,6 +139,8 @@
 			else stuff "rifle_fg"
 			{spawn "ex_bul_big_snow"}
 			{spawn "ex_bul_heavy_inc"}
+			else stuff "bullet hmgun"
+			{spawn "ex_bul_heavy_snow"}
 			else stuff "bullet"
 			{spawn "ex_bul_big_snow"}
 			else stuff "mortar"
@@ -165,24 +167,24 @@
 			else stuff "shell size_minimum fg"
 			{spawn "ex_fg_minimum_w"}
 			else stuff "shell size_minimum"
-			{spawn "ex_ap_minimum"}
+			{spawn "ex_ap_minimum_snow"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_small fg"
 			{spawn "ex_fg_small_w"}
 			else stuff "shell size_small"
-			{spawn "ex_ap_small"}
+			{spawn "ex_ap_small_snow"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"
 			{spawn "ex_fg_medium_w"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell size_medium"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_medium_snow"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_big fg"
 			{spawn "ex_fg_big_w"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_big"
-			{spawn "ex_ap_medium"}
+			{spawn "ex_ap_big_snow"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_maximum"
 			{spawn "ex_fg_maximum_w"}

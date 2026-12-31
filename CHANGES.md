@@ -12,6 +12,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Bullets, armour-piercing and HEAT shells by ground (2026-12-31, seen as single effects in the game, no full match)
+
+Pictures only; no damage value changed.
+- Bullets, armour-piercing and HEAT shells have their own hit on soil, grass, mud, sand, rock, roads and snow; shells and bullets on wooden bridges too.
+- Armour-piercing shells throw earth and dust without fire or black smoke. Three looks.
+- HEAT shells: a short flash and a small dark cloud in place of the big high-explosive one, less soil. Three looks. On steel the smoke is thinner and shorter.
+- HEAT hits higher than about 1 m raise no soil and show the debris of what they hit.
+- Sparks only on some of the hits, on rock and roads (HEAT also above the ground); a ricocheting tracer on some armour-piercing hits.
+- 122 to 155 mm armour-piercing shells use their own size, not the one of 100 mm.
+- Bullets on stone walls and wooden bridges have their own small hit.
+
 ## HE bursts: big shells, snow, trees, and hits above the ground (2026-12-31, seen as single effects in the game, no full match)
 
 Pictures only; no damage value changed.
