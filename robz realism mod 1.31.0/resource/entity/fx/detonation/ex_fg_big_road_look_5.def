@@ -1,0 +1,193 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_big.def: change that file or the script
+{fx
+	{#+ particleview "stone chips"
+		{generator
+			{totalparticles 10}
+			{particlesinblock 10}
+			{emissionarea
+				{radius 8.75 8.75}
+				{alpha0 0}
+				{alpha1 60}
+			}
+			{particleinit
+				{speed 7.1436 3.0955}
+				{lifetime 2 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.975}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_stone_new_001"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 160}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.2646 0.0794}
+							{max 0.6879 0.2064}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.8}
+						}
+					}
+					{highlight 0xff777575}
+				}
+			}
+		}
+	}
+	{#+ particleview "stone pieces"
+		{generator
+			{totalparticles 36}
+			{particlesinblock 36}
+			{emissionarea
+				{radius 8.75 8.75}
+				{alpha0 0}
+				{alpha1 66}
+			}
+			{particleinit
+				{speed 6.6673 3.5717}
+				{lifetime 3.2 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.995}
+			{collisions
+				{terrain}
+				{restitution 0.35}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/rock_2"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 540}
+						}
+					}
+					{scale 0.2117 0.1191}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xff777575}
+				}
+				{sprite "$/particle/rock_3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 540}
+						}
+					}
+					{scale 0.2117 0.1191}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xff777575}
+				}
+			}
+		}
+	}
+	{#+ particleview "road smoke"
+		{generator
+			{totalparticles 10}
+			{particlesinblock 10}
+			{emissionarea
+				{radius 8.75 8.75}
+				{alpha0 0}
+				{alpha1 30.8}
+			}
+			{particleinit
+				{speed 4.2332 2.1166}
+				{lifetime 2.6 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 5}
+		{mover
+			{gravity
+				{value -0.002}
+			}
+			{damping 0.95}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 70}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.28 0.0875}
+							{max 0.784 0.245}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.85}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xff888588}
+				}
+			}
+		}
+	}
+}

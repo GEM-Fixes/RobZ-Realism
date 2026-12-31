@@ -349,8 +349,8 @@
 }
 {#+ particleview "dust test darkgray"
 	{generator
-		{totalparticles 10}
-		{particlesinblock 10}
+		{totalparticles 6}
+		{particlesinblock 6}
 		{emissionarea
 			{radius 10 10}
 			{alpha0 45 45}
@@ -358,8 +358,8 @@
 			{distributionlaw sphere}
 		}
 		{particleinit
-			{speed 0.75 0.75}
-			{lifetime 8 2}
+			{speed 0.45 0.45}
+			{lifetime 3.6 0.9}
 		}
 		{axisz}
 		{timetolive 0.1}
@@ -387,8 +387,8 @@
 				}
 				{scale 1
 					{linear
-						{min 3 2}
-						{max 6.5 1.5}
+						{min 2.4 1.6}
+						{max 4.875 1.125}
 					}
 				}
 				{visibility 1
@@ -417,8 +417,8 @@
 				}
 				{scale 1
 					{linear
-						{min 1.5 0.5}
-						{max 3 1}
+						{min 1.2 0.4}
+						{max 2.25 0.75}
 					}
 				}
 				{visibility 1
@@ -447,8 +447,8 @@
 				}
 				{scale 1
 					{linear
-						{min 3 2}
-						{max 6.5 1.5}
+						{min 2.4 1.6}
+						{max 4.875 1.125}
 					}
 				}
 				{visibility 1
@@ -468,8 +468,8 @@
 }
 {#+ particleview "dust test gray"
 	{generator
-		{totalparticles 10}
-		{particlesinblock 10}
+		{totalparticles 6}
+		{particlesinblock 6}
 		{emissionarea
 			{radius 10 10}
 			{alpha0 180 180}
@@ -477,8 +477,8 @@
 			{distributionlaw sphere}
 		}
 		{particleinit
-			{speed 0.75 0.75}
-			{lifetime 8 2}
+			{speed 0.45 0.45}
+			{lifetime 3.6 0.9}
 		}
 		{axisz}
 		{timetolive 0.1}
@@ -506,8 +506,8 @@
 				}
 				{scale 1
 					{linear
-						{min 1.5 0.5}
-						{max 3 1}
+						{min 1.2 0.4}
+						{max 2.25 0.75}
 					}
 				}
 				{visibility 1
@@ -536,8 +536,8 @@
 				}
 				{scale 1
 					{linear
-						{min 3 2}
-						{max 6.5 1.5}
+						{min 2.4 1.6}
+						{max 4.875 1.125}
 					}
 				}
 				{visibility 1
@@ -557,8 +557,8 @@
 }
 {#+ particleview "dust test 2 black"
 	{generator
-		{totalparticles 10}
-		{particlesinblock 10}
+		{totalparticles 6}
+		{particlesinblock 6}
 		{emissionarea
 			{radius 10 10}
 			{alpha0 180 180}
@@ -566,8 +566,8 @@
 			{distributionlaw sphere}
 		}
 		{particleinit
-			{speed 0.4 0.4}
-			{lifetime 10.5 2.5}
+			{speed 0.24 0.24}
+			{lifetime 4.725 1.125}
 		}
 		{axisz}
 		{timetolive 0.1}
@@ -595,8 +595,8 @@
 				}
 				{scale 1
 					{linear
-						{min 0.2 0.1}
-						{max 0.55 0.25}
+						{min 0.16 0.08}
+						{max 0.4125 0.1875}
 					}
 				}
 				{visibility 1
@@ -616,8 +616,8 @@
 }
 {#+ particleview "dust test 2 black"
 	{generator
-		{totalparticles 15}
-		{particlesinblock 15}
+		{totalparticles 9}
+		{particlesinblock 9}
 		{emissionarea
 			{radius 10 10}
 			{alpha0 180 180}
@@ -625,8 +625,8 @@
 			{distributionlaw sphere}
 		}
 		{particleinit
-			{speed 0.75 0.75}
-			{lifetime 6 2}
+			{speed 0.45 0.45}
+			{lifetime 3.6 1.2}
 		}
 		{axisz}
 		{timetolive 0.1}
@@ -654,8 +654,8 @@
 				}
 				{scale 1
 					{linear
-						{min 1.25 0.25}
-						{max 2.25 0.75}
+						{min 1 0.2}
+						{max 1.6875 0.5625}
 					}
 				}
 				{visibility 1

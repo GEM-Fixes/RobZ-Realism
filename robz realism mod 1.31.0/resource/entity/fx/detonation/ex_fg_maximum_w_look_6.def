@@ -1,0 +1,362 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_maximum_w.def: change that file or the script
+{fx
+	{#+ particleview "snow skirt"
+		{generator
+			{totalparticles 42}
+			{particlesinblock 42}
+			{emissionarea
+				{radius 11.5 11.5}
+				{alpha0 68.2}
+				{alpha1 94.6}
+			}
+			{particleinit
+				{speed 10.0095 2.6692}
+				{lifetime 2.2 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 5}
+		{mover
+			{gravity
+				{value 0.01}
+			}
+			{damping 0.93}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 40}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.3505 0.1107}
+							{max 1.0516 0.3321}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.95}
+							{max 0}
+							{pow 1.5}
+						}
+					}
+					{highlight 0xffe2e7ee}
+				}
+			}
+		}
+	}
+	{#+ particleview "snow spikes"
+		{generator
+			{totalparticles 53}
+			{particlesinblock 53}
+			{emissionarea
+				{radius 6.9 6.9}
+				{alpha0 24.2}
+				{alpha1 70.4}
+			}
+			{particleinit
+				{speed 15.0141 6.6729}
+				{lifetime 2.2749 0.35}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 4}
+		{mover
+			{gravity
+				{value 0.13}
+			}
+			{damping 0.98}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90}
+					{scalex 1
+						{npower
+							{min 0.369 0.1291}
+							{max 0.8856 0.31}
+							{pow 0.5}
+						}
+					}
+					{scaley 1
+						{npower
+							{min 0.1291 0.0369}
+							{max 0.31 0.0886}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.8}
+						}
+					}
+					{highlight 0xffeaeef2}
+				}
+				{flags trace }
+			}
+		}
+	}
+	{#+ particleview "snow clumps"
+		{generator
+			{totalparticles 218}
+			{particlesinblock 218}
+			{emissionarea
+				{radius 13.8 13.8}
+				{alpha0 0}
+				{alpha1 68.2}
+			}
+			{particleinit
+				{speed 10.0095 5.672}
+				{lifetime 2.6 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.13}
+			}
+			{damping 0.985}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 240}
+						}
+					}
+					{scale 0.0531 0.0227}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffe6eaf2}
+				}
+			}
+		}
+	}
+	{#+ particleview "snow core"
+		{generator
+			{totalparticles 27}
+			{particlesinblock 27}
+			{emissionarea
+				{radius 20.7 20.7}
+				{alpha0 0}
+				{alpha1 37.4}
+			}
+			{particleinit
+				{speed 6.3393 4.3374}
+				{lifetime 3.9431 0.9}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 5}
+		{mover
+			{gravity
+				{value -0.002}
+			}
+			{damping 0.96}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 70}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.2214 0.1107}
+							{max 0.6421 0.321}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.95}
+							{max 0}
+							{pow 1.4}
+						}
+					}
+					{highlight 0xff464341}
+				}
+			}
+		}
+	}
+	{#+ particleview "snow veil"
+		{generator
+			{totalparticles 20}
+			{particlesinblock 20}
+			{emissionarea
+				{radius 20.7 20.7}
+				{alpha0 0}
+				{alpha1 66}
+			}
+			{particleinit
+				{speed 5.0047 2.0019}
+				{lifetime 11.3743 1.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 8}
+		{mover
+			{gravity
+				{value 0.001}
+			}
+			{damping 0.95}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 30}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.4797 0.1476}
+							{max 1.4391 0.4428}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.62}
+							{max 0}
+							{pow 1.1}
+						}
+					}
+					{highlight 0xffdbe0e8}
+				}
+			}
+		}
+	}
+	{#+ particleview "snow soil"
+		{generator
+			{totalparticles 78}
+			{particlesinblock 78}
+			{emissionarea
+				{radius 11.5 11.5}
+				{alpha0 0}
+				{alpha1 48.4}
+			}
+			{particleinit
+				{speed 9.0085 4.671}
+				{lifetime 3.2 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.995}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/pieces"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.2578 0.1365}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff57483d}
+				}
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.2578 0.1365}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff57483d}
+				}
+			}
+		}
+	}
+}

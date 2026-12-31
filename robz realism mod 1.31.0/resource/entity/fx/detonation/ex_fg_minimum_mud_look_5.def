@@ -145,7 +145,7 @@
 		}
 		{visualizer
 			{stage 
-				{sprite "$/particle/pieces"
+				{sprite "$/particle/grunt3"
 					{timer
 						{mode play }
 						{duration -1}
@@ -157,7 +157,7 @@
 							{max 0 360}
 						}
 					}
-					{scale 0.1342 0.0805}
+					{scale 0.0872 0.0537}
 					{visibility 1
 						{npower
 							{min 1}
@@ -179,7 +179,29 @@
 							{max 0 360}
 						}
 					}
-					{scale 0.1342 0.0805}
+					{scale 0.0872 0.0537}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff5c4b40}
+				}
+				{sprite "$/particle/pieces"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.0872 0.0537}
 					{visibility 1
 						{npower
 							{min 1}

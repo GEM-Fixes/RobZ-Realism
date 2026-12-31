@@ -12,6 +12,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## HE bursts: big shells, snow, trees, and hits above the ground (2026-12-31, seen as single effects in the game, no full match)
+
+Pictures only; no damage value changed.
+- 150 mm and bigger, 300 mm and the heavy mortars have the six looks and the ground's own debris too. The 380 mm keeps its look; its fire is shorter.
+- Snow has its own burst: white spikes, a dark core and a drifting veil, with little soil.
+- A shell that bursts more than about 1 m up, on wood, sandbags, rock, straw or glass, raises no soil: a burst of its size and the debris of what it hit.
+  Lower hits still raise the ground's soil.
+- Trees: splinters and bark by shell size, and falling leaves, none on snow maps.
+- Steel hits: smoke about half as long, slower and smaller. Glass falls in shards. Sandbag dust hangs longer.
+- Sparks and white smoke trails only in some of the looks, by the ground: most on rock and roads, none on mud and snow.
+- Rock ground has a low grey cloud. Clods are 20 to 50 cm. The fire of a burst is over in about a third of the time, two thirds for 75 mm.
+
 ## HE bursts: six looks, the ground's own debris (2026-12-31, seen as single effects in the game, no full match)
 
 Pictures only; no damage value changed. For the bursts of 37 mm to 105 mm shells and the 60 to 90 mm mortars; bigger ones are as before.

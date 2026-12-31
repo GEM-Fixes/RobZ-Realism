@@ -1,0 +1,330 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_maximum.def: change that file or the script
+{fx
+	{#+ particleview "mud column"
+		{generator
+			{totalparticles 38}
+			{particlesinblock 38}
+			{emissionarea
+				{radius 11.5 11.5}
+				{alpha0 0}
+				{alpha1 9}
+			}
+			{particleinit
+				{speed 11.526 5.1564}
+				{lifetime 3.4881 0.4}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.99}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp2a"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 25}
+						}
+					}
+					{scalex 1
+						{npower
+							{min 0.368 0.115}
+							{max 0.9568 0.299}
+							{pow 0.5}
+						}
+					}
+					{scaley 1
+						{npower
+							{min 0.69 0.23}
+							{max 1.794 0.598}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 2}
+						}
+					}
+					{highlight 0xff6a5644}
+				}
+			}
+		}
+	}
+	{#+ particleview "mud spray"
+		{generator
+			{totalparticles 10}
+			{particlesinblock 10}
+			{emissionarea
+				{radius 9.2 9.2}
+				{alpha0 0}
+				{alpha1 14}
+			}
+			{particleinit
+				{speed 5.4597 2.1232}
+				{lifetime 1.3649 0.2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.05}
+			}
+			{damping 0.96}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/explosion/ground_exp"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{scale 1
+						{npower
+							{min 0.414 0.115}
+							{max 1.242 0.345}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.6}
+						}
+					}
+					{highlight 0xff5c4a3a}
+				}
+			}
+		}
+	}
+	{#+ particleview "mud clods"
+		{generator
+			{totalparticles 162}
+			{particlesinblock 162}
+			{emissionarea
+				{radius 13.8 13.8}
+				{alpha0 0}
+				{alpha1 42}
+			}
+			{particleinit
+				{speed 7.8862 4.5497}
+				{lifetime 3.6 0.8}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.995}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.1495 0.092}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff54443a}
+				}
+				{sprite "$/particle/grunt3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.1495 0.092}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff54443a}
+				}
+				{sprite "$/particle/pieces"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 360}
+						}
+					}
+					{scale 0.1495 0.092}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 7}
+						}
+					}
+					{highlight 0xff54443a}
+				}
+			}
+		}
+	}
+	{#+ particleview "mud rain"
+		{generator
+			{totalparticles 21}
+			{particlesinblock 21}
+			{emissionarea
+				{radius 23 23}
+				{alpha0 0}
+				{alpha1 16}
+			}
+			{particleinit
+				{speed 10.616 3.7914}
+				{lifetime 4.5497 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.975}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_new_003"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 20}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.46 0.138}
+							{max 1.104 0.3312}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.85}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xff4c3e32}
+				}
+			}
+		}
+	}
+	{#+ particleview "mud smoke"
+		{generator
+			{totalparticles 3}
+			{particlesinblock 3}
+			{emissionarea
+				{radius 11.5 11.5}
+				{alpha0 0}
+				{alpha1 12}
+			}
+			{particleinit
+				{speed 3.3365 1.2133}
+				{lifetime 2.2 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value -0.002}
+			}
+			{damping 0.97}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smokesmal5b_g70"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 60}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.276 0.069}
+							{max 0.828 0.207}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.5}
+							{max 0}
+							{pow 1}
+						}
+					}
+					{highlight 0xff5a5450}
+				}
+			}
+		}
+	}
+}

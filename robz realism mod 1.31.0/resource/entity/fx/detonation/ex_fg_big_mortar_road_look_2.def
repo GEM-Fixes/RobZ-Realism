@@ -1,0 +1,218 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_big_mortar.def: change that file or the script
+{fx
+	{#+ particleview "stone chips"
+		{generator
+			{totalparticles 14}
+			{particlesinblock 14}
+			{emissionarea
+				{radius 6.75 6.75}
+				{alpha0 0}
+				{alpha1 30}
+			}
+			{particleinit
+				{speed 8.7142 3.7761}
+				{lifetime 2 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.975}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_stone_new_001"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 160}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.2324 0.0697}
+							{max 0.6042 0.1813}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.8}
+						}
+					}
+					{highlight 0xff6c6a6a}
+				}
+			}
+		}
+	}
+	{#+ particleview "stone pieces"
+		{generator
+			{totalparticles 49}
+			{particlesinblock 49}
+			{emissionarea
+				{radius 6.75 6.75}
+				{alpha0 0}
+				{alpha1 33}
+			}
+			{particleinit
+				{speed 8.1333 4.3571}
+				{lifetime 3.2 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.995}
+			{collisions
+				{terrain}
+				{restitution 0.35}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/rock_2"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 540}
+						}
+					}
+					{scale 0.1859 0.1046}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xff6c6a6a}
+				}
+				{sprite "$/particle/rock_3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 540}
+						}
+					}
+					{scale 0.1859 0.1046}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xff6c6a6a}
+				}
+			}
+		}
+	}
+	{#+ particleview "road smoke"
+		{generator
+			{totalparticles 11}
+			{particlesinblock 11}
+			{emissionarea
+				{radius 6.75 6.75}
+				{alpha0 0}
+				{alpha1 19.6}
+			}
+			{particleinit
+				{speed 4.5361 2.268}
+				{lifetime 2.6 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 5}
+		{mover
+			{gravity
+				{value -0.002}
+			}
+			{damping 0.95}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 70}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.216 0.0675}
+							{max 0.6048 0.189}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.85}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xff787678}
+				}
+			}
+		}
+	}
+	{#+ particleview "pieces light"
+		{entitygenerator
+			{totalparticles 4}
+			{particlesinblock 4}
+			{emissionarea
+				{radius 0.65 0.65}
+				{alpha0 0}
+				{alpha1 55}
+			}
+			{particleinit
+				{speed 20.1556 4.0311}
+				{lifetime 3.25 0.5}
+			}
+			{axisz}
+			{entity "#flotsam2"
+				{fx "grenade_debris_shade_cb"}
+			}
+			{entity "#stone01"
+				{fx "grenade_debris_cb"}
+			}
+			{entity "#grunt2"
+				{fx "dust_small_cb"}
+			}
+		}
+	}
+}

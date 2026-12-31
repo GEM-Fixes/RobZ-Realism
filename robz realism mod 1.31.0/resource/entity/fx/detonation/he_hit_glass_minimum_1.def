@@ -1,91 +1,237 @@
-; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_medium.def: change that file or the script
+; written by fxvariety.py (AS64, tools/probes/effects) from its own layers: change that file or the script
 {fx
-	{#+ particleview "glass chips"
+	{#+ particleview "glass slivers"
 		{generator
-			{totalparticles 22}
-			{particlesinblock 22}
+			{totalparticles 39}
+			{particlesinblock 39}
 			{emissionarea
-				{radius 1.232 1.232}
+				{radius 3.6 3.6}
 				{alpha0 0}
-				{alpha1 55 10}
+				{alpha1 80.5}
 			}
 			{particleinit
-				{speed 3.388 1.848}
-				{lifetime 4.2 0.8}
+				{speed 5.0714 2.8175}
+				{lifetime 2.6 0.6}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
+		{offset 0 0 12}
 		{mover
 			{gravity
-				{value 0.063}
+				{value 0.14}
 			}
-			{damping 0.998}
+			{damping 0.965}
 			{collisions
 				{terrain}
-				{restitution 0.2}
+				{restitution 0.25}
 			}
 			{nodependonwind}
 		}
 		{visualizer
-			{stage
-				{sprite "$/particle/oskolki"
+			{stage 
+				{sprite "$/particle/glass_small"
 					{timer
 						{mode play }
 						{duration -1}
 					}
 					{preturn 0 180}
-					{scale 0.315 0.175}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 900}
+						}
+					}
+					{scale 0.3 0.135}
 					{visibility 1
 						{npower
 							{min 1}
 							{max 0}
-							{pow 6}
+							{pow 8}
 						}
 					}
-					{highlight 0xffe4f0f4}
+					{highlight 0xffe2f4ee}
 				}
+			}
+		}
+	}
+	{#+ particleview "glass shards"
+		{generator
+			{totalparticles 19}
+			{particlesinblock 19}
+			{emissionarea
+				{radius 3.6 3.6}
+				{alpha0 0}
+				{alpha1 80.5}
+			}
+			{particleinit
+				{speed 5.0714 2.8175}
+				{lifetime 2.6 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 12}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.98}
+			{collisions
+				{terrain}
+				{restitution 0.25}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/glass_medium"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 900}
+						}
+					}
+					{scale 0.3 0.135}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xffe2f4ee}
+				}
+			}
+		}
+	}
+	{#+ particleview "glass plates"
+		{generator
+			{totalparticles 6}
+			{particlesinblock 6}
+			{emissionarea
+				{radius 3.6 3.6}
+				{alpha0 0}
+				{alpha1 80.5}
+			}
+			{particleinit
+				{speed 5.0714 2.8175}
+				{lifetime 2.6 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 12}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.99}
+			{collisions
+				{terrain}
+				{restitution 0.25}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/glass_large"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 900}
+						}
+					}
+					{scale 0.36 0.162}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xffe2f4ee}
+				}
+			}
+		}
+	}
+	{#+ particleview "glass glints"
+		{generator
+			{totalparticles 8}
+			{particlesinblock 8}
+			{emissionarea
+				{radius 3.6 3.6}
+				{alpha0 0}
+				{alpha1 80.5}
+			}
+			{particleinit
+				{speed 4.6957 2.8175}
+				{lifetime 0.5 0.35}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 12}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.98}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
 				{sprite "$/particle/oskolkim"
 					{timer
 						{mode play }
 						{duration -1}
 					}
 					{preturn 0 180}
-					{scale 0.315 0.175}
+					{scale 0.16 0.08}
 					{visibility 1
 						{npower
 							{min 1}
 							{max 0}
-							{pow 6}
+							{pow 1}
 						}
 					}
-					{highlight 0xffe4f0f4}
+					{highlight 0xfff4ffff}
 				}
 			}
 		}
 	}
 	{#+ particleview "glass dust"
 		{generator
-			{totalparticles 1}
-			{particlesinblock 1}
+			{totalparticles 2}
+			{particlesinblock 2}
 			{emissionarea
-				{radius 2.8875 2.8875}
-				{alpha0 45 45}
-				{alpha1 45 45}
+				{radius 2.7 2.7}
+				{alpha0 0}
+				{alpha1 70}
 			}
 			{particleinit
-				{speed 1.3475 1.3475}
-				{lifetime 3.15 0.75}
+				{speed 1.2075 0.4025}
+				{lifetime 0.9 0.2}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{## offset 0 0 14}
+		{offset 0 0 8}
 		{mover
 			{gravity
-				{value -0.0035}
+				{value 0.004}
 			}
-			{damping 0.98}
+			{damping 0.93}
 		}
 		{visualizer
 			{stage 
@@ -98,26 +244,24 @@
 					{turn 1
 						{linear
 							{min 0}
-							{max 0 360}
+							{max 0 40}
 						}
 					}
-					{scale 0.7
-						{linear
-							{min 0.3 0.15}
-							{max 0.65 0.15}
+					{scale 1
+						{npower
+							{min 0.054 0.0135}
+							{max 0.1296 0.0324}
+							{pow 0.5}
 						}
 					}
 					{visibility 1
-						{## peak
-							{min 0}
-							{max 0.4}
-						}
-						{linear
-							{min 0.9 0.1}
+						{npower
+							{min 0.45}
 							{max 0}
+							{pow 1.2}
 						}
 					}
-					{highlight 0xffb8b8b4}
+					{highlight 0xffe4e4de}
 				}
 			}
 		}

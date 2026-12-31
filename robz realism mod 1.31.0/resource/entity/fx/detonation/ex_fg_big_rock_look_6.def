@@ -1,0 +1,218 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_big.def: change that file or the script
+{fx
+	{#+ particleview "stone chips"
+		{generator
+			{totalparticles 26}
+			{particlesinblock 26}
+			{emissionarea
+				{radius 8.75 8.75}
+				{alpha0 0}
+				{alpha1 55}
+			}
+			{particleinit
+				{speed 8.731 3.7835}
+				{lifetime 2 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.975}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_stone_new_001"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 160}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.2646 0.0794}
+							{max 0.6879 0.2064}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.8}
+						}
+					}
+					{highlight 0xffd1cdc6}
+				}
+			}
+		}
+	}
+	{#+ particleview "stone pieces"
+		{generator
+			{totalparticles 90}
+			{particlesinblock 90}
+			{emissionarea
+				{radius 8.75 8.75}
+				{alpha0 0}
+				{alpha1 60.5}
+			}
+			{particleinit
+				{speed 8.1489 4.3655}
+				{lifetime 3.2 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.995}
+			{collisions
+				{terrain}
+				{restitution 0.35}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/rock_2"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 540}
+						}
+					}
+					{scale 0.2117 0.1191}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xffd1cdc6}
+				}
+				{sprite "$/particle/rock_3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 540}
+						}
+					}
+					{scale 0.2117 0.1191}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xffd1cdc6}
+				}
+			}
+		}
+	}
+	{#+ particleview "wall dust"
+		{generator
+			{totalparticles 9}
+			{particlesinblock 9}
+			{emissionarea
+				{radius 8.75 8.75}
+				{alpha0 0}
+				{alpha1 55}
+			}
+			{particleinit
+				{speed 3.7702 1.5081}
+				{lifetime 3 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 4}
+		{mover
+			{gravity
+				{value 0.004}
+			}
+			{damping 0.94}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 60}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.42 0.1225}
+							{max 1.344 0.392}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.9}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xffcdc7be}
+				}
+			}
+		}
+	}
+	{#+ particleview "pieces light"
+		{entitygenerator
+			{totalparticles 12}
+			{particlesinblock 12}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 55}
+			}
+			{particleinit
+				{speed 25 5}
+				{lifetime 3.25 0.5}
+			}
+			{axisz}
+			{entity "#flotsam2"
+				{fx "grenade_debris_shade_cb"}
+			}
+			{entity "#stone01"
+				{fx "grenade_debris_cb"}
+			}
+			{entity "#grunt2"
+				{fx "dust_small_cb"}
+			}
+		}
+	}
+}

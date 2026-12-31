@@ -180,96 +180,6 @@
 		{notifyowner}
 		{autovisible}
 	}
-	{#+ particleview sparkles
-		{delay 0.1}
-		{generator
-			{totalparticles 20}
-			{emissionarea
-				{radius 3 3}
-				{alpha0 0}
-				{alpha1 90 30}
-			}
-			{particleinit
-				{speed 6 6}
-				{lifetime 2 1}
-			}
-			{particlesinblock 20}
-			{timetolive 0.1}
-			{axisz}
-		}
-		{mover
-			{damping 0.98}
-			{gravity
-				{value 0.12}
-			}
-			{collisions
-				{terrain}
-				{restitution 0.1}
-			}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/particle/oskolki"
-					{scale 0.15 0.03}
-				}
-				{sprite "$/particle/oskolkim"
-					{scale 0.6
-						{linear
-							{min 0.18 0.12}
-							{max 0.12 0.03}
-						}
-					}
-				}
-			}
-		}
-	}
-	{#+ particleview sparkles
-		{generator
-			{totalparticles 40}
-			{particlesinblock 40}
-			{emissionarea
-				{radius 6 6}
-				{alpha0 10}
-				{alpha1 60}
-			}
-			{particleinit
-				{speed 6.6 5.4}
-				{lifetime 0.85 0.35}
-			}
-			{axisz}
-			{timetolive 0.1}
-		}
-		{mover
-			{gravity
-				{value 0.12}
-			}
-			{damping 0.975}
-			{## collisions
-				{terrain}
-				{restitution 0.5}
-			}
-		}
-		{visualizer
-			{stage 
-				{flags trace }
-				{sprite "$/particle/metal_drops2"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{scalex 0.6
-						{linear
-							{min 1.2}
-							{max 0.06}
-						}
-					}
-					{scaley 0.045 0.015}
-					{highlight 0xfffe9939}
-				}
-			}
-		}
-		{notifyowner}
-	}
 	{#+ particleview fuzzy_30_60
 		{generator
 			{emissionarea
@@ -282,8 +192,8 @@
 				{lifetime 1.25 0.25}
 			}
 			{timetolive 0.01}
-			{totalparticles 3}
-			{particlesinblock 3}
+			{totalparticles 5}
+			{particlesinblock 5}
 			{axisz}
 		}
 		{mover
@@ -521,8 +431,8 @@
 	{#+ particleview "dust ground"
 		{## delay 0.15}
 		{generator
-			{totalparticles 5}
-			{particlesinblock 5}
+			{totalparticles 9}
+			{particlesinblock 9}
 			{emissionarea
 				{radius 120 120}
 				{alpha0 30}
@@ -665,8 +575,8 @@
 	{#+ particleview "dust ground"
 		{## delay 0.15}
 		{generator
-			{totalparticles 2}
-			{particlesinblock 2}
+			{totalparticles 4}
+			{particlesinblock 4}
 			{emissionarea
 				{radius 120 120}
 				{alpha0 30}
@@ -762,8 +672,8 @@
 	{#+ particleview "dust groundpoop"
 		{## delay 0.15}
 		{generator
-			{totalparticles 2}
-			{particlesinblock 2}
+			{totalparticles 3}
+			{particlesinblock 3}
 			{emissionarea
 				{radius 0}
 				{alpha0 100}
@@ -905,8 +815,8 @@
 	}
 	{#+ particleview "dust test dust"
 		{generator
-			{totalparticles 1}
-			{particlesinblock 1}
+			{totalparticles 2}
+			{particlesinblock 2}
 			{emissionarea
 				{radius 9 9}
 				{alpha0 45 45}
@@ -1267,7 +1177,7 @@
 			}
 			{particleinit
 				{speed 0.15}
-				{lifetime 0.65}
+				{lifetime 0.39}
 			}
 			{timetolive 0.1}
 			{axisz}
@@ -1326,7 +1236,7 @@
 			}
 			{particleinit
 				{speed 3 0.3}
-				{lifetime 0.35 0.115}
+				{lifetime 0.21 0.069}
 			}
 			{timetolive 0.1}
 			{axisz}
@@ -1390,7 +1300,7 @@
 			}
 			{particleinit
 				{speed 3 0.3}
-				{lifetime 0.45 0.15}
+				{lifetime 0.27 0.09}
 			}
 			{timetolive 0.1}
 			{axisz}
@@ -1476,7 +1386,7 @@
 			}
 			{particleinit
 				{speed 8.7 7.5}
-				{lifetime 0.75 0.25}
+				{lifetime 0.45 0.15}
 			}
 			{timetolive 0.1}
 			{axisz}
@@ -1556,363 +1466,11 @@
 		}
 		{notifyowner}
 	}
-	{#+ particleview "sparkles burst puff a"
-		{generator
-			{totalparticles 25}
-			{particlesinblock 25}
-			{emissionarea
-				{radius 0.06 0.06}
-				{alpha0 0}
-				{alpha1 7.5}
-				{## distributionlaw sphere}
-				{psi 180 180}
-				{theta 45 25}
-			}
-			{particleinit
-				{speed 3 1.05}
-				{lifetime 1.25 0.5}
-			}
-			{timetolive 0.1}
-			{axisz}
-			{## ownerspeed}
-		}
-		{mover
-			{damping 0.995}
-			{gravity
-				{value 0.06}
-			}
-			{nodependonwind}
-		}
-		{visualizer
-			{stage 
-				{flags trace }
-				{sprite "$/additional/sparks_long"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{light 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{scalex 0.6
-						{linear
-							{min 0.45}
-							{max 0.135 0.045}
-						}
-					}
-					{scaley 0.6
-						{linear
-							{min 0.135}
-							{max 0.045}
-						}
-					}
-					{preturn 90}
-					{highlight 0xff7d32}
-				}
-			}
-		}
-		{offset 0 0 0}
-	}
-	{#+ particleview "sparkles burst puff b"
-		{generator
-			{totalparticles 25}
-			{particlesinblock 25}
-			{emissionarea
-				{radius 0.06 0.06}
-				{alpha0 0}
-				{alpha1 7.5}
-				{## distributionlaw sphere}
-				{psi 180 180}
-				{theta 45 25}
-			}
-			{particleinit
-				{speed 3.6 1.05}
-				{lifetime 1.25 0.5}
-			}
-			{timetolive 0.1}
-			{axisz}
-			{## ownerspeed}
-		}
-		{mover
-			{damping 0.995}
-			{gravity
-				{value 0.06}
-			}
-			{nodependonwind}
-		}
-		{visualizer
-			{stage 
-				{flags trace }
-				{sprite "$/additional/sparks_long"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{light 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{scalex 0.6
-						{linear
-							{min 0.45}
-							{max 0.135 0.045}
-						}
-					}
-					{scaley 0.6
-						{linear
-							{min 0.135}
-							{max 0.045}
-						}
-					}
-					{preturn 90}
-					{highlight 0xff7d32}
-				}
-			}
-		}
-		{offset 0 0 0}
-	}
-	{#+ particleview "sparkles burst puff c"
-		{generator
-			{totalparticles 25}
-			{particlesinblock 25}
-			{emissionarea
-				{radius 0.06 0.06}
-				{alpha0 0}
-				{alpha1 7.5}
-				{## distributionlaw sphere}
-				{psi 180 180}
-				{theta 45 25}
-			}
-			{particleinit
-				{speed 4.2 1.05}
-				{lifetime 1.25 0.5}
-			}
-			{timetolive 0.1}
-			{axisz}
-			{## ownerspeed}
-		}
-		{mover
-			{damping 0.995}
-			{gravity
-				{value 0.06}
-			}
-			{nodependonwind}
-		}
-		{visualizer
-			{stage 
-				{flags trace }
-				{sprite "$/additional/sparks_long"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{light 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{scalex 0.6
-						{linear
-							{min 0.45}
-							{max 0.135 0.045}
-						}
-					}
-					{scaley 0.6
-						{linear
-							{min 0.135}
-							{max 0.045}
-						}
-					}
-					{preturn 90}
-					{highlight 0xff7d32}
-				}
-			}
-		}
-		{offset 0 0 0}
-	}
-	{#+ particleview "sparkles burst"
-		{generator
-			{totalparticles 50}
-			{particlesinblock 50}
-			{emissionarea
-				{radius 3 3}
-				{alpha0 0}
-				{alpha1 65 5}
-			}
-			{particleinit
-				{speed 4.8 2.4}
-				{lifetime 3.5 1.5}
-			}
-			{timetolive 1}
-			{axisz}
-		}
-		{mover
-			{damping 0.995}
-			{gravity
-				{value 0.06}
-			}
-			{collisions
-				{terrain}
-				{restitution 0.1}
-				{objects}
-			}
-		}
-		{visualizer
-			{stage 
-				{sprite "$/additional/sparks_long"
-					{scalex 0.6
-						{linear
-							{min 0.27 0.03}
-							{max 0.03}
-						}
-					}
-					{scaley 0.6
-						{linear
-							{min 0.09 0.03}
-							{max 0.03}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{light 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{preturn 90}
-					{highlight 0xff7d32}
-				}
-				{sprite "$/additional/sparks_long"
-					{scalex 0.6
-						{linear
-							{min 0.15 0.015}
-							{max 0.015}
-						}
-					}
-					{scaley 0.6
-						{linear
-							{min 0.045 0.015}
-							{max 0.015}
-						}
-					}
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{visibility 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{light 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{preturn 90}
-					{highlight 0xff7d32}
-				}
-				{flags trace }
-			}
-		}
-		{offset 0 0 3}
-	}
-	{#+ particleview "sparks puff fast"
-		{generator
-			{totalparticles 75}
-			{particlesinblock 75}
-			{emissionarea
-				{radius 0.6 0.6}
-				{alpha0 0}
-				{alpha1 75 10}
-			}
-			{particleinit
-				{speed 9.6 5.4}
-				{lifetime 0.3 0.1}
-			}
-			{axisz}
-			{timetolive 0.01}
-		}
-		{mover
-			{damping 0.995}
-			{gravity
-				{value 0.06}
-			}
-			{collisions}
-		}
-		{visualizer
-			{stage 
-				{flags trace }
-				{sprite "$/additional/sparks_long"
-					{timer
-						{mode play }
-						{duration -1}
-					}
-					{scalex 0.6
-						{linear
-							{min 4.8 1.8}
-							{max 0.03 0.009}
-						}
-					}
-					{scaley 0.03 0.009}
-					{visibility 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{light 1
-						{linear
-							{min 1}
-							{max 0}
-						}
-					}
-					{preturn 90}
-					{highlight 0xff7d32}
-				}
-			}
-		}
-	}
 	{particleview "dust ground center"
 		{delay 0}
 		{generator
-			{totalparticles 6}
-			{particlesinblock 6}
+			{totalparticles 11}
+			{particlesinblock 11}
 			{emissionarea
 				{radius 0}
 				{alpha0 40}
@@ -2109,8 +1667,8 @@
 	{#+ particleview "dust ground Instant"
 		{## delay 0.15}
 		{generator
-			{totalparticles 1}
-			{particlesinblock 1}
+			{totalparticles 2}
+			{particlesinblock 2}
 			{emissionarea
 				{radius 108 54}
 				{alpha0 30}
@@ -2224,8 +1782,8 @@
 	{#+ particleview "dust ground Instant"
 		{## delay 0.15}
 		{generator
-			{totalparticles 3}
-			{particlesinblock 3}
+			{totalparticles 5}
+			{particlesinblock 5}
 			{emissionarea
 				{radius 156 108}
 				{alpha0 30}
@@ -2501,8 +2059,8 @@
 	{#+ particleview dirt
 		{## delay 0.2}
 		{generator
-			{totalparticles 7}
-			{particlesinblock 7}
+			{totalparticles 12}
+			{particlesinblock 12}
 			{emissionarea
 				{radius 1.8}
 				{alpha0 40 40}
@@ -2561,8 +2119,8 @@
 	{#+ particleview "dirt up"
 		{## delay 0.15}
 		{generator
-			{totalparticles 4}
-			{particlesinblock 4}
+			{totalparticles 6}
+			{particlesinblock 6}
 			{emissionarea
 				{radius 9 9}
 				{alpha0 0}

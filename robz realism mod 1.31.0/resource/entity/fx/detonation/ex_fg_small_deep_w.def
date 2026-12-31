@@ -180,7 +180,7 @@
 		{notifyowner}
 		{autovisible}
 	}
-	{#+ particleview sparkles
+	{##+ particleview sparkles
 		{delay 0.1}
 		{generator
 			{totalparticles 20}
@@ -271,7 +271,7 @@
 			}
 		}
 	}
-	{#+ particleview sparkles
+	{##+ particleview sparkles
 		{generator
 			{totalparticles 40}
 			{particlesinblock 40}
@@ -454,8 +454,8 @@
 				{lifetime 1.25 0.25}
 			}
 			{timetolive 0.01}
-			{totalparticles 10}
-			{particlesinblock 10}
+			{totalparticles 3}
+			{particlesinblock 3}
 			{axisz}
 		}
 		{mover
@@ -578,8 +578,8 @@
 				{lifetime 1.25 0.25}
 			}
 			{timetolive 0.01}
-			{totalparticles 2}
-			{particlesinblock 2}
+			{totalparticles 1}
+			{particlesinblock 1}
 			{axisz}
 		}
 		{mover
@@ -693,8 +693,8 @@
 	{#+ particleview "dust ground"
 		{## delay 0.15}
 		{generator
-			{totalparticles 27}
-			{particlesinblock 27}
+			{totalparticles 8}
+			{particlesinblock 8}
 			{emissionarea
 				{radius 120 120}
 				{alpha0 30}
@@ -837,8 +837,8 @@
 	{#+ particleview "dust ground"
 		{## delay 0.15}
 		{generator
-			{totalparticles 13}
-			{particlesinblock 13}
+			{totalparticles 4}
+			{particlesinblock 4}
 			{emissionarea
 				{radius 120 120}
 				{alpha0 30}
@@ -992,8 +992,8 @@
 	{#+ particleview "dust groundpoop"
 		{## delay 0.15}
 		{generator
-			{totalparticles 9}
-			{particlesinblock 9}
+			{totalparticles 3}
+			{particlesinblock 3}
 			{emissionarea
 				{radius 0}
 				{alpha0 100}
@@ -1136,8 +1136,8 @@
 	}
 	{#+ particleview "dust test dust"
 		{generator
-			{totalparticles 6}
-			{particlesinblock 6}
+			{totalparticles 2}
+			{particlesinblock 2}
 			{emissionarea
 				{radius 9 9}
 				{alpha0 45 45}
@@ -1255,8 +1255,8 @@
 	}
 	{#+ particleview "dust test gray"
 		{generator
-			{totalparticles 2}
-			{particlesinblock 2}
+			{totalparticles 1}
+			{particlesinblock 1}
 			{emissionarea
 				{radius 9 9}
 				{alpha0 45 45}
@@ -1401,8 +1401,8 @@
 	}
 	{#+ particleview "dust test 2 brown"
 		{generator
-			{totalparticles 2}
-			{particlesinblock 2}
+			{totalparticles 1}
+			{particlesinblock 1}
 			{emissionarea
 				{radius 9 9}
 				{alpha0 45 45}
@@ -1517,8 +1517,8 @@
 	}
 	{#+ particleview "dust test 2 rotate"
 		{generator
-			{totalparticles 2}
-			{particlesinblock 2}
+			{totalparticles 1}
+			{particlesinblock 1}
 			{emissionarea
 				{radius 30 30}
 				{alpha0 80 10}
@@ -1765,7 +1765,7 @@
 			}
 			{particleinit
 				{speed 0.15}
-				{lifetime 0.65}
+				{lifetime 0.39}
 			}
 			{timetolive 0.1}
 			{axisz}
@@ -1824,7 +1824,7 @@
 			}
 			{particleinit
 				{speed 3 0.3}
-				{lifetime 0.35 0.115}
+				{lifetime 0.21 0.069}
 			}
 			{timetolive 0.1}
 			{axisz}
@@ -1888,7 +1888,7 @@
 			}
 			{particleinit
 				{speed 3 0.3}
-				{lifetime 0.45 0.15}
+				{lifetime 0.27 0.09}
 			}
 			{timetolive 0.1}
 			{axisz}
@@ -1974,7 +1974,7 @@
 			}
 			{particleinit
 				{speed 8.7 7.5}
-				{lifetime 0.75 0.25}
+				{lifetime 0.45 0.15}
 			}
 			{timetolive 0.1}
 			{axisz}
@@ -2161,7 +2161,7 @@
 			}
 		}
 	}
-	{#+ particleview "sparkles burst puff a"
+	{##+ particleview "sparkles burst puff a"
 		{generator
 			{totalparticles 25}
 			{particlesinblock 25}
@@ -2227,7 +2227,7 @@
 		}
 		{offset 0 0 0}
 	}
-	{#+ particleview "sparkles burst puff b"
+	{##+ particleview "sparkles burst puff b"
 		{generator
 			{totalparticles 25}
 			{particlesinblock 25}
@@ -2293,7 +2293,7 @@
 		}
 		{offset 0 0 0}
 	}
-	{#+ particleview "sparkles burst puff c"
+	{##+ particleview "sparkles burst puff c"
 		{generator
 			{totalparticles 25}
 			{particlesinblock 25}
@@ -2359,7 +2359,7 @@
 		}
 		{offset 0 0 0}
 	}
-	{#+ particleview "sparkles burst"
+	{##+ particleview "sparkles burst"
 		{generator
 			{totalparticles 50}
 			{particlesinblock 50}
@@ -2457,7 +2457,7 @@
 		}
 		{offset 0 0 3}
 	}
-	{#+ particleview "sparks puff fast"
+	{##+ particleview "sparks puff fast"
 		{generator
 			{totalparticles 75}
 			{particlesinblock 75}
@@ -5372,8 +5372,8 @@
 	{particleview "dust ground center"
 		{delay 0}
 		{generator
-			{totalparticles 35}
-			{particlesinblock 35}
+			{totalparticles 11}
+			{particlesinblock 11}
 			{emissionarea
 				{radius 0}
 				{alpha0 40}
@@ -5484,8 +5484,8 @@
 	{#+ particleview "dust ground forbid"
 		{delay 0.15}
 		{generator
-			{totalparticles 4}
-			{particlesinblock 4}
+			{totalparticles 1}
+			{particlesinblock 1}
 			{emissionarea
 				{radius 48 24}
 				{alpha0 0 5}
@@ -5726,8 +5726,8 @@
 	{#+ particleview "dust ground Instant"
 		{## delay 0.15}
 		{generator
-			{totalparticles 7}
-			{particlesinblock 7}
+			{totalparticles 2}
+			{particlesinblock 2}
 			{emissionarea
 				{radius 108 54}
 				{alpha0 30}
@@ -5841,8 +5841,8 @@
 	{#+ particleview "dust ground Instant"
 		{## delay 0.15}
 		{generator
-			{totalparticles 14}
-			{particlesinblock 14}
+			{totalparticles 4}
+			{particlesinblock 4}
 			{emissionarea
 				{radius 156 108}
 				{alpha0 30}
@@ -5983,8 +5983,8 @@
 	{#+ particleview "dust ground floating"
 		{delay 0.15}
 		{generator
-			{totalparticles 4}
-			{particlesinblock 4}
+			{totalparticles 1}
+			{particlesinblock 1}
 			{emissionarea
 				{radius 120 45}
 				{alpha0 30}
@@ -6042,8 +6042,8 @@
 	}
 	{#+ particleview "burn ground"
 		{generator
-			{totalparticles 3}
-			{particlesinblock 3}
+			{totalparticles 1}
+			{particlesinblock 1}
 			{emissionarea
 				{radius 15 15}
 				{alpha0 0}
@@ -6118,8 +6118,8 @@
 	{#+ particleview dirt
 		{## delay 0.2}
 		{generator
-			{totalparticles 38}
-			{particlesinblock 38}
+			{totalparticles 11}
+			{particlesinblock 11}
 			{emissionarea
 				{radius 1.8}
 				{alpha0 40 40}
@@ -6178,8 +6178,8 @@
 	{#+ particleview "dirt up"
 		{## delay 0.15}
 		{generator
-			{totalparticles 20}
-			{particlesinblock 20}
+			{totalparticles 6}
+			{particlesinblock 6}
 			{emissionarea
 				{radius 9 9}
 				{alpha0 0}

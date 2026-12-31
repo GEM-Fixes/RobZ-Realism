@@ -1,75 +1,84 @@
-; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_medium.def: change that file or the script
+; written by fxvariety.py (AS64, tools/probes/effects) from its own layers: change that file or the script
 {fx
-	{#+ particleview "sand chips"
+	{#+ particleview "bag fingers"
 		{generator
-			{totalparticles 7}
-			{particlesinblock 7}
+			{totalparticles 10}
+			{particlesinblock 10}
 			{emissionarea
-				{radius 1.232 1.232}
+				{radius 1.8 1.8}
 				{alpha0 0}
-				{alpha1 55 10}
+				{alpha1 71.3}
 			}
 			{particleinit
-				{speed 3.388 1.848}
-				{lifetime 4.2 0.8}
+				{speed 5.6349 2.6296}
+				{lifetime 1.2746 0.4}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
+		{offset 0 0 5}
 		{mover
 			{gravity
-				{value 0.063}
+				{value 0.12}
 			}
-			{damping 0.998}
-			{collisions
-				{terrain}
-				{restitution 0.2}
-			}
+			{damping 0.98}
 			{nodependonwind}
 		}
 		{visualizer
-			{stage
-				{sprite "$/particle/rock_3"
+			{stage 
+				{sprite "$/dust/dust_new_001"
 					{timer
 						{mode play }
 						{duration -1}
 					}
 					{preturn 0 180}
-					{scale 0.315 0.175}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 20}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.072 0.0225}
+							{max 0.2016 0.063}
+							{pow 0.5}
+						}
+					}
 					{visibility 1
 						{npower
 							{min 1}
 							{max 0}
-							{pow 6}
+							{pow 1.5}
 						}
 					}
-					{highlight 0xffd8bc8c}
+					{highlight 0xffdcc090}
 				}
 			}
 		}
 	}
-	{#+ particleview "sand dust"
+	{#+ particleview "bag sand"
 		{generator
-			{totalparticles 4}
-			{particlesinblock 4}
+			{totalparticles 10}
+			{particlesinblock 10}
 			{emissionarea
-				{radius 2.8875 2.8875}
-				{alpha0 45 45}
-				{alpha1 45 45}
+				{radius 2.25 2.25}
+				{alpha0 0}
+				{alpha1 66.7}
 			}
 			{particleinit
-				{speed 1.3475 1.3475}
-				{lifetime 3.15 0.75}
+				{speed 3.9444 1.5026}
+				{lifetime 2.4 0.5}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{## offset 0 0 14}
+		{offset 0 0 5}
 		{mover
 			{gravity
-				{value -0.0035}
+				{value 0.03}
 			}
-			{damping 0.98}
+			{damping 0.95}
 		}
 		{visualizer
 			{stage 
@@ -82,26 +91,246 @@
 					{turn 1
 						{linear
 							{min 0}
-							{max 0 360}
+							{max 0 40}
 						}
 					}
-					{scale 0.7
-						{linear
-							{min 0.3 0.15}
-							{max 0.65 0.15}
+					{scale 1
+						{npower
+							{min 0.072 0.0225}
+							{max 0.216 0.0675}
+							{pow 0.5}
 						}
 					}
 					{visibility 1
-						{## peak
-							{min 0}
-							{max 0.4}
-						}
-						{linear
-							{min 0.9 0.1}
+						{npower
+							{min 0.85}
 							{max 0}
+							{pow 1.2}
 						}
 					}
-					{highlight 0xffcdb48a}
+					{highlight 0xffdcc296}
+				}
+			}
+		}
+	}
+	{#+ particleview "bag clods"
+		{generator
+			{totalparticles 23}
+			{particlesinblock 23}
+			{emissionarea
+				{radius 2.25 2.25}
+				{alpha0 0}
+				{alpha1 63.25}
+			}
+			{particleinit
+				{speed 4.1322 2.254}
+				{lifetime 2.8 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 5}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.99}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/rock_3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 300}
+						}
+					}
+					{scale 0.0805 0.0402}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffc8ac7c}
+				}
+			}
+		}
+	}
+	{#+ particleview "bag cloth"
+		{generator
+			{totalparticles 9}
+			{particlesinblock 9}
+			{emissionarea
+				{radius 2.25 2.25}
+				{alpha0 0}
+				{alpha1 69}
+			}
+			{particleinit
+				{speed 4.3201 1.8782}
+				{lifetime 3 0.8}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 6}
+		{mover
+			{gravity
+				{value 0.035}
+			}
+			{damping 0.945}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/papers03"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 540}
+						}
+					}
+					{scalex 0.34 0.14}
+					{scaley 0.17 0.07}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffc0a878}
+				}
+			}
+		}
+	}
+	{#+ particleview "bag dust"
+		{generator
+			{totalparticles 6}
+			{particlesinblock 6}
+			{emissionarea
+				{radius 2.25 2.25}
+				{alpha0 0}
+				{alpha1 86}
+			}
+			{particleinit
+				{speed 2.9516 0.805}
+				{lifetime 5.3666 1.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 4}
+		{mover
+			{gravity
+				{value 0}
+			}
+			{damping 0.93}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 40}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.081 0.0225}
+							{max 0.243 0.0675}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.8}
+							{max 0}
+							{pow 2.4}
+						}
+					}
+					{highlight 0xffb09a76}
+				}
+			}
+		}
+	}
+	{#+ particleview "bag haze"
+		{generator
+			{totalparticles 7}
+			{particlesinblock 7}
+			{emissionarea
+				{radius 11.7 11.7}
+				{alpha0 0}
+				{alpha1 84}
+			}
+			{particleinit
+				{speed 1.7441 0.805}
+				{lifetime 6.7082 2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 6}
+		{mover
+			{gravity
+				{value -0.001}
+			}
+			{damping 0.965}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 60}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.1744 0.0671}
+							{max 0.4884 0.1878}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.55}
+							{max 0}
+							{pow 1.1}
+						}
+					}
+					{highlight 0xffbfa67e}
 				}
 			}
 		}

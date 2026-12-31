@@ -190,4 +190,29 @@
 			}
 		}
 	}
+	{#+ particleview "pieces light"
+		{entitygenerator
+			{totalparticles 6}
+			{particlesinblock 6}
+			{emissionarea
+				{radius 0.4 0.4}
+				{alpha0 0}
+				{alpha1 55}
+			}
+			{particleinit
+				{speed 15.8114 3.1623}
+				{lifetime 3.25 0.5}
+			}
+			{axisz}
+			{entity "#flotsam2"
+				{fx "grenade_debris_shade_cb"}
+			}
+			{entity "#stone01"
+				{fx "grenade_debris_cb"}
+			}
+			{entity "#grunt2"
+				{fx "dust_small_cb"}
+			}
+		}
+	}
 }

@@ -1,0 +1,173 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from its own layers: change that file or the script
+{fx
+	{#+ particleview "tree leaves"
+		{generator
+			{totalparticles 28}
+			{particlesinblock 28}
+			{emissionarea
+				{radius 44 44}
+				{alpha0 0}
+				{alpha1 168}
+			}
+			{particleinit
+				{speed 1.5 0.9}
+				{lifetime 5.5 1.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 74}
+		{mover
+			{gravity
+				{value 0.014}
+			}
+			{damping 0.94}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/listya3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 120}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.42 0.16}
+							{max 0.714 0.272}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 4}
+						}
+					}
+					{highlight 0xffd8dcc2}
+				}
+				{sprite "$/particle/listya3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 120}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.42 0.16}
+							{max 0.714 0.272}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 4}
+						}
+					}
+					{highlight 0xffd8dcc2}
+				}
+				{sprite "$/particle/listya3_out"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 120}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.42 0.16}
+							{max 0.714 0.272}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 4}
+						}
+					}
+					{highlight 0xffd8dcc2}
+				}
+			}
+		}
+	}
+	{#+ particleview "tree foliage"
+		{generator
+			{totalparticles 39}
+			{particlesinblock 39}
+			{emissionarea
+				{radius 40 40}
+				{alpha0 0}
+				{alpha1 154}
+			}
+			{particleinit
+				{speed 1.95 1.2}
+				{lifetime 5 1.4}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 64}
+		{mover
+			{gravity
+				{value 0.018}
+			}
+			{damping 0.94}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/listya2"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 420}
+						}
+					}
+					{scale 0.16 0.06}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffcad3b0}
+				}
+			}
+		}
+	}
+}

@@ -45,13 +45,13 @@
 			else stuff "nbk"
 			{spawn "smoke_shell"}
 			else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
-			{spawn "ex_fg_big_mortar"}
+			{spawn "ex_fg_big_mortar_rock"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "small_deep_fx shell_verybig fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
-			{spawn "ex_fg_big_mortar"}
+			{spawn "ex_fg_big_mortar_rock"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell_verybig bomb"	; 2026-12-31 owner: burst size by filler: 5 in aircraft rocket, 3.4 kg
-			{spawn "ex_fg_big_mortar"}
+			{spawn "ex_fg_big_mortar_rock"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
 			{spawn "ex_fg_medium_rock"}
@@ -60,7 +60,7 @@
 			{spawn "ex_fg_medium_rock"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell_big_mortar"	; 2026-12-31 owner: burst size by filler: 107 to 150 mm mortar as on open ground
-			{spawn "ex_fg_big_mortar"}
+			{spawn "ex_fg_big_mortar_rock"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
@@ -143,7 +143,7 @@
 			else stuff "airstrike_rp3_flare"
 			{spawn "airstrike_rp3"}
 			else stuff "artillery_explosion_240"
-			{spawn "ex_fg_maximum"}
+			{spawn "ex_fg_maximum_rock"}
 			{spawn "crater_big" terrain_texmod}
 
 			;------------------ radioman arty call-in -------------------
@@ -173,7 +173,7 @@
 			{spawn "ex_fg_mega"}
 			{spawn "crater_norm_land_big" terrain_texmod}
 			else stuff "shell_super fg"	; 2026-12-31 owner: burst size by filler: bombs of 120 kg, 300 mm rocket (29 kg)
-			{spawn "ex_fg_maximum"}
+			{spawn "ex_fg_maximum_rock"}
 			{spawn "crater_big" terrain_texmod}
 			else stuff "mortar"
 			{spawn "ex_bomb_big"}
@@ -198,13 +198,13 @@
 			{spawn "ex_ap_medium"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_big fg"
-			{spawn "ex_fg_big"}
+			{spawn "ex_fg_big_rock"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_big"
 			{spawn "ex_ap_medium"}
 			{spawn "shellhole_medium"}
 			else stuff "shell size_maximum"
-			{spawn "ex_fg_maximum"}
+			{spawn "ex_fg_maximum_rock"}
 			{spawn "crater_big" terrain_texmod}
 			else stuff "big shell extra"
 			{spawn "ex_bomb_big"}
@@ -240,7 +240,7 @@
 			{spawn "ex_mine_ap"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "mine antitank"	; 2026-12-31 owner: burst size by filler: 4 kg mine as a 120 mm mortar
-			{spawn "ex_fg_big_mortar"}
+			{spawn "ex_fg_big_mortar_rock"}
 			{spawn "shellhole_medium"}
 			else stuff "mine clockwork"
 			{spawn "ex_anti_big"}

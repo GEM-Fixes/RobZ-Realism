@@ -1,0 +1,118 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_medium.def: change that file or the script
+{fx
+	{#+ particleview "hit spikes"
+		{generator
+			{totalparticles 11}
+			{particlesinblock 11}
+			{emissionarea
+				{radius 3 3}
+				{alpha0 0}
+				{alpha1 126}
+			}
+			{particleinit
+				{speed 6.3 2.7}
+				{lifetime 0.8 0.2}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 6}
+		{mover
+			{gravity
+				{value 0.03}
+			}
+			{damping 0.95}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90}
+					{scalex 1
+						{npower
+							{min 0.17 0.06}
+							{max 0.374 0.132}
+							{pow 0.5}
+						}
+					}
+					{scaley 1
+						{npower
+							{min 0.07 0.02}
+							{max 0.154 0.044}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.9}
+							{max 0}
+							{pow 1.6}
+						}
+					}
+					{highlight 0xff79726c}
+				}
+				{flags trace }
+			}
+		}
+	}
+	{#+ particleview "hit smoke"
+		{generator
+			{totalparticles 10}
+			{particlesinblock 10}
+			{emissionarea
+				{radius 6 6}
+				{alpha0 0}
+				{alpha1 110}
+			}
+			{particleinit
+				{speed 2.8 1.3}
+				{lifetime 2.6 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 6}
+		{mover
+			{gravity
+				{value -0.003}
+			}
+			{damping 0.94}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04b"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 80}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.17 0.06}
+							{max 0.476 0.168}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.85}
+							{max 0}
+							{pow 1.3}
+						}
+					}
+					{highlight 0xff736c66}
+				}
+			}
+		}
+	}
+}

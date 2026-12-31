@@ -1,75 +1,251 @@
-; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_medium.def: change that file or the script
+; written by fxvariety.py (AS64, tools/probes/effects) from its own layers: change that file or the script
 {fx
-	{#+ particleview "steel chips"
+	{#+ particleview "steel sparks"
 		{generator
-			{totalparticles 18}
-			{particlesinblock 18}
+			{totalparticles 83}
+			{particlesinblock 83}
 			{emissionarea
-				{radius 1.232 1.232}
+				{radius 3 3}
 				{alpha0 0}
-				{alpha1 77 14}
+				{alpha1 128.8}
 			}
 			{particleinit
-				{speed 2.541 1.386}
-				{lifetime 4.2 0.8}
+				{speed 7.0436 3.5218}
+				{lifetime 0.65 0.25}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
+		{offset 0 0 4}
 		{mover
 			{gravity
-				{value 0.063}
+				{value 0.1}
 			}
-			{damping 0.998}
+			{damping 0.965}
 			{collisions
 				{terrain}
-				{restitution 0.2}
+				{restitution 0.3}
 			}
 			{nodependonwind}
 		}
 		{visualizer
-			{stage
-				{sprite "$/particle/flinders5"
+			{stage 
+				{sprite "$/additional/sparks_long"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90}
+					{scalex 0.5367 0.161}
+					{scaley 0.161 0.0537}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.5}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{highlight 0xffffee9e}
+				}
+				{flags trace }
+			}
+		}
+	}
+	{#+ particleview "steel embers"
+		{generator
+			{totalparticles 25}
+			{particlesinblock 25}
+			{emissionarea
+				{radius 3 3}
+				{alpha0 0}
+				{alpha1 96.6}
+			}
+			{particleinit
+				{speed 4.9305 2.1131}
+				{lifetime 1.1 0.4}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 4}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.965}
+			{collisions
+				{terrain}
+				{restitution 0.3}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/sparks_long"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90}
+					{scalex 0.3354 0.1006}
+					{scaley 0.1006 0.0335}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.5}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{highlight 0xffff9a35}
+				}
+				{flags trace }
+			}
+		}
+	}
+	{#+ particleview "steel smoke"
+		{generator
+			{totalparticles 7}
+			{particlesinblock 7}
+			{emissionarea
+				{radius 1.8 1.8}
+				{alpha0 0}
+				{alpha1 77}
+			}
+			{particleinit
+				{speed 1.3081 0.5031}
+				{lifetime 1.4758 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 5}
+		{mover
+			{gravity
+				{value -0.003}
+			}
+			{damping 0.94}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/smoke/smoke_g04b"
 					{timer
 						{mode play }
 						{duration -1}
 					}
 					{preturn 0 180}
-					{scale 0.1575 0.0875}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 80}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.072 0.0225}
+							{max 0.2016 0.063}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.85}
+							{max 0}
+							{pow 1.3}
+						}
+					}
+					{highlight 0xff888480}
+				}
+			}
+		}
+	}
+	{#+ particleview "steel flakes"
+		{generator
+			{totalparticles 32}
+			{particlesinblock 32}
+			{emissionarea
+				{radius 4.05 4.05}
+				{alpha0 0}
+				{alpha1 120.75}
+			}
+			{particleinit
+				{speed 2.3948 1.4087}
+				{lifetime 1.8 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 6}
+		{mover
+			{gravity
+				{value 0.03}
+			}
+			{damping 0.93}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/rock_3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 900}
+						}
+					}
+					{scale 0.1 0.05}
 					{visibility 1
 						{npower
 							{min 1}
 							{max 0}
-							{pow 6}
+							{pow 5}
 						}
 					}
-					{highlight 0xff989898}
+					{highlight 0xffcab088}
 				}
 			}
 		}
 	}
 	{#+ particleview "steel dust"
 		{generator
-			{totalparticles 2}
-			{particlesinblock 2}
+			{totalparticles 4}
+			{particlesinblock 4}
 			{emissionarea
-				{radius 2.8875 2.8875}
-				{alpha0 45 45}
-				{alpha1 45 45}
+				{radius 3.6 3.6}
+				{alpha0 0}
+				{alpha1 112}
 			}
 			{particleinit
-				{speed 1.078 1.078}
-				{lifetime 3.15 0.75}
+				{speed 1.1069 0.4025}
+				{lifetime 1.8 0.4}
 			}
 			{axisz}
 			{timetolive 0.1}
 		}
-		{## offset 0 0 14}
+		{offset 0 0 3}
 		{mover
 			{gravity
-				{value -0.0035}
+				{value 0.002}
 			}
-			{damping 0.98}
+			{damping 0.93}
 		}
 		{visualizer
 			{stage 
@@ -82,26 +258,24 @@
 					{turn 1
 						{linear
 							{min 0}
-							{max 0 360}
+							{max 0 50}
 						}
 					}
-					{scale 0.7
-						{linear
-							{min 0.3 0.15}
-							{max 0.65 0.15}
+					{scale 1
+						{npower
+							{min 0.063 0.018}
+							{max 0.1638 0.0468}
+							{pow 0.5}
 						}
 					}
 					{visibility 1
-						{## peak
-							{min 0}
-							{max 0.4}
-						}
-						{linear
-							{min 0.9 0.1}
+						{npower
+							{min 0.5}
 							{max 0}
+							{pow 1.2}
 						}
 					}
-					{highlight 0xff514d49}
+					{highlight 0xffcfb99a}
 				}
 			}
 		}
