@@ -1,0 +1,219 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_small.def: change that file or the script
+{fx
+	{sound "detonation/wob_he_s2"}
+	{#+ lightview
+		{type point}
+		{animator
+			{timer
+				{duration 1}
+			}
+			{visibility 1
+				{linear
+					{min 0.8}
+					{max 0}
+				}
+			}
+			{highlight 0xffedb0}
+		}
+		{attenuation0 0.02}
+		{attenuation1 0.7692}
+		{radius 208}
+		{effectonground}
+		{offset 0 0 62.4}
+	}
+	{#+ spriteview shock1
+		{sprite "$/flash/supershock"
+			{visibility 1
+				{npower
+					{min 0.6}
+					{max 0}
+					{pow 2}
+				}
+			}
+			{scale 0.52
+				{npower
+					{min 0.156}
+					{max 7.8}
+					{pow 0.8}
+				}
+			}
+			{timer
+				{mode play }
+				{duration 0.3}
+			}
+			{preturn 90 90}
+		}
+		{## ground}
+		{## layer grounddynamic}
+		{offset 0 0 5.2}
+		{autovisible}
+		{notifyowner}
+	}
+	{#+ spriteview shock2
+		{sprite "$/explosion/fire_sled"
+			{visibility 1
+				{npower
+					{min 0.8}
+					{max 0}
+					{pow 2}
+				}
+			}
+			{scale 0.52
+				{npower
+					{min 0.156}
+					{max 2.6}
+					{pow 0.8}
+				}
+			}
+			{timer
+				{mode play }
+				{duration 0.3}
+			}
+			{preturn 90 90}
+		}
+		{ground}
+		{layer grounddynamic}
+		{offset 0 0 2.6}
+		{autovisible}
+		{notifyowner}
+	}
+	{#+ particleview shock
+		{generator
+			{totalparticles 1}
+			{emissionarea
+				{radius 0}
+			}
+			{particleinit
+				{speed 0}
+				{lifetime 0.18}
+			}
+			{particlesinblock 1}
+			{timetolive 0.01}
+		}
+		{offset 0 0 5.2}
+		{visualizer
+			{stage 
+				{sprite "$/flash/supershock"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scale 0.52
+						{linear
+							{min 0.052}
+							{max 4.16}
+						}
+					}
+					{highlight 0xff0a0a0a}
+					{visibility 1
+						{peak
+							{min 0}
+							{max 1.2}
+						}
+					}
+					{preturn 90 90}
+				}
+				{flags ground }
+			}
+		}
+		{notifyowner}
+	}
+	{#+ particleview "fire brust big a"
+		{delay 0.05}
+		{generator
+			{totalparticles 2}
+			{particlesinblock 2}
+			{emissionarea
+				{radius 7.8 7.8}
+				{alpha0 0 5}
+				{alpha1 50 5}
+				{distributionlaw sphere}
+			}
+			{particleinit
+				{speed 2.6 0.26}
+				{lifetime 0.35 0.115}
+			}
+			{timetolive 0.1}
+			{axisz}
+		}
+		{offset 0 0 5.2}
+		{mover
+			{damping 0.995}
+			{gravity
+				{value -0.0104}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/fire_shot5"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 90}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 30}
+						}
+					}
+					{scalex 0.52
+						{linear
+							{min 0.026 0.0078}
+							{max 0.52 0.104}
+						}
+					}
+					{scaley 0.52
+						{linear
+							{min 0.026 0.0078}
+							{max 0.52 0.104}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{highlight 0xffc455}
+				}
+			}
+		}
+		{notifyowner}
+	}
+	{#+ particleview "look"
+		{entitygenerator
+			{totalparticles 1}
+			{particlesinblock 1}
+			{emissionarea
+				{radius 0.052}
+				{alpha0 0}
+				{alpha1 0}
+			}
+			{particleinit
+				{speed 0}
+				{lifetime 1}
+			}
+			{axisz}
+			{entity "fx_piece_cloud_1"
+				{fx "ex_fg_small_mud_look_1"}
+			}
+			{entity "fx_piece_cloud_2"
+				{fx "ex_fg_small_mud_look_2"}
+			}
+			{entity "fx_piece_cloud_3"
+				{fx "ex_fg_small_mud_look_3"}
+			}
+			{entity "fx_piece_cloud_4"
+				{fx "ex_fg_small_mud_look_4"}
+			}
+			{entity "fx_piece_cloud_5"
+				{fx "ex_fg_small_mud_look_5"}
+			}
+			{entity "fx_piece_cloud_6"
+				{fx "ex_fg_small_mud_look_6"}
+			}
+		}
+	}
+}

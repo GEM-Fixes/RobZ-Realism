@@ -1,0 +1,340 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_small.def: change that file or the script
+{fx
+	{#+ particleview "wood chips"
+		{generator
+			{totalparticles 9}
+			{particlesinblock 9}
+			{emissionarea
+				{radius 3.5 3.5}
+				{alpha0 0}
+				{alpha1 33}
+			}
+			{particleinit
+				{speed 6.275 2.7191}
+				{lifetime 2.8 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.97}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_wood_new_001"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 200}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.2008 0.0586}
+							{max 0.5221 0.1523}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.6}
+						}
+					}
+					{highlight 0xfffbe6b9}
+				}
+			}
+		}
+	}
+	{#+ particleview "wood slivers"
+		{generator
+			{totalparticles 48}
+			{particlesinblock 48}
+			{emissionarea
+				{radius 3.5 3.5}
+				{alpha0 0}
+				{alpha1 36}
+			}
+			{particleinit
+				{speed 6.9025 3.765}
+				{lifetime 3.2 0.9}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.975}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/doski3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 900}
+						}
+					}
+					{scalex 0.12 0.04}
+					{scaley 0.07 0.035}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xfff4d8a4}
+				}
+			}
+		}
+	}
+	{#+ particleview "wood sticks"
+		{generator
+			{totalparticles 10}
+			{particlesinblock 10}
+			{emissionarea
+				{radius 3.5 3.5}
+				{alpha0 0}
+				{alpha1 28.8}
+			}
+			{particleinit
+				{speed 5.6475 2.7191}
+				{lifetime 3.6 0.8}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.13}
+			}
+			{damping 0.99}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/doski3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 720}
+						}
+					}
+					{scalex 0.14 0.05}
+					{scaley 0.12 0.06}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xfff4d8a4}
+				}
+			}
+		}
+	}
+	{#+ particleview "wood sticks"
+		{generator
+			{totalparticles 5}
+			{particlesinblock 5}
+			{emissionarea
+				{radius 3.5 3.5}
+				{alpha0 0}
+				{alpha1 28.8}
+			}
+			{particleinit
+				{speed 5.6475 2.7191}
+				{lifetime 3.6 0.8}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.13}
+			}
+			{damping 0.99}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/doski3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 720}
+						}
+					}
+					{scalex 0.14 0.05}
+					{scaley 0.12 0.06}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xff8c8072}
+				}
+			}
+		}
+	}
+	{#+ particleview "wood boards"
+		{generator
+			{totalparticles 3}
+			{particlesinblock 3}
+			{emissionarea
+				{radius 3.5 3.5}
+				{alpha0 0}
+				{alpha1 24}
+			}
+			{particleinit
+				{speed 4.6016 1.8825}
+				{lifetime 4 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.14}
+			}
+			{damping 0.992}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/doski3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 420}
+						}
+					}
+					{scalex 0.22 0.06}
+					{scaley 0.23 0.09}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 9}
+						}
+					}
+					{highlight 0xff8c8072}
+				}
+			}
+		}
+	}
+	{#+ particleview "wood dust"
+		{generator
+			{totalparticles 4}
+			{particlesinblock 4}
+			{emissionarea
+				{radius 4.2 4.2}
+				{alpha0 0}
+				{alpha1 38.5}
+			}
+			{particleinit
+				{speed 2.4498 1.0208}
+				{lifetime 2.6 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value -0.002}
+			}
+			{damping 0.95}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 60}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.14 0.042}
+							{max 0.448 0.1344}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.7}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xffb4a080}
+				}
+			}
+		}
+	}
+}

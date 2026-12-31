@@ -54,10 +54,10 @@
 			{spawn "ex_fg_big_mortar"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_rock"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_rock"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell_big_mortar"	; 2026-12-31 owner: burst size by filler: 107 to 150 mm mortar as on open ground
 			{spawn "ex_fg_big_mortar"}
@@ -77,7 +77,7 @@
 			{spawn "ex_satchel"}	; 2026-12-25 owner: "Fix the shell hits and the sounds": a charge of 2 to 3 kg is not a 100 kg bomb: sound of a 15 cm shell, same look. Was: {spawn "ex_bomb_big"}
 			{spawn "shellhole_medium"}
 			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_rock"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
@@ -129,7 +129,7 @@
 			else stuff "mortar_flaer"
 			{spawn "mortar_explosion_flaer"}
 			else stuff "mortar_explosion"
-			{spawn "ex_fg_medium_mortar"}
+			{spawn "ex_fg_medium_mortar_rock"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 
 			else stuff "mortar_60_flare"
@@ -148,9 +148,9 @@
 
 			;------------------ radioman arty call-in -------------------
 			else stuff "ap2 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_rock"}
 			else stuff "ap3 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_rock"}
 			else stuff "bullet15"
 			{spawn "ex_bul_heavy"}
 			else stuff "incendiary_med"
@@ -158,10 +158,10 @@
 			else stuff "nebel incendiary"
 			{spawn "ex_incendiary"}
 			else stuff "small_deep_fx"
-			{spawn "ex_fg_small_deep"}
+			{spawn "ex_fg_small_deep_rock"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "medium_deep_fx"
-			{spawn "ex_fg_medium_deep"}
+			{spawn "ex_fg_medium_deep_rock"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "artillery_explosion_mega"
 			{spawn "ex_fg_mega"}
@@ -178,21 +178,21 @@
 			else stuff "mortar"
 			{spawn "ex_bomb_big"}
 			else stuff "shell size_minimum fg"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_rock"}
 			else stuff "shell size_minimum"
 			{spawn "ex_ap_minimum"}
 			{spawn "shellhole_small"}
 			else stuff "shell big size_small fg"
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_rock"}
 			{spawn "crater_small" terrain_texmod}
 			else stuff "shell size_small fg"
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_rock"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "shell size_small"
 			{spawn "ex_ap_small"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_rock"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell size_medium"
 			{spawn "ex_ap_medium"}

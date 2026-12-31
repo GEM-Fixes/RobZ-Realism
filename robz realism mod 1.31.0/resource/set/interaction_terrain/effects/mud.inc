@@ -51,7 +51,7 @@
 			else stuff "mortar_flaer"
 			{spawn "mortar_explosion_flaer"}
 			else stuff "mortar_explosion"
-			{spawn "ex_fg_medium_mortar"}
+			{spawn "ex_fg_medium_mortar_mud"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 
 			else stuff "mortar_60_flare"
@@ -70,9 +70,9 @@
 
 			;------------------ radioman arty call-in -------------------
 			else stuff "ap2 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_mud"}
 			else stuff "ap3 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_mud"}
 			else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
 			{spawn "ex_fg_big_mortar"}
 			{spawn "crater_norm_land" terrain_texmod}
@@ -83,10 +83,10 @@
 			{spawn "ex_fg_big_mortar"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_mud"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_mud"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
@@ -97,13 +97,13 @@
 			else stuff "nebel incendiary"
 			{spawn "ex_incendiary"}
 			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_mud"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 			else stuff "small_deep_fx"
-			{spawn "ex_fg_small_deep"}
+			{spawn "ex_fg_small_deep_mud"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "medium_deep_fx"
-			{spawn "ex_fg_medium_deep"}
+			{spawn "ex_fg_medium_deep_mud"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "artillery_explosion_mega"
 			{spawn "ex_fg_mega"}
@@ -170,22 +170,22 @@
 ;			{spawn "spheredust_small_short"}
 			; 2026-12-25 owner: "Fix the missing ones as you see fit": size steps of ground.inc:163-192 (same bursts and craters). Was: no size steps, so 20-600 mm HE reached "big shell fg"/"shell fg" below (ex_anti_big, the single mega-bomb sample wob_he_s6) and APCR gave nothing
 			else stuff "shell size_minimum fg"	; 2026-12-25 sndfix
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_mud"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "shell size_minimum"	; 2026-12-25 sndfix
 			{spawn "ex_ap_minimum"}
 			{spawn "shellhole_small"}
 			else stuff "shell big size_small fg"	; 2026-12-25 sndfix
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_mud"}
 			{spawn "crater_small" terrain_texmod}
 			else stuff "shell size_small fg"	; 2026-12-25 sndfix
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_mud"}
 			{spawn "crater_small_road" terrain_texmod}
 			else stuff "shell size_small"	; 2026-12-25 sndfix
 			{spawn "ex_ap_small"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"	; 2026-12-25 sndfix
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_mud"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell size_medium"	; 2026-12-25 sndfix
 			{spawn "ex_ap_medium"}

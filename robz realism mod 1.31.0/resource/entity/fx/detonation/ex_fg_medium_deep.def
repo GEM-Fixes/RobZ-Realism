@@ -1338,7 +1338,7 @@
 			}
 		}
 	}
-	{#+ particleview "dust test brown"
+	{##+ particleview "dust test brown"
 		{generator
 			{totalparticles 12}
 			{particlesinblock 12}
@@ -1454,7 +1454,7 @@
 			}
 		}
 	}
-	{#+ particleview "dust test 2 black"
+	{##+ particleview "dust test 2 black"
 		{generator
 			{totalparticles 12}
 			{particlesinblock 12}
@@ -6233,7 +6233,7 @@
 			}
 		}
 	}
-	{#+ particleview "little dirt up high"
+	{##+ particleview "little dirt up high"
 		{delay 0.15}
 		{generator
 			{totalparticles 12}
@@ -6341,7 +6341,7 @@
 			}
 		}
 	}
-	{#+ particleview "dirt up down a"
+	{##+ particleview "dirt up down a"
 		{delay 0.1}
 		{generator
 			{totalparticles 10}
@@ -6442,7 +6442,7 @@
 			}
 		}
 	}
-	{#+ particleview "dirt up down b"
+	{##+ particleview "dirt up down b"
 		{delay 0.1}
 		{generator
 			{totalparticles 10}
@@ -6543,7 +6543,7 @@
 			}
 		}
 	}
-	{#+ particleview "dirt up down c"
+	{##+ particleview "dirt up down c"
 		{delay 0.1}
 		{generator
 			{totalparticles 10}
@@ -6644,7 +6644,7 @@
 			}
 		}
 	}
-	{#+ particleview "dirt up down"
+	{##+ particleview "dirt up down"
 		{delay 0.15}
 		{generator
 			{totalparticles 10}
@@ -6729,7 +6729,7 @@
 			}
 		}
 	}
-	{#+ particleview "thrown dirt fan"
+	{##+ particleview "thrown dirt fan"
 		{generator
 			{totalparticles 6}
 			{particlesinblock 6}
@@ -6779,7 +6779,7 @@
 			}
 		}
 	}
-	{#+ particleview "thrown dirt chunks"
+	{##+ particleview "thrown dirt chunks"
 		{generator
 			{totalparticles 102}
 			{particlesinblock 102}
@@ -6856,6 +6856,40 @@
 					}
 					{highlight 0xffc09a72}
 				}
+			}
+		}
+	}
+	{#+ particleview "look"
+		{entitygenerator
+			{totalparticles 1}
+			{particlesinblock 1}
+			{emissionarea
+				{radius 0.052}
+				{alpha0 0}
+				{alpha1 0}
+			}
+			{particleinit
+				{speed 0}
+				{lifetime 1}
+			}
+			{axisz}
+			{entity "fx_piece_cloud_1"
+				{fx "ex_fg_medium_deep_look_1"}
+			}
+			{entity "fx_piece_cloud_2"
+				{fx "ex_fg_medium_deep_look_2"}
+			}
+			{entity "fx_piece_cloud_3"
+				{fx "ex_fg_medium_deep_look_3"}
+			}
+			{entity "fx_piece_cloud_4"
+				{fx "ex_fg_medium_deep_look_4"}
+			}
+			{entity "fx_piece_cloud_5"
+				{fx "ex_fg_medium_deep_look_5"}
+			}
+			{entity "fx_piece_cloud_6"
+				{fx "ex_fg_medium_deep_look_6"}
 			}
 		}
 	}

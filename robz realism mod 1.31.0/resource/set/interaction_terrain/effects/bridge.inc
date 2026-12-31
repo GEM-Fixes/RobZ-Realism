@@ -45,7 +45,7 @@
 			else stuff "mortar_flaer"
 			{spawn "mortar_explosion_flaer"}
 			else stuff "mortar_explosion"
-			{spawn "ex_fg_medium_mortar"}
+			{spawn "ex_fg_medium_mortar_rock"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 
 			else stuff "mortar_60_flare"
@@ -64,9 +64,9 @@
 
 			;------------------ radioman arty call-in -------------------
 			else stuff "ap2 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_rock"}
 			else stuff "ap3 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_rock"}
 			else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
 			{spawn "ex_fg_big_mortar"}
 			else stuff "small_deep_fx shell_verybig fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
@@ -74,9 +74,9 @@
 			else stuff "shell_verybig bomb"	; 2026-12-31 owner: burst size by filler: 5 in aircraft rocket, 3.4 kg
 			{spawn "ex_fg_big_mortar"}
 			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_rock"}
 			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_rock"}
 			else stuff "shell_big_mortar"	; 2026-12-31 owner: burst size by filler: 107 to 150 mm mortar as on open ground
 			{spawn "ex_fg_big_mortar"}
 			else stuff "wp grenade"
@@ -85,16 +85,16 @@
 			{spawn "ex_bul_heavy"}
 			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
 			{spawn "shockwave"}
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_rock"}
 			else stuff "incendiary_med"
 			{spawn "ex_incendiary_med"}
 			else stuff "nebel incendiary"
 			{spawn "ex_incendiary"}
 			else stuff "small_deep_fx"
-			{spawn "ex_fg_small_deep"}
+			{spawn "ex_fg_small_deep_rock"}
 			;{spawn "crater_norm_land" terrain_texmod}
 			else stuff "medium_deep_fx"
-			{spawn "ex_fg_medium_deep"}
+			{spawn "ex_fg_medium_deep_rock"}
 			;{spawn "crater_norm" terrain_texmod}
 			else stuff "artillery_explosion_mega"
 			{spawn "ex_fg_mega"}
@@ -152,19 +152,19 @@
 			else stuff "mortar"
 			{spawn "ex_bomb_big"}
 			else stuff "shell size_minimum fg"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_rock"}
 			else stuff "shell size_minimum"
 			{spawn "ex_ap_minimum"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_small fg"
 			{spawn "shockwave"}
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_rock"}
 			else stuff "shell size_small"
 			{spawn "shockwave"}
 			{spawn "ex_ap_small"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_rock"}
 			;{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_medium"
 			{spawn "ex_ap_medium"}
@@ -244,9 +244,9 @@
 			{spawn "ex_fg_380"}
 			{spawn "crater_big" terrain_texmod}
 			else stuff "ap2 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_wood"}
 			else stuff "ap3 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_wood"}
 			else stuff "shell_super fg"	; 2026-12-31 owner: burst size by filler: bombs of 120 kg, 300 mm rocket (29 kg)
 			{spawn "shockwave"}
 			{spawn "ex_fg_maximum"}
@@ -261,10 +261,10 @@
 			{spawn "ex_mort_big_wood"}
 			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
 			{spawn "shockwave"}
-			{spawn "ex_mort_big_wood"}
+			{spawn "ex_fg_medium_wood"}
 			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
 			{spawn "shockwave"}
-			{spawn "ex_mort_big_wood"}
+			{spawn "ex_fg_medium_wood"}
 			else stuff "shell_big_mortar"	; 2026-12-31 owner: burst size by filler: 107 to 150 mm mortar as on open ground
 			{spawn "shockwave"}
 			{spawn "ex_mort_big_wood"}
@@ -291,7 +291,7 @@
 			{spawn "ex_bomb_big_wood"}
 			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
 			{spawn "shockwave"}
-			{spawn "ex_mort_sm_wood"}
+			{spawn "ex_fg_small_wood"}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
 			else stuff "grenade"
@@ -313,10 +313,10 @@
 			{spawn "ex_bomb_big_wood"}
 			; 2026-12-24 owner: "explosion fx for bm 13 16 is not right": no base game burst on a wooden bridge. Was: "big shell fg bomb" below (ex_bomb_big_wood, the look of the base game)
 			else stuff "medium_deep_fx bomb"	; M-13 (BM-13, BM-13-16)
-			{spawn "ex_mort_big_wood"}
+			{spawn "ex_fg_medium_deep_wood"}
 			else stuff "small_deep_fx bomb"	; Panzerwerfer 42, as nebel41.fg
 			{spawn "shockwave"}
-			{spawn "ex_mort_sm_wood"}
+			{spawn "ex_fg_small_deep_wood"}
 			else stuff "big shell fg bomb"
 			{spawn "ex_bomb_big_wood"}
 			; 2026-12-25 owner: "Fix the missing ones as you see fit": HEAT and the size steps of ground.inc on the wooden deck (wood bursts, no craters). Was: every HE shell from 20 mm up reached "big shell fg"/"shell fg" below (ex_anti_big_wood, the single mega-bomb sample wob_he_s6), HEAT and APCR gave nothing, AP an HE burst
@@ -327,17 +327,17 @@
 			else stuff "heat_big"	; 2026-12-25 sndfix
 			{spawn "ex_heat_big"}
 			else stuff "shell size_minimum fg"	; 2026-12-25 sndfix
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_wood"}
 			else stuff "shell size_minimum"	; 2026-12-25 sndfix
 			{spawn "ex_ap_minimum"}
 			else stuff "shell size_small fg"	; 2026-12-25 sndfix
 			{spawn "shockwave"}
-			{spawn "ex_mort_sm_wood"}
+			{spawn "ex_fg_small_wood"}
 			else stuff "shell size_small"	; 2026-12-25 sndfix
 			{spawn "ex_ap_small"}
 			else stuff "shell size_medium fg"	; 2026-12-25 sndfix
 			{spawn "shockwave"}
-			{spawn "ex_mort_big_wood"}
+			{spawn "ex_fg_medium_wood"}
 			else stuff "shell size_medium"	; 2026-12-25 sndfix
 			{spawn "ex_ap_medium"}
 			else stuff "shell size_big fg"	; 2026-12-25 sndfix
@@ -355,7 +355,7 @@
 			{spawn "ex_ap_medium"}	; 2026-12-25 owner: "Fix the missing ones as you see fit": big AP shells without a size tag made an HE burst; AP impact as ground.inc:188. Was: {spawn "ex_mort_big_wood"}
 			else stuff "small shell fg"
 			{spawn "shockwave"}
-			{spawn "ex_mort_sm_wood"}
+			{spawn "ex_fg_small_wood"}
 			else stuff "ap shell fg"	; 2026-12-25 owner: "Fix the missing ones as you see fit": the launcher brixia45.fg (tags ap shell fg) reached "shell fg" below and made the big HE burst; same burst as the other launchers and ground.inc:193.
 			{spawn "ex_grenade_sm"}
 			else stuff "shell fg"

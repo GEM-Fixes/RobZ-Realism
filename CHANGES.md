@@ -12,6 +12,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## HE bursts: six looks, the ground's own debris (2026-12-31, seen as single effects in the game, no full match)
+
+Pictures only; no damage value changed. For the bursts of 37 mm to 105 mm shells and the 60 to 90 mm mortars; bigger ones are as before.
+- Each burst takes one of six looks at random: the lean, height and spread of its cloud and of the thrown earth differ.
+- Own debris and dust, after photographs and films of real hits, on mud, grass, sand, rock and roads: wet clods that fall straight back,
+  sods, a low ring of sand, stone chips. Snow has the six looks and no debris of its own.
+- Wooden bridges: splinters, sticks and few boards for 20 to 114 mm shells and light mortars, in place of the base game's wooden bursts.
+- What an HE shell hits adds its material beside the burst (robz_he_material_fx in interaction_entity/generic.inc): wood, straw, concrete, rock,
+  sand, steel and glass, each in three sizes and three versions.
+- All players of a match need the same version of the mod. The files are written by tools/probes/effects/fxvariety.py of AS64.
+
 ## Burst size by explosive filler (2026-12-31, not run in the game)
 
 Pictures, sounds and ground marks only; no damage value changed. All terrain files in set/interaction_terrain/effects, and the steel hits in generic.inc.

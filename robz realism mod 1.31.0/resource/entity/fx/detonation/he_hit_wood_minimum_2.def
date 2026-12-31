@@ -1,0 +1,284 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from its own layers: change that file or the script
+{fx
+	{#+ particleview "wood chips"
+		{generator
+			{totalparticles 6}
+			{particlesinblock 6}
+			{emissionarea
+				{radius 2.25 2.25}
+				{alpha0 0}
+				{alpha1 37.95}
+			}
+			{particleinit
+				{speed 7.6071 3.2963}
+				{lifetime 2.8 0.7}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.97}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/dust/dust_wood_new_001"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 200}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.161 0.047}
+							{max 0.4186 0.1221}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 1.6}
+						}
+					}
+					{highlight 0xffd5c49d}
+				}
+			}
+		}
+	}
+	{#+ particleview "wood slivers"
+		{generator
+			{totalparticles 34}
+			{particlesinblock 34}
+			{emissionarea
+				{radius 2.25 2.25}
+				{alpha0 0}
+				{alpha1 41.4}
+			}
+			{particleinit
+				{speed 8.3678 4.5644}
+				{lifetime 3.2 0.9}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.1}
+			}
+			{damping 0.975}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/doski3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 900}
+						}
+					}
+					{scalex 0.12 0.04}
+					{scaley 0.07 0.035}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 6}
+						}
+					}
+					{highlight 0xffcfb88b}
+				}
+			}
+		}
+	}
+	{#+ particleview "wood sticks"
+		{generator
+			{totalparticles 6}
+			{particlesinblock 6}
+			{emissionarea
+				{radius 2.25 2.25}
+				{alpha0 0}
+				{alpha1 33.12}
+			}
+			{particleinit
+				{speed 6.8464 3.2963}
+				{lifetime 3.6 0.8}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.13}
+			}
+			{damping 0.99}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/doski3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 720}
+						}
+					}
+					{scalex 0.14 0.05}
+					{scaley 0.12 0.06}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xffcfb88b}
+				}
+			}
+		}
+	}
+	{#+ particleview "wood sticks"
+		{generator
+			{totalparticles 4}
+			{particlesinblock 4}
+			{emissionarea
+				{radius 2.25 2.25}
+				{alpha0 0}
+				{alpha1 33.12}
+			}
+			{particleinit
+				{speed 6.8464 3.2963}
+				{lifetime 3.6 0.8}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value 0.13}
+			}
+			{damping 0.99}
+			{collisions
+				{terrain}
+				{restitution 0.05}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/particle/doski3"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 720}
+						}
+					}
+					{scalex 0.14 0.05}
+					{scaley 0.12 0.06}
+					{visibility 1
+						{npower
+							{min 1}
+							{max 0}
+							{pow 8}
+						}
+					}
+					{highlight 0xff776d61}
+				}
+			}
+		}
+	}
+	{#+ particleview "wood dust"
+		{generator
+			{totalparticles 2}
+			{particlesinblock 2}
+			{emissionarea
+				{radius 2.7 2.7}
+				{alpha0 0}
+				{alpha1 33}
+			}
+			{particleinit
+				{speed 2.1735 0.9056}
+				{lifetime 2.6 0.6}
+			}
+			{axisz}
+			{timetolive 0.1}
+		}
+		{offset 0 0 2}
+		{mover
+			{gravity
+				{value -0.002}
+			}
+			{damping 0.95}
+		}
+		{visualizer
+			{stage 
+				{sprite "$/additional/smoke_light7"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 0 180}
+					{turn 1
+						{linear
+							{min 0}
+							{max 0 60}
+						}
+					}
+					{scale 1
+						{npower
+							{min 0.09 0.027}
+							{max 0.288 0.0864}
+							{pow 0.5}
+						}
+					}
+					{visibility 1
+						{npower
+							{min 0.7}
+							{max 0}
+							{pow 1.2}
+						}
+					}
+					{highlight 0xff99886d}
+				}
+			}
+		}
+	}
+}

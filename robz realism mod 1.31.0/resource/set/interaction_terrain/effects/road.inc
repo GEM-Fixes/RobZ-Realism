@@ -49,7 +49,7 @@
 			else stuff "mortar_flaer"
 			{spawn "mortar_explosion_flaer"}
 			else stuff "mortar_explosion"
-			{spawn "ex_fg_medium_mortar"}
+			{spawn "ex_fg_medium_mortar_road"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 
 			else stuff "mortar_60_flare"
@@ -68,9 +68,9 @@
 
 			;------------------ radioman arty call-in -------------------
 			else stuff "ap2 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_road"}
 			else stuff "ap3 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_road"}
 			else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
 			{spawn "ex_fg_big_mortar"}
 			{spawn "crater_norm_land" terrain_texmod}
@@ -81,10 +81,10 @@
 			{spawn "ex_fg_big_mortar"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_road"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_road"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
@@ -95,13 +95,13 @@
 			else stuff "nebel incendiary"
 			{spawn "ex_incendiary"}
 			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_road"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 			else stuff "small_deep_fx"
-			{spawn "ex_fg_small_deep"}
+			{spawn "ex_fg_small_deep_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "medium_deep_fx"
-			{spawn "ex_fg_medium_deep"}
+			{spawn "ex_fg_medium_deep_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "artillery_explosion_mega"
 			{spawn "ex_fg_mega"}
@@ -167,22 +167,22 @@
 			{spawn "ex_bomb_big"}
 			{spawn "shellhole_big_road"}
 			else stuff "shell size_minimum fg"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_road"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "shell size_minimum"
 			{spawn "ex_ap_minimum"}
 			{spawn "shellhole_small"}
 			else stuff "shell big size_small fg"
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_road"}
 			{spawn "crater_small" terrain_texmod}
 			else stuff "shell size_small fg"
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_road"}
 			{spawn "crater_small_land" terrain_texmod}
 			else stuff "shell size_small"
 			{spawn "ex_ap_small"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_road"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell size_medium"
 			{spawn "ex_ap_medium"}
@@ -292,7 +292,7 @@
 			else stuff "mortar_flaer"
 			{spawn "mortar_explosion_flaer"}
 			else stuff "mortar_explosion"
-			{spawn "ex_fg_medium_mortar"}
+			{spawn "ex_fg_medium_mortar_road"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 
 			else stuff "artillery_105_flare"
@@ -309,9 +309,9 @@
 
 			;------------------ radioman arty call-in -------------------
 			else stuff "ap2 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_road"}
 			else stuff "ap3 shell"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_road"}
 			else stuff "small_deep_fx shell_big fg"	; 2026-12-31 owner: burst size by filler: 2.3 to 3.2 kg rocket as a 120 mm mortar
 			{spawn "ex_fg_big_mortar"}
 			{spawn "crater_norm" terrain_texmod}
@@ -322,10 +322,10 @@
 			{spawn "ex_fg_big_mortar"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "bullet114 fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "bullet114_fin fg"	; 2026-12-31 owner: burst size by filler: 114 mm as 105 mm, 1.8 to 2 kg
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "wp grenade"
 			{spawn "ex_wp"}
@@ -336,13 +336,13 @@
 			else stuff "nebel incendiary"
 			{spawn "ex_incendiary"}
 			else stuff "mortar_fg_medium"	; 2026-12-31 owner: burst size by filler: 81 to 90 mm mortar as a 75 mm shell
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_road"}
 			{spawn "grenade_at_shellhole" terrain_texmod}
 			else stuff "small_deep_fx"
-			{spawn "ex_fg_small_deep"}
+			{spawn "ex_fg_small_deep_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "medium_deep_fx"
-			{spawn "ex_fg_medium_deep"}
+			{spawn "ex_fg_medium_deep_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "artillery_explosion_mega"
 			{spawn "ex_fg_mega"}
@@ -405,19 +405,19 @@
 			{spawn "ex_fg_big_mortar"}
 			{spawn "crater_norm_land" terrain_texmod}
 			else stuff "shell size_minimum fg"
-			{spawn "ex_fg_minimum"}
+			{spawn "ex_fg_minimum_road"}
 			{spawn "grenade_shellhole" terrain_texmod}
 			else stuff "shell size_minimum"
 			{spawn "ex_ap_minimum"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_small fg"
-			{spawn "ex_fg_small"}
+			{spawn "ex_fg_small_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_small"
 			{spawn "ex_ap_small"}
 			{spawn "shellhole_small"}
 			else stuff "shell size_medium fg"
-			{spawn "ex_fg_medium"}
+			{spawn "ex_fg_medium_road"}
 			{spawn "crater_norm" terrain_texmod}
 			else stuff "shell size_medium"
 			{spawn "ex_ap_medium"}

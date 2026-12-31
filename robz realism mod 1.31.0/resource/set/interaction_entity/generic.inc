@@ -284,9 +284,31 @@
 		}
 )
 
+; robz_he_material_fx: debris of what an HE shell hits, beside its burst; effects only. The files are fxvariety.py's (AS64).
+(define "robz_he_material_fx"
+		{if stuff "shell fg"
+			{if material "wood"
+			{if stuff "shell size_minimum fg" {spawn "he_hit_wood_minimum"} else stuff "shell size_small fg" {spawn "he_hit_wood_small"} else stuff "shell size_medium fg" {spawn "he_hit_wood_medium"}}
+			else material "concrete"
+			{if stuff "shell size_minimum fg" {spawn "he_hit_concrete_minimum"} else stuff "shell size_small fg" {spawn "he_hit_concrete_small"} else stuff "shell size_medium fg" {spawn "he_hit_concrete_medium"}}
+			else material "rock"
+			{if stuff "shell size_minimum fg" {spawn "he_hit_rock_minimum"} else stuff "shell size_small fg" {spawn "he_hit_rock_small"} else stuff "shell size_medium fg" {spawn "he_hit_rock_medium"}}
+			else material "sand"
+			{if stuff "shell size_minimum fg" {spawn "he_hit_sand_minimum"} else stuff "shell size_small fg" {spawn "he_hit_sand_small"} else stuff "shell size_medium fg" {spawn "he_hit_sand_medium"}}
+			else material "steel"
+			{if stuff "shell size_minimum fg" {spawn "he_hit_steel_minimum"} else stuff "shell size_small fg" {spawn "he_hit_steel_small"} else stuff "shell size_medium fg" {spawn "he_hit_steel_medium"}}
+			else material "straw"
+			{if stuff "shell size_minimum fg" {spawn "he_hit_straw_minimum"} else stuff "shell size_small fg" {spawn "he_hit_straw_small"} else stuff "shell size_medium fg" {spawn "he_hit_straw_medium"}}
+			else material "glass"
+			{if stuff "shell size_minimum fg" {spawn "he_hit_glass_minimum"} else stuff "shell size_small fg" {spawn "he_hit_glass_small"} else stuff "shell size_medium fg" {spawn "he_hit_glass_medium"}}
+			}
+		}
+)
+
 {"generic"
 	{on bullet_hit
 		("robz_hit_fx")
+		{if not under_water ("robz_he_material_fx")}
 	}
 	; 2026-11-30 owner: "54.4 b": the spall blast of AP-type rounds on steel, moved here from {on bullet_hit} above.
 	; {on pierce} runs once for each plate the round goes through (eBullet.cpp:888-891); a hit that does not

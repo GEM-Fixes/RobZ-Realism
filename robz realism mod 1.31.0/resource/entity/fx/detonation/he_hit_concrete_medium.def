@@ -1,0 +1,28 @@
+; written by fxvariety.py (AS64, tools/probes/effects) from ex_fg_medium.def: change that file or the script
+{fx
+	{#+ particleview "look"
+		{entitygenerator
+			{totalparticles 1}
+			{particlesinblock 1}
+			{emissionarea
+				{radius 0.052}
+				{alpha0 0}
+				{alpha1 0}
+			}
+			{particleinit
+				{speed 0}
+				{lifetime 1}
+			}
+			{axisz}
+			{entity "fx_piece_cloud_1"
+				{fx "he_hit_concrete_medium_1"}
+			}
+			{entity "fx_piece_cloud_2"
+				{fx "he_hit_concrete_medium_2"}
+			}
+			{entity "fx_piece_cloud_3"
+				{fx "he_hit_concrete_medium_3"}
+			}
+		}
+	}
+}

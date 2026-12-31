@@ -3353,7 +3353,7 @@
 		}
 		{notifyowner}
 	}
-	{#+ particleview "little dirt up high"
+	{##+ particleview "little dirt up high"
 		{delay 0.15}
 		{generator
 			{totalparticles 20}
@@ -3461,7 +3461,7 @@
 			}
 		}
 	}
-	{#+ particleview "dirt up down a"
+	{##+ particleview "dirt up down a"
 		{delay 0.1}
 		{generator
 			{totalparticles 15}
@@ -3562,7 +3562,7 @@
 			}
 		}
 	}
-	{#+ particleview "dirt up down b"
+	{##+ particleview "dirt up down b"
 		{delay 0.1}
 		{generator
 			{totalparticles 15}
@@ -3663,7 +3663,7 @@
 			}
 		}
 	}
-	{#+ particleview "dirt up down c"
+	{##+ particleview "dirt up down c"
 		{delay 0.1}
 		{generator
 			{totalparticles 15}
@@ -3764,7 +3764,7 @@
 			}
 		}
 	}
-	{#+ particleview "dirt up down"
+	{##+ particleview "dirt up down"
 		{delay 0.15}
 		{generator
 			{totalparticles 8}
@@ -4476,7 +4476,7 @@
 			}
 		}
 	}
-	{#+ particleview "dust expand up lite"
+	{##+ particleview "dust expand up lite"
 		{delay 0.25}
 		{generator
 			{totalparticles 9}
@@ -4670,7 +4670,7 @@
 			}
 		}
 	}
-	{#+ particleview "dust expand up down"
+	{##+ particleview "dust expand up down"
 		{delay 0.25}
 		{generator
 			{totalparticles 15}
@@ -5962,6 +5962,40 @@
 					{preturn 0 360}
 					{highlight 0xff736450}
 				}
+			}
+		}
+	}
+	{#+ particleview "look"
+		{entitygenerator
+			{totalparticles 1}
+			{particlesinblock 1}
+			{emissionarea
+				{radius 0.052}
+				{alpha0 0}
+				{alpha1 0}
+			}
+			{particleinit
+				{speed 0}
+				{lifetime 1}
+			}
+			{axisz}
+			{entity "fx_piece_cloud_1"
+				{fx "ex_fg_minimum_w_look_1"}
+			}
+			{entity "fx_piece_cloud_2"
+				{fx "ex_fg_minimum_w_look_2"}
+			}
+			{entity "fx_piece_cloud_3"
+				{fx "ex_fg_minimum_w_look_3"}
+			}
+			{entity "fx_piece_cloud_4"
+				{fx "ex_fg_minimum_w_look_4"}
+			}
+			{entity "fx_piece_cloud_5"
+				{fx "ex_fg_minimum_w_look_5"}
+			}
+			{entity "fx_piece_cloud_6"
+				{fx "ex_fg_minimum_w_look_6"}
 			}
 		}
 	}
