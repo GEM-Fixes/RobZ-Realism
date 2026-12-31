@@ -12,6 +12,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Burst size by explosive filler (2026-12-31, not run in the game)
+
+Pictures, sounds and ground marks only; no damage value changed. All terrain files in set/interaction_terrain/effects, and the steel hits in generic.inc.
+- 81, 82 and 90 mm mortars (and the light 120 mm bomb of 1.58 kg): the burst of a 75 mm shell; was about that of a hand grenade.
+- Anti-tank mine (4 kg): the burst of a 107 to 150 mm mortar on every ground; was the smallest burst of all. Replaces the owner's small look of 2026-12-11.
+- Nebelwerfer 41, Panzerwerfer 42, Calliope, Land Mattress (2.3 to 3.2 kg) and the 5 in aircraft rocket (3.4 kg): the same burst; was that of the
+  82 mm rocket or of the aircraft bomb. It costs more to draw than the 82 mm one. The 82 mm rockets stay as they were.
+- 114 mm guns (1.8 to 2 kg): the burst of the 105 mm; was that of the 150 mm.
+- Aircraft bombs of 120 to 130 kg and the M-31 300 mm rocket (28.9 kg): the largest common burst; the bombs had that of a 2 to 3 kg satchel.
+- 107 to 150 mm mortars keep their burst on rock, bridges and puddles, and get the medium hit on steel.
+- Satchel and dynamite on country roads: their own burst; the "grenade" rule stood above theirs.
+- On wooden bridges and puddles the 28 to 60 cm rounds no longer fall to a smaller burst.
+
 ## Conquest: ammunition for every company that needs it (2026-12-31, not run in the game)
 
 Conquest only (AS64). Owner: "Allow unlimited lines per company, section, battalion. Then do it".
