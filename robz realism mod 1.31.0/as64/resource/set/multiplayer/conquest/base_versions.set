@@ -1,0 +1,980 @@
+;SDL
+; What a Veteran or Elite vehicle or gun of the Conquest mode is once its whole crew is gone. Made by
+; tests/conquest/make_base_versions.py: run it again after a change of the battalions or of the crews.
+{conquest
+	{vehicle "15_cm_sig33_cxe" "15_cm_sig33"}
+	{vehicle "15_cm_sig33_cxv" "15_cm_sig33"}
+	{vehicle "203b4_cxe" "203b4"}
+	{vehicle "203b4_cxv" "203b4"}
+	{vehicle "2cm_flak38_cxe" "2cm_flak38"}
+	{vehicle "2cm_flak38_cxv" "2cm_flak38"}
+	{vehicle "2cm_flakvierling38_cxe" "2cm_flakvierling38"}
+	{vehicle "2cm_flakvierling38_cxv" "2cm_flakvierling38"}
+	{vehicle "37mm_bofors_cxv" "37mm_bofors"}
+	{vehicle "75mm_leig18_cxe" "75mm_leig18"}
+	{vehicle "75mm_leig18_cxv" "75mm_leig18"}
+	{vehicle "achilles_cxv" "achilles"}
+	{vehicle "achilles_elite_gun" "achilles"}
+	{vehicle "bishop_cxv" "bishop"}
+	{vehicle "bl45_cxv" "bl45"}
+	{vehicle "bofors_cxv" "bofors"}
+	{vehicle "bs3_guard" "bs3"}
+	{vehicle "bt7a_cxv" "bt7a"}
+	{vehicle "cannone7527_cxv" "cannone7527"}
+	{vehicle "chi-ha47_cxe" "chi-ha47"}
+	{vehicle "chi-ha47_cxv" "chi-ha47"}
+	{vehicle "chi-ha57_cxe" "chi-ha57"}
+	{vehicle "chi-ha57_cxv" "chi-ha57"}
+	{vehicle "chi-he_cxv" "chi-he"}
+	{vehicle "churchill_crocodile_cxv" "churchill_crocodile"}
+	{vehicle "churchill_mk_ix_cxv" "churchill_mk_ix"}
+	{vehicle "cromwell_mk_iv_cxv" "cromwell_mk_iv"}
+	{vehicle "cromwell_mk_vi_cxv" "cromwell_mk_vi"}
+	{vehicle "crusaderii_cxv" "crusaderii"}
+	{vehicle "elefant_cxv" "elefant"}
+	{vehicle "flak18a_cxv" "flak18a"}
+	{vehicle "flak36a_cxe" "flak36a"}
+	{vehicle "flak36a_vet" "flak36a"}
+	{vehicle "grille_cxe" "grille"}
+	{vehicle "grille_cxv" "grille"}
+	{vehicle "ha-go_cxv" "ha-go"}
+	{vehicle "hetzer_foreign_cxv" "hetzer_foreign"}
+	{vehicle "hetzer_ger2" "hetzer"}
+	{vehicle "ho-i_cxv" "ho-i"}
+	{vehicle "hummel_cxe" "hummel"}
+	{vehicle "hummel_cxv" "hummel"}
+	{vehicle "is1_cxe" "is1"}
+	{vehicle "is1_guard" "is1"}
+	{vehicle "is2_elite" "is2"}
+	{vehicle "is2_guard" "is2"}
+	{vehicle "is2_guard_44" "is2_44"}
+	{vehicle "isu122_guard_44_cxe" "isu122_44"}
+	{vehicle "isu152_cxe" "isu152"}
+	{vehicle "isu152_guard" "isu152"}
+	{vehicle "jagdpanther_cxe" "jagdpanther"}
+	{vehicle "jagdpanther_vet" "jagdpanther"}
+	{vehicle "jagdpanzer_iv_vet" "jagdpanzer_iv"}
+	{vehicle "jagdtiger_cxe" "jagdtiger"}
+	{vehicle "jagdtiger_cxv" "jagdtiger"}
+	{vehicle "kv1_guard" "kv1"}
+	{vehicle "kv1s_guard" "kv1s"}
+	{vehicle "kv85_guard_43" "kv85_43"}
+	{vehicle "lefh18_cxv" "lefh18"}
+	{vehicle "lvt4_cxv" "lvt4"}
+	{vehicle "m10wolverine_cxe" "m10wolverine"}
+	{vehicle "m10wolverine_cxv" "m10wolverine"}
+	{vehicle "m10wolverine_eng_44_cxe" "m10wolverine_eng_44"}
+	{vehicle "m10wolverine_eng_44_cxv" "m10wolverine_eng_44"}
+	{vehicle "m10wolverine_eng_cxv" "m10wolverine_eng"}
+	{vehicle "m1139_cxv" "m1139"}
+	{vehicle "m114_vet" "m114"}
+	{vehicle "m12gmc_cxe" "m12gmc"}
+	{vehicle "m12gmc_vet" "m12gmc"}
+	{vehicle "m18_cxe" "m18"}
+	{vehicle "m18_cxv" "m18"}
+	{vehicle "m1_57mm_43_cxv" "m1_57mm_43"}
+	{vehicle "m1_57mm_cxe" "m1_57mm"}
+	{vehicle "m1_57mm_cxv" "m1_57mm"}
+	{vehicle "m24_cxv" "m24"}
+	{vehicle "m26_pershing_cxe" "m26_pershing"}
+	{vehicle "m26_pershing_vet" "m26_pershing"}
+	{vehicle "m26e4_cxv" "m26e4"}
+	{vehicle "m2a1l_cxe" "m2a1l"}
+	{vehicle "m2a1l_vet" "m2a1l"}
+	{vehicle "m30_1938_cxe" "m30_1938"}
+	{vehicle "m30_1938_cxv" "m30_1938"}
+	{vehicle "m36_cxe" "m36"}
+	{vehicle "m36_vet" "m36"}
+	{vehicle "m37_cxv" "m37"}
+	{vehicle "m3cannon_cxv" "m3cannon"}
+	{vehicle "m42_cxe" "m42"}
+	{vehicle "m42_guard" "m42"}
+	{vehicle "m4a1_76w_cxe" "m4a1_76w"}
+	{vehicle "m4a1_76w_cxv" "m4a1_76w"}
+	{vehicle "m4a1_76w_eng_cxv" "m4a1_76w_eng"}
+	{vehicle "m4a1_cxe" "m4a1"}
+	{vehicle "m4a1_cxv" "m4a1"}
+	{vehicle "m4a2_76w_cxv" "m4a2_76w"}
+	{vehicle "m4a2_cxe" "m4a2"}
+	{vehicle "m4a2_cxv" "m4a2"}
+	{vehicle "m4a2_sov_cxe" "m4a2_sov"}
+	{vehicle "m4a3_105_cxe" "m4a3_105"}
+	{vehicle "m4a3_105_cxv" "m4a3_105"}
+	{vehicle "m4a3_75_cxe" "m4a3_75"}
+	{vehicle "m4a3_75_cxv" "m4a3_75"}
+	{vehicle "m4a3_75_foreign_cxv" "m4a3_75_foreign"}
+	{vehicle "m4a3_zippo_cxe" "m4a3_zippo"}
+	{vehicle "m4a3_zippo_cxv" "m4a3_zippo"}
+	{vehicle "m4a3e2_jumbo_cxe" "m4a3e2_jumbo"}
+	{vehicle "m4a3e8_cxe" "m4a3e8"}
+	{vehicle "m4a3e8_cxv" "m4a3e8"}
+	{vehicle "m4a4_cxe" "m4a4"}
+	{vehicle "m4a4_cxv" "m4a4"}
+	{vehicle "m4a4_firefly_elite_gun" "m4a4_firefly"}
+	{vehicle "m4a4_firefly_vet" "m4a4_firefly"}
+	{vehicle "m5a1_cxe" "m5a1"}
+	{vehicle "m5a1_cxv" "m5a1"}
+	{vehicle "m7518_cxv" "m7518"}
+	{vehicle "m7_cxe" "m7"}
+	{vehicle "m7_cxv" "m7"}
+	{vehicle "m7_eng_cxv" "m7_eng"}
+	{vehicle "m8_cxv" "m8"}
+	{vehicle "m8_howitzer_cxe" "m8_howitzer"}
+	{vehicle "m8_howitzer_cxv" "m8_howitzer"}
+	{vehicle "mk2a_43_cxv" "mk2a_43"}
+	{vehicle "mk3_43_cxe" "mk3_43"}
+	{vehicle "mk3_cxv" "mk3"}
+	{vehicle "mk4_42_cxv" "mk4_42"}
+	{vehicle "mk4_cxe" "mk4"}
+	{vehicle "mk4_foreign_cxv" "mk4_foreign"}
+	{vehicle "mk6_42_cxv" "mk6_42"}
+	{vehicle "nashorn_foreign_cxv" "nashorn_foreign"}
+	{vehicle "np_m5cannon_cxe" "np_m5cannon"}
+	{vehicle "np_m5cannon_cxv" "np_m5cannon"}
+	{vehicle "np_pak40_cxe" "np_pak40"}
+	{vehicle "np_pak40_cxv" "np_pak40"}
+	{vehicle "np_pak40_issue_cxv" "np_pak40_issue"}
+	{vehicle "ot34_2_cxv" "ot34_2"}
+	{vehicle "pak38_41_cxv" "pak38_41"}
+	{vehicle "pak38_cxv" "pak38"}
+	{vehicle "pak38_foreign_cxv" "pak38_foreign"}
+	{vehicle "pak40_ger2" "pak40"}
+	{vehicle "pak43_vet" "pak43"}
+	{vehicle "pak47_cxe" "pak47"}
+	{vehicle "pak47_cxv" "pak47"}
+	{vehicle "pdr25_cxe" "pdr25"}
+	{vehicle "pdr25_vet" "pdr25"}
+	{vehicle "pz2f_cxv" "pz2f"}
+	{vehicle "pz3_l_cxe" "pz3_l"}
+	{vehicle "pz3_l_cxv" "pz3_l"}
+	{vehicle "pz3j_foreign_cxv" "pz3j_foreign"}
+	{vehicle "pz4e_cxv" "pz4e"}
+	{vehicle "pz4f_cxv" "pz4f"}
+	{vehicle "pz4g_42_cxv" "pz4g_42"}
+	{vehicle "pz4g_42_foreign_cxv" "pz4g_42_foreign"}
+	{vehicle "pz4g_cxe" "pz4g"}
+	{vehicle "pz4g_cxv" "pz4g"}
+	{vehicle "pz4h_cxe" "pz4h"}
+	{vehicle "pz4h_foreign_cxv" "pz4h_foreign"}
+	{vehicle "pz4h_vet" "pz4h"}
+	{vehicle "pz4j_cxe" "pz4j"}
+	{vehicle "pz4j_vet" "pz4j"}
+	{vehicle "pz5a_cxe" "pz5a"}
+	{vehicle "pz5a_cxv" "pz5a"}
+	{vehicle "pz5a_foreign_cxv" "pz5a_foreign"}
+	{vehicle "pz5g_ace" "pz5g"}
+	{vehicle "pz5g_foreign_cxe" "pz5g_foreign"}
+	{vehicle "pz5g_ger2" "pz5g"}
+	{vehicle "pz5g_ger2_cxe" "pz5g"}
+	{vehicle "pz5g_veteran" "pz5g"}
+	{vehicle "pz6bh_ger2_cxe" "pz6bh"}
+	{vehicle "pz6bh_vet" "pz6bh"}
+	{vehicle "pz6e_ace" "pz6e"}
+	{vehicle "pz6e_cxv" "pz6e"}
+	{vehicle "pz6e_foreign_cxe" "pz6e_foreign"}
+	{vehicle "pz6e_ger2" "pz6e"}
+	{vehicle "pz6h_cxe" "pz6h"}
+	{vehicle "pz6h_cxv" "pz6h"}
+	{vehicle "pzkpfw38t_b_foreign_cxv" "pzkpfw38t_b_foreign"}
+	{vehicle "qf17_cxv" "qf17"}
+	{vehicle "qf2_40_cxv" "qf2_40"}
+	{vehicle "qf2_cxe" "qf2"}
+	{vehicle "qf2_cxv" "qf2"}
+	{vehicle "qf6_42_cxe" "qf6_42"}
+	{vehicle "qf6_42_cxv" "qf6_42"}
+	{vehicle "qf6_43_cxv" "qf6_43"}
+	{vehicle "qf6_cxe" "qf6"}
+	{vehicle "qf6_cxv" "qf6"}
+	{vehicle "sig33b_42_cxe" "sig33b_42"}
+	{vehicle "stug3e_cxe" "stug3e"}
+	{vehicle "stug3e_cxv" "stug3e"}
+	{vehicle "stug3f_cxv" "stug3f"}
+	{vehicle "stug3g_ace" "stug3g"}
+	{vehicle "stug3g_foreign_cxv" "stug3g_foreign"}
+	{vehicle "stug3g_vet" "stug3g"}
+	{vehicle "stug4g_vet" "stug4g"}
+	{vehicle "stuh42_cxe" "stuh42"}
+	{vehicle "stuh42_vet" "stuh42"}
+	{vehicle "su100_guard" "su100"}
+	{vehicle "su122_cxv" "su122"}
+	{vehicle "su152_cxv" "su152"}
+	{vehicle "su76_guard" "su76"}
+	{vehicle "su85_cxe" "su85"}
+	{vehicle "su85_guard" "su85"}
+	{vehicle "t34_2_cxe" "t34_2"}
+	{vehicle "t34_2_ger_cxv" "t34_2_ger"}
+	{vehicle "t34_2_guard" "t34_2"}
+	{vehicle "t34_3_43_cxe" "t34_3_43"}
+	{vehicle "t34_3_43_cxv" "t34_3_43"}
+	{vehicle "t34_3_elite" "t34_3"}
+	{vehicle "t34_3_fin_vet" "t34_3_fin"}
+	{vehicle "t34_3_guard" "t34_3"}
+	{vehicle "t34_42_cxv" "t34_42"}
+	{vehicle "t70_guard" "t70"}
+	{vehicle "t90_75m_cxv" "t90_75m"}
+	{vehicle "t91_105m_cxe" "t91_105m"}
+	{vehicle "t91_105m_cxv" "t91_105m"}
+	{vehicle "tacam_r2_cxv" "tacam_r2"}
+	{vehicle "toldi2_cxe" "toldi2"}
+	{vehicle "turan1_cxe" "turan1"}
+	{vehicle "turan1_cxv" "turan1"}
+	{vehicle "turan2_vet" "turan2"}
+	{vehicle "type2_20mm_cxe" "type2_20mm"}
+	{vehicle "type2_20mm_cxv" "type2_20mm"}
+	{vehicle "type41_mountaingun_cxe" "type41_mountaingun"}
+	{vehicle "type41_mountaingun_cxv" "type41_mountaingun"}
+	{vehicle "type4_200mm_cxv" "type4_200mm"}
+	{vehicle "type4_75mm_cxv" "type4_75mm"}
+	{vehicle "welberwind_cxv" "welberwind"}
+	{vehicle "wespe_cxv" "wespe"}
+	{vehicle "zis2_cxe" "zis2"}
+	{vehicle "zis2_guard" "zis2"}
+	{vehicle "zis3_42_cxv" "zis3_42"}
+	{vehicle "zis3_42_foreign_cxv" "zis3_42_foreign"}
+	{vehicle "zis3_cxe" "zis3"}
+	{vehicle "zis3_foreign_cxv" "zis3_foreign"}
+	{vehicle "zis3_guard" "zis3"}
+	{vehicle "zrinyi2_cxv" "zrinyi2"}
+	{crew "mp/axis_minor/cx_03a23e18" "mp/axis_minor/cx_8fa29014"}
+	{crew "mp/axis_minor/cx_055cbe50" "mp/axis_minor/cx_53a9cdd3"}
+	{crew "mp/axis_minor/cx_0617d027" "mp/axis_minor/cx_233d3fcf"}
+	{crew "mp/axis_minor/cx_0dbd213e" "mp/axis_minor/cx_53a9cdd3"}
+	{crew "mp/axis_minor/cx_1592b7a9" "mp/axis_minor/cx_ade6d5f9"}
+	{crew "mp/axis_minor/cx_17c87545" "mp/axis_minor/cx_9e66d28a"}
+	{crew "mp/axis_minor/cx_28bc371d" "mp/axis_minor/cx_ddf180b6"}
+	{crew "mp/axis_minor/cx_2a4adbfe" "mp/axis_minor/cx_1e1b120e"}
+	{crew "mp/axis_minor/cx_2f26ebb8" "mp/axis_minor/cx_dad22358"}
+	{crew "mp/axis_minor/cx_3c5904de" "mp/axis_minor/cx_38bf2cf1"}
+	{crew "mp/axis_minor/cx_3d84021e" "mp/axis_minor/cx_9e66d28a"}
+	{crew "mp/axis_minor/cx_3e0bb904" "mp/axis_minor/cx_0a231d9a"}
+	{crew "mp/axis_minor/cx_4883ea1e" "mp/axis_minor/cx_233d3fcf"}
+	{crew "mp/axis_minor/cx_492a2893" "mp/axis_minor/cx_1e1b120e"}
+	{crew "mp/axis_minor/cx_4d31f495" "mp/axis_minor/cx_e20b066f"}
+	{crew "mp/axis_minor/cx_4d7bbad4" "mp/axis_minor/cx_ddf180b6"}
+	{crew "mp/axis_minor/cx_57810ed5" "mp/axis_minor/cx_38bf2cf1"}
+	{crew "mp/axis_minor/cx_5f9d9fcc" "mp/axis_minor/cx_5cffa936"}
+	{crew "mp/axis_minor/cx_60592798" "mp/axis_minor/cx_8fa29014"}
+	{crew "mp/axis_minor/cx_61853ebf" "mp/axis_minor/cx_ddf180b6"}
+	{crew "mp/axis_minor/cx_66761512" "mp/axis_minor/cx_e20b066f"}
+	{crew "mp/axis_minor/cx_69b947ea" "mp/axis_minor/cx_e20b066f"}
+	{crew "mp/axis_minor/cx_69d673e4" "mp/axis_minor/cx_c7028e52"}
+	{crew "mp/axis_minor/cx_7740cdea" "mp/axis_minor/cx_38bf2cf1"}
+	{crew "mp/axis_minor/cx_80b448be" "mp/axis_minor/cx_dad22358"}
+	{crew "mp/axis_minor/cx_8abd3185" "mp/axis_minor/cx_c7028e52"}
+	{crew "mp/axis_minor/cx_96e44ad1" "mp/axis_minor/cx_ade6d5f9"}
+	{crew "mp/axis_minor/cx_adb291ca" "mp/axis_minor/cx_53a9cdd3"}
+	{crew "mp/axis_minor/cx_b18d45fc" "mp/axis_minor/cx_357daece"}
+	{crew "mp/axis_minor/cx_b21b93ff" "mp/axis_minor/cx_1e1b120e"}
+	{crew "mp/axis_minor/cx_b3ea552f" "mp/axis_minor/cx_0a231d9a"}
+	{crew "mp/axis_minor/cx_b4704357" "mp/axis_minor/cx_357daece"}
+	{crew "mp/axis_minor/cx_b6219c86" "mp/axis_minor/cx_5cffa936"}
+	{crew "mp/axis_minor/cx_bc84b369" "mp/axis_minor/cx_8fa29014"}
+	{crew "mp/axis_minor/cx_c2ab3c6e" "mp/axis_minor/cx_c7028e52"}
+	{crew "mp/axis_minor/cx_c99d839f" "mp/axis_minor/cx_dad22358"}
+	{crew "mp/axis_minor/cx_e187427b" "mp/axis_minor/cx_233d3fcf"}
+	{crew "mp/axis_minor/cx_e52d402f" "mp/axis_minor/cx_9e66d28a"}
+	{crew "mp/axis_minor/cx_e89d954f" "mp/axis_minor/cx_357daece"}
+	{crew "mp/eng/cx_28264d58" "mp/eng/cx_cd049ee4"}
+	{crew "mp/eng/cx_2c21f6f8" "mp/eng/cx_cd049ee4"}
+	{crew "mp/eng/cx_4a3581ee" "mp/eng/cx_528c1f6a"}
+	{crew "mp/eng/cx_4d2f7c7c" "mp/eng/cx_c4badcbb"}
+	{crew "mp/eng/cx_6f5271d5" "mp/eng/cx_528c1f6a"}
+	{crew "mp/eng/cx_7bb0138b" "mp/eng/cx_cd049ee4"}
+	{crew "mp/eng/cx_816c91df" "mp/eng/cx_a2737a28"}
+	{crew "mp/eng/cx_c23d2743" "mp/eng/cx_a2737a28"}
+	{crew "mp/eng/cx_c5a92b3a" "mp/eng/cx_c4badcbb"}
+	{crew "mp/eng/cx_d52e5973" "mp/eng/cx_c4badcbb"}
+	{crew "mp/eng/cx_d8f04239" "mp/eng/cx_528c1f6a"}
+	{crew "mp/eng/cx_eb080586" "mp/eng/cx_cd049ee4"}
+	{crew "mp/eng/cx_f3786ab8" "mp/eng/cx_a2737a28"}
+	{crew "mp/eng/cx_f9256eda" "mp/eng/cx_a2737a28"}
+	{crew "mp/ger/cx_0bb500be" "mp/ger/cx_a68f6962"}
+	{crew "mp/ger/cx_15bf9a0a" "mp/ger/cx_ab6c4a69"}
+	{crew "mp/ger/cx_28e0c69d" "mp/ger/cx_a14b322f"}
+	{crew "mp/ger/cx_3fcf733a" "mp/ger/cx_a68f6962"}
+	{crew "mp/ger/cx_41e55810" "mp/ger/cx_ab6c4a69"}
+	{crew "mp/ger/cx_4af8040e" "mp/ger/cx_a14b322f"}
+	{crew "mp/ger/cx_4e312392" "mp/ger/cx_a68f6962"}
+	{crew "mp/ger/cx_632c2514" "mp/ger/cx_a68f6962"}
+	{crew "mp/ger/cx_71970254" "mp/ger/cx_a14b322f"}
+	{crew "mp/ger/cx_88891d3c" "mp/ger/cx_ab6c4a69"}
+	{crew "mp/ger/cx_c18f5c54" "mp/ger/cx_a14b322f"}
+	{crew "mp/ger2/cx_0f26f6cb" "mp/ger2/cx_d18bbfd6"}
+	{crew "mp/ger2/cx_2258e6f0" "mp/ger2/cx_d18bbfd6"}
+	{crew "mp/ger2/cx_307739d2" "mp/ger2/cx_dd2faad3"}
+	{crew "mp/ger2/cx_311d0b2e" "mp/ger2/cx_d18bbfd6"}
+	{crew "mp/ger2/cx_31fd0ec5" "mp/ger2/cx_4ba3a062"}
+	{crew "mp/ger2/cx_63bfc796" "mp/ger2/cx_dd2faad3"}
+	{crew "mp/ger2/cx_a430540b" "mp/ger2/cx_4ba3a062"}
+	{crew "mp/ger2/cx_a7258f74" "mp/ger2/cx_d18bbfd6"}
+	{crew "mp/ger2/cx_af967b57" "mp/ger2/cx_4ba3a062"}
+	{crew "mp/ger2/cx_afa8649b" "mp/ger2/cx_d18bbfd6"}
+	{crew "mp/ger2/cx_d74cbb86" "mp/ger2/cx_4ba3a062"}
+	{crew "mp/ger2/cx_e3fb2f91" "mp/ger2/cx_dd2faad3"}
+	{crew "mp/ger2/cx_f9af4360" "mp/ger2/cx_dd2faad3"}
+	{crew "mp/ger_ss/cx_001b3c6d" "mp/ger_ss/cx_7914fd2e"}
+	{crew "mp/ger_ss/cx_0bd7cc68" "mp/ger_ss/cx_0f2fac97"}
+	{crew "mp/ger_ss/cx_11050ad3" "mp/ger_ss/cx_0f2fac97"}
+	{crew "mp/ger_ss/cx_2a6203e8" "mp/ger_ss/cx_0f2fac97"}
+	{crew "mp/ger_ss/cx_2f3d1c44" "mp/ger_ss/cx_7914fd2e"}
+	{crew "mp/ger_ss/cx_5a4d2570" "mp/ger_ss/cx_0f2fac97"}
+	{crew "mp/ger_ss/cx_65224261" "mp/ger_ss/tankman2"}
+	{crew "mp/ger_ss/cx_9733b274" "mp/ger_ss/cx_7914fd2e"}
+	{crew "mp/ger_ss/cx_a9d01fed" "mp/ger_ss/cx_12f8a7bd"}
+	{crew "mp/ger_ss/cx_cc117957" "mp/ger_ss/cx_12f8a7bd"}
+	{crew "mp/ger_ss/cx_d9e37d68" "mp/ger_ss/cx_0f2fac97"}
+	{crew "mp/ger_ss/cx_e4aec417" "mp/ger_ss/cx_0f2fac97"}
+	{crew "mp/ger_ss/cx_f35f5d83" "mp/ger_ss/cx_12f8a7bd"}
+	{crew "mp/jap/cx_382b196a" "mp/jap/cx_68a4e10f"}
+	{crew "mp/jap/cx_40205d02" "mp/jap/cx_8c0b8f30"}
+	{crew "mp/jap/cx_5a3eaf54" "mp/jap/cx_68a4e10f"}
+	{crew "mp/jap/cx_6c58403f" "mp/jap/cx_8c0b8f30"}
+	{crew "mp/jap/cx_721448a0" "mp/jap/cx_68a4e10f"}
+	{crew "mp/jap/cx_7702258e" "mp/jap/cx_08ba3f02"}
+	{crew "mp/jap/cx_8aa8e52e" "mp/jap/cx_08ba3f02"}
+	{crew "mp/jap/cx_9f19dee6" "mp/jap/cx_08ba3f02"}
+	{crew "mp/jap/cx_e09ae0da" "mp/jap/cx_8c0b8f30"}
+	{crew "mp/rus/cx_02f0cc18" "mp/rus/cx_27cd5612"}
+	{crew "mp/rus/cx_1a1e8075" "mp/rus/cx_27cd5612"}
+	{crew "mp/rus/cx_2767fa8d" "mp/rus/cx_c7b03dad"}
+	{crew "mp/rus/cx_34886643" "mp/rus/cx_d7e35705"}
+	{crew "mp/rus/cx_5199c9f3" "mp/rus/cx_e4996e9f"}
+	{crew "mp/rus/cx_57420ffb" "mp/rus/cx_c7b03dad"}
+	{crew "mp/rus/cx_580fd0e2" "mp/rus/cx_99c00d8d"}
+	{crew "mp/rus/cx_5b55d54d" "mp/rus/cx_d7e35705"}
+	{crew "mp/rus/cx_6e21e75e" "mp/rus/cx_9429c68a"}
+	{crew "mp/rus/cx_70484fbb" "mp/rus/cx_d7e35705"}
+	{crew "mp/rus/cx_81cb676b" "mp/rus/cx_9429c68a"}
+	{crew "mp/rus/cx_90339f97" "mp/rus/cx_9429c68a"}
+	{crew "mp/rus/cx_951018a0" "mp/rus/cx_99c00d8d"}
+	{crew "mp/rus/cx_9823ee12" "mp/rus/cx_99c00d8d"}
+	{crew "mp/rus/cx_ad451f56" "mp/rus/cx_27cd5612"}
+	{crew "mp/rus/cx_bc6814b6" "mp/rus/cx_27cd5612"}
+	{crew "mp/rus/cx_bf082627" "mp/rus/cx_27cd5612"}
+	{crew "mp/rus/cx_cdf5aa2f" "mp/rus/cx_e4996e9f"}
+	{crew "mp/rus/cx_cf711607" "mp/rus/cx_e4996e9f"}
+	{crew "mp/rus/cx_f95985c8" "mp/rus/cx_9429c68a"}
+	{crew "mp/rus/cx_f98ed4ce" "mp/rus/cx_d7e35705"}
+	{crew "mp/rus/cx_fba465ba" "mp/rus/cx_c7b03dad"}
+	{crew "mp/rus_guard/cx_233db1d7" "mp/rus_guard/cx_d4e65a8c"}
+	{crew "mp/rus_guard/cx_2c98c9d6" "mp/rus_guard/cx_30e16854"}
+	{crew "mp/rus_guard/cx_303fff73" "mp/rus_guard/cx_7a1b8f39"}
+	{crew "mp/rus_guard/cx_32058415" "mp/rus_guard/cx_7a1b8f39"}
+	{crew "mp/rus_guard/cx_4849507a" "mp/rus_guard/cx_30e16854"}
+	{crew "mp/rus_guard/cx_82df11c3" "mp/rus_guard/cx_30e16854"}
+	{crew "mp/rus_guard/cx_902e003b" "mp/rus_guard/cx_30e16854"}
+	{crew "mp/rus_guard/cx_94bd68b8" "mp/rus_guard/cx_30e16854"}
+	{crew "mp/rus_guard/cx_9f931ee6" "mp/rus_guard/cx_7a1b8f39"}
+	{crew "mp/rus_guard/cx_be1904fd" "mp/rus_guard/cx_7a1b8f39"}
+	{crew "mp/rus_guard/cx_d476e22d" "mp/rus_guard/cx_d4e65a8c"}
+	{crew "mp/usa/cx_1187b88c" "mp/usa/cx_9974d2d0"}
+	{crew "mp/usa/cx_1e8bf258" "mp/usa/cx_cf0d810e"}
+	{crew "mp/usa/cx_393f77bf" "mp/usa/cx_cf0d810e"}
+	{crew "mp/usa/cx_3bee47fd" "mp/usa/cx_55c18dc6"}
+	{crew "mp/usa/cx_6173c28c" "mp/usa/cx_cf0d810e"}
+	{crew "mp/usa/cx_69010a8a" "mp/usa/cx_9974d2d0"}
+	{crew "mp/usa/cx_8758cb51" "mp/usa/cx_9974d2d0"}
+	{crew "mp/usa/cx_a165a5da" "mp/usa/cx_55c18dc6"}
+	{crew "mp/usa/cx_bcc0a884" "mp/usa/cx_55c18dc6"}
+	{crew "mp/usa/cx_c4026c44" "mp/usa/cx_9974d2d0"}
+	{crew "mp/usa/cx_f5408f7b" "mp/usa/cx_cf0d810e"}
+	{card "hetzer_ger2_cq" 75}
+	{card "is1_guard_2_cq" 150}
+	{card "is1_guard_cq" 150}
+	{card "is1_guard_vet_cq" 150}
+	{card "is2_guard_44_vet_cq" 300}
+	{card "isu122_guard_44_cq" 200}
+	{card "isu152_guard_2_2_cq" 100}
+	{card "isu152_guard_2_cq" 100}
+	{card "isu152_guard_cq" 100}
+	{card "isu152_guard_cq_2_cq" 100}
+	{card "isu152_guard_cq_cq" 100}
+	{card "isu152_guard_vet_2_cq" 100}
+	{card "isu152_guard_vet_cq" 100}
+	{card "jagdpanther_vet_2_cq" 150}
+	{card "jagdpanther_vet_cq" 150}
+	{card "jagdpanther_vet_vet_cq" 150}
+	{card "kv1s_guard_2_cq" 50}
+	{card "kv1s_guard_cq" 50}
+	{card "kv1s_guard_vet_cq" 50}
+	{card "m42_guard_2_2_2_cq" 50}
+	{card "m42_guard_2_2_cq" 50}
+	{card "m42_guard_2_cq" 75}
+	{card "m42_guard_2_cq_cq" 75}
+	{card "m42_guard_2_vet_cq" 75}
+	{card "m42_guard_cq" 50}
+	{card "m42_guard_cq_2_cq" 75}
+	{card "m42_guard_cq_cq" 75}
+	{card "m42_guard_cq_cq_cq" 50}
+	{card "m42_guard_cq_vet_cq" 75}
+	{card "m42_guard_vet_2_2_cq" 50}
+	{card "m42_guard_vet_2_cq" 50}
+	{card "m42_guard_vet_cq" 75}
+	{card "m42_guard_vet_cq_cq" 75}
+	{card "m42_guard_vet_vet_cq" 75}
+	{card "pz4h_vet_cq_cq" 200}
+	{card "pz6bh_ger2_cq" 400}
+	{card "pz6e_ger2_cq" 100}
+	{card "stuh42_vet_2_cq" 75}
+	{card "stuh42_vet_cq" 100}
+	{card "stuh42_vet_vet_cq" 100}
+	{card "su100_guard_cq" 200}
+	{card "su76_guard_2_2_cq" 50}
+	{card "su76_guard_2_cq" 50}
+	{card "su76_guard_2_vet_cq" 50}
+	{card "su76_guard_cq" 50}
+	{card "su76_guard_cq_2_cq" 50}
+	{card "su76_guard_cq_cq" 50}
+	{card "su76_guard_vet_2_cq" 50}
+	{card "su76_guard_vet_cq" 50}
+	{card "su76_guard_vet_vet_cq" 50}
+	{card "su85_guard_2_cq" 200}
+	{card "su85_guard_cq" 200}
+	{card "su85_guard_cq_cq" 200}
+	{card "su85_guard_vet_cq" 200}
+	{card "t34_2_guard_2_2_cq" 60}
+	{card "t34_2_guard_2_cq" 80}
+	{card "t34_2_guard_2_vet_cq" 80}
+	{card "t34_2_guard_cq" 60}
+	{card "t34_2_guard_cq_2_cq" 60}
+	{card "t34_2_guard_cq_cq" 80}
+	{card "t34_2_guard_cq_vet_cq" 80}
+	{card "t34_2_guard_vet_2_cq" 80}
+	{card "t34_2_guard_vet_cq" 80}
+	{card "t34_2_guard_vet_vet_cq" 60}
+	{card "t34_2_riders_2_cq(rus_guard)" 60}
+	{card "t34_2_riders_cq(rus_guard)" 80}
+	{card "t34_3_guard_2_2_cq" 125}
+	{card "t34_3_guard_2_cq" 125}
+	{card "t34_3_guard_cq" 125}
+	{card "t34_3_guard_cq_cq" 125}
+	{card "t34_3_guard_vet_2_cq" 125}
+	{card "t34_3_guard_vet_cq" 125}
+	{card "t34_3_riders_2_cq(rus_guard)" 125}
+	{card "t34_3_riders_cq(rus_guard)" 125}
+	{card "t70_guard_2_cq" 50}
+	{card "t70_guard_cq" 50}
+	{card "t70_guard_vet_cq" 100}
+	{card "zis2_guard_cq" 50}
+	{card "zis3_guard_2_2_2_cq" 50}
+	{card "zis3_guard_2_2_cq" 50}
+	{card "zis3_guard_2_cq" 50}
+	{card "zis3_guard_2_cq_cq" 50}
+	{card "zis3_guard_2_vet_cq" 50}
+	{card "zis3_guard_cq" 50}
+	{card "zis3_guard_cq_2_cq" 50}
+	{card "zis3_guard_cq_cq" 50}
+	{card "zis3_guard_cq_cq_cq" 50}
+	{card "zis3_guard_cq_vet_cq" 50}
+	{card "zis3_guard_vet_2_cq" 50}
+	{card "zis3_guard_vet_cq" 50}
+	{card "zis3_guard_vet_cq_cq" 50}
+	{card "zis3_guard_vet_vet_cq" 50}
+	{cards
+		"15_cm_sig33_2_2_2_cq"
+		"15_cm_sig33_2_vet_cq"
+		"15_cm_sig33_cq_cq"
+		"15_cm_sig33_ss_cq(ger_ss)"
+		"15_cm_sig33_ss_cq_cq(ger_ss)"
+		"15_cm_sig33_ss_cq_vet_cq(ger_ss)"
+		"203b4_guard_2_2_cq(rus_guard)"
+		"203b4_guard_2_cq(rus_guard)"
+		"203b4_guard_cq(rus_guard)"
+		"203b4_guard_cq_cq(rus_guard)"
+		"203b4_guard_vet_cq(rus_guard)"
+		"2cm_flak38_2_2_vet_cq"
+		"2cm_flak38_2_vet_vet_cq"
+		"2cm_flak38_cq_vet_2_cq"
+		"2cm_flak38_ger2_cq_2_cq"
+		"2cm_flak38_ger2_vet_cq"
+		"2cm_flak38_ss_2_cq_cq(ger_ss)"
+		"2cm_flak38_ss_cq_2_cq(ger_ss)"
+		"2cm_flak38_ss_cq_vet_cq(ger_ss)"
+		"2cm_flak38_ss_vet_cq_cq(ger_ss)"
+		"2cm_flak38_vet_2_cq"
+		"2cm_flak38_vet_2_vet_cq"
+		"2cm_flak38_vet_vet_cq"
+		"2cm_flakvierling38_ss_2_cq(ger_ss)"
+		"2cm_flakvierling38_ss_cq(ger_ss)"
+		"2cm_flakvierling38_ss_cq_cq(ger_ss)"
+		"37mm_bofors_2_cq_cq"
+		"37mm_bofors_2_vet_2_cq"
+		"37mm_bofors_cq_cq"
+		"37mm_bofors_vet_cq_cq"
+		"75mm_leig18_2_2_cq"
+		"75mm_leig18_cq_cq"
+		"75mm_leig18_seq_cq_cq(ger)"
+		"75mm_leig18_seq_vet_cq(ger)"
+		"75mm_leig18_ss_2_2_cq(ger_ss)"
+		"75mm_leig18_ss_cq_cq(ger_ss)"
+		"75mm_leig18_ss_vet_cq(ger_ss)"
+		"75mm_leig18_vet_cq"
+		"achilles_2_2_cq"
+		"achilles_cq"
+		"achilles_vet_cq"
+		"ammo_box_rus_inf_cq"
+		"ba64_cq_vet_cq"
+		"ba64_guard_cq(rus_guard)"
+		"ba64_guard_cq_cq(rus_guard)"
+		"ba64_guard_cq_vet_cq(rus_guard)"
+		"ba64_guard_vet_2_cq(rus_guard)"
+		"ba64_vet_vet_cq"
+		"bishop_cq"
+		"bl45_towed_2_2_cq"
+		"bl45_vet_cq(eng)"
+		"bofors_cq_cq_cq(eng)"
+		"bs3_towed_guard_cq"
+		"bt7a_cq"
+		"captured_cannone7527_cq_cq(usa)"
+		"chi-ha47_2_vet_cq"
+		"chi-ha47_vet_cq"
+		"chi-ha57_2_cq"
+		"chi-ha57_cq_2_cq"
+		"chi-ha57_cq_cq"
+		"chi-ha57_vet_2_cq"
+		"chi-he_vet_cq"
+		"churchill_crocodile_2_2_cq"
+		"churchill_crocodile_cq_cq(usa)"
+		"churchill_mk_ix_cq"
+		"cromwell_mk_iv_cq"
+		"cromwell_mk_iv_seq_vet_cq(eng)"
+		"cromwell_mk_vi_2_cq"
+		"cromwell_mk_vi_cq"
+		"crusaderii_cq"
+		"elefant_2_cq"
+		"finnish_76mm_gun_cq_cq(axis_minor)"
+		"flak18a_2_cq"
+		"flak18a_cq"
+		"flak18a_cq_2_cq(ger)"
+		"flak36a_towed_2_cq"
+		"grille_2_cq_cq"
+		"grille_cq_2_cq"
+		"grille_cq_vet_cq"
+		"grille_vet_cq"
+		"grille_vet_vet_cq"
+		"ha-go_seq_2_2_2_cq(jap)"
+		"ha-go_seq_2_2_cq(jap)"
+		"ha-go_seq_cq_2_cq(jap)"
+		"hetzer_2_cq(axis_minor)"
+		"ho-i_vet_cq"
+		"how_aa_cq(ger)"
+		"how_aa_vet_cq(ger)"
+		"how_aa_vet_cq(ger_ss)"
+		"how_b_2_cq_cq(eng)"
+		"how_b_cq(eng)"
+		"how_b_cq(rus)"
+		"how_b_cq_cq(ger)"
+		"how_b_hun_cq_cq_cq(axis_minor)"
+		"how_b_vet_cq(eng)"
+		"how_b_vet_cq_cq(ger)"
+		"how_b_vet_vet_cq(eng)"
+		"hummel_cq"
+		"hummel_cq_cq"
+		"hummel_cq_cq(rus_guard)"
+		"is1_vet_cq"
+		"is2_44_cq"
+		"is2_44_cq_cq"
+		"is2_44_vet_cq"
+		"is2_guard_44_2_cq"
+		"is2_guard_44_cq"
+		"is2_guard_44_cq_cq"
+		"isu152_cq_cq"
+		"isu152_vet_cq"
+		"ita_47mm_cq_2_cq(axis_minor)"
+		"ita_75_27_cq_vet_cq(axis_minor)"
+		"jagdpanther_2_2_cq"
+		"jagdpanther_2_cq"
+		"jagdpanther_cq_cq"
+		"jagdpanther_vet_cq_cq"
+		"jagdpanzer_iv_cq"
+		"jagdpanzer_iv_l48_cq_cq"
+		"jagdtiger_2_cq"
+		"jagdtiger_cq_cq(ger_ss)"
+		"kv1_cq_cq(rus_guard)"
+		"kv1s_2_cq"
+		"kv85_guard_2_cq"
+		"kv85_guard_cq"
+		"lefh18_cq"
+		"lefh18_cq_2_cq(usa)"
+		"lefh18_towed_fin_cq"
+		"lvt4_cq_2_cq(usa)"
+		"lvt4_cq_2_vet_cq(usa)"
+		"lvt4_cq_cq_2_cq(usa)"
+		"lvt4_cq_cq_cq(usa)"
+		"lvt4_cq_vet_vet_cq(usa)"
+		"m10wolverine_2_vet_cq"
+		"m10wolverine_cq_cq"
+		"m10wolverine_cq_vet_cq"
+		"m10wolverine_eng_2_cq"
+		"m10wolverine_eng_cq"
+		"m10wolverine_eng_vet_cq"
+		"m10wolverine_vet_2_2_cq"
+		"m1139_seq_2_cq"
+		"m114_vet_towed_cq"
+		"m12gmc_cq"
+		"m12gmc_cq_cq"
+		"m18_2_2_2_cq"
+		"m18_2_cq"
+		"m18_2_cq_cq"
+		"m18_cq"
+		"m18_cq_2_2_cq"
+		"m18_cq_cq"
+		"m18_vet_2_cq"
+		"m18_vet_cq"
+		"m18_vet_cq_cq"
+		"m1_57mm_2_cq"
+		"m1_57mm_2_vet_cq"
+		"m1_57mm_cq_vet_2_cq"
+		"m1_57mm_vet_2_cq"
+		"m1_57mm_vet_vet_2_cq"
+		"m24_cq_cq"
+		"m26_pershing_cq"
+		"m26_pershing_cq_cq"
+		"m26e4_cq"
+		"m2a1l_2_2_cq"
+		"m2a1l_cq_cq_cq"
+		"m2a1l_towed_cq_cq"
+		"m2a1l_vet_2_2_cq"
+		"m2a1l_vet_cq"
+		"m2a1l_vet_vet_2_cq"
+		"m2a1l_vet_vet_cq"
+		"m30_1938_cq"
+		"m30_1938_guard_2_cq(rus_guard)"
+		"m30_1938_guard_cq(rus_guard)"
+		"m36_2_cq_cq"
+		"m36_cq"
+		"m36_cq_2_cq"
+		"m36_vet_cq_cq"
+		"m36_vet_vet_cq"
+		"m37_2_2_cq"
+		"m37_vet_2_cq"
+		"m3cannon_2_2_vet_cq"
+		"m3cannon_cq_cq"
+		"m3cannon_vet_2_cq"
+		"m3cannon_vet_cq_cq"
+		"m3cannon_vet_vet_2_cq"
+		"m42_2_2_2_cq"
+		"m42_2_cq_cq"
+		"m42_2_vet_cq"
+		"m42_cq_2_2_cq"
+		"m42_cq_cq_cq"
+		"m42_cq_vet_cq"
+		"m42_vet_2_cq"
+		"m42_vet_cq_cq"
+		"m4a1_2_2_cq"
+		"m4a1_2_cq_cq"
+		"m4a1_2_vet_cq"
+		"m4a1_76w_2_2_cq"
+		"m4a1_76w_2_cq"
+		"m4a1_76w_eng_cq"
+		"m4a1_76w_vet_2_cq"
+		"m4a1_76w_vet_vet_cq"
+		"m4a1_cq_2_2_cq"
+		"m4a1_cq_cq"
+		"m4a1_cq_vet_2_cq"
+		"m4a1_vet_cq_2_cq"
+		"m4a1_vet_cq_cq"
+		"m4a1_vet_vet_2_cq"
+		"m4a2_2_2_cq(usa)"
+		"m4a2_76w_2_cq"
+		"m4a2_76w_cq"
+		"m4a2_cq(rus)"
+		"m4a2_cq_2_2_cq(usa)"
+		"m4a2_vet_2_cq(usa)"
+		"m4a2_vet_vet_cq(usa)"
+		"m4a3_105_2_cq"
+		"m4a3_105_2_cq_cq"
+		"m4a3_105_cq_cq"
+		"m4a3_105_vet_2_cq"
+		"m4a3_105_vet_cq_cq"
+		"m4a3_75_cq_cq(ger_ss)"
+		"m4a3_75_seq_2_2_2_cq(usa)"
+		"m4a3_75_seq_2_2_cq(usa)"
+		"m4a3_75_seq_2_cq(usa)"
+		"m4a3_75_seq_2_cq_2_cq(usa)"
+		"m4a3_75_seq_2_cq_cq(usa)"
+		"m4a3_75_seq_cq_cq(usa)"
+		"m4a3_75_seq_cq_cq_cq(usa)"
+		"m4a3_75_seq_cq_vet_2_cq(usa)"
+		"m4a3_75_seq_vet_2_cq(usa)"
+		"m4a3_75_seq_vet_cq(usa)"
+		"m4a3_zippo_2_cq"
+		"m4a3_zippo_vet_2_cq"
+		"m4a3_zippo_vet_vet_cq"
+		"m4a3e2_jumbo_2_cq"
+		"m4a3e8_seq_cq(usa)"
+		"m4a3e8_seq_cq_cq(usa)"
+		"m4a3e8_seq_vet_cq(usa)"
+		"m4a4_2_cq"
+		"m4a4_2_cq_cq"
+		"m4a4_2_vet_2_cq"
+		"m4a4_2_vet_cq"
+		"m4a4_cq_2_2_cq"
+		"m4a4_cq_vet_2_cq"
+		"m4a4_firefly_2_2_2_cq"
+		"m4a4_firefly_2_2_cq"
+		"m4a4_firefly_cq"
+		"m4a4_firefly_cq_2_cq"
+		"m4a4_firefly_cq_cq"
+		"m4a4_firefly_vet_2_cq"
+		"m4a4_firefly_vet_cq"
+		"m4a4_firefly_vet_cq_cq"
+		"m4a4_vet_cq"
+		"m4a4_vet_vet_2_cq"
+		"m5a1_2_cq_cq"
+		"m5a1_2_vet_cq"
+		"m5a1_cq_2_2_cq"
+		"m5a1_cq_cq"
+		"m7518_seq_cq"
+		"m7518_seq_vet_cq"
+		"m7_2_2_2_cq"
+		"m7_2_vet_cq"
+		"m7_cq"
+		"m7_cq_cq"
+		"m7_eng_cq_cq"
+		"m7_vet_2_2_cq"
+		"m8_2_vet_cq"
+		"m8_howitzer_2_vet_cq"
+		"m8_howitzer_cq_cq"
+		"m8_howitzer_cq_cq(eng)"
+		"m8_howitzer_cq_vet_cq"
+		"m8_howitzer_vet_2_2_cq"
+		"m8_howitzer_vet_2_cq"
+		"m8_howitzer_vet_cq"
+		"m8_howitzer_vet_cq(eng)"
+		"m8_howitzer_vet_cq_cq"
+		"m8_howitzer_vet_vet_cq"
+		"m8_vet_cq_cq"
+		"mk2a_2_cq"
+		"mk2a_2_vet_cq"
+		"mk3_43_cq_cq"
+		"mk3_43_vet_cq"
+		"mk3_cq"
+		"mk3_cq_cq"
+		"mk4_42_cq_cq(rus)"
+		"mk4_cq_cq(rus)"
+		"mk4_cq_cq(usa)"
+		"mk6_42_cq"
+		"nashorn_cq_cq(rus)"
+		"np_m5cannon_towed_2_vet_cq"
+		"np_m5cannon_towed_cq_cq"
+		"np_pak40_2_cq_cq"
+		"np_pak40_cq_2_2_cq"
+		"np_pak40_cq_vet_cq"
+		"np_pak40_cq_vet_cq(axis_minor)"
+		"np_pak40_seq_cq_2_cq(ger)"
+		"np_pak40_seq_cq_cq(ger)"
+		"np_pak40_seq_vet_vet_cq(ger)"
+		"np_pak40_ss_cq(ger_ss)"
+		"np_pak40_ss_cq_2_2_cq(ger_ss)"
+		"np_pak40_ss_vet_cq(ger_ss)"
+		"np_pak40_vet_2_2_cq"
+		"np_pak40_vet_cq(axis_minor)"
+		"np_pak40_vet_vet_cq"
+		"np_sdkfz234_3_cq"
+		"oerlikon_2_2_cq"
+		"oerlikon_vet_2_cq"
+		"ot34_2_cq_cq(rus_guard)"
+		"pak38_2_2_2_cq"
+		"pak38_2_vet_cq"
+		"pak38_cq_cq_cq"
+		"pak38_rom_cq_2_cq(axis_minor)"
+		"pak38_rom_cq_cq(axis_minor)"
+		"pak38_vet_cq"
+		"pak38_vet_cq_cq"
+		"pak40_ger2_2_2_cq"
+		"pak40_ger2_2_cq"
+		"pak40_ger2_cq"
+		"pak40_ger2_cq_cq"
+		"pak40_ger2_vet_2_cq"
+		"pak40_ger2_vet_cq"
+		"pak43_cq"
+		"pak43_towed_cq"
+		"pak47_2_vet_cq"
+		"pak47_cq"
+		"pak47_cq_2_2_cq"
+		"pak47_cq_2_cq"
+		"pak47_cq_cq"
+		"pak47_vet_cq_2_cq"
+		"partisan_47mm_cq_cq(eng)"
+		"pdr25_2_cq"
+		"pdr25_cq_2_2_cq"
+		"pdr25_cq_cq"
+		"pdr25_vet_2_2_cq"
+		"pz2f_cq_cq(ger)"
+		"pz3_l_2_cq_cq"
+		"pz3_l_cq"
+		"pz3_l_cq_2_cq"
+		"pz3_l_cq_2_cq(ger)"
+		"pz3_l_cq_cq"
+		"pz3_l_ss_cq(ger_ss)"
+		"pz3j_cq_cq(rus)"
+		"pz4e_cq_cq(rus)"
+		"pz4f_cq_cq"
+		"pz4g_42_2_cq"
+		"pz4g_42_rom_cq_cq(axis_minor)"
+		"pz4g_cq_cq"
+		"pz4g_ss_2_cq"
+		"pz4g_ss_2_cq_cq"
+		"pz4g_ss_vet_cq"
+		"pz4g_vet_cq"
+		"pz4h_2_cq"
+		"pz4h_2_cq(axis_minor)"
+		"pz4h_2_vet_cq"
+		"pz4h_cq"
+		"pz4h_cq_cq(rus_guard)"
+		"pz4h_rom_cq_cq(axis_minor)"
+		"pz4h_seq_2_cq(ger)"
+		"pz4h_seq_2_vet_cq(ger)"
+		"pz4h_seq_cq(ger)"
+		"pz4h_vet_2_cq"
+		"pz4h_vet_cq"
+		"pz4j_2_cq_cq"
+		"pz4j_cq_vet_cq"
+		"pz4j_ger2_cq_cq"
+		"pz4j_ger2_vet_2_cq"
+		"pz4j_ger2_vet_cq"
+		"pz4j_vet_2_cq"
+		"pz4j_vet_vet_cq"
+		"pz5a_2_vet_cq(ger)"
+		"pz5a_cq_cq(rus_guard)"
+		"pz5a_ss_2_cq(ger_ss)"
+		"pz5a_ss_vet_2_cq(ger_ss)"
+		"pz5g_2_cq"
+		"pz5g_cq"
+		"pz5g_cq_2_cq(eng)"
+		"pz5g_cq_cq(rus_guard)"
+		"pz5g_cq_vet_cq"
+		"pz5g_ger2_2_cq"
+		"pz5g_ger2_cq"
+		"pz5g_ger2_vet_cq"
+		"pz5g_vet_2_2_cq"
+		"pz6bh_2_cq"
+		"pz6bh_ger2_2_cq"
+		"pz6bh_ss_2_cq"
+		"pz6bh_vet_cq"
+		"pz6e_2_2_cq"
+		"pz6e_2_vet_cq"
+		"pz6e_cq_cq"
+		"pz6e_cq_cq(rus_guard)"
+		"pz6h_ss_2_cq(ger_ss)"
+		"pz6h_ss_cq_cq(ger_ss)"
+		"pzkpfw38t_b_hun_cq_2_cq(axis_minor)"
+		"pzkpfw38t_b_rom_cq_2_cq(axis_minor)"
+		"qf17_2_2_cq"
+		"qf2_2_cq"
+		"qf2_40_cq_2_cq"
+		"qf2_vet_2_cq"
+		"qf6_2_cq_cq"
+		"qf6_2_vet_cq"
+		"qf6_42_cq_cq"
+		"qf6_42_vet_2_cq"
+		"qf6_43_cq_vet_cq(eng)"
+		"qf6_cq_2_cq"
+		"qf6_vet_2_cq"
+		"sig33b_cq"
+		"stug3e_2_cq"
+		"stug3e_vet_cq"
+		"stug3f_2_cq"
+		"stug3f_ss_cq_cq(ger_ss)"
+		"stug3f_vet_cq"
+		"stug3g_cq_2_cq"
+		"stug3g_cq_cq(rus_guard)"
+		"stug3g_cq_vet_cq"
+		"stug3g_ger2_2_vet_cq"
+		"stug3g_ger2_cq_2_cq"
+		"stug3g_ger2_cq_vet_cq"
+		"stug3g_rom_vet_cq(axis_minor)"
+		"stug3g_seq_2_2_cq(ger)"
+		"stug3g_seq_2_cq_cq(ger)"
+		"stug3g_seq_cq_2_cq(ger)"
+		"stug3g_seq_cq_cq(ger)"
+		"stug3g_seq_cq_vet_cq(ger)"
+		"stug3g_ss_cq_2_cq(ger_ss)"
+		"stug3g_ss_vet_2_cq(ger_ss)"
+		"stug3g_ss_vet_vet_cq(ger_ss)"
+		"stug3g_vet_2_cq"
+		"stug4g_2_cq(ger)"
+		"stug4g_ss_cq_2_cq(ger_ss)"
+		"stuh42_2_cq"
+		"stuh42_cq"
+		"stuh42_ss_cq(ger_ss)"
+		"su122_cq"
+		"su122_guard_2_cq(rus_guard)"
+		"su122_guard_cq(rus_guard)"
+		"su122_guard_vet_cq(rus_guard)"
+		"su152_cq_2_cq(rus_guard)"
+		"su152_cq_cq(rus_guard)"
+		"su76_vet_2_cq"
+		"su76_vet_cq_cq"
+		"t34_2_2_2_cq"
+		"t34_2_ger_cq"
+		"t34_2_ger_cq_cq"
+		"t34_2_ger_cq_cq(ger_ss)"
+		"t34_2_seq_cq_cq(rus)"
+		"t34_2_seq_vet_2_cq(rus)"
+		"t34_2_seq_vet_cq_cq(rus)"
+		"t34_3_43_2_cq(rus_guard)"
+		"t34_3_43_cq(rus_guard)"
+		"t34_3_43_vet_cq"
+		"t34_3_43_vet_cq(rus_guard)"
+		"t34_3_fin_cq"
+		"t34_3_seq_2_cq(rus)"
+		"t34_3_seq_cq(rus)"
+		"t34_3_seq_vet_cq(rus)"
+		"t34_42_vet_cq"
+		"t90_75m_2_2_vet_cq"
+		"t90_75m_2_vet_vet_cq"
+		"t90_75m_cq_2_2_cq"
+		"t90_75m_cq_2_cq(usa)"
+		"t90_75m_cq_cq(eng)"
+		"t90_75m_cq_cq(usa)"
+		"t90_75m_cq_vet_2_cq"
+		"t90_75m_vet_vet_2_cq"
+		"t91_105m_2_vet_cq"
+		"t91_105m_vet_cq"
+		"t91_105m_vet_vet_cq"
+		"t91_105mm_towed_cq"
+		"tacam_r2_2_cq"
+		"tacam_r2_cq"
+		"toldi2_cq_cq(rus_guard)"
+		"turan1_2_cq"
+		"turan1_cq_cq(rus_guard)"
+		"turan2_cq_cq(rus_guard)"
+		"type2_20mm_2_2_2_cq"
+		"type2_20mm_2_2_cq"
+		"type2_20mm_2_vet_cq"
+		"type2_20mm_cq_cq"
+		"type2_20mm_vet_vet_cq"
+		"type41_mountaingun_2_2_2_cq"
+		"type41_mountaingun_2_2_cq"
+		"type41_mountaingun_2_2_cq_cq"
+		"type41_mountaingun_2_cq_vet_cq"
+		"type41_mountaingun_2_vet_cq"
+		"type41_mountaingun_cq_vet_cq"
+		"type41_mountaingun_vet_cq_2_cq"
+		"type4_200mm_vet_cq"
+		"type4_75mm_cq_2_cq(jap)"
+		"universal_carrier_2_2_2_cq"
+		"welberwind_2_cq"
+		"wespe_2_2_cq"
+		"wespe_2_vet_cq"
+		"wespe_cq_cq"
+		"wespe_cq_cq(rus_guard)"
+		"wespe_vet_cq"
+		"willysmb_eng_vet_2_2_cq"
+		"zis2_cq"
+		"zis3_42_cq_cq(ger)"
+		"zis3_42_vet_2_cq"
+		"zis3_seq_2_cq_cq(rus)"
+		"zis3_seq_2_vet_cq(rus)"
+		"zis3_seq_cq_2_cq(rus)"
+		"zis3_seq_cq_cq(rus)"
+		"zis3_seq_vet_2_cq(rus)"
+		"zis3_towed_guard_2_cq"
+		"zis3_towed_guard_cq"
+		"zis3_towed_vet_cq"
+		"zrinyi2_cq_cq(rus_guard)"
+		"zrinyi2_vet_cq"
+	}
+}

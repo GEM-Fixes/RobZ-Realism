@@ -58,6 +58,11 @@ Saves: old saves load and the men keep their seats. In a battle saved with a Fir
 seat is no longer in the vehicle. Script timers that run in a save from 1.31.6 or older are lost once, as noted below for the fault search.
 For modders: table with sources in notes/robz-crew-seats.md, values in BALANCE.md 0zzzzzzzzz_Y. The off-game tests count only the rolls that belong to a man.
 
+Conquest, base versions (2027-01-01, owner: "veteran or elite units (tanks/cannons) go down to their base versions and lose their higher crew skill"; not played)
+- `base_versions.set` tells AS64 what a Veteran or Elite vehicle or gun is once its whole crew is gone or it was lost and comes back: 233 vehicles and guns, 143 crewmen and
+  597 cards. Examples: Jagdpanther [Veteran] becomes the Jagdpanther and costs 150 MP less, the PaK 40 of a Veteran or Elite crew the plain PaK 40, the Guards' IS-2 the IS-2.
+- The new crew has a weapon skill of 3 or 4. The list is made by `tests/conquest/make_base_versions.py`. AS64 without this rule and the original game do not read it.
+
 ## Bullets against armour: fewer wrecks, more stun (2026-12-31, not run in the game)
 
 Owner: "These rounds should mostly kill, crew, stun, and cause component damage. Rifle and lmg AP in particular are there to be more of a threat than a
