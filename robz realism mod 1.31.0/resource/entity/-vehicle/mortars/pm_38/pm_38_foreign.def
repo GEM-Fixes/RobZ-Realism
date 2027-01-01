@@ -1,6 +1,6 @@
 ; Foreign ammunition load for pm_38. Keep model, equipment and combat properties in sync.
 {(include "/properties/cannon.ext")
-	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "round_sandbag" "wheeled" "vision_cannon_minimum"}
+	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "wheeled" "vision_cannon_minimum"}	; 2027-01-01 owner: "Remove the round sandbag buildables that mortars have from robz": out: prop round_sandbag, item sandbag_kit2 of the box (button Fortify position)
 	{props "artillery"}
 	{component "wheelleft" {RepairTime 10} {tags "wheel"}}
 	{component "wheelright" {RepairTime 10} {tags "wheel"}}
@@ -45,7 +45,6 @@
 			{item "ammo mortar120 rus fg" 6}
 			{item "ammo mortar120 rus hefg" 3}
 			{item "ammo mortar120 rus inc" 3}
-			{item "sandbag_kit2" 1}
 		}
 	}
 	{extender "cannon"

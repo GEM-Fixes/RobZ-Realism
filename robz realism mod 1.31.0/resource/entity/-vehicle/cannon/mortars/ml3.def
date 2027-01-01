@@ -11,7 +11,7 @@
 	(include "/properties/cannon.ext")
 
 
-	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "round_sandbag3" "vision_cannon_minimum"}
+	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "vision_cannon_minimum"}	; 2027-01-01 owner: "Remove the round sandbag buildables that mortars have from robz": out: prop round_sandbag3, item sandbag_kit2 of the box (button Fortify position)
 
 	{collider "cannon_small"}
 
@@ -88,7 +88,6 @@
 			{item "ammo mortar81 eng wp" 6}
 			{item "ammo mortar81 eng sm" 6}
 
-			{item "sandbag_kit2"}
 
 		}
 

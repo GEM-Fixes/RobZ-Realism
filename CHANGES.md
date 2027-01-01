@@ -12,6 +12,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Mortars no longer build the round sandbag position (2027-01-01, not run in the game)
+
+Owner: "Remove the round sandbag buildables that mortars have from robz".
+- The button Fortify position is gone from the mortars that had it: Brixia 45 mm, Type 97, Type 94, 4.2 inch (British and American), PM-38 and sGrW 42 (all versions), Type 97 150 mm, and the
+  base game's mortars bm37, m1mortar, ml3 and sgrw42. The button shows while the gun has the item sandbag_kit2 in its box; the item is out of these files.
+- The prop round_sandbag, round_sandbag2 or round_sandbag3 (it picks the sandbags that are built) is out of all mortars, also of the 3 inch, 81 mm and 82 mm ones that had the prop without the item.
+- Ten mortars that stand on maps had the item in the map file: it is out there too (4v4_stanlingrad_2 and nine skirmish maps).
+- As before: towed guns, machine guns on stands and rocket launchers (also the 200 mm Type 4) keep the button. The sandbag entities and their models stay, so sandbags on maps are as they were.
+  AS64's own trenches with their round pits stay.
+
 ## Dig in is back in the Spread rule wheel (2027-01-01, not run in the game)
 
 Owner: "Fix the dig in issue on main. You can drop the old trench (have to look at the actual model it builds, as names are swapped) as it's been deperecated".

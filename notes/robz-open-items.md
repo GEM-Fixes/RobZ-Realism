@@ -3072,6 +3072,12 @@ T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the 
                   (3) the heavy truck of a tank company can be called and refills the tanks, also after a save; (4) squads of one
                   company show different skills, a replacement shows the skill of the weakest infantry squad; (5) time to load
                   Conquest, 6 MB and 2264 files more; (6) an older Conquest save still loads [T].
+            N-969 TEST 2027-01-01 Mortars have no Fortify position button (owner: "Remove the round sandbag buildables that mortars have from robz"; CHANGES 2027-01-01).
+                  In game: (1) PM-38, sGrW 42 and a 4.2 inch mortar: no such button on the fortification tab and no empty cell; (2) a PaK 40 and an MG 42 on
+                  its stand still have it and build; (3) the mortar on 4v4_stanlingrad_2 has no button; (4) the same in the original game.
+                  Known: a player who moves the bags by hand from a gun's box to a mortar sees the button there, and it builds nothing.
+                  ASK, found with it: np_52k (3 files) and pak38 (10 files) carry sandbag_kit2 but have no round_sandbag prop, so their button builds
+                  nothing, as far as the action file of the base game is known. Repair: give them round_sandbag2, or take the item out.
             N-968 TEST 2026-12-31 Owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically",
                   "44-45 can change for crew count". Built, see CHANGES.md 2026-12-31 and notes/robz-crew-seats.md. In game: (1) list 1943 or 1944: a T-34-85, Panzer III and
                   Jagdpanther come with 5 men, an M8 with 4, nobody stands beside a vehicle; (2) the men get out and in again, also in an

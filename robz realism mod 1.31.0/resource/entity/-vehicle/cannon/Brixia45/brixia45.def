@@ -4,7 +4,7 @@
 	; 2026-12-11 owner: "Fix all suggested with cannons, but small caliber he do need a direct hit to be destroyed": flag 4, the 45 mm mortar ran the rocket launcher block
 	;   (nebelwerfer); now the mortar route of 2_inch_mk_ii (truck_mortar, small_weapons). Was:
 	;{props "vehicle" "cannon" "cannon_small" "nebelwerfer" "no_exp_blast" "round_sandbag2" "vision_cannon_minimum"}
-	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "no_exp_blast" "round_sandbag2" "vision_cannon_minimum" "small_weapons"}
+	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "no_exp_blast" "vision_cannon_minimum" "small_weapons"}	; 2027-01-01 owner: "Remove the round sandbag buildables that mortars have from robz": out: prop round_sandbag2, item sandbag_kit2 of the box (button Fortify position)
 	{props "artillery"}	; 2026-12-24 owner: "Also make sure robz has all 1.3.0 features turned on if it doesnt": mortar; the target rule "Artillery and mortars" of AS64+ finds the unit by this word. Was: none
 	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): Brixia mod 35 45 mm mortar, 16 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
@@ -46,7 +46,6 @@
 		{box
 			{item "ammo  5cm_grenade_brixia fg" 20}
 
-			{item "sandbag_kit2" 2}
 		}
 	}
 
