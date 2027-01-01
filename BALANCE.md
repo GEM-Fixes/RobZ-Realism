@@ -1,4 +1,4 @@
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_ZA. Price of the German flamethrower man of 1944 (2027-01-01)
 0zzzzzzzzz_Y. Real crew sizes: seats, crews and hits on the added men (2026-12-31)
 0zzzzzzzzz_X. Repairs of the fault search: HEAT, shell order, wear, bots (2026-12-31)
 0zzzzzzzzz_W. Conquest: ammunition for the companies and sections that were full (2026-12-31)
@@ -296,6 +297,23 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_ZA. Price of the German flamethrower man of 1944 (2027-01-01)
+
+Files: set/multiplayer/units/units_44-45.set and the Conquest lists and texts of 44-45. Git only. Not run in the game.
+The re-price of 2026-12-11 changed only years_soldiers.set, which the 44-45 list does not read, so this man kept his old row.
+
+| Item | Old | New |
+|---|---:|---:|
+| mp/ger/flamer, score (MP), cp, cw | 1, 1.0, 1.0 | 42, 1.44, 1.44 |
+| His Conquest versions, skill 1, 2, 4, 5, 6 | -1, 0, 2, 3, 4 MP | 40, 41, 43, 44, 45 MP |
+| flamers_cq_vet_cq | 9 | 50 |
+| flamers_2_2_cq, flamers_cq_cq_vet_cq | 13 | 54 |
+| flamers_2_cq_cq, flamers_vet_2_vet_cq, flamers_2_2_cq_cq | 14 | 55 |
+| flamers_2_2_2_cq | 17 | 58 |
+| flamers_cq_cq, flamers_2_vet_2_cq, flamers_2_2_vet_cq, flamers_2_cq_vet_cq, flamers_vet_2_cq_cq | 20 | 61 |
+
+Normal 44-45 list: the team stays at 54 MP (price on the card), CP + 0.44.
 
 ## 0zzzzzzzzz_Y. Real crew sizes: seats, crews and hits on the added men (2026-12-31)
 

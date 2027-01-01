@@ -1,4 +1,4 @@
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -11,6 +11,14 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## German flamethrower teams of 1944 at their real price (2027-01-01, not run in the game)
+
+- The flamethrower man of the 44-45 list kept 1 MP and 1.0 CP when the other years got 42 MP and 1.44 CP. He has the same price now.
+- Conquest adds up the men of a team, so its German flamethrower teams of 1944 were almost free. They cost 50 to 61 MP now (was 9 to 20). Formations with them cost more.
+- In the normal 44-45 list the team still costs 54 MP, as its card says, and 0.44 CP more.
+
+Values in BALANCE.md 0zzzzzzzzz_ZA.
 
 ## Real crew sizes: seats of tanks and other vehicles (2026-12-31, not run in the game)
 
