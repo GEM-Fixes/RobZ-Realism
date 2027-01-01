@@ -301,6 +301,13 @@ Owner: "Check for missing locals in conquest there definitely is still some. Als
   Willys, the OT-34-85, the Steyr pistol and the British smoke barrage.
 - New check: tests/conquest/check_supply_and_names.py. Values: BALANCE.md 0zzzzzzzzz_P.
 
+## Placing fortifications (2026-12-31, run in the game)
+
+For the AS64 that places every fortification alike (Enhanced): a left click builds one piece, a right drag a line or the piece's direction, Shift queues, a right click cancels.
+- Anti-Vehicle Hedgehog: can be turned with a right drag, like the other single pieces.
+- Barbed wire: a preview of its own while placing (entity wires_square_b2_vis). In Enhanced a clicked piece lies across the soldier's view.
+- Button texts of sandbags, barbed wire and the Anti-Vehicle Hedgehog name the right drag.
+
 ## The unit card of AS64's Enhanced, the original descriptions back (2026-12-30, run in the game)
 
 Only for an AS64 that has the new unit card, in Enhanced. The original game and Classic keep the stat texts. An Enhanced without the card shows the descriptions, but no numbers with them.

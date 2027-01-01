@@ -173,11 +173,11 @@
 }
 {"barricade" "Set breastwork"}
 {"barricade"
-{"usage" "After clicking this button, select a place on the map for building a breastwork."}
+{"usage" "After clicking this button, hold the right mouse button and drag to build a line of sandbags."}
 }
 {"barbwire" "Set barbed wire"}
 {"barbwire"
-{"usage" "After clicking this button, select a place on the map for rolling out some barbed wire."}
+{"usage" "After clicking this button, hold the right mouse button and drag the way the barbed wire should run."}
 }
 {"round_sandbag" "Fortify position"}
 {"round_sandbag"
