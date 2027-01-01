@@ -12,6 +12,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Dig in is back in the Spread rule wheel (2027-01-01, not run in the game)
+
+Owner: "Fix the dig in issue on main. You can drop the old trench (have to look at the actual model it builds, as names are swapped) as it's been deperecated".
+- Dig in was missing from the rule wheel in 1.31.8 and 1.31.9. as64/resource/set/as64/dig_in.set had a (mod not "as64_trenches" ...) block, and AS64 refuses a list with such a block as a whole. The file has plain entries only now.
+- Out of the list: Big Foxhole (trench_bighole, builder spawner_trench_bighole, model trench_big). AS64's own trenches replace it. The entity, its model and its button in the original game and Classic stay.
+- In the list, in this order: Deep Foxhole (hedgehog, builder eg_dig_in, model trench_sit_2), sandbag wall (barricade, sandbag3), Shovel Scrape (scrape, cover_skirmisher), and Shallow Foxhole (trench_low, cover_skirmisher), which is off.
+- An order that a player has saved in the options stays, without the Big Foxhole.
+- barrage.set, field_work.set and unit_info.set are read the same strict way and have no such block. New: tests/check_as64_lists.py, and the deploy tool stops when one of these files has one.
+
 ## German flamethrower teams of 1944 at their real price (2027-01-01, not run in the game)
 
 - The flamethrower man of the 44-45 list kept 1 MP and 1.0 CP when the other years got 42 MP and 1.44 CP. He has the same price now.

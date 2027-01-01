@@ -5,6 +5,10 @@
 ; 2026-12-26 owner: "set the robz auto cover build from drag to be the trench (which I think was named to eg?) then
 ; sandbag then scrape. Then add the foxhole and big circular trench so they are options". "eg" is the entity of hedgehog.set,
 ; the Deep Foxhole button (key trench_deep).
+; 2027-01-01 owner: "Fix the dig in issue on main. You can drop the old trench": trench_bighole (Big Foxhole, model trench_big) is out,
+; AS64's own trenches replace it.
+; Plain entries only: AS64 reads this file without conditions. One (mod ...) or (include ...) makes it refuse the whole list, and
+; Dig in is gone from the rule wheel. tests/check_as64_lists.py looks for them.
 {dig_in
 	; Deep Foxhole: 120 s, a sandbag kit. One man, the earth bank toward the enemy; he crouches in it.
 	{entry "hedgehog"
@@ -38,16 +42,4 @@
 		{maxSeconds 60}
 		{off}
 	}
-	; Big Foxhole, the round trench for several men: 180 s, a trench spade (engineers). Off until the player switches it on.
-	; Not where AS64 has its own trenches (2026-12-28): there only Trench Engineers dig one.
-	(mod not "as64_trenches"
-		{entry "trench_bighole"
-			{offset 1}
-			{lay across}
-			{end in}
-			{stance crouch}
-			{maxSeconds 180}
-			{off}
-		}
-	)
 }

@@ -11442,9 +11442,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-950 TEST 2026-12-26 dig-in list of the Spread order: Deep Foxhole first (CHANGES 2026-12-26). In game, AS64 1.3.0 Enhanced, Dig in on: (1) drag a
                   squad with sandbag kits over open ground: men about 1.5 m apart dig one foxhole each, the bank toward the enemy, and crouch in it;
                   (2) the same beside trees and a wall: no foxhole in them, a sandbag wall or a scrape where there is room; (3) men without a kit
-                  scrape; (4) game options, "Spread: dig-in order": five names, the last two off; (5) engineers with the Big Foxhole on: one hole
-                  each, none across another; (6) a foxhole by hand and a map with foxholes of its own (1v1_gazala): as before; (7) save while they
-                  dig, load; (8) game.log: "Spread dig in: ... 5 entries", no "Missing placement bounds".
+                  scrape; (4) game options, "Spread: dig-in order": four names, the last one off; (5) a foxhole by hand and a map with foxholes of its own (1v1_gazala): as before; (6) save while they
+                  dig, load; (7) game.log: "Spread dig in: ... 4 entries", no "Missing placement bounds".
+                  2027-01-01: the list was refused in 1.31.8 and 1.31.9 (CHANGES 2027-01-01); repaired, the Big Foxhole is out.
 
             N-949 TEST 2026-12-25 one burst per hit, loudness of big explosions and mortars (CHANGES 2026-12-25). In game: (1) game.log has no error of generic.inc;
                   (2) HE, a rifle grenade and white phosphorus low and high on wood, concrete, sand, ice, a tank, a soldier, a boat, and at a shore: one burst;
