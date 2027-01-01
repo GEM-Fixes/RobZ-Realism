@@ -289,6 +289,9 @@ US bazookas, the Bishop, the 44M Buzoganyveto and captured rocket launchers relo
 The BESA, the Boys, the PzB 39 and the Suomi have their own rounds now, so a captured PTRD or PPSh costs the captured
 price and German machine guns no longer pay for British belts. Captured French 155 mm shells cost as much as other
 captured shells of that size.
+Rocket launchers and guns with a barrage get their whole barrage in one resupply, for example all 60 rockets of a Calliope.
+When a truck or crate has too few points left for that, it gives the part that it can still pay. The price of a round is
+the same.
 The Japanese Type 97 anti-tank rifle no longer fires high explosive rounds at armored vehicles. The gunner carries only
 armor-piercing rounds and the assistants carry the high explosive ones.
 

@@ -20,6 +20,20 @@ yet: the map picture batch, still running.
 
 Values in BALANCE.md 0zzzzzzzzz_ZA.
 
+## A whole barrage in one resupply (2026-12-31, not run in the game)
+
+Owner: "Weapons that fire barrage should resupply the entire barrage amount per resupply tick. Use the largest if it overlaps. Account for the calliope. Verify that units cannot get blocked from resupply if there is not enough supply points for a full draw, aka a partial draw of the amount is allowed."
+
+- One resupply gives a rocket launcher its whole load: 60 rockets for the Calliope, 48 for the BM-8-48, 32 for the Land Mattress, 16 for the BM-13, 12 for the BM-31-12. It was one to four.
+- Guns and howitzers with a barrage get all shells of it: 6 of 75 to 90 mm, 4 of 105 to 122 mm, 3 of 128 to 155 mm. Smoke and white phosphorus too.
+- A truck or crate with too few points for the whole barrage gives the part that it can pay. A crate with 80 points gives a Calliope 20 rockets.
+- Each round costs the same points as before, and trucks and crates hold as many points as before. A Calliope load costs 225 of the 500 points of an artillery truck.
+- Aimed rounds (armour-piercing, HEAT) and mortars are as before.
+
+Saves: old saves load. All players of a match need the same version of the mod, as always.
+For modders: a new launcher needs several rows in properties/resupply_generic.inc, see the head of the file. Values in BALANCE.md 0zzzzzzzzz_Z. The copy of this file in the sub-mod
+RobZ Shrapnel Canister was already older than this mod's file and still has the old rows: run its build/gen_copies.js before it is used.
+
 ## Real crew sizes: seats of tanks and other vehicles (2026-12-31, not run in the game)
 
 Owner: "Some vehicles have incorrect amount of seats in general. Especially tanks. Check them historically"

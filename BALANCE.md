@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 0zzzzzzzzz_ZA. Price of the German flamethrower man of 1944 (2027-01-01)
+0zzzzzzzzz_Z. Resupply: a whole barrage in one resupply, parts of it when points run low (2026-12-31)
 0zzzzzzzzz_Y. Real crew sizes: seats, crews and hits on the added men (2026-12-31)
 0zzzzzzzzz_X. Repairs of the fault search: HEAT, shell order, wear, bots (2026-12-31)
 0zzzzzzzzz_W. Conquest: ammunition for the companies and sections that were full (2026-12-31)
@@ -314,6 +315,45 @@ The re-price of 2026-12-11 changed only years_soldiers.set, which the 44-45 list
 | flamers_cq_cq, flamers_2_vet_2_cq, flamers_2_2_vet_cq, flamers_2_cq_vet_cq, flamers_vet_2_cq_cq | 20 | 61 |
 
 Normal 44-45 list: the team stays at 54 MP (price on the card), CP + 0.44.
+
+## 0zzzzzzzzz_Z. Resupply: a whole barrage in one resupply, parts of it when points run low (2026-12-31)
+
+Owner: "Weapons that fire barrage should resupply the entire barrage amount per resupply tick. Use the largest if it overlaps. Account for the calliope. Verify that units cannot get blocked from resupply if there is not enough supply points for a full draw, aka a partial draw of the amount is allowed."
+File: properties/resupply_generic.inc, 245 rows in 20 lists. Git only. Not run in the game. Points for a round, points of the trucks and crates, radius and period: unchanged.
+
+Before, one resupply gave one row of a round, and a row that the points no longer pay whole gives nothing [V eSupplyZoneExtender.cpp TakeSupply]. Now a barrage is
+several equal small rows. One resupply runs through all of them [V IsVehicleSupplied], so it gives the whole barrage, or the part that the points and the missing rounds allow.
+
+| Launcher | Barrage | One resupply, old -> new | Points for it | Smallest part |
+|---|---:|---:|---:|---|
+| Calliope (three salvos of 20) | 60 | 4 -> 60 | 225 | 4 for 15 |
+| BM-8-48, BM-8-24 | 48, 24 | 4 -> 48 | 180 | 4 for 15 |
+| 8 cm Raketen-Vielfachwerfer | 48 | 4 -> 48 | 180, smoke 96 | 4 for 15, smoke 4 for 8 |
+| Land Mattress | 32 | 4 -> 32 | 184 | 4 for 23 |
+| BM-13 | 16 | 2 -> 16 | 240 | 1 for 15 |
+| BM-31-12 | 12 | 1 -> 12 | 360 | 1 for 30 |
+| Panzerwerfer 42, Nebelwerfer 41 | 10, 6 | 1 -> 10 | 100, smoke 50 | 1 for 10, smoke 1 for 5 |
+| Nebelwerfer 42, sWG 41, both Stuka zu Fuss | 6 | 1 -> 6 | 150 | 1 for 25 |
+| 44M Buzoganyveto | 2 | 1 -> 2 | 30 | 1 for 15 |
+
+| Guns with a barrage | Barrage | One resupply, old -> new |
+|---|---:|---|
+| 75, 76, 88 and 90 mm | 6 | HE 4 -> 6 to 8, WP 2 -> 6 to 12 |
+| 25-pdr, Bishop | 6 | HE and smoke 4 -> 6 to 12, Bishop 2 -> 6 |
+| 105 and 122 mm | 4 | HE 2 -> 4, smoke and WP 2 -> 4 to 8 |
+| 114 mm (BL 4.5 inch) | 4 | HE 2 -> 6 to 8 |
+| 128 mm | 3 | HE 2 -> 4 |
+| 149 to 155 mm | 3 | HE 1 or 2 -> 3 to 6, smoke 2 -> 4, WP 2 -> 3 to 5 |
+
+- A gun that switches between direct fire and barrage draws from the rows with both modes, so half of the barrage is written for it. Where one unit draws a round with one
+  mode only, the whole barrage is written, and a gun with two modes can get up to two barrages of it, never more than it may carry.
+- Tanks and guns without a barrage that fire the same HE or smoke shell get more in one resupply too, at the same points for a round: 88 mm HE of a Tiger
+  2 -> 4, 105 mm HE of a StuH 42 and 150 mm HE of a Brummbar 1 -> 2.
+- Captured launchers at 10 times the price draw rocket by rocket: BM-13 at German trucks 2 for 300 -> 1 for 150, BM-8-48 at US trucks 4 for 150 -> 2 for 75.
+- Supply drop of the artillery (truck_ammo_art): BM-8 rockets up to 48, was 24, so that a BM-8-48 gets its full load.
+- Not changed: armour-piercing, HEAT and other aimed rounds, both Tulips, mortars, launchers and guns with a barrage of one round.
+- Conquest: an ammunition truck that a man attends fills up when its points no longer pay its dearest row. For the German artillery truck that is now below 150 points, was 300.
+- The Obice 210 carries 2 shells beside the gun, and a resupply fills it to 2, not to its barrage of 3.
 
 ## 0zzzzzzzzz_Y. Real crew sizes: seats, crews and hits on the added men (2026-12-31)
 
