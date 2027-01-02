@@ -12,6 +12,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Version 1.31.10 (2027-01-02, not run in the game)
+
+Everything since 1.31.9, the biggest first. The entries below and in the sections Conquest have the details.
+- Conquest, High Command: 77 maps with new open ground at both ends, `high_command.set`, AI players that take the nearest flag first.
+- Close attacks: explosives placed by hand on tanks and guns, in an AS64 with close assaults. New items for every version of the game: sticky bomb No. 74, thermite grenade AN-M14.
+- Conquest, custom units: the player changes the soldiers and the equipment of his own squads in Battlegroup and High Command.
+- AS64's own tunnels: the Japanese Tunnel Diggers dig them. The tank obstacles have their own tab in the Dig tool.
+- Real crew sizes of tanks and other vehicles. A whole barrage in one resupply. Conquest: base versions of Veteran and Elite vehicles and guns.
+- Corrected: Dig in in the Spread rule wheel, the price of the German flamethrower man of 1944, the sandbag position of the mortars.
+- Version number in mod.info, as64/mod.info and the version line of the main menu.
+
+All players of a match need the same version. Values in BALANCE.md 0zzzzzzzzz_Y to 0zzzzzzzzz_ZC.
+
 ## AS64's own tunnels: the Japanese Tunnel Diggers dig them; tank obstacles in the Dig tool (2027-01-01, not run in the game)
 
 Owner: "only Japanese tunnel digger"; "Robz hedgehog and large hedgehig can go under the tunnels expansion as another obstacle tab".
