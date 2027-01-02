@@ -106,6 +106,8 @@ before most of them could never break. A trench piece takes about eleven 75 mm s
 armour with protection against grenades, so bring artillery rather than a light gun to crack one. Trenches, foxholes and
 tree lines that you place are no longer built a second time when you load a saved game.
 Mortars no longer have the button that builds a ring of sandbags around them. Guns and machine guns on stands keep it.
+In AS64 with its own tunnels the Japanese Tunnel Diggers dig them: two men for 120 MP, with shovels for one tunnel of 30 m.
+No other soldier digs tunnels, but everybody can use, defend and storm them. The old tunnel of 300 m stays in the other versions.
 A weapon that is broken when you save stays broken when you load, and a tank saved with its engine off can drive again.
 
 ## Ammunition by nation and year

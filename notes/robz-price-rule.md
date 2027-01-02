@@ -56,7 +56,7 @@ Always give the calculator the game folder (--game / env AS2_GAME). Without it t
 and Japanese cards come out 1 or 2 MP low; that happened twice on 2026-12-11. pricecheck.js warns since 2026-12-23.
 {manual} needs an owner ruling. A card whose mark had none was skipped by the re-price of 2026-12-11 and drifted; the
 marks without a ruling were removed 2026-12-23 (BALANCE.md 0zzzzzzzzzD). Left: riflemans_t96_4 and riflemans_4 (100),
-tunnel_digger (150).
+tunnel_digger (150; with AS64's own tunnels 2 men for 120).
 
 ## Hand priced specialist cards
 

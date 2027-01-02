@@ -3,6 +3,7 @@ import re
 from pathlib import Path
 from collections import namedtuple
 
+import check_conquest_data as v
 from equipment import definition, publish
 
 Group = namedtuple('Group', 'key army year sectors profile title setting kind lines')
@@ -46,7 +47,7 @@ def append(shops, variant, blocks, labels):
                                   (i * 5 + 2) % 6, row.load, specialist=True)
             call = min(row.count, 3 if row.role in ('rifle', 'assault') else 2)
             lines.append(f'\t\t\t{{{row.role} "{name}" {row.count} {call} {row.card.men} {price}}}')
-        blocks[file].append('\n'.join(lines + ['\t\t}', '\t}']))
+        blocks[file].append(v.both_tunnels('\n'.join(lines + ['\t\t}', '\t}'])))
         labels[g.kind][g.key] = g.title
         labels['unit'][g.key] = g.setting
         men = sum(r.card.men * r.count for r in g.lines)

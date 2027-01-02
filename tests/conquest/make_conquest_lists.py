@@ -485,7 +485,7 @@ def main():
             out += writer.company(one)
     out += companies
     write(os.path.join(lists, "sections.set"), SECTIONS + "\n".join(sections) + "\n}\n")
-    write(path, own.rstrip("\n") + "\n\n" + "\n".join(out) + "\n}\n")
+    write(path, cq.both_tunnels(own.rstrip("\n") + "\n\n" + "\n".join(out) + "\n}\n"))
     supply = json.load(open(os.path.join(os.path.dirname(os.path.abspath(args.plan)), "supply.json"), encoding="utf-8"))
     battalions, _ = cq.read_battalions(writer.mod.resource, writer.full.extra)
     supplies, sections = supply_blocks(writer, supply, battalions)

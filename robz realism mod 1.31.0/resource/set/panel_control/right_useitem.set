@@ -46,9 +46,13 @@
 			{condition "human"}
 		}
 	)
-	{tunnel
-		{condition "human"}
-	}
+	; 2027-01-01 AS64's own tunnels: an AS64 that has them (Enhanced, the switch "tunnels" on) reads "as64_tunnels" and digs them with
+	;   Dig trench. Every other version and the original game keep this button.
+	(mod not "as64_tunnels"
+		{tunnel
+			{condition "human"}
+		}
+	)
 	; 2026-12-05 owner: "Scrape should also be lower than the other trenches and holes buttons": after tunnel
 	{scrape
 		{condition "human"}

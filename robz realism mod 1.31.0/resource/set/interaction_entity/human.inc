@@ -92,7 +92,7 @@
 		{if tagged "robz_auto_smoke"
 			{if not tagged "robz_auto_smoke_cd"
 				{if not dead
-					{if not linked "vehicle"	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): a knocked-down man now starts the wait too. Was: also {if not senseless}, no smoke for him
+					{if not linked "fw3_tunnel" {if not linked "vehicle"	; 2027-01-01 AS64's own tunnels: no auto smoke for a man below (fw3_tunnel is the host of the men in a tunnel; no other version has it). 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): a knocked-down man now starts the wait too. Was: also {if not senseless}, no smoke for him
 						{tags add "robz_auto_smoke_cd"}	; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" (job autosmoke): held through the wait, the 20 s run starts at the throw. Was: {delay 20 "robz_auto_smoke_cd_timer"} here, 20 s from the hit
 						{tags add "robz_auto_smoke_wait"}	; a throw is pending. Was: none
 						{delay 40 "robz_auto_smoke_wait_cap"	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): still down 40 s [E] after the hit = knocked out: no smoke, the grenade stays readied. Was: none
@@ -102,7 +102,7 @@
 							else {delay_effect 5.3 0.3 "robz_auto_smoke_deploy"}	; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" (job autosmoke, applies to infantry too): countdown 5.0 to 5.6 s. Was: {delay_effect 0.5 0.3} (0.2 to 0.8 s after the hit), and the readied count went down here (now at the throw)
 						}
 						{delay_effect 0.5 "robz_auto_smoke_tick"}
-					}
+					}}
 				}
 			}
 			else tagged "robz_auto_smoke_2"	; ALERT robz_auto_smoke_ladder_gap (notes/robz-script-alerts.md): one test per hit on a man without the base tag
@@ -113,6 +113,7 @@
 		{if tagged "robz_auto_smoke_wait"
 			{if dead {call "robz_auto_smoke_cancel"}
 				else linked "vehicle" {call "robz_auto_smoke_cancel"}
+				else linked "fw3_tunnel" {call "robz_auto_smoke_cancel"}	; 2027-01-01 he went into a tunnel during the wait
 				else senseless
 				{kill_delay "robz_auto_smoke_deploy"}
 				{tags add "robz_auto_smoke_held"}

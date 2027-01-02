@@ -59,6 +59,14 @@ The cards `..._cq(<army>)` stand in `units_<list>.set`. Their parachute squads h
 company of the 82nd and 101st Airborne (1944, 1944-45) and of the 1st Parachute Brigade lands with them. An AS64 without that file does not
 know the cards, and these lines cannot be bought there: the mode's players need the AS64 that has sections.
 
+## The Tunnel Diggers
+
+In an AS64 with its own tunnels a Tunnel Digger card has two men for 120 MP, without them one man for 150 MP. So each line of these cards stands twice, in `(mod not "as64_tunnels" ...)`
+and `(mod "as64_tunnels" ...)`. `both_tunnels` in `check_conquest_data.py` writes the two: the programs here call it, and after a change by hand do the same. The game refuses a `(mod ...)`
+in a `(mod ...)`, so none of these lines may stand in `(mod "as64_long_lists" ...)`.
+The cards themselves are changed at the end of `units_44-45.set` and `units_45.set`. The copies of the soldier keep his perk in its block (`perk_mods` in `experience.py`).
+The checks read all lists with the tunnels, and the men and prices once more without them. `--fix` leaves the lines for AS64 without tunnels alone.
+
 ## The supply units
 
 `supply.json` has the purchase cards of each army and one group for the formations that share a table. A formation stands in one group, and a row of the group

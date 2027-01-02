@@ -150,7 +150,8 @@ def overlaid(path):
     return path
 
 
-ACTIVE_MODS = {"as64_trenches", "as64_long_lists"}      # the names of (mod "..." ...) that are set
+# The names of (mod "..." ...) that are set. "as64_tunnels" follows a switch and older versions do not have it: without_tunnels reads the lists without it.
+ACTIVE_MODS = {"as64_trenches", "as64_long_lists", "as64_tunnels"}
 
 
 def split_list(rows, section):
@@ -164,9 +165,23 @@ def split_list(rows, section):
     return old + (['\t\t\t(mod "as64_long_lists"'] + more + ["\t\t\t)"] if more else [])
 
 
+TUNNEL_ROW = r'(\t\t\t\{\w+ "tunnel_digger\w*\(jap\)" \d+ \d+ )\d+ \d+((?: attached)?\})'
+TUNNEL_ROWS = re.compile(r'(?m)^(?:\t\t\t\(mod not "as64_tunnels"\n[^\n]*\n\t\t\t\)\n\t\t\t\(mod "as64_tunnels"\n%s\n\t\t\t\)|%s)$' % (TUNNEL_ROW, TUNNEL_ROW))
+
+
+def both_tunnels(text):
+    """The lists with each line of a Tunnel Digger card written twice: two men for 120 MP in AS64 with its own tunnels, one for 150 without.
+    A program that writes lines puts its text through this; lines that stand there twice already stay as they are."""
+    def twice(m):
+        begin, end = (m[1], m[2]) if m[1] else (m[3], m[4])
+        return ('\t\t\t(mod not "as64_tunnels"\n%s1 150%s\n\t\t\t)\n\t\t\t(mod "as64_tunnels"\n%s2 120%s\n\t\t\t)' % (begin, end, begin, end))
+    return TUNNEL_ROWS.sub(twice, text)
+
+
 class Reader:
     def __init__(self, root, includes=True):
         self.root, self.includes, self.stack, self.defines = root, includes, [], {}
+        self.is_in_mod = False
 
     def open(self, name):
         name = name.replace("\\", "/")
@@ -213,7 +228,8 @@ class Reader:
             if token[0] == "eof":
                 self.stack.pop()
             elif token[0] == "close":
-                continue                    # the end of an active (mod ...)
+                self.is_in_mod = False      # the end of an active (mod ...)
+                continue
             elif token[0] != "open":
                 return token
             else:
@@ -240,6 +256,8 @@ class Reader:
                     name = source.next()[1]
                     self.defines[name] = self.body(source)
                 elif head[1].lower() == "mod":
+                    if self.is_in_mod:
+                        raise ValueError("%s: a (mod ...) in a (mod ...): the game refuses the file" % self.where())
                     token = source.next()
                     active = token[0] != "id"       # "not" stands before the name
                     name = token[1] if active else source.next()[1]
@@ -249,6 +267,8 @@ class Reader:
                     # them. Owner: "add sections that every army in every operation for 'Trench Diggers'".
                     if active != (name.lower() in ACTIVE_MODS):
                         self.body(source)
+                    else:
+                        self.is_in_mod = True
                 else:
                     raise ValueError("%s: unknown control block %s" % (self.where(), head[1]))
         return "eof", ""
@@ -973,6 +993,36 @@ def check_breeds(mod):
                         bad = quoted_perks(f.read())
                     if bad:
                         problem("%s: quoted perks the game cannot read: %s" % (name, " ".join(bad)))
+    check_copies(mod)
+
+
+CONDITIONAL_PERK = re.compile(r'\(mod (?:not )?"[^"]+"(?: \{"\w+"[^{}]*\})+\)')
+
+
+def check_copies(mod):
+    """A Conquest copy of a soldier has the perks that stand in a (mod ...) of the soldier's file, in the same block."""
+    conditional = {}
+    folder = os.path.join(mod.folder, "as64", "resource", "set", "breed")
+    for path, _, files in os.walk(folder):
+        for name in files:
+            if not re.fullmatch(r"cx_\w+\.set", name):
+                continue
+            with open(os.path.join(path, name), encoding="latin-1") as f:
+                text = f.read()
+            source = text.split("\n")[0].split()[-1]
+            if source not in conditional:
+                file = overlaid(os.path.join(mod.resource, "set", "breed", source + ".set"))
+                conditional[source] = set()
+                if os.path.isfile(file):
+                    with open(file, encoding="latin-1") as f:
+                        conditional[source] = set(perk_blocks(f.read()))
+            if conditional[source] != set(perk_blocks(text)):
+                problem("%s: other perks in (mod ...) blocks than its soldier %s" % (name, source))
+
+
+def perk_blocks(text):
+    perks = re.search(r"(?ms)^([ \t]*)\{perks\s*\n.*?^\1\}", text)
+    return CONDITIONAL_PERK.findall(re.sub(r";[^\n]*", "", perks[0])) if perks else []
 
 
 def check_pictures(mod, blocks):
@@ -1417,7 +1467,15 @@ def fix(mod, atlas, lists, name):
         return
     lines, changed = open(path, encoding="utf-8", newline="").read().split("\n"), 0
     army = shop = None
+    passed = False      # inside a (mod ...) that is not read: its lines have the figures of another version
     for i, line in enumerate(lines):
+        block = re.match(r'\s*\(mod (not )?"([^"]+)"', line)
+        if block:
+            passed = bool(block.group(1)) == (block.group(2) in ACTIVE_MODS)
+        elif line.strip() == ")":
+            passed = False
+        if passed:
+            continue
         row = LINE.match(line)
         head = None if row else re.match(r'\s*\{(?:battalion|supply|(?:attached|section) "[^"]*") "([^"]+)"', line)
         army = head.group(1) if head else army
@@ -1487,6 +1545,20 @@ def old_limits(lists, atlas):
         ACTIVE_MODS.add("as64_long_lists")
 
 
+def without_tunnels(args, lists, atlas):
+    """The same lists as an AS64 without "as64_tunnels" reads them: the men and prices of every line against its card there."""
+    ACTIVE_MODS.discard("as64_tunnels")
+    try:
+        mod, before, told = Mod(args.mod, args.maps), len(problems), len(notes)
+        battalions, attached = read_battalions(lists, atlas.extra)
+        for one in battalions + attached + read_sections(lists):
+            check_force(mod, atlas, one, one["where"], None)
+        problems[before:] = ['without "as64_tunnels": ' + text for text in problems[before:] if text not in problems[:before]]
+        del notes[told:]
+    finally:
+        ACTIVE_MODS.add("as64_tunnels")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("mod")
@@ -1513,6 +1585,7 @@ def main():
     check_sections(mod, atlas, sections)
     supplies = read_supplies(lists)
     old_limits(lists, atlas)
+    without_tunnels(args, lists, atlas)
     check_supplies(mod, atlas, supplies, battalions)
     check_breeds(mod)
     check_pictures(mod, battalions + attached + sections + (supplies or []))

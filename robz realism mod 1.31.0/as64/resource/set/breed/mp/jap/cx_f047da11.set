@@ -26,7 +26,7 @@
 		{item "bandage" 5}
 		("give" item(mine antipersonnel) count(2))
 		{item "trench_spade"}
-		{item "tunnel_spade"}
+		(mod not "as64_tunnels" {item "tunnel_spade"})	; 2027-01-01 AS64's own tunnels take a trench shovel
 		{item "small_shovel" 1}
 		{in_hands 0}
 	}

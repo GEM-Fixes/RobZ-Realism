@@ -137,8 +137,14 @@ person = re.compile(r'\bmp/[\w/-]+(?::\d+)?')
 perk_block = re.compile(r'(?ms)^([ \t]*)\{perks\s*\n.*?^\1\}')
 
 
+# Perks that only some versions know, and the (mod ...) block that they stand in: the original game and an older AS64 would refuse them.
+perk_mods = {'tunneling': 'as64_tunnels'}
+
+
 def perk_line(name, value):
     """The game reads a perk's number or level bare and its text ("150%", "mp_soldier") quoted."""
+    if name in perk_mods:
+        return '\t\t(mod "%s" {"%s" %s})' % (perk_mods[name], name, value)
     if not value:
         return '\t\t{"%s"}' % name
     return ('\t\t{"%s" %s}' if v.BARE_PERK.fullmatch(value) else '\t\t{"%s" "%s"}') % (name, value)

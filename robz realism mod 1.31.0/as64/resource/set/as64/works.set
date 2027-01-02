@@ -1,0 +1,41 @@
+; The light pieces of AS64's Dig tool in RobZ (AS64's own works.set explains every word). Goes to
+; as64/resource/set/as64/works.set. Only what differs from AS64's file: it is read after that one and merged by name.
+; The cost is the item of the action, the time that of its "totaltime".
+{works
+	; Breastwork: barricade.set, 30 s, Shovel and bags. Everything else is AS64's.
+
+	; Deep Foxhole: hedgehog.set, 120 s, Shovel and bags. "eg_dig_in" and "eg" are builders that put trench_sit_2 there 0.2 s later,
+	; turned a quarter to the left by their bones.
+	{piece "foxhole"
+		{action "hedgehog"} {preview "trench_sit_2"} {result "trench_sit_2"}
+		{turn 90} {offset 1} {lay across} {end in} {stance crouch}
+		{gap 5 3 8}
+	}
+	; Scrape: scrape.set, a small shovel, which stays with him, dug where he lies; its script puts cover_skirmisher there.
+	; The file names no time: 40 s is an estimate.
+	{piece "scrape"
+		{action "scrape"} {preview "cover_skirmisher"} {result "cover_skirmisher"} {icon "scrape"}
+		{offset 0} {end here} {stance lie} {seconds 40}
+		{gap 4 3 8}
+	}
+
+	; Obstacles: the two buttons of the item page, {hedgehog_actual} and {hedgehog_big}, in the Dig tool. Item, time and men are
+	; those of their actions. AS64's own obstacle calls the action "hedgehog", which is the Deep Foxhole here.
+	; The gap is from middle to middle. Widths along the row, from the obstacles in the models: 1.8 and 2.4 m. The narrowest
+	; tank, the L3/35, is 1.4 m wide, the next ones (38(t), Toldi, BT) 2.1 to 2.2 m, the medium ones 2.3 m and more:
+	;   small: 3 m leave 1.2 (no tank), 4 m leave 2.2 (only light ones), 6 m leave 4.2 (a gate for every vehicle)
+	;   large: 3.5 m leave 1.1, 4.5 m leave 2.1, 7 m leave 4.6
+	; hedgehog_actual.set, 20 s. Its script never takes the kit into the hand, so he has to carry one but keeps it.
+	{piece "hedgehog"
+		{tab obstacles} {action "hedgehog_actual"} {preview "eg2"} {result "eg2"} {icon "hedgehog"}
+		{offset 1.4} {lay across}
+		{gap 3 4 6}
+	}
+	; hedgehog_big.set, 60 s, one kit.
+	{piece "hedgehog_big"
+		{tab obstacles} {action "hedgehog_big"} {preview "eg_omaha2"} {result "eg_omaha2"} {icon "hedgehog_big"}
+		{name "works_hedgehog_big"} {text "works_hedgehog_big_text"}
+		{offset 1.8} {lay across}
+		{gap 3.5 4.5 7}
+	}
+}

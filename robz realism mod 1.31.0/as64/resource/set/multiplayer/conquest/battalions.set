@@ -22512,7 +22512,12 @@
 		{years 44} {sectors "saipan" "biak"}
 		{unit "mp/conquest/unit/jap_cave_screen"} {table "mp/conquest/table/jap_cave_screen"}
 		{units
+			(mod not "as64_tunnels"
 			{engineer "tunnel_digger_vet_cq(jap)" 2 2 1 150}
+			)
+			(mod "as64_tunnels"
+			{engineer "tunnel_digger_vet_cq(jap)" 2 2 2 120}
+			)
 			{machine_gun "type92_stan_vet_2_cq_cq" 4 2 2 110}
 			{mortar "type89mortarinf_44_cq(jap)" 3 2 2 51}
 			{engineer "demolition_team_cq_vet_2_cq(jap)" 2 2 5 61}
@@ -22545,7 +22550,12 @@
 		{years 45} {sectors "iwo_jima" "okinawa"}
 		{unit "mp/conquest/unit/jap_island_close"} {table "mp/conquest/table/jap_island_close"}
 		{units
+			(mod not "as64_tunnels"
 			{engineer "tunnel_digger_cq_cq(jap)" 2 2 1 150}
+			)
+			(mod "as64_tunnels"
+			{engineer "tunnel_digger_cq_cq(jap)" 2 2 2 120}
+			)
 			{engineer "demolition_team_cq_cq_2_cq(jap)" 3 2 5 61}
 			{at_infantry "jap_tank_fighters_2_cq(jap)" 3 2 6 74}
 			{machine_gun "type92_stan_vet_vet_vet_cq" 3 2 2 110}

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_ZC. AS64's own tunnels: Tunnel Digger 2 men for 120 MP, explosive of RobZ's rounds (2027-01-01)
 0zzzzzzzzz_ZB. Close attacks: sticky bomb No. 74, thermite grenade AN-M14, explosives placed by hand (2027-01-01)
 0zzzzzzzzz_ZA. Price of the German flamethrower man of 1944 (2027-01-01)
 0zzzzzzzzz_Z. Resupply: a whole barrage in one resupply, parts of it when points run low (2026-12-31)
@@ -299,6 +300,23 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_ZC. AS64's own tunnels: Tunnel Digger 2 men for 120 MP, explosive of RobZ's rounds (2027-01-01)
+
+Owner: "only Japanese tunnel digger". Only in an AS64 with its own tunnels turned on. Git only. Not run in the game.
+Files: set/multiplayer/units/jap/squads_44-45.set, units/soldiers.set, breed/mp/jap/jap_tunneler.set, the Conquest lists, as64/resource/set/as64/tunnels.set and works.set.
+
+| Item | Without the tunnels (as before) | With them |
+|---|---|---|
+| tunnel_digger(jap) | 1 x otsu_mg_ammo, 150 MP | 2 x jap_tunneler, 120 MP (owner price; the formula gives 28) |
+| Cost of one man in score, cp, cw | 14, 0.6, 0.6 | the same |
+| Speed of digging | 1 tunnel of 300 m in 180 s | 1.5 times AS64's: 2 m in 20 s of one man, 2 men 1.7 times as fast |
+| Shovels | 1 tunnel shovel for each tunnel | 1 trench shovel a man, 6 uses: 4 m of tunnel 1 use, an entrance in open ground 2, in a trench 0, a hatch 1 |
+| 30 m with two entrances in open ground | - | 12 uses, about 3:45 minutes with both men |
+| Conquest: the 7 cards tunnel_digger..._cq(jap) | 1 man, 150 MP | 2 men, 120 MP |
+
+Times, lengths, limits and uses are AS64's own values. tunnels.set of RobZ has only the kilograms of explosive of 41 rounds, from notes/robz-blast-all-explosives.tsv and the comments in set/stuff.
+works.set: Deep Foxhole 120 s and 1 Shovel and bags, Shovel Scrape 40 s (estimate) and a small shovel that stays, hedgehogs as their buttons.
 
 ## 0zzzzzzzzz_ZB. Close attacks: sticky bomb No. 74, thermite grenade AN-M14, explosives placed by hand (2027-01-01)
 

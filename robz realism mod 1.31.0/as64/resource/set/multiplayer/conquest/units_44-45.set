@@ -394,4 +394,15 @@
 	; ----- end of the fuel trucks and trench diggers ----------------------------------------------------------------------
 	(include "experience_44-45.inc")
 	(include "variety_44-45.inc")
+	; ----- Tunnel Diggers of AS64's own tunnels (mode Conquest) -----------------------------------------------------------
+	; 2027-01-01 owner: "only Japanese tunnel digger". With "as64_tunnels" each Tunnel Digger card has two men with the perk for 120 MP, as the
+	; card of the normal list. A name that is there already changes only the fields written here. AS64 takes a tag away only when
+	; "-tag" is a text of its own. The lines of battalions*.set stand in (mod ...) blocks too.
+	(mod "as64_tunnels"
+		{"mp/jap/cx_13f9b1a4" {tags "level_279 jap soldier"} {score 12.00} {cp 0.40} {cw 0.40} {basic} {breed}}
+		{"mp/jap/cx_b8e15bb5" {tags "level_279 jap soldier"} {score 14.00} {cp 0.97} {cw 0.97} {basic} {breed}}
+		{"tunnel_digger_2_cq(jap)" {content "mp/jap/cx_13f9b1a4:2"} {cost 120} {info "tunnel_diggers_2_cq(jap)"}}
+		{"tunnel_digger_vet_cq(jap)" {content "mp/jap/cx_b8e15bb5:2"} {cost 120} {info "tunnel_diggers_vet_cq(jap)"}}
+		{"tunnel_digger_2_2_cq(jap)" {content "mp/jap/cx_b8e15bb5:2"} {cost 120} {info "tunnel_diggers_2_2_cq(jap)"} {tags "-cqr0_mp/jap/otsu_mg_ammo" "cqr0_mp/jap/jap_tunneler" "cqr1_mp/jap/jap_tunneler"}}
+	)
 }

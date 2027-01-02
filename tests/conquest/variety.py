@@ -616,7 +616,7 @@ class Pass:
             section = bool(re.match(r"\s*\{section", like[0]))
             block = head + "".join(x + "\n" for x in v.split_list(rows + guests, section)) + "\t\t}\n\t}\n"
             start, end = like.span() if here else (like.end(), like.end())
-            self.keep(path, text[:start] + block + text[end:])
+            self.keep(path, text[:start] + v.both_tunnels(block) + text[end:])
             item["after"] = rows
             self.told_blocks.append("%s (%s): %s" % (label, "changed" if here else "new", "; ".join(rows)))
 
@@ -1544,7 +1544,7 @@ class Pass:
             text = "\n".join(lines)
             if STAMP not in text:
                 text = text.replace("{conquest\n", STAMP + "{conquest\n", 1)
-            self.keep(LISTS / name, text)
+            self.keep(LISTS / name, v.both_tunnels(text))
         self.blocks()
         self.points()
         self.texts()

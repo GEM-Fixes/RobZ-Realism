@@ -220,6 +220,8 @@
 {"otsu_mg_asst" "<c(c3baae)>Otsu Hohei"}
 ; [new] first in card "otsu_gata_koho_hero(jap)" jap/hero cost 3 | units/jap/vehicles_all.set:140
 {"otsu_mg_ammo" "<c(c3baae)>Otsu Hohei"}
+; [new] 2027-01-01 the two men of the card "tunnel_digger(jap)" in AS64 with its own tunnels | units/jap/squads_44-45.set
+{"jap_tunneler" "<c(c3baae)>Tunnel Digger"}
 
 ; ---- 2026-11-29 names added (audit F1, see notes/robz-mp-setup-audit.md) ----
 ; Soldier types on buyable cards that had no name line here (the unit panel showed the raw key).

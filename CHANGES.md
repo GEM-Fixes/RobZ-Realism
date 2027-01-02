@@ -12,6 +12,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## AS64's own tunnels: the Japanese Tunnel Diggers dig them; tank obstacles in the Dig tool (2027-01-01, not run in the game)
+
+Owner: "only Japanese tunnel digger"; "Robz hedgehog and large hedgehig can go under the tunnels expansion as another obstacle tab".
+Counts in an AS64 that has its own tunnels, in Enhanced with the switch tunnels on ((mod "as64_tunnels" ...)). Other versions of AS64, Classic and the original game read the other half and stay as they were.
+- The card Tunnel Digger (1944 and later) has two men for 120 MP there, one for 150 MP elsewhere. Each has a Type 38 rifle, 2 anti-personnel mines and 1 trench shovel with 6 uses: together enough for one
+  tunnel of 30 m with two entrances in open ground. They dig half as fast again as AS64's normal speed. No other soldier of RobZ digs tunnels. Everybody can use, defend and storm them.
+- New soldier mp/jap/jap_tunneler: otsu_mg_ammo with the perk {"tunneling" 1.5} and without the tunnel shovel.
+- The button Tunnel of the fortification page (the tunnel of 300 m) and the tunnel shovel of otsu_mg_ammo are gone there. Their files stay, for the other versions and for maps.
+- New as64/resource/set/as64/tunnels.set: the kilograms of explosive of the rounds that only RobZ has. An explosion wears a tunnel down by them.
+- New as64/resource/set/as64/works.set: RobZ's Deep Foxhole and Shovel Scrape on the tab Light of the Dig tool, the two hedgehogs on the tab Obstacles. They cost what their buttons cost, and the buttons stay.
+- A man in a tunnel throws no auto smoke (interaction_entity/human.inc). Two script lines more in the middle of the file: timers that run in a save of an older version are lost once.
+- Conquest: the seven Tunnel Digger cards and the ten lines of battalions.set and battalions_pacific.set that name them stand there in both versions. The copies of the soldier keep the perk. The Japanese formations with
+  them have 1 to 3 men more and cost 30 to 90 MP less where the tunnels are.
+- Checks: check_as64_lists.py knows the two new files and looks for missing brackets. check_conquest_data.py also reads the lists without "as64_tunnels" and compares the conditional perks of each copy with its soldier.
+
+Values in BALANCE.md 0zzzzzzzzz_ZC.
+
 ## Close attacks on tanks and guns: sticky bomb, thermite grenade, AS64's close assault (2027-01-01, not run in the game)
 
 Owner: "Both now" (sticky bomb and thermite grenade), "it's destroyed black" (a spiked gun).

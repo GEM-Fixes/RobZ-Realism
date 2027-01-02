@@ -1,0 +1,20 @@
+; Tunnels in RobZ (AS64's own tunnels.set explains every word and has all values).
+; Only what differs from AS64's file: it is read after that one and merged by name.
+; Who digs them is the perk {"tunneling" ..} in the soldiers' files: the Japanese Tunnel Diggers alone.
+{tunnels
+	; Kilograms of explosive of the rounds that only RobZ has: notes/robz-blast-all-explosives.tsv and the comments in
+	; set/stuff/bombing. The words of the file's name without its ending.
+	{explosive
+		{"breda35 grenade" 0.063} {"hungarian_36m grenade" 0.085} {"hungarian_42m grenade" 0.085} {"oto_mod35 grenade" 0.036}
+		{"type97 grenade" 0.065} {"type99 grenade" 0.058} {"type99_grenade fg grenade" 0.058} {"type99at grenade" 0.68} {"pwm1 grenade" 0.524}
+		{"n74at grenade" 0.57} {"rg42x3 grenade" 0.33} {"kasapanos grenade" 2} {"kasapanos_2kg grenade" 2} {"kasapanos_4kg grenade" 4} {"5cm_grenade fg" 0.141}
+		{"mortar90 fg" 1} {"mortar120 rus hefg" 1.58} {"mortar120 wgr42" 2.789}
+		{"8cm_wurfgranate fg" 0.6} {"20cm_rocket" 16.2} {"30cm_rocket" 50} {"arl_hvar" 3.45}
+		{"bullet37_fin fg" 0.095} {"bullet40_hun zenite fg" 0.068} {"bullet76_rus fg" 0.621} {"bullet90_ita fg" 0.896}
+		{"bullet105_hun fg" 2.2} {"bullet114_fin fg" 1.8} {"bullet149_ita fg" 6.3} {"bullet155_fra fg" 6.35} {"bullet183" 12.64}
+		{"bullet210_ita" 15.7} {"bullet280 f674" 58.7} {"bullet280 f674k" 33.6}
+		; Strikes from off the map and bombs.
+		{"mortar_explosion" 0.503} {"mortar_explosion_60" 0.15} {"artillery_explosion_240" 24.52} {"artillery_explosion_mega" 58.7}
+		{"air_bomb_500lb" 120} {"air_bombju87" 130} {"air_new_bomb" 130}
+	}
+}

@@ -1,0 +1,20 @@
+(include "/set/breed/breed_macros.inc")
+; 2027-01-01 Japanese Tunnel Digger of AS64's own tunnels: otsu_mg_ammo with the perk that digs them (1.5 = half as fast again), no tunnel shovel.
+;   Owner: "only Japanese tunnel digger". 2 men with 1 trench shovel of 6 uses each dig one tunnel of 30 m, two entrances included.
+{breed
+	("breed_look" skin(jap_army_lmg2) portrait(jap_soldier2_spade) icon(mg) priority(2) nation(jap))
+	("breed_armor" head(jap_army_helmet11))
+	{perks
+		("assistant_mgun_rifle_3" rocket(1) body(hardy) sight(soldier))
+		(mod "as64_tunnels" {"tunneling" 1.5})
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(type38rifle_bayonet) ammo(arisaka6-5_clip) rounds(180))
+		{item "bandage" 5}
+		("give" item(mine antipersonnel) count(2))
+		{item "trench_spade"}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}
