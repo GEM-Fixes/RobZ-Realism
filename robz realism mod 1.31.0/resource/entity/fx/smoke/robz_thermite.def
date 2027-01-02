@@ -1,0 +1,169 @@
+; robz_thermite: an incendiary grenade AN-M14 that burns for 10 s: white glow, light, sparks and drops of slag, no smoke worth the name.
+;   2027-01-01 owner: "Both now" (asked: sticky bomb and thermite grenade now or later?). Made of the parts of fire_cooking_sparkles.def and
+;   white_phos_small.def. Spawned by robz_load.inc (thrown) and by robz_late.inc of the as64 folder (put into a gun). Was: none
+{fx
+	{fire}
+	{#+ lightview
+		{type point}
+		{animator
+			{highlight 0xfff4dc}
+			{visibility 1
+				{linear
+					{min 0.8 0.2}
+					{max 0.8 0.2}
+				}
+			}
+			{timer
+				{mode play }
+				{duration 10}
+			}
+		}
+		{attenuation0 0.2}
+		{attenuation1 2}
+		{radius 250}
+		{priority 5}
+		{effectonground}
+		{offset 0 0 10}
+		{pulseperiod 0.1 0.02}
+	}
+	{#+ spriteview glow
+		{sprite "$/flash/halo02"
+			{timer
+				{mode play }
+				{duration 10}
+			}
+			{scale 0.15}
+			{light 1
+				{linear
+					{min 1}
+					{max 0.6}
+				}
+			}
+			{highlight 0xfffff4dc}
+		}
+		{halo}
+		{notifyowner}
+		{autovisible}
+	}
+	{#+ particleview "sparks"
+		{generator
+			{totalparticles 60}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 40 10}
+			}
+			{particleinit
+				{speed 6 3}
+				{lifetime 0.5 0.2}
+			}
+			{timetolive 10}
+			{axisz}
+		}
+		{mover
+			{damping 0.97}
+			{gravity
+				{value 0.1}
+			}
+			{collisions
+				{terrain}
+				{restitution 0.2}
+			}
+		}
+		{visualizer
+			{stage 
+				{flags trace }
+				{sprite "$/additional/sparks_long"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 1
+						{linear
+							{min 0.5}
+							{max 0.025}
+						}
+					}
+					{scaley 0.05}
+					{visibility 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{preturn 90 0}
+					{highlight 0xfffff0d0}
+				}
+			}
+		}
+		{offset 0 0 2}
+		{notifyowner}
+	}
+	{#+ particleview "slag"
+		{generator
+			{totalparticles 15}
+			{emissionarea
+				{radius 1 1}
+				{alpha0 0}
+				{alpha1 40 10}
+			}
+			{particleinit
+				{speed 2 1}
+				{lifetime 1.2 0.3}
+			}
+			{timetolive 10}
+			{axisz}
+		}
+		{mover
+			{damping 0.97}
+			{gravity
+				{value 0.15}
+			}
+			{collisions
+				{terrain}
+				{restitution 0.2}
+				{objects}
+			}
+		}
+		{visualizer
+			{stage 
+				{flags trace }
+				{sprite "$/additional/sparks_long"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 1
+						{linear
+							{min 0.2}
+							{max 0.025}
+						}
+					}
+					{scaley 0.06}
+					{visibility 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{light 1
+						{linear
+							{min 1}
+							{max 0}
+						}
+					}
+					{preturn 90 0}
+					{highlight 0xfffff0d0}
+				}
+			}
+		}
+		{offset 0 0 0}
+		{notifyowner}
+	}
+}

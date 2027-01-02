@@ -648,3 +648,28 @@
 		}
 	}
 }
+
+; ---- the incendiary grenade AN-M14 ----
+; 2027-01-01 owner: "Both now" (asked: sticky bomb and thermite grenade now or later?): thrown, it burns where it lies. It starts 2 s after
+;   it came to the ground and is gone when it has burnt out. Put into a gun by AS64 it never comes here (robz_as_thermite in robz_late.inc). Was: none
+{"grenade thermite"
+	{on ground_hit
+		{if stuff_activated
+			{if not "activated"
+				{set "activated" 1}
+				{if under_water
+					{hide 1}
+					else
+					{delay 2
+						{spawn "robz_thermite"}
+						{fire radius 1 time 10 heating 3}
+						{volumes disable touch select}
+					}
+					{delay 12
+						{hide 1}
+					}
+				}
+			}
+		}
+	}
+}

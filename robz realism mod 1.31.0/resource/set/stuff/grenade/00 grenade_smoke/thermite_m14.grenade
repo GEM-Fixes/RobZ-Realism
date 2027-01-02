@@ -1,0 +1,19 @@
+{from "pattern throwable"
+	; 2027-01-01 owner: "Both now" (asked: sticky bomb and thermite grenade now or later?). Incendiary hand grenade AN-M14, USA: 750 g of thermate, burns
+	;   about 40 s, melts breech, barrel and sights of a gun. No blast. Was: no such item
+	; AS64 with closeAssault: put into the gun (as64/resource/set/as64/assault/weapons/robz.set). Every other game: thrown, burns where it
+	;   lies (block "grenade thermite" in robz_load.inc). The AI does not throw it: no tag that set/target/ammo.set names.
+	{tag "grenade thermite charge"}
+	{inventory {size 2 1}}
+	{entity "grenade_anm14"}
+	{mass 0.9}	; 32 oz complete
+	{throw
+		{range 20}	; 25 yards in the manual
+		{startAngle 40}
+		{spreading 0.5}
+		{spreading
+			{radiusFunction 0 0 0.2 1 1 1}
+		}
+	}
+	{possibleDamageRadius 1.5}
+}

@@ -1,0 +1,26 @@
+; RobZ: vehicles whose points for close attacks AS64 can't find by itself. Every word is explained in AS64's vehicles/as64.set.
+; 2027-01-01 owner (close attacks). Was: no file.
+
+; Grant: the 37 mm gun on the turret is a part of its own (gun2); AS64 finds the 75 mm gun in the hull
+{vehicle "robz_grant"
+	{vehicles "m3grant"}
+	{point "gun2" {like "gun"} {part "gun2"} {bone "foresight11"} {rides turret}}
+}
+
+; Zimmerit: magnets don't hold. These are the models whose textures show it (autumn 1943 to September 1944), by name, since the mod has no tag for
+; it. Not here because their textures are smooth: King Tiger, Jagdtiger, Jagdpanther, StuG III and IV, Jagdpanzer IV, Panther D, Panzer IV G.
+; The late Brummbaer (brummbar) is a model of the original game and was not looked at.
+{vehicle "robz_zimmerit"
+	{vehicles
+		"pz6e" "pz6e_cxv" "pz6e_foreign" "pz6e_foreign_cxe" "pz6e_ger2" "pz6e_hun" "pz6e_hun_vet" "pz6e_hungarian"
+		"pz6e_ace" "pz6e_ace_foreign" "veteran_tiger"	; Tiger I, late
+		"sturmtiger"	; hull of a Tiger I
+		"elefant" "elefant_cxv" "elefant_ger2"	; Elefant
+		"pz5a" "pz5a_cxe" "pz5a_cxv" "pz5a_foreign" "pz5a_foreign_cxv" "pz5g" "pz5g_foreign" "pz5g_foreign_cxe"
+		"pz5g_ger2" "pz5g_ger2_cxe" "pz5g_veteran" "pz5g_ace" "panther5g_hungarian"	; Panther A and G
+		"pz4h" "pz4h_cxe" "pz4h_foreign" "pz4h_foreign_cxv" "pz4h_ger2" "pz4h_vet" "pz4j" "pz4j_cxe" "pz4j_foreign"
+		"pz4j_vet"	; Panzer IV H and J
+		"brummbar_early"	; Brummbaer, early
+	}
+	{magnet 0}
+}

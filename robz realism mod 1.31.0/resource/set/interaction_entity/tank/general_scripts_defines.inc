@@ -1962,7 +1962,7 @@
             ;   racks broken, explosion, burn-out, out 0.77 to 0.86 in the simulator).
             {if volume "explosive"
 				; 2026-12-22 (job sumfix): the burst of a small HE hit (sm_bh) sets off no ammunition. Was: only a mine was left out
-				{if stuff "mine" else tagged "sm_bh" else rand 0.5 {call "explosive_broken"}}
+				{if stuff "mine" else tagged "sm_bh" else tagged "as_low" else rand 0.5 {call "explosive_broken"}}	; as_low: 2027-01-01 owner (close attacks), as in robz_sc_mark. Was: none
             }
         }
         ; 2026-11-30 owner: "59.1 b" (small arms vs armour, note section 7, pilot edit tank_break): a worn-through
@@ -2039,7 +2039,7 @@
 			;   racks broken, explosion, burn-out, out 0.77 to 0.86 in the simulator).
 			{if volume "explosive"
 				; 2026-12-22 (job sumfix): the burst of a small HE hit (sm_bh) sets off no ammunition. Was: only a mine was left out
-				{if stuff "mine" else tagged "sm_bh" else rand 0.8 {call "explosive_broken"}}
+				{if stuff "mine" else tagged "sm_bh" else tagged "as_low" else rand 0.8 {call "explosive_broken"}}	; as_low: 2027-01-01 owner (close attacks). Was: none
 			}
         }
     }

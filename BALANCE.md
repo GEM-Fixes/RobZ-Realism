@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzzz_ZB. Close attacks: sticky bomb No. 74, thermite grenade AN-M14, explosives placed by hand (2027-01-01)
 0zzzzzzzzz_ZA. Price of the German flamethrower man of 1944 (2027-01-01)
 0zzzzzzzzz_Z. Resupply: a whole barrage in one resupply, parts of it when points run low (2026-12-31)
 0zzzzzzzzz_Y. Real crew sizes: seats, crews and hits on the added men (2026-12-31)
@@ -298,6 +299,38 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzzz_ZB. Close attacks: sticky bomb No. 74, thermite grenade AN-M14, explosives placed by hand (2027-01-01)
+
+Owner: "Both now", "it's destroyed black". Git only. Not run in the game.
+Files: set/stuff/grenade (n74at, thermite_m14), set/breed/mp/eng/eng_pioneer_sticky.set, set/breed/mp/usa/usa_engineer4.set and usa_abn_mines.set, set/multiplayer/units/eng, their Conquest
+copies, as64/resource/set/as64/assault, as64/resource/set/interaction_entity/robz_late.inc.
+
+| Item | Value |
+|---|---|
+| Sticky bomb No. 74, thrown | 12 m, bursts on touch, energy 5.7 at 0.2 to 0.4 m, 25 mm at 0.5 m |
+| Thermite grenade AN-M14, thrown | 20 m, starts after 2 s, burns 10 s within 1 m, no blast |
+| pioneers_41, battalion_pioneer, pioneers_43 (eng) | satchel charges 8, 12, 10 -> 6, 10, 8; sticky bombs 0 -> 2 |
+| engineers, engineers_42, engineers_43, mechanized_combat_engineer, mechanized_combat_engineer_43, hedgerow_team_hero (usa) | satchel charges - 2; thermite grenades 0 -> 2 |
+| airborne_engineer, airborne_engineer_44 (usa) | thermite grenades 0 -> 1 |
+| Prices, CP, score | as before: charges and anti-tank grenades cost nothing (price_model.inc) |
+
+Placed by hand, only in AS64 with close assaults:
+
+| Explosive | Plate, mm | Fuse, s | Places |
+|---|---:|---:|---|
+| Satchel charge, dynamite, 3 kg charge | any | 7 | track, turret ring, gun: part breaks; engine deck, belly, hatch, open top: destroyed |
+| Kasapanos 2 and 4 kg | any | 5.5 | as the satchel charge |
+| Hafthohlladung | 140 | 7 | engine, turret ring, gun, hatch; not on Zimmerit |
+| Type 99 mine | 19 | 7 | as the Hafthohlladung |
+| Sticky bomb No. 74 | 25 | 5 | as the Hafthohlladung, also on Zimmerit |
+| Five stick grenades, three RG-42 | 40, 15 (engine deck) | 4.5 | track, engine deck, gun, hatch, open top |
+| Anti-tank mine | - | 7 | track |
+| Thermite grenade | - | 2, burns 10 | gun |
+| Lunge mine | 150 | on touch | track, side, turret ring, gun; the soldier dies |
+
+Tag as_low (0.5 s): a charge on track, side, turret ring or gun is no charge on the hull for robz_sc_mark, for the floor rule and for the ammunition rows. Medium, heavy and super heavy tanks
+only, and none with a rear plate under 15 mm: lighter vehicles die as before. A grenade in an open hatch: 0.8 for one man killed and one badly hurt.
 
 ## 0zzzzzzzzz_ZA. Price of the German flamethrower man of 1944 (2027-01-01)
 

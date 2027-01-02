@@ -1349,6 +1349,8 @@ def check_languages(folder, name, keys):
     for name in found:
         if name.startswith(files[0] + "_cards"):
             continue    # check_card_languages
+        if name.startswith("#robz_assault_"):
+            continue    # names of a soldier and two items of every mode: their English texts stand in localization/desc
         own = text_keys(folder, "as64/" + name) if name.endswith(".lng") else {}
         for key in own:
             language, _, rest = key.partition("/")

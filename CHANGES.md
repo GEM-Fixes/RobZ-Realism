@@ -12,6 +12,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Close attacks on tanks and guns: sticky bomb, thermite grenade, AS64's close assault (2027-01-01, not run in the game)
+
+Owner: "Both now" (sticky bomb and thermite grenade), "it's destroyed black" (a spiked gun).
+- New for the British, 1941 to 1943: the sticky bomb No. 74. One man in Pioneer Section and Battalion Pioneer Section has two, in place of two satchel charges. It goes through 25 mm of armour.
+- New for the Americans, 1942 on: the thermite grenade AN-M14. One man in the Combat Engineer squads has two, in place of two satchel charges, and the man with the mine detector in the Airborne
+  Engineer squads has one more item. It ruins a gun without a blast.
+- Both are in the normal lists and in Conquest. No price has changed.
+- In an AS64 that has close assaults, soldiers put explosives on a tank by hand. Satchel charges, dynamite, grenade bundles, magnetic charges, anti-tank mines and the lunge mine each have
+  their own places, fuse and depth of armour. On track, side, turret ring or gun they stop a medium or heavy tank. On the engine deck, under the belly, in a hatch or in an open top they
+  work as before, and a charge destroys it.
+- Magnetic charges do not hold on tanks with Zimmerit.
+- A towed gun whose barrel is ruined becomes a black wreck and stays one. A tank with a ruined gun drives on.
+- In the original game, in Classic and in an AS64 without close assaults, both new grenades are thrown. The Type 99 mine loses its certain kill of every man within 8 m in every Enhanced game. Everything else is as before there.
+
+For modders: the attacks are in as64/resource/set/as64/assault, the events robz_as_low, robz_as_inside and robz_as_thermite in robz_late.inc. Values in BALANCE.md 0zzzzzzzzz_ZB.
+
 ## Mortars no longer build the round sandbag position (2027-01-01, not run in the game)
 
 Owner: "Remove the round sandbag buildables that mortars have from robz".

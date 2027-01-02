@@ -21,7 +21,7 @@
 
 ;------------------------------Pioneer Section------------------------------
 ;{price {rule squad} {members 222.2} {cost 222}}
-("squad_8" side(eng) name(pioneers_43) member1(eng_pio_sl_mk2:1) member2(eng_pioneer_mg:1) member3(eng_pioneer_at:1) member4(eng_pioneer_ap_miner:1) member5(eng_pioneer_at_miner:1) member6(eng_pioneer_1trench:5) member7(eng_pioneer_minedisposal:1) member8(eng_pioneer_3trench:1) charge(0) tags(inf_only 43) group(squad_2) button(squad1) level(1) cost(222) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Had a flamethrower a year early and a leader with a rifle, now a fifth trench man and a Sten Mk.II.
+("squad_9" side(eng) name(pioneers_43) member1(eng_pio_sl_mk2:1) member2(eng_pioneer_mg:1) member3(eng_pioneer_at:1) member4(eng_pioneer_ap_miner:1) member5(eng_pioneer_at_miner:1) member6(eng_pioneer_1trench:4) member7(eng_pioneer_sticky:1) member8(eng_pioneer_minedisposal:1) member9(eng_pioneer_3trench:1) charge(0) tags(inf_only 43) group(squad_2) button(squad1) level(1) cost(222) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Had a flamethrower a year early and a leader with a rifle, now a fifth trench man and a Sten Mk.II. ; 2027-01-01 owner: "Both now": one trench man brings two sticky bombs (eng_pioneer_sticky). Was: squad_8 with member6(eng_pioneer_1trench:5)
 
 ;------------------------------Assault Pioneer Section------------------------------
 ;{price {rule squad} {members 128.9} {cost 129}}
@@ -33,11 +33,11 @@
 
 ;------------------------------Royal Engineers Field Section------------------------------
 ;{price {rule squad} {members 194.15} {cost 194}}
-("squad_9" side(eng) name(pioneers_41) member1(eng_pio_sl_th:1) member2(eng_pioneer_mg:1) member3(eng_mgun_asst:1) member4(eng_boys_rfl:1) member5(eng_pioneer_ap_miner:1) member6(eng_pioneer_at_miner:1) member7(eng_pioneer_1trench:4) member8(eng_pioneer_minedisposal:1) member9(eng_pioneer_3trench:1) charge(0) tags(inf_only 42) group(squad_2) button(squad1) level(1) cost(194) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); The early version of the Pioneer Section: a Boys rifle, no PIAT and no flamethrower.
+{"pioneers_41(eng)" {charge 0} {content "mp/eng/eng_pio_sl_th:1 mp/eng/eng_pioneer_mg:1 mp/eng/eng_mgun_asst:1 mp/eng/eng_boys_rfl:1 mp/eng/eng_pioneer_ap_miner:1 mp/eng/eng_pioneer_at_miner:1 mp/eng/eng_pioneer_1trench:3 mp/eng/eng_pioneer_sticky:1 mp/eng/eng_pioneer_minedisposal:1 mp/eng/eng_pioneer_3trench:1"} {tags "frontline_cp infantry eng inf_only 42"} {group "squad_2"} {button "squad1"} {level 1} {cost 194} {fore 1.0}} ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); The early version of the Pioneer Section: a Boys rifle, no PIAT and no flamethrower. ; 2027-01-01 owner: "Both now": one trench man brings two sticky bombs (eng_pioneer_sticky). Was: squad_9 with member7(eng_pioneer_1trench:4), which has no place for a tenth kind of man
 
 ;------------------------------Battalion Pioneer Section------------------------------
 ;{price {rule squad} {members 132.1} {cost 132}}
-("squad_4" side(eng) name(battalion_pioneer) member1(eng_pioneer_sl:2) member2(eng_pioneer_1trench:6) member3(eng_pioneer_at_miner:1) member4(eng_pioneer_minedisposal:1) charge(0) tags(inf_only 42) group(squad_2) button(squad1) level(1) cost(132) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Cheap demolition section with rifles only.
+("squad_5" side(eng) name(battalion_pioneer) member1(eng_pioneer_sl:2) member2(eng_pioneer_1trench:5) member3(eng_pioneer_sticky:1) member4(eng_pioneer_at_miner:1) member5(eng_pioneer_minedisposal:1) charge(0) tags(inf_only 42) group(squad_2) button(squad1) level(1) cost(132) fore(1.0)) ; new 2026-12-26 (owner 2026-12-26: "Do the buy menus and their parts"); Cheap demolition section with rifles only. ; 2027-01-01 owner: "Both now": one trench man brings two sticky bombs (eng_pioneer_sticky). Was: squad_4 with member2(eng_pioneer_1trench:6)
 
 ;------------------------------Canadian Rifle Section------------------------------
 ;{price {rule squad} {members 129.75} {cost 130}}

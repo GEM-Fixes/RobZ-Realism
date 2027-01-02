@@ -1,0 +1,25 @@
+{from "pattern grenade_at"
+	; 2027-01-01 owner: "Both now" (asked: sticky bomb and thermite grenade now or later?). Anti-tank hand grenade No. 74 (ST), 1941 to 1943: a glass ball in a
+	;   sticky sleeve, fuse 5 s, 25 mm of plate. Was: model and entity only, no item
+	; AS64 with closeAssault: placed on the plate (as64/resource/set/as64/assault/weapons/robz.set). Every other game: thrown, bursts on touch
+	{mass 1.02}	; 2.25 lb complete
+	{inventory {size 2 1}}
+	{entity "grenade_n74at"}
+	{special
+		{PrepareTime 5}
+		{PrepareCursor "grenade"}
+		{mode detonate}
+	}
+	{throw
+		{range 12}	; the real one: 20 yards at the most, less than the No. 73 in the game
+	}
+	; 0.57 kg of nitroglycerine, no metal: charge rule 10 per kg as the No. 73; under 6, so it never counts as a charge on the hull (robz_sc_mark)
+	{damage blastwave
+		{energy 5.7}
+		{area 0.2 0.4}
+	}
+	{damage cumulative
+		{damage 25}
+		{distance 0.5}
+	}
+}

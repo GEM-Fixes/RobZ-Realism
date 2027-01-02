@@ -2345,6 +2345,7 @@
 		else tagged "sg_bh"	; own burst of a direct hit: old rule
 		else stuff "mine"	; mine under the hull: old rule, lethal, path not touched [I stuff tag, T]
 		else stuff "lunge_mine"
+		else tagged "as_low" {tags add "sg_gb"}	; 2027-01-01 owner (close attacks): an explosive placed on track, side, turret ring or gun of a medium or heavy tank (robz_late.inc of the as64 folder), magnets and sticky bombs too: floor rule. Was: none
 		else stuff "satchel" ("robz_sc_floor")
 		else stuff "dynamite_ladung" ("robz_sc_floor")
 		else stuff "dynamite" ("robz_sc_floor")

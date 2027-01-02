@@ -1,0 +1,172 @@
+; RobZ: which explosive of the mod does which close attack on a vehicle or a gun, for AS64+ with the feature "closeAssault".
+; AS64 reads this file after its own weapons/as64.set, where every word is explained. An item that is named here goes by this file, all others
+; (hand grenades in a gun, bare hands) by AS64's. Without the feature, in Classic and in the original game nobody reads it.
+; 2027-01-01 owner (close attacks): "it's destroyed black" (a spiked gun), "Both now" (sticky bomb and thermite grenade). Was: no file.
+;
+; The idea: from the ground you stop a medium or heavy tank, on top you destroy it. Light vehicles, trucks and half-tracks die from every
+; charge, by the mod's own blast rules. So each explosive has two blocks:
+;   side      track, side plate, turret ring, gun: the part breaks. The vehicle hears robz_as_low just before the blast, which holds the kill
+;   top       deck, belly, hatch, open top
+; The events stand in as64/resource/set/interaction_entity/robz_late.inc. Plates are the historical figures, millimetres.
+
+; ---- satchel charge, dynamite, Geballte Ladung of 3 kg: no plate stops them
+{assault "robz_charge_side"
+	{items "satchel" "dynamite" "dynamite_ladung"}
+	{do place} {holds rest}
+	{points "track_left" "track_right" "turret_ring" "gun" "breech"}
+	{time 3} {fuse 7}
+	{breaks "track"}
+	{breaks "wheel"}
+	{breaks "turret"}
+	{breaks "gun" {state destroyed}}
+	{tells "robz_as_low"}
+	{strength 4}
+}
+{assault "robz_charge_top"
+	{items "satchel" "dynamite" "dynamite_ladung"}
+	{do place} {holds rest}
+	{points "engine_top" "hatch" "open_top" "belly"}
+	{time 3} {fuse 7}
+	{destroys {points "engine_top" "hatch" "open_top" "belly"}}
+	{strength 4}
+}
+
+; ---- Finnish satchel charges (kasapanos) of 2 and 4 kg: the same with their own delay of 5.5 s
+{assault "robz_kasapanos_side" {from "robz_charge_side"}
+	{items "kasapanos_2kg" "kasapanos_4kg"}
+	{fuse 5.5}
+}
+{assault "robz_kasapanos_top" {from "robz_charge_top"}
+	{items "kasapanos_2kg" "kasapanos_4kg"}
+	{fuse 5.5}
+}
+
+; ---- Hafthohlladung 3: hollow charge with three magnets, 140 mm, the fuse of 7 s. Placed by hand, never thrown
+{assault "robz_hohlladung_side"
+	{items "hohlladung"}
+	{do place} {holds magnet} {jet} {throw 0}
+	{points "engine_side" "engine_top" "belly" "turret_ring" "gun" "breech"}
+	{time 3} {fuse 7}
+	{breaks "engine" {plate 140}}
+	{breaks "turret" {plate 140}}
+	{breaks "gun" {state destroyed}}
+	{tells "robz_as_low"}
+	{strength 3}
+}
+{assault "robz_hohlladung_hatch"
+	{items "hohlladung"}
+	{do place} {holds magnet} {jet} {throw 0}
+	{points "hatch"}
+	{time 3} {fuse 7}
+	{tells "robz_as_inside"}
+	{strength 3}
+}
+
+; ---- Type 99 magnetic mine: 19 mm. Its own fuse of 0.01 s went off in his hand; here 7 s (the real one: 5 to 10 s)
+{assault "robz_type99at_side" {from "robz_hohlladung_side"}
+	{items "type99at"}
+	{breaks "engine" {plate 19}}
+	{breaks "turret" {plate 19}}
+	{breaks "gun" {state destroyed}}
+	{strength 2.5}
+}
+{assault "robz_type99at_hatch" {from "robz_hohlladung_hatch"}
+	{items "type99at"}
+	{strength 2.5}
+}
+
+; ---- No. 74 sticky bomb: 25 mm, 5 s. It holds on Zimmerit too, and it can still be thrown
+{assault "robz_sticky_side" {from "robz_hohlladung_side"}
+	{items "n74at"}
+	{holds sticky} {throw 1}
+	{fuse 5}
+	{breaks "engine" {plate 25}}
+	{breaks "turret" {plate 25}}
+	{breaks "gun" {state destroyed}}
+	{strength 2.5}
+}
+{assault "robz_sticky_hatch" {from "robz_hohlladung_hatch"}
+	{items "n74at"}
+	{holds sticky} {throw 1}
+	{fuse 5}
+	{strength 2.5}
+}
+
+; ---- bundles of hand grenades: tracks, the engine deck (40 mm German, 15 mm Soviet), a gun, and into an open hatch or bay
+{assault "robz_m24x5"
+	{items "m24x5"}
+	{do place} {holds rest}
+	{points "track_left" "track_right" "engine_top" "gun" "breech"}
+	{time 3} {fuse 4.5}
+	{breaks "track"}
+	{breaks "wheel"}
+	{breaks "engine" {plate 40}}
+	{breaks "gun" {state destroyed}}
+	{tells "robz_as_low"}
+	{strength 2}
+}
+{assault "robz_rg42x3" {from "robz_m24x5"}
+	{items "rg42x3"}
+	{breaks "track"}
+	{breaks "wheel"}
+	{breaks "engine" {plate 15}}
+	{breaks "gun" {state destroyed}}
+}
+{assault "robz_bundle_inside"
+	{items "m24x5" "rg42x3"}
+	{do drop}
+	{points "hatch" "open_top"}
+	{time 2} {fuse 4.5}
+	{tells "robz_as_inside"}
+	{strength 2}
+}
+
+; ---- a hand grenade into an open hatch or an open vehicle: 8 times in 10 one man killed and one badly hurt. Its own fuse burns
+{assault "robz_grenade_inside"
+	{tags "grenade fg"}
+	{do drop}
+	{points "hatch" "open_top"}
+	{time 2}
+	{tells "robz_as_inside"}
+	{strength 1}
+}
+
+; ---- anti-tank mine with a short fuse at the track. The mod's rule for mines does the rest: a torn track, never a knock-out
+{assault "robz_at_mine"
+	{items "mine antitank"}
+	{do place} {holds rest}
+	{points "track_left" "track_right"}
+	{time 3} {fuse 7}
+	{breaks "track" {state destroyed}}
+	{breaks "wheel" {state destroyed}}
+	{throw 0}
+	{strength 3.5}
+}
+
+; ---- AN-M14 thermite grenade: 2 s delay, burns 10 s in the gun (the real one 40 s), no blast. Only for guns
+{assault "robz_thermite"
+	{items "thermite_m14"}
+	{do spike}
+	{points "gun" "breech"}
+	{time 4} {fuse 2}
+	{blast 0} {burns 10}
+	{breaks "gun" {state destroyed}}
+	{tells "robz_as_thermite"}
+	{strength 1}
+}
+
+; ---- lunge mine: a real thrust with the pole. 150 mm at a right angle, less at an angle. He dies. The old rule of the mod stays: a pierced hull can
+;   kill the tank (no robz_as_low)
+{assault "robz_lunge"
+	{items "lunge_mine"}
+	{do thrust}
+	{points "track_left" "track_right" "engine_side" "turret_ring" "gun"}
+	{tip 1.4 1.12} {step 0.6} {plate 150}
+	{dies} {jet} {throw 0}
+	{breaks "track" {plate 150}}
+	{breaks "wheel" {plate 150}}
+	{breaks "engine" {plate 150}}
+	{breaks "turret" {plate 150}}
+	{breaks "gun" {state destroyed}}
+	{strength 5}
+}

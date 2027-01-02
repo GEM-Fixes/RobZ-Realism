@@ -238,6 +238,8 @@
 {"eng_pioneer_at_miner" "<c(c3baae)>Pioneer"}
 ; [new] first in card "pioneers(eng)" eng/squad1 cost 306 | units/eng/squads_42-45.set:6
 {"eng_pioneer_1trench" "<c(c3baae)>Pioneer"}
+; [new] pioneer with sticky bombs, 1941 to 1943
+{"eng_pioneer_sticky" "<c(c3baae)>Pioneer (Sticky Bombs)"}
 ; [new] first in card "pioneers(eng)" eng/squad1 cost 306 | units/eng/squads_42-45.set:6
 {"eng_pioneer_minedisposal" "<c(c3baae)>Pioneer"}
 ; [new] first in card "pioneers(eng)" eng/squad1 cost 306 | units/eng/squads_42-45.set:6

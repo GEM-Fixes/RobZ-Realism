@@ -162,8 +162,11 @@
 ; robz_sc_mark: a hand charge reached hull, engine, transmission, turret, gun or turret bin with over 6 energy, that is from closer than about
 ;   0.45 m (its inner ring; the ring of 1.5 to 4 m has 5.5): on the deck or under the belly. Read by robz_sc_floor of
 ;   safety_pool.inc. 2026-12-22 (job sumfix), was: none
+; 2027-01-01 owner (close attacks): an explosive that a soldier of AS64 puts on track, side, turret ring or gun (tag as_low, robz_late.inc of the as64 folder)
+;   lies on the plate too, but it is no charge on the deck or under the belly: it stops a medium or heavy tank and does not kill it. Was: a kill
 (define "robz_sc_mark"
-	{if min_energy 6
+	{if tagged "as_low"
+		else min_energy 6
 		{if stuff "throwable" {tags add "sc_t"} else stuff "dynamite" {tags add "sc_t"} else stuff "dynamite_ladung" {tags add "sc_t"}}
 		{if tagged "sc_t"
 			{tags remove "sc_t"}

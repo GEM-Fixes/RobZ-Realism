@@ -603,6 +603,7 @@
 			"breda42at"	; [I] stuff grenade/02 grenade_at/breda42at.grenade
 			"grenade hohlladung"	; [I] stuff grenade/02 grenade_at/hohlladung.grenade
 			"grenade n73at"	; [I] stuff grenade/02 grenade_at/n73at.grenade
+			"grenade n74at"	; 2027-01-01, stuff grenade/02 grenade_at/n74at.grenade
 			"grenade pwm1"	; [I] stuff grenade/02 grenade_at/pwm1.grenade
 			"grenade rpg40"	; [I] stuff grenade/02 grenade_at/rpg40.grenade
 			"grenade rpg43"	; [I] stuff grenade/02 grenade_at/rpg43.grenade
@@ -615,6 +616,7 @@
 			"grenade m24x5"	; [I] stuff grenade/02 grenade_at/m24x5.grenade
 			"grenade rg42x3"	; [I] stuff grenade/02 grenade_at/rg42x3.grenade
 			"grenade satchel"	; [I] stuff grenade/01 grenade_ap/satchel.grenade
+			"grenade thermite_m14"	; 2027-01-01, stuff grenade/00 grenade_smoke/thermite_m14.grenade
 			"kasapanos_2kg"	; [I] stuff grenade/kasapanos_2kg.grenade
 			"kasapanos_4kg"	; [I] stuff grenade/kasapanos_4kg.grenade
 		}

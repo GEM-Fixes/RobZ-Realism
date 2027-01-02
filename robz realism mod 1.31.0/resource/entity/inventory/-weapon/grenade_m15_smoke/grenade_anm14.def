@@ -1,0 +1,15 @@
+; grenade_anm14: incendiary hand grenade AN-M14, the body of the M15 and M18 grenades. 2027-01-01 owner: "Both now". Was: none
+;   Not in {props}: "smoke", so none of the smoke rules run. The two smoke boxes of the model are switched off, as in grenade_smoke.inc.
+{entity
+	(include "/properties/stuff_grenade.ext")
+	{extension "grenade_smoke.mdl"}
+	{obstacleID "nothing"}
+	{mass 0.9}
+	{props "grenade" "thermite"}
+	{extender "stuff"
+		{item "grenade thermite_m14"}
+	}
+	{nogroupmesh 1}
+	{Volume "smoke1" {able clear} {density 0}}
+	{Volume "smoke2" {able clear} {density 0}}
+}

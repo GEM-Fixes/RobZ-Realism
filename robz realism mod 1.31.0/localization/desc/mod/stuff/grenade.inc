@@ -56,6 +56,10 @@
 {"smoke_candle" "smoke candle"}
 ; [new] stuff grenade/02 grenade_at/hohlladung.grenade
 {"hohlladung" "Hafthohlladung AT grenade"}
+; [new] stuff grenade/02 grenade_at/n74at.grenade
+{"n74at" "Sticky bomb No.74"}
+; [new] stuff grenade/00 grenade_smoke/thermite_m14.grenade
+{"thermite_m14" "AN-M14 thermite grenade"}
 ; [new] stuff grenade/00 grenade_smoke/n77_smoke.grenade | weight 0.3
 {"n77_smoke" "No. 77 white phosphorus grenade"}
 ; [new] stuff grenade/00 grenade_smoke/m15_smoke.grenade | weight 0.3

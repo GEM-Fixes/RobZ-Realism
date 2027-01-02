@@ -39,3 +39,44 @@
 (mod "as64_trenches"
 	(include "fieldworks.inc")
 )
+
+; ---- AS64's attacks on vehicles and guns by hand ----
+; 2027-01-01 owner (close attacks): AS64 with the feature closeAssault (set/as64/assault) tells the vehicle an event when an explosive that a
+;   soldier put on it goes off, just before the blast. Which attack tells which event: as64/assault/weapons/robz.set. No other version calls
+;   them, and they stand here, not in the mod's root, because a unit may react to 255 events at most in the original game (N-793).
+;   robz_as_low        on the track, the side, the turret ring or the gun: a medium or heavy tank is stopped, not killed. Tag as_low for 0.5 s,
+;                      read by robz_sc_mark (robz_nearmiss.inc), robz_pool_floor_test (safety_pool.inc) and the ammunition rows of
+;                      general_scripts_defines.inc. Not for a rear plate under 15 mm: such a vehicle counts as light and dies, as robz_sc_floor.
+;   robz_as_inside     a hand grenade dropped into the crew: an open top takes the inside mark of a grenade that lies in the bay, a closed
+;                      tank with an open hatch the same losses (8 times in 10 one man killed, one badly hurt), no ammunition
+;   robz_as_thermite   an AN-M14 burns in the gun: only what is seen. AS64 itself breaks the gun
+(mod "as64_assault"
+	{"vehicle"
+		{on "robz_as_low"
+			{if tagged "sgr_5"
+				else tagged "sgr_8"
+				else tagged "sgr_10"
+				else tagged "sgr_13"
+				else "super_heavy_tank" {tags add "as_low"}
+				else "heavy_tank" {tags add "as_low"}
+				else "medium_tank" {tags add "as_low"}
+			}
+			{delay 0.5 {tags remove "as_low"}}
+		}
+		{on "robz_as_inside"
+			{if not tagged "destroyed"
+				{damage_report "crew" "<c(FF1F00)>Burst inside the fighting compartment<c(FFFFFF)>"}
+				("crew_shock" crew_shock_time(3))
+				{if rand 0.8 ("robz_oi_pick")}
+			}
+		}
+		{on "robz_as_thermite"
+			{spawn "robz_thermite" "gun"}
+		}
+	}
+	{"opened"
+		{on "robz_as_inside" overload
+			{call "robz_open_inside_mark"}
+		}
+	}
+)

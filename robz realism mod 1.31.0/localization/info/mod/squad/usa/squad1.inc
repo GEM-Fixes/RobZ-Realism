@@ -17,8 +17,8 @@
 ; -- group squad_31 --
 ; [new] card "engineers(usa)" cost 271 lvl 1 | soldiers usa_engineer_squadleader, usa_engineer_grenadier x2, usa_engineer_at, usa_engineer_flamer, usa_engineer x4, usa_engineer2, usa_engineer3, usa_engineer4 | tags infantry all inf_only 39 40 41 42 43 44 45 | units/usa/squads_43-45.set:16
 ; carddesc v1 d5273d87 2026-12-10
-{"engineers(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x11, M1 Garand w/ M7 Grenade Launcher x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (5 rockets), M9A1 Anti-tank grenade (HEAT) ~3, AT mine x9\n Grenades: Mk2 grenade x16, M2A1 Frag grenade ~12, Satchel charge x10\n Smoke: ~3 | Mines: AP mine x36, Mine Detector\n Tools: Shovel and bags x10, Small shovel x12, Trench shovel x8, Hedgehog, Barbed wire"}
-{"engineers_43(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x11, M1 Garand w/ M7 Grenade Launcher x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (5 rockets), M9A1 Anti-tank grenade (HEAT) ~3, AT mine x9\n Grenades: Mk2 grenade x16, M2A1 Frag grenade ~12, Satchel charge x10\n Smoke: ~3 | Mines: AP mine x36, Mine Detector\n Tools: Shovel and bags x10, Small shovel x12, Trench shovel x8, Hedgehog, Barbed wire"}
+{"engineers(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x11, M1 Garand w/ M7 Grenade Launcher x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (5 rockets), M9A1 Anti-tank grenade (HEAT) ~3, AT mine x9\n Grenades: Mk2 grenade x16, M2A1 Frag grenade ~12, Satchel charge x8, AN-M14 thermite grenade x2\n Smoke: ~3 | Mines: AP mine x36, Mine Detector\n Tools: Shovel and bags x10, Small shovel x12, Trench shovel x8, Hedgehog, Barbed wire"}
+{"engineers_43(usa)" "Men 12 | Skill 3 (leader 4)\n Rifles: M1 Garand x11, M1 Garand w/ M7 Grenade Launcher x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (5 rockets), M9A1 Anti-tank grenade (HEAT) ~3, AT mine x9\n Grenades: Mk2 grenade x16, M2A1 Frag grenade ~12, Satchel charge x8, AN-M14 thermite grenade x2\n Smoke: ~3 | Mines: AP mine x36, Mine Detector\n Tools: Shovel and bags x10, Small shovel x12, Trench shovel x8, Hedgehog, Barbed wire"}
 ; -- group squad_6 --
 ; [new] card "specialinf(usa)" cost 211 lvl 1 | soldiers usa_marine_sgt, usa_marine_rifle x4, usa_marine_grenadier, usa_marine_bar x3, usa_marine_barassist x3, usa_marine_shotgun | tags infantry all inf_only 42 43 44 45 | units/usa/squads_43-45.set:20
 ; carddesc v1 a404ebb5 2026-12-10
@@ -63,7 +63,7 @@
 ; -- group squad_31 --
 ; [new] card "engineers_42(usa)" cost 180 lvl 1 | soldiers usa_engineer_squadleader, eng_gren_03 x2, usa_engineer x4, usa_engineer2, usa_engineer3, usa_engineer4, rifle | tags frontline_cp infantry usa inf_only 42 | units/usa/squads_42.set:30
 ; carddesc v1 a73569ed 2026-12-26
-{"engineers_42(usa)" "Men 11 | Skill 3 (leader 4)\n Rifles: M1 Garand x9, M1903A3 Springfield x2, M1 Garand w/ M7 Grenade Launcher x2\n AT: M9A1 Anti-tank grenade (HEAT) ~3, AT mine x9\n Grenades: Mk2 grenade x18, M2A1 Frag grenade x10, Satchel charge x10\n Smoke: ~3 | Mines: AP mine x36, Mine Detector\n Tools: Shovel and bags x11, Small shovel x10, Trench shovel x8, Hedgehog, Barbed wire\n Builds: foxhole (shallow, deep, big), long trench, breastwork, shovel scrape"}
+{"engineers_42(usa)" "Men 11 | Skill 3 (leader 4)\n Rifles: M1 Garand x9, M1903A3 Springfield x2, M1 Garand w/ M7 Grenade Launcher x2\n AT: M9A1 Anti-tank grenade (HEAT) ~3, AT mine x9\n Grenades: Mk2 grenade x18, M2A1 Frag grenade x10, Satchel charge x8, AN-M14 thermite grenade x2\n Smoke: ~3 | Mines: AP mine x36, Mine Detector\n Tools: Shovel and bags x11, Small shovel x10, Trench shovel x8, Hedgehog, Barbed wire\n Builds: foxhole (shallow, deep, big), long trench, breastwork, shovel scrape"}
 ; -- group squad_6 --
 ; [new] card "us_marine_bar(usa)" cost 108 lvl 1 | soldiers elite4_sgt, elite6 x2, marine_03 x5 | tags frontline_cp infantry usa inf_only 42 | units/usa/squads_42.set:41
 ; carddesc v1 0735b8e3 2026-12-26
@@ -85,7 +85,7 @@
 ; -- group squad_airborne_engineer --
 ; [new] card "airborne_engineer_44(usa)" cost 205 lvl 1 | soldiers usa_82ndairborne_rifle x4, usa_elite_grenadier, usa_abn_flamer, usa_abn_bazooka, usa_82ndairborne_carbine x2, usa_abn_mines | tags frontline_cp infantry usa inf_only y44 y45 | units/usa/squads_43-45.set:73
 ; carddesc v1 8ac9cf0e 2026-12-26
-{"airborne_engineer_44(usa)" "Men 10 | Skill 5\n Rifles: M1 Garand x7, M1 Garand w/ M7 Grenade Launcher, M1A1 Carbine x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (8 rockets), M9A1 Anti-tank grenade (HEAT)\n Grenades: Mk2 grenade x14, Satchel charge x7, M2A1 Frag grenade x5\n Smoke: ~14 | Mines: Mine Detector\n Tools: Small shovel x10 | Builds: shovel scrape"}
+{"airborne_engineer_44(usa)" "Men 10 | Skill 5\n Rifles: M1 Garand x7, M1 Garand w/ M7 Grenade Launcher, M1A1 Carbine x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (8 rockets), M9A1 Anti-tank grenade (HEAT)\n Grenades: Mk2 grenade x14, Satchel charge x7, AN-M14 thermite grenade, M2A1 Frag grenade x5\n Smoke: ~14 | Mines: Mine Detector\n Tools: Small shovel x10 | Builds: shovel scrape"}
 ; -- group squad_6 --
 ; [new] card "specialinf_44(usa)" cost 231 lvl 1 | soldiers usa_marine_sgt_c, usa_marine_rifle x4, usa_marine_grenadier x2, usa_marine_bar x3, usa_marine_barassist x3 | tags frontline_cp infantry usa inf_only y44 y45 | units/usa/squads_43-45.set:77
 ; carddesc v1 34d92799 2026-12-26
@@ -97,7 +97,7 @@
 ; -- group squad_airborne_engineer --
 ; [new] card "airborne_engineer(usa)" cost 205 lvl 1 | soldiers usa_82ndairborne_rifle x4, usa_elite_grenadier, usa_abn_flamer, usa_abn_bazooka, usa_82ndairborne_carbine x2, usa_abn_mines | tags frontline_cp infantry usa inf_only 43 | units/usa/squads_43-45.set:85
 ; carddesc v1 8ac9cf0e 2026-12-26
-{"airborne_engineer(usa)" "Men 10 | Skill 5\n Rifles: M1 Garand x7, M1 Garand w/ M7 Grenade Launcher, M1A1 Carbine x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (8 rockets), M9A1 Anti-tank grenade (HEAT)\n Grenades: Mk2 grenade x14, Satchel charge x7, M2A1 Frag grenade x5\n Smoke: ~14 | Mines: Mine Detector\n Tools: Small shovel x10 | Builds: shovel scrape"}
+{"airborne_engineer(usa)" "Men 10 | Skill 5\n Rifles: M1 Garand x7, M1 Garand w/ M7 Grenade Launcher, M1A1 Carbine x2\n Flame: M2 Flamethrower\n AT: Bazooka M1A1 (8 rockets), M9A1 Anti-tank grenade (HEAT)\n Grenades: Mk2 grenade x14, Satchel charge x7, AN-M14 thermite grenade, M2A1 Frag grenade x5\n Smoke: ~14 | Mines: Mine Detector\n Tools: Small shovel x10 | Builds: shovel scrape"}
 ; -- group squad_6 --
 ; [new] card "specialinf_43(usa)" cost 180 lvl 1 | soldiers usa_marine_rifle x8, usa_marine_bar x2, usa_marine_barassist x2 | tags frontline_cp infantry usa inf_only 43 | units/usa/squads_43-45.set:89
 ; carddesc v1 7f63be89 2026-12-26
