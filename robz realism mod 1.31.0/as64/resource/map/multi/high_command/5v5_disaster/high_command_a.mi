@@ -1,0 +1,1083 @@
+{mission
+	{Entity "map_point" 0xc000
+		{Position -1023 12700}
+		{xform zl -88}
+		{Extender "map_point"
+			{name a3}
+			{team a}
+			{phase 0}
+			{order 3}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 1}
+	}
+	{Entity "map_point" 0x8014
+		{Position 3227 12700}
+		{xform zl -91}
+		{Extender "map_point"
+			{name a6}
+			{team a}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 20}
+	}
+	{Entity "map_point" 0xc001
+		{Position 252 12700}
+		{xform zl -89}
+		{Extender "map_point"
+			{name a4}
+			{team a}
+			{phase 0}
+			{order 4}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 21}
+	}
+	{Entity "map_point" 0xb000
+		{Position 1877 12700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a5}
+			{team a}
+			{phase 0}
+			{order 5}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 2}
+	}
+	{Entity "map_point" 0xb001
+		{Position 5877 12700}
+		{xform zl -93}
+		{Extender "map_point"
+			{name a8}
+			{team a}
+			{phase 0}
+			{order 8}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 3}
+	}
+	{Entity "map_point" 0xb002
+		{Position 4602 12700}
+		{xform zl -92}
+		{Extender "map_point"
+			{name a7}
+			{team a}
+			{phase 0}
+			{order 7}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 5}
+	}
+	{Entity "map_point" 0x8000
+		{Position -2448 12700}
+		{xform zl -87}
+		{Extender "map_point"
+			{name a2}
+			{team a}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 4}
+	}
+	{Entity "map_point" 0x8001
+		{Position -3698 12700}
+		{xform zl -86}
+		{Extender "map_point"
+			{name a1}
+			{team a}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 6}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xe007
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xe009
+		{Position 996.3 -1161.92}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f1}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 1}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 28}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xa000
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xa001
+		{Position -3013.41 -1177.58}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f4}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 4}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 16}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xa002
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xa004
+		{Position 4730.13 -1163.59}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f5}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 5}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 17}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xa006
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xa007
+		{Position 1782.68 1386.22}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f7}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 7}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 18}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xa008
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xa009
+		{Position 1601.06 -2823.95}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f9}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 9}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 23}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xa00a
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xa00b
+		{Position -3271.66 597.67}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f14}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 14}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 26}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xa00e
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xa00f
+		{Position 5423.91 1250.23}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f17}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 17}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 30}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0x9000
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0x9001
+		{Position -2343.09 -4558.26}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f12}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 12}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 24}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xd001
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xd003
+		{Position -860.39 -1174.05}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f10}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 10}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 25}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0x9002
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0x9003
+		{Position -138.21 -2999.02}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f8}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 8}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 19}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xf000
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xf001
+		{Position 166.81 468.7}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f6}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 6}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 22}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xf002
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xf003
+		{Position 2975.85 -1172.41}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f11}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 11}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 27}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xa802
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xa803
+		{Position 5646.17 -3840.19}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f15}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 15}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 31}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0x8011
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0x8012
+		{Position -1469.8 1425.78}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f2}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 2}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 32}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0x8013
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0x8015
+		{Position 3785.06 -3799.8}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f3}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 3}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 33}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0x8016
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0x8017
+		{Position -3672.45 -2785.82}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f16}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 16}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 34}
+	}
+	{Entity "map_point" 0x8009
+		{Position 3552 -15668}
+		{xform zl 92}
+		{Extender "map_point"
+			{name b6}
+			{team b}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 7}
+	}
+	{Entity "map_point" 0x800a
+		{Position 2302 -15668}
+		{xform zl 91}
+		{Extender "map_point"
+			{name b5}
+			{team b}
+			{phase 0}
+			{order 5}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 8}
+	}
+	{Entity "map_point" 0x800b
+		{Position 6052 -15668}
+		{xform zl 94}
+		{Extender "map_point"
+			{name b8}
+			{team b}
+			{phase 0}
+			{order 8}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 9}
+	}
+	{Entity "map_point" 0x800c
+		{Position 4802 -15668}
+		{xform zl 93}
+		{Extender "map_point"
+			{name b7}
+			{team b}
+			{phase 0}
+			{order 7}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 10}
+	}
+	{Entity "map_point" 0x800d
+		{Position -298 -15668}
+		{xform zl 89}
+		{Extender "map_point"
+			{name b3}
+			{team b}
+			{phase 0}
+			{order 3}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 11}
+	}
+	{Entity "map_point" 0x800e
+		{Position 1052 -15668}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b4}
+			{team b}
+			{phase 0}
+			{order 4}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 12}
+	}
+	{Entity "map_point" 0x800f
+		{Position -2023 -15668}
+		{xform zl 88}
+		{Extender "map_point"
+			{name b2}
+			{team b}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 13}
+	}
+	{Entity "map_point" 0x8010
+		{Position -3273 -15668}
+		{xform zl 87}
+		{Extender "map_point"
+			{name b1}
+			{team b}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 14}
+	}
+	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no entity def named side_star exists (mod, base game, published RobZ, Workshop mods); the game skipped this block (can not spawn entity) - commented out, was a live block
+;	{Entity "side_star" 0xc005
+;		{Extender "bone_rotator"
+;			{"rotate"
+;				{on}
+;				{speed 10}
+;			}
+;		}
+;	}
+	{Entity "flag_point" 0xc007
+		{Position 3657.57 1947.52}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f13}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 13}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 38}
+	}
+	{Entity "flag_point" 0x8002
+		{Position 1083 7398}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f18}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 18}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 15}
+	}
+	{Entity "flag_point" 0x8003
+		{Position 1521 -10370}
+		{xform zl -3.45 scale 0.75}
+		{Extender "map_point"
+			{name f19}
+			{zoneA 12}
+			{zoneB 12}
+			{phase 0}
+			{order 19}
+			{show All}
+			{visor MapPoint}
+			{allow
+				{capture "b" "a"}
+				{release "b" "a"}
+			}
+		}
+		{Player 0}
+		{MID 29}
+	}
+;	{Link 0xe007 {0xe009 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xa000 {0xa001 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xa002 {0xa004 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xa006 {0xa007 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xa008 {0xa009 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xa00a {0xa00b "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xa00e {0xa00f "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0x9000 {0x9001 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xd001 {0xd003 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0x9002 {0x9003 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xf000 {0xf001 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xf002 {0xf003 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xa802 {0xa803 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0x8011 {0x8012 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0x8013 {0x8015 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0x8016 {0x8017 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+;	{Link 0xc005 {0xc007 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): hangs a side_star (no def, block commented out above); the game logged Link failed - was a live line
+	{Environment "multi/multi_01"}
+	{Helpers
+		{reinforcements
+			{scoreTotal 0}
+			{scoreCurrent 0}
+		}
+		{triggers
+			{"environment"
+				{condition
+				}
+				{actions
+					{"switch"
+						{"case"
+							{condition
+								{type rand}
+								{value 0.1}
+							}
+							{"environment"
+								{name "multi/multi_10"}
+							}
+							{"delete"
+								{selector
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{tag night}
+								}
+							}
+						}
+						{"case"
+							{condition
+								{type rand}
+								{value 0.1}
+							}
+							{"environment"
+								{name "multi/multi_09"}
+							}
+							{"delete"
+								{selector
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{amount 1
+									}
+									{tag night}
+								}
+							}
+							{"delete"
+								{selector
+									{tag rain}
+								}
+							}
+						}
+						{"case"
+							{condition
+								{type rand}
+								{value 0.1}
+							}
+							{"environment"
+								{name "multi/multi_08"}
+							}
+							{"delete"
+								{selector
+									{amount 2
+									}
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{tag night}
+								}
+							}
+							{"delete"
+								{selector
+									{tag rain}
+								}
+							}
+						}
+						{"case"
+							{condition
+								{type rand}
+								{value 0.1}
+							}
+							{"environment"
+								{name "multi/multi_07"}
+							}
+							{"delete"
+								{selector
+									{amount 2
+									}
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{tag night}
+								}
+							}
+							{"delete"
+								{selector
+									{tag rain}
+								}
+							}
+						}
+						{"case"
+							{condition
+								{type rand}
+								{value 0.1}
+							}
+							{"environment"
+								{name "multi/multi_06"}
+							}
+							{"delete"
+								{selector
+									{amount 2
+									}
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{tag night}
+								}
+							}
+							{"delete"
+								{selector
+									{tag rain}
+								}
+							}
+						}
+						{"case"
+							{condition
+								{type rand}
+								{value 0.1}
+							}
+							{"environment"
+								{name "multi/multi_05"}
+							}
+							{"delete"
+								{selector
+									{amount 2
+									}
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{tag night}
+								}
+							}
+							{"delete"
+								{selector
+									{tag rain}
+								}
+							}
+						}
+						{"case"
+							{condition
+								{type rand}
+								{value 0.1}
+							}
+							{"environment"
+								{name "multi/multi_04"}
+							}
+							{"delete"
+								{selector
+									{amount 2
+									}
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{tag night}
+								}
+							}
+							{"delete"
+								{selector
+									{tag rain}
+								}
+							}
+						}
+						{"case"
+							{condition
+								{type rand}
+								{value 0.1}
+							}
+							{"environment"
+								{name "multi/multi_03"}
+							}
+							{"delete"
+								{selector
+									{amount 2
+									}
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{tag night}
+								}
+							}
+							{"delete"
+								{selector
+									{tag rain}
+								}
+							}
+						}
+						{"case"
+							{condition
+								{type rand}
+								{value 0.1}
+							}
+							{"environment"
+								{name "multi/multi_02"}
+							}
+							{"delete"
+								{selector
+									{amount 2
+									}
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{tag night}
+								}
+							}
+							{"delete"
+								{selector
+									{tag rain}
+								}
+							}
+						}
+						{"default"
+							{"environment"
+								{name "multi/multi_01"}
+							}
+							{"delete"
+								{selector
+									{amount 2
+									}
+									{tag day}
+								}
+							}
+							{"delete"
+								{selector
+									{tag night}
+								}
+							}
+							{"delete"
+								{selector
+									{tag rain}
+								}
+							}
+						}
+					}
+				}
+			}
+			{"music"
+				{condition
+				}
+				{actions
+					{"music"
+						{start "/music/skirmish_background_01.mp3"}
+						{stop_all}
+						{volume game}
+						{fade 5}
+						{loop}
+					}
+					{"delay"
+						{time 480}
+					}
+					{"music"
+						{start "/music/skirmish_background_02.mp3"}
+						{stop_all}
+						{volume game}
+						{fade 5}
+						{loop}
+					}
+					{"delay"
+						{time 120}
+					}
+					{"music"
+						{start "/music/skirmish_background_01.mp3"}
+						{stop_all}
+						{volume game}
+						{fade 5}
+						{loop}
+					}
+					{"delay"
+						{time 480}
+					}
+					{"music"
+						{start "/music/skirmish_background_02.mp3"}
+						{stop_all}
+						{volume game}
+						{fade 5}
+						{loop}
+					}
+					{"delay"
+						{time 120}
+					}
+					{"trigger"
+						{name "music"}
+					}
+				}
+			}
+		}
+	}
+	{Players
+		{count 17}
+		{diplomacy
+			1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+			0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		}
+	}
+	{EntityManager {Enabled}
+		{CountScale "x0.5"}
+	}
+	; 2026-12-04 owner: "Add an include mission script file to all multiplayer maps and missions so that I can add stuff to all of them at once"
+	(include "/map/_robz_all_missions.inc")
+}

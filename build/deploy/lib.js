@@ -24,6 +24,7 @@
 // =================================================================================================================
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
+const as64maps = require('./as64maps.js');
 
 // ------------------------------------------------------------------------------------------------ defaults
 const DEF = {
@@ -166,7 +167,7 @@ function needSpace(where, bytes, what) {
 // ------------------------------------------------------------------------------------------------ expected file set
 // What the packer makes of a mod folder: pak entries by role and other (loose) package files, plus left out by reason.
 function expected(modDir) {
-  const packed = new Map(ROLES.map(r => [r, new Map()])), other = new Map(), loose = new Map(), out = {};
+  const packed = new Map(ROLES.map(r => [r, new Map()])), other = new Map(), loose = new Map(), maps = new Map(), out = {};
   let total = 0;
   const leave = (why, n = 1) => { out[why] = (out[why] || 0) + n; };
   (function walk(d, rel, inRes) {
@@ -183,7 +184,7 @@ function expected(modDir) {
       if (TOOL_MARKER.test(e.name)) { leave('tool marker file'); continue; }
       if (JUNK_FILE.test(e.name)) { leave('editor junk file (.bak and the like)'); continue; }
       if (!rel && OWNER_LEAVE_OUT.has(l)) { leave('author notes in the mod root (owner 2026-12-06)'); continue; }
-      if (!inRes) { if (PKG_SKIP.test(e.name)) { leave('author notes / logs (packer PKG_SKIP)'); continue; } other.set(r, size); continue; }
+      if (!inRes) { if (PKG_SKIP.test(e.name)) { leave('author notes / logs (packer PKG_SKIP)'); continue; } (as64maps.isMap(r) ? maps : other).set(r, size); continue; }
       const under = r.slice('resource/'.length), parts = under.split('/');
       if (parts.length === 1 && /\.pak$/i.test(e.name)) { leave('own pak in resource/ (none expected)'); other.set(r, size); continue; }
       const role = parts.length > 1 ? ROLE_OF[parts[0].toLowerCase()] : null;
@@ -191,7 +192,7 @@ function expected(modDir) {
       packed.get(role).set(under, size);
     }
   })(modDir, '', false);
-  return { packed, other, loose, leftOut: out, total };
+  return { packed, other, loose, maps, leftOut: out, total };
 }
 
 // ------------------------------------------------------------------------------------------------ 2. pack
@@ -272,12 +273,14 @@ function verify(o, modDir, pkgDir) {
   }
   // other files (mod.info, root files, localization/): same list and sizes as the source
   const others = [...got.keys()].filter(r => !r.startsWith('resource/'));
-  for (const r of others) if (!exp.other.has(r)) problems.push(`package holds ${r}, not expected`);
+  // the maps of AS64's High Command: as64maps.js has compared every file when it made the pak
+  for (const r of others) if (!exp.other.has(r) && !(r === as64maps.PAK && exp.maps.size)) problems.push(`package holds ${r}, not expected`);
+  if (exp.maps.size && !got.has(as64maps.PAK)) problems.push(`package ${as64maps.PAK}: missing`);
   for (const [r, s] of exp.other) if (got.get(r) !== s) problems.push(`package ${r}: ${got.has(r) ? 'size differs' : 'missing'}`);
   // counts add up
   const packedN = [...exp.packed.values()].reduce((s, m) => s + m.size, 0);
   const leftN = Object.values(exp.leftOut).reduce((s, n) => s + n, 0);
-  if (packedN + exp.other.size + exp.loose.size + leftN !== exp.total) problems.push('internal: source count does not add up');
+  if (packedN + exp.other.size + exp.loose.size + exp.maps.size + leftN !== exp.total) problems.push('internal: source count does not add up');
   if (entries !== packedN) problems.push(`pak entries ${entries}, expected ${packedN}`);
   return { problems, paks, entries, others: others.length, exp, packedN, leftN,
     pkgBytes: [...got.values()].reduce((s, n) => s + n, 0) };
@@ -432,6 +435,8 @@ function run({ name, stripped = false, prepare = null }) {
     const pkgDir = path.join(stageDir, 'pkg', path.basename(modDir));
     // 3. clean
     const cleaned = clean(pkgDir);
+    const maps = as64maps.packMaps(pkgDir);
+    if (maps.files) say(`  as64 maps: ${maps.files} file(s), ${gb(maps.raw)} -> ${as64maps.PAK} ${gb(maps.size)}`);
     if (cleaned) say(`  clean: ${cleaned} tool backup file(s) the packer copied were removed from the package`);
     // 4. verify
     const tv = Date.now(), v = verify(o, modDir, pkgDir);

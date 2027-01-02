@@ -1,0 +1,197 @@
+{mission
+	{Entity "map_point" 0x8001
+		{Position 16040 -2429}
+		{xform zl 178}
+		{Extender "map_point"
+			{name a1}
+			{team a}
+			{zoneA 0} {zoneB 0}
+			{phase 0} {order 1}
+			{visor SpawnPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 1}
+	}
+	{Entity "map_point" 0x8002
+		{Position 16040 171}
+		{xform zl 180}
+		{Extender "map_point"
+			{name a2}
+			{team a}
+			{zoneA 0} {zoneB 0}
+			{phase 0} {order 2}
+			{visor SpawnPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 2}
+	}
+	{Entity "map_point" 0x8003
+		{Position 16040 2821}
+		{xform zl -178}
+		{Extender "map_point"
+			{name a3}
+			{team a}
+			{zoneA 0} {zoneB 0}
+			{phase 0} {order 3}
+			{visor SpawnPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 3}
+	}
+	{Entity "map_point" 0x8004
+		{Position -8070 -2679}
+		{xform zl 2}
+		{Extender "map_point"
+			{name b1}
+			{team b}
+			{zoneA 0} {zoneB 0}
+			{phase 0} {order 1}
+			{visor SpawnPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 4}
+	}
+	{Entity "map_point" 0x8005
+		{Position -8070 996}
+		{xform zl -1}
+		{Extender "map_point"
+			{name b2}
+			{team b}
+			{zoneA 0} {zoneB 0}
+			{phase 0} {order 2}
+			{visor SpawnPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 5}
+	}
+	{Entity "map_point" 0x8006
+		{Position -8070 2496}
+		{xform zl -2}
+		{Extender "map_point"
+			{name b3}
+			{team b}
+			{zoneA 0} {zoneB 0}
+			{phase 0} {order 3}
+			{visor SpawnPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 6}
+	}
+	{Entity "flag_point_1" 0x8007
+		{Position 3375 66}
+		{xform zl 0}
+		{Extender "map_point"
+			{name f1}
+			{zoneA 12} {zoneB 12}
+			{phase 0} {order 1}
+			{show All} {visor MapPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 7}
+	}
+	{Entity "flag_point_2" 0x8008
+		{Position 1490 2734}
+		{xform zl -55}
+		{Extender "map_point"
+			{name f2}
+			{zoneA 12} {zoneB 12}
+			{phase 0} {order 2}
+			{show All} {visor MapPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 8}
+	}
+	{Entity "flag_point_3" 0x8009
+		{Position 1752 -2904}
+		{xform zl 61}
+		{Extender "map_point"
+			{name f3}
+			{zoneA 12} {zoneB 12}
+			{phase 0} {order 3}
+			{show All} {visor MapPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 9}
+	}
+	{Entity "flag_point_4" 0x800a
+		{Position 3420 2519}
+		{xform zl -91}
+		{Extender "map_point"
+			{name f4}
+			{zoneA 12} {zoneB 12}
+			{phase 0} {order 4}
+			{show All} {visor MapPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 10}
+	}
+	{Entity "flag_point_5" 0x800b
+		{Position 3307 -2266}
+		{xform zl 88}
+		{Extender "map_point"
+			{name f5}
+			{zoneA 12} {zoneB 12}
+			{phase 0} {order 5}
+			{show All} {visor MapPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 11}
+	}
+	{Entity "flag_point_5" 0x800c
+		{Position -2707 751}
+		{xform zl 88}
+		{Extender "map_point"
+			{name f6}
+			{zoneA 12} {zoneB 12}
+			{phase 0} {order 6}
+			{show All} {visor MapPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 12}
+	}
+	{Entity "flag_point_5" 0x800d
+		{Position 6369 65}
+		{xform zl 88}
+		{Extender "map_point"
+			{name f7}
+			{zoneA 12} {zoneB 12}
+			{phase 0} {order 7}
+			{show All} {visor MapPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 13}
+	}
+	{Entity "flag_point_5" 0x800e
+		{Position 10616 188}
+		{xform zl 88}
+		{Extender "map_point"
+			{name f8}
+			{zoneA 12} {zoneB 12}
+			{phase 0} {order 8}
+			{show All} {visor MapPoint}
+			{allow {enableCapture} {enableRelease}}
+		}
+		{Player 0} {MID 14}
+	}
+	{Players {count 17} {diplomacy
+		1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+	}}
+	{Fog 1}
+	(include "/map/_robz_all_missions.inc")
+}

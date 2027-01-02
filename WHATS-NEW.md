@@ -462,6 +462,10 @@ The platoons of a formation are no longer all alike. One company can have a vete
 suggests, and more formations have their special squads. Men who replace losses arrive with the skill of the weakest infantry squad of the formation, so
 look after your veterans. Units carry the shells of their year.
 
+An AS64 with the mode High Command has 77 maps for it: 21 Frontlines maps and 56 normal ones, with new open ground at both ends. The capture zones begin
+inward and the last one is at the defenders' edge of the map. Both sides start the same distance outside the old map. The defenders always get the end that
+is built for the defence. These maps were not run in the game yet.
+
 The formations were compared with their real tables once more. Units now stand under the company that has them, and what a regiment or division gave is
 shown apart from what the battalion itself has.
 

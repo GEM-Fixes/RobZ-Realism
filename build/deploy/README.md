@@ -15,6 +15,7 @@ STATUS: written and tested against test folders only. Never run against the game
 | deploy.js           | pack the loose tree as it is and deploy it                                      |
 | deploy-stripped.js  | strip comment lines into a copy, then pack and deploy that copy                 |
 | lib.js              | shared steps: checks, pack, verify, preview, swap, backup                       |
+| as64maps.js         | puts the maps of AS64's High Command into as64/resource/map.pak of the package    |
 | strip.js            | the stripping rules and checks; also runs on its own                            |
 | .gitignore          | keeps backup/ out of git                                                        |
 | backup/<date>/      | made by --write runs: the files the target held before (last 2 kept)           |
@@ -51,6 +52,8 @@ which files changed). A whole run takes about 20 to 45 minutes; the staging pack
 | strip    | deploy-stripped.js only: stripped COPY in the staging folder (see "Stripping" below)           |
 | pack     | `packer.js <mod> --package --out <staging>\pkg` (C:\dev\as64\src\tools\packer, as a child)     |
 | clean    | the tool backup folders the packer copies along (.arsenal-undo, .mapviz-backup) are removed    |
+| maps     | as64/resource/map/ of the package goes into as64/resource/map.pak (as64maps.js), about a fifth |
+|          | of its size; every file is read back and compared. Added 2026-12-31, not yet run in a real deploy |
 | verify   | the 7 role paks entity gamelogic interface map music sound texture and nothing else loose in  |
 |          | resource\; mod.info present and the same as the source; every pak opens; every pak entry and  |
 |          | every other file has the name and size of its source file; 3 entries per pak read and compared|

@@ -1,0 +1,97 @@
+"""What make_high_command_maps.py cannot measure: titles, seats, sectors, and the exceptions of single maps."""
+
+SPAWN_LINE_GAP = 1250      # start points on new ground stand at least this far apart where the map is wide enough
+
+# The maps with new ground, copies in high_command/.
+# defended: the team at whose end (in the old battle_zones mission) the defender always is. b: as in the Frontlines mission.
+# a, b: exceptions of the end of that team. back: from the old edge to the start points at least, in world units (800).
+# edge: where the new ground begins. spawns, ways: places across the map, instead of the ones that the program finds.
+# texture, main: of the new ground. flat: no swells on it. frame: how wide the border is that the old minimap's own frame spoils.
+# from: a normal map, folder below map/multi. Only its attackers' end gets new ground. It is in the sectors that atlas.set
+# gives it, and in `sectors`.
+# picture: 'world' when the old minimap shows the world clip instead of the part that the game expects.
+MAPS = {
+    '1v1_icy_village': {'title': 'Icy Village', 'seats': 1, 'sectors': ['volga', 'ardennes']},
+    '2v2_ardennes_original': {'title': 'Ardennes Ridge', 'seats': 2, 'sectors': ['ardennes']},
+    '2v2_city_edge': {'title': 'City Edge', 'seats': 2, 'sectors': ['oder', 'seine', 'rhine', 'low_countries']},
+    '2v2_fortress': {'title': 'Fortress', 'seats': 2, 'sectors': ['rhine', 'normandy', 'vistula', 'low_countries']},
+    '2v2_ice_castle': {'title': 'Ice Castle', 'seats': 2, 'sectors': ['ardennes']},
+    '2v2_moskow': {'title': 'Moscow Outskirts', 'seats': 2, 'sectors': ['volga', 'oder']},
+    '2v2_silent_town': {'title': 'Silent Town', 'seats': 2, 'sectors': ['seine', 'rhine', 'low_countries', 'oder']},
+    '2v2_the_hill_138': {'title': 'Hill 138', 'seats': 2, 'sectors': ['dnieper', 'normandy', 'seine', 'kharkov'], 'frame': 200},
+    '3v3_dead_hils': {'title': 'Dead Hills', 'seats': 3, 'sectors': ['kharkov', 'dnieper']},
+    '3v3_dogma': {'title': 'Dogma', 'seats': 3, 'sectors': ['rhine', 'volga']},
+    '3v3_durst': {'title': 'Durst', 'seats': 3, 'sectors': ['el_alamein', 'tobruk', 'benghazi', 'tripoli', 'tunisia', 'iwo_jima']},
+    '3v3_grabenkrieg': {'title': 'Trench Line', 'seats': 3, 'sectors': ['kharkov', 'dnieper', 'oder']},
+    '3v3_jungle': {'title': 'Jungle', 'seats': 3, 'sectors': ['guadalcanal', 'gilberts_solomons', 'saipan', 'okinawa', 'buna', 'lae', 'northern_solomons', 'bougainville', 'wewak', 'tarakan', 'balikpapan', 'biak', 'leyte', 'luzon', 'imphal', 'arakan', 'rangoon'], 'b': {'back': 1500}},
+    '3v3_mud': {'title': 'Mud', 'seats': 3, 'sectors': ['dnieper', 'vistula', 'oder']},
+    # the bunkers above the beach belong to the end that the old battle_zones mission gave to team a
+    '3v3_omaha': {'title': 'Omaha', 'seats': 3, 'sectors': ['normandy'], 'defended': 'a', 'b': {'edge': 10860, 'back': 2040}},
+    '3v3_railway_crossings': {'title': 'Railway Crossings', 'seats': 3, 'sectors': ['vistula', 'kharkov', 'low_countries']},
+    '3v3_sevastopol': {'title': 'Sevastopol', 'seats': 3, 'sectors': ['dnieper', 'kharkov']},
+    '3v3_winter_station': {'title': 'Winter Station', 'seats': 3, 'sectors': ['ardennes', 'volga', 'oder']},
+    # The Frontlines mission attacks the airfield and the town from two landings. They stand in team a's half.
+    '4v4_flankenmaneuver': {'title': 'Flanking Manoeuvre', 'seats': 4, 'sectors': ['low_countries', 'normandy'], 'defended': 'a',
+                            # most of both ends is sea: the start points stand behind the land
+                            'a': {'spawns': [1550, 2450, 3350, 4200], 'ways': [3500, 4300], 'texture': 'gramma_02a'},
+                            'b': {'back': 1500, 'spawns': [1500, 2400, 3300, 4200], 'ways': [4450], 'lane': 420, 'texture': 'gramma_02a', 'flat': True}},
+    '4v4_hochgebirge': {'title': 'Hochgebirge', 'seats': 4, 'sectors': ['rhine', 'seine']},
+    '5v5_factory': {'title': 'Factory', 'seats': 5, 'sectors': ['volga', 'kharkov', 'dnieper'], 'frame': 200},
+    '3v3_okinawa': {'from': '3v3_okinawa', 'title': 'mp/conquest/place/pac_river_plantation', 'seats': 6, 'sectors': ['luzon']},
+    "4v4_ga'an": {'from': "4v4_ga'an", 'title': 'mp/conquest/place/green_coast', 'seats': 5, 'a': {'edge': 3700}},
+    '3v3_takama': {'from': '3v3_takama', 'title': 'mp/conquest/place/pac_forest_road', 'seats': 4},
+    '3v3_bir_hacheim': {'from': '3v3_bir_hacheim', 'title': 'mp/conquest/place/bir_hakeim', 'seats': 5, 'defended': 'a', 'picture': 'world'},
+    '3v3_sidi_abdel_rahman': {'from': '3v3_sidi_abdel_rahman', 'title': 'mp/conquest/place/sidi_abd_el_rahman', 'seats': 3, 'defended': 'a'},
+    '5v5_rustle_of_sands': {'from': '5v5_rustle_of_sands', 'title': 'mp/conquest/place/rustle_of_sands', 'seats': 5, 'defended': 'a'},
+    '5v5_medenine': {'from': '5v5_medenine', 'title': 'mp/conquest/place/medenine', 'seats': 5},
+    '5v5_farmland': {'from': '5v5_farmland', 'title': 'mp/conquest/place/farmland', 'seats': 5},
+    # chosen by what stands at the two ends: works that look at the other end, trenches and bunkers, houses, the height
+    '4v4_gu_stalingrad': {'from': '4v4_gu_stalingrad', 'title': 'mp/conquest/place/stalingrad_centre', 'seats': 4},
+    '4v4_kurchatov': {'from': '4v4_Kurchatov', 'title': 'mp/conquest/place/kurchatov', 'seats': 4, 'defended': 'a'},
+    '4v4_poland': {'from': '4v4_poland', 'title': 'mp/conquest/place/polish_fields', 'seats': 4},
+    '4v4_country_roads': {'from': '4v4_country_roads', 'title': 'mp/conquest/place/country_roads', 'seats': 4},
+    '4v4_bulge': {'from': '4v4_bulge', 'title': 'mp/conquest/place/bulge_forest', 'seats': 4},
+    '4v4_bastogne2': {'from': '4v4_bastogne2', 'title': 'mp/conquest/place/bastogne', 'seats': 4},
+    '4v4_rochefort': {'from': '4v4_rochefort', 'title': 'mp/conquest/place/rochefort', 'seats': 4},
+    '4v4_depot': {'from': '4v4_depot', 'title': 'mp/conquest/place/rail_depot', 'seats': 4},
+    '5v5_disaster': {'from': '5v5_disaster', 'title': 'mp/conquest/place/highway', 'seats': 5, 'defended': 'a'},
+    '4v4_gold_rush': {'from': '4v4_gold_rush', 'title': 'mp/conquest/place/desert_ridges', 'seats': 4},
+    '3v3_tobruk_outskirts': {'from': '3v3_tobruk_outskirts', 'title': 'mp/conquest/place/tobruk_outskirts', 'seats': 3},
+    '3v3_cirenaica': {'from': '3v3_cirenaica', 'title': 'mp/conquest/place/cyrenaica', 'seats': 3},
+    '5x5_greece': {'from': '5x5_greece', 'title': 'mp/conquest/place/river_crossing', 'seats': 5, 'defended': 'a'},
+    '5v5_astrakhan': {'from': '5v5_astrakhan', 'title': 'mp/conquest/place/astrakhan', 'seats': 5},
+    '5v5_stalingrad_tractor_factory': {'from': '5v5_stalingrad_tractor_factory', 'title': 'mp/conquest/place/tractor_factory', 'seats': 5, 'defended': 'a'},
+    '6v6_prokhorovka': {'from': '6v6_Prokhorovka', 'title': 'mp/conquest/place/prokhorovka', 'seats': 6},
+    '6v6_kalinina': {'from': '6v6_Kalinina', 'title': 'mp/conquest/place/kalinina', 'seats': 6},
+    '6v6_pomorze': {'from': '6v6_pomorze', 'title': 'mp/conquest/place/pomorze', 'seats': 6},
+    '6v6_vistula_river': {'from': '6v6_Vistula_River', 'title': 'mp/conquest/place/vistula_river', 'seats': 6},
+    '6v6_lublin': {'from': '6v6_Lublin', 'title': 'mp/conquest/place/lublin', 'seats': 6, 'defended': 'a'},
+    '6v6_westland': {'from': '6v6_westland', 'title': 'mp/conquest/place/westland', 'seats': 6, 'defended': 'a'},
+    '5v5_castle': {'from': '5v5_Castle', 'title': 'mp/conquest/place/the_castle', 'seats': 5},
+    '6v6_bulge': {'from': '6v6_bulge', 'title': 'mp/conquest/place/bulge', 'seats': 6, 'defended': 'a'},
+    '5v5_road_to_bagstogne_day': {'from': '5v5_road_to_bagstogne_day', 'title': 'mp/conquest/place/road_to_bastogne', 'seats': 5},
+    '6v6_rhein': {'from': '6v6_Rhein', 'title': 'mp/conquest/place/rhine_fields', 'seats': 6, 'defended': 'a'},
+    '1v1_gazala': {'from': '1v1_gazala', 'title': 'mp/conquest/place/gazala', 'seats': 1, 'defended': 'a'},
+    '2v2_heilshoop': {'from': '2v2_heilshoop', 'title': 'mp/conquest/place/heilshoop', 'seats': 2},
+    '2v2_mamayev_kurgan': {'from': '2v2_mamayev_kurgan', 'title': 'mp/conquest/place/mamayev_kurgan', 'seats': 2, 'defended': 'a'},
+    '4v4_burnt': {'from': '4v4_burnt', 'title': 'mp/conquest/place/burnt_steppe', 'seats': 4},
+    '4v4_hutor2': {'from': '4v4_hutor2', 'title': 'mp/conquest/place/steppe_village', 'seats': 4, 'defended': 'a'},
+    '4v4_melting_pot': {'from': '4v4_melting_pot', 'title': 'mp/conquest/place/desert_fort', 'seats': 5},
+    '4v4_roadway': {'from': '4v4_roadway', 'title': 'mp/conquest/place/crossing_roads', 'seats': 4, 'defended': 'a'},
+    '5v5_bakmut': {'from': '5v5_bakmut', 'title': 'mp/conquest/place/bakhmut', 'seats': 5},
+    '5v5_country_fields': {'from': '5v5_country_fields', 'title': 'mp/conquest/place/country_fields', 'seats': 5, 'defended': 'a'},
+    '5v5_frozenriver_winterwar': {'from': '5v5_frozenriver_winterwar', 'title': 'mp/conquest/place/frozen_river', 'seats': 5, 'defended': 'a'},
+    '5v5_shattered': {'from': '5v5_shattered', 'title': 'mp/conquest/place/shattered_town', 'seats': 5},
+    '5v5_warfare3_remix': {'from': '5v5_warfare3_remix', 'title': 'mp/conquest/place/winter_hills', 'seats': 5, 'defended': 'a'},
+    '6v6_warfare_3': {'from': '6v6_warfare_3', 'title': 'mp/conquest/place/winter_hills', 'seats': 6, 'defended': 'a'},
+    '5v5_rice': {'from': '5v5_rice', 'title': 'mp/conquest/place/pac_jungle_ridges', 'seats': 5},
+    '4v4_outskirts_rangoon': {'from': '4v4_outskirts_rangoon', 'title': 'mp/conquest/place/pac_palm_town', 'seats': 4},
+    '2v2_advance2': {'from': '2v2_advance2', 'title': 'Trench Fields', 'seats': 2, 'defended': 'a', 'sectors': ['normandy', 'seine', 'low_countries']},
+    '3v3_moskow': {'from': '3v3_moskow', 'title': 'Moscow Road', 'seats': 3, 'sectors': ['volga']},
+    '3v3_tramway': {'from': '3v3_tramway', 'title': 'Tramway', 'seats': 3, 'sectors': ['oder', 'rhine']},
+    '3v3_vapi': {'from': '3v3_vapi', 'title': 'Vapi', 'seats': 3, 'defended': 'a', 'sectors': ['vistula', 'dnieper']},
+    '3x3_gsm_homefront': {'from': '3x3_gsm_homefront', 'title': 'Home Front', 'seats': 3, 'sectors': ['volga', 'oder']},
+    '4v4_omaha-beach': {'from': '4v4_omaha-beach', 'title': 'Omaha Beach', 'seats': 4, 'defended': 'a', 'sectors': ['normandy']},
+    '4v4_utah': {'from': '4v4_utah', 'title': 'Utah', 'seats': 4, 'defended': 'a', 'sectors': ['normandy']},
+    '5v5_warfare_2': {'from': '5v5_warfare_2', 'title': 'mp/conquest/place/long_village', 'seats': 5, 'defended': 'a', 'sectors': ['kharkov', 'dnieper', 'vistula', 'oder', 'normandy', 'seine', 'rhine']},
+}

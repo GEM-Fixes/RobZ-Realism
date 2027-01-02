@@ -14,7 +14,7 @@ local function game(script, n, team)
 		local list = {}
 		for i, f in ipairs(g.board) do
 			-- Like AS64, return fresh objects with no element at index 1.
-			list[i+1] = {name = f.name, occupant = f.occupant}
+			list[i+1] = {name = f.name, occupant = f.occupant, x = f.x, y = f.y}
 		end
 		return list
 	end})
@@ -172,6 +172,25 @@ local missing = {unit = "gone_44"}
 assert(not buy(missing) and #names.buys == 6 and names.bot.CardOut(missing))
 assert(not buy(missing) and #names.buys == 6, "a unit without a card is not asked for again")
 assert(not names.bot.CardOut(renamed))
+
+-- AS64's High Command says where the flags and the start points are. b attacks: the outposts first, the last position at the
+-- far end only when one of them is taken. A flag of a field order that comes later gets its data too.
+local order = game(current, 3, "b")
+local where = {{x = 600, y = -3000}, {x = -400, y = -200}, {x = 0, y = 4000}}
+for i, f in ipairs(order.board) do f.x, f.y, f.occupant = where[i].x, where[i].y, "a" end
+rawset(order.bot.BotApi.Scene, "Starts", {{team = "a", x = 0, y = 9000}, {team = "b", x = -500, y = -9000}, {team = "b", x = 500, y = -9000}})
+order.bot.UseMap("high_command/3v3_mud")
+local label = order.ctx.FlagLabel
+assert(label.f1.sector == "OWN" and label.f1.rank == 3 and label.f3.sector == "ENEMY" and label.f2.sector == "CONTESTED")
+order.ctx.GameClock = 300
+order:tick()
+assert(order.bot.PickGroupTarget(order.view) == "f1", "the attackers do not begin with the nearest flag")
+order.board[1].occupant = "b"
+order:tick()
+assert(order.bot.PickGroupTarget(order.view) == "f2")
+order.board[4] = {name = "f4", occupant = "a", x = 900, y = 100}
+order.bot.OnGameQuant() -- reads the flags once more for the new one
+assert(label ~= order.ctx.FlagLabel and order.ctx.FlagLabel.f4.x == 900 and order.ctx.FlagOwner.f4)
 
 local function run(script, n, team)
 	local sim = game(script, n, team)

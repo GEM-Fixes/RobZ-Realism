@@ -224,6 +224,20 @@ Pictures, sounds and ground marks only; no damage value changed. All terrain fil
 - Satchel and dynamite on country roads: their own burst; the "grenade" rule stood above theirs.
 - On wooden bridges and puddles the 28 to 60 cm rounds no longer fall to a smaller burst.
 
+## Conquest: maps for the mode High Command (2026-12-31, not run in the game)
+
+Conquest only. Only an AS64 that has the mode High Command uses these files. The normal maps and lists did not change.
+- 77 new maps in as64/resource/map/multi/high_command/: copies of the 21 Frontlines maps and of 56 normal maps, with new open ground at both ends.
+- All start points are 230 m outside the original playable map, the same at both ends. Three low folds of ground hide units that arrive.
+- The last position is just inside the defenders' edge of the original map. The first and the second one are at about a third and two thirds of it.
+- In the first battle (Encounter) each side has a flag just inside its own edge, beside the one or two flags in the middle.
+- Each map has one end that is always the defended one. On the 21 Frontlines maps it is the end that the Frontlines mission defends and the trenches and guns face from.
+- The front edge of each deployment zone is at least 260 m from every start point of the attackers. It is also at least 260 m from the rearmost start point of the defenders.
+- high_command.mi is for the first battle, high_command_a.mi for a defending Axis and high_command_b.mi for defending Allies. The normal map lists do not show them.
+- bot.lua: in High Command an AI player knows where each flag is and takes the nearest one first. Other modes did not change.
+- build/deploy puts these maps into one pak, as64/resource/map.pak (2.3 GB of files, 0.43 GB in the pak).
+- For modders: tests/conquest/high_command_maps.md tells you how to make and check the maps.
+
 ## Conquest: ammunition for every company that needs it (2026-12-31, not run in the game)
 
 Conquest only (AS64). Owner: "Allow unlimited lines per company, section, battalion. Then do it".

@@ -1,0 +1,2609 @@
+; Conquest, mode High Command: its maps, by road and sector. Read by AS64 only.
+; Made by tests/conquest/make_high_command_maps.py from tests/conquest/high_command_plan.py: change them there.
+; {sector road sector maps...}  An operation needs 3 or 5 different maps of a sector with enough seats.
+; {map folder title seats}      missions: the map has high_command.mi (the Encounter), high_command_a.mi (team a defends) and
+; high_command_b.mi. The defender always has the end of the map that is built for the defence. encounter: the middle flags of
+; battle 1. edge: in battle 1, the flag of that team at its own edge of the original map. hold: the side that defends, its last
+; position at the edge of the original map, the outpost nearest to the attackers, the next one. zone: where the defender deploys,
+; most of the map. start: where the attacker starts. World units, 20 are a metre.
+; point: the sketch of high_command_a, 0 to 1000 from the left and from the top.
+{high_command
+	{sector "east" "volga" "high_command/1v1_icy_village" "high_command/2v2_moskow" "high_command/3v3_dogma" "high_command/3v3_winter_station" "high_command/5v5_factory" "high_command/4v4_gu_stalingrad" "high_command/5v5_astrakhan" "high_command/5v5_stalingrad_tractor_factory" "high_command/2v2_mamayev_kurgan" "high_command/4v4_burnt" "high_command/4v4_hutor2" "high_command/6v6_warfare_3" "high_command/3v3_moskow" "high_command/3x3_gsm_homefront"}
+	{sector "east" "kharkov" "high_command/2v2_the_hill_138" "high_command/3v3_dead_hils" "high_command/3v3_grabenkrieg" "high_command/3v3_railway_crossings" "high_command/3v3_sevastopol" "high_command/5v5_factory" "high_command/4v4_kurchatov" "high_command/6v6_prokhorovka" "high_command/6v6_kalinina" "high_command/4v4_burnt" "high_command/4v4_hutor2" "high_command/4v4_roadway" "high_command/5v5_bakmut" "high_command/5v5_warfare_2"}
+	{sector "east" "dnieper" "high_command/2v2_the_hill_138" "high_command/3v3_dead_hils" "high_command/3v3_grabenkrieg" "high_command/3v3_mud" "high_command/3v3_sevastopol" "high_command/5v5_factory" "high_command/6v6_kalinina" "high_command/4v4_hutor2" "high_command/3v3_vapi" "high_command/5v5_warfare_2"}
+	{sector "east" "vistula" "high_command/2v2_fortress" "high_command/3v3_mud" "high_command/3v3_railway_crossings" "high_command/4v4_poland" "high_command/6v6_pomorze" "high_command/6v6_vistula_river" "high_command/6v6_lublin" "high_command/4v4_roadway" "high_command/3v3_vapi" "high_command/5v5_warfare_2"}
+	{sector "east" "oder" "high_command/2v2_city_edge" "high_command/2v2_moskow" "high_command/2v2_silent_town" "high_command/3v3_grabenkrieg" "high_command/3v3_mud" "high_command/3v3_winter_station" "high_command/5v5_shattered" "high_command/6v6_warfare_3" "high_command/3v3_tramway" "high_command/3x3_gsm_homefront" "high_command/5v5_warfare_2"}
+	{sector "west" "normandy" "high_command/2v2_fortress" "high_command/2v2_the_hill_138" "high_command/3v3_omaha" "high_command/4v4_flankenmaneuver" "high_command/6v6_westland" "high_command/5v5_castle" "high_command/2v2_advance2" "high_command/4v4_omaha-beach" "high_command/4v4_utah" "high_command/5v5_warfare_2"}
+	{sector "west" "seine" "high_command/2v2_city_edge" "high_command/2v2_silent_town" "high_command/2v2_the_hill_138" "high_command/4v4_hochgebirge" "high_command/4v4_country_roads" "high_command/6v6_westland" "high_command/5v5_castle" "high_command/2v2_advance2" "high_command/5v5_warfare_2"}
+	{sector "west" "ardennes" "high_command/1v1_icy_village" "high_command/2v2_ardennes_original" "high_command/2v2_ice_castle" "high_command/3v3_winter_station" "high_command/4v4_bulge" "high_command/4v4_bastogne2" "high_command/4v4_rochefort" "high_command/6v6_bulge" "high_command/5v5_road_to_bagstogne_day" "high_command/5v5_frozenriver_winterwar" "high_command/5v5_warfare3_remix" "high_command/6v6_warfare_3"}
+	{sector "west" "low_countries" "high_command/2v2_city_edge" "high_command/2v2_fortress" "high_command/2v2_silent_town" "high_command/3v3_railway_crossings" "high_command/4v4_flankenmaneuver" "high_command/5v5_farmland" "high_command/4v4_depot" "high_command/6v6_westland" "high_command/2v2_heilshoop" "high_command/5v5_country_fields" "high_command/2v2_advance2"}
+	{sector "west" "rhine" "high_command/2v2_city_edge" "high_command/2v2_fortress" "high_command/2v2_silent_town" "high_command/3v3_dogma" "high_command/4v4_hochgebirge" "high_command/5v5_disaster" "high_command/6v6_rhein" "high_command/5v5_shattered" "high_command/3v3_tramway" "high_command/5v5_warfare_2"}
+	{sector "desert" "el_alamein" "high_command/3v3_durst" "high_command/3v3_sidi_abdel_rahman" "high_command/5v5_rustle_of_sands" "high_command/4v4_gold_rush" "high_command/4v4_melting_pot"}
+	{sector "desert" "tobruk" "high_command/3v3_durst" "high_command/3v3_bir_hacheim" "high_command/5v5_rustle_of_sands" "high_command/4v4_gold_rush" "high_command/3v3_tobruk_outskirts" "high_command/1v1_gazala" "high_command/4v4_melting_pot"}
+	{sector "desert" "benghazi" "high_command/3v3_durst" "high_command/4v4_ga'an" "high_command/4v4_gold_rush" "high_command/3v3_cirenaica" "high_command/5x5_greece" "high_command/4v4_melting_pot"}
+	{sector "desert" "tripoli" "high_command/3v3_durst" "high_command/4v4_ga'an" "high_command/5v5_rustle_of_sands" "high_command/4v4_gold_rush" "high_command/5x5_greece" "high_command/4v4_melting_pot"}
+	{sector "desert" "tunisia" "high_command/3v3_durst" "high_command/4v4_ga'an" "high_command/5v5_medenine" "high_command/4v4_gold_rush" "high_command/5x5_greece" "high_command/4v4_melting_pot"}
+	{sector "central_pacific" "guadalcanal" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/3v3_takama" "high_command/5v5_rustle_of_sands" "high_command/4v4_hutor2" "high_command/5v5_rice"}
+	{sector "central_pacific" "gilberts_solomons" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/5v5_rustle_of_sands" "high_command/4v4_gold_rush" "high_command/3v3_cirenaica" "high_command/4v4_hutor2" "high_command/5v5_rice"}
+	{sector "central_pacific" "saipan" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/5v5_farmland" "high_command/4v4_hutor2" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+	{sector "central_pacific" "iwo_jima" "high_command/3v3_durst" "high_command/3v3_bir_hacheim" "high_command/5v5_rustle_of_sands" "high_command/5v5_medenine" "high_command/4v4_gold_rush" "high_command/4v4_burnt"}
+	{sector "central_pacific" "okinawa" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/5v5_farmland" "high_command/4v4_hutor2" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+	{sector "southwest_pacific" "buna" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/3v3_takama" "high_command/5v5_farmland" "high_command/4v4_hutor2" "high_command/5v5_rice"}
+	{sector "southwest_pacific" "lae" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/5v5_farmland" "high_command/4v4_country_roads" "high_command/4v4_hutor2" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+	{sector "southwest_pacific" "biak" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/3v3_takama" "high_command/5v5_rustle_of_sands" "high_command/4v4_gold_rush" "high_command/3v3_cirenaica" "high_command/4v4_hutor2" "high_command/5v5_rice"}
+	{sector "southwest_pacific" "leyte" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/3v3_takama" "high_command/5v5_farmland" "high_command/4v4_hutor2" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+	{sector "southwest_pacific" "luzon" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/5v5_farmland" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+	{sector "solomons_borneo" "northern_solomons" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/5v5_farmland" "high_command/4v4_country_roads" "high_command/4v4_hutor2" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+	{sector "solomons_borneo" "bougainville" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/3v3_takama" "high_command/5v5_farmland" "high_command/4v4_hutor2" "high_command/5v5_rice"}
+	{sector "solomons_borneo" "wewak" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/5v5_farmland" "high_command/4v4_country_roads" "high_command/4v4_hutor2" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+	{sector "solomons_borneo" "tarakan" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/3v3_takama" "high_command/5v5_rustle_of_sands" "high_command/4v4_gold_rush" "high_command/3v3_cirenaica" "high_command/4v4_hutor2" "high_command/5v5_rice"}
+	{sector "solomons_borneo" "balikpapan" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/3v3_takama" "high_command/5v5_rustle_of_sands" "high_command/4v4_gold_rush" "high_command/3v3_cirenaica" "high_command/4v4_hutor2" "high_command/5v5_rice"}
+	{sector "burma" "imphal" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/3v3_takama" "high_command/5v5_farmland" "high_command/4v4_hutor2" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+	{sector "burma" "arakan" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/4v4_hutor2" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+	{sector "burma" "irrawaddy" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/3v3_bir_hacheim" "high_command/5v5_rustle_of_sands" "high_command/5v5_medenine" "high_command/4v4_hutor2" "high_command/4v4_melting_pot" "high_command/4v4_outskirts_rangoon"}
+	{sector "burma" "meiktila" "high_command/3v3_bir_hacheim" "high_command/5v5_rustle_of_sands" "high_command/5v5_medenine" "high_command/4v4_gold_rush" "high_command/4v4_melting_pot" "high_command/4v4_outskirts_rangoon"}
+	{sector "burma" "rangoon" "high_command/3v3_jungle" "high_command/3v3_okinawa" "high_command/4v4_ga'an" "high_command/5v5_farmland" "high_command/4v4_hutor2" "high_command/5v5_rice" "high_command/4v4_outskirts_rangoon"}
+
+	{map "high_command/1v1_icy_village" "Icy Village" 1
+		{missions}
+		{encounter "f1"}
+		{edge "a" "f7"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f5" "f6"}
+		{hold "b" "f4" "f5" "f6"}
+		{zone "a" -1368 -4352 855 11864}
+		{zone "b" -1368 -4352 855 11864}
+		{start "a" -1368 -10272 855 -7872}
+		{start "b" -1368 -10272 855 -7872}
+		{point "a1" 101 0}
+		{point "b1" 1000 1000}
+		{point "f1" 720 489}
+		{point "f4" 314 262}
+		{point "f5" 0 589}
+		{point "f6" 881 418}
+		{point "f7" 1000 745}}
+
+	{map "high_command/2v2_ardennes_original" "Ardennes Ridge" 2
+		{missions}
+		{encounter "f1"}
+		{edge "a" "f6"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f5" "f3"}
+		{hold "b" "f4" "f5" "f3"}
+		{zone "a" -6630 -4420 13510 -1020}
+		{zone "b" -6630 -4420 13510 -1020}
+		{start "a" -12550 -4420 -10150 -1020}
+		{start "b" -12550 -4420 -10150 -1020}
+		{point "a1" 1000 1000}
+		{point "a2" 1000 327}
+		{point "b1" 0 825}
+		{point "b2" 0 31}
+		{point "f1" 485 510}
+		{point "f3" 582 0}
+		{point "f4" 785 448}
+		{point "f5" 405 580}
+		{point "f6" 215 428}}
+
+	{map "high_command/2v2_city_edge" "City Edge" 2
+		{missions}
+		{encounter "f2"}
+		{edge "a" "f6"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f1" "f5"}
+		{hold "b" "f4" "f1" "f5"}
+		{zone "a" -1441 -7046 2128 7102}
+		{zone "b" -1441 -7046 2128 7102}
+		{start "a" -1441 10622 2128 13022}
+		{start "b" -1441 10622 2128 13022}
+		{point "a1" 0 1000}
+		{point "a2" 864 1000}
+		{point "b1" 49 0}
+		{point "b2" 864 0}
+		{point "f1" 418 439}
+		{point "f2" 162 501}
+		{point "f3" 1000 499}
+		{point "f4" 463 719}
+		{point "f5" 836 566}
+		{point "f6" 456 290}}
+
+	{map "high_command/2v2_fortress" "Fortress" 2
+		{missions}
+		{encounter "f7"}
+		{edge "a" "f6"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f2" "f5"}
+		{hold "b" "f4" "f2" "f5"}
+		{zone "a" -1420 -2210 1018 12116}
+		{zone "b" -1420 -2210 1018 12116}
+		{start "a" -1420 -8130 1018 -5730}
+		{start "b" -1420 -8130 1018 -5730}
+		{point "a1" 0 0}
+		{point "a2" 945 0}
+		{point "b1" 0 1000}
+		{point "b2" 945 1000}
+		{point "f2" 568 558}
+		{point "f3" 1000 408}
+		{point "f4" 287 281}
+		{point "f5" 15 414}
+		{point "f6" 287 722}
+		{point "f7" 478 501}}
+
+	{map "high_command/2v2_ice_castle" "Ice Castle" 2
+		{missions}
+		{encounter "f7"}
+		{edge "a" "f6"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f3" "f5"}
+		{hold "b" "f4" "f3" "f5"}
+		{zone "a" -1713 -4102 1181 10774}
+		{zone "b" -1713 -4102 1181 10774}
+		{start "a" -1713 14294 1181 16694}
+		{start "b" -1713 14294 1181 16694}
+		{point "a1" 136 1000}
+		{point "a2" 749 1000}
+		{point "b1" 26 0}
+		{point "b2" 847 0}
+		{point "f1" 756 528}
+		{point "f3" 1000 411}
+		{point "f4" 364 711}
+		{point "f5" 251 581}
+		{point "f6" 475 279}
+		{point "f7" 0 499}}
+
+	{map "high_command/2v2_moskow" "Moscow Outskirts" 2
+		{missions}
+		{encounter "f1"}
+		{edge "a" "f7"}
+		{edge "b" "f6"}
+		{hold "a" "f6" "f5" "f2"}
+		{hold "b" "f6" "f5" "f2"}
+		{zone "a" -1932 -10748 3007 9788}
+		{zone "b" -1932 -10748 3007 9788}
+		{start "a" -1932 13308 3007 15708}
+		{start "b" -1932 13308 3007 15708}
+		{point "a1" 149 1000}
+		{point "a2" 1000 1000}
+		{point "b1" 0 0}
+		{point "b2" 837 0}
+		{point "f1" 119 492}
+		{point "f2" 215 588}
+		{point "f3" 908 578}
+		{point "f5" 619 389}
+		{point "f6" 461 788}
+		{point "f7" 418 212}}
+
+	{map "high_command/2v2_silent_town" "Silent Town" 2
+		{missions}
+		{encounter "f8"}
+		{edge "a" "f7"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f5" "f6"}
+		{hold "b" "f4" "f5" "f6"}
+		{zone "a" -1806 -5640 1159 11360}
+		{zone "b" -1806 -5640 1159 11360}
+		{start "a" -1806 -11560 1159 -9160}
+		{start "b" -1806 -11560 1159 -9160}
+		{point "a1" 276 0}
+		{point "a2" 975 0}
+		{point "b1" 213 1000}
+		{point "b2" 1000 1000}
+		{point "f2" 0 568}
+		{point "f4" 707 243}
+		{point "f5" 821 575}
+		{point "f6" 491 406}
+		{point "f7" 606 748}
+		{point "f8" 775 501}}
+
+	{map "high_command/2v2_the_hill_138" "Hill 138" 2
+		{missions}
+		{encounter "f2"}
+		{edge "a" "f8"}
+		{edge "b" "f6"}
+		{hold "a" "f6" "f5" "f7"}
+		{hold "b" "f6" "f5" "f7"}
+		{zone "a" -2192 -10914 3165 9974}
+		{zone "b" -2192 -10914 3165 9974}
+		{start "a" -2192 13494 3165 15894}
+		{start "b" -2192 13494 3165 15894}
+		{point "a1" 0 1000}
+		{point "a2" 1000 1000}
+		{point "b1" 45 0}
+		{point "b2" 774 0}
+		{point "f1" 838 491}
+		{point "f2" 156 493}
+		{point "f3" 243 587}
+		{point "f5" 611 391}
+		{point "f6" 686 794}
+		{point "f7" 693 602}
+		{point "f8" 265 216}}
+
+	{map "high_command/3v3_dead_hils" "Dead Hills" 3
+		{missions}
+		{encounter "f1" "f3"}
+		{edge "a" "f7"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f5" "f6"}
+		{hold "b" "f4" "f5" "f6"}
+		{zone "a" -2931 -10148 2760 4736}
+		{zone "b" -2931 -10148 2760 4736}
+		{start "a" -2931 8256 2760 10656}
+		{start "b" -2931 8256 2760 10656}
+		{point "a1" 103 1000}
+		{point "a2" 396 1000}
+		{point "a3" 879 1000}
+		{point "b1" 40 0}
+		{point "b2" 454 0}
+		{point "b3" 1000 0}
+		{point "f1" 568 494}
+		{point "f2" 0 493}
+		{point "f3" 901 495}
+		{point "f4" 459 727}
+		{point "f5" 648 414}
+		{point "f6" 284 584}
+		{point "f7" 498 273}}
+
+	{map "high_command/3v3_dogma" "Dogma" 3
+		{missions}
+		{encounter "f1" "f5"}
+		{edge "a" "f6"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f2" "f5"}
+		{hold "b" "f4" "f2" "f5"}
+		{zone "a" -2500 -11802 2500 5882}
+		{zone "b" -2500 -11802 2500 5882}
+		{start "a" -2500 9402 2500 11802}
+		{start "b" -2500 9402 2500 11802}
+		{point "a1" 138 1000}
+		{point "a2" 466 1000}
+		{point "a3" 794 1000}
+		{point "b1" 0 0}
+		{point "b2" 328 0}
+		{point "b3" 919 0}
+		{point "f1" 620 424}
+		{point "f2" 115 422}
+		{point "f3" 1000 434}
+		{point "f4" 487 764}
+		{point "f5" 520 594}
+		{point "f6" 311 239}}
+
+	{map "high_command/3v3_durst" "Durst" 3
+		{missions}
+		{encounter "f9" "f2"}
+		{edge "a" "f8"}
+		{edge "b" "f6"}
+		{hold "a" "f6" "f7" "f5"}
+		{hold "b" "f6" "f7" "f5"}
+		{zone "a" -8770 -3304 10820 3434}
+		{zone "b" -8770 -3304 10820 3434}
+		{start "a" 14340 -3304 16740 3434}
+		{start "b" 14340 -3304 16740 3434}
+		{point "a1" 0 1000}
+		{point "a2" 0 348}
+		{point "a3" 0 0}
+		{point "b1" 1000 913}
+		{point "b2" 1000 430}
+		{point "b3" 1000 0}
+		{point "f2" 482 51}
+		{point "f4" 414 18}
+		{point "f5" 404 979}
+		{point "f6" 220 449}
+		{point "f7" 599 270}
+		{point "f8" 780 448}
+		{point "f9" 499 496}}
+
+	{map "high_command/3v3_grabenkrieg" "Trench Line" 3
+		{missions}
+		{encounter "f1" "f3"}
+		{edge "a" "f7"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f5" "f6"}
+		{hold "b" "f4" "f5" "f6"}
+		{zone "a" -3000 -13298 3000 7378}
+		{zone "b" -3000 -13298 3000 7378}
+		{start "a" -3000 10898 3000 13298}
+		{start "b" -3000 10898 3000 13298}
+		{point "a1" 145 1000}
+		{point "a2" 436 1000}
+		{point "a3" 1000 1000}
+		{point "b1" 0 0}
+		{point "b2" 378 0}
+		{point "b3" 802 0}
+		{point "f1" 527 505}
+		{point "f2" 45 491}
+		{point "f3" 937 500}
+		{point "f4" 527 790}
+		{point "f5" 480 391}
+		{point "f6" 651 602}
+		{point "f7" 393 210}}
+
+	{map "high_command/3v3_jungle" "Jungle" 3
+		{missions}
+		{encounter "f1" "f5"}
+		{edge "a" "f6"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f5" "f2"}
+		{hold "b" "f4" "f5" "f2"}
+		{zone "a" -1363 -7070 1990 8772}
+		{zone "b" -1363 -7070 1990 8772}
+		{start "a" -1363 12292 1990 14692}
+		{start "b" -1363 12292 1990 14692}
+		{point "a1" 0 1000}
+		{point "a2" 462 1000}
+		{point "a3" 924 1000}
+		{point "b1" 0 0}
+		{point "b2" 462 0}
+		{point "b3" 924 0}
+		{point "f1" 353 561}
+		{point "f2" 199 578}
+		{point "f3" 1000 555}
+		{point "f4" 668 743}
+		{point "f5" 482 418}
+		{point "f6" 428 266}}
+
+	{map "high_command/3v3_mud" "Mud" 3
+		{missions}
+		{encounter "f9" "f3"}
+		{edge "a" "f8"}
+		{edge "b" "f6"}
+		{hold "a" "f6" "f7" "f5"}
+		{hold "b" "f6" "f7" "f5"}
+		{zone "a" -10620 -3524 9570 1114}
+		{zone "b" -10620 -3524 9570 1114}
+		{start "a" -16540 -3524 -14140 1114}
+		{start "b" -16540 -3524 -14140 1114}
+		{point "a1" 1000 735}
+		{point "a2" 1000 387}
+		{point "a3" 1000 34}
+		{point "b1" 0 820}
+		{point "b2" 0 492}
+		{point "b3" 0 152}
+		{point "f2" 534 1000}
+		{point "f3" 521 0}
+		{point "f4" 608 799}
+		{point "f5" 586 14}
+		{point "f6" 786 406}
+		{point "f7" 399 516}
+		{point "f8" 214 488}
+		{point "f9" 497 621}}
+
+	{map "high_command/3v3_omaha" "Omaha" 3
+		{missions}
+		{encounter "f1" "f2"}
+		{edge "a" "f6"}
+		{edge "b" "f8"}
+		{hold "a" "f6" "f7" "f4"}
+		{hold "b" "f6" "f7" "f4"}
+		{zone "a" -8770 -3304 10240 3434}
+		{zone "b" -8770 -3304 10240 3434}
+		{start "a" 13760 -3304 16160 3434}
+		{start "b" 13760 -3304 16160 3434}
+		{point "a1" 0 930}
+		{point "a2" 0 307}
+		{point "a3" 0 75}
+		{point "b1" 1000 956}
+		{point "b2" 1000 469}
+		{point "b3" 1000 0}
+		{point "f1" 486 479}
+		{point "f2" 488 49}
+		{point "f3" 484 888}
+		{point "f4" 406 11}
+		{point "f5" 417 1000}
+		{point "f6" 225 437}
+		{point "f7" 597 479}
+		{point "f8" 775 461}}
+
+	{map "high_command/3v3_railway_crossings" "Railway Crossings" 3
+		{missions}
+		{encounter "f8" "f2"}
+		{edge "a" "f7"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f5" "f6"}
+		{hold "b" "f4" "f5" "f6"}
+		{zone "a" -3735 -1152 1940 12956}
+		{zone "b" -3735 -1152 1940 12956}
+		{start "a" -3735 -7072 1940 -4672}
+		{start "b" -3735 -7072 1940 -4672}
+		{point "a1" 13 0}
+		{point "a2" 390 0}
+		{point "a3" 921 0}
+		{point "b1" 0 1000}
+		{point "b2" 544 1000}
+		{point "b3" 979 1000}
+		{point "f2" 1000 527}
+		{point "f3" 67 534}
+		{point "f4" 401 285}
+		{point "f5" 593 591}
+		{point "f6" 375 417}
+		{point "f7" 508 716}
+		{point "f8" 736 501}}
+
+	{map "high_command/3v3_sevastopol" "Sevastopol" 3
+		{missions}
+		{encounter "f1" "f4"}
+		{edge "a" "f8"}
+		{edge "b" "f6"}
+		{hold "a" "f6" "f7" "f2"}
+		{hold "b" "f6" "f7" "f2"}
+		{zone "a" -8770 -3304 10820 3434}
+		{zone "b" -8770 -3304 10820 3434}
+		{start "a" 14340 -3304 16740 3434}
+		{start "b" 14340 -3304 16740 3434}
+		{point "a1" 0 961}
+		{point "a2" 0 319}
+		{point "a3" 0 57}
+		{point "b1" 1000 917}
+		{point "b2" 1000 463}
+		{point "b3" 1000 0}
+		{point "f1" 475 481}
+		{point "f2" 397 15}
+		{point "f3" 407 1000}
+		{point "f4" 477 53}
+		{point "f5" 472 889}
+		{point "f6" 222 362}
+		{point "f7" 599 481}
+		{point "f8" 775 460}}
+
+	{map "high_command/3v3_winter_station" "Winter Station" 3
+		{missions}
+		{encounter "f1" "f3"}
+		{edge "a" "f7"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f5" "f6"}
+		{hold "b" "f4" "f5" "f6"}
+		{zone "a" -1550 -7822 2735 7638}
+		{zone "b" -1550 -7822 2735 7638}
+		{start "a" -1550 11158 2735 13558}
+		{start "b" -1550 11158 2735 13558}
+		{point "a1" 33 1000}
+		{point "a2" 549 1000}
+		{point "a3" 1000 1000}
+		{point "b1" 0 0}
+		{point "b2" 410 0}
+		{point "b3" 820 0}
+		{point "f1" 461 505}
+		{point "f2" 40 511}
+		{point "f3" 864 505}
+		{point "f4" 527 735}
+		{point "f5" 629 405}
+		{point "f6" 181 591}
+		{point "f7" 410 265}}
+
+	{map "high_command/4v4_flankenmaneuver" "Flanking Manoeuvre" 4
+		{missions}
+		{encounter "f1" "f5"}
+		{edge "a" "f6"}
+		{edge "b" "f9"}
+		{hold "a" "f6" "f7" "f8"}
+		{hold "b" "f6" "f7" "f8"}
+		{zone "a" -11100 -2700 13160 4800}
+		{zone "b" -11100 -2700 13160 4800}
+		{start "a" 17350 -2700 19750 4800}
+		{start "b" 17350 -2700 19750 4800}
+		{point "a1" 0 435}
+		{point "a2" 0 287}
+		{point "a3" 0 139}
+		{point "a4" 0 0}
+		{point "b1" 1000 443}
+		{point "b2" 1000 295}
+		{point "b3" 1000 148}
+		{point "b4" 1000 0}
+		{point "f1" 481 629}
+		{point "f2" 450 1000}
+		{point "f3" 495 36}
+		{point "f5" 544 472}
+		{point "f6" 180 215}
+		{point "f7" 610 582}
+		{point "f8" 390 245}
+		{point "f9" 820 221}}
+
+	{map "high_command/4v4_hochgebirge" "Hochgebirge" 4
+		{missions}
+		{encounter "f8" "f3"}
+		{edge "a" "f7"}
+		{edge "b" "f4"}
+		{hold "a" "f4" "f5" "f6"}
+		{hold "b" "f4" "f5" "f6"}
+		{zone "a" -11224 -3040 3764 6520}
+		{zone "b" -11224 -3040 3764 6520}
+		{start "a" 7284 -3040 9684 6520}
+		{start "b" 7284 -3040 9684 6520}
+		{point "a1" 0 1000}
+		{point "a2" 0 804}
+		{point "a3" 0 556}
+		{point "a4" 0 130}
+		{point "b1" 1000 878}
+		{point "b2" 1000 596}
+		{point "b3" 1000 256}
+		{point "b4" 1000 0}
+		{point "f2" 545 694}
+		{point "f3" 536 156}
+		{point "f4" 272 599}
+		{point "f5" 585 493}
+		{point "f6" 419 769}
+		{point "f7" 725 385}
+		{point "f8" 499 446}}
+
+	{map "high_command/5v5_factory" "Factory" 5
+		{missions}
+		{encounter "f4" "f2"}
+		{edge "a" "f9"}
+		{edge "b" "f6"}
+		{hold "a" "f6" "f7" "f8"}
+		{hold "b" "f6" "f7" "f8"}
+		{zone "a" -10366 -1861 12297 5906}
+		{zone "b" -10366 -1861 12297 5906}
+		{start "a" 16088 -1861 18488 5906}
+		{start "b" 16088 -1861 18488 5906}
+		{point "a1" 0 996}
+		{point "a2" 0 792}
+		{point "a3" 0 412}
+		{point "a4" 0 212}
+		{point "a5" 0 0}
+		{point "b1" 1000 1000}
+		{point "b2" 1000 748}
+		{point "b3" 1000 500}
+		{point "b4" 1000 280}
+		{point "b5" 1000 80}
+		{point "f1" 470 504}
+		{point "f2" 482 35}
+		{point "f3" 466 986}
+		{point "f4" 480 267}
+		{point "f5" 481 722}
+		{point "f6" 193 431}
+		{point "f7" 606 709}
+		{point "f8" 389 229}
+		{point "f9" 807 522}}
+
+	{map "high_command/3v3_okinawa" "mp/conquest/place/pac_river_plantation" 6
+		{missions}
+		{encounter "f1" "f10"}
+		{edge "a" "f15"}
+		{edge "b" "f14"}
+		{hold "a" "f14" "f13" "f8"}
+		{hold "b" "f14" "f13" "f8"}
+		{zone "a" -6120 -13979 4327 1126}
+		{zone "b" -6120 -13979 4327 1126}
+		{start "a" -6120 4646 4327 7046}
+		{start "b" -6120 4646 4327 7046}
+		{point "a1" 320 1000}
+		{point "a2" 455 1000}
+		{point "a3" 591 1000}
+		{point "a4" 729 1000}
+		{point "a5" 864 1000}
+		{point "a6" 1000 1000}
+		{point "b1" 0 0}
+		{point "b2" 136 0}
+		{point "b3" 279 0}
+		{point "b4" 415 0}
+		{point "b5" 550 0}
+		{point "b6" 699 0}
+		{point "f1" 495 496}
+		{point "f2" 42 583}
+		{point "f3" 951 414}
+		{point "f4" 471 643}
+		{point "f5" 512 345}
+		{point "f6" 127 700}
+		{point "f7" 875 297}
+		{point "f8" 823 589}
+		{point "f9" 173 409}
+		{point "f10" 717 458}
+		{point "f11" 256 542}
+		{point "f12" 482 565}
+		{point "f13" 501 421}
+		{point "f14" 669 730}
+		{point "f15" 346 270}}
+
+	{map "high_command/4v4_ga'an" "mp/conquest/place/green_coast" 5
+		{missions}
+		{encounter "f12" "f2"}
+		{edge "a" "f11"}
+		{edge "b" "f5"}
+		{hold "a" "f5" "f9" "f10"}
+		{hold "b" "f5" "f9" "f10"}
+		{zone "a" -9778 -4480 3076 4480}
+		{zone "b" -9778 -4480 3076 4480}
+		{start "a" 6596 -4480 8996 4480}
+		{start "b" 6596 -4480 8996 4480}
+		{point "a1" 0 1000}
+		{point "a2" 0 838}
+		{point "a3" 0 675}
+		{point "a4" 0 513}
+		{point "a5" 0 351}
+		{point "b1" 1000 779}
+		{point "b2" 1000 487}
+		{point "b3" 1000 325}
+		{point "b4" 1000 162}
+		{point "b5" 1000 0}
+		{point "f1" 385 65}
+		{point "f2" 530 495}
+		{point "f3" 685 930}
+		{point "f5" 312 738}
+		{point "f6" 672 669}
+		{point "f7" 400 286}
+		{point "f8" 521 281}
+		{point "f9" 575 465}
+		{point "f10" 425 538}
+		{point "f11" 692 236}
+		{point "f12" 501 743}}
+
+	{map "high_command/3v3_takama" "mp/conquest/place/pac_forest_road" 4
+		{missions}
+		{encounter "f1" "f9"}
+		{edge "a" "f11"}
+		{edge "b" "f10"}
+		{hold "a" "f10" "f4" "f5"}
+		{hold "b" "f10" "f4" "f5"}
+		{zone "a" -4449 -3838 4455 10578}
+		{zone "b" -4449 -3838 4455 10578}
+		{start "a" -4449 -9758 4455 -7358}
+		{start "b" -4449 -9758 4455 -7358}
+		{point "a1" 6 0}
+		{point "a2" 244 0}
+		{point "a3" 716 0}
+		{point "a4" 1000 0}
+		{point "b1" 6 1000}
+		{point "b2" 269 1000}
+		{point "b3" 705 1000}
+		{point "b4" 978 1000}
+		{point "f1" 516 502}
+		{point "f2" 980 459}
+		{point "f3" 0 523}
+		{point "f4" 817 575}
+		{point "f5" 199 422}
+		{point "f6" 753 403}
+		{point "f7" 231 598}
+		{point "f8" 276 514}
+		{point "f9" 748 487}
+		{point "f10" 491 277}
+		{point "f11" 570 720}}
+
+	{map "high_command/3v3_bir_hacheim" "mp/conquest/place/bir_hakeim" 5
+		{missions}
+		{encounter "f1" "f2"}
+		{edge "a" "f8"}
+		{edge "b" "f10"}
+		{hold "a" "f8" "f5" "f9"}
+		{hold "b" "f8" "f5" "f9"}
+		{zone "a" -10363 -5146 2534 12184}
+		{zone "b" -10363 -5146 2534 12184}
+		{start "a" -10363 -11066 2534 -8666}
+		{start "b" -10363 -11066 2534 -8666}
+		{point "a1" 0 0}
+		{point "a2" 334 0}
+		{point "a3" 629 0}
+		{point "a4" 811 0}
+		{point "a5" 997 0}
+		{point "b1" 34 1000}
+		{point "b2" 148 1000}
+		{point "b3" 263 1000}
+		{point "b4" 513 1000}
+		{point "b5" 938 1000}
+		{point "f1" 591 488}
+		{point "f2" 152 484}
+		{point "f3" 1000 495}
+		{point "f4" 356 385}
+		{point "f5" 356 583}
+		{point "f6" 750 614}
+		{point "f7" 793 376}
+		{point "f8" 554 243}
+		{point "f9" 645 407}
+		{point "f10" 379 757}}
+
+	{map "high_command/3v3_sidi_abdel_rahman" "mp/conquest/place/sidi_abd_el_rahman" 3
+		{missions}
+		{encounter "f1" "f3"}
+		{edge "a" "f10"}
+		{edge "b" "f12"}
+		{hold "a" "f10" "f11" "f5"}
+		{hold "b" "f10" "f11" "f5"}
+		{zone "a" -10756 -7404 7610 -361}
+		{zone "b" -10756 -7404 7610 -361}
+		{start "a" 11130 -7404 13530 -361}
+		{start "b" 11130 -7404 13530 -361}
+		{point "a1" 0 1000}
+		{point "a2" 0 647}
+		{point "a3" 0 265}
+		{point "b1" 1000 843}
+		{point "b2" 1000 510}
+		{point "b3" 1000 133}
+		{point "f1" 520 472}
+		{point "f2" 573 933}
+		{point "f3" 464 21}
+		{point "f4" 643 457}
+		{point "f5" 399 484}
+		{point "f6" 590 0}
+		{point "f7" 448 938}
+		{point "f8" 343 39}
+		{point "f9" 703 926}
+		{point "f10" 232 637}
+		{point "f11" 596 674}
+		{point "f12" 768 495}}
+
+	{map "high_command/5v5_rustle_of_sands" "mp/conquest/place/rustle_of_sands" 5
+		{missions}
+		{encounter "f1" "f11"}
+		{edge "a" "f12"}
+		{edge "b" "f13"}
+		{hold "a" "f12" "f8" "f9"}
+		{hold "b" "f12" "f8" "f9"}
+		{zone "a" -7304 -4598 4424 11476}
+		{zone "b" -7304 -4598 4424 11476}
+		{start "a" -7304 -10518 4424 -8118}
+		{start "b" -7304 -10518 4424 -8118}
+		{point "a1" 0 0}
+		{point "a2" 119 0}
+		{point "a3" 239 0}
+		{point "a4" 358 0}
+		{point "a5" 477 0}
+		{point "b1" 523 1000}
+		{point "b2" 642 1000}
+		{point "b3" 761 1000}
+		{point "b4" 881 1000}
+		{point "b5" 1000 1000}
+		{point "f1" 499 499}
+		{point "f2" 213 536}
+		{point "f3" 795 460}
+		{point "f4" 447 627}
+		{point "f5" 541 373}
+		{point "f6" 160 664}
+		{point "f7" 843 334}
+		{point "f8" 743 588}
+		{point "f9" 255 409}
+		{point "f10" 359 517}
+		{point "f11" 639 483}
+		{point "f12" 239 257}
+		{point "f13" 769 743}}
+
+	{map "high_command/5v5_medenine" "mp/conquest/place/medenine" 5
+		{missions}
+		{encounter "f1" "f11"}
+		{edge "a" "f13"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f8" "f6"}
+		{hold "b" "f12" "f8" "f6"}
+		{zone "a" -4946 -5426 10220 5418}
+		{zone "b" -4946 -5426 10220 5418}
+		{start "a" -10866 -5426 -8466 5418}
+		{start "b" -10866 -5426 -8466 5418}
+		{point "a1" 1000 1000}
+		{point "a2" 1000 744}
+		{point "a3" 1000 567}
+		{point "a4" 1000 292}
+		{point "a5" 1000 8}
+		{point "b1" 0 869}
+		{point "b2" 0 664}
+		{point "b3" 0 456}
+		{point "b4" 0 289}
+		{point "b5" 0 0}
+		{point "f1" 501 483}
+		{point "f2" 525 918}
+		{point "f3" 480 78}
+		{point "f4" 412 883}
+		{point "f5" 614 67}
+		{point "f6" 564 680}
+		{point "f7" 437 298}
+		{point "f8" 403 545}
+		{point "f9" 602 406}
+		{point "f10" 480 694}
+		{point "f11" 523 275}
+		{point "f12" 731 549}
+		{point "f13" 272 438}}
+
+	{map "high_command/5v5_farmland" "mp/conquest/place/farmland" 5
+		{missions}
+		{encounter "f9" "f16"}
+		{edge "a" "f19"}
+		{edge "b" "f18"}
+		{hold "a" "f18" "f7" "f4"}
+		{hold "b" "f18" "f7" "f4"}
+		{zone "a" -7117 -8529 4647 8320}
+		{zone "b" -7117 -8529 4647 8320}
+		{start "a" -7117 -14449 4647 -12049}
+		{start "b" -7117 -14449 4647 -12049}
+		{point "a1" 205 0}
+		{point "a2" 330 0}
+		{point "a3" 455 0}
+		{point "a4" 610 0}
+		{point "a5" 748 0}
+		{point "b1" 147 1000}
+		{point "b2" 272 1000}
+		{point "b3" 397 1000}
+		{point "b4" 523 1000}
+		{point "b5" 648 1000}
+		{point "f1" 501 505}
+		{point "f2" 378 505}
+		{point "f3" 629 504}
+		{point "f4" 498 441}
+		{point "f5" 217 565}
+		{point "f6" 792 442}
+		{point "f7" 503 567}
+		{point "f8" 254 507}
+		{point "f9" 754 503}
+		{point "f10" 215 440}
+		{point "f11" 788 561}
+		{point "f12" 88 441}
+		{point "f13" 915 559}
+		{point "f14" 1000 500}
+		{point "f15" 0 504}
+		{point "f16" 879 502}
+		{point "f17" 126 505}
+		{point "f18" 469 248}
+		{point "f19" 397 752}}
+
+	{map "high_command/4v4_gu_stalingrad" "mp/conquest/place/stalingrad_centre" 4
+		{missions}
+		{encounter "f1" "f4"}
+		{edge "a" "f11"}
+		{edge "b" "f10"}
+		{hold "a" "f10" "f2" "f3"}
+		{hold "b" "f10" "f2" "f3"}
+		{zone "a" -4184 -15840 4096 2878}
+		{zone "b" -4184 -15840 4096 2878}
+		{start "a" -4184 6398 4096 8798}
+		{start "b" -4184 6398 4096 8798}
+		{point "a1" 163 1000}
+		{point "a2" 370 1000}
+		{point "a3" 603 1000}
+		{point "a4" 810 1000}
+		{point "b1" 258 0}
+		{point "b2" 465 0}
+		{point "b3" 698 0}
+		{point "b4" 964 0}
+		{point "f1" 498 497}
+		{point "f2" 592 411}
+		{point "f3" 394 583}
+		{point "f4" 94 497}
+		{point "f5" 921 498}
+		{point "f6" 1000 571}
+		{point "f7" 0 434}
+		{point "f8" 692 497}
+		{point "f9" 308 496}
+		{point "f10" 486 772}
+		{point "f11" 596 228}}
+
+	{map "high_command/4v4_kurchatov" "mp/conquest/place/kurchatov" 4
+		{missions}
+		{encounter "f3" "f7"}
+		{edge "a" "f14"}
+		{edge "b" "f15"}
+		{hold "a" "f14" "f4" "f2"}
+		{hold "b" "f14" "f4" "f2"}
+		{zone "a" -6728 -4941 12736 5292}
+		{zone "b" -6728 -4941 12736 5292}
+		{start "a" -12648 -4941 -10248 5292}
+		{start "b" -12648 -4941 -10248 5292}
+		{point "a1" 1000 1000}
+		{point "a2" 1000 849}
+		{point "a3" 1000 151}
+		{point "a4" 1000 0}
+		{point "b1" 0 964}
+		{point "b2" 0 813}
+		{point "b3" 0 187}
+		{point "b4" 0 18}
+		{point "f1" 446 261}
+		{point "f2" 599 472}
+		{point "f3" 502 478}
+		{point "f4" 408 474}
+		{point "f5" 543 283}
+		{point "f6" 502 879}
+		{point "f7" 502 77}
+		{point "f8" 563 645}
+		{point "f9" 462 669}
+		{point "f10" 411 834}
+		{point "f11" 409 80}
+		{point "f12" 594 80}
+		{point "f13" 592 866}
+		{point "f14" 779 519}
+		{point "f15" 221 534}}
+
+	{map "high_command/4v4_poland" "mp/conquest/place/polish_fields" 4
+		{missions}
+		{encounter "f1" "f5"}
+		{edge "a" "f13"}
+		{edge "b" "f10"}
+		{hold "a" "f10" "f11" "f12"}
+		{hold "b" "f10" "f11" "f12"}
+		{zone "a" -6067 -8466 6069 13930}
+		{zone "b" -6067 -8466 6069 13930}
+		{start "a" -6067 -14590 6069 -12190}
+		{start "b" -6067 -14590 6069 -12190}
+		{point "a1" 0 0}
+		{point "a2" 114 0}
+		{point "a3" 229 0}
+		{point "a4" 364 0}
+		{point "a5" 590 0}
+		{point "a6" 753 0}
+		{point "a7" 867 0}
+		{point "a8" 995 0}
+		{point "b1" 0 1000}
+		{point "b2" 114 1000}
+		{point "b3" 229 1000}
+		{point "b4" 343 1000}
+		{point "b5" 650 1000}
+		{point "b6" 771 1000}
+		{point "b7" 886 1000}
+		{point "b8" 1000 1000}
+		{point "f1" 495 493}
+		{point "f4" 62 436}
+		{point "f5" 937 550}
+		{point "f6" 850 383}
+		{point "f7" 158 581}
+		{point "f8" 242 707}
+		{point "f9" 732 239}
+		{point "f10" 489 195}
+		{point "f11" 464 603}
+		{point "f12" 501 394}
+		{point "f13" 543 804}}
+
+	{map "high_command/4v4_country_roads" "mp/conquest/place/country_roads" 4
+		{missions}
+		{encounter "f1" "f2"}
+		{edge "a" "f14"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f13" "f9"}
+		{hold "b" "f12" "f13" "f9"}
+		{zone "a" -4489 -5860 4425 13280}
+		{zone "b" -4489 -5860 4425 13280}
+		{start "a" -4489 -11780 4425 -9380}
+		{start "b" -4489 -11780 4425 -9380}
+		{point "a1" 13 0}
+		{point "a2" 176 0}
+		{point "a3" 339 0}
+		{point "a4" 502 0}
+		{point "a5" 707 0}
+		{point "a6" 938 0}
+		{point "b1" 0 1000}
+		{point "b2" 176 1000}
+		{point "b3" 339 1000}
+		{point "b4" 502 1000}
+		{point "b5" 837 1000}
+		{point "b6" 1000 1000}
+		{point "f1" 528 507}
+		{point "f2" 166 492}
+		{point "f3" 891 522}
+		{point "f5" 462 358}
+		{point "f6" 180 585}
+		{point "f7" 848 413}
+		{point "f8" 833 613}
+		{point "f9" 98 395}
+		{point "f10" 178 686}
+		{point "f11" 829 313}
+		{point "f12" 446 224}
+		{point "f13" 499 598}
+		{point "f14" 476 776}}
+
+	{map "high_command/4v4_bulge" "mp/conquest/place/bulge_forest" 4
+		{missions}
+		{encounter "f1" "f2"}
+		{edge "a" "f15"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f13" "f14"}
+		{hold "b" "f12" "f13" "f14"}
+		{zone "a" -14430 -8479 15332 3370}
+		{zone "b" -14430 -8479 15332 3370}
+		{start "a" 20898 -8479 23298 3370}
+		{start "b" 20898 -8479 23298 3370}
+		{point "a1" 0 866}
+		{point "a2" 0 338}
+		{point "a3" 0 217}
+		{point "a4" 0 24}
+		{point "b1" 1000 980}
+		{point "b2" 1000 782}
+		{point "b3" 1000 659}
+		{point "b4" 1000 0}
+		{point "f1" 498 514}
+		{point "f2" 499 1000}
+		{point "f3" 498 9}
+		{point "f4" 555 450}
+		{point "f5" 442 581}
+		{point "f6" 411 171}
+		{point "f7" 577 804}
+		{point "f8" 327 498}
+		{point "f9" 671 496}
+		{point "f10" 574 177}
+		{point "f11" 422 805}
+		{point "f12" 149 361}
+		{point "f13" 620 356}
+		{point "f14" 381 512}
+		{point "f15" 851 605}}
+
+	{map "high_command/4v4_bastogne2" "mp/conquest/place/bastogne" 4
+		{missions}
+		{encounter "f1" "f12"}
+		{edge "a" "f17"}
+		{edge "b" "f3"}
+		{hold "a" "f3" "f7" "f8"}
+		{hold "b" "f3" "f7" "f8"}
+		{zone "a" -8398 -10445 14070 10293}
+		{zone "b" -8398 -10445 14070 10293}
+		{start "a" -14540 -10445 -12140 10293}
+		{start "b" -14540 -10445 -12140 10293}
+		{point "a1" 1000 830}
+		{point "a2" 1000 630}
+		{point "a3" 1000 332}
+		{point "a4" 1000 108}
+		{point "b1" 0 854}
+		{point "b2" 0 588}
+		{point "b3" 0 350}
+		{point "b4" 0 104}
+		{point "f1" 501 484}
+		{point "f2" 486 633}
+		{point "f3" 801 475}
+		{point "f4" 530 580}
+		{point "f5" 445 389}
+		{point "f6" 444 576}
+		{point "f7" 394 483}
+		{point "f8" 606 483}
+		{point "f9" 506 351}
+		{point "f10" 540 403}
+		{point "f11" 547 1000}
+		{point "f12" 496 926}
+		{point "f13" 431 894}
+		{point "f14" 491 802}
+		{point "f15" 536 790}
+		{point "f16" 438 740}
+		{point "f17" 199 474}
+		{point "f18" 508 215}
+		{point "f19" 442 139}
+		{point "f20" 509 87}
+		{point "f21" 546 0}}
+
+	{map "high_command/4v4_rochefort" "mp/conquest/place/rochefort" 4
+		{missions}
+		{encounter "f1" "f11"}
+		{edge "a" "f15"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f13" "f14"}
+		{hold "b" "f12" "f13" "f14"}
+		{zone "a" -6648 -7731 3538 14670}
+		{zone "b" -6648 -7731 3538 14670}
+		{start "a" -6648 -13856 3538 -11456}
+		{start "b" -6648 -13856 3538 -11456}
+		{point "a1" 198 0}
+		{point "a2" 346 0}
+		{point "a3" 495 0}
+		{point "a4" 644 0}
+		{point "b1" 224 1000}
+		{point "b2" 373 1000}
+		{point "b3" 522 1000}
+		{point "b4" 670 1000}
+		{point "f1" 543 497}
+		{point "f2" 0 494}
+		{point "f3" 1000 498}
+		{point "f4" 458 430}
+		{point "f5" 649 537}
+		{point "f6" 167 444}
+		{point "f7" 938 544}
+		{point "f8" 108 541}
+		{point "f9" 875 444}
+		{point "f10" 315 495}
+		{point "f11" 756 497}
+		{point "f12" 421 195}
+		{point "f13" 476 606}
+		{point "f14" 295 394}
+		{point "f15" 447 805}}
+
+	{map "high_command/4v4_depot" "mp/conquest/place/rail_depot" 4
+		{missions}
+		{encounter "f1" "f2"}
+		{edge "a" "f13"}
+		{edge "b" "f10"}
+		{hold "a" "f10" "f11" "f12"}
+		{hold "b" "f10" "f11" "f12"}
+		{zone "a" -2602 -9130 6435 11550}
+		{zone "b" -2602 -9130 6435 11550}
+		{start "a" -2602 -15050 6435 -12650}
+		{start "b" -2602 -15050 6435 -12650}
+		{point "a1" 0 0}
+		{point "a2" 329 0}
+		{point "a3" 695 0}
+		{point "a4" 1000 0}
+		{point "b1" 33 1000}
+		{point "b2" 347 1000}
+		{point "b3" 732 1000}
+		{point "b4" 967 1000}
+		{point "f1" 538 496}
+		{point "f2" 126 494}
+		{point "f3" 917 493}
+		{point "f4" 688 438}
+		{point "f5" 328 550}
+		{point "f6" 324 441}
+		{point "f7" 727 547}
+		{point "f10" 461 215}
+		{point "f11" 288 604}
+		{point "f12" 482 398}
+		{point "f13" 520 785}}
+
+	{map "high_command/5v5_disaster" "mp/conquest/place/highway" 5
+		{missions}
+		{encounter "f1" "f11"}
+		{edge "a" "f18"}
+		{edge "b" "f19"}
+		{hold "a" "f18" "f12" "f7"}
+		{hold "b" "f18" "f12" "f7"}
+		{zone "a" -4298 -9994 6666 13400}
+		{zone "b" -4298 -9994 6666 13400}
+		{start "a" -4298 -16368 6666 -13968}
+		{start "b" -4298 -16368 6666 -13968}
+		{point "a1" 0 0}
+		{point "a2" 128 0}
+		{point "a3" 274 0}
+		{point "a4" 405 0}
+		{point "a5" 572 0}
+		{point "a6" 710 0}
+		{point "a7" 851 0}
+		{point "a8" 982 0}
+		{point "b1" 44 1000}
+		{point "b2" 172 1000}
+		{point "b3" 349 1000}
+		{point "b4" 487 1000}
+		{point "b5" 615 1000}
+		{point "b6" 744 1000}
+		{point "b7" 872 1000}
+		{point "b8" 1000 1000}
+		{point "f1" 481 489}
+		{point "f2" 229 397}
+		{point "f3" 767 582}
+		{point "f4" 70 489}
+		{point "f5" 864 489}
+		{point "f6" 396 431}
+		{point "f7" 562 399}
+		{point "f8" 365 553}
+		{point "f9" 543 547}
+		{point "f10" 291 489}
+		{point "f11" 684 489}
+		{point "f12" 139 608}
+		{point "f13" 754 379}
+		{point "f14" 44 427}
+		{point "f15" 958 583}
+		{point "f16" 3 546}
+		{point "f17" 936 404}
+		{point "f18" 490 187}
+		{point "f19" 535 813}}
+
+	{map "high_command/4v4_gold_rush" "mp/conquest/place/desert_ridges" 4
+		{missions}
+		{encounter "f1" "f2"}
+		{edge "a" "f13"}
+		{edge "b" "f10"}
+		{hold "a" "f10" "f11" "f12"}
+		{hold "b" "f10" "f11" "f12"}
+		{zone "a" -7045 -6528 6690 12478}
+		{zone "b" -7045 -6528 6690 12478}
+		{start "a" -7045 -12448 6690 -10048}
+		{start "b" -7045 -12448 6690 -10048}
+		{point "a1" 565 0}
+		{point "a2" 796 0}
+		{point "a3" 896 0}
+		{point "a4" 1000 0}
+		{point "b1" 0 1000}
+		{point "b2" 100 1000}
+		{point "b3" 200 1000}
+		{point "b4" 299 1000}
+		{point "f1" 504 495}
+		{point "f2" 787 485}
+		{point "f3" 263 509}
+		{point "f4" 783 648}
+		{point "f5" 213 354}
+		{point "f6" 791 356}
+		{point "f7" 257 647}
+		{point "f10" 814 225}
+		{point "f11" 532 597}
+		{point "f12" 500 395}
+		{point "f13" 150 775}}
+
+	{map "high_command/3v3_tobruk_outskirts" "mp/conquest/place/tobruk_outskirts" 3
+		{missions}
+		{encounter "f2" "f14"}
+		{edge "a" "f21"}
+		{edge "b" "f18"}
+		{hold "a" "f18" "f19" "f20"}
+		{hold "b" "f18" "f19" "f20"}
+		{zone "a" -6000 -9961 6000 17302}
+		{zone "b" -6000 -9961 6000 17302}
+		{start "a" -6000 -17302 6000 -14902}
+		{start "b" -6000 -17302 6000 -14902}
+		{point "a1" 571 0}
+		{point "a2" 741 0}
+		{point "a3" 911 0}
+		{point "b1" 361 1000}
+		{point "b2" 531 1000}
+		{point "b3" 700 1000}
+		{point "f1" 746 509}
+		{point "f2" 577 513}
+		{point "f3" 914 505}
+		{point "f4" 644 474}
+		{point "f6" 812 470}
+		{point "f7" 831 534}
+		{point "f8" 403 509}
+		{point "f9" 4 540}
+		{point "f10" 475 478}
+		{point "f11" 1000 530}
+		{point "f12" 297 465}
+		{point "f13" 770 569}
+		{point "f14" 0 487}
+		{point "f16" 605 562}
+		{point "f17" 291 552}
+		{point "f18" 741 160}
+		{point "f19" 578 616}
+		{point "f20" 823 384}
+		{point "f21" 531 840}}
+
+	{map "high_command/3v3_cirenaica" "mp/conquest/place/cyrenaica" 3
+		{missions}
+		{encounter "f10" "f1"}
+		{edge "a" "f15"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f13" "f14"}
+		{hold "b" "f12" "f13" "f14"}
+		{zone "a" -7980 -2156 5448 21480}
+		{zone "b" -7980 -2156 5448 21480}
+		{start "a" -7980 -8590 5448 -6190}
+		{start "b" -7980 -8590 5448 -6190}
+		{point "a1" 204 0}
+		{point "a2" 349 0}
+		{point "a3" 594 0}
+		{point "a4" 739 0}
+		{point "a5" 883 0}
+		{point "b1" 233 1000}
+		{point "b2" 378 1000}
+		{point "b3" 522 1000}
+		{point "b4" 667 1000}
+		{point "b5" 811 1000}
+		{point "f1" 473 508}
+		{point "f2" 109 482}
+		{point "f3" 817 529}
+		{point "f4" 283 561}
+		{point "f5" 635 441}
+		{point "f6" 0 542}
+		{point "f7" 1000 467}
+		{point "f8" 642 586}
+		{point "f9" 286 419}
+		{point "f10" 292 494}
+		{point "f11" 641 518}
+		{point "f12" 554 185}
+		{point "f13" 460 609}
+		{point "f14" 693 391}
+		{point "f15" 522 815}}
+
+	{map "high_command/5x5_greece" "mp/conquest/place/river_crossing" 5
+		{missions}
+		{encounter "f16" "f8"}
+		{edge "a" "f14"}
+		{edge "b" "f15"}
+		{hold "a" "f14" "f13" "f7"}
+		{hold "b" "f14" "f13" "f7"}
+		{zone "a" -6420 -11160 6523 18636}
+		{zone "b" -6420 -11160 6523 18636}
+		{start "a" -6420 -19134 6523 -16734}
+		{start "b" -6420 -19134 6523 -16734}
+		{point "a1" 0 0}
+		{point "a2" 109 0}
+		{point "a3" 218 0}
+		{point "a4" 347 0}
+		{point "a5" 456 0}
+		{point "b1" 563 1000}
+		{point "b2" 672 1000}
+		{point "b3" 782 1000}
+		{point "b4" 891 1000}
+		{point "b5" 1000 1000}
+		{point "f2" 21 820}
+		{point "f3" 933 208}
+		{point "f4" 196 674}
+		{point "f5" 772 311}
+		{point "f6" 516 596}
+		{point "f7" 468 370}
+		{point "f8" 129 477}
+		{point "f9" 866 471}
+		{point "f10" 360 552}
+		{point "f11" 609 411}
+		{point "f12" 253 343}
+		{point "f13" 711 614}
+		{point "f14" 226 146}
+		{point "f15" 782 854}
+		{point "f16" 517 499}}
+
+	{map "high_command/5v5_astrakhan" "mp/conquest/place/astrakhan" 5
+		{missions}
+		{encounter "f1" "f3"}
+		{edge "a" "f14"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f13" "f4"}
+		{hold "b" "f12" "f13" "f4"}
+		{zone "a" -5840 -13206 6138 5716}
+		{zone "b" -5840 -13206 6138 5716}
+		{start "a" -5840 9236 6138 11636}
+		{start "b" -5840 9236 6138 11636}
+		{point "a1" 41 1000}
+		{point "a2" 202 1000}
+		{point "a3" 493 1000}
+		{point "a4" 692 1000}
+		{point "a5" 941 1000}
+		{point "b1" 57 0}
+		{point "b2" 391 0}
+		{point "b3" 510 0}
+		{point "b4" 654 0}
+		{point "b5" 950 0}
+		{point "f1" 505 498}
+		{point "f2" 943 500}
+		{point "f3" 77 495}
+		{point "f4" 401 570}
+		{point "f5" 243 453}
+		{point "f6" 757 546}
+		{point "f7" 607 427}
+		{point "f8" 1000 572}
+		{point "f9" 0 437}
+		{point "f10" 190 563}
+		{point "f11" 813 438}
+		{point "f12" 474 774}
+		{point "f13" 504 403}
+		{point "f14" 512 226}}
+
+	{map "high_command/5v5_stalingrad_tractor_factory" "mp/conquest/place/tractor_factory" 5
+		{missions}
+		{encounter "f7" "f6"}
+		{edge "a" "f24"}
+		{edge "b" "f26"}
+		{hold "a" "f24" "f25" "f16"}
+		{hold "b" "f24" "f25" "f16"}
+		{zone "a" -12300 -6582 6480 6823}
+		{zone "b" -12300 -6582 6480 6823}
+		{start "a" 10000 -6582 12400 6823}
+		{start "b" 10000 -6582 12400 6823}
+		{point "a1" 0 987}
+		{point "a2" 0 752}
+		{point "a3" 0 502}
+		{point "a4" 0 253}
+		{point "a5" 0 0}
+		{point "b1" 1000 996}
+		{point "b2" 1000 752}
+		{point "b3" 1000 498}
+		{point "b4" 1000 253}
+		{point "b5" 1000 4}
+		{point "f1" 558 875}
+		{point "f2" 558 626}
+		{point "f3" 558 377}
+		{point "f4" 558 128}
+		{point "f5" 498 1000}
+		{point "f6" 498 751}
+		{point "f7" 498 502}
+		{point "f8" 498 253}
+		{point "f9" 498 4}
+		{point "f10" 438 875}
+		{point "f11" 438 626}
+		{point "f12" 438 377}
+		{point "f13" 438 128}
+		{point "f14" 378 4}
+		{point "f15" 378 253}
+		{point "f16" 378 502}
+		{point "f17" 378 751}
+		{point "f18" 378 1000}
+		{point "f19" 618 1000}
+		{point "f20" 618 751}
+		{point "f22" 618 253}
+		{point "f23" 618 4}
+		{point "f24" 238 499}
+		{point "f25" 597 491}
+		{point "f26" 767 501}}
+
+	{map "high_command/6v6_prokhorovka" "mp/conquest/place/prokhorovka" 6
+		{missions}
+		{encounter "f7" "f4"}
+		{edge "a" "f15"}
+		{edge "b" "f14"}
+		{hold "a" "f14" "f9" "f5"}
+		{hold "b" "f14" "f9" "f5"}
+		{zone "a" -5447 -10338 5421 10356}
+		{zone "b" -5447 -10338 5421 10356}
+		{start "a" -5447 -16258 5421 -13858}
+		{start "b" -5447 -16258 5421 -13858}
+		{point "a1" 17 0}
+		{point "a2" 166 0}
+		{point "a3" 300 0}
+		{point "a4" 434 0}
+		{point "a5" 567 0}
+		{point "a6" 704 0}
+		{point "a7" 837 0}
+		{point "a8" 976 0}
+		{point "b1" 14 1000}
+		{point "b2" 148 1000}
+		{point "b3" 295 1000}
+		{point "b4" 428 1000}
+		{point "b5" 562 1000}
+		{point "b6" 696 1000}
+		{point "b7" 829 1000}
+		{point "b8" 971 1000}
+		{point "f1" 0 549}
+		{point "f2" 19 463}
+		{point "f3" 254 594}
+		{point "f4" 257 498}
+		{point "f5" 200 391}
+		{point "f6" 361 446}
+		{point "f7" 490 498}
+		{point "f8" 643 541}
+		{point "f9" 798 602}
+		{point "f10" 785 494}
+		{point "f11" 781 403}
+		{point "f12" 1000 553}
+		{point "f13" 991 436}
+		{point "f14" 500 210}
+		{point "f15" 493 790}}
+
+	{map "high_command/6v6_kalinina" "mp/conquest/place/kalinina" 6
+		{missions}
+		{encounter "f2" "f5"}
+		{edge "a" "f15"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f13" "f14"}
+		{hold "b" "f12" "f13" "f14"}
+		{zone "a" -9332 -6912 5520 12798}
+		{zone "b" -9332 -6912 5520 12798}
+		{start "a" -9332 -12832 5520 -10432}
+		{start "b" -9332 -12832 5520 -10432}
+		{point "a1" 239 0}
+		{point "a2" 349 0}
+		{point "a3" 458 0}
+		{point "a4" 583 0}
+		{point "a5" 693 0}
+		{point "a6" 803 0}
+		{point "b1" 230 1000}
+		{point "b2" 340 1000}
+		{point "b3" 450 1000}
+		{point "b4" 566 1000}
+		{point "b5" 676 1000}
+		{point "b6" 788 1000}
+		{point "f1" 508 515}
+		{point "f2" 249 495}
+		{point "f3" 757 512}
+		{point "f4" 1000 519}
+		{point "f5" 0 499}
+		{point "f6" 902 458}
+		{point "f7" 356 567}
+		{point "f8" 119 430}
+		{point "f9" 90 563}
+		{point "f10" 641 451}
+		{point "f11" 867 567}
+		{point "f12" 521 219}
+		{point "f13" 685 599}
+		{point "f14" 489 401}
+		{point "f15" 508 781}}
+
+	{map "high_command/6v6_pomorze" "mp/conquest/place/pomorze" 6
+		{missions}
+		{encounter "f1" "f9"}
+		{edge "a" "f15"}
+		{edge "b" "f14"}
+		{hold "a" "f14" "f11" "f7"}
+		{hold "b" "f14" "f11" "f7"}
+		{zone "a" -6067 -8466 6069 13930}
+		{zone "b" -6067 -8466 6069 13930}
+		{start "a" -6067 -14590 6069 -12190}
+		{start "b" -6067 -14590 6069 -12190}
+		{point "a1" 0 0}
+		{point "a2" 114 0}
+		{point "a3" 229 0}
+		{point "a4" 343 0}
+		{point "a5" 458 0}
+		{point "a6" 572 0}
+		{point "b1" 426 1000}
+		{point "b2" 540 1000}
+		{point "b3" 657 1000}
+		{point "b4" 771 1000}
+		{point "b5" 886 1000}
+		{point "b6" 1000 1000}
+		{point "f1" 506 487}
+		{point "f2" 829 350}
+		{point "f3" 179 626}
+		{point "f4" 666 559}
+		{point "f5" 335 417}
+		{point "f6" 291 577}
+		{point "f7" 729 394}
+		{point "f8" 201 490}
+		{point "f9" 808 486}
+		{point "f10" 509 361}
+		{point "f11" 493 624}
+		{point "f12" 603 444}
+		{point "f13" 395 530}
+		{point "f14" 286 195}
+		{point "f15" 713 804}}
+
+	{map "high_command/6v6_vistula_river" "mp/conquest/place/vistula_river" 6
+		{missions}
+		{encounter "f1" "f8"}
+		{edge "a" "f15"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f9" "f10"}
+		{hold "b" "f12" "f9" "f10"}
+		{zone "a" -7200 -6582 7200 12502}
+		{zone "b" -7200 -6582 7200 12502}
+		{start "a" -7200 -12502 7200 -10102}
+		{start "b" -7200 -12502 7200 -10102}
+		{point "a1" 0 0}
+		{point "a2" 95 0}
+		{point "a3" 189 0}
+		{point "a4" 314 0}
+		{point "a5" 409 0}
+		{point "a6" 504 0}
+		{point "b1" 449 1000}
+		{point "b2" 585 1000}
+		{point "b3" 716 1000}
+		{point "b4" 811 1000}
+		{point "b5" 905 1000}
+		{point "b6" 1000 1000}
+		{point "f1" 500 501}
+		{point "f2" 310 596}
+		{point "f3" 124 696}
+		{point "f4" 685 404}
+		{point "f5" 865 310}
+		{point "f6" 112 603}
+		{point "f7" 291 726}
+		{point "f8" 329 503}
+		{point "f9" 496 611}
+		{point "f10" 510 391}
+		{point "f11" 674 501}
+		{point "f12" 197 225}
+		{point "f13" 884 398}
+		{point "f14" 696 266}
+		{point "f15" 744 775}}
+
+	{map "high_command/6v6_lublin" "mp/conquest/place/lublin" 6
+		{missions}
+		{encounter "f1" "f2"}
+		{edge "a" "f16"}
+		{edge "b" "f19"}
+		{hold "a" "f16" "f17" "f18"}
+		{hold "b" "f16" "f17" "f18"}
+		{zone "a" -8492 -7800 14834 7800}
+		{zone "b" -8492 -7800 14834 7800}
+		{start "a" -14848 -7800 -12448 7800}
+		{start "b" -14848 -7800 -12448 7800}
+		{point "a1" 1000 453}
+		{point "a2" 1000 362}
+		{point "a3" 1000 272}
+		{point "a4" 1000 181}
+		{point "a5" 1000 91}
+		{point "a6" 1000 0}
+		{point "b1" 0 991}
+		{point "b2" 0 900}
+		{point "b3" 0 809}
+		{point "b4" 0 719}
+		{point "b5" 0 628}
+		{point "b6" 0 538}
+		{point "f1" 501 514}
+		{point "f2" 501 291}
+		{point "f3" 500 735}
+		{point "f4" 501 937}
+		{point "f5" 500 64}
+		{point "f6" 421 779}
+		{point "f7" 588 245}
+		{point "f10" 347 21}
+		{point "f11" 667 1000}
+		{point "f12" 400 125}
+		{point "f13" 609 911}
+		{point "f14" 433 265}
+		{point "f15" 575 773}
+		{point "f16" 813 226}
+		{point "f17" 392 507}
+		{point "f18" 608 507}
+		{point "f19" 187 787}}
+
+	{map "high_command/6v6_westland" "mp/conquest/place/westland" 6
+		{missions}
+		{encounter "f10" "f7"}
+		{edge "a" "f13"}
+		{edge "b" "f18"}
+		{hold "a" "f13" "f5" "f14"}
+		{hold "b" "f13" "f5" "f14"}
+		{zone "a" -7558 -6280 6823 12602}
+		{zone "b" -7558 -6280 6823 12602}
+		{start "a" -7558 -12200 6823 -9800}
+		{start "b" -7558 -12200 6823 -9800}
+		{point "a1" 238 0}
+		{point "a2" 333 0}
+		{point "a3" 429 0}
+		{point "a4" 524 0}
+		{point "a5" 619 0}
+		{point "a6" 718 0}
+		{point "b1" 291 1000}
+		{point "b2" 387 1000}
+		{point "b3" 482 1000}
+		{point "b4" 577 1000}
+		{point "b5" 673 1000}
+		{point "b6" 768 1000}
+		{point "f1" 669 497}
+		{point "f2" 790 359}
+		{point "f3" 272 639}
+		{point "f4" 356 431}
+		{point "f5" 353 565}
+		{point "f6" 986 506}
+		{point "f7" 272 501}
+		{point "f8" 0 502}
+		{point "f9" 800 629}
+		{point "f10" 455 499}
+		{point "f12" 557 559}
+		{point "f13" 477 226}
+		{point "f14" 502 403}
+		{point "f15" 6 423}
+		{point "f16" 3 592}
+		{point "f17" 991 425}
+		{point "f18" 530 773}
+		{point "f19" 1000 593}
+		{point "f20" 198 370}}
+
+	{map "high_command/5v5_castle" "mp/conquest/place/the_castle" 5
+		{missions}
+		{encounter "f1" "f2"}
+		{edge "a" "f13"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f7" "f6"}
+		{hold "b" "f12" "f7" "f6"}
+		{zone "a" -8335 -12610 6532 9956}
+		{zone "b" -8335 -12610 6532 9956}
+		{start "a" -8335 13722 6532 16122}
+		{start "b" -8335 13722 6532 16122}
+		{point "a1" 112 1000}
+		{point "a2" 288 1000}
+		{point "a3" 426 1000}
+		{point "a4" 597 1000}
+		{point "a5" 960 1000}
+		{point "b1" 54 0}
+		{point "b2" 394 0}
+		{point "b3" 638 0}
+		{point "b4" 780 0}
+		{point "b5" 953 0}
+		{point "f1" 487 501}
+		{point "f2" 951 497}
+		{point "f3" 60 499}
+		{point "f4" 202 543}
+		{point "f5" 266 430}
+		{point "f6" 347 593}
+		{point "f7" 623 401}
+		{point "f8" 704 566}
+		{point "f9" 796 456}
+		{point "f10" 1000 583}
+		{point "f11" 0 410}
+		{point "f12" 477 806}
+		{point "f13" 564 194}}
+
+	{map "high_command/6v6_bulge" "mp/conquest/place/bulge" 6
+		{missions}
+		{encounter "f1" "f7"}
+		{edge "a" "f14"}
+		{edge "b" "f16"}
+		{hold "a" "f14" "f15" "f4"}
+		{hold "b" "f14" "f15" "f4"}
+		{zone "a" -7672 -8118 13788 8638}
+		{zone "b" -7672 -8118 13788 8638}
+		{start "a" -13592 -8118 -11192 8638}
+		{start "b" -13592 -8118 -11192 8638}
+		{point "a1" 1000 412}
+		{point "a2" 1000 332}
+		{point "a3" 1000 251}
+		{point "a4" 1000 171}
+		{point "a5" 1000 90}
+		{point "a6" 1000 0}
+		{point "b1" 0 1000}
+		{point "b2" 0 919}
+		{point "b3" 0 839}
+		{point "b4" 0 758}
+		{point "b5" 0 678}
+		{point "b6" 0 543}
+		{point "f1" 502 498}
+		{point "f2" 245 123}
+		{point "f3" 723 862}
+		{point "f4" 603 677}
+		{point "f5" 358 303}
+		{point "f6" 541 327}
+		{point "f7" 465 657}
+		{point "f8" 737 588}
+		{point "f9" 225 417}
+		{point "f10" 460 952}
+		{point "f11" 546 47}
+		{point "f12" 675 357}
+		{point "f13" 306 644}
+		{point "f14" 796 209}
+		{point "f15" 397 499}
+		{point "f16" 204 790}}
+
+	{map "high_command/5v5_road_to_bagstogne_day" "mp/conquest/place/road_to_bastogne" 5
+		{missions}
+		{encounter "f11" "f12"}
+		{edge "a" "f18"}
+		{edge "b" "f6"}
+		{hold "a" "f6" "f2" "f15"}
+		{hold "b" "f6" "f2" "f15"}
+		{zone "a" -6514 -5710 6165 12900}
+		{zone "b" -6514 -5710 6165 12900}
+		{start "a" -6514 -11630 6165 -9230}
+		{start "b" -6514 -11630 6165 -9230}
+		{point "a1" 167 0}
+		{point "a2" 307 0}
+		{point "a3" 428 0}
+		{point "a4" 548 0}
+		{point "a5" 700 0}
+		{point "b1" 107 1000}
+		{point "b2" 227 1000}
+		{point "b3" 348 1000}
+		{point "b4" 469 1000}
+		{point "b5" 589 1000}
+		{point "f1" 8 591}
+		{point "f2" 208 593}
+		{point "f3" 471 587}
+		{point "f4" 735 589}
+		{point "f5" 943 588}
+		{point "f6" 430 229}
+		{point "f7" 105 509}
+		{point "f8" 279 509}
+		{point "f9" 460 510}
+		{point "f10" 644 508}
+		{point "f11" 819 508}
+		{point "f12" 1000 506}
+		{point "f13" 0 429}
+		{point "f14" 201 431}
+		{point "f15" 463 425}
+		{point "f16" 727 428}
+		{point "f17" 935 426}
+		{point "f18" 348 771}}
+
+	{map "high_command/6v6_rhein" "mp/conquest/place/rhine_fields" 6
+		{missions}
+		{encounter "f1" "f10"}
+		{edge "a" "f14"}
+		{edge "b" "f16"}
+		{hold "a" "f14" "f15" "f8"}
+		{hold "b" "f14" "f15" "f8"}
+		{zone "a" -7000 -13298 7000 9178}
+		{zone "b" -7000 -13298 7000 9178}
+		{start "a" -7000 12922 7000 15322}
+		{start "b" -7000 12922 7000 15322}
+		{point "a1" 512 1000}
+		{point "a2" 609 1000}
+		{point "a3" 707 1000}
+		{point "a4" 805 1000}
+		{point "a5" 902 1000}
+		{point "a6" 1000 1000}
+		{point "b1" 0 0}
+		{point "b2" 98 0}
+		{point "b3" 195 0}
+		{point "b4" 293 0}
+		{point "b5" 391 0}
+		{point "b6" 488 0}
+		{point "f1" 512 491}
+		{point "f2" 694 410}
+		{point "f3" 306 571}
+		{point "f4" 905 338}
+		{point "f5" 90 649}
+		{point "f6" 262 682}
+		{point "f7" 105 544}
+		{point "f8" 513 620}
+		{point "f9" 777 280}
+		{point "f10" 671 503}
+		{point "f12" 867 442}
+		{point "f13" 348 480}
+		{point "f14" 756 805}
+		{point "f15" 500 394}
+		{point "f16" 244 195}}
+
+	{map "high_command/1v1_gazala" "mp/conquest/place/gazala" 1
+		{missions}
+		{encounter "f1"}
+		{edge "a" "f8"}
+		{edge "b" "f11"}
+		{hold "a" "f8" "f9" "f10"}
+		{hold "b" "f8" "f9" "f10"}
+		{zone "a" -2166 -15093 4380 6970}
+		{zone "b" -2166 -15093 4380 6970}
+		{start "a" -2166 -21134 4380 -18734}
+		{start "b" -2166 -21134 4380 -18734}
+		{point "a1" 78 0}
+		{point "b1" 949 1000}
+		{point "f1" 544 506}
+		{point "f2" 0 506}
+		{point "f3" 1000 503}
+		{point "f5" 826 422}
+		{point "f6" 765 577}
+		{point "f7" 200 583}
+		{point "f8" 121 205}
+		{point "f9" 492 605}
+		{point "f10" 72 395}
+		{point "f11" 893 802}}
+
+	{map "high_command/2v2_heilshoop" "mp/conquest/place/heilshoop" 2
+		{missions}
+		{encounter "f1"}
+		{edge "a" "f12"}
+		{edge "b" "f10"}
+		{hold "a" "f10" "f5" "f11"}
+		{hold "b" "f10" "f5" "f11"}
+		{zone "a" -12832 -4199 8446 3324}
+		{zone "b" -12832 -4199 8446 3324}
+		{start "a" 11966 -4199 14366 3324}
+		{start "b" 11966 -4199 14366 3324}
+		{point "a1" 0 926}
+		{point "a2" 0 22}
+		{point "b1" 1000 1000}
+		{point "b2" 1000 806}
+		{point "f1" 490 468}
+		{point "f3" 611 4}
+		{point "f4" 376 649}
+		{point "f5" 602 602}
+		{point "f6" 606 283}
+		{point "f7" 371 354}
+		{point "f8" 484 950}
+		{point "f9" 495 0}
+		{point "f10" 232 810}
+		{point "f11" 397 822}
+		{point "f12" 795 903}}
+
+	{map "high_command/2v2_mamayev_kurgan" "mp/conquest/place/mamayev_kurgan" 2
+		{missions}
+		{encounter "f1"}
+		{edge "a" "f6"}
+		{edge "b" "f9"}
+		{hold "a" "f6" "f7" "f8"}
+		{hold "b" "f6" "f7" "f8"}
+		{zone "a" -3447 -9708 3443 16474}
+		{zone "b" -3447 -9708 3443 16474}
+		{start "a" -3447 -16778 3443 -14378}
+		{start "b" -3447 -16778 3443 -14378}
+		{point "a1" 313 0}
+		{point "a2" 973 0}
+		{point "b1" 0 1000}
+		{point "b2" 1000 1000}
+		{point "f1" 606 510}
+		{point "f2" 185 465}
+		{point "f3" 998 548}
+		{point "f4" 185 548}
+		{point "f5" 998 465}
+		{point "f6" 366 176}
+		{point "f7" 67 614}
+		{point "f8" 512 384}
+		{point "f9" 308 826}}
+
+	{map "high_command/4v4_burnt" "mp/conquest/place/burnt_steppe" 4
+		{missions}
+		{encounter "f1" "f2"}
+		{edge "a" "f17"}
+		{edge "b" "f14"}
+		{hold "a" "f14" "f15" "f16"}
+		{hold "b" "f14" "f15" "f16"}
+		{zone "a" -16732 -8758 5938 6736}
+		{zone "b" -16732 -8758 5938 6736}
+		{start "a" 9730 -8758 12130 6736}
+		{start "b" 9730 -8758 12130 6736}
+		{point "a1" 0 730}
+		{point "a2" 0 592}
+		{point "a3" 0 394}
+		{point "a4" 0 237}
+		{point "b1" 1000 811}
+		{point "b2" 1000 652}
+		{point "b3" 1000 516}
+		{point "b4" 1000 336}
+		{point "f1" 501 510}
+		{point "f2" 503 0}
+		{point "f3" 361 245}
+		{point "f4" 538 276}
+		{point "f5" 656 236}
+		{point "f6" 474 363}
+		{point "f7" 545 636}
+		{point "f8" 444 732}
+		{point "f9" 360 726}
+		{point "f10" 515 1000}
+		{point "f11" 659 760}
+		{point "f12" 510 793}
+		{point "f13" 484 177}
+		{point "f14" 193 488}
+		{point "f15" 606 512}
+		{point "f16" 394 512}
+		{point "f17" 807 579}}
+
+	{map "high_command/4v4_hutor2" "mp/conquest/place/steppe_village" 4
+		{missions}
+		{encounter "f1" "f3"}
+		{edge "a" "f10"}
+		{edge "b" "f12"}
+		{hold "a" "f10" "f11" "f8"}
+		{hold "b" "f10" "f11" "f8"}
+		{zone "a" -11818 -4457 7628 3404}
+		{zone "b" -11818 -4457 7628 3404}
+		{start "a" 11148 -4457 13548 3404}
+		{start "b" 11148 -4457 13548 3404}
+		{point "a1" 0 903}
+		{point "a2" 0 580}
+		{point "a3" 0 294}
+		{point "a4" 0 0}
+		{point "b1" 1000 951}
+		{point "b2" 1000 649}
+		{point "b3" 1000 391}
+		{point "b4" 1000 153}
+		{point "f1" 521 518}
+		{point "f2" 517 1000}
+		{point "f3" 514 0}
+		{point "f4" 398 977}
+		{point "f5" 632 33}
+		{point "f6" 642 897}
+		{point "f7" 392 14}
+		{point "f8" 382 513}
+		{point "f9" 652 517}
+		{point "f10" 221 444}
+		{point "f11" 599 291}
+		{point "f12" 779 536}}
+
+	{map "high_command/4v4_melting_pot" "mp/conquest/place/desert_fort" 5
+		{missions}
+		{encounter "f5" "f7"}
+		{edge "a" "f22"}
+		{edge "b" "f20"}
+		{hold "a" "f20" "f16" "f21"}
+		{hold "b" "f20" "f16" "f21"}
+		{zone "a" -6904 -9136 12756 8364}
+		{zone "b" -6904 -9136 12756 8364}
+		{start "a" -12824 -9136 -10424 8364}
+		{start "b" -12824 -9136 -10424 8364}
+		{point "a1" 1000 657}
+		{point "a2" 1000 575}
+		{point "a3" 1000 493}
+		{point "a4" 1000 411}
+		{point "a5" 1000 329}
+		{point "b1" 0 684}
+		{point "b2" 0 602}
+		{point "b3" 0 520}
+		{point "b4" 0 437}
+		{point "b5" 0 355}
+		{point "f1" 489 360}
+		{point "f2" 489 526}
+		{point "f3" 489 690}
+		{point "f4" 489 860}
+		{point "f5" 500 1000}
+		{point "f6" 489 176}
+		{point "f7" 489 0}
+		{point "f8" 562 961}
+		{point "f9" 559 765}
+		{point "f10" 553 583}
+		{point "f11" 551 430}
+		{point "f12" 545 248}
+		{point "f13" 538 73}
+		{point "f14" 437 81}
+		{point "f15" 431 273}
+		{point "f16" 426 426}
+		{point "f17" 425 595}
+		{point "f18" 423 754}
+		{point "f19" 427 934}
+		{point "f20" 776 493}
+		{point "f21" 599 518}
+		{point "f22" 224 520}}
+
+	{map "high_command/4v4_roadway" "mp/conquest/place/crossing_roads" 4
+		{missions}
+		{encounter "f3" "f1"}
+		{edge "a" "f8"}
+		{edge "b" "f9"}
+		{hold "a" "f8" "f7" "f6"}
+		{hold "b" "f8" "f7" "f6"}
+		{zone "a" -5122 -11778 4425 7360}
+		{zone "b" -5122 -11778 4425 7360}
+		{start "a" -5122 10880 4425 13280}
+		{start "b" -5122 10880 4425 13280}
+		{point "a1" 0 1000}
+		{point "a2" 148 1000}
+		{point "a3" 297 1000}
+		{point "a4" 445 1000}
+		{point "b1" 534 0}
+		{point "b2" 691 0}
+		{point "b3" 840 0}
+		{point "b4" 988 0}
+		{point "f1" 514 519}
+		{point "f2" 791 524}
+		{point "f3" 232 498}
+		{point "f4" 62 388}
+		{point "f5" 1000 628}
+		{point "f6" 633 595}
+		{point "f7" 440 414}
+		{point "f8" 223 776}
+		{point "f9" 763 224}}
+
+	{map "high_command/5v5_bakmut" "mp/conquest/place/bakhmut" 5
+		{missions}
+		{encounter "f4" "f1"}
+		{edge "a" "f22"}
+		{edge "b" "f20"}
+		{hold "a" "f20" "f16" "f21"}
+		{hold "b" "f20" "f16" "f21"}
+		{zone "a" -8000 -13298 8000 7378}
+		{zone "b" -8000 -13298 8000 7378}
+		{start "a" -8000 10898 8000 13298}
+		{start "b" -8000 10898 8000 13298}
+		{point "a1" 359 1000}
+		{point "a2" 452 1000}
+		{point "a3" 544 1000}
+		{point "a4" 636 1000}
+		{point "a5" 728 1000}
+		{point "b1" 380 0}
+		{point "b2" 472 0}
+		{point "b3" 564 0}
+		{point "b4" 656 0}
+		{point "b5" 748 0}
+		{point "f1" 0 483}
+		{point "f2" 171 483}
+		{point "f3" 337 484}
+		{point "f4" 509 484}
+		{point "f5" 675 485}
+		{point "f6" 845 485}
+		{point "f7" 1000 486}
+		{point "f8" 962 557}
+		{point "f9" 716 557}
+		{point "f10" 466 557}
+		{point "f11" 255 557}
+		{point "f12" 372 662}
+		{point "f13" 843 653}
+		{point "f14" 959 415}
+		{point "f15" 713 415}
+		{point "f16" 463 415}
+		{point "f17" 209 415}
+		{point "f18" 324 330}
+		{point "f19" 845 330}
+		{point "f20" 544 790}
+		{point "f21" 544 604}
+		{point "f22" 564 210}}
+
+	{map "high_command/5v5_country_fields" "mp/conquest/place/country_fields" 5
+		{missions}
+		{encounter "f6" "f13"}
+		{edge "a" "f14"}
+		{edge "b" "f15"}
+		{hold "a" "f14" "f9" "f5"}
+		{hold "b" "f14" "f9" "f5"}
+		{zone "a" -8983 -5858 7129 13770}
+		{zone "b" -8983 -5858 7129 13770}
+		{start "a" -8983 -11778 7129 -9378}
+		{start "b" -8983 -11778 7129 -9378}
+		{point "a1" 0 0}
+		{point "a2" 86 0}
+		{point "a3" 172 0}
+		{point "a4" 260 0}
+		{point "a5" 346 0}
+		{point "b1" 656 1000}
+		{point "b2" 742 1000}
+		{point "b3" 828 1000}
+		{point "b4" 914 1000}
+		{point "b5" 1000 1000}
+		{point "f1" 958 350}
+		{point "f2" 715 304}
+		{point "f3" 739 429}
+		{point "f4" 764 530}
+		{point "f5" 544 396}
+		{point "f6" 565 517}
+		{point "f7" 585 608}
+		{point "f8" 394 689}
+		{point "f9" 363 592}
+		{point "f10" 358 453}
+		{point "f11" 191 763}
+		{point "f12" 168 648}
+		{point "f13" 153 531}
+		{point "f14" 173 219}
+		{point "f15" 828 781}}
+
+	{map "high_command/5v5_frozenriver_winterwar" "mp/conquest/place/frozen_river" 5
+		{missions}
+		{encounter "f1" "f6"}
+		{edge "a" "f10"}
+		{edge "b" "f13"}
+		{hold "a" "f10" "f11" "f12"}
+		{hold "b" "f10" "f11" "f12"}
+		{zone "a" -8002 -7418 8346 13126}
+		{zone "b" -8002 -7418 8346 13126}
+		{start "a" -8002 -13338 8346 -10938}
+		{start "b" -8002 -13338 8346 -10938}
+		{point "a1" 353 0}
+		{point "a2" 442 0}
+		{point "a3" 531 0}
+		{point "a4" 620 0}
+		{point "a5" 709 0}
+		{point "b1" 283 1000}
+		{point "b2" 372 1000}
+		{point "b3" 461 1000}
+		{point "b4" 550 1000}
+		{point "b5" 639 1000}
+		{point "f1" 497 497}
+		{point "f2" 702 448}
+		{point "f3" 275 553}
+		{point "f4" 637 539}
+		{point "f5" 353 445}
+		{point "f6" 794 502}
+		{point "f7" 159 502}
+		{point "f8" 0 502}
+		{point "f9" 1000 502}
+		{point "f10" 531 211}
+		{point "f11" 506 601}
+		{point "f12" 500 399}
+		{point "f13" 461 788}}
+
+	{map "high_command/5v5_shattered" "mp/conquest/place/shattered_town" 5
+		{missions}
+		{encounter "f9" "f12"}
+		{edge "a" "f22"}
+		{edge "b" "f13"}
+		{hold "a" "f13" "f20" "f11"}
+		{hold "b" "f13" "f20" "f11"}
+		{zone "a" -7442 -17063 6177 4376}
+		{zone "b" -7442 -17063 6177 4376}
+		{start "a" -7442 7896 6177 10296}
+		{start "b" -7442 7896 6177 10296}
+		{point "a1" 330 1000}
+		{point "a2" 438 1000}
+		{point "a3" 547 1000}
+		{point "a4" 655 1000}
+		{point "a5" 763 1000}
+		{point "b1" 358 0}
+		{point "b2" 467 0}
+		{point "b3" 575 0}
+		{point "b4" 683 0}
+		{point "b5" 791 0}
+		{point "f1" 0 422}
+		{point "f2" 177 417}
+		{point "f3" 68 604}
+		{point "f4" 213 505}
+		{point "f5" 222 588}
+		{point "f6" 330 503}
+		{point "f7" 386 415}
+		{point "f8" 406 590}
+		{point "f9" 514 501}
+		{point "f11" 580 588}
+		{point "f12" 642 505}
+		{point "f13" 547 796}
+		{point "f14" 747 424}
+		{point "f15" 768 587}
+		{point "f16" 807 521}
+		{point "f17" 971 601}
+		{point "f18" 997 526}
+		{point "f19" 1000 418}
+		{point "f20" 543 397}
+		{point "f21" 45 507}
+		{point "f22" 575 204}}
+
+	{map "high_command/5v5_warfare3_remix" "mp/conquest/place/winter_hills" 5
+		{missions}
+		{encounter "f2" "f22"}
+		{edge "a" "f16"}
+		{edge "b" "f28"}
+		{hold "a" "f16" "f24" "f17"}
+		{hold "b" "f16" "f24" "f17"}
+		{zone "a" -8110 -8467 14350 8556}
+		{zone "b" -8110 -8467 14350 8556}
+		{start "a" -14250 -8467 -11850 8556}
+		{start "b" -14250 -8467 -11850 8556}
+		{point "a1" 1000 915}
+		{point "a2" 1000 709}
+		{point "a3" 1000 597}
+		{point "a4" 1000 350}
+		{point "a5" 1000 191}
+		{point "b1" 0 897}
+		{point "b2" 0 627}
+		{point "b3" 0 493}
+		{point "b4" 0 377}
+		{point "b5" 0 94}
+		{point "f1" 314 513}
+		{point "f2" 497 517}
+		{point "f3" 677 518}
+		{point "f4" 496 823}
+		{point "f5" 497 200}
+		{point "f6" 316 736}
+		{point "f7" 676 764}
+		{point "f8" 316 254}
+		{point "f9" 677 265}
+		{point "f10" 400 883}
+		{point "f11" 593 884}
+		{point "f12" 401 130}
+		{point "f13" 594 132}
+		{point "f14" 496 1000}
+		{point "f15" 497 0}
+		{point "f16" 805 552}
+		{point "f17" 606 523}
+		{point "f18" 315 989}
+		{point "f19" 676 997}
+		{point "f20" 315 5}
+		{point "f21" 676 6}
+		{point "f22" 496 635}
+		{point "f23" 496 388}
+		{point "f24" 401 633}
+		{point "f25" 593 637}
+		{point "f26" 400 387}
+		{point "f27" 593 388}
+		{point "f28" 195 498}}
+
+	{map "high_command/6v6_warfare_3" "mp/conquest/place/winter_hills" 6
+		{missions}
+		{encounter "f2" "f23"}
+		{edge "a" "f16"}
+		{edge "b" "f17"}
+		{hold "a" "f16" "f27" "f24"}
+		{hold "b" "f16" "f27" "f24"}
+		{zone "a" -8951 -7824 9048 13860}
+		{zone "b" -8951 -7824 9048 13860}
+		{start "a" -8951 -13770 9048 -11370}
+		{start "b" -8951 -13770 9048 -11370}
+		{point "a1" 143 0}
+		{point "a2" 315 0}
+		{point "a3" 412 0}
+		{point "a4" 512 0}
+		{point "a5" 696 0}
+		{point "a6" 868 0}
+		{point "b1" 134 1000}
+		{point "b2" 221 1000}
+		{point "b3" 436 1000}
+		{point "b4" 613 1000}
+		{point "b5" 725 1000}
+		{point "b6" 991 1000}
+		{point "f1" 499 314}
+		{point "f2" 483 502}
+		{point "f3" 482 688}
+		{point "f4" 177 501}
+		{point "f5" 800 502}
+		{point "f6" 263 315}
+		{point "f7" 237 688}
+		{point "f8" 745 314}
+		{point "f9" 735 688}
+		{point "f10" 117 402}
+		{point "f11" 116 602}
+		{point "f12" 869 402}
+		{point "f13" 869 602}
+		{point "f14" 0 501}
+		{point "f15" 1000 501}
+		{point "f16" 491 202}
+		{point "f17" 520 798}
+		{point "f18" 10 314}
+		{point "f19" 3 688}
+		{point "f20" 994 313}
+		{point "f21" 995 687}
+		{point "f22" 365 501}
+		{point "f23" 612 501}
+		{point "f24" 366 402}
+		{point "f25" 363 601}
+		{point "f26" 613 402}
+		{point "f27" 612 602}}
+
+	{map "high_command/5v5_rice" "mp/conquest/place/pac_jungle_ridges" 5
+		{missions}
+		{encounter "f1" "f11"}
+		{edge "a" "f13"}
+		{edge "b" "f12"}
+		{hold "a" "f12" "f9" "f5"}
+		{hold "b" "f12" "f9" "f5"}
+		{zone "a" -12394 -7020 6410 7020}
+		{zone "b" -12394 -7020 6410 7020}
+		{start "a" 9930 -7020 12330 7020}
+		{start "b" 9930 -7020 12330 7020}
+		{point "a1" 0 1000}
+		{point "a2" 0 903}
+		{point "a3" 0 805}
+		{point "a4" 0 97}
+		{point "a5" 0 0}
+		{point "b1" 1000 992}
+		{point "b2" 1000 895}
+		{point "b3" 1000 267}
+		{point "b4" 1000 170}
+		{point "b5" 1000 6}
+		{point "f1" 502 711}
+		{point "f2" 324 828}
+		{point "f3" 504 518}
+		{point "f4" 679 185}
+		{point "f5" 401 305}
+		{point "f6" 663 819}
+		{point "f7" 583 298}
+		{point "f8" 422 647}
+		{point "f9" 569 684}
+		{point "f10" 342 217}
+		{point "f11" 499 264}
+		{point "f12" 225 573}
+		{point "f13" 768 453}}
+
+	{map "high_command/4v4_outskirts_rangoon" "mp/conquest/place/pac_palm_town" 4
+		{missions}
+		{encounter "f1" "f8"}
+		{edge "a" "f13"}
+		{edge "b" "f10"}
+		{hold "a" "f10" "f11" "f12"}
+		{hold "b" "f10" "f11" "f12"}
+		{zone "a" -4202 -6960 4257 12240}
+		{zone "b" -4202 -6960 4257 12240}
+		{start "a" -4202 -12880 4257 -10480}
+		{start "b" -4202 -12880 4257 -10480}
+		{point "a1" 19 0}
+		{point "a2" 230 0}
+		{point "a3" 627 0}
+		{point "a4" 987 0}
+		{point "b1" 95 1000}
+		{point "b2" 374 1000}
+		{point "b3" 687 1000}
+		{point "b4" 991 1000}
+		{point "f1" 494 484}
+		{point "f2" 0 485}
+		{point "f3" 1000 485}
+		{point "f4" 750 425}
+		{point "f5" 234 543}
+		{point "f7" 751 543}
+		{point "f8" 240 484}
+		{point "f9" 747 486}
+		{point "f10" 466 224}
+		{point "f11" 493 595}
+		{point "f12" 278 402}
+		{point "f13" 537 776}}
+
+	{map "high_command/2v2_advance2" "Trench Fields" 2
+		{missions}
+		{encounter "f1"}
+		{edge "a" "f10"}
+		{edge "b" "f12"}
+		{hold "a" "f10" "f11" "f5"}
+		{hold "b" "f10" "f11" "f5"}
+		{zone "a" -6214 -2972 14562 4088}
+		{zone "b" -6214 -2972 14562 4088}
+		{start "a" -12134 -2972 -9734 4088}
+		{start "b" -12134 -2972 -9734 4088}
+		{point "a1" 1000 422}
+		{point "a2" 1000 0}
+		{point "b1" 0 1000}
+		{point "b2" 0 724}
+		{point "f1" 520 603}
+		{point "f2" 527 916}
+		{point "f3" 519 284}
+		{point "f4" 439 605}
+		{point "f5" 608 601}
+		{point "f6" 447 928}
+		{point "f7" 610 283}
+		{point "f8" 436 282}
+		{point "f9" 611 922}
+		{point "f10" 790 211}
+		{point "f11" 398 119}
+		{point "f12" 210 897}}
+
+	{map "high_command/3v3_moskow" "Moscow Road" 3
+		{missions}
+		{encounter "f3" "f12"}
+		{edge "a" "f19"}
+		{edge "b" "f17"}
+		{hold "a" "f17" "f11" "f18"}
+		{hold "b" "f17" "f11" "f18"}
+		{zone "a" -3632 -13492 4749 9178}
+		{zone "b" -3632 -13492 4749 9178}
+		{start "a" -3632 12970 4749 15370}
+		{start "b" -3632 12970 4749 15370}
+		{point "a1" 368 1000}
+		{point "a2" 592 1000}
+		{point "a3" 810 1000}
+		{point "b1" 244 0}
+		{point "b2" 450 0}
+		{point "b3" 699 0}
+		{point "f1" 558 485}
+		{point "f2" 1000 480}
+		{point "f3" 281 489}
+		{point "f4" 499 408}
+		{point "f6" 96 575}
+		{point "f7" 108 417}
+		{point "f8" 952 552}
+		{point "f9" 943 395}
+		{point "f10" 691 477}
+		{point "f11" 787 396}
+		{point "f12" 0 491}
+		{point "f14" 250 567}
+		{point "f16" 836 479}
+		{point "f17" 590 807}
+		{point "f18" 512 606}
+		{point "f19" 454 193}}
+
+	{map "high_command/3v3_tramway" "Tramway" 3
+		{missions}
+		{encounter "f1" "f9"}
+		{edge "a" "f15"}
+		{edge "b" "f14"}
+		{hold "a" "f14" "f6" "f7"}
+		{hold "b" "f14" "f6" "f7"}
+		{zone "a" -6591 -12430 6145 6230}
+		{zone "b" -6591 -12430 6145 6230}
+		{start "a" -6591 9750 6145 12150}
+		{start "b" -6591 9750 6145 12150}
+		{point "a1" 415 1000}
+		{point "a2" 529 1000}
+		{point "a3" 643 1000}
+		{point "b1" 362 0}
+		{point "b2" 476 0}
+		{point "b3" 591 0}
+		{point "f1" 530 498}
+		{point "f2" 603 425}
+		{point "f3" 357 499}
+		{point "f4" 693 498}
+		{point "f5" 196 501}
+		{point "f6" 434 421}
+		{point "f7" 603 572}
+		{point "f8" 434 575}
+		{point "f9" 842 501}
+		{point "f10" 0 557}
+		{point "f11" 0 467}
+		{point "f12" 1000 446}
+		{point "f13" 997 543}
+		{point "f14" 522 771}
+		{point "f15" 476 229}}
+
+	{map "high_command/3v3_vapi" "Vapi" 3
+		{missions}
+		{encounter "f9" "f5"}
+		{edge "a" "f13"}
+		{edge "b" "f16"}
+		{hold "a" "f13" "f14" "f15"}
+		{hold "b" "f13" "f14" "f15"}
+		{zone "a" -6880 -5503 12790 5520}
+		{zone "b" -6880 -5503 12790 5520}
+		{start "a" -12800 -5503 -10400 5520}
+		{start "b" -12800 -5503 -10400 5520}
+		{point "a1" 1000 1000}
+		{point "a2" 1000 872}
+		{point "a3" 1000 745}
+		{point "b1" 0 260}
+		{point "b2" 0 128}
+		{point "b3" 0 0}
+		{point "f1" 515 440}
+		{point "f2" 365 234}
+		{point "f3" 352 743}
+		{point "f5" 526 142}
+		{point "f6" 530 690}
+		{point "f7" 482 581}
+		{point "f8" 426 627}
+		{point "f9" 484 847}
+		{point "f10" 632 260}
+		{point "f11" 628 689}
+		{point "f12" 454 316}
+		{point "f13" 781 872}
+		{point "f14" 401 499}
+		{point "f15" 602 458}
+		{point "f16" 219 129}}
+
+	{map "high_command/3x3_gsm_homefront" "Home Front" 3
+		{missions}
+		{encounter "f5" "f4"}
+		{edge "a" "f11"}
+		{edge "b" "f10"}
+		{hold "a" "f10" "f1" "f9"}
+		{hold "b" "f10" "f1" "f9"}
+		{zone "a" -2174 -11458 3040 10618}
+		{zone "b" -2174 -11458 3040 10618}
+		{start "a" -2174 14262 3040 16662}
+		{start "b" -2174 14262 3040 16662}
+		{point "a1" 56 1000}
+		{point "a2" 424 1000}
+		{point "a3" 998 1000}
+		{point "b1" 0 0}
+		{point "b2" 449 0}
+		{point "b3" 917 0}
+		{point "f1" 504 398}
+		{point "f2" 225 467}
+		{point "f3" 743 452}
+		{point "f4" 1000 491}
+		{point "f5" 506 504}
+		{point "f6" 52 517}
+		{point "f7" 296 549}
+		{point "f8" 795 536}
+		{point "f9" 520 603}
+		{point "f10" 493 802}
+		{point "f11" 456 198}}
+
+	{map "high_command/4v4_omaha-beach" "Omaha Beach" 4
+		{missions}
+		{encounter "f4" "f3"}
+		{edge "a" "f10"}
+		{edge "b" "f13"}
+		{hold "a" "f10" "f11" "f12"}
+		{hold "b" "f10" "f11" "f12"}
+		{zone "a" -7990 -6550 2888 23118}
+		{zone "b" -7990 -6550 2888 23118}
+		{start "a" -7990 -14492 2888 -12092}
+		{start "b" -7990 -14492 2888 -12092}
+		{point "a1" 83 0}
+		{point "a2" 493 0}
+		{point "a3" 677 0}
+		{point "a4" 928 0}
+		{point "b1" 144 1000}
+		{point "b2" 448 1000}
+		{point "b3" 727 1000}
+		{point "b4" 1000 1000}
+		{point "f1" 452 427}
+		{point "f2" 720 401}
+		{point "f3" 0 439}
+		{point "f4" 563 541}
+		{point "f5" 352 308}
+		{point "f6" 679 283}
+		{point "f7" 85 536}
+		{point "f8" 927 550}
+		{point "f9" 104 275}
+		{point "f10" 545 146}
+		{point "f11" 627 618}
+		{point "f12" 472 381}
+		{point "f13" 580 854}}
+
+	{map "high_command/4v4_utah" "Utah" 4
+		{missions}
+		{encounter "f1" "f4"}
+		{edge "a" "f15"}
+		{edge "b" "f16"}
+		{hold "a" "f15" "f11" "f10"}
+		{hold "b" "f15" "f11" "f10"}
+		{zone "a" -3107 -6616 9112 12790}
+		{zone "b" -3107 -6616 9112 12790}
+		{start "a" -3107 -12536 9112 -10136}
+		{start "b" -3107 -12536 9112 -10136}
+		{point "a1" 31 0}
+		{point "a2" 311 0}
+		{point "a3" 813 0}
+		{point "a4" 992 0}
+		{point "b1" 51 1000}
+		{point "b2" 293 1000}
+		{point "b3" 861 1000}
+		{point "b4" 970 1000}
+		{point "f1" 525 501}
+		{point "f2" 983 500}
+		{point "f3" 0 503}
+		{point "f4" 740 500}
+		{point "f5" 302 500}
+		{point "f6" 854 404}
+		{point "f7" 68 580}
+		{point "f8" 1000 587}
+		{point "f9" 184 413}
+		{point "f10" 511 412}
+		{point "f11" 533 596}
+		{point "f12" 151 505}
+		{point "f13" 422 551}
+		{point "f14" 621 449}
+		{point "f15" 537 222}
+		{point "f16" 544 779}}
+
+	{map "high_command/5v5_warfare_2" "mp/conquest/place/long_village" 5
+		{missions}
+		{encounter "f1" "f14"}
+		{edge "a" "f30"}
+		{edge "b" "f32"}
+		{hold "a" "f30" "f31" "f22"}
+		{hold "b" "f30" "f31" "f22"}
+		{zone "a" -11198 -9400 16430 9463}
+		{zone "b" -11198 -9400 16430 9463}
+		{start "a" -18630 -9400 -16230 9463}
+		{start "b" -18630 -9400 -16230 9463}
+		{point "a1" 1000 1000}
+		{point "a2" 1000 726}
+		{point "a3" 1000 479}
+		{point "a4" 1000 236}
+		{point "a5" 1000 0}
+		{point "b1" 0 997}
+		{point "b2" 0 733}
+		{point "b3" 0 484}
+		{point "b4" 0 230}
+		{point "b5" 0 12}
+		{point "f1" 499 469}
+		{point "f3" 498 291}
+		{point "f4" 506 14}
+		{point "f5" 499 933}
+		{point "f6" 320 886}
+		{point "f7" 684 137}
+		{point "f8" 685 880}
+		{point "f9" 314 141}
+		{point "f10" 317 485}
+		{point "f11" 683 477}
+		{point "f12" 567 471}
+		{point "f13" 434 473}
+		{point "f14" 500 550}
+		{point "f16" 501 161}
+		{point "f17" 500 783}
+		{point "f18" 406 920}
+		{point "f19" 402 74}
+		{point "f20" 602 70}
+		{point "f21" 593 920}
+		{point "f22" 613 648}
+		{point "f23" 611 299}
+		{point "f24" 376 303}
+		{point "f25" 379 651}
+		{point "f26" 446 339}
+		{point "f27" 450 602}
+		{point "f28" 552 601}
+		{point "f29" 550 336}
+		{point "f30" 843 488}
+		{point "f31" 384 486}
+		{point "f32" 157 491}}
+}

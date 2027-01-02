@@ -471,6 +471,14 @@ local function ReadFlags()
 		end
 		if flag.occupant == flags.enemyTeam then flags.enemyHeld = flags.enemyHeld + 1 end
 	end
+	-- RobZ Realism 2026-12-31: a field order of High Command brings a flag that was not there before (SceneEntry).
+	for name, flag in pairs(flags.byName) do
+		if flag.x and not Context.FlagLabel[name] then
+			LabelFlags()
+			PartitionFlags()
+			break
+		end
+	end
 	return flags
 end
 
@@ -2032,6 +2040,53 @@ end
 -- Label every live flag OWN / CONTESTED / ENEMY plus a rank toward the enemy home,
 -- from the precomputed Sectors table, oriented by this bot's team. Unknown maps fall
 -- back to all-CONTESTED. Writes Context.FlagLabel and Context.FlagBases. Never errors.
+-- RobZ Realism 2026-12-31: AS64's Conquest mode High Command says where the flags and the start points are, because its maps
+-- are not in flag_sectors.lua and the sides change their ends. The same data as there, made from these places, with the flags
+-- in a row from team a to team b: each one is the neighbour of the next, so the attackers take the nearest one first.
+-- nil in every other game.
+function SceneEntry()
+	local flags, starts = {}, { a = {}, b = {} }
+	for _, flag in pairs(BotApi.Scene.Flags) do
+		if not flag.x then return nil end
+		flags[#flags + 1] = { name = flag.name, x = flag.x, y = flag.y }
+	end
+	if #flags == 0 then return nil end
+	local entry = { bases = {}, flags = {} }
+	for _, start in pairs(BotApi.Scene.Starts or {}) do
+		local list = starts[start.team]
+		if list then
+			list[#list + 1] = start
+			entry.bases[start.team .. #list] = { x = start.x, y = start.y }
+		end
+	end
+	if #starts.a == 0 or #starts.b == 0 then return nil end
+	local function near(flag, list)
+		local best
+		for _, start in ipairs(list) do
+			local d = math.sqrt((flag.x - start.x) ^ 2 + (flag.y - start.y) ^ 2)
+			if not best or d < best then best = d end
+		end
+		return best
+	end
+	for _, flag in ipairs(flags) do
+		local da, db = near(flag, starts.a), near(flag, starts.b)
+		flag.axis = da / math.max(1, da + db)
+	end
+	table.sort(flags, function(p, q)
+		if p.axis ~= q.axis then return p.axis < q.axis end
+		return p.name < q.name
+	end)
+	for i, flag in ipairs(flags) do
+		local nb, base = {}, {}
+		if flags[i - 1] then nb[#nb + 1] = flags[i - 1].name end
+		if flags[i + 1] then nb[#nb + 1] = flags[i + 1].name end
+		if i == 1 and flag.axis < 0.5 then base[1] = "a" end
+		if i == #flags and flag.axis > 0.5 then base[1] = "b" end
+		entry.flags[flag.name] = { x = flag.x, y = flag.y, axis = flag.axis, nb = nb, base = base }
+	end
+	return entry
+end
+
 function LabelFlags()
 	Context.FlagLabel = {}
 	Context.FlagBases = nil
@@ -2049,6 +2104,7 @@ function LabelFlags()
 		end
 		if Context.MapRefused then entry = nil end
 	end
+	if not entry then entry = SceneEntry() end
 	if not entry then
 		for _, flag in pairs(BotApi.Scene.Flags) do
 			Context.FlagLabel[flag.name] = { sector = "CONTESTED" }
