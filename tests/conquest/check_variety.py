@@ -120,7 +120,7 @@ def main():
             if " load" in work.details.get(card.name, "") or "Starting weapon skill" not in work.details.get(card.name, ""):
                 continue
             info = work.squad_of(year, card.name)
-            if role in variety.SQUADS:
+            if role in variety.SQUADS and info["now"]:  # no skill: men who carry a blade alone
                 for n in info["foot"]:
                     path, base = info["everyone"][n]
                     want = info["now"] + (n == info["lead"])
