@@ -1,4 +1,4 @@
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -114,6 +114,14 @@ Conquest, base versions (2027-01-01, owner: "veteran or elite units (tanks/canno
 - `base_versions.set` tells AS64 what a Veteran or Elite vehicle or gun is once its whole crew is gone or it was lost and comes back: 233 vehicles and guns, 143 crewmen and
   597 cards. Examples: Jagdpanther [Veteran] becomes the Jagdpanther and costs 150 MP less, the PaK 40 of a Veteran or Elite crew the plain PaK 40, the Guards' IS-2 the IS-2.
 - The new crew has a weapon skill of 3 or 4. The list is made by `tests/conquest/make_base_versions.py`. AS64 without this rule and the original game do not read it.
+
+Conquest, custom units (2027-01-01, owner: "I think he wanted to be able to change their equipment as well", "Special and captured weapons should not be capped."; not played)
+- `designer.set` switches the custom units of AS64's modes Battlegroup and High Command on: a player changes the soldiers and the equipment of his own squads. AS64 takes soldiers,
+  weapons and prices from the squads of each formation. Without AS64 or with an older one nothing changes.
+- `designer_lists.set` has what the lists do not say: the groups and prices of 39 kinds of equipment (an RPG-40 2 MP, an RPG-43 4, a Hohlladung 6, a Panzerfaust 60 8), 34 families of
+  weapons that are one kind for captured weapons, 34 soldiers that are never on offer, and the men whose special weapon is not in their hands. `tests/conquest/make_designer.py` makes it.
+- The sticky bomb No. 74 costs 4 MP there, as the Type 99 mine, and the thermite grenade counts as a charge. Tunnel Diggers are never on offer, with and without AS64's tunnels.
+- No soldier, card or price of RobZ changed. `check_conquest_data.py --designer` checks the two files and looks for custom units that are better and cheaper than a normal card.
 
 ## Bullets against armour: fewer wrecks, more stun (2026-12-31, not run in the game)
 

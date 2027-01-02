@@ -13,6 +13,10 @@ against the mod's own cards, presets, maps and texts. Standard library only.
                                                                         units, then checks
     python check_conquest_data.py "<mod folder>" --cards ger 43         the cards an army can buy in a year
     python check_conquest_data.py "<mod folder>" --server-atlas FILE    writes the atlas for tools/warserver
+    python check_conquest_data.py "<mod folder>" --designer             the custom units alone (designer.set): the file, and a
+                                                                        search for designs that are too good. One minute
+    python check_conquest_data.py "<mod folder>" --offer FORMATION 43   who is on offer for each squad of a formation, who is
+                                                                        not, and why
 
 The mod folder is the one with mod.info and resource/; its as64/ folder is read over it, as AS64 does. The same file is in the RobZ repository (tests/conquest/) and in
 AS64's (tests/conquest/): change both.
@@ -1567,6 +1571,8 @@ def main():
     parser.add_argument("--fix", action="store_true")
     parser.add_argument("--cards", nargs=2, metavar=("ARMY", "YEAR"))
     parser.add_argument("--server-atlas", metavar="FILE")
+    parser.add_argument("--designer", action="store_true")
+    parser.add_argument("--offer", nargs=2, metavar=("FORMATION", "YEAR"))
     args = parser.parse_args()
     mod = Mod(args.mod, args.maps)
     lists = os.path.join(args.lists or args.mod, "resource")
@@ -1579,6 +1585,13 @@ def main():
             fix(mod, atlas, lists, name)
     points = {}
     battalions, attached = read_battalions(lists, atlas.extra, points)
+    if args.designer or args.offer:
+        import designer     # it imports this file
+        if args.offer:
+            designer.Report(mod, atlas, battalions, attached, lists).offer(args.offer[0], int(args.offer[1]))
+        else:
+            designer.check(mod, atlas, battalions, attached, lists)
+        return finish()
     sections = read_sections(lists)
     print_battalions(atlas, check_battalions(mod, atlas, battalions))
     check_attached(mod, atlas, attached, battalions)
@@ -1599,6 +1612,10 @@ def main():
     check_card_languages(args.lists or mod.folder, "#robz_conquest_cards")
     if args.server_atlas:
         write_server_atlas(args.server_atlas, atlas, keys)
+    return finish()
+
+
+def finish():
     for text in notes:
         print("NOTE     " + text)
     for text in problems:
@@ -1608,4 +1625,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.modules["check_conquest_data"] = sys.modules["__main__"]     # designer.py adds its problems to this list
     sys.exit(main())

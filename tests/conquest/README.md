@@ -12,6 +12,8 @@ All of them count when AS64 compares the files of two players, as every file of 
 | `as64/resource/set/multiplayer/conquest/supply.set` | the supply units of every battalion, also of those of the Pacific: trucks, half-tracks and crates with ammunition. An AS64 without the ammunition pool does not read it | by the program |
 | `as64/resource/set/multiplayer/conquest/base_versions.set` | what each Veteran or Elite vehicle or gun is once its whole crew is gone: the base version with an ordinary crew. An AS64 without this rule does not read it | by `make_base_versions.py`: run it after a change of the battalions, the cards or the crews; `--check` tells whether that is needed |
 | `as64/resource/set/multiplayer/conquest/units_<list>.set` | cards that only Conquest sells: parachute squads and guns, captured tanks, the British crate with special shells. Read after the year's list `units/units_<list>.set` | by hand |
+| `as64/resource/set/multiplayer/conquest/designer.set` | switches the custom units on, and what a person decides about them. An AS64 without custom units does not read it | by hand |
+| `as64/resource/set/multiplayer/conquest/designer_lists.set` | the custom units' groups and prices of equipment, weapons that are one kind, soldiers that are never on offer | by `make_designer.py` |
 | `as64/localization/#robz_conquest_cards.lng` | the names of these cards, in English as those of the other cards | by hand |
 | `as64/localization/as64/#robz_conquest_cards_<language>.lng` | the names of such cards in that language: a card stands in all eight files or in none | by hand |
 | `as64/localization/#robz_conquest.lng` | the names in English | by the program; the groups of the atlas and the old battalions by hand |
@@ -181,6 +183,25 @@ vehicle and soldier of its year. `variety.json` is its table, with a value and a
     python3 check_balance.py "../../robz realism mod 1.31.0"
 
 The rules stand at the top of `variety.py`. It never deletes a card or a soldier, because older saves use them.
+
+## Custom units
+
+A player can change the soldiers and the equipment of his own squads in the modes Battlegroup and High Command. AS64 takes the soldiers, weapons
+and prices from the squads of each formation, so a new squad or soldier needs no line here. The format is in AS64's guide MODDING.md, "Custom units".
+
+    python3 make_designer.py "../../robz realism mod 1.31.0"                         writes designer_lists.set, in one minute
+    python3 make_designer.py "../../robz realism mod 1.31.0" --check                 is it up to date?
+    python3 check_conquest_data.py "../../robz realism mod 1.31.0" --designer        checks both files, then searches for designs that are too good: one minute
+    python3 check_conquest_data.py "../../robz realism mod 1.31.0" --offer rus_322_rifle 43     who is on offer for each squad of a formation, who is not, and why
+
+- Run `make_designer.py` after a new weapon, grenade or soldier. The tables at its top are what a person decides: the price of an anti-tank
+  grenade by the armour that it goes through, of a Panzerfaust by its range, of tools, which weapons are one kind, who is never on offer.
+- `designer.set` is read after `designer_lists.set` and counts more. Write changes there, not in the other file.
+- The search takes each normal squad of a formation and makes it again from every other card of the same formation, with the soldiers on offer
+  that are as good or better and cheaper. What it finds at a lower price is a wrong price somewhere: of a soldier, of a card or of a thing.
+  Cards with a price by hand (miners, trench and tunnel diggers, sappers in pairs) are in a list of their own.
+- `designer.py` has the rules of AS64 for prices and limits (Designer.cpp, DesignerLists.cpp). It is in AS64's repository too: change both.
+- Nothing of this changes a soldier, a card or a price of RobZ.
 
 ## The points of a seat
 

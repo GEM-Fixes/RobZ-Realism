@@ -1,0 +1,19 @@
+;SDL
+; Custom units of AS64's Conquest, in the modes Battlegroup and High Command: a player changes the soldiers and their equipment
+; in one of his own squads. Without this file the row "Custom units" is not there. No normal match and no other game reads it.
+; The format: "Custom units" in AS64's guide MODDING.md.
+;
+; Who is on offer, the weapons and the prices of the soldiers come from the squads of each formation. Groups and prices of the
+; equipment are in designer_lists.set, which tests/conquest/make_designer.py writes. What stands here counts more.
+{conquest
+	; Every number is AS64's own. To change some of them, take away the semicolon:
+	;	{numbers {designs 4} {units 3} {most_price 150}}
+	;	{special {more_mp 5} {more_cp 20}}		; percent for each special weapon after the card's number and one more
+	;	{equipment {item "panzerfaust_60 weapon" {group "launcher"} {price 9}}}	; with all its keys: it takes the place of the other line
+
+	; For a person to decide:
+	; No squad of 1943 has a Faustpatrone. The troops got the first ones in the autumn of that year.
+	;	{equipment {items "ger" {years 43} "faustpatrone_30 weapon"}}
+	; No squad has binoculars. One such line for each army:
+	;	{equipment {item "binocular" {group "tool"} {price 2}} {items "ger" "binocular"}}
+}

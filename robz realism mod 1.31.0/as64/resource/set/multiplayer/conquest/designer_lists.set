@@ -1,0 +1,206 @@
+;SDL
+; Made by tests/conquest/make_designer.py: change the tables in that program, not this file. What designer.set says counts more.
+{conquest
+	{equipment
+		; Anti-tank weapons thrown by hand: the price by the armour that they go through
+		{item "breda42at grenade" {group "anti_tank"} {price 2}}	; 25 mm
+		{item "grenade type3at_a" {group "anti_tank"} {price 4}}	; the original game's file: a shaped charge of 0.85 kg
+		{item "hohlladung grenade" {group "anti_tank"} {price 6} {man 1}}	; 140 mm
+		{item "kasapanos_2kg grenade" {group "anti_tank"} {price 4}}	; 25 mm, but 12.5 kg of blast
+		{item "m24x5 grenade" {group "anti_tank"} {price 4}}	; 40 mm
+		{item "n73at grenade" {group "anti_tank"} {price 4}}	; 51 mm
+		{item "n74at grenade" {group "anti_tank"} {price 4}}	; 25 mm, but it stays on the armour
+		{item "pwm1 grenade" {group "anti_tank"} {price 6} {man 1}}	; 150 mm
+		{item "rg42x3 grenade" {group "anti_tank"} {price 2}}	; 15 mm
+		{item "rpg40 grenade" {group "anti_tank"} {price 2}}	; 25 mm
+		{item "rpg43 grenade" {group "anti_tank"} {price 4}}	; 75 mm
+		{item "type99at grenade" {group "anti_tank"} {price 4}}	; 20 mm, but it stays on the armour
+		; One-shot launchers: the price by their range
+		{item "faustpatrone_30 weapon" {group "launcher"} {price 6}}
+		{item "panzerfaust_30 weapon" {group "launcher"} {price 6}}
+		{item "panzerfaust_60 weapon" {group "launcher"} {price 8}}
+		{item "panzerfaust weapon" {group "launcher"} {price 10}}
+		; What the tags do not say
+		{item "m15_smoke grenade" {group "smoke"}}
+		{item "n77_smoke grenade" {group "smoke"}}
+		{item "smoke_candle grenade" {group "smoke"}}
+		{item "ccm34smoke grenade" {group "smoke"}}
+		{item "molotov_coctail grenade" {group "grenade"}}
+		{item "oto42flam grenade" {group "grenade"}}
+		{item "satchel grenade" {group "charge"}}
+		{item "dynamite" {group "charge"}}
+		{item "dynamite_ladung" {group "charge"}}
+		{item "kasapanos_4kg grenade" {group "charge"}}
+		{item "thermite_m14 grenade" {group "charge"}}
+		; Tools and bandages
+		{item "bandage" {group "medical"}}
+		{item "small_shovel" {group "tool"} {price 0}}
+		{item "sandbag_kit" {group "tool"} {price 1}}
+		{item "barbwire_kit" {group "tool"} {price 1}}
+		{item "hedgehog_kit" {group "tool"} {price 2}}
+		{item "mine_detector" {group "tool"} {price 2}}
+		{item "repair_kit" {group "tool"} {price 2}}
+		{item "trench_spade" {group "tool"} {price 2}}
+		{item "spider_hole_spade" {group "tool"} {price 2}}
+		; Who has one keeps it, and nobody else gets one
+		(mod not "as64_tunnels" {item "tunnel_spade" {group "none"}})
+		{item "smoke_paradrop_ammo grenade" {group "none"}}
+		{item "smoke_paradrop_ammo_heavy grenade" {group "none"}}
+	}
+
+	; One weapon under several names
+	{same_weapon "carcano_m91" "carcano_m91_vet"}
+	{same_weapon "carcano_m91_scoped" "carcano_m91_scoped_vet"}
+	{same_weapon "em2_elite" "em2_vet"}
+	{same_weapon "em3" "em3_vet"}
+	{same_weapon "feg_35m" "feg_35m_vet"}
+	{same_weapon "fg42_rifle" "fg42_sc"}
+	{same_weapon "g43_scope" "g43_scope_elite" "g43_scope_vet"}
+	{same_weapon "m1903" "m1903_vet"}
+	{same_weapon "m1903a4" "m1903a4_elite" "m1903a4_vet"}
+	{same_weapon "m1_carbine" "m1a1_carbine"}
+	{same_weapon "m38_carcano" "m38_carcano_vet" "m9138_carcano" "m9138_carcano_vet"}
+	{same_weapon "mannlicher_m1895" "mannlicher_m1895_vet"}
+	{same_weapon "mauzer" "mauzer_vet"}
+	{same_weapon "mauzer_s" "mauzer_s_elite" "mauzer_s_vet"}
+	{same_weapon "mg42_inf" "mg42_inf_250"}
+	{same_weapon "mosin" "mosin_fin" "mosin_fin_vet" "mosin_vet"}
+	{same_weapon "mosin_s" "mosin_s_elite" "mosin_s_fin" "mosin_s_fin_elite" "mosin_s_fin_vet" "mosin_s_vet"}
+	{same_weapon "mp38" "mp40"}
+	{same_weapon "mp43" "sg44"}
+	{same_weapon "ppsh" "ppsh41"}
+	{same_weapon "sten_v" "sten_v_silencer"}
+	{same_weapon "suomi_m31" "suomi_m31r"}
+	{same_weapon "svt40_s" "svt40_s_elite" "svt40_s_vet"}
+	{same_weapon "thompson" "thompson_50"}
+	{same_weapon "type100_44" "type100_44_bayonet"}
+	{same_weapon "type100smg" "type100smg_bayonet"}
+	{same_weapon "type2rifle" "type2rifle_vet"}
+	{same_weapon "type38rifle" "type38rifle_bayonet" "type38rifle_bayonet_vet" "type38rifle_vet"}
+	{same_weapon "type97sniper" "type97sniper_elite"}
+	{same_weapon "type99_mg" "type99_mg_scoped"}
+	{same_weapon "type99rifle" "type99rifle_bayonet" "type99rifle_bayonet_melee" "type99rifle_bayonet_vet" "type99rifle_vet"}
+	{same_weapon "type99sniper" "type99sniper_elite" "type99sniper_vet"}
+	{same_weapon "zb30" "zb_30lmg"}
+	{same_weapon "zb_24rifle" "zb_24rifle_vet"}
+
+	; Their special weapon is not in their hands: a PIAT or a rocket launcher beside a rifle
+	{soldier "mp/eng/cx_05d5a271" {special}}	; boyes
+	{soldier "mp/eng/cx_2bb69bc0" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_3d6958c9" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_59db1f69" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_5b57674b" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_5c5ad9d1" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_673cf203" {special}}	; boyes
+	{soldier "mp/eng/cx_69939fae" {special}}	; boyes
+	{soldier "mp/eng/cx_6bb84d79" {special}}	; boyes
+	{soldier "mp/eng/cx_6da5e77b" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_6faff5c3" {special}}	; boyes
+	{soldier "mp/eng/cx_95421213" {special}}	; boyes
+	{soldier "mp/eng/cx_9c37737e" {special}}	; boyes
+	{soldier "mp/eng/cx_a1fc676c" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_a45ae25c" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_a96ccd13" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_b7cbb907" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_c795ae01" {special}}	; boyes
+	{soldier "mp/eng/cx_cdf2ff75" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_da8b5200" {special}}	; boyes
+	{soldier "mp/eng/cx_f4cf74f7" {special}}	; piatrocket weapon
+	{soldier "mp/eng/cx_fe9d5637" {special}}	; piatrocket weapon
+	{soldier "mp/eng/eng_anzac_at_rifle" {special}}	; boyes
+	{soldier "mp/eng/eng_boys_rfl" {special}}	; boyes
+	{soldier "mp/eng/eng_piat_rifle" {special}}	; piatrocket weapon
+	{soldier "mp/eng/eng_pioneer_at" {special}}	; piatrocket weapon
+	{soldier "mp/eng/eng_sas_at_rifle" {special}}	; boyes
+	{soldier "mp/eng/eng_sas_bran_assist" {special}}	; piatrocket weapon
+	{soldier "mp/jap/cx_06535f77" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_1cf5da01" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_222f90ab" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_2b8a6e90" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_34dc8baa" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_786e0cf9" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_a1688b79" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_b9a76ddb" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_c477eecd" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_d93fd3db" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_d9f69b96" {special}}	; type_4at weapon
+	{soldier "mp/jap/cx_f60c721b" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_f6ceb626" {special}}	; type99rifle_at
+	{soldier "mp/jap/cx_fb6da43a" {special}}	; type99rifle_at
+	{soldier "mp/jap/gren_at38" {special}}	; type99rifle_at
+	{soldier "mp/jap/jap_rifle_grenadier" {special}}	; type99rifle_at
+	{soldier "mp/usa/cx_09b739a3" {special}}	; bazooka weapon
+	{soldier "mp/usa/cx_1328951a" {special}}	; bazooka_m9 weapon
+	{soldier "mp/usa/cx_1f7ec34f" {special}}	; m18recoilless weapon
+	{soldier "mp/usa/cx_2b818008" {special}}	; bazooka weapon
+	{soldier "mp/usa/cx_3faceb9c" {special}}	; boyes
+	{soldier "mp/usa/cx_49e0a673" {special}}	; bazooka weapon
+	{soldier "mp/usa/cx_538aa463" {special}}	; m18recoilless weapon
+	{soldier "mp/usa/cx_5bff32f7" {special}}	; m18recoilless weapon
+	{soldier "mp/usa/cx_77be586b" {special}}	; m18recoilless weapon
+	{soldier "mp/usa/cx_94fa7898" {special}}	; bazooka weapon
+	{soldier "mp/usa/cx_9a783b8c" {special}}	; boyes
+	{soldier "mp/usa/cx_9e5da2d0" {special}}	; m18recoilless weapon
+	{soldier "mp/usa/cx_a2a9085f" {special}}	; boyes
+	{soldier "mp/usa/cx_ac65b0ac" {special}}	; bazooka weapon
+	{soldier "mp/usa/cx_bf4a284d" {special}}	; bazooka weapon
+	{soldier "mp/usa/cx_d8d522de" {special}}	; m18recoilless weapon
+	{soldier "mp/usa/cx_db0d6c4d" {special}}	; bazooka_m9 weapon
+	{soldier "mp/usa/cx_e200d815" {special}}	; boyes
+	{soldier "mp/usa/cx_ebe9dc1d" {special}}	; boyes
+	{soldier "mp/usa/cx_f75d3c61" {special}}	; bazooka_m9 weapon
+	{soldier "mp/usa/cx_f97f712e" {special}}	; bazooka weapon
+	{soldier "mp/usa/usa_101st_baz" {special}}	; bazooka weapon
+	{soldier "mp/usa/usa_101st_baz_m9" {special}}	; bazooka_m9 weapon
+	{soldier "mp/usa/usa_abn_m18" {special}}	; m18recoilless weapon
+	{soldier "mp/usa/usa_elite_101st_para4" {special}}	; m18recoilless weapon
+	{soldier "mp/usa/usa_engineer_at" {special}}	; bazooka weapon
+	{soldier "mp/usa/usa_engineer_at_43" {special}}	; bazooka weapon
+	{soldier "mp/usa/usa_paramarine_boys" {special}}	; boyes
+
+	; Never on offer: they die with their weapon
+	{no_men
+		"mp/jap/cx_06811796"
+		"mp/jap/cx_70d85493"
+		"mp/jap/cx_c4908bcf"
+		"mp/jap/jap_charger_throwgun"
+		"mp/jap/jap_kamikaze"
+		"mp/jap/ki_at_stick"
+	}
+
+	; Never on offer: tunnels: a card of its own
+	{no_men
+		"mp/jap/cx_13f9b1a4"
+		"mp/jap/cx_372bfdec"
+		"mp/jap/cx_87af6b53"
+		"mp/jap/cx_9383eca0"
+		"mp/jap/cx_b8e15bb5"
+		"mp/jap/cx_f047da11"
+	}
+
+	; Never on offer: crews without their vehicle
+	{no_men
+		"mp/axis_minor/cx_ac88ec92"
+		"mp/axis_minor/cx_c2890569"
+		"mp/axis_minor/cx_d8c7000e"
+		"mp/ger/cx_1fe89eb6"
+		"mp/ger/cx_3c12ae24"
+		"mp/ger/cx_ac87c1f2"
+		"mp/ger/cx_bb12dea8"
+		"mp/ger/cx_f8dd13c1"
+		"mp/ger/ger_tankman2_single"
+		"mp/ger/ger_tankman_single"
+		"mp/ger_ss/cx_477f6d30"
+		"mp/ger_ss/cx_dabecdd5"
+		"mp/ger_ss/tankman"
+		"mp/ger_ss/tankman2"
+		"mp/jap/cx_6e865781"
+		"mp/jap/jap_tankman2_single"
+		"mp/rus/rus_tankman2_single"
+		"mp/rus/rus_tankman_single"
+		"mp/rus/rus_vet_tankman2_single"
+		"mp/usa/cx_382d6e95"
+		"mp/usa/cx_a3682103"
+		"mp/usa/cx_e7c210fb"
+	}
+}
