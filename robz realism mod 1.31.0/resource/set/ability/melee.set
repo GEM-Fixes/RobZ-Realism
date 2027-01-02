@@ -1,7 +1,15 @@
 {melee
+	; 2027-01-01, close combat: level 1 has the blows and the strength of level 2, only slower. Was {strokes "lvl_2 knife"} and no strength:
+	;   "lvl_2" is no stroke, so he could not strike with a rifle or with empty hands. No soldier of RobZ has level 1.
+	; AS64's close combat takes only the number of the level from this file. Who has which level: tests/check_breed_melee.py.
 	{level "lvl_1"
 		{agility 0.4}
-		{strokes "lvl_2 knife"}
+		{strength 5.5}
+		{strokes "butt fist leg knife"}
+		{chance
+			{counter_attack 0.1}
+			{knockdown_blow 0.1}
+		}
 	}
 	{level "lvl_2"
 		{agility 0.5}
@@ -39,6 +47,9 @@
 			{knockdown_blow 0.15}
 		}
 	}
+	; "slope_size" in levels 6 to 8 is no stroke, the game drops it ("slop_size" is one). Left as it is: the blow for it is in the packed
+	;   files of the original game and was not checked. Without its clip in RobZ's properties/animation/human/human_anm.ext it would land at
+	;   once, and nobody would see it.
 	{level "lvl_6"
 		{agility 0.9}
 		{strength 5.5}

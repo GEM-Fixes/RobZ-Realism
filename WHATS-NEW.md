@@ -50,7 +50,7 @@ The mod runs in the original game and in AS64 1.3 or newer. AS64 versions before
 
 ## New in version 1.31.10
 
-The biggest changes first. Nothing here was tested in a match yet. Points 1 to 4 and 8 need an AS64 that has the feature. All players of a match need the
+The biggest changes first. Nothing here was tested in a match yet. Points 1 to 5 and 9 need an AS64 that has the feature. All players of a match need the
 same version of the mod.
 
 1. **Maps for the Conquest mode High Command.** 77 maps with new open ground at both ends: 21 Frontlines maps and 56 normal ones. AI players take the
@@ -58,14 +58,17 @@ same version of the mod.
 2. **Close attacks on tanks and guns.** Soldiers put satchel charges, grenade bundles, magnetic charges, mines and other explosives on a tank by hand. On a track,
    a side, the turret ring or the gun a charge stops a medium or heavy tank. On the engine deck, under the belly or in a hatch it destroys the tank. An
    explosive in the barrel of a towed gun turns the gun into a black wreck.
-3. **Custom units in Conquest.** In the modes Battlegroup and High Command you can change the soldiers and the equipment of your own squads.
-4. **Tunnels.** The Japanese Tunnel Diggers dig the new tunnels of AS64: two men for 120 MP. The tank obstacles have their own tab in the Dig tool.
-5. **Two new grenades, in every version of the game.** British pioneers of 1941 to 1943 have the sticky bomb No. 74. US combat and airborne engineers have the thermite
+3. **Close combat.** In an AS64 with the new close combat most riflemen fight with a bayonet, Japanese officers and squad leaders with a sword, and
+   knives, small shovels and trench shovels are weapons. Every soldier has a close combat level by his training and unit. The grenade chargers of
+   Japan have a long spear and two grenades. AI assault, parachute and landing troops and all Japanese riflemen charge by themselves.
+4. **Custom units in Conquest.** In the modes Battlegroup and High Command you can change the soldiers and the equipment of your own squads.
+5. **Tunnels.** The Japanese Tunnel Diggers dig the new tunnels of AS64: two men for 120 MP. The tank obstacles have their own tab in the Dig tool.
+6. **Two new grenades, in every version of the game.** British pioneers of 1941 to 1943 have the sticky bomb No. 74. US combat and airborne engineers have the thermite
    grenade AN-M14 from 1942 on. It burns for 10 seconds; placed by hand in AS64, it ruins a gun without a blast. Prices are the same.
-6. **Real crew sizes.** Tanks and other vehicles have the seats and the crews of the real ones.
-7. **Faster resupply.** Rocket launchers and guns with a barrage get a whole barrage in one resupply.
-8. **Veteran vehicles in Conquest.** A Veteran or Elite tank or gun that loses its whole crew becomes the ordinary version, with an ordinary crew and a lower price.
-9. **Corrections.** Dig in is back in the Spread rule wheel. German flamethrower teams of 1944 cost their real price in Conquest. Mortars no longer build a ring of
+7. **Real crew sizes.** Tanks and other vehicles have the seats and the crews of the real ones.
+8. **Faster resupply.** Rocket launchers and guns with a barrage get a whole barrage in one resupply.
+9. **Veteran vehicles in Conquest.** A Veteran or Elite tank or gun that loses its whole crew becomes the ordinary version, with an ordinary crew and a lower price.
+10. **Corrections.** Dig in is back in the Spread rule wheel. German flamethrower teams of 1944 cost their real price in Conquest. Mortars no longer build a ring of
    sandbags.
 
 ## Tank armour as real plates

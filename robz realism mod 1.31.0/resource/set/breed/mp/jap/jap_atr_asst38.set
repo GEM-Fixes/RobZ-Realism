@@ -2,6 +2,7 @@
 ; jap_atr_asst38: helper at the Type 97 automatic cannon, 1944: Type 38 rifle, AP and HE rounds for the gun; made from jap/jap_rifleb, owner 2026-12-26: "Do the buy menus and their parts"
 {breed
 	("breed_look" skin(jap_army_rifle) portrait(jap_soldier2) icon(rifleman) priority(1) nation(jap))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor" head(jap_army_helmet6))
 	{perks
 		{"at_rifle" lvl_3}

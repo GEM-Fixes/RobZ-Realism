@@ -5,6 +5,7 @@
 	{tags "officer"}
 	{perks
 		("soldier_pistol_3" rocket(1) body(hardy) sight(officer))
+		{"melee" lvl_4}	; close combat: leader, +1 Japan
 		("perks_officer")
 	}
 	("breed_vet" table(standard) start(1))
@@ -14,6 +15,9 @@
 		{item "binocular"}
 		{item "bandage" 5}
 		{item "small_shovel" 1}
+		(mod "as64_close_combat"	; his sword, for AS64's close combat only: no other game has a blow for it
+			{item "gunto"}
+		)
 		{in_hands 0}
 	}
 }

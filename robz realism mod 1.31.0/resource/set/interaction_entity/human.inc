@@ -159,8 +159,37 @@
 		{tags remove "robz_auto_smoke_cd"}
 	}
 
-	{on contact
+	; 2027-01-01 close combat: a knife, an axe or a sword in the hand keeps its contact volume (the engine takes it away from guns
+	;   and two-handed things only, eHuman.cpp EVENT_BOARDED), and contact_velocity measures how fast the two men meet. So a man who
+	;   ran into a knife in somebody's hand, a friend's too, died of it. Only a thrown one counts now: it is a body in flight
+	;   (simulating). The second with_effector makes the man the target again. A touch no longer switches his contact volumes off for
+	;   2 s either. Was: two branches further down, without simulating.
+	(define "robz_thrown_blade"
 		{if not impregnable
+			{if contact_velocity 5
+				{with_effector
+					{if simulating
+						{with_effector
+							{kill_flags reset}
+							{volumes disable contact}
+							{delay 2
+								{volumes enable contact}
+							}
+							{health_damage_count 500
+								{effects "" "hit" "damage" %die %die}
+							}
+						}
+					}
+				}
+			}
+		}
+	)
+	{on contact
+		{if effector "knife"
+			("robz_thrown_blade" die("die_from_knife"))
+			else effector "axe"
+			("robz_thrown_blade" die("die"))
+			else not impregnable
 			{kill_flags reset}
 			{volumes disable contact}
 			{delay 2
@@ -206,12 +235,6 @@
 						{effects "" "hit" "damage" "die_from_knife" "die_from_knife"}
 					}
 				}
-				else effector "knife"
-				{if contact_velocity 5
-					{health_damage_count 500
-						{effects "" "hit" "damage" "die_from_knife" "die_from_knife"}
-					}
-				}
 				(include "/properties/robz/interaction.inc")
 				; health_damage_rand: {health_damage_count {effects}}
 				;   c - {health_damage_count}, [?]
@@ -222,10 +245,6 @@
 						{effects "" "hit" "damage" "die" "die"}
 					}
 				)
-				else effector "axe"
-				{if contact_velocity 5
-					("health_damage" c(500))
-				}
 				; contact_part_v2: {if {if}}
 				;   e - top-level text
 				;   v - {if}, [?]
@@ -978,6 +997,8 @@
 					{call "bleed_quiet_reset"}
 					else tagged "moving"
 					{call "bleed_quiet_reset"}
+					else tagged "as64_in_melee"	; AS64 moves him in close combat without {on move on}
+					{call "bleed_quiet_reset"}
 					else
 					{damage_report "body" "<c(00aa00)>bleeding stopped - kept still"}
 					{con "robz_bleed quiet"}
@@ -1314,7 +1335,11 @@
 		{if tagged "jam_working" {call "jam_ani_stop"}}	; jamweapon-20261128: death: jam animation off
 		{call "bleed_end"}	; bleedfix-20261128: death ends bleeding at once (bleed_tick also checks dead)
 		{if not dead
-			{spawn "bloodsparks_small"}
+			{if tagged "as64_in_melee"	; a man killed in AS64's close combat: AS64 shows the blood at the wound; here only its sound. Was: {spawn "bloodsparks_small"} always
+				{start_sound "human/hit/"}
+				else
+				{spawn "bloodsparks_small"}
+			}
 			{if linked
 				{if linked "shipflak"
 					{call "throw_off_from_ship"}
@@ -1960,6 +1985,7 @@
 			{tags remove "mount_only"}
 		}
 		{call "jam_cur"}
+		{call "bayonet_link"}	; human_bayonet.inc
 		{if tagged "jam_working" {call "jam_ani_stop"}}
 		{call "jam_recheck"}
 		{if tagged "jam_held" {call "jam_tick_arm"}{damage_report "body" "<c(9e8af6)>jammed"}{tags remove "jw1 jw2"}}
@@ -2022,6 +2048,7 @@
 	; player may have to give an attack order again.
 	; =============================================================================
 	(include "human_jam_models.inc")
+	(include "human_bayonet.inc")	; 2027-01-01 close combat: the bayonets at the muzzle
 
 	; jamweapon-20261128: jam_start - this shot rolled a jam (tag js). Chances per shot are
 	; unchanged: pistol/smg 0.0007, rifle/sniper 0.0009, shotgun/mgun 0.001, plus the
@@ -2113,9 +2140,9 @@
 		{if not dead
 			{call "jam_recheck"}
 			{tags remove "jam_free"}
-			{if tagged "jam_held" {if not tagged "moving" {if not senseless {if not linked "vehicle" {if not linked "car" {if not linked "cannon" {if not swimming
+			{if tagged "jam_held" {if not tagged "as64_in_melee" {if not tagged "moving" {if not senseless {if not linked "vehicle" {if not linked "car" {if not linked "cannon" {if not swimming	; as64_in_melee: he fights hand to hand (AS64)
 				{tags add "jam_free"}
-			}}}}}}}
+			}}}}}}}}
 			{if tagged "jam_free"
 				{call "jam_need"}	; a second jammed model may need a new countdown
 				{call "jam_work_fx"}
@@ -2323,7 +2350,9 @@
 		{if tagged "mount_only" {con "ROBZ-ALERT robz_mount_only_fired: a soldier fired a mount-only gun from his hands, in human.inc on fire hand_right"}}
 		; bolt-action cycling (from Bolt-Action Animation mod), speed matched to each rifle's recoveryTime
 		; animation length at 30 fps: standing 1.90s, prone 1.37s; speed = length / (recoveryTime - 0.2)
-		{if tagged "bolt_r075"	; recoveryTime 0.75s
+		{if tagged "as64_in_melee"	; AS64's close combat plays his clips: no bolt clip over his blow
+			{kill_delay "start_bolt"}
+			else tagged "bolt_r075"	; recoveryTime 0.75s
 			{delay 0.2 "start_bolt"
 				{if tagged "cover_stand"
 					{ani_wind "stand_assault-fire_rifle_up" end}
@@ -2630,6 +2659,16 @@
 	}
 	{on "reload"
 		{kill_delay "start_bolt"}
+	}
+	; AS64's close combat takes his body: the bolt and jam clips stop, or they would run over his blow. AS64 calls this and
+	; gives him the tag as64_in_melee until it is over; the original game and an older AS64 do neither.
+	{on "as64_melee_begin"
+		{view show "bayonet_fight"}	; human_bayonet.inc; its end event takes the bayonet off
+		{kill_delay "start_bolt"}
+		{kill_delay "reset_recoil_ani"}
+		{ani_stop "bolt_gun"}
+		{ani_stop "bolt_gun_lie"}
+		{if tagged "jam_working" {call "jam_ani_stop"}}
 	}
 	{on move on
 		{call "bleed_quiet_reset"}	; bleedfix-20261128: moving restarts the bleeding quiet time

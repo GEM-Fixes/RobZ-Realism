@@ -1,12 +1,14 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(rz-rus-late-rfl-guards) portrait(rus_soldier2) icon(rifleman) priority(3) nation(rus))
+	{tags "as64_auto_charge"}	; assault troops: in AS64's close combat an AI player's man charges by himself
 	{armors
 		;{body ammo_rus}
 		{head rz_helmet1_rus_w_rus_ssh40_ushanka}
 	}
 	{perks
 		("soldier_rifle_3" rocket(1) body(line) sight(soldier))
+		{"melee" lvl_4}	; close combat: +1 Guards
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory

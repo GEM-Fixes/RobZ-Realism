@@ -1,9 +1,11 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(eng-scout-pvt) portrait(eng_soldier5_sandbag) icon(stormtrooper6b) priority(4) nation(eng))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor" head(helmet_eng_para_camo))
 	{perks
 		("assistant_mgun_rifle_7" rocket(1) body(line) sight(soldier))	; 2026-12-11 owner: "All assistants can have their main weapon skill up including their assist". Was: ("soldier_mgun_7" rocket(1) body(line) sight(soldier))
+		{"melee" lvl_6}	; close combat: +1 landing and parachute troops, -1 machine gunner
 	}
 	("breed_vet" table(elite) start(1))
 	{inventory

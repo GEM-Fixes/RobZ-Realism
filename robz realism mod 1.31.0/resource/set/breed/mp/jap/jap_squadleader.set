@@ -4,6 +4,7 @@
 	("breed_armor" head(japarmy_cap_hohei2))
 	{perks
 		("soldier_smg_4" rocket(1) body(hardy) sight(soldier))
+		{"melee" lvl_5}	; close combat: leader, +1 Japan
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
@@ -13,6 +14,9 @@
 		("give" item(grenade type3at_a) count(2))
 		("give" item(grenade smoke) count(2))
 		{item "small_shovel" 1}
+		(mod "as64_close_combat"	; his sword, for AS64's close combat only: no other game has a blow for it
+			{item "gunto"}
+		)
 		{in_hands 0}
 	}
 }

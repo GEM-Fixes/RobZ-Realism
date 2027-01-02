@@ -17,6 +17,7 @@ yet: the map picture batch, still running.
 Everything since 1.31.9, the biggest first. The entries below and in the sections Conquest have the details.
 - Conquest, High Command: 77 maps with new open ground at both ends, `high_command.set`, AI players that take the nearest flag first.
 - Close attacks: explosives placed by hand on tanks and guns, in an AS64 with close assaults. New items for every version of the game: sticky bomb No. 74, thermite grenade AN-M14.
+- Close combat: levels, bayonets, swords, spears and shovels of the soldiers for the AS64 with the new close combat.
 - Conquest, custom units: the player changes the soldiers and the equipment of his own squads in Battlegroup and High Command.
 - AS64's own tunnels: the Japanese Tunnel Diggers dig them. The tank obstacles have their own tab in the Dig tool.
 - Real crew sizes of tanks and other vehicles. A whole barrage in one resupply. Conquest: base versions of Veteran and Elite vehicles and guns.
@@ -24,6 +25,19 @@ Everything since 1.31.9, the biggest first. The entries below and in the section
 - Version number in mod.info, as64/mod.info and the version line of the main menu.
 
 All players of a match need the same version. Values in BALANCE.md 0zzzzzzzzz_Y to 0zzzzzzzzz_ZC.
+
+## Close combat of AS64 (2027-01-02, not run in the game)
+
+- For the AS64 with the new close combat. Older AS64 and the original game get the new levels, the bayonet of the Mosin and the charger's rifle only.
+- Every soldier has a close combat level by his training and his unit. Japanese soldiers are one level better than others.
+- Most riflemen fight with a bayonet. It is fixed when they run at the enemy.
+- Japanese officers and squad leaders carry a sword. The grenade chargers carry a long spear and two grenades.
+- Knives, the small shovel and the trench shovels are weapons.
+- Self-loading rifles and the shotgun fire single rounds in a fight, submachine guns and machine guns bursts.
+- AI players: assault, parachute and landing troops, shock troops and all Japanese riflemen charge by themselves.
+- A knife in the hand no longer kills a man who runs into it.
+- New checks: tests/check_breed_look.py and tests/check_breed_melee.py.
+- The Tunnel Digger and the man with sticky bombs have their levels too. tests/conquest/check_conquest_data.py reads the lists with "as64_close_combat".
 
 ## AS64's own tunnels: the Japanese Tunnel Diggers dig them; tank obstacles in the Dig tool (2027-01-01, not run in the game)
 

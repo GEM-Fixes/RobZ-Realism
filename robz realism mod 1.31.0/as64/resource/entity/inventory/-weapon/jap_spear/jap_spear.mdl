@@ -1,0 +1,87 @@
+;Long spear: a bayonet Type 30 tied to a bamboo pole, 2.1 m. 2027-01-02 close combat, written by make_spear.py
+;Frame: that of a rifle's model; the shaft goes up by 10.8 degrees, through both hands of the rifle poses. 20 units = 1 m.
+{Skeleton
+	{bone "jap_spear"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "jap_spear.ply"}
+		{bone "foresight3"
+			{Position 31.9350	5.7475	0.6000}
+		}
+		{bone "fxshell"
+			{Position 2.5	1	0.5}
+		}
+		{bone "handle"
+			{Position 6.8866	0.9692	0.6000}
+		}
+	}
+}
+{Volume "body"
+	{Box 42 1.9 1.1}
+	{Bone "jap_spear"}
+	{Matrix34
+		0.982287	0.187381	0
+		-0.187381	0.982287	0
+		0	0	1
+		11.3069	1.5625	0.6000
+	}
+}
+{Volume "select"
+	{Box 42.5 2.9 2.1}
+	{Bone "jap_spear"}
+	{Matrix34
+		0.982287	0.187381	0
+		-0.187381	0.982287	0
+		0	0	1
+		11.3069	1.5625	0.6000
+	}
+}
+{Extender "preview"
+	{"Stuff"
+		{camera
+			{origin 11.5	-4.3	43.5}
+			{lookat 11.3	-1.6	0}
+			{fov 54}
+			{horizon 165}
+		}
+		{lights
+			{"0"
+				{type directional}
+				{direction -0.0250696	0.117822	-0.485273}
+			}
+			{"1"
+				{type point}
+				{position 24	3	4}
+			}
+			{"2"
+				{type point}
+				{position -4	1	4}
+			}
+		}
+	}
+	{"Stuff_primary"
+		{camera
+			{origin 11.5	-4.4	45}
+			{lookat 11.3	-1.6	0}
+			{fov 54}
+			{horizon 165}
+		}
+		{lights
+			{"0"
+				{type directional}
+				{direction -0.0250696	0.117822	-0.485273}
+			}
+			{"1"
+				{type point}
+				{position 24	3	4}
+			}
+			{"2"
+				{type point}
+				{position -4	1	4}
+			}
+		}
+	}
+}

@@ -2,6 +2,7 @@
 	{mass 3.9}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.9 kg, Kar 98k; GoH base k98 3.9 [V]; was 4.5 from rifle.pattern
 	{filling "ammo mauser_rifle mauser" 5}
 	{entity "mauzer"}
+	{tag "bayonet bay_knife bay_short"}	; 2027-01-01 close combat: fixes a knife bayonet when the enemy is near (interaction_entity/human_bayonet.inc)
 	{fireSound "layered/rifles/mauzer_shot_s/near/"} ;LSWAS 	{fireSound "rifle/mauzer_shot"}
 	{tag "ls_mauzer_shot_s"} ;LS
 	{reloadSound "rifle_bolt_five"}

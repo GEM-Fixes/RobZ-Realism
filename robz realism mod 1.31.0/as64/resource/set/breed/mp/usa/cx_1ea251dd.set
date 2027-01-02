@@ -2,6 +2,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(usa-camo-carbine) portrait(usa_elite2) icon(elite) priority(3) nation(usa))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor_vest" vest(us_marine_haversack) head(helmet_marine_usa))
 	{perks
 		{"health" "200%"}
@@ -18,7 +19,7 @@
 		{"mgun" lvl_5}
 		{"rifle" lvl_6}
 		{"rocketlauncher" lvl_1}
-		{"melee" lvl_4}
+		{"melee" lvl_5}
 		{"tankgun" lvl_4}
 	}
 	("breed_vet" table(standard) start(1))

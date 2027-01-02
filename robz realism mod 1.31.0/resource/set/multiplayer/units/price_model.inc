@@ -854,6 +854,7 @@
 	}
 	{group "melee" {label "knife / melee item"} {price 0}
 		{items
+			"gunto"	; stuff special/gunto (as64/), in the breeds only with AS64's close combat
 			"knife_fin"	; [I] no stuff file found; group by name
 			"knife_ger"	; [I] stuff melee/knife_ger
 			"knife_japan"	; [I] stuff melee/knife_japan

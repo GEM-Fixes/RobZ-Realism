@@ -1,0 +1,85 @@
+; RobZ Realism: the items that AS64's close combat would take for the wrong weapon. AS64 reads this file beside its own
+; (as64/plus/resource/set/as64/melee/weapons/as64.set), which knows RobZ's rifles, submachine guns, machine guns, pistols,
+; launchers, flamethrowers, knives, swords, the four long spades and the seven Japanese guns with a bayonet. Words: "Close
+; combat" in AS64's Guides/enhanced-mod-guide.html. ed_meleeInfo "<item>" in the console shows what an item fights with.
+
+; The rifles with the tag "bayonet" (set/stuff/rifle) fight with it by AS64's own rule, and human_bayonet.inc shows the blade.
+; The short ones with a knife bayonet: 1.2 to 1.35 m in all, the tip 0.17 m and more behind that of a Type 99 with its bayonet.
+{weapon "robz_bayonet_short" {from "bayonet"}
+	{tags "weapon bayonet bay_short"}
+	{reach 1.55}
+}
+
+; Self-loading rifles. RobZ writes them as {Automatic} with 0.3 to 0.4 s between two rounds, and AS64 gives an automatic gun a
+; burst of three or four rounds in a fight. These fire one round for each pull of the trigger, and the next one without working
+; a bolt. The tag "autorifle" is RobZ's own. So do the M1 carbine, the G 43 with a scope, and the Winchester 12: 1 s to work
+; its slide. The M2 and M3 carbines, the FG 42 and the BAR fire bursts, as submachine guns do.
+{weapon "robz_self_loader" {from "rifle_butt"}
+	{tags "weapon rifle autorifle" "weapon rifle shotgun"}
+	{items "m1_carbine" "m1a1_carbine" "g43_scope" "g43_scope_vet" "g43_scope_elite"}
+	{moves remove "smg_burst"}
+}
+{weapon "robz_self_loader_bayonet" {from "bayonet"}
+	{tags "weapon bayonet autorifle"}
+	{moves remove "smg_burst"}
+}
+{weapon "robz_self_loader_short" {from "robz_bayonet_short"}
+	{tags "weapon bayonet bay_short autorifle"}
+	{moves remove "smg_burst"}
+}
+{weapon "rifle_butt" {add}
+	{items add "m2_carbine"}	; it has the tag autorifle
+}
+
+; 2027-01-02 close combat: the long spear of the Japanese chargers, a bayonet on a bamboo pole. By its tag "spear" it has the
+; blows of AS64's spear: the longest reach of all (2.05 m), only thrusts. In a trench he takes his small shovel instead (60).
+{weapon "spear" {add}
+	{items add "jap_spear"}
+}
+
+; RobZ has a model of its own for the small shovel, with a short handle. AS64's has a long one.
+{weapon "spade" {add}
+	{items add "small_shovel"}
+}
+
+; The trench shovels are weapons, not only for the man who is digging: he takes one out of the bag as well. In the open a
+; long shovel is as good as a rifle butt or a little worse, better than the butt of a submachine gun (55 of 100 fights
+; against 49, in AS64's model) and than all that is shorter; in a trench it is the worst of all. So its rank stands between
+; the two, and a rifleman does not put his rifle away for it. Narrow: as AS64 has it, 30.
+{weapon "long_spade" {add}
+	{draw 8} {rank 39}
+	{draw_clip add {clip "melee_spade_draw_1"}}
+}
+
+; Submachine gun: AS64 gives it the rank of a rifle butt, 50. In the open a shovel is the better weapon.
+{weapon "smg_butt" {add}
+	{rank 38} {rank_narrow 50}
+}
+
+; The sword of the Japanese officers and squad leaders: it comes out for a fight whatever gun he has, a rifle with a bayonet too.
+{weapon "robz_gunto" {from "sword"}
+	{items "gunto"}
+	{rank 65} {rank_narrow 55}
+}
+
+; What is no help in a fight: he shoves, kicks and punches, or takes out what he has for it.
+{weapon "fists" {add}
+	; light mortars: by their tags a rifle with a butt
+	{items add "type89_grenadelauncher" "mortar_legrw_36" "mortar_mkvii" "brixia45_m35"}
+	{items add "binocular"}
+}
+
+; The same, but he never puts it away for a knife or a spade: he came to use it on a tank. It does not fall from his hand in a
+; fight, and he does not leap at anybody with it.
+{weapon "robz_keep" {from "fists"}
+	{items "lunge_mine weapon"}
+	{rank 100} {rank_narrow 100}
+	{keeps} {tackle 0}
+}
+
+; Portable flamethrowers: the gun hangs on the hose of the tank on his back, so it does not fall in a fight, and nobody leaps with
+; it. He may hang it up for a knife or a spade.
+{weapon "robz_flamethrower" {from "fists"}
+	{tags "weapon flame_thrower"}
+	{keeps} {tackle 0}
+}

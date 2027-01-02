@@ -2,6 +2,7 @@
 	{mass 3.78}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.78 kg, Steyr M95 rifle [K]; was 4.5 from rifle.pattern
 	{filling "ammo 8x50" 5 30}
 	{entity "manliher_m1895"}
+	{tag "bayonet bay_knife"}	; 2027-01-01 close combat: fixes a knife bayonet when the enemy is near (interaction_entity/human_bayonet.inc)
 	{fireSound "layered/rifles/mauzer_shot_s/near/"}	; 2026-12-24 (owner: "fixes all the sound issues"): the sound named here did not exist, so the gun fired without a sound; now the layers of the mauzer rifle. Was: {fireSound "rifle/mauser98k"}
 	{tag "ls_mauzer_shot_s"}	; the mid and far layers of the sound above
 	{reloadSound "kar98k_reload"}

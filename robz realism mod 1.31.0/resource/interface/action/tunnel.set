@@ -11,6 +11,11 @@
 	{instructions
 		{bind range 1}
 		{disable_action_restart}
+		; 2027-01-01 close combat: his gun goes on his back before he takes the spade. Else he holds it in the left hand, and the spade
+		;   takes both hands in a fight. AS64 gives it back at the end; the original game would leave his hands empty, so not there.
+		(mod "as64_close_combat"
+			{free_hands}
+		)
 		{take_item}
 		{reserve_hands}
 		{animations "stand_dig_trench" random loop totaltime 180}

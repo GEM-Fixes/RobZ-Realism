@@ -2,6 +2,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(jap_army_flamethrower) portrait(jap_soldier2) icon(smg) priority(1) nation(jap))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor" head(jap_army_helmet7))
 	{perks
 		{"health" "200%"}
@@ -18,7 +19,7 @@
 		{"mgun" lvl_1}
 		{"rifle" lvl_1}
 		{"rocketlauncher" lvl_1}
-		{"melee" lvl_2}
+		{"melee" lvl_3}
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory

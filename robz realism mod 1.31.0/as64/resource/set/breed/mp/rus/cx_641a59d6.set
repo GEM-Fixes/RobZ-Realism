@@ -2,6 +2,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(rz-rus-para-rfl) portrait(rus_soldier5_sandbag) icon(stormtrooper4) priority(1) nation(rus))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor" head(helmet_rus_para_goggles))
 	{perks
 		{"health" "400%"}

@@ -155,7 +155,7 @@ def overlaid(path):
 
 
 # The names of (mod "..." ...) that are set. "as64_tunnels" follows a switch and older versions do not have it: without_tunnels reads the lists without it.
-ACTIVE_MODS = {"as64_trenches", "as64_long_lists", "as64_tunnels"}
+ACTIVE_MODS = {"as64_trenches", "as64_long_lists", "as64_tunnels", "as64_close_combat"}
 
 
 def split_list(rows, section):

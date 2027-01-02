@@ -2,6 +2,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(hun_elite2) portrait(hun_elite3) icon(stormtrooper3) priority(3) nation(hun))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor" head(helmet1_hun))
 	{perks
 		{"health" "150%"}

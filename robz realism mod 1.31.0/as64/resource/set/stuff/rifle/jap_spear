@@ -1,0 +1,17 @@
+{from "pattern rifle"
+	; 2027-01-02 close combat: the long spear of the Japanese chargers, a bayonet Type 30 tied to a bamboo pole, 2.1 m. A gun that
+	;   never fires: so he carries it like a rifle, keeps it in the hand when a blast throws him down, and takes it again after a
+	;   grenade. The tag "spear" gives it the blows of AS64's spear; where the host sets Close combat to Off in the lobby the tag
+	;   "rifle" gives it the old blow with the butt.
+	{tag "spear"}
+	{entity "jap_spear"}
+	{filling "ammo durability_melee" 0}	; no round goes in. The name must be that of rounds that exist
+	{fireSound "rifle/no"}
+	{inventory
+		{size 5 1}
+	}
+	{mass 1.7}	; bamboo pole about 1.0 kg, bayonet Type 30 about 0.7 kg [I]
+	{range 3 3}
+	{maxRange 3}
+	{healthDamage 0}
+}

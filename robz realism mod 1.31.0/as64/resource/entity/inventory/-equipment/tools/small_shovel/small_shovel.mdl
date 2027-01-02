@@ -1,0 +1,77 @@
+; 2027-01-01 close combat: copy of resource/entity/inventory/-equipment/tools/small_shovel/small_shovel.mdl for AS64, with the bone
+; "handle" turned: the blade comes out of the fist on the side of the thumb, its edge forward, as AS64's clips for the spade need it.
+;   The original game has no blow with it and keeps the other model. A change of the picture (Extender "preview") goes in both files.
+; shovel-20261128: spade model "inf_spade_rus" from GodnyMod (author Igetfer), file names as exported
+;Exported by: Igetfer
+;Date:        Wed Apr 05 21:28:10 2023
+;File:        D:\-Projects-\-3DWork-\entity\inventory\infantry_spade_work\inf_spade_rus.max
+{Skeleton
+	{bone "infantry_spade"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "infantry_spade.ply"}
+		{bone "handle"
+			{Matrix34
+				-1	0	0
+				0	1	0
+				0	0	-1
+				1.88425	0.393701	-0.465748
+			}
+		}
+	}
+}
+{Volume "body"
+	{Box 3.54331 10.2362 0.782974}
+	{Bone "infantry_spade"}
+	{Position 0.984252	1.9685	-0.00245455}
+}
+{Volume "select"
+	{Box 5.90551 15.748 1.5748}
+	{Bone "infantry_spade"}
+	{Position 0.984252	1.9685	0}
+}
+{Extender "preview"
+	{"Stuff"
+		{camera
+			{origin 0.984252	-1.82731	14.148}
+			{lookat 0.984252	-1.9685	0.0680975}
+			{fov 19.3953}	; 2026-12-04 shovel (owner: "Change the small entrenching shovel to be 1x2 in inventory and adjust its camera view so its in picture"): was fov 16.3298 (horizontal fov; 1x2 picture 35x80 px shows 4.81 x 11.0 at 14.08, shovel 2.95 x 9.84) [T]
+		}
+		{lights
+			{"0"
+				{type directional}
+				{direction 0	0.145682	-0.478306}
+			}
+		}
+	}
+	{"Stuff_primary"
+		{camera
+			{origin 5.94728	-1.16254	14.6659}
+			{lookat 0.866919	-1.7659	0.0607008}
+			{fov 42.3592}
+			{horizon 0.0197823}
+		}
+		{lights
+			{"0"
+				{type directional}
+				{direction -0.0872086	0.00546664	-0.492306}
+			}
+		}
+	}
+	{"Stuff_secondary"
+		{camera
+			{origin 5.37998	0.649058	14.6733}
+			{lookat 0.984252	-1.9685	0.0680975}
+			{fov 42.3592}
+		}
+		{lights
+			{"0"
+				{type directional}
+				{direction -0.0818925	-0.0304769	-0.492306}
+			}
+		}
+	}
+}

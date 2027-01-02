@@ -3,6 +3,7 @@
 ; ss_pio_sl: pioneer squad leader 1941-43, MP 40, no Hafthohlladung; made from ger_ss/ss_sturmpio_sl, owner 2026-12-24: "Begin building those out as a separate task"
 {breed
 	("breed_look" skin(waffen-regnco-smg) portrait(ger_soldier3) icon(squadleader) priority(2) nation(ger))
+	{tags "as64_auto_charge"}	; assault troops: in AS64's close combat an AI player's man charges by himself
 	("breed_armor" head(waffen_helmet_camo))
 	{perks
 		{"health" "300%"}
@@ -19,7 +20,7 @@
 		{"mgun" lvl_3}
 		{"rifle" lvl_3}
 		{"rocketlauncher" lvl_1}
-		{"melee" lvl_4}
+		{"melee" lvl_6}
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory

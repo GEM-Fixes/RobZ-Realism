@@ -18,12 +18,22 @@
 		{"mgun" lvl_2}
 		{"rifle" lvl_1}
 		{"rocketlauncher" lvl_1}
-		{"melee" lvl_4}
+		{"melee" lvl_5}
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
-		{item "throwable_gun" filled}
-		{item "type99rifle_bayonet_melee" filled}
+		; 2027-01-02 close combat (owner: "Give Japanese grenade banzai chargers 2 frag grenade and a long spear melee weapon. They lose
+		;   their grenade gun"): a bayonet tied to a bamboo pole, as on Attu, Saipan and Ie Shima. Where the close combat is off (the original
+		;   game, older AS64, {closeCombat 0}) a spear has no blows: there he has the Type 99 with bayonet and 15 rounds.
+		;   Was: {item "throwable_gun" filled} {item "type99rifle_bayonet_melee" filled}
+		(mod "as64_close_combat"
+			{item "jap_spear"}
+		)
+		(mod not "as64_close_combat"
+			{item "type99rifle_bayonet" filled}
+			{item "ammo arisaka7-7_clip" 10}
+		)
+		("give" item(grenade type99) count(2))
 		{item "bandage" 5}
 		{item "small_shovel" 1}
 		{in_hands 0}

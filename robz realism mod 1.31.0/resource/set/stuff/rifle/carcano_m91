@@ -2,6 +2,7 @@
 	{mass 3.9}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.9 kg, Carcano M1891 long rifle [K]; was 4.5 from rifle.pattern
 	{filling "ammo 6x52" 6 36}
 	{entity "carcano_m1891"}
+	{tag "bayonet bay_knife"}	; 2027-01-01 close combat: fixes a knife bayonet when the enemy is near (interaction_entity/human_bayonet.inc)
 	{fireSound "layered/rifles/carcano_m91_s/near/"} ;LSWAS 	{fireSound "rifle/Carcano_m91"}
 	{tag "ls_carcano_m91_s"} ;LS
 	{reloadSound "kar98k_reload"}

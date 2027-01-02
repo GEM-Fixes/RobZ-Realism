@@ -2,6 +2,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(ger-geb-rfl) portrait(ger2_soldier5) icon(stormtrooper6b) priority(4) nation(ger2))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor" head(rz_h_heer_camo_dak))
 	{perks
 		{"health" "400%"}
@@ -18,7 +19,7 @@
 		{"mgun" lvl_7}
 		{"rifle" lvl_4}
 		{"rocketlauncher" lvl_1}
-		{"melee" lvl_6}
+		{"melee" lvl_5}
 	}
 	("breed_vet" table(elite) start(2))
 	{inventory

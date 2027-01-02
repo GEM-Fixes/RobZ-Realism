@@ -3,10 +3,11 @@
 ;File:        C:\Users\DUBONTIME\Documents\3dsmax\scenes\weapons\katana.max
 {Skeleton
 	{bone "body"
+		; 2027-01-01 close combat: 0.96 m long as the real Type 95 sword, blade and handle; was scale 0.75, 0.83 m
 		{Orientation
-			0.75	0	0
-			0	-0.75	0
-			0	0	0.75
+			0.87	0	0
+			0	-0.87	0
+			0	0	0.87
 		}
 		{Position	1	0.75	-0.5}
 		{VolumeView "body.ply"}
@@ -34,11 +35,11 @@
 }
 {Extender "preview"
 	{"Stuff"
-		{camera
-			{origin 1.78819	-6.21249	27.4786}
-			{lookat -1.515	-9.39939	-32.4957}
-			{fov 45}
-			{horizon -34.0886}
+		{camera	; 2027-01-01 close combat: the sword in the middle of its 4 x 1 cells; was origin 1.78819 -6.21249 27.4786, lookat -1.515 -9.39939 -32.4957, fov 45, horizon -34.0886
+			{origin 2.3102	-4.793	26.9198}
+			{lookat -0.9848	-7.9719	-32.9052}
+			{fov 44}
+			{horizon -42}
 		}
 		{lights
 			{"0"

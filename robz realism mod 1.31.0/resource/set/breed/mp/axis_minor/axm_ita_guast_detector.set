@@ -2,9 +2,11 @@
 ; axm_ita_guast_detector: assault engineer with a mine detector; made from axis_minor/axm_ita_bersaglieri_rifle, owner 2026-12-24: "Begin building those out as a separate task"
 {breed
 	("breed_look" skin(ita-inf-rfl) portrait(ita_soldier2) icon(sapper) priority(0) nation(ita))
+	{tags "as64_auto_charge"}	; assault troops: in AS64's close combat an AI player's man charges by himself
 	("breed_armor" head(helmet_ita_m33))
 	{perks
 		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
+		{"melee" lvl_6}	; close combat: +1 combat engineers
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory

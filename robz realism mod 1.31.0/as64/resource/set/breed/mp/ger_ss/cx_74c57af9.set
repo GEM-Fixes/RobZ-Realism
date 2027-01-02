@@ -2,6 +2,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(waffen-smock2-stg44) portrait(ger_soldier7) icon(smg) priority(1) nation(ger))
+	{tags "as64_auto_charge"}	; assault troops: in AS64's close combat an AI player's man charges by himself
 	("breed_armor_vest" vest(ammo_ger3) head(rz_wf_h_camo_w_ss_autumn_dak))
 	{perks
 		{"health" "300%"}
@@ -18,7 +19,7 @@
 		{"mgun" lvl_3}
 		{"rifle" lvl_3}
 		{"rocketlauncher" lvl_5}
-		{"melee" lvl_4}
+		{"melee" lvl_6}
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory

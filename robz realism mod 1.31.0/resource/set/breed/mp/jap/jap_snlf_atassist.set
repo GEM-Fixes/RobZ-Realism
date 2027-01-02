@@ -1,9 +1,11 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(snlf_mg_gear2) portrait(jap_soldier5) icon(stormtrooper5b) priority(4) nation(jap))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor" head(helmet_japmc6))
 	{perks
 		("soldier_smg_7" rocket(7) body(hardy) sight(soldier))	; 2026-12-23 owner: "Fix all of them": launcher skill of the assistant at his own level, was rocket(1)
+		{"melee" lvl_7}	; close combat: +1 landing and parachute troops, -1 anti-tank man, +1 Japan
 	}
 	("breed_vet" table(elite) start(1))
 	{inventory

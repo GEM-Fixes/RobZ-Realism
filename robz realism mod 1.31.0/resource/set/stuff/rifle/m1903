@@ -2,6 +2,7 @@
 	{mass 3.94}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.94 kg, M1903 8.7 lb [K]; was 4.5 from rifle.pattern
 	{filling "ammo springfield_clip" 5}
 	{entity "m1903"}
+	{tag "bayonet bay_knife bay_short"}	; 2027-01-01 close combat: fixes a knife bayonet when the enemy is near (interaction_entity/human_bayonet.inc)
 	{fireSound "layered/rifles/m1903a4_shot_s/near/"} ;LSWAS 	{fireSound "rifle/m1903a4_shot/"}
 	{tag "ls_m1903a4_shot_s"} ;LS
 	{reloadSound "rifle_bolt_five"}

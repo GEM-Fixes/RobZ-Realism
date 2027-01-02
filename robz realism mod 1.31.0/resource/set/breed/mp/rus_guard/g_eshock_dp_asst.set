@@ -2,9 +2,11 @@
 ; g_eshock_dp_asst: assistant of the DP-27, with its magazines; made from rus_guard/guard_elite_guards_shock_mg_asst, owner 2026-12-26: "Do the buy menus and their parts"
 {breed
 	("breed_look" skin(rz-rus-sco-rfl) portrait(rus_elite3) icon(smg3) priority(1) nation(rus))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor_vest" vest(body_armor) head(rz_h_rus_cover_camo_w_white))
 	{perks
 		("assistant_mgun_rifle_4" rocket(1) body(line) sight(soldier))
+		{"melee" lvl_4}	; close combat: +1 Guards, -1 machine gunner
 	}
 	("breed_vet" table(standard) start(5))
 	{inventory

@@ -25,14 +25,18 @@
 ;   7      400% / 450%         200%      0.9     0.95  1        1
 ;
 ;   skills per level, as pistol smg mgun rifle melee (rocket comes from the call)
+;   melee = how well he fights hand to hand. 2027-01-01, close combat: level 5 is 5 (was 4), so a veteran is better than a soldier of the
+;     line; machine gunners, the assistants of machine gunners and anti-tank men have one less than a rifleman of their level (2 at least).
+;     A man of assault troops, Japan and others has one more, medics, radio men, snipers and others one less: his breed then writes
+;     {"melee" lvl_N} after its soldier macro, the last one counts. The whole rule: tests/check_breed_melee.py; --fix writes these lines.
 ;   level  main rifle   main smg    main mgun   main pistol
 ;   1      1 1 1 1 2   1 1 1 1 2   1 1 1 1 2   1 1 1 1 2   
 ;   2      1 1 1 2 2   2 2 1 1 2   2 1 2 1 2   2 2 2 2 2   
-;   3      2 2 2 3 3   2 3 2 2 3   2 2 3 2 3   3 3 3 3 3   
-;   4      4 3 2 4 4   4 4 2 3 4   4 3 4 3 4   4 4 4 4 4   
-;   5      4 3 3 5 4   4 5 3 3 4   4 3 5 3 4   5 5 5 5 5   
-;   6      5 5 5 6 5   5 6 5 5 5   5 5 6 5 5   6 5 5 5 5   
-;   7      6 6 6 7 6   6 7 6 6 6   6 6 7 6 6   7 6 6 6 6   
+;   3      2 2 2 3 3   2 3 2 2 3   2 2 3 2 2   3 3 3 3 3   
+;   4      4 3 2 4 4   4 4 2 3 4   4 3 4 3 3   4 4 4 4 4   
+;   5      4 3 3 5 5   4 5 3 3 5   4 3 5 3 4   5 5 5 5 5   
+;   6      5 5 5 6 5   5 6 5 5 5   5 5 6 5 4   6 5 5 5 5   
+;   7      6 6 6 7 6   6 7 6 6 6   6 6 7 6 5   7 6 6 6 6   
 ;
 ;   Stamina and health regeneration are 100% for everyone but the charge troops. A soldier who needs his own writes the three parts himself:
 ;     ("breed_body" ...his values...)  ("drive_level_5")  ("skills_rifle_5" rocket(1))
@@ -204,7 +208,7 @@
 ;   rocket - rocketlauncher skill level number
 ;   e.g. ("skills_rifle_5" rocket(1))
 (define "skills_rifle_5"
-	("breed_skills" pistol(4) smg(3) mgun(3) rifle(5) rocket(%rocket) melee(4))
+	("breed_skills" pistol(4) smg(3) mgun(3) rifle(5) rocket(%rocket) melee(5))
 )
 
 ; skills_rifle_6: weapon skills of a level 6 soldier whose main weapon is a rifle
@@ -253,7 +257,7 @@
 ;   rocket - rocketlauncher skill level number
 ;   e.g. ("skills_smg_5" rocket(1))
 (define "skills_smg_5"
-	("breed_skills" pistol(4) smg(5) mgun(3) rifle(3) rocket(%rocket) melee(4))
+	("breed_skills" pistol(4) smg(5) mgun(3) rifle(3) rocket(%rocket) melee(5))
 )
 
 ; skills_smg_6: weapon skills of a level 6 soldier whose main weapon is a smg
@@ -288,14 +292,14 @@
 ;   rocket - rocketlauncher skill level number
 ;   e.g. ("skills_mgun_3" rocket(1))
 (define "skills_mgun_3"
-	("breed_skills" pistol(2) smg(2) mgun(3) rifle(2) rocket(%rocket) melee(3))
+	("breed_skills" pistol(2) smg(2) mgun(3) rifle(2) rocket(%rocket) melee(2))
 )
 
 ; skills_mgun_4: weapon skills of a level 4 soldier whose main weapon is a mgun
 ;   rocket - rocketlauncher skill level number
 ;   e.g. ("skills_mgun_4" rocket(1))
 (define "skills_mgun_4"
-	("breed_skills" pistol(4) smg(3) mgun(4) rifle(3) rocket(%rocket) melee(4))
+	("breed_skills" pistol(4) smg(3) mgun(4) rifle(3) rocket(%rocket) melee(3))
 )
 
 ; skills_mgun_5: weapon skills of a level 5 soldier whose main weapon is a mgun
@@ -309,14 +313,14 @@
 ;   rocket - rocketlauncher skill level number
 ;   e.g. ("skills_mgun_6" rocket(1))
 (define "skills_mgun_6"
-	("breed_skills" pistol(5) smg(5) mgun(6) rifle(5) rocket(%rocket) melee(5))
+	("breed_skills" pistol(5) smg(5) mgun(6) rifle(5) rocket(%rocket) melee(4))
 )
 
 ; skills_mgun_7: weapon skills of a level 7 soldier whose main weapon is a mgun
 ;   rocket - rocketlauncher skill level number
 ;   e.g. ("skills_mgun_7" rocket(1))
 (define "skills_mgun_7"
-	("breed_skills" pistol(6) smg(6) mgun(7) rifle(6) rocket(%rocket) melee(6))
+	("breed_skills" pistol(6) smg(6) mgun(7) rifle(6) rocket(%rocket) melee(5))
 )
 
 ; skills_pistol_1: weapon skills of a level 1 soldier whose main weapon is a pistol
@@ -686,11 +690,11 @@
 ;   level  mgun_rifle (p s m r me)  mgun_smg     rifle_smg    smg_rifle
 ;   1      1 1 1 1 2    1 1 1 1 2    1 1 1 1 2    1 1 1 1 2
 ;   2      2 1 2 2 2    2 2 2 1 2    1 2 1 2 2    2 2 1 2 2
-;   3      2 2 3 3 3    2 3 3 2 3    2 3 2 3 3    2 3 2 3 3
-;   4      4 3 4 4 4    4 4 4 3 4    4 4 2 4 4    4 4 2 4 4
-;   5      4 3 5 5 4    4 5 5 3 4    4 5 3 5 4    4 5 3 5 4
-;   6      5 5 6 6 5    5 6 6 5 5    5 6 5 6 5    5 6 5 6 5
-;   7      6 6 7 7 6    6 7 7 6 6    6 7 6 7 6    6 7 6 7 6
+;   3      2 2 3 3 2    2 3 3 2 2    2 3 2 3 2    2 3 2 3 3
+;   4      4 3 4 4 3    4 4 4 3 3    4 4 2 4 3    4 4 2 4 4
+;   5      4 3 5 5 4    4 5 5 3 4    4 5 3 5 4    4 5 3 5 5
+;   6      5 5 6 6 4    5 6 6 5 4    5 6 5 6 4    5 6 5 6 5
+;   7      6 6 7 7 5    6 7 7 6 5    6 7 6 7 5    6 7 6 7 6
 
 ; assistant_mgun_rifle_1: level 1 assistant, assist skill mgun, own weapon rifle (both 1)
 ;   rocket - rocketlauncher skill level number
@@ -722,7 +726,7 @@
 (define "assistant_mgun_rifle_3"
 	("body_level_3_%body" sight(%sight))
 	("drive_level_3")
-	("breed_skills" pistol(2) smg(2) mgun(3) rifle(3) rocket(%rocket) melee(3))
+	("breed_skills" pistol(2) smg(2) mgun(3) rifle(3) rocket(%rocket) melee(2))
 )
 
 ; assistant_mgun_rifle_4: level 4 assistant, assist skill mgun, own weapon rifle (both 4)
@@ -733,7 +737,7 @@
 (define "assistant_mgun_rifle_4"
 	("body_level_4_%body" sight(%sight))
 	("drive_level_4")
-	("breed_skills" pistol(4) smg(3) mgun(4) rifle(4) rocket(%rocket) melee(4))
+	("breed_skills" pistol(4) smg(3) mgun(4) rifle(4) rocket(%rocket) melee(3))
 )
 
 ; assistant_mgun_rifle_5: level 5 assistant, assist skill mgun, own weapon rifle (both 5)
@@ -755,7 +759,7 @@
 (define "assistant_mgun_rifle_6"
 	("body_level_6_%body" sight(%sight))
 	("drive_level_6")
-	("breed_skills" pistol(5) smg(5) mgun(6) rifle(6) rocket(%rocket) melee(5))
+	("breed_skills" pistol(5) smg(5) mgun(6) rifle(6) rocket(%rocket) melee(4))
 )
 
 ; assistant_mgun_rifle_7: level 7 assistant, assist skill mgun, own weapon rifle (both 7)
@@ -766,7 +770,7 @@
 (define "assistant_mgun_rifle_7"
 	("body_level_7_%body" sight(%sight))
 	("drive_level_7")
-	("breed_skills" pistol(6) smg(6) mgun(7) rifle(7) rocket(%rocket) melee(6))
+	("breed_skills" pistol(6) smg(6) mgun(7) rifle(7) rocket(%rocket) melee(5))
 )
 
 ; assistant_mgun_smg_1: level 1 assistant, assist skill mgun, own weapon smg (both 1)
@@ -799,7 +803,7 @@
 (define "assistant_mgun_smg_3"
 	("body_level_3_%body" sight(%sight))
 	("drive_level_3")
-	("breed_skills" pistol(2) smg(3) mgun(3) rifle(2) rocket(%rocket) melee(3))
+	("breed_skills" pistol(2) smg(3) mgun(3) rifle(2) rocket(%rocket) melee(2))
 )
 
 ; assistant_mgun_smg_4: level 4 assistant, assist skill mgun, own weapon smg (both 4)
@@ -810,7 +814,7 @@
 (define "assistant_mgun_smg_4"
 	("body_level_4_%body" sight(%sight))
 	("drive_level_4")
-	("breed_skills" pistol(4) smg(4) mgun(4) rifle(3) rocket(%rocket) melee(4))
+	("breed_skills" pistol(4) smg(4) mgun(4) rifle(3) rocket(%rocket) melee(3))
 )
 
 ; assistant_mgun_smg_5: level 5 assistant, assist skill mgun, own weapon smg (both 5)
@@ -832,7 +836,7 @@
 (define "assistant_mgun_smg_6"
 	("body_level_6_%body" sight(%sight))
 	("drive_level_6")
-	("breed_skills" pistol(5) smg(6) mgun(6) rifle(5) rocket(%rocket) melee(5))
+	("breed_skills" pistol(5) smg(6) mgun(6) rifle(5) rocket(%rocket) melee(4))
 )
 
 ; assistant_mgun_smg_7: level 7 assistant, assist skill mgun, own weapon smg (both 7)
@@ -843,7 +847,7 @@
 (define "assistant_mgun_smg_7"
 	("body_level_7_%body" sight(%sight))
 	("drive_level_7")
-	("breed_skills" pistol(6) smg(7) mgun(7) rifle(6) rocket(%rocket) melee(6))
+	("breed_skills" pistol(6) smg(7) mgun(7) rifle(6) rocket(%rocket) melee(5))
 )
 
 ; assistant_rifle_smg_1: level 1 assistant, assist skill rifle, own weapon smg (both 1)
@@ -876,7 +880,7 @@
 (define "assistant_rifle_smg_3"
 	("body_level_3_%body" sight(%sight))
 	("drive_level_3")
-	("breed_skills" pistol(2) smg(3) mgun(2) rifle(3) rocket(%rocket) melee(3))
+	("breed_skills" pistol(2) smg(3) mgun(2) rifle(3) rocket(%rocket) melee(2))
 )
 
 ; assistant_rifle_smg_4: level 4 assistant, assist skill rifle, own weapon smg (both 4)
@@ -887,7 +891,7 @@
 (define "assistant_rifle_smg_4"
 	("body_level_4_%body" sight(%sight))
 	("drive_level_4")
-	("breed_skills" pistol(4) smg(4) mgun(2) rifle(4) rocket(%rocket) melee(4))
+	("breed_skills" pistol(4) smg(4) mgun(2) rifle(4) rocket(%rocket) melee(3))
 )
 
 ; assistant_rifle_smg_5: level 5 assistant, assist skill rifle, own weapon smg (both 5)
@@ -909,7 +913,7 @@
 (define "assistant_rifle_smg_6"
 	("body_level_6_%body" sight(%sight))
 	("drive_level_6")
-	("breed_skills" pistol(5) smg(6) mgun(5) rifle(6) rocket(%rocket) melee(5))
+	("breed_skills" pistol(5) smg(6) mgun(5) rifle(6) rocket(%rocket) melee(4))
 )
 
 ; assistant_rifle_smg_7: level 7 assistant, assist skill rifle, own weapon smg (both 7)
@@ -920,7 +924,7 @@
 (define "assistant_rifle_smg_7"
 	("body_level_7_%body" sight(%sight))
 	("drive_level_7")
-	("breed_skills" pistol(6) smg(7) mgun(6) rifle(7) rocket(%rocket) melee(6))
+	("breed_skills" pistol(6) smg(7) mgun(6) rifle(7) rocket(%rocket) melee(5))
 )
 
 ; assistant_smg_rifle_1: level 1 assistant, assist skill smg, own weapon rifle (both 1)
@@ -975,7 +979,7 @@
 (define "assistant_smg_rifle_5"
 	("body_level_5_%body" sight(%sight))
 	("drive_level_5")
-	("breed_skills" pistol(4) smg(5) mgun(3) rifle(5) rocket(%rocket) melee(4))
+	("breed_skills" pistol(4) smg(5) mgun(3) rifle(5) rocket(%rocket) melee(5))
 )
 
 ; assistant_smg_rifle_6: level 6 assistant, assist skill smg, own weapon rifle (both 6)
@@ -1108,6 +1112,7 @@
 ;   A breed writes ("crew_<grade>" body(<tier>_<row>) sight(soldier|officer)) or ("support_<grade>" body(<tier>_<row>) sight(soldier)).
 ;   crew grade: plain crewman 1, veteran 2, elite 3; the tank commander is one grade above his crew (2, 3, 4).
 ;   support grade: plain 1, veteran or elite 2. Rocket skill is 1 for all of them.
+;   2027-01-01, close combat: melee 3 for grade 1 and 2, 4 above (was 4 for all): one less than infantry. Support 2 has 4.
 ;   body = <tier>_<row>: tier normal, vet or elite gives the health and stamina of infantry level 3, 5 or 7; row line or hardy (SS, Japan).
 ;     e.g. ("crew_3" body(vet_line) sight(soldier)) is a veteran tank commander, ("crew_3" body(elite_hardy) sight(soldier)) an elite SS crewman.
 ;   tier     health line / hardy  stamina   speed crew / support
@@ -1115,11 +1120,11 @@
 ;   vet      200% / 300%         150%      0.8 / 0.9
 ;   elite    400% / 450%         200%      0.8 / 0.9
 ;   grade      tank  vehicle  cannon  pistol smg mgun rifle melee  tank gun
-;   crew 1     1     1        0.9     4 4 2 3 4          2
-;   crew 2     1.1   1        0.95    4 4 4 3 4          4
+;   crew 1     1     1        0.9     4 4 2 3 3          2
+;   crew 2     1.1   1        0.95    4 4 4 3 3          4
 ;   crew 3     1.15  1.15     1       5 5 5 3 4          7
 ;   crew 4     1.2   1.2      1.1     5 5 6 3 4          10
-;   support 1  0.85  1        1       2 2 4 2 4          4
+;   support 1  0.85  1        1       2 2 4 2 3          4
 ;   support 2  1     1        1       3 3 5 3 4          8
 
 (define "body_crew_normal_line"
@@ -1175,7 +1180,7 @@
 )
 
 (define "skills_crew_1"
-	("breed_skills" pistol(4) smg(4) mgun(2) rifle(3) rocket(1) melee(4))
+	("breed_skills" pistol(4) smg(4) mgun(2) rifle(3) rocket(1) melee(3))
 	{"tankgun" lvl_2}
 )
 
@@ -1194,7 +1199,7 @@
 )
 
 (define "skills_crew_2"
-	("breed_skills" pistol(4) smg(4) mgun(4) rifle(3) rocket(1) melee(4))
+	("breed_skills" pistol(4) smg(4) mgun(4) rifle(3) rocket(1) melee(3))
 	{"tankgun" lvl_4}
 )
 
@@ -1251,7 +1256,7 @@
 )
 
 (define "skills_support_1"
-	("breed_skills" pistol(2) smg(2) mgun(4) rifle(2) rocket(1) melee(4))
+	("breed_skills" pistol(2) smg(2) mgun(4) rifle(2) rocket(1) melee(3))
 	{"tankgun" lvl_4}
 )
 

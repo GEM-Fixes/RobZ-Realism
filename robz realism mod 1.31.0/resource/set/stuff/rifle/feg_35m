@@ -2,6 +2,7 @@
 	{mass 4}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 4.0 kg, Hungarian 35M rifle [K]; was 4.5 from rifle.pattern
 	{filling "ammo 8x56" 5 30}
 	{entity "feg_35_m"}
+	{tag "bayonet bay_knife"}	; 2027-01-01 close combat: fixes a knife bayonet when the enemy is near (interaction_entity/human_bayonet.inc)
 	{fireSound "layered/rifles/mosin_shot_s/near/"} ;LSWAS 	{fireSound "rifle/mosin_shot/"}
 	{tag "ls_mosin_shot_s"} ;LS
 	{reloadSound "mosin_reload"}

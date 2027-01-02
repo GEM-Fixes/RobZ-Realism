@@ -1,6 +1,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(ger-geb-rfl) portrait(ger2_soldier5) icon(stormtrooper6b) priority(4) nation(ger2))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor" head(rz_h_heer_camo_dak))
 	{perks
 		("assistant_mgun_rifle_7" rocket(1) body(line) sight(soldier))	; 2026-12-11 owner: "All assistants can have their main weapon skill up including their assist". Was: ("soldier_mgun_7" rocket(1) body(line) sight(soldier))

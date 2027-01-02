@@ -3,6 +3,7 @@
 ; usa_ranger_bazookaassist_43: copy of usa_ranger_bazookaassist.set for the 1943 sets only, no WP rocket (year split 2026-12-30, owner: "Check shells by year for every unit and split where needed"). Keep the rest of this file the same as usa_ranger_bazookaassist.set
 {breed
 	("breed_look" skin(usa-ranger-carbine) portrait(usa_soldier5) icon(stormtrooper5b) priority(4) nation(usa))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor_vest" vest(us_haversack_shovel) head(helmet_usa_ranger))
 	{perks
 		{"health" "350%"}

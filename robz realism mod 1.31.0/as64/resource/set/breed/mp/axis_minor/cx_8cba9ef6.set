@@ -3,6 +3,7 @@
 ; axm_ita_guast_charge: assault engineer with charges; made from axis_minor/axm_ita_bersaglieri_rifle, owner 2026-12-24: "Begin building those out as a separate task"
 {breed
 	("breed_look" skin(ita-inf-rfl) portrait(ita_soldier2) icon(sapper) priority(0) nation(ita))
+	{tags "as64_auto_charge"}	; assault troops: in AS64's close combat an AI player's man charges by himself
 	("breed_armor" head(helmet_ita_m33))
 	{perks
 		{"health" "200%"}
@@ -19,7 +20,7 @@
 		{"mgun" lvl_3}
 		{"rifle" lvl_4}
 		{"rocketlauncher" lvl_1}
-		{"melee" lvl_4}
+		{"melee" lvl_6}
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory

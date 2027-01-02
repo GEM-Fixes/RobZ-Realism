@@ -3,6 +3,7 @@
 ; fj_pio_mines: pioneer with charges and anti-tank mines; made from ger/fallschirm_rifle_39, owner 2026-12-26: "Do the buy menus and their parts"
 {breed
 	("breed_look" skin(ger-para-rfl) portrait(ger_elite1) icon(sapper) priority(3) nation(ger))
+	{tags "as64_auto_charge"}	; assault troops: in AS64's close combat an AI player's man charges by himself
 	("breed_armor" head(rz_h_ger_m38_cover_w_m38_win))
 	{perks
 		{"health" "400%"}
@@ -19,7 +20,7 @@
 		{"mgun" lvl_6}
 		{"rifle" lvl_4}
 		{"rocketlauncher" lvl_1}
-		{"melee" lvl_6}
+		{"melee" lvl_7}
 		{"avoidance" lvl_1}
 		{"stealth"}
 	}

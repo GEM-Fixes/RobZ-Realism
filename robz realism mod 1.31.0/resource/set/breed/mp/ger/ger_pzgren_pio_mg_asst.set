@@ -4,6 +4,7 @@
 	("breed_armor" head(rz_h_ger_m40_fge_dak))
 	{perks
 		("assistant_mgun_rifle_4" rocket(1) body(line) sight(soldier))	; 2026-12-11 owner: "All assistants can have their main weapon skill up including their assist". Was: ("soldier_mgun_4" rocket(1) body(line) sight(soldier))
+		{"melee" lvl_4}	; close combat: +1 combat engineers, -1 machine gunner
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory

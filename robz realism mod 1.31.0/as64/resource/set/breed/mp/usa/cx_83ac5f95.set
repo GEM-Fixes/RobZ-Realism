@@ -2,6 +2,7 @@
 (include "/set/breed/breed_macros.inc")
 {breed
 	("breed_look" skin(usa-paramarine-pvt) portrait(usa_elite2_sandbag) icon(elite6) priority(4) nation(usa))
+	{tags "-as64_auto_charge"}	; he stays at his gun or with the man he helps: no charge by himself in AS64's close combat
 	("breed_armor_vest" vest(ammo_us2) head(helmet_marine_usa))
 	{perks
 		{"health" "350%"}

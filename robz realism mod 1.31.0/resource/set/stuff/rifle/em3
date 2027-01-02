@@ -2,6 +2,7 @@
 	{mass 3.96}	; 2026-11-29 (owner: "handle ALL weapon and ammo masses"): weapon empty, no magazine, 3.96 kg, Lee-Enfield No.1 Mk III; GoH base enfield_no1_mk3 3.96 [V]; was 4.5 from rifle.pattern
 	{filling "ammo british303_clip" 10}
 	{entity "lee_enfield_mk3"}
+	{tag "bayonet bay_1907"}	; 2027-01-01 close combat: fixes the pattern 1907 bayonet when the enemy is near (interaction_entity/human_bayonet.inc)
 	{fireSound "layered/rifles/enfield_shot_s/near/"} ;LSWAS 	{fireSound "rifle/enfield_shot"}
 	{tag "ls_enfield_shot_s"} ;LS
 	{reloadSound "rifle_bolt_ten"}

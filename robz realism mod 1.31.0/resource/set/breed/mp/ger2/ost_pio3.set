@@ -2,9 +2,11 @@
 ; ost_pio3: same soldier for Kampfgruppe Ost; made from ger/ger_pzgren_pio3, owner 2026-12-24: "Begin building those out as a separate task"
 {breed
 	("breed_look" skin(ger-reg-pioneer) portrait(ger_soldier2) icon(sapper) priority(3) nation(ger))
+	{tags "as64_auto_charge"}	; assault troops: in AS64's close combat an AI player's man charges by himself
 	("breed_armor" head(helmet_ger_m40_fge))
 	{perks
 		("soldier_rifle_4" rocket(3) body(line) sight(soldier))
+		{"melee" lvl_5}	; close combat: +1 combat engineers
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
